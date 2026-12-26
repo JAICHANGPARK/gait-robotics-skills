@@ -62,16 +62,38 @@ Open `./eng3d_out/gait_3d_engineering_builds_studio.html` in any browser (**100%
 | [scripts/engineering_twin_models.py](./scripts/engineering_twin_models.py) | 3 profiles, `>= 26` watertight parts across 4 layers, 12-panel analytical twin solver, `.STL`/`.3MF`/`.STEP`/`.GLB`/`.OBJ`/`.MTL`/`.CSV`/`.MD` exporters |
 | [scripts/ga_drawing_sheets_svg.py](./scripts/ga_drawing_sheets_svg.py) | Pure-Python crisp black-on-white multi-sheet CAD SVG generator (`GA-01` & `GA-02`) |
 | [scripts/generate_3d_engineering_builds_studio.py](./scripts/generate_3d_engineering_builds_studio.py) | Offline 12-mode WebGL 1.0 PBR studio HTML generator & 12-file CLI bundler |
+| [scripts/subsystem_cutaway_explainer.py](./scripts/subsystem_cutaway_explainer.py) | Declarative `subject.json` validator & fixed offline WebGL cutaway explainer builder for **6 gait-robot subsystems** (`qdd_actuator`, `sto_safety_brake`, `battery_bms_pack`, `foot_grf_sensor`, `bowden_hip_drive`, `crossed_roller_bearing`) inspired by `boraiks/illustrate` |
+| [scripts/explainer_qa_and_quote_verifier.py](./scripts/explainer_qa_and_quote_verifier.py) | Verbatim quote verification gate (`quotes.py` pattern) + static offline-HTML audit + 4-state headless Chrome visual QA contact sheet (`look.py` / `contact_sheet.py` pattern) |
 | [scripts/test_3d_engineering_builds.py](./scripts/test_3d_engineering_builds.py) | 12 unit tests covering profiles, watertight geometry, multi-physics invariants, GA SVGs, binary CAD exports & offline HTML parity |
+| [scripts/test_cutaway_explainer_and_qa.py](./scripts/test_cutaway_explainer_and_qa.py) | 10 unit tests covering declarative validation, floating-part/unsourced-claim rejection, verbatim quote checks, JS syntax & QA contact sheet |
 
 ```bash
+# Run all 22 Skill #19 unit tests
 python3 -m unittest discover -s skills/gait-robot-3d-engineering-builds/scripts -p "test_*.py" -v
+
+# Generate patient/therapist subsystem cutaway explainers (6 built-in subsystems)
+python3 skills/gait-robot-3d-engineering-builds/scripts/subsystem_cutaway_explainer.py --all --out-dir ./cutaway_out
+
+# Verify verbatim doc quotes + generate 4-state visual QA contact sheet
+python3 skills/gait-robot-3d-engineering-builds/scripts/explainer_qa_and_quote_verifier.py \
+  --subject-json ./cutaway_out/qdd_actuator_subject.json \
+  --html ./cutaway_out/qdd_actuator_cutaway_explainer.html \
+  --repo-root . --capture --out-dir ./cutaway_qa_out
 ```
 
-## 4. Reference Documentation
+## 4. Patient / Therapist Subsystem Cutaway Explainer Mode (`v1.39.0`)
+
+Complements the engineer-facing 13-panel studio with a warm, reference-book-style **interactive subsystem cutaway** for patients, caregivers, therapists, and IRB consent reviews (inspired by `boraiks/illustrate`, MIT — see [`docs/11-interactive-cutaway-explainers-and-visual-qa.md`](../../docs/11-interactive-cutaway-explainers-and-visual-qa.md)):
+
+- **Schema-first / Zero-drawing-code:** Agents author declarative `subject.json` (`8–16` parts, `4–6` guided steps, `support_parent` graph, sourced `side_boxes` & `facts`); `validate_subject()` blocks floating parts and `UNSOURCED_CLAIM` entries before HTML compilation.
+- **Deterministic Visual QA Hooks:** Query parameters `?cutaway=55&step=1&control=60` let `explainer_qa_and_quote_verifier.py` capture 4 repeatable states into a self-critique contact sheet (`closed`, `half_cut`, `full_cut`, `peak_control`).
+- **Verbatim Citation Traceability:** Every side box and verified fact requires a real verbatim `source_quote` checked against tracked local docs (or live URLs via `--fetch-web`).
+
+## 5. Reference Documentation
 
 - [references/01-meta-pavy-13-panel-digital-twin-architecture.md](./references/01-meta-pavy-13-panel-digital-twin-architecture.md) — Exact `@meta_pavy` 13-panel design grammar, analytical equations, UX architecture, and accredited solver hand-off.
+- [../../docs/11-interactive-cutaway-explainers-and-visual-qa.md](../../docs/11-interactive-cutaway-explainers-and-visual-qa.md) — `boraiks/illustrate` pattern adoption, 6 subsystem recipes, visual QA workflow, and optional companion-skill guide.
 
-## 5. Honest Estimate & Regulatory Safety Disclaimer
+## 6. Honest Estimate & Regulatory Safety Disclaimer
 
 > **CONCEPT — NOT FOR CONSTRUCTION / CLINICAL USE.** All analytical 1D/2D/beam calculations (`이 시뮬레이션은 검증되지 않았으며 틀릴 수 있습니다`) are strictly for rapid concept exploration and design review. Final structural, electromagnetic, thermal, and dynamic verification **must** be performed in **FreeCAD / CalculiX / Elmer FEM / MuJoCo / Ngspice** and accredited **IEC 60601-1 / 60601-1-2 / 80601-2-78 / ISO 14971** (or **ISO 13482**) laboratories prior to human trials.

@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.38.0-06B6D4?style=flat-square" alt="Version v1.38.0" />
+  <img src="https://img.shields.io/badge/version-v1.39.0-06B6D4?style=flat-square" alt="Version v1.39.0" />
   <img src="https://img.shields.io/badge/skills-20%20Full--Stack-0EA5E9?style=flat-square" alt="20 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-222%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="222 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-232%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="232 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -170,7 +170,7 @@ flowchart LR
 | 16 | **`gait-robot-wireless-ble-mobile-control`** | **BLE 6.0/6.2 & Wi-Fi 6 (`nRF54L15` / `ESP32-C5` + `nRF5340/52840/ESP32-S3/C6`)**, `2.44 GHz` `50 Ω` RF layout & metal/CFRP U.FL link budget, KiCad schematic, GATT & **zero-heap C99 safety bridge** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
 | 17 | **`gait-robot-opensource-cad-cae-web3d`** | **12-repo Open-Source CAD/CAE/Web3D** (`SolidCraft`, `FreeCAD`, `CadQuery`, `build123d`, `OpenSCAD`, `Pyleecan`, `Elmer`, `CalculiX`, `Three.js`, `glTF Transform`, `meshoptimizer`, `Model Viewer`) + shaft-diameter interference test | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
 | 18 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` crossed-roller bearings (`ISO 281/76` `2M/dp`)**, custom motor fabrication & **exploded SVG/SOP blueprint**, COTS motors (`AK80-9`, `RI70/80`, `Maxon`, `TQ ILM`, `Kollmorgen`) & **8-gate driver compatibility** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
-| 19 | **`gait-robot-3d-engineering-builds`** | **`@meta_pavy` 13-panel offline WebGL 3D digital-twin studio** (`36` watertight parts w/ interior battery/PCB/STO/QDD cutaway, black-on-white `GA-01`/`GA-02` SVGs, `12` physics modes, 20× thermal stack, modal deformation, FEA `SF`, Circle-Lasso, `.3MF/.STL/.STEP/.GLB` 12-file bundle) | [SKILL.md](./skills/gait-robot-3d-engineering-builds/SKILL.md) |
+| 19 | **`gait-robot-3d-engineering-builds`** | **`@meta_pavy` 13-panel offline WebGL 3D digital-twin + subsystem cutaway explainers** (`36` watertight parts, `GA-01`/`GA-02` SVGs, `12` physics modes, `.3MF/.STL/.STEP/.GLB` 12-file bundle, **6 `subject.json` cutaway explainers, verbatim quote gate & 4-state visual QA**) | [SKILL.md](./skills/gait-robot-3d-engineering-builds/SKILL.md) |
 | 20 | **`gait-robot-esp32-nrf-firmware`** | **ESP32 & Nordic nRF firmware development** (`nRF54L15/5340/52840` Zephyr/NCS + MCUboot A/B · `ESP32-C5/C6/S3` ESP-IDF v5.x + NimBLE · dual-bank OTA/RAM/BLE budget · zero-heap ISO C99 `CRC-16`/OTA gate · **Flutter BLE SDK**) | [SKILL.md](./skills/gait-robot-esp32-nrf-firmware/SKILL.md) |
 
 ---
@@ -223,7 +223,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | Document | Coverage |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.38.0 specification** for all 20 skills, invariants, I/O contracts, and verification gates |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.39.0 specification** for all 20 skills, invariants, I/O contracts, and verification gates |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI (Miller 2016), Stroke (Mehrholz 2020), Parkinson's FOG (Kim 2024 *Nature Medicine*), CP crouch gait (Lerner 2017), Perera (2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins (2015), Browning (2007), **Mooney (2014) AF**, **Yandell (2017)** interface loss, metabolic economy through Luo (2024) |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | Gap-radius scaling, QDD/SEA physics, **Näf (2019)** misalignment taxonomy, Atalante & WalkON Suit |
@@ -234,6 +234,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 | [08-ai-gemini-pcb-design-tips-and-ecosystem.md](./docs/08-ai-gemini-pcb-design-tips-and-ecosystem.md) | **X.com 15-Post PCB Tips · Gemini AI-EDA · PrimePCB (`17.2%`/`44.1%`/`74.7%`) · 2026 GitHub Skills/MCP**: `kicad-pcb-workflow`, `pcb-skill`, `PCB-skills`, `kicad-mcp-pro`, `Konnect`, `tscircuit`, `atopile`, `OpenPE`, `Kelvin` |
 | [09-wearable-gait-robot-ble-gatt-specification.md](./docs/09-wearable-gait-robot-ble-gatt-specification.md) | **Wearable Gait-Robot BLE GATT spec & `56` UUID registry** (`7a40xxxx-...`, `31 B` adv, 32-bit fault mask, C99/Dart/Swift/Kotlin codegen) |
 | [10-joint-to-central-sensor-bus-architecture.md](./docs/10-joint-to-central-sensor-bus-architecture.md) | **2-tier joint-to-central bus spec, distance & `I2C ≤ 400 pF` linter** (`CAN-FD`/`EtherCAT`/`RS-422`/`SPI`/`UART`, `CRC-16` `16B/24B/20B` & ROS 2 codec) |
+| [11-interactive-cutaway-explainers-and-visual-qa.md](./docs/11-interactive-cutaway-explainers-and-visual-qa.md) | **Subsystem cutaway explainers, 4-state visual QA & quote verifier** (`boraiks/illustrate` MIT patterns, 6 gait-robot subsystems, companion-skill guide) |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 7-stage co-design guide pairing these 18 skills with official Antigravity Robotics / CAD / Blender plugins |
 
 ---
@@ -369,7 +370,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity native manifest (v1.38.0)
+├── plugin.json                        # Antigravity native manifest (v1.39.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code plugin manifest
 │   └── marketplace.json               # Claude Code marketplace catalog

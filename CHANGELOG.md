@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.39.0] - 2026-12-26
+
+### Added — Declarative Subsystem Cutaway Explainer, Visual QA Contact Sheet & Verbatim Quote Verifier (`docs/11`, `boraiks/illustrate` Patterns)
+- Integrated three core architectural patterns from [`boraiks/illustrate`](https://github.com/boraiks/illustrate) (MIT) into Skill #19 ([`gait-robot-3d-engineering-builds`](skills/gait-robot-3d-engineering-builds/SKILL.md)):
+  - Added [`subsystem_cutaway_explainer.py`](skills/gait-robot-3d-engineering-builds/scripts/subsystem_cutaway_explainer.py): schema-first declarative `subject.json` validator (`validate_subject()` blocking floating parts, support cycles, readability overflows, and `UNSOURCED_CLAIM` items) + fixed zero-CDN offline WebGL 1.0 cutaway runtime for **6 built-in gait-robot subsystems** (`qdd_actuator`, `sto_safety_brake`, `battery_bms_pack`, `foot_grf_sensor`, `bowden_hip_drive`, `crossed_roller_bearing`) with cutaway slider, 4–6 step story playback, interactive control slider, non-overlapping 2D callout pills, and deterministic `?cutaway=&step=&control=` QA query hooks.
+  - Added [`explainer_qa_and_quote_verifier.py`](skills/gait-robot-3d-engineering-builds/scripts/explainer_qa_and_quote_verifier.py): verbatim quote verification gate (`VERIFIED_LOCAL`/`VERIFIED_WEB`/`QUOTE_MISMATCH`/`SOURCE_NOT_FOUND`), static offline-HTML + `node --check` audit, and 4-state headless Chrome/Edge visual QA contact sheet generator.
+  - Added [`test_cutaway_explainer_and_qa.py`](skills/gait-robot-3d-engineering-builds/scripts/test_cutaway_explainer_and_qa.py) (`10/10` PASS; Skill #19 `22/22` PASS total, `100%` verbatim local quote match across all 6 subsystems + `node --check` clean).
+- Added [`docs/11-interactive-cutaway-explainers-and-visual-qa.md`](docs/11-interactive-cutaway-explainers-and-visual-qa.md) and companion-skill entry in [`docs/PLUGIN-ECOSYSTEM-CODESIGN.md`](docs/PLUGIN-ECOSYSTEM-CODESIGN.md).
+
+---
+
 ## [1.38.0] - 2026-12-26
 
 ### Added — 2-Tier Joint-to-Central Sensor Bus Architect, Per-Protocol Distance/I2C-pF Linter & Real ROS 2 Codec Hooks (`docs/10`)

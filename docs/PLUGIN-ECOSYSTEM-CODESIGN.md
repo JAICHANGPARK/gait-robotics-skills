@@ -62,6 +62,7 @@
 | 실시간 MuJoCo 시뮬레이션·시스템 식별·GPU RL·외란 스트레스 테스트 | **`Robotics Simulation (MuJoCo)` 플러그인** |
 | 실물 브링업·캘리브레이션·IK/플래닝·물리 안전 규칙 | **`Robotics Planning & Control` 플러그인** |
 | 전체 스위트 라우팅·데모 패키징 | **`Robotics Overview` 플러그인** |
+| **환자·치료사·IRB용 서브시스템 컷어웨이 해설서 & 시각/인용 QA** | **`gait-robot-3d-engineering-builds`** + 선택형 동반 스킬 **`boraiks/illustrate`** ([docs/11](./11-interactive-cutaway-explainers-and-visual-qa.md)) |
 
 ---
 
@@ -75,6 +76,12 @@
 
 3. **인체 적용 전 HIL 벤치 · FMEA · 임상 평가 게이트**
    > `gait-robot-validation-regulatory`를 사용해 ISO 14971 FMEA 위험표와 HIL 벤치 합격 기준을 점검하고, 뇌졸중 환자 전/후 10MWT·Robinson SI·MTC 데이터를 Perera MCID 기준으로 분석해줘.
+
+---
+
+## 3.5 선택형 동반 스킬 연동: `boraiks/illustrate` (서브시스템 컷어웨이 해설서)
+
+엔지니어용 CAD/FEA가 아니라 **환자·보호자·치료사·IRB**에게 작동 원리를 쉽게 보여줘야 할 때는 Skill #19 내장 `subsystem_cutaway_explainer.py`와 함께 외부 오픈소스 스킬 **[`boraiks/illustrate`](https://github.com/boraiks/illustrate)**(MIT)를 병행 설치(`npx skills add boraiks/illustrate -a antigravity`)할 수 있습니다. 반드시 **서브시스템 단위**(`QDD 구동기`, `STO 브레이크`, `15S4P 배터리`, `FootGRF`, `보우덴 구동부`, `크로스롤러 베어링`)로 나눠 요청하며, 상세 규칙과 인용/시각 QA 워크플로우는 [`11-interactive-cutaway-explainers-and-visual-qa.md`](./11-interactive-cutaway-explainers-and-visual-qa.md)를 따릅니다.
 
 ---
 

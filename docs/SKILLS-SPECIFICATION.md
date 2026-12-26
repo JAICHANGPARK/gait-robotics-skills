@@ -1,6 +1,6 @@
 # Gait Robotics Full-Stack Suite — 스킬 명세서 (Skills Specification)
 
-> **버전:** `v1.38.0` | **스킬 수:** 20종 풀스택 모듈 | **런타임:** Python 3 표준 라이브러리 전용 · Bun 내장 전용 (`bpy`/`mujoco`는 선택 사용) | **라이선스:** MIT
+> **버전:** `v1.39.0` | **스킬 수:** 20종 풀스택 모듈 | **런타임:** Python 3 표준 라이브러리 전용 · Bun 내장 전용 (`bpy`/`mujoco`는 선택 사용) | **라이선스:** MIT
 
 본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 소프트웨어·ROS 2·기구/CAD·**베어링/모터 제작/시중 구동계 호환**·**오픈소스 CAD/CAE/Web 3D(12대 저장소)**·**구조 소재/피로/경량 소자**·전장/펌웨어·모듈형 PCB(`8L/6L/4L/2L`, **OpenPE/Backplane Works**)·시스템 전장부·**무선 BLE/Wi-Fi 모바일 제어(`nRF`/`ESP32`)**·인터랙티브 웹/MuJoCo 시뮬레이션·안전한 3계층 AI/LLM·카메라/비전 인식·Sim-to-Real 강화학습·임상 검증·**글로벌 의료기기 인증 및 설계 갭 감사(MFDS/FDA 510(k) `PHL`/EU MDR)**까지 일관되게 개발하기 위한 **18종 에이전트 스킬 공식 명세서**입니다.
 
@@ -11,10 +11,10 @@
 ### 1.1 크로스 에이전트 매니페스트 및 마켓플레이스 카탈로그
 | 에이전트 | 매니페스트 / 카탈로그 경로 | 버전 |
 | :--- | :--- | :---: |
-| Google Antigravity | [`plugin.json`](../plugin.json) | `1.38.0` |
-| Claude Code (Plugin) | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.38.0` |
-| Claude Code (Marketplace) | [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | `1.38.0` |
-| OpenAI Codex (Plugin) | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.38.0` |
+| Google Antigravity | [`plugin.json`](../plugin.json) | `1.39.0` |
+| Claude Code (Plugin) | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.39.0` |
+| Claude Code (Marketplace) | [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | `1.39.0` |
+| OpenAI Codex (Plugin) | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.39.0` |
 | OpenAI Codex (Marketplace) | [`.agents/plugins/marketplace.json`](../.agents/plugins/marketplace.json) | `local (./)` |
 
 ### 1.2 단위계 및 좌표계 규약 (SI & REP-103)
@@ -102,9 +102,9 @@ flowchart TD
 | 16 | [`gait-robot-wireless-ble-mobile-control`](../skills/gait-robot-wireless-ble-mobile-control/SKILL.md) | **무선 BLE/Wi-Fi·RF 레이아웃·모바일 안전 브리지** | **`nRF5340/nRF52840` vs `ESP32-S3/C6`, `2.44 GHz` `50 Ω`, U.FL, C99 `CRC-16`** | 1 | 6 |
 | 17 | [`gait-robot-opensource-cad-cae-web3d`](../skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) | **오픈소스 12대 저장소 CAD/CAE/Web 3D 워크벤치** | **SolidCraft/FreeCAD/CadQuery/build123d/OpenSCAD/Pyleecan/Elmer/CalculiX/Three.js/glTF/meshopt/Model Viewer** | 1 | 6 |
 | 18 | [`gait-robot-bearings-motors-and-drivetrain`](../skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) | **베어링(`ISO 281/THK`)·모터 제작·COTS 구동계 호환** | **THK `RB/RU` vs `6806`, 분해 SVG/SOP, `AK80-9/RI70/80/Maxon/TQ/Kollmorgen`, 8게이트 드라이버 호환** | 1 | 7 |
-| 19 | [`gait-robot-3d-engineering-builds`](../skills/gait-robot-3d-engineering-builds/SKILL.md) | **`@meta_pavy` 13-패널 풀시스템 3D 디지털 트윈 스튜디오** | **36 워터타이트 부품(외장/내부 전장·QDD 분해)·백지 2D GA SVG 2매(`GA-01/02`)·12모드 WebGL PBR(20× 열적층/모달 변형/X-Ray 에너지/FEA)·`.3MF/.STL/.STEP/.GLB` 12파일** | 3 | 12 |
+| 19 | [`gait-robot-3d-engineering-builds`](../skills/gait-robot-3d-engineering-builds/SKILL.md) | **`@meta_pavy` 13-패널 3D 디지털 트윈 + `illustrate`형 서브시스템 컷어웨이 해설서** | **36 워터타이트 부품·`GA-01/02` SVG·12모드 WebGL PBR·6대 서브시스템 컷어웨이(`subject.json`)·4상태 시각 QA·원문 인용 검증(`docs/11`)** | 5 | 22 |
 | 20 | [`gait-robot-esp32-nrf-firmware`](../skills/gait-robot-esp32-nrf-firmware/SKILL.md) | **ESP32 &amp; Nordic nRF 펌웨어 개발 &amp; BLE GATT/UUID 명세** | **`nRF54L15/5340/52840`(Zephyr/NCS + MCUboot A/B) · `ESP32-C5/C6/S3`(ESP-IDF/NimBLE) · `56` UUID 레지스트리(`docs/09`) · C99/Dart/Swift/Kotlin 생성** | 2 | 18 |
-| **합계** | **20 Full-Stack Skills** | **SW → ROS 2 → CAD/CAE/Web3D → 3D Digital-Twin → 베어링/구동계 → 소재/소자/BOM → FW → ESP32/nRF FW → PCB → 전장 → BLE/Wi-Fi → Sim → AI/LLM → Vision → RL → V&V → 인증** | **임상 재활 + 일상 경량** | **61 (Py 60 + TS 1)** | **222 Py + 6 TS** |
+| **합계** | **20 Full-Stack Skills** | **SW → ROS 2 → CAD/CAE/Web3D → 3D Digital-Twin → 베어링/구동계 → 소재/소자/BOM → FW → ESP32/nRF FW → PCB → 전장 → BLE/Wi-Fi → Sim → AI/LLM → Vision → RL → V&V → 인증** | **임상 재활 + 일상 경량** | **63 (Py 62 + TS 1)** | **232 Py + 6 TS** |
 
 ---
 
@@ -268,6 +268,12 @@ flowchart TD
 - **트리거 및 범위:** **THK `RB`/`RU` 크로스롤러 베어링(`ISO 281` `L10`, `2M/dp` 전복 모멘트, `ISO 76` `S0 ≥ 2.5`)**, 커스텀 중공축 BLDC/QDD 제작·조립 절차 및 **분해 SVG 도면/비자성 심/Hi-Pot QC SOP**, 시중 외골격 모터(`T-Motor AK80-9`, `CubeMars RI70/RI80`, `Maxon EC 90 flat`, `TQ-RoboDrive ILM`, `Kollmorgen TBM2G`) 선정, **8게이트 모터↔드라이버 호환성** 검증(`Elmo`, `EPOS4`, `ODrive Pro`, `moteus`, `VESC 6`, `Custom STM32G474+DRV8353`).
 - **실행 스크립트:** [`bearing_motor_cots_and_assembly_designer.py`](../skills/gait-robot-bearings-motors-and-drivetrain/scripts/bearing_motor_cots_and_assembly_designer.py)
 - **검증 테스트:** [`test_bearing_motor_cots.py`](../skills/gait-robot-bearings-motors-and-drivetrain/scripts/test_bearing_motor_cots.py) (7 Py)
+
+### 4.19 Skill 19 — `gait-robot-3d-engineering-builds`
+- **진입 문서:** [`skills/gait-robot-3d-engineering-builds/SKILL.md`](../skills/gait-robot-3d-engineering-builds/SKILL.md)
+- **트리거 및 범위:** `@meta_pavy` 13-패널 오프라인 WebGL 3D 디지털 트윈 스튜디오(`36` 워터타이트 부품, `GA-01/02` 백지 SVG, 12모드 물리, `.3MF/.STL/.STEP/.GLB` 12파일) **+ `boraiks/illustrate` 패턴 기반 6대 서브시스템 컷어웨이 해설서(`subject.json` 검증·부유 부품/무출처 차단), 원문 인용 대조 게이트, 4상태 헤드리스 시각 QA 콘택트 시트([`docs/11`](../docs/11-interactive-cutaway-explainers-and-visual-qa.md))**.
+- **실행 스크립트:** [`engineering_twin_models.py`](../skills/gait-robot-3d-engineering-builds/scripts/engineering_twin_models.py), [`ga_drawing_sheets_svg.py`](../skills/gait-robot-3d-engineering-builds/scripts/ga_drawing_sheets_svg.py), [`generate_3d_engineering_builds_studio.py`](../skills/gait-robot-3d-engineering-builds/scripts/generate_3d_engineering_builds_studio.py), [`subsystem_cutaway_explainer.py`](../skills/gait-robot-3d-engineering-builds/scripts/subsystem_cutaway_explainer.py), [`explainer_qa_and_quote_verifier.py`](../skills/gait-robot-3d-engineering-builds/scripts/explainer_qa_and_quote_verifier.py)
+- **검증 테스트:** [`test_3d_engineering_builds.py`](../skills/gait-robot-3d-engineering-builds/scripts/test_3d_engineering_builds.py) (12 Py), [`test_cutaway_explainer_and_qa.py`](../skills/gait-robot-3d-engineering-builds/scripts/test_cutaway_explainer_and_qa.py) (10 Py)
 
 ---
 
