@@ -156,7 +156,7 @@
   <img src="assets/hardware_frame_drawings_and_bom.png" alt="ハードウェアフレーム & 4部位調節機構 CAD 図面プレート（5種無干渉 B-Rep STEP）" width="880" />
 </p>
 <p align="center">
-  <sub><strong>ハードウェアフレーム &amp; 4部位調節機構 CAD 図面プレート（<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>）</strong>：OpenCASCADE <code>.STEP</code> 5種（<code>ASM-100/200A/300/400/500</code>・<strong><code>347</code> ソリッド・<code>3,586</code> 面・干渉 <code>0</code></strong>）— 骨盤 <code>310–430</code>・大腿 <code>360–480</code>・下腿 <code>340–460</code>・靴 <code>220–300</code> / 足関節高 <code>65–95</code> / 幅 <code>85–112 mm</code>。</sub>
+  <sub><strong>ハードウェアフレーム &amp; 4部位調節機構 CAD 図面プレート（<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>）</strong>：OpenCASCADE <code>.STEP</code> 5種（<code>ASM-100/200A/300/400/500</code>・<strong><code>347</code> ソリッド・<code>3,589</code> 面・干渉 <code>0</code></strong>）— 骨盤 <code>310–430</code>・大腿 <code>360–480</code>・下腿 <code>340–460</code>・靴 <code>220–300</code> / 足関節高 <code>65–95</code> / 幅 <code>85–112 mm</code>・<a href="assets/structural_fracture_fatigue_audit.png"><strong>Rev 5.0 破壊・疲労安全監査</strong></a>。</sub>
 </p>
 
 #### 12-DOF 臨床外骨格 ISO 128 / 5457 / 7200 図面パック（`Exo12DOF_ISO_Drawing_Pack.pdf`・全8枚）
@@ -228,7 +228,7 @@
   <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="OpenCASCADE B-Rep 1,981 部品 装着型外骨格サイズ調整・ASM-100 IP54 骨盤分解図" width="840" />
 </p>
 <p align="center">
-  <sub><strong>実 B-Rep 装着型外骨格 &amp; 1,981 部品マスター eBOM（<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>）</strong>：<strong><code>7</code> モジュール・<code>157</code> 品番・総 <code>1,981</code> 部品（ISO 締結部品 <code>1,004</code> 個）・<code>27.86 kg</code></strong>・<strong><code>155–195 cm</code> 3 軸伸縮</strong>＋<code>ASM-100</code> <code>PC/ABS</code> IP54 骨盤分解図。</sub>
+  <sub><strong>実 B-Rep 装着型外骨格 &amp; 1,981 部品マスター eBOM（<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>）</strong>：<strong><code>7</code> モジュール・<code>157</code> 品番・総 <code>1,981</code> 部品（ISO 締結部品 <code>1,004</code> 個）・<code>29.68 kg</code></strong>・<strong><code>155–195 cm</code> 3 軸伸縮</strong>＋<code>ASM-100</code> <code>PC/ABS</code> IP54 骨盤分解図（<code>HGR15R</code>）。</sub>
 </p>
 
 <p align="center">
@@ -245,12 +245,12 @@
   <sub><strong>車載 RGB-D カメラ &amp; 階段深度認識</strong>：3人称 + <code>ego_rgbd_cam</code> RGB + 深度 — <code>stair_ascent (94%)</code>, <code>蹴上げ 0.17 m</code>, <code>距離 0.89 m</code></sub>
 </p>
 
-### 超軽量日常歩行アシストロボット（`GaitLite-W1` Rev 4.0 · `2.32 kg` 実測質量 · `6S1P 21700` + `RB3510`）
+### 超軽量日常歩行アシストロボット（`GaitLite-W1` Rev 5.0 · `2.38 kg` 実測質量 · `6S1P 21700` + `RB3510`）
 
 > 詳細設計書（韓国語）：**[docs/GAITLITE_W1_DESIGN_SPEC.ko.md](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)**
 
 <p align="center">
-  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 実測 2.32 kg 日常歩行アシスト股関節ウェアラブル" width="840" />
+  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 実測 2.38 kg 日常歩行アシスト股関節ウェアラブル" width="840" />
 </p>
 <p align="center">
   <img src="assets/lightweight_hip_manufacturing_drawings.png" alt="GaitLite-W1 Rev 2.0 断面製造図・BOM" width="880" />

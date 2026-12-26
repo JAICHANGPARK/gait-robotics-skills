@@ -185,7 +185,7 @@
   <img src="assets/hardware_frame_drawings_and_bom.png" alt="하드웨어 프레임 형상 및 4대 조절부 CAD 정투상 도면 플레이트 (5종 무간섭 B-Rep STEP)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>하드웨어 프레임 형상 &amp; 4대 조절부 CAD 정투상 도면 (<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>)</strong>: 실제 OpenCASCADE <code>.STEP</code> 5종(<code>ASM-100/200A/300/400/500</code> · <strong><code>347</code> 솔리드 · <code>3,586</code> 면 · 유효하지 않은 솔리드 <code>0</code> · 배터리-쉘 간섭 <code>0.0 mm³</code></strong>) 직접 투상 — 골반 <code>310–430</code> · 허벅지 <code>360–480</code> · 종아리 <code>340–460</code> · 신발 <code>220–300</code> / 발목 높이 <code>65–95</code> / 발볼 <code>85–112 mm</code> · <code>1,981</code> 파츠 eBOM.</sub>
+  <sub><strong>하드웨어 프레임 형상 &amp; 4대 조절부 CAD 정투상 도면 (<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>)</strong>: 실제 OpenCASCADE <code>.STEP</code> 5종(<code>ASM-100/200A/300/400/500</code> · <strong><code>347</code> 솔리드 · <code>3,589</code> 면 · 유효하지 않은 솔리드 <code>0</code> · 간섭 <code>0.0 mm³</code></strong>) 직접 투상 — 골반 <code>310–430</code> · 허벅지 <code>360–480</code> · 종아리 <code>340–460</code> · 신발 <code>220–300</code> / 발목 높이 <code>65–95</code> / 발볼 <code>85–112 mm</code> · <code>1,981</code> 파츠 eBOM · <a href="assets/structural_fracture_fatigue_audit.png"><strong>Rev 5.0 파손·피로 보강 감사 도표</strong></a>.</sub>
 </p>
 
 #### 12-DOF 임상 외골격 ISO 128 / 5457 / 7200 흑백 엔지니어링 도면 세트 (`Exo12DOF_ISO_Drawing_Pack.pdf`, 7장)
@@ -266,7 +266,7 @@
   <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="실제 OpenCASCADE B-Rep 1,981파츠 착용형 외골격 길이조절 & ASM-100 골반 IP54 분해조립 뷰" width="840" />
 </p>
 <p align="center">
-  <sub><strong>실제 B-Rep 착용형 외골격 &amp; 1,981파츠 마스터 eBOM (<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>)</strong>: <strong><code>7</code>개 모듈 · <code>157</code> 고유 품번 · 총 <code>1,981</code>개 파츠 (ISO 체결품·리테이닝 <code>1,004</code>개) · <code>27.86 kg</code></strong> · <strong><code>155–195 cm</code> 3축 길이조절 스윕</strong> + <code>ASM-100</code> 사출 <code>UL 94 V-0 PC/ABS</code> IP54 골반 분해조립(<code>MGN12H</code> 레일 · <code>48 V 15S4P</code> 카세트 · BLE 6.0 RF 윈도우 · EPDM O-링 · 황동 인서트 · <code>G10/GFRP</code> 갈바닉 절연).</sub>
+  <sub><strong>실제 B-Rep 착용형 외골격 &amp; 1,981파츠 마스터 eBOM (<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>)</strong>: <strong><code>7</code>개 모듈 · <code>157</code> 고유 품번 · 총 <code>1,981</code>개 파츠 (ISO 체결품·리테이닝 <code>1,004</code>개) · <code>29.68 kg</code></strong> · <strong><code>155–195 cm</code> 3축 길이조절 스윕</strong> + <code>ASM-100</code> 사출 <code>UL 94 V-0 PC/ABS</code> IP54 골반 분해조립(<code>HIWIN HGR15R</code> 레일 · <code>16 mm</code> 암 · <code>48 V 15S4P</code> 카세트 · BLE 6.0 RF 윈도우 · EPDM O-링 · 황동 인서트 · <code>G10/GFRP</code> 갈바닉 절연).</sub>
 </p>
 
 <p align="center">
@@ -283,12 +283,12 @@
   <sub><strong>온보드 RGB-D 카메라 &amp; 계단 깊이 실시간 인식</strong>: 3인칭 + <code>ego_rgbd_cam</code> RGB + 깊이맵 — <code>stair_ascent (94%)</code>, <code>단높이 0.17 m</code>, <code>거리 0.89 m</code></sub>
 </p>
 
-### 초경량 일상 보행보조 로봇 (`GaitLite-W1` Rev 4.0 · `2.32 kg` 실측 정직 질량 · `6S1P 21700` + `RB3510`)
+### 초경량 일상 보행보조 로봇 (`GaitLite-W1` Rev 5.0 · `2.38 kg` 실측 정직 질량 · `6S1P 21700` + `RB3510`)
 
 > 상세 한국어 설계서: **[docs/GAITLITE_W1_DESIGN_SPEC.ko.md](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)**
 
 <p align="center">
-  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 실측 2.32 kg 일상 보행보조 고관절 웨어러블 3막 PBR 시연 GIF" width="840" />
+  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 실측 2.38 kg 일상 보행보조 고관절 웨어러블 3막 PBR 시연 GIF (실관통 Ø6 외전 힌지)" width="840" />
 </p>
 <p align="center">
   <sub><strong><code>GaitLite-W1</code> Rev 2.0 초경량 일상 보행보조 로봇</strong>: <strong><code>1,922.2 g</code> (51라인 BOM)</strong> · <strong><code>205</code> 단일 솔리드 / 간섭 <code>0</code> / 완전 연결 <code>1</code>개</strong> · <strong>개별 <code>.STEP</code> 11종 + CNC <code>.DXF</code> 4종</strong> · <strong>DFM 게이트 <code>9/9 PASS</code></strong>.</sub>

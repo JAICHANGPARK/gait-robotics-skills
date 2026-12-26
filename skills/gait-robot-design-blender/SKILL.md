@@ -82,6 +82,8 @@ All scripts work with **Python 3 standard library only** (`blender_exoskeleton_g
 | [scripts/test_mechanical_assembly_bom_cad.py](./scripts/test_mechanical_assembly_bom_cad.py) | Unit tests verifying `>= 1,000` parts, fastener preload/engagement/clearance, galvanic/medical compliance & 5-file package export | `python3 -m unittest -v scripts/test_mechanical_assembly_bom_cad.py` |
 | [scripts/mold_and_3dp_dfm_audit.py](./scripts/mold_and_3dp_dfm_audit.py) | **Injection-mold tooling DFM** (draft, rib/wall `<= 0.65`, fillets, undercuts, IP54 O-ring squeeze) + **3D-print DFM** (watertight, `Z=0`, overhang, heat-set inserts) + **pure-stdlib `.3MF` writer** | `python3 scripts/mold_and_3dp_dfm_audit.py --demo` |
 | [scripts/test_mold_and_3dp_dfm_audit.py](./scripts/test_mold_and_3dp_dfm_audit.py) | 6 unit tests verifying mold sink/draft/undercut gates, FDM vs MJF overhang rules & valid OPC `.3MF` XML export | `python3 -m unittest -v scripts/test_mold_and_3dp_dfm_audit.py` |
+| [scripts/structural_fracture_fatigue_auditor.py](./scripts/structural_fracture_fatigue_auditor.py) | **Mandatory Anti-Fracture / Fatigue / Anti-3DP Load-Bearing Gate** (pure stdlib): rejects `PLA/PETG/ABS/FDM/resin` in load paths, checks `2.5×BW` AFO L-yoke & `≥ 24 mm` bolt spacing, `10⁷`-cycle notched slider fatigue, `HGR15+` pelvic rail `C0`, and lightweight lateral bump + real abduction hinge | `python3 scripts/structural_fracture_fatigue_auditor.py --demo` |
+| [scripts/test_structural_fracture_fatigue_auditor.py](./scripts/test_structural_fracture_fatigue_auditor.py) | Unit tests blocking 3DP load paths, thin saddles, close bolts, Al 7075 hole fatigue, undersized rails & fake abduction hinges | `python3 -m unittest -v scripts/test_structural_fracture_fatigue_auditor.py` |
 | [../../docs/CAD_DESIGN_SPECIFICATION.ko.md](../../docs/CAD_DESIGN_SPECIFICATION.ko.md) | Detailed Korean CAD Design Specification covering 6-DOF sizing/adjusters (pelvis `310–430`, thigh `360–480`, shank `340–460`, shoe `220–300` / ankle `65–95` / width `85–112 mm`), 5 zero-collision OpenCASCADE `.STEP` assemblies (`328` solids, `0` collisions), PCD mating/torque schedule, galvanic isolation & `< 90 s` clinical fitting SOP | Read directly |
 
 ## 6. Mechanical Safety Checklist
@@ -90,8 +92,9 @@ All scripts work with **Python 3 standard library only** (`blender_exoskeleton_g
 - [ ] **Pinch-Point & Shear Shielding:** Rotating gears, linkages, and telescoping sliders enclosed or guarded.
 - [ ] **Quick-Release Doffing:** Straps and cuffs releasable in `< 30 s` without power.
 - [ ] **Surface Temperature & STO:** Touchable surfaces stay below `41–43°C` continuous; hardware E-Stop / Safe Torque Off present.
-- [ ] **Structural Safety Factor:** Load-bearing struts/joints sized with `SF ≥ 2.5–3.0` for complete-SCI weight-bearing frames.
-- [ ] **Physical Disclaimer:** Generated CAD/URDF/MJCF assets are for research/prototyping and require dedicated B-Rep FEA, manufacturing tolerances, HIL testing, and regulatory clearance before human trials.
+- [ ] **No 3D-Printed Thermoplastics in Load Paths:** **HARD REJECT** `PLA`/`PETG`/`ABS`/`ASA`/`TPU`/SLA resin/unreinforced `PA12` FDM/SLS on primary load-bearing struts, yokes, sliders, clevises, or brackets (cosmetic covers/pads only).
+- [ ] **Structural Fracture & `10⁷`-Cycle Fatigue Gate:** Run `scripts/structural_fracture_fatigue_auditor.py` — enforce `SF_static ≥ 2.5` at `2.5×BW` stumble, `SF_fatigue ≥ 1.5` at `10⁷` notched cycles (use `Ti-6Al-4V` / `17-4PH` for high-cycle detent-hole sliders), `HGR15+` pelvic rails for `100 kg` loads, and height-lock bolt spacing `≥ 24 mm`.
+- [ ] **Physical Disclaimer & Pre-Human Bench Gate:** Generated CAD/URDF/MJCF assets are for research/prototyping and require native **3D FEA (`CalculiX/Gmsh`, `ANSYS`, or `Abaqus`)**, physical **`2.5×BW` dummy static load + `1M`-cycle fatigue bench tests**, manufacturing tolerances, HIL testing, and regulatory clearance before human wear.
 
 ## 7. Ecosystem Co-Design
 

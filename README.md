@@ -185,7 +185,7 @@
   <img src="assets/hardware_frame_drawings_and_bom.png" alt="Hardware Frame & 4-Region Adjuster CAD Blueprint Plate (5 Zero-Collision B-Rep STEPs)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>Hardware Frame &amp; 4-Region Adjuster CAD Blueprint Plate (<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>)</strong>: Projected directly from 5 OpenCASCADE <code>.STEP</code> assemblies (<code>ASM-100/200A/300/400/500</code> · <strong><code>347</code> solids · <code>3,586</code> faces · <code>0</code> invalid / <code>0</code> battery-shell overlaps</strong>) — Pelvis <code>310–430</code> · Thigh <code>360–480</code> · Shank <code>340–460</code> · Shoe <code>220–300</code> / Ankle <code>65–95</code> / Width <code>85–112 mm</code> · <code>1,981</code>-part eBOM.</sub>
+  <sub><strong>Hardware Frame &amp; 4-Region Adjuster CAD Blueprint Plate (<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>)</strong>: Projected directly from 5 OpenCASCADE <code>.STEP</code> assemblies (<code>ASM-100/200A/300/400/500</code> · <strong><code>347</code> solids · <code>3,589</code> faces · <code>0</code> invalid / <code>0.0 mm³</code> overlaps</strong>) — Pelvis <code>310–430</code> · Thigh <code>360–480</code> · Shank <code>340–460</code> · Shoe <code>220–300</code> / Ankle <code>65–95</code> / Width <code>85–112 mm</code> · <code>1,981</code>-part eBOM · <a href="assets/structural_fracture_fatigue_audit.png"><strong>Rev 5.0 Anti-Fracture / 10⁷-Cycle Fatigue Audit</strong></a>.</sub>
 </p>
 
 #### 12-DOF Clinical Exoskeleton ISO 128 / 5457 / 7200 Drawing Pack (`Exo12DOF_ISO_Drawing_Pack.pdf`, 7 Sheets)
@@ -266,7 +266,7 @@
   <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="Real OpenCASCADE B-Rep 1,981-Part Wearable Exoskeleton Sizing Sweep & ASM-100 Sculpted IP54 Pelvis Exploded View" width="840" />
 </p>
 <p align="center">
-  <sub><strong>Real B-Rep Wearable Exoskeleton &amp; 1,981-Part Master eBOM (<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>)</strong>: <strong><code>7</code> modules · <code>157</code> unique PNs · <code>1,981</code> physical parts (<code>1,004</code> ISO fasteners &amp; retaining hardware) · <code>27.86 kg</code></strong> · <strong><code>155–195 cm</code> 3-axis telescoping sweep</strong> + exploded <code>ASM-100</code> sculpted <code>UL 94 V-0 PC/ABS</code> IP54 pelvis (<code>MGN12H</code> rails, <code>48 V 15S4P</code> cassette, BLE 6.0 RF window, EPDM O-ring, brass inserts, <code>G10/GFRP</code> galvanic isolation).</sub>
+  <sub><strong>Real B-Rep Wearable Exoskeleton &amp; 1,981-Part Master eBOM (<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>)</strong>: <strong><code>7</code> modules · <code>157</code> unique PNs · <code>1,981</code> physical parts (<code>1,004</code> ISO fasteners &amp; retaining hardware) · <code>29.68 kg</code></strong> · <strong><code>155–195 cm</code> 3-axis telescoping sweep</strong> + exploded <code>ASM-100</code> sculpted <code>UL 94 V-0 PC/ABS</code> IP54 pelvis (<code>HIWIN HGR15R</code> rails, <code>16 mm</code> arms, <code>48 V 15S4P</code> cassette, BLE 6.0 RF window, EPDM O-ring, brass inserts, <code>G10/GFRP</code> galvanic isolation).</sub>
 </p>
 
 <p align="center">
@@ -283,12 +283,12 @@
   <sub><strong>Live Onboard RGB-D Perception</strong>: 3rd-person + <code>ego_rgbd_cam</code> RGB + metric depth — <code>stair_ascent (94%)</code>, <code>riser 0.17 m</code>, <code>step 0.89 m</code></sub>
 </p>
 
-### Ultra-Lightweight Daily Walking-Assist Hip Wearable (`GaitLite-W1` Rev 4.0 · `2.32 kg` Honest Mass · `6S1P 21700` + `RB3510`)
+### Ultra-Lightweight Daily Walking-Assist Hip Wearable (`GaitLite-W1` Rev 5.0 · `2.38 kg` Honest Mass · `6S1P 21700` + `RB3510`)
 
 > Detailed engineering specification (Korean): **[docs/GAITLITE_W1_DESIGN_SPEC.ko.md](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)**
 
 <p align="center">
-  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 2.32 kg Daily Hip Exoskeleton 3-Act PBR Demo (6S1P 21700 + RB3510)" width="840" />
+  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 2.38 kg Daily Hip Exoskeleton 3-Act PBR Demo (6S1P 21700 + RB3510 + Real Ø6 Hinge)" width="840" />
 </p>
 <p align="center">
   <sub><strong><code>GaitLite-W1</code> Rev 2.0 Daily Walking-Assist Hip Wearable</strong>: <strong><code>1,922.2 g</code> (51-line BOM)</strong> · <strong><code>205</code> single solids / <code>0</code> collisions / <code>1</code> connected assembly</strong> · <strong><code>11</code> part <code>.STEP</code>s + <code>4</code> CNC <code>.DXF</code>s</strong> · <strong>DFM gate <code>9/9 PASS</code></strong>.</sub>

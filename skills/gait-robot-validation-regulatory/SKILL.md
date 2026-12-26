@@ -49,7 +49,7 @@ All scripts use **Python 3 standard library only**.
 
 | Script | Purpose | Command |
 | :--- | :--- | :--- |
-| [scripts/vv_fmea_checker.py](./scripts/vv_fmea_checker.py) | ISO 14971 FMEA residual-risk scorer & HIL bench launch-gate validator | `python3 scripts/vv_fmea_checker.py --demo` |
+| [scripts/vv_fmea_checker.py](./scripts/vv_fmea_checker.py) | ISO 14971 FMEA residual-risk scorer, HIL bench validator & **`evaluate_structural_prehuman_gate`** (anti-3DP load path, `SF_static ≥ 2.5`, `SF_fatigue ≥ 1.5`, 3D FEA & dummy static/fatigue tests) | `python3 scripts/vv_fmea_checker.py --demo` |
 | [scripts/clinical_outcome_analyzer.py](./scripts/clinical_outcome_analyzer.py) | Pre/post Robinson SI, Patterson Ratio, MTC risk rate, and 10MWT Perera MCID analyzer | `python3 scripts/clinical_outcome_analyzer.py --demo` |
 | [scripts/test_validation_regulatory.py](./scripts/test_validation_regulatory.py) | Unit tests for FMEA mitigation, HIL gate failures, MCID classification, and symmetry math | `python3 -m unittest -v scripts/test_validation_regulatory.py` |
 
@@ -59,4 +59,5 @@ All scripts use **Python 3 standard library only**.
 - [ ] **HIL Bench Passed:** Torque RMSE `< 5%`, 1 kHz `p99.9` jitter `< 0.5 ms`, QDD backdriving `< 0.5 Nm`, skin temp `≤ 41°C`, E-Stop `< 50 ms`.
 - [ ] **Fault Injection Verified:** Encoder jump, IMU freeze, bus drop, and phase-open tests trigger deterministic safe fallback.
 - [ ] **Mechanical Hard Stops & Quick Release:** Tested unpowered (`< 30 s` doffing for rehab, `< 60 s` daily wear).
+- [ ] **Structural Fracture, Fatigue & Anti-3DP Gate:** `evaluate_structural_prehuman_gate()` PASS — no 3D-printed thermoplastics in load paths, `SF_static ≥ 2.5` (`2.5×BW`), `SF_fatigue ≥ 1.5` (`10⁷` notched), native **3D FEA completed**, plus physical **`2.5×BW` dummy static** and **`1M`-cycle fatigue** bench tests passed before any human wear.
 - [ ] **Regulatory & Ethics Gate:** Formal **IRB approval**, accredited safety/EMC lab reports, and regulatory submission (FDA/MFDS/CE MDR) completed before clinical marketing.

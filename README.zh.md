@@ -156,7 +156,7 @@
   <img src="assets/hardware_frame_drawings_and_bom.png" alt="硬件框架与4部位调节机构 CAD 图纸板（5种零干涉 B-Rep STEP）" width="880" />
 </p>
 <p align="center">
-  <sub><strong>硬件框架与4部位调节机构 CAD 图纸板（<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>）</strong>：OpenCASCADE <code>.STEP</code> 5种（<code>ASM-100/200A/300/400/500</code> · <strong><code>347</code> 实体 · <code>3,586</code> 面 · 零干涉</strong>）— 骨盆 <code>310–430</code> · 大腿 <code>360–480</code> · 小腿 <code>340–460</code> · 鞋 <code>220–300</code> / 踝高 <code>65–95</code> / 宽 <code>85–112 mm</code>。</sub>
+  <sub><strong>硬件框架与4部位调节机构 CAD 图纸板（<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>）</strong>：OpenCASCADE <code>.STEP</code> 5种（<code>ASM-100/200A/300/400/500</code> · <strong><code>347</code> 实体 · <code>3,589</code> 面 · 零干涉</strong>）— 骨盆 <code>310–430</code> · 大腿 <code>360–480</code> · 小腿 <code>340–460</code> · 鞋 <code>220–300</code> / 踝高 <code>65–95</code> / 宽 <code>85–112 mm</code> · <a href="assets/structural_fracture_fatigue_audit.png"><strong>Rev 5.0 抗断裂与疲劳审计</strong></a>。</sub>
 </p>
 
 #### 12-DOF 临床外骨骼 ISO 128 / 5457 / 7200 工程图纸集（`Exo12DOF_ISO_Drawing_Pack.pdf`，8 张）
@@ -228,7 +228,7 @@
   <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="真实 OpenCASCADE B-Rep 1,981 零件穿戴式外骨骼调节机构与 ASM-100 IP54 骨盆爆炸图" width="840" />
 </p>
 <p align="center">
-  <sub><strong>真实 B-Rep 穿戴式外骨骼 &amp; 1,981 零件主 eBOM（<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>）</strong>：<strong><code>7</code> 大模块 · <code>157</code> 料号 · 共 <code>1,981</code> 零件（ISO 紧固件 <code>1,004</code> 个）· <code>27.86 kg</code></strong> · <strong><code>155–195 cm</code> 三轴伸缩</strong> + <code>ASM-100</code> <code>PC/ABS</code> IP54 骨盆爆炸图。</sub>
+  <sub><strong>真实 B-Rep 穿戴式外骨骼 &amp; 1,981 零件主 eBOM（<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>）</strong>：<strong><code>7</code> 大模块 · <code>157</code> 料号 · 共 <code>1,981</code> 零件（ISO 紧固件 <code>1,004</code> 个）· <code>29.68 kg</code></strong> · <strong><code>155–195 cm</code> 三轴伸缩</strong> + <code>ASM-100</code> <code>PC/ABS</code> IP54 骨盆爆炸图（<code>HGR15R</code>）。</sub>
 </p>
 
 <p align="center">
@@ -245,12 +245,12 @@
   <sub><strong>机载 RGB-D 相机与楼梯深度识别</strong>：第三人称 + <code>ego_rgbd_cam</code> RGB + 深度 — <code>stair_ascent (94%)</code>, <code>踏步高 0.17 m</code>, <code>距离 0.89 m</code></sub>
 </p>
 
-### 超轻量日常助行髋部机器人（`GaitLite-W1` Rev 4.0 · `2.32 kg` 实测质量 · `6S1P 21700` + `RB3510`）
+### 超轻量日常助行髋部机器人（`GaitLite-W1` Rev 5.0 · `2.38 kg` 实测质量 · `6S1P 21700` + `RB3510`）
 
 > 详细设计文档（韩语）：**[docs/GAITLITE_W1_DESIGN_SPEC.ko.md](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)**
 
 <p align="center">
-  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 实测 2.32 kg 日常助行髋部外骨骼" width="840" />
+  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 实测 2.38 kg 日常助行髋部外骨骼" width="840" />
 </p>
 <p align="center">
   <img src="assets/lightweight_hip_manufacturing_drawings.png" alt="GaitLite-W1 Rev 2.0 剖面制造图与 BOM" width="880" />

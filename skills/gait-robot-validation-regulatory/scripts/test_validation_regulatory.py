@@ -11,7 +11,12 @@ from clinical_outcome_analyzer import (
     patterson_swing_ratio,
     robinson_si_pct,
 )
-from vv_fmea_checker import FMEAItem, evaluate_fmea, evaluate_hil_gate
+from vv_fmea_checker import (
+    FMEAItem,
+    evaluate_fmea,
+    evaluate_hil_gate,
+    evaluate_structural_prehuman_gate,
+)
 
 
 class TestValidationRegulatory(unittest.TestCase):
@@ -52,6 +57,43 @@ class TestValidationRegulatory(unittest.TestCase):
         self.assertTrue(pair["robinson_si_pct"]["improved"])
         self.assertTrue(pair["patterson_swing_ratio"]["improved"])
         self.assertEqual(pair["mtc"]["post"]["risk_rate_pct"], 0.0)
+
+
+    def test_structural_prehuman_gate(self) -> None:
+        ok = evaluate_structural_prehuman_gate(
+            min_static_sf=3.15,
+            min_fatigue_1e7_sf=2.02,
+            fea_completed=True,
+            dummy_static_2p5bw_passed=True,
+            dummy_fatigue_1m_passed=True,
+            uses_3dp_thermoplastic_load_bearing=False,
+        )
+        self.assertTrue(ok["gate_passed"])
+
+        bad_3dp = evaluate_structural_prehuman_gate(
+            min_static_sf=3.5,
+            min_fatigue_1e7_sf=2.0,
+            fea_completed=True,
+            dummy_static_2p5bw_passed=True,
+            dummy_fatigue_1m_passed=True,
+            uses_3dp_thermoplastic_load_bearing=True,
+        )
+        self.assertFalse(bad_3dp["gate_passed"])
+        self.assertIn("no_3dp_load_bearing_ok", bad_3dp["failed_checks"])
+
+        bad_pending = evaluate_structural_prehuman_gate(
+            min_static_sf=2.1,
+            min_fatigue_1e7_sf=1.2,
+            fea_completed=False,
+            dummy_static_2p5bw_passed=False,
+            dummy_fatigue_1m_passed=False,
+        )
+        self.assertFalse(bad_pending["gate_passed"])
+        self.assertIn("static_sf_ok", bad_pending["failed_checks"])
+        self.assertIn("fatigue_1e7_sf_ok", bad_pending["failed_checks"])
+        self.assertIn("fea_3d_completed_ok", bad_pending["failed_checks"])
+        self.assertIn("dummy_static_2p5bw_ok", bad_pending["failed_checks"])
+        self.assertIn("dummy_fatigue_1m_ok", bad_pending["failed_checks"])
 
 
 if __name__ == "__main__":

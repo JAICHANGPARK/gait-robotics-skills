@@ -1,8 +1,8 @@
 # 웨어러블 보행재활 외골격 상세 CAD 설계서 (v2.0)
 
 > 대상 시스템: **12-DOF 임상 보행재활 외골격 (환자 신장 `155–195 cm` · 체중 `45–100 kg` · 신발 `EU 35–46` 대응)**  
-> 검증 커널: **OpenCASCADE 7.9.3 (`build123d 0.12.0`) B-Rep `.STEP` 5종 · 총 `347` 솔리드 · `3,586` 면 · 유효하지 않은 솔리드 `0`개 · 배터리-쉘 간섭 `0.0 mm³` (`5/5 valid=True`)**  
-> 연계 BOM: `master_assembly_ebom.json` (`$SCRATCH/heavy-sci-100kg-robot/hardware/master_assembly_cad/master_assembly_ebom.json`) (`7` 모듈, `157` 고유 품번, **`1,981` 물리 부품**, **`1,004` ISO 체결류**, 총 질량 **`27.86 kg`**)  
+> 검증 커널: **OpenCASCADE 7.9.3 (`build123d 0.12.0`) B-Rep `.STEP` 5종 · 총 `347` 솔리드 · `3,588` 면 · 유효하지 않은 솔리드 `0`개 · 배터리/보강부 간섭 `0.0 mm³` (`5/5 valid=True`)**  
+> 연계 BOM: `master_assembly_ebom.json` (`$SCRATCH/heavy-sci-100kg-robot/hardware/master_assembly_cad/master_assembly_ebom.json`) (`7` 모듈, `157` 고유 품번, **`1,981` 물리 부품**, **`1,004` ISO 체결류**, 총 질량 **`29.68 kg`**)  
 > 도면 플레이트: [`hardware_frame_drawings_and_bom.png`](../assets/hardware_frame_drawings_and_bom.png) | 매크로 조립/조절 GIF: [`demo_leg_joint_adjuster_detail.gif`](../assets/demo_leg_joint_adjuster_detail.gif)  
 > ISO 128 HLR 도면 팩 (**8장** `.PDF`/`.SVG`/`.PNG`, Sheet 7 외장 커버 전개도 + Sheet 8 길이조절부 포함): `Exo12DOF_ISO_Drawing_Pack.pdf` (`$SCRATCH/heavy-sci-100kg-robot/hardware/drawings/Exo12DOF_ISO_Drawing_Pack.pdf`) · [`Sheet 1 골반`](../assets/exo12dof_iso_sheet1_pelvis.png) · [`Sheet 2 QDD`](../assets/exo12dof_iso_qdd_drawing.png) · [`Sheet 3 허벅지/종아리`](../assets/exo12dof_iso_sheet3_legs.png) · [`Sheet 4 AFO/GRF`](../assets/exo12dof_iso_sheet4_afo.png) · [`Sheet 5 모터/브레이크/기어`](../assets/exo12dof_iso_sheet5_motor_gears.png) · [`Sheet 6 베어링/체결류 (레거시)`](../assets/exo12dof_iso_sheet6_bearings_fasteners.png) · [`Sheet 7 외장 커버`](../assets/exo12dof_cover_exploded_drawing.png)  
 > 5종 PCB 실전 KiCad 10.0.9 + Kelvin v0.2.6 검증 (**Rev 4.0, `min_w=0.13 mm`, hybrid `2oz/1oz` + 구리 푸어**): `PCBA_ORDERING_MANIFEST.json` (`$SCRATCH/heavy-sci-100kg-robot/hardware/fab_release/PCBA_ORDERING_MANIFEST.json`) (**`PelvicHub-8L` · `BMS-Charger-4L` · `JointRing-6L` · `FootGRF-4L` · `CrutchUI-2L` 전수 `0 DRC Err · 0 Unconnected`**)  
@@ -21,14 +21,14 @@
 ### 1.2 OpenCASCADE B-Rep `.STEP` 5대 모듈 무간섭 검증 결과
 | 모듈 ID | B-Rep `.STEP` 파일 | 솔리드 수 | 면 수 | 유효성 (`valid`) | 간섭 검증 범위 | 충돌 쌍 | 체적 (mm³) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`ASM-100`** | `asm100_pelvis_chassis_shell.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm100_pelvis_chassis_shell.step`) | **97** | 761 | `True` | 전수 (`126×198×76` `15S4P`, `3,050 g`) | **0** | `2,430.3 KB` |
+| **`ASM-100`** | `asm100_pelvis_chassis_shell.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm100_pelvis_chassis_shell.step`) | **97** | 762 | `True` | `HGR15R` 레일 + `16 mm` 암 + `126×198×76` `15S4P` | **0** | `2,431.6 KB` |
 | **`ASM-200A`** | `asm200_qdd_joint_actuator.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm200_qdd_joint_actuator.step`) | **108** | 1,892 | `True` | 2단 `9.75:1` / `THK RB6013` | **0** | `6,943.8 KB` |
-| **`ASM-300`** | `asm300_thigh_telescoping_module.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm300_thigh_telescoping_module.step`) | **45** | 286 | `True` | 전수 (`partial=False`) | **0** | `1,944.4 KB` |
-| **`ASM-400`** | `asm400_shank_telescoping_module.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm400_shank_telescoping_module.step`) | **47** | 302 | `True` | 전수 (`partial=False`) | **0** | `2,105.2 KB` |
-| **`ASM-500`** | `asm500_afo_shoe_adjuster_module.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm500_afo_shoe_adjuster_module.step`) | **50** | 345 | `True` | 전수 (`Rev 4.0`) | **0** | `2,330.1 KB` |
-| **합계** | **5종 실제 다부품 `.STEP` 어셈블리** | **347** | **3,586** | **5/5 True** | **유효하지 않은 솔리드 `0`** | **0** | **5/5 검증 완료** |
+| **`ASM-300`** | `asm300_thigh_telescoping_module.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm300_thigh_telescoping_module.step`) | **45** | 286 | `True` | **`Ti-6Al-4V` `3.5 mm` 슬라이더** | **0** | `1,943.8 KB` |
+| **`ASM-400`** | `asm400_shank_telescoping_module.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm400_shank_telescoping_module.step`) | **47** | 302 | `True` | **`Ti-6Al-4V` `3.5 mm` 슬라이더** | **0** | `2,138.2 KB` |
+| **`ASM-500`** | `asm500_afo_shoe_adjuster_module.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm500_afo_shoe_adjuster_module.step`) | **50** | 347 | `True` | **Rev 5.0 (`8.5/12/10.5 mm`, `2×M6 @ 28`)** | **0** | `2,330.1+ KB` |
+| **합계** | **5종 실제 다부품 `.STEP` 어셈블리** | **347** | **3,589** | **5/5 True** | **유효하지 않은 솔리드 `0`** | **0** | **5/5 검증 완료** |
 
-> 참고: `ASM-200B`(발목/고관절 요 콤팩트 QDD, `PCD 42`, `2단 8:1` 유성기어, **`THK RB3510` `ID35/OD60/W10` `100 g`**)는 `ASM-200A`의 스케일 다운 파생 모듈로 `master_assembly_ebom.json`에 반영되어 있으며, 별도 `.STEP` 모델은 향후 추가 예정입니다. `GaitLite-W1` 통합 모델(`gaitlite_w1_complete.step`)은 **`221` 유효 솔리드 · `3,946` 면 · `invalid=0`** (`6.00:1` 단일 유성기어 `m=0.85 Z=12/24/60`, `118×64 mm` PCB, `138×76×25 mm` `6S1P 21700` 배터리 내장, `RB3510`, 실측 기반 총 질량 **`2.32 kg`**)입니다.
+> 참고: `ASM-200B`(발목/고관절 요 콤팩트 QDD, `PCD 42`, `2단 8:1` 유성기어, **`THK RB3510` `ID35/OD60/W10` `100 g`**)는 `ASM-200A`의 스케일 다운 파생 모듈로 `master_assembly_ebom.json`에 반영되어 있으며, 별도 `.STEP` 모델은 향후 추가 예정입니다. `GaitLite-W1` 통합 모델(`gaitlite_w1_complete.step`)은 **`221` 유효 솔리드 · `3,976` 면 · `invalid=0`** (`6.00:1` 단일 유성기어, `22×9.5 mm` 브리지, `19×9.0 mm` 슬라이더, 실제 관통 `Ø6` 외전 힌지, `118×64 mm` PCB, `138×76×25 mm` `6S1P 21700` 배터리 내장, `RB3510`, 실측 기반 총 질량 **`2.38 kg`**)입니다.
 
 ---
 
@@ -39,7 +39,7 @@
 ### 2.0 6-자유도 피팅 범위 및 구조 안전율 총괄표 (`100 kg` 환자 · `1.45×` 동적 계수 기준)
 | 조절 부위 | 모듈 | 조절 범위 (mm) | 스트로크 | 인덱스 피치 | 최소 겹침 길이 | 잠금 방식 | 전단/좌굴 안전율 | 내부 배선 여유 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: | :---: |
-| **골반 폭 (L/R 대칭)** | `ASM-100` | `310 – 430` | `120 mm` (±60) | **`5 mm`** (황동 래크) | `75 mm` | `MGN12H` 듀얼 레일 + 분할 칼라 + 캠 레버 | `Pin SF ≥ 15×` / `Buckling ≥ 3×` | `140 mm` |
+| **골반 폭 (L/R 대칭)** | `ASM-100` | `310 – 430` | `120 mm` (±60) | **`5 mm`** (황동 래크) | `75 mm` | **`HIWIN HGR15R / HGW15CC`** 듀얼 레일 + 분할 칼라 | `Rail SF = 9.72×` / `Arm Fat ≥ 2.7×` | `140 mm` |
 | **허벅지 길이 (Hip–Knee)** | `ASM-300` | `360 – 480` | `120 mm` | **`10 mm`** (12단) | **`95 mm`** | `Ø6` `17-4PH` 핀 + 티얼 분할 칼라 + 캠 | `Pin SF ≥ 15×` / `Buckling ≥ 3×` | `140 mm` |
 | **종아리 길이 (Knee–Ankle)** | `ASM-400` | `340 – 460` | `120 mm` | **`10 mm`** (12단) | **`90 mm`** | `Ø6` `17-4PH` 핀 + 티얼 분할 칼라 + 캠 | `Pin SF ≥ 15×` / `Buckling ≥ 3×` | `140 mm` |
 | **신발/발판 길이 (EU 35–46)** | `ASM-500` | `220 – 300` | `80 mm` | **`5 mm`** (16단) | **`65 mm`** | 듀얼 `Al 7075` 가이드 레일 + `2×Ø4` 핀 + `4×M4` | `Pin SF ≥ 10×` / `Buckling ≥ 3×` | `100 mm` |
@@ -51,7 +51,7 @@
 ### 2.1 골반 폭 · 요추 깊이 조절 기구 (`ASM-100`)
 - **기구 구조**:
   - **내부 골반 스파인(`PEL_101`)**: `CNC Al 7075-T651` (`276×152×11.4 mm`), 3개 트러스 경량화 포켓 + 4개 원형 릴리프 홀 가공.
-  - **듀얼 리니어 가이드 레일(`PEL_104`, `Z = ±48 mm`)**: `MGN12H` 경화강 레일 `2`열(`L = 244 mm`), **레일당 `8× M3` 카운터보어 침두 매립 볼트** 적용(캐리지가 볼트 머리 위를 간섭 없이 슬라이딩).
+  - **듀얼 리니어 가이드 레일(`PEL_104`, `Z = ±48 mm`)**: **`HIWIN HGR15R`** 경화강 레일 `2`열(`15×15 mm`, `L = 244 mm`, **`C0 = 25.3 kN`**), **레일당 `8× M4` 카운터보어 침두 매립 볼트** 적용(헛디딤 `250 Nm` 안전율 **`9.72×`**, 피치 풀아웃 **`20.24×`**).
   - **4× 플랜지 캐리지(`PEL_105`)**: 좌/우 각 `2`개씩 상·하 레일을 잡아 골반 굽힘 모멘트(`420 Nm` 피크)를 우력(couple)으로 분산 지지.
   - **5 mm 인덱스 래크(`PEL_107`)**: 상단 황동 래크 바(`21`개 홀, `Ø2.9 mm`, `10 mm` 표기 × 좌우 `5 mm` 대칭 증분).
   - **분할 클램프 칼라(`PEL_106`) + 오렌지 캠 레버(`PEL_107_Width_Cam_Lever`)**: 좌/우 신축 암(`PEL_102`) 외곽에 `0.2 mm` 간극으로 감싸는 클램핑 칼라; 쉘 측면 `16×136 mm` 패스스루 슬롯을 통해 백팩 하우징과 간섭 없이 `310–430 mm` 이동.

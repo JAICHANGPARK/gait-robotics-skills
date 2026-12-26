@@ -160,13 +160,13 @@ def _build_all_parts() -> list[PartLine]:
     # =========================================================================
     m = "ASM-100"
     add("PEL-101", m, "Chassis Frame", "CNC Pelvic Spine Main Frame (Truss Pocketed)", "cnc_structural", "Al 7075-T651 Hard Anodized", 1, 1, 615.0, "5-Axis CNC", "Custom", "Core pelvic load bearer")
-    add("PEL-102", m, "Width Adjuster", "Telescoping Pelvic Width Arm (L/R)", "cnc_structural", "Al 7075-T651", 2, 1, 185.0, "5-Axis CNC", "Custom", "310–430 mm bi-trochanteric span")
+    add("PEL-102", m, "Width Adjuster", "Telescoping Pelvic Width Arm (L/R, 16 mm)", "cnc_structural", "Al 7075-T651", 2, 1, 268.0, "5-Axis CNC", "Custom", "56×16 mm at hip, SF_stat=9.46 SF_fat=2.61")
     add("PEL-103", m, "Width Adjuster", "Hip Actuator Mounting Flange Adapter (PCD 68)", "cnc_structural", "Al 7075-T651", 2, 1, 118.0, "5-Axis CNC", "Custom", "Mates directly to ASM-200 hip housing")
-    add("PEL-104", m, "Width Adjuster", "Linear Guide Rail MGN12H (L=175 mm)", "powertrain_bearing", "Bearing Steel 440C", 2, 1, 114.0, "Precision Ground", "HIWIN / MISUMI", "Dual parallel anti-twist rail")
-    add("PEL-105", m, "Width Adjuster", "Linear Guide Carriage Block MGN12H-C", "powertrain_bearing", "440C + Polymer Return", 4, 1, 56.0, "COTS", "HIWIN / MISUMI", "Preloaded Z1 zero-play")
+    add("PEL-104", m, "Width Adjuster", "Linear Guide Rail HIWIN HGR15R (L=244 mm)", "powertrain_bearing", "Hardened Bearing Steel", 2, 1, 340.0, "Precision Ground", "HIWIN / MISUMI", "C0=25.3 kN, 15×15 mm, M4 bolts")
+    add("PEL-105", m, "Width Adjuster", "Linear Guide Carriage Block HGW15CC", "powertrain_bearing", "Alloy Steel + Seals", 4, 1, 180.0, "COTS", "HIWIN / MISUMI", "Stumble SF=9.72, pitch SF=20.2")
     add("PEL-106", m, "Width Adjuster", "Anodized Split-Clamp Width Locking Collar", "cnc_structural", "Al 6061-T6 Teal Anod.", 2, 1, 44.0, "CNC Mill", "Custom", "Clamps arm w/ M5 pinch bolts")
     add("PEL-107", m, "Width Adjuster", "Indexed Spring Detent Plunger Ø6×28", "safety_compliance", "17-4PH H900 SS", 2, 1, 22.0, "COTS", "JW Winco / McMaster", "10 mm detent pitch backup")
-    add("PEL-108", m, "IP54 Shell", "Sculpted Rear Backpack Outer Shell", "molded_shell", "UL 94 V-0 PC/ABS Med-White", 1, 1, 275.0, "Injection Mold", "Custom", "2.2 mm wall, passive louvers, RF window")
+    add("PEL-108", m, "IP54 Shell", "Sculpted Rear Backpack Outer Shell (300×230×118)", "molded_shell", "UL 94 V-0 PC/ABS Med-White", 1, 1, 330.0, "Injection Mold", "Custom", "Encloses HGR15R + 16mm arm + 15S4P")
     add("PEL-109", m, "IP54 Shell", "Contoured Lumbar Inner Chassis Shell", "molded_shell", "UL 94 V-0 PC/ABS Charcoal", 1, 1, 190.0, "Injection Mold", "Custom", "Mates rear shell via EPDM groove")
     add("PEL-110", m, "IP54 Shell", "BLE 6.0 RF-Transparent Top Window Bezel", "molded_shell", "PC/ABS Unfilled Natural", 1, 1, 16.0, "Injection Mold", "Custom", "2.44 GHz U.FL antenna low-loss zone")
     add("PEL-111", m, "IP54 Shell", "Cyan Status LED Light-Pipe Diffuser Bar", "molded_shell", "PMMA Frosted Optical", 1, 1, 11.0, "Injection Mold", "Custom", "State-of-charge / fault visibility")
@@ -268,7 +268,7 @@ def _build_all_parts() -> list[PartLine]:
     add("THG-302", m, "Lower Clevis", "CNC Knee-Mating Clevis Yoke (PCD 68)", "cnc_structural", "Al 7075-T651", 1, 2, 124.0, "5-Axis CNC", "Custom", "Mates ASM-200A knee")
     add("THG-303", m, "Galvanic Isolation", "G10/GFRP Galvanic Barrier Sleeve (0.5 mm)", "composite_link", "FR-4 / G10 Epoxy-Glass", 2, 2, 8.5, "CNC Turn", "Custom", "Breaks CFRP↔Al SCE corrosion!")
     add("THG-304", m, "Telescope Strut", "Aero-Oval Outer Tube (36×28, w=3.2)", "composite_link", "CFRP T700/Epoxy QI", 1, 2, 148.0, "Autoclave Wrap", "Custom", "SF_fatigue > 3.0 @ 10^7 cyc")
-    add("THG-305", m, "Telescope Strut", "Keyed Inner Slider (12 Detent Holes)", "cnc_structural", "Al 7075-T651 Hard Anod.", 1, 2, 165.0, "CNC Mill + Turn", "Custom", "ISO H7/g6 360–480 mm stroke")
+    add("THG-305", m, "Telescope Strut", "Keyed Inner Slider (3.5 mm wall, 10 Detent Holes)", "cnc_structural", "Ti-6Al-4V Grade 5", 1, 2, 246.0, "CNC Mill + Turn", "Custom", "Infinite 10^7 fatigue SF=2.39, static SF=6.84")
     add("THG-306", m, "Telescope Strut", "Flush Side Cable Raceway Cover Plate", "molded_shell", "UL 94 V-0 PC/ABS", 1, 2, 22.0, "Injection Mold", "Custom", "Hides EtherCAT/48V trunk")
     add("THG-307", m, "Clamp Mechanism", "Teal Anodized Split-Clamp Locking Collar", "cnc_structural", "Al 7075-T651 Teal Anod.", 1, 2, 56.0, "5-Axis CNC", "Custom", "Uniform friction clamp")
     add("THG-308", m, "Clamp Mechanism", "Quick-Release Spring Detent Pin Ø6", "safety_compliance", "17-4PH H900 SS", 1, 2, 24.0, "COTS", "JW Winco", "Double-shear SF 27.4×")
@@ -294,7 +294,7 @@ def _build_all_parts() -> list[PartLine]:
     add("SHK-402", m, "Lower Clevis", "CNC Ankle Stirrup Clevis (PCD 42)", "cnc_structural", "Al 7075-T651", 1, 2, 82.0, "5-Axis CNC", "Custom", "Mates ASM-200B ankle")
     add("SHK-403", m, "Galvanic Isolation", "G10/GFRP Galvanic Barrier Sleeve (0.5 mm)", "composite_link", "FR-4 / G10 Epoxy-Glass", 2, 2, 6.8, "CNC Turn", "Custom", "Zero CFRP↔Al direct contact")
     add("SHK-404", m, "Telescope Strut", "Oval Shank Outer Tube (32×25, w=3.0)", "composite_link", "CFRP T700/Epoxy QI", 1, 2, 118.0, "Autoclave Wrap", "Custom", "Minimal swing-leg inertia")
-    add("SHK-405", m, "Telescope Strut", "Keyed Shank Inner Slider (12 Detent Holes)", "cnc_structural", "Al 7075-T651 Hard Anod.", 1, 2, 134.0, "CNC Mill + Turn", "Custom", "340–460 mm stroke")
+    add("SHK-405", m, "Telescope Strut", "Keyed Shank Inner Slider (3.5 mm wall, 12 Detent Holes)", "cnc_structural", "Ti-6Al-4V Grade 5", 1, 2, 217.0, "CNC Mill + Turn", "Custom", "Infinite 10^7 fatigue SF=2.02, static SF=5.65")
     add("SHK-406", m, "Clamp Mechanism", "Teal Anodized Split-Clamp Collar + Cam", "cnc_structural", "Al 7075-T651 Teal Anod.", 1, 2, 48.0, "5-Axis CNC", "Custom", "Secondary friction clamp")
     add("SHK-407", m, "Clamp Mechanism", "Quick-Release Spring Detent Pin Ø6", "safety_compliance", "17-4PH H900 SS", 1, 2, 24.0, "COTS", "JW Winco", "10 mm index pitch")
     add("SHK-408", m, "Tibia Cuff", "Contoured Tibia Cuff Shell + Boa Dial", "molded_shell", "PA12-CF30 (UL 94 V-0)", 1, 2, 112.0, "Injection Mold", "Custom", "Slim profile, zero calf rub")
@@ -313,7 +313,7 @@ def _build_all_parts() -> list[PartLine]:
     # =========================================================================
     m = "ASM-500"
     add("FT-501", m, "Structure", "CFRP T700 Leaf-Spring AFO Sole (275×100)", "composite_link", "CFRP T700/Epoxy", 1, 2, 138.0, "Autoclave Cure", "Custom", "Energy return push-off")
-    add("FT-502", m, "Structure", "Ti-6Al-4V Ankle Stirrup Yoke Bracket", "cnc_structural", "Ti-6Al-4V Grade 5", 1, 2, 86.0, "5-Axis CNC", "Custom", "High endurance limit 500 MPa")
+    add("FT-502", m, "Structure", "Ti-6Al-4V Reinforced L-Yoke & Clevis (8.5/12/10.5 mm, 2×M6 @28)", "cnc_structural", "Ti-6Al-4V Grade 5", 1, 2, 244.0, "5-Axis CNC", "Custom", "2.5×BW SF ≥ 3.50 (saddle/mast/clevis/M6)")
     add("FT-503", m, "Structure", "G10/GFRP Galvanic Shim Plate", "composite_link", "FR-4 / G10", 2, 2, 4.2, "Waterjet", "Custom", "Isolates sole from Ti/Al")
     add("FT-504", m, "GRF Sensing", "Compact Shear-Beam Load-Cell Puck", "electronics_em", "17-4PH + Strain Gauge", 4, 2, 18.0, "COTS", "TE / Futek Class", "4-pt CoP & GRF sensing")
     add("FT-505", m, "GRF Sensing", "Sealed FootGRF-4L Aluminum Pod + PCB", "electronics_em", "4L FR-4 + Al 6061 Pod", 1, 2, 54.0, "SMT + CNC", "Custom EDA", "20 PDN caps, TC2030, IMU")
@@ -370,7 +370,7 @@ def _audit_fasteners() -> list[FastenerJointCheck]:
         ("J-THG-COL", "ASM-300 Split Collar Pinch", "M5", "12.9", 4, "DIN 985 Nylock", 9.0, 19.5, "Nylock + Ø6 17-4PH Detent"),
         ("J-SHK-COL", "ASM-400 Split Collar Pinch", "M5", "12.9", 4, "DIN 985 Nylock", 9.0, 19.5, "Nylock + Ø6 17-4PH Detent"),
         ("J-FT-ANK", "ASM-200B ↔ ASM-500 Stirrup", "M4", "12.9", 12, "Ti-6Al-4V Grade 5", 8.0, 16.0, "Nord-Lock X4 + 2× Ø3 Dowel"),
-        ("J-PEL-RAIL", "ASM-100 MGN12H Rails", "M3", "12.9", 16, "Al 7075-T651", 6.0, 12.5, "Nord-Lock X3"),
+        ("J-PEL-RAIL", "ASM-100 HGR15R Rails", "M4", "12.9", 16, "Al 7075-T651", 8.0, 16.0, "Nord-Lock X4"),
     ]
     checks: list[FastenerJointCheck] = []
     for jid, pair, sz, grade, qty, sub, eng_mm, clr_mm, ret in specs:

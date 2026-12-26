@@ -151,3 +151,28 @@
   - `12-DOF Clinical Exoskeleton` 마스터 eBOM: `26.41 kg` → **`27.86 kg`** (`1,981` 파츠, `all_checks_ok: true`).
   - `GaitLite-W1`: `1.92 kg` → **`2.32 kg`** (`2,317.4 g`, `6S1P 21700` + `RB3510` 실측 반영).
 - **비차단 잔여 고지 사항:** `EXO_Sheet6_Bearings_Fasteners.png`는 기존 `RB9016` 표기 레거시 도면이며, `EXO_Sheet1_Pelvis_ASM100.png` 상단 버튼 지시선 일부는 상승된 쉘 상단 대비 소폭 낮게 가리키나 치수·간섭 검증은 전수 완료되었습니다. 실제 인체 임상 및 사출 금형 발주 전에는 공인 시험소 인증(`IEC 60601-1 / 80601-2-78 / ISO 13482 / UN38.3 / IEC 62133-2 / KC·FCC·CE EMC`) 및 DFM 드래프트/파팅라인 리뷰가 필수입니다.
+
+---
+
+## Rev 5.0 업데이트 내역 (인체 착용 파손·피로 방지 구조 보강 & 스킬 강제 게이트 신설)
+
+> **검증 범위 고지 (`STRICT_REAL_SOLVE`):** 본 환경에 `gmsh` 및 `calculix-ccx` 네이티브 바이너리가 미설치되어 있어 **`calculix_gmsh_run_fea` 3D 사면체 FEA는 실행 대기(`PENDING_NATIVE_CALCULIX_GMSH_BINARY`)** 상태입니다. 어떠한 FEA 수치도 임의 생성하지 않았으며, 6종의 독립 유효 `.STEP` 솔리드를 추출해 두고 **폐형식(Closed-Form) 구조역학 + `10⁷`회 노치 피로 해석 게이트**와 **OpenCASCADE `0.0 mm³` 간섭 검증**을 통과시켰습니다.
+
+### 1. 구조 파손·피로 보강 전/후 실측 안전율 비교 ([`structural_fracture_fatigue_audit.png`](../assets/structural_fracture_fatigue_audit.png))
+
+| 부위 | Rev 4.0 (수정 전 · FAIL) | Rev 5.0 (보강 후 · PASS) | 요구 기준 | 판정 |
+| :--- | :---: | :---: | :---: | :---: |
+| `ASM-500` `FT_502A` 족저 안장 (`2.5×BW`) | `34×4.0 mm` · **`SF = 0.69`** | `38×8.5 mm` · **`SF = 3.50`** | `≥ 2.5` | **PASS** |
+| `ASM-500` `FT_502A` 외측 마스트 (`2.5×BW`) | `30×7.0 mm` · **`SF = 1.87`** | `34×12.0 mm` · **`SF = 6.24`** | `≥ 2.5` | **PASS** |
+| `ASM-500` `FT_502B` 슬롯 클레비스 (`2.5×BW`) | `21.8×6.5 mm` · **`SF = 1.02`** | `29.4×10.5 mm` · **`SF = 3.59`** | `≥ 2.5` | **PASS** |
+| `ASM-500` 높이조절 볼트 쌍 (`100 Nm`) | `2×M5 @ 12 mm` · **`SF = 1.08`** | `2×M6 @ 28 mm` · **`SF = 3.57`** | `≥ 2.5`, `≥ 24 mm` | **PASS** |
+| `ASM-300` 허벅지 슬라이더 (`10⁷` 노치 피로) | `Al 7075 3.2 mm` · **`SF = 0.80`** | `Ti-6Al-4V 3.5 mm` · **`SF = 2.39`** | `≥ 1.5` | **PASS** |
+| `ASM-400` 종아리 슬라이더 (`10⁷` 노치 피로) | `Al 7075 2.8 mm` · **`SF = 0.63`** | `Ti-6Al-4V 3.5 mm` · **`SF = 2.02`** | `≥ 1.5` | **PASS** |
+| `ASM-100` 골반 리니어 레일 (`250 Nm`) | `MGN12H (3.92 kN)` · **`SF = 1.51`** | `HIWIN HGR15R (25.3 kN)` · **`SF = 9.72`** | `≥ 2.5` | **PASS** |
+| `ASM-100` 골반 암 비틀림 피로 (`120 Nm`) | `52×11 mm` · **`SF = 1.23`** | `56×16 mm` · **`SF = 2.70`** | `≥ 1.5` | **PASS** |
+| `GaitLite-W1` 브리지 / 슬라이더 측면 충돌 (`33 Nm`) | `16×6 / 19×6` · **`SF = 1.46 / 1.51`** | `22×9.5 / 19×9.0` · **`SF = 5.04 / 3.15`** | `≥ 2.5` | **PASS** |
+| `GaitLite-W1` 고관절 외전 힌지 | 장식용 캡 (**`FAIL`**) | 실제 관통 `Ø6` 클레비스 핀 (**`PASS`**) | 실관절 필수 | **PASS** |
+
+- **정직한 총 질량 갱신:** `12-DOF Clinical Exo` eBOM **`29.68 kg`** (`1,981` 파츠, `all_checks_ok: true`), `GaitLite-W1` **`2.38 kg`** (`2,381.4 g`).
+- **3D FEA 준비 완료 부품 (`valid=True`):** `FT_502A_Ti64_Lower_L_Yoke.step`, `THG_305_Ti64_Slider.step`, `SHK_405_Ti64_Slider.step`, `PEL_102_Reinforced_Arm.step`, `LW_111_Waist_Wing.step`, `LW_306_Slider.step` (`$SCRATCH/*/fea_parts/`).
+- **스킬 재발 방지 게이트:** `structural_fracture_fatigue_auditor.py` (3DP 플라스틱 하중부 즉시 FAIL, `2.5×BW`, `10⁷` 노치 피로, 레일 `C0`, 측면 충격 & 실관절) 및 `vv_fmea_checker.py`의 `evaluate_structural_prehuman_gate()` 신설 완료.
