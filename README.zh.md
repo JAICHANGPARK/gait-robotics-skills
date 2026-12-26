@@ -31,6 +31,25 @@
 
 ---
 
+## 实时 MuJoCo 3D 与机载 RGB-D 视觉演示
+
+<table>
+  <tr>
+    <th align="center">100 kg 完全截瘫（SCI）12-DOF 物理仿真</th>
+    <th align="center">机载 RGB-D 相机与楼梯深度识别</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/demo_mujoco_3d_sim.gif" alt="100 kg SCI 12-DOF MuJoCo 3D Simulation" width="430" /></td>
+    <td align="center"><img src="assets/demo_vision_rgbd_stairs.gif" alt="Live Onboard RGB-D Stair Detection" width="430" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>主动屈膝平衡 · <code>+80 N</code> 推力恢复 · <code>&lt; 1 ms</code> 抱闸锁定 (<code>GRF 697.6 / 697.5 N</code>)</sub></td>
+    <td align="center"><sub>第三人称 + <code>ego_rgbd_cam</code> RGB + 深度: <code>stair_ascent (94%)</code>, <code>踏步高 0.17 m</code>, <code>距离 0.89 m</code></sub></td>
+  </tr>
+</table>
+
+---
+
 ## 核心亮点
 
 - **完全截瘫（SCI）12-DOF 与患者个性化人体尺寸** — 支持 X+Y 耦合 3D-LIPM 步态平衡、解析二连杆 IK/FK，并可显式覆盖骨盆宽度、躯干高度、大腿/小腿长度、踝关节高度、足部尺寸与体重。

@@ -31,6 +31,25 @@
 
 ---
 
+## 실시간 MuJoCo 3D & 온보드 RGB-D 비전 시뮬레이션
+
+<table>
+  <tr>
+    <th align="center">100 kg 완전마비(SCI) 12-DOF 물리 시뮬레이션 (DOB + HOCBF + E-Stop)</th>
+    <th align="center">온보드 RGB-D 카메라 &amp; 계단 깊이 실시간 인식</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/demo_mujoco_3d_sim.gif" alt="100 kg SCI 12-DOF MuJoCo 3D Simulation" width="430" /></td>
+    <td align="center"><img src="assets/demo_vision_rgbd_stairs.gif" alt="Live Onboard RGB-D Stair Detection" width="430" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>능동 무릎 굴곡 · <code>+80 N</code> 전방 푸시 복원 · <code>&lt; 1 ms</code> 홀딩 브레이크 (<code>GRF 697.6 / 697.5 N</code>, <code>fell = false</code>)</sub></td>
+    <td align="center"><sub>3인칭 + <code>ego_rgbd_cam</code> RGB + 깊이맵: <code>stair_ascent (94%)</code>, <code>단높이 0.17 m</code>, <code>거리 0.89 m</code></sub></td>
+  </tr>
+</table>
+
+---
+
 ## 핵심 특징
 
 - **완전마비(SCI) 12-DOF & 환자 맞춤 인체 치수** — X+Y 연성 3D-LIPM 균형, 해석적 2링크 IK/FK, 골반폭·몸통 높이·허벅지/종아리 길이·발목 높이·발 크기·체중 직접 지정.

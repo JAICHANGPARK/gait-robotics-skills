@@ -31,6 +31,25 @@
 
 ---
 
+## Live MuJoCo 3D & Onboard RGB-D Vision Showcase
+
+<table>
+  <tr>
+    <th align="center">100 kg 12-DOF Complete-SCI Physics (DOB + HOCBF + E-Stop)</th>
+    <th align="center">Live Onboard RGB-D Camera &amp; Stair Depth Detection</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/demo_mujoco_3d_sim.gif" alt="100 kg SCI 12-DOF MuJoCo 3D Simulation" width="430" /></td>
+    <td align="center"><img src="assets/demo_vision_rgbd_stairs.gif" alt="Live Onboard RGB-D Stair Detection" width="430" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Active knee flexion · <code>+80 N</code> push recovery · <code>&lt; 1 ms</code> holding-brake lock (<code>GRF 697.6 / 697.5 N</code>, <code>fell = false</code>)</sub></td>
+    <td align="center"><sub>3rd-person + <code>ego_rgbd_cam</code> RGB + metric depth: <code>stair_ascent (94%)</code>, <code>riser 0.17 m</code>, <code>step 0.89 m</code></sub></td>
+  </tr>
+</table>
+
+---
+
 ## Highlights
 
 - **Complete-SCI 12-DOF & Patient Anthropometry** — Coupled X+Y 3D-LIPM walking balance, analytic 2-link IK/FK, and explicit overrides for pelvis width, trunk height, thigh/shank lengths, ankle height, foot size, and body mass.

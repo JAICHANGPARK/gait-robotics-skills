@@ -31,6 +31,25 @@
 
 ---
 
+## リアルタイム MuJoCo 3D &amp; 車載 RGB-D ビジョン実演
+
+<table>
+  <tr>
+    <th align="center">100 kg 完全麻痺（SCI）12-DOF 物理シミュレーション</th>
+    <th align="center">車載 RGB-D カメラ &amp; 階段深度認識</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/demo_mujoco_3d_sim.gif" alt="100 kg SCI 12-DOF MuJoCo 3D Simulation" width="430" /></td>
+    <td align="center"><img src="assets/demo_vision_rgbd_stairs.gif" alt="Live Onboard RGB-D Stair Detection" width="430" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>能動膝屈曲 · <code>+80 N</code> 外乱復帰 · <code>&lt; 1 ms</code> ブレーキ保持 (<code>GRF 697.6 / 697.5 N</code>)</sub></td>
+    <td align="center"><sub>3人称 + <code>ego_rgbd_cam</code> RGB + 深度: <code>stair_ascent (94%)</code>, <code>蹴上げ 0.17 m</code>, <code>距離 0.89 m</code></sub></td>
+  </tr>
+</table>
+
+---
+
 ## 主な特徴
 
 - **完全麻痺（SCI）12-DOF & 患者別人体寸法** — X+Y 連成 3D-LIPM バランス、解析的 2 リンク IK/FK、骨盤幅・体幹高・大腿/下腿長・足関節高・足サイズ・体重の個別オーバーライドに対応。
