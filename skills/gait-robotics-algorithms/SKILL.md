@@ -89,6 +89,7 @@ Load only the reference file needed for the current task:
 - [references/08-complete-sci-full-body-multijoint-architecture.md](./references/08-complete-sci-full-body-multijoint-architecture.md) — Whole-body 12-DOF complete-SCI architecture (waist/pelvis/hip 3DOF/thigh/knee/shank/ankle 2DOF/foot), anthropometric sensitivity, analytic 2-link IK, and coupled X+Y 3D-LIPM state machine.
 - [references/09-multi-terrain-walking-ramps-and-stairs.md](./references/09-multi-terrain-walking-ramps-and-stairs.md) — Multi-terrain locomotion (`level_walk`, `ramp_ascent`, `ramp_descent`, `stair_ascent`, `stair_descent`), gravitational/regen power equations, C1 cosine blending, MTC clearance & anti-buckle HOCBF.
 - [references/10-ankle-and-foot-contact-triple-fusion.md](./references/10-ankle-and-foot-contact-triple-fusion.md) — 4-zone plantar FSR + foot/shank IMU/encoder + ankle motor-current torque observer triple fusion, 2-of-3 fault isolation, 5-state Perry rocker sub-phases, CoP/ankle torque/power & Swing MTC trip risk.
+- [references/11-gait-phase-continuous-torque-and-heavy-duty-scaling.md](./references/11-gait-phase-continuous-torque-and-heavy-duty-scaling.md) — `0–100%` continuous support + phase-locked burst torque decomposition and `70 → 100 → 120 kg` heavy-duty multi-domain scaling table.
 
 ## 4. Executable Verification Scripts
 
@@ -103,6 +104,8 @@ All Python scripts rely solely on the Python 3 standard library; the TypeScript 
 | [scripts/gait_phase_estimator.py](./scripts/gait_phase_estimator.py) | AFO, holonomic phase variable, Zeni HS/TO, FOG Freeze Index | `python3 scripts/gait_phase_estimator.py --demo` |
 | [scripts/ankle_foot_contact_fusion.py](./scripts/ankle_foot_contact_fusion.py) | Ankle/foot-contact triple fusion (FSR + IMU/Encoder + Motor observer), 2-of-3 fault isolation, 5 rocker phases, CoP & MTC | `python3 scripts/ankle_foot_contact_fusion.py --demo` |
 | [scripts/test_ankle_foot_fusion.py](./scripts/test_ankle_foot_fusion.py) | Unit tests for CoP/ankle moment, 5 rocker phases, FSR open-circuit fallback, foot-drop MTC & NaN guard | `python3 -m unittest -v scripts/test_ankle_foot_fusion.py` |
+| [scripts/gait_torque_profile_planner.py](./scripts/gait_torque_profile_planner.py) | `0–100%` continuous stance support + phase-burst torque planner (`45–130 kg`, 6 disorders × 5 terrains) + C++20/C99 LUT export | `python3 scripts/gait_torque_profile_planner.py --demo` |
+| [scripts/test_gait_torque_profile_planner.py](./scripts/test_gait_torque_profile_planner.py) | Unit tests for mass/terrain scaling, continuous support, biomechanical timing & live C++20/C99 LUT compile | `python3 -m unittest -v scripts/test_gait_torque_profile_planner.py` |
 | [scripts/balance_and_mpc.py](./scripts/balance_and_mpc.py) | 3D-LIPM, ICP capture step, receding-horizon ZMP-constrained MPC | `python3 scripts/balance_and_mpc.py --demo` |
 | [scripts/aan_impedance_controller.py](./scripts/aan_impedance_controller.py) | Emken AAN impedance, admittance loop, sEMG proportional assist, SafetySupervisor | `python3 scripts/aan_impedance_controller.py --demo` |
 | [scripts/test_algorithms.py](./scripts/test_algorithms.py) | Unit test suite validating convergence, bounds, decay/growth, and safety limits | `python3 -m unittest -v scripts/test_algorithms.py` |

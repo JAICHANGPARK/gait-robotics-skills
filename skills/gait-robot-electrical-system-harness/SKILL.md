@@ -60,6 +60,8 @@ All scripts use **Python 3 standard library only**.
 | [scripts/electrical_system_harness_designer.py](./scripts/electrical_system_harness_designer.py) | `S×P` battery/fuse sizer, AWG voltage-drop/ampacity/mass/bend-radius harness calculator, safety-chain & Mermaid diagram generator, CSV/JSON exporter | `python3 scripts/electrical_system_harness_designer.py --demo` |
 | [scripts/electrical_system_harness_designer.py](./scripts/electrical_system_harness_designer.py) | Export full electrical-system manufacturing package (`spec.json`, `wire_harness_cutlist.csv`, `connector_pinout_table.csv`, `electrical_block_diagram.mmd`) | `python3 scripts/electrical_system_harness_designer.py --profile complete_sci_12dof --out-dir ./elec_out` |
 | [scripts/test_electrical_harness.py](./scripts/test_electrical_harness.py) | Unit tests for all 4 profiles, AWG monotonicity, runtime auto-scaling, holding-brake scaling, and exported JSON/CSV/Mermaid validity | `python3 -m unittest discover -s scripts -p "test_*.py" -v` |
+| [scripts/fullstack_robot_co_designer.py](./scripts/fullstack_robot_co_designer.py) | One-command **`45–130 kg`** multi-domain co-designer (gait torque → motor/gear/brake → PCB/thermal → SELV `< 60 V` battery/fuse/AWG/connector) + `--compare-classes` | `python3 scripts/fullstack_robot_co_designer.py --demo` |
+| [scripts/test_fullstack_co_designer.py](./scripts/test_fullstack_co_designer.py) | Unit tests for `70–120 kg` heavy-duty SELV checks, monotonic scaling, 4-class comparison & C++20/C99 LUT export | `python3 -m unittest -v scripts/test_fullstack_co_designer.py` |
 
 ## 5. Hard Electrical-System Safety & Integration Checklist
 

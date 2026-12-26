@@ -1,7 +1,7 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.14.0",
-  "description": "Complete 13-skill full-stack plugin with multi-terrain codegen, ankle/foot-contact triple fusion, 12-DOF complete-SCI URDF/MJCF, modular PCB with Cauer RC thermal simulation & AI artwork pipeline (Quilter/DeepPCB/atopile/KiCad 9/FreeRouting), electrical harness/E-Stop, offline HTML5 & real MuJoCo 3D simulator, safe 3-layer Edge AI/LLM, RGB-D vision, and HOCBF-shielded Sim-to-Real RL.",
+  "version": "1.15.0",
+  "description": "Complete 13-skill full-stack plugin with 0-100% gait-phase continuous+burst torque LUTs (C++20/C99), 100kg+ heavy-duty multi-domain co-designer, multi-terrain codegen, ankle/foot triple fusion, 12-DOF complete-SCI URDF/MJCF, modular PCB with Cauer thermal sim & AI artwork pipeline, electrical harness/E-Stop, offline HTML5 & MuJoCo 3D sim, safe Edge AI/LLM, RGB-D vision, and HOCBF-shielded Sim-to-Real RL.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"

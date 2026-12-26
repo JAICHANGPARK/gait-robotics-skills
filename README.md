@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.14.0-06B6D4?style=flat-square" alt="Version v1.14.0" />
+  <img src="https://img.shields.io/badge/version-v1.15.0-06B6D4?style=flat-square" alt="Version v1.15.0" />
   <img src="https://img.shields.io/badge/skills-13%20Full--Stack-0EA5E9?style=flat-square" alt="13 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-88%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="88 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-95%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="95 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -76,7 +76,7 @@ flowchart LR
 | 4 | **`gait-robot-design-blender`** | BLDC/QDD/SEA/harmonic sizing, **Mooney AF**, Winter anthropometry, Blender (`bpy` + Lab MCP) CAD, URDF/MJCF export | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
 | 5 | **`gait-robot-electronics-firmware`** | 20–40 kHz d-q FOC, dual encoders, regen brake chopper, `2×MOPP`/Type BF isolation, CAN-FD/EtherCAT budgets, thermal tree | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
 | 6 | **`gait-robot-pcb-hardware-design`** | Modular PCBs (A–E), MOSFET/Kelvin/DC-link, **Cauer RC thermal sim** (`IPC-2152`, `41/43°C`), **AI artwork** (`atopile`/KiCad 9/FreeRouting/Quilter) | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
-| 7 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4** + BMS/fuse (`IEC 62133-2`), AWG (`≤ 3%` vdrop), hinge routing (`≥ 8× OD`), keyed connectors, E-Stop/STO, `.mmd` | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
+| 7 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4**, **100 kg+ heavy-duty co-designer**, AWG (`≤ 2.5%` vdrop), hinge routing, keyed connectors, E-Stop/STO, `.mmd` | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
 | 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` daily hip/soft-exosuit, `< 50 dBA` UX, Bowden Capstan/tissue compliance, minimal-sensor 5-mode classifier, BLE/OTA | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
 | 9 | **`gait-robot-validation-regulatory`** | HIL dynamometer bench & fault injection, ISO 14971 FMEA, IEC 60601-1/80601-2-78/62304 vs ISO 13482, Perera MCID clinical analysis | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
 | 10 | **`gait-robot-interactive-simulator`** | Offline **HTML5 Canvas** 60 FPS gait/ZMP/HOCBF/E-Stop simulator + **MuJoCo 3D** & stdlib 1 kHz 4-scenario verifier | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
@@ -134,7 +134,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | Document | Coverage |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.14.0 specification** for all 13 skills, invariants, I/O contracts, and verification gates |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.15.0 specification** for all 13 skills, invariants, I/O contracts, and verification gates |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI (Miller 2016), Stroke (Mehrholz 2020), Parkinson's FOG (Kim 2024 *Nature Medicine*), CP crouch gait (Lerner 2017), Perera (2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins (2015), Browning (2007), **Mooney (2014) AF**, **Yandell (2017)** interface loss, metabolic economy through Luo (2024) |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | Gap-radius scaling, QDD/SEA physics, **Näf (2019)** misalignment taxonomy, Atalante & WalkON Suit |
@@ -156,7 +156,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 ## Running the Full Test Suite
 
 ```bash
-# Run all 13 skill unit-test suites (88 tests)
+# Run all 13 skill unit-test suites (95 tests)
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -171,7 +171,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity native manifest (v1.14.0)
+├── plugin.json                        # Antigravity native manifest (v1.15.0)
 ├── .claude-plugin/plugin.json         # Claude Code manifest
 ├── .codex-plugin/plugin.json          # OpenAI Codex manifest
 ├── .github/workflows/ci.yml           # Automated CI (Python 3.12 + Bun)
