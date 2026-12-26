@@ -5,13 +5,13 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>臨床用歩行リハビリテーションロボット・軽量（&lt; 3 kg）日常歩行アシスト機器のための 14 種フルスタック・エージェントスキルスイート</strong>
+  <strong>臨床用歩行リハビリテーションロボット・軽量（&lt; 3 kg）日常歩行アシスト機器のための 15 種フルスタック・エージェントスキルスイート</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.16.0-06B6D4?style=flat-square" alt="Version v1.16.0" />
-  <img src="https://img.shields.io/badge/skills-14%20Full--Stack-0EA5E9?style=flat-square" alt="14 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-102%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="102 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.17.0-06B6D4?style=flat-square" alt="Version v1.17.0" />
+  <img src="https://img.shields.io/badge/skills-15%20Full--Stack-0EA5E9?style=flat-square" alt="15 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-109%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="109 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -83,7 +83,7 @@ flowchart LR
 
 ---
 
-## 14 種スキル一覧
+## 15 種スキル一覧
 
 > 各スキルの入出力仕様、CLI フラグ、安全不変条件、スキル間データフローの詳細は **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**（韓国語/英語技術識別子）をご参照ください。
 
@@ -103,6 +103,7 @@ flowchart LR
 | 12 | **`gait-robot-vision-perception`** | 車載 **RGB-D/ステレオ/ToF カメラ** の FOV・プライバシー設計、深度ベースの **階段/坂道/障害物** 認識、ヒステリシス・IMU/FSR フォールバック | [SKILL.md](./skills/gait-robot-vision-perception/SKILL.md) |
 | 13 | **`gait-robot-rl-sim2real`** | **Sim-to-Real 強化学習**、pHRI/地形 **Domain Randomization**、Layer-0 **HOCBF・NaN/ウォッチドッグ**、ゼロヒープ **C++20/C99 MLP** | [SKILL.md](./skills/gait-robot-rl-sim2real/SKILL.md) |
 | 14 | **`gait-robot-medical-certification`** | **MFDS / FDA 510(k) `PHL` / EU MDR** 認証経路＋ **16 ゲート設計ギャップ監査**（`IEC 80601-2-78`, `ISO 10993`, `IEC 62304`, `524B` SBOM, AI PCCP） | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
+| 15 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** `10^7` 疲労・ガルバニック腐食解析＋ **eGaN vs Si MOSFET**・中空軸配線・調達ハブ | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
 
 ---
 
@@ -154,12 +155,12 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文書 | 内容 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 14 スキル公式仕様書（`v1.16.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 15 スキル公式仕様書（`v1.17.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、脳卒中（Mehrholz 2020）、パーキンソン病 FOG（Kim 2024 *Nature Medicine*）、CP 尖足/クラウチ歩行（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**インターフェース損失、Luo（2024）までの代謝効率系譜 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | ギャップ半径スケーリング、QDD/SEA 物理、**Näf（2019）**アライメント誤差分類、Atalante・WalkON Suit |
 | [04-advanced-control-neurointerfaces-and-ai.md](./docs/04-advanced-control-neurointerfaces-and-ai.md) | **HZD**、**Ames（2019）CBF**、**EES/BSI**（Wagner 2018; Lorach 2023）、Sim-to-Real RL & AMP |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 14 スキル + Antigravity 公式 Robotics / CAD / Blender プラグイン 7 段階 Co-Design ガイド |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 15 スキル + Antigravity 公式 Robotics / CAD / Blender プラグイン 7 段階 Co-Design ガイド |
 
 ---
 
@@ -176,7 +177,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 ## 全テストスイートの実行
 
 ```bash
-# 14 スキル全ユニットテストを実行（102 件）
+# 15 スキル全ユニットテストを実行（109 件）
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -191,14 +192,14 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.16.0)
+├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.17.0)
 ├── .claude-plugin/plugin.json         # Claude Code マニフェスト
 ├── .codex-plugin/plugin.json          # OpenAI Codex マニフェスト
 ├── .github/workflows/ci.yml           # 自動 CI (Python 3.12 + Bun)
 ├── assets/logo.svg                    # ベクターロゴ
 ├── rules/AGENTS.md                    # 共通 SI・REP-103・ハード/制御安全ルール
 ├── docs/                              # ディープリサーチ論文整理 + SKILLS-SPECIFICATION.md
-├── skills/                            # 独立した 14 種フルスタック・スキル
+├── skills/                            # 独立した 15 種フルスタック・スキル
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT
 ├── README.md

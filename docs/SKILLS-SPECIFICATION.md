@@ -1,8 +1,8 @@
 # Gait Robotics Full-Stack Suite — 스킬 명세서 (Skills Specification)
 
-> **버전:** `v1.16.0` | **스킬 수:** 14종 풀스택 모듈 | **런타임:** Python 3 표준 라이브러리 전용 · Bun 내장 전용 (`bpy`/`mujoco`는 선택 사용) | **라이선스:** MIT
+> **버전:** `v1.17.0` | **스킬 수:** 15종 풀스택 모듈 | **런타임:** Python 3 표준 라이브러리 전용 · Bun 내장 전용 (`bpy`/`mujoco`는 선택 사용) | **라이선스:** MIT
 
-본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 소프트웨어·ROS 2·기구/CAD·전장/펌웨어·모듈형 PCB·시스템 전장부·인터랙티브 웹/MuJoCo 시뮬레이션·안전한 3계층 AI/LLM·카메라/비전 인식·Sim-to-Real 강화학습·임상 검증·**글로벌 의료기기 인증 및 설계 갭 감사(MFDS/FDA 510(k) `PHL`/EU MDR)**까지 일관되게 개발하기 위한 **14종 에이전트 스킬 공식 명세서**입니다.
+본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 소프트웨어·ROS 2·기구/CAD·**구조 소재/피로/경량 소자**·전장/펌웨어·모듈형 PCB·시스템 전장부·인터랙티브 웹/MuJoCo 시뮬레이션·안전한 3계층 AI/LLM·카메라/비전 인식·Sim-to-Real 강화학습·임상 검증·**글로벌 의료기기 인증 및 설계 갭 감사(MFDS/FDA 510(k) `PHL`/EU MDR)**까지 일관되게 개발하기 위한 **15종 에이전트 스킬 공식 명세서**입니다.
 
 ---
 
@@ -11,9 +11,9 @@
 ### 1.1 크로스 에이전트 매니페스트
 | 에이전트 | 매니페스트 경로 | 버전 |
 | :--- | :--- | :---: |
-| Google Antigravity | [`plugin.json`](../plugin.json) | `1.16.0` |
-| Claude Code | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.16.0` |
-| OpenAI Codex | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.16.0` |
+| Google Antigravity | [`plugin.json`](../plugin.json) | `1.17.0` |
+| Claude Code | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.17.0` |
+| OpenAI Codex | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.17.0` |
 
 ### 1.2 단위계 및 좌표계 규약 (SI & REP-103)
 - **내부 단위계:** SI 단위(`m`, `kg`, `s`, `rad`, `Nm`, `A`, `V`, `W`)만 사용하며 도(`deg`) 변환은 UI/리포트 경계에서만 수행합니다.
@@ -49,6 +49,7 @@ flowchart TD
   S12["12. gait-robot-vision-perception (RGB-D/스테레오/ToF 카메라 / 계단·경사·장애물 인식)"]
   S13["13. gait-robot-rl-sim2real (Sim-to-Real RL / DR / HOCBF 실드 / C++20·C99 MLP)"]
   S14["14. gait-robot-medical-certification (MFDS / FDA 510(k) PHL / EU MDR & 16-게이트 갭 감사)"]
+  S15["15. gait-robot-materials-and-components (CFRP/Ti/7075 피로·갈바닉·eGaN·중공축 패키징)"]
 
   S1 -->|"Rancho 기준곡선 / 환자 치수 / JSON"| S2
   S1 -->|"완전마비 12-DOF 토크·치수"| S4
@@ -70,11 +71,14 @@ flowchart TD
   S7 -->|"배터리·BOM·E-Stop"| S14
   S12 -->|"비전 프라이버시/FOV"| S14
   S13 -->|"RL HOCBF 스트레스"| S14
+  S15 -->|"소재/피로/eGaN/패키징 사양"| S4
+  S15 -->|"MOSFET/AEC-Q100/소싱"| S6
+  S15 -->|"피로/ISO 10993/UL 94 V-0"| S14
 ```
 
 ---
 
-## 3. 14종 스킬 마스터 요약 매트릭스
+## 3. 15종 스킬 마스터 요약 매트릭스
 
 | # | Skill ID | 담당 레이어 | 대상 질환 / 플랫폼 | 실행 스크립트 수 | 단위 테스트 수 |
 | :-: | :--- | :--- | :--- | :-: | :-: |
@@ -92,7 +96,8 @@ flowchart TD
 | 12 | [`gait-robot-vision-perception`](../skills/gait-robot-vision-perception/SKILL.md) | 카메라·깊이 비전·지형/장애물 인식 | RGB-D/스테레오/ToF, 계단/경사/프라이버시 | 2 | 5 |
 | 13 | [`gait-robot-rl-sim2real`](../skills/gait-robot-rl-sim2real/SKILL.md) | Sim-to-Real RL·DR·HOCBF 안전 실드 | 잔차 정책, NaN/워치독, C++20/C99 MLP | 2 | 3 |
 | 14 | [`gait-robot-medical-certification`](../skills/gait-robot-medical-certification/SKILL.md) | **글로벌 의료기기 인증·16게이트 설계 갭 감사** | **MFDS / FDA 510(k) `PHL` / EU MDR / ISO 10993 / 524B SBOM / AI PCCP** | 2 | 7 |
-| **합계** | **14 Full-Stack Skills** | **SW → ROS 2 → CAD → FW → PCB → 전장 → Sim → AI/LLM → Vision → RL → V&V → 인증** | **임상 재활 + 일상 경량** | **39 (Py 38 + TS 1)** | **102 Py + 6 TS** |
+| 15 | [`gait-robot-materials-and-components`](../skills/gait-robot-materials-and-components/SKILL.md) | **구조 소재·피로·갈바닉·경량 고신뢰 소자** | **CFRP T700 / Al 7075 / Ti-6Al-4V / eGaN / OptiMOS / 중공축·소싱** | 2 | 7 |
+| **합계** | **15 Full-Stack Skills** | **SW → ROS 2 → CAD → 소재/소자 → FW → PCB → 전장 → Sim → AI/LLM → Vision → RL → V&V → 인증** | **임상 재활 + 일상 경량** | **41 (Py 40 + TS 1)** | **109 Py + 6 TS** |
 
 ---
 
@@ -233,16 +238,22 @@ flowchart TD
 - **실행 스크립트:** [`regulatory_pathway_planner.py`](../skills/gait-robot-medical-certification/scripts/regulatory_pathway_planner.py), [`medical_cert_gap_auditor.py`](../skills/gait-robot-medical-certification/scripts/medical_cert_gap_auditor.py)
 - **검증 테스트:** [`test_medical_certification.py`](../skills/gait-robot-medical-certification/scripts/test_medical_certification.py) (7 Py)
 
+### 4.15 Skill 15 — `gait-robot-materials-and-components`
+- **진입 문서:** [`skills/gait-robot-materials-and-components/SKILL.md`](../skills/gait-robot-materials-and-components/SKILL.md)
+- **트리거 및 범위:** **CFRP T700 / Al 7075-T651 / Ti-6Al-4V / 17-4PH / CF-PEEK / `UL 94 V-0` PC/ABS** 물성·`10^7` 사이클 Goodman 피로·노치 응력·갈바닉 부식(`SCE`) 최적화, 원위부 질량 페널티, **EPC2302/EPC2218 eGaN vs Infineon OptiMOS 6 100 V Si** 손실/방열판 비교, 중공축 프레임리스 내부 배선·Rigid-Flex 패키징, DigiKey/Mouser/Octopart/MISUMI/McMaster-Carr 소싱·데이터시트 검증.
+- **실행 스크립트:** [`structural_material_fatigue_optimizer.py`](../skills/gait-robot-materials-and-components/scripts/structural_material_fatigue_optimizer.py), [`electronic_component_selector.py`](../skills/gait-robot-materials-and-components/scripts/electronic_component_selector.py)
+- **검증 테스트:** [`test_materials_and_components.py`](../skills/gait-robot-materials-and-components/scripts/test_materials_and_components.py) (7 Py)
+
 ---
 
 ## 5. 마스터 검증 합격 기준 (Acceptance Gates)
 
 | 게이트 | 검증 명령 | 합격 기준 |
 | :--- | :--- | :--- |
-| 구문 컴파일 | `python3 -m py_compile <all .py>` | **58개 파일**, 오류 `0` |
-| Python 단위 테스트 | `python3 -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **14개 스킬 102/102 PASS** |
+| 구문 컴파일 | `python3 -m py_compile <all .py>` | **61개 파일**, 오류 `0` |
+| Python 단위 테스트 | `python3 -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **15개 스킬 109/109 PASS** |
 | TypeScript 브리지 | `bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test` | **6/6 PASS** |
 | C++20/C99 라이브 컴파일 | `test_active_control.py`, `test_ros2_integration.py`, `test_generator.py` (`clang++`/`clang` 존재 시) | `-Wall -Wextra -Werror` 통과 및 런타임 어서션 성공 |
-| 매니페스트 & 링크 | JSON 파싱, `SKILL.md` frontmatter(14종), 상대 링크 검사 | 깨진 링크 `0`, 모든 매니페스트 `version: 1.16.0` |
+| 매니페스트 & 링크 | JSON 파싱, `SKILL.md` frontmatter(15종), 상대 링크 검사 | 깨진 링크 `0`, 모든 매니페스트 `version: 1.17.0` |
 
 > **의료·규제 안내:** 본 명세서의 모든 산출물은 **교육·연구·시뮬레이션·초기 프로토타이핑 목적**입니다. 실제 인체 착용 및 상용화 전에는 공인 시험소 **IEC 60601-1 / 60601-1-2 / 80601-2-78 / IEC 62133-2 / ISO 13482** 검증, IRB 임상시험 및 규제 당국(식약처/FDA/CE MDR) 인허가가 필수입니다.

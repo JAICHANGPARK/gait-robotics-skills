@@ -1,7 +1,7 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.16.0",
-  "description": "Complete 14-skill full-stack plugin with medical device certification & design gap auditor (MFDS / FDA 510(k) PHL / EU MDR / ISO 10993 / IEC 62304 / 524B SBOM / AI PCCP), 0-100% gait-phase continuous+burst torque LUTs (C++20/C99), 100kg+ heavy-duty multi-domain co-designer, multi-terrain codegen, ankle/foot triple fusion, 12-DOF complete-SCI URDF/MJCF, modular PCB with Cauer thermal sim & AI artwork pipeline, electrical harness/E-Stop, offline HTML5 & MuJoCo 3D sim, safe Edge AI/LLM, RGB-D vision, and HOCBF-shielded Sim-to-Real RL.",
+  "version": "1.17.0",
+  "description": "Complete 15-skill full-stack plugin with structural materials/fatigue/galvanic & eGaN/hollow-shaft component selector, medical device certification & gap auditor (MFDS / FDA 510(k) PHL / EU MDR), 0-100% gait-phase torque LUTs (C++20/C99), 100kg+ co-designer, multi-terrain codegen, ankle/foot triple fusion, 12-DOF complete-SCI URDF/MJCF, modular PCB with Cauer thermal sim & AI artwork, electrical harness/E-Stop, offline HTML5 & MuJoCo 3D sim, safe Edge AI/LLM, RGB-D vision, and HOCBF-shielded Sim-to-Real RL.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"
@@ -60,6 +60,10 @@
     "eu-mdr",
     "iso-10993",
     "iec-62304",
+    "materials",
+    "cfrp",
+    "gan-fet",
+    "fatigue",
     "antigravity",
     "claude-plugin",
     "codex"
@@ -68,8 +72,8 @@
   "onboardingSkill": "./skills/gait-robotics-algorithms/SKILL.md",
   "interface": {
     "displayName": "Gait Robotics Full-Stack Suite",
-    "shortDescription": "14-skill suite: medical cert gap audit, 12-DOF SCI, vision, RL, ROS 2 & PCB/harness.",
-    "longDescription": "End-to-end 14-skill engineering suite with explicit patient anthropometry, multi-terrain (level/ramp/stair) C1-blended Python/C++20/C99/ROS 2 codegen, 12-DOF complete-SCI URDF/MJCF, onboard RGB-D/stereo/ToF camera & vision terrain perception, HOCBF-shielded Sim-to-Real RL with zero-heap C++20/C99 MLP export, modular PCB/KiCad/Ngspice & electrical harness/E-Stop design, offline HTML5 Canvas & real MuJoCo 3D simulator, safe 3-layer Edge AI/LLM voice co-pilot guardrails & grounded clinical reporting, and MFDS/FDA 510(k) PHL/EU MDR medical device certification gap auditing.",
+    "shortDescription": "15-skill suite: materials/GaN, medical cert, 12-DOF SCI, vision, RL & PCB.",
+    "longDescription": "End-to-end 15-skill engineering suite covering structural materials/10^7-cycle fatigue/galvanic safety & eGaN/hollow-shaft component selection, explicit patient anthropometry, multi-terrain Python/C++20/C99/ROS 2 codegen, 12-DOF complete-SCI URDF/MJCF, onboard RGB-D/stereo/ToF vision, HOCBF-shielded Sim-to-Real RL, modular PCB/KiCad/Ngspice & electrical harness/E-Stop design, offline HTML5 & real MuJoCo 3D sim, safe 3-layer Edge AI/LLM guardrails, and MFDS/FDA 510(k) PHL/EU MDR medical device certification gap auditing.",
     "developerName": "JAICHANGPARK",
     "category": "Engineering",
     "capabilities": ["Read", "Write"],
