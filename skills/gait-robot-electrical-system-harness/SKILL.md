@@ -50,6 +50,7 @@ System-level electrical integration runbook bridging [gait-robot-pcb-hardware-de
 - [references/01-battery-power-distribution-and-safety-chain.md](./references/01-battery-power-distribution-and-safety-chain.md) — `Li-ion` vs `LiFePO4` `S×P` sizing, `IEC 62133-2`, main fuse/pre-charge, DC-DC rails, dual-channel NC E-Stop/STO & AC charger interlock.
 - [references/02-wire-harness-awg-voltage-drop-and-joint-routing.md](./references/02-wire-harness-awg-voltage-drop-and-joint-routing.md) — AWG copper resistance & ampacity table, hot round-trip voltage drop formula, high-flex silicone joint routing (`≥ 8× OD`), and distal mass budget.
 - [references/03-connectors-pinouts-emi-shielding-and-enclosure.md](./references/03-connectors-pinouts-emi-shielding-and-enclosure.md) — Keyed connector matrix, 6 standardized pinouts, 3-zone EMI cable segregation, `360°` shields, and `IP42–IP54` electronics bay design.
+- [references/04-cable-specs-fire-prevention-and-fusing.md](./references/04-cable-specs-fire-prevention-and-fusing.md) — **`UL 3135` / `UL 1332` / `XLPE` / `PUR chainflex`** cable matrix (banning `80°C PVC`), **`I²t` short-circuit fusing**, **branch-wire fire traps**, **DC-Link pre-charge inrush**, connector crimp melting & regen OVP.
 
 ## 4. Executable Scripts
 
@@ -62,6 +63,8 @@ All scripts use **Python 3 standard library only**.
 | [scripts/test_electrical_harness.py](./scripts/test_electrical_harness.py) | Unit tests for all 4 profiles, AWG monotonicity, runtime auto-scaling, holding-brake scaling, and exported JSON/CSV/Mermaid validity | `python3 -m unittest discover -s scripts -p "test_*.py" -v` |
 | [scripts/fullstack_robot_co_designer.py](./scripts/fullstack_robot_co_designer.py) | One-command **`45–130 kg`** multi-domain co-designer (gait torque → motor/gear/brake → PCB/thermal → SELV `< 60 V` battery/fuse/AWG/connector) + `--compare-classes` | `python3 scripts/fullstack_robot_co_designer.py --demo` |
 | [scripts/test_fullstack_co_designer.py](./scripts/test_fullstack_co_designer.py) | Unit tests for `70–120 kg` heavy-duty SELV checks, monotonic scaling, 4-class comparison & C++20/C99 LUT export | `python3 -m unittest -v scripts/test_fullstack_co_designer.py` |
+| [scripts/cable_fire_and_protection_validator.py](./scripts/cable_fire_and_protection_validator.py) | Validates cable specs (no PVC on flex/high-A), **adiabatic `I²t` & branch-fuse coordination**, **pre-charge inrush**, and **connector crimp heating** | `python3 scripts/cable_fire_and_protection_validator.py --harness-json ./elec_out/electrical_system_spec.json` |
+| [scripts/test_cable_fire_protection.py](./scripts/test_cable_fire_protection.py) | Unit tests for AWG 10 trunk, `AWG 18` behind `50 A` fire trap, PVC ban, pre-charge `20 Ω`, bad crimp `32 W`, and JSON audit | `python3 -m unittest -v scripts/test_cable_fire_protection.py` |
 
 ## 5. Hard Electrical-System Safety & Integration Checklist
 
