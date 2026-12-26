@@ -72,4 +72,6 @@ Recent side-by-side KiCad AI-agent benchmarks (e.g. comparing frontier LLMs on e
 3. **Thermal via matrices & heavy copper pours** (locked beneath MOSFET exposed pads).
 4. **IEC 60601-1 `2×MOPP` isolation barriers & milled slots** (`1.5 mm` air-slot keepout on Type-BF sEMG AFEs).
 
-Lock those zones manually (or via `atopile` / KiCad 9 IPC API constraints), delegate low-voltage digital/SPI/encoder/status nets to **Quilter / DeepPCB / FreeRouting**, then perform final **KiCad DRC + Cauer thermal + Ngspice** sign-off.
+Lock those zones manually (or via `atopile` / KiCad 9 IPC API constraints), delegate low-voltage digital/SPI/encoder/status nets to **Quilter / DeepPCB / FreeRouting**, then perform final **KiCad DRC + Cauer thermal + Ngspice + PrimePCB 20-Gate (`--primepcb`)** sign-off.
+
+See [docs/08-ai-gemini-pcb-design-tips-and-ecosystem.md](../../../docs/08-ai-gemini-pcb-design-tips-and-ecosystem.md) for the complete 2026 X.com PCB tips synthesis, **Gemini Neon/Carbon/Helium** multimodal workflows & post-mortems (`FFC` contact side, `0.4 mm` QFN escapes, `0.0%` Gerber plane fill), and verified GitHub AI-PCB skills/MCP servers (`hminhphi/kicad-pcb-workflow`, `1999AZZAR/pcb-skill`, `dennishuang85/PCB-skills`, `oaslananka/kicad-mcp-pro`, `Seeed-Studio/kicad-mcp-server`, `mixelpixx/Konnect`, `atopile`, `tscircuit`, `OpenPE`, `Kelvin`).

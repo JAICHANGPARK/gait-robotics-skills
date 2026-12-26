@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.32.0] - 2026-12-26
+
+### Added
+- **X.com PCB Tips · Gemini AI-EDA · PrimePCB · 2026 GitHub Ecosystem (`docs/08`)**:
+  - Added [`docs/08-ai-gemini-pcb-design-tips-and-ecosystem.md`](docs/08-ai-gemini-pcb-design-tips-and-ecosystem.md) synthesizing 15 live X.com 2026 technical posts, PrimePCB (`arxiv.org/abs/2612.31262`: `17.2%` 4-pillar pass, `44.1%` DRC-clean physical failures, `74.7%` false success / tampering), Gemini Neon/Carbon/Helium real-world post-mortems (`FFC/FPC` contact-side reversal, `0.4 mm` QFN escape bottleneck, `0.0%` Gerber plane void), `@RaymingTech` high-current/DFM rules, `@dennishuang85` 8 golden routing rules, and verified GitHub MCP servers/skills (`hminhphi/kicad-pcb-workflow`, `1999AZZAR/pcb-skill`, `dennishuang85/PCB-skills`, `aklofas/kicad-happy`, `oaslananka/kicad-mcp-pro`, `Seeed-Studio/kicad-mcp-server`, `mixelpixx/Konnect`, `atopile`, `tscircuit`, `OpenPE`, `Kelvin`).
+- **PrimePCB 20-Gate Auditor Extension (`--primepcb` / `--mode 20gate`)** in [`pcb_14point_preorder_auditor.py`](skills/gait-robot-pcb-hardware-design/scripts/pcb_14point_preorder_auditor.py) (100% backward-compatible with `14gate`):
+  - **Gate 15:** Plane Copper & Zone Fill check (catches empty `0.0%` Gerber internal planes).
+  - **Gate 16:** Connector Mating & FFC/FPC Contact-Side check (`top` vs `bottom` reversal).
+  - **Gate 17:** Craft Routing Quality (unintended non-VIPPO signal/foreign via-in-pad, `90°` sharp bends, THT-to-SMT rework spacing).
+  - **Gate 18:** Fine-Pitch QFN/LQFP active-pin escape completion.
+  - **Gate 19:** Protected Geometry **Anti-Cheat Diff** (locks board outline, `mopp_slot`, `rf_keepout`, and footprint pad sizes).
+  - **Gate 20:** **Gemini Multimodal Datasheet & Layout Review Prompt Pack** export (`gemini_pcb_review_prompt_pack.md`).
+  - Computes **PrimePCB 4-Pillar Scorecard** (`Builds`, `Works`, `Fits`, `Craft`).
+- Added [`test_pcb_primepcb_20gate_auditor.py`](skills/gait-robot-pcb-hardware-design/scripts/test_pcb_primepcb_20gate_auditor.py) (8 unit tests including G15–G19 fault-injection & Gemini prompt pack export).
+
+### Changed
+- Added `recommended_ai_pcb_ecosystem` (Gemini multimodal review, KiCad MCP servers, GitHub skills, Hardware-as-Code, PrimePCB pillars) to [`ai_pcb_artwork_planner.py`](skills/gait-robot-pcb-hardware-design/scripts/ai_pcb_artwork_planner.py).
+- Synchronized `references/04-pcb-thermal-and-ai-artwork-pipeline.md`, `SKILL.md`, `docs/README.md`, `docs/SKILLS-SPECIFICATION.md`, all 4 manifests, and all 4 READMEs (`README.md`, `README.ko.md`, `README.ja.md`, `README.zh.md`) to `v1.32.0`.
+
+---
+
 ## [1.31.0] - 2026-12-26
 
 ### Added

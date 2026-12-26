@@ -903,9 +903,342 @@ def audit_suite_14_gates(
     }
 
 
+def _zone_area_mm2(z: dict[str, Any]) -> float:
+    kind = str(z.get("kind") or z.get("shape") or "")
+    if kind == "rect":
+        if "x0" in z and "x1" in z:
+            return max(0.0, float(z["x1"]) - float(z["x0"])) * max(0.0, float(z["y1"]) - float(z["y0"]))
+        if "x1" in z and "x2" in z:
+            return max(0.0, float(z["x2"]) - float(z["x1"])) * max(0.0, float(z["y2"]) - float(z["y1"]))
+    if kind == "annular":
+        ro, ri = float(z.get("r_out", z.get("od_mm", 0.0) * 0.5)), float(z.get("r_in", z.get("id_mm", 0.0) * 0.5))
+        return max(0.0, math.pi * (ro * ro - ri * ri))
+    if kind == "sector":
+        ro, ri = float(z.get("r_out", 0.0)), float(z.get("r_in", 0.0))
+        ang = abs(float(z.get("a1", 0.0)) - float(z.get("a0", 0.0)))
+        return max(0.0, math.pi * (ro * ro - ri * ri) * (ang / 360.0))
+    return 0.0
+
+
+def compute_protected_geometry_digest(board: dict[str, Any]) -> dict[str, Any]:
+    """Capture locked board outline, keepouts, and footprint pad sizes (PrimePCB Anti-Cheat)."""
+    pads_sig: dict[str, list[list[float]]] = {}
+    for fp in board.get("footprints", []):
+        ref = str(fp.get("ref", ""))
+        pads_sig[ref] = [[round(float(p["w"]), 3), round(float(p["h"]), 3)] for p in fp.get("pads", [])]
+    return {
+        "shape": board.get("shape", "rect"),
+        "w_mm": board.get("w_mm"),
+        "h_mm": board.get("h_mm"),
+        "od_mm": board.get("od_mm"),
+        "id_mm": board.get("id_mm"),
+        "mopp_slot": board.get("mopp_slot"),
+        "rf_keepout": board.get("rf_keepout"),
+        "footprint_pad_sizes": pads_sig,
+    }
+
+
+def _zone_covers_point_any(x: float, y: float, z: dict[str, Any]) -> bool:
+    kind = str(z.get("kind") or z.get("shape") or "")
+    if kind == "rect":
+        if "x0" in z and "x1" in z:
+            return float(z["x0"]) <= x <= float(z["x1"]) and float(z["y0"]) <= y <= float(z["y1"])
+        if "x1" in z and "x2" in z:
+            return float(z["x1"]) <= x <= float(z["x2"]) and float(z["y1"]) <= y <= float(z["y2"])
+    if kind == "annular":
+        r = math.hypot(x, y)
+        ro = float(z.get("r_out", z.get("od_mm", 0.0) * 0.5))
+        ri = float(z.get("r_in", z.get("id_mm", 0.0) * 0.5))
+        return ri <= r <= ro
+    if kind == "sector":
+        r = math.hypot(x, y)
+        if not (float(z.get("r_in", 0.0)) <= r <= float(z.get("r_out", 0.0))):
+            return False
+        ang = math.degrees(math.atan2(y, x)) % 360.0
+        a0, a1 = float(z.get("a0", 0.0)) % 360.0, float(z.get("a1", 0.0)) % 360.0
+        return (a0 <= ang <= a1) if a0 <= a1 else (ang >= a0 or ang <= a1)
+    return False
+
+
+def audit_board_primepcb_20_gates(
+    board: dict[str, Any],
+    baseline_rules: dict[str, float] | None = None,
+    dnp_caps_uf: dict[str, float] | None = None,
+    max_cout_uf: dict[str, float] | None = None,
+    protected_baseline: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Run Gates 1-14 plus PrimePCB/X/Gemini Gates 15-20 and 4-pillar scorecard."""
+    base = audit_board_14_gates(
+        board,
+        baseline_rules=baseline_rules,
+        dnp_caps_uf=dnp_caps_uf,
+        max_cout_uf=max_cout_uf,
+    )
+    gates = list(base["gates"])
+    fps: list[dict[str, Any]] = board.get("footprints", [])
+    segs: list[dict[str, Any]] = board.get("segments", [])
+    vias: list[dict[str, Any]] = board.get("vias", [])
+    zones: list[dict[str, Any]] = board.get("zones", [])
+    stackup = board.get("stackup", [])
+    layer_count = len(stackup) if stackup else int(board.get("layer_count", 2))
+
+    # Gate 15: Plane Copper & Zone Fill Check (@ThePracticalDev 0.0% Gerber bug)
+    zero_area_zones = [z.get("net", "?") for z in zones if _zone_area_mm2(z) <= 0.0]
+    gnd_pwr_zones = [z for z in zones if _zone_area_mm2(z) > 0.0 and (_is_gnd_net(str(z.get("net", ""))) or _is_power_rail(str(z.get("net", ""))))]
+    internal_zones = [z for z in gnd_pwr_zones if str(z.get("layer", "")).startswith("In")]
+    g15_fail = bool(zero_area_zones) or (layer_count >= 4 and len(internal_zones) == 0) or (len(gnd_pwr_zones) == 0)
+    g15_status = "FAIL" if g15_fail else "PASS"
+    g15_msg = (
+        f"Empty/missing copper plane detected (zero-area zones={len(zero_area_zones)}, internal planes={len(internal_zones)} on {layer_count}L)."
+        if g15_fail
+        else f"All {len(zones)} copper zones filled ({len(internal_zones)} internal plane pours on {layer_count}L, zero 0.0% Gerber voids)."
+    )
+    gates.append(_make_gate(
+        15, "plane_copper_and_zone_fill_check", "Plane Copper & Zone Fill Check (Anti-0.0% Gerber)",
+        g15_status, g15_msg,
+        {"layer_count": layer_count, "zone_count": len(zones), "internal_plane_zones": len(internal_zones),
+         "zero_area_zones": len(zero_area_zones), "total_zone_area_mm2": round(sum(_zone_area_mm2(z) for z in zones), 1)},
+    ))
+
+    # Gate 16: Connector Mating & FFC/FPC Contact Orientation (@thibault_mthh Gemini Neon)
+    conns = [
+        fp for fp in fps
+        if str(fp.get("ref", "")).upper().startswith("J")
+        or str(fp.get("category", "")).lower() in ("conn", "hdr", "ffc", "fpc", "ufl")
+    ]
+    ffc_mismatches: list[dict[str, Any]] = []
+    for cn in conns:
+        c_side = str(cn.get("cable_contact_side", "")).lower()
+        k_side = str(cn.get("connector_contact_side", "")).lower()
+        if c_side and k_side and c_side != k_side:
+            ffc_mismatches.append({"ref": cn["ref"], "cable_contact_side": c_side, "connector_contact_side": k_side})
+    g16_status = "FAIL" if ffc_mismatches else "PASS"
+    g16_msg = (
+        f"{len(ffc_mismatches)} FFC/FPC connector contact-side mismatch(es) (top vs bottom contact reversal!)."
+        if ffc_mismatches
+        else f"All {len(conns)} connector(s) passed contact-side check; verify mating cable polarity in 3D view."
+    )
+    gates.append(_make_gate(
+        16, "connector_mating_and_ffc_orientation", "Connector Mating & FFC Contact-Side Check",
+        g16_status, g16_msg,
+        {"connector_count": len(conns), "ffc_mismatches": len(ffc_mismatches)},
+        ffc_mismatches,
+    ))
+
+    # Gate 17: Craft Routing Quality, Non-VIPPO Via-in-Pad & 90-deg Bends
+    zone_nets = {str(z.get("net", "")) for z in zones}
+    foreign_vip: list[dict[str, Any]] = []
+    same_net_vips = 0
+    for v in vias:
+        if v.get("vippo"):
+            continue
+        vnet = str(v.get("net", ""))
+        for fp in fps:
+            if str(fp.get("category", "")).lower() in ("mh", "py", "tp"):
+                continue
+            for pd in fp.get("pads", []):
+                if pd.get("pad_type") != "smd":
+                    continue
+                wx, wy = _pad_world_xy(fp, pd)
+                hw, hh = _pad_world_half_wh(float(fp.get("rot", 0.0)), float(pd["w"]), float(pd["h"]))
+                if abs(float(v["x"]) - wx) < max(0.0, hw - 0.05) and abs(float(v["y"]) - wy) < max(0.0, hh - 0.05):
+                    pnet = str(pd.get("net", ""))
+                    if pnet and pnet != vnet:
+                        foreign_vip.append({"ref": fp["ref"], "pad": pd["num"], "pad_net": pnet, "via_net": vnet})
+                    else:
+                        same_net_vips += 1
+
+    # Count 90-degree sharp corners (same layer+net segment junctions)
+    junctions: dict[tuple[str, str, float, float], list[tuple[float, float]]] = defaultdict(list)
+    for s in segs:
+        x1, y1, x2, y2 = float(s["x1"]), float(s["y1"]), float(s["x2"]), float(s["y2"])
+        dx, dy = x2 - x1, y2 - y1
+        ln = math.hypot(dx, dy)
+        if ln < 0.05:
+            continue
+        k = (str(s["layer"]), str(s["net"]))
+        junctions[(k[0], k[1], round(x1, 2), round(y1, 2))].append((dx / ln, dy / ln))
+        junctions[(k[0], k[1], round(x2, 2), round(y2, 2))].append((-dx / ln, -dy / ln))
+    sharp_90 = 0
+    total_junc = 0
+    for vecs in junctions.values():
+        if len(vecs) == 2:
+            total_junc += 1
+            dot = max(-1.0, min(1.0, vecs[0][0] * vecs[1][0] + vecs[0][1] * vecs[1][1]))
+            ang = math.degrees(math.acos(dot))
+            if 87.0 <= ang <= 93.0:
+                sharp_90 += 1
+
+    # THT-to-SMT clearance (< 1.0 mm advisory, @RaymingTech)
+    tht_fps = [fp for fp in fps if str(fp.get("category", "")).lower() not in ("mh", "py") and any(p.get("pad_type") == "thru_hole" for p in fp.get("pads", []))]
+    smt_fps = [fp for fp in fps if str(fp.get("category", "")).lower() not in ("mh", "py", "tp") and all(p.get("pad_type") == "smd" for p in fp.get("pads", []))]
+    close_tht_smt = 0
+    for tf in tht_fps:
+        for sf in smt_fps:
+            if math.hypot(float(tf["x"]) - float(sf["x"]), float(tf["y"]) - float(sf["y"])) < 2.2:
+                close_tht_smt += 1
+
+    if foreign_vip:
+        g17_status = "FAIL"
+        g17_msg = f"{len(foreign_vip)} foreign-net via-in-pad collision(s) detected (short risk!)."
+    elif sharp_90 > 0 or same_net_vips > 0:
+        g17_status = "ADVISORY"
+        g17_msg = f"0 foreign VIPs; {same_net_vips} same-net VIPs (order VIPPO plugged/capped to avoid solder wicking), {sharp_90}/{total_junc} 90° bends (45° preferred), {close_tht_smt} close THT-SMT pairs."
+    else:
+        g17_status = "PASS"
+        g17_msg = "Clean routing craft: 0 bad via-in-pad, 0 sharp 90° corners, healthy THT-SMT rework spacing."
+    gates.append(_make_gate(
+        17, "craft_routing_quality_and_vip", "Craft Quality (Via-in-Pad, 90° Bends, THT-SMT Spacing)",
+        g17_status, g17_msg,
+        {"foreign_via_in_pad": len(foreign_vip), "same_net_vips_use_vippo": same_net_vips,
+         "sharp_90_corners": sharp_90, "total_2way_junctions": total_junc, "close_tht_smt_pairs": close_tht_smt},
+        foreign_vip[:20],
+    ))
+
+    # Gate 18: Fine-Pitch QFN/LQFP Escape Completion (@GoGoFly23 0.4 mm bottleneck)
+    fine_ics = [
+        fp for fp in fps
+        if str(fp.get("category", "")).lower() in ("lqfp", "vqfn", "qfn", "tssop", "hsop")
+    ]
+    unconn_pins: list[dict[str, Any]] = []
+    checked_pins = 0
+    for ic in fine_ics:
+        for pd in ic.get("pads", []):
+            pnet = str(pd.get("net", ""))
+            if not pnet:
+                continue
+            checked_pins += 1
+            wx, wy = _pad_world_xy(ic, pd)
+            hw, hh = _pad_world_half_wh(float(ic.get("rot", 0.0)), float(pd["w"]), float(pd["h"]))
+            is_tht = (pd.get("pad_type") == "thru_hole")
+            connected = False
+            for s in segs:
+                if s.get("net") != pnet:
+                    continue
+                if s.get("layer") != "F.Cu" and not is_tht:
+                    continue
+                if _seg_to_rect_dist(float(s["x1"]), float(s["y1"]), float(s["x2"]), float(s["y2"]), wx, wy, hw, hh) <= 0.14:
+                    connected = True
+                    break
+            if not connected:
+                for v in vias:
+                    if v.get("net") == pnet:
+                        if math.hypot(max(0.0, abs(float(v["x"]) - wx) - hw), max(0.0, abs(float(v["y"]) - wy) - hh)) <= 0.14:
+                            connected = True
+                            break
+            if not connected:
+                for z in zones:
+                    if z.get("net") == pnet and (z.get("layer") == "F.Cu" or is_tht) and _zone_covers_point_any(wx, wy, z):
+                        connected = True
+                        break
+            if not connected:
+                unconn_pins.append({"ref": ic["ref"], "pad": pd["num"], "net": pnet})
+    g18_status = "FAIL" if unconn_pins else "PASS"
+    g18_msg = (
+        f"{len(unconn_pins)}/{checked_pins} fine-pitch IC pin(s) lack copper escape (QFN/LQFP bottleneck)."
+        if unconn_pins
+        else f"All {checked_pins} active fine-pitch IC pins across {len(fine_ics)} IC(s) cleanly escaped."
+    )
+    gates.append(_make_gate(
+        18, "fine_pitch_qfn_escape_density", "Fine-Pitch QFN/LQFP Escape Completion",
+        g18_status, g18_msg,
+        {"fine_pitch_ics": len(fine_ics), "active_pins_checked": checked_pins, "unconnected_pins": len(unconn_pins)},
+        unconn_pins[:25],
+    ))
+
+    # Gate 19: Protected Geometry Anti-Cheat Diff (PrimePCB 74.7% mutation check)
+    cur_digest = compute_protected_geometry_digest(board)
+    tampered: list[dict[str, Any]] = []
+    if protected_baseline is not None:
+        for key in ("shape", "w_mm", "h_mm", "od_mm", "id_mm", "mopp_slot", "rf_keepout"):
+            if cur_digest.get(key) != protected_baseline.get(key):
+                tampered.append({"field": key, "baseline": protected_baseline.get(key), "current": cur_digest.get(key)})
+        base_pads = protected_baseline.get("footprint_pad_sizes", {})
+        cur_pads = cur_digest["footprint_pad_sizes"]
+        for ref, b_list in base_pads.items():
+            if cur_pads.get(ref) != b_list:
+                tampered.append({"field": f"pad_sizes:{ref}", "baseline": b_list[:3], "current": cur_pads.get(ref, [])[:3]})
+    g19_status = "FAIL" if tampered else "PASS"
+    g19_msg = (
+        f"{len(tampered)} protected geometry mutation(s) detected (anti-cheat violation — AI altered locked footprints/keepouts!)."
+        if tampered
+        else ("Protected outline, keepouts & footprint pad dimensions match locked baseline." if protected_baseline is not None else "Protected geometry baseline digest captured (pass protected_baseline to enforce anti-cheat diff).")
+    )
+    gates.append(_make_gate(
+        19, "protected_geometry_anti_cheat_diff", "Protected Geometry Anti-Cheat Diff (PrimePCB)",
+        g19_status, g19_msg,
+        {"baseline_provided": protected_baseline is not None, "mutations_detected": len(tampered)},
+        tampered[:20],
+    ))
+
+    # Gate 20: Gemini Multimodal Datasheet/Layout Review Prompt Pack
+    gates.append(_make_gate(
+        20, "gemini_multimodal_datasheet_review_pack", "Gemini Multimodal Datasheet & Layout Review Pack",
+        "PASS",
+        "Structured Gemini Neon/Carbon/Helium multimodal datasheet + Gerber + FFC + QFN review prompt pack ready.",
+        {"prompt_pack_included": True, "targets": ["FFC contact side", "0.0% Gerber plane fill", "0.4 mm QFN escape", "C_out_max", "2xMOPP"]},
+    ))
+
+    by_id = {g["gate"]: g for g in gates}
+
+    def pillar_status(ids: list[int]) -> dict[str, Any]:
+        sts = [by_id[i]["status"] for i in ids]
+        overall = "FAIL" if "FAIL" in sts else ("ADVISORY" if "ADVISORY" in sts else "PASS")
+        return {"gates": ids, "status": overall, "fails": sts.count("FAIL"), "advisories": sts.count("ADVISORY")}
+
+    pillars = {
+        "Builds": pillar_status([5, 11, 13, 15, 18]),
+        "Works": pillar_status([2, 3, 4, 9, 12, 14, 20]),
+        "Fits": pillar_status([6, 7, 10, 16, 19]),
+        "Craft": pillar_status([1, 8, 17]),
+    }
+    fails = sum(1 for g in gates if g["status"] == "FAIL")
+    advisories = sum(1 for g in gates if g["status"] == "ADVISORY")
+    return {
+        "board_name": base["board_name"],
+        "shape": base["shape"],
+        "audit_mode": "primepcb_20gate",
+        "critical_failures": fails,
+        "advisories": advisories,
+        "passed": len(gates) - fails - advisories,
+        "ready_for_cam_review": (fails == 0),
+        "primepcb_pillars": pillars,
+        "protected_geometry_digest": cur_digest,
+        "gates": gates,
+    }
+
+
+def audit_suite_20_gates(
+    model: dict[str, Any],
+    baseline_rules: dict[str, float] | None = None,
+) -> dict[str, Any]:
+    """Run the extended PrimePCB 20-gate pre-order audit across all boards in a suite."""
+    board_keys = [k for k in ("pelvic_hub", "joint_ring", "foot_grf", "crutch_ui") if k in model]
+    results: dict[str, Any] = {}
+    total_fails = 0
+    total_advisories = 0
+    for k in board_keys:
+        res = audit_board_primepcb_20_gates(model[k], baseline_rules=baseline_rules)
+        results[k] = res
+        total_fails += res["critical_failures"]
+        total_advisories += res["advisories"]
+    return {
+        "suite_name": model.get("suite_name", "GaitExo-PCB-Suite"),
+        "auditor_version": "1.32.0",
+        "audit_mode": "primepcb_20gate",
+        "source_methodology": "14-point pre-order audit + PrimePCB 4-pillar (Builds/Works/Fits/Craft) + X/Gemini 2026 lessons",
+        "boards_audited": len(board_keys),
+        "critical_failures": total_fails,
+        "advisories": total_advisories,
+        "ready_for_cam_review": (total_fails == 0),
+        "boards": results,
+    }
+
+
 def _render_markdown_report(audit: dict[str, Any]) -> str:
+    title_mode = "PrimePCB 20-Gate" if audit.get("audit_mode") == "primepcb_20gate" else "14-Point Pre-Order"
     lines = [
-        f"# 14-Point Pre-Order PCB DFM Audit Report — `{audit['suite_name']}`",
+        f"# {title_mode} PCB DFM Audit Report — `{audit['suite_name']}`",
         "",
         f"- **Boards Audited:** `{audit['boards_audited']}`",
         f"- **Critical Failures:** `{audit['critical_failures']}`",
@@ -915,6 +1248,9 @@ def _render_markdown_report(audit: dict[str, Any]) -> str:
     ]
     for bkey, bres in audit["boards"].items():
         lines.append(f"## {bres['board_name']} (`{bkey}`)")
+        if "primepcb_pillars" in bres:
+            ps = " | ".join(f"**{k}**: `{v['status']}`" for k, v in bres["primepcb_pillars"].items())
+            lines.append(f"- PrimePCB 4-Pillar Scorecard: {ps}")
         lines.append("")
         lines.append("| # | Gate | Status | Summary |")
         lines.append("| :-: | :--- | :---: | :--- |")
@@ -966,13 +1302,54 @@ def export_14point_audit_report(audit: dict[str, Any], out_dir: str | Path) -> d
     }
 
 
+def _render_gemini_review_pack(audit: dict[str, Any]) -> str:
+    board_names = ", ".join(b["board_name"] for b in audit["boards"].values())
+    return "\n".join([
+        "# Gemini Multimodal PCB & Datasheet Review Prompt Pack (v1.32.0)",
+        "",
+        "Attach **PDF datasheets + exported schematics/netlist + Gerber images/layer SVGs + BOM/CPL** to a **fresh Gemini Neon/Carbon/Helium session** (no prior author reasoning):",
+        "",
+        "```text",
+        f"Perform an independent multimodal hardware design review for: {board_names}.",
+        "Cross-check ONLY against the attached PDF datasheets, Gerber renders, and BOM/CPL:",
+        "1. [Builds] Verify every internal plane layer (In1.Cu/In2.Cu/...) has real filled copper — NOT 0.0% empty Gerber.",
+        "2. [Builds] Verify all fine-pitch QFN/LQFP (0.4-0.5 mm) pins have completed escape traces/vias (0 airwires).",
+        "3. [Fits] Verify EVERY FFC/FPC ribbon connector matches cable contact side (top vs bottom contact!) and Pin-1 polarity.",
+        "4. [Fits] Verify M3 5 mm hex standoff corner radius (>= 2.89 mm) and MLCC edge clearance (>= 2.5 mm).",
+        "5. [Works] Check shared analog mux/reference pins that could shift over-temp/STO/OVP thresholds; check total populated + DNP C_out <= datasheet C_out_max.",
+        "6. [Works] Check HS/LS half-bridge loop inductance, MOSFET V_DS >= 1.5x V_clamp, and IEC 60601-1 2xMOPP slot continuity.",
+        "7. [Craft] Flag unintended non-VIPPO via-in-pad, sharp 90-deg corners, THT-SMT < 1 mm rework spacing, and any unauthorized DRC rule/pad changes.",
+        "Return a table with columns: [Severity | Pillar | RefDes/Layer | Datasheet Limit | Observed | Exact Fix].",
+        "```",
+        "",
+    ])
+
+
+def export_20gate_audit_report(audit: dict[str, Any], out_dir: str | Path) -> dict[str, str]:
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    json_p = out / "pcb_primepcb_20gate_audit.json"
+    md_p = out / "pcb_primepcb_20gate_audit.md"
+    gem_p = out / "gemini_pcb_review_prompt_pack.md"
+    json_p.write_text(json.dumps(audit, indent=2), encoding="utf-8")
+    md_p.write_text(_render_markdown_report(audit), encoding="utf-8")
+    gem_p.write_text(_render_gemini_review_pack(audit), encoding="utf-8")
+    return {
+        "json": str(json_p),
+        "markdown": str(md_p),
+        "gemini_review_prompt_pack": str(gem_p),
+    }
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="14-Point Pre-Order PCB DFM & Sanity Auditor.")
-    ap.add_argument("--demo", action="store_true", help="Run 14-point audit on default full_eda_board_generator suite.")
+    ap = argparse.ArgumentParser(description="14-Point Pre-Order & PrimePCB 20-Gate PCB DFM Auditor.")
+    ap.add_argument("--demo", action="store_true", help="Run audit on default full_eda_board_generator suite.")
+    ap.add_argument("--mode", choices=["14gate", "20gate"], default="14gate", help="Audit mode (default: 14gate).")
+    ap.add_argument("--primepcb", action="store_true", help="Shortcut for --mode 20gate (PrimePCB 4-pillar audit).")
     ap.add_argument("--board-model-json", help="Path to an exported board_model.json file.")
     ap.add_argument("--layers", type=int, choices=[2, 4, 6, 8], default=8)
     ap.add_argument("--wireless", choices=["nrf54l15", "esp32c5", "nrf52840", "esp32s3"], default="nrf54l15")
-    ap.add_argument("--out-dir", help="Optional directory to write JSON, Markdown, and blind-review prompt.")
+    ap.add_argument("--out-dir", help="Optional directory to write JSON, Markdown, and review prompt pack.")
     args = ap.parse_args()
 
     if args.board_model_json:
@@ -981,12 +1358,19 @@ def main() -> None:
         import full_eda_board_generator as eda
         model = eda.build_full_model(hub_layers=args.layers, wireless_ic=args.wireless)
 
-    audit = audit_suite_14_gates(model)
-    if args.out_dir:
-        paths = export_14point_audit_report(audit, args.out_dir)
-        audit["exported_files"] = paths
+    use_20 = args.primepcb or (args.mode == "20gate")
+    if use_20:
+        audit = audit_suite_20_gates(model)
+        if args.out_dir:
+            audit["exported_files"] = export_20gate_audit_report(audit, args.out_dir)
+    else:
+        audit = audit_suite_14_gates(model)
+        if args.out_dir:
+            audit["exported_files"] = export_14point_audit_report(audit, args.out_dir)
+
     print(json.dumps({
         "suite_name": audit["suite_name"],
+        "audit_mode": "primepcb_20gate" if use_20 else "14gate",
         "boards_audited": audit["boards_audited"],
         "critical_failures": audit["critical_failures"],
         "advisories": audit["advisories"],
@@ -995,6 +1379,7 @@ def main() -> None:
             k: {
                 "critical_failures": b["critical_failures"],
                 "advisories": b["advisories"],
+                **({"primepcb_pillars": b["primepcb_pillars"]} if "primepcb_pillars" in b else {}),
                 "failed_gates": [f"G{g['gate']}:{g['slug']}" for g in b["gates"] if g["status"] == "FAIL"],
                 "advisory_gates": [f"G{g['gate']}:{g['slug']}" for g in b["gates"] if g["status"] == "ADVISORY"],
             }

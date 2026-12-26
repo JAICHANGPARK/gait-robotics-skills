@@ -122,6 +122,43 @@ def build_ai_artwork_plan(profile: str = "complete_sci_12dof", n_vias_per_fet: i
             "copper_pour_layers": ["In1.Cu_PGND", "In2.Cu_VBUS", "B.Cu_Thermal_Spread"],
             "phase_thermal_via_template_mm": via_coords_mm,
         },
+        "recommended_ai_pcb_ecosystem": {
+            "gemini_multimodal_review": {
+                "models": ["Gemini Neon", "Gemini Carbon", "Gemini Helium"],
+                "strengths": [
+                    "100-page PDF datasheet pinout, C_out_max & voltage-domain cross-checking",
+                    "<1 min layout pre-review before prototyping (human-gated)",
+                    "Antigravity + KiCad/EasyEDA MCP orchestration",
+                ],
+                "known_pitfalls": [
+                    "FFC/FPC top-vs-bottom contact orientation error (verified by Gate 16)",
+                    "0.4 mm pitch QFN airwire bottlenecks (verified by Gate 18)",
+                ],
+            },
+            "kicad_mcp_servers": [
+                "oaslananka/kicad-mcp-pro (read-only default + human-gated write profiles)",
+                "Seeed-Studio/kicad-mcp-server (KiCad 9+ analysis, ERC/DRC, pin tracing)",
+                "mixelpixx/KiCAD-MCP-Server & Konnect (Rust KiCad 10 native plugin)",
+                "circuit-synth/mcp-kicad-sch-api",
+                "AdrianWild/REKonnect-KiCad",
+            ],
+            "github_pcb_skills": [
+                "hminhphi/kicad-pcb-workflow (72 pitfalls + ~40 verification scripts)",
+                "1999AZZAR/pcb-skill (233 KiCad 9+ commands, pre-flight & gated purchasing)",
+                "dennishuang85/PCB-skills (8 golden routing rules, zero silent DRC drift)",
+                "aklofas/kicad-happy (datasheet review, EMC/SPICE checks)",
+                "nickkraakman/skidl-skills (multi-agent SKiDL Orchestrator/ERC Reviewer)",
+            ],
+            "hardware_as_code": [
+                "atopile/atopile (.ato -> KiCad)",
+                "tscircuit (React/TypeScript JSX -> PCB/2D/3D)",
+                "devbisme/skidl (Python -> KiCad netlist)",
+                "Kelvin (trykelvin.app, GPL-3.0 Rust/wgpu KiCad 10 MCP)",
+                "OpenPE (open-power-electronics.github.io, KiCad 10 power/thermal/EMC)",
+                "Backplane Works (backplaneworks.com, MIT)",
+            ],
+            "primepcb_acceptance_gates": ["Builds", "Works", "Fits", "Craft"],
+        },
     }
 
 

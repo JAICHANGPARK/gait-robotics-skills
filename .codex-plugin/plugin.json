@@ -1,6 +1,6 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.31.0",
+  "version": "1.32.0",
   "description": "Complete 18-skill full-stack plugin adding real per-pin PCB netlists, multi-layer orthogonal A* routing, 7-rule DRC + Union-Find connectivity (0/0), KiCad 9/10 & Specctra .dsn exports, Kelvin (trykelvin.app) & AI-PCB guardrails alongside MISUMI KR/Mouser/DeviceMart/Eleparts BOM sourcing, THK RB/RU bearings, motor blueprints, COTS motors/drivers, open-source CAD/CAE/Web3D, OpenPE/Backplane Works, BLE/Wi-Fi, medical cert, 12-DOF SCI, harness, sim, AI/LLM, vision & RL.",
   "author": {
     "name": "JAICHANGPARK",
