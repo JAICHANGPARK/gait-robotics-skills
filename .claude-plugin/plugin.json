@@ -1,7 +1,7 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.33.0",
-  "description": "Complete 18-skill full-stack plugin adding real per-pin PCB netlists, multi-layer orthogonal A* routing, 7-rule DRC + Union-Find connectivity (0/0), KiCad 9/10 & Specctra .dsn exports, Kelvin (trykelvin.app) & AI-PCB guardrails alongside MISUMI KR/Mouser/DeviceMart/Eleparts BOM sourcing, THK RB/RU bearings, motor blueprints, COTS motors/drivers, open-source CAD/CAE/Web3D, OpenPE/Backplane Works, BLE/Wi-Fi, medical cert (MFDS/FDA 510(k)/EU MDR), 12-DOF SCI, Blender CAD, FOC, harness, sim, AI/LLM, vision, RL & V&V.",
+  "version": "1.34.0",
+  "description": "Complete 19-skill full-stack plugin adding gait-robot-3d-engineering-builds (@meta_pavy 13-panel offline WebGL 3D digital-twin studio, 36 watertight parts, GA-01/GA-02 SVGs, 12 physics modes, .3MF/.STL/.STEP/.GLB), plus PCB A*/DRC/KiCad 9/10, MISUMI/Mouser BOM, THK bearings, open-source CAD/CAE/Web3D, BLE/Wi-Fi, medical cert, 12-DOF SCI, Blender CAD, FOC, harness, sim, AI/LLM, vision, RL & V&V.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"

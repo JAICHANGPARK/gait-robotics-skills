@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.34.0] - 2026-12-26
+
+### Added — 19th Skill: `gait-robot-3d-engineering-builds` (`@meta_pavy` 13-Panel Full-System 3D Digital-Twin Studio)
+- Created standalone, zero-CDN 19th skill [`skills/gait-robot-3d-engineering-builds/`](skills/gait-robot-3d-engineering-builds/SKILL.md) reproducing the complete `@meta_pavy` (*"Designing an Entire LNG Carrier with Claude 3D Builds"*) 13-panel engineering digital-twin workflow for gait exoskeletons:
+  - [`engineering_twin_models.py`](skills/gait-robot-3d-engineering-builds/scripts/engineering_twin_models.py): 3 profiles (`complete_sci_12dof`, `incomplete_qdd_6dof`, `lightweight_hip_2dof`), **`36` distinct watertight manifold parts** across `structure` (`14`), `outfitting` (`3`), `interior` (`14` — battery core, copper busbar, 8L FOC PCB, eGaN heatsink, dual STO relay, Jetson/MCU bay, dissected QDD stator/windings/rotor/planetary/THK RB bearing/encoder, 3-zone GRF load cells), and `cuff` (`5`), coupled 12-panel analytical twin solver, and pure-stdlib `.3MF`/`.STL`/`.STEP`/`.GLB`/`.OBJ`/`.MTL`/`.CSV`/`.MD` exporters.
+  - [`ga_drawing_sheets_svg.py`](skills/gait-robot-3d-engineering-builds/scripts/ga_drawing_sheets_svg.py): Two crisp **black-on-white** multi-sheet vector CAD plates (`GA-01` Profile & Centerline Cutaway Section, `GA-02` Pelvis Plan, Concentric QDD Section & 3-Zone Footplate GRF Plan) with `CONCEPT — NOT FOR CONSTRUCTION` banners.
+  - [`generate_3d_engineering_builds_studio.py`](skills/gait-robot-3d-engineering-builds/scripts/generate_3d_engineering_builds_studio.py): Offline **WebGL 1.0 PBR** 12-mode studio (`1. Structure`, `2. Cutaway` w/ `보기`/`측정`/`변경`/`초기화` & Circle-Lasso, `3. 2D GA`, `4. Gait Lab`, `5. Stability 6/6`, `6. Modal` real-time vertex deformation, `7. X-Ray Energy`, `8. Thermal 2D` w/ **20× Enlarged Wall-Stack Inset**, `9. QDD/Sole`, `10. Envelope`, `11. Comp FEA` w/ **`안전율 ≈ X.X`** & **`이 시뮬레이션은 검증되지 않았으며 틀릴 수 있습니다`**, `12. Press/Bend`) + pure-JS `Build it ▾` downloads & 12-file CLI bundle.
+  - [`test_3d_engineering_builds.py`](skills/gait-robot-3d-engineering-builds/scripts/test_3d_engineering_builds.py): `12/12` unit tests passing (`py_compile` + `node --check` `JS SYNTAX OK` + `EXTERNAL_HTTP_REFS=0`).
+  - [`01-meta-pavy-13-panel-digital-twin-architecture.md`](skills/gait-robot-3d-engineering-builds/references/01-meta-pavy-13-panel-digital-twin-architecture.md).
+- Updated `.github/workflows/ci.yml` (`18` → `19` skills), all plugin/marketplace manifests, 4 READMEs, `docs/README.md`, and `docs/SKILLS-SPECIFICATION.md` to `v1.34.0`.
+
+---
+
 ## [1.33.0] - 2026-12-26
 
 ### Added & Upgraded — Identical Claude 3D Builds Experience (`Design It · Try It · Build It`)

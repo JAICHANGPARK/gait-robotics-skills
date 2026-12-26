@@ -5,12 +5,12 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>병원용 재활치료 로봇 및 일상 보행보조용 초경량 로봇(&lt; 3 kg)을 위한 18종 풀스택 에이전트 스킬 플러그인 스위트</strong>
+  <strong>병원용 재활치료 로봇 및 일상 보행보조용 초경량 로봇(&lt; 3 kg)을 위한 19종 풀스택 에이전트 스킬 플러그인 스위트</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.33.0-06B6D4?style=flat-square" alt="Version v1.33.0" />
-  <img src="https://img.shields.io/badge/skills-18%20Full--Stack-0EA5E9?style=flat-square" alt="18 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/version-v1.34.0-06B6D4?style=flat-square" alt="Version v1.34.0" />
+  <img src="https://img.shields.io/badge/skills-19%20Full--Stack-0EA5E9?style=flat-square" alt="19 Full-Stack Skills" />
   <img src="https://img.shields.io/badge/tests-181%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="181 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
@@ -146,7 +146,7 @@ flowchart LR
 
 ---
 
-## 포함 스킬 (18종 풀스택 모듈)
+## 포함 스킬 (19종 풀스택 모듈)
 
 > 모든 스킬의 입출력 규약, CLI 옵션, 안전 불변 조건, 스킬 간 데이터 흐름은 **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)** 공식 명세서에 정리되어 있습니다.
 
@@ -170,6 +170,7 @@ flowchart LR
 | 16 | **`gait-robot-wireless-ble-mobile-control`** | **BLE 6.0/6.1/6.2 &amp; Wi-Fi 6 (`nRF54L15` / `ESP32-C5`, 구형 `nRF5340/nRF52840/ESP32-S3/C6` 옵션)**, `2.44 GHz` `50 Ω` RF 레이아웃·링크버짓, KiCad 회로도·GATT·**무동적할당 C99 안전 브리지** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
 | 17 | **`gait-robot-opensource-cad-cae-web3d`** | **12대 오픈소스 CAD/CAE/Web3D**(`SolidCraft`·`FreeCAD`·`CadQuery`·`build123d`·`OpenSCAD`·`Pyleecan`·`Elmer`·`CalculiX`·`Three.js`·`glTF Transform`·`meshoptimizer`·`Model Viewer`) + 축경 변경 간섭 전파 테스트 | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
 | 18 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` 크로스롤러 베어링(`ISO 281/76` `2M/dp`)**, 커스텀 모터 제작·**분해 SVG/SOP 도면**, 시중 모터(`AK80-9`·`RI70/80`·`Maxon`·`TQ ILM`·`Kollmorgen`) & **8게이트 드라이버 호환성** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
+| 19 | **`gait-robot-3d-engineering-builds`** | **`@meta_pavy` 13-패널 오프라인 WebGL 3D 디지털 트윈 스튜디오** (`36` 워터타이트 부품·배터리/PCB/STO/QDD 내부 분해·백지 `GA-01`/`GA-02` 도면·12 물리 시뮬레이션·20× 열적층·모달 변형·FEA `SF`·올가미 변경·`.3MF/.STL/.STEP/.GLB` 12파일) | [SKILL.md](./skills/gait-robot-3d-engineering-builds/SKILL.md) |
 
 ---
 
@@ -221,7 +222,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 문서 | 핵심 내용 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **18종 스킬 공식 명세서(`v1.33.0`)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **19종 스킬 공식 명세서(`v1.34.0`)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI(Miller 2016), 뇌졸중(Mehrholz 2020), 파킨슨 FOG(Kim 2024 *Nature Medicine*), 뇌성마비(Lerner 2017), Perera(2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins(2015), Browning(2007), **Mooney(2014) AF**, **Yandell(2017)** 인터페이스 손실, Luo(2024)까지 대사 절감 계보 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 공극 반경 스케일링, QDD/SEA 물리, **Näf(2019)** 정렬 오차 분류체계, Atalante·WalkON Suit |
@@ -365,7 +366,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.33.0)
+├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.34.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code 플러그인 매니페스트
 │   └── marketplace.json               # Claude Code 마켓플레이스 카탈로그
