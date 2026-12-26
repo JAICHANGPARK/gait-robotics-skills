@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.20.0-06B6D4?style=flat-square" alt="Version v1.20.0" />
+  <img src="https://img.shields.io/badge/version-v1.21.0-06B6D4?style=flat-square" alt="Version v1.21.0" />
   <img src="https://img.shields.io/badge/skills-15%20Full--Stack-0EA5E9?style=flat-square" alt="15 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-128%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="128 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-133%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="133 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -93,7 +93,7 @@ flowchart LR
 | 2 | **`gait-robot-active-control-software`** | 2자유도 라그랑지안 CTC, 투명 모드, 속도형 **DOB**·**ADRC/ESO**, **HZD 베지어**, 무동적할당 **C++20/C99 코드생성** | [SKILL.md](./skills/gait-robot-active-control-software/SKILL.md) |
 | 3 | **`gait-robot-ros2-integration`** | **ROS 2 Jazzy/Humble `ros2_control`** (`SystemInterface`, `ControllerInterface`), `pluginlib`, Xacro, TF2, 검증기 | [SKILL.md](./skills/gait-robot-ros2-integration/SKILL.md) |
 | 4 | **`gait-robot-design-blender`** | BLDC/QDD/SEA/하모닉 사이징, **Mooney AF**, Winter 인체 치수, Blender(`bpy` + Lab MCP) CAD, URDF/MJCF 내보내기 | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
-| 5 | **`gait-robot-electronics-firmware`** | 20–40 kHz d-q FOC, **C99 SVPWM/STO/OCP/OVP 코드생성**, 듀얼 엔코더, 회생 초퍼, `2×MOPP`, CAN-FD/EtherCAT 예산 | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
+| 5 | **`gait-robot-electronics-firmware`** | 20–40 kHz FOC, **C99 SVPWM/STO**, **전용 IC/MCU/CPU 선정(`DRV8353/LMG1210/TMC4671/STSPIN32G4`, `STM32G474/C2000/Jetson`) & 플래싱 가이드** | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
 | 6 | **`gait-robot-pcb-hardware-design`** | 모듈형 PCB(A–E), **모터-드라이버 매칭 & 7블록 `.kicad_sch`**, **Cauer RC 발열**, **AI 아트워크**(`atopile`/KiCad 9/FreeRouting) | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
 | 7 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4**, **100 kg+ 코디자이너**, **케이블 `I²t` 화재/프리차지/압착 검증기**, AWG(`≤ 2.5%`), 키드 커넥터, E-Stop/STO | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
 | 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` 일상 고관절/소프트 엑소슈트, `< 50 dBA` UX, 보우덴 Capstan, 최소 센서 5모드 분류기, BLE/OTA | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
@@ -155,7 +155,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 문서 | 핵심 내용 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **15종 스킬 공식 명세서(`v1.20.0`)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **15종 스킬 공식 명세서(`v1.21.0`)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI(Miller 2016), 뇌졸중(Mehrholz 2020), 파킨슨 FOG(Kim 2024 *Nature Medicine*), 뇌성마비(Lerner 2017), Perera(2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins(2015), Browning(2007), **Mooney(2014) AF**, **Yandell(2017)** 인터페이스 손실, Luo(2024)까지 대사 절감 계보 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 공극 반경 스케일링, QDD/SEA 물리, **Näf(2019)** 정렬 오차 분류체계, Atalante·WalkON Suit |
@@ -177,7 +177,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 ## 전체 테스트 실행
 
 ```bash
-# 15종 스킬 단위 테스트 일괄 실행 (128개 테스트)
+# 15종 스킬 단위 테스트 일괄 실행 (133개 테스트)
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -192,7 +192,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.20.0)
+├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.21.0)
 ├── .claude-plugin/plugin.json         # Claude Code 매니페스트
 ├── .codex-plugin/plugin.json          # OpenAI Codex 매니페스트
 ├── .github/workflows/ci.yml           # 자동 CI (Python 3.12 + Bun)

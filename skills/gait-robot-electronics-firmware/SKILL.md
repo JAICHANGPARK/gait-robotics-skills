@@ -44,6 +44,7 @@ Engineering runbook for the electrical, power, sensing, and embedded-firmware la
 - [references/02-power-bms-regen-and-isolation.md](./references/02-power-bms-regen-and-isolation.md) — Power tree, pre-charge, regen brake chopper, `2×MOPP` / Type BF isolation, thermal network (`T_skin ≤ 41°C`).
 - [references/03-realtime-bus-and-mcu-rtos.md](./references/03-realtime-bus-and-mcu-rtos.md) — CAN-FD vs EtherCAT bit-time budgeting, CRC/frame packing, STM32 + RT-PREEMPT split, watchdog FSM.
 - [references/04-sensor-afe-and-verified-references.md](./references/04-sensor-afe-and-verified-references.md) — sEMG/IMU/FSR AFEs, EMI/ESD practices, verified standards and references.
+- [references/05-motor-driver-ics-mcu-cpu-and-flashing-guide.md](./references/05-motor-driver-ics-mcu-cpu-and-flashing-guide.md) — Verified datasheet matrix (`DRV8353RS`, `DRV8323RS`, `LMG1210`, `TMC4671`, `STSPIN32G4`), **MCU vs CPU** selection (`STM32G474`, `TI C2000 F280049C/F28388D`, `Jetson Orin`), exact flashing (`SWD`/`openocd`/`UniFlash`/`FoE`), and 6-step safe bench bring-up.
 
 ## 4. Executable Verification Scripts
 
@@ -57,6 +58,8 @@ All scripts use **Python 3 standard library only**.
 | [scripts/test_electronics_firmware.py](./scripts/test_electronics_firmware.py) | Unit tests for FOC convergence, regen clamp, bus overload detection, and thermal limits | `python3 -m unittest -v scripts/test_electronics_firmware.py` |
 | [scripts/foc_driver_c99_codegen.py](./scripts/foc_driver_c99_codegen.py) | Generates zero-heap **C99 3-phase FOC + SVPWM + STO/OCP/OVP/UVP/OTEMP** firmware header (`foc_motor_driver.h`) | `python3 scripts/foc_driver_c99_codegen.py --v-bus 48 --i-max 50 --out-dir ./fw_out` |
 | [scripts/test_foc_c99_codegen.py](./scripts/test_foc_c99_codegen.py) | Live **`clang -std=c99 -Wall -Wextra -Werror`** compile & fault-matrix tests (STO/OCP/OVP/chopper/NaN) | `python3 -m unittest -v scripts/test_foc_c99_codegen.py` |
+| [scripts/motor_ic_mcu_and_flashing_selector.py](./scripts/motor_ic_mcu_and_flashing_selector.py) | Checks driver IC datasheet margins (`DRV8353/8323/LMG1210/TMC4671/STSPIN32G4`), selects MCU + Host CPU, exports flashing & bring-up guide | `python3 scripts/motor_ic_mcu_and_flashing_selector.py --demo` |
+| [scripts/test_motor_ic_mcu_selector.py](./scripts/test_motor_ic_mcu_selector.py) | Unit tests for `DRV8323` 48V rejection, GaN/`LMG1210` routing, `C2000`/`FoE`, Jetson/MCU-only routing & guide export | `python3 -m unittest -v scripts/test_motor_ic_mcu_selector.py` |
 
 ## 5. Hard Electrical Safety Checklist
 
