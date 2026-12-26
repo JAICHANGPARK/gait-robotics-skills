@@ -5,13 +5,13 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>面向临床步态康复机器人与轻量化（&lt; 3 kg）日常助行外骨骼的 16 项全栈智能体技能插件套件</strong>
+  <strong>面向临床步态康复机器人与轻量化（&lt; 3 kg）日常助行外骨骼的 17 项全栈智能体技能插件套件</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.24.0-06B6D4?style=flat-square" alt="Version v1.24.0" />
-  <img src="https://img.shields.io/badge/skills-16%20Full--Stack-0EA5E9?style=flat-square" alt="16 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-146%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="146 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.25.0-06B6D4?style=flat-square" alt="Version v1.25.0" />
+  <img src="https://img.shields.io/badge/skills-17%20Full--Stack-0EA5E9?style=flat-square" alt="17 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-152%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="152 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -35,10 +35,10 @@
 ## 实时临床 3D 仿真演示
 
 <p align="center">
-  <img src="assets/system_master_blueprint.png" alt="步态康复外骨骼整机系统主架构蓝图 (17 PCBs, 12-DOF, 双源供电, 15x IMU, BLE 5.3, 794 PDN 电容)" width="880" />
+  <img src="assets/system_master_blueprint.png" alt="步态康复外骨骼整机系统主架构蓝图 (17 PCBs, 12-DOF, 双源供电, 15x IMU, BLE 6.0/6.2, 16x TC2030 SWD, 794 PDN 电容)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>整机系统主架构蓝图</strong>：<code>100–240 VAC 2×MOPP</code> + <code>48 V 15S4P LiFePO4</code> 双源供电 · <strong>BLE 5.3 / Wi-Fi（<code>nRF52840</code> / <code>ESP32-S3</code>）</strong>手机应用防火墙 · <code>PelvicHub-8L</code> + <code>12× JointRing-6L</code> + <code>2× FootGRF-4L</code> + <code>2× CrutchUI-2L</code> · <strong><code>15× ICM-42688-P</code> IMU</strong> · <strong><code>794</code> 颗多频段 PDN 去耦电容</strong>（<code>Z_pdn &lt; 99 mΩ</code>）· 双通道常闭 STO。</sub>
+  <sub><strong>整机系统主架构蓝图</strong>：<code>100–240 VAC 2×MOPP</code> + <code>48 V 15S4P LiFePO4</code> 双源供电 · <strong>BLE 6.0/6.2 / Wi-Fi 6（<code>nRF54L15</code> / <code>ESP32-C5</code>）</strong>手机应用防火墙 · <strong><code>15× ICM-42688-P</code> IMU</strong> · <strong><code>16× TC2030</code> 弹簧针 SWD</strong> · <strong><code>794</code> 颗 PDN 电容</strong>（<code>Z_pdn &lt; 99 mΩ</code>）· 双通道常闭 STO。</sub>
 </p>
 
 <p align="center">
@@ -59,14 +59,21 @@
   <img src="assets/demo_circuit_pcb_artwork.gif" alt="17-PCB GaitExo-17PCB-Suite-v5 (8L/6L/4L/2L) A3 原理图 · 多层 2D PCB 版图 · 纯白背景 Blender 3D 渲染" width="840" />
 </p>
 <p align="center">
-  <sub><strong>17-PCB 临床步态外骨骼全栈 EDA 套件（<code>full_eda_board_generator.py</code>）</strong>：白底 <strong>A3 原理图 3 张</strong>（<code>PelvicHub-8L ×1</code> + <code>JointRing-6L ×12</code> + <code>FootGRF-4L ×2</code> + <code>CrutchUI-2L ×2</code>）· <strong><code>15× ICM-42688-P</code> IMU</strong> · <strong>BLE 5.3 <code>MDBT50Q-1MV2</code>（可选 <code>ESP32-S3</code>）</strong> <code>50 Ω CPWG</code>/NW 净空区 · <strong>独立 <code>153</code> / 总计 <code>794</code> 颗 PDN 电容</strong> → <strong>Blender 3D ENIG 正反面翻转</strong>（<code>270</code> 封装 · <code>105× VIPPO</code> · <code>ERC 0 · DRC 0 · Unrouted 0</code>）。</sub>
+  <sub><strong>17-PCB 临床步态外骨骼全栈 EDA 套件（<code>full_eda_board_generator.py</code>）</strong>：A3 原理图 3 张 · <strong><code>15× ICM-42688-P</code></strong> · <strong>BLE 6.0/6.2 <code>NORA-B206-10B</code>（可选 <code>ESP32-C5</code> Wi-Fi 6）</strong> · <strong><code>16× TC2030</code> 弹簧针 SWD + <code>BOOT0</code></strong> · <strong><code>153/794</code> 颗 PDN 电容</strong> · <strong><code>1,648</code> 真实走线 / <code>1,007</code> 过孔 / <code>16</code> 覆铜区</strong> → <strong>Blender 3D ENIG</strong>（<code>279</code> FP · <code>ERC 0 · DRC 0 · Unrouted 0</code>）。</sub>
 </p>
 
 <p align="center">
   <img src="assets/demo_per_board_circuits.gif" alt="单板电路特写巡览：PelvicHub-8L · JointRing-6L · FootGRF-4L · CrutchUI-2L" width="840" />
 </p>
 <p align="center">
-  <sub><strong>各电路板独立特写巡览（2D 版图 + 单独 Blender 3D）</strong>：<code>PelvicHub-8L</code>（<code>72</code> 电容，BLE 净空，<code>2×MOPP</code>）· <code>JointRing-6L</code>（<code>56</code> 电容，<code>DRV8353RS</code>，<code>Ø26 mm</code>）· <code>FootGRF-4L</code>（<code>20</code> 电容，<code>SNR 102.4 dB</code>）· <code>CrutchUI-2L</code>（<code>5</code> 电容，<code>PESD5V0</code> ESD）。</sub>
+  <sub><strong>各电路板独立特写巡览（KiCad 9 风格覆铜焊盘 + 单独 Blender 3D）</strong>：<code>PelvicHub-8L</code>（<code>629</code> 走线, <code>72</code> 电容, <code>2× TC2030</code>）· <code>JointRing-6L</code>（<code>822</code> 圆弧走线, <code>56</code> 电容, <code>Ø26 mm</code>, <code>TC2030</code>）· <code>FootGRF-4L</code>（<code>20</code> 电容, <code>TC2030</code>）· <code>CrutchUI-2L</code>（<code>5</code> 电容）。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="穿戴式外骨骼骨盆/大腿/小腿 3 轴伸缩调节机构与注塑 UL94 V-0 PC/ABS IP54 外壳 CAD" width="840" />
+</p>
+<p align="center">
+  <sub><strong>穿戴式 3 轴尺寸调节机构 &amp; 注塑 IP54 外壳（<code>wearable_sizing_enclosure_cad.py</code> + Blender PBR）</strong>：<strong><code>155–195 cm</code> 实时伸缩</strong>（<strong>骨盆 <code>310–430</code> · 大腿 <code>360–480</code> · 小腿 <code>340–460 mm</code></strong>，<code>SF 27.4×/96.7×</code>）+ <strong>医疗白 <code>PC/ABS</code> 外壳·<code>IP54</code> 密封圈</strong>·快拆 <code>48 V</code> 电池爆炸图。</sub>
 </p>
 
 <p align="center">
@@ -118,7 +125,7 @@ flowchart LR
 
 ---
 
-## 16 项全栈技能矩阵
+## 17 项全栈技能矩阵
 
 > 完整输入输出契约、CLI 参数、安全不变量与技能间数据流请参见 **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**（韩语/英语技术标识）。
 
@@ -139,7 +146,8 @@ flowchart LR
 | 13 | **`gait-robot-rl-sim2real`** | **Sim-to-Real 强化学习**、pHRI/执行器/地形 **域随机化**、Layer-0 **HOCBF 与 NaN/看门狗防护**、零堆 **C++20/C99 MLP** 导出 | [SKILL.md](./skills/gait-robot-rl-sim2real/SKILL.md) |
 | 14 | **`gait-robot-medical-certification`** | **MFDS / FDA 510(k) `PHL` / EU MDR** 认证路径 + **16 项门禁设计差距审计器**（`IEC 80601-2-78`, `ISO 10993`, `IEC 62304`, `524B` SBOM, AI PCCP） | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
 | 15 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** `10^7` 疲劳与电偶腐蚀优化 + **eGaN vs Si MOSFET**、中空轴走线封装与采购指南 | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
-| 16 | **`gait-robot-wireless-ble-mobile-control`** | **BLE/Wi-Fi（`nRF5340/nRF52840` vs `ESP32-S3/C6`）**、`2.44 GHz` `50 Ω` RF 布线与金属/CFRP U.FL 链路预算、KiCad 原理图、GATT 与 **零堆 C99 安全桥接** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
+| 16 | **`gait-robot-wireless-ble-mobile-control`** | **BLE 6.0/6.2 & Wi-Fi 6（`nRF54L15` / `ESP32-C5` + `nRF5340/52840/ESP32-S3/C6`）**、`2.44 GHz` `50 Ω` RF 布线与金属/CFRP U.FL 链路预算、KiCad 原理图、GATT 与 **零堆 C99 安全桥接** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
+| 17 | **`gait-robot-opensource-cad-cae-web3d`** | **12 仓库开源 CAD/CAE/Web3D**（`SolidCraft`、`FreeCAD`、`CadQuery`、`build123d`、`OpenSCAD`、`Pyleecan`、`Elmer`、`CalculiX`、`Three.js`、`glTF Transform`、`meshoptimizer`、`Model Viewer`）+ 轴径干涉传播测试 | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
 
 ---
 
@@ -191,18 +199,19 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文档 | 内容摘要 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 16 项技能官方规范（`v1.24.0`）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 17 项技能官方规范（`v1.25.0`）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、卒中（Mehrholz 2020）、帕金森冻结步态（Kim 2024 *Nature Medicine*）、脑瘫蹲伏步态（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**人机界面损耗、至 Luo（2024）的代谢节能研究脉络 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 气隙半径标度律、QDD/SEA 物理、**Näf（2019）**对准误差分类、Atalante 与 WalkON Suit |
 | [04-advanced-control-neurointerfaces-and-ai.md](./docs/04-advanced-control-neurointerfaces-and-ai.md) | **HZD**、**Ames（2019）CBF**、**EES/BSI**（Wagner 2018; Lorach 2023）、Sim-to-Real RL 与 AMP |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 16 项技能 + Antigravity 官方 Robotics / CAD / Blender 插件 7 阶段协同设计指南 |
+| [05-open-source-mechanical-cae-and-eda-stack.md](./docs/05-open-source-mechanical-cae-and-eda-stack.md) | **14 仓库开源栈**：SolidCraft/FreeCAD/CadQuery/build123d/OpenSCAD、Pyleecan/Elmer/CalculiX、Three.js/glTF/meshopt/Model Viewer、**OpenPE & Backplane Works** |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 17 项技能 + Antigravity 官方 Robotics / CAD / Blender 插件 7 阶段协同设计指南 |
 
 ---
 
 ## 安装方法（Claude Code · OpenAI Codex · Google Antigravity）
 
-支持在三大编程智能体中**将全部 16 项技能作为完整插件一键安装**。
+支持在三大编程智能体中**将全部 17 项技能作为完整插件一键安装**。
 
 ### 1. Claude Code
 
@@ -302,15 +311,17 @@ git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPRO
    > "对比 CFRP T700、Al 7075-T6 与 Ti-6Al-4V 的 `10^7` 次循环 Goodman 疲劳与电偶腐蚀，对比中空轴封装 eGaN 与 Si MOSFET，并审计线束的 Onderdonk `I²t` 熔断、预充电及压接温升防火风险。"
 6. **医疗器械认证路径与 16 项差距审计**
    > "整理基于 IEC 80601-2-78 的 MFDS / FDA 510(k)（`PHL`） / EU MDR 认证路线图，并结合我的机器人配置与 BOM 执行 16 项设计差距审计。"
-7. **BLE/Wi-Fi 无线硬件（`nRF5340`/`ESP32-S3`）与安全手机控制**
-   > "为铝合金外壳 12-DOF 外骨骼选型无线 SoC（纯 BLE `nRF5340`/`nRF52840` vs Wi-Fi `ESP32-S3`/`ESP32-C6`），校核 TX 突发电源/掉电与外置 U.FL 天线 `2.44 GHz` 链路余量，并导出 KiCad 9 原理图、BOM、BLE GATT 与零堆 C99 `CRC-16` 安全桥接头文件。"
+7. **BLE 6.0/6.2 & Wi-Fi 6 无线硬件（`nRF54L15`/`ESP32-C5`）与安全手机控制**
+   > "为铝合金外壳 12-DOF 外骨骼选型无线 SoC（BLE 6.0/6.2 `nRF54L15 NORA-B206` vs Wi-Fi 6 `ESP32-C5-WROOM-1`；兼容 `nRF5340/52840/ESP32-S3/C6`），校核 TX 突发电源/掉电与外置 U.FL 天线 `2.44 GHz` 链路余量，并导出 KiCad 9 原理图、BOM、BLE GATT 与零堆 C99 `CRC-16` 安全桥接头文件。"
+8. **开源 CAD/CAE/Web3D 电机总成与轴径干涉传播测试**
+   > "用 CadQuery/build123d/FreeCAD/OpenSCAD 生成分离命名零件并标注假设的中空轴电机总成，运行轴径 `+4 mm` 干涉传播测试，并导出 Pyleecan/CalculiX 模板、`gltf-transform`+`meshoptimizer` 优化脚本及区分视觉原型与仿真的 Three.js + `<model-viewer>` 预览。"
 
 ---
 
 ## 运行完整测试套件
 
 ```bash
-# 运行全部 16 项技能单元测试（共 146 个测试）
+# 运行全部 17 项技能单元测试（共 152 个测试）
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -325,7 +336,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity 原生清单 (v1.24.0)
+├── plugin.json                        # Antigravity 原生清单 (v1.25.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code 插件清单
 │   └── marketplace.json               # Claude Code 市场目录
@@ -335,7 +346,7 @@ gait-robotics-skills/
 ├── assets/logo.svg                    # 矢量图标
 ├── rules/AGENTS.md                    # 公共 SI / REP-103 / 软硬件安全规则
 ├── docs/                              # 深度研究论文整理 + SKILLS-SPECIFICATION.md
-├── skills/                            # 16 项独立全栈技能
+├── skills/                            # 17 项独立全栈技能
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT

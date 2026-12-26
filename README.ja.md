@@ -5,13 +5,13 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>臨床用歩行リハビリテーションロボット・軽量（&lt; 3 kg）日常歩行アシスト機器のための 16 種フルスタック・エージェントスキルスイート</strong>
+  <strong>臨床用歩行リハビリテーションロボット・軽量（&lt; 3 kg）日常歩行アシスト機器のための 17 種フルスタック・エージェントスキルスイート</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.24.0-06B6D4?style=flat-square" alt="Version v1.24.0" />
-  <img src="https://img.shields.io/badge/skills-16%20Full--Stack-0EA5E9?style=flat-square" alt="16 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-146%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="146 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.25.0-06B6D4?style=flat-square" alt="Version v1.25.0" />
+  <img src="https://img.shields.io/badge/skills-17%20Full--Stack-0EA5E9?style=flat-square" alt="17 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-152%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="152 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -35,10 +35,10 @@
 ## リアルタイム臨床 3D シミュレーション実演
 
 <p align="center">
-  <img src="assets/system_master_blueprint.png" alt="歩行リハビリ外骨格 システム全体マスター設計図 (17 PCBs, 12-DOF, 二重電源, 15x IMU, BLE 5.3, 794 PDN コンデンサ)" width="880" />
+  <img src="assets/system_master_blueprint.png" alt="歩行リハビリ外骨格 システム全体マスター設計図 (17 PCBs, 12-DOF, 二重電源, 15x IMU, BLE 6.0/6.2, 16x TC2030 SWD, 794 PDN コンデンサ)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>全体システム・マスター設計図</strong>：<code>100–240 VAC 2×MOPP</code> + <code>48 V 15S4P LiFePO4</code> 二重電源・<strong>BLE 5.3 / Wi-Fi（<code>nRF52840</code> / <code>ESP32-S3</code>）</strong>スマホ連携ファイアウォール・<code>PelvicHub-8L</code> + <code>12× JointRing-6L</code> + <code>2× FootGRF-4L</code> + <code>2× CrutchUI-2L</code>・<strong><code>15× ICM-42688-P</code> IMU</strong>・<strong><code>794</code> 個の多帯域 PDN コンデンサ</strong>（<code>Z_pdn &lt; 99 mΩ</code>）・二重化 NC STO。</sub>
+  <sub><strong>全体システム・マスター設計図</strong>：<code>100–240 VAC 2×MOPP</code> + <code>48 V 15S4P LiFePO4</code> 二重電源・<strong>BLE 6.0/6.2 / Wi-Fi 6（<code>nRF54L15</code> / <code>ESP32-C5</code>）</strong>スマホ連携・<strong><code>15× ICM-42688-P</code> IMU</strong>・<strong><code>16× TC2030</code> ポゴピン SWD</strong>・<strong><code>794</code> 個の PDN コンデンサ</strong>（<code>Z_pdn &lt; 99 mΩ</code>）・二重化 NC STO。</sub>
 </p>
 
 <p align="center">
@@ -59,14 +59,21 @@
   <img src="assets/demo_circuit_pcb_artwork.gif" alt="17-PCB GaitExo-17PCB-Suite-v5 (8L/6L/4L/2L) A3 回路図・多層 2D PCB アートワーク・白背景 Blender 3D レンダー" width="840" />
 </p>
 <p align="center">
-  <sub><strong>17-PCB 臨床歩行外骨格フルスタック EDA スイート（<code>full_eda_board_generator.py</code>）</strong>：ホワイト <strong>A3 回路図 3 枚</strong>（<code>PelvicHub-8L ×1</code> + <code>JointRing-6L ×12</code> + <code>FootGRF-4L ×2</code> + <code>CrutchUI-2L ×2</code>）・<strong><code>15× ICM-42688-P</code> IMU</strong>・<strong>BLE 5.3 <code>MDBT50Q-1MV2</code>（<code>ESP32-S3</code> 選択可）</strong> <code>50 Ω CPWG</code>/NW Keepout・<strong>固有 <code>153</code> / 総計 <code>794</code> 個の PDN コンデンサ</strong> → <strong>Blender 3D ENIG 表裏反転</strong>（<code>270</code> フットプリント・<code>105× VIPPO</code>・<code>ERC 0 · DRC 0 · Unrouted 0</code>）。</sub>
+  <sub><strong>17-PCB 臨床歩行外骨格フルスタック EDA スイート（<code>full_eda_board_generator.py</code>）</strong>：A3 回路図 3 枚・<strong><code>15× ICM-42688-P</code></strong>・<strong>BLE 6.0/6.2 <code>NORA-B206-10B</code>（<code>ESP32-C5</code> Wi-Fi 6 可）</strong>・<strong><code>16× TC2030</code> ポゴピン SWD + <code>BOOT0</code></strong>・<strong><code>153/794</code> PDN コンデンサ</strong>・<strong><code>1,648</code> 実配線 / <code>1,007</code> ビア / <code>16</code> 銅箔ゾーン</strong> → <strong>Blender 3D ENIG</strong>（<code>279</code> FP・<code>ERC 0 · DRC 0 · Unrouted 0</code>）。</sub>
 </p>
 
 <p align="center">
   <img src="assets/demo_per_board_circuits.gif" alt="個別回路基板クローズアップ：PelvicHub-8L・JointRing-6L・FootGRF-4L・CrutchUI-2L" width="840" />
 </p>
 <p align="center">
-  <sub><strong>基板別クローズアップ（2D アートワーク + 単独 Blender 3D）</strong>：<code>PelvicHub-8L</code>（<code>72</code> caps, BLE Keepout, <code>2×MOPP</code>）・<code>JointRing-6L</code>（<code>56</code> caps, <code>DRV8353RS</code>, <code>Ø26 mm</code>）・<code>FootGRF-4L</code>（<code>20</code> caps, <code>SNR 102.4 dB</code>）・<code>CrutchUI-2L</code>（<code>5</code> caps, <code>PESD5V0</code> ESD）。</sub>
+  <sub><strong>基板別クローズアップ（KiCad 9 風銅箔ゾーン・パッド + 単独 Blender 3D）</strong>：<code>PelvicHub-8L</code>（<code>629</code> 配線, <code>72</code> caps, <code>2× TC2030</code>）・<code>JointRing-6L</code>（<code>822</code> 円弧配線, <code>56</code> caps, <code>Ø26 mm</code>）・<code>FootGRF-4L</code>（<code>20</code> caps, <code>TC2030</code>）・<code>CrutchUI-2L</code>（<code>5</code> caps）。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="装着型外骨格 骨盤・大腿・下腿 3軸サイズ調整機構 & 成形 UL94 V-0 PC/ABS IP54 外装シェル CAD" width="840" />
+</p>
+<p align="center">
+  <sub><strong>装着型 3 軸サイズ調整機構 &amp; 成形 IP54 外装シェル（<code>wearable_sizing_enclosure_cad.py</code> + Blender PBR）</strong>：<strong><code>155–195 cm</code> 伸縮調整</strong>（<strong>骨盤 <code>310–430</code>・大腿 <code>360–480</code>・下腿 <code>340–460 mm</code></strong>、<code>SF 27.4×/96.7×</code>）＋ <strong>医療用白 <code>PC/ABS</code> 外装シェル・<code>IP54</code> ガスケット</strong>・着脱式 <code>48 V</code> パック分解図。</sub>
 </p>
 
 <p align="center">
@@ -118,7 +125,7 @@ flowchart LR
 
 ---
 
-## 16 種スキル一覧
+## 17 種スキル一覧
 
 > 各スキルの入出力仕様、CLI フラグ、安全不変条件、スキル間データフローの詳細は **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**（韓国語/英語技術識別子）をご参照ください。
 
@@ -139,7 +146,8 @@ flowchart LR
 | 13 | **`gait-robot-rl-sim2real`** | **Sim-to-Real 強化学習**、pHRI/地形 **Domain Randomization**、Layer-0 **HOCBF・NaN/ウォッチドッグ**、ゼロヒープ **C++20/C99 MLP** | [SKILL.md](./skills/gait-robot-rl-sim2real/SKILL.md) |
 | 14 | **`gait-robot-medical-certification`** | **MFDS / FDA 510(k) `PHL` / EU MDR** 認証経路＋ **16 ゲート設計ギャップ監査**（`IEC 80601-2-78`, `ISO 10993`, `IEC 62304`, `524B` SBOM, AI PCCP） | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
 | 15 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** `10^7` 疲労・ガルバニック腐食解析＋ **eGaN vs Si MOSFET**・中空軸配線・調達ハブ | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
-| 16 | **`gait-robot-wireless-ble-mobile-control`** | **BLE/Wi-Fi（`nRF5340/nRF52840` vs `ESP32-S3/C6`）**、`2.44 GHz` `50 Ω` RF 配線・金属/CFRP U.FL リンクバジェット、KiCad 回路図・GATT・**ゼロヒープ C99 安全ブリッジ** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
+| 16 | **`gait-robot-wireless-ble-mobile-control`** | **BLE 6.0/6.2 & Wi-Fi 6（`nRF54L15` / `ESP32-C5` + `nRF5340/52840/ESP32-S3/C6`）**、`2.44 GHz` `50 Ω` RF 配線・金属/CFRP U.FL リンクバジェット、KiCad 回路図・GATT・**ゼロヒープ C99 安全ブリッジ** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
+| 17 | **`gait-robot-opensource-cad-cae-web3d`** | **12 リポジトリ OSS CAD/CAE/Web3D**（`SolidCraft`・`FreeCAD`・`CadQuery`・`build123d`・`OpenSCAD`・`Pyleecan`・`Elmer`・`CalculiX`・`Three.js`・`glTF Transform`・`meshoptimizer`・`Model Viewer`）＋軸径変更干渉テスト | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
 
 ---
 
@@ -191,18 +199,19 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文書 | 内容 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 16 スキル公式仕様書（`v1.24.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 17 スキル公式仕様書（`v1.25.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、脳卒中（Mehrholz 2020）、パーキンソン病 FOG（Kim 2024 *Nature Medicine*）、CP 尖足/クラウチ歩行（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**インターフェース損失、Luo（2024）までの代謝効率系譜 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | ギャップ半径スケーリング、QDD/SEA 物理、**Näf（2019）**アライメント誤差分類、Atalante・WalkON Suit |
 | [04-advanced-control-neurointerfaces-and-ai.md](./docs/04-advanced-control-neurointerfaces-and-ai.md) | **HZD**、**Ames（2019）CBF**、**EES/BSI**（Wagner 2018; Lorach 2023）、Sim-to-Real RL & AMP |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 16 スキル + Antigravity 公式 Robotics / CAD / Blender プラグイン 7 段階 Co-Design ガイド |
+| [05-open-source-mechanical-cae-and-eda-stack.md](./docs/05-open-source-mechanical-cae-and-eda-stack.md) | **14 種 OSS スタック**: SolidCraft/FreeCAD/CadQuery/build123d/OpenSCAD、Pyleecan/Elmer/CalculiX、Three.js/glTF/meshopt/Model Viewer、**OpenPE & Backplane Works** |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 17 スキル + Antigravity 公式 Robotics / CAD / Blender プラグイン 7 段階 Co-Design ガイド |
 
 ---
 
 ## インストール方法（Claude Code · OpenAI Codex · Google Antigravity）
 
-3 つの主要エージェントすべてに **16 種フルスタック・スキル一式をプラグインとして導入**できます。
+3 つの主要エージェントすべてに **17 種フルスタック・スキル一式をプラグインとして導入**できます。
 
 ### 1. Claude Code
 
@@ -302,15 +311,17 @@ git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPRO
    > 「CFRP T700 / Al 7075-T6 / Ti-6Al-4V の `10^7` サイクル Goodman 疲労・異種金属腐食を比較し、中空軸向け eGaN vs Si MOSFET 選定、ハーネスの Onderdonk `I²t` ヒューズ・プリチャージ・圧着発熱リスクを監査して。」
 6. **医療機器認証ロードマップ & 16 ゲートギャップ監査**
    > 「MFDS / FDA 510(k)（`PHL`） / EU MDR および IEC 80601-2-78 の認証ロードマップを作成し、現在のロボット設計 config と BOM に対して 16 ゲートギャップ監査を実行して。」
-7. **BLE/Wi-Fi 無線回路（`nRF5340`/`ESP32-S3`）& 安全なスマホ制御**
-   > 「アルミ筐体 12-DOF 外骨格向けに無線 SoC（BLE 専用 `nRF5340`/`nRF52840` vs Wi-Fi `ESP32-S3`/`ESP32-C6`）を選定し、TX バースト電源/ブラウンアウトと外付け U.FL アンテナの `2.44 GHz` リンクマージンを検証して、KiCad 9 回路図・BOM・BLE GATT・ゼロヒープ C99 `CRC-16` 安全ブリッジまで出力して。」
+7. **BLE 6.0/6.2 & Wi-Fi 6 無線回路（`nRF54L15`/`ESP32-C5`）& 安全なスマホ制御**
+   > 「アルミ筐体 12-DOF 外骨格向けに無線 SoC（BLE 6.0/6.2 `nRF54L15 NORA-B206` vs Wi-Fi 6 `ESP32-C5-WROOM-1`；互換 `nRF5340/52840/ESP32-S3/C6`）を選定し、TX バースト電源/ブラウンアウトと外付け U.FL アンテナの `2.44 GHz` リンクマージンを検証して、KiCad 9 回路図・BOM・BLE GATT・ゼロヒープ C99 `CRC-16` 安全ブリッジまで出力して。」
+8. **OSS CAD/CAE/Web3D モータアセンブリ & 軸径変更干渉テスト**
+   > 「CadQuery/build123d/FreeCAD/OpenSCAD で部品名を分離・仮定を明示した中空軸モータアセンブリを作成し、軸径 `+4 mm` 変更時の干渉伝播テスト、Pyleecan/CalculiX 雛形、`gltf-transform`+`meshoptimizer` 最適化、視覚効果と解析結果を分離した Three.js + `<model-viewer>` の 9 ファイルバンドルを生成して。」
 
 ---
 
 ## 全テストスイートの実行
 
 ```bash
-# 16 スキル全ユニットテストを実行（146 件）
+# 17 スキル全ユニットテストを実行（152 件）
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -325,7 +336,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.24.0)
+├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.25.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code プラグインマニフェスト
 │   └── marketplace.json               # Claude Code マーケットプレイスカタログ
@@ -335,7 +346,7 @@ gait-robotics-skills/
 ├── assets/logo.svg                    # ベクターロゴ
 ├── rules/AGENTS.md                    # 共通 SI・REP-103・ハード/制御安全ルール
 ├── docs/                              # ディープリサーチ論文整理 + SKILLS-SPECIFICATION.md
-├── skills/                            # 独立した 16 種フルスタック・スキル
+├── skills/                            # 独立した 17 種フルスタック・スキル
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT

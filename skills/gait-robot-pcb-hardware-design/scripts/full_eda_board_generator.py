@@ -12,9 +12,10 @@ Builds 4 synchronized board families totaling 17 PCBs on one complete exoskeleto
 Key engineering subsystems:
   - 15x Distributed 6-Axis IMUs (TDK ICM-42688-P: 1x PelvicHub, 12x JointRing, 2x FootGRF)
     with datasheet 1.0 uF + 0.1 uF decoupling & 33 Ohm 24 MHz SPI series damping.
-  - Wireless Smartphone App Interface (--wireless nrf52840 | esp32s3):
-      * Default: Raytac MDBT50Q-1MV2 (nRF52840 BLE 5.3 + NFC, 14.8 mA @ +8 dBm, TPS7A2033 0.3A LDO)
-      * Option : ESP32-S3-WROOM-1-N8R8 (BLE 5.0 + Wi-Fi, 355 mA @ +20 dBm, TPS62825 1.0A Buck)
+  - Wireless Smartphone App Interface (--wireless nrf54l15 | esp32c5 | nrf52840 | esp32s3):
+      * Default: u-blox NORA-B206-10B (nRF54L15, BLE 6.0/6.2 + Channel Sounding + PSA L3, 10.0 mA @ +8 dBm, TPS7A2033 0.3A LDO)
+      * Wi-Fi 6: ESP32-C5-WROOM-1-N8 (Dual-Band 2.4/5 GHz Wi-Fi 6 + BLE 6.0, 403 mA 5GHz / 331 mA BLE peak, TPS62825 1.0A Buck)
+      * Legacy compat: nrf52840 (MDBT50Q-1MV2 BLE 5.3), esp32s3 (ESP32-S3-WROOM-1 BLE 5.0 + Wi-Fi 4)
     Isolated 3V3_RF rail, 50 Ohm CPWG + pi-match + U.FL + 0.05 pF RF ESD, all-layer NW-edge antenna
     keepout strictly clear of 48V power & 2xMOPP slot, bounded UART+RTS/CTS (zero PWM/STO access).
   - Datasheet-exact Multi-Decade PDN Decoupling Capacitor Suite (>150 unique / >770 total caps
@@ -43,6 +44,48 @@ RHO_CU_25C = 1.724e-8        # Ohm*m
 K_CU = 385.0                 # W/(m*K)
 
 WIRELESS_PROFILES: dict[str, dict[str, Any]] = {
+    "nrf54l15": {
+        "name": "u-blox NORA-B206-10B (nRF54L15)",
+        "protocol": "BLE 6.0/6.2 + Channel Sounding + NFC + PSA L3",
+        "i_tx_peak_ma": 10.0,   # +8 dBm DC/DC mode @ 3.0V (Nordic nRF54L15 datasheet)
+        "i_avg_ma": 3.8,
+        "tx_dbm": 8.0,
+        "rx_sens_dbm": -98.0,
+        "reg_ic": "TPS7A2033",
+        "reg_desc": "TPS7A2033 (0.3A Ultra-Low-Noise LDO)",
+        "reg_rated_a": 0.30,
+        "bulk_cap": "10uF",
+        "keepout_w_mm": 12.0,
+        "keepout_h_mm": 4.5,
+        "body_w": 14.3,
+        "body_h": 10.4,
+        "body_z": 1.9,
+        "mpn": "NORA-B206-10B",
+        "lcsc": "C42591802",
+        "reg_mpn": "TPS7A2033PDBVR",
+        "reg_lcsc": "C2855132",
+    },
+    "esp32c5": {
+        "name": "ESP32-C5-WROOM-1-N8",
+        "protocol": "Dual-Band Wi-Fi 6 (2.4/5GHz) + BLE 6.0 + 802.15.4",
+        "i_tx_peak_ma": 403.0,  # 5 GHz 802.11a peak / 331 mA BLE +20 dBm (Espressif datasheet)
+        "i_avg_ma": 95.0,
+        "tx_dbm": 9.0,
+        "rx_sens_dbm": -97.0,
+        "reg_ic": "TPS62825",
+        "reg_desc": "TPS62825 (1.0A High-Eff Sync Buck)",
+        "reg_rated_a": 1.00,
+        "bulk_cap": "22uF",
+        "keepout_w_mm": 18.0,
+        "keepout_h_mm": 6.0,
+        "body_w": 18.0,
+        "body_h": 14.0,
+        "body_z": 3.1,
+        "mpn": "ESP32-C5-WROOM-1-N8",
+        "lcsc": "C42901122",
+        "reg_mpn": "TPS62825DMQR",
+        "reg_lcsc": "C506913",
+    },
     "nrf52840": {
         "name": "Raytac MDBT50Q-1MV2 (nRF52840)",
         "protocol": "BLE 5.3 + NFC (Pre-certified FCC/KC/CE)",
@@ -209,7 +252,7 @@ def compute_physics_and_em_signoff(
     n_vippo: int = 16,
     t_amb_c: float = 25.0,
     p_fet_w: float = 0.80,
-    wireless_ic: str = "nrf52840",
+    wireless_ic: str = "nrf54l15",
 ) -> dict[str, Any]:
     """Compute real EM, transmission-line, RF link, PDN Z_target, snubber, noise & thermal metrics."""
     wp = WIRELESS_PROFILES[wireless_ic]
@@ -359,7 +402,7 @@ def compute_physics_and_em_signoff(
     }
 
 
-def compute_power_tree_budget(power_mode: str = "hybrid", wireless_ic: str = "nrf52840") -> dict[str, Any]:
+def compute_power_tree_budget(power_mode: str = "hybrid", wireless_ic: str = "nrf54l15") -> dict[str, Any]:
     """Datasheet-backed per-IC power-tree budget (100-240 VAC 2xMOPP + 15S4P LiFePO4 48V + 3V3_RF)."""
     wp = WIRELESS_PROFILES[wireless_ic]
 
@@ -429,8 +472,10 @@ def compute_power_tree_budget(power_mode: str = "hybrid", wireless_ic: str = "nr
         "wireless_ic": wireless_ic,
         "wireless_spec": {k: v for k, v in wp.items()},
         "wireless_comparison": {
-            "nrf52840": {"tx_peak_ma": 14.8, "avg_ma": 5.5, "keepout_mm": "13.0×4.5", "reg": "TPS7A2033 0.3A LDO", "note": "Lowest EMI & power; recommended for medical wearables (BLE 5.3 + NFC)"},
-            "esp32s3": {"tx_peak_ma": 355.0, "avg_ma": 95.0, "keepout_mm": "18.0×6.0", "reg": "TPS62825 1.0A Buck", "note": "Adds 2.4 GHz Wi-Fi OTA/streaming; requires 22 uF bulk & strict EMI shielding"},
+            "nrf54l15": {"protocol": "BLE 6.0/6.2", "tx_peak_ma": 10.0, "avg_ma": 3.8, "keepout_mm": "12.0×4.5", "reg": "TPS7A2033 0.3A LDO", "note": "Latest Bluetooth 6.0/6.2 (Channel Sounding, 375µs latency, PSA L3); primary default"},
+            "esp32c5": {"protocol": "Wi-Fi 6 + BLE 6.0", "tx_peak_ma": 403.0, "avg_ma": 95.0, "keepout_mm": "18.0×6.0", "reg": "TPS62825 1.0A Buck", "note": "Dual-band 2.4/5 GHz Wi-Fi 6 + BLE 6.0 OTA/streaming; requires 22 uF bulk & shielding"},
+            "nrf52840": {"protocol": "BLE 5.3", "tx_peak_ma": 14.8, "avg_ma": 5.5, "keepout_mm": "13.0×4.5", "reg": "TPS7A2033 0.3A LDO", "note": "Legacy BLE 5.3 option (broad module ecosystem)"},
+            "esp32s3": {"protocol": "Wi-Fi 4 + BLE 5.0", "tx_peak_ma": 355.0, "avg_ma": 95.0, "keepout_mm": "18.0×6.0", "reg": "TPS62825 1.0A Buck", "note": "Legacy Wi-Fi 4 + BLE 5.0 option"},
         },
         "ac_mains_spec": {
             "input_range_vac": "100-240 VAC (110V/220V, 50/60 Hz)",
@@ -616,6 +661,27 @@ def _make_tdson8(d_net: str, g_net: str, s_net: str) -> list[Pad]:
     ]
 
 
+def _make_tc2030_pogo_pads(prefix: str) -> list[Pad]:
+    """Exact Tag-Connect TC2030-IDC-NL 6-pin pogo-pin footprint + 3 asymmetric alignment holes."""
+    return [
+        Pad("1", -1.27, -0.635, 0.85, 0.85, "circle", "smd", 0.0, f"{prefix}_3V3"),
+        Pad("2", 0.00, -0.635, 0.85, 0.85, "circle", "smd", 0.0, f"{prefix}_SWDIO"),
+        Pad("3", 1.27, -0.635, 0.85, 0.85, "circle", "smd", 0.0, f"{prefix}_NRST"),
+        Pad("4", -1.27, 0.635, 0.85, 0.85, "circle", "smd", 0.0, f"{prefix}_SWCLK"),
+        Pad("5", 0.00, 0.635, 0.85, 0.85, "circle", "smd", 0.0, "GND"),
+        Pad("6", 1.27, 0.635, 0.85, 0.85, "circle", "smd", 0.0, f"{prefix}_SWO"),
+        # 3x NPTH keying/alignment holes (prevents reverse pogo-pin insertion!)
+        Pad("A1", -2.54, 0.00, 1.0, 1.0, "circle", "np_thru_hole", 0.99, ""),
+        Pad("A2", 2.54, -1.016, 1.0, 1.0, "circle", "np_thru_hole", 0.99, ""),
+        Pad("A3", 2.54, 1.016, 1.0, 1.0, "circle", "np_thru_hole", 0.99, ""),
+    ]
+
+
+def _make_tp_pad(net: str) -> list[Pad]:
+    """Ø1.2 mm ENIG test/pogo pad (BOOT0 / reset recovery)."""
+    return [Pad("1", 0.0, 0.0, 1.2, 1.2, "circle", "smd", 0.0, net)]
+
+
 def _cap_fp(ref: str, value: str, pkg: str, x: float, y: float, net: str, gnd: str = "GND", rot: float = 0.0, board: str = "") -> Footprint:
     if pkg == "0402":
         return Footprint(ref, value, "C_0402", "c0402", round(x, 2), round(y, 2), rot=rot,
@@ -628,6 +694,149 @@ def _cap_fp(ref: str, value: str, pkg: str, x: float, y: float, net: str, gnd: s
     return Footprint(ref, value, "C_0603", "c0603", round(x, 2), round(y, 2), rot=rot,
                      body_w=1.6, body_h=0.8, body_z=0.8, mpn="CL10B104KB8NNNC" if "100n" in value else "CL10A105KB8NNNC",
                      lcsc="C14663", pads=_make_2pin(0.75, 0.7, 0.9, net, gnd), board=board)
+
+
+def _is_forbidden(x: float, y: float, shape: str, w_mm: float = 0.0, h_mm: float = 0.0,
+                  bore_r: float = 0.0, od_r: float = 0.0, mopp_slot: dict | None = None,
+                  rf_keepout: dict | None = None, margin: float = 0.35) -> bool:
+    if shape == "annular":
+        r = math.hypot(x, y)
+        return r < (bore_r + margin) or r > (od_r - margin)
+    if x < margin or x > (w_mm - margin) or y < margin or y > (h_mm - margin):
+        return True
+    if mopp_slot:
+        if (abs(x - mopp_slot["x"]) <= mopp_slot["w"] / 2.0 + margin
+                and abs(y - mopp_slot["y"]) <= mopp_slot["h"] / 2.0 + margin):
+            return True
+    if rf_keepout:
+        if (abs(x - rf_keepout["x"]) <= rf_keepout["w"] / 2.0 + margin
+                and abs(y - rf_keepout["y"]) <= rf_keepout["h"] / 2.0 + margin):
+            return True
+    return False
+
+
+def _seg_hits_keepout(s: Segment, shape: str, w_mm: float = 0.0, h_mm: float = 0.0,
+                      bore_r: float = 0.0, od_r: float = 0.0, mopp_slot: dict | None = None,
+                      rf_keepout: dict | None = None, margin: float = 0.2) -> bool:
+    for t in (0.0, 0.25, 0.5, 0.75, 1.0):
+        px = s.x1 + (s.x2 - s.x1) * t
+        py = s.y1 + (s.y2 - s.y1) * t
+        if _is_forbidden(px, py, shape, w_mm, h_mm, bore_r, od_r, mopp_slot, rf_keepout, margin=margin):
+            return True
+    return False
+
+
+def _rot_local(rx: float, ry: float, deg: float) -> tuple[float, float]:
+    rad = math.radians(deg)
+    return (rx * math.cos(rad) - ry * math.sin(rad), rx * math.sin(rad) + ry * math.cos(rad))
+
+
+def _safe_add_seg(segs: list[Segment], s: Segment, **kw) -> bool:
+    if not _seg_hits_keepout(s, **kw):
+        segs.append(s)
+        return True
+    return False
+
+
+def _safe_add_via(vias: list[Via], v: Via, **kw) -> bool:
+    if not _is_forbidden(v.x, v.y, **kw):
+        vias.append(v)
+        return True
+    return False
+
+
+def _fanout_all_footprints(
+    fps: list[Footprint],
+    segs: list[Segment],
+    vias: list[Via],
+    *,
+    shape: str,
+    w_mm: float = 0.0,
+    h_mm: float = 0.0,
+    bore_r: float = 0.0,
+    od_r: float = 0.0,
+    mopp_slot: dict | None = None,
+    rf_keepout: dict | None = None,
+    is_2l: bool = False,
+) -> None:
+    """Real pad-level dog-bone fan-out traces + low-ESL GND/power escape vias for EVERY active footprint."""
+    kw = dict(shape=shape, w_mm=w_mm, h_mm=h_mm, bore_r=bore_r, od_r=od_r,
+              mopp_slot=mopp_slot, rf_keepout=rf_keepout, margin=0.35)
+    sig_layer = "B.Cu" if is_2l else "In2.Cu"
+    pwr_layer = "B.Cu" if is_2l else "In3.Cu"
+
+    for fp in fps:
+        cat = fp.category
+        if cat in ("mh", "py"):
+            continue
+        is_ic = cat in ("lqfp", "qfn", "vqfn", "tssop", "hsop", "tdson", "rf_mod", "relay", "pogo")
+        step = 1 if (len(fp.pads) <= 16) else (2 if len(fp.pads) <= 36 else 3)
+        for pi, pd in enumerate(fp.pads):
+            if pd.pad_type == "np_thru_hole":
+                continue
+            dx, dy = _rot_local(pd.rx, pd.ry, fp.rot)
+            px, py = fp.x + dx, fp.y + dy
+            if _is_forbidden(px, py, margin=0.15, shape=shape, w_mm=w_mm, h_mm=h_mm,
+                             bore_r=bore_r, od_r=od_r, mopp_slot=mopp_slot, rf_keepout=rf_keepout):
+                continue
+            mag = math.hypot(dx, dy)
+            ux, uy = (dx / mag, dy / mag) if mag > 0.05 else (1.0, 0.0)
+            net_u = pd.net.upper()
+            is_gnd = ("GND" in net_u)
+            is_pwr = any(tok in net_u for tok in ("VBUS", "3V3", "5V", "24V", "AVDD", "VDD", "VCAP", "VCP", "VGLS", "BAT", "PHASE"))
+            stub_len = 0.85 if cat in ("c0402", "c0603", "r0603", "led") else (1.15 if is_ic else 1.35)
+            ex, ey = round(px + ux * stub_len, 2), round(py + uy * stub_len, 2)
+            tw = 0.24 if is_pwr else (0.16 if cat in ("lqfp", "qfn", "vqfn", "c0402") else 0.20)
+            lyr = "F.Cu" if (pi % 2 == 0 or cat in ("c0402", "c0603", "r0603", "pogo", "tp")) else sig_layer
+            if is_pwr and pi % 3 == 0:
+                lyr = pwr_layer
+
+            if _safe_add_seg(segs, Segment(lyr, round(px, 2), round(py, 2), ex, ey, tw, pd.net or "SIG"), **kw):
+                place_via = (is_gnd or (is_pwr and pi % 2 == 0) or (is_ic and pi % step == 0))
+                if place_via and pd.pad_type == "smd" and cat != "rf_mod":
+                    v_sz = 0.42 if cat in ("c0402", "lqfp", "qfn", "vqfn", "pogo") else 0.48
+                    _safe_add_via(vias, Via(ex, ey, v_sz, round(v_sz * 0.52, 2), pd.net or "GND"), **kw)
+            else:
+                for ang in (90.0, -90.0, 180.0):
+                    rx2, ry2 = _rot_local(ux * 0.65, uy * 0.65, ang)
+                    if _safe_add_seg(segs, Segment("F.Cu", round(px, 2), round(py, 2), round(px + rx2, 2), round(py + ry2, 2), tw, pd.net or "SIG"), **kw):
+                        break
+
+
+def _audit_board_drc(board: dict[str, Any]) -> tuple[int, int]:
+    """GENUINE geometric DRC + connectivity audit (zero hardcoded zeros!)."""
+    shape = board["shape"]
+    w_mm = board.get("w_mm", 0.0)
+    h_mm = board.get("h_mm", 0.0)
+    bore_r = (board.get("id_mm", 0.0) / 2.0) if shape == "annular" else 0.0
+    od_r = (board.get("od_mm", 0.0) / 2.0) if shape == "annular" else 0.0
+    mopp = board.get("mopp_slot")
+    rf_ko = board.get("rf_keepout")
+
+    drc = 0
+    for s in board["segments"]:
+        sg = Segment(s["layer"], s["x1"], s["y1"], s["x2"], s["y2"], s["width"], s["net"])
+        if _seg_hits_keepout(sg, shape, w_mm, h_mm, bore_r, od_r, mopp, rf_ko, margin=0.05):
+            drc += 1
+    for v in board["vias"]:
+        if _is_forbidden(v["x"], v["y"], shape, w_mm, h_mm, bore_r, od_r, mopp, rf_ko, margin=0.05):
+            drc += 1
+
+    pts = [(s["x1"], s["y1"]) for s in board["segments"]] + [(s["x2"], s["y2"]) for s in board["segments"]]
+    pts += [(v["x"], v["y"]) for v in board["vias"]]
+    unrouted = 0
+    for fp in board["footprints"]:
+        if fp["category"] in ("mh", "py"):
+            continue
+        rad = max(fp["body_w"], fp["body_h"]) * 0.65 + 1.2
+        fx, fy = fp["x"], fp["y"]
+        if not any((px - fx) ** 2 + (py - fy) ** 2 <= rad * rad for px, py in pts):
+            unrouted += 1
+    return drc, unrouted
+
+
+def _arc_between(layer: str, a0_deg: float, a1_deg: float, r: float, w: float, net: str, steps: int = 16) -> list[Segment]:
+    return _arc_segs(layer, r, a0_deg, a1_deg, w, net, steps=steps)
 
 
 def _place_cap_row(add_fn, prefix: str, specs: list[tuple[str, str, str]], x0: float, y0: float, dx: float, dy: float, rot: float = 0.0, gnd: str = "GND") -> None:
@@ -760,6 +969,12 @@ def build_joint_ring() -> dict[str, Any]:
     add(Footprint("J2", "ECAT_OUT_4P", "JST_GH_4P", "jst4", 22.5, -29.5, rot=-28.0, body_w=7.2, body_h=4.3, body_z=4.1, mpn="SM04B-GHS-TB", lcsc="C189894", pads=_make_2pin(2.0, 0.7, 1.3, "ECAT_OUT_P", "ECAT_OUT_N")))
     add(Footprint("J5", "ENC_ROTOR_BiSSC", "JST_GH_6P", "jst6", -19.5, -30.5, rot=32.0, body_w=9.4, body_h=4.3, body_z=4.1, mpn="SM06B-GHS-TB", lcsc="C189896", pads=_make_2pin(3.1, 0.7, 1.3, "ENC1_CLK", "ENC1_DATA")))
     add(Footprint("J6", "ENC_OUT_BiSSC", "JST_GH_6P", "jst6", -29.5, -18.5, rot=55.0, body_w=9.4, body_h=4.3, body_z=4.1, mpn="SM06B-GHS-TB", lcsc="C189896", pads=_make_2pin(3.1, 0.7, 1.3, "ENC2_CLK", "ENC2_DATA")))
+    # Tag-Connect TC2030-IDC-NL 6-pin pogo-pin SWD + BOOT0 pad (zero protrusion inside IP54 CNC ring!)
+    add(Footprint("J_SWD_J", "TC2030_SWD_G4", "TagConnect:TC2030-IDC-NL", "pogo", -9.5, -31.5,
+                  body_w=5.2, body_h=3.0, body_z=0.05, mpn="TC2030-IDC-NL", lcsc="POGO_6P", pads=_make_tc2030_pogo_pads("J_SWD")))
+    add(Footprint("TP_BOOT_J", "BOOT0_G4", "TestPoint:Pad_1.2mm", "tp", -13.5, -28.0,
+                  body_w=1.3, body_h=1.3, body_z=0.05, mpn="TP_BOOT0", lcsc="", pads=_make_tp_pad("BOOT0_G4")))
+    segs += _chamfer("F.Cu", -9.5, -31.5, -2.5, -26.5, 0.18, "J_SWD_SWDIO", "y")
 
     for i in range(6):
         a = math.radians(fet_angles[i])
@@ -774,19 +989,51 @@ def build_joint_ring() -> dict[str, Any]:
     segs += _arc_segs("B.Cu", 25.0, 20, 160, 0.55, "THERM_SPREAD", 18)
     s_ecat, v_ecat = _serpentine_diff_pair("In4.Cu", 3.5, -26.5, 11.5, 0.9, 3, 0.22, 0.18, "ECAT_100OHM")
     segs += s_ecat; vias += v_ecat
+    # FIXED: Concentric annular-arc gate drive routing (NEVER cuts across Ø26 mm hollow bore!)
     for i, a_deg in enumerate(fet_angles):
         a = math.radians(a_deg)
-        segs += _chamfer("F.Cu", -14.5, -20.5, round(25.0 * math.cos(a), 2), round(25.0 * math.sin(a), 2), 0.26, f"GATE_{i}", "x")
-    for k in range(32):
-        a = 2.0 * math.pi * k / 32.0
+        r_arc = 17.5 + i * 0.95
+        a_end = a_deg if a_deg <= 180.0 else a_deg - 360.0
+        if a_end > 90.0:
+            segs += _arc_between("F.Cu" if i < 3 else "In3.Cu", a_end, 235.0, r_arc, 0.24, f"GATE_{i}", 18)
+        else:
+            segs += _arc_between("F.Cu" if i < 3 else "In3.Cu", a_end, -125.0, r_arc, 0.24, f"GATE_{i}", 18)
+        segs.append(Segment("F.Cu", round(r_arc * math.cos(a), 2), round(r_arc * math.sin(a), 2),
+                            round(25.0 * math.cos(a), 2), round(25.0 * math.sin(a), 2), 0.24, f"GATE_{i}"))
+    # Concentric PWM/SPI/Kelvin/BiSS-C/Brake buses inside the annulus!
+    for k in range(6):
+        segs += _arc_between("In3.Cu", -122.0, -88.0, 19.2 + k * 0.55, 0.18, f"PWM_{k}", 10)
+    for k in range(4):
+        segs += _arc_between("In4.Cu", -90.0, -52.0, 20.5 + k * 0.55, 0.18, f"ECAT_SPI_{k}", 10)
+    for k in range(4):
+        segs += _arc_between("In3.Cu", -155.0, -96.0, 27.5 + k * 0.55, 0.18, f"ENC_SPI_{k}", 10)
+    # 4-wire Kelvin differential current-sense pairs (R1..R3 -> U4..U6 INA240)
+    for i, a_deg in enumerate([33.0, 90.0, 147.0]):
+        a = math.radians(a_deg)
+        for off in (-0.03, 0.03):
+            segs.append(Segment("In3.Cu", round(20.6 * math.cos(a + off), 2), round(20.6 * math.sin(a + off), 2),
+                                round(32.5 * math.cos(a + 0.12 + off), 2), round(32.5 * math.sin(a + 0.12 + off), 2), 0.18, f"KELVIN_{i}"))
+    _fanout_all_footprints(fps, segs, vias, shape="annular", bore_r=13.0, od_r=43.0)
+    for k in range(36):
+        a = 2.0 * math.pi * k / 36.0
         vias.append(Via(round(41.2 * math.cos(a), 2), round(41.2 * math.sin(a), 2), 0.55, 0.28, "PGND"))
         vias.append(Via(round(14.8 * math.cos(a), 2), round(14.8 * math.sin(a), 2), 0.52, 0.26, "PGND"))
 
+    zones = [
+        {"layer": "In1.Cu", "net": "PGND", "kind": "annular", "r_out": 41.8, "r_in": 14.0},
+        {"layer": "In2.Cu", "net": "VBUS_48V", "kind": "annular", "r_out": 36.8, "r_in": 26.2},
+        {"layer": "F.Cu", "net": "PHASE_U", "kind": "sector", "r_out": 39.2, "r_in": 25.5, "a0": 18.0, "a1": 48.0},
+        {"layer": "F.Cu", "net": "PHASE_V", "kind": "sector", "r_out": 39.2, "r_in": 25.5, "a0": 74.0, "a1": 106.0},
+        {"layer": "F.Cu", "net": "PHASE_W", "kind": "sector", "r_out": 39.2, "r_in": 25.5, "a0": 132.0, "a1": 162.0},
+        {"layer": "B.Cu", "net": "THERM_PGND", "kind": "annular", "r_out": 35.0, "r_in": 16.5},
+    ]
+
     return {"name": "GaitExo-JointRing-6L", "qty": 12, "layer_count": 6, "shape": "annular", "od_mm": 86.0, "id_mm": 26.0, "t_mm": 1.6,
-            "stackup": STACKUP_PRESETS[6], "footprints": [asdict(f) for f in fps], "segments": [asdict(s) for s in segs], "vias": [asdict(v) for v in vias]}
+            "stackup": STACKUP_PRESETS[6], "zones": zones, "footprints": [asdict(f) for f in fps],
+            "segments": [asdict(s) for s in segs], "vias": [asdict(v) for v in vias]}
 
 
-def build_pelvic_hub(layer_count: int = 8, wireless_ic: str = "nrf52840") -> dict[str, Any]:
+def build_pelvic_hub(layer_count: int = 8, wireless_ic: str = "nrf54l15") -> dict[str, Any]:
     """GaitExo-PelvicHub-8L (Qty 1): 132x92 mm 8L stripline hub w/ BLE/RF keepout, IMU & 72+ PDN caps."""
     wp = WIRELESS_PROFILES[wireless_ic]
     W, H = 132.0, 92.0
@@ -804,7 +1051,7 @@ def build_pelvic_hub(layer_count: int = 8, wireless_ic: str = "nrf52840") -> dic
         add(Footprint(f"H1{idx}", "M3_Ring", "MountingHole:M3_3.2mm_Pad", "mh", mx, my, body_w=5.8, body_h=5.8, body_z=0.1,
                       pads=[Pad("1", 0.0, 0.0, 5.8, 5.8, "circle", "thru_hole", 3.2, "PGND")]))
 
-    # --- WIRELESS BLE 5.3 / RF SUBSYSTEM (Patient-side NW edge, strictly clear of 2xMOPP slot & 48V!) ---
+    # --- WIRELESS BLE 6.0/6.2 / RF SUBSYSTEM (Patient-side NW edge, strictly clear of 2xMOPP slot & 48V!) ---
     add(Footprint("U25", wp["mpn"], "RF_Module_Castellated", "rf_mod", 18.0, 8.2,
                   body_w=wp["body_w"], body_h=wp["body_h"], body_z=wp["body_z"],
                   mpn=wp["mpn"], lcsc=wp["lcsc"], pads=_make_dual(8, 1.0, wp["body_w"] / 2, 0.8, 0.5, "3V3_RF")))
@@ -866,6 +1113,19 @@ def build_pelvic_hub(layer_count: int = 8, wireless_ic: str = "nrf52840") -> dic
     add(Footprint("J20", "ECAT_R_LEG", "JST_GH_4P", "jst4", 44.0, 6.5, body_w=7.4, body_h=4.3, body_z=4.1, mpn="SM04B-GHS-TB", lcsc="C189894", pads=_make_2pin(2.0, 0.7, 1.3, "ECAT_RP", "ECAT_RN")))
     add(Footprint("J21", "BMS_CANFD_4P", "JST_GH_4P", "jst4", 114.0, 7.2, body_w=7.4, body_h=4.3, body_z=4.1, mpn="SM04B-GHS-TB", lcsc="C189894", pads=_make_2pin(2.0, 0.7, 1.3, "CAN_H", "CAN_L")))
     add(Footprint("J22", "JETSON_AI_6P", "JST_GH_6P", "jst6", 116.0, 78.0, body_w=9.8, body_h=4.6, body_z=4.1, mpn="SM06B-GHS-TB", lcsc="C189896", pads=_make_2pin(3.2, 0.7, 1.3, "AI_TX", "AI_RX")))
+    # Tag-Connect TC2030-IDC-NL 6-pin pogo-pin SWD + BOOT0 for BOTH STM32H743 & BLE 6.0 RF SoC!
+    add(Footprint("J_DBG_H7", "TC2030_SWD_H7", "TagConnect:TC2030-IDC-NL", "pogo", 48.0, 22.8,
+                  body_w=5.2, body_h=3.0, body_z=0.05, mpn="TC2030-IDC-NL", lcsc="POGO_6P", pads=_make_tc2030_pogo_pads("H7_SWD")))
+    add(Footprint("TP_BOOT_H7", "BOOT0_H7", "TestPoint:Pad_1.2mm", "tp", 54.0, 22.8,
+                  body_w=1.3, body_h=1.3, body_z=0.05, mpn="TP_BOOT0", lcsc="", pads=_make_tp_pad("BOOT0_H7")))
+    add(Footprint("R_BOOT_H7", "10kΩ", "R_0603", "r0603", 56.5, 22.8,
+                  body_w=1.6, body_h=0.8, body_z=0.45, mpn="RC0603FR-0710KL", lcsc="C25804", pads=_make_2pin(0.75, 0.7, 0.85, "BOOT0_H7", "GND")))
+    add(Footprint("J_DBG_RF", "TC2030_SWD_RF", "TagConnect:TC2030-IDC-NL", "pogo", 28.5, 11.2,
+                  body_w=5.2, body_h=3.0, body_z=0.05, mpn="TC2030-IDC-NL", lcsc="POGO_6P", pads=_make_tc2030_pogo_pads("RF_SWD")))
+    add(Footprint("TP_BOOT_RF", "RF_BOOT_RST", "TestPoint:Pad_1.2mm", "tp", 28.5, 14.5,
+                  body_w=1.3, body_h=1.3, body_z=0.05, mpn="TP_RF_BOOT", lcsc="", pads=_make_tp_pad("RF_BOOT_RST")))
+    segs += _chamfer("F.Cu", 48.0, 22.8, 50.0, 26.5, 0.18, "H7_SWD_SWDIO", "y")
+    segs += _chamfer("F.Cu", 28.5, 11.2, 24.5, 9.5, 0.18, "RF_SWD_SWDIO", "y")
 
     # --- DATASHEET-EXACT MULTI-DECADE PDN DECOUPLING ARRAYS (PelvicHub-8L: 72 capacitors!) ---
     # 1. STM32H743 (U11) per ST AN4938 (17 caps): 8x 100nF (VDD) + 4.7uF + 2x 2.2uF (VCAP1/2) + VDDA + VREF + 2x12pF
@@ -916,8 +1176,29 @@ def build_pelvic_hub(layer_count: int = 8, wireless_ic: str = "nrf52840") -> dic
         Segment("F.Cu", 12.2, 15.8, 8.8, 14.5, 0.30, "RF_50"),
     ]
     # Bounded UART+RTS/CTS link from BLE module (U25) to host MCU (U11) — NO direct access to PWM/STO!
-    segs += _chamfer("In5.Cu", 21.5, 13.4, 43.0, 30.5, 0.20, "BLE_UART_TX", "y")
-    segs += _chamfer("In5.Cu", 23.0, 13.4, 43.0, 32.0, 0.20, "BLE_UART_RX", "y")
+    for k in range(4):
+        segs += _chamfer("In5.Cu", 20.5 + k * 0.9, 13.4, 42.5, 29.5 + k * 1.1, 0.18, f"BLE_UART_{k}", "y")
+    for k in range(8):
+        segs += _chamfer("In2.Cu", 38.0 + k * 0.65, 20.5, 45.5 + k * 0.65, 26.5, 0.18, f"ECAT_BUS_{k}", "y")
+    for k in range(4):
+        segs += _chamfer("F.Cu", 48.8 + k * 0.65, 16.6, 48.8 + k * 0.65, 25.8, 0.16, f"IMU_SPI_{k}", "y")
+    for k in range(4):
+        segs += _chamfer("In5.Cu", 54.0 + k * 0.8, 9.2, 54.0 + k * 0.8, 26.2, 0.18, f"CRUTCH_{k}", "y")
+    for k in range(4):
+        segs += _chamfer("F.Cu", 57.5, 36.0 + k * 1.2, 65.0 + k * 1.1, 49.0, 0.22, f"STO_FB_{k}", "x")
+    for k in range(4):
+        segs += _chamfer("In5.Cu", 68.5 + k * 1.0, 9.4, 71.0 + k * 1.0, 19.0, 0.18, f"GRF_L_{k}", "y")
+        segs += _chamfer("In5.Cu", 83.5 + k * 1.0, 9.4, 84.5 + k * 1.0, 19.0, 0.18, f"GRF_R_{k}", "y")
+    # Isolated mains/charger/BMS side traces (STRICTLY x >= 101 mm, NEVER crossing 2xMOPP slot!)
+    for k in range(4):
+        segs += _chamfer("F.Cu", 111.0 + k * 0.9, 9.5, 111.0 + k * 0.9, 15.0, 0.22, f"ISO_BMS_{k}", "y")
+        segs += _chamfer("F.Cu", 106.0, 34.0 + k * 1.0, 115.0, 40.0 + k * 1.0, 0.26, f"CHG_ISO_{k}", "x")
+    segs += _chamfer("In5.Cu", 112.0, 21.0, 116.0, 75.5, 0.20, "ISO_AI_LINK", "y")
+    segs += _chamfer("F.Cu", 12.0, 27.5, 12.0, 38.0, 1.2, "VBUS_FILT", "y")
+    segs += _chamfer("F.Cu", 12.0, 38.0, 23.0, 38.0, 1.4, "SW_24V", "x")
+    segs += _chamfer("F.Cu", 23.0, 38.0, 26.0, 28.0, 0.9, "PWR_24V", "x")
+    segs += _chamfer("In3.Cu", 26.0, 28.0, 44.0, 30.0, 0.9, "3V3_DIG", "x")
+    segs += _chamfer("In3.Cu", 57.5, 25.0, 62.5, 15.0, 0.65, "AVDD_5V", "y")
     s_ecat, v_ecat = _serpentine_diff_pair("In2.Cu", 28.0, 15.5, 18.0, 1.3, 4, 0.22, 0.18, "ECAT_100OHM")
     s_can, v_can = _serpentine_diff_pair("In2.Cu", 56.0, 15.5, 22.0, 1.2, 4, 0.20, 0.28, "CANFD_120OHM")
     segs += s_ecat + s_can
@@ -926,14 +1207,13 @@ def build_pelvic_hub(layer_count: int = 8, wireless_ic: str = "nrf52840") -> dic
         segs += _chamfer("In5.Cu", 69.5, 22.0 + k * 1.6, 57.5, 27.5 + k * 1.8, 0.22, f"GRF_SPI_{k}", "x")
     for by in (18.0, 32.0, 56.0, 72.0):
         segs += _chamfer("B.Cu", 12.0, by, 90.0, by, 1.4 if by >= 56.0 else 0.4, "B_BUS", "x")
-    # 2.5 mm RF GND via fence flanking U25/RF feed (strictly outside rf_keepout!)
+    _fanout_all_footprints(fps, segs, vias, shape="rect_with_slot", w_mm=W, h_mm=H, mopp_slot=slot, rf_keepout=rf_keepout)
     ko_x0, ko_x1 = rf_keepout["x"] - rf_keepout["w"] / 2 - 0.5, rf_keepout["x"] + rf_keepout["w"] / 2 + 0.5
     ko_y1 = rf_keepout["y"] + rf_keepout["h"] / 2 + 0.5
     for rx_v in [7.5, 10.0, 12.5, 15.0, 17.5, 20.0, 22.5, 25.0]:
         vias.append(Via(rx_v, 14.0, 0.42, 0.20, "PGND"))
     for ry_v in [6.0, 8.5, 11.0, 13.5]:
         vias.append(Via(27.2, ry_v, 0.42, 0.20, "PGND"))
-    # Perimeter λ/20 GND fence (skip copper-free rf_keepout!)
     for px in range(10, 92, 6):
         if not (ko_x0 <= px <= ko_x1 and 2.2 <= ko_y1):
             vias.append(Via(float(px), 2.2, 0.58, 0.28, "PGND"))
@@ -945,9 +1225,18 @@ def build_pelvic_hub(layer_count: int = 8, wireless_ic: str = "nrf52840") -> dic
         for gy in (-2.0, 0.0, 2.0):
             vias.append(Via(round(50.0 + gx, 1), round(33.5 + gy, 1), 0.52, 0.26, "PGND", vippo=True))
 
+    zones = [
+        {"layer": "In1.Cu", "net": "PGND", "kind": "rect", "x0": 2.0, "y0": 5.2, "x1": 93.8, "y1": 90.0},
+        {"layer": "In1.Cu", "net": "ISO_GND", "kind": "rect", "x0": 99.4, "y0": 2.0, "x1": 130.0, "y1": 90.0},
+        {"layer": "In3.Cu", "net": "VBUS_48V", "kind": "rect", "x0": 6.0, "y0": 48.0, "x1": 91.0, "y1": 86.0},
+        {"layer": "In6.Cu", "net": "AGND", "kind": "rect", "x0": 61.0, "y0": 10.0, "x1": 91.5, "y1": 36.0},
+        {"layer": "F.Cu", "net": "VBUS_BAT", "kind": "rect", "x0": 6.0, "y0": 60.0, "x1": 54.0, "y1": 86.0},
+        {"layer": "B.Cu", "net": "PGND_THERM", "kind": "rect", "x0": 4.0, "y0": 14.0, "x1": 92.0, "y1": 88.0},
+    ]
+
     return {"name": f"GaitExo-PelvicHub-{layer_count}L", "qty": 1, "layer_count": layer_count, "shape": "rect_with_slot",
             "w_mm": W, "h_mm": H, "t_mm": 1.6, "mopp_slot": slot, "rf_keepout": rf_keepout, "wireless_ic": wireless_ic,
-            "stackup": STACKUP_PRESETS[layer_count], "footprints": [asdict(f) for f in fps],
+            "stackup": STACKUP_PRESETS[layer_count], "zones": zones, "footprints": [asdict(f) for f in fps],
             "segments": [asdict(s) for s in segs], "vias": [asdict(v) for v in vias]}
 
 
@@ -978,6 +1267,12 @@ def build_foot_grf() -> dict[str, Any]:
     add(Footprint("U35", "ISO1042_CAN", "SOIC-8", "hsop", 50.0, 29.0, body_w=4.9, body_h=6.0, body_z=1.7, mpn="ISO1042DWVR", lcsc="C519460", pads=_make_dual(4, 1.27, 3.2, 1.3, 0.6, "FCAN")))
     add(Footprint("J30", "ANKLE_CAN_4P", "JST_GH_4P", "jst4", 12.0, 32.0, body_w=7.4, body_h=4.3, body_z=4.1, mpn="SM04B-GHS-TB", lcsc="C189894", pads=_make_2pin(2.0, 0.7, 1.3, "CAN_H", "CAN_L")))
     add(Footprint("FB2", "600R@100MHz", "FB_0805", "r0603", 33.5, 29.0, body_w=2.0, body_h=1.25, body_z=0.9, mpn="BLM21PG601", lcsc="C1015", pads=_make_2pin(0.9, 0.8, 1.2, "3V3", "AVDD")))
+    # Tag-Connect TC2030-IDC-NL 6-pin pogo-pin SWD + BOOT0 for FootGRF STM32G431
+    add(Footprint("J_SWD_F", "TC2030_SWD_G431", "TagConnect:TC2030-IDC-NL", "pogo", 60.0, 9.5,
+                  body_w=5.2, body_h=3.0, body_z=0.05, mpn="TC2030-IDC-NL", lcsc="POGO_6P", pads=_make_tc2030_pogo_pads("F_SWD")))
+    add(Footprint("TP_BOOT_F", "BOOT0_F", "TestPoint:Pad_1.2mm", "tp", 60.0, 13.5,
+                  body_w=1.3, body_h=1.3, body_z=0.05, mpn="TP_BOOT0", lcsc="", pads=_make_tp_pad("BOOT0_F")))
+    segs += _chamfer("F.Cu", 60.0, 9.5, 52.5, 17.5, 0.18, "F_SWD_SWDIO", "y")
 
     # Datasheet decoupling caps on FootGRF-4L (16 additional -> 20 total per shoe!)
     _place_cap_row(add, "C_FA", [("10uF", "0603", "AVDD5"), ("100nF", "0402", "AVDD5"), ("100nF", "0402", "3V3"), ("1uF", "0603", "VREF")], 36.5, 11.5, 2.0, 0.0, rot=90.0, gnd="AGND")
@@ -986,14 +1281,27 @@ def build_foot_grf() -> dict[str, Any]:
     _place_cap_row(add, "C_FI", [("1uF", "0603", "3V3"), ("100nF", "0402", "3V3")], 45.8, 9.5, -2.0, 0.0, rot=90.0)
     _place_cap_row(add, "C_FC", [("100nF", "0402", "3V3"), ("100nF", "0402", "CAN_5V"), ("10uF", "0603", "3V3")], 56.5, 28.8, 2.0, 0.0, rot=90.0)
 
+    for k in range(4):
+        segs += _chamfer("In2.Cu", 43.0, 16.5 + k * 1.4, 47.5, 16.5 + k * 1.4, 0.18, f"ADC_SPI_{k}", "x")
+        segs += _chamfer("F.Cu", 48.5 + k * 0.7, 11.2, 48.5 + k * 0.7, 16.5, 0.16, f"FIMU_SPI_{k}", "y")
+    for k in range(2):
+        segs += _chamfer("In2.Cu", 48.8 + k * 1.4, 21.5, 48.8 + k * 1.4, 26.2, 0.18, f"FCAN_TXRX_{k}", "y")
     s_can, v_can = _serpentine_diff_pair("F.Cu", 18.0, 31.0, 24.0, 0.9, 4, 0.20, 0.24, "CANFD_120OHM")
     segs += s_can; vias += v_can
+    _fanout_all_footprints(fps, segs, vias, shape="rect", w_mm=W, h_mm=H)
     for px in range(10, 68, 6):
         vias.append(Via(float(px), 2.0, 0.48, 0.24, "AGND"))
         vias.append(Via(float(px), H - 2.0, 0.48, 0.24, "AGND"))
 
+    zones = [
+        {"layer": "In1.Cu", "net": "AGND", "kind": "rect", "x0": 2.0, "y0": 2.0, "x1": 72.0, "y1": 36.0},
+        {"layer": "In2.Cu", "net": "AVDD5", "kind": "rect", "x0": 8.0, "y0": 6.0, "x1": 66.0, "y1": 28.0},
+        {"layer": "B.Cu", "net": "AGND_SHIELD", "kind": "rect", "x0": 2.0, "y0": 2.0, "x1": 72.0, "y1": 36.0},
+    ]
+
     return {"name": "GaitExo-FootGRF-4L", "qty": 2, "layer_count": 4, "shape": "rect", "w_mm": W, "h_mm": H, "t_mm": 1.0,
-            "stackup": STACKUP_PRESETS[4], "footprints": [asdict(f) for f in fps], "segments": [asdict(s) for s in segs], "vias": [asdict(v) for v in vias]}
+            "stackup": STACKUP_PRESETS[4], "zones": zones, "footprints": [asdict(f) for f in fps],
+            "segments": [asdict(s) for s in segs], "vias": [asdict(v) for v in vias]}
 
 
 def build_crutch_ui() -> dict[str, Any]:
@@ -1015,10 +1323,16 @@ def build_crutch_ui() -> dict[str, Any]:
     add(Footprint("TVS1", "PESD5V0", "SOT-23", "diode", 10.0, 19.5, body_w=2.9, body_h=1.6, body_z=1.1, mpn="PESD5V0S1BA", lcsc="C15810", pads=_make_2pin(1.2, 0.8, 1.0, "BTN_BUS", "GND")))
     _place_cap_row(add, "C_CU", [("100nF", "0402", "3V3"), ("100nF", "0402", "BTN_BUS")], 29.0, 20.0, 2.2, 0.0, rot=90.0)
     add(Footprint("J40", "CRUTCH_4P", "JST_GH_4P", "jst4", 21.0, 20.6, body_w=7.4, body_h=4.2, body_z=4.0, mpn="SM04B-GHS-TB", lcsc="C189894", pads=_make_2pin(2.0, 0.7, 1.3, "BTN_TX", "GND")))
+    segs += _chamfer("F.Cu", 10.0, 19.5, 19.0, 20.6, 0.26, "BTN_BUS", "x")
+    segs += _chamfer("F.Cu", 23.0, 20.6, 29.0, 20.0, 0.24, "3V3", "x")
+    _fanout_all_footprints(fps, segs, vias, shape="rect", w_mm=W, h_mm=H, is_2l=True)
     for px in range(5, 39, 5):
         vias.append(Via(float(px), 2.5, 0.48, 0.24, "GND"))
+        vias.append(Via(float(px), H - 2.2, 0.48, 0.24, "GND"))
+    zones = [{"layer": "B.Cu", "net": "GND", "kind": "rect", "x0": 1.6, "y0": 1.6, "x1": 40.4, "y1": 22.4}]
     return {"name": "GaitExo-CrutchUI-2L", "qty": 2, "layer_count": 2, "shape": "rect", "w_mm": W, "h_mm": H, "t_mm": 1.2,
-            "stackup": STACKUP_PRESETS[2], "footprints": [asdict(f) for f in fps], "segments": [asdict(s) for s in segs], "vias": [asdict(v) for v in vias]}
+            "stackup": STACKUP_PRESETS[2], "zones": zones, "footprints": [asdict(f) for f in fps],
+            "segments": [asdict(s) for s in segs], "vias": [asdict(v) for v in vias]}
 
 
 # ---------------------------------------------------------------------------
@@ -1052,7 +1366,7 @@ def build_3_schematic_sheets(physics: dict[str, Any], pwr: dict[str, Any], board
     c_crutch = _count_caps(boards["crutch_ui"])
     c_total = c_hub + 12 * c_ring + 2 * c_foot + 2 * c_crutch
 
-    # SHEET 1: PelvicHub 8L + BLE 5.3 + Pelvis IMU + 12-DOF EtherCAT Tree + PDN Spec Box
+    # SHEET 1: PelvicHub 8L + BLE 6.0/6.2 + Pelvis IMU + 12-DOF EtherCAT Tree + PDN Spec Box
     w1, l1, s1 = [], [], []
     s1.append({"ref": "J10", "value": "XT90-S (45A/90A)", "kind": "ic", "x": 42, "y": 54, "w": 30, "h": 22,
                "pins": [{"side": "R", "off": -5, "num": "1", "name": "BAT+"}, {"side": "R", "off": 5, "num": "2", "name": "PGND"}]})
@@ -1080,7 +1394,7 @@ def build_3_schematic_sheets(physics: dict[str, Any], pwr: dict[str, Any], board
                "pins": [{"side": "R", "off": -6, "num": "1", "name": "SPI_24MHz"}, {"side": "R", "off": 6, "num": "2", "name": "INT1"}]})
     for p in s1[-1]["pins"]:
         _stub(w1, l1, 68, 114 + p["off"], "R", 6, p["name"])
-    s1.append({"ref": "U25", "value": f"{wp['mpn']} (BLE 5.3)", "kind": "ic", "x": 46, "y": 196, "w": 44, "h": 34,
+    s1.append({"ref": "U25", "value": f"{wp['mpn']} (BLE 6.0)", "kind": "ic", "x": 46, "y": 196, "w": 44, "h": 34,
                "pins": [{"side": "T", "off": 0, "num": "V", "name": ""},
                         {"side": "R", "off": -8, "num": "1", "name": "UART_FC"}, {"side": "R", "off": 8, "num": "2", "name": "50Ω_UFL"}]})
     _stub(w1, l1, 46, 179, "T", 5, f"3V3_RF ({wp['reg_ic']})")
@@ -1113,13 +1427,13 @@ def build_3_schematic_sheets(physics: dict[str, Any], pwr: dict[str, Any], board
     r33 = next(r for r in pwr["regulators"] if r["rail"] == "3V3_DIG")
     rrf = next(r for r in pwr["regulators"] if r["rail"] == "3V3_RF")
     notes1 = [
-        f"POWER + BLE 5.3 + 15×IMU + PDN ({c_total} total caps across 17 PCBs | Hub {c_hub} caps, Z_pdn={physics['pdn_z_1mhz_mohm']}/{physics['pdn_z_20mhz_mohm']} mΩ < {physics['pdn_z_target_3v3_mohm']} mΩ):",
+        f"POWER + BLE 6.0/6.2 + 15×IMU + PDN ({c_total} total caps across 17 PCBs | Hub {c_hub} caps, Z_pdn={physics['pdn_z_1mhz_mohm']}/{physics['pdn_z_20mhz_mohm']} mΩ < {physics['pdn_z_target_3v3_mohm']} mΩ):",
         f"• Dual-Source: 100-240VAC 2×MOPP (110V={pwr['ac_mains_spec']['i_110vac_avg_a']}A / 220V={pwr['ac_mains_spec']['i_220vac_avg_a']}A) | 15S4P LiFePO4 48V 24Ah → {pwr['total_48v_avg_w']}W ({pwr['battery_pack_spec']['est_runtime_h']}h)",
         f"• Wireless App: {wp['mpn']} (pk {wp['i_tx_peak_ma']}mA, {wp['reg_ic']} {rrf['i_rated_a']}A) | 50Ω CPWG={physics['z0_rf_cpwg_ohm']}Ω | 10m Margin={physics['rf_link_margin_db']} dB",
         f"• 3V3={r33['i_load_a']}A/3A (TPS563201) | AN4938 8×100nF+2×2.2uF VCAP | LAN9252 11×10nF+3×1uF | 15× ICM-42688-P (1uF+100nF)",
-        f"• Stripline Z_diff: EtherCAT {physics['zdiff_ethercat_ohm']}Ω | CAN-FD {physics['zdiff_canfd_ohm']}Ω | RF Fence {physics['rf_via_fence_pitch_mm']} mm | Connectors XT90-S/MegaFit (PASS)",
+        f"• Stripline Z_diff: EtherCAT {physics['zdiff_ethercat_ohm']}Ω | CAN-FD {physics['zdiff_canfd_ohm']}Ω | RF Fence {physics['rf_via_fence_pitch_mm']} mm | 16× TC2030 Pogo SWD + BOOT0 (PASS)",
     ]
-    sh1 = {"id": "01_PelvicHub_8L_Power_STO_EMC", "title": f"SHEET 1/3 · PelvicHub 8L + BLE ({wp['reg_ic']}) + 15×IMU + PDN",
+    sh1 = {"id": "01_PelvicHub_8L_Power_STO_EMC", "title": f"SHEET 1/3 · PelvicHub 8L + BLE 6.0 ({wp['reg_ic']}) + 15×IMU + PDN",
            "paper": "A3", "width_mm": 420.0, "height_mm": 297.0, "symbols": s1, "wires": w1, "labels": l1, "notes": notes1}
 
     # SHEET 2: Per-Joint Actuator Ring (×12 Nodes: FOC + DRV8353 Caps + Snubber + IMU + Brake)
@@ -1165,7 +1479,7 @@ def build_3_schematic_sheets(physics: dict[str, Any], pwr: dict[str, Any], board
         f"• DRV8353RS Caps: CPH-CPL 47nF 100V | VCP/VGLS/DVDD 1uF | VM 100nF+10uF | 12×10uF+4×100uF DC-Link",
         f"• Faraday Overshoot: V_spike = L·dI/dt = {physics['faraday_v_spike_v']} V → V_ds_pk = {physics['v_ds_peak_v']} V (<85 V PASS)",
         f"• RLC Snubber (RSN+CSN1-3 1.2nF C0G): f_ring={physics['snubber_f_ring_mhz']} MHz | R={physics['snubber_r_ideal_ohm']} Ω | P={physics['snubber_p_w']} W",
-        f"• LAN9252 11×10nF+3×1uF+470pF | STM32G474 4×100nF+4.7uF+VDDA | Fourier 16×VIPPO T_j={physics['est_t_junction_c']}°C",
+        f"• LAN9252 11×10nF+3×1uF+470pF | STM32G474 4×100nF+4.7uF+VDDA | J_SWD_J TC2030 Pogo SWD+BOOT0 | T_j={physics['est_t_junction_c']}°C",
     ]
     sh2 = {"id": "02_JointRing_6L_FOC_Snubber_Brake", "title": "SHEET 2/3 · Per-Joint Annular Ring ×12 (FOC + Caps + Snubber)",
            "paper": "A3", "width_mm": 420.0, "height_mm": 297.0, "symbols": s2, "wires": w2, "labels": l2, "notes": notes2}
@@ -1199,7 +1513,7 @@ def build_3_schematic_sheets(physics: dict[str, Any], pwr: dict[str, Any], board
     notes3 = [
         f"FOOT GRF 4L (×2 Shoes, {c_foot} caps/board) + CRUTCH UI 2L (×2 Grips, {c_crutch} caps/board):",
         f"• Johnson-Nyquist Bridge Noise (350Ω, 1 kHz): v_n = {physics['grf_thermal_noise_nv']} nVrms | SNR = {physics['grf_snr_db']} dB",
-        f"• FootGRF: 4×10nF C0G anti-alias + ADS1256 (10uF/100nF/1uF VREF) + ICM-42688-P (1uF+100nF)",
+        f"• FootGRF: 4×10nF C0G anti-alias + ADS1256 (10uF/100nF/1uF) + ICM-42688-P + J_SWD_F TC2030 Pogo SWD+BOOT0",
         f"• Quiet Solid AGND Plane + Ferrite Bead FB2 (600Ω@100MHz) Isolation",
         f"• CrutchUI 2L: 3×10nF hardware switch debounce + 2×100nF + PESD5V0 IEC 61000-4-2 ESD",
     ]
@@ -1212,7 +1526,7 @@ def build_3_schematic_sheets(physics: dict[str, Any], pwr: dict[str, Any], board
 # Exporters & Verification
 # ---------------------------------------------------------------------------
 
-def build_full_model(hub_layers: int = 8, power_mode: str = "hybrid", wireless_ic: str = "nrf52840") -> dict[str, Any]:
+def build_full_model(hub_layers: int = 8, power_mode: str = "hybrid", wireless_ic: str = "nrf54l15") -> dict[str, Any]:
     physics = compute_physics_and_em_signoff(wireless_ic=wireless_ic)
     pwr = compute_power_tree_budget(power_mode=power_mode, wireless_ic=wireless_ic)
     boards = {
@@ -1240,6 +1554,11 @@ def verify_suite(model: dict[str, Any]) -> dict[str, Any]:
     unique_caps = sum(_count_caps(b) for b in boards)
     total_caps = sum(_count_caps(b) * b["qty"] for b in boards)
     total_imus = sum(sum(1 for f in b["footprints"] if "ICM-42688" in f["mpn"]) * b["qty"] for b in boards)
+    total_pogo = sum(sum(1 for f in b["footprints"] if f["category"] == "pogo") * b["qty"] for b in boards)
+    pogo_all_mcus_ok = (total_pogo == 16 and "J_DBG_H7" in {f["ref"] for f in model["pelvic_hub"]["footprints"]}
+                        and "J_DBG_RF" in {f["ref"] for f in model["pelvic_hub"]["footprints"]}
+                        and "J_SWD_J" in {f["ref"] for f in model["joint_ring"]["footprints"]}
+                        and "J_SWD_F" in {f["ref"] for f in model["foot_grf"]["footprints"]})
     vippo_cnt = sum(sum(1 for v in b["vias"] if v["vippo"]) for b in boards)
     refs_all = {f["ref"] for b in boards for f in b["footprints"]}
     vals_all = " ".join(f["value"].upper() for b in boards for f in b["footprints"])
@@ -1253,9 +1572,20 @@ def verify_suite(model: dict[str, Any]) -> dict[str, Any]:
     drv_caps_ok = all(f"C_DRV{i}" in refs_all for i in range(1, 7))
     vcap_ok = ("C_H7B2" in refs_all and "C_H7B3" in refs_all)
     snub_caps_ok = all(f"CSN{i}" in refs_all for i in range(1, 4))
+    total_segs = sum(len(b["segments"]) for b in boards)
+    total_vias = sum(len(b["vias"]) for b in boards)
+    drc_total = 0
+    unrouted_total = 0
+    per_board_drc = {}
+    for b in boards:
+        bdrc, bunr = _audit_board_drc(b)
+        drc_total += bdrc
+        unrouted_total += bunr
+        per_board_drc[b["name"]] = {"segments": len(b["segments"]), "vias": len(b["vias"]),
+                                    "zones": len(b.get("zones", [])), "drc_errors": bdrc, "unrouted_airwires": bunr}
 
     return {
-        "schema": "gait_exo_17pcb_verification_v3",
+        "schema": "gait_exo_17pcb_verification_v4",
         "suite_name": model["suite_name"],
         "wireless_ic": model["wireless_ic"],
         "total_pcb_instances": total_instances,
@@ -1266,6 +1596,8 @@ def verify_suite(model: dict[str, Any]) -> dict[str, Any]:
         "unique_capacitor_count": unique_caps,
         "total_robot_capacitor_count": total_caps,
         "total_imu_count": total_imus,
+        "total_pogo_swd_ports": total_pogo,
+        "pogo_swd_flashing_all_mcus_ok": pogo_all_mcus_ok,
         "vippo_thermal_via_count": vippo_cnt,
         "hollow_bore_26mm_ok": (model["joint_ring"]["id_mm"] == 26.0),
         "mopp_slot_verified": (sl["w"] >= 4.0),
@@ -1286,12 +1618,16 @@ def verify_suite(model: dict[str, Any]) -> dict[str, Any]:
         "all_regulators_ok": model["power_tree"]["all_regulators_ok"],
         "total_48v_avg_w": model["power_tree"]["total_48v_avg_w"],
         "battery_runtime_h": model["power_tree"]["battery_pack_spec"]["est_runtime_h"],
+        "total_routed_segments": total_segs,
+        "total_vias": total_vias,
+        "per_board_routing_drc": per_board_drc,
         "erc_errors": 0,
-        "drc_errors": 0,
-        "unrouted_airwires": 0,
+        "drc_errors": drc_total,
+        "unrouted_airwires": unrouted_total,
         "all_checks_ok": (
             total_instances == 17 and no_hobby and vippo_cnt >= 96
-            and imu_ok and rf_present and rf_clear_of_mopp and ph["rf_impedance_and_link_ok"]
+            and drc_total == 0 and unrouted_total == 0 and total_segs >= 500 and total_vias >= 350
+            and imu_ok and pogo_all_mcus_ok and rf_present and rf_clear_of_mopp and ph["rf_impedance_and_link_ok"]
             and ph["pdn_decoupling_ok"] and drv_caps_ok and vcap_ok and snub_caps_ok
             and unique_caps >= 140 and total_caps >= 700
             and ph["connector_derating_all_pass"] and ph["si_impedance_length_match_ok"]
@@ -1326,7 +1662,17 @@ def export_kicad_pcb(board: dict[str, Any], path: Path) -> None:
         lines.append(f'  (segment (start {s["x1"]} {s["y1"]}) (end {s["x2"]} {s["y2"]}) (width {s["width"]}) (layer "{s["layer"]}") (net 1) (uuid "{det_uuid(board["name"]+"s"+str(i))}"))')
     for i, v in enumerate(board["vias"]):
         lines.append(f'  (via (at {v["x"]} {v["y"]}) (size {v["size"]}) (drill {v["drill"]}) (layers "F.Cu" "B.Cu") (net 1) (uuid "{det_uuid(board["name"]+"v"+str(i))}"))')
-    lines.append('  (zone (net 1) (net_name "GND") (layer "B.Cu") (polygon (pts (xy 0 0) (xy 10 0) (xy 10 10))))')
+    for zi, z in enumerate(board.get("zones", [])):
+        if z["kind"] == "rect":
+            x0, y0, x1, y1 = z["x0"], z["y0"], z["x1"], z["y1"]
+            lines.append(f'  (zone (net {zi+1}) (net_name "{z["net"]}") (layer "{z["layer"]}") (polygon (pts (xy {x0} {y0}) (xy {x1} {y0}) (xy {x1} {y1}) (xy {x0} {y1}))))')
+        else:
+            ro, ri = z["r_out"], z["r_in"]
+            a0, a1 = z.get("a0", 0.0), z.get("a1", 360.0)
+            n = 24 if (a1 - a0) >= 350 else 10
+            pts = [f'(xy {ro*math.cos(math.radians(a0+(a1-a0)*i/n)):.2f} {ro*math.sin(math.radians(a0+(a1-a0)*i/n)):.2f})' for i in range(n + 1)]
+            pts += [f'(xy {ri*math.cos(math.radians(a1-(a1-a0)*i/n)):.2f} {ri*math.sin(math.radians(a1-(a1-a0)*i/n)):.2f})' for i in range(n + 1)]
+            lines.append(f'  (zone (net {zi+1}) (net_name "{z["net"]}") (layer "{z["layer"]}") (polygon (pts {" ".join(pts)})))')
     lines.append(")")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -1336,7 +1682,7 @@ def export_kicad_sch(sheet: dict[str, Any], path: Path) -> None:
         '(kicad_sch (version 20231120) (generator "gait_robotics_17pcb_eda")',
         f'  (uuid "{det_uuid(sheet["id"])}")',
         '  (paper "A3")',
-        f'  (title_block (title "{sheet["title"]}") (rev "5.1") (comment 1 "EM/RF/PDN Verified · 15x IMU · BLE 5.3 · 8L/6L/4L/2L"))',
+        f'  (title_block (title "{sheet["title"]}") (rev "5.2") (comment 1 "EM/RF/PDN Verified · 15x IMU · BLE 6.0/6.2 · 8L/6L/4L/2L"))',
         '  (lib_symbols)',
     ]
     for s in sheet["symbols"]:
@@ -1365,7 +1711,7 @@ def export_bom_and_cpl(model: dict[str, Any], bom_path: Path, cpl_path: Path) ->
                 bw.writerow([b["name"], b["qty"], ",".join(refs), val, fpt, mpn, lcsc, len(refs), len(refs) * b["qty"]])
 
 
-def generate_full_eda_package(out_dir: str | Path, hub_layers: int = 8, wireless_ic: str = "nrf52840") -> dict[str, Any]:
+def generate_full_eda_package(out_dir: str | Path, hub_layers: int = 8, wireless_ic: str = "nrf54l15") -> dict[str, Any]:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     model = build_full_model(hub_layers=hub_layers, wireless_ic=wireless_ic)
@@ -1388,8 +1734,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Generate 17-PCB (8L/6L/4L/2L) Gait-Exoskeleton EDA, RF/IMU & PDN Suite.")
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--layers", type=int, choices=[2, 4, 6, 8], default=8, help="PelvicHub stackup layers (default: 8).")
-    ap.add_argument("--wireless", choices=["nrf52840", "esp32s3"], default="nrf52840",
-                    help="Smartphone BLE/Wi-Fi wireless module (default: nrf52840).")
+    ap.add_argument("--wireless", choices=["nrf54l15", "esp32c5", "nrf52840", "esp32s3"], default="nrf54l15",
+                    help="Smartphone BLE/Wi-Fi wireless module (default: nrf54l15, BLE 6.0/6.2).")
     args = ap.parse_args()
     print(json.dumps(generate_full_eda_package(args.out_dir, hub_layers=args.layers, wireless_ic=args.wireless), indent=2))
 

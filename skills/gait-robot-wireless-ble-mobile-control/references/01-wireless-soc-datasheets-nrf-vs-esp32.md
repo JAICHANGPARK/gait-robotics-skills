@@ -4,20 +4,22 @@
 
 ---
 
-## 1. 데이터시트 핵심 전기·RF 사양 비교
+## 1. 데이터시트 핵심 전기·RF 사양 비교 (Bluetooth SIG 최신 v6.0 / v6.1 / v6.2 반영)
 
-| 항목 | **`nRF5340` (`NORA-B10`)** | **`nRF52840` (`MDBT50Q`)** | **`ESP32-C6` (`WROOM-1`)** | **`ESP32-S3` (`WROOM-1`)** |
-| :--- | :--- | :--- | :--- | :--- |
-| **통신 프로토콜** | BLE 5.3 / Thread / Zigbee | BLE 5.3 / Thread / Zigbee | Wi-Fi 6 + BLE 5.3 + 802.15.4 | Wi-Fi 4 + BLE 5.0 |
-| **CPU / 메모리** | Dual Cortex-M33 (`128/64 MHz`), `1 MB` Flash / `512 KB` RAM | Cortex-M4F (`64 MHz`), `1 MB` Flash / `256 KB` RAM | RISC-V (`160 MHz`), `4–8 MB` 모듈 Flash | Dual LX7 (`240 MHz`), `8–16 MB` Flash / PSRAM 옵션 |
-| **동작 전압** | `1.7–5.5 V` (`VDDH`) | `1.7–5.5 V` (`VDDH`) | `3.0–3.6 V` | `3.0–3.6 V` |
-| **BLE TX 피크 (`0 dBm`)** | **`3.2 mA`** (DC/DC @ 3 V) | **`4.8 mA`** (DC/DC @ 3 V) | `130 mA` | `187 mA` |
-| **BLE TX 피크 (최대 출력)** | **`4.7 mA`** (`+3 dBm`) | **`14.8 mA`** (`+8 dBm`) | **`309 mA`** (`+19 dBm`) | **`344 mA`** (`+20 dBm`, Wi-Fi 버스트 `~500 mA`) |
-| **RX 수신 전류** | `~2.7 mA` | `~4.6 mA` | `~65–80 mA` | `~85–95 mA` |
-| **On-Chip Balun** | 내장 (단일 종단 `50 Ω` + `π`-매치) | 내장 (단일 종단 `50 Ω` + `π`-매치) | 모듈 내부 통합(Bare SoC는 외장 필터) | 모듈 내부 통합(Bare SoC는 외장 필터) |
-| **사전 인증 모듈 장점** | FCC/CE/KC/TELEC 모듈 인증 | 소형 모듈 다수(저전력 최강) | Wi-Fi 6 + BLE 통합 저비용 | 고속 Wi-Fi 로그·OTA 스테이징 |
+> **Bluetooth SIG 공식 표준 타임라인:** **v6.0**(2024.09, Channel Sounding cm급 정밀 측위) · **v6.1**(2025.05, Randomized RPA 프라이버시) · **v6.2**(2025.11, **`375 µs` 초저지연 연결 간격**·Channel Sounding 보안 강화).
 
-> **선택 원칙:** 배터리 수명이 최우선인 **경량 일상 착용기(`< 3 kg`) / 순수 BLE 제어**는 **`nRF5340` / `nRF52840`**, 병원 내 **Wi-Fi 클라우드 로그·빠른 대용량 OTA**가 필요하면 **`ESP32-S3` / `ESP32-C6`**가 적합합니다. (차세대 `nRF54L15`는 초소형·초저전력 BLE 5.4 옵션으로 검토 가능합니다.)
+| 항목 | **`nRF54L15` (`NORA-B206` / `BL54L15`)** ⭐ | **`ESP32-C5` (`WROOM-1-N8`)** ⭐ | **`nRF5340` (`NORA-B10`)** | **`nRF52840` (`MDBT50Q`)** | **`ESP32-C6` (`WROOM-1`)** | **`ESP32-S3` (`WROOM-1`)** |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **통신 프로토콜** | **BLE 6.0 / 6.1 / 6.2** / Channel Sounding / 802.15.4 | **Dual-Band Wi-Fi 6 (2.4/5 GHz) + BLE 6.0** | BLE 5.3 / Thread / Zigbee | BLE 5.3 / Thread / Zigbee | Wi-Fi 6 (2.4 GHz) + BLE 5.3/6.0 | Wi-Fi 4 + BLE 5.0 |
+| **CPU / 메모리** | 128 MHz Cortex-M33 + RISC-V, `1.5 MB` NVM / `256 KB` RAM | RISC-V (`240 MHz`), `8 MB` Flash | Dual Cortex-M33 (`128/64 MHz`), `1 MB` / `512 KB` | Cortex-M4F (`64 MHz`), `1 MB` / `256 KB` | RISC-V (`160 MHz`), `4–8 MB` Flash | Dual LX7 (`240 MHz`), `8–16 MB` Flash |
+| **동작 전압** | `1.7–3.6 V` | `3.0–3.6 V` | `1.7–5.5 V` (`VDDH`) | `1.7–5.5 V` (`VDDH`) | `3.0–3.6 V` | `3.0–3.6 V` |
+| **BLE TX 피크 (`0 dBm`)** | **`5.0 mA`** (DC/DC @ 3 V) | `140 mA` | `3.2 mA` | `4.8 mA` | `130 mA` | `187 mA` |
+| **BLE TX 피크 (최대 출력)** | **`10.0 mA`** (`+8 dBm`) | **`331 mA`** (`+20 dBm`, 5 GHz Wi-Fi `~403 mA`) | `4.7 mA` (`+3 dBm`) | `14.8 mA` (`+8 dBm`) | `309 mA` (`+19 dBm`, Wi-Fi `~382 mA`) | `344 mA` (`+20 dBm`, Wi-Fi `~500 mA`) |
+| **RX 수신 전류** | **`~3.3 mA`** | `~78 mA` | `~2.7 mA` | `~4.6 mA` | `~65–80 mA` | `~85–95 mA` |
+| **On-Chip Balun** | 내장 (`50 Ω` + `π`-매치) | 모듈 통합 | 내장 | 내장 | 모듈 통합 | 모듈 통합 |
+| **보안 / 권장 용도** | **PSA Certified Level 3** · **기본 BLE 권장** | **5 GHz 병원 저혼잡 Wi-Fi 6 권장** | 듀얼코어 BLE 5.3 호환 | 구형 BLE 5.3 호환 | 2.4 GHz 저가형 Wi-Fi 6 | 대용량 PSRAM 엣지 UI |
+
+> **최신 선택 원칙:** 순수 **BLE 6.0 / 6.2 저전력·보안(PSA L3)·초소형 착용기**는 **`nRF54L15` (`NORA-B206` / `BL54L15`)**를 기본으로, 병원 내 **5 GHz Wi-Fi 6 클라우드 로그·빠른 대용량 OTA**가 필요하면 **`ESP32-C5-WROOM-1-N8`**를 우선 권장합니다. (`nRF5340`/`nRF52840`/`ESP32-C6`/`ESP32-S3`는 하위 호환 프로파일로 유지됩니다.)
 
 ---
 

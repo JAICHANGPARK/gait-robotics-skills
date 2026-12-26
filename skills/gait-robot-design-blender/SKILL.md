@@ -75,6 +75,8 @@ All scripts work with **Python 3 standard library only** (`blender_exoskeleton_g
 | [scripts/test_design_tools.py](./scripts/test_design_tools.py) | Unit test suite validating sizing math, XML validity, inertia tensors, and Blender spec safety | `python3 -m unittest -v scripts/test_design_tools.py` |
 | [scripts/pcb_enclosure_cad_generator.py](./scripts/pcb_enclosure_cad_generator.py) | Generates **PCB-matched enclosure CAD** (`Build123d .STEP`, `OpenSCAD`, `Blender bpy`), DFM/DFA checks & **`FACTORY_ASSEMBLY_SOP.md`** | `python3 scripts/pcb_enclosure_cad_generator.py --demo` |
 | [scripts/test_pcb_enclosure_cad.py](./scripts/test_pcb_enclosure_cad.py) | Unit tests for O-ring/thermal pad squeeze, draft/wall DFM failures, asymmetric Poka-Yoke pins & CAD syntax safety | `python3 -m unittest -v scripts/test_pcb_enclosure_cad.py` |
+| [scripts/wearable_sizing_enclosure_cad.py](./scripts/wearable_sizing_enclosure_cad.py) | Parametric **3-axis telescoping sizing** (`Pelvis 310–430 / Thigh 360–480 / Shank 340–460 mm`, `155–195 cm`), pin double-shear/Euler buckling SF, **molded UL94 V-0 PC/ABS IP54 shells** & OpenSCAD export | `python3 scripts/wearable_sizing_enclosure_cad.py --height-cm 178 --mass-kg 100 --out-dir ./sizing_cad` |
+| [scripts/test_wearable_sizing_enclosure_cad.py](./scripts/test_wearable_sizing_enclosure_cad.py) | Unit tests for patient height scaling, detent-pin shear/buckling `SF >= 3.0`, IP54 gasket squeeze & `.scad` export | `python3 -m unittest -v scripts/test_wearable_sizing_enclosure_cad.py` |
 
 ## 6. Mechanical Safety Checklist
 

@@ -1,7 +1,7 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.24.0",
-  "description": "Complete 16-skill full-stack plugin adding BLE/Wi-Fi wireless hardware (nRF5340/nRF52840 vs ESP32-S3/ESP32-C6, RF layout & C99 mobile safety bridge) and 17-PCB (8L/6L/4L/2L) EM/physics, connector derating & 110/220VAC 2xMOPP power-tree engineering alongside materials/fatigue/eGaN, medical device certification (MFDS / FDA 510(k) PHL / EU MDR), 0-100% gait-phase torque LUTs, 100kg+ co-designer, multi-terrain codegen, ankle/foot triple fusion, 12-DOF complete-SCI, Blender 3D CAD, modular PCB/Cauer thermal/AI artwork, electrical harness/E-Stop, offline HTML5 & MuJoCo 3D sim, safe Edge AI/LLM, RGB-D vision, Sim-to-Real RL, FOC/bus firmware, soft exosuit UX, and HIL/clinical V&V.",
+  "version": "1.25.0",
+  "description": "Complete 17-skill full-stack plugin adding open-source CAD/CAE/Web3D (SolidCraft/FreeCAD/CadQuery/build123d/OpenSCAD/Pyleecan/Elmer/CalculiX/Three.js/glTF/meshopt/Model Viewer + OpenPE/Backplane Works), BLE/Wi-Fi wireless hardware (nRF/ESP32), 17-PCB (8L/6L/4L/2L) EM/physics/110-220VAC 2xMOPP power-tree, materials/fatigue/eGaN, medical device certification (MFDS / FDA 510(k) PHL / EU MDR), 12-DOF complete-SCI, Blender 3D CAD, modular PCB/Cauer thermal/AI artwork, electrical harness/E-Stop, offline HTML5 & MuJoCo 3D sim, safe Edge AI/LLM, RGB-D vision, Sim-to-Real RL, FOC/bus firmware, soft exosuit UX, and HIL/clinical V&V.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"

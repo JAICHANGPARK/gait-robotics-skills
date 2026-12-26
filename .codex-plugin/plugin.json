@@ -1,7 +1,7 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.24.0",
-  "description": "Complete 16-skill full-stack plugin adding BLE/Wi-Fi wireless hardware (nRF/ESP32, RF layout & C99 safety bridge) and 17-PCB (8L/6L/4L/2L) EM/physics/connector/110-220VAC 2xMOPP power-tree engineering alongside materials/eGaN, medical cert (MFDS/FDA 510(k)/EU MDR), 12-DOF complete-SCI, modular PCB, electrical harness, offline HTML5 & MuJoCo 3D sim, Edge AI/LLM, RGB-D vision, and Sim-to-Real RL.",
+  "version": "1.25.0",
+  "description": "Complete 17-skill full-stack plugin adding open-source CAD/CAE/Web3D (SolidCraft/FreeCAD/CadQuery/build123d/OpenSCAD/Pyleecan/Elmer/CalculiX/Three.js/glTF/meshopt/Model Viewer + OpenPE/Backplane Works), BLE/Wi-Fi wireless hardware (nRF/ESP32), 17-PCB EM/physics/110-220VAC 2xMOPP power-tree, materials/eGaN, medical cert (MFDS/FDA 510(k)/EU MDR), 12-DOF complete-SCI, modular PCB, electrical harness, offline HTML5 & MuJoCo 3D sim, Edge AI/LLM, RGB-D vision, and Sim-to-Real RL.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"
@@ -72,7 +72,7 @@
   "onboardingSkill": "./skills/gait-robotics-algorithms/SKILL.md",
   "interface": {
     "displayName": "Gait Robotics Full-Stack Suite",
-    "shortDescription": "16-skill suite: BLE/ESP32, 17-PCB EM, medical cert, 12-DOF SCI & RL.",
+    "shortDescription": "17-skill suite: open CAD/CAE/Web3D, OpenPE, BLE/ESP32, 12-DOF SCI & RL.",
     "longDescription": "End-to-end 15-skill engineering suite covering structural materials/10^7-cycle fatigue/galvanic safety & eGaN/hollow-shaft component selection, explicit patient anthropometry, multi-terrain Python/C++20/C99/ROS 2 codegen, 12-DOF complete-SCI URDF/MJCF, onboard RGB-D/stereo/ToF vision, HOCBF-shielded Sim-to-Real RL, modular PCB/KiCad/Ngspice & electrical harness/E-Stop design, offline HTML5 & real MuJoCo 3D sim, safe 3-layer Edge AI/LLM guardrails, and MFDS/FDA 510(k) PHL/EU MDR medical device certification gap auditing.",
     "developerName": "JAICHANGPARK",
     "category": "Engineering",

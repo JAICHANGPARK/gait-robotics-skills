@@ -17,14 +17,20 @@ import wireless_ble_circuit_and_app_designer as wb
 class TestWirelessBleDesigner(unittest.TestCase):
     def test_auto_soc_selection_ble_vs_wifi(self) -> None:
         sp_ble = wb.compute_wireless_design("lightweight_hip_qdd", soc="auto", wifi=False)
-        self.assertIn(sp_ble.soc_key, ("nrf52840", "nrf5340"))
-        self.assertLess(sp_ble.burst_peak_ma, 20.0)
+        self.assertEqual(sp_ble.soc_key, "nrf54l15")
+        self.assertLessEqual(sp_ble.burst_peak_ma, 15.0)
         self.assertTrue(sp_ble.all_checks_ok)
 
         sp_wifi = wb.compute_wireless_design("complete_sci_12dof", soc="auto", wifi=True)
-        self.assertIn(sp_wifi.soc_key, ("esp32_s3", "esp32_c6"))
+        self.assertEqual(sp_wifi.soc_key, "esp32_c5")
         self.assertTrue(sp_wifi.wifi_enabled)
         self.assertTrue(sp_wifi.all_checks_ok)
+
+        # Legacy profiles remain selectable
+        self.assertTrue(wb.compute_wireless_design("lightweight_hip_qdd", soc="nrf52840").all_checks_ok)
+        self.assertTrue(wb.compute_wireless_design("complete_sci_12dof", soc="nrf5340").all_checks_ok)
+        self.assertTrue(wb.compute_wireless_design("lightweight_hip_qdd", soc="esp32_c6", wifi=True).all_checks_ok)
+        self.assertTrue(wb.compute_wireless_design("complete_sci_12dof", soc="esp32_s3", wifi=True).all_checks_ok)
 
     def test_esp32_burst_regulator_and_brownout_gate(self) -> None:
         ok_sp = wb.compute_wireless_design("complete_sci_12dof", soc="esp32_s3", wifi=True)
@@ -72,12 +78,13 @@ class TestWirelessBleDesigner(unittest.TestCase):
             # Balanced KiCad 9 schematic S-expression
             sch = (root / "wireless_ble_module.kicad_sch").read_text(encoding="utf-8")
             self.assertEqual(sch.count("("), sch.count(")"))
-            self.assertIn("ESP32-S3-WROOM-1", sch)
+            self.assertIn("ESP32-C5-WROOM-1", sch)
 
             # Valid JSON spec and GATT profile
             spec_json = json.loads((root / "wireless_circuit_spec.json").read_text(encoding="utf-8"))
             self.assertTrue(spec_json["all_checks_ok"])
             gatt = json.loads((root / "ble_gatt_profile.json").read_text(encoding="utf-8"))
+            self.assertIn("Bluetooth 6.0 / 6.2", gatt["bluetooth_spec"])
             self.assertFalse(gatt["security"]["just_works_allowed"])
             self.assertEqual(gatt["safety_policy"]["disconnect_fallback"], "SAFE_HOLD_STANCE")
 

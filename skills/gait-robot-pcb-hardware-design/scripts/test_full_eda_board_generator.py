@@ -14,7 +14,7 @@ import full_eda_board_generator as eda
 
 class TestGaitExo17PcbEdaSuite(unittest.TestCase):
     def test_physics_em_rf_and_pdn(self) -> None:
-        ph = eda.compute_physics_and_em_signoff(wireless_ic="nrf52840")
+        ph = eda.compute_physics_and_em_signoff(wireless_ic="nrf54l15")
         self.assertGreater(ph["skin_depth_40khz_um"], 105.0)
         self.assertLess(ph["skin_depth_20mhz_um"], 20.0)
         self.assertTrue(ph["si_impedance_length_match_ok"], f"Bad Zdiff: {ph}")
@@ -31,7 +31,7 @@ class TestGaitExo17PcbEdaSuite(unittest.TestCase):
         self.assertLess(ph["leg_vdrop_pct"], 1.0)
 
     def test_power_tree_and_wireless_profiles(self) -> None:
-        for wic, min_rf_a in [("nrf52840", 0.30), ("esp32s3", 1.00)]:
+        for wic, min_rf_a in [("nrf54l15", 0.30), ("esp32c5", 1.00), ("nrf52840", 0.30), ("esp32s3", 1.00)]:
             pwr = eda.compute_power_tree_budget("hybrid", wireless_ic=wic)
             self.assertTrue(pwr["all_regulators_ok"], f"Regulator failed ({wic}): {pwr['regulators']}")
             r33 = next(r for r in pwr["regulators"] if r["rail"] == "3V3_DIG")
@@ -45,7 +45,7 @@ class TestGaitExo17PcbEdaSuite(unittest.TestCase):
 
     def test_generates_17pcb_imu_ble_pdn_suite(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            report = eda.generate_full_eda_package(tmp, hub_layers=8, wireless_ic="nrf52840")
+            report = eda.generate_full_eda_package(tmp, hub_layers=8, wireless_ic="nrf54l15")
             root = Path(tmp)
             expected = [
                 "01_PelvicHub_8L_Power_STO_EMC.kicad_sch",
@@ -71,6 +71,12 @@ class TestGaitExo17PcbEdaSuite(unittest.TestCase):
             self.assertEqual(report["total_pcb_instances"], 17)
             self.assertEqual(report["stackup_layers"], [8, 6, 4, 2])
             self.assertEqual(report["total_imu_count"], 15)
+            self.assertEqual(report["total_pogo_swd_ports"], 16)
+            self.assertTrue(report["pogo_swd_flashing_all_mcus_ok"])
+            self.assertGreaterEqual(report["total_routed_segments"], 500)
+            self.assertGreaterEqual(report["total_vias"], 350)
+            self.assertEqual(report["drc_errors"], 0, f"DRC errors: {report['per_board_routing_drc']}")
+            self.assertEqual(report["unrouted_airwires"], 0, f"Unrouted: {report['per_board_routing_drc']}")
             self.assertTrue(report["imu_15x_distributed_ok"])
             self.assertTrue(report["wireless_ble_rf_present"])
             self.assertTrue(report["rf_keepout_clear_of_mopp"])
@@ -91,11 +97,11 @@ class TestGaitExo17PcbEdaSuite(unittest.TestCase):
                 txt = (root / kf).read_text(encoding="utf-8")
                 self.assertEqual(txt.count("("), txt.count(")"), f"Unbalanced parens in {kf}")
 
-        # Verify esp32s3 option + configurable --layers 4 pass all checks too
-        m_esp = eda.build_full_model(hub_layers=4, wireless_ic="esp32s3")
+        # Verify esp32c5 (Wi-Fi 6 + BLE 6.0) + configurable --layers 4 pass all checks too
+        m_esp = eda.build_full_model(hub_layers=4, wireless_ic="esp32c5")
         r_esp = eda.verify_suite(m_esp)
         self.assertEqual(m_esp["pelvic_hub"]["layer_count"], 4)
-        self.assertTrue(r_esp["all_checks_ok"], f"ESP32-S3 checks failed: {r_esp}")
+        self.assertTrue(r_esp["all_checks_ok"], f"ESP32-C5 checks failed: {r_esp}")
 
 
 if __name__ == "__main__":

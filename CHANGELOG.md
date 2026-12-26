@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.25.0] - 2026-12-26
+
+### Added
+- **Skill #17 (`gait-robot-opensource-cad-cae-web3d`)** — 12-repository open-source mechanical CAD, electric-machine CAE & Web 3D workbench:
+  - Added `opensource_cad_cae_web3d_builder.py` orchestrating SolidCraft, FreeCAD, CadQuery, build123d, OpenSCAD, Pyleecan, Elmer FEM, CalculiX, Three.js, glTF Transform, meshoptimizer, and Model Viewer.
+  - Implements 7-interface coupled mating & interference auditing, shaft-diameter change propagation testing (`auto_propagate=False` vs `True`), analytic hollow-shaft torsional pre-check (strictly separated from real FEA), and a 9-file multi-tool bundle export.
+  - Added 3 progressive-disclosure references and 6 unit tests (`test_opensource_cad_cae_web3d.py`).
+- **Deep research monograph (`docs/05-open-source-mechanical-cae-and-eda-stack.md`)** documenting all 14 verified open-source repositories (12 CAD/CAE/Web3D + **OpenPE** & **Backplane Works**).
+- Added **OpenPE** (`Open-Power-Electronics/OpenPE`) AI-native KiCad 10 power-electronics workbench (`ngspice` + `Pulsim` + `Gmsh`/`Elmer` + `Open CASCADE`) to Skill #6's `references/04-pcb-thermal-and-ai-artwork-pipeline.md`.
+
+### Changed
+- Synchronized manifests, CI (`17` skills), 4 READMEs (`152` Python + `6` Bun TS tests), `docs/SKILLS-SPECIFICATION.md`, `docs/README.md`, and `docs/PLUGIN-ECOSYSTEM-CODESIGN.md` to `v1.25.0`.
+
+---
+
 ## [1.24.0] - 2026-12-26
 
 ### Added

@@ -1,8 +1,8 @@
 {
   "name": "gait-robotics-skills",
   "displayName": "Gait Robotics Full-Stack Suite",
-  "version": "1.24.0",
-  "description": "Complete 16-skill full-stack plugin suite adding BLE/Wi-Fi wireless hardware (nRF5340/nRF52840 vs ESP32-S3/ESP32-C6, RF layout & C99 mobile safety bridge) and 17-PCB (8L/6L/4L/2L) EM/physics, high-current connector derating & 110/220VAC 2xMOPP power-tree engineering alongside materials/fatigue/eGaN, medical device certification (MFDS / FDA 510(k) PHL / EU MDR), 12-DOF complete-SCI, ROS 2, Blender CAD/DFM, FOC firmware, harness/E-Stop, offline HTML5 & MuJoCo 3D sim, Edge AI/LLM, RGB-D vision, and Sim-to-Real RL.",
+  "version": "1.25.0",
+  "description": "Complete 17-skill full-stack plugin suite adding open-source CAD/CAE/Web3D (SolidCraft, FreeCAD, CadQuery, build123d, OpenSCAD, Pyleecan, Elmer FEM, CalculiX, Three.js, glTF Transform, meshoptimizer, Model Viewer + OpenPE/Backplane Works) alongside BLE/Wi-Fi wireless hardware (nRF/ESP32), 17-PCB (8L/6L/4L/2L) EM/physics/110-220VAC 2xMOPP power-tree, materials/fatigue/eGaN, medical cert (MFDS/FDA 510(k)/EU MDR), 12-DOF complete-SCI, ROS 2, Blender CAD/DFM, FOC firmware, harness/E-Stop, offline HTML5 & MuJoCo 3D sim, Edge AI/LLM, RGB-D vision, and Sim-to-Real RL.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"

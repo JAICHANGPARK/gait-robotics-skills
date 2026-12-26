@@ -17,19 +17,22 @@ description: >-
 
 # Gait Robot Wireless BLE/Wi-Fi Hardware & Mobile App Control
 
-Hardware, RF layout, and cybersecurity/safety bridge runbook completing the **16-skill full-stack suite** alongside [gait-robot-pcb-hardware-design](../gait-robot-pcb-hardware-design/SKILL.md), [gait-robot-electronics-firmware](../gait-robot-electronics-firmware/SKILL.md), [gait-robot-lightweight-daily-wearable](../gait-robot-lightweight-daily-wearable/SKILL.md), and [gait-robot-medical-certification](../gait-robot-medical-certification/SKILL.md).
+Hardware, RF layout, and cybersecurity/safety bridge runbook completing the **17-skill full-stack suite** alongside [gait-robot-pcb-hardware-design](../gait-robot-pcb-hardware-design/SKILL.md), [gait-robot-electronics-firmware](../gait-robot-electronics-firmware/SKILL.md), [gait-robot-lightweight-daily-wearable](../gait-robot-lightweight-daily-wearable/SKILL.md), and [gait-robot-medical-certification](../gait-robot-medical-certification/SKILL.md).
 
 > **Core Safety Principle (Layer Isolation):** The wireless SoC (`nRF` / `ESP32`) and smartphone app operate strictly at **Layer 2 (UX / Telemetry / Bounded Commands)**. The real-time `STM32G474` / `C2000` MCU and hardware E-Stop/STO loop **never depend on BLE/Wi-Fi uptime** to keep a patient balanced or safe.
 
-## 1. Wireless SoC / Module Selection Matrix (Datasheet-Backed)
+## 1. Wireless SoC / Module Selection Matrix (Datasheet-Backed · Bluetooth 6.0/6.2)
+
+> **Bluetooth SIG Latest Spec Baseline:** **v6.0** (Sept 2024, Channel Sounding cm-level ranging) · **v6.1** (May 2025, randomized RPA privacy) · **v6.2** (Nov 2025, sub-ms `375 µs` connection intervals & hardened Channel Sounding).
 
 | SoC / Pre-Certified Module | Protocols | BLE TX Peak (`0 dBm` / Max) | Recommended Regulator | Best Gait-Robot Fit |
 | :--- | :--- | :---: | :---: | :--- |
-| **`nRF5340` (`NORA-B10`)** | BLE 5.3 / Thread / Zigbee | `3.2 mA` / `4.7 mA` (`+3 dBm`) | `3.3 V`, `≥ 150 mA` low-noise buck/LDO | Dual-core, ultra-low-power clinical or daily wearable BLE + secure Element |
-| **`nRF52840` (`MDBT50Q`)** | BLE 5.3 / Thread / Zigbee | `4.8 mA` / `14.8 mA` (`+8 dBm`) | `3.3 V`, `≥ 150 mA` low-noise buck/LDO | Lightweight `< 3 kg` daily hip/AFO wearable, longest battery life |
-| **`nRF54L15`** *(reference option)* | BLE 5.4 / 802.15.4 | Ultra-low-power next-gen | `1.8–3.3 V` low-noise buck | Next-gen compact coin/pack wearables |
-| **`ESP32-C6` (`WROOM-1`)** | Wi-Fi 6 + BLE 5.3 + 802.15.4 | `130 mA` / `309 mA` (`+19 dBm`) | **`3.3 V`, `≥ 1.0 A` buck** | Cost-effective BLE + Wi-Fi cloud logs / therapist dashboard |
-| **`ESP32-S3` (`WROOM-1`)** | Wi-Fi 4 + BLE 5.0 (Dual-core) | `187 mA` / `344 mA` (`+20 dBm`, Wi-Fi ~500 mA burst) | **`3.3 V`, `≥ 1.0 A` buck** | High-throughput Wi-Fi telemetry, OTA staging, voice/edge UI bridge |
+| **`nRF54L15` (`NORA-B206` / `BL54L15`)** ⭐ | **BLE 6.0 / 6.1 / 6.2** / Channel Sounding / 802.15.4 | **`5.0 mA` / `10.0 mA` (`+8 dBm`)** | `3.0 V`, `≥ 150 mA` low-noise LDO/buck | **Primary default**: PSA L3 security, lowest power, clinical & `< 3 kg` daily wearables |
+| **`ESP32-C5` (`WROOM-1-N8`)** ⭐ | **Dual-Band Wi-Fi 6 (2.4/5 GHz) + BLE 6.0** + 802.15.4 | `140 mA` / `331 mA` (`+20 dBm`, 5 GHz Wi-Fi ~`403 mA`) | **`3.3 V`, `≥ 1.0 A` buck** | **Wi-Fi 6 default**: Hospital cloud logs, fast OTA & low-congestion 5 GHz |
+| **`nRF5340` (`NORA-B10`)** *(legacy opt)* | BLE 5.3 / Thread / Zigbee | `3.2 mA` / `4.7 mA` (`+3 dBm`) | `3.3 V`, `≥ 150 mA` low-noise buck/LDO | Dual-core Cortex-M33 BLE 5.3 compatibility |
+| **`nRF52840` (`MDBT50Q`)** *(legacy opt)* | BLE 5.3 / Thread / Zigbee | `4.8 mA` / `14.8 mA` (`+8 dBm`) | `3.3 V`, `≥ 150 mA` low-noise buck/LDO | Mature ecosystem BLE 5.3 option |
+| **`ESP32-C6` (`WROOM-1`)** *(legacy opt)* | Wi-Fi 6 (2.4 GHz) + BLE 5.3/6.0 + 802.15.4 | `130 mA` / `309 mA` (`+19 dBm`, Wi-Fi ~`382 mA`) | **`3.3 V`, `≥ 1.0 A` buck** | Cost-effective 2.4 GHz Wi-Fi 6 + BLE |
+| **`ESP32-S3` (`WROOM-1`)** *(legacy opt)* | Wi-Fi 4 + BLE 5.0 (Dual-core) | `187 mA` / `344 mA` (`+20 dBm`, Wi-Fi ~`500 mA`) | **`3.3 V`, `≥ 1.0 A` buck** | Legacy high-RAM edge UI / Wi-Fi 4 bridge |
 
 ## 2. Five-Step Wireless Hardware & Mobile Control Workflow
 
