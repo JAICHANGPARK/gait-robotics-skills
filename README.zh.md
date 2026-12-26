@@ -5,13 +5,13 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>面向临床步态康复机器人与轻量化（&lt; 3 kg）日常助行外骨骼的 17 项全栈智能体技能插件套件</strong>
+  <strong>面向临床步态康复机器人与轻量化（&lt; 3 kg）日常助行外骨骼的 18 项全栈智能体技能插件套件</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.26.0-06B6D4?style=flat-square" alt="Version v1.26.0" />
-  <img src="https://img.shields.io/badge/skills-17%20Full--Stack-0EA5E9?style=flat-square" alt="17 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-166%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="166 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.27.0-06B6D4?style=flat-square" alt="Version v1.27.0" />
+  <img src="https://img.shields.io/badge/skills-18%20Full--Stack-0EA5E9?style=flat-square" alt="18 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-173%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="173 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -125,7 +125,7 @@ flowchart LR
 
 ---
 
-## 17 项全栈技能矩阵
+## 18 项全栈技能矩阵
 
 > 完整输入输出契约、CLI 参数、安全不变量与技能间数据流请参见 **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**（韩语/英语技术标识）。
 
@@ -148,6 +148,7 @@ flowchart LR
 | 15 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** `10^7` 疲劳与电偶腐蚀优化 + **eGaN vs Si MOSFET**、中空轴走线封装与采购指南 | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
 | 16 | **`gait-robot-wireless-ble-mobile-control`** | **BLE 6.0/6.2 & Wi-Fi 6（`nRF54L15` / `ESP32-C5` + `nRF5340/52840/ESP32-S3/C6`）**、`2.44 GHz` `50 Ω` RF 布线与金属/CFRP U.FL 链路预算、KiCad 原理图、GATT 与 **零堆 C99 安全桥接** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
 | 17 | **`gait-robot-opensource-cad-cae-web3d`** | **12 仓库开源 CAD/CAE/Web3D**（`SolidCraft`、`FreeCAD`、`CadQuery`、`build123d`、`OpenSCAD`、`Pyleecan`、`Elmer`、`CalculiX`、`Three.js`、`glTF Transform`、`meshoptimizer`、`Model Viewer`）+ 轴径干涉传播测试 | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
+| 18 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` 交叉滚子轴承（`ISO 281/76` `2M/dp`）**、定制电机制造与 **爆炸图 SVG/SOP**、市售电机（`AK80-9`、`RI70/80`、`Maxon`、`TQ ILM`、`Kollmorgen`）及 **8 项驱动器兼容性** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
 
 ---
 
@@ -199,20 +200,20 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文档 | 内容摘要 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 17 项技能官方规范（`v1.26.0`）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 18 项技能官方规范（`v1.27.0`）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、卒中（Mehrholz 2020）、帕金森冻结步态（Kim 2024 *Nature Medicine*）、脑瘫蹲伏步态（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**人机界面损耗、至 Luo（2024）的代谢节能研究脉络 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 气隙半径标度律、QDD/SEA 物理、**Näf（2019）**对准误差分类、Atalante 与 WalkON Suit |
 | [04-advanced-control-neurointerfaces-and-ai.md](./docs/04-advanced-control-neurointerfaces-and-ai.md) | **HZD**、**Ames（2019）CBF**、**EES/BSI**（Wagner 2018; Lorach 2023）、Sim-to-Real RL 与 AMP |
 | [05-open-source-mechanical-cae-and-eda-stack.md](./docs/05-open-source-mechanical-cae-and-eda-stack.md) | **14 仓库开源栈**：SolidCraft/FreeCAD/CadQuery/build123d/OpenSCAD、Pyleecan/Elmer/CalculiX、Three.js/glTF/meshopt/Model Viewer、**OpenPE & Backplane Works** |
 | [06-electric-motor-and-driver-physics-research.md](./docs/06-electric-motor-and-driver-physics-research.md) | **电机与驱动器深层物理**：Seok(2015)、Yu(2020 `36s42p`)、麦克斯韦剪切、**Bertotti(1988)**、NdFeB 退磁、**Kolar & Round(2006)**、**Harnefors & Nee(1998)**、Si vs eGaN 与 Miller `dV/dt` |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 17 项技能 + Antigravity 官方 Robotics / CAD / Blender 插件 7 阶段协同设计指南 |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 18 项技能 + Antigravity 官方 Robotics / CAD / Blender 插件 7 阶段协同设计指南 |
 
 ---
 
 ## 安装方法（Claude Code · OpenAI Codex · Google Antigravity）
 
-支持在三大编程智能体中**将全部 17 项技能作为完整插件一键安装**。
+支持在三大编程智能体中**将全部 18 项技能作为完整插件一键安装**。
 
 ### 1. Claude Code
 
@@ -316,13 +317,15 @@ git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPRO
    > "为铝合金外壳 12-DOF 外骨骼选型无线 SoC（BLE 6.0/6.2 `nRF54L15 NORA-B206` vs Wi-Fi 6 `ESP32-C5-WROOM-1`；兼容 `nRF5340/52840/ESP32-S3/C6`），校核 TX 突发电源/掉电与外置 U.FL 天线 `2.44 GHz` 链路余量，并导出 KiCad 9 原理图、BOM、BLE GATT 与零堆 C99 `CRC-16` 安全桥接头文件。"
 8. **开源 CAD/CAE/Web3D 电机总成与轴径干涉传播测试**
    > "用 CadQuery/build123d/FreeCAD/OpenSCAD 生成分离命名零件并标注假设的中空轴电机总成，运行轴径 `+4 mm` 干涉传播测试，并导出 Pyleecan/CalculiX 模板、`gltf-transform`+`meshoptimizer` 优化脚本及区分视觉原型与仿真的 Three.js + `<model-viewer>` 预览。"
+9. **关节轴承寿命（`ISO 281`）、电机制造装配图与市售电机/驱动兼容性**
+   > "在 `120 Nm` 倾覆力矩下对比 `THK RU66` 与 `6806-2RS` 寿命与安全系数，推荐中空轴市售电机，校核与 `Elmo` / `EPOS4` / `ODrive Pro` / `Custom STM32G474+DRV8353` 的 8 项兼容性，并导出爆炸图 SVG 与装配 SOP。"
 
 ---
 
 ## 运行完整测试套件
 
 ```bash
-# 运行全部 17 项技能单元测试（共 166 个测试）
+# 运行全部 18 项技能单元测试（共 173 个测试）
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -337,7 +340,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity 原生清单 (v1.26.0)
+├── plugin.json                        # Antigravity 原生清单 (v1.27.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code 插件清单
 │   └── marketplace.json               # Claude Code 市场目录
@@ -347,7 +350,7 @@ gait-robotics-skills/
 ├── assets/logo.svg                    # 矢量图标
 ├── rules/AGENTS.md                    # 公共 SI / REP-103 / 软硬件安全规则
 ├── docs/                              # 深度研究论文整理 + SKILLS-SPECIFICATION.md
-├── skills/                            # 17 项独立全栈技能
+├── skills/                            # 18 项独立全栈技能
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT

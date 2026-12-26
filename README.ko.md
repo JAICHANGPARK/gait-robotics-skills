@@ -5,13 +5,13 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>병원용 재활치료 로봇 및 일상 보행보조용 초경량 로봇(&lt; 3 kg)을 위한 17종 풀스택 에이전트 스킬 플러그인 스위트</strong>
+  <strong>병원용 재활치료 로봇 및 일상 보행보조용 초경량 로봇(&lt; 3 kg)을 위한 18종 풀스택 에이전트 스킬 플러그인 스위트</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.26.0-06B6D4?style=flat-square" alt="Version v1.26.0" />
-  <img src="https://img.shields.io/badge/skills-17%20Full--Stack-0EA5E9?style=flat-square" alt="17 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-166%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="166 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.27.0-06B6D4?style=flat-square" alt="Version v1.27.0" />
+  <img src="https://img.shields.io/badge/skills-18%20Full--Stack-0EA5E9?style=flat-square" alt="18 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-173%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="173 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -125,7 +125,7 @@ flowchart LR
 
 ---
 
-## 포함 스킬 (17종 풀스택 모듈)
+## 포함 스킬 (18종 풀스택 모듈)
 
 > 모든 스킬의 입출력 규약, CLI 옵션, 안전 불변 조건, 스킬 간 데이터 흐름은 **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)** 공식 명세서에 정리되어 있습니다.
 
@@ -148,6 +148,7 @@ flowchart LR
 | 15 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** `10^7` 사이클 피로·갈바닉 검증기 + **eGaN vs Si MOSFET**, 중공축 내부배선 패키징·소싱 허브 | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
 | 16 | **`gait-robot-wireless-ble-mobile-control`** | **BLE 6.0/6.1/6.2 &amp; Wi-Fi 6 (`nRF54L15` / `ESP32-C5`, 구형 `nRF5340/nRF52840/ESP32-S3/C6` 옵션)**, `2.44 GHz` `50 Ω` RF 레이아웃·링크버짓, KiCad 회로도·GATT·**무동적할당 C99 안전 브리지** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
 | 17 | **`gait-robot-opensource-cad-cae-web3d`** | **12대 오픈소스 CAD/CAE/Web3D**(`SolidCraft`·`FreeCAD`·`CadQuery`·`build123d`·`OpenSCAD`·`Pyleecan`·`Elmer`·`CalculiX`·`Three.js`·`glTF Transform`·`meshoptimizer`·`Model Viewer`) + 축경 변경 간섭 전파 테스트 | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
+| 18 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` 크로스롤러 베어링(`ISO 281/76` `2M/dp`)**, 커스텀 모터 제작·**분해 SVG/SOP 도면**, 시중 모터(`AK80-9`·`RI70/80`·`Maxon`·`TQ ILM`·`Kollmorgen`) & **8게이트 드라이버 호환성** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
 
 ---
 
@@ -199,20 +200,20 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 문서 | 핵심 내용 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **17종 스킬 공식 명세서(`v1.26.0`)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **18종 스킬 공식 명세서(`v1.27.0`)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI(Miller 2016), 뇌졸중(Mehrholz 2020), 파킨슨 FOG(Kim 2024 *Nature Medicine*), 뇌성마비(Lerner 2017), Perera(2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins(2015), Browning(2007), **Mooney(2014) AF**, **Yandell(2017)** 인터페이스 손실, Luo(2024)까지 대사 절감 계보 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 공극 반경 스케일링, QDD/SEA 물리, **Näf(2019)** 정렬 오차 분류체계, Atalante·WalkON Suit |
 | [04-advanced-control-neurointerfaces-and-ai.md](./docs/04-advanced-control-neurointerfaces-and-ai.md) | **HZD**, **Ames(2019) CBF**, **EES/BSI**(Wagner 2018; Lorach 2023), Sim-to-Real RL & AMP |
 | [05-open-source-mechanical-cae-and-eda-stack.md](./docs/05-open-source-mechanical-cae-and-eda-stack.md) | **14대 오픈소스 스택**: SolidCraft/FreeCAD/CadQuery/build123d/OpenSCAD, Pyleecan/Elmer/CalculiX, Three.js/glTF/meshopt/Model Viewer, **OpenPE & Backplane Works** |
 | [06-electric-motor-and-driver-physics-research.md](./docs/06-electric-motor-and-driver-physics-research.md) | **전동기 & 드라이버 심화 물리**: Seok(2015), Yu(2020 `36s42p`), 맥스웰 전단, **Bertotti(1988)**, NdFeB 감자, **Kolar & Round(2006)**, **Harnefors & Nee(1998)**, Si vs eGaN·밀러 `dV/dt` |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 17종 스킬 + Antigravity 공식 Robotics/CAD/Blender 플러그인 7단계 Co-Design 가이드 |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 18종 스킬 + Antigravity 공식 Robotics/CAD/Blender 플러그인 7단계 Co-Design 가이드 |
 
 ---
 
 ## 설치 방법 (Claude Code · OpenAI Codex · Google Antigravity)
 
-3개 에이전트 모두에서 **17종 스킬 전체를 플러그인으로 한 번에 설치**할 수 있습니다.
+3개 에이전트 모두에서 **18종 스킬 전체를 플러그인으로 한 번에 설치**할 수 있습니다.
 
 ### 1. Claude Code
 
@@ -316,13 +317,15 @@ git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPRO
    > "알루미늄 하우징 12-DOF 외골격용 최신 Bluetooth 6.0/6.2 무선 칩(`nRF54L15 NORA-B206-10B` 기본 vs 듀얼밴드 Wi-Fi 6 `ESP32-C5` 옵션)을 선정하고, TX 버스트 레귤레이터/브라운아웃 및 외장 U.FL 안테나 `2.44 GHz` 링크 마진을 검증해서 KiCad 9 회로도·BOM·BLE GATT 프로파일·무동적할당 C99 `CRC-16` 안전 브리지까지 생성해줘."
 8. **오픈소스 CAD/CAE/Web3D 모터 어셈블리 & 축 지름 간섭 전파 테스트**
    > "CadQuery/build123d/FreeCAD/OpenSCAD로 편집 가능한 중공축 모터 어셈블리를 부품명 분리·가정 라벨링해서 만들어주고, 축 지름 `+4 mm` 변경 간섭 전파 테스트, Pyleecan/CalculiX CAE 스타터, `gltf-transform`+`meshoptimizer` 최적화 스크립트, 시각 효과와 시뮬레이션을 분리한 Three.js + `<model-viewer>` 뷰어까지 9파일 번들로 뽑아줘."
+9. **관절 베어링 수명(`ISO 281`), 모터 제작/조립도 & 시중 모터·드라이버 호환성**
+   > "전복 모멘트 `120 Nm` 조건에서 `THK RU66` 크로스롤러와 `6806-2RS` 볼 베어링 수명/안전계수를 비교하고, 중공축 시중 모터(`CubeMars RI80`, `TQ ILM 70x18`, `Kollmorgen TBM2G`) 추천 및 `Elmo`·`EPOS4`·`ODrive Pro`·커스텀 `STM32G474+DRV8353` 8게이트 호환성 검증, 모터 분해·조립 SVG 도면과 SOP까지 뽑아줘."
 
 ---
 
 ## 전체 테스트 실행
 
 ```bash
-# 17종 스킬 단위 테스트 일괄 실행 (166개 테스트)
+# 18종 스킬 단위 테스트 일괄 실행 (173개 테스트)
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -337,7 +340,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.26.0)
+├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.27.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code 플러그인 매니페스트
 │   └── marketplace.json               # Claude Code 마켓플레이스 카탈로그
@@ -347,7 +350,7 @@ gait-robotics-skills/
 ├── assets/logo.svg                    # 벡터 플러그인 로고
 ├── rules/AGENTS.md                    # 공통 SI·REP-103·하드웨어/제어 안전 규칙
 ├── docs/                              # 딥리서치 논문 정리 + SKILLS-SPECIFICATION.md
-├── skills/                            # 독립형 17종 풀스택 스킬
+├── skills/                            # 독립형 18종 풀스택 스킬
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT

@@ -29,7 +29,7 @@ jobs:
           print(f"Compiled {len(files)} Python files with 0 errors.")
           PY
 
-      - name: Run all 17 skill unit-test suites
+      - name: Run all 18 skill unit-test suites
         run: |
           for d in skills/*/scripts; do
             echo "=== Testing $d ==="
@@ -93,8 +93,8 @@ jobs:
               versions[str(codex_mp_path)] = "local(./)"
 
           skills = sorted((root / "skills").glob("*/SKILL.md"))
-          if len(skills) != 17:
-              errors.append(f"Expected 17 SKILL.md files, found {len(skills)}")
+          if len(skills) != 18:
+              errors.append(f"Expected 18 SKILL.md files, found {len(skills)}")
           for sm in skills:
               txt = sm.read_text(encoding="utf-8")
               if not (txt.startswith("---\n") and "\nname:" in txt and "\ndescription:" in txt):

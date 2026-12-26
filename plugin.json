@@ -1,8 +1,8 @@
 {
   "name": "gait-robotics-skills",
   "displayName": "Gait Robotics Full-Stack Suite",
-  "version": "1.26.0",
-  "description": "Complete 17-skill full-stack plugin suite adding open-source CAD/CAE/Web3D (SolidCraft, FreeCAD, CadQuery, build123d, OpenSCAD, Pyleecan, Elmer FEM, CalculiX, Three.js, glTF Transform, meshoptimizer, Model Viewer + OpenPE/Backplane Works) alongside BLE/Wi-Fi wireless hardware (nRF/ESP32), 17-PCB (8L/6L/4L/2L) EM/physics/110-220VAC 2xMOPP power-tree, materials/fatigue/eGaN, medical cert (MFDS/FDA 510(k)/EU MDR), 12-DOF complete-SCI, ROS 2, Blender CAD/DFM, FOC firmware, harness/E-Stop, offline HTML5 & MuJoCo 3D sim, Edge AI/LLM, RGB-D vision, and Sim-to-Real RL.",
+  "version": "1.27.0",
+  "description": "Complete 18-skill full-stack plugin suite adding THK RB/RU crossed-roller bearings (ISO 281/76), custom motor fabrication/assembly blueprints (SVG+SOP), COTS exoskeleton motors & 8-gate motor-driver compatibility (AK80-9, RI70/80, Maxon, TQ-RoboDrive, Kollmorgen, Elmo, EPOS4, ODrive Pro, moteus, VESC) alongside open-source CAD/CAE/Web3D, OpenPE/Backplane Works, BLE/Wi-Fi (nRF/ESP32), 17-PCB EM/physics, materials/eGaN, medical cert (MFDS/FDA/EU MDR), 12-DOF complete-SCI, ROS 2, Blender CAD, FOC firmware, harness/E-Stop, offline HTML5 & MuJoCo 3D sim, Edge AI/LLM, RGB-D vision, and Sim-to-Real RL.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"

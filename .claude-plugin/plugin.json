@@ -1,7 +1,7 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.26.0",
-  "description": "Complete 17-skill full-stack plugin adding open-source CAD/CAE/Web3D (SolidCraft/FreeCAD/CadQuery/build123d/OpenSCAD/Pyleecan/Elmer/CalculiX/Three.js/glTF/meshopt/Model Viewer + OpenPE/Backplane Works), BLE/Wi-Fi wireless hardware (nRF/ESP32), 17-PCB (8L/6L/4L/2L) EM/physics/110-220VAC 2xMOPP power-tree, materials/fatigue/eGaN, medical device certification (MFDS / FDA 510(k) PHL / EU MDR), 12-DOF complete-SCI, Blender 3D CAD, modular PCB/Cauer thermal/AI artwork, electrical harness/E-Stop, offline HTML5 & MuJoCo 3D sim, safe Edge AI/LLM, RGB-D vision, Sim-to-Real RL, FOC/bus firmware, soft exosuit UX, and HIL/clinical V&V.",
+  "version": "1.27.0",
+  "description": "Complete 18-skill full-stack plugin adding THK RB/RU crossed-roller bearings (ISO 281/76), custom motor fabrication/assembly blueprints (SVG+SOP), COTS motors & 8-gate motor-driver compatibility alongside open-source CAD/CAE/Web3D, OpenPE/Backplane Works, BLE/Wi-Fi (nRF/ESP32), 17-PCB EM/physics, materials/eGaN, medical cert (MFDS/FDA 510(k)/EU MDR), 12-DOF complete-SCI, Blender 3D CAD, FOC firmware, harness/E-Stop, offline HTML5 & MuJoCo 3D sim, Edge AI/LLM, RGB-D vision, Sim-to-Real RL, and HIL/clinical V&V.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"

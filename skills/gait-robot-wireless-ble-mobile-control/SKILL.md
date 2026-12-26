@@ -17,7 +17,7 @@ description: >-
 
 # Gait Robot Wireless BLE/Wi-Fi Hardware & Mobile App Control
 
-Hardware, RF layout, and cybersecurity/safety bridge runbook completing the **17-skill full-stack suite** alongside [gait-robot-pcb-hardware-design](../gait-robot-pcb-hardware-design/SKILL.md), [gait-robot-electronics-firmware](../gait-robot-electronics-firmware/SKILL.md), [gait-robot-lightweight-daily-wearable](../gait-robot-lightweight-daily-wearable/SKILL.md), and [gait-robot-medical-certification](../gait-robot-medical-certification/SKILL.md).
+Hardware, RF layout, and cybersecurity/safety bridge runbook completing the **18-skill full-stack suite** alongside [gait-robot-pcb-hardware-design](../gait-robot-pcb-hardware-design/SKILL.md), [gait-robot-electronics-firmware](../gait-robot-electronics-firmware/SKILL.md), [gait-robot-lightweight-daily-wearable](../gait-robot-lightweight-daily-wearable/SKILL.md), and [gait-robot-medical-certification](../gait-robot-medical-certification/SKILL.md).
 
 > **Core Safety Principle (Layer Isolation):** The wireless SoC (`nRF` / `ESP32`) and smartphone app operate strictly at **Layer 2 (UX / Telemetry / Bounded Commands)**. The real-time `STM32G474` / `C2000` MCU and hardware E-Stop/STO loop **never depend on BLE/Wi-Fi uptime** to keep a patient balanced or safe.
 

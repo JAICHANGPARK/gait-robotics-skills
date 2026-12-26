@@ -5,15 +5,15 @@
     "url": "https://github.com/JAICHANGPARK"
   },
   "metadata": {
-    "description": "17-skill full-stack gait robotics and wearable exoskeleton plugin suite for clinical rehabilitation and lightweight (< 3 kg) daily walking assistance.",
-    "version": "1.26.0"
+    "description": "18-skill full-stack gait robotics and wearable exoskeleton plugin suite for clinical rehabilitation and lightweight (< 3 kg) daily walking assistance.",
+    "version": "1.27.0"
   },
   "plugins": [
     {
       "name": "gait-robotics-skills",
       "source": "./",
-      "description": "Complete 17-skill full-stack plugin covering gait perception/IMU compensation, active control (DOB/ADRC/HZD/HOCBF), ROS 2 ros2_control, Blender CAD & factory DFM/DFA PCB enclosures, open-source CAD/CAE/Web3D (SolidCraft/FreeCAD/CadQuery/build123d/OpenSCAD/Pyleecan/Elmer/CalculiX/Three.js/glTF/meshopt/Model Viewer), FOC firmware, 17-PCB EM/physics/110-220VAC 2xMOPP & OpenPE/Backplane Works EDA, electrical harness, BLE/Wi-Fi nRF/ESP32 mobile control, offline HTML5 & MuJoCo 3D sim, Edge AI/LLM, RGB-D vision, Sim-to-Real RL, materials/GaN, and MFDS/FDA 510(k)/EU MDR medical device certification.",
-      "version": "1.26.0",
+      "description": "Complete 18-skill full-stack plugin covering gait perception/IMU compensation, active control (DOB/ADRC/HZD/HOCBF), ROS 2 ros2_control, Blender CAD & DFM/DFA enclosures, THK bearings/custom motor blueprints/COTS motor-driver compatibility, open-source CAD/CAE/Web3D, FOC firmware, 17-PCB EM/physics & OpenPE/Backplane Works EDA, electrical harness, BLE/Wi-Fi mobile control, offline HTML5 & MuJoCo 3D sim, Edge AI/LLM, RGB-D vision, Sim-to-Real RL, materials/GaN, and MFDS/FDA 510(k)/EU MDR medical device certification.",
+      "version": "1.27.0",
       "author": {
         "name": "JAICHANGPARK",
         "url": "https://github.com/JAICHANGPARK"

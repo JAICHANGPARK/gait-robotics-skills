@@ -14,7 +14,7 @@
 | [04-advanced-control-neurointerfaces-and-ai.md](./04-advanced-control-neurointerfaces-and-ai.md) | **Hybrid Zero Dynamics (HZD)**, **Control Barrier Functions (CBF)**, **경막외 척수자극(EES) / 뇌-척수 인터페이스(BSI)**, Sim-to-Real RL & 신경근골격 모델링 | Harib (2018), Ames (2019), Wagner (2018), Lorach (2023), Luo (2024), Peng (2021), Sartori/Durandau (2012/2019) |
 | [05-open-source-mechanical-cae-and-eda-stack.md](./05-open-source-mechanical-cae-and-eda-stack.md) | **14대 오픈소스 기계공학·전동기 CAE·Web 3D·AI EDA 스택** (SolidCraft/FreeCAD/CadQuery/build123d/OpenSCAD, Pyleecan/Elmer/CalculiX, Three.js/glTF/meshopt/Model Viewer, **OpenPE & Backplane Works**) | 전체 14개 GitHub 오픈소스 저장소 + 축경 간섭 전파 프로토콜 |
 | [06-electric-motor-and-driver-physics-research.md](./06-electric-motor-and-driver-physics-research.md) | **전동기(BLDC/PMSM) & 3상 모터드라이버 심화 물리** — FSCW, 맥스웰 전단, Bertotti 철손, NdFeB 열감자, Kolar & Round DC-Link, Harnefors & Nee IMC, Si vs eGaN 6대 손실·데드타임·밀러 `dV/dt` | Seok (2015), Wensing (2017), Yu (2020), Bertotti (1988), Kolar & Round (2006), Harnefors & Nee (1998), TI/Infineon 앱노트 |
-| [SKILLS-SPECIFICATION.md](./SKILLS-SPECIFICATION.md) | **17종 풀스택 스킬 공식 명세서 (`v1.26.0`)** — 전역 안전/좌표 규약, 스킬 간 데이터 흐름, 입출력/CLI/검증 게이트 | 전체 17종 스킬 + MFDS/FDA/EU MDR/IEC/ISO/IPC 표준 |
+| [SKILLS-SPECIFICATION.md](./SKILLS-SPECIFICATION.md) | **18종 풀스택 스킬 공식 명세서 (`v1.27.0`)** — 전역 안전/좌표 규약, 스킬 간 데이터 흐름, 입출력/CLI/검증 게이트 | 전체 18종 스킬 + MFDS/FDA/EU MDR/IEC/ISO/IPC 표준 |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./PLUGIN-ECOSYSTEM-CODESIGN.md) | 15종 풀스택 스킬 + Antigravity 공식 **Blender · CAD · MuJoCo · Hardware Design · Planning & Control · Overview** 플러그인 7단계 Co-Design 가이드 | 전체 생태계 통합 |
 
 ---

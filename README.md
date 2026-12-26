@@ -5,13 +5,13 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>End-to-end 17-skill Agent Plugin Suite for clinical gait-rehabilitation robots and lightweight (&lt; 3 kg) daily walking-assistance wearables</strong>
+  <strong>End-to-end 18-skill Agent Plugin Suite for clinical gait-rehabilitation robots and lightweight (&lt; 3 kg) daily walking-assistance wearables</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.26.0-06B6D4?style=flat-square" alt="Version v1.26.0" />
-  <img src="https://img.shields.io/badge/skills-17%20Full--Stack-0EA5E9?style=flat-square" alt="17 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-166%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="166 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.27.0-06B6D4?style=flat-square" alt="Version v1.27.0" />
+  <img src="https://img.shields.io/badge/skills-18%20Full--Stack-0EA5E9?style=flat-square" alt="18 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-173%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="173 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -125,7 +125,7 @@ flowchart LR
 
 ---
 
-## 17-Skill Suite Matrix
+## 18-Skill Suite Matrix
 
 > Full input/output contracts, CLI flags, safety invariants, and inter-skill dataflows are documented in **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**.
 
@@ -148,6 +148,7 @@ flowchart LR
 | 15 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** `10^7`-cycle Goodman fatigue & galvanic checker + **eGaN vs Si MOSFET**, hollow-shaft packaging & sourcing hubs | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
 | 16 | **`gait-robot-wireless-ble-mobile-control`** | **BLE 6.0/6.2 & Wi-Fi 6 (`nRF54L15` / `ESP32-C5` + `nRF5340/52840/ESP32-S3/C6`)**, `2.44 GHz` `50 Ω` RF layout & metal/CFRP U.FL link budget, KiCad schematic, GATT & **zero-heap C99 safety bridge** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
 | 17 | **`gait-robot-opensource-cad-cae-web3d`** | **12-repo Open-Source CAD/CAE/Web3D** (`SolidCraft`, `FreeCAD`, `CadQuery`, `build123d`, `OpenSCAD`, `Pyleecan`, `Elmer`, `CalculiX`, `Three.js`, `glTF Transform`, `meshoptimizer`, `Model Viewer`) + shaft-diameter interference test | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
+| 18 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` crossed-roller bearings (`ISO 281/76` `2M/dp`)**, custom motor fabrication & **exploded SVG/SOP blueprint**, COTS motors (`AK80-9`, `RI70/80`, `Maxon`, `TQ ILM`, `Kollmorgen`) & **8-gate driver compatibility** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
 
 ---
 
@@ -199,20 +200,20 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | Document | Coverage |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.26.0 specification** for all 17 skills, invariants, I/O contracts, and verification gates |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.27.0 specification** for all 18 skills, invariants, I/O contracts, and verification gates |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI (Miller 2016), Stroke (Mehrholz 2020), Parkinson's FOG (Kim 2024 *Nature Medicine*), CP crouch gait (Lerner 2017), Perera (2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins (2015), Browning (2007), **Mooney (2014) AF**, **Yandell (2017)** interface loss, metabolic economy through Luo (2024) |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | Gap-radius scaling, QDD/SEA physics, **Näf (2019)** misalignment taxonomy, Atalante & WalkON Suit |
 | [04-advanced-control-neurointerfaces-and-ai.md](./docs/04-advanced-control-neurointerfaces-and-ai.md) | **HZD**, **Ames (2019) CBF**, **EES/BSI** (Wagner 2018; Lorach 2023), Sim-to-Real RL & AMP |
 | [05-open-source-mechanical-cae-and-eda-stack.md](./docs/05-open-source-mechanical-cae-and-eda-stack.md) | **14 open-source repos**: SolidCraft/FreeCAD/CadQuery/build123d/OpenSCAD, Pyleecan/Elmer/CalculiX, Three.js/glTF/meshopt/Model Viewer, **OpenPE & Backplane Works** |
 | [06-electric-motor-and-driver-physics-research.md](./docs/06-electric-motor-and-driver-physics-research.md) | **Motor & Driver Deep Physics**: Seok (2015), Yu (2020 `36s42p`), Maxwell shear, **Bertotti (1988)**, NdFeB demag, **Kolar & Round (2006)**, **Harnefors & Nee (1998)**, Si vs eGaN & Miller `dV/dt` |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 7-stage co-design guide pairing these 17 skills with official Antigravity Robotics / CAD / Blender plugins |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 7-stage co-design guide pairing these 18 skills with official Antigravity Robotics / CAD / Blender plugins |
 
 ---
 
 ## Installation (Claude Code · OpenAI Codex · Google Antigravity)
 
-Install the entire 17-skill suite as a native plugin in any of the three supported coding agents.
+Install the entire 18-skill suite as a native plugin in any of the three supported coding agents.
 
 ### 1. Claude Code
 
@@ -316,13 +317,15 @@ Copy or symlink any single directory under `skills/<skill-name>` into:
    > "Select a wireless SoC (BLE 6.0/6.2 `nRF54L15 NORA-B206` vs Dual-Band Wi-Fi 6 `ESP32-C5-WROOM-1`; legacy `nRF5340/52840/ESP32-S3/C6`) for my aluminum-framed 12-DOF exoskeleton, verify TX burst regulator/brownout and `2.44 GHz` Friis link margin with an external U.FL antenna, and export the KiCad 9 schematic, BOM, BLE GATT profile, and zero-heap C99 `CRC-16` safety bridge."
 8. **Open-Source CAD/CAE/Web3D Motor Assembly & Shaft-Diameter Interference Test**
    > "Build an editable CadQuery/build123d/FreeCAD/OpenSCAD hollow-shaft motor assembly with separate named parts and labeled assumptions, run a `+4 mm` shaft-diameter interference propagation test, export Pyleecan/CalculiX CAE starters, GLB optimization (`gltf-transform` + `meshoptimizer`), and a Three.js + `<model-viewer>` preview separating visuals from simulation results."
+9. **Joint Bearing Life (`ISO 281`), Motor Fabrication Blueprint & COTS Motor/Driver Compatibility**
+   > "Compare `THK RU66` crossed-roller vs `6806-2RS` ball bearing under `120 Nm` overturning moment, recommend hollow-shaft COTS motors (`CubeMars RI80`, `TQ ILM 70x18`, `Kollmorgen TBM2G`), verify 8-gate compatibility with `Elmo Gold Twitter` / `EPOS4` / `ODrive Pro` / `Custom STM32G474+DRV8353`, and export the exploded SVG blueprint + assembly SOP."
 
 ---
 
 ## Running the Full Test Suite
 
 ```bash
-# Run all 17 skill unit-test suites (166 tests)
+# Run all 18 skill unit-test suites (173 tests)
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -337,7 +340,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity native manifest (v1.26.0)
+├── plugin.json                        # Antigravity native manifest (v1.27.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code plugin manifest
 │   └── marketplace.json               # Claude Code marketplace catalog
@@ -347,7 +350,7 @@ gait-robotics-skills/
 ├── assets/logo.svg                    # Vector plugin logo
 ├── rules/AGENTS.md                    # Shared SI, REP-103 & hardware/control safety rules
 ├── docs/                              # Deep research monographs + SKILLS-SPECIFICATION.md
-├── skills/                            # 17 self-contained full-stack skills
+├── skills/                            # 18 self-contained full-stack skills
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT

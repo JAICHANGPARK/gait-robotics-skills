@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.27.0] - 2026-12-26
+
+### Added
+- **Skill #18 (`gait-robot-bearings-motors-and-drivetrain`)** — Precision bearings, custom motor fabrication blueprints & COTS motor/driver compatibility:
+  - Added `bearing_motor_cots_and_assembly_designer.py` & `test_bearing_motor_cots.py` (7 unit tests).
+  - **Bearings (`ISO 281` / `ISO 76` / THK `RB`/`RU`):** Computes equivalent load with overturning moment ($2M/d_p$), oscillating gait-cycle $L_{10h}$ life, static safety $S_0 \ge 2.5$, and flags unsupported single deep-groove ball bearings (`6806-2RS`) under high moment.
+  - **Custom Motor Fabrication & Exploded Blueprint:** Exports `motor_exploded_assembly.svg` and `MOTOR_FABRICATION_AND_ASSEMBLY_SOP.md` covering `NO20`/`Nomex 410`/FSCW/VPI/`N45UH`/G2.5 balance/ring-only bearing press-fit/non-magnetic airgap shims/`24 V` brake/EOL Hi-Pot QC.
+  - **COTS Motors & 8-Gate Driver Compatibility:** Compares `T-Motor AK80-9`, `CubeMars RI70/RI80`, `Maxon EC 90 flat`, `TQ-RoboDrive ILM 70x18`, and `Kollmorgen TBM2G-085` against `Elmo Gold Twitter`, `Maxon EPOS4`, `ODrive Pro`, `mjbots moteus`, `VESC 6`, and `Custom STM32G474+DRV8353`.
+  - Added 3 progressive-disclosure references (`01-...`, `02-...`, `03-...`).
+
+### Changed
+- Synchronized manifests, CI (`18` skills), 4 READMEs (`173` Python + `6` Bun TS tests, `87` Python files), `docs/SKILLS-SPECIFICATION.md`, `docs/README.md`, and `docs/PLUGIN-ECOSYSTEM-CODESIGN.md` to `v1.27.0`.
+
+---
+
 ## [1.26.0] - 2026-12-26
 
 ### Added

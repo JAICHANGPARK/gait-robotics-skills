@@ -15,7 +15,7 @@ description: >-
 
 # Gait Robot Materials, Fatigue & Lightweight Clean Components
 
-Materials, structural durability, high-density electronic components, and clean industrial packaging guide completing the **17-skill full-stack suite** alongside [gait-robot-design-blender](../gait-robot-design-blender/SKILL.md), [gait-robot-pcb-hardware-design](../gait-robot-pcb-hardware-design/SKILL.md), [gait-robot-electrical-system-harness](../gait-robot-electrical-system-harness/SKILL.md), and [gait-robot-medical-certification](../gait-robot-medical-certification/SKILL.md).
+Materials, structural durability, high-density electronic components, and clean industrial packaging guide completing the **18-skill full-stack suite** alongside [gait-robot-design-blender](../gait-robot-design-blender/SKILL.md), [gait-robot-pcb-hardware-design](../gait-robot-pcb-hardware-design/SKILL.md), [gait-robot-electrical-system-harness](../gait-robot-electrical-system-harness/SKILL.md), and [gait-robot-medical-certification](../gait-robot-medical-certification/SKILL.md).
 
 ## 1. Part-by-Part Material & Component Selection Matrix
 

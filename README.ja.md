@@ -5,13 +5,13 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>臨床用歩行リハビリテーションロボット・軽量（&lt; 3 kg）日常歩行アシスト機器のための 17 種フルスタック・エージェントスキルスイート</strong>
+  <strong>臨床用歩行リハビリテーションロボット・軽量（&lt; 3 kg）日常歩行アシスト機器のための 18 種フルスタック・エージェントスキルスイート</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.26.0-06B6D4?style=flat-square" alt="Version v1.26.0" />
-  <img src="https://img.shields.io/badge/skills-17%20Full--Stack-0EA5E9?style=flat-square" alt="17 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-166%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="166 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.27.0-06B6D4?style=flat-square" alt="Version v1.27.0" />
+  <img src="https://img.shields.io/badge/skills-18%20Full--Stack-0EA5E9?style=flat-square" alt="18 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-173%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="173 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -125,7 +125,7 @@ flowchart LR
 
 ---
 
-## 17 種スキル一覧
+## 18 種スキル一覧
 
 > 各スキルの入出力仕様、CLI フラグ、安全不変条件、スキル間データフローの詳細は **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**（韓国語/英語技術識別子）をご参照ください。
 
@@ -148,6 +148,7 @@ flowchart LR
 | 15 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** `10^7` 疲労・ガルバニック腐食解析＋ **eGaN vs Si MOSFET**・中空軸配線・調達ハブ | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
 | 16 | **`gait-robot-wireless-ble-mobile-control`** | **BLE 6.0/6.2 & Wi-Fi 6（`nRF54L15` / `ESP32-C5` + `nRF5340/52840/ESP32-S3/C6`）**、`2.44 GHz` `50 Ω` RF 配線・金属/CFRP U.FL リンクバジェット、KiCad 回路図・GATT・**ゼロヒープ C99 安全ブリッジ** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
 | 17 | **`gait-robot-opensource-cad-cae-web3d`** | **12 リポジトリ OSS CAD/CAE/Web3D**（`SolidCraft`・`FreeCAD`・`CadQuery`・`build123d`・`OpenSCAD`・`Pyleecan`・`Elmer`・`CalculiX`・`Three.js`・`glTF Transform`・`meshoptimizer`・`Model Viewer`）＋軸径変更干渉テスト | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
+| 18 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` クロスローラベアリング（`ISO 281/76` `2M/dp`）**、カスタムモータ製作・**分解 SVG/SOP 図面**、市販モータ（`AK80-9`・`RI70/80`・`Maxon`・`TQ ILM`・`Kollmorgen`）& **8 ゲートドライバ互換性** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
 
 ---
 
@@ -199,20 +200,20 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文書 | 内容 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 17 スキル公式仕様書（`v1.26.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 18 スキル公式仕様書（`v1.27.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、脳卒中（Mehrholz 2020）、パーキンソン病 FOG（Kim 2024 *Nature Medicine*）、CP 尖足/クラウチ歩行（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**インターフェース損失、Luo（2024）までの代謝効率系譜 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | ギャップ半径スケーリング、QDD/SEA 物理、**Näf（2019）**アライメント誤差分類、Atalante・WalkON Suit |
 | [04-advanced-control-neurointerfaces-and-ai.md](./docs/04-advanced-control-neurointerfaces-and-ai.md) | **HZD**、**Ames（2019）CBF**、**EES/BSI**（Wagner 2018; Lorach 2023）、Sim-to-Real RL & AMP |
 | [05-open-source-mechanical-cae-and-eda-stack.md](./docs/05-open-source-mechanical-cae-and-eda-stack.md) | **14 種 OSS スタック**: SolidCraft/FreeCAD/CadQuery/build123d/OpenSCAD、Pyleecan/Elmer/CalculiX、Three.js/glTF/meshopt/Model Viewer、**OpenPE & Backplane Works** |
 | [06-electric-motor-and-driver-physics-research.md](./docs/06-electric-motor-and-driver-physics-research.md) | **モータ & ドライバ深層物理**: Seok(2015)、Yu(2020 `36s42p`)、Maxwell せん断、**Bertotti(1988)**、NdFeB 減磁、**Kolar & Round(2006)**、**Harnefors & Nee(1998)**、Si vs eGaN・Miller `dV/dt` |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 17 スキル + Antigravity 公式 Robotics / CAD / Blender プラグイン 7 段階 Co-Design ガイド |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 18 スキル + Antigravity 公式 Robotics / CAD / Blender プラグイン 7 段階 Co-Design ガイド |
 
 ---
 
 ## インストール方法（Claude Code · OpenAI Codex · Google Antigravity）
 
-3 つの主要エージェントすべてに **17 種フルスタック・スキル一式をプラグインとして導入**できます。
+3 つの主要エージェントすべてに **18 種フルスタック・スキル一式をプラグインとして導入**できます。
 
 ### 1. Claude Code
 
@@ -316,13 +317,15 @@ git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPRO
    > 「アルミ筐体 12-DOF 外骨格向けに無線 SoC（BLE 6.0/6.2 `nRF54L15 NORA-B206` vs Wi-Fi 6 `ESP32-C5-WROOM-1`；互換 `nRF5340/52840/ESP32-S3/C6`）を選定し、TX バースト電源/ブラウンアウトと外付け U.FL アンテナの `2.44 GHz` リンクマージンを検証して、KiCad 9 回路図・BOM・BLE GATT・ゼロヒープ C99 `CRC-16` 安全ブリッジまで出力して。」
 8. **OSS CAD/CAE/Web3D モータアセンブリ & 軸径変更干渉テスト**
    > 「CadQuery/build123d/FreeCAD/OpenSCAD で部品名を分離・仮定を明示した中空軸モータアセンブリを作成し、軸径 `+4 mm` 変更時の干渉伝播テスト、Pyleecan/CalculiX 雛形、`gltf-transform`+`meshoptimizer` 最適化、視覚効果と解析結果を分離した Three.js + `<model-viewer>` の 9 ファイルバンドルを生成して。」
+9. **関節ベアリング寿命（`ISO 281`）、モータ製作／組立図 & 市販モータ・ドライバ互換性**
+   > 「転倒モーメント `120 Nm` で `THK RU66` と `6806-2RS` の寿命/安全率を比較し、中空軸市販モータ選定、`Elmo`・`EPOS4`・`ODrive Pro`・`Custom STM32G474+DRV8353` との 8 ゲート互換検証、分解 SVG 図面と組立 SOP を出力して。」
 
 ---
 
 ## 全テストスイートの実行
 
 ```bash
-# 17 スキル全ユニットテストを実行（166 件）
+# 18 スキル全ユニットテストを実行（173 件）
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -337,7 +340,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.26.0)
+├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.27.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code プラグインマニフェスト
 │   └── marketplace.json               # Claude Code マーケットプレイスカタログ
@@ -347,7 +350,7 @@ gait-robotics-skills/
 ├── assets/logo.svg                    # ベクターロゴ
 ├── rules/AGENTS.md                    # 共通 SI・REP-103・ハード/制御安全ルール
 ├── docs/                              # ディープリサーチ論文整理 + SKILLS-SPECIFICATION.md
-├── skills/                            # 独立した 17 種フルスタック・スキル
+├── skills/                            # 独立した 18 種フルスタック・スキル
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT

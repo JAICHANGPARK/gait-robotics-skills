@@ -16,7 +16,7 @@ description: >-
 
 # Gait Robot Open-Source Mechanical CAD, CAE & Web 3D Workbench
 
-Full open-source mechanical workbench completing the **17-skill full-stack suite** alongside [gait-robot-design-blender](../gait-robot-design-blender/SKILL.md), [gait-robot-materials-and-components](../gait-robot-materials-and-components/SKILL.md), and [gait-robot-pcb-hardware-design](../gait-robot-pcb-hardware-design/SKILL.md). Full 14-repo overview (including **OpenPE** & **Backplane Works**) lives in [docs/05-open-source-mechanical-cae-and-eda-stack.md](../../docs/05-open-source-mechanical-cae-and-eda-stack.md).
+Full open-source mechanical workbench completing the **18-skill full-stack suite** alongside [gait-robot-design-blender](../gait-robot-design-blender/SKILL.md), [gait-robot-materials-and-components](../gait-robot-materials-and-components/SKILL.md), and [gait-robot-pcb-hardware-design](../gait-robot-pcb-hardware-design/SKILL.md). Full 14-repo overview (including **OpenPE** & **Backplane Works**) lives in [docs/05-open-source-mechanical-cae-and-eda-stack.md](../../docs/05-open-source-mechanical-cae-and-eda-stack.md).
 
 ## 1. 12-Repository Open-Source Stack Matrix
 

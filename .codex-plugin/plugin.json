@@ -1,7 +1,7 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.26.0",
-  "description": "Complete 17-skill full-stack plugin adding open-source CAD/CAE/Web3D (SolidCraft/FreeCAD/CadQuery/build123d/OpenSCAD/Pyleecan/Elmer/CalculiX/Three.js/glTF/meshopt/Model Viewer + OpenPE/Backplane Works), BLE/Wi-Fi wireless hardware (nRF/ESP32), 17-PCB EM/physics/110-220VAC 2xMOPP power-tree, materials/eGaN, medical cert (MFDS/FDA 510(k)/EU MDR), 12-DOF complete-SCI, modular PCB, electrical harness, offline HTML5 & MuJoCo 3D sim, Edge AI/LLM, RGB-D vision, and Sim-to-Real RL.",
+  "version": "1.27.0",
+  "description": "Complete 18-skill full-stack plugin adding THK RB/RU crossed-roller bearings (ISO 281/76), custom motor fabrication/assembly blueprints, COTS motors & 8-gate motor-driver compatibility alongside open-source CAD/CAE/Web3D, OpenPE/Backplane Works, BLE/Wi-Fi (nRF/ESP32), 17-PCB EM/physics, materials/eGaN, medical cert (MFDS/FDA/EU MDR), 12-DOF complete-SCI, modular PCB, harness, offline HTML5 & MuJoCo 3D sim, Edge AI/LLM, RGB-D vision, and Sim-to-Real RL.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"
@@ -72,7 +72,7 @@
   "onboardingSkill": "./skills/gait-robotics-algorithms/SKILL.md",
   "interface": {
     "displayName": "Gait Robotics Full-Stack Suite",
-    "shortDescription": "17-skill suite: open CAD/CAE/Web3D, OpenPE, BLE/ESP32, 12-DOF SCI & RL.",
+    "shortDescription": "18-skill suite: bearings, COTS motors/drivers, open CAD/CAE, SCI & RL.",
     "longDescription": "End-to-end 15-skill engineering suite covering structural materials/10^7-cycle fatigue/galvanic safety & eGaN/hollow-shaft component selection, explicit patient anthropometry, multi-terrain Python/C++20/C99/ROS 2 codegen, 12-DOF complete-SCI URDF/MJCF, onboard RGB-D/stereo/ToF vision, HOCBF-shielded Sim-to-Real RL, modular PCB/KiCad/Ngspice & electrical harness/E-Stop design, offline HTML5 & real MuJoCo 3D sim, safe 3-layer Edge AI/LLM guardrails, and MFDS/FDA 510(k) PHL/EU MDR medical device certification gap auditing.",
     "developerName": "JAICHANGPARK",
     "category": "Engineering",
