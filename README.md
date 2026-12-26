@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.25.0-06B6D4?style=flat-square" alt="Version v1.25.0" />
+  <img src="https://img.shields.io/badge/version-v1.26.0-06B6D4?style=flat-square" alt="Version v1.26.0" />
   <img src="https://img.shields.io/badge/skills-17%20Full--Stack-0EA5E9?style=flat-square" alt="17 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-155%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="155 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-162%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="162 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -199,12 +199,13 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | Document | Coverage |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.25.0 specification** for all 17 skills, invariants, I/O contracts, and verification gates |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.26.0 specification** for all 17 skills, invariants, I/O contracts, and verification gates |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI (Miller 2016), Stroke (Mehrholz 2020), Parkinson's FOG (Kim 2024 *Nature Medicine*), CP crouch gait (Lerner 2017), Perera (2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins (2015), Browning (2007), **Mooney (2014) AF**, **Yandell (2017)** interface loss, metabolic economy through Luo (2024) |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | Gap-radius scaling, QDD/SEA physics, **Näf (2019)** misalignment taxonomy, Atalante & WalkON Suit |
 | [04-advanced-control-neurointerfaces-and-ai.md](./docs/04-advanced-control-neurointerfaces-and-ai.md) | **HZD**, **Ames (2019) CBF**, **EES/BSI** (Wagner 2018; Lorach 2023), Sim-to-Real RL & AMP |
 | [05-open-source-mechanical-cae-and-eda-stack.md](./docs/05-open-source-mechanical-cae-and-eda-stack.md) | **14 open-source repos**: SolidCraft/FreeCAD/CadQuery/build123d/OpenSCAD, Pyleecan/Elmer/CalculiX, Three.js/glTF/meshopt/Model Viewer, **OpenPE & Backplane Works** |
+| [06-electric-motor-and-driver-physics-research.md](./docs/06-electric-motor-and-driver-physics-research.md) | **Motor & Driver Deep Physics**: Seok (2015), Yu (2020 `36s42p`), Maxwell shear, **Bertotti (1988)**, NdFeB demag, **Kolar & Round (2006)**, **Harnefors & Nee (1998)**, Si vs eGaN & Miller `dV/dt` |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 7-stage co-design guide pairing these 17 skills with official Antigravity Robotics / CAD / Blender plugins |
 
 ---
@@ -321,7 +322,7 @@ Copy or symlink any single directory under `skills/<skill-name>` into:
 ## Running the Full Test Suite
 
 ```bash
-# Run all 17 skill unit-test suites (155 tests)
+# Run all 17 skill unit-test suites (162 tests)
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -336,7 +337,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity native manifest (v1.25.0)
+├── plugin.json                        # Antigravity native manifest (v1.26.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code plugin manifest
 │   └── marketplace.json               # Claude Code marketplace catalog

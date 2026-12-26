@@ -62,6 +62,7 @@ End-to-end engineering runbook for designing lower-limb exoskeleton and gait-reh
 - [references/04-urdf-mjcf-inertia-and-simulation-export.md](./references/04-urdf-mjcf-inertia-and-simulation-export.md) — Parallel Axis Theorem, inertia validity checks, URDF & MuJoCo MJCF templates, algorithm handoff.
 - [references/05-mechanical-safety-and-references.md](./references/05-mechanical-safety-and-references.md) — IEC 80601-2-78 mechanical hard stops, pinch-point guards, quick-release straps, thermal limits, verified DOIs.
 - [references/06-pcb-enclosure-ecad-mcad-and-factory-dfm-dfa.md](./references/06-pcb-enclosure-ecad-mcad-and-factory-dfm-dfa.md) — ECAD–MCAD PCB clearance, `IP54` O-ring squeeze (`15–25%`), mold draft/fillet DFM, **unidirectional `+Z` factory DFA**, asymmetric Poka-Yoke pins, and EOL QC SOP.
+- Deep physics monograph: [docs/06-electric-motor-and-driver-physics-research.md](../../docs/06-electric-motor-and-driver-physics-research.md) — **Seok (2015)**, **Yu (2020) `36s42p` QDD**, Maxwell shear stress, **Bertotti (1988)** core loss, and **NdFeB `N42SH`/`N45UH`/`N42EH`** demagnetization.
 
 ## 5. Executable Scripts
 

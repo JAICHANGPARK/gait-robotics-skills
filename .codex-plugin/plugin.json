@@ -1,6 +1,6 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.25.0",
+  "version": "1.26.0",
   "description": "Complete 17-skill full-stack plugin adding open-source CAD/CAE/Web3D (SolidCraft/FreeCAD/CadQuery/build123d/OpenSCAD/Pyleecan/Elmer/CalculiX/Three.js/glTF/meshopt/Model Viewer + OpenPE/Backplane Works), BLE/Wi-Fi wireless hardware (nRF/ESP32), 17-PCB EM/physics/110-220VAC 2xMOPP power-tree, materials/eGaN, medical cert (MFDS/FDA 510(k)/EU MDR), 12-DOF complete-SCI, modular PCB, electrical harness, offline HTML5 & MuJoCo 3D sim, Edge AI/LLM, RGB-D vision, and Sim-to-Real RL.",
   "author": {
     "name": "JAICHANGPARK",

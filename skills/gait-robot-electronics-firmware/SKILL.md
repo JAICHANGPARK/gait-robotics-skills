@@ -45,6 +45,7 @@ Engineering runbook for the electrical, power, sensing, and embedded-firmware la
 - [references/03-realtime-bus-and-mcu-rtos.md](./references/03-realtime-bus-and-mcu-rtos.md) — CAN-FD vs EtherCAT bit-time budgeting, CRC/frame packing, STM32 + RT-PREEMPT split, watchdog FSM.
 - [references/04-sensor-afe-and-verified-references.md](./references/04-sensor-afe-and-verified-references.md) — sEMG/IMU/FSR AFEs, EMI/ESD practices, verified standards and references.
 - [references/05-motor-driver-ics-mcu-cpu-and-flashing-guide.md](./references/05-motor-driver-ics-mcu-cpu-and-flashing-guide.md) — Verified datasheet matrix (`DRV8353RS`, `DRV8323RS`, `LMG1210`, `TMC4671`, `STSPIN32G4`), **MCU vs CPU** selection (`STM32G474`, `TI C2000 F280049C/F28388D`, `Jetson Orin`), exact flashing (`SWD`/`openocd`/`UniFlash`/`FoE`), and 6-step safe bench bring-up.
+- Deep physics monograph: [docs/06-electric-motor-and-driver-physics-research.md](../../docs/06-electric-motor-and-driver-physics-research.md) — **Harnefors & Nee (1998)** IMC FOC PI tuning, `1.5 T_s` phase margin, dead-time voltage distortion, and Miller $dV/dt$ / `DRV8353` `IDRIVE` notes.
 
 ## 4. Executable Verification Scripts
 

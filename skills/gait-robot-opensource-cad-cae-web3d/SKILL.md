@@ -48,6 +48,7 @@ Full open-source mechanical workbench completing the **17-skill full-stack suite
 - [references/01-parametric-cad-stack-and-interference-audit.md](./references/01-parametric-cad-stack-and-interference-audit.md) — SolidCraft/FreeCAD/CadQuery/build123d/OpenSCAD roles, ISO 286 fits, and coupled shaft-diameter propagation test.
 - [references/02-electric-machine-em-thermal-and-fea-cae.md](./references/02-electric-machine-em-thermal-and-fea-cae.md) — Pyleecan (Windows FEMM vs Elmer/Gmsh), Elmer FEM, CalculiX `.inp` torsion/flange FEA, and visual-vs-simulation separation rules.
 - [references/03-web3d-threejs-gltf-meshopt-and-model-viewer.md](./references/03-web3d-threejs-gltf-meshopt-and-model-viewer.md) — Three.js animation choreography, `gltf-transform`/`meshoptimizer` pipeline, and `<model-viewer>` publishing.
+- Deep physics monograph: [docs/06-electric-motor-and-driver-physics-research.md](../../docs/06-electric-motor-and-driver-physics-research.md) — Physics inputs for **Pyleecan**, **Elmer FEM**, and **CalculiX** motor/shaft solves (FSCW, Bertotti, NdFeB demag, Kolar DC-link, Si vs eGaN).
 
 ## 4. Executable Scripts
 

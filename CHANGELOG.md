@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.26.0] - 2026-12-26
+
+### Added
+- **Deep research monograph (`docs/06-electric-motor-and-driver-physics-research.md`)** grounded in verified peer-reviewed literature and vendor app notes:
+  - **Electric motor physics:** Seok et al. (2015, *IEEE/ASME TMECH*), Wensing et al. (2017, *IEEE T-RO*), Yu et al. (2020, *IEEE/ASME TMECH*, `36s42p` pancake QDD), Maxwell shear stress, hot $K_m$/copper loss, Zhu & Howe FSCW (`12s14p`/`18s20p`/`24s28p`/`36s42p`), **Bertotti (1988)** 3-term iron loss separation, NdFeB thermal demagnetization (`N42SH`/`N45UH`/`N42EH`), and DQ-axis SVPWM voltage ellipse.
+  - **3-phase motor-driver physics:** **Kolar & Round (2006)** DC-link capacitor RMS ripple current, **Harnefors & Nee (1998)** IMC FOC PI tuning & `1.5 T_s` phase margin, 6-component Si MOSFET vs eGaN losses (`Q_rr = 0` vs `V_sd` dead-time scaling), dead-time voltage distortion, and Miller $C_{gd}\cdot dV/dt$ false turn-on immunity / `DRV8353` / `INA240` practices.
+- **First-principles analyzer & tests (`Skill #6`)**:
+  - Added `motor_and_driver_physics_analyzer.py` and `test_motor_and_driver_physics.py` (7 unit tests).
+  - Cross-linked `docs/06` across Skills #4, #5, #6, and #17.
+
+### Changed
+- Synchronized manifests, 4 READMEs (`162` Python + `6` Bun TS tests, `83` Python files), `docs/README.md`, and `docs/SKILLS-SPECIFICATION.md` to `v1.26.0`.
+
+---
+
 ## [1.25.0] - 2026-12-26
 
 ### Added
