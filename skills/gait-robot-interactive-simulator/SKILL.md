@@ -1,0 +1,63 @@
+---
+name: gait-robot-interactive-simulator
+description: >-
+  Generates an offline, zero-dependency interactive HTML5 Canvas gait-robot
+  simulator and launches MuJoCo 3D rigid-body contact verification scenarios
+  for complete-paralysis (SCI AIS A/B 12-DOF) and incomplete-paralysis
+  rehabilitation or lightweight daily-assist robots. Visualizes sagittal &
+  coronal walking kinematics, healthy Rancho Los Amigos ghost overlays,
+  customizable patient anthropometry (height, mass, pelvis width, thigh, shank,
+  foot), bilateral CoM/ZMP support polygons, live joint-angle/torque/HOCBF
+  oscilloscopes, push perturbations, spasms/FOG triggers, and E-Stop/STO
+  holding-brake vs compliant-release behavior. Use when visually simulating,
+  tuning, demonstrating, or stress-testing gait-robot control before hardware
+  build or HIL testing.
+---
+
+# Gait Robot Interactive Web & MuJoCo 3D Simulator
+
+Interactive visual simulation and 3D contact-physics verification runbook connecting [gait-robotics-algorithms](../gait-robotics-algorithms/SKILL.md), [gait-robot-active-control-software](../gait-robot-active-control-software/SKILL.md), [gait-robot-design-blender](../gait-robot-design-blender/SKILL.md), and [gait-robot-validation-regulatory](../gait-robot-validation-regulatory/SKILL.md).
+
+## 1. Two-Tier Simulation Matrix
+
+| Tier | Engine & Dependencies | Primary Use Case | Key Visual / Quantitative Outputs |
+| :--- | :--- | :--- | :--- |
+| **Tier 1: Interactive Web Simulator** | Self-contained **offline HTML5 Canvas + JS** (zero external CDNs/packages) | Instant visual tuning, before-vs-after normal-gait demos, patient anthropometry inspection, push/spasm/E-Stop stress tests | Sagittal skeleton + healthy ghost, coronal lateral shift + foot **ZMP support polygon**, live angle/torque/HOCBF oscilloscope, KPI cards, JSON config export |
+| **Tier 2: MuJoCo 3D Physics Launcher** | **MuJoCo** (`mj_step`, optional `uv run --with mujoco`) with stdlib `1 kHz` closed-loop fallback | 3D rigid-body ground contact (GRF), foot slip/trip, fall margin, Sim-to-Real stress testing, ROS 2 Gazebo Sim hand-off | JSON verification across `flat_walk`, `push_perturbation`, `estop_fault`, `sensor_dropout` (`rom_violations == 0`, `estop_latency_ms ≤ 5.0`) |
+
+## 2. Five-Step Simulation Workflow
+
+1. **Generate & Open Offline Interactive Web Simulator**
+   - Run `python3 scripts/generate_web_gait_simulator.py --disorder complete_sci --out gait_simulator.html` and open in any browser (works fully offline with zero installs).
+
+2. **Tune Patient Anthropometry & Disorder Profile**
+   - Select any of the 6 disorders (`complete_sci`, `stroke_hemiparesis`, `foot_drop`, `parkinsons_fog`, `cp_crouch`, `geriatric_frailty`) and adjust height, mass, pelvis width, thigh/shank/foot lengths, assist gain, cadence, and torque limit live. Read [01-interactive-web-and-kinematic-simulation.md](./references/01-interactive-web-and-kinematic-simulation.md).
+
+3. **Stress-Test Disturbances & E-Stop Fault Fallbacks**
+   - Trigger **Push (+120 N)**, **Spasm / FOG**, and **E-Stop / Hardware STO** to visually confirm complete-SCI holding-brake/damped lock vs incomplete-SCI compliant release and Ames HOCBF torque clamping.
+
+4. **Export Patient Config & Run MuJoCo 3D Scenarios**
+   - Download the tuned JSON config from the web UI, generate matching 6/12-DOF MJCF via `gait-robot-design-blender`, and run `scripts/mujoco_gait_sim.py --mjcf <path> --scenario all`. Read [02-mujoco-gazebo-3d-contact-simulation.md](./references/02-mujoco-gazebo-3d-contact-simulation.md).
+
+5. **Promote Validated Parameters to Full-Stack Artifacts**
+   - Carry the validated anthropometry, gains, and torque limits directly into `generate_gait_software.py` (C++20/C99/ROS 2), `pcb_and_driver_designer.py` (KiCad/Ngspice), and `electrical_system_harness_designer.py` (battery/harness).
+
+## 3. Reference Index (Progressive Disclosure)
+
+- [references/01-interactive-web-and-kinematic-simulation.md](./references/01-interactive-web-and-kinematic-simulation.md) — 60 FPS HTML5 Canvas architecture, Rancho 8-phase curves, 6 disorder models, CoM/ZMP polygon, and fault injection.
+- [references/02-mujoco-gazebo-3d-contact-simulation.md](./references/02-mujoco-gazebo-3d-contact-simulation.md) — MuJoCo 3D launch commands, official Robotics Simulation (MuJoCo) plugin workflow, Gazebo `gz_ros2_control` bridge, and 4 standard test scenarios.
+
+## 4. Executable Scripts
+
+All scripts use **Python 3 standard library only** (`mujoco` is imported strictly inside an optional runtime branch with a full stdlib fallback).
+
+| Script | Purpose | Command |
+| :--- | :--- | :--- |
+| [scripts/generate_web_gait_simulator.py](./scripts/generate_web_gait_simulator.py) | Generate a self-contained offline HTML5 Canvas interactive gait-robot simulator | `python3 scripts/generate_web_gait_simulator.py --disorder complete_sci --out ./gait_sim.html` |
+| [scripts/mujoco_gait_sim.py](./scripts/mujoco_gait_sim.py) | Run 4 closed-loop gait scenarios (`flat_walk`, `push_perturbation`, `estop_fault`, `sensor_dropout`) in MuJoCo or stdlib fallback | `python3 scripts/mujoco_gait_sim.py --demo` |
+| [scripts/test_simulator.py](./scripts/test_simulator.py) | Unit tests for offline HTML completeness (zero CDNs), all 4 scenarios in both modes, and 12-DOF MJCF integration | `python3 -m unittest discover -s scripts -p "test_*.py" -v` |
+
+## 5. Simulation Fidelity & Safety Disclaimer
+
+- The Tier 1 HTML5 simulator models articulated sagittal/coronal kinematics, planar/lateral LIPM CoM-ZMP balance, and joint-level DOB/Impedance/HOCBF dynamics for **rapid visualization, intuition, and education** — it does **not** replace full 3D foot-ground contact friction/impact physics.
+- Always run **Tier 2 MuJoCo / Gazebo 3D contact simulation**, followed by **physical HIL dynamometer bench testing**, **ISO 14971 FMEA**, and accredited **IEC 60601-1 / 60601-1-2 / 80601-2-78** (or **ISO 13482**) safety testing before any human clinical trial.

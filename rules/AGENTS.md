@@ -1,6 +1,6 @@
 # Gait Robotics Suite — Plugin Safety & Co-Design Rules
 
-These rules apply whenever the `gait-robotics-algorithms` plugin is active.
+These rules apply whenever the `gait-robotics-skills` plugin is active.
 
 1. **SI Units & REP-103 Coordinates**
    - Always use SI units (`m`, `kg`, `s`, `rad`, `Nm`, `A`, `V`, `W`) inside controllers, sizing tools, and URDF/MJCF exporters; convert degrees only at UI or display boundaries.

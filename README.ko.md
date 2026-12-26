@@ -5,13 +5,13 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>병원용 재활치료 로봇 및 일상 보행보조용 초경량 로봇(&lt; 3 kg)을 위한 9종 풀스택 에이전트 스킬 플러그인 스위트</strong>
+  <strong>병원용 재활치료 로봇 및 일상 보행보조용 초경량 로봇(&lt; 3 kg)을 위한 10종 풀스택 에이전트 스킬 플러그인 스위트</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.7.0-06B6D4?style=flat-square" alt="Version v1.7.0" />
-  <img src="https://img.shields.io/badge/skills-9%20Full--Stack-0EA5E9?style=flat-square" alt="9 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-58%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="58 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.8.0-06B6D4?style=flat-square" alt="Version v1.8.0" />
+  <img src="https://img.shields.io/badge/skills-10%20Full--Stack-0EA5E9?style=flat-square" alt="10 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-61%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="61 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -35,7 +35,8 @@
 - **원클릭 정상 보행 교정 소프트웨어 생성기** — 6대 보행장애(`complete_sci`, `stroke_hemiparesis`, `foot_drop`, `parkinsons_fog`, `cp_crouch`, `geriatric_frailty`)용 전/후 비교 Python 시뮬레이터, 무동적할당 C++20 `ros2_control` 헤더, STM32 C99 헤더, 선택형 ROS 2 13파일 패키지, JSON 사양서를 한 번에 생성.
 - **초경량 일상 보행보조기(`< 3 kg`)** — 보우덴 케이블 Capstan 마찰/연부조직 컴플라이언스, `< 50 dBA` 저소음, 30–60초 단독 착탈, 최소 센서 5모드 분류기, BLE/서명 OTA.
 - **하드웨어 풀스택: PCB + 전장부 설계** — 4종 로봇 프로파일 모듈형 PCB 분할, 3상 MOSFET/게이트/켈빈 션트/DC-Link, IPC-2221 트레이스 폭(`1/2/3 oz`), BOM, KiCad DRC JSON, Ngspice `.cir`, `S×P` Li-ion/LiFePO4 배터리(`IEC 62133-2`), AWG 왕복 전압강하(`≤ 2.5–3%`), 관절 배선(`≥ 8× OD`), 키드 커넥터, 이중화 NC E-Stop/STO 및 Mermaid 단일선도.
-- **외부 의존성 0개** — 모든 Python 스크립트는 **표준 라이브러리만** 사용합니다(`bpy`는 Blender/MCP 실행 시에만 선택 사용). TypeScript 브리지는 **Bun 내장 기능만** 사용합니다.
+- **오프라인 인터랙티브 웹 & MuJoCo 3D 시뮬레이터** — 외부 CDN 없는 단일 HTML5 Canvas 60 FPS 시뮬레이터(측면/정면 보행·정상 고스트·ZMP 지지다각형·실시간 각도/토크/HOCBF 오실로스코프·밀침/경련/E-Stop·JSON 내보내기) + MuJoCo 3D/stdlib 1 kHz 4대 시나리오 검증 런처.
+- **외부 의존성 0개** — 모든 Python 스크립트는 **표준 라이브러리만** 사용합니다(`bpy`는 Blender/MCP 실행 시에만, `mujoco`는 선택 사항). TypeScript 브리지는 **Bun 내장 기능만** 사용합니다.
 
 ---
 
@@ -49,13 +50,15 @@ flowchart LR
   C --> D["전장·FOC 펌웨어 (CAN-FD / EtherCAT)"]
   D --> E["모듈형 PCB·모터드라이버 (KiCad / Ngspice)"]
   E --> F["시스템 전장부·하네스 (배터리 / AWG / E-Stop)"]
-  B --> G["V&V·FMEA·임상 (HIL / IEC / ISO / MCID)"]
+  B --> S["인터랙티브 웹 & MuJoCo 3D 시뮬레이터"]
+  C --> S
+  S --> G["V&V·FMEA·임상 (HIL / IEC / ISO / MCID)"]
   F --> G
 ```
 
 ---
 
-## 포함 스킬 (9종 풀스택 모듈)
+## 포함 스킬 (10종 풀스택 모듈)
 
 > 모든 스킬의 입출력 규약, CLI 옵션, 안전 불변 조건, 스킬 간 데이터 흐름은 **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)** 공식 명세서에 정리되어 있습니다.
 
@@ -70,6 +73,7 @@ flowchart LR
 | 7 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4** + BMS/퓨즈(`IEC 62133-2`), AWG(`≤ 3%` 전압강하), 관절 배선(`≥ 8× OD`), 키드 커넥터, E-Stop/STO, `.mmd` | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
 | 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` 일상 고관절/소프트 엑소슈트, `< 50 dBA` UX, 보우덴 Capstan, 최소 센서 5모드 분류기, BLE/OTA | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
 | 9 | **`gait-robot-validation-regulatory`** | HIL 다이나모미터 벤치·고장 주입, ISO 14971 FMEA, IEC 60601-1/80601-2-78/62304 vs ISO 13482, Perera MCID 분석 | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
+| 10 | **`gait-robot-interactive-simulator`** | 오프라인 **HTML5 Canvas** 60 FPS 보행·ZMP·HOCBF·E-Stop 시뮬레이터 + **MuJoCo 3D**/stdlib 4대 시나리오 검증기 | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
 
 ---
 
@@ -104,26 +108,37 @@ python3 skills/gait-robot-electrical-system-harness/scripts/electrical_system_ha
   --profile complete_sci_12dof --out-dir ./my_sci_robot/electrical
 ```
 
+### 5. 오프라인 인터랙티브 웹 시뮬레이터 & MuJoCo 3D 검증 실행
+```bash
+# 추가 설치·인터넷 없이 브라우저에서 바로 실행
+python3 skills/gait-robot-interactive-simulator/scripts/generate_web_gait_simulator.py \
+  --disorder complete_sci --out ./my_sci_robot/gait_simulator.html
+
+# 4대 시나리오 (flat_walk, push_perturbation, estop_fault, sensor_dropout) 자동 검증
+python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
+  --mode complete_sci --dof-mode 12dof --mjcf ./my_sci_robot/models/gait_exo_complete_sci.xml --scenario all
+```
+
 ---
 
 ## 딥리서치 지식 베이스 & 공식 명세서 (`docs/`)
 
 | 문서 | 핵심 내용 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **9종 스킬 공식 명세서(`v1.7.0`)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **10종 스킬 공식 명세서(`v1.8.0`)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI(Miller 2016), 뇌졸중(Mehrholz 2020), 파킨슨 FOG(Kim 2024 *Nature Medicine*), 뇌성마비(Lerner 2017), Perera(2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins(2015), Browning(2007), **Mooney(2014) AF**, **Yandell(2017)** 인터페이스 손실, Luo(2024)까지 대사 절감 계보 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 공극 반경 스케일링, QDD/SEA 물리, **Näf(2019)** 정렬 오차 분류체계, Atalante·WalkON Suit |
 | [04-advanced-control-neurointerfaces-and-ai.md](./docs/04-advanced-control-neurointerfaces-and-ai.md) | **HZD**, **Ames(2019) CBF**, **EES/BSI**(Wagner 2018; Lorach 2023), Sim-to-Real RL & AMP |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 9종 스킬 + Antigravity 공식 Robotics/CAD/Blender 플러그인 7단계 Co-Design 가이드 |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 10종 스킬 + Antigravity 공식 Robotics/CAD/Blender 플러그인 7단계 Co-Design 가이드 |
 
 ---
 
 ## 설치 방법 (선택 사항)
 
 - **플러그인 번들 전체 설치 (권장):**
-  - **Google Antigravity (워크스페이스):** `<project>/.agents/plugins/gait-robotics-algorithms`
-  - **Google Antigravity (전역):** `~/.gemini/config/plugins/gait-robotics-algorithms`
+  - **Google Antigravity (워크스페이스):** `<project>/.agents/plugins/gait-robotics-skills`
+  - **Google Antigravity (전역):** `~/.gemini/config/plugins/gait-robotics-skills`
   - **Claude Code / OpenAI Codex:** `.claude-plugin/plugin.json` 또는 `.codex-plugin/plugin.json` 참조
 - **개별 스킬 설치:** `skills/` 아래 원하는 스킬 폴더를 `.agents/skills/`(또는 `~/.gemini/config/skills/`, `~/.claude/skills/`, `~/.codex/skills/`)에 복사/심볼릭 링크.
 
@@ -132,7 +147,7 @@ python3 skills/gait-robot-electrical-system-harness/scripts/electrical_system_ha
 ## 전체 테스트 실행
 
 ```bash
-# 9종 스킬 단위 테스트 일괄 실행 (58개 테스트)
+# 10종 스킬 단위 테스트 일괄 실행 (61개 테스트)
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -146,15 +161,15 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 ## 리포지토리 구조
 
 ```text
-gait-robotics-algorithms/
-├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.7.0)
+gait-robotics-skills/
+├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.8.0)
 ├── .claude-plugin/plugin.json         # Claude Code 매니페스트
 ├── .codex-plugin/plugin.json          # OpenAI Codex 매니페스트
 ├── .github/workflows/ci.yml           # 자동 CI (Python 3.12 + Bun)
 ├── assets/logo.svg                    # 벡터 플러그인 로고
 ├── rules/AGENTS.md                    # 공통 SI·REP-103·하드웨어/제어 안전 규칙
 ├── docs/                              # 딥리서치 논문 정리 + SKILLS-SPECIFICATION.md
-├── skills/                            # 독립형 9종 풀스택 스킬
+├── skills/                            # 독립형 10종 풀스택 스킬
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT
 ├── README.md

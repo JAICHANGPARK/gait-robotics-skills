@@ -1,8 +1,8 @@
 # Gait Robotics Full-Stack Suite — 스킬 명세서 (Skills Specification)
 
-> **버전:** `v1.7.0` | **스킬 수:** 9종 풀스택 모듈 | **런타임:** Python 3 표준 라이브러리 전용 · Bun 내장 전용 (`bpy`는 Blender/MCP 실행 시에만 선택 사용) | **라이선스:** MIT
+> **버전:** `v1.8.0` | **스킬 수:** 10종 풀스택 모듈 | **런타임:** Python 3 표준 라이브러리 전용 · Bun 내장 전용 (`bpy`/`mujoco`는 선택 사용) | **라이선스:** MIT
 
-본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 소프트웨어·ROS 2·기구/CAD·전장/펌웨어·모듈형 PCB·시스템 전장부·임상 검증까지 일관되게 개발하기 위한 **9종 에이전트 스킬 공식 명세서**입니다.
+본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 소프트웨어·ROS 2·기구/CAD·전장/펌웨어·모듈형 PCB·시스템 전장부·인터랙티브 웹/MuJoCo 시뮬레이션·임상 검증까지 일관되게 개발하기 위한 **10종 에이전트 스킬 공식 명세서**입니다.
 
 ---
 
@@ -11,9 +11,9 @@
 ### 1.1 크로스 에이전트 매니페스트
 | 에이전트 | 매니페스트 경로 | 버전 |
 | :--- | :--- | :---: |
-| Google Antigravity | [`plugin.json`](../plugin.json) | `1.7.0` |
-| Claude Code | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.7.0` |
-| OpenAI Codex | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.7.0` |
+| Google Antigravity | [`plugin.json`](../plugin.json) | `1.8.0` |
+| Claude Code | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.8.0` |
+| OpenAI Codex | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.8.0` |
 
 ### 1.2 단위계 및 좌표계 규약 (SI & REP-103)
 - **내부 단위계:** SI 단위(`m`, `kg`, `s`, `rad`, `Nm`, `A`, `V`, `W`)만 사용하며 도(`deg`) 변환은 UI/리포트 경계에서만 수행합니다.
@@ -44,23 +44,26 @@ flowchart TD
   S7["7. gait-robot-electrical-system-harness (배터리 / AWG 하네스 / 커넥터 / E-Stop / .mmd)"]
   S8["8. gait-robot-lightweight-daily-wearable (<3 kg / 보우덴 / 최소 센서 / BLE)"]
   S9["9. gait-robot-validation-regulatory (HIL / ISO 14971 FMEA / MCID 임상)"]
+  S10["10. gait-robot-interactive-simulator (오프라인 웹 Canvas / MuJoCo 3D 검증)"]
 
   S1 -->|"Rancho 기준곡선 / 환자 치수 / JSON"| S2
   S1 -->|"완전마비 12-DOF 토크·치수"| S4
   S2 -->|"Zero-Heap C++20 / C99 헤더"| S3
   S4 -->|"URDF / MJCF / 치수 / 질량"| S3
+  S4 -->|"MJCF 3D 모델"| S10
   S4 -->|"모터 피크·RMS 토크 / 전류"| S5
   S5 -->|"FOC·버스·열/회생 예산"| S6
   S6 -->|"BOM / KiCad DRC / Ngspice .cir"| S7
   S1 -->|"경량 일상 요구사항"| S8
   S8 -->|"질량·보우덴 효율·센서 요구"| S4
-  S3 -->|"1 kHz 제어 패키지"| S9
+  S3 -->|"1 kHz 제어 패키지"| S10
+  S10 -->|"4대 시나리오 통과"| S9
   S7 -->|"배터리·하네스·E-Stop 사양"| S9
 ```
 
 ---
 
-## 3. 9종 스킬 마스터 요약 매트릭스
+## 3. 10종 스킬 마스터 요약 매트릭스
 
 | # | Skill ID | 담당 레이어 | 대상 질환 / 플랫폼 | 실행 스크립트 수 | 단위 테스트 수 |
 | :-: | :--- | :--- | :--- | :-: | :-: |
@@ -73,7 +76,8 @@ flowchart TD
 | 7 | [`gait-robot-electrical-system-harness`](../skills/gait-robot-electrical-system-harness/SKILL.md) | 배터리·AWG 하네스·커넥터·E-Stop·전장함 | 4종 로봇 시스템 전장부 | 1 | 5 |
 | 8 | [`gait-robot-lightweight-daily-wearable`](../skills/gait-robot-lightweight-daily-wearable/SKILL.md) | `< 3 kg` 보우덴/소프트·최소 센서 UX | 일상 보행보조·파킨슨·노인 | 2 | 4 |
 | 9 | [`gait-robot-validation-regulatory`](../skills/gait-robot-validation-regulatory/SKILL.md) | HIL·ISO 14971 FMEA·규제·MCID 임상 | 인허가·임상시험 전 게이트 | 2 | 3 |
-| **합계** | **9 Full-Stack Skills** | **SW → ROS 2 → CAD → FW → PCB → 전장 → V&V** | **임상 재활 + 일상 경량** | **24 (Py 23 + TS 1)** | **58 Py + 6 TS** |
+| 10 | [`gait-robot-interactive-simulator`](../skills/gait-robot-interactive-simulator/SKILL.md) | 오프라인 HTML5 웹·MuJoCo 3D 검증 | 6대 보행장애·완전마비 시각화/외란 | 2 | 3 |
+| **합계** | **10 Full-Stack Skills** | **SW → ROS 2 → CAD → FW → PCB → 전장 → Sim → V&V** | **임상 재활 + 일상 경량** | **26 (Py 25 + TS 1)** | **61 Py + 6 TS** |
 
 ---
 
@@ -168,16 +172,25 @@ flowchart TD
 - **실행 스크립트:** [`vv_fmea_checker.py`](../skills/gait-robot-validation-regulatory/scripts/vv_fmea_checker.py), [`clinical_outcome_analyzer.py`](../skills/gait-robot-validation-regulatory/scripts/clinical_outcome_analyzer.py)
 - **검증 테스트:** [`test_validation_regulatory.py`](../skills/gait-robot-validation-regulatory/scripts/test_validation_regulatory.py) (3 Py)
 
+### 4.10 Skill 10 — `gait-robot-interactive-simulator`
+- **진입 문서:** [`skills/gait-robot-interactive-simulator/SKILL.md`](../skills/gait-robot-interactive-simulator/SKILL.md)
+- **트리거 및 범위:** 외부 CDN 없는 단일 오프라인 HTML5 Canvas 60 FPS 보행 시뮬레이터 생성 + MuJoCo 3D 강체 접촉/stdlib 1 kHz 폴백 4대 시나리오(`flat_walk`, `push_perturbation`, `estop_fault`, `sensor_dropout`) 검증기.
+- **주요 입력:** `--disorder` (6대 보행장애), `--out` (HTML 경로), `--mode`, `--dof-mode`, `--mjcf`, `--scenario`, `--dry-run`.
+- **주요 출력:** 오프라인 인터랙티브 `.html` 시뮬레이터(JSON 설정 내보내기 내장) 및 4대 시나리오/MJCF XML 검증 JSON 리포트.
+- **레퍼런스 (2종):** [`01-interactive-web-and-kinematic-simulation.md`](../skills/gait-robot-interactive-simulator/references/01-interactive-web-and-kinematic-simulation.md), [`02-mujoco-gazebo-3d-contact-simulation.md`](../skills/gait-robot-interactive-simulator/references/02-mujoco-gazebo-3d-contact-simulation.md)
+- **실행 스크립트:** [`generate_web_gait_simulator.py`](../skills/gait-robot-interactive-simulator/scripts/generate_web_gait_simulator.py), [`mujoco_gait_sim.py`](../skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py)
+- **검증 테스트:** [`test_simulator.py`](../skills/gait-robot-interactive-simulator/scripts/test_simulator.py) (3 Py)
+
 ---
 
 ## 5. 마스터 검증 합격 기준 (Acceptance Gates)
 
 | 게이트 | 검증 명령 | 합격 기준 |
 | :--- | :--- | :--- |
-| 구문 컴파일 | `python3 -m py_compile <all .py>` | **34개 파일**, 오류 `0` |
-| Python 단위 테스트 | `python3 -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **9개 스킬 58/58 PASS** |
+| 구문 컴파일 | `python3 -m py_compile <all .py>` | **37개 파일**, 오류 `0` |
+| Python 단위 테스트 | `python3 -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **10개 스킬 61/61 PASS** |
 | TypeScript 브리지 | `bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test` | **6/6 PASS** |
 | C++20/C99 라이브 컴파일 | `test_active_control.py`, `test_ros2_integration.py`, `test_generator.py` (`clang++`/`clang` 존재 시) | `-Wall -Wextra -Werror` 통과 및 런타임 어서션 성공 |
-| 매니페스트 & 링크 | JSON 파싱, `SKILL.md` frontmatter(9종), 상대 링크 검사 | 깨진 링크 `0`, 모든 매니페스트 `version: 1.7.0` |
+| 매니페스트 & 링크 | JSON 파싱, `SKILL.md` frontmatter(10종), 상대 링크 검사 | 깨진 링크 `0`, 모든 매니페스트 `version: 1.8.0` |
 
 > **의료·규제 안내:** 본 명세서의 모든 산출물은 **교육·연구·시뮬레이션·초기 프로토타이핑 목적**입니다. 실제 인체 착용 및 상용화 전에는 공인 시험소 **IEC 60601-1 / 60601-1-2 / 80601-2-78 / IEC 62133-2 / ISO 13482** 검증, IRB 임상시험 및 규제 당국(식약처/FDA/CE MDR) 인허가가 필수입니다.

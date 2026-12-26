@@ -1,14 +1,14 @@
 {
-  "name": "gait-robotics-algorithms",
+  "name": "gait-robotics-skills",
   "displayName": "Gait Robotics Full-Stack Suite",
-  "version": "1.7.0",
-  "description": "Complete 9-skill full-stack plugin suite with a one-command normal-gait correction software generator (Python/C++20/C99/ROS 2), explicit patient-specific anthropometry, 12-DOF whole-body complete-SCI architecture, modular PCB/BLDC motor-driver hardware & Ngspice/KiCad design, and system-level electrical/battery/wire-harness/E-Stop design.",
+  "version": "1.8.0",
+  "description": "Complete 10-skill full-stack plugin suite with a one-command normal-gait correction software generator (Python/C++20/C99/ROS 2), explicit patient-specific anthropometry, 12-DOF whole-body complete-SCI architecture, modular PCB/BLDC motor-driver hardware & Ngspice/KiCad design, system-level electrical/battery/wire-harness/E-Stop design, and an offline interactive HTML5 Canvas & MuJoCo 3D gait simulator.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"
   },
-  "homepage": "https://github.com/JAICHANGPARK/gait-robotics-algorithms",
-  "repository": "https://github.com/JAICHANGPARK/gait-robotics-algorithms",
+  "homepage": "https://github.com/JAICHANGPARK/gait-robotics-skills",
+  "repository": "https://github.com/JAICHANGPARK/gait-robotics-skills",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Generate a complete 12-DOF SCI software bundle with custom pelvis width, thigh/shank lengths, foot size, ROS 2, and URDF/MJCF",

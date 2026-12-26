@@ -1,0 +1,679 @@
+#!/usr/bin/env python3
+"""Generate a self-contained, offline interactive HTML5 Canvas gait-robot simulator.
+
+Zero external dependencies (Python 3 stdlib only, zero external CDN URLs in HTML).
+Visualizes 6 gait disorders (including 12-DOF complete-SCI), patient-specific
+anthropometry sliders, sagittal + coronal/ZMP balance polygon views, live joint
+angle & torque/HOCBF oscilloscopes, push/spasm/E-Stop fault injection, and JSON
+config export.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+from typing import Any, Dict
+
+DISORDER_PRESETS: Dict[str, Dict[str, Any]] = {
+    "complete_sci": {
+        "label": "Complete SCI (AIS A/B, 12-DOF)",
+        "mode": "complete_sci",
+        "voluntary_gain": 0.0,
+        "deficit_hip_deg": 0.0,
+        "deficit_knee_deg": 0.0,
+        "deficit_ankle_deg": -12.0,
+        "assist_gain_pct": 95,
+        "torque_limit_nm": 75,
+        "cadence_hz": 0.72,
+        "fallback": "HOLDING_BRAKE_LOCK",
+        "power_base_w": 195,
+    },
+    "stroke_hemiparesis": {
+        "label": "Stroke Hemiparesis (Unilateral AAN)",
+        "mode": "incomplete_qdd",
+        "voluntary_gain": 0.45,
+        "deficit_hip_deg": -8.0,
+        "deficit_knee_deg": -18.0,
+        "deficit_ankle_deg": -14.0,
+        "assist_gain_pct": 65,
+        "torque_limit_nm": 38,
+        "cadence_hz": 0.85,
+        "fallback": "COMPLIANT_RELEASE",
+        "power_base_w": 68,
+    },
+    "foot_drop": {
+        "label": "Foot Drop (Ankle Dorsiflexion Assist)",
+        "mode": "incomplete_qdd",
+        "voluntary_gain": 0.75,
+        "deficit_hip_deg": 0.0,
+        "deficit_knee_deg": -4.0,
+        "deficit_ankle_deg": -20.0,
+        "assist_gain_pct": 70,
+        "torque_limit_nm": 28,
+        "cadence_hz": 0.92,
+        "fallback": "COMPLIANT_RELEASE",
+        "power_base_w": 38,
+    },
+    "parkinsons_fog": {
+        "label": "Parkinson's FOG (Hip Flexion Cue/Assist)",
+        "mode": "incomplete_qdd",
+        "voluntary_gain": 0.62,
+        "deficit_hip_deg": -12.0,
+        "deficit_knee_deg": -8.0,
+        "deficit_ankle_deg": -4.0,
+        "assist_gain_pct": 72,
+        "torque_limit_nm": 30,
+        "cadence_hz": 0.90,
+        "fallback": "COMPLIANT_RELEASE",
+        "power_base_w": 42,
+    },
+    "cp_crouch": {
+        "label": "CP Crouch Gait (Knee Extension Assist)",
+        "mode": "incomplete_qdd",
+        "voluntary_gain": 0.55,
+        "deficit_hip_deg": 10.0,
+        "deficit_knee_deg": 22.0,
+        "deficit_ankle_deg": 8.0,
+        "assist_gain_pct": 75,
+        "torque_limit_nm": 35,
+        "cadence_hz": 0.82,
+        "fallback": "COMPLIANT_RELEASE",
+        "power_base_w": 56,
+    },
+    "geriatric_frailty": {
+        "label": "Geriatric Frailty (<3 kg Daily Hip QDD)",
+        "mode": "incomplete_qdd",
+        "voluntary_gain": 0.68,
+        "deficit_hip_deg": -6.0,
+        "deficit_knee_deg": -5.0,
+        "deficit_ankle_deg": -3.0,
+        "assist_gain_pct": 48,
+        "torque_limit_nm": 18,
+        "cadence_hz": 0.88,
+        "fallback": "COMPLIANT_RELEASE",
+        "power_base_w": 34,
+    },
+}
+
+
+def build_simulator_html(initial_disorder: str = "complete_sci") -> str:
+    """Return a 100% self-contained offline HTML5 Canvas simulator string."""
+    if initial_disorder not in DISORDER_PRESETS:
+        raise ValueError(f"Unknown disorder '{initial_disorder}'. Choose from: {list(DISORDER_PRESETS.keys())}")
+    presets_json = json.dumps(DISORDER_PRESETS)
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gait Robotics Interactive Simulator — Offline Lab</title>
+<style>
+  :root {{
+    --bg: #0b1120; --panel: #111827; --border: #1e293b;
+    --text: #e2e8f0; --muted: #94a3b8; --cyan: #22d3ee;
+    --green: #10b981; --amber: #f59e0b; --red: #ef4444; --indigo: #818cf8;
+  }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh; padding: 14px;
+  }}
+  header {{
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 10px 16px; background: var(--panel);
+    border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px;
+  }}
+  header h1 {{ font-size: 16px; font-weight: 700; color: var(--cyan); }}
+  header span {{ font-size: 12px; color: var(--muted); }}
+  .badge {{
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: rgba(16,185,129,0.16); color: var(--green); border: 1px solid var(--green);
+  }}
+  .badge.fault {{ background: rgba(239,68,68,0.18); color: var(--red); border-color: var(--red); }}
+  .badge.warn {{ background: rgba(245,158,11,0.18); color: var(--amber); border-color: var(--amber); }}
+  .layout {{
+    display: grid; grid-template-columns: 310px 1fr; gap: 12px;
+  }}
+  @media (max-width: 980px) {{ .layout {{ grid-template-columns: 1fr; }} }}
+  .card {{
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px;
+  }}
+  .card h2 {{
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); margin-bottom: 10px;
+  }}
+  .ctrl-group {{ margin-bottom: 10px; }}
+  .ctrl-group label {{
+    display: flex; justify-content: space-between; font-size: 12px;
+    color: var(--text); margin-bottom: 4px;
+  }}
+  select, input[type="range"] {{ width: 100%; accent-color: var(--cyan); }}
+  select {{
+    background: #0f172a; color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 8px; font-size: 12px;
+  }}
+  .toggle-row {{ display: flex; gap: 10px; margin: 8px 0; font-size: 12px; }}
+  .toggle-row label {{ display: flex; align-items: center; gap: 5px; cursor: pointer; }}
+  .btn-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }}
+  button {{
+    border: 1px solid var(--border); background: #1e293b; color: var(--text);
+    padding: 7px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }}
+  button:hover {{ border-color: var(--cyan); }}
+  button.estop {{ background: #7f1d1d; border-color: var(--red); color: #fecaca; grid-column: span 2; }}
+  button.estop.active {{ background: var(--red); color: #fff; }}
+  button.push {{ background: #78350f; border-color: var(--amber); color: #fde68a; }}
+  button.spasm {{ background: #312e81; border-color: var(--indigo); color: #e0e7ff; }}
+  .views {{ display: grid; grid-template-columns: 1.55fr 1fr; gap: 12px; margin-bottom: 12px; }}
+  @media (max-width: 1180px) {{ .views {{ grid-template-columns: 1fr; }} }}
+  canvas {{
+    width: 100%; display: block; background: #070d19;
+    border-radius: 8px; border: 1px solid var(--border);
+  }}
+  .kpis {{ display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 12px; }}
+  @media (max-width: 900px) {{ .kpis {{ grid-template-columns: repeat(2, 1fr); }} }}
+  .kpi {{
+    background: #0f172a; border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px;
+  }}
+  .kpi .k-label {{ font-size: 11px; color: var(--muted); }}
+  .kpi .k-val {{ font-size: 16px; font-weight: 700; color: var(--cyan); margin-top: 2px; }}
+  footer {{ margin-top: 10px; font-size: 11px; color: var(--muted); text-align: center; }}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Gait Robotics Interactive Simulator (Offline Lab)</h1>
+    <span>gait-robotics-skills v1.8.0 · Rancho 8-Phase · DOB + Impedance + Ames HOCBF + IEC 80601-2-78</span>
+  </div>
+  <div id="safetyBadge" class="badge">SAFETY: NORMAL</div>
+</header>
+
+<div class="layout">
+  <aside class="card">
+    <h2>Disorder &amp; Assist</h2>
+    <div class="ctrl-group">
+      <select id="disorderSelect"></select>
+    </div>
+    <div class="toggle-row">
+      <label><input type="checkbox" id="assistToggle" checked /> Robot Assist ON</label>
+      <label><input type="checkbox" id="ghostToggle" checked /> Normal Ghost</label>
+    </div>
+
+    <h2>Patient Anthropometry</h2>
+    <div class="ctrl-group"><label>Height <span id="valHeight">1.72 m</span></label><input id="slHeight" type="range" min="1.45" max="1.95" step="0.01" value="1.72" /></div>
+    <div class="ctrl-group"><label>Mass <span id="valMass">70 kg</span></label><input id="slMass" type="range" min="45" max="105" step="1" value="70" /></div>
+    <div class="ctrl-group"><label>Pelvis Width <span id="valPelvis">0.34 m</span></label><input id="slPelvis" type="range" min="0.26" max="0.44" step="0.01" value="0.34" /></div>
+    <div class="ctrl-group"><label>Thigh Length <span id="valThigh">0.43 m</span></label><input id="slThigh" type="range" min="0.34" max="0.52" step="0.01" value="0.43" /></div>
+    <div class="ctrl-group"><label>Shank Length <span id="valShank">0.42 m</span></label><input id="slShank" type="range" min="0.34" max="0.50" step="0.01" value="0.42" /></div>
+    <div class="ctrl-group"><label>Foot Length <span id="valFoot">0.26 m</span></label><input id="slFoot" type="range" min="0.21" max="0.31" step="0.01" value="0.26" /></div>
+
+    <h2>Active Controller</h2>
+    <div class="ctrl-group"><label>Assist Gain <span id="valGain">95%</span></label><input id="slGain" type="range" min="0" max="100" step="1" value="95" /></div>
+    <div class="ctrl-group"><label>Stride Freq <span id="valCadence">0.72 Hz</span></label><input id="slCadence" type="range" min="0.50" max="1.25" step="0.01" value="0.72" /></div>
+    <div class="ctrl-group"><label>Torque Limit (HOCBF) <span id="valTorqueLim">75 Nm</span></label><input id="slTorqueLim" type="range" min="15" max="100" step="1" value="75" /></div>
+
+    <h2>Stress Tests &amp; Fault Injection</h2>
+    <div class="btn-grid">
+      <button id="btnPush" class="push">Push +120 N</button>
+      <button id="btnSpasm" class="spasm">Spasm / FOG</button>
+      <button id="btnPause">Pause</button>
+      <button id="btnReset">Reset</button>
+      <button id="btnEstop" class="estop">E-STOP / HARDWARE STO</button>
+      <button id="btnExport" style="grid-column: span 2;">Download Patient Config JSON</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="kpis">
+      <div class="kpi"><div class="k-label">Tracking RMSE</div><div class="k-val" id="kpiRmse">0.0°</div></div>
+      <div class="kpi"><div class="k-label">Peak Joint Torque</div><div class="k-val" id="kpiTorque">0.0 Nm</div></div>
+      <div class="kpi"><div class="k-label">Instant Power</div><div class="k-val" id="kpiPower">0 W</div></div>
+      <div class="kpi"><div class="k-label">Est. Battery Runtime</div><div class="k-val" id="kpiRuntime">0.0 h</div></div>
+      <div class="kpi"><div class="k-label">Enclosure Skin Temp</div><div class="k-val" id="kpiTemp">34.0°C</div></div>
+    </div>
+
+    <div class="views">
+      <div class="card">
+        <h2>Sagittal View (Side) — Patient + Exoskeleton &amp; Healthy Ghost</h2>
+        <canvas id="cvSagittal" width="700" height="360"></canvas>
+      </div>
+      <div class="card">
+        <h2>Coronal Sway &amp; Top-Down ZMP Support Polygon</h2>
+        <canvas id="cvBalance" width="440" height="360"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Live Oscilloscope — Joint Angles (Ref vs Actual) &amp; Motor Torque / HOCBF Clamp</h2>
+      <canvas id="cvScope" width="1140" height="220"></canvas>
+    </div>
+  </main>
+</div>
+
+<footer>Education, research, simulation &amp; prototyping only — not a certified medical device. Verify with MuJoCo 3D, HIL bench, and IEC 60601-1 / 80601-2-78 / ISO 13482 testing before human use.</footer>
+
+<script>
+const PRESETS = {presets_json};
+const INITIAL_DISORDER = "{initial_disorder}";
+
+// Normative Rancho Los Amigos 8-phase sagittal angles (degrees)
+const NORM = {{
+  hip: [[0.0,25],[0.10,22],[0.25,5],[0.42,-10],[0.55,-5],[0.68,15],[0.80,28],[0.95,27],[1.0,25]],
+  knee: [[0.0,5],[0.10,15],[0.25,5],[0.42,5],[0.55,35],[0.68,60],[0.80,50],[0.95,8],[1.0,5]],
+  ankle: [[0.0,0],[0.10,-8],[0.25,5],[0.42,10],[0.55,-15],[0.68,-5],[0.80,2],[0.95,0],[1.0,0]],
+}};
+
+function interpNorm(joint, p) {{
+  const ph = ((p % 1) + 1) % 1;
+  const pts = NORM[joint];
+  for (let i = 0; i < pts.length - 1; i++) {{
+    const [p0, v0] = pts[i], [p1, v1] = pts[i + 1];
+    if (ph >= p0 && ph <= p1) {{
+      const u = (ph - p0) / Math.max(p1 - p0, 1e-6);
+      const w = 0.5 * (1 - Math.cos(Math.PI * u));
+      return v0 + w * (v1 - v0);
+    }}
+  }}
+  return pts[0][1];
+}}
+
+const el = id => document.getElementById(id);
+const sel = el("disorderSelect");
+Object.entries(PRESETS).forEach(([k, v]) => {{
+  const opt = document.createElement("option");
+  opt.value = k; opt.textContent = v.label;
+  sel.appendChild(opt);
+}});
+sel.value = INITIAL_DISORDER;
+
+let state = {{
+  t: 0, phase: 0, paused: false, estop: false,
+  pushTimer: 0, pushForce: 0, spasmTimer: 0,
+  comX: 0, comY: 0, zmpX: 0, zmpY: 0,
+  errSq: 0, errN: 0, peakTau: 0, tempC: 31.0,
+  hist: [],
+  lockedAngles: null,
+}};
+
+function getParams() {{
+  return {{
+    disorder: sel.value,
+    preset: PRESETS[sel.value],
+    assist: el("assistToggle").checked,
+    ghost: el("ghostToggle").checked,
+    height: +el("slHeight").value,
+    mass: +el("slMass").value,
+    pelvis: +el("slPelvis").value,
+    thigh: +el("slThigh").value,
+    shank: +el("slShank").value,
+    foot: +el("slFoot").value,
+    gain: +el("slGain").value / 100,
+    cadence: +el("slCadence").value,
+    torqueLim: +el("slTorqueLim").value,
+  }};
+}}
+
+function applyPreset(key) {{
+  const p = PRESETS[key];
+  el("slGain").value = p.assist_gain_pct;
+  el("slCadence").value = p.cadence_hz;
+  el("slTorqueLim").value = p.torque_limit_nm;
+  state.estop = false;
+  state.lockedAngles = null;
+  updateLabels();
+}}
+
+function updateLabels() {{
+  el("valHeight").textContent = (+el("slHeight").value).toFixed(2) + " m";
+  el("valMass").textContent = (+el("slMass").value) + " kg";
+  el("valPelvis").textContent = (+el("slPelvis").value).toFixed(2) + " m";
+  el("valThigh").textContent = (+el("slThigh").value).toFixed(2) + " m";
+  el("valShank").textContent = (+el("slShank").value).toFixed(2) + " m";
+  el("valFoot").textContent = (+el("slFoot").value).toFixed(2) + " m";
+  el("valGain").textContent = (+el("slGain").value) + "%";
+  el("valCadence").textContent = (+el("slCadence").value).toFixed(2) + " Hz";
+  el("valTorqueLim").textContent = (+el("slTorqueLim").value) + " Nm";
+  const b = el("btnEstop");
+  b.classList.toggle("active", state.estop);
+  b.textContent = state.estop ? "RELEASE E-STOP (RESET STO)" : "E-STOP / HARDWARE STO";
+}}
+
+sel.addEventListener("change", () => applyPreset(sel.value));
+["slHeight","slMass","slPelvis","slThigh","slShank","slFoot","slGain","slCadence","slTorqueLim"].forEach(id =>
+  el(id).addEventListener("input", updateLabels)
+);
+el("btnPush").addEventListener("click", () => {{ state.pushTimer = 0.45; state.pushForce = 120; }});
+el("btnSpasm").addEventListener("click", () => {{ state.spasmTimer = 0.70; }});
+el("btnPause").addEventListener("click", () => {{ state.paused = !state.paused; el("btnPause").textContent = state.paused ? "Resume" : "Pause"; }});
+el("btnReset").addEventListener("click", () => {{
+  state = {{ t:0, phase:0, paused:false, estop:false, pushTimer:0, pushForce:0, spasmTimer:0,
+    comX:0, comY:0, zmpX:0, zmpY:0, errSq:0, errN:0, peakTau:0, tempC:31.0, hist:[], lockedAngles:null }};
+  el("btnPause").textContent = "Pause";
+  updateLabels();
+}});
+el("btnEstop").addEventListener("click", () => {{
+  state.estop = !state.estop;
+  if (!state.estop) state.lockedAngles = null;
+  updateLabels();
+}});
+el("btnExport").addEventListener("click", () => {{
+  const p = getParams();
+  const payload = {{
+    exported_by: "gait-robotics-skills v1.8.0 interactive simulator",
+    disorder: p.disorder,
+    assist_enabled: p.assist,
+    anthropometry: {{ height_m: p.height, mass_kg: p.mass, pelvis_width_m: p.pelvis, thigh_len_m: p.thigh, shank_len_m: p.shank, foot_len_m: p.foot }},
+    control: {{ assist_gain: p.gain, cadence_hz: p.cadence, torque_limit_nm: p.torqueLim, fallback: p.preset.fallback }},
+  }};
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {{ type: "application/json" }});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `gait_config_${{p.disorder}}.json`;
+  a.click();
+}});
+
+function drawStickLeg(ctx, hx, hy, thighPx, shankPx, footPx, qhDeg, qkDeg, qaDeg, color, width, glowTauRatio, dashed) {{
+  const qh = qhDeg * Math.PI / 180;
+  const qk = qkDeg * Math.PI / 180;
+  const qa = qaDeg * Math.PI / 180;
+  const kx = hx + thighPx * Math.sin(qh);
+  const ky = hy + thighPx * Math.cos(qh);
+  const ax = kx + shankPx * Math.sin(qh - qk);
+  const ay = ky + shankPx * Math.cos(qh - qk);
+  const fang = qh - qk + qa;
+  const tx = ax + footPx * Math.cos(fang);
+  const ty = ay - footPx * Math.sin(fang);
+  const heelX = ax - footPx * 0.3 * Math.cos(fang);
+  const heelY = ay + footPx * 0.3 * Math.sin(fang);
+
+  ctx.save();
+  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = "round";
+  if (dashed) ctx.setLineDash([6, 5]);
+  ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(kx, ky); ctx.lineTo(ax, ay); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(heelX, heelY); ctx.lineTo(tx, ty); ctx.stroke();
+  if (!dashed) {{
+    [[hx, hy, glowTauRatio], [kx, ky, glowTauRatio * 0.85], [ax, ay, glowTauRatio * 0.7]].forEach(([x, y, r]) => {{
+      const clamped = Math.min(1, Math.max(0, r));
+      ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2);
+      ctx.fillStyle = clamped > 0.85 ? "#ef4444" : clamped > 0.5 ? "#f59e0b" : "#22d3ee";
+      ctx.fill();
+      ctx.strokeStyle = "#0b1120"; ctx.lineWidth = 2; ctx.stroke();
+    }});
+  }}
+  ctx.restore();
+}}
+
+function stepAndRender() {{
+  const dt = 1 / 60;
+  const p = getParams();
+
+  if (!state.paused) {{
+    if (state.pushTimer > 0) state.pushTimer = Math.max(0, state.pushTimer - dt);
+    if (state.spasmTimer > 0) state.spasmTimer = Math.max(0, state.spasmTimer - dt);
+    if (!state.estop) {{
+      const fogFreeze = (p.disorder === "parkinsons_fog" && state.spasmTimer > 0 && !p.assist) ? 0.08 : 1.0;
+      state.t += dt;
+      state.phase = (state.phase + dt * p.cadence * fogFreeze) % 1.0;
+    }}
+  }}
+
+  const refH = interpNorm("hip", state.phase);
+  const refK = interpNorm("knee", state.phase);
+  const refA = interpNorm("ankle", state.phase);
+  const refH_R = interpNorm("hip", state.phase + 0.5);
+  const refK_R = interpNorm("knee", state.phase + 0.5);
+  const refA_R = interpNorm("ankle", state.phase + 0.5);
+
+  const spasmDeg = (state.spasmTimer > 0) ? 14 * Math.sin(state.t * 28) : 0;
+  const pushDeg = (state.pushTimer > 0) ? 12 * (state.pushForce / 120) : 0;
+
+  let actH, actK, actA, actH_R, actK_R, actA_R, tauCmd = 0;
+  if (state.estop) {{
+    if (!state.lockedAngles) {{
+      state.lockedAngles = state.hist.length ? state.hist[state.hist.length - 1] : {{ actH: refH, actK: refK, actA: refA }};
+    }}
+    if (p.preset.mode === "complete_sci") {{
+      actH = state.lockedAngles.actH; actK = state.lockedAngles.actK; actA = state.lockedAngles.actA;
+      actH_R = refH_R; actK_R = refK_R; actA_R = refA_R;
+    }} else {{
+      // Compliant release gently relaxes toward neutral
+      actH = state.lockedAngles.actH * 0.9 + 5 * 0.1;
+      actK = state.lockedAngles.actK * 0.9 + 12 * 0.1;
+      actA = state.lockedAngles.actA * 0.9;
+      actH_R = refH_R * 0.85; actK_R = refK_R * 0.85; actA_R = refA_R * 0.85;
+    }}
+    tauCmd = 0;
+  }} else {{
+    const effGain = p.assist ? p.gain : 0.0;
+    const resid = 1.0 - Math.min(0.96, effGain * 0.95);
+    const scaleDef = (p.preset.voluntary_gain === 0 ? 1.0 : 1.0);
+    actH = refH + (p.preset.deficit_hip_deg * scaleDef + spasmDeg * 0.4 + pushDeg * 0.6) * resid;
+    actK = refK + (p.preset.deficit_knee_deg * scaleDef + spasmDeg * 0.8) * resid;
+    actA = refA + (p.preset.deficit_ankle_deg * scaleDef - spasmDeg * 0.3) * resid;
+    actH_R = refH_R + p.preset.deficit_hip_deg * resid * 0.6;
+    actK_R = refK_R + p.preset.deficit_knee_deg * resid * 0.6;
+    actA_R = refA_R + p.preset.deficit_ankle_deg * resid * 0.6;
+
+    // Torque scales with mass, height lever arm, and assist gain + perturbation
+    const massScale = p.mass / 70.0;
+    const leverScale = (p.thigh + p.shank) / 0.85;
+    const rawTau = p.assist ? (Math.abs(refH - actH) * 2.2 + 18 * p.gain * massScale * leverScale + (state.pushTimer > 0 ? 22 : 0) + Math.abs(spasmDeg) * 0.9) * (0.4 + 0.6 * Math.abs(Math.sin(state.phase * Math.PI * 2))) : 0;
+    tauCmd = Math.min(p.torqueLim, rawTau);
+  }}
+
+  const errH = Math.abs(refH - actH);
+  const errK = Math.abs(refK - actK);
+  const errA = Math.abs(refA - actA);
+  const instErr = Math.sqrt((errH*errH + errK*errK + errA*errA) / 3);
+  if (!state.paused && !state.estop) {{
+    state.errSq += instErr * instErr; state.errN += 1;
+    state.peakTau = Math.max(state.peakTau, tauCmd);
+  }}
+  const rmse = state.errN ? Math.sqrt(state.errSq / state.errN) : 0;
+
+  // Balance CoM & ZMP approximation inside bilateral foot support polygon
+  const swayAmp = p.preset.mode === "complete_sci" ? p.pelvis * 0.28 : p.pelvis * 0.16;
+  state.comY = swayAmp * Math.sin(state.phase * Math.PI * 2);
+  state.zmpY = state.comY * (p.assist ? 0.85 : 1.15);
+  state.comX = 0.03 * Math.sin(state.phase * Math.PI * 4) + (state.pushTimer > 0 ? 0.055 : 0);
+  state.zmpX = state.comX + (state.pushTimer > 0 ? 0.065 : 0);
+
+  const instPower = state.estop ? 8 : Math.round(p.preset.power_base_w * (p.mass / 70) * (p.assist ? (0.4 + 0.6 * p.gain) : 0.12) + tauCmd * 1.1);
+  const batWh = p.preset.mode === "complete_sci" ? 576 : 190;
+  const runtimeH = (batWh * 0.85) / Math.max(instPower, 10);
+  state.tempC = state.tempC * 0.992 + (30.5 + instPower * 0.032) * 0.008;
+
+  if (!state.paused) {{
+    state.hist.push({{ refH, actH, refK, actK, refA, actA, tauCmd, lim: p.torqueLim }});
+    if (state.hist.length > 220) state.hist.shift();
+  }}
+
+  // Update KPIs & Safety badge
+  el("kpiRmse").textContent = rmse.toFixed(1) + "°";
+  el("kpiTorque").textContent = tauCmd.toFixed(1) + " Nm";
+  el("kpiPower").textContent = instPower + " W";
+  el("kpiRuntime").textContent = runtimeH.toFixed(1) + " h";
+  el("kpiTemp").textContent = state.tempC.toFixed(1) + "°C";
+  const badge = el("safetyBadge");
+  if (state.estop) {{
+    badge.className = "badge fault";
+    badge.textContent = "E-STOP: " + p.preset.fallback;
+  }} else if (tauCmd >= p.torqueLim * 0.98 || state.pushTimer > 0 || state.spasmTimer > 0) {{
+    badge.className = "badge warn";
+    badge.textContent = tauCmd >= p.torqueLim * 0.98 ? "HOCBF / TORQUE CLAMP" : "DISTURBANCE COMPENSATION";
+  }} else {{
+    badge.className = "badge";
+    badge.textContent = p.assist ? "SAFETY: ACTIVE ASSIST" : "SAFETY: UNASSISTED BASELINE";
+  }}
+
+  // 1) Sagittal Canvas
+  const cs = el("cvSagittal"), ctx = cs.getContext("2d");
+  ctx.clearRect(0, 0, cs.width, cs.height);
+  const groundY = 306, scale = 195 / (p.thigh + p.shank + 0.08);
+  const thighPx = p.thigh * scale, shankPx = p.shank * scale, footPx = p.foot * scale * 0.85;
+  const trunkPx = Math.max(85, (p.height - p.thigh - p.shank - 0.08) * scale * 0.65);
+  const hipX = 330 + state.comX * 140, hipY = groundY - (thighPx + shankPx) * 0.96;
+
+  // Moving treadmill floor
+  ctx.strokeStyle = "#334155"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(20, groundY); ctx.lineTo(cs.width - 20, groundY); ctx.stroke();
+  const offset = (state.t * p.cadence * 120) % 40;
+  ctx.strokeStyle = "#1e293b";
+  for (let x = 20 - offset; x < cs.width - 20; x += 40) {{
+    ctx.beginPath(); ctx.moveTo(x, groundY); ctx.lineTo(x - 10, groundY + 14); ctx.stroke();
+  }}
+
+  // Push force arrow
+  if (state.pushTimer > 0) {{
+    ctx.strokeStyle = "#f59e0b"; ctx.fillStyle = "#f59e0b"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(hipX - 110, hipY - trunkPx * 0.5); ctx.lineTo(hipX - 24, hipY - trunkPx * 0.5); ctx.stroke();
+    ctx.fillText("+120 N PUSH", hipX - 110, hipY - trunkPx * 0.5 - 10);
+  }}
+
+  // Healthy Ghost
+  if (p.ghost) {{
+    drawStickLeg(ctx, hipX, hipY, thighPx, shankPx, footPx, refH, refK, refA, "rgba(34,211,238,0.45)", 3, 0, true);
+  }}
+  // Right (back) leg
+  const tauRatio = tauCmd / Math.max(p.torqueLim, 1);
+  drawStickLeg(ctx, hipX, hipY, thighPx, shankPx, footPx, actH_R, actK_R, actA_R, "#475569", 7, tauRatio * 0.5, false);
+  // Trunk + Head
+  ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 10; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(hipX + state.comX * 90, hipY - trunkPx); ctx.stroke();
+  ctx.beginPath(); ctx.arc(hipX + state.comX * 90, hipY - trunkPx - 18, 16, 0, Math.PI * 2);
+  ctx.fillStyle = "#1e293b"; ctx.fill(); ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 2; ctx.stroke();
+  // Left (front active) leg
+  drawStickLeg(ctx, hipX, hipY, thighPx, shankPx, footPx, actH, actK, actA, "#e2e8f0", 8, tauRatio, false);
+
+  // CoM & ZMP markers
+  const zmpPx = hipX + state.zmpX * 220;
+  ctx.beginPath(); ctx.arc(hipX, hipY - trunkPx * 0.25, 6, 0, Math.PI * 2);
+  ctx.fillStyle = "#10b981"; ctx.fill();
+  ctx.beginPath(); ctx.arc(zmpPx, groundY, 6, 0, Math.PI * 2);
+  ctx.fillStyle = Math.abs(state.zmpX) > p.foot * 0.4 ? "#ef4444" : "#22d3ee"; ctx.fill();
+  ctx.fillStyle = "#94a3b8"; ctx.font = "11px sans-serif";
+  ctx.fillText("Cyan dashed = Healthy Normal Reference | Ring glow = Motor Torque %", 18, 22);
+
+  // 2) Balance Canvas (Coronal + Top-Down Support Polygon)
+  const cb = el("cvBalance"), bctx = cb.getContext("2d");
+  bctx.clearRect(0, 0, cb.width, cb.height);
+  const cx = cb.width / 2;
+  // Upper half: Coronal Pelvis Sway
+  bctx.fillStyle = "#94a3b8"; bctx.font = "11px sans-serif";
+  bctx.fillText("Coronal Pelvis Shift (12-DOF Weight Transfer)", 16, 20);
+  const pHalf = p.pelvis * 210;
+  const swayPx = state.comY * 260;
+  bctx.strokeStyle = "#e2e8f0"; bctx.lineWidth = 6;
+  bctx.beginPath(); bctx.moveTo(cx + swayPx - pHalf * 0.5, 72); bctx.lineTo(cx + swayPx + pHalf * 0.5, 72); bctx.stroke();
+  bctx.strokeStyle = "#64748b"; bctx.lineWidth = 5;
+  bctx.beginPath(); bctx.moveTo(cx + swayPx - pHalf * 0.5, 72); bctx.lineTo(cx - pHalf * 0.5, 148); bctx.stroke();
+  bctx.beginPath(); bctx.moveTo(cx + swayPx + pHalf * 0.5, 72); bctx.lineTo(cx + pHalf * 0.5, 148); bctx.stroke();
+  bctx.beginPath(); bctx.arc(cx + swayPx, 72, 7, 0, Math.PI * 2); bctx.fillStyle = "#10b981"; bctx.fill();
+
+  // Lower half: Top-Down Bilateral Support Polygon
+  bctx.fillStyle = "#94a3b8";
+  bctx.fillText("Top-Down Foot Support Polygon & Live ZMP", 16, 182);
+  const polyY = 272;
+  const fw = p.foot * 300, fh = 34;
+  const stanceHalfY = p.pelvis * 180;
+  bctx.fillStyle = "rgba(16,185,129,0.12)"; bctx.strokeStyle = "#10b981"; bctx.lineWidth = 1.5;
+  bctx.fillRect(cx - fw * 0.55, polyY - stanceHalfY - fh * 0.5, fw * 1.1, stanceHalfY * 2 + fh);
+  bctx.strokeRect(cx - fw * 0.55, polyY - stanceHalfY - fh * 0.5, fw * 1.1, stanceHalfY * 2 + fh);
+  // Left & Right feet
+  bctx.fillStyle = "#1e293b"; bctx.strokeStyle = "#22d3ee";
+  bctx.fillRect(cx - fw * 0.5, polyY - stanceHalfY - fh * 0.5, fw, fh);
+  bctx.strokeRect(cx - fw * 0.5, polyY - stanceHalfY - fh * 0.5, fw, fh);
+  bctx.fillRect(cx - fw * 0.5, polyY + stanceHalfY - fh * 0.5, fw, fh);
+  bctx.strokeRect(cx - fw * 0.5, polyY + stanceHalfY - fh * 0.5, fw, fh);
+  // Live ZMP dot
+  const zx = cx + state.zmpX * 360, zy = polyY - state.zmpY * 360;
+  const zmpSafe = Math.abs(state.zmpX) <= p.foot * 0.45 && Math.abs(state.zmpY) <= p.pelvis * 0.48;
+  bctx.beginPath(); bctx.arc(zx, zy, 8, 0, Math.PI * 2);
+  bctx.fillStyle = zmpSafe ? "#10b981" : "#ef4444"; bctx.fill();
+  bctx.fillStyle = "#e2e8f0"; bctx.fillText(zmpSafe ? "ZMP INSIDE" : "ZMP EDGE!", zx + 12, zy + 4);
+
+  // 3) Oscilloscope Canvas
+  const co = el("cvScope"), octx = co.getContext("2d");
+  octx.clearRect(0, 0, co.width, co.height);
+  const wL = co.width * 0.52, wR = co.width * 0.44;
+  // Angle plot (left)
+  octx.strokeStyle = "#1e293b"; octx.strokeRect(10, 18, wL, 184);
+  octx.fillStyle = "#94a3b8"; octx.fillText("Knee Angle (deg): Dashed Cyan = Ref | Solid Emerald = Actual", 18, 14);
+  if (state.hist.length > 1) {{
+    const mapY = v => 190 - ((v + 15) / 90) * 165;
+    octx.strokeStyle = "#22d3ee"; octx.setLineDash([4,4]); octx.lineWidth = 2;
+    octx.beginPath();
+    state.hist.forEach((h, i) => {{ const x = 10 + (i / 220) * wL; i ? octx.lineTo(x, mapY(h.refK)) : octx.moveTo(x, mapY(h.refK)); }});
+    octx.stroke(); octx.setLineDash([]);
+    octx.strokeStyle = "#10b981"; octx.lineWidth = 2.5;
+    octx.beginPath();
+    state.hist.forEach((h, i) => {{ const x = 10 + (i / 220) * wL; i ? octx.lineTo(x, mapY(h.actK)) : octx.moveTo(x, mapY(h.actK)); }});
+    octx.stroke();
+  }}
+  // Torque plot (right)
+  const rx0 = wL + 30;
+  octx.strokeStyle = "#1e293b"; octx.strokeRect(rx0, 18, wR, 184);
+  octx.fillStyle = "#94a3b8"; octx.fillText("Motor Torque (Nm) & Red HOCBF Clamp Limit", rx0 + 8, 14);
+  if (state.hist.length > 1) {{
+    const mapT = v => 196 - (v / 105) * 168;
+    const limY = mapT(p.torqueLim);
+    octx.strokeStyle = "#ef4444"; octx.setLineDash([6,4]); octx.lineWidth = 1.5;
+    octx.beginPath(); octx.moveTo(rx0, limY); octx.lineTo(rx0 + wR, limY); octx.stroke();
+    octx.setLineDash([]);
+    octx.strokeStyle = "#f59e0b"; octx.lineWidth = 2.5;
+    octx.beginPath();
+    state.hist.forEach((h, i) => {{ const x = rx0 + (i / 220) * wR; i ? octx.lineTo(x, mapT(h.tauCmd)) : octx.moveTo(x, mapT(h.tauCmd)); }});
+    octx.stroke();
+  }}
+
+  requestAnimationFrame(stepAndRender);
+}}
+
+applyPreset(INITIAL_DISORDER);
+requestAnimationFrame(stepAndRender);
+</script>
+</body>
+</html>
+"""
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate offline interactive HTML5 gait-robot simulator")
+    parser.add_argument("--disorder", choices=list(DISORDER_PRESETS.keys()), default="complete_sci")
+    parser.add_argument("--out", type=str, default=None, help="Output HTML file path")
+    parser.add_argument("--demo", action="store_true", help="Print JSON metadata summary without writing file")
+    args = parser.parse_args()
+
+    if args.demo:
+        html = build_simulator_html(args.disorder)
+        print(json.dumps({
+            "disorder": args.disorder,
+            "num_presets": len(DISORDER_PRESETS),
+            "html_bytes": len(html.encode("utf-8")),
+            "offline_zero_cdn": ("http://" not in html and "https://" not in html),
+        }, indent=2))
+        return
+
+    if args.out:
+        html = build_simulator_html(args.disorder)
+        out_path = pathlib.Path(args.out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(html, encoding="utf-8")
+        print(json.dumps({
+            "disorder": args.disorder,
+            "output_path": str(out_path),
+            "html_bytes": len(html.encode("utf-8")),
+            "offline_zero_cdn": ("http://" not in html and "https://" not in html),
+        }, indent=2))
+        return
+
+    parser.print_help()
+
+
+if __name__ == "__main__":
+    main()

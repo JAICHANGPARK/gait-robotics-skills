@@ -1,13 +1,13 @@
 {
-  "name": "gait-robotics-algorithms",
-  "version": "1.7.0",
-  "description": "Complete 9-skill full-stack plugin with a one-command normal-gait correction software generator (Python/C++20/C99/ROS 2), patient-specific anthropometry, 12-DOF complete-SCI balance/IK, Blender 3D CAD, modular PCB/BLDC motor-driver hardware design (IPC-2221/KiCad/Ngspice), system-level electrical/battery/wire-harness/E-Stop engineering, FOC/bus firmware, soft exosuit UX, and HIL/regulatory/clinical V&V.",
+  "name": "gait-robotics-skills",
+  "version": "1.8.0",
+  "description": "Complete 10-skill full-stack plugin with a one-command normal-gait correction software generator (Python/C++20/C99/ROS 2), patient-specific anthropometry, 12-DOF complete-SCI balance/IK, Blender 3D CAD, modular PCB/BLDC motor-driver hardware design (IPC-2221/KiCad/Ngspice), system-level electrical/battery/wire-harness/E-Stop engineering, offline interactive HTML5 Canvas & MuJoCo 3D gait simulator, FOC/bus firmware, soft exosuit UX, and HIL/regulatory/clinical V&V.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"
   },
-  "homepage": "https://github.com/JAICHANGPARK/gait-robotics-algorithms",
-  "repository": "https://github.com/JAICHANGPARK/gait-robotics-algorithms",
+  "homepage": "https://github.com/JAICHANGPARK/gait-robotics-skills",
+  "repository": "https://github.com/JAICHANGPARK/gait-robotics-skills",
   "license": "MIT",
   "keywords": [
     "robotics",
@@ -37,6 +37,9 @@
     "battery-pack",
     "estop",
     "electrical-system",
+    "simulator",
+    "html5-canvas",
+    "interactive-sim",
     "blender",
     "mujoco",
     "iec-80601-2-78",

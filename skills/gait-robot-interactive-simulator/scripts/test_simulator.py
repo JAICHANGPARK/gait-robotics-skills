@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Unit tests for interactive web gait simulator & MuJoCo/fallback runner."""
+
+from __future__ import annotations
+
+import pathlib
+import re
+import sys
+import tempfile
+import unittest
+
+SCRIPT_DIR = pathlib.Path(__file__).parent
+EXPORTER_DIR = SCRIPT_DIR.parent.parent / "gait-robot-design-blender" / "scripts"
+sys.path.insert(0, str(SCRIPT_DIR))
+sys.path.insert(0, str(EXPORTER_DIR))
+
+import generate_web_gait_simulator as web_sim  # noqa: E402
+import mujoco_gait_sim as mj_sim  # noqa: E402
+import urdf_mjcf_exporter as exporter  # noqa: E402
+
+
+class TestGaitInteractiveSimulator(unittest.TestCase):
+    def test_web_simulator_self_contained_offline_html(self) -> None:
+        html = web_sim.build_simulator_html("complete_sci")
+        self.assertIn("<!DOCTYPE html>", html)
+        self.assertIn("<canvas", html)
+        for key in web_sim.DISORDER_PRESETS:
+            self.assertIn(key, html)
+        for slider_id in ("slHeight", "slMass", "slPelvis", "slThigh", "slShank", "slFoot", "btnEstop"):
+            self.assertIn(slider_id, html)
+        self.assertIn("HOCBF", html)
+        # Ensure zero external CDN scripts, stylesheets, or URLs
+        self.assertIsNone(re.search(r"https?://", html))
+
+    def test_all_four_scenarios_both_modes(self) -> None:
+        for mode in ("complete_sci", "incomplete_qdd"):
+            out = mj_sim.run_simulation(mode=mode, dof_mode="12dof" if mode == "complete_sci" else "6dof", scenario="all", dry_run=True)
+            self.assertTrue(out["all_scenarios_ok"], f"Failed mode {mode}")
+            self.assertEqual(len(out["scenarios"]), 4)
+            by_name = {s["scenario"]: s for s in out["scenarios"]}
+            self.assertEqual(by_name["flat_walk"]["rom_violations"], 0)
+            self.assertTrue(by_name["estop_fault"]["estop_triggered"])
+            self.assertLessEqual(by_name["estop_fault"]["estop_latency_ms"], 5.0)
+            self.assertTrue(by_name["sensor_dropout"]["estop_triggered"])
+
+    def test_end_to_end_12dof_mjcf_validation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            xml_path = pathlib.Path(tmp) / "gait_exo_complete_sci.xml"
+            xml_path.write_text(exporter.generate_mjcf(height_m=1.72, mass_kg=70.0, mode="complete_sci", dof_mode="12dof"), encoding="utf-8")
+            out = mj_sim.run_simulation(mode="complete_sci", dof_mode="12dof", scenario="all", mjcf_path=str(xml_path), dry_run=True)
+            self.assertIsNotNone(out["mjcf_info"])
+            self.assertTrue(out["mjcf_info"]["mjcf_valid"])
+            self.assertGreaterEqual(out["mjcf_info"]["num_joints"], 12)
+            self.assertTrue(out["all_scenarios_ok"])
+
+
+if __name__ == "__main__":
+    unittest.main()
