@@ -31,7 +31,7 @@ Production **ROS 2 Jazzy / Humble** integration runbook connecting the algorithm
    - Run `scripts/ros2_package_generator.py --mode incomplete_qdd|complete_sci --out-dir <ws/src/gait_exo_ros2_control>` to generate 15 files: `package.xml`, `CMakeLists.txt`, `gait_exo_plugins.xml`, zero-heap `core_math.hpp`, `SystemInterface`, `ControllerInterface`, `controllers.yaml`, `bringup.launch.py`, `worlds/gait_lab.sdf` (`1 kHz` ODE + `5°` rehab ramp), `launch/gazebo_sim.launch.py` (`gz_ros2_control`), and custom `.msg`/`.srv`.
 
 3. **Wire Real-Time Hardware & Active Control**
-   - Connect `read()`/`write()` hooks to your CAN-FD/EtherCAT transport (from [gait-robot-electronics-firmware](../gait-robot-electronics-firmware/SKILL.md)). Keep `update()` strictly non-blocking and heap-free using `realtime_tools::RealtimeBuffer` and `RealtimePublisher`. Read [01-ros2-control-architecture-and-realtime.md](./references/01-ros2-control-architecture-and-realtime.md).
+   - `GaitExoHardwareInterface::read()` and `write()` ship with real zero-heap C++20 `crc16_ccitt()`, `pack_joint_cmd_frame()` (`16 B`), `unpack_joint_fb_frame()` (`24 B`), `seq_gap_count_`, and stale-feedback fallback (`kWatchdogTimeoutS = 0.008`) matching the 2-tier bus architecture in [`docs/10-joint-to-central-sensor-bus-architecture.md`](../../docs/10-joint-to-central-sensor-bus-architecture.md) and [gait-robot-electronics-firmware](../gait-robot-electronics-firmware/SKILL.md) (`joint_central_bus_architect.py`). Keep `update()` strictly non-blocking and heap-free using `realtime_tools::RealtimeBuffer` and `RealtimePublisher`. Read [01-ros2-control-architecture-and-realtime.md](./references/01-ros2-control-architecture-and-realtime.md).
 
 4. **Configure Sim Bridges, TF2, Interfaces & MCAP**
    - Align `world → odom → pelvis → {left,right}_{thigh,shank,foot}` TF2 frames, Gazebo Harmonic / MuJoCo / Isaac Sim bridges, `GaitTelemetry.msg` / `SetAssistMode.srv`, `diagnostic_updater`, and `rosbag2 --storage mcap`. Read [02-urdf-xacro-sim-bridges-and-tf2.md](./references/02-urdf-xacro-sim-bridges-and-tf2.md) and [03-ros2-interfaces-diagnostics-and-logging.md](./references/03-ros2-interfaces-diagnostics-and-logging.md).
@@ -51,7 +51,7 @@ All scripts use **Python 3 standard library only** (no ROS 2 installation requir
 
 | Script | Purpose | Command |
 | :--- | :--- | :--- |
-| [scripts/ros2_package_generator.py](./scripts/ros2_package_generator.py) | Generates full `colcon`-ready `ament_cmake` C++20 `ros2_control` package | `python3 scripts/ros2_package_generator.py --demo` |
+| [scripts/ros2_package_generator.py](./scripts/ros2_package_generator.py) | Generates full `colcon`-ready `ament_cmake` C++20 `ros2_control` package with `crc16_ccitt` `16B/24B` `read()`/`write()` codecs | `python3 scripts/ros2_package_generator.py --demo` |
 | [scripts/ros2_qos_and_urdf_validator.py](./scripts/ros2_qos_and_urdf_validator.py) | Validates XML/Xacro/YAML joint parity, launch AST, and live `clang++` C++20 core | `python3 scripts/ros2_qos_and_urdf_validator.py --demo` |
 | [scripts/test_ros2_integration.py](./scripts/test_ros2_integration.py) | Unit tests across both `incomplete_qdd` and `complete_sci` generated packages | `python3 -m unittest -v scripts/test_ros2_integration.py` |
 

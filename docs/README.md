@@ -17,7 +17,8 @@
 | [07-humanoid-rl-sim2real-open-source-ecosystem.md](./07-humanoid-rl-sim2real-open-source-ecosystem.md) | **16대 오픈소스 휴머노이드 RL · Sim-to-Real · VLA 생태계** — `IsaacLab`, `mujoco_playground`, `HumanoidBench`, `loco-mujoco`, `GMR`, `PHC`, `ASAP`, `HOVER`, `holosoma`, `Isaac-GR00T`, `unitree_sdk2` (Legacy Isaac Gym 경고 포함) | 16개 GitHub 오픈소스 저장소 + 외골격 Layer-0 HOCBF 안전 매핑 |
 | [08-ai-gemini-pcb-design-tips-and-ecosystem.md](./08-ai-gemini-pcb-design-tips-and-ecosystem.md) | **X.com 15선 PCB 팁 · Gemini AI-EDA · PrimePCB 20-Gate · 2026 GitHub AI-PCB 생태계** — `FFC` 접점 오류, `0.0%` Gerber 플레인 누락, `0.4 mm` QFN 병목, `kicad-mcp-pro`, `kicad-pcb-workflow`, `tscircuit`, `atopile`, `OpenPE`, `Kelvin` | X.com 15포스트 + `arxiv.org/abs/2612.31262` |
 | [09-wearable-gait-robot-ble-gatt-specification.md](./09-wearable-gait-robot-ble-gatt-specification.md) | **웨어러블 보행로봇 BLE GATT 프로파일 명세서 & `56` UUID 레지스트리** — 공용 SIG(`0x1805`/`0x181C`/`0x183E`/`0x2B29`/`0x2B2A`/`0x2BED`), **MCUmgr SMP · NUS**, 커스텀 `7a40xxxx-...`, `31 B` Advertising, **C99/Dart/Swift/Kotlin 생성** | Bluetooth 5.3/6.0/6.1/6.2 + LE Secure Connections |
-| [SKILLS-SPECIFICATION.md](./SKILLS-SPECIFICATION.md) | **20종 풀스택 스킬 공식 명세서 (`v1.37.0`)** — 전역 안전/좌표 규약, 스킬 간 데이터 흐름, 입출력/CLI/검증 게이트 | 전체 20종 스킬 + MFDS/FDA/EU MDR/IEC/ISO/IPC 표준 |
+| [10-joint-to-central-sensor-bus-architecture.md](./10-joint-to-central-sensor-bus-architecture.md) | **관절 ↔ 중앙 보드 2계층 센서·구동기 통신 & 거리 제한 명세** — `I2C (<=0.10m/400pF)` · `SPI (<=0.12m)` · `UART TTL (<=0.30/0.50m)` · `Analog` · `RS-422/BiSS-C` · `CAN-FD` · `EtherCAT`, **7대 린터 & C99 집계기** | `CAN-FD (1/5 Mbps)` / `EtherCAT (100BASE-TX)` |
+| [SKILLS-SPECIFICATION.md](./SKILLS-SPECIFICATION.md) | **20종 풀스택 스킬 공식 명세서 (`v1.38.0`)** — 전역 안전/좌표 규약, 스킬 간 데이터 흐름, 입출력/CLI/검증 게이트 | 전체 20종 스킬 + MFDS/FDA/EU MDR/IEC/ISO/IPC 표준 |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./PLUGIN-ECOSYSTEM-CODESIGN.md) | 15종 풀스택 스킬 + Antigravity 공식 **Blender · CAD · MuJoCo · Hardware Design · Planning & Control · Overview** 플러그인 7단계 Co-Design 가이드 | 전체 생태계 통합 |
 
 ---
@@ -50,3 +51,4 @@
 | `07-humanoid-rl-sim2real-open-source-ecosystem.md` | `gait-robot-rl-sim2real`, `gait-robot-interactive-simulator` | `rl_env_and_dr_builder.py`, `rl_policy_shield_and_export.py`, `exoskeleton_3d_builds_studio.py` |
 | `08-ai-gemini-pcb-design-tips-and-ecosystem.md` | `gait-robot-pcb-hardware-design` | `pcb_14point_preorder_auditor.py` (`--primepcb`), `ai_pcb_artwork_planner.py`, `full_eda_board_generator.py` |
 | `09-wearable-gait-robot-ble-gatt-specification.md` | `gait-robot-esp32-nrf-firmware`, `gait-robot-wireless-ble-mobile-control` | `wearable_ble_spec_generator.py`, `esp32_nrf_firmware_generator.py`, `wireless_ble_circuit_and_app_designer.py` |
+| `10-joint-to-central-sensor-bus-architecture.md` | `gait-robot-electronics-firmware`, `gait-robot-ros2-integration` | `joint_central_bus_architect.py`, `canfd_bus_budget.py`, `ros2_package_generator.py` |

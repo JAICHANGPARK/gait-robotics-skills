@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.37.0-06B6D4?style=flat-square" alt="Version v1.37.0" />
+  <img src="https://img.shields.io/badge/version-v1.38.0-06B6D4?style=flat-square" alt="Version v1.38.0" />
   <img src="https://img.shields.io/badge/skills-20%20Full--Stack-0EA5E9?style=flat-square" alt="20 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-181%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="181 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-222%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="222 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -220,7 +220,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文書 | 内容 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 20 スキル公式仕様書（`v1.37.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 20 スキル公式仕様書（`v1.38.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、脳卒中（Mehrholz 2020）、パーキンソン病 FOG（Kim 2024 *Nature Medicine*）、CP 尖足/クラウチ歩行（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**インターフェース損失、Luo（2024）までの代謝効率系譜 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | ギャップ半径スケーリング、QDD/SEA 物理、**Näf（2019）**アライメント誤差分類、Atalante・WalkON Suit |
@@ -230,6 +230,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 | [07-humanoid-rl-sim2real-open-source-ecosystem.md](./docs/07-humanoid-rl-sim2real-open-source-ecosystem.md) | **16 種オープンソース人型 RL / Sim2Real / VLA リポジトリ**: `IsaacLab`、`mujoco_playground`、`mujoco_menagerie`、`HumanoidBench`、`loco-mujoco`、`GMR`、`PHC`、`ASAP`、`HOVER`、`holosoma`、`Isaac-GR00T`、`unitree_sdk2`（旧 Isaac Gym 警告 + 外骨格 HOCBF 適用） |
 | [08-ai-gemini-pcb-design-tips-and-ecosystem.md](./docs/08-ai-gemini-pcb-design-tips-and-ecosystem.md) | **X.com PCB 設計 Tips 15選 · Gemini 回路/PCB · PrimePCB(`17.2%`/`44.1%`/`74.7%`) · 2026 GitHub AI-PCB スキル/MCP** |
 | [09-wearable-gait-robot-ble-gatt-specification.md](./docs/09-wearable-gait-robot-ble-gatt-specification.md) | **ウェアラブル歩行ロボット BLE GATT 仕様書 & `56` UUID レジストリ**（`7a40xxxx-...`・C99/Dart/Swift/Kotlin 生成） |
+| [10-joint-to-central-sensor-bus-architecture.md](./docs/10-joint-to-central-sensor-bus-architecture.md) | **関節↔中央ボード 2 階層センサバス & 距離・`I2C ≤ 400 pF` リンタ仕様**（`CAN-FD`/`EtherCAT`/`RS-422`/`SPI`/`UART`・`CRC-16` `16B/24B/20B` & ROS 2 コーデック） |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 18 スキル + Antigravity 公式 Robotics / CAD / Blender プラグイン 7 段階 Co-Design ガイド |
 
 ---
@@ -365,7 +366,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.37.0)
+├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.38.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code プラグインマニフェスト
 │   └── marketplace.json               # Claude Code マーケットプレイスカタログ

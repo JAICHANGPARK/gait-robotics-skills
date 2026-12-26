@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.38.0] - 2026-12-26
+
+### Added — 2-Tier Joint-to-Central Sensor Bus Architect, Per-Protocol Distance/I2C-pF Linter & Real ROS 2 Codec Hooks (`docs/10`)
+- Added [`joint_central_bus_architect.py`](skills/gait-robot-electronics-firmware/scripts/joint_central_bus_architect.py) & canonical spec [`docs/10-joint-to-central-sensor-bus-architecture.md`](docs/10-joint-to-central-sensor-bus-architecture.md):
+  - First-class physical distance & capacitance limits: **`I2C <= 0.10 m (<= 400 pF)`**, **`SPI <= 0.12 m`**, **`UART TTL <= 0.30 m (>= 1 Mbps) / 0.50 m (<= 115.2 kbps)`**, **`Analog Raw <= 0.15 m`**, **`RS-422/BiSS-C <= 10 m`**, **`CAN-FD <= 10 m`**, **`EtherCAT <= 100 m/hop`**, and **`BLE/Wi-Fi` forbidden in 1 kHz loops**.
+  - **7-rule topology linter** (`PROTOCOL_DISTANCE_EXCEEDED`, `SINGLE_ENDED_CROSSING_MOVING_JOINT`, `BUS_UTILIZATION_OVER_50PCT`, `MISSING_TERMINATION`, `RF_IN_REALTIME_LOOP`, `WATCHDOG_TOO_SLOW`, `ID_COLLISION`).
+  - Physics-verified profile sizing: `lightweight_hip_2dof` (`CAN-FD`, `20 B` FootGRF, **`46.39%`**), `incomplete_qdd_6dof` (**`EtherCAT`, `5.44%`** — honest upgrade after Dual CAN-FD hit **`54.06% > 50%`**), `complete_sci_12dof` (**`EtherCAT`, `9.97%`**).
+  - Exports 5 synchronized files incl. zero-heap ISO C99 `gait_joint_bus_protocol.h` (16B Cmd / 24B Joint FB / 20B FootGRF codecs, central aggregator freshness/seq-gap tracker, and SCI `SAFE_HOLD` vs `COMPLIANT_RELEASE` local watchdog).
+- Replaced empty `// Hook:` stubs in [`ros2_package_generator.py`](skills/gait-robot-ros2-integration/scripts/ros2_package_generator.py) (`read()`/`write()`) with real zero-heap C++20 `crc16_ccitt()`, `pack_joint_cmd_frame()` (`16 B`), `unpack_joint_fb_frame()` (`24 B`), sequence-gap counter, and stale-feedback fallback.
+- Added [`test_joint_central_bus.py`](skills/gait-robot-electronics-firmware/scripts/test_joint_central_bus.py) (`11/11` PASS incl. live `-std=c99 -Wall -Wextra -Werror`; Skill #5 `22/22` + Skill #3 `2/2` PASS).
+
+---
+
 ## [1.37.0] - 2026-12-26
 
 ### Fixed — BLE / ESP32 / Zephyr Audit Bugs & Public Standards Integration (`docs/09`)

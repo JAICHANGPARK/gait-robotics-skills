@@ -61,6 +61,10 @@ All scripts use **Python 3 standard library only**.
 | [scripts/test_foc_c99_codegen.py](./scripts/test_foc_c99_codegen.py) | Live **`clang -std=c99 -Wall -Wextra -Werror`** compile & fault-matrix tests (STO/OCP/OVP/chopper/NaN) | `python3 -m unittest -v scripts/test_foc_c99_codegen.py` |
 | [scripts/motor_ic_mcu_and_flashing_selector.py](./scripts/motor_ic_mcu_and_flashing_selector.py) | Checks driver IC datasheet margins (`DRV8353/8323/LMG1210/TMC4671/STSPIN32G4`), selects MCU + Host CPU, exports flashing & bring-up guide | `python3 scripts/motor_ic_mcu_and_flashing_selector.py --demo` |
 | [scripts/test_motor_ic_mcu_selector.py](./scripts/test_motor_ic_mcu_selector.py) | Unit tests for `DRV8323` 48V rejection, GaN/`LMG1210` routing, `C2000`/`FoE`, Jetson/MCU-only routing & guide export | `python3 -m unittest -v scripts/test_motor_ic_mcu_selector.py` |
+| [scripts/joint_central_bus_architect.py](./scripts/joint_central_bus_architect.py) | **2-tier joint-to-central sensor bus architect & 7-rule distance/capacitance linter** (`I2C <= 0.10 m / 400 pF`, `SPI <= 0.12 m`, `UART TTL <= 0.30/0.50 m`, `Analog <= 0.15 m`, `RS-422/CAN-FD/EtherCAT`) + **zero-heap C99 aggregator** | `python3 scripts/joint_central_bus_architect.py --profile complete_sci_12dof --out-dir ./bus_out` |
+| [scripts/test_joint_central_bus.py](./scripts/test_joint_central_bus.py) | 11 unit tests incl. live **`-std=c99 -Wall -Wextra -Werror`** compile & execution of 16B/24B/20B codecs, aggregator freshness, seq-gaps & watchdogs | `python3 -m unittest -v scripts/test_joint_central_bus.py` |
+
+- Canonical 2-tier bus & physical distance spec: [docs/10-joint-to-central-sensor-bus-architecture.md](../../docs/10-joint-to-central-sensor-bus-architecture.md)
 
 ## 5. Hard Electrical Safety Checklist
 
