@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""All-in-One Interactive 3D CAD + 2D GA Drawings + Multi-Physics Exoskeleton Studio.
+"""All-in-One Claude 3D Builds-Parity Interactive CAD + Try It + Build It Studio.
 
 Generates a single zero-CDN, 100% offline self-contained HTML5 engineering studio
-(inspired by "Claude 3D Builds"-style integrated design & simulation showcases),
-plus a crisp pure-Python 2D General Arrangement SVG and JSON engineering summary.
+plus 2D General Arrangement SVG, JSON engineering summary, AND the full 9-file
+fabrication package (.STL, .3MF, .STEP, .OBJ/.MTL, CadQuery/build123d script,
+printable cutting/drilling template SVG, assembly guide Markdown, and BOM CSV).
 
 Uses Python 3 standard library only.
 """
@@ -14,8 +15,15 @@ import argparse
 import html
 import json
 import math
+import sys
 from pathlib import Path
 from typing import Any
+
+_SCRIPT_DIR = Path(__file__).resolve().parent
+if str(_SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_DIR))
+
+import cad_3d_builds_engine as eng  # noqa: E402
 
 PROFILES: dict[str, dict[str, Any]] = {
     "complete_sci_12dof": {
@@ -134,6 +142,7 @@ def compute_exoskeleton_studio_model(
     patient_mass_kg: float = 100.0,
     height_m: float = 1.78,
     terrain: str = "stair_ascent",
+    custom_specs: dict[str, float] | None = None,
 ) -> dict[str, Any]:
     """Compute synchronized CAD dimensions, BOM, gait/ZMP, stress, modal, thermal & power metrics."""
     if profile not in PROFILES:
@@ -141,63 +150,70 @@ def compute_exoskeleton_studio_model(
     if terrain not in TERRAIN_FACTORS:
         raise ValueError(f"Unknown terrain '{terrain}'. Valid: {sorted(TERRAIN_FACTORS)}")
 
-    p = PROFILES[profile]
+    p = dict(PROFILES[profile])
     t = TERRAIN_FACTORS[terrain]
+    cs = dict(custom_specs or {})
+    if "thigh_tube_od_mm" in cs:
+        p["thigh_tube_od_mm"] = float(cs["thigh_tube_od_mm"])
+        wall = float(cs.get("wall_thickness_mm", (p["thigh_tube_od_mm"] - p["thigh_tube_id_mm"]) * 0.5))
+        p["thigh_tube_id_mm"] = max(8.0, p["thigh_tube_od_mm"] - 2.0 * wall)
+    elif "wall_thickness_mm" in cs:
+        p["thigh_tube_id_mm"] = max(8.0, float(p["thigh_tube_od_mm"]) - 2.0 * float(cs["wall_thickness_mm"]))
+
     mass_kg = max(40.0, min(140.0, float(patient_mass_kg)))
     h_m = max(1.40, min(2.05, float(height_m)))
     total_mass_kg = mass_kg + float(p["exo_mass_kg"])
     g = 9.80665
 
-    # Anthropometry (Winter ratios)
-    pelvis_w_m = round(0.191 * h_m, 3)
-    thigh_l_m = round(0.245 * h_m, 3)
-    shank_l_m = round(0.246 * h_m, 3)
+    # Anthropometry (Winter ratios + optional numeric override)
+    pelvis_w_m = round(float(cs.get("pelvis_width_mm", 0.191 * h_m * 1000.0)) / 1000.0, 3)
+    thigh_l_m = round(float(cs.get("thigh_length_mm", 0.245 * h_m * 1000.0)) / 1000.0, 3)
+    shank_l_m = round(float(cs.get("shank_length_mm", 0.246 * h_m * 1000.0)) / 1000.0, 3)
     foot_l_m = round(0.152 * h_m, 3)
     ankle_h_m = round(0.039 * h_m, 3)
 
-    # Joint torques (scaled by patient mass and terrain, noting exo actuator cap)
+    # Joint torques
     hip_req_nm = total_mass_kg * float(t["hip_nm_per_kg"])
     knee_req_nm = total_mass_kg * float(t["knee_nm_per_kg"])
     ankle_req_nm = total_mass_kg * float(t["ankle_nm_per_kg"])
     peak_grf_n = total_mass_kg * g * float(t["grf_mult"])
 
-    # Hollow CFRP / Al thigh tube structural bending & torsion pre-check
+    # Structural bending & torsion pre-check
     od_m = float(p["thigh_tube_od_mm"]) * 1e-3
     id_m = float(p["thigh_tube_id_mm"]) * 1e-3
-    i_m4 = math.pi * (od_m**4 - id_m**4) / 64.0
+    i_m4 = max(1e-12, math.pi * (od_m**4 - id_m**4) / 64.0)
     j_m4 = 2.0 * i_m4
     c_m = od_m * 0.5
     bending_moment_nm = hip_req_nm * 0.85 + 0.14 * peak_grf_n * thigh_l_m * 0.35
-    kt_notch = 1.45  # fastener hole / clamp stress concentration
+    kt_notch = 1.45
     sigma_bend_mpa = (bending_moment_nm * c_m / i_m4) * 1e-6 * kt_notch
     tau_torsion_mpa = (0.35 * knee_req_nm * c_m / j_m4) * 1e-6
     von_mises_mpa = math.sqrt(sigma_bend_mpa**2 + 3.0 * tau_torsion_mpa**2)
     sf_static = float(p["yield_mpa"]) / max(von_mises_mpa, 1e-3)
-    # Fully reversed/fluctuating Goodman-like fatigue estimate at 10^7 cycles
     sigma_a = 0.5 * von_mises_mpa
     sigma_m = 0.5 * von_mises_mpa
     sf_fatigue = 1.0 / (sigma_a / float(p["endurance_mpa"]) + sigma_m / float(p["yield_mpa"]))
 
-    # Euler-Bernoulli cantilever beam modal frequencies (with distal actuator lump mass)
+    # Modal frequencies
     e_pa = float(p["e_gpa"]) * 1e9
-    area_m2 = math.pi * (od_m**2 - id_m**2) / 4.0
+    area_m2 = max(1e-6, math.pi * (od_m**2 - id_m**2) / 4.0)
     m_beam = float(p["density_kg_m3"]) * area_m2 * thigh_l_m
-    m_distal = (2.4 if p["dof"] >= 6 else 0.6)
+    m_distal = 2.4 if p["dof"] >= 6 else 0.6
     k_eff = 3.0 * e_pa * i_m4 / (thigh_l_m**3)
     f1_hz = (1.0 / (2.0 * math.pi)) * math.sqrt(k_eff / (m_distal + 0.236 * m_beam))
     f2_hz = f1_hz * 3.18
     stride_hz = float(t["stride_hz"])
     harmonic_sep = f1_hz / stride_hz
 
-    # Electro-thermal cross-section estimates (IEC 60601-1 touch limit <= 41 C)
+    # Electro-thermal estimates (IEC 60601-1 touch limit <= 41 C)
     loss_walk = float(p["motor_loss_walk_w"]) * (total_mass_kg / 100.0) ** 1.15
     loss_stair = float(p["motor_loss_stair_w"]) * (total_mass_kg / 100.0) ** 1.15
     loss_stall = float(p["motor_loss_stall_w"]) * (total_mass_kg / 100.0) ** 1.10
     r_th = float(p["r_th_j_to_skin"])
     amb = float(p["ambient_c"])
     t_skin_walk = amb + loss_walk * r_th
-    t_skin_stair = amb + loss_stair * r_th * 0.85  # short burst thermal capacitance damping
-    t_skin_stall = amb + loss_stall * r_th * 0.72  # 10 s transient
+    t_skin_stair = amb + loss_stair * r_th * 0.85
+    t_skin_stall = amb + loss_stall * r_th * 0.72
     t_pcb_peak = t_skin_stair + 18.5
     t_j_peak = t_pcb_peak + 27.0
 
@@ -209,7 +225,6 @@ def compute_exoskeleton_studio_model(
     net_power_w = max(12.0, mech_power_w - regen_w + avionics_w)
     runtime_h = (float(p["battery_wh"]) * 0.85) / net_power_w
 
-    # 6/6 CoM / ZMP Stability criteria
     zmp_margin_mm = round(foot_l_m * 1000.0 * (0.28 if terrain == "flat_walk" else 0.21), 1)
     stability_criteria = [
         {"name": "ZMP Inside Support Polygon", "value": f"+{zmp_margin_mm} mm margin", "pass": zmp_margin_mm >= 25.0},
@@ -229,7 +244,7 @@ def compute_exoskeleton_studio_model(
     ]
 
     return {
-        "studio_version": "1.30.0",
+        "studio_version": "1.31.0",
         "profile": profile,
         "display_name": p["display_name"],
         "verification_status": "concept_analytical_precheck_verify_with_calculix_elmer_and_accredited_lab",
@@ -241,6 +256,7 @@ def compute_exoskeleton_studio_model(
         "height_m": round(h_m, 3),
         "terrain": terrain,
         "terrain_label": str(t["label"]),
+        "custom_specs": cs,
         "anthropometry_m": {
             "pelvis_width_m": pelvis_w_m,
             "thigh_length_m": thigh_l_m,
@@ -331,45 +347,32 @@ def generate_2d_ga_drawing_svg(model: dict[str, Any]) -> str:
   <text x="42" y="54" fill="#f8fafc" font-size="22" font-weight="bold" font-family="sans-serif">2D GENERAL ARRANGEMENT (GA) — {name}</text>
   <rect x="1140" y="30" width="424" height="38" rx="4" fill="#451a03" stroke="#f59e0b" stroke-width="1.5"/>
   <text x="1352" y="54" fill="#fbbf24" font-size="13" font-weight="bold" text-anchor="middle" font-family="monospace">CONCEPT — NOT FOR CONSTRUCTION / NOT CERTIFIED</text>
-
-  <!-- Subtle engineering grid -->
   <g stroke="#0f2540" stroke-width="1">
     <line x1="500" y1="78" x2="500" y2="940"/>
     <line x1="940" y1="78" x2="940" y2="940"/>
     <line x1="940" y1="620" x2="1580" y2="620"/>
   </g>
-
-  <!-- Panel 1: Anterior View -->
   <text x="44" y="108" fill="#38bdf8" font-size="15" font-weight="bold" font-family="monospace">VIEW A · ANTERIOR (FRONT) ELEVATION</text>
   <g transform="translate(255,155)" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Backpack / PelvicHub + Battery -->
     <rect x="-78" y="36" width="156" height="92" rx="10" fill="#132b47" stroke="#38bdf8" stroke-width="2"/>
     <text x="0" y="78" fill="#7dd3fc" font-size="11" text-anchor="middle" font-family="monospace">PelvicHub-8L + {pw['bus_v']:.0f}V</text>
     <text x="0" y="96" fill="#94a3b8" font-size="10" text-anchor="middle" font-family="monospace">{pw['battery_wh']:.0f} Wh Battery</text>
-    <!-- Pelvis beam -->
     <rect x="-126" y="114" width="252" height="24" rx="8" fill="#1e3a5f" stroke="#93c5fd" stroke-width="2"/>
-    <!-- Left / Right Hip QDD -->
     <circle cx="-126" cy="148" r="24" fill="#0f2942" stroke="#f59e0b" stroke-width="2.5"/>
     <circle cx="126" cy="148" r="24" fill="#0f2942" stroke="#f59e0b" stroke-width="2.5"/>
     <circle cx="-126" cy="148" r="10" fill="#07111f" stroke="#38bdf8" stroke-width="1.5"/>
     <circle cx="126" cy="148" r="10" fill="#07111f" stroke="#38bdf8" stroke-width="1.5"/>
-    <!-- Thigh CFRP tubes -->
     <rect x="-136" y="172" width="20" height="218" rx="4" fill="#1b344d" stroke="#38bdf8" stroke-width="2"/>
     <rect x="116" y="172" width="20" height="218" rx="4" fill="#1b344d" stroke="#38bdf8" stroke-width="2"/>
-    <!-- Knee QDD -->
     <circle cx="-126" cy="408" r="22" fill="#0f2942" stroke="#f59e0b" stroke-width="2.5"/>
     <circle cx="126" cy="408" r="22" fill="#0f2942" stroke="#f59e0b" stroke-width="2.5"/>
-    <!-- Shank tubes -->
     <rect x="-134" y="430" width="16" height="214" rx="4" fill="#1b344d" stroke="#38bdf8" stroke-width="2"/>
     <rect x="118" y="430" width="16" height="214" rx="4" fill="#1b344d" stroke="#38bdf8" stroke-width="2"/>
-    <!-- Ankle QDD + Foot GRF -->
     <circle cx="-126" cy="654" r="16" fill="#0f2942" stroke="#f59e0b" stroke-width="2"/>
     <circle cx="126" cy="654" r="16" fill="#0f2942" stroke="#f59e0b" stroke-width="2"/>
     <rect x="-150" y="672" width="60" height="14" rx="4" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
     <rect x="90" y="672" width="60" height="14" rx="4" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
-    <!-- Ground line -->
     <line x1="-210" y1="690" x2="210" y2="690" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,4"/>
-    <!-- Dimensions -->
     <line x1="-126" y1="20" x2="126" y2="20" stroke="#22d3ee" stroke-width="1.2"/>
     <text x="0" y="13" fill="#22d3ee" font-size="12" text-anchor="middle" font-family="monospace">PELVIS W = {pelvis_mm:.0f} mm</text>
     <line x1="172" y1="148" x2="172" y2="408" stroke="#22d3ee" stroke-width="1.2"/>
@@ -379,52 +382,36 @@ def generate_2d_ga_drawing_svg(model: dict[str, Any]) -> str:
     <text x="-126" y="716" fill="#22c55e" font-size="11" text-anchor="middle" font-family="monospace">GRF Insole (4L)</text>
     <text x="126" y="716" fill="#22c55e" font-size="11" text-anchor="middle" font-family="monospace">GRF Insole (4L)</text>
   </g>
-
-  <!-- Panel 2: Lateral Profile -->
   <text x="524" y="108" fill="#38bdf8" font-size="15" font-weight="bold" font-family="monospace">VIEW B · LATERAL (SIDE) PROFILE</text>
   <g transform="translate(720,155)">
-    <!-- Back torso brace & battery -->
     <rect x="-86" y="18" width="52" height="128" rx="8" fill="#132b47" stroke="#f59e0b" stroke-width="2"/>
     <text x="-60" y="84" fill="#fbbf24" font-size="10" text-anchor="middle" font-family="monospace">15S4P</text>
     <text x="-60" y="99" fill="#94a3b8" font-size="9" text-anchor="middle" font-family="monospace">BATT</text>
-    <!-- Hip to Knee (slight physiological flexion) -->
     <line x1="-10" y1="148" x2="18" y2="408" stroke="#38bdf8" stroke-width="18" stroke-linecap="round"/>
     <line x1="18" y1="408" x2="-4" y2="654" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
-    <!-- Cuffs -->
     <rect x="-24" y="255" width="60" height="26" rx="6" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
     <rect x="-20" y="510" width="54" height="24" rx="6" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
-    <!-- Foot plate -->
     <rect x="-36" y="672" width="136" height="14" rx="4" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
     <circle cx="-10" cy="148" r="24" fill="#0f2942" stroke="#f59e0b" stroke-width="2.5"/>
     <circle cx="18" cy="408" r="22" fill="#0f2942" stroke="#f59e0b" stroke-width="2.5"/>
     <circle cx="-4" cy="654" r="16" fill="#0f2942" stroke="#f59e0b" stroke-width="2"/>
     <line x1="-140" y1="690" x2="160" y2="690" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,4"/>
-    <!-- Callouts -->
     <text x="46" y="152" fill="#fbbf24" font-size="11" font-family="monospace">HIP: {tq['hip_peak_nm']:.0f} Nm</text>
     <text x="54" y="412" fill="#fbbf24" font-size="11" font-family="monospace">KNEE: {tq['knee_peak_nm']:.0f} Nm</text>
     <text x="26" y="656" fill="#fbbf24" font-size="11" font-family="monospace">ANKLE: {tq['ankle_peak_nm']:.0f} Nm</text>
     <line x1="-36" y1="712" x2="100" y2="712" stroke="#22d3ee" stroke-width="1.2"/>
     <text x="32" y="730" fill="#22d3ee" font-size="11" text-anchor="middle" font-family="monospace">FOOT = {foot_mm:.0f} mm · H = {total_h_mm:.0f} mm</text>
   </g>
-
-  <!-- Panel 3: Joint Actuator Cross-Section Cutaway -->
   <text x="964" y="108" fill="#38bdf8" font-size="15" font-weight="bold" font-family="monospace">SECTION C-C · QDD ACTUATOR &amp; JOINT RING PCB</text>
   <g transform="translate(1260,340)">
-    <!-- Outer Al 7075 Housing -->
     <circle cx="0" cy="0" r="176" fill="#0f2942" stroke="#93c5fd" stroke-width="3"/>
     <circle cx="0" cy="0" r="158" fill="#0b1729" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6,3"/>
-    <!-- Stator laminations -->
     <circle cx="0" cy="0" r="134" fill="#1e3a5f" stroke="#60a5fa" stroke-width="2"/>
-    <!-- Annular JointRing-6L PCB overlay -->
     <circle cx="0" cy="0" r="110" fill="#064e3b" fill-opacity="0.72" stroke="#22c55e" stroke-width="2"/>
-    <!-- Rotor / Magnets -->
     <circle cx="0" cy="0" r="82" fill="#3b1d0c" stroke="#f59e0b" stroke-width="2.5"/>
-    <!-- THK Crossed Roller Bearing -->
     <circle cx="0" cy="0" r="62" fill="#1e293b" stroke="#e2e8f0" stroke-width="2"/>
-    <!-- Hollow Shaft Bore (ID 26 mm) -->
     <circle cx="0" cy="0" r="36" fill="#07111f" stroke="#22d3ee" stroke-width="2.5"/>
     <text x="0" y="5" fill="#22d3ee" font-size="11" text-anchor="middle" font-family="monospace">ID 26mm</text>
-    <!-- Leader Callouts -->
     <line x1="125" y1="-125" x2="180" y2="-165" stroke="#93c5fd" stroke-width="1.2"/>
     <text x="184" y="-162" fill="#e2e8f0" font-size="11" font-family="monospace">Al 7075 Housing</text>
     <line x1="94" y1="-60" x2="180" y2="-95" stroke="#22c55e" stroke-width="1.2"/>
@@ -435,8 +422,6 @@ def generate_2d_ga_drawing_svg(model: dict[str, Any]) -> str:
     <text x="184" y="99" fill="#e2e8f0" font-size="11" font-family="monospace">THK RB/RU Bearing</text>
     <text x="-270" y="198" fill="#94a3b8" font-size="11" font-family="monospace">TUBE: OD {s['tube_od_mm']:.0f} / ID {s['tube_id_mm']:.0f} mm · σ_vM={s['von_mises_mpa']:.1f} MPa · SF={s['sf_static']:.2f}</text>
   </g>
-
-  <!-- Panel 4: Subsystem Mass & BOM Table -->
   <text x="964" y="652" fill="#38bdf8" font-size="15" font-weight="bold" font-family="monospace">MASS &amp; SUBSYSTEM BOM (PATIENT {model['patient_mass_kg']:.0f} kg + EXO {model['exo_mass_kg']:.1f} kg)</text>
   <line x1="964" y1="674" x2="1560" y2="674" stroke="#334155" stroke-width="1.5"/>
   <text x="980" y="668" fill="#64748b" font-size="11" font-family="monospace">SUBSYSTEM</text>
@@ -451,78 +436,161 @@ def generate_2d_ga_drawing_svg(model: dict[str, Any]) -> str:
 """
 
 
+def _compact_assembly_payload(asm: dict[str, Any]) -> dict[str, Any]:
+    """Strip verbose duplicate keys while preserving exact watertight vertices/triangles for JS."""
+    parts = []
+    for p in asm["parts"]:
+        parts.append({
+            "id": p["id"],
+            "name": p["name"],
+            "cat": p["category"],
+            "mat": p["material"],
+            "col": p["color_hex"],
+            "kg": p["mass_kg"],
+            "exp": p["explode_vec_mm"],
+            "s": p["stress_mpa"],
+            "t": p["temp_c"],
+            "fast": p["fasteners"],
+            "ctr": p["metrics"]["center_mm"],
+            "sz": p["metrics"]["size_mm"],
+            "vol": p["metrics"]["volume_cm3"],
+            "wt": p["metrics"]["watertight"],
+            "v": p["vertices"],
+            "f": p["triangles"],
+        })
+    return {
+        "profile": asm["profile"],
+        "specs_mm": asm["specs_mm"],
+        "total_parts": asm["total_parts"],
+        "total_triangles": asm["total_triangles"],
+        "all_watertight": asm["all_watertight"],
+        "parts": parts,
+    }
+
+
 def generate_studio_html(model: dict[str, Any]) -> str:
-    """Generate a single zero-CDN, 100% offline interactive 3D CAD + 2D GA + Multi-Physics Studio."""
+    """Generate a single zero-CDN, 100% offline Claude 3D Builds-parity HTML5 studio."""
+    cs = model.get("custom_specs") or None
+    assemblies = {
+        prof: _compact_assembly_payload(
+            eng.build_exoskeleton_assembly(
+                profile=prof,
+                patient_mass_kg=model["patient_mass_kg"],
+                height_m=model["height_m"],
+                terrain=model["terrain"],
+                custom_specs=(cs if prof == model["profile"] else None),
+            )
+        )
+        for prof in PROFILES
+    }
+    primary_asm = eng.build_exoskeleton_assembly(
+        profile=model["profile"],
+        patient_mass_kg=model["patient_mass_kg"],
+        height_m=model["height_m"],
+        terrain=model["terrain"],
+        custom_specs=cs,
+    )
+    cutting_svg = _inline_cutting_svg(primary_asm)
+    ga_svg = generate_2d_ga_drawing_svg(model)
+
     model_json = json.dumps(model)
     profiles_json = json.dumps(PROFILES)
     terrains_json = json.dumps(TERRAIN_FACTORS)
-    ga_svg = generate_2d_ga_drawing_svg(model)
+    asm_json = json.dumps(assemblies)
+    sp = primary_asm["specs_mm"]
 
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>GaitExo 3D Builds Studio — Interactive CAD, 2D GA &amp; Multi-Physics</title>
+<title>GaitExo 3D Builds Studio v1.31.0 — Design It · Try It · Build It</title>
 <style>
   :root {{
-    --bg:#060d18; --panel:#0b1626; --card:#0f2035; --line:#1e3a5f;
+    --bg:#050c17; --panel:#091424; --card:#0e1e34; --line:#1b3556;
     --text:#e2e8f0; --muted:#94a3b8; --cyan:#22d3ee; --amber:#f59e0b;
     --green:#22c55e; --red:#ef4444;
   }}
   * {{ box-sizing:border-box; margin:0; padding:0; }}
   body {{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background:var(--bg); color:var(--text); height:100vh; display:flex; flex-direction:column; overflow:hidden; }}
-  header {{ display:flex; align-items:center; justify-content:space-between; padding:10px 18px; background:#091525; border-bottom:1px solid var(--line); gap:12px; flex-wrap:wrap; }}
-  .brand {{ display:flex; align-items:center; gap:10px; }}
-  .brand h1 {{ font-size:15px; letter-spacing:0.4px; color:#f8fafc; }}
-  .badge {{ font-size:10px; padding:3px 7px; border-radius:4px; background:#451a03; color:#fbbf24; border:1px solid #f59e0b; }}
-  nav.tabs {{ display:flex; gap:6px; flex-wrap:wrap; }}
-  nav.tabs button {{ background:#0f2035; color:var(--muted); border:1px solid var(--line); padding:6px 11px; border-radius:5px; cursor:pointer; font-family:inherit; font-size:11px; }}
-  nav.tabs button.active {{ background:#0e3a53; color:var(--cyan); border-color:var(--cyan); font-weight:bold; }}
-  main {{ flex:1; display:grid; grid-template-columns:280px 1fr; overflow:hidden; }}
-  aside {{ background:var(--panel); border-right:1px solid var(--line); padding:14px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; }}
-  .ctrl {{ display:flex; flex-direction:column; gap:4px; }}
-  .ctrl label {{ font-size:11px; color:var(--muted); display:flex; justify-content:space-between; }}
+  header {{ display:flex; align-items:center; justify-content:space-between; padding:8px 14px; background:#081221; border-bottom:1px solid var(--line); gap:8px; flex-wrap:wrap; }}
+  .brand {{ display:flex; align-items:center; gap:8px; }}
+  .brand h1 {{ font-size:14px; color:#f8fafc; }}
+  .badge {{ font-size:9px; padding:2px 6px; border-radius:4px; background:#451a03; color:#fbbf24; border:1px solid #f59e0b; }}
+  nav.tabs {{ display:flex; gap:5px; flex-wrap:wrap; }}
+  nav.tabs button {{ background:var(--card); color:var(--muted); border:1px solid var(--line); padding:5px 9px; border-radius:4px; cursor:pointer; font-family:inherit; font-size:10px; }}
+  nav.tabs button.active {{ background:#0d3b54; color:var(--cyan); border-color:var(--cyan); font-weight:bold; }}
+  nav.tabs button.pillar-build.active {{ background:#0f3d28; color:#4ade80; border-color:#22c55e; }}
+  main {{ flex:1; display:grid; grid-template-columns:285px 1fr 270px; overflow:hidden; }}
+  aside.left, aside.right {{ background:var(--panel); padding:10px; overflow-y:auto; display:flex; flex-direction:column; gap:9px; }}
+  aside.left {{ border-right:1px solid var(--line); }}
+  aside.right {{ border-left:1px solid var(--line); }}
+  .sec-title {{ font-size:10px; color:var(--cyan); font-weight:bold; letter-spacing:0.6px; border-bottom:1px solid var(--line); padding-bottom:3px; margin-top:2px; }}
+  .ctrl {{ display:flex; flex-direction:column; gap:3px; }}
+  .ctrl label {{ font-size:10px; color:var(--muted); display:flex; justify-content:space-between; }}
   .ctrl label span {{ color:var(--cyan); font-weight:bold; }}
-  select, input[type=range] {{ width:100%; background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:4px; padding:5px; font-family:inherit; font-size:11px; }}
-  .toggles {{ display:flex; flex-direction:column; gap:6px; font-size:11px; }}
-  .toggles label {{ display:flex; align-items:center; gap:8px; cursor:pointer; }}
-  .kpi-grid {{ display:grid; grid-template-columns:1fr 1fr; gap:7px; }}
-  .kpi {{ background:var(--card); border:1px solid var(--line); border-radius:6px; padding:8px; }}
+  .num-grid {{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }}
+  .num-box {{ display:flex; flex-direction:column; gap:2px; font-size:9px; color:var(--muted); }}
+  select, input[type=range], input[type=number], input[type=text], textarea {{
+    width:100%; background:var(--card); color:var(--text); border:1px solid var(--line);
+    border-radius:4px; padding:4px 6px; font-family:inherit; font-size:10px;
+  }}
+  .btn-row {{ display:flex; gap:4px; flex-wrap:wrap; }}
+  button.btn {{ background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:4px; padding:4px 7px; cursor:pointer; font-family:inherit; font-size:10px; }}
+  button.btn:hover {{ border-color:var(--cyan); color:var(--cyan); }}
+  button.btn.active {{ background:#0d3b54; color:var(--cyan); border-color:var(--cyan); font-weight:bold; }}
+  button.btn.danger {{ border-color:#ef4444; color:#fca5a5; }}
+  button.btn.danger.active {{ background:#7f1d1d; color:#fff; }}
+  button.btn.primary {{ background:#065f46; border-color:#22c55e; color:#dcfce7; font-weight:bold; }}
+  .kpi-grid {{ display:grid; grid-template-columns:1fr 1fr; gap:5px; }}
+  .kpi {{ background:var(--card); border:1px solid var(--line); border-radius:5px; padding:6px; }}
   .kpi .k {{ font-size:9px; color:var(--muted); text-transform:uppercase; }}
-  .kpi .v {{ font-size:14px; color:#f8fafc; font-weight:bold; margin-top:2px; }}
-  .viewport {{ position:relative; overflow:auto; padding:14px; display:flex; flex-direction:column; gap:10px; }}
-  .tab-pane {{ display:none; flex:1; flex-direction:column; gap:10px; }}
+  .kpi .v {{ font-size:12px; color:#f8fafc; font-weight:bold; margin-top:1px; }}
+  .viewport {{ position:relative; overflow:auto; padding:10px; display:flex; flex-direction:column; gap:8px; }}
+  .tab-pane {{ display:none; flex:1; flex-direction:column; gap:8px; min-height:0; }}
   .tab-pane.active {{ display:flex; }}
-  .disclaimer {{ font-size:11px; padding:7px 11px; border-radius:5px; background:#2b1806; border:1px solid #b45309; color:#fcd34d; }}
-  canvas.stage {{ width:100%; flex:1; min-height:420px; background:#050b14; border:1px solid var(--line); border-radius:8px; cursor:grab; }}
+  .toolbar {{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; background:#091525; border:1px solid var(--line); border-radius:6px; padding:6px 8px; }}
+  .disclaimer {{ font-size:10px; padding:6px 9px; border-radius:5px; background:#2b1806; border:1px solid #b45309; color:#fcd34d; }}
+  canvas.stage {{ width:100%; flex:1; min-height:380px; background:#040912; border:1px solid var(--line); border-radius:7px; cursor:grab; }}
   canvas.stage:active {{ cursor:grabbing; }}
-  .ga-wrap svg {{ width:100%; height:auto; border:1px solid var(--line); border-radius:8px; }}
-  .criteria-list {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:8px; }}
-  .crit {{ background:var(--card); border:1px solid var(--line); border-radius:6px; padding:9px; font-size:11px; display:flex; justify-content:space-between; gap:8px; }}
+  .ga-wrap svg, .tpl-wrap svg {{ width:100%; height:auto; border:1px solid var(--line); border-radius:7px; background:#fff; }}
+  .ga-wrap svg {{ background:#07111f; }}
+  .parts-list {{ display:flex; flex-direction:column; gap:4px; max-height:260px; overflow-y:auto; }}
+  .part-item {{ display:flex; align-items:center; justify-content:space-between; gap:4px; background:var(--card); border:1px solid var(--line); border-radius:4px; padding:4px 6px; font-size:9px; }}
+  .part-item.selected {{ border-color:var(--cyan); }}
+  .swatch {{ width:9px; height:9px; border-radius:2px; display:inline-block; flex-shrink:0; }}
+  .clip-row {{ display:grid; grid-template-columns:42px 1fr 40px; gap:4px; align-items:center; font-size:9px; }}
+  .criteria-list {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:6px; }}
+  .crit {{ background:var(--card); border:1px solid var(--line); border-radius:5px; padding:7px; font-size:10px; display:flex; justify-content:space-between; gap:6px; }}
   .crit.ok {{ border-left:3px solid var(--green); }}
   .crit.warn {{ border-left:3px solid var(--red); }}
-  .legend {{ display:flex; gap:14px; flex-wrap:wrap; font-size:11px; color:var(--muted); }}
-  .legend i {{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:middle; }}
+  .build-grid {{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }}
+  .build-card {{ background:var(--card); border:1px solid var(--line); border-radius:6px; padding:10px; display:flex; flex-direction:column; gap:7px; font-size:10px; line-height:1.45; }}
+  .pin-list {{ display:flex; flex-direction:column; gap:4px; max-height:150px; overflow-y:auto; font-size:9px; }}
+  .pin-item {{ background:var(--card); border:1px solid var(--line); border-left:3px solid var(--amber); padding:4px 6px; border-radius:3px; }}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">
     <h1>GaitExo 3D Builds Studio</h1>
-    <span class="badge">CONCEPT — NOT FOR CONSTRUCTION / VERIFY WITH CALCULIX &amp; LAB</span>
+    <span class="badge">v1.31.0 · DESIGN IT · TRY IT · BUILD IT · CONCEPT ONLY</span>
   </div>
   <nav class="tabs" id="tabs">
     <button data-tab="cad3d" class="active">1. 3D CAD &amp; Cutaway</button>
     <button data-tab="ga2d">2. 2D GA Drawings</button>
-    <button data-tab="gait">3. Gait &amp; ZMP Stability</button>
-    <button data-tab="stress">4. Structural &amp; FEA Stress</button>
+    <button data-tab="gait">3. Try It: Gait &amp; ZMP</button>
+    <button data-tab="stress">4. Stress (FEA Pre)</button>
     <button data-tab="modal">5. Modal Vibration</button>
     <button data-tab="thermal">6. Thermal &amp; Power</button>
+    <button data-tab="build" class="pillar-build">7. Build It &amp; Export</button>
   </nav>
 </header>
+
 <main>
-  <aside>
+  <!-- LEFT PANEL: Numeric CAD Specs, Section Planes & Multi-Physics Controls -->
+  <aside class="left">
+    <div class="sec-title">PARAMETRIC CAD SPECS (MM)</div>
     <div class="ctrl">
       <label>Robot Profile</label>
       <select id="profileSel">
@@ -539,110 +607,288 @@ def generate_studio_html(model: dict[str, Any]) -> str:
         <option value="stair_ascent" selected>Stair Ascent (17 cm Riser)</option>
       </select>
     </div>
-    <div class="ctrl">
-      <label>Patient Mass <span id="massVal">{model['patient_mass_kg']:.0f} kg</span></label>
-      <input type="range" id="massSlider" min="45" max="130" step="1" value="{model['patient_mass_kg']:.0f}"/>
+    <div class="num-grid">
+      <div class="num-box">Patient (kg)<input type="number" id="massInput" min="40" max="140" step="1" value="{model['patient_mass_kg']:.0f}"/></div>
+      <div class="num-box">Pelvis W (mm)<input type="number" id="pelvisWInput" min="240" max="460" step="2" value="{sp['pelvis_width_mm']:.0f}"/></div>
+      <div class="num-box">Thigh OD (mm)<input type="number" id="thighOdInput" min="20" max="58" step="1" value="{sp['thigh_tube_od_mm']:.0f}"/></div>
+      <div class="num-box">Wall t (mm)<input type="number" id="wallInput" min="1.5" max="8.0" step="0.5" value="{sp['wall_thickness_mm']:.1f}"/></div>
+      <div class="num-box">Bore ID (mm)<input type="number" id="boreIdInput" min="10" max="40" step="1" value="{sp['hollow_bore_id_mm']:.0f}"/></div>
+      <div class="num-box">Height (mm)<input type="number" id="heightInput" min="1450" max="2000" step="10" value="{model['height_m']*1000:.0f}"/></div>
     </div>
+
+    <div class="sec-title">EXPLODE &amp; SECTION PLANES (X / Y / Z)</div>
     <div class="ctrl">
-      <label>3D Explode View <span id="explodeVal">0%</span></label>
+      <label>Multi-Axis Explode <span id="explodeVal">0%</span></label>
       <input type="range" id="explodeSlider" min="0" max="100" step="1" value="0"/>
     </div>
-    <div class="toggles">
-      <label><input type="checkbox" id="cutawayChk"/> Cutaway / X-Ray Internals</label>
-      <label><input type="checkbox" id="measureChk" checked/> Show Dimension Callouts</label>
-      <label><input type="checkbox" id="spinChk" checked/> Auto-Orbit 3D Assembly</label>
+    <div class="clip-row">
+      <label><input type="checkbox" id="clipXOn"/> X</label>
+      <input type="range" id="clipXVal" min="-100" max="100" value="0"/>
+      <label><input type="checkbox" id="clipXFlip"/> Flip</label>
     </div>
+    <div class="clip-row">
+      <label><input type="checkbox" id="clipYOn"/> Y</label>
+      <input type="range" id="clipYVal" min="-100" max="100" value="10"/>
+      <label><input type="checkbox" id="clipYFlip"/> Flip</label>
+    </div>
+    <div class="clip-row">
+      <label><input type="checkbox" id="clipZOn"/> Z</label>
+      <input type="range" id="clipZVal" min="-100" max="100" value="0"/>
+      <label><input type="checkbox" id="clipZFlip"/> Flip</label>
+    </div>
+    <div class="btn-row" style="font-size:10px">
+      <label><input type="checkbox" id="cutawayChk"/> X-Ray</label>
+      <label><input type="checkbox" id="measureLabelsChk" checked/> Labels</label>
+      <label><input type="checkbox" id="spinChk"/> Auto-Orbit</label>
+    </div>
+
+    <div class="sec-title">LIVE ENGINEERING READOUTS</div>
     <div class="kpi-grid" id="kpis"></div>
-    <div class="kpi" style="font-size:10px;line-height:1.45;color:var(--muted)" id="inspectorBox">
-      <strong style="color:var(--cyan)">SUBSYSTEM INSPECTOR</strong><br/>
-      Drag 3D canvas to orbit. Slide Explode to inspect hollow shafts, THK bearings, QDD stators, annular JointRing-6L PCBs, and 15S4P LiFePO4 battery.
-    </div>
   </aside>
 
+  <!-- CENTER VIEWPORT -->
   <section class="viewport">
     <div class="tab-pane active" id="pane-cad3d">
-      <div class="legend">
-        <span><i style="background:#38bdf8"></i>CFRP / Al7075 Frame</span>
-        <span><i style="background:#f59e0b"></i>QDD Motors &amp; THK Bearings</span>
-        <span><i style="background:#22c55e"></i>PCBs (8L/6L/4L)</span>
-        <span><i style="background:#ef4444"></i>LiFePO4 Battery Pack</span>
+      <div class="toolbar">
+        <div class="btn-row" id="toolBtns">
+          <button class="btn active" data-tool="orbit">Orbit</button>
+          <button class="btn" data-tool="measure">Measure 3D</button>
+          <button class="btn" data-tool="change">Change Pin</button>
+        </div>
+        <select id="shadeMode" style="width:auto">
+          <option value="material">Shade: CAD Material</option>
+          <option value="stress">Shade: Stress Heatmap (MPa)</option>
+          <option value="thermal">Shade: Thermal Heatmap (°C)</option>
+        </select>
+        <div class="btn-row" id="camPresets">
+          <button class="btn" data-cam="iso">Iso</button>
+          <button class="btn" data-cam="front">Front</button>
+          <button class="btn" data-cam="back">Back</button>
+          <button class="btn" data-cam="left">Left</button>
+          <button class="btn" data-cam="right">Right</button>
+          <button class="btn" data-cam="top">Top</button>
+          <button class="btn" data-cam="reset">Reset</button>
+        </div>
+        <button class="btn" id="clearMeasuresBtn">Clear Measures</button>
       </div>
-      <canvas class="stage" id="cadCanvas" width="1100" height="620"></canvas>
+      <canvas class="stage" id="cadCanvas" width="960" height="580"></canvas>
     </div>
 
     <div class="tab-pane" id="pane-ga2d">
       <div class="disclaimer">2D General Arrangement Blueprint — CONCEPT ONLY, NOT FOR CONSTRUCTION. Verify tolerances &amp; ISO 286 fits in FreeCAD / CadQuery / build123d.</div>
-      <div class="ga-wrap" id="gaWrap">{ga_svg}</div>
+      <div class="ga-wrap">{ga_svg}</div>
     </div>
 
     <div class="tab-pane" id="pane-gait">
-      <canvas class="stage" id="gaitCanvas" width="1100" height="440"></canvas>
+      <div class="toolbar">
+        <select id="motionModeSel" style="width:auto">
+          <option value="walk">Mode: Level Walk</option>
+          <option value="stair">Mode: Stair Ascent</option>
+          <option value="sts">Mode: Sit-to-Stand</option>
+        </select>
+        <button class="btn" id="pushBtn">Apply Push (+120 N)</button>
+        <button class="btn danger" id="estopBtn">E-Stop / Hardware STO</button>
+        <span id="tryItStatus" style="font-size:10px;color:var(--cyan)">Active Closed-Loop · 1 kHz HOCBF Shield OK</span>
+      </div>
+      <canvas class="stage" id="gaitCanvas" width="960" height="420"></canvas>
       <div class="criteria-list" id="criteriaList"></div>
     </div>
 
     <div class="tab-pane" id="pane-stress">
       <div class="disclaimer">Analytical Euler-Bernoulli Pre-Check Only — NOT certified FEA. Run real CalculiX (.inp) / Elmer FEM before machining or human trials.</div>
-      <canvas class="stage" id="stressCanvas" width="1100" height="520"></canvas>
+      <canvas class="stage" id="stressCanvas" width="960" height="500"></canvas>
     </div>
 
     <div class="tab-pane" id="pane-modal">
       <div class="disclaimer">Conceptual 1st/2nd Bending Mode Shapes (natural frequency separation check vs gait stride harmonics). Verify with CalculiX *FREQUENCY.</div>
-      <canvas class="stage" id="modalCanvas" width="1100" height="520"></canvas>
+      <canvas class="stage" id="modalCanvas" width="960" height="500"></canvas>
     </div>
 
     <div class="tab-pane" id="pane-thermal">
       <div class="disclaimer">Steady/Transient Lumped Thermal Pre-Check — IEC 60601-1 touch limit &lt;= 41°C. Verify with Elmer FEM heat transfer &amp; lab thermocouple soak.</div>
-      <canvas class="stage" id="thermalCanvas" width="1100" height="520"></canvas>
+      <canvas class="stage" id="thermalCanvas" width="960" height="500"></canvas>
+    </div>
+
+    <div class="tab-pane" id="pane-build">
+      <div class="disclaimer">BUILD IT — Concept Fabrication Package. Verify 100 mm scale bar before cutting, review STL/3MF slices, and run CalculiX/HIL/IEC 60601-1 prior to human use.</div>
+      <div class="build-grid">
+        <div class="build-card">
+          <strong style="color:#4ade80">1-CLICK FABRICATION DOWNLOADS (LIVE EDITED SPECS)</strong>
+          <div class="btn-row">
+            <button class="btn primary" id="dlStlBtn">Download .STL</button>
+            <button class="btn primary" id="dlObjBtn">Download .OBJ</button>
+            <button class="btn" id="dlTplBtn">Download Template .SVG</button>
+            <button class="btn" id="dlBomBtn">Download BOM .CSV</button>
+            <button class="btn" id="dlPinsBtn">Download Changes .JSON</button>
+            <button class="btn" id="printTplBtn">Print / Save PDF</button>
+          </div>
+          <div style="color:var(--muted);font-size:9px">Full .3MF &amp; ISO-10303-21 .STEP CLI:</div>
+          <textarea id="cliCmdBox" rows="3" readonly></textarea>
+        </div>
+        <div class="build-card">
+          <strong style="color:var(--cyan)">STEP-BY-STEP ASSEMBLY CHECKLIST</strong>
+          <label><input type="checkbox"/> 1. Verify 100 mm ruler bar &amp; cut CFRP/Al tubes (seal ends).</label>
+          <label><input type="checkbox"/> 2. Torque Pelvis Bridge 8× M6 bolts (10 Nm, Loctite 243).</label>
+          <label><input type="checkbox"/> 3. Mount PelvicHub-8L on 5 mm hex standoffs (≥2.89 mm keepout).</label>
+          <label><input type="checkbox"/> 4. Seat THK RB bearings &amp; torque QDD 6× M5 (6.0 Nm star).</label>
+          <label><input type="checkbox"/> 5. Mount JointRing-6L PCBs; sleeve harness inside hollow bore.</label>
+          <label><input type="checkbox"/> 6. Test dual-channel Hardware E-Stop/STO at 48V/2A bench PSU.</label>
+        </div>
+      </div>
+      <div class="tpl-wrap" id="tplWrap">{cutting_svg}</div>
     </div>
   </section>
+
+  <!-- RIGHT PANEL: Parts Tree, Measurement Log & Change-Pin Queue -->
+  <aside class="right">
+    <div class="sec-title">PARTS TREE (<span id="partCountLbl">0</span>)</div>
+    <div class="btn-row">
+      <button class="btn" id="showAllBtn">Show All</button>
+      <button class="btn" id="clearSoloBtn">Clear Solo</button>
+    </div>
+    <div class="parts-list" id="partsList"></div>
+
+    <div class="sec-title">3D MEASUREMENTS (MM)</div>
+    <div class="pin-list" id="measureList"><div style="color:var(--muted)">Select Measure 3D and click two points on the model.</div></div>
+
+    <div class="sec-title">CHANGE REQUEST PINS</div>
+    <div id="pinEditor" style="display:none;flex-direction:column;gap:4px">
+      <div id="pinTargetLbl" style="font-size:9px;color:var(--amber)"></div>
+      <input type="text" id="pinNoteInput" placeholder="e.g. Increase wall to 5 mm"/>
+      <button class="btn primary" id="addPinBtn">Save Change Pin</button>
+    </div>
+    <div class="pin-list" id="pinList"><div style="color:var(--muted)">Select Change Pin and click any 3D part.</div></div>
+    <button class="btn" id="copyPromptBtn">Copy Agent Edit Prompt</button>
+  </aside>
 </main>
 
 <script>
 const BASE_MODEL = {model_json};
 const PROFILES = {profiles_json};
 const TERRAINS = {terrains_json};
+const ASSEMBLIES = {asm_json};
 
 let state = {{
   profile: BASE_MODEL.profile,
   terrain: BASE_MODEL.terrain,
   massKg: BASE_MODEL.patient_mass_kg,
+  heightMm: BASE_MODEL.height_m * 1000,
+  pelvisWMm: {sp['pelvis_width_mm']},
+  thighOdMm: {sp['thigh_tube_od_mm']},
+  wallMm: {sp['wall_thickness_mm']},
+  boreIdMm: {sp['hollow_bore_id_mm']},
   explode: 0.0,
-  cutaway: false,
-  measure: true,
-  autoSpin: true,
-  yaw: 0.55,
-  pitch: 0.22,
-  phase: 0.0,
-  activeTab: 'cad3d'
+  clipXOn: false, clipXVal: 0.0, clipXFlip: false,
+  clipYOn: false, clipYVal: 0.1, clipYFlip: false,
+  clipZOn: false, clipZVal: 0.0, clipZFlip: false,
+  cutaway: false, showLabels: true, autoSpin: false,
+  tool: 'orbit', shadeMode: 'material',
+  yaw: 0.58, pitch: 0.24, zoom: 1.0, panX: 0, panY: 0,
+  hiddenParts: new Set(), soloPart: null, selectedPart: null,
+  measurePts: [], measures: [],
+  pendingPin: null, pins: [],
+  motionMode: 'walk', pushImpulse: 0, estop: false,
+  phase: 0.0, activeTab: 'cad3d'
 }};
 
-let dragging = false, lastX = 0, lastY = 0;
+let dragging = false, lastX = 0, lastY = 0, dragMoved = false;
+let projectedSnapPts = [];
+
+function currentAsm() {{
+  return ASSEMBLIES[state.profile];
+}}
+
+function scaledPartVerts(part) {{
+  const asm = currentAsm();
+  const basePW = asm.specs_mm.pelvis_width_mm || 347;
+  const baseOD = asm.specs_mm.thigh_tube_od_mm || 38;
+  const sxPW = state.pelvisWMm / basePW;
+  const sxOD = state.thighOdMm / baseOD;
+  const ex = state.explode;
+  const ox = part.exp[0] * ex, oy = part.exp[1] * ex, oz = part.exp[2] * ex;
+  const isLeg = part.id.includes('_l') || part.id.includes('_r');
+  const isTube = part.id.includes('tube');
+  const cx = part.ctr[0];
+  return part.v.map(pt => {{
+    let x = pt[0], y = pt[1], z = pt[2];
+    if (isTube) {{
+      x = cx + (x - cx) * sxOD;
+      z = z * sxOD;
+    }}
+    if (part.id === 'pelvis_frame') x = x * sxPW;
+    else if (isLeg) x += Math.sign(cx || 1) * ((sxPW - 1) * basePW * 0.5);
+    return [x + ox, y + oy, z + oz];
+  }});
+}}
+
+function clipPolyAgainstPlane(poly, axis, val, flip) {{
+  if (poly.length < 3) return [];
+  const inside = p => flip ? (p[axis] >= val) : (p[axis] <= val);
+  const out = [];
+  for (let i = 0; i < poly.length; i++) {{
+    const a = poly[i], b = poly[(i + 1) % poly.length];
+    const ia = inside(a), ib = inside(b);
+    if (ia && ib) out.push(b);
+    else if (ia && !ib) {{
+      const t = (val - a[axis]) / ((b[axis] - a[axis]) || 1e-9);
+      out.push([a[0]+t*(b[0]-a[0]), a[1]+t*(b[1]-a[1]), a[2]+t*(b[2]-a[2])]);
+    }} else if (!ia && ib) {{
+      const t = (val - a[axis]) / ((b[axis] - a[axis]) || 1e-9);
+      out.push([a[0]+t*(b[0]-a[0]), a[1]+t*(b[1]-a[1]), a[2]+t*(b[2]-a[2])]);
+      out.push(b);
+    }}
+  }}
+  return out;
+}}
+
+function heatColor(val, lo, hi) {{
+  const u = Math.max(0, Math.min(1, (val - lo) / Math.max(1e-3, hi - lo)));
+  const h = (1 - u) * 210;
+  return `hsl(${{h.toFixed(0)}}, 85%, 52%)`;
+}}
+
+function shadeHex(hex, light) {{
+  const h = hex.replace('#', '');
+  const r = Math.min(255, Math.round(parseInt(h.slice(0,2),16) * light));
+  const g = Math.min(255, Math.round(parseInt(h.slice(2,4),16) * light));
+  const b = Math.min(255, Math.round(parseInt(h.slice(4,6),16) * light));
+  return `rgb(${{r}},${{g}},${{b}})`;
+}}
+
+function proj3d(p, cx, cy, scale) {{
+  const cyaw = Math.cos(state.yaw), syaw = Math.sin(state.yaw);
+  const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+  const yShift = p[1] - 540;
+  const x1 = p[0] * cyaw - p[2] * syaw;
+  const z1 = p[0] * syaw + p[2] * cyaw;
+  const y2 = yShift * cp - z1 * sp;
+  const z2 = yShift * sp + z1 * cp + 1500;
+  const persp = (scale * state.zoom) / Math.max(220, z2);
+  return [cx + state.panX + x1 * persp, cy + state.panY - y2 * persp, z2];
+}}
 
 function computeLiveModel() {{
   const p = PROFILES[state.profile];
   const t = TERRAINS[state.terrain];
   const total = state.massKg + p.exo_mass_kg;
-  const g = 9.80665;
-  const h = BASE_MODEL.height_m;
-  const thighL = 0.245 * h, shankL = 0.246 * h, footL = 0.152 * h;
+  const h = state.heightMm / 1000;
+  const thighL = 0.245 * h;
   const hipNm = total * t.hip_nm_per_kg;
   const kneeNm = total * t.knee_nm_per_kg;
   const ankleNm = total * t.ankle_nm_per_kg;
-  const grfN = total * g * t.grf_mult;
-  const od = p.thigh_tube_od_mm * 1e-3, id = p.thigh_tube_id_mm * 1e-3;
-  const I = Math.PI * (od**4 - id**4) / 64;
-  const J = 2 * I;
+  const grfN = total * 9.80665 * t.grf_mult;
+  const od = state.thighOdMm * 1e-3;
+  const id = Math.max(0.008, od - 2 * state.wallMm * 1e-3);
+  const I = Math.max(1e-12, Math.PI * (od**4 - id**4) / 64);
   const bm = hipNm * 0.85 + 0.14 * grfN * thighL * 0.35;
   const sigB = (bm * (od * 0.5) / I) * 1e-6 * 1.45;
-  const tau = (0.35 * kneeNm * (od * 0.5) / J) * 1e-6;
+  const tau = (0.35 * kneeNm * (od * 0.5) / (2 * I)) * 1e-6;
   const vm = Math.sqrt(sigB*sigB + 3*tau*tau);
   const sfS = p.yield_mpa / Math.max(vm, 1e-3);
   const sfF = 1 / ((0.5*vm)/p.endurance_mpa + (0.5*vm)/p.yield_mpa);
-  const A = Math.PI * (od*od - id*id) / 4;
-  const mBeam = p.density_kg_m3 * A * thighL;
-  const mDist = p.dof >= 6 ? 2.4 : 0.6;
+  const A = Math.max(1e-6, Math.PI * (od*od - id*id) / 4);
   const kEff = 3 * (p.e_gpa * 1e9) * I / (thighL**3);
-  const f1 = (1 / (2 * Math.PI)) * Math.sqrt(kEff / (mDist + 0.236 * mBeam));
+  const f1 = (1 / (2 * Math.PI)) * Math.sqrt(kEff / ((p.dof >= 6 ? 2.4 : 0.6) + 0.236 * p.density_kg_m3 * A * thighL));
   const f2 = f1 * 3.18;
   const tWalk = p.ambient_c + p.motor_loss_walk_w * ((total/100)**1.15) * p.r_th_j_to_skin;
   const tStair = p.ambient_c + p.motor_loss_stair_w * ((total/100)**1.15) * p.r_th_j_to_skin * 0.85;
@@ -653,100 +899,62 @@ function computeLiveModel() {{
   const avW = p.dof === 12 ? 18.5 : (p.dof === 6 ? 12.0 : 5.2);
   const netW = Math.max(12, mechW - regenW + avW);
   const runH = (p.battery_wh * 0.85) / netW;
-  const zmpMargin = footL * 1000 * (state.terrain === 'flat_walk' ? 0.28 : 0.21);
-  return {{ p, t, total, thighL, shankL, footL, hipNm, kneeNm, ankleNm, grfN, bm, vm, sfS, sfF, f1, f2, tWalk, tStair, tStall, mechW, regenW, avW, netW, runH, zmpMargin }};
+  const zmpMargin = (0.152 * h * 1000) * (state.terrain === 'flat_walk' ? 0.28 : 0.21);
+  return {{ p, t, total, hipNm, kneeNm, ankleNm, grfN, bm, vm, sfS, sfF, f1, f2, tWalk, tStair, tStall, mechW, regenW, avW, netW, runH, zmpMargin }};
 }}
 
 function refreshUI() {{
   const m = computeLiveModel();
-  document.getElementById('massVal').textContent = state.massKg.toFixed(0) + ' kg';
+  const asm = currentAsm();
   document.getElementById('explodeVal').textContent = Math.round(state.explode * 100) + '%';
+  document.getElementById('partCountLbl').textContent = asm.parts.length;
   document.getElementById('kpis').innerHTML = [
-    ['Peak Hip / Knee', `${{m.hipNm.toFixed(0)}} / ${{m.kneeNm.toFixed(0)}} Nm`],
+    ['Hip / Knee', `${{m.hipNm.toFixed(0)}} / ${{m.kneeNm.toFixed(0)}} Nm`],
     ['Peak GRF', `${{m.grfN.toFixed(0)}} N`],
-    ['σ_vM / SF_static', `${{m.vm.toFixed(0)}} MPa / ${{m.sfS.toFixed(2)}}`],
-    ['Fatigue SF (10⁷)', `${{m.sfF.toFixed(2)}}`],
-    ['Modal f₁ / f₂', `${{m.f1.toFixed(0)}} / ${{m.f2.toFixed(0)}} Hz`],
-    ['Skin T (Walk)', `${{m.tWalk.toFixed(1)}} °C`],
+    ['σ_vM / SF', `${{m.vm.toFixed(0)}} / ${{m.sfS.toFixed(2)}}`],
+    ['Fatigue 10⁷', `${{m.sfF.toFixed(2)}}`],
+    ['Modal f₁/f₂', `${{m.f1.toFixed(0)}} / ${{m.f2.toFixed(0)}} Hz`],
+    ['Skin (Walk)', `${{m.tWalk.toFixed(1)}} °C`],
     ['Net Power', `${{m.netW.toFixed(0)}} W`],
-    ['Runtime (85% DoD)', `${{m.runH.toFixed(2)}} h`],
+    ['Runtime', `${{m.runH.toFixed(2)}} h`],
   ].map(([k, v]) => `<div class="kpi"><div class="k">${{k}}</div><div class="v">${{v}}</div></div>`).join('');
+
+  const partsDiv = document.getElementById('partsList');
+  partsDiv.innerHTML = asm.parts.map(pt => {{
+    const vis = state.soloPart ? (state.soloPart === pt.id) : !state.hiddenParts.has(pt.id);
+    return `<div class="part-item ${{state.selectedPart === pt.id ? 'selected' : ''}}" data-pid="${{pt.id}}">
+      <input type="checkbox" class="pt-vis" data-pid="${{pt.id}}" ${{vis ? 'checked' : ''}}/>
+      <span class="swatch" style="background:${{pt.col}}"></span>
+      <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${{pt.name}} (${{pt.sz.join('x')}} mm)">${{pt.id}}</span>
+      <span style="color:var(--muted)">${{(pt.kg*1000).toFixed(0)}}g</span>
+      <button class="btn pt-solo" style="padding:1px 4px;font-size:8px" data-pid="${{pt.id}}">S</button>
+    </div>`;
+  }}).join('');
+  partsDiv.querySelectorAll('.pt-vis').forEach(el => el.addEventListener('change', e => {{
+    const pid = e.target.dataset.pid;
+    state.soloPart = null;
+    if (e.target.checked) state.hiddenParts.delete(pid); else state.hiddenParts.add(pid);
+  }}));
+  partsDiv.querySelectorAll('.pt-solo').forEach(el => el.addEventListener('click', e => {{
+    const pid = e.target.dataset.pid;
+    state.soloPart = (state.soloPart === pid) ? null : pid;
+    refreshUI();
+  }}));
 
   const crits = [
     ['ZMP Support Margin', `+${{m.zmpMargin.toFixed(1)}} mm`, m.zmpMargin >= 25],
     ['HOCBF ROM Buffer', '+6.5 deg', true],
     ['Static SF (>= 2.0)', m.sfS.toFixed(2), m.sfS >= 2.0],
-    ['10⁷-Cycle Fatigue SF (>= 1.5)', m.sfF.toFixed(2), m.sfF >= 1.5],
+    ['10⁷ Fatigue SF (>= 1.5)', m.sfF.toFixed(2), m.sfF >= 1.5],
     ['Modal / Stride (>= 10x)', `${{(m.f1 / m.t.stride_hz).toFixed(1)}}x`, (m.f1 / m.t.stride_hz) >= 10],
-    ['IEC 60601-1 Touch <= 41°C', `${{m.tWalk.toFixed(1)}}°C`, m.tWalk <= 41.0],
+    ['IEC 60601-1 <= 41°C', `${{m.tWalk.toFixed(1)}}°C`, m.tWalk <= 41.0],
   ];
   document.getElementById('criteriaList').innerHTML = crits.map(([n, v, ok]) =>
     `<div class="crit ${{ok ? 'ok' : 'warn'}}"><span>${{n}}</span><strong style="color:${{ok ? '#4ade80' : '#f87171'}}">${{v}}</strong></div>`
   ).join('');
-}}
 
-function proj3d(x, y, z, cx, cy, scale) {{
-  const cyaw = Math.cos(state.yaw), syaw = Math.sin(state.yaw);
-  const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
-  const x1 = x * cyaw - z * syaw;
-  const z1 = x * syaw + z * cyaw;
-  const y2 = y * cp - z1 * sp;
-  const z2 = y * sp + z1 * cp + 3.2;
-  const persp = scale / Math.max(0.8, z2);
-  return [cx + x1 * persp, cy - y2 * persp, z2];
-}}
-
-function drawBox3d(ctx, x, y, z, w, h, d, color, alpha, cx, cy, scale, label) {{
-  const hw = w/2, hh = h/2, hd = d/2;
-  const pts = [
-    [-hw,-hh,-hd],[hw,-hh,-hd],[hw,hh,-hd],[-hw,hh,-hd],
-    [-hw,-hh,hd],[hw,-hh,hd],[hw,hh,hd],[-hw,hh,hd]
-  ].map(v => proj3d(x+v[0], y+v[1], z+v[2], cx, cy, scale));
-  const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
-  ctx.save();
-  ctx.globalAlpha = state.cutaway ? alpha * 0.48 : alpha;
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 1.6;
-  ctx.fillStyle = color;
-  for (const [a,b] of edges) {{
-    ctx.beginPath(); ctx.moveTo(pts[a][0], pts[a][1]); ctx.lineTo(pts[b][0], pts[b][1]); ctx.stroke();
-  }}
-  ctx.globalAlpha = state.cutaway ? 0.12 : 0.22;
-  ctx.beginPath();
-  ctx.moveTo(pts[4][0], pts[4][1]); ctx.lineTo(pts[5][0], pts[5][1]);
-  ctx.lineTo(pts[6][0], pts[6][1]); ctx.lineTo(pts[7][0], pts[7][1]); ctx.closePath(); ctx.fill();
-  ctx.restore();
-  if (label && state.measure) {{
-    const c = proj3d(x, y, z, cx, cy, scale);
-    ctx.fillStyle = '#e2e8f0'; ctx.font = '10px monospace'; ctx.fillText(label, c[0]+6, c[1]-4);
-  }}
-}}
-
-function drawJointDisc(ctx, x, y, z, r, color, cx, cy, scale, label) {{
-  ctx.save();
-  ctx.strokeStyle = color; ctx.lineWidth = state.cutaway ? 1.5 : 2.3;
-  ctx.beginPath();
-  for (let i = 0; i <= 24; i++) {{
-    const a = (i / 24) * Math.PI * 2;
-    const p = proj3d(x, y + Math.cos(a)*r, z + Math.sin(a)*r, cx, cy, scale);
-    if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
-  }}
-  ctx.stroke();
-  if (state.cutaway) {{
-    ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    for (let i = 0; i <= 18; i++) {{
-      const a = (i / 18) * Math.PI * 2;
-      const p = proj3d(x, y + Math.cos(a)*r*0.62, z + Math.sin(a)*r*0.62, cx, cy, scale);
-      if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
-    }}
-    ctx.stroke();
-  }}
-  ctx.restore();
-  if (label && state.measure) {{
-    const c = proj3d(x, y, z, cx, cy, scale);
-    ctx.fillStyle = color; ctx.font = '10px monospace'; ctx.fillText(label, c[0]+8, c[1]);
-  }}
+  document.getElementById('cliCmdBox').value =
+    `python3 skills/gait-robot-interactive-simulator/scripts/exoskeleton_3d_builds_studio.py --profile ${{state.profile}} --patient-mass-kg ${{state.massKg}} --height-m ${{(state.heightMm/1000).toFixed(2)}} --pelvis-width-mm ${{state.pelvisWMm}} --thigh-od-mm ${{state.thighOdMm}} --wall-mm ${{state.wallMm}} --bore-id-mm ${{state.boreIdMm}} --out-dir ./exo_3d_build`;
 }}
 
 function renderCad3D() {{
@@ -754,47 +962,125 @@ function renderCad3D() {{
   const ctx = c.getContext('2d');
   const W = c.width, H = c.height;
   ctx.clearRect(0, 0, W, H);
-  const cx = W/2, cy = H*0.48, scale = 960;
-  const ex = state.explode * 0.24;
+  const cx = W * 0.5, cy = H * 0.52, scale = 590;
+  const asm = currentAsm();
 
-  // Floor perspective grid
-  ctx.strokeStyle = '#11253e'; ctx.lineWidth = 1;
-  for (let i = -4; i <= 4; i++) {{
-    const p1 = proj3d(i*0.2, -0.62, -0.8, cx, cy, scale);
-    const p2 = proj3d(i*0.2, -0.62, 0.8, cx, cy, scale);
+  // Ground grid (Y = 0)
+  ctx.strokeStyle = '#0e223a'; ctx.lineWidth = 1;
+  for (let i = -5; i <= 5; i++) {{
+    const p1 = proj3d([i*100, 0, -450], cx, cy, scale);
+    const p2 = proj3d([i*100, 0, 450], cx, cy, scale);
     ctx.beginPath(); ctx.moveTo(p1[0],p1[1]); ctx.lineTo(p2[0],p2[1]); ctx.stroke();
-    const q1 = proj3d(-0.8, -0.62, i*0.2, cx, cy, scale);
-    const q2 = proj3d(0.8, -0.62, i*0.2, cx, cy, scale);
+    const q1 = proj3d([-500, 0, i*90], cx, cy, scale);
+    const q2 = proj3d([500, 0, i*90], cx, cy, scale);
     ctx.beginPath(); ctx.moveTo(q1[0],q1[1]); ctx.lineTo(q2[0],q2[1]); ctx.stroke();
   }}
 
-  // Pelvis + Battery + PelvicHub-8L
-  drawBox3d(ctx, 0, 0.34 + ex*0.4, -0.14 - ex*0.8, 0.28, 0.22, 0.08, '#ef4444', 0.95, cx, cy, scale, '15S4P LiFePO4 Battery');
-  drawBox3d(ctx, 0, 0.34 + ex*0.2, -0.05 - ex*0.3, 0.22, 0.14, 0.04, '#22c55e', 0.95, cx, cy, scale, 'PelvicHub-8L');
-  drawBox3d(ctx, 0, 0.25, 0, 0.38, 0.06, 0.10, '#38bdf8', 0.95, cx, cy, scale, 'Pelvis Frame');
+  const facesToDraw = [];
+  projectedSnapPts = [];
+  const guideLines = [];
 
-  // Bilateral Legs
-  for (const sgn of [-1, 1]) {{
-    const xBase = sgn * (0.19 + ex * 0.6);
-    const tag = sgn < 0 ? 'L' : 'R';
-    drawJointDisc(ctx, xBase + sgn*ex*0.25, 0.24, 0, 0.065, '#f59e0b', cx, cy, scale, tag + ' Hip QDD');
-    if (state.explode > 0.15) {{
-      drawJointDisc(ctx, xBase + sgn*ex*0.55, 0.24, 0, 0.048, '#22c55e', cx, cy, scale, 'JointRing-6L');
+  for (const pt of asm.parts) {{
+    const visible = state.soloPart ? (state.soloPart === pt.id) : !state.hiddenParts.has(pt.id);
+    if (!visible) continue;
+    const verts = scaledPartVerts(pt);
+    const pCtr = [pt.ctr[0]+pt.exp[0]*state.explode, pt.ctr[1]+pt.exp[1]*state.explode, pt.ctr[2]+pt.exp[2]*state.explode];
+    const sCtr = proj3d(pCtr, cx, cy, scale);
+    projectedSnapPts.push({{ partId: pt.id, w: pCtr, s: sCtr }});
+    if (state.explode > 0.04) {{
+      guideLines.push([proj3d(pt.ctr, cx, cy, scale), sCtr]);
     }}
-    if (state.profile !== 'lightweight_hip_2dof') {{
-      drawBox3d(ctx, xBase, 0.02, 0, 0.042, 0.38, 0.042, '#38bdf8', 0.9, cx, cy, scale, '');
-      drawJointDisc(ctx, xBase + sgn*ex*0.25, -0.18, 0.02, 0.058, '#f59e0b', cx, cy, scale, tag + ' Knee QDD');
-      drawBox3d(ctx, xBase, -0.38, 0.01, 0.036, 0.36, 0.036, '#38bdf8', 0.9, cx, cy, scale, '');
-      if (state.profile === 'complete_sci_12dof') {{
-        drawJointDisc(ctx, xBase + sgn*ex*0.2, -0.56, 0.0, 0.046, '#f59e0b', cx, cy, scale, tag + ' Ankle');
-      }}
-      drawBox3d(ctx, xBase, -0.60 - ex*0.2, 0.07, 0.09, 0.025, 0.24, '#22c55e', 0.9, cx, cy, scale, tag + ' GRF 4L');
-    }} else {{
-      drawBox3d(ctx, xBase, 0.05, 0, 0.03, 0.28, 0.03, '#38bdf8', 0.9, cx, cy, scale, tag + ' Thigh Cuff');
+
+    for (const tri of pt.f) {{
+      let poly = [verts[tri[0]], verts[tri[1]], verts[tri[2]]];
+      if (state.clipXOn) poly = clipPolyAgainstPlane(poly, 0, state.clipXVal * 3.5, state.clipXFlip);
+      if (state.clipYOn) poly = clipPolyAgainstPlane(poly, 1, 520 + state.clipYVal * 5.2, state.clipYFlip);
+      if (state.clipZOn) poly = clipPolyAgainstPlane(poly, 2, state.clipZVal * 2.5, state.clipZFlip);
+      if (poly.length < 3) continue;
+
+      const u = [poly[1][0]-poly[0][0], poly[1][1]-poly[0][1], poly[1][2]-poly[0][2]];
+      const w = [poly[2][0]-poly[0][0], poly[2][1]-poly[0][1], poly[2][2]-poly[0][2]];
+      const nx = u[1]*w[2]-u[2]*w[1], ny = u[2]*w[0]-u[0]*w[2], nz = u[0]*w[1]-u[1]*w[0];
+      const nLen = Math.hypot(nx, ny, nz) || 1;
+      const light = 0.42 + 0.58 * Math.max(0, (nx*0.45 + ny*0.72 + nz*0.52) / nLen);
+
+      const proj = poly.map(v => proj3d(v, cx, cy, scale));
+      let avgZ = 0;
+      for (const pp of proj) avgZ += pp[2];
+      avgZ /= proj.length;
+
+      let fillCol = shadeHex(pt.col, light);
+      if (state.shadeMode === 'stress') fillCol = heatColor(pt.s, 10, 260);
+      else if (state.shadeMode === 'thermal') fillCol = heatColor(pt.t, 25, 72);
+
+      facesToDraw.push({{ z: avgZ, proj, fillCol, pid: pt.id, clipped: poly.length > 3 }});
     }}
   }}
-  ctx.fillStyle = '#94a3b8'; ctx.font = '12px monospace';
-  ctx.fillText(`Yaw ${{(state.yaw*57.3).toFixed(0)}}° · Pitch ${{(state.pitch*57.3).toFixed(0)}}° · Explode ${{Math.round(state.explode*100)}}% · Cutaway: ${{state.cutaway ? 'ON' : 'OFF'}}`, 18, 28);
+
+  // Explode guide lines
+  if (guideLines.length) {{
+    ctx.save(); ctx.strokeStyle = '#334155'; ctx.setLineDash([4,4]); ctx.lineWidth = 1;
+    for (const [a, b] of guideLines) {{
+      ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+    }}
+    ctx.restore();
+  }}
+
+  facesToDraw.sort((a, b) => b.z - a.z);
+  ctx.save();
+  ctx.globalAlpha = state.cutaway ? 0.50 : 0.94;
+  for (const fc of facesToDraw) {{
+    ctx.beginPath();
+    ctx.moveTo(fc.proj[0][0], fc.proj[0][1]);
+    for (let i = 1; i < fc.proj.length; i++) ctx.lineTo(fc.proj[i][0], fc.proj[i][1]);
+    ctx.closePath();
+    ctx.fillStyle = fc.fillCol;
+    ctx.fill();
+    ctx.strokeStyle = fc.clipped ? '#22d3ee' : 'rgba(6,12,24,0.45)';
+    ctx.lineWidth = fc.clipped ? 1.5 : 0.55;
+    ctx.stroke();
+  }}
+  ctx.restore();
+
+  // Part labels
+  if (state.showLabels) {{
+    ctx.font = '9px monospace';
+    for (const sp of projectedSnapPts) {{
+      if (state.selectedPart === sp.partId || state.soloPart === sp.partId || sp.partId.includes('pelvis') || sp.partId.includes('battery') || sp.partId.includes('actuator')) {{
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillText(sp.partId, sp.s[0] + 6, sp.s[1] - 4);
+      }}
+    }}
+  }}
+
+  // Active 3D Measurement lines
+  ctx.save();
+  for (const ms of state.measures) {{
+    const pA = proj3d(ms.a, cx, cy, scale), pB = proj3d(ms.b, cx, cy, scale);
+    ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(pA[0],pA[1]); ctx.lineTo(pB[0],pB[1]); ctx.stroke();
+    ctx.fillStyle = '#22d3ee';
+    ctx.beginPath(); ctx.arc(pA[0],pA[1],4,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(pB[0],pB[1],4,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#04101d'; ctx.fillRect((pA[0]+pB[0])/2-38, (pA[1]+pB[1])/2-10, 76, 16);
+    ctx.fillStyle = '#22d3ee'; ctx.font = 'bold 10px monospace';
+    ctx.fillText(`${{ms.dist.toFixed(1)}} mm`, (pA[0]+pB[0])/2-32, (pA[1]+pB[1])/2+2);
+  }}
+  if (state.measurePts.length === 1) {{
+    const pA = proj3d(state.measurePts[0].w, cx, cy, scale);
+    ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(pA[0],pA[1],5,0,Math.PI*2); ctx.fill();
+  }}
+  // Change Request Pins
+  for (const pn of state.pins) {{
+    const sp = proj3d(pn.xyz, cx, cy, scale);
+    ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(sp[0],sp[1],9,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#050c17'; ctx.font = 'bold 10px monospace';
+    ctx.fillText(String(pn.id), sp[0]-3, sp[1]+3.5);
+  }}
+  ctx.restore();
+
+  ctx.fillStyle = '#94a3b8'; ctx.font = '11px monospace';
+  ctx.fillText(`Tool: ${{state.tool.toUpperCase()}} · Shade: ${{state.shadeMode}} · Parts: ${{asm.parts.length}} · Tris: ${{asm.total_triangles}} · Watertight: ${{asm.all_watertight ? 'YES' : 'NO'}}`, 14, 22);
 }}
 
 function renderGait() {{
@@ -803,104 +1089,102 @@ function renderGait() {{
   const W = c.width, H = c.height;
   ctx.clearRect(0, 0, W, H);
   const m = computeLiveModel();
-  const ph = state.phase;
+  const ph = state.estop ? 0.12 : state.phase;
+  const push = state.pushImpulse * 0.01;
+  state.pushImpulse = Math.max(0, state.pushImpulse - 1.5);
 
-  // Left: ZMP support polygon
-  ctx.strokeStyle = '#1e3a5f'; ctx.strokeRect(20, 20, 320, 390);
-  ctx.fillStyle = '#38bdf8'; ctx.font = '13px monospace'; ctx.fillText('CoM / ZMP SUPPORT POLYGON', 38, 46);
-  ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2; ctx.strokeRect(105, 110, 150, 220);
-  const zmpX = 180 + Math.sin(ph * Math.PI * 2) * 34;
-  const zmpY = 220 - Math.cos(ph * Math.PI * 4) * 36;
-  ctx.fillStyle = '#22d3ee'; ctx.beginPath(); ctx.arc(zmpX, zmpY, 9, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = '#e2e8f0'; ctx.font = '11px monospace'; ctx.fillText(`ZMP Margin: +${{m.zmpMargin.toFixed(1)}} mm`, 96, 365);
+  // Left: Live Moving Mechanism (Sagittal)
+  ctx.strokeStyle = '#1b3556'; ctx.strokeRect(16, 16, 280, 388);
+  ctx.fillStyle = '#38bdf8'; ctx.font = '12px monospace'; ctx.fillText(`MECHANISM (${{state.motionMode.toUpperCase()}})`, 30, 38);
+  const gx = 156 + push * 20, gy = 340;
+  const hipAng = state.motionMode === 'sts' ? (Math.sin(ph*Math.PI*2)*0.45 - 0.35) : (Math.sin(ph*Math.PI*2)*0.42);
+  const kneeAng = state.motionMode === 'stair' ? (0.45 + 0.55*Math.max(0, Math.sin(ph*Math.PI*2))) : (0.15 + 0.65*Math.max(0, Math.sin(ph*Math.PI*2 - 0.8)));
+  const hipX = gx, hipY = 175;
+  const kneeX = hipX + Math.sin(hipAng)*82, kneeY = hipY + Math.cos(hipAng)*82;
+  const ankleX = kneeX + Math.sin(hipAng - kneeAng)*80, ankleY = Math.min(gy, kneeY + Math.cos(hipAng - kneeAng)*80);
+  ctx.strokeStyle = '#64748b'; ctx.beginPath(); ctx.moveTo(40, gy); ctx.lineTo(270, gy); ctx.stroke();
+  ctx.strokeStyle = state.estop ? '#ef4444' : '#38bdf8'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(kneeX, kneeY); ctx.lineTo(ankleX, ankleY); ctx.stroke();
+  ctx.fillStyle = '#f59e0b';
+  for (const [jx, jy] of [[hipX,hipY],[kneeX,kneeY],[ankleX,ankleY]]) {{ ctx.beginPath(); ctx.arc(jx,jy,7,0,Math.PI*2); ctx.fill(); }}
+  ctx.fillStyle = state.estop ? '#fca5a5' : '#22c55e'; ctx.font = '10px monospace';
+  ctx.fillText(state.estop ? 'HARDWARE STO ENGAGED (HOLDING BRAKE)' : `ZMP Margin: +${{m.zmpMargin.toFixed(1)}} mm`, 32, 378);
 
-  // Right: 0-100% torque oscilloscope
-  ctx.strokeStyle = '#1e3a5f'; ctx.strokeRect(365, 20, 710, 390);
-  ctx.fillStyle = '#38bdf8'; ctx.font = '13px monospace'; ctx.fillText('GAIT CYCLE (0-100%) JOINT TORQUES [Nm]', 385, 46);
+  // Right: Torque oscilloscope
+  ctx.strokeStyle = '#1b3556'; ctx.strokeRect(312, 16, 632, 388);
+  ctx.fillStyle = '#38bdf8'; ctx.font = '12px monospace'; ctx.fillText('GAIT CYCLE (0-100%) JOINT TORQUES [Nm]', 330, 38);
   const drawCurve = (amp, color, phaseOff, label, ly) => {{
-    ctx.strokeStyle = color; ctx.lineWidth = 2.4; ctx.beginPath();
+    ctx.strokeStyle = color; ctx.lineWidth = 2.2; ctx.beginPath();
     for (let i = 0; i <= 100; i++) {{
       const u = i / 100;
-      const val = amp * (0.45 + 0.55 * Math.sin(u * Math.PI * 2 + phaseOff));
-      const x = 395 + u * 650;
+      const val = state.estop ? 0 : amp * (0.45 + 0.55 * Math.sin(u * Math.PI * 2 + phaseOff));
+      const x = 336 + u * 584;
       const y = 365 - (val / Math.max(140, m.kneeNm * 1.2)) * 270;
       if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }}
     ctx.stroke();
-    ctx.fillStyle = color; ctx.font = '11px monospace'; ctx.fillText(`${{label}}: ${{amp.toFixed(0)}} Nm`, 395, ly);
+    ctx.fillStyle = color; ctx.font = '10px monospace'; ctx.fillText(`${{label}}: ${{state.estop ? 0 : amp.toFixed(0)}} Nm`, 336, ly);
   }};
-  drawCurve(m.hipNm, '#38bdf8', 0.2, 'HIP', 74);
-  drawCurve(m.kneeNm, '#f59e0b', 1.4, 'KNEE', 92);
-  drawCurve(m.ankleNm, '#22c55e', 2.6, 'ANKLE', 110);
-  const cx = 395 + ph * 650;
+  drawCurve(m.hipNm, '#38bdf8', 0.2, 'HIP', 64);
+  drawCurve(m.kneeNm, '#f59e0b', 1.4, 'KNEE', 80);
+  drawCurve(m.ankleNm, '#22c55e', 2.6, 'ANKLE', 96);
+  const cx = 336 + ph * 584;
   ctx.strokeStyle = '#f8fafc'; ctx.setLineDash([4,4]);
-  ctx.beginPath(); ctx.moveTo(cx, 60); ctx.lineTo(cx, 375); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(cx, 54); ctx.lineTo(cx, 375); ctx.stroke(); ctx.setLineDash([]);
 }}
 
 function renderStress() {{
   const c = document.getElementById('stressCanvas');
   const ctx = c.getContext('2d');
-  const W = c.width, H = c.height;
-  ctx.clearRect(0, 0, W, H);
+  ctx.clearRect(0, 0, c.width, c.height);
   const m = computeLiveModel();
-  ctx.fillStyle = '#38bdf8'; ctx.font = '14px monospace';
-  ctx.fillText(`THIGH TUBE BENDING & VON MISES CONTOUR — OD ${{m.p.thigh_tube_od_mm}} / ID ${{m.p.thigh_tube_id_mm}} mm (Kt=1.45)`, 34, 38);
-
-  // Gradient bar representing thigh tube bending stress
-  const bx = 90, by = 130, bw = 820, bh = 120;
+  ctx.fillStyle = '#38bdf8'; ctx.font = '13px monospace';
+  ctx.fillText(`THIGH TUBE VON MISES CONTOUR — OD ${{state.thighOdMm}} / t=${{state.wallMm}} mm (Kt=1.45)`, 30, 36);
   for (let i = 0; i < 80; i++) {{
     const frac = i / 79;
-    const stressFrac = Math.min(1, ((1 - frac * 0.85) * m.vm) / (m.p.yield_mpa * 0.65));
-    const hue = 200 - stressFrac * 200;
-    ctx.fillStyle = `hsl(${{hue}}, 85%, 52%)`;
-    ctx.fillRect(bx + i * (bw/80), by, bw/80 + 1, bh);
+    const sf = Math.min(1, ((1 - frac * 0.85) * m.vm) / (m.p.yield_mpa * 0.65));
+    ctx.fillStyle = `hsl(${{(200 - sf * 200).toFixed(0)}}, 85%, 52%)`;
+    ctx.fillRect(60 + i * 10.5, 118, 11, 116);
   }}
-  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.strokeRect(bx, by, bw, bh);
+  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.strokeRect(60, 118, 840, 116);
   ctx.fillStyle = '#f8fafc'; ctx.font = '12px monospace';
-  ctx.fillText(`HOT-SPOT CLAMP / NOTCH: σ_vM = ${{m.vm.toFixed(1)}} MPa | M_b = ${{m.bm.toFixed(1)}} Nm`, bx, by - 14);
-  ctx.fillText('HIP ROOT (MAX)', bx, by + bh + 22);
-  ctx.fillText('KNEE DISTAL', bx + bw - 95, by + bh + 22);
-
-  // Gauges
+  ctx.fillText(`HOT-SPOT CLAMP: σ_vM = ${{m.vm.toFixed(1)}} MPa | M_b = ${{m.bm.toFixed(1)}} Nm`, 60, 102);
   ctx.fillStyle = m.sfS >= 2.0 ? '#22c55e' : '#ef4444';
-  ctx.font = 'bold 28px monospace'; ctx.fillText(`SF_static = ${{m.sfS.toFixed(2)}}`, 90, 355);
+  ctx.font = 'bold 26px monospace'; ctx.fillText(`SF_static = ${{m.sfS.toFixed(2)}}`, 60, 320);
   ctx.fillStyle = m.sfF >= 1.5 ? '#22d3ee' : '#ef4444';
-  ctx.fillText(`SF_fatigue (10⁷) = ${{m.sfF.toFixed(2)}}`, 470, 355);
+  ctx.fillText(`SF_fatigue (10⁷) = ${{m.sfF.toFixed(2)}}`, 440, 320);
   ctx.fillStyle = '#94a3b8'; ctx.font = '12px monospace';
-  ctx.fillText(`Material Yield: ${{m.p.yield_mpa}} MPa | Endurance Limit: ${{m.p.endurance_mpa}} MPa | Total Load: ${{m.total.toFixed(1)}} kg`, 90, 395);
+  ctx.fillText(`Yield: ${{m.p.yield_mpa}} MPa | Endurance: ${{m.p.endurance_mpa}} MPa | Total Load: ${{m.total.toFixed(1)}} kg`, 60, 365);
 }}
 
 function renderModal() {{
   const c = document.getElementById('modalCanvas');
   const ctx = c.getContext('2d');
-  const W = c.width, H = c.height;
-  ctx.clearRect(0, 0, W, H);
+  ctx.clearRect(0, 0, c.width, c.height);
   const m = computeLiveModel();
-  const drawMode = (y0, freq, modeNum, color) => {{
+  const drawMode = (y0, freq, num, col) => {{
     ctx.strokeStyle = '#334155'; ctx.setLineDash([5,5]);
-    ctx.beginPath(); ctx.moveTo(80, y0); ctx.lineTo(1000, y0); ctx.stroke(); ctx.setLineDash([]);
-    ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.beginPath();
-    const osc = Math.sin(state.phase * Math.PI * 2 * modeNum);
+    ctx.beginPath(); ctx.moveTo(60, y0); ctx.lineTo(900, y0); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath();
+    const osc = Math.sin(state.phase * Math.PI * 2 * num);
     for (let i = 0; i <= 100; i++) {{
       const u = i / 100;
-      const shape = modeNum === 1 ? (u*u) : Math.sin(u * Math.PI * 1.45) * u;
-      const x = 80 + u * 920;
-      const y = y0 - shape * 56 * osc;
+      const shape = num === 1 ? u*u : Math.sin(u * Math.PI * 1.45) * u;
+      const x = 60 + u * 840, y = y0 - shape * 54 * osc;
       if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }}
     ctx.stroke();
-    ctx.fillStyle = color; ctx.font = 'bold 14px monospace';
-    ctx.fillText(`MODE ${{modeNum}} BENDING: ${{freq.toFixed(1)}} Hz  (${{(freq / m.t.stride_hz).toFixed(1)}}× gait stride ${{m.t.stride_hz}} Hz)`, 80, y0 - 70);
+    ctx.fillStyle = col; ctx.font = 'bold 13px monospace';
+    ctx.fillText(`MODE ${{num}} BENDING: ${{freq.toFixed(1)}} Hz (${{(freq / m.t.stride_hz).toFixed(1)}}× gait stride ${{m.t.stride_hz}} Hz)`, 60, y0 - 68);
   }};
   drawMode(175, m.f1, 1, '#22d3ee');
-  drawMode(375, m.f2, 2, '#f59e0b');
+  drawMode(365, m.f2, 2, '#f59e0b');
 }}
 
 function renderThermal() {{
   const c = document.getElementById('thermalCanvas');
   const ctx = c.getContext('2d');
-  const W = c.width, H = c.height;
-  ctx.clearRect(0, 0, W, H);
+  ctx.clearRect(0, 0, c.width, c.height);
   const m = computeLiveModel();
   const bars = [
     ['Skin (30-min Walk)', m.tWalk, 41.0, '#22c55e'],
@@ -909,18 +1193,75 @@ function renderThermal() {{
     ['PCB Hotspot', m.tStair + 18.5, 95.0, '#38bdf8'],
     ['MOSFET Junction', m.tStair + 45.5, 135.0, '#ef4444'],
   ];
-  ctx.fillStyle = '#38bdf8'; ctx.font = '14px monospace';
-  ctx.fillText(`ELECTRO-THERMAL CROSS-SECTION & BATTERY BUDGET (${{m.p.battery_spec}})`, 38, 38);
+  ctx.fillStyle = '#38bdf8'; ctx.font = '13px monospace';
+  ctx.fillText(`ELECTRO-THERMAL & BATTERY BUDGET (${{m.p.battery_spec}})`, 30, 36);
   bars.forEach(([lbl, val, lim, col], idx) => {{
-    const y = 84 + idx * 62;
-    ctx.fillStyle = '#e2e8f0'; ctx.font = '12px monospace'; ctx.fillText(lbl, 40, y + 20);
-    ctx.fillStyle = '#0f2035'; ctx.fillRect(240, y, 520, 28);
+    const y = 78 + idx * 60;
+    ctx.fillStyle = '#e2e8f0'; ctx.font = '11px monospace'; ctx.fillText(lbl, 30, y + 18);
+    ctx.fillStyle = '#0f2035'; ctx.fillRect(210, y, 500, 26);
     ctx.fillStyle = val > lim ? '#ef4444' : col;
-    ctx.fillRect(240, y, Math.min(520, (val / 150) * 520), 28);
-    ctx.fillStyle = '#f8fafc'; ctx.fillText(`${{val.toFixed(1)}} °C / lim ${{lim.toFixed(0)}}°C`, 780, y + 20);
+    ctx.fillRect(210, y, Math.min(500, (val / 150) * 500), 26);
+    ctx.fillStyle = '#f8fafc'; ctx.fillText(`${{val.toFixed(1)}} °C / ${{lim.toFixed(0)}}°C`, 730, y + 18);
   }});
-  ctx.fillStyle = '#22d3ee'; ctx.font = 'bold 14px monospace';
-  ctx.fillText(`Power: Mech ${{m.mechW.toFixed(0)}}W − Regen ${{m.regenW.toFixed(0)}}W + Avionics ${{m.avW.toFixed(1)}}W = Net ${{m.netW.toFixed(0)}}W  |  Est. Runtime: ${{m.runH.toFixed(2)}} h`, 40, 445);
+  ctx.fillStyle = '#22d3ee'; ctx.font = 'bold 13px monospace';
+  ctx.fillText(`Mech ${{m.mechW.toFixed(0)}}W − Regen ${{m.regenW.toFixed(0)}}W + Avionics ${{m.avW.toFixed(1)}}W = Net ${{m.netW.toFixed(0)}}W | Runtime: ${{m.runH.toFixed(2)}} h`, 30, 425);
+}}
+
+function downloadBlob(filename, content, mime) {{
+  const blob = new Blob([content], {{ type: mime }});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 500);
+}}
+
+function buildLiveStlAscii() {{
+  const lines = ['solid gaitexo_3d_builds_mm'];
+  for (const pt of currentAsm().parts) {{
+    const vs = scaledPartVerts(pt);
+    for (const tri of pt.f) {{
+      const v0=vs[tri[0]], v1=vs[tri[1]], v2=vs[tri[2]];
+      lines.push('  facet normal 0 0 1');
+      lines.push('    outer loop');
+      lines.push(`      vertex ${{v0[0].toFixed(3)}} ${{v0[1].toFixed(3)}} ${{v0[2].toFixed(3)}}`);
+      lines.push(`      vertex ${{v1[0].toFixed(3)}} ${{v1[1].toFixed(3)}} ${{v1[2].toFixed(3)}}`);
+      lines.push(`      vertex ${{v2[0].toFixed(3)}} ${{v2[1].toFixed(3)}} ${{v2[2].toFixed(3)}}`);
+      lines.push('    endloop');
+      lines.push('  endfacet');
+    }}
+  }}
+  lines.push('endsolid gaitexo_3d_builds_mm');
+  return lines.join('\\n');
+}}
+
+function buildLiveObj() {{
+  const lines = ['# GaitExo 3D Builds live export (mm)'];
+  let off = 1;
+  for (const pt of currentAsm().parts) {{
+    const vs = scaledPartVerts(pt);
+    lines.push(`o ${{pt.id}}`);
+    for (const v of vs) lines.push(`v ${{v[0].toFixed(3)}} ${{v[1].toFixed(3)}} ${{v[2].toFixed(3)}}`);
+    for (const tri of pt.f) lines.push(`f ${{tri[0]+off}} ${{tri[1]+off}} ${{tri[2]+off}}`);
+    off += vs.length;
+  }}
+  return lines.join('\\n');
+}}
+
+function buildLiveBomCsv() {{
+  const rows = ['Part_ID,Name,Material,Mass_kg,Size_mm,Est_Stress_MPa,Est_Temp_C,Fasteners'];
+  for (const pt of currentAsm().parts) {{
+    rows.push(`${{pt.id}},"${{pt.name}}","${{pt.mat}}",${{pt.kg}},${{pt.sz.join('x')}},${{pt.s}},${{pt.t}},"${{pt.fast}}"`);
+  }}
+  return rows.join('\\n');
+}}
+
+function updateMeasureAndPinLists() {{
+  document.getElementById('measureList').innerHTML = state.measures.length
+    ? state.measures.map((ms, i) => `<div class="pin-item">#${{i+1}} ${{ms.aId}}→${{ms.bId}}: <strong>${{ms.dist.toFixed(1)}} mm</strong> (Δ ${{(ms.b[0]-ms.a[0]).toFixed(0)}}/${{(ms.b[1]-ms.a[1]).toFixed(0)}}/${{(ms.b[2]-ms.a[2]).toFixed(0)}})</div>`).join('')
+    : '<div style="color:var(--muted)">Select Measure 3D and click two points on the model.</div>';
+  document.getElementById('pinList').innerHTML = state.pins.length
+    ? state.pins.map(pn => `<div class="pin-item">#${{pn.id}} <strong>${{pn.part_id}}</strong> (${{pn.xyz.map(v=>v.toFixed(0)).join(',')}} mm)<br/>${{pn.note}}</div>`).join('')
+    : '<div style="color:var(--muted)">Select Change Pin and click any 3D part.</div>';
 }}
 
 function loop() {{
@@ -934,35 +1275,128 @@ function loop() {{
   requestAnimationFrame(loop);
 }}
 
-document.querySelectorAll('#tabs button').forEach(btn => {{
-  btn.addEventListener('click', () => {{
-    document.querySelectorAll('#tabs button').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    state.activeTab = btn.dataset.tab;
-    document.getElementById('pane-' + state.activeTab).classList.add('active');
-  }});
-}});
+// Tabs
+document.querySelectorAll('#tabs button').forEach(btn => btn.addEventListener('click', () => {{
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  state.activeTab = btn.dataset.tab;
+  document.getElementById('pane-' + state.activeTab).classList.add('active');
+}}));
 
+// Tools & Camera Presets
+document.querySelectorAll('#toolBtns button').forEach(btn => btn.addEventListener('click', () => {{
+  document.querySelectorAll('#toolBtns button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.tool = btn.dataset.tool;
+  state.measurePts = [];
+}}));
+document.getElementById('shadeMode').addEventListener('change', e => state.shadeMode = e.target.value);
+const CAM_PRESETS = {{
+  iso: [0.58, 0.24, 1.0], front: [0, 0, 1.05], back: [Math.PI, 0, 1.05],
+  left: [-Math.PI/2, 0, 1.05], right: [Math.PI/2, 0, 1.05], top: [0, 1.38, 1.0], reset: [0.58, 0.24, 1.0]
+}};
+document.querySelectorAll('#camPresets button').forEach(btn => btn.addEventListener('click', () => {{
+  const [y, p, z] = CAM_PRESETS[btn.dataset.cam];
+  state.yaw = y; state.pitch = p; state.zoom = z; state.panX = 0; state.panY = 0;
+}}));
+
+// Numeric Spec Inputs & Controls
 document.getElementById('profileSel').value = state.profile;
 document.getElementById('terrainSel').value = state.terrain;
-document.getElementById('profileSel').addEventListener('change', e => {{ state.profile = e.target.value; refreshUI(); }});
+document.getElementById('profileSel').addEventListener('change', e => {{ state.profile = e.target.value; state.hiddenParts.clear(); state.soloPart = null; refreshUI(); }});
 document.getElementById('terrainSel').addEventListener('change', e => {{ state.terrain = e.target.value; refreshUI(); }});
-document.getElementById('massSlider').addEventListener('input', e => {{ state.massKg = parseFloat(e.target.value); refreshUI(); }});
-document.getElementById('explodeSlider').addEventListener('input', e => {{ state.explode = parseFloat(e.target.value) / 100; refreshUI(); }});
-document.getElementById('cutawayChk').addEventListener('change', e => {{ state.cutaway = e.target.checked; }});
-document.getElementById('measureChk').addEventListener('change', e => {{ state.measure = e.target.checked; }});
-document.getElementById('spinChk').addEventListener('change', e => {{ state.autoSpin = e.target.checked; }});
+[['massInput','massKg'],['pelvisWInput','pelvisWMm'],['thighOdInput','thighOdMm'],['wallInput','wallMm'],['boreIdInput','boreIdMm'],['heightInput','heightMm']].forEach(([id,key]) => {{
+  document.getElementById(id).addEventListener('input', e => {{ state[key] = parseFloat(e.target.value) || state[key]; refreshUI(); }});
+}});
+document.getElementById('explodeSlider').addEventListener('input', e => {{ state.explode = parseFloat(e.target.value)/100; refreshUI(); }});
+['X','Y','Z'].forEach(ax => {{
+  document.getElementById(`clip${{ax}}On`).addEventListener('change', e => state[`clip${{ax}}On`] = e.target.checked);
+  document.getElementById(`clip${{ax}}Val`).addEventListener('input', e => state[`clip${{ax}}Val`] = parseFloat(e.target.value));
+  document.getElementById(`clip${{ax}}Flip`).addEventListener('change', e => state[`clip${{ax}}Flip`] = e.target.checked);
+}});
+document.getElementById('cutawayChk').addEventListener('change', e => state.cutaway = e.target.checked);
+document.getElementById('measureLabelsChk').addEventListener('change', e => state.showLabels = e.target.checked);
+document.getElementById('spinChk').addEventListener('change', e => state.autoSpin = e.target.checked);
+document.getElementById('showAllBtn').addEventListener('click', () => {{ state.hiddenParts.clear(); state.soloPart = null; refreshUI(); }});
+document.getElementById('clearSoloBtn').addEventListener('click', () => {{ state.soloPart = null; refreshUI(); }});
+document.getElementById('clearMeasuresBtn').addEventListener('click', () => {{ state.measures = []; state.measurePts = []; updateMeasureAndPinLists(); }});
 
+// Try It controls
+document.getElementById('motionModeSel').addEventListener('change', e => state.motionMode = e.target.value);
+document.getElementById('pushBtn').addEventListener('click', () => {{ state.pushImpulse = 120; document.getElementById('tryItStatus').textContent = 'Push +120 N Applied — Recovering via LIPM/HOCBF!'; }});
+document.getElementById('estopBtn').addEventListener('click', e => {{
+  state.estop = !state.estop;
+  e.target.classList.toggle('active', state.estop);
+  document.getElementById('tryItStatus').textContent = state.estop ? 'E-STOP / HARDWARE STO ENGAGED!' : 'Active Closed-Loop · 1 kHz HOCBF Shield OK';
+}});
+
+// Canvas interactions (Orbit / Zoom / Pan / Measure 3D / Change Pin)
 const cad = document.getElementById('cadCanvas');
-cad.addEventListener('mousedown', e => {{ dragging = true; lastX = e.clientX; lastY = e.clientY; }});
+cad.addEventListener('mousedown', e => {{ dragging = true; dragMoved = false; lastX = e.clientX; lastY = e.clientY; }});
 window.addEventListener('mouseup', () => dragging = false);
 window.addEventListener('mousemove', e => {{
   if (!dragging) return;
-  state.yaw += (e.clientX - lastX) * 0.01;
-  state.pitch = Math.max(-0.8, Math.min(0.9, state.pitch + (e.clientY - lastY) * 0.01));
+  const dx = e.clientX - lastX, dy = e.clientY - lastY;
+  if (Math.hypot(dx, dy) > 2) dragMoved = true;
+  if (e.shiftKey) {{ state.panX += dx; state.panY += dy; }}
+  else {{ state.yaw += dx * 0.008; state.pitch = Math.max(-1.4, Math.min(1.4, state.pitch + dy * 0.008)); }}
   lastX = e.clientX; lastY = e.clientY;
 }});
+cad.addEventListener('wheel', e => {{ e.preventDefault(); state.zoom = Math.max(0.4, Math.min(3.0, state.zoom * (e.deltaY > 0 ? 0.92 : 1.08))); }}, {{ passive: false }});
+cad.addEventListener('click', e => {{
+  if (dragMoved || !projectedSnapPts.length) return;
+  const rect = cad.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (cad.width / rect.width);
+  const my = (e.clientY - rect.top) * (cad.height / rect.height);
+  let best = null, bestD = 9999;
+  for (const sp of projectedSnapPts) {{
+    const d = Math.hypot(sp.s[0] - mx, sp.s[1] - my);
+    if (d < bestD) {{ bestD = d; best = sp; }}
+  }}
+  if (!best) return;
+  state.selectedPart = best.partId;
+  if (state.tool === 'measure') {{
+    state.measurePts.push(best);
+    if (state.measurePts.length === 2) {{
+      const [A, B] = state.measurePts;
+      const dist = Math.hypot(B.w[0]-A.w[0], B.w[1]-A.w[1], B.w[2]-A.w[2]);
+      state.measures.push({{ aId: A.partId, bId: B.partId, a: A.w, b: B.w, dist }});
+      state.measurePts = [];
+      updateMeasureAndPinLists();
+    }}
+  }} else if (state.tool === 'change') {{
+    state.pendingPin = {{ part_id: best.partId, xyz: best.w }};
+    document.getElementById('pinTargetLbl').textContent = `Pin on ${{best.partId}} (${{best.w.map(v=>v.toFixed(0)).join(',')}} mm)`;
+    document.getElementById('pinEditor').style.display = 'flex';
+  }}
+  refreshUI();
+}});
+
+document.getElementById('addPinBtn').addEventListener('click', () => {{
+  if (!state.pendingPin) return;
+  const note = document.getElementById('pinNoteInput').value.trim() || 'Review geometry / wall thickness';
+  state.pins.push({{ id: state.pins.length + 1, part_id: state.pendingPin.part_id, xyz: state.pendingPin.xyz, note }});
+  state.pendingPin = null;
+  document.getElementById('pinNoteInput').value = '';
+  document.getElementById('pinEditor').style.display = 'none';
+  updateMeasureAndPinLists();
+}});
+
+document.getElementById('copyPromptBtn').addEventListener('click', () => {{
+  const prompt = `Update ${{state.profile}} (${{state.massKg}} kg, pelvis ${{state.pelvisWMm}} mm, thigh OD ${{state.thighOdMm}} mm, wall ${{state.wallMm}} mm):\\n` +
+    state.pins.map(p => `- [${{p.part_id}} @ (${{p.xyz.map(v=>v.toFixed(0)).join(',')}}) mm] ${{p.note}}`).join('\\n');
+  if (navigator.clipboard) navigator.clipboard.writeText(prompt);
+  alert('Copied agent edit prompt with ' + state.pins.length + ' pinned change(s).');
+}});
+
+// Build It 1-click browser downloads
+document.getElementById('dlStlBtn').addEventListener('click', () => downloadBlob(`${{state.profile}}_live.stl`, buildLiveStlAscii(), 'model/stl'));
+document.getElementById('dlObjBtn').addEventListener('click', () => downloadBlob(`${{state.profile}}_live.obj`, buildLiveObj(), 'text/plain'));
+document.getElementById('dlTplBtn').addEventListener('click', () => downloadBlob('cutting_drilling_templates.svg', document.getElementById('tplWrap').innerHTML, 'image/svg+xml'));
+document.getElementById('dlBomBtn').addEventListener('click', () => downloadBlob('build_bom.csv', buildLiveBomCsv(), 'text/csv'));
+document.getElementById('dlPinsBtn').addEventListener('click', () => downloadBlob('change_requests.json', JSON.stringify({{ profile: state.profile, pins: state.pins, measures: state.measures }}, null, 2), 'application/json'));
+document.getElementById('printTplBtn').addEventListener('click', () => window.print());
 
 refreshUI();
 loop();
@@ -972,13 +1406,22 @@ loop();
 """
 
 
+def _inline_cutting_svg(assembly: dict[str, Any]) -> str:
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        return eng.export_cutting_drilling_template_svg(assembly, Path(td) / "tpl.svg")
+
+
 def export_studio_bundle(
     out_dir: str | Path,
     profile: str = "complete_sci_12dof",
     patient_mass_kg: float = 100.0,
     height_m: float = 1.78,
     terrain: str = "stair_ascent",
+    custom_specs: dict[str, float] | None = None,
+    include_fabrication: bool = True,
 ) -> dict[str, str]:
+    """Export studio HTML + 2D GA SVG + JSON summary (+ full 9-file fabrication pack by default)."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     model = compute_exoskeleton_studio_model(
@@ -986,6 +1429,7 @@ def export_studio_bundle(
         patient_mass_kg=patient_mass_kg,
         height_m=height_m,
         terrain=terrain,
+        custom_specs=custom_specs,
     )
     html_p = out / "gait_exoskeleton_3d_builds_studio.html"
     svg_p = out / "2d_general_arrangement_drawing.svg"
@@ -993,28 +1437,53 @@ def export_studio_bundle(
     html_p.write_text(generate_studio_html(model), encoding="utf-8")
     svg_p.write_text(generate_2d_ga_drawing_svg(model), encoding="utf-8")
     json_p.write_text(json.dumps(model, indent=2), encoding="utf-8")
-    return {
+    paths = {
         "html_studio": str(html_p),
         "ga_drawing_svg": str(svg_p),
         "engineering_summary_json": str(json_p),
     }
+    if include_fabrication:
+        asm = eng.build_exoskeleton_assembly(
+            profile=profile,
+            patient_mass_kg=patient_mass_kg,
+            height_m=height_m,
+            terrain=terrain,
+            custom_specs=custom_specs,
+        )
+        paths.update(eng.export_all_fabrication_files(asm, out))
+    return paths
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="All-in-One 3D CAD + 2D GA + Multi-Physics Exoskeleton Studio.")
+    ap = argparse.ArgumentParser(description="Claude 3D Builds-Parity Exoskeleton Studio & Fabrication Exporter.")
     ap.add_argument("--demo", action="store_true", help="Print studio engineering summary JSON.")
     ap.add_argument("--profile", choices=sorted(PROFILES), default="complete_sci_12dof")
     ap.add_argument("--patient-mass-kg", type=float, default=100.0)
     ap.add_argument("--height-m", type=float, default=1.78)
     ap.add_argument("--terrain", choices=sorted(TERRAIN_FACTORS), default="stair_ascent")
-    ap.add_argument("--out-dir", help="Write self-contained HTML studio, 2D GA SVG, and summary JSON.")
+    ap.add_argument("--pelvis-width-mm", type=float)
+    ap.add_argument("--thigh-od-mm", type=float)
+    ap.add_argument("--wall-mm", type=float)
+    ap.add_argument("--bore-id-mm", type=float)
+    ap.add_argument("--out-dir", help="Write full 12-file Design It / Try It / Build It package.")
     args = ap.parse_args()
+
+    cs: dict[str, float] = {}
+    if args.pelvis_width_mm is not None:
+        cs["pelvis_width_mm"] = args.pelvis_width_mm
+    if args.thigh_od_mm is not None:
+        cs["thigh_tube_od_mm"] = args.thigh_od_mm
+    if args.wall_mm is not None:
+        cs["wall_thickness_mm"] = args.wall_mm
+    if args.bore_id_mm is not None:
+        cs["hollow_bore_id_mm"] = args.bore_id_mm
 
     model = compute_exoskeleton_studio_model(
         profile=args.profile,
         patient_mass_kg=args.patient_mass_kg,
         height_m=args.height_m,
         terrain=args.terrain,
+        custom_specs=cs or None,
     )
     if args.out_dir:
         paths = export_studio_bundle(
@@ -1023,8 +1492,9 @@ def main() -> None:
             patient_mass_kg=args.patient_mass_kg,
             height_m=args.height_m,
             terrain=args.terrain,
+            custom_specs=cs or None,
         )
-        print(json.dumps({"exported": paths, "summary": model}, indent=2))
+        print(json.dumps({"exported_count": len(paths), "exported": paths, "summary": model}, indent=2))
     else:
         print(json.dumps(model, indent=2))
 

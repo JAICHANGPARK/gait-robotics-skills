@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.31.0] - 2026-12-26
+
+### Added
+- **Full Claude 3D Builds Parity (`Design It · Try It · Build It`) in Skill #10 (`gait-robot-interactive-simulator`)**:
+  - Added [`references/03-claude-3d-builds-cad-try-build-workflow.md`](skills/gait-robot-interactive-simulator/references/03-claude-3d-builds-cad-try-build-workflow.md) documenting the complete feature parity matrix.
+  - Added [`scripts/cad_3d_builds_engine.py`](skills/gait-robot-interactive-simulator/scripts/cad_3d_builds_engine.py) (Python 3 stdlib only): watertight closed-manifold solid mesh primitives (`non_manifold_edges == 0`, strictly positive signed volume across all 3 profiles), numeric millimeter spec overrides (`pelvis_width_mm`, `thigh_tube_od_mm`, `wall_thickness_mm`, `hollow_bore_id_mm`), and **real 9-file fabrication exporter**:
+    - Binary **`.STL`** (`84 + 50 × N` bytes)
+    - Multi-color **`.3MF`** (Core Spec ZIP + XML, `unit="millimeter"`)
+    - **`ISO-10303-21 .STEP`** (AP214 faceted B-Rep closed shells)
+    - Wavefront **`.OBJ` + `.MTL`** (named objects & materials)
+    - Companion `parametric_cadquery_build123d.py` script
+    - Printable scaled **`cutting_drilling_templates.svg`** (`100 mm` calibration ruler bar + drill patterns)
+    - Step-by-step **`assembly_guide.md`** & **`build_bom.csv`**
+  - Added [`scripts/test_cad_3d_builds_engine.py`](skills/gait-robot-interactive-simulator/scripts/test_cad_3d_builds_engine.py) (8 unit tests).
+
+### Changed
+- Upgraded [`scripts/exoskeleton_3d_builds_studio.py`](skills/gait-robot-interactive-simulator/scripts/exoskeleton_3d_builds_studio.py) to a **zero-CDN, 100% offline 7-tab studio** (`12` synchronized exported files):
+  - **Design It:** Shaded solid triangle-mesh 3D Canvas renderer with directional lighting, **6 Camera Presets** (`Iso`/`Front`/`Back`/`Left`/`Right`/`Top` + zoom/pan), **Parts Tree** (Show/Hide/Solo Isolate/mass/bounds), **Live Numeric Spec Editor (`mm`)**, **True Geometric X/Y/Z Section-Plane Slicing** (Sutherland-Hodgman polygon clipping + Flip + highlight), **Multi-Axis Explode** with guide lines, **Click-to-Measure 3D** (`ΔL/ΔX/ΔY/ΔZ mm`), **Click-to-Pin 3D "Change" tool** (`change_requests.json` + AI edit prompt copy), and **3D Stress/Thermal Mesh Heatmaps**.
+  - **Try It:** Interactive moving sagittal mechanism (`Walking`/`Stair Ascent`/`Sit-to-Stand`) with **Push (`+120 N`)** impulse and **E-Stop / Hardware STO Brake** toggle.
+  - **Build It (`pane-build`):** Live **1-click browser Blob downloads** (`.STL`, `.OBJ`, cutting template `.SVG`, `Print / Save PDF`, `build_bom.csv`, `change_requests.json`), copyable `.3MF`/`.STEP` CLI command, embedded cutting template preview, and interactive assembly checklist.
+- Expanded [`scripts/test_exoskeleton_3d_builds_studio.py`](skills/gait-robot-interactive-simulator/scripts/test_exoskeleton_3d_builds_studio.py) (7 unit tests) and synchronized manifests, 4 READMEs (`README.md`, `README.ko.md`, `README.ja.md`, `README.zh.md`), `docs/README.md`, `docs/SKILLS-SPECIFICATION.md`, and `SKILL.md` references to `v1.31.0`.
+
+---
+
 ## [1.30.0] - 2026-12-26
 
 ### Added

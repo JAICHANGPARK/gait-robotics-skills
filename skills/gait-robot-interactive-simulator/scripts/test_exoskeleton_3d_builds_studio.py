@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for the offline 3D CAD + 2D GA + Multi-Physics Exoskeleton Studio."""
+"""Unit tests for the offline Claude 3D Builds-parity Exoskeleton Studio."""
 
 from __future__ import annotations
 
@@ -43,18 +43,43 @@ class TestExoskeleton3DBuildsStudio(unittest.TestCase):
         heavy = studio.compute_exoskeleton_studio_model("complete_sci_12dof", patient_mass_kg=130.0, terrain="stair_ascent")
         self.assertGreater(heavy["thermal"]["t_skin_walk_c"], light["thermal"]["t_skin_walk_c"])
 
-    def test_offline_html_zero_external_cdn_and_six_tabs(self) -> None:
+    def test_offline_html_zero_external_cdn_and_all_7_tabs(self) -> None:
         m = studio.compute_exoskeleton_studio_model("complete_sci_12dof", patient_mass_kg=100.0)
         html_txt = studio.generate_studio_html(m)
-        # Zero external script/stylesheet/CDN links
         self.assertIsNone(re.search(r'<script[^>]+src=["\']https?://', html_txt, re.I))
         self.assertIsNone(re.search(r'<link[^>]+href=["\']https?://', html_txt, re.I))
-        # All 6 interactive tabs present
-        for tab_id in ("pane-cad3d", "pane-ga2d", "pane-gait", "pane-stress", "pane-modal", "pane-thermal"):
+        for tab_id in ("pane-cad3d", "pane-ga2d", "pane-gait", "pane-stress", "pane-modal", "pane-thermal", "pane-build"):
             self.assertIn(tab_id, html_txt)
-        # Honest engineering disclaimers
         self.assertIn("CONCEPT", html_txt)
         self.assertIn("CalculiX", html_txt)
+
+    def test_claude_3d_builds_interactive_controls_present(self) -> None:
+        m = studio.compute_exoskeleton_studio_model("complete_sci_12dof", patient_mass_kg=100.0)
+        html_txt = studio.generate_studio_html(m)
+        for token in (
+            'data-tool="measure"',
+            'data-tool="change"',
+            'id="clipXOn"',
+            'id="clipYOn"',
+            'id="clipZOn"',
+            'id="clipXFlip"',
+            'id="shadeMode"',
+            'id="camPresets"',
+            'id="partsList"',
+            'id="pelvisWInput"',
+            'id="thighOdInput"',
+            'id="wallInput"',
+            'id="boreIdInput"',
+            'id="pushBtn"',
+            'id="estopBtn"',
+            'id="dlStlBtn"',
+            'id="dlObjBtn"',
+            'id="dlBomBtn"',
+            'id="dlPinsBtn"',
+            'clipPolyAgainstPlane',
+            'buildLiveStlAscii',
+        ):
+            self.assertIn(token, html_txt, f"Missing Claude 3D Builds feature token: {token}")
 
     def test_2d_ga_svg_structure(self) -> None:
         m = studio.compute_exoskeleton_studio_model("complete_sci_12dof", patient_mass_kg=95.0)
@@ -63,16 +88,16 @@ class TestExoskeleton3DBuildsStudio(unittest.TestCase):
         for token in ("CONCEPT", "ANTERIOR", "LATERAL", "SECTION C-C", "MASS &amp; SUBSYSTEM BOM"):
             self.assertIn(token, svg)
 
-    def test_export_studio_bundle(self) -> None:
+    def test_export_studio_bundle_12_files(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             paths = studio.export_studio_bundle(td, profile="complete_sci_12dof", patient_mass_kg=100.0, terrain="stair_ascent")
-            self.assertEqual(len(paths), 3)
-            for p_str in paths.values():
-                p = Path(p_str)
-                self.assertTrue(p.exists())
-                self.assertGreater(p.stat().st_size, 500)
+            self.assertEqual(len(paths), 12)
+            for key in ("html_studio", "ga_drawing_svg", "engineering_summary_json", "stl", "3mf", "step", "obj", "mtl", "cad_script_py", "cutting_template_svg", "assembly_guide_md", "bom_csv"):
+                p = Path(paths[key])
+                self.assertTrue(p.exists(), f"Missing {key}: {p}")
+                self.assertGreater(p.stat().st_size, 150)
             loaded = json.loads(Path(paths["engineering_summary_json"]).read_text(encoding="utf-8"))
-            self.assertEqual(loaded["studio_version"], "1.30.0")
+            self.assertEqual(loaded["studio_version"], "1.31.0")
             self.assertEqual(loaded["dof"], 12)
 
 

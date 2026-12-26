@@ -46,6 +46,7 @@ Interactive visual simulation and 3D contact-physics verification runbook connec
 
 - [references/01-interactive-web-and-kinematic-simulation.md](./references/01-interactive-web-and-kinematic-simulation.md) — 60 FPS HTML5 Canvas architecture, Rancho 8-phase curves, 6 disorder models, CoM/ZMP polygon, and fault injection.
 - [references/02-mujoco-gazebo-3d-contact-simulation.md](./references/02-mujoco-gazebo-3d-contact-simulation.md) — MuJoCo 3D launch commands, official Robotics Simulation (MuJoCo) plugin workflow, Gazebo `gz_ros2_control` bridge, and 4 standard test scenarios.
+- [references/03-claude-3d-builds-cad-try-build-workflow.md](./references/03-claude-3d-builds-cad-try-build-workflow.md) — Full **Claude 3D Builds** parity matrix (**Design It · Try It · Build It**): shaded solid 3D CAD, X/Y/Z section-plane slicing, Click-to-Measure, Click-to-Pin Change requests, Parts Tree, Try It physics, and `.STL`/`.3MF`/`.STEP`/`.OBJ`/template/BOM exports.
 
 ## 4. Executable Scripts
 
@@ -56,8 +57,10 @@ All scripts use **Python 3 standard library only** (`mujoco` is imported strictl
 | [scripts/generate_web_gait_simulator.py](./scripts/generate_web_gait_simulator.py) | Generate a self-contained offline HTML5 Canvas interactive gait-robot simulator | `python3 scripts/generate_web_gait_simulator.py --disorder complete_sci --out ./gait_sim.html` |
 | [scripts/mujoco_gait_sim.py](./scripts/mujoco_gait_sim.py) | Run 4 closed-loop gait scenarios (`flat_walk`, `push_perturbation`, `estop_fault`, `sensor_dropout`) in MuJoCo or stdlib fallback | `python3 scripts/mujoco_gait_sim.py --demo` |
 | [scripts/test_simulator.py](./scripts/test_simulator.py) | Unit tests for offline HTML completeness (zero CDNs), all 4 scenarios in both modes, and 12-DOF MJCF integration | `python3 -m unittest discover -s scripts -p "test_*.py" -v` |
-| [scripts/exoskeleton_3d_builds_studio.py](./scripts/exoskeleton_3d_builds_studio.py) | All-in-one offline **3D CAD/Cutaway + 2D GA Drawings + Gait/ZMP + Structural Stress + Modal Vibration + Thermal/Power** studio (`HTML` + `SVG` + `JSON`, zero CDNs) | `python3 scripts/exoskeleton_3d_builds_studio.py --profile complete_sci_12dof --patient-mass-kg 100 --out-dir ./studio_out` |
-| [scripts/test_exoskeleton_3d_builds_studio.py](./scripts/test_exoskeleton_3d_builds_studio.py) | Unit tests for 3 profiles, mass/terrain monotonicity, IEC 60601-1 `41°C` thermal check, zero-CDN offline HTML, 2D GA SVG & bundle export | `python3 -m unittest -v scripts/test_exoskeleton_3d_builds_studio.py` |
+| [scripts/exoskeleton_3d_builds_studio.py](./scripts/exoskeleton_3d_builds_studio.py) | Full **Claude 3D Builds-parity** offline studio (`Design It` shaded 3D CAD, Parts Tree, X/Y/Z section, Measure 3D, Change Pins, 6 camera presets, Stress/Thermal heatmaps · `Try It` Push/E-Stop mechanism · `Build It` 12-file `.STL`/`.3MF`/`.STEP`/`.OBJ`/template/BOM export) | `python3 scripts/exoskeleton_3d_builds_studio.py --profile complete_sci_12dof --patient-mass-kg 100 --out-dir ./studio_out` |
+| [scripts/cad_3d_builds_engine.py](./scripts/cad_3d_builds_engine.py) | Watertight solid mesh engine & pure-stdlib **`.STL` / `.3MF` / `ISO-10303-21 .STEP` / `.OBJ`+`.MTL` / CadQuery script / printable `.SVG` cutting template / `assembly_guide.md` / `build_bom.csv`** exporter | `python3 scripts/cad_3d_builds_engine.py --profile complete_sci_12dof --thigh-od-mm 40 --out-dir ./fab_out` |
+| [scripts/test_cad_3d_builds_engine.py](./scripts/test_cad_3d_builds_engine.py) | 8 unit tests for watertight manifold/volume checks, exact binary STL byte layout, 3MF ZIP/XML, STEP AP214, OBJ/MTL, numeric overrides, cutting template & 9-file export | `python3 -m unittest -v scripts/test_cad_3d_builds_engine.py` |
+| [scripts/test_exoskeleton_3d_builds_studio.py](./scripts/test_exoskeleton_3d_builds_studio.py) | 7 unit tests for 3 profiles, mass/terrain monotonicity, IEC 60601-1 `41°C`, zero-CDN 7-tab HTML, all Claude 3D Builds interactive controls, 2D GA SVG & 12-file bundle export | `python3 -m unittest -v scripts/test_exoskeleton_3d_builds_studio.py` |
 
 ## 5. Simulation Fidelity & Safety Disclaimer
 

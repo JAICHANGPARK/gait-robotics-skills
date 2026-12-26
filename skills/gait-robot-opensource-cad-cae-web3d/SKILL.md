@@ -49,7 +49,7 @@ Full open-source mechanical workbench completing the **18-skill full-stack suite
 - [references/02-electric-machine-em-thermal-and-fea-cae.md](./references/02-electric-machine-em-thermal-and-fea-cae.md) — Pyleecan (Windows FEMM vs Elmer/Gmsh), Elmer FEM, CalculiX `.inp` torsion/flange FEA, and visual-vs-simulation separation rules.
 - [references/03-web3d-threejs-gltf-meshopt-and-model-viewer.md](./references/03-web3d-threejs-gltf-meshopt-and-model-viewer.md) — Three.js animation choreography, `gltf-transform`/`meshoptimizer` pipeline, and `<model-viewer>` publishing.
 - Deep physics monograph: [docs/06-electric-motor-and-driver-physics-research.md](../../docs/06-electric-motor-and-driver-physics-research.md) — Physics inputs for **Pyleecan**, **Elmer FEM**, and **CalculiX** motor/shaft solves (FSCW, Bertotti, NdFeB demag, Kolar DC-link, Si vs eGaN).
-- All-in-One Interactive Studio: [gait-robot-interactive-simulator/scripts/exoskeleton_3d_builds_studio.py](../gait-robot-interactive-simulator/scripts/exoskeleton_3d_builds_studio.py) — Offline 3D CAD/Explode/Cutaway + 2D GA Blueprint SVG + Multi-Physics (ZMP, Stress, Modal, Thermal/Power) workbench with explicit concept/CalculiX disclaimers.
+- All-in-One Claude 3D Builds-Parity Studio: [gait-robot-interactive-simulator/scripts/exoskeleton_3d_builds_studio.py](../gait-robot-interactive-simulator/scripts/exoskeleton_3d_builds_studio.py) + [cad_3d_builds_engine.py](../gait-robot-interactive-simulator/scripts/cad_3d_builds_engine.py) — Offline shaded 3D CAD, X/Y/Z section-plane slicing, Measure 3D, Change Pins, Parts Tree, Try It Push/E-Stop physics, and 12-file `.STL`/`.3MF`/`.STEP`/`.OBJ`/template/BOM export.
 
 ## 4. Executable Scripts
 

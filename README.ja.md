@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.30.0-06B6D4?style=flat-square" alt="Version v1.30.0" />
+  <img src="https://img.shields.io/badge/version-v1.31.0-06B6D4?style=flat-square" alt="Version v1.31.0" />
   <img src="https://img.shields.io/badge/skills-18%20Full--Stack-0EA5E9?style=flat-square" alt="18 Full-Stack Skills" />
   <img src="https://img.shields.io/badge/tests-181%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="181 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
@@ -108,6 +108,34 @@
   <sub><strong>車載 RGB-D カメラ &amp; 階段深度認識</strong>：3人称 + <code>ego_rgbd_cam</code> RGB + 深度 — <code>stair_ascent (94%)</code>, <code>蹴上げ 0.17 m</code>, <code>距離 0.89 m</code></sub>
 </p>
 
+### 超軽量日常歩行アシストロボット（`GaitLite-W1` Rev 2.0 · `1.92 kg` Factory-DFM フルスタック）
+
+> 詳細設計書（韓国語）：**[docs/GAITLITE_W1_DESIGN_SPEC.ko.md](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)**
+
+<p align="center">
+  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 Rev 2.0 超軽量 1.92 kg 日常歩行アシスト股関節ウェアラブル 3幕 PBR デモ GIF" width="840" />
+</p>
+<p align="center">
+  <sub><strong><code>GaitLite-W1</code> Rev 2.0 日常歩行アシスト股関節ロボット（<code>docs/GAITLITE_W1_DESIGN_SPEC.ko.md</code>）</strong>：WIRobotics WIM S/EX・Samsung Bot Fit・Hypershell Carbon X・Dnsys X1・Angel Suit H10 ベンチマーク反映 — <strong><code>1,922.2 g</code>（51行 BOM）</strong>・<strong><code>205</code> 単一ソリッド／<code>3,487</code> 面／干渉 <code>0</code>／完全結合 <code>1</code> アセンブリ</strong>・<strong><code>62</code> ISO DIN 912 SHCS</strong>・<strong>個別加工 <code>.STEP</code> 11種＋CNC <code>.DXF</code> 4種</strong>・<strong>DFM ゲート <code>9/9 PASS</code></strong>。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/lightweight_hip_manufacturing_drawings.png" alt="GaitLite-W1 Rev 2.0 断面製造図（Section A-A QDD、Section B-B クラムシェル/Oリング/ドック、Detail C スロット付パドル/バックル）および 51行工場 BOM" width="880" />
+</p>
+<p align="center">
+  <sub><strong>Rev 2.0 断面製造図 &amp; 51行工場 BOM（<code>manufacturing_bom.csv</code>）</strong>：<strong>Section A-A</strong>（<code>Ø68×26 mm</code> QDD 16点内部スタック：ステータ・12コイル・<code>14× N52SH</code>・<code>6802ZZ</code>・<code>AS5047P</code>・6:1遊星・2レース <code>RU42</code>）・<strong>Section B-B</strong>（<code>2.5 mm</code> PC/ABS クラムシェル・<code>IP54</code> Oリング・4ピンポゴドック）・<strong>Detail C</strong>（<code>34×4.0 mm</code> スロット付 <code>PA12-CF30</code> パドル・<code>32 mm</code> ラップストラップ・3バーラダーロック・2部品マグネットバックル）・<strong><code>1,922.2 g</code>／<code>62</code> ISO DIN 912 SHCS／個別 <code>.STEP</code> 11種／CNC <code>.DXF</code> 4種</strong>。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/lightweight_hip_cad_blueprint.png" alt="GaitLite-W1 Rev 2.0 正投影 CAD 図面・1.92 kg 質量予算・市販品ベンチマーク比較表" width="880" />
+</p>
+<p align="center">
+  <img src="assets/lightweight_hip_pcb_artwork.png" alt="GaitLite-4L 88x46 mm 4層 2 oz 単一メインボード A* ゼロ短絡アートワーク" width="880" />
+</p>
+<p align="center">
+  <sub><strong><code>GaitLite-4L</code> 単一 4層 2 oz 統合メインボード（<code>88×46 mm</code>）</strong>：<code>STM32G474</code> + <code>2× DRV8316CR</code> + <code>BQ25792</code> USB-C PD 65 W + <code>nRF54L15</code> BLE 6.0 + <code>ICM-42688-P</code> · <strong><code>436</code> A* 配線・<code>199</code> ビア・短絡 <code>0</code>・未配線 <code>0</code></strong>。</sub>
+</p>
+
 ---
 
 ## 主な特徴
@@ -156,7 +184,7 @@ flowchart LR
 | 5 | **`gait-robot-electronics-firmware`** | 20–40 kHz FOC、**C99 SVPWM/STO**、**専用 IC/MCU/CPU 選定（`DRV8353/LMG1210/TMC4671/STSPIN32G4`, `STM32G474/C2000/Jetson`）& 書込みガイド** | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
 | 6 | **`gait-robot-pcb-hardware-design`** | **17-PCB（`8L/6L/4L/2L`）**、**実ピン別ネットリスト & 多層 A\* ルータ（`2,372 segs / 1,088 vias`、7項目DRC `0`／短絡 `0`／未配線 `0`）**、KiCad 9/10 パッド・ネット・`lib_symbols`＋ **Specctra `.dsn`**、**Kelvin(`trykelvin.app`) / OpenPE / Backplane Works**、Cauer 熱解析 | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
 | 7 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4**, **100 kg+ 統合設計**, **ケーブル `I²t` 発火/プリチャージ/圧着検証**, AWG（`≤ 2.5%`）、キー付きコネクタ、E-Stop/STO | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
-| 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` 日常股関節/ソフトエクソスーツ、`< 50 dBA` UX、ボーデン Capstan、最小センサ 5 モード分類器、BLE/OTA | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
+| 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` 日常股関節/ソフトエクソスーツ、**腰・大腿ベルト/圧迫サイジング（`waist_thigh_belt_sizing.py`）**、**Factory-DFM ゲート（`dfm_manufacturing_audit.py`）**、`< 50 dBA` UX、ボーデン Capstan、最小センサ 5 モード、BLE/OTA | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
 | 9 | **`gait-robot-validation-regulatory`** | HIL ダイナモベンチ・故障注入、ISO 14971 FMEA、IEC 60601-1/80601-2-78/62304 vs ISO 13482、Perera MCID 分析 | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
 | 10 | **`gait-robot-interactive-simulator`** | オフライン **HTML5 Canvas** 60 FPS 歩行・ZMP・HOCBF・E-Stop シミュレータ＋ **MuJoCo 3D**/stdlib 4 シナリオ検証 | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
 | 11 | **`gait-robot-ai-llm-integration`** | 安全な 3 層 **Edge AI/RL** 予算＋制限付き **LLM/VLM** 音声 JSON ガードレール＋根拠ベース SOAP 臨床レポート | [SKILL.md](./skills/gait-robot-ai-llm-integration/SKILL.md) |
@@ -218,7 +246,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文書 | 内容 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 18 スキル公式仕様書（`v1.30.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 18 スキル公式仕様書（`v1.31.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、脳卒中（Mehrholz 2020）、パーキンソン病 FOG（Kim 2024 *Nature Medicine*）、CP 尖足/クラウチ歩行（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**インターフェース損失、Luo（2024）までの代謝効率系譜 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | ギャップ半径スケーリング、QDD/SEA 物理、**Näf（2019）**アライメント誤差分類、Atalante・WalkON Suit |
@@ -361,7 +389,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.30.0)
+├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.31.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code プラグインマニフェスト
 │   └── marketplace.json               # Claude Code マーケットプレイスカタログ
