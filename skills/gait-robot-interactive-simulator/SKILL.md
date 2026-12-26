@@ -56,6 +56,8 @@ All scripts use **Python 3 standard library only** (`mujoco` is imported strictl
 | [scripts/generate_web_gait_simulator.py](./scripts/generate_web_gait_simulator.py) | Generate a self-contained offline HTML5 Canvas interactive gait-robot simulator | `python3 scripts/generate_web_gait_simulator.py --disorder complete_sci --out ./gait_sim.html` |
 | [scripts/mujoco_gait_sim.py](./scripts/mujoco_gait_sim.py) | Run 4 closed-loop gait scenarios (`flat_walk`, `push_perturbation`, `estop_fault`, `sensor_dropout`) in MuJoCo or stdlib fallback | `python3 scripts/mujoco_gait_sim.py --demo` |
 | [scripts/test_simulator.py](./scripts/test_simulator.py) | Unit tests for offline HTML completeness (zero CDNs), all 4 scenarios in both modes, and 12-DOF MJCF integration | `python3 -m unittest discover -s scripts -p "test_*.py" -v` |
+| [scripts/exoskeleton_3d_builds_studio.py](./scripts/exoskeleton_3d_builds_studio.py) | All-in-one offline **3D CAD/Cutaway + 2D GA Drawings + Gait/ZMP + Structural Stress + Modal Vibration + Thermal/Power** studio (`HTML` + `SVG` + `JSON`, zero CDNs) | `python3 scripts/exoskeleton_3d_builds_studio.py --profile complete_sci_12dof --patient-mass-kg 100 --out-dir ./studio_out` |
+| [scripts/test_exoskeleton_3d_builds_studio.py](./scripts/test_exoskeleton_3d_builds_studio.py) | Unit tests for 3 profiles, mass/terrain monotonicity, IEC 60601-1 `41°C` thermal check, zero-CDN offline HTML, 2D GA SVG & bundle export | `python3 -m unittest -v scripts/test_exoskeleton_3d_builds_studio.py` |
 
 ## 5. Simulation Fidelity & Safety Disclaimer
 

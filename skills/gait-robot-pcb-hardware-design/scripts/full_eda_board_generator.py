@@ -1017,6 +1017,15 @@ def route_board_real(board: dict[str, Any], grid_mm: float = 0.50) -> dict[str, 
                 if on is not None and on != net:
                     if math.hypot(x - gx0 * grid_mm, y - gy0 * grid_mm) < (sz * 0.5 + via_sz * 0.5 + 0.11):
                         return False
+        # Also prevent same-net via slivers (0.001 < gap < 0.09 mm, JLCPCB multilayer DFM)
+        for v in vias:
+            if v.net != net:
+                continue
+            if abs(x - v.x) > sz + v.size + 0.15 or abs(y - v.y) > sz + v.size + 0.15:
+                continue
+            gap = math.hypot(x - v.x, y - v.y) - 0.5 * (sz + v.size)
+            if 0.001 < gap < 0.09:
+                return False
         return True
 
     def seg_clear_of_foreign_pads(x1: float, y1: float, x2: float, y2: float, net: str, w: float, li: int) -> bool:
@@ -1534,7 +1543,7 @@ def route_board_real(board: dict[str, Any], grid_mm: float = 0.50) -> dict[str, 
         for ry_v in (6.0, 8.5, 11.0, 13.5):
             try_add_stitch_via(27.2, ry_v, "GND", 0.36, 0.20)
         for px in range(10, 92, 6):
-            try_add_stitch_via(float(px), 2.5, "GND")
+            try_add_stitch_via(float(px), 6.0, "GND")
             try_add_stitch_via(float(px), h_mm - 2.5, "GND")
         for py in range(10, 84, 6):
             try_add_stitch_via(2.5, float(py), "GND")
@@ -1543,10 +1552,31 @@ def route_board_real(board: dict[str, Any], grid_mm: float = 0.50) -> dict[str, 
         for px in range(10, 68, 6):
             try_add_stitch_via(float(px), 2.5, "AGND")
             try_add_stitch_via(float(px), h_mm - 2.5, "AGND")
+        for py in range(8, int(h_mm) - 4, 6):
+            try_add_stitch_via(2.5, float(py), "AGND")
+            try_add_stitch_via(w_mm - 2.5, float(py), "AGND")
     else:
         for px in range(6, 38, 6):
             try_add_stitch_via(float(px), 2.5, "GND")
             try_add_stitch_via(float(px), h_mm - 2.5, "GND")
+
+    # Deduplicate near-identical stacked segments on the same (layer, net) and zero-length stubs
+    dedup_segs: list[Segment] = []
+    seen_seg_keys: dict[tuple[str, str], list[tuple[float, float, float, float]]] = defaultdict(list)
+    for s in segs:
+        if math.hypot(s.x2 - s.x1, s.y2 - s.y1) < 0.01:
+            continue
+        k = (s.layer, s.net)
+        canon = (s.x1, s.y1, s.x2, s.y2) if (s.x1, s.y1) <= (s.x2, s.y2) else (s.x2, s.y2, s.x1, s.y1)
+        if any(
+            math.hypot(canon[0] - px1, canon[1] - py1) <= 0.05
+            and math.hypot(canon[2] - px2, canon[3] - py2) <= 0.05
+            for px1, py1, px2, py2 in seen_seg_keys[k]
+        ):
+            continue
+        seen_seg_keys[k].append(canon)
+        dedup_segs.append(s)
+    segs = dedup_segs
 
     board["segments"] = [asdict(s) for s in segs]
     board["vias"] = [asdict(v) for v in vias]
@@ -1946,7 +1976,7 @@ def build_joint_ring() -> dict[str, Any]:
     add(Footprint("Y1", "16MHz", "SMD_3225", "xtal", -7.5, -15.2, body_w=3.2, body_h=2.5, body_z=0.8,
                   mpn="X322516MSB4SI", lcsc="C13738", pads=_make_2pin(1.1, 1.0, 1.8, "OSC_IN", "OSC_OUT")))
 
-    # Datasheet decoupling capacitor arrays (C_DRV shifted cleanly clear of U2 pins at y=-13.4!)
+    # Datasheet decoupling capacitor arrays (C_DRV runs outward from -19.0 -> -28.0, wide clear of bore & U2 PWM!)
     _place_cap_row(add, "C_DRV", [
         ("47nF_100V", "0603", "CPH_CPL"),
         ("1uF_25V", "0603", "VCP"),
@@ -1954,7 +1984,7 @@ def build_joint_ring() -> dict[str, Any]:
         ("1uF_16V", "0603", "DVDD"),
         ("100nF_100V", "0603", "VBUS_48V"),
         ("10uF_100V", "1206", "VBUS_48V"),
-    ], -19.5, -10.5, 1.8, 0.0, rot=90.0, gnd="GND")
+    ], -19.0, -9.8, -1.9, 0.0, rot=90.0, gnd="GND")
     _place_cap_row(add, "C_G4_", [
         ("100nF", "0402", "3V3"), ("100nF", "0402", "3V3"), ("100nF", "0402", "3V3"), ("100nF", "0402", "3V3"),
         ("4.7uF", "0603", "3V3"), ("1uF", "0603", "VDDA"), ("100nF", "0402", "VDDA"),

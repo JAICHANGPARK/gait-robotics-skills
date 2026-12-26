@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.30.0] - 2026-12-26
+
+### Added
+- **14-Point Pre-Order PCB DFM & Sanity Auditor (Skill #6 `gait-robot-pcb-hardware-design`)**:
+  - Added [`references/07-14-point-pre-order-pcb-dfm-audit.md`](skills/gait-robot-pcb-hardware-design/references/07-14-point-pre-order-pcb-dfm-audit.md) documenting all 14 pre-order gates adapted from Michael W. (`@Michaelskywal`, *"14 things to ask your AI agent before you order the PCB"*): IC consolidation (with medical STO/safety exception), probing/Bode/0 Ω test points, Tag-Connect `TC2030` + `BOOT0`, DNP `C_out_max` stability guard, JLCPCB `>= 0.09 mm` same-net copper gap, polarity silkscreen & CPL rotation, `>= 2.5 mm` MLCC edge clearance, thermal relief vs solid (`402°C` vs `536°C` SAC305) & tombstoning balance, decoupling loop length, `2.89 mm` M3/5 mm hex standoff clearance, leftover copper cleanup, EMC edge stitching & cable CM path, silent DRC rule-drift diff, and blind second-model datasheet review + plated-slot DFM.
+  - Added [`scripts/pcb_14point_preorder_auditor.py`](skills/gait-robot-pcb-hardware-design/scripts/pcb_14point_preorder_auditor.py) (Python 3 stdlib only, exports JSON + Markdown + blind second-model review prompt) and [`scripts/test_pcb_14point_preorder_auditor.py`](skills/gait-robot-pcb-hardware-design/scripts/test_pcb_14point_preorder_auditor.py) (8 unit tests including fault-injection for G4/G5/G7/G10/G11/G12/G13).
+- **All-in-One Offline 3D CAD + 2D GA + Multi-Physics Exoskeleton Studio (Skill #10 `gait-robot-interactive-simulator`)**:
+  - Added [`scripts/exoskeleton_3d_builds_studio.py`](skills/gait-robot-interactive-simulator/scripts/exoskeleton_3d_builds_studio.py) (inspired by `@meta_pavy`'s integrated *"Claude 3D Builds"* workflow): zero-CDN offline HTML5 studio (`gait_exoskeleton_3d_builds_studio.html`) with 6 interactive tabs (`3D CAD & Cutaway` orbit/explode/cutaway, `2D GA Drawings`, `Gait & ZMP Stability` `6/6`, `Structural & FEA Stress` analytical pre-check, `Modal Vibration`, `Thermal & Power` `IEC 60601-1 <= 41°C`), pure-Python `2d_general_arrangement_drawing.svg` (`CONCEPT — NOT FOR CONSTRUCTION`), and `studio_engineering_summary.json`.
+  - Added [`scripts/test_exoskeleton_3d_builds_studio.py`](skills/gait-robot-interactive-simulator/scripts/test_exoskeleton_3d_builds_studio.py) (6 unit tests verifying 3 profiles, mass/terrain monotonicity, IEC 60601-1 thermal check, zero external CDN URLs, 2D GA SVG, and bundle export).
+- **16-Repo Open-Source Humanoid RL / Sim-to-Real / VLA Ecosystem (`docs/07`)**:
+  - Added [`docs/07-humanoid-rl-sim2real-open-source-ecosystem.md`](docs/07-humanoid-rl-sim2real-open-source-ecosystem.md) compiling 16 verified repositories (`@0x_meden`: `IsaacLab`, `mujoco_playground`, `mujoco_menagerie`, `legged_gym`, `unitree_rl_gym`, `humanoid-gym`, `HumanoidBench`, `loco-mujoco`, `GMR`, `PHC`, `ASAP`, `human2humanoid`, `HOVER`, `holosoma`, `Isaac-GR00T`, `unitree_sdk2`), flagging legacy Isaac Gym deprecation and mapping each stage to exoskeleton Layer-0 HOCBF safety shielding & locked-weights compliance.
+
+### Fixed & Changed
+- Fixed real pre-order DFM defects caught by the new 14-point auditor inside `full_eda_board_generator.py`:
+  - **G5 (`same_net_copper_gap`):** Prevented same-net via slivers (`0.001 < gap < 0.09 mm`) inside `via_clear_of_vias()` (**`4 → 0`**).
+  - **G7 (`board_edge_mlcc_clearance`):** Reversed `C_DRV` row outward (`-19.0 → -28.0 mm`, `y = -9.8 mm`) to clear both the `Ø26 mm` bore (`>= 2.5 mm`) and `U2` PWM escape (**`2 → 0`**).
+  - **G11 (`leftover_copper_cleanup`):** Deduplicated stacked same-`(layer, net)` segments and zero-length stubs right after routing (**`23 → 0`**).
+  - **G12 (`emc_edge_stitching_and_cm`):** Added left/right `AGND` stitching on `foot_grf`, fixed `pelvic_hub` top-edge stitching `y = 2.5 → 6.0 mm` (inside `GND` zone `y0 = 5.2 mm`), and updated Gate 12 to respect intentional `2×MOPP` isolation slot domains (`mopp_slot`).
+- Synchronized manifests (`plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json` incl. stale `15-skill → 18-skill`), 4 READMEs (`README.md`, `README.ko.md`, `README.ja.md`, `README.zh.md`), `docs/README.md`, `docs/SKILLS-SPECIFICATION.md`, and `SKILL.md` indexes to `v1.30.0`.
+
+---
+
 ## [1.29.0] - 2026-12-26
 
 ### Fixed & Changed

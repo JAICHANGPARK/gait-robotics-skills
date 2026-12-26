@@ -1,6 +1,6 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.29.0",
+  "version": "1.30.0",
   "description": "Complete 18-skill full-stack plugin adding real per-pin PCB netlists, multi-layer orthogonal A* routing, 7-rule DRC + Union-Find connectivity (0/0), KiCad 9/10 & Specctra .dsn exports, Kelvin (trykelvin.app) & AI-PCB guardrails alongside MISUMI KR/Mouser/DeviceMart/Eleparts BOM sourcing, THK RB/RU bearings, motor blueprints, COTS motors/drivers, open-source CAD/CAE/Web3D, OpenPE/Backplane Works, BLE/Wi-Fi, medical cert, 12-DOF SCI, harness, sim, AI/LLM, vision & RL.",
   "author": {
     "name": "JAICHANGPARK",
@@ -73,7 +73,7 @@
   "interface": {
     "displayName": "Gait Robotics Full-Stack Suite",
     "shortDescription": "18-skill suite: bearings, COTS motors/drivers, open CAD/CAE, SCI & RL.",
-    "longDescription": "End-to-end 15-skill engineering suite covering structural materials/10^7-cycle fatigue/galvanic safety & eGaN/hollow-shaft component selection, explicit patient anthropometry, multi-terrain Python/C++20/C99/ROS 2 codegen, 12-DOF complete-SCI URDF/MJCF, onboard RGB-D/stereo/ToF vision, HOCBF-shielded Sim-to-Real RL, modular PCB/KiCad/Ngspice & electrical harness/E-Stop design, offline HTML5 & real MuJoCo 3D sim, safe 3-layer Edge AI/LLM guardrails, and MFDS/FDA 510(k) PHL/EU MDR medical device certification gap auditing.",
+    "longDescription": "End-to-end 18-skill engineering suite covering structural materials/10^7-cycle fatigue/galvanic safety & eGaN/MISUMI KR/Mouser/DeviceMart/Eleparts BOM sourcing, THK bearings/COTS motors/drivers, open-source CAD/CAE/Web3D, explicit patient anthropometry, multi-terrain Python/C++20/C99/ROS 2 codegen, 12-DOF complete-SCI URDF/MJCF, onboard RGB-D/stereo/ToF vision, HOCBF-shielded Sim-to-Real RL (16-repo ecosystem docs/07), real per-pin A*-routed 17-PCB KiCad 9/10 & 14-point pre-order DFM auditor, offline 3D Builds-style CAD/2D GA/multi-physics studio, electrical harness/E-Stop, BLE/Wi-Fi mobile control, safe 3-layer Edge AI/LLM guardrails, and MFDS/FDA 510(k) PHL/EU MDR medical device certification gap auditing.",
     "developerName": "JAICHANGPARK",
     "category": "Engineering",
     "capabilities": ["Read", "Write"],

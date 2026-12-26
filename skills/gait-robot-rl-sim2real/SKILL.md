@@ -55,6 +55,7 @@ Engineering runbook for training, stress-testing, safety-shielding, and deployin
 - [references/01-sim2real-rl-architecture-and-rewards.md](./references/01-sim2real-rl-architecture-and-rewards.md) — Experiment-free Sim-to-Real RL (Luo 2024), residual vs direct actions, metabolic/AMP rewards, RMA latent adaptation.
 - [references/02-domain-randomization-and-phri-gap.md](./references/02-domain-randomization-and-phri-gap.md) — Anthropometry, pHRI cuff stiffness/slip, actuator latency/friction, contact & 5-terrain DR ranges.
 - [references/03-hocbf-shielded-deployment-and-embedded-export.md](./references/03-hocbf-shielded-deployment-and-embedded-export.md) — Ames HOCBF + NaN/watchdog shield, zero-heap C++20/C99 MLP export, locked-weights IEC 62304 / ISO 14971 compliance.
+- [docs/07-humanoid-rl-sim2real-open-source-ecosystem.md](../../docs/07-humanoid-rl-sim2real-open-source-ecosystem.md) — **16 open-source humanoid RL / Sim-to-Real / retargeting / VLA repos** (`IsaacLab`, `mujoco_playground`, `mujoco_menagerie`, `HumanoidBench`, `loco-mujoco`, `GMR`, `PHC`, `ASAP`, `human2humanoid`, `HOVER`, `holosoma`, `Isaac-GR00T`, `unitree_sdk2`, flagging legacy Isaac Gym deprecation) mapped to exoskeleton safety.
 
 ## 5. Executable Scripts
 

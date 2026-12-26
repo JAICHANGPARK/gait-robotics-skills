@@ -1,7 +1,7 @@
 {
   "name": "gait-robotics-skills",
   "displayName": "Gait Robotics Full-Stack Suite",
-  "version": "1.29.0",
+  "version": "1.30.0",
   "description": "Complete 18-skill full-stack plugin suite adding real per-pin PCB netlists, multi-layer orthogonal A* routing, 7-rule DRC + Union-Find connectivity (0/0), KiCad 9/10 pad/net/lib_symbol & Specctra .dsn exports, Kelvin (trykelvin.app) & @Michaelskywal AI-PCB guardrails alongside MISUMI KR/Mouser/DeviceMart/Eleparts BOM sourcing, THK RB/RU bearings, motor blueprints, COTS motors/drivers, open-source CAD/CAE/Web3D, OpenPE/Backplane Works, BLE/Wi-Fi, medical cert (MFDS/FDA/EU MDR), 12-DOF SCI, ROS 2, Blender CAD, FOC, harness, sim, AI/LLM, vision & RL.",
   "author": {
     "name": "JAICHANGPARK",
