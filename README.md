@@ -11,7 +11,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/version-v1.25.0-06B6D4?style=flat-square" alt="Version v1.25.0" />
   <img src="https://img.shields.io/badge/skills-17%20Full--Stack-0EA5E9?style=flat-square" alt="17 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-152%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="152 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-155%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="155 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -321,7 +321,7 @@ Copy or symlink any single directory under `skills/<skill-name>` into:
 ## Running the Full Test Suite
 
 ```bash
-# Run all 17 skill unit-test suites (152 tests)
+# Run all 17 skill unit-test suites (155 tests)
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done

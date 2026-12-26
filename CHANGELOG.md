@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added **OpenPE** (`Open-Power-Electronics/OpenPE`) AI-native KiCad 10 power-electronics workbench (`ngspice` + `Pulsim` + `Gmsh`/`Elmer` + `Open CASCADE`) to Skill #6's `references/04-pcb-thermal-and-ai-artwork-pipeline.md`.
 
 ### Changed
-- Synchronized manifests, CI (`17` skills), 4 READMEs (`152` Python + `6` Bun TS tests), `docs/SKILLS-SPECIFICATION.md`, `docs/README.md`, and `docs/PLUGIN-ECOSYSTEM-CODESIGN.md` to `v1.25.0`.
+- Synchronized manifests, CI (`17` skills), 4 READMEs (`155` Python + `6` Bun TS tests), `docs/SKILLS-SPECIFICATION.md`, `docs/README.md`, and `docs/PLUGIN-ECOSYSTEM-CODESIGN.md` to `v1.25.0`.
 
 ---
 

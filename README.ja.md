@@ -11,7 +11,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/version-v1.25.0-06B6D4?style=flat-square" alt="Version v1.25.0" />
   <img src="https://img.shields.io/badge/skills-17%20Full--Stack-0EA5E9?style=flat-square" alt="17 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-152%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="152 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-155%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="155 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -321,7 +321,7 @@ git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPRO
 ## 全テストスイートの実行
 
 ```bash
-# 17 スキル全ユニットテストを実行（152 件）
+# 17 スキル全ユニットテストを実行（155 件）
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
