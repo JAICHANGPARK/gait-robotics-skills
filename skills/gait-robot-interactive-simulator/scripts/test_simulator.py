@@ -28,8 +28,10 @@ class TestGaitInteractiveSimulator(unittest.TestCase):
             self.assertIn(key, html)
         for tk in web_sim.TERRAIN_PRESETS:
             self.assertIn(tk, html)
-        for slider_id in ("terrainSelect", "slHeight", "slMass", "slPelvis", "slThigh", "slShank", "slFoot", "slWeightBias", "btnBuckle", "btnEstop"):
+        for slider_id in ("terrainSelect", "slHeight", "slMass", "slPelvis", "slThigh", "slShank", "slFoot", "slWeightBias", "btnBuckle", "btnEstop", "cvJointTraj", "jointSensorTable", "kinematicChainStatus"):
             self.assertIn(slider_id, html)
+        for sensor in ("AS5047P", "ICM-42688-P", "BMM350", "ADS1256"):
+            self.assertIn(sensor, html)
         self.assertIn("HOCBF", html)
         # Ensure zero external CDN scripts, stylesheets, or URLs
         self.assertIsNone(re.search(r"https?://", html))

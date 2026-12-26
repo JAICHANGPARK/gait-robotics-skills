@@ -243,6 +243,20 @@ def build_simulator_html(initial_disorder: str = "complete_sci", initial_terrain
   }}
   .kpi .k-label {{ font-size: 11px; color: var(--muted); }}
   .kpi .k-val {{ font-size: 16px; font-weight: 700; color: var(--cyan); margin-top: 2px; }}
+  .chain-strip {{
+    margin-bottom: 10px; padding: 7px 12px; border-radius: 8px;
+    background: #0f172a; border: 1px solid var(--border);
+    font-size: 12px; color: var(--cyan); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+  }}
+  .chain-strip span.sub {{ color: var(--muted); font-size: 11px; }}
+  .sensor-table {{ width: 100%; border-collapse: collapse; font-size: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }}
+  .sensor-table th, .sensor-table td {{ padding: 4px 7px; border-bottom: 1px solid #1e293b; text-align: right; white-space: nowrap; }}
+  .sensor-table th {{ color: var(--muted); font-weight: 600; background: #0f172a; }}
+  .sensor-table th:first-child, .sensor-table td:first-child {{ text-align: left; font-weight: 700; }}
+  .sensor-table tr.pelvis-row td {{ color: #c4b5fd; background: rgba(129,140,248,0.08); }}
+  .sensor-table td.left-lbl {{ color: var(--green); }}
+  .sensor-table td.right-lbl {{ color: var(--amber); }}
+  .table-wrap {{ overflow-x: auto; }}
   footer {{ margin-top: 10px; font-size: 11px; color: var(--muted); text-align: center; }}
 </style>
 </head>
@@ -304,9 +318,14 @@ def build_simulator_html(initial_disorder: str = "complete_sci", initial_terrain
       <div class="kpi"><div class="k-label">Enclosure Skin Temp</div><div class="k-val" id="kpiTemp">34.0°C</div></div>
     </div>
 
+    <div class="chain-strip">
+      <div id="kinematicChainStatus">INVERTED MANIPULATOR: Ground → Foot_L [BASE] → Pelvis [CoM] → Foot_R [Swing EE]</div>
+      <span class="sub">Closed-loop stance base alternates L/R · Pelvis = moving End-Effector</span>
+    </div>
+
     <div class="views">
       <div class="card">
-        <h2>Sagittal View (Side) — Patient + Exoskeleton &amp; Healthy Ghost</h2>
+        <h2>Sagittal View (Side) — Inverted Manipulator (Stance Base / Swing EE) &amp; Healthy Ghost</h2>
         <canvas id="cvSagittal" width="700" height="360"></canvas>
       </div>
       <div class="card">
@@ -315,8 +334,35 @@ def build_simulator_html(initial_disorder: str = "complete_sci", initial_terrain
       </div>
     </div>
 
+    <div class="card" style="margin-bottom: 12px;">
+      <h2>Per-Joint Sensor Telemetry (Left &amp; Right — AS5047P · ICM-42688-P · BMM350 · ADS1256 GRF)</h2>
+      <div class="table-wrap">
+        <table class="sensor-table" id="jointSensorTable">
+          <thead>
+            <tr>
+              <th>Joint / Node</th>
+              <th>AS5047P θ (°)</th>
+              <th>14-bit Tick</th>
+              <th>ω (°/s)</th>
+              <th>ICM-42688 Pitch (°)</th>
+              <th>Gyro (°/s)</th>
+              <th>τ (Nm)</th>
+              <th>FOC I_q (A)</th>
+              <th>GRF / h_toe</th>
+            </tr>
+          </thead>
+          <tbody id="jointSensorBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 12px;">
+      <h2>All 6-Joint Trajectory Graphs (Left = Emerald · Right = Amber · Dashed Cyan = Ref · Violet = IMU Pitch)</h2>
+      <canvas id="cvJointTraj" width="1140" height="360"></canvas>
+    </div>
+
     <div class="card">
-      <h2>Live Oscilloscope — Joint Angles (Ref vs Actual) &amp; Motor Torque / HOCBF Clamp</h2>
+      <h2>Live Oscilloscope — Left vs Right Peak Motor Torque (Nm) &amp; HOCBF Clamp · Foot GRF (N)</h2>
       <canvas id="cvScope" width="1140" height="220"></canvas>
     </div>
   </main>
@@ -362,12 +408,13 @@ Object.entries(TERRAIN_NORM).forEach(([k, v]) => {{
 tSel.value = INITIAL_TERRAIN;
 
 let state = {{
-  t: 0, phase: 0, paused: false, estop: false,
+  t: 0, phase: 0, paused: false, estop: false, frame: 0,
   pushTimer: 0, pushForce: 0, spasmTimer: 0, buckleTimer: 0,
   comX: 0, comY: 0, zmpX: 0, zmpY: 0,
   errSq: 0, errN: 0, peakTau: 0, tempC: 31.0,
   hist: [],
   lockedAngles: null,
+  prevAngles: null,
 }};
 
 function getParams() {{
@@ -427,8 +474,8 @@ el("btnSpasm").addEventListener("click", () => {{ state.spasmTimer = 0.70; }});
 el("btnBuckle").addEventListener("click", () => {{ state.buckleTimer = 0.90; el("slWeightBias").value = 75; updateLabels(); }});
 el("btnPause").addEventListener("click", () => {{ state.paused = !state.paused; el("btnPause").textContent = state.paused ? "Resume" : "Pause"; }});
 el("btnReset").addEventListener("click", () => {{
-  state = {{ t:0, phase:0, paused:false, estop:false, pushTimer:0, pushForce:0, spasmTimer:0, buckleTimer:0,
-    comX:0, comY:0, zmpX:0, zmpY:0, errSq:0, errN:0, peakTau:0, tempC:31.0, hist:[], lockedAngles:null }};
+  state = {{ t:0, phase:0, paused:false, estop:false, frame:0, pushTimer:0, pushForce:0, spasmTimer:0, buckleTimer:0,
+    comX:0, comY:0, zmpX:0, zmpY:0, errSq:0, errN:0, peakTau:0, tempC:31.0, hist:[], lockedAngles:null, prevAngles:null }};
   el("slWeightBias").value = 50;
   el("btnPause").textContent = "Pause";
   updateLabels();
@@ -574,8 +621,86 @@ function stepAndRender() {{
   state.tempC = state.tempC * 0.992 + (30.5 + instPower * 0.032) * 0.008;
 
   if (!state.paused) {{
-    state.hist.push({{ refH, actH, refK, actK, refA, actA, tauCmd, lim: p.torqueLim }});
+    state.frame += 1;
+  }}
+
+  // Compute per-joint angular velocities, link IMU pitches, torques, FOC currents, GRF & toe clearance
+  const kt = 1.65; // Nm/A (12-DOF QDD motor constant)
+  const prevA = state.prevAngles || {{ actH, actK, actA, actH_R, actK_R, actA_R }};
+  const dHL = (actH - prevA.actH) / dt, dKL = (actK - prevA.actK) / dt, dAL = (actA - prevA.actA) / dt;
+  const dHR = (actH_R - prevA.actH_R) / dt, dKR = (actK_R - prevA.actK_R) / dt, dAR = (actA_R - prevA.actA_R) / dt;
+  if (!state.paused) state.prevAngles = {{ actH, actK, actA, actH_R, actK_R, actA_R }};
+
+  const imuPitchHL = actH, imuPitchKL = actH - actK, imuPitchAL = actH - actK + actA;
+  const imuPitchHR = actH_R, imuPitchKR = actH_R - actK_R, imuPitchAR = actH_R - actK_R + actA_R;
+  const pelvisPitch = 4.0 * Math.sin(state.phase * Math.PI * 2) + (state.pushTimer > 0 ? 6.5 : 0);
+  const pelvisRoll = (state.comY / Math.max(p.pelvis, 0.1)) * 18.0;
+  const pelvisYaw = 5.0 * Math.cos(state.phase * Math.PI * 2);
+
+  // Smooth L/R GRF split reflecting stance/swing alternation + user weight-shift bias
+  const bwN = p.mass * 9.81;
+  const stWave = 0.5 + 0.45 * Math.cos(state.phase * Math.PI * 2);
+  const grfL = Math.max(0, bwN * Math.min(1, stWave * 1.45 * (2 * wbL) * 0.5 + (wbL - 0.5) * 0.5));
+  const grfR = Math.max(0, bwN * Math.min(1, (1 - stWave) * 1.45 * (2 * wbR) * 0.5 + (wbR - 0.5) * 0.5));
+
+  // Geometric toe clearance [mm] (ISB flexion positive, neutral standing = 0 mm)
+  const zPelv = p.thigh + p.shank + 0.07;
+  const toeMm = (qhD, qkD, qaD) => {{
+    const qh = qhD * Math.PI / 180, qk = qkD * Math.PI / 180, qa = qaD * Math.PI / 180;
+    const sh = qh - qk, ft = sh + qa;
+    const zAnk = zPelv - p.thigh * Math.cos(qh) - p.shank * Math.cos(sh);
+    return (zAnk - 0.07 * Math.cos(ft) + 0.20 * Math.sin(ft)) * 1000.0;
+  }};
+  const toeL = toeMm(actH, actK, actA), toeR = toeMm(actH_R, actK_R, actA_R);
+
+  // Per-joint motor torque estimates [Nm]
+  const tauHL = state.estop ? 0 : Math.min(p.torqueLim, tauCmd * 0.85 + Math.abs(refH - actH) * 0.9);
+  const tauKL = state.estop ? 0 : Math.min(p.torqueLim, tauCmd * 1.00 + asymL * 0.12);
+  const tauAL = state.estop ? 0 : Math.min(p.torqueLim, tauCmd * 0.42 + Math.abs(refA - actA) * 0.6);
+  const tauHR = state.estop ? 0 : Math.min(p.torqueLim, tauCmd * 0.78 + Math.abs(refH_R - actH_R) * 0.8);
+  const tauKR = state.estop ? 0 : Math.min(p.torqueLim, tauCmd * 0.95 + asymR * 0.15);
+  const tauAR = state.estop ? 0 : Math.min(p.torqueLim, tauCmd * 0.40 + Math.abs(refA_R - actA_R) * 0.6);
+  const tauPkL = Math.max(tauHL, tauKL, tauAL), tauPkR = Math.max(tauHR, tauKR, tauAR);
+
+  // Inverted-manipulator kinematic chain classification
+  const lStance = grfL > 0.18 * bwN, rStance = grfR > 0.18 * bwN;
+  const chainEl = el("kinematicChainStatus");
+  if (lStance && rStance) {{
+    chainEl.textContent = "INVERTED MANIPULATOR · DOUBLE SUPPORT (CLOSED LOOP): Foot_L ── Pelvis [CoM] ── Foot_R";
+  }} else if (lStance) {{
+    chainEl.textContent = `INVERTED MANIPULATOR · SINGLE SUPPORT (L-BASE): Ground → Foot_L [BASE] → Pelvis [CoM] → Foot_R [EE, h=${{toeR.toFixed(0)}}mm]`;
+  }} else {{
+    chainEl.textContent = `INVERTED MANIPULATOR · SINGLE SUPPORT (R-BASE): Ground → Foot_R [BASE] → Pelvis [CoM] → Foot_L [EE, h=${{toeL.toFixed(0)}}mm]`;
+  }}
+
+  if (!state.paused) {{
+    state.hist.push({{
+      refH, actH, refK, actK, refA, actA,
+      refHR: refH_R, actHR: actH_R, refKR: refK_R, actKR: actK_R, refAR: refA_R, actAR: actA_R,
+      imuPitchHL, imuPitchKL, imuPitchAL, imuPitchHR, imuPitchKR, imuPitchAR,
+      tauCmd, tauPkL, tauPkR, grfL, grfR, lim: p.torqueLim, bwN,
+    }});
     if (state.hist.length > 220) state.hist.shift();
+  }}
+
+  // Update per-joint L/R sensor telemetry table every 3 frames for crisp readability
+  if (state.frame % 3 === 0 || state.frame <= 1) {{
+    const tick14 = deg => Math.round((((deg % 360) + 360) % 360) / 360 * 16384) & 16383;
+    const rows = [
+      ["L-Hip (J1)", "left-lbl", actH, dHL, imuPitchHL, dHL, tauHL, `${{grfL.toFixed(0)}} N`],
+      ["L-Knee (J2)", "left-lbl", actK, dKL, imuPitchKL, dHL - dKL, tauKL, `—`],
+      ["L-Ankle (J3)", "left-lbl", actA, dAL, imuPitchAL, dHL - dKL + dAL, tauAL, `h=${{toeL.toFixed(0)}} mm`],
+      ["R-Hip (J4)", "right-lbl", actH_R, dHR, imuPitchHR, dHR, tauHR, `${{grfR.toFixed(0)}} N`],
+      ["R-Knee (J5)", "right-lbl", actK_R, dKR, imuPitchKR, dHR - dKR, tauKR, `—`],
+      ["R-Ankle (J6)", "right-lbl", actA_R, dAR, imuPitchAR, dHR - dKR + dAR, tauAR, `h=${{toeR.toFixed(0)}} mm`],
+    ];
+    let tbodyHtml = rows.map(([nm, cls, th, om, ip, gy, tq, ex]) =>
+      `<tr><td class="${{cls}}">${{nm}}</td><td>${{th.toFixed(1)}}</td><td>${{tick14(th)}}</td><td>${{om.toFixed(0)}}</td>` +
+      `<td>${{ip.toFixed(1)}}</td><td>${{gy.toFixed(0)}}</td><td>${{tq.toFixed(1)}}</td><td>${{(tq / kt).toFixed(1)}}</td><td>${{ex}}</td></tr>`
+    ).join("");
+    tbodyHtml += `<tr class="pelvis-row"><td>Pelvis 9-Axis (BMM350)</td><td>yaw ${{pelvisYaw.toFixed(1)}}°</td><td>—</td><td>—</td>` +
+      `<td>${{pelvisPitch.toFixed(1)}}</td><td>roll ${{pelvisRoll.toFixed(1)}}°</td><td>—</td><td>—</td><td>CoM</td></tr>`;
+    el("jointSensorBody").innerHTML = tbodyHtml;
   }}
 
   // Update KPIs & Safety badge
@@ -671,7 +796,13 @@ function stepAndRender() {{
   ctx.beginPath(); ctx.arc(zmpPx, groundY, 6, 0, Math.PI * 2);
   ctx.fillStyle = Math.abs(state.zmpX) > p.foot * 0.4 ? "#ef4444" : "#22d3ee"; ctx.fill();
   ctx.fillStyle = "#94a3b8"; ctx.font = "11px sans-serif";
-  ctx.fillText("Cyan dashed = Healthy Normal Reference | Ring glow = Motor Torque %", 18, 22);
+  ctx.fillText("Cyan dashed = Healthy Ref | Emerald = Left (BASE/EE) | Slate = Right | Ring glow = Torque %", 18, 22);
+  // Inverted-manipulator BASE / EE ground foot labels
+  ctx.font = "bold 10px ui-monospace, monospace";
+  ctx.fillStyle = lStance ? "#10b981" : "#22d3ee";
+  ctx.fillText(lStance ? "L:BASE" : `L:EE(${{toeL.toFixed(0)}}mm)`, hipX - 58, groundY + 26);
+  ctx.fillStyle = rStance ? "#10b981" : "#f59e0b";
+  ctx.fillText(rStance ? "R:BASE" : `R:EE(${{toeR.toFixed(0)}}mm)`, hipX + 12, groundY + 26);
 
   // 2) Balance Canvas (Coronal + Top-Down Support Polygon)
   const cb = el("cvBalance"), bctx = cb.getContext("2d");
@@ -711,38 +842,89 @@ function stepAndRender() {{
   bctx.fillStyle = zmpSafe ? "#10b981" : "#ef4444"; bctx.fill();
   bctx.fillStyle = "#e2e8f0"; bctx.fillText(zmpSafe ? "ZMP INSIDE" : "ZMP EDGE!", zx + 12, zy + 4);
 
-  // 3) Oscilloscope Canvas
+  // 3) 6-Joint Left & Right Trajectory Grid Canvas (3x2)
+  const cj = el("cvJointTraj"), jctx = cj.getContext("2d");
+  jctx.clearRect(0, 0, cj.width, cj.height);
+  const specs = [
+    ["L-Hip (deg)",   "refH",  "actH",  "imuPitchHL", "#10b981", -25, 75, 0, 0],
+    ["R-Hip (deg)",   "refHR", "actHR", "imuPitchHR", "#f59e0b", -25, 75, 0, 1],
+    ["L-Knee (deg)",  "refK",  "actK",  "imuPitchKL", "#10b981", -15, 105, 1, 0],
+    ["R-Knee (deg)",  "refKR", "actKR", "imuPitchKR", "#f59e0b", -15, 105, 1, 1],
+    ["L-Ankle (deg)", "refA",  "actA",  "imuPitchAL", "#10b981", -35, 30, 2, 0],
+    ["R-Ankle (deg)", "refAR", "actAR", "imuPitchAR", "#f59e0b", -35, 30, 2, 1],
+  ];
+  const cw = (cj.width - 36) / 2, ch = (cj.height - 28) / 3;
+  specs.forEach(([title, rk, ak, ik, col, ymin, ymax, row, colIdx]) => {{
+    const x0 = 12 + colIdx * (cw + 12);
+    const y0 = 10 + row * (ch + 6);
+    const pt = y0 + 20, ph = ch - 26;
+    jctx.fillStyle = "#0b1220"; jctx.fillRect(x0, y0, cw, ch);
+    jctx.strokeStyle = "#1e293b"; jctx.lineWidth = 1; jctx.strokeRect(x0, y0, cw, ch);
+    const mapY = v => pt + ph - ((v - ymin) / (ymax - ymin)) * ph;
+    // Zero line
+    const zy = mapY(0);
+    if (zy >= pt && zy <= pt + ph) {{
+      jctx.strokeStyle = "#334155"; jctx.setLineDash([2, 3]);
+      jctx.beginPath(); jctx.moveTo(x0 + 4, zy); jctx.lineTo(x0 + cw - 4, zy); jctx.stroke();
+      jctx.setLineDash([]);
+    }}
+    jctx.fillStyle = "#e2e8f0"; jctx.font = "bold 11px sans-serif";
+    jctx.fillText(title, x0 + 8, y0 + 14);
+    if (state.hist.length > 1) {{
+      const last = state.hist[state.hist.length - 1];
+      jctx.fillStyle = col; jctx.font = "11px ui-monospace, monospace";
+      jctx.fillText(`Enc:${{last[ak].toFixed(1)}}°  Ref:${{last[rk].toFixed(1)}}°  IMU:${{last[ik].toFixed(1)}}°`, x0 + cw - 235, y0 + 14);
+      const drawSeries = (key, stroke, lw, dash) => {{
+        jctx.strokeStyle = stroke; jctx.lineWidth = lw; jctx.setLineDash(dash);
+        jctx.beginPath();
+        state.hist.forEach((h, i) => {{
+          const px = x0 + 4 + (i / 220) * (cw - 8);
+          const py = Math.max(pt, Math.min(pt + ph, mapY(h[key])));
+          i ? jctx.lineTo(px, py) : jctx.moveTo(px, py);
+        }});
+        jctx.stroke(); jctx.setLineDash([]);
+      }};
+      drawSeries(rk, "#22d3ee", 1.5, [4, 4]);
+      drawSeries(ik, "rgba(167,139,250,0.65)", 1.3, []);
+      drawSeries(ak, col, 2.2, []);
+    }}
+  }});
+
+  // 4) Oscilloscope Canvas: L/R Peak Torque & L/R Foot GRF
   const co = el("cvScope"), octx = co.getContext("2d");
   octx.clearRect(0, 0, co.width, co.height);
-  const wL = co.width * 0.52, wR = co.width * 0.44;
-  // Angle plot (left)
+  const wL = co.width * 0.48, wR = co.width * 0.48;
+  // Left plot: L vs R Peak Torque & HOCBF Limit
   octx.strokeStyle = "#1e293b"; octx.strokeRect(10, 18, wL, 184);
-  octx.fillStyle = "#94a3b8"; octx.fillText("Knee Angle (deg): Dashed Cyan = Ref | Solid Emerald = Actual", 18, 14);
-  if (state.hist.length > 1) {{
-    const mapY = v => 190 - ((v + 15) / 90) * 165;
-    octx.strokeStyle = "#22d3ee"; octx.setLineDash([4,4]); octx.lineWidth = 2;
-    octx.beginPath();
-    state.hist.forEach((h, i) => {{ const x = 10 + (i / 220) * wL; i ? octx.lineTo(x, mapY(h.refK)) : octx.moveTo(x, mapY(h.refK)); }});
-    octx.stroke(); octx.setLineDash([]);
-    octx.strokeStyle = "#10b981"; octx.lineWidth = 2.5;
-    octx.beginPath();
-    state.hist.forEach((h, i) => {{ const x = 10 + (i / 220) * wL; i ? octx.lineTo(x, mapY(h.actK)) : octx.moveTo(x, mapY(h.actK)); }});
-    octx.stroke();
-  }}
-  // Torque plot (right)
-  const rx0 = wL + 30;
-  octx.strokeStyle = "#1e293b"; octx.strokeRect(rx0, 18, wR, 184);
-  octx.fillStyle = "#94a3b8"; octx.fillText("Motor Torque (Nm) & Red HOCBF Clamp Limit", rx0 + 8, 14);
+  octx.fillStyle = "#94a3b8"; octx.font = "11px sans-serif";
+  octx.fillText("L (Emerald) vs R (Amber) Peak Torque (Nm) & Red HOCBF Clamp", 18, 14);
   if (state.hist.length > 1) {{
     const mapT = v => 196 - (v / 105) * 168;
     const limY = mapT(p.torqueLim);
     octx.strokeStyle = "#ef4444"; octx.setLineDash([6,4]); octx.lineWidth = 1.5;
-    octx.beginPath(); octx.moveTo(rx0, limY); octx.lineTo(rx0 + wR, limY); octx.stroke();
+    octx.beginPath(); octx.moveTo(10, limY); octx.lineTo(10 + wL, limY); octx.stroke();
     octx.setLineDash([]);
-    octx.strokeStyle = "#f59e0b"; octx.lineWidth = 2.5;
-    octx.beginPath();
-    state.hist.forEach((h, i) => {{ const x = rx0 + (i / 220) * wR; i ? octx.lineTo(x, mapT(h.tauCmd)) : octx.moveTo(x, mapT(h.tauCmd)); }});
-    octx.stroke();
+    [["tauPkL", "#10b981"], ["tauPkR", "#f59e0b"]].forEach(([k, col]) => {{
+      octx.strokeStyle = col; octx.lineWidth = 2.2;
+      octx.beginPath();
+      state.hist.forEach((h, i) => {{ const x = 10 + (i / 220) * wL; i ? octx.lineTo(x, mapT(h[k])) : octx.moveTo(x, mapT(h[k])); }});
+      octx.stroke();
+    }});
+  }}
+  // Right plot: L vs R ADS1256 Foot GRF (N)
+  const rx0 = wL + 30;
+  octx.strokeStyle = "#1e293b"; octx.strokeRect(rx0, 18, wR, 184);
+  octx.fillStyle = "#94a3b8";
+  octx.fillText("ADS1256 Foot GRF (N): Left (Emerald) vs Right (Amber)", rx0 + 8, 14);
+  if (state.hist.length > 1) {{
+    const fMax = Math.max(800, p.mass * 9.81 * 1.1);
+    const mapF = v => 196 - (v / fMax) * 168;
+    [["grfL", "#10b981"], ["grfR", "#f59e0b"]].forEach(([k, col]) => {{
+      octx.strokeStyle = col; octx.lineWidth = 2.2;
+      octx.beginPath();
+      state.hist.forEach((h, i) => {{ const x = rx0 + (i / 220) * wR; i ? octx.lineTo(x, mapF(h[k])) : octx.moveTo(x, mapF(h[k])); }});
+      octx.stroke();
+    }});
   }}
 
   requestAnimationFrame(stepAndRender);
