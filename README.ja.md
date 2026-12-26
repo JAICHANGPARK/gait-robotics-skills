@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.13.0-06B6D4?style=flat-square" alt="Version v1.13.0" />
+  <img src="https://img.shields.io/badge/version-v1.14.0-06B6D4?style=flat-square" alt="Version v1.14.0" />
   <img src="https://img.shields.io/badge/skills-13%20Full--Stack-0EA5E9?style=flat-square" alt="13 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-83%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="83 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-88%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="88 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -75,7 +75,7 @@ flowchart LR
 | 3 | **`gait-robot-ros2-integration`** | **ROS 2 Jazzy/Humble `ros2_control`**（`SystemInterface`, `ControllerInterface`）、`pluginlib`、Xacro、TF2、検証ツール | [SKILL.md](./skills/gait-robot-ros2-integration/SKILL.md) |
 | 4 | **`gait-robot-design-blender`** | BLDC/QDD/SEA/波動歯車サイジング、**Mooney AF**、Winter 人体寸法、Blender（`bpy` + Lab MCP）CAD、URDF/MJCF 出力 | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
 | 5 | **`gait-robot-electronics-firmware`** | 20–40 kHz d-q FOC、デュアルエンコーダ、回生チョッパ、`2×MOPP`/Type BF 絶縁、CAN-FD/EtherCAT 予算、熱回路網 | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
-| 6 | **`gait-robot-pcb-hardware-design`** | モジュール型 PCB（A–E）、MOSFET/ゲート/ブートストラップ/ケルビンシャント/DC-Link、**IPC-2221**（`1/2/3 oz`）、BOM、**KiCad DRC**・**Ngspice `.cir`** | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
+| 6 | **`gait-robot-pcb-hardware-design`** | モジュール型 PCB（A–E）、MOSFET/ケルビン/DC-Link、**Cauer RC 熱解析**（`IPC-2152`, `41/43°C`）、**AI アートワーク**（`atopile`/KiCad 9/FreeRouting） | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
 | 7 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4** + BMS/ヒューズ（`IEC 62133-2`）、AWG（`≤ 3%` 電圧降下）、関節配線（`≥ 8× OD`）、キー付きコネクタ、E-Stop/STO、`.mmd` | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
 | 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` 日常股関節/ソフトエクソスーツ、`< 50 dBA` UX、ボーデン Capstan、最小センサ 5 モード分類器、BLE/OTA | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
 | 9 | **`gait-robot-validation-regulatory`** | HIL ダイナモベンチ・故障注入、ISO 14971 FMEA、IEC 60601-1/80601-2-78/62304 vs ISO 13482、Perera MCID 分析 | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
@@ -134,7 +134,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文書 | 内容 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 13 スキル公式仕様書（`v1.13.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 13 スキル公式仕様書（`v1.14.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、脳卒中（Mehrholz 2020）、パーキンソン病 FOG（Kim 2024 *Nature Medicine*）、CP 尖足/クラウチ歩行（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**インターフェース損失、Luo（2024）までの代謝効率系譜 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | ギャップ半径スケーリング、QDD/SEA 物理、**Näf（2019）**アライメント誤差分類、Atalante・WalkON Suit |
@@ -156,7 +156,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 ## 全テストスイートの実行
 
 ```bash
-# 13 スキル全ユニットテストを実行（83 件）
+# 13 スキル全ユニットテストを実行（88 件）
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -171,7 +171,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.13.0)
+├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.14.0)
 ├── .claude-plugin/plugin.json         # Claude Code マニフェスト
 ├── .codex-plugin/plugin.json          # OpenAI Codex マニフェスト
 ├── .github/workflows/ci.yml           # 自動 CI (Python 3.12 + Bun)

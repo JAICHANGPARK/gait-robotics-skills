@@ -1,8 +1,8 @@
 {
   "name": "gait-robotics-skills",
   "displayName": "Gait Robotics Full-Stack Suite",
-  "version": "1.13.0",
-  "description": "Complete 13-skill full-stack plugin suite with multi-terrain (level/ramp/stair) normal-gait codegen (Python/C++20/C99/ROS 2 + Gazebo Sim), ankle/foot-contact triple fusion (FSR + IMU + motor observer), explicit patient anthropometry, 12-DOF complete-SCI architecture, modular PCB/BLDC/KiCad/Ngspice & electrical harness/E-Stop design, offline HTML5 & real MuJoCo 3D simulator, safe 3-layer Edge AI / LLM co-pilot integration, onboard RGB-D/stereo/ToF camera & vision perception, and HOCBF-shielded Sim-to-Real RL.",
+  "version": "1.14.0",
+  "description": "Complete 13-skill full-stack plugin suite with multi-terrain (level/ramp/stair) normal-gait codegen, ankle/foot-contact triple fusion, 12-DOF complete-SCI architecture, modular PCB with Cauer RC transient thermal simulation & AI artwork pipeline (Quilter/DeepPCB/atopile/KiCad 9/FreeRouting), electrical harness/E-Stop, offline HTML5 & real MuJoCo 3D simulator, safe 3-layer Edge AI/LLM, RGB-D vision, and HOCBF-shielded Sim-to-Real RL.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"

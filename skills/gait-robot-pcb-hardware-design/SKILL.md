@@ -50,6 +50,7 @@ Hardware engineering runbook beneath [gait-robot-electronics-firmware](../gait-r
 - [references/01-modular-pcb-architectures-by-robot-type.md](./references/01-modular-pcb-architectures-by-robot-type.md) — 5 reusable PCB board modules, partitioning rationale, connector & harness matrix across all 4 robot classes.
 - [references/02-bldc-motor-driver-circuit-design.md](./references/02-bldc-motor-driver-circuit-design.md) — MOSFET loss & thermal equations, gate drive, bootstrap, dead-time, Kelvin shunt, DC-link, brake chopper, STO, and holding-brake drivers.
 - [references/03-pcb-layout-stackup-emc-and-kicad-spice.md](./references/03-pcb-layout-stackup-emc-and-kicad-spice.md) — 4/6-layer stackups, IPC-2221 formulas, thermal vias, EMI/star ground, `2×MOPP` isolation slots, and KiCad/Ngspice hand-off.
+- [references/04-pcb-thermal-and-ai-artwork-pipeline.md](./references/04-pcb-thermal-and-ai-artwork-pipeline.md) — Transient **Cauer RC** electro-thermal modeling, **IPC-2152** plane-assisted copper, thermal via matrices, **IEC 60601-1 `41°C / 43°C`** skin limits, and modern **AI PCB artwork** (**Quilter, Flux.ai, DeepPCB, JITX, atopile, KiCad 9 IPC API, FreeRouting**).
 
 ## 4. Executable Scripts
 
@@ -60,6 +61,9 @@ All scripts use **Python 3 standard library only**.
 | [scripts/pcb_and_driver_designer.py](./scripts/pcb_and_driver_designer.py) | Modular PCB suite sizer, BLDC MOSFET/shunt/gate/DC-link calculator, IPC-2221 trace width tool, BOM + KiCad DRC + Ngspice `.cir` exporter | `python3 scripts/pcb_and_driver_designer.py --demo` |
 | [scripts/pcb_and_driver_designer.py](./scripts/pcb_and_driver_designer.py) | Export full prototype hardware package (`spec.json`, `bom_starter.csv`, `kicad_drc_rules.json`, `motor_driver_halfbridge.cir`) | `python3 scripts/pcb_and_driver_designer.py --profile complete_sci_12dof --out-dir ./pcb_out` |
 | [scripts/test_pcb_hardware.py](./scripts/test_pcb_hardware.py) | Unit tests for all 4 profiles, IPC-2221 monotonicity, MOSFET/shunt derating, and exported JSON/CSV/SPICE validity | `python3 -m unittest discover -s scripts -p "test_*.py" -v` |
+| [scripts/pcb_thermal_simulator.py](./scripts/pcb_thermal_simulator.py) | 4-node **Cauer RC** transient thermal sim (`T_j/T_c/T_pcb/T_skin`), `R_DS(on)(T_j)`, thermal vias, **IPC-2152**, **IEC 60601-1 `41/43°C`**, throttling & Ngspice `.cir` | `python3 scripts/pcb_thermal_simulator.py --demo` |
+| [scripts/ai_pcb_artwork_planner.py](./scripts/ai_pcb_artwork_planner.py) | Hybrid **AI PCB artwork** constraint planner (**Quilter/DeepPCB/Flux/atopile/KiCad 9 IPC/FreeRouting**) & `.ato` starter exporter | `python3 scripts/ai_pcb_artwork_planner.py --demo` |
+| [scripts/test_pcb_thermal_and_ai_artwork.py](./scripts/test_pcb_thermal_and_ai_artwork.py) | Unit tests for thermal via monotonicity, throttling, Cauer `.cir` export, AI eligibility & FreeRouting/2×MOPP guardrails | `python3 -m unittest -v scripts/test_pcb_thermal_and_ai_artwork.py` |
 
 ## 5. Hard Hardware & PCB Fabrication Checklist
 
@@ -69,4 +73,6 @@ All scripts use **Python 3 standard library only**.
 - [ ] **Shoot-Through Dead-Time:** Hardware dead-time `100–300 ns` configured in gate driver and MCU complementary PWM timers.
 - [ ] **IPC-2221 Thermal Margin:** Power trace width sized for `ΔT ≤ 20°C` (or replaced with stitched copper pours/busbars above `8 mm`).
 - [ ] **IEC 60601-1 `2×MOPP` Isolation:** Reinforced creepage/clearance and milled isolation slots on any board with conductive patient contact (sEMG/electrodes).
+- [ ] **IEC 60601-1 Skin Temperature (`41°C / 43°C`):** Run `pcb_thermal_simulator.py --scenario all` across 30-min walk, stair burst, 10 s stall, and `35°C` ambient; enable thermal throttling when `T_skin` nears `40°C`.
+- [ ] **Hybrid AI PCB Artwork Lock-Down:** Keep high-`di/dt` switching loops, 4-wire Kelvin shunts, thermal via matrices, and `2×MOPP` barriers locked manually/`atopile` before running Quilter, DeepPCB, or FreeRouting.
 - [ ] **Regulatory & Prototyping Disclaimer:** Generated specs, BOMs, KiCad rules, and Ngspice netlists are for **education, research, simulation, and prototyping**—not certified medical hardware—and require formal **IEC 60601-1 / IEC 60601-1-2 EMC / IEC 80601-2-78** (or **ISO 13482**) accredited lab testing before human trials.

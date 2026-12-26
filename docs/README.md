@@ -12,7 +12,7 @@
 | [02-biomechanics-energetics-and-power-output.md](./02-biomechanics-energetics-and-power-output.md) | 생체 관절 일률, 원위부 질량 페널티, **Mooney Augmentation Factor (AF)**, **Yandell 물리 인터페이스 손실**, 대사 비용 절감 연구 계보 | Collins (2015), Browning (2007), Mooney (2014), Yandell (2017), Zhang (2017), Ding (2018), Kim (2019), Sawicki (2020), Slade (2022), Luo (2024) |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./03-actuator-physics-mechatronics-and-kinematics.md) | 전자기 공극 반경 스케일링($\tau \propto r^2 L$), QDD/SEA 물리, **Näf 관절 정렬 오차 보상 분류체계**, Atalante·WalkON Suit 메카트로닉스 | Wensing (2017), Yu (2020), Pratt & Williamson (1995), Näf (2019), Harib (2018), Kong (WalkON Suit) |
 | [04-advanced-control-neurointerfaces-and-ai.md](./04-advanced-control-neurointerfaces-and-ai.md) | **Hybrid Zero Dynamics (HZD)**, **Control Barrier Functions (CBF)**, **경막외 척수자극(EES) / 뇌-척수 인터페이스(BSI)**, Sim-to-Real RL & 신경근골격 모델링 | Harib (2018), Ames (2019), Wagner (2018), Lorach (2023), Luo (2024), Peng (2021), Sartori/Durandau (2012/2019) |
-| [SKILLS-SPECIFICATION.md](./SKILLS-SPECIFICATION.md) | **13종 풀스택 스킬 공식 명세서 (`v1.13.0`)** — 전역 안전/좌표 규약, 스킬 간 데이터 흐름, 입출력/CLI/검증 게이트 | 전체 13종 스킬 + IEC/ISO/IPC 표준 |
+| [SKILLS-SPECIFICATION.md](./SKILLS-SPECIFICATION.md) | **13종 풀스택 스킬 공식 명세서 (`v1.14.0`)** — 전역 안전/좌표 규약, 스킬 간 데이터 흐름, 입출력/CLI/검증 게이트 | 전체 13종 스킬 + IEC/ISO/IPC 표준 |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./PLUGIN-ECOSYSTEM-CODESIGN.md) | 11종 풀스택 스킬 + Antigravity 공식 **Blender · CAD · MuJoCo · Hardware Design · Planning & Control · Overview** 플러그인 7단계 Co-Design 가이드 | 전체 생태계 통합 |
 
 ---
