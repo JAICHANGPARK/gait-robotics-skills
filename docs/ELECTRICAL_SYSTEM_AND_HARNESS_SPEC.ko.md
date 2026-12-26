@@ -21,7 +21,7 @@
 
 ## 2. `GaitLite-W1` 와이어 하네스 절단표 & 커넥터 핀맵
 
-- 상세 원본: [`electrical_system_spec.json`](../../lightweight-daily-hip-robot/electrical_harness/electrical_system_spec.json), [`wire_harness_cutlist.csv`](../../lightweight-daily-hip-robot/electrical_harness/wire_harness_cutlist.csv), [`connector_pinout_table.csv`](../../lightweight-daily-hip-robot/electrical_harness/connector_pinout_table.csv), [`cable_fire_audit.json`](../../lightweight-daily-hip-robot/electrical_harness/cable_fire_audit.json)
+- 상세 원본: `electrical_system_spec.json` (`$SCRATCH/lightweight-daily-hip-robot/electrical_harness/electrical_system_spec.json`), `wire_harness_cutlist.csv` (`$SCRATCH/lightweight-daily-hip-robot/electrical_harness/wire_harness_cutlist.csv`), `connector_pinout_table.csv` (`$SCRATCH/lightweight-daily-hip-robot/electrical_harness/connector_pinout_table.csv`), `cable_fire_audit.json` (`$SCRATCH/lightweight-daily-hip-robot/electrical_harness/cable_fire_audit.json`)
 
 | ID | 구간 | 신호 등급 | 규격 / 도체수 | 길이 | `I_cont / I_pk` | 커넥터 (키잉) | 퓨즈 협조 / SI |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- | :---: |
@@ -34,7 +34,7 @@
 
 ## 3. `12-DOF Clinical Exo` 와이어 하네스 절단표 & 커넥터 핀맵
 
-- 상세 원본: [`electrical_system_spec.json`](../../heavy-sci-100kg-robot/hardware/electrical_harness/electrical_system_spec.json), [`wire_harness_cutlist.csv`](../../heavy-sci-100kg-robot/hardware/electrical_harness/wire_harness_cutlist.csv), [`connector_pinout_table.csv`](../../heavy-sci-100kg-robot/hardware/electrical_harness/connector_pinout_table.csv), [`cable_fire_audit.json`](../../heavy-sci-100kg-robot/hardware/electrical_harness/cable_fire_audit.json)
+- 상세 원본: `electrical_system_spec.json` (`$SCRATCH/heavy-sci-100kg-robot/hardware/electrical_harness/electrical_system_spec.json`), `wire_harness_cutlist.csv` (`$SCRATCH/heavy-sci-100kg-robot/hardware/electrical_harness/wire_harness_cutlist.csv`), `connector_pinout_table.csv` (`$SCRATCH/heavy-sci-100kg-robot/hardware/electrical_harness/connector_pinout_table.csv`), `cable_fire_audit.json` (`$SCRATCH/heavy-sci-100kg-robot/hardware/electrical_harness/cable_fire_audit.json`)
 
 | ID | 구간 | 신호 등급 | 규격 / 도체수 | 길이 | `I_cont / I_pk` | 커넥터 (키잉) | 퓨즈 협조 / SI |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- | :---: |

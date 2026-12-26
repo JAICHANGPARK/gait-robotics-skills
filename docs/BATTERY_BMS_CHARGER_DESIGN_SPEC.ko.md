@@ -27,8 +27,8 @@
 > **솔직한 엔지니어링 노트:** `12-DOF Exo`의 `15S2P` 팩은 정격 평균(`195 W`)에서 `2.51 h`, 최악 연속 부하(`220 W`)에서 `2.23 h`를 제공합니다. 또한 `1,600 W` 피크는 계단·기립 과도 구간용으로, `V_nom (48 V)`에서는 CDR(`36 A`) 이내이며 `V_min (37.5 V)`에서는 `10 s` 펄스 정격(`60 A`) 이내입니다. 임상 장시간(3.5 h+) 버전이 필요하면 `15S3P (864 Wh, +2.13 kg)`로 병렬만 확장하면 됩니다.
 
 > **참조 JSON:**
-> - [`lightweight-daily-hip-robot/electrical_harness/battery_and_charger_sizing.json`](../../lightweight-daily-hip-robot/electrical_harness/battery_and_charger_sizing.json)
-> - [`heavy-sci-100kg-robot/hardware/electrical_harness/battery_and_charger_sizing.json`](../../heavy-sci-100kg-robot/hardware/electrical_harness/battery_and_charger_sizing.json)
+> - `lightweight-daily-hip-robot/electrical_harness/battery_and_charger_sizing.json` (`$SCRATCH/lightweight-daily-hip-robot/electrical_harness/battery_and_charger_sizing.json`)
+> - `heavy-sci-100kg-robot/hardware/electrical_harness/battery_and_charger_sizing.json` (`$SCRATCH/heavy-sci-100kg-robot/hardware/electrical_harness/battery_and_charger_sizing.json`)
 
 ## 2. 공식 데이터시트 기반 핵심 IC 회로 설계 및 저항 계산식
 
@@ -62,8 +62,8 @@
 
 ![신규 Smart BMS 및 충전기 회로도](../assets/bms_charger_schematics.png)
 
-- **`gaitlite_bms_6s_4l`** (`80×42 mm`, 4L `2 oz`, `55 FPs · 42 nets · 458 tr · 53 via · 0 DRC / 0 ERC`): [`gaitlite_bms_6s_4l_ORDERING_PACKAGE.zip`](../../lightweight-daily-hip-robot/fab_release/gaitlite_bms_6s_4l/gaitlite_bms_6s_4l_ORDERING_PACKAGE.zip) (`138.4 KB`)
-- **`gait_exo_bms_charger_4l`** (`124×76 mm`, 4L `2 oz`, `137 FPs · 109 nets · 1,466 tr · 179 via · 0 DRC / 0 ERC`): [`gait_exo_bms_charger_4l_ORDERING_PACKAGE.zip`](../../heavy-sci-100kg-robot/hardware/fab_release/gait_exo_bms_charger_4l/gait_exo_bms_charger_4l_ORDERING_PACKAGE.zip) (`339.2 KB`)
+- **`gaitlite_bms_6s_4l`** (`80×42 mm`, 4L `2 oz`, `55 FPs · 42 nets · 458 tr · 53 via · 0 DRC / 0 ERC`): `gaitlite_bms_6s_4l_ORDERING_PACKAGE.zip` (`$SCRATCH/lightweight-daily-hip-robot/fab_release/gaitlite_bms_6s_4l/gaitlite_bms_6s_4l_ORDERING_PACKAGE.zip`) (`138.4 KB`)
+- **`gait_exo_bms_charger_4l`** (`124×76 mm`, 4L `2 oz`, `137 FPs · 109 nets · 1,466 tr · 179 via · 0 DRC / 0 ERC`): `gait_exo_bms_charger_4l_ORDERING_PACKAGE.zip` (`$SCRATCH/heavy-sci-100kg-robot/hardware/fab_release/gait_exo_bms_charger_4l/gait_exo_bms_charger_4l_ORDERING_PACKAGE.zip`) (`339.2 KB`)
 - **안전 개선:** `gait_exo_pelvic_hub_8l`에서 맨몸 백팩에 노출되던 `J_AC_IN (220V AC)`를 제거하고 **외장 IEC 60601-1 `2×MOPP` `58V/6A` 의료용 어댑터 도크(`J_CHG_DOCK`) + 모션 인터록(`STO_CHG_LOCK`)** 으로 대체했습니다.
 
 ## 4. 물리 패키징 & 인증 고지

@@ -8,13 +8,13 @@
 
 | 보드명 | 규격 / 적층 | FPs | Tracks / Vias | DRC Err / Unc | ERC Err | 데이터시트 감사 | BOM 라인 / Unmapped | 발주 ZIP |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`gaitlite_4l_mainboard`** | `118×64`, 4L `2oz/1oz` | `184` | `2,580 / 316` | **`0 / 0`** | **`0`** | **PASS** | `92 / 0` | [`503.8 KB`](../../lightweight-daily-hip-robot/fab_release/gaitlite_4l_mainboard/gaitlite_4l_mainboard_ORDERING_PACKAGE.zip) |
-| **`gaitlite_bms_6s_4l`** *(신규)* | `80×42`, 4L `2oz/1oz` | `55` | `458 / 53` | **`0 / 0`** | **`0`** | **PASS** | `27 / 0` | [`138.4 KB`](../../lightweight-daily-hip-robot/fab_release/gaitlite_bms_6s_4l/gaitlite_bms_6s_4l_ORDERING_PACKAGE.zip) |
-| **`gait_exo_pelvic_hub_8l`** | `136×96`, 8L `2oz/1oz` | `138` | `1,175 / 139` | **`0 / 0`** | **`0`** | **PASS** | `65 / 0` | [`408.2 KB`](../../heavy-sci-100kg-robot/hardware/fab_release/gait_exo_pelvic_hub_8l/gait_exo_pelvic_hub_8l_ORDERING_PACKAGE.zip) |
-| **`gait_exo_bms_charger_4l`** *(신규)* | `124×76`, 4L `2oz/1oz` | `137` | `1,466 / 179` | **`0 / 0`** | **`0`** | **PASS** | `65 / 0` | [`339.2 KB`](../../heavy-sci-100kg-robot/hardware/fab_release/gait_exo_bms_charger_4l/gait_exo_bms_charger_4l_ORDERING_PACKAGE.zip) |
-| **`gait_exo_joint_ring_6l`** | OD`94`/ID`26`, 6L `3oz` | `98` | `813 / 147` | **`0 / 0`** | **`0`** | **PASS** | `44 / 0` | [`312.8 KB`](../../heavy-sci-100kg-robot/hardware/fab_release/gait_exo_joint_ring_6l/gait_exo_joint_ring_6l_ORDERING_PACKAGE.zip) |
-| **`gait_exo_foot_grf_4l`** | `88×48`, 4L `1oz` | `72` | `750 / 78` | **`0 / 0`** | **`0`** | **PASS** | `34 / 0` | [`176.7 KB`](../../heavy-sci-100kg-robot/hardware/fab_release/gait_exo_foot_grf_4l/gait_exo_foot_grf_4l_ORDERING_PACKAGE.zip) |
-| **`gait_exo_crutch_ui_2l`** | `68×36`, 2L `1oz` | `51` | `359 / 23` | **`0 / 0`** | **`0`** | **PASS** | `25 / 0` | [`99.4 KB`](../../heavy-sci-100kg-robot/hardware/fab_release/gait_exo_crutch_ui_2l/gait_exo_crutch_ui_2l_ORDERING_PACKAGE.zip) |
+| **`gaitlite_4l_mainboard`** | `118×64`, 4L `2oz/1oz` | `184` | `2,580 / 316` | **`0 / 0`** | **`0`** | **PASS** | `92 / 0` | `503.8 KB` (`$SCRATCH/lightweight-daily-hip-robot/fab_release/gaitlite_4l_mainboard/gaitlite_4l_mainboard_ORDERING_PACKAGE.zip`) |
+| **`gaitlite_bms_6s_4l`** *(신규)* | `80×42`, 4L `2oz/1oz` | `55` | `458 / 53` | **`0 / 0`** | **`0`** | **PASS** | `27 / 0` | `138.4 KB` (`$SCRATCH/lightweight-daily-hip-robot/fab_release/gaitlite_bms_6s_4l/gaitlite_bms_6s_4l_ORDERING_PACKAGE.zip`) |
+| **`gait_exo_pelvic_hub_8l`** | `136×96`, 8L `2oz/1oz` | `138` | `1,175 / 139` | **`0 / 0`** | **`0`** | **PASS** | `65 / 0` | `408.2 KB` (`$SCRATCH/heavy-sci-100kg-robot/hardware/fab_release/gait_exo_pelvic_hub_8l/gait_exo_pelvic_hub_8l_ORDERING_PACKAGE.zip`) |
+| **`gait_exo_bms_charger_4l`** *(신규)* | `124×76`, 4L `2oz/1oz` | `137` | `1,466 / 179` | **`0 / 0`** | **`0`** | **PASS** | `65 / 0` | `339.2 KB` (`$SCRATCH/heavy-sci-100kg-robot/hardware/fab_release/gait_exo_bms_charger_4l/gait_exo_bms_charger_4l_ORDERING_PACKAGE.zip`) |
+| **`gait_exo_joint_ring_6l`** | OD`94`/ID`26`, 6L `3oz` | `98` | `813 / 147` | **`0 / 0`** | **`0`** | **PASS** | `44 / 0` | `312.8 KB` (`$SCRATCH/heavy-sci-100kg-robot/hardware/fab_release/gait_exo_joint_ring_6l/gait_exo_joint_ring_6l_ORDERING_PACKAGE.zip`) |
+| **`gait_exo_foot_grf_4l`** | `88×48`, 4L `1oz` | `72` | `750 / 78` | **`0 / 0`** | **`0`** | **PASS** | `34 / 0` | `176.7 KB` (`$SCRATCH/heavy-sci-100kg-robot/hardware/fab_release/gait_exo_foot_grf_4l/gait_exo_foot_grf_4l_ORDERING_PACKAGE.zip`) |
+| **`gait_exo_crutch_ui_2l`** | `68×36`, 2L `1oz` | `51` | `359 / 23` | **`0 / 0`** | **`0`** | **PASS** | `25 / 0` | `99.4 KB` (`$SCRATCH/heavy-sci-100kg-robot/hardware/fab_release/gait_exo_crutch_ui_2l/gait_exo_crutch_ui_2l_ORDERING_PACKAGE.zip`) |
 | **합계** | **7종 보드 패밀리** | **`735`** | **`7,601 / 935`** | **`0 / 0`** | **`0`** | **7/7 PASS** | **`352 / 0`** | **`all_boards_ready_to_order: true`** |
 
 ### 핵심 데이터시트 버그 수정 이력 (실측 적발 및 해소)
