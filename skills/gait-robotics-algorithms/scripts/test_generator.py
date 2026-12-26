@@ -147,6 +147,89 @@ int main(void) {{
             self.assertEqual(spec["patient"]["thigh_len_m"], 0.46)
             self.assertEqual(spec["patient"]["foot_width_m"], 0.11)
 
+    def test_multi_terrain_generation_simulation_and_cpp_c99_compile(self) -> None:
+        clangpp = shutil.which("clang++")
+        clang = shutil.which("clang")
+        for disorder_key in ("complete_sci", "stroke_hemiparesis"):
+            with tempfile.TemporaryDirectory() as tmp:
+                out = pathlib.Path(tmp) / f"{disorder_key}_mt"
+                info = generate_bundle(disorder_key, out, height_m=1.72, mass_kg=70.0, terrain="multi_terrain")
+                ctrl_name = info["ctrl_name"]
+                pfx = f"{ctrl_name.lower()}_mt"
+                self.assertTrue(info["included_multi_terrain"])
+
+                proc = subprocess.run(
+                    [sys.executable, str(out / "python/normal_gait_controller.py"), "--simulate", "--terrain", "all"],
+                    check=True, capture_output=True, text=True,
+                )
+                res = json.loads(proc.stdout)
+                self.assertTrue(res["all_terrains_ok"], f"{disorder_key}: {res}")
+                all_t = res["all_terrains"]
+                for tk in ("level_walk", "ramp_ascent", "ramp_descent", "stair_ascent", "stair_descent"):
+                    self.assertIn(tk, all_t)
+                    self.assertTrue(all_t[tk]["converged_toward_normal_gait"], f"{disorder_key}/{tk}: {all_t[tk]}")
+                    self.assertEqual(all_t[tk]["rom_violations"], 0)
+                self.assertGreater(all_t["stair_ascent"]["max_torque_nm"], all_t["level_walk"]["max_torque_nm"])
+                self.assertTrue(all_t["ramp_descent"]["regenerative_braking"])
+                self.assertTrue(all_t["stair_descent"]["regenerative_braking"])
+
+                if clangpp:
+                    drv = out / "test_mt.cpp"
+                    drv.write_text(f"""
+#include <cassert>
+#include <cmath>
+#include "cpp/multi_terrain_gait_controller.hpp"
+int main() {{
+  gait_ctrl::{ctrl_name}MultiTerrainController c;
+  c.reset();
+  uint32_t f = 0;
+  gait_ctrl::TerrainMode seq[] = {{
+    gait_ctrl::TerrainMode::kLevelWalk,
+    gait_ctrl::TerrainMode::kRampAscent,
+    gait_ctrl::TerrainMode::kStairAscent,
+    gait_ctrl::TerrainMode::kStairDescent,
+    gait_ctrl::TerrainMode::kLevelWalk,
+  }};
+  for (auto m : seq) {{
+    c.set_terrain(m);
+    for (int i = 0; i < 300; ++i) {{
+      double u = c.step(i * 0.002, 0.25, 0.0, 0.001, 0.0, f);
+      assert(std::isfinite(u));
+    }}
+  }}
+  double wd = c.step(0.1, 0.25, 2.0, 0.001, 0.05, f);
+  assert((f & 1u) != 0u && wd < 0.0);
+  return 0;
+}}
+""", encoding="utf-8")
+                    b = out / "test_mt_cpp"
+                    subprocess.run([clangpp, "-std=c++20", "-Wall", "-Wextra", "-Werror", f"-I{out}", str(drv), "-o", str(b)], check=True)
+                    subprocess.run([str(b)], check=True)
+
+                if clang:
+                    drvc = out / "test_mt.c"
+                    drvc.write_text(f"""
+#include <assert.h>
+#include <math.h>
+#include "c/stm32_multi_terrain_controller.h"
+int main(void) {{
+  {pfx}_state_t s;
+  {pfx}_reset(&s);
+  uint32_t f = 0;
+  {pfx}_set_terrain(&s, {pfx.upper()}_STAIR_ASCENT);
+  for (int i = 0; i < 300; ++i) {{
+    double u = {pfx}_step(&s, i * 0.002, 0.25, 0.0, 0.001, 0.0, &f);
+    assert(isfinite(u));
+  }}
+  double wd = {pfx}_step(&s, 0.1, 0.25, 2.0, 0.001, 0.05, &f);
+  assert((f & 1u) != 0u && wd < 0.0);
+  return 0;
+}}
+""", encoding="utf-8")
+                    bc = out / "test_mt_c"
+                    subprocess.run([clang, "-std=c99", "-Wall", "-Wextra", "-Werror", f"-I{out}", str(drvc), "-lm", "-o", str(bc)], check=True)
+                    subprocess.run([str(bc)], check=True)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.9.0-06B6D4?style=flat-square" alt="Version v1.9.0" />
+  <img src="https://img.shields.io/badge/version-v1.10.0-06B6D4?style=flat-square" alt="Version v1.10.0" />
   <img src="https://img.shields.io/badge/skills-10%20Full--Stack-0EA5E9?style=flat-square" alt="10 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-62%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="62 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-63%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="63 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -34,6 +34,7 @@
 ## Highlights
 
 - **Complete-SCI 12-DOF & Patient Anthropometry** — Coupled X+Y 3D-LIPM walking balance, analytic 2-link IK/FK, and explicit overrides for pelvis width, trunk height, thigh/shank lengths, ankle height, foot size, and body mass.
+- **Multi-Terrain Locomotion Codegen (5 Modes)** — Generates C1 cosine-blended Python, zero-heap **C++20**, and **C99** controllers for **`level_walk`**, **`ramp_ascent`**, **`ramp_descent`** (regen), **`stair_ascent`** (`1.65×` torque, expanded MTC ROM), and **`stair_descent`** (anti-buckle damping + regen), plus matching live ramp/stair visuals in the offline HTML5 simulator.
 - **One-Command Normal-Gait Correction Generator** — Emits a standalone Before-vs-After Python simulator, zero-heap C++20 `ros2_control` header, STM32 C99 header, optional 13-file ROS 2 package, and JSON spec for 6 disorders (`complete_sci`, `stroke_hemiparesis`, `foot_drop`, `parkinsons_fog`, `cp_crouch`, `geriatric_frailty`).
 - **Lightweight Daily Wearables (`< 3 kg`)** — Bowden cable Capstan losses, soft-exosuit tissue compliance, `< 50 dBA` acoustics, 30–60 s donning, zero-FSR/sEMG 5-mode classifier, and BLE/signed OTA specs.
 - **Hardware-Complete: PCB + Electrical System (전장부)** — Modular PCB partitioning across 4 robot classes, 3-phase MOSFET/gate/Kelvin-shunt/DC-link sizing, IPC-2221 trace widths (`1/2/3 oz`), starter BOM, KiCad DRC JSON, runnable Ngspice `.cir`, `S×P` Li-ion/LiFePO4 packs (`IEC 62133-2`), AWG round-trip voltage drop (`≤ 2.5–3%`), high-flex joint bend radius (`≥ 8× OD`), keyed connectors, dual-channel NC E-Stop/STO, and Mermaid single-line diagrams.
@@ -127,7 +128,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | Document | Coverage |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.9.0 specification** for all 10 skills, invariants, I/O contracts, and verification gates |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.10.0 specification** for all 10 skills, invariants, I/O contracts, and verification gates |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI (Miller 2016), Stroke (Mehrholz 2020), Parkinson's FOG (Kim 2024 *Nature Medicine*), CP crouch gait (Lerner 2017), Perera (2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins (2015), Browning (2007), **Mooney (2014) AF**, **Yandell (2017)** interface loss, metabolic economy through Luo (2024) |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | Gap-radius scaling, QDD/SEA physics, **Näf (2019)** misalignment taxonomy, Atalante & WalkON Suit |
@@ -149,7 +150,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 ## Running the Full Test Suite
 
 ```bash
-# Run all 10 skill unit-test suites (62 tests)
+# Run all 10 skill unit-test suites (63 tests)
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -164,7 +165,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity native manifest (v1.9.0)
+├── plugin.json                        # Antigravity native manifest (v1.10.0)
 ├── .claude-plugin/plugin.json         # Claude Code manifest
 ├── .codex-plugin/plugin.json          # OpenAI Codex manifest
 ├── .github/workflows/ci.yml           # Automated CI (Python 3.12 + Bun)

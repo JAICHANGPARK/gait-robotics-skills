@@ -26,7 +26,9 @@ class TestGaitInteractiveSimulator(unittest.TestCase):
         self.assertIn("<canvas", html)
         for key in web_sim.DISORDER_PRESETS:
             self.assertIn(key, html)
-        for slider_id in ("slHeight", "slMass", "slPelvis", "slThigh", "slShank", "slFoot", "btnEstop"):
+        for tk in web_sim.TERRAIN_PRESETS:
+            self.assertIn(tk, html)
+        for slider_id in ("terrainSelect", "slHeight", "slMass", "slPelvis", "slThigh", "slShank", "slFoot", "btnEstop"):
             self.assertIn(slider_id, html)
         self.assertIn("HOCBF", html)
         # Ensure zero external CDN scripts, stylesheets, or URLs

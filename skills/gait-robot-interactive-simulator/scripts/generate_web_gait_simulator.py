@@ -97,11 +97,73 @@ DISORDER_PRESETS: Dict[str, Dict[str, Any]] = {
 }
 
 
-def build_simulator_html(initial_disorder: str = "complete_sci") -> str:
+TERRAIN_PRESETS: Dict[str, Dict[str, Any]] = {
+    "level_walk": {
+        "label": "Level Walk (평지걷기)",
+        "torque_scale": 1.00,
+        "regen": False,
+        "slope_deg": 0.0,
+        "norm": {
+            "hip": [[0.0,25],[0.10,22],[0.25,5],[0.42,-10],[0.55,-5],[0.68,15],[0.80,28],[0.95,27],[1.0,25]],
+            "knee": [[0.0,5],[0.10,15],[0.25,5],[0.42,5],[0.55,35],[0.68,60],[0.80,50],[0.95,8],[1.0,5]],
+            "ankle": [[0.0,0],[0.10,-8],[0.25,5],[0.42,10],[0.55,-15],[0.68,-5],[0.80,2],[0.95,0],[1.0,0]],
+        },
+    },
+    "ramp_ascent": {
+        "label": "Ramp Ascent +8° (경사 오르기)",
+        "torque_scale": 1.28,
+        "regen": False,
+        "slope_deg": 8.0,
+        "norm": {
+            "hip": [[0.0,36],[0.10,32],[0.25,16],[0.42,-4],[0.55,4],[0.68,24],[0.80,40],[0.95,38],[1.0,36]],
+            "knee": [[0.0,18],[0.10,26],[0.25,12],[0.42,8],[0.55,34],[0.68,62],[0.80,52],[0.95,22],[1.0,18]],
+            "ankle": [[0.0,8],[0.10,2],[0.25,12],[0.42,16],[0.55,-12],[0.68,2],[0.80,10],[0.95,9],[1.0,8]],
+        },
+    },
+    "ramp_descent": {
+        "label": "Ramp Descent -8° (경사 내려가기)",
+        "torque_scale": 1.22,
+        "regen": True,
+        "slope_deg": -8.0,
+        "norm": {
+            "hip": [[0.0,20],[0.10,16],[0.25,2],[0.42,-10],[0.55,-2],[0.68,12],[0.80,25],[0.95,22],[1.0,20]],
+            "knee": [[0.0,12],[0.10,24],[0.25,22],[0.42,28],[0.55,48],[0.68,66],[0.80,50],[0.95,18],[1.0,12]],
+            "ankle": [[0.0,-4],[0.10,-10],[0.25,6],[0.42,14],[0.55,-16],[0.68,-6],[0.80,0],[0.95,-2],[1.0,-4]],
+        },
+    },
+    "stair_ascent": {
+        "label": "Stair Ascent (계단 오르기)",
+        "torque_scale": 1.65,
+        "regen": False,
+        "slope_deg": 28.0,
+        "norm": {
+            "hip": [[0.0,58],[0.10,48],[0.25,28],[0.42,12],[0.55,14],[0.68,42],[0.80,66],[0.95,62],[1.0,58]],
+            "knee": [[0.0,56],[0.10,42],[0.25,22],[0.42,10],[0.55,26],[0.68,80],[0.80,94],[0.95,68],[1.0,56]],
+            "ankle": [[0.0,10],[0.10,8],[0.25,12],[0.42,16],[0.55,-14],[0.68,0],[0.80,14],[0.95,12],[1.0,10]],
+        },
+    },
+    "stair_descent": {
+        "label": "Stair Descent (계단 내려가기)",
+        "torque_scale": 1.45,
+        "regen": True,
+        "slope_deg": -28.0,
+        "norm": {
+            "hip": [[0.0,18],[0.10,14],[0.25,10],[0.42,14],[0.55,26],[0.68,38],[0.80,32],[0.95,22],[1.0,18]],
+            "knee": [[0.0,12],[0.10,26],[0.25,44],[0.42,68],[0.55,88],[0.68,94],[0.80,62],[0.95,24],[1.0,12]],
+            "ankle": [[0.0,-18],[0.10,-4],[0.25,8],[0.42,16],[0.55,14],[0.68,-10],[0.80,-16],[0.95,-18],[1.0,-18]],
+        },
+    },
+}
+
+
+def build_simulator_html(initial_disorder: str = "complete_sci", initial_terrain: str = "level_walk") -> str:
     """Return a 100% self-contained offline HTML5 Canvas simulator string."""
     if initial_disorder not in DISORDER_PRESETS:
         raise ValueError(f"Unknown disorder '{initial_disorder}'. Choose from: {list(DISORDER_PRESETS.keys())}")
+    if initial_terrain not in TERRAIN_PRESETS:
+        raise ValueError(f"Unknown terrain '{initial_terrain}'. Choose from: {list(TERRAIN_PRESETS.keys())}")
     presets_json = json.dumps(DISORDER_PRESETS)
+    terrains_json = json.dumps(TERRAIN_PRESETS)
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -188,16 +250,19 @@ def build_simulator_html(initial_disorder: str = "complete_sci") -> str:
 <header>
   <div>
     <h1>Gait Robotics Interactive Simulator (Offline Lab)</h1>
-    <span>gait-robotics-skills v1.9.0 · Rancho 8-Phase · DOB + Impedance + Ames HOCBF + IEC 80601-2-78</span>
+    <span>gait-robotics-skills v1.10.0 · 5-Terrain (Level/Ramp/Stair) · DOB + Impedance + Ames HOCBF + IEC 80601-2-78</span>
   </div>
   <div id="safetyBadge" class="badge">SAFETY: NORMAL</div>
 </header>
 
 <div class="layout">
   <aside class="card">
-    <h2>Disorder &amp; Assist</h2>
+    <h2>Disorder &amp; Terrain Mode</h2>
     <div class="ctrl-group">
       <select id="disorderSelect"></select>
+    </div>
+    <div class="ctrl-group">
+      <select id="terrainSelect"></select>
     </div>
     <div class="toggle-row">
       <label><input type="checkbox" id="assistToggle" checked /> Robot Assist ON</label>
@@ -259,18 +324,13 @@ def build_simulator_html(initial_disorder: str = "complete_sci") -> str:
 
 <script>
 const PRESETS = {presets_json};
+const TERRAIN_NORM = {terrains_json};
 const INITIAL_DISORDER = "{initial_disorder}";
+const INITIAL_TERRAIN = "{initial_terrain}";
 
-// Normative Rancho Los Amigos 8-phase sagittal angles (degrees)
-const NORM = {{
-  hip: [[0.0,25],[0.10,22],[0.25,5],[0.42,-10],[0.55,-5],[0.68,15],[0.80,28],[0.95,27],[1.0,25]],
-  knee: [[0.0,5],[0.10,15],[0.25,5],[0.42,5],[0.55,35],[0.68,60],[0.80,50],[0.95,8],[1.0,5]],
-  ankle: [[0.0,0],[0.10,-8],[0.25,5],[0.42,10],[0.55,-15],[0.68,-5],[0.80,2],[0.95,0],[1.0,0]],
-}};
-
-function interpNorm(joint, p) {{
+function interpNorm(joint, p, terrainKey) {{
   const ph = ((p % 1) + 1) % 1;
-  const pts = NORM[joint];
+  const pts = TERRAIN_NORM[terrainKey].norm[joint];
   for (let i = 0; i < pts.length - 1; i++) {{
     const [p0, v0] = pts[i], [p1, v1] = pts[i + 1];
     if (ph >= p0 && ph <= p1) {{
@@ -291,6 +351,14 @@ Object.entries(PRESETS).forEach(([k, v]) => {{
 }});
 sel.value = INITIAL_DISORDER;
 
+const tSel = el("terrainSelect");
+Object.entries(TERRAIN_NORM).forEach(([k, v]) => {{
+  const opt = document.createElement("option");
+  opt.value = k; opt.textContent = v.label;
+  tSel.appendChild(opt);
+}});
+tSel.value = INITIAL_TERRAIN;
+
 let state = {{
   t: 0, phase: 0, paused: false, estop: false,
   pushTimer: 0, pushForce: 0, spasmTimer: 0,
@@ -303,6 +371,8 @@ let state = {{
 function getParams() {{
   return {{
     disorder: sel.value,
+    terrain: tSel.value,
+    terrainSpec: TERRAIN_NORM[tSel.value],
     preset: PRESETS[sel.value],
     assist: el("assistToggle").checked,
     ghost: el("ghostToggle").checked,
@@ -364,8 +434,9 @@ el("btnEstop").addEventListener("click", () => {{
 el("btnExport").addEventListener("click", () => {{
   const p = getParams();
   const payload = {{
-    exported_by: "gait-robotics-skills v1.9.0 interactive simulator",
+    exported_by: "gait-robotics-skills v1.10.0 interactive simulator",
     disorder: p.disorder,
+    terrain: p.terrain,
     assist_enabled: p.assist,
     anthropometry: {{ height_m: p.height, mass_kg: p.mass, pelvis_width_m: p.pelvis, thigh_len_m: p.thigh, shank_len_m: p.shank, foot_len_m: p.foot }},
     control: {{ assist_gain: p.gain, cadence_hz: p.cadence, torque_limit_nm: p.torqueLim, fallback: p.preset.fallback }},
@@ -422,12 +493,12 @@ function stepAndRender() {{
     }}
   }}
 
-  const refH = interpNorm("hip", state.phase);
-  const refK = interpNorm("knee", state.phase);
-  const refA = interpNorm("ankle", state.phase);
-  const refH_R = interpNorm("hip", state.phase + 0.5);
-  const refK_R = interpNorm("knee", state.phase + 0.5);
-  const refA_R = interpNorm("ankle", state.phase + 0.5);
+  const refH = interpNorm("hip", state.phase, p.terrain);
+  const refK = interpNorm("knee", state.phase, p.terrain);
+  const refA = interpNorm("ankle", state.phase, p.terrain);
+  const refH_R = interpNorm("hip", state.phase + 0.5, p.terrain);
+  const refK_R = interpNorm("knee", state.phase + 0.5, p.terrain);
+  const refA_R = interpNorm("ankle", state.phase + 0.5, p.terrain);
 
   const spasmDeg = (state.spasmTimer > 0) ? 14 * Math.sin(state.t * 28) : 0;
   const pushDeg = (state.pushTimer > 0) ? 12 * (state.pushForce / 120) : 0;
@@ -462,7 +533,7 @@ function stepAndRender() {{
     // Torque scales with mass, height lever arm, and assist gain + perturbation
     const massScale = p.mass / 70.0;
     const leverScale = (p.thigh + p.shank) / 0.85;
-    const rawTau = p.assist ? (Math.abs(refH - actH) * 2.2 + 18 * p.gain * massScale * leverScale + (state.pushTimer > 0 ? 22 : 0) + Math.abs(spasmDeg) * 0.9) * (0.4 + 0.6 * Math.abs(Math.sin(state.phase * Math.PI * 2))) : 0;
+    const rawTau = p.assist ? (Math.abs(refH - actH) * 2.2 + 18 * p.gain * massScale * leverScale * p.terrainSpec.torque_scale + (state.pushTimer > 0 ? 22 : 0) + Math.abs(spasmDeg) * 0.9) * (0.4 + 0.6 * Math.abs(Math.sin(state.phase * Math.PI * 2))) : 0;
     tauCmd = Math.min(p.torqueLim, rawTau);
   }}
 
@@ -483,7 +554,8 @@ function stepAndRender() {{
   state.comX = 0.03 * Math.sin(state.phase * Math.PI * 4) + (state.pushTimer > 0 ? 0.055 : 0);
   state.zmpX = state.comX + (state.pushTimer > 0 ? 0.065 : 0);
 
-  const instPower = state.estop ? 8 : Math.round(p.preset.power_base_w * (p.mass / 70) * (p.assist ? (0.4 + 0.6 * p.gain) : 0.12) + tauCmd * 1.1);
+  const basePower = p.preset.power_base_w * p.terrainSpec.torque_scale;
+  const instPower = state.estop ? 8 : Math.round(basePower * (p.mass / 70) * (p.assist ? (0.4 + 0.6 * p.gain) : 0.12) + tauCmd * 1.1);
   const batWh = p.preset.mode === "complete_sci" ? 576 : 190;
   const runtimeH = (batWh * 0.85) / Math.max(instPower, 10);
   state.tempC = state.tempC * 0.992 + (30.5 + instPower * 0.032) * 0.008;
@@ -496,7 +568,7 @@ function stepAndRender() {{
   // Update KPIs & Safety badge
   el("kpiRmse").textContent = rmse.toFixed(1) + "°";
   el("kpiTorque").textContent = tauCmd.toFixed(1) + " Nm";
-  el("kpiPower").textContent = instPower + " W";
+  el("kpiPower").textContent = p.terrainSpec.regen && !state.estop ? ("-" + Math.round(instPower * 0.45) + " W REGEN") : (instPower + " W");
   el("kpiRuntime").textContent = runtimeH.toFixed(1) + " h";
   el("kpiTemp").textContent = state.tempC.toFixed(1) + "°C";
   const badge = el("safetyBadge");
@@ -519,13 +591,39 @@ function stepAndRender() {{
   const trunkPx = Math.max(85, (p.height - p.thigh - p.shank - 0.08) * scale * 0.65);
   const hipX = 330 + state.comX * 140, hipY = groundY - (thighPx + shankPx) * 0.96;
 
-  // Moving treadmill floor
-  ctx.strokeStyle = "#334155"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(20, groundY); ctx.lineTo(cs.width - 20, groundY); ctx.stroke();
-  const offset = (state.t * p.cadence * 120) % 40;
-  ctx.strokeStyle = "#1e293b";
-  for (let x = 20 - offset; x < cs.width - 20; x += 40) {{
-    ctx.beginPath(); ctx.moveTo(x, groundY); ctx.lineTo(x - 10, groundY + 14); ctx.stroke();
+  // Terrain-matched moving ground (level / ramp ±8° / stairs)
+  ctx.strokeStyle = "#334155"; ctx.lineWidth = 2.5;
+  const offset = (state.t * p.cadence * 120) % 60;
+  if (p.terrain === "stair_ascent" || p.terrain === "stair_descent") {{
+    const dir = p.terrain === "stair_ascent" ? -1 : 1;
+    ctx.beginPath();
+    const tread = 56, riser = 20;
+    for (let i = -3; i < 16; i++) {{
+      const sx = i * tread - offset + 20;
+      const sy = groundY + dir * (i - 5) * riser;
+      if (i === -3) ctx.moveTo(sx, sy);
+      ctx.lineTo(sx + tread, sy);
+      ctx.lineTo(sx + tread, sy + dir * riser);
+    }}
+    ctx.stroke();
+  }} else if (p.terrain === "ramp_ascent" || p.terrain === "ramp_descent") {{
+    const dir = p.terrain === "ramp_ascent" ? -1 : 1;
+    const slopeTan = Math.tan(8 * Math.PI / 180) * dir;
+    ctx.beginPath();
+    ctx.moveTo(20, groundY - slopeTan * (hipX - 20));
+    ctx.lineTo(cs.width - 20, groundY + slopeTan * (cs.width - 20 - hipX));
+    ctx.stroke();
+    ctx.strokeStyle = "#1e293b";
+    for (let x = 20 - (offset % 40); x < cs.width - 20; x += 40) {{
+      const gy = groundY + slopeTan * (x - hipX);
+      ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x - 10, gy + 14); ctx.stroke();
+    }}
+  }} else {{
+    ctx.beginPath(); ctx.moveTo(20, groundY); ctx.lineTo(cs.width - 20, groundY); ctx.stroke();
+    ctx.strokeStyle = "#1e293b";
+    for (let x = 20 - (offset % 40); x < cs.width - 20; x += 40) {{
+      ctx.beginPath(); ctx.moveTo(x, groundY); ctx.lineTo(x - 10, groundY + 14); ctx.stroke();
+    }}
   }}
 
   // Push force arrow
@@ -645,27 +743,31 @@ requestAnimationFrame(stepAndRender);
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate offline interactive HTML5 gait-robot simulator")
     parser.add_argument("--disorder", choices=list(DISORDER_PRESETS.keys()), default="complete_sci")
+    parser.add_argument("--terrain", choices=list(TERRAIN_PRESETS.keys()), default="level_walk")
     parser.add_argument("--out", type=str, default=None, help="Output HTML file path")
     parser.add_argument("--demo", action="store_true", help="Print JSON metadata summary without writing file")
     args = parser.parse_args()
 
     if args.demo:
-        html = build_simulator_html(args.disorder)
+        html = build_simulator_html(args.disorder, args.terrain)
         print(json.dumps({
             "disorder": args.disorder,
+            "terrain": args.terrain,
             "num_presets": len(DISORDER_PRESETS),
+            "num_terrains": len(TERRAIN_PRESETS),
             "html_bytes": len(html.encode("utf-8")),
             "offline_zero_cdn": ("http://" not in html and "https://" not in html),
         }, indent=2))
         return
 
     if args.out:
-        html = build_simulator_html(args.disorder)
+        html = build_simulator_html(args.disorder, args.terrain)
         out_path = pathlib.Path(args.out)
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(html, encoding="utf-8")
         print(json.dumps({
             "disorder": args.disorder,
+            "terrain": args.terrain,
             "output_path": str(out_path),
             "html_bytes": len(html.encode("utf-8")),
             "offline_zero_cdn": ("http://" not in html and "https://" not in html),

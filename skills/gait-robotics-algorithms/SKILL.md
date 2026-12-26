@@ -23,9 +23,13 @@ To help users generate ready-to-run **normal-gait correction software** for any 
 # List all 6 supported disorders and synthesized control laws
 python3 scripts/generate_gait_software.py --list-disorders
 
-# Generate full runnable bundle with explicit patient anthropometry (optional overrides)
+# List all 5 supported locomotion terrains (level walk, ramp up/down, stair up/down)
+python3 scripts/generate_gait_software.py --list-terrains
+
+# Generate full multi-terrain runnable bundle with explicit patient anthropometry
 python3 scripts/generate_gait_software.py \
-  --disorder complete_sci --height 1.72 --mass 70 \
+  --disorder complete_sci --terrain multi_terrain --slope-deg 8.0 --stair-riser-m 0.175 \
+  --height 1.72 --mass 70 \
   --pelvis-width 0.35 --thigh-len 0.43 --shank-len 0.42 \
   --ankle-height 0.07 --foot-len 0.27 --foot-width 0.10 \
   --include-ros2 --out-dir ./my_sci_robot
@@ -34,7 +38,7 @@ python3 scripts/generate_gait_software.py \
 python3 scripts/generate_gait_software.py --disorder foot_drop --demo
 ```
 
-Each generated bundle includes a standalone zero-dependency `python/normal_gait_controller.py --simulate` comparing **Unassisted Pathological Walk** vs **Robot-Assisted Normal-Gait Correction** (DOB + impedance/CTC + Ames HOCBF + IEC 80601-2-78 safety limits), plus warning-clean **C++20** and **C99** headers and optional 13-file **ROS 2 `ros2_control`** package.
+Each generated bundle includes a standalone zero-dependency `python/normal_gait_controller.py --simulate --terrain all` comparing **Unassisted Pathological Walk** vs **Robot-Assisted Normal-Gait Correction** across **level walking, ramp ascent/descent, and stair ascent/descent** (DOB + impedance/CTC + Ames HOCBF + IEC 80601-2-78 safety limits), plus warning-clean single-joint AND **C1-blended multi-terrain C++20 / C99** headers and optional 15-file **ROS 2 `ros2_control` + Gazebo Sim** package.
 
 ## 1. Impairment-to-Architecture Routing Matrix
 
@@ -83,6 +87,7 @@ Load only the reference file needed for the current task:
 - [references/06-safety-clinical-validation-and-stacks.md](./references/06-safety-clinical-validation-and-stacks.md) — IEC 80601-2-78 safety supervisor, clinical KPIs, Python/C++20 ROS 2/TypeScript templates.
 - [references/07-verified-references.md](./references/07-verified-references.md) — Verified DOI bibliography, standards, and textbooks.
 - [references/08-complete-sci-full-body-multijoint-architecture.md](./references/08-complete-sci-full-body-multijoint-architecture.md) — Whole-body 12-DOF complete-SCI architecture (waist/pelvis/hip 3DOF/thigh/knee/shank/ankle 2DOF/foot), anthropometric sensitivity, analytic 2-link IK, and coupled X+Y 3D-LIPM state machine.
+- [references/09-multi-terrain-walking-ramps-and-stairs.md](./references/09-multi-terrain-walking-ramps-and-stairs.md) — Multi-terrain locomotion (`level_walk`, `ramp_ascent`, `ramp_descent`, `stair_ascent`, `stair_descent`), gravitational/regen power equations, C1 cosine blending, MTC clearance & anti-buckle HOCBF.
 
 ## 4. Executable Verification Scripts
 
