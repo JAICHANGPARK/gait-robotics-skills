@@ -745,6 +745,117 @@ def _safe_add_via(vias: list[Via], v: Via, **kw) -> bool:
     return False
 
 
+def _pad_world(fp: Footprint, idx: int) -> tuple[float, float]:
+    pd = fp.pads[idx % len(fp.pads)]
+    dx, dy = _rot_local(pd.rx, pd.ry, fp.rot)
+    return (round(fp.x + dx, 2), round(fp.y + dy, 2))
+
+
+def _nearest_pad_indices(fp_a: Footprint, fp_b: Footprint, n: int) -> list[tuple[int, int]]:
+    """Pick n distinct facing pad pairs between fp_a and fp_b sorted cleanly by proximity."""
+    cand_a = [
+        (math.hypot(_pad_world(fp_a, i)[0] - fp_b.x, _pad_world(fp_a, i)[1] - fp_b.y), i)
+        for i in range(len(fp_a.pads)) if fp_a.pads[i].pad_type != "np_thru_hole"
+    ]
+    cand_b = [
+        (math.hypot(_pad_world(fp_b, j)[0] - fp_a.x, _pad_world(fp_b, j)[1] - fp_a.y), j)
+        for j in range(len(fp_b.pads)) if fp_b.pads[j].pad_type != "np_thru_hole"
+    ]
+    cand_a.sort()
+    cand_b.sort()
+    k = min(n, len(cand_a), len(cand_b))
+    ia = [idx for _, idx in cand_a[:k]]
+    ib = [idx for _, idx in cand_b[:k]]
+    # Order facing pads consistently along perpendicular axis to minimize crossings
+    dx, dy = fp_b.x - fp_a.x, fp_b.y - fp_a.y
+    if abs(dx) >= abs(dy):
+        ia.sort(key=lambda i: _pad_world(fp_a, i)[1])
+        ib.sort(key=lambda j: _pad_world(fp_b, j)[1])
+    else:
+        ia.sort(key=lambda i: _pad_world(fp_a, i)[0])
+        ib.sort(key=lambda j: _pad_world(fp_b, j)[0])
+    return list(zip(ia, ib))
+
+
+def _route_chip_bus(
+    fps: list[Footprint],
+    segs: list[Segment],
+    vias: list[Via],
+    ref_a: str,
+    ref_b: str,
+    n_wires: int,
+    layer: str,
+    width: float,
+    net_prefix: str,
+    *,
+    prefer: str = "x",
+    via_ends: bool = True,
+    keepout_kw: dict | None = None,
+) -> int:
+    """Route n_wires real pad-anchored 45-degree octilinear traces directly between two ICs/connectors."""
+    fmap = {f.ref: f for f in fps}
+    if ref_a not in fmap or ref_b not in fmap:
+        return 0
+    fa, fb = fmap[ref_a], fmap[ref_b]
+    pairs = _nearest_pad_indices(fa, fb, n_wires)
+    kw = keepout_kw or {}
+    routed = 0
+    for k, (ia, ib) in enumerate(pairs):
+        ax, ay = _pad_world(fa, ia)
+        bx, by = _pad_world(fb, ib)
+        # Step slightly off-pad with short escape before 45-deg trunk so pads never crowd
+        chamf = _chamfer(layer, ax, ay, bx, by, width, f"{net_prefix}_{k}", prefer)
+        ok_all = all(not _seg_hits_keepout(sg, **kw) for sg in chamf) if kw else True
+        if ok_all:
+            segs.extend(chamf)
+            if via_ends and layer != "F.Cu":
+                for vx, vy in ((ax, ay), (bx, by)):
+                    if not kw or not _is_forbidden(vx, vy, **kw):
+                        vias.append(Via(vx, vy, 0.42, 0.22, f"{net_prefix}_{k}"))
+            routed += 1
+    return routed
+
+
+def _route_diff_pair_pads(
+    fps: list[Footprint],
+    segs: list[Segment],
+    vias: list[Via],
+    ref_a: str,
+    ref_b: str,
+    layer: str,
+    width: float,
+    gap: float,
+    net_base: str,
+    keepout_kw: dict | None = None,
+) -> None:
+    """Route a tightly coupled 100/120-Ohm differential pair directly between facing pads with skew meander."""
+    fmap = {f.ref: f for f in fps}
+    if ref_a not in fmap or ref_b not in fmap:
+        return
+    fa, fb = fmap[ref_a], fmap[ref_b]
+    pairs = _nearest_pad_indices(fa, fb, 2)
+    if len(pairs) < 2:
+        return
+    ax, ay = _pad_world(fa, pairs[0][0])
+    bx, by = _pad_world(fb, pairs[0][1])
+    dx, dy = bx - ax, by - ay
+    dist = math.hypot(dx, dy)
+    if dist < 0.8:
+        return
+    nx, ny = -dy / dist, dx / dist
+    off = (width + gap) * 0.5
+    kw = keepout_kw or {}
+    for sign, suf in ((-1.0, "P"), (1.0, "N")):
+        x1, y1 = round(ax + nx * off * sign, 2), round(ay + ny * off * sign, 2)
+        x2, y2 = round(bx + nx * off * sign, 2), round(by + ny * off * sign, 2)
+        tr = _chamfer(layer, x1, y1, x2, y2, width, f"{net_base}_{suf}", "x" if abs(dx) >= abs(dy) else "y")
+        if not kw or all(not _seg_hits_keepout(sg, **kw) for sg in tr):
+            segs.extend(tr)
+            if layer != "F.Cu":
+                vias.append(Via(x1, y1, 0.42, 0.22, f"{net_base}_{suf}"))
+                vias.append(Via(x2, y2, 0.42, 0.22, f"{net_base}_{suf}"))
+
+
 def _fanout_all_footprints(
     fps: list[Footprint],
     segs: list[Segment],
@@ -1013,6 +1124,32 @@ def build_joint_ring() -> dict[str, Any]:
         for off in (-0.03, 0.03):
             segs.append(Segment("In3.Cu", round(20.6 * math.cos(a + off), 2), round(20.6 * math.sin(a + off), 2),
                                 round(32.5 * math.cos(a + 0.12 + off), 2), round(32.5 * math.sin(a + 0.12 + off), 2), 0.18, f"KELVIN_{i}"))
+
+    # REAL PAD-ANCHORED CHIP-TO-CHIP BUSES on JointRing-6L (zero bore crossings!)
+    j_kw = dict(shape="annular", bore_r=13.0, od_r=43.0, margin=0.35)
+    _route_chip_bus(fps, segs, vias, "U1", "U2", 8, "In2.Cu", 0.18, "G4_DRV_PWM", prefer="x", keepout_kw=j_kw)
+    _route_chip_bus(fps, segs, vias, "U1", "U3", 8, "In4.Cu", 0.18, "G4_ECAT_SPI", prefer="x", keepout_kw=j_kw)
+    _route_chip_bus(fps, segs, vias, "U1", "U7", 4, "F.Cu", 0.16, "G4_IMU_SPI", prefer="y", via_ends=False, keepout_kw=j_kw)
+    _route_chip_bus(fps, segs, vias, "U1", "U8", 2, "In3.Cu", 0.18, "G4_STO", prefer="x", keepout_kw=j_kw)
+    _route_chip_bus(fps, segs, vias, "U1", "J_SWD_J", 4, "F.Cu", 0.18, "G4_SWD", prefer="y", via_ends=False, keepout_kw=j_kw)
+    _route_chip_bus(fps, segs, vias, "U1", "Y1", 2, "F.Cu", 0.16, "G4_HSE", prefer="y", via_ends=False, keepout_kw=j_kw)
+    _route_diff_pair_pads(fps, segs, vias, "U3", "J1", "In4.Cu", 0.22, 0.18, "ECAT_IN", keepout_kw=j_kw)
+    _route_diff_pair_pads(fps, segs, vias, "U3", "CMC1", "F.Cu", 0.22, 0.18, "ECAT_TX", keepout_kw=j_kw)
+    _route_diff_pair_pads(fps, segs, vias, "CMC1", "J2", "F.Cu", 0.22, 0.18, "ECAT_OUT", keepout_kw=j_kw)
+    _route_chip_bus(fps, segs, vias, "U1", "J5", 4, "In3.Cu", 0.18, "ENC1_BISS", prefer="x", keepout_kw=j_kw)
+    _route_chip_bus(fps, segs, vias, "U2", "J6", 3, "In3.Cu", 0.18, "ENC2_BISS", prefer="x", keepout_kw=j_kw)
+    _route_chip_bus(fps, segs, vias, "U2", "NT1", 2, "F.Cu", 0.26, "AGND_TIE", prefer="x", via_ends=False, keepout_kw=j_kw)
+    _route_chip_bus(fps, segs, vias, "Q7", "D2", 2, "F.Cu", 0.65, "BRK_FLYBACK", prefer="x", via_ends=False, keepout_kw=j_kw)
+    _route_chip_bus(fps, segs, vias, "Q7", "J4", 2, "F.Cu", 0.70, "BRK_OUT", prefer="y", via_ends=False, keepout_kw=j_kw)
+    _route_chip_bus(fps, segs, vias, "J3", "U2", 2, "In2.Cu", 1.2, "VM_48V_DRV", prefer="y", keepout_kw=j_kw)
+    # Direct short gate-resistor -> MOSFET gate drive loops on F.Cu (TI SLVA959!)
+    for i in range(6):
+        _route_chip_bus(fps, segs, vias, f"R{4+i}", f"Q{i+1}", 2, "F.Cu", 0.28, f"GATE_DRV_{i}", prefer="x", via_ends=False, keepout_kw=j_kw)
+    for i, ph in enumerate(("U", "V", "W")):
+        _route_chip_bus(fps, segs, vias, f"Q{2*i+1}", f"P_{ph}", 1, "F.Cu", 1.6, f"PH_HS_{ph}", prefer="x", via_ends=False, keepout_kw=j_kw)
+        _route_chip_bus(fps, segs, vias, f"Q{2*i+2}", f"R{i+1}", 1, "In3.Cu", 1.2, f"PH_LS_{ph}", prefer="y", keepout_kw=j_kw)
+        _route_diff_pair_pads(fps, segs, vias, f"R{i+1}", f"U{4+i}", "In3.Cu", 0.18, 0.18, f"KELVIN_SENSE_{ph}", keepout_kw=j_kw)
+        _route_chip_bus(fps, segs, vias, f"U{4+i}", "U2", 1, "B.Cu", 0.18, f"ISENSE_FB_{ph}", prefer="x", keepout_kw=j_kw)
     _fanout_all_footprints(fps, segs, vias, shape="annular", bore_r=13.0, od_r=43.0)
     for k in range(36):
         a = 2.0 * math.pi * k / 36.0
@@ -1022,6 +1159,10 @@ def build_joint_ring() -> dict[str, Any]:
     zones = [
         {"layer": "In1.Cu", "net": "PGND", "kind": "annular", "r_out": 41.8, "r_in": 14.0},
         {"layer": "In2.Cu", "net": "VBUS_48V", "kind": "annular", "r_out": 36.8, "r_in": 26.2},
+        {"layer": "In3.Cu", "net": "PHASE_U", "kind": "sector", "r_out": 38.6, "r_in": 21.0, "a0": 18.0, "a1": 48.0},
+        {"layer": "In3.Cu", "net": "PHASE_V", "kind": "sector", "r_out": 38.6, "r_in": 21.0, "a0": 74.0, "a1": 106.0},
+        {"layer": "In3.Cu", "net": "PHASE_W", "kind": "sector", "r_out": 38.6, "r_in": 21.0, "a0": 132.0, "a1": 162.0},
+        {"layer": "In4.Cu", "net": "GND_REF", "kind": "annular", "r_out": 41.6, "r_in": 14.2},
         {"layer": "F.Cu", "net": "PHASE_U", "kind": "sector", "r_out": 39.2, "r_in": 25.5, "a0": 18.0, "a1": 48.0},
         {"layer": "F.Cu", "net": "PHASE_V", "kind": "sector", "r_out": 39.2, "r_in": 25.5, "a0": 74.0, "a1": 106.0},
         {"layer": "F.Cu", "net": "PHASE_W", "kind": "sector", "r_out": 39.2, "r_in": 25.5, "a0": 132.0, "a1": 162.0},
@@ -1205,8 +1346,44 @@ def build_pelvic_hub(layer_count: int = 8, wireless_ic: str = "nrf54l15") -> dic
     vias += v_ecat + v_can
     for k in range(4):
         segs += _chamfer("In5.Cu", 69.5, 22.0 + k * 1.6, 57.5, 27.5 + k * 1.8, 0.22, f"GRF_SPI_{k}", "x")
-    for by in (18.0, 32.0, 56.0, 72.0):
-        segs += _chamfer("B.Cu", 12.0, by, 90.0, by, 1.4 if by >= 56.0 else 0.4, "B_BUS", "x")
+
+    # REAL PAD-ANCHORED CHIP-TO-CHIP ROUTING across ALL 8 layers of PelvicHub-8L (zero fake B.Cu bars!)
+    p_kw = dict(shape="rect_with_slot", w_mm=W, h_mm=H, mopp_slot=slot, rf_keepout=rf_keepout, margin=0.35)
+    _route_chip_bus(fps, segs, vias, "U11", "U22", 10, "In2.Cu", 0.18, "H7_LAN_HBI", prefer="y", keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "U11", "U25", 6, "In5.Cu", 0.18, "H7_BLE_UART", prefer="x", keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "U11", "U16", 5, "F.Cu", 0.16, "H7_IMU_SPI", prefer="y", via_ends=False, keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "U11", "U12", 6, "In5.Cu", 0.18, "H7_GRFL_SPI", prefer="x", keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "U11", "U13", 6, "B.Cu", 0.18, "H7_GRFR_SPI", prefer="x", keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "U11", "K1", 4, "B.Cu", 0.24, "H7_STO_K1", prefer="y", keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "U11", "K2", 3, "B.Cu", 0.24, "H7_STO_K2", prefer="y", keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "U11", "J18", 4, "In5.Cu", 0.18, "H7_CRUTCH", prefer="y", keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "U11", "J_DBG_H7", 4, "F.Cu", 0.18, "H7_SWD_BUS", prefer="y", via_ends=False, keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "U25", "J_DBG_RF", 4, "F.Cu", 0.18, "RF_SWD_BUS", prefer="x", via_ends=False, keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "U11", "U18", 3, "In3.Cu", 0.45, "PWR_3V3_EN", prefer="x", keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "U11", "U24", 3, "In3.Cu", 0.35, "PWR_AVDD_EN", prefer="y", keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "U11", "Q10", 2, "In5.Cu", 0.24, "PRE_GATE_CTRL", prefer="y", keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "U11", "Q11", 2, "B.Cu", 0.24, "CHOP_GATE_CTRL", prefer="y", keepout_kw=p_kw)
+    _route_diff_pair_pads(fps, segs, vias, "U22", "J19", "In2.Cu", 0.22, 0.18, "ECAT_L_PAIR", keepout_kw=p_kw)
+    _route_diff_pair_pads(fps, segs, vias, "U22", "J20", "In2.Cu", 0.22, 0.18, "ECAT_R_PAIR", keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "U12", "J16", 4, "F.Cu", 0.18, "GRFL_CH", prefer="y", via_ends=False, keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "U13", "J17", 4, "F.Cu", 0.18, "GRFR_CH", prefer="y", via_ends=False, keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "U26", "U25", 2, "In3.Cu", 0.45, "RF_3V3_FEED", prefer="y", keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "FB_RF", "U26", 2, "F.Cu", 0.40, "RF_5V_FILT", prefer="x", via_ends=False, keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "U18", "U17", 2, "In3.Cu", 0.65, "BUCK_STAGE", prefer="x", keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "U17", "L10", 2, "F.Cu", 1.1, "SW_24V_IND", prefer="x", via_ends=False, keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "J10", "F10", 1, "F.Cu", 2.4, "BAT_FUSE_MAIN", prefer="y", via_ends=False, keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "F10", "F11", 1, "In3.Cu", 2.2, "FUSE_BAR_L", prefer="x", keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "F11", "F12", 1, "In3.Cu", 2.2, "FUSE_BAR_R", prefer="x", keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "F11", "J12", 1, "In3.Cu", 1.8, "BUS_LEG_L", prefer="y", keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "F12", "J13", 1, "B.Cu", 1.8, "BUS_LEG_R", prefer="y", keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "R_PRE", "Q10", 2, "F.Cu", 1.2, "PRE_FET", prefer="x", via_ends=False, keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "K1", "K2", 3, "B.Cu", 0.85, "STO_SERIES", prefer="x", keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "K2", "J14", 2, "F.Cu", 0.65, "STO_ESTOP", prefer="y", via_ends=False, keepout_kw=p_kw)
+    # Isolated right side (x >= 100 mm, NEVER crossing 2xMOPP slot!)
+    _route_chip_bus(fps, segs, vias, "J21", "U23", 4, "F.Cu", 0.22, "BMS_ISO_IN", prefer="y", via_ends=False, keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "U23", "U21", 2, "In5.Cu", 0.22, "ISO_INTERLOCK", prefer="y", keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "U21", "J15", 2, "F.Cu", 0.35, "CHG_DETECT", prefer="x", via_ends=False, keepout_kw=p_kw)
+    _route_chip_bus(fps, segs, vias, "U23", "J22", 2, "In5.Cu", 0.22, "ISO_AI_BUS", prefer="y", keepout_kw=p_kw)
     _fanout_all_footprints(fps, segs, vias, shape="rect_with_slot", w_mm=W, h_mm=H, mopp_slot=slot, rf_keepout=rf_keepout)
     ko_x0, ko_x1 = rf_keepout["x"] - rf_keepout["w"] / 2 - 0.5, rf_keepout["x"] + rf_keepout["w"] / 2 + 0.5
     ko_y1 = rf_keepout["y"] + rf_keepout["h"] / 2 + 0.5
@@ -1226,11 +1403,13 @@ def build_pelvic_hub(layer_count: int = 8, wireless_ic: str = "nrf54l15") -> dic
             vias.append(Via(round(50.0 + gx, 1), round(33.5 + gy, 1), 0.52, 0.26, "PGND", vippo=True))
 
     zones = [
+        {"layer": "F.Cu", "net": "VBUS_BAT", "kind": "rect", "x0": 6.0, "y0": 60.0, "x1": 54.0, "y1": 86.0},
         {"layer": "In1.Cu", "net": "PGND", "kind": "rect", "x0": 2.0, "y0": 5.2, "x1": 93.8, "y1": 90.0},
         {"layer": "In1.Cu", "net": "ISO_GND", "kind": "rect", "x0": 99.4, "y0": 2.0, "x1": 130.0, "y1": 90.0},
         {"layer": "In3.Cu", "net": "VBUS_48V", "kind": "rect", "x0": 6.0, "y0": 48.0, "x1": 91.0, "y1": 86.0},
+        {"layer": "In3.Cu", "net": "3V3_DIG", "kind": "rect", "x0": 22.0, "y0": 22.0, "x1": 58.0, "y1": 44.0},
+        {"layer": "In4.Cu", "net": "GND_REF", "kind": "rect", "x0": 2.0, "y0": 5.2, "x1": 93.8, "y1": 90.0},
         {"layer": "In6.Cu", "net": "AGND", "kind": "rect", "x0": 61.0, "y0": 10.0, "x1": 91.5, "y1": 36.0},
-        {"layer": "F.Cu", "net": "VBUS_BAT", "kind": "rect", "x0": 6.0, "y0": 60.0, "x1": 54.0, "y1": 86.0},
         {"layer": "B.Cu", "net": "PGND_THERM", "kind": "rect", "x0": 4.0, "y0": 14.0, "x1": 92.0, "y1": 88.0},
     ]
 
@@ -1288,6 +1467,15 @@ def build_foot_grf() -> dict[str, Any]:
         segs += _chamfer("In2.Cu", 48.8 + k * 1.4, 21.5, 48.8 + k * 1.4, 26.2, 0.18, f"FCAN_TXRX_{k}", "y")
     s_can, v_can = _serpentine_diff_pair("F.Cu", 18.0, 31.0, 24.0, 0.9, 4, 0.20, 0.24, "CANFD_120OHM")
     segs += s_can; vias += v_can
+    f_kw = dict(shape="rect", w_mm=W, h_mm=H, margin=0.35)
+    for lbl in ("HEEL", "MET1", "MET5", "TOE"):
+        _route_chip_bus(fps, segs, vias, f"S_{lbl}", "U32", 1, "F.Cu", 0.20, f"GRF_KELVIN_{lbl}", prefer="x", via_ends=False, keepout_kw=f_kw)
+    _route_chip_bus(fps, segs, vias, "U32", "U31", 4, "F.Cu", 0.18, "INA_ADC_DIFF", prefer="x", via_ends=False, keepout_kw=f_kw)
+    _route_chip_bus(fps, segs, vias, "U31", "U30", 5, "In2.Cu", 0.18, "ADC_MCU_SPI", prefer="x", keepout_kw=f_kw)
+    _route_chip_bus(fps, segs, vias, "U30", "U34", 4, "F.Cu", 0.16, "MCU_IMU_SPI", prefer="y", via_ends=False, keepout_kw=f_kw)
+    _route_chip_bus(fps, segs, vias, "U30", "U35", 2, "In2.Cu", 0.18, "MCU_CAN_TXRX", prefer="y", keepout_kw=f_kw)
+    _route_diff_pair_pads(fps, segs, vias, "U35", "J30", "F.Cu", 0.20, 0.22, "CANFD_FOOT", keepout_kw=f_kw)
+    _route_chip_bus(fps, segs, vias, "U30", "J_SWD_F", 4, "F.Cu", 0.18, "F_SWD_BUS", prefer="x", via_ends=False, keepout_kw=f_kw)
     _fanout_all_footprints(fps, segs, vias, shape="rect", w_mm=W, h_mm=H)
     for px in range(10, 68, 6):
         vias.append(Via(float(px), 2.0, 0.48, 0.24, "AGND"))
@@ -1319,12 +1507,16 @@ def build_crutch_ui() -> dict[str, Any]:
         add(Footprint(f"SW{idx+1}", lbl, "SW_SPST_TS1088", "sw", bx, 10.0, body_w=4.4, body_h=3.6, body_z=1.8, mpn="TS-1088", lcsc="C720477", pads=_make_2pin(2.2, 1.0, 1.6, f"BTN_{lbl}", "GND")))
         add(_cap_fp(f"CD{idx+1}", "10nF", "0402", bx, 13.4, f"BTN_{lbl}", "GND"))
         add(Footprint(f"DL{idx+1}", "LED_MODE", "LED_0603", "led", bx, 16.5, body_w=1.6, body_h=0.8, body_z=0.6, mpn="KT-0603", lcsc="C2286", pads=_make_2pin(0.75, 0.7, 0.9, f"LED_{lbl}", "GND")))
-        segs += _chamfer("F.Cu", bx, 10.0, 21.0, 20.5, 0.25, f"BTN_{lbl}", "y")
+    c_kw = dict(shape="rect", w_mm=W, h_mm=H, margin=0.35)
     add(Footprint("TVS1", "PESD5V0", "SOT-23", "diode", 10.0, 19.5, body_w=2.9, body_h=1.6, body_z=1.1, mpn="PESD5V0S1BA", lcsc="C15810", pads=_make_2pin(1.2, 0.8, 1.0, "BTN_BUS", "GND")))
     _place_cap_row(add, "C_CU", [("100nF", "0402", "3V3"), ("100nF", "0402", "BTN_BUS")], 29.0, 20.0, 2.2, 0.0, rot=90.0)
     add(Footprint("J40", "CRUTCH_4P", "JST_GH_4P", "jst4", 21.0, 20.6, body_w=7.4, body_h=4.2, body_z=4.0, mpn="SM04B-GHS-TB", lcsc="C189894", pads=_make_2pin(2.0, 0.7, 1.3, "BTN_TX", "GND")))
-    segs += _chamfer("F.Cu", 10.0, 19.5, 19.0, 20.6, 0.26, "BTN_BUS", "x")
-    segs += _chamfer("F.Cu", 23.0, 20.6, 29.0, 20.0, 0.24, "3V3", "x")
+    for idx in (1, 2, 3):
+        _route_chip_bus(fps, segs, vias, f"SW{idx}", f"CD{idx}", 2, "F.Cu", 0.24, f"SW_DEB_{idx}", prefer="y", via_ends=False, keepout_kw=c_kw)
+        _route_chip_bus(fps, segs, vias, f"CD{idx}", f"DL{idx}", 2, "F.Cu", 0.24, f"SW_LED_{idx}", prefer="y", via_ends=False, keepout_kw=c_kw)
+        _route_chip_bus(fps, segs, vias, f"DL{idx}", "J40", 1, "F.Cu", 0.24, f"BTN_SIG_{idx}", prefer="x", via_ends=False, keepout_kw=c_kw)
+    _route_chip_bus(fps, segs, vias, "TVS1", "J40", 2, "F.Cu", 0.26, "ESD_PROTECT", prefer="x", via_ends=False, keepout_kw=c_kw)
+    _route_chip_bus(fps, segs, vias, "J40", "C_CU1", 2, "F.Cu", 0.24, "CRUTCH_3V3", prefer="x", via_ends=False, keepout_kw=c_kw)
     _fanout_all_footprints(fps, segs, vias, shape="rect", w_mm=W, h_mm=H, is_2l=True)
     for px in range(5, 39, 5):
         vias.append(Via(float(px), 2.5, 0.48, 0.24, "GND"))

@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.27.0-06B6D4?style=flat-square" alt="Version v1.27.0" />
+  <img src="https://img.shields.io/badge/version-v1.28.0-06B6D4?style=flat-square" alt="Version v1.28.0" />
   <img src="https://img.shields.io/badge/skills-18%20Full--Stack-0EA5E9?style=flat-square" alt="18 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-173%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="173 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-180%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="180 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -49,31 +49,38 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo_motor_actuator_driver.gif" alt="중공축 QDD BLDC 모터 · 10:1 유성감속기 · 24V 브레이크 · JointRing-6L FOC 드라이버 분해/조립 3D" width="840" />
+  <img src="assets/demo_motor_actuator_driver.gif" alt="실제 OpenCASCADE B-Rep ASM-200A 중공축 QDD 액추에이터(102 솔리드), 크로스롤러 베어링, 유성기어 & FOC 드라이버" width="840" />
 </p>
 <p align="center">
-  <sub><strong>중공축 QDD 모터 · 감속기 · 브레이크 · 모터드라이버 (Blender PBR + FOC 텔레메트리)</strong>: <code>Ø90/Ø26 mm</code> 분해조립(<code>Al 7075-T651</code> 플랜지 · <code>10:1</code> 유성기어 · 18슬롯 동선 스테이터 · <code>24 V</code> 홀딩 브레이크 · 체결 <code>JointRing-6L</code> PCB) + <strong>40 kHz SVPWM(<code>±50 A pk</code>)</strong> · <strong>Faraday <code>L·dI/dt</code> 스너버 감쇠</strong>(<code>65.0 V &lt; 85 V</code>, <code>T_j = 39.8 °C</code>).</sub>
+  <sub><strong>실제 B-Rep 중공축 QDD 액추에이터 (<code>asm200_qdd_joint_actuator.step</code> · Build123d / OpenCASCADE + Blender 5.3 PBR)</strong>: <strong>유효 솔리드 <code>102</code>개</strong>(냉각핀 <code>24</code> · <code>RB9016</code> ±45° 크로스롤러 · <code>Z=54/30/12</code> 유성기어 · <code>PCD52</code> <code>M5</code> 플랜지+<code>Ø4</code> 다웰 · <code>2× Ti-6Al-4V</code> ROM 스톱 · <code>24 V</code> 브레이크 · <code>JointRing-6L</code> · PC/ABS 쉘+EPDM O-링) + <strong>40 kHz SVPWM</strong> · <strong>Faraday 스너버</strong>(<code>65.0 V &lt; 85 V</code>).</sub>
 </p>
 
 <p align="center">
-  <img src="assets/demo_circuit_pcb_artwork.gif" alt="17-PCB GaitExo-17PCB-Suite-v4 (8L/6L/4L/2L) A3 회로도 · KiCad 9 스타일 다층 2D PCB 아트워크 · 화이트 스튜디오 Blender 3D 렌더" width="840" />
+  <img src="assets/demo_circuit_pcb_artwork.gif" alt="17-PCB GaitExo-17PCB-Suite-v5 (8L/6L/4L/2L) A3 회로도 · 패드 기준 칩-투-칩 2D PCB 아트워크 · Blender 3D 렌더" width="840" />
 </p>
 <p align="center">
-  <sub><strong>17-PCB 임상 보행외골격 풀스택 EDA 스위트 (<code>full_eda_board_generator.py</code>)</strong>: 화이트 <strong>A3 회로도 3장</strong> (<code>PelvicHub-8L ×1</code> + <code>JointRing-6L ×12</code> + <code>FootGRF-4L ×2</code> + <code>CrutchUI-2L ×2</code>) · <strong><code>15× ICM-42688-P</code> IMU</strong> · <strong><code>16× TC2030-IDC-NL</code> SWD 포고핀</strong> · <strong>BLE 6.0/6.2 <code>nRF54L15</code> (<code>NORA-B206-10B</code> · <code>ESP32-C5</code> 옵션)</strong> <code>50.4 Ω CPWG</code>/안테나 Keepout · <strong>고유 <code>153</code> / 총 <code>794</code>개 PDN 커패시터</strong> · <strong><code>1,648</code> 실배선 · <code>1,007</code> 비아 · <code>16</code> 구리 푸어</strong> → <strong>KiCad 9 스타일 2D &amp; Blender 3D 상·하면 플립</strong> (<code>279</code> 풋프린트 · <code>105× VIPPO</code> · 기하 DRC <code>0 / Unrouted 0</code>).</sub>
+  <sub><strong>17-PCB 임상 보행외골격 풀스택 EDA 스위트 (<code>full_eda_board_generator.py</code>)</strong>: 화이트 <strong>A3 회로도 3장</strong> · <strong><code>15× ICM-42688-P</code></strong> · <strong><code>16× TC2030</code> SWD 포고핀</strong> · <strong>BLE 6.0/6.2 <code>nRF54L15</code> (<code>ESP32-C5</code> 옵션)</strong> · <strong><code>153/794</code>개 PDN 커패시터</strong> · <strong><code>2,012</code> 패드 기준 칩-투-칩 배선 · <code>1,225</code> 비아 · <code>22</code> 구리 푸어</strong> → <strong>Blender 3D ENIG 플립</strong>(<code>279</code> FP · 기하 DRC <code>0 / Unrouted 0</code>).</sub>
+</p>
+
+<p align="center">
+  <img src="assets/pcb_layer_by_layer_breakdown.png" alt="PCB 레이어별 구리 아트워크 상세 분해도: PelvicHub-8L 전 8층 & JointRing-6L 전 6층" width="880" />
+</p>
+<p align="center">
+  <sub><strong>PCB 레이어별 구리 아트워크 상세 분해도</strong>: 상단 — <strong><code>PelvicHub-8L</code> 전 8층</strong> (<code>F.Cu</code> / <code>In1</code> 분할 <code>PGND+ISO_GND</code> / <code>In2</code> <code>H7↔LAN9252</code> HBI &amp; <code>100 Ω</code> EtherCAT / <code>In3</code> 분할 <code>48V+3V3</code> / <code>In4</code> GND 쉴드 / <code>In5</code> BLE UART·GRF SPI / <code>In6</code> 스타접지 <code>AGND</code> / <code>B.Cu</code> 방열·STO). 하단 — <strong><code>JointRing-6L</code> 전 6층</strong> (TI SLVA959 게이트 루프 · 솔리드 GND · <code>48 V</code> 링 · <code>U/V/W</code> 위상+Kelvin · GND+EtherCAT · 방열).</sub>
 </p>
 
 <p align="center">
   <img src="assets/demo_per_board_circuits.gif" alt="개별 회로 기판 클로즈업 투어: PelvicHub-8L · JointRing-6L · FootGRF-4L · CrutchUI-2L" width="840" />
 </p>
 <p align="center">
-  <sub><strong>보드별 단독 클로즈업 투어 (KiCad 9 스타일 2D 패드·푸어·드릴 아트워크 + 솔로 Blender 3D)</strong>: <code>PelvicHub-8L</code>(<code>72</code> caps, <code>2× TC2030</code>, BLE 6.0 Keepout) · <code>JointRing-6L</code>(<code>56</code> caps, <code>Ø26 mm</code> 중공홀 동심 원호 배선) · <code>FootGRF-4L</code>(<code>20</code> caps, <code>SNR 102.4 dB</code>) · <code>CrutchUI-2L</code>(<code>5</code> caps, <code>PESD5V0</code> ESD).</sub>
+  <sub><strong>보드별 단독 클로즈업 투어 (KiCad 9 스타일 2D 패드·푸어·드릴 + 솔로 Blender 3D)</strong>: <code>PelvicHub-8L</code>(<code>799</code> 배선, <code>72</code> caps, <code>2× TC2030</code>) · <code>JointRing-6L</code>(<code>942</code> 배선, <code>56</code> caps, <code>Ø26 mm</code> 중공홀) · <code>FootGRF-4L</code>(<code>208</code> 배선, <code>20</code> caps) · <code>CrutchUI-2L</code>(<code>63</code> 배선, <code>5</code> caps).</sub>
 </p>
 
 <p align="center">
-  <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="착용형 3축 길이조절(골반·허벅지·종아리) 및 사출 UL 94 V-0 PC/ABS IP54 외장 쉘 CAD" width="840" />
+  <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="실제 OpenCASCADE B-Rep 1,981파츠 착용형 외골격 길이조절 & ASM-100 골반 IP54 분해조립 뷰" width="840" />
 </p>
 <p align="center">
-  <sub><strong>착용형 3축 길이조절 기구 &amp; 사출 IP54 외장 쉘 CAD (<code>wearable_sizing_enclosure_cad.py</code> + Blender PBR)</strong>: <code>155–195 cm</code> 체형 대응 실시간 텔레스코핑 조절(<strong>골반 <code>310–430 mm</code> · 허벅지 <code>360–480 mm</code> · 종아리 <code>340–460 mm</code></strong>, <code>Ø6 mm 17-4PH</code> 이중 전단 <code>SF 27.43×</code>, 좌굴 <code>SF 96.66×</code>) 및 <strong><code>UL 94 V-0 PC/ABS</code> IP54 분할 쉘</strong> · EPDM 가스켓(압착 <code>25.6%</code>) · <code>48 V</code> 카세트 · <code>PelvicHub-8L</code> 분해조립 뷰.</sub>
+  <sub><strong>실제 B-Rep 착용형 외골격 &amp; 1,981파츠 마스터 eBOM (<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>)</strong>: <strong><code>7</code>개 모듈 · <code>157</code> 고유 품번 · 총 <code>1,981</code>개 파츠 (ISO 체결품·리테이닝 <code>1,004</code>개) · <code>26.41 kg</code></strong> · <strong><code>155–195 cm</code> 3축 길이조절 스윕</strong> + <code>ASM-100</code> 사출 <code>UL 94 V-0 PC/ABS</code> IP54 골반 분해조립(<code>MGN12H</code> 레일 · <code>48 V</code> 카세트 · BLE 6.0 RF 윈도우 · EPDM O-링 · 황동 인서트 · <code>G10/GFRP</code> 갈바닉 절연).</sub>
 </p>
 
 <p align="center">
@@ -145,7 +152,7 @@ flowchart LR
 | 12 | **`gait-robot-vision-perception`** | 로봇 장착 **RGB-D/스테레오/ToF 카메라** FOV·프라이버시 설계, 깊이 기반 **계단/경사/장애물** 인식, 히스테리시스·IMU/FSR 폴백 | [SKILL.md](./skills/gait-robot-vision-perception/SKILL.md) |
 | 13 | **`gait-robot-rl-sim2real`** | **Sim-to-Real 강화학습**, pHRI/액추에이터/지형 **Domain Randomization**, Layer-0 **HOCBF·NaN/워치독 실드**, Zero-heap **C++20/C99 MLP** | [SKILL.md](./skills/gait-robot-rl-sim2real/SKILL.md) |
 | 14 | **`gait-robot-medical-certification`** | **식약처 MFDS / FDA 510(k) `PHL` / EU MDR** 인증 경로 + **16게이트 설계 갭 감사기** (`IEC 80601-2-78`, `ISO 10993`, `IEC 62304`, `524B` SBOM, AI PCCP) | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
-| 15 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** `10^7` 사이클 피로·갈바닉 검증기 + **eGaN vs Si MOSFET**, 중공축 내부배선 패키징·소싱 허브 | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
+| 15 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** 피로·갈바닉 검증기 + **eGaN vs Si**, 중공축 패키징 + **MISUMI Korea · Mouser KR · 디바이스마트 · 엘레파츠 부품 검색 & 6파일 PCB/HW BOM CSV 내보내기** | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
 | 16 | **`gait-robot-wireless-ble-mobile-control`** | **BLE 6.0/6.1/6.2 &amp; Wi-Fi 6 (`nRF54L15` / `ESP32-C5`, 구형 `nRF5340/nRF52840/ESP32-S3/C6` 옵션)**, `2.44 GHz` `50 Ω` RF 레이아웃·링크버짓, KiCad 회로도·GATT·**무동적할당 C99 안전 브리지** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
 | 17 | **`gait-robot-opensource-cad-cae-web3d`** | **12대 오픈소스 CAD/CAE/Web3D**(`SolidCraft`·`FreeCAD`·`CadQuery`·`build123d`·`OpenSCAD`·`Pyleecan`·`Elmer`·`CalculiX`·`Three.js`·`glTF Transform`·`meshoptimizer`·`Model Viewer`) + 축경 변경 간섭 전파 테스트 | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
 | 18 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` 크로스롤러 베어링(`ISO 281/76` `2M/dp`)**, 커스텀 모터 제작·**분해 SVG/SOP 도면**, 시중 모터(`AK80-9`·`RI70/80`·`Maxon`·`TQ ILM`·`Kollmorgen`) & **8게이트 드라이버 호환성** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
@@ -200,7 +207,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 문서 | 핵심 내용 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **18종 스킬 공식 명세서(`v1.27.0`)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **18종 스킬 공식 명세서(`v1.28.0`)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI(Miller 2016), 뇌졸중(Mehrholz 2020), 파킨슨 FOG(Kim 2024 *Nature Medicine*), 뇌성마비(Lerner 2017), Perera(2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins(2015), Browning(2007), **Mooney(2014) AF**, **Yandell(2017)** 인터페이스 손실, Luo(2024)까지 대사 절감 계보 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 공극 반경 스케일링, QDD/SEA 물리, **Näf(2019)** 정렬 오차 분류체계, Atalante·WalkON Suit |
@@ -299,7 +306,7 @@ git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPRO
   - **OpenAI Codex:** `$<스킬명>` (예: `$gait-robot-pcb-hardware-design`)
   - **Google Antigravity:** 대화 중 스킬명을 직접 언급하거나 `plugin.json` 추천 프롬프트 사용
 
-### 바로 복사해 쓰는 실전 프롬프트 6선
+### 바로 복사해 쓰는 실전 프롬프트 7선
 
 1. **성인 100 kg 완전마비(SCI) 풀스택 통합 설계**
    > "체중 100 kg, 신장 1.78 m 성인(골반폭 0.37 m, 허벅지 0.44 m, 종아리 0.43 m, 발 길이 0.28 m)용 전신 12-DOF 완전마비 보행재활 로봇을 설계해줘. C++20/C99/ROS 2 보행 제어 번들, 동일 치수 URDF/MJCF, 15S 배터리·AWG 하네스 설계와 4대 시나리오 시뮬레이션 검증까지 한 번에 뽑아줘."
@@ -319,13 +326,15 @@ git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPRO
    > "CadQuery/build123d/FreeCAD/OpenSCAD로 편집 가능한 중공축 모터 어셈블리를 부품명 분리·가정 라벨링해서 만들어주고, 축 지름 `+4 mm` 변경 간섭 전파 테스트, Pyleecan/CalculiX CAE 스타터, `gltf-transform`+`meshoptimizer` 최적화 스크립트, 시각 효과와 시뮬레이션을 분리한 Three.js + `<model-viewer>` 뷰어까지 9파일 번들로 뽑아줘."
 9. **관절 베어링 수명(`ISO 281`), 모터 제작/조립도 & 시중 모터·드라이버 호환성**
    > "전복 모멘트 `120 Nm` 조건에서 `THK RU66` 크로스롤러와 `6806-2RS` 볼 베어링 수명/안전계수를 비교하고, 중공축 시중 모터(`CubeMars RI80`, `TQ ILM 70x18`, `Kollmorgen TBM2G`) 추천 및 `Elmo`·`EPOS4`·`ODrive Pro`·커스텀 `STM32G474+DRV8353` 8게이트 호환성 검증, 모터 분해·조립 SVG 도면과 SOP까지 뽑아줘."
+10. **국내/글로벌 부품 검색 & PCB/기구 BOM 내보내기 (`MISUMI Korea` · `Mouser KR` · `디바이스마트` · `엘레파츠`)**
+    > "완전마비 12-DOF 로봇용 하드웨어·전자부품을 미스미코리아(`kr.misumi-ec.com`), 마우저코리아, 디바이스마트, 엘레파츠에서 검색 URL로 조회(스크래핑 없음)하고, 임상 CoC 필수 부품을 표시해서 Mouser·국내 시제품·JLCPCB SMT·MISUMI 기구 BOM CSV 6파일 패키지로 뽑아줘."
 
 ---
 
 ## 전체 테스트 실행
 
 ```bash
-# 18종 스킬 단위 테스트 일괄 실행 (173개 테스트)
+# 18종 스킬 단위 테스트 일괄 실행 (180개 테스트)
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -340,7 +349,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.27.0)
+├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.28.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code 플러그인 매니페스트
 │   └── marketplace.json               # Claude Code 마켓플레이스 카탈로그

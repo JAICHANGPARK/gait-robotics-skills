@@ -104,5 +104,23 @@ class TestGaitExo17PcbEdaSuite(unittest.TestCase):
         self.assertTrue(r_esp["all_checks_ok"], f"ESP32-C5 checks failed: {r_esp}")
 
 
+    def test_all_copper_layers_populated_and_chip_to_chip_routed(self) -> None:
+        m = eda.build_full_model(hub_layers=8, wireless_ic="nrf54l15")
+        hub = m["pelvic_hub"]
+        ring = m["joint_ring"]
+        for lyr in ("F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "In5.Cu", "In6.Cu", "B.Cu"):
+            has_segs = any(s["layer"] == lyr for s in hub["segments"])
+            has_zone = any(z["layer"] == lyr for z in hub["zones"])
+            self.assertTrue(has_segs or has_zone, f"PelvicHub-8L layer {lyr} is empty!")
+        for lyr in ("F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu"):
+            has_segs = any(s["layer"] == lyr for s in ring["segments"])
+            has_zone = any(z["layer"] == lyr for z in ring["zones"])
+            self.assertTrue(has_segs or has_zone, f"JointRing-6L layer {lyr} is empty!")
+        self.assertTrue(any(s["net"].startswith("H7_LAN_HBI_") for s in hub["segments"]))
+        self.assertTrue(any(s["net"].startswith("G4_DRV_PWM_") for s in ring["segments"]))
+        self.assertTrue(any(s["net"].startswith("G4_ECAT_SPI_") for s in ring["segments"]))
+        self.assertFalse(any(s["net"] == "B_BUS" for s in hub["segments"]))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.27.0-06B6D4?style=flat-square" alt="Version v1.27.0" />
+  <img src="https://img.shields.io/badge/version-v1.28.0-06B6D4?style=flat-square" alt="Version v1.28.0" />
   <img src="https://img.shields.io/badge/skills-18%20Full--Stack-0EA5E9?style=flat-square" alt="18 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-173%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="173 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-180%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="180 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -49,31 +49,38 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo_motor_actuator_driver.gif" alt="Hollow-Shaft QDD BLDC Motor, 10:1 Planetary Gearbox, 24V Holding Brake & Mated JointRing-6L FOC Driver" width="840" />
+  <img src="assets/demo_motor_actuator_driver.gif" alt="Real OpenCASCADE B-Rep ASM-200A Hollow-Shaft QDD Actuator (102 Solids), Crossed Roller Bearing, Planetary Gears & FOC Driver" width="840" />
 </p>
 <p align="center">
-  <sub><strong>Hollow-Shaft QDD Motor, Gearbox, Brake &amp; Mated Driver (Blender PBR + FOC Telemetry)</strong>: Exploded <code>Ø90/Ø26 mm</code> actuator (<code>Al 7075-T651</code> flange · <code>10:1</code> planetary · 18-slot Cu stator · <code>24 V</code> holding brake · mated <code>JointRing-6L</code> PCB) paired with <strong>40 kHz SVPWM (<code>±50 A pk</code>)</strong> &amp; <strong>Faraday <code>L·dI/dt</code> snubber damping</strong> (<code>65.0 V &lt; 85 V</code>, <code>T_j = 39.8 °C</code>).</sub>
+  <sub><strong>Real B-Rep Hollow-Shaft QDD Actuator (<code>asm200_qdd_joint_actuator.step</code> · Build123d / OpenCASCADE + Blender 5.3 PBR)</strong>: <strong><code>102</code> valid B-Rep solids</strong> (<code>24</code> cooling fins · <code>RB9016</code> ±45° crossed roller bearing · <code>Z=54/30/12</code> planetary stage · <code>M5</code> PCD52 flange + <code>Ø4</code> dowels · <code>2× Ti-6Al-4V</code> ROM stops · <code>24 V</code> brake · <code>JointRing-6L</code> · PC/ABS shroud + EPDM O-ring) paired with <strong>40 kHz SVPWM</strong> &amp; <strong>Faraday snubber</strong> (<code>65.0 V &lt; 85 V</code>).</sub>
 </p>
 
 <p align="center">
-  <img src="assets/demo_circuit_pcb_artwork.gif" alt="17-PCB GaitExo-17PCB-Suite-v5 (8L/6L/4L/2L) A3 Schematics, Multi-Layer 2D PCB Artwork & Pure-White Blender 3D Renders" width="840" />
+  <img src="assets/demo_circuit_pcb_artwork.gif" alt="17-PCB GaitExo-17PCB-Suite-v5 (8L/6L/4L/2L) A3 Schematics, Pad-Anchored Chip-to-Chip 2D PCB Artwork & Pure-White Blender 3D Renders" width="840" />
 </p>
 <p align="center">
-  <sub><strong>Full 17-PCB Clinical Exoskeleton EDA Suite (<code>full_eda_board_generator.py</code>)</strong>: 3 white <strong>A3 schematics</strong> · <strong><code>15× ICM-42688-P</code> IMUs</strong> · <strong>BLE 6.0/6.2 <code>NORA-B206-10B</code> (<code>ESP32-C5</code> Wi-Fi 6 opt)</strong> w/ <code>50 Ω CPWG</code> &amp; NW keepout · <strong><code>16× TC2030</code> pogo SWD + <code>BOOT0</code></strong> · <strong><code>153</code> unique / <code>794</code> total PDN caps</strong> · <strong><code>1,648</code> pad-routed traces / <code>1,007</code> vias / <code>16</code> copper zones</strong> → <strong>Blender 3D ENIG flip</strong> (<code>279</code> footprints · <code>105× VIPPO</code> · <code>ERC 0 · DRC 0 · Unrouted 0</code>).</sub>
+  <sub><strong>Full 17-PCB Clinical Exoskeleton EDA Suite (<code>full_eda_board_generator.py</code>)</strong>: 3 white <strong>A3 schematics</strong> · <strong><code>15× ICM-42688-P</code> IMUs</strong> · <strong>BLE 6.0/6.2 <code>NORA-B206-10B</code> (<code>ESP32-C5</code> opt)</strong> · <strong><code>16× TC2030</code> pogo SWD</strong> · <strong><code>153/794</code> PDN caps</strong> · <strong><code>2,012</code> pad-anchored chip-to-chip segments / <code>1,225</code> vias / <code>22</code> copper pours</strong> → <strong>Blender 3D ENIG flip</strong> (<code>279</code> FP · <code>ERC 0 · DRC 0 · Unrouted 0</code>).</sub>
+</p>
+
+<p align="center">
+  <img src="assets/pcb_layer_by_layer_breakdown.png" alt="Per-Layer PCB Copper Artwork Breakdown: All 8 Layers of PelvicHub-8L and All 6 Layers of JointRing-6L" width="880" />
+</p>
+<p align="center">
+  <sub><strong>Per-Layer PCB Copper Artwork Breakdown</strong>: Top — <strong>all 8 layers of <code>PelvicHub-8L</code></strong> (<code>F.Cu</code> / <code>In1</code> split <code>PGND+ISO_GND</code> / <code>In2</code> <code>H7↔LAN9252</code> HBI &amp; <code>100 Ω</code> EtherCAT / <code>In3</code> split <code>48V+3V3</code> / <code>In4</code> solid GND / <code>In5</code> BLE UART &amp; GRF SPI / <code>In6</code> star-tied <code>AGND</code> / <code>B.Cu</code> thermal &amp; STO). Bottom — <strong>all 6 layers of <code>JointRing-6L</code></strong> (TI SLVA959 gate loops, solid GND, <code>48 V</code> ring, <code>U/V/W</code> phase polygons + Kelvin pairs, solid GND + EtherCAT, thermal).</sub>
 </p>
 
 <p align="center">
   <img src="assets/demo_per_board_circuits.gif" alt="Individual Circuit Board Close-Up Tour: PelvicHub-8L, JointRing-6L, FootGRF-4L & CrutchUI-2L" width="840" />
 </p>
 <p align="center">
-  <sub><strong>Per-Board Close-Up Tour (KiCad 9-Style Copper Pours/Pads + Solo Blender 3D)</strong>: <code>PelvicHub-8L</code> (<code>629</code> traces, <code>72</code> caps, <code>2× TC2030</code>, BLE keepout, <code>2×MOPP</code>) · <code>JointRing-6L</code> (<code>822</code> arc traces, <code>56</code> caps, <code>Ø26 mm</code> bore, <code>TC2030</code>) · <code>FootGRF-4L</code> (<code>20</code> caps, <code>SNR 102.4 dB</code>, <code>TC2030</code>) · <code>CrutchUI-2L</code> (<code>5</code> caps, <code>PESD5V0</code> ESD).</sub>
+  <sub><strong>Per-Board Close-Up Tour (KiCad 9-Style Copper Pours/Pads + Solo Blender 3D)</strong>: <code>PelvicHub-8L</code> (<code>799</code> seg, <code>72</code> caps, <code>2× TC2030</code>, <code>2×MOPP</code>) · <code>JointRing-6L</code> (<code>942</code> seg, <code>56</code> caps, <code>Ø26 mm</code> bore, <code>TC2030</code>) · <code>FootGRF-4L</code> (<code>208</code> seg, <code>20</code> caps) · <code>CrutchUI-2L</code> (<code>63</code> seg, <code>5</code> caps).</sub>
 </p>
 
 <p align="center">
-  <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="Wearable Exoskeleton 3-Axis Telescoping Sizing (Pelvis/Thigh/Shank) & Molded UL94 V-0 PC/ABS IP54 Shell CAD" width="840" />
+  <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="Real OpenCASCADE B-Rep 1,981-Part Wearable Exoskeleton Sizing Sweep & ASM-100 Sculpted IP54 Pelvis Exploded View" width="840" />
 </p>
 <p align="center">
-  <sub><strong>Wearable Adjustable Sizing &amp; Molded IP54 Outer Shells (<code>wearable_sizing_enclosure_cad.py</code> + Blender PBR)</strong>: Live <strong><code>155–195 cm</code> 3-axis telescoping fit</strong> (<strong>Pelvis <code>310–430 mm</code> · Thigh <code>360–480 mm</code> · Shank <code>340–460 mm</code></strong>, <code>Ø6 mm 17-4PH</code> detent pin <code>SF 27.4×</code>, buckling <code>SF 96.7×</code>) + exploded <strong>medical-white <code>UL 94 V-0 PC/ABS</code> shells</strong>, <code>IP54</code> EPDM gasket (<code>25.6%</code> squeeze), <code>48 V</code> quick-swap cassette &amp; <code>PelvicHub-8L</code> PCB.</sub>
+  <sub><strong>Real B-Rep Wearable Exoskeleton &amp; 1,981-Part Master eBOM (<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>)</strong>: <strong><code>7</code> modules · <code>157</code> unique PNs · <code>1,981</code> physical parts (<code>1,004</code> ISO fasteners &amp; retaining hardware) · <code>26.41 kg</code></strong> · <strong><code>155–195 cm</code> 3-axis telescoping sweep</strong> + exploded <code>ASM-100</code> sculpted <code>UL 94 V-0 PC/ABS</code> IP54 pelvis (<code>MGN12H</code> rails, <code>48 V</code> cassette, BLE 6.0 RF window, EPDM O-ring, brass inserts, <code>G10/GFRP</code> galvanic isolation).</sub>
 </p>
 
 <p align="center">
@@ -145,7 +152,7 @@ flowchart LR
 | 12 | **`gait-robot-vision-perception`** | Onboard **RGB-D/stereo/ToF camera** mount & privacy design, depth-to-3D **stair/ramp/obstacle** look-ahead, hysteresis & IMU/FSR dropout fallback | [SKILL.md](./skills/gait-robot-vision-perception/SKILL.md) |
 | 13 | **`gait-robot-rl-sim2real`** | Experiment-free **Sim-to-Real RL**, pHRI/actuator/terrain **Domain Randomization**, Layer-0 **HOCBF + NaN/watchdog shield**, zero-heap **C++20/C99 MLP** export | [SKILL.md](./skills/gait-robot-rl-sim2real/SKILL.md) |
 | 14 | **`gait-robot-medical-certification`** | **MFDS / FDA 510(k) `PHL` / EU MDR** pathway planner + **16-gate design gap auditor** (`IEC 80601-2-78`, `ISO 10993`, `IEC 62304`, `524B` SBOM, AI PCCP) | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
-| 15 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** `10^7`-cycle Goodman fatigue & galvanic checker + **eGaN vs Si MOSFET**, hollow-shaft packaging & sourcing hubs | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
+| 15 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** fatigue & galvanic checker + **eGaN vs Si**, hollow-shaft packaging, **MISUMI KR / Mouser KR / DeviceMart / Eleparts search & 6-file PCB/HW BOM CSV export** | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
 | 16 | **`gait-robot-wireless-ble-mobile-control`** | **BLE 6.0/6.2 & Wi-Fi 6 (`nRF54L15` / `ESP32-C5` + `nRF5340/52840/ESP32-S3/C6`)**, `2.44 GHz` `50 Ω` RF layout & metal/CFRP U.FL link budget, KiCad schematic, GATT & **zero-heap C99 safety bridge** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
 | 17 | **`gait-robot-opensource-cad-cae-web3d`** | **12-repo Open-Source CAD/CAE/Web3D** (`SolidCraft`, `FreeCAD`, `CadQuery`, `build123d`, `OpenSCAD`, `Pyleecan`, `Elmer`, `CalculiX`, `Three.js`, `glTF Transform`, `meshoptimizer`, `Model Viewer`) + shaft-diameter interference test | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
 | 18 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` crossed-roller bearings (`ISO 281/76` `2M/dp`)**, custom motor fabrication & **exploded SVG/SOP blueprint**, COTS motors (`AK80-9`, `RI70/80`, `Maxon`, `TQ ILM`, `Kollmorgen`) & **8-gate driver compatibility** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
@@ -200,7 +207,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | Document | Coverage |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.27.0 specification** for all 18 skills, invariants, I/O contracts, and verification gates |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.28.0 specification** for all 18 skills, invariants, I/O contracts, and verification gates |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI (Miller 2016), Stroke (Mehrholz 2020), Parkinson's FOG (Kim 2024 *Nature Medicine*), CP crouch gait (Lerner 2017), Perera (2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins (2015), Browning (2007), **Mooney (2014) AF**, **Yandell (2017)** interface loss, metabolic economy through Luo (2024) |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | Gap-radius scaling, QDD/SEA physics, **Näf (2019)** misalignment taxonomy, Atalante & WalkON Suit |
@@ -319,13 +326,15 @@ Copy or symlink any single directory under `skills/<skill-name>` into:
    > "Build an editable CadQuery/build123d/FreeCAD/OpenSCAD hollow-shaft motor assembly with separate named parts and labeled assumptions, run a `+4 mm` shaft-diameter interference propagation test, export Pyleecan/CalculiX CAE starters, GLB optimization (`gltf-transform` + `meshoptimizer`), and a Three.js + `<model-viewer>` preview separating visuals from simulation results."
 9. **Joint Bearing Life (`ISO 281`), Motor Fabrication Blueprint & COTS Motor/Driver Compatibility**
    > "Compare `THK RU66` crossed-roller vs `6806-2RS` ball bearing under `120 Nm` overturning moment, recommend hollow-shaft COTS motors (`CubeMars RI80`, `TQ ILM 70x18`, `Kollmorgen TBM2G`), verify 8-gate compatibility with `Elmo Gold Twitter` / `EPOS4` / `ODrive Pro` / `Custom STM32G474+DRV8353`, and export the exploded SVG blueprint + assembly SOP."
+10. **Korea/Global Parts Search & PCB/Hardware BOM Export (`MISUMI KR` · `Mouser` · `DeviceMart` · `Eleparts`)**
+    > "Search required mechanical & electronic parts across MISUMI Korea, Mouser KR, DeviceMart, and Eleparts (no scraping — official search URLs), flag `medical_coc_required` items, and export a 6-file BOM package (`pcb_bom_mouser_kr.csv`, `pcb_bom_kr_devicemart_eleparts.csv`, `pcb_bom_jlcpcb_smt.csv`, `mechanical_bom_misumi_kr.csv`, JSON report, order guide) for a `complete_sci_12dof` robot."
 
 ---
 
 ## Running the Full Test Suite
 
 ```bash
-# Run all 18 skill unit-test suites (173 tests)
+# Run all 18 skill unit-test suites (180 tests)
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -340,7 +349,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity native manifest (v1.27.0)
+├── plugin.json                        # Antigravity native manifest (v1.28.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code plugin manifest
 │   └── marketplace.json               # Claude Code marketplace catalog

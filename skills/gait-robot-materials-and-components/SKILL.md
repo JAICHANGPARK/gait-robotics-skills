@@ -7,10 +7,13 @@ description: >-
   prevention (CFRP vs aluminum), distal mass minimization (Browning 2007),
   lightweight high-reliability electronic component selection (EPC2302/EPC2218
   eGaN vs Infineon OptiMOS 100V Si MOSFET, AEC-Q100, Rigid-Flex, hollow-shaft
-  frameless motors), clean cable-hidden industrial packaging, and datasheet
-  sourcing (DigiKey, Mouser, Octopart, MISUMI, McMaster-Carr). Use whenever
-  designing exoskeleton frames, choosing materials/bolts/FETs, preventing
-  breakage or bulkiness, or verifying component datasheets.
+  frameless motors), clean cable-hidden industrial packaging, datasheet
+  sourcing (DigiKey, Mouser KR, DeviceMart, Eleparts, Octopart, MISUMI Korea,
+  McMaster-Carr, LCSC/JLCPCB), zero-scraping parts search URL generation, and
+  upload-ready PCB/mechanical BOM CSV export. Use whenever designing exoskeleton
+  frames, choosing materials/bolts/FETs, preventing breakage or bulkiness,
+  searching parts across Korea/global vendors, exporting PCB/hardware BOMs, or
+  verifying component datasheets.
 ---
 
 # Gait Robot Materials, Fatigue & Lightweight Clean Components
@@ -46,14 +49,16 @@ Materials, structural durability, high-density electronic components, and clean 
 4. **Package Cleanly (Zero Exposed Cables)**
    - Route high-flex silicone power & EtherCAT/CAN-FD conductors through **hollow-shaft frameless BLDC** bores, tuck annular driver PCBs behind stators, replace ankle wire headers with **Rigid-Flex PCBs**, and enclose joints inside **`UL 94 V-0` `IP54`** shells. Read [02-lightweight-electronic-components-and-clean-packaging.md](./references/02-lightweight-electronic-components-and-clean-packaging.md).
 
-5. **Verify Datasheets & Sourcing Lifecycle**
-   - Check `Active` lifecycle, hot `R_DS(on)` at `125°C`, MLCC DC-bias loss, `ISO 10993` / `UL 94 V-0` supplier certs, and pin-compatible second sources across **DigiKey, Mouser, Octopart, MISUMI, McMaster-Carr**. Read [03-datasheet-verification-and-sourcing-hubs.md](./references/03-datasheet-verification-and-sourcing-hubs.md).
+5. **Verify Datasheets, Search Vendors & Export PCB/Hardware BOMs**
+   - Check `Active` lifecycle, hot `R_DS(on)` at `125°C`, MLCC DC-bias loss, `ISO 10993` / `UL 94 V-0` supplier certs, and pin-compatible second sources across **MISUMI Korea, Mouser Korea, DeviceMart, Eleparts, DigiKey Korea, LCSC/JLCPCB, Octopart, McMaster-Carr**. Read [03-datasheet-verification-and-sourcing-hubs.md](./references/03-datasheet-verification-and-sourcing-hubs.md) and [04-korea-sourcing-misumi-mouser-devicemart-eleparts-and-bom.md](./references/04-korea-sourcing-misumi-mouser-devicemart-eleparts-and-bom.md).
+   - Run `scripts/parts_search_and_bom_exporter.py` to generate official zero-scraping search URLs and export a 6-file procurement package (`pcb_bom_mouser_kr.csv`, `pcb_bom_kr_devicemart_eleparts.csv`, `pcb_bom_jlcpcb_smt.csv`, `mechanical_bom_misumi_kr.csv`, `master_sourcing_report.json`, `SOURCING_ORDER_GUIDE.md`).
 
 ## 3. Reference Index (Progressive Disclosure)
 
 - [references/01-structural-materials-fatigue-and-galvanic-safety.md](./references/01-structural-materials-fatigue-and-galvanic-safety.md) — Verified mechanical/fatigue/SCE properties (`Al 7075`, `Ti-6Al-4V`, `17-4PH`, `CFRP T700`, `CF-PEEK`), galvanic corrosion mitigation, distal mass penalty, and fastener retention.
 - [references/02-lightweight-electronic-components-and-clean-packaging.md](./references/02-lightweight-electronic-components-and-clean-packaging.md) — `100 V` eGaN vs OptiMOS Si comparison, AEC-Q100 passives, Rigid-Flex distal PCBs, and hollow-shaft clean industrial packaging.
 - [references/03-datasheet-verification-and-sourcing-hubs.md](./references/03-datasheet-verification-and-sourcing-hubs.md) — Official electronic/mechanical sourcing hubs, datasheet derating verification checklist, and second-sourcing rules.
+- [references/04-korea-sourcing-misumi-mouser-devicemart-eleparts-and-bom.md](./references/04-korea-sourcing-misumi-mouser-devicemart-eleparts-and-bom.md) — Korea & global distributor split (**MISUMI Korea**, **Mouser KR**, **DeviceMart**, **Eleparts**, **DigiKey KR**, **LCSC/JLCPCB**), zero-scraping search URL templates, clinical CoC traceability gates, and 6-file BOM export schemas.
 
 ## 4. Executable Optimization Scripts
 
@@ -64,6 +69,8 @@ All scripts use **Python 3 standard library only**.
 | [scripts/structural_material_fatigue_optimizer.py](./scripts/structural_material_fatigue_optimizer.py) | Hollow-tube static & `10^7`-cycle Goodman fatigue ranker, galvanic corrosion checker (`SCE`), and distal metabolic mass-penalty calculator | `python3 scripts/structural_material_fatigue_optimizer.py --mass-kg 100 --part-role thigh_link --compare-all` |
 | [scripts/electronic_component_selector.py](./scripts/electronic_component_selector.py) | 100 V eGaN vs Si MOSFET loss/area/heatsink trade-off analyzer + clean hollow-shaft component stack & sourcing hub recommender | `python3 scripts/electronic_component_selector.py --profile complete_sci_12dof --v-bus 48 --i-rms 15 --f-sw-khz 40 --prioritize-weight` |
 | [scripts/test_materials_and_components.py](./scripts/test_materials_and_components.py) | Unit tests for PLA failure, CFRP mass advantage, galvanic risk flags, distal penalty ordering, GaN `Q_rr=0` savings, and `V_DS` derating | `python3 -m unittest -v scripts/test_materials_and_components.py` |
+| [scripts/parts_search_and_bom_exporter.py](./scripts/parts_search_and_bom_exporter.py) | Curated 32-part search & official URL generator (MISUMI KR, Mouser KR, DeviceMart, Eleparts, DigiKey KR, LCSC) + 6-file PCB/HW BOM CSV exporter | `python3 scripts/parts_search_and_bom_exporter.py --export-bom --profile complete_sci_12dof --out-dir ./sourcing_sci_12dof` |
+| [scripts/test_parts_search_and_bom.py](./scripts/test_parts_search_and_bom.py) | Unit tests for keyword search, URL encoding, 6× profile scaling (`12dof` vs `2dof`), custom URL lookup, 6-file BOM export, and clinical CoC flags | `python3 -m unittest -v scripts/test_parts_search_and_bom.py` |
 
 ## 5. Break-Proof, Lightweight & Clean Hardware Checklist
 

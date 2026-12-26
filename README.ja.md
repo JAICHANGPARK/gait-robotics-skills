@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.27.0-06B6D4?style=flat-square" alt="Version v1.27.0" />
+  <img src="https://img.shields.io/badge/version-v1.28.0-06B6D4?style=flat-square" alt="Version v1.28.0" />
   <img src="https://img.shields.io/badge/skills-18%20Full--Stack-0EA5E9?style=flat-square" alt="18 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-173%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="173 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-180%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="180 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -49,31 +49,38 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo_motor_actuator_driver.gif" alt="中空軸 QDD BLDC モータ・10:1 遊星減速機・24V ブレーキ・JointRing-6L FOC ドライバ" width="840" />
+  <img src="assets/demo_motor_actuator_driver.gif" alt="OpenCASCADE B-Rep ASM-200A 中空軸 QDD アクチュエータ（102 ソリッド）・クロスローラ軸受・遊星ギア・FOC ドライバ" width="840" />
 </p>
 <p align="center">
-  <sub><strong>中空軸 QDD モータ・減速機・ブレーキ・ドライバ（Blender PBR + FOC 波形）</strong>：<code>Ø90/Ø26 mm</code> 分解図（<code>Al 7075-T651</code>・<code>10:1</code> 遊星・18 スロット銅巻線・<code>24 V</code> ブレーキ・<code>JointRing-6L</code>）＋ <strong>40 kHz SVPWM（<code>±50 A pk</code>）</strong>・<strong>Faraday スナバ減衰</strong>（<code>65.0 V &lt; 85 V</code>、<code>T_j = 39.8 °C</code>）。</sub>
+  <sub><strong>実 B-Rep 中空軸 QDD アクチュエータ（<code>asm200_qdd_joint_actuator.step</code>・Build123d / OpenCASCADE + Blender 5.3 PBR）</strong>：<strong>有効ソリッド <code>102</code> 個</strong>（冷却フィン <code>24</code>・<code>RB9016</code> ±45° クロスローラ・<code>Z=54/30/12</code> 遊星・<code>PCD52</code> <code>M5</code>+<code>Ø4</code> ピン・<code>2× Ti-6Al-4V</code> 終端ストッパ・<code>24 V</code> ブレーキ・<code>JointRing-6L</code>）＋ <strong>40 kHz SVPWM</strong>。</sub>
 </p>
 
 <p align="center">
-  <img src="assets/demo_circuit_pcb_artwork.gif" alt="17-PCB GaitExo-17PCB-Suite-v5 (8L/6L/4L/2L) A3 回路図・多層 2D PCB アートワーク・白背景 Blender 3D レンダー" width="840" />
+  <img src="assets/demo_circuit_pcb_artwork.gif" alt="17-PCB GaitExo-17PCB-Suite-v5 (8L/6L/4L/2L) A3 回路図・パッド基準チップ間配線 2D PCB・Blender 3D" width="840" />
 </p>
 <p align="center">
-  <sub><strong>17-PCB 臨床歩行外骨格フルスタック EDA スイート（<code>full_eda_board_generator.py</code>）</strong>：A3 回路図 3 枚・<strong><code>15× ICM-42688-P</code></strong>・<strong>BLE 6.0/6.2 <code>NORA-B206-10B</code>（<code>ESP32-C5</code> Wi-Fi 6 可）</strong>・<strong><code>16× TC2030</code> ポゴピン SWD + <code>BOOT0</code></strong>・<strong><code>153/794</code> PDN コンデンサ</strong>・<strong><code>1,648</code> 実配線 / <code>1,007</code> ビア / <code>16</code> 銅箔ゾーン</strong> → <strong>Blender 3D ENIG</strong>（<code>279</code> FP・<code>ERC 0 · DRC 0 · Unrouted 0</code>）。</sub>
+  <sub><strong>17-PCB 臨床歩行外骨格フルスタック EDA スイート（<code>full_eda_board_generator.py</code>）</strong>：A3 回路図 3 枚・<strong><code>15× ICM-42688-P</code></strong>・<strong>BLE 6.0/6.2 <code>nRF54L15</code></strong>・<strong><code>16× TC2030</code> SWD</strong>・<strong><code>153/794</code> PDN コンデンサ</strong>・<strong><code>2,012</code> パッド基準チップ間配線 / <code>1,225</code> ビア / <code>22</code> 銅箔ゾーン</strong>（<code>ERC 0 · DRC 0 · Unrouted 0</code>）。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/pcb_layer_by_layer_breakdown.png" alt="PCB レイヤ別銅箔アートワーク分解図：PelvicHub-8L 全8層・JointRing-6L 全6層" width="880" />
+</p>
+<p align="center">
+  <sub><strong>PCB レイヤ別銅箔アートワーク分解図</strong>：上段 <strong><code>PelvicHub-8L</code> 全 8 層</strong>（<code>F.Cu</code>〜<code>B.Cu</code>、分割 <code>PGND+ISO_GND</code>・<code>H7↔LAN9252</code> HBI/<code>100 Ω</code> EtherCAT・<code>48V+3V3</code>・BLE/GRF・<code>AGND</code>）、下段 <strong><code>JointRing-6L</code> 全 6 層</strong>（TI SLVA959 ゲート・<code>PGND</code>・<code>48 V</code>・<code>U/V/W</code>+Kelvin・EtherCAT・放熱）。</sub>
 </p>
 
 <p align="center">
   <img src="assets/demo_per_board_circuits.gif" alt="個別回路基板クローズアップ：PelvicHub-8L・JointRing-6L・FootGRF-4L・CrutchUI-2L" width="840" />
 </p>
 <p align="center">
-  <sub><strong>基板別クローズアップ（KiCad 9 風銅箔ゾーン・パッド + 単独 Blender 3D）</strong>：<code>PelvicHub-8L</code>（<code>629</code> 配線, <code>72</code> caps, <code>2× TC2030</code>）・<code>JointRing-6L</code>（<code>822</code> 円弧配線, <code>56</code> caps, <code>Ø26 mm</code>）・<code>FootGRF-4L</code>（<code>20</code> caps, <code>TC2030</code>）・<code>CrutchUI-2L</code>（<code>5</code> caps）。</sub>
+  <sub><strong>基板別クローズアップ（KiCad 9 風銅箔ゾーン・パッド + 単独 Blender 3D）</strong>：<code>PelvicHub-8L</code>（<code>799</code> 配線, <code>72</code> caps）・<code>JointRing-6L</code>（<code>942</code> 配線, <code>56</code> caps, <code>Ø26 mm</code>）・<code>FootGRF-4L</code>（<code>208</code> 配線, <code>20</code> caps）・<code>CrutchUI-2L</code>（<code>63</code> 配線, <code>5</code> caps）。</sub>
 </p>
 
 <p align="center">
-  <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="装着型外骨格 骨盤・大腿・下腿 3軸サイズ調整機構 & 成形 UL94 V-0 PC/ABS IP54 外装シェル CAD" width="840" />
+  <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="OpenCASCADE B-Rep 1,981 部品 装着型外骨格サイズ調整・ASM-100 IP54 骨盤分解図" width="840" />
 </p>
 <p align="center">
-  <sub><strong>装着型 3 軸サイズ調整機構 &amp; 成形 IP54 外装シェル（<code>wearable_sizing_enclosure_cad.py</code> + Blender PBR）</strong>：<strong><code>155–195 cm</code> 伸縮調整</strong>（<strong>骨盤 <code>310–430</code>・大腿 <code>360–480</code>・下腿 <code>340–460 mm</code></strong>、<code>SF 27.4×/96.7×</code>）＋ <strong>医療用白 <code>PC/ABS</code> 外装シェル・<code>IP54</code> ガスケット</strong>・着脱式 <code>48 V</code> パック分解図。</sub>
+  <sub><strong>実 B-Rep 装着型外骨格 &amp; 1,981 部品マスター eBOM（<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>）</strong>：<strong><code>7</code> モジュール・<code>157</code> 品番・総 <code>1,981</code> 部品（ISO 締結部品 <code>1,004</code> 個）・<code>26.41 kg</code></strong>・<strong><code>155–195 cm</code> 3 軸伸縮</strong>＋<code>ASM-100</code> <code>PC/ABS</code> IP54 骨盤分解図。</sub>
 </p>
 
 <p align="center">
@@ -145,7 +152,7 @@ flowchart LR
 | 12 | **`gait-robot-vision-perception`** | 車載 **RGB-D/ステレオ/ToF カメラ** の FOV・プライバシー設計、深度ベースの **階段/坂道/障害物** 認識、ヒステリシス・IMU/FSR フォールバック | [SKILL.md](./skills/gait-robot-vision-perception/SKILL.md) |
 | 13 | **`gait-robot-rl-sim2real`** | **Sim-to-Real 強化学習**、pHRI/地形 **Domain Randomization**、Layer-0 **HOCBF・NaN/ウォッチドッグ**、ゼロヒープ **C++20/C99 MLP** | [SKILL.md](./skills/gait-robot-rl-sim2real/SKILL.md) |
 | 14 | **`gait-robot-medical-certification`** | **MFDS / FDA 510(k) `PHL` / EU MDR** 認証経路＋ **16 ゲート設計ギャップ監査**（`IEC 80601-2-78`, `ISO 10993`, `IEC 62304`, `524B` SBOM, AI PCCP） | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
-| 15 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** `10^7` 疲労・ガルバニック腐食解析＋ **eGaN vs Si MOSFET**・中空軸配線・調達ハブ | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
+| 15 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** 疲労・ガルバニック腐食解析＋ **eGaN vs Si**・中空軸配線＋ **MISUMI KR / Mouser KR / DeviceMart / Eleparts 部品検索 & 6 ファイル PCB/機構 BOM CSV 出力** | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
 | 16 | **`gait-robot-wireless-ble-mobile-control`** | **BLE 6.0/6.2 & Wi-Fi 6（`nRF54L15` / `ESP32-C5` + `nRF5340/52840/ESP32-S3/C6`）**、`2.44 GHz` `50 Ω` RF 配線・金属/CFRP U.FL リンクバジェット、KiCad 回路図・GATT・**ゼロヒープ C99 安全ブリッジ** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
 | 17 | **`gait-robot-opensource-cad-cae-web3d`** | **12 リポジトリ OSS CAD/CAE/Web3D**（`SolidCraft`・`FreeCAD`・`CadQuery`・`build123d`・`OpenSCAD`・`Pyleecan`・`Elmer`・`CalculiX`・`Three.js`・`glTF Transform`・`meshoptimizer`・`Model Viewer`）＋軸径変更干渉テスト | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
 | 18 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` クロスローラベアリング（`ISO 281/76` `2M/dp`）**、カスタムモータ製作・**分解 SVG/SOP 図面**、市販モータ（`AK80-9`・`RI70/80`・`Maxon`・`TQ ILM`・`Kollmorgen`）& **8 ゲートドライバ互換性** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
@@ -200,7 +207,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文書 | 内容 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 18 スキル公式仕様書（`v1.27.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 18 スキル公式仕様書（`v1.28.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、脳卒中（Mehrholz 2020）、パーキンソン病 FOG（Kim 2024 *Nature Medicine*）、CP 尖足/クラウチ歩行（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**インターフェース損失、Luo（2024）までの代謝効率系譜 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | ギャップ半径スケーリング、QDD/SEA 物理、**Näf（2019）**アライメント誤差分類、Atalante・WalkON Suit |
@@ -319,13 +326,15 @@ git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPRO
    > 「CadQuery/build123d/FreeCAD/OpenSCAD で部品名を分離・仮定を明示した中空軸モータアセンブリを作成し、軸径 `+4 mm` 変更時の干渉伝播テスト、Pyleecan/CalculiX 雛形、`gltf-transform`+`meshoptimizer` 最適化、視覚効果と解析結果を分離した Three.js + `<model-viewer>` の 9 ファイルバンドルを生成して。」
 9. **関節ベアリング寿命（`ISO 281`）、モータ製作／組立図 & 市販モータ・ドライバ互換性**
    > 「転倒モーメント `120 Nm` で `THK RU66` と `6806-2RS` の寿命/安全率を比較し、中空軸市販モータ選定、`Elmo`・`EPOS4`・`ODrive Pro`・`Custom STM32G474+DRV8353` との 8 ゲート互換検証、分解 SVG 図面と組立 SOP を出力して。」
+10. **韓国/グローバル部品検索 & PCB/機構 BOM 出力（`MISUMI KR` · `Mouser KR` · `DeviceMart` · `Eleparts`）**
+    > 「`complete_sci_12dof` 用の機構・電子部品を MISUMI Korea・Mouser KR・DeviceMart・Eleparts の公式検索 URL で照会し、医療 CoC 必須部品を明示した Mouser / 韓国試作 / JLCPCB SMT / MISUMI 機構の 6 ファイル BOM パッケージを出力して。」
 
 ---
 
 ## 全テストスイートの実行
 
 ```bash
-# 18 スキル全ユニットテストを実行（173 件）
+# 18 スキル全ユニットテストを実行（180 件）
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -340,7 +349,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.27.0)
+├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.28.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code プラグインマニフェスト
 │   └── marketplace.json               # Claude Code マーケットプレイスカタログ

@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.28.0] - 2026-12-26
+
+### Added
+- **Skill #15 (`gait-robot-materials-and-components`)** — Korea & global hardware/PCB sourcing search URLs and 6-file BOM CSV exporter:
+  - Added `references/04-korea-sourcing-misumi-mouser-devicemart-eleparts-and-bom.md` documenting distributor splits (**MISUMI Korea**, **Mouser Korea**, **DeviceMart**, **Eleparts**, **DigiKey Korea**, **LCSC/JLCPCB**), verified zero-scraping search URL templates, and prototype vs clinical/medical CoC (`ISO 13485` Clause 7.4) traceability gates.
+  - Added `scripts/parts_search_and_bom_exporter.py` (Python 3 stdlib only, 32 curated parts: 20 PCB electronic + 12 MISUMI mechanical) with `build_vendor_urls()`, `search_parts()`, `build_profile_bom()`, and `export_sourcing_bom_package()` exporting 6 upload-ready files (`pcb_bom_mouser_kr.csv`, `pcb_bom_kr_devicemart_eleparts.csv`, `pcb_bom_jlcpcb_smt.csv`, `mechanical_bom_misumi_kr.csv`, `master_sourcing_report.json`, `SOURCING_ORDER_GUIDE.md`).
+  - Added `scripts/test_parts_search_and_bom.py` (6 unit tests verifying keyword search, URL encoding, 6× `complete_sci_12dof` vs `bilateral_hip_2dof` scaling, custom URL lookup, 6-file CSV export, and `medical_coc_required` flags).
+- **Skill #6 (`gait-robot-pcb-hardware-design`)** — Multi-layer copper & chip-to-chip routing check (`test_all_copper_layers_populated_and_chip_to_chip_routed`, +1 unit test) and updated PCB/motor/enclosure showcase GIFs + `assets/pcb_layer_by_layer_breakdown.png`.
+
+### Changed
+- Synchronized manifests, 4 READMEs (`180` Python + `6` Bun TS tests, `89` Python files), `docs/SKILLS-SPECIFICATION.md`, and `docs/README.md` to `v1.28.0`.
+
+---
+
 ## [1.27.0] - 2026-12-26
 
 ### Added

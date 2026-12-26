@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.27.0-06B6D4?style=flat-square" alt="Version v1.27.0" />
+  <img src="https://img.shields.io/badge/version-v1.28.0-06B6D4?style=flat-square" alt="Version v1.28.0" />
   <img src="https://img.shields.io/badge/skills-18%20Full--Stack-0EA5E9?style=flat-square" alt="18 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-173%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="173 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-180%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="180 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -49,31 +49,38 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo_motor_actuator_driver.gif" alt="中空轴 QDD BLDC 电机 · 10:1 行星减速器 · 24V 抱闸 · JointRing-6L FOC 驱动板" width="840" />
+  <img src="assets/demo_motor_actuator_driver.gif" alt="真实 OpenCASCADE B-Rep ASM-200A 中空轴 QDD 执行器（102 实体）· 交叉滚子轴承 · 行星齿轮 · FOC 驱动板" width="840" />
 </p>
 <p align="center">
-  <sub><strong>中空轴 QDD 电机 · 减速器 · 抱闸 · 驱动板（Blender PBR + FOC 遥测）</strong>：<code>Ø90/Ø26 mm</code> 爆炸图（<code>Al 7075-T651</code> · <code>10:1</code> 行星 · 18 槽铜绕组 · <code>24 V</code> 抱闸 · <code>JointRing-6L</code>）+ <strong>40 kHz SVPWM（<code>±50 A pk</code>）</strong> · <strong>Faraday 吸收阻尼</strong>（<code>65.0 V &lt; 85 V</code>，<code>T_j = 39.8 °C</code>）。</sub>
+  <sub><strong>真实 B-Rep 中空轴 QDD 执行器（<code>asm200_qdd_joint_actuator.step</code> · Build123d / OpenCASCADE + Blender 5.3 PBR）</strong>：<strong><code>102</code> 个有效实体</strong>（<code>24</code> 散热鳍片 · <code>RB9016</code> ±45° 交叉滚子 · <code>Z=54/30/12</code> 行星 · <code>PCD52</code> <code>M5</code>+<code>Ø4</code> 销 · <code>2× Ti-6Al-4V</code> 限位 · <code>24 V</code> 抱闸 · <code>JointRing-6L</code>）+ <strong>40 kHz SVPWM</strong>。</sub>
 </p>
 
 <p align="center">
-  <img src="assets/demo_circuit_pcb_artwork.gif" alt="17-PCB GaitExo-17PCB-Suite-v5 (8L/6L/4L/2L) A3 原理图 · 多层 2D PCB 版图 · 纯白背景 Blender 3D 渲染" width="840" />
+  <img src="assets/demo_circuit_pcb_artwork.gif" alt="17-PCB GaitExo-17PCB-Suite-v5 (8L/6L/4L/2L) A3 原理图 · 焊盘级芯片互联 2D PCB 版图 · Blender 3D" width="840" />
 </p>
 <p align="center">
-  <sub><strong>17-PCB 临床步态外骨骼全栈 EDA 套件（<code>full_eda_board_generator.py</code>）</strong>：A3 原理图 3 张 · <strong><code>15× ICM-42688-P</code></strong> · <strong>BLE 6.0/6.2 <code>NORA-B206-10B</code>（可选 <code>ESP32-C5</code> Wi-Fi 6）</strong> · <strong><code>16× TC2030</code> 弹簧针 SWD + <code>BOOT0</code></strong> · <strong><code>153/794</code> 颗 PDN 电容</strong> · <strong><code>1,648</code> 真实走线 / <code>1,007</code> 过孔 / <code>16</code> 覆铜区</strong> → <strong>Blender 3D ENIG</strong>（<code>279</code> FP · <code>ERC 0 · DRC 0 · Unrouted 0</code>）。</sub>
+  <sub><strong>17-PCB 临床步态外骨骼全栈 EDA 套件（<code>full_eda_board_generator.py</code>）</strong>：A3 原理图 3 张 · <strong><code>15× ICM-42688-P</code></strong> · <strong>BLE 6.0/6.2 <code>nRF54L15</code></strong> · <strong><code>16× TC2030</code> SWD</strong> · <strong><code>153/794</code> 颗 PDN 电容</strong> · <strong><code>2,012</code> 焊盘级芯片互联走线 / <code>1,225</code> 过孔 / <code>22</code> 覆铜区</strong>（<code>ERC 0 · DRC 0 · Unrouted 0</code>）。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/pcb_layer_by_layer_breakdown.png" alt="PCB 分层覆铜版图拆解：PelvicHub-8L 全8层与 JointRing-6L 全6层" width="880" />
+</p>
+<p align="center">
+  <sub><strong>PCB 分层覆铜版图拆解</strong>：上排 <strong><code>PelvicHub-8L</code> 全 8 层</strong>（<code>F.Cu</code>–<code>B.Cu</code>，分割 <code>PGND+ISO_GND</code> · <code>H7↔LAN9252</code> HBI/<code>100 Ω</code> EtherCAT · <code>48V+3V3</code> · BLE/GRF · <code>AGND</code>），下排 <strong><code>JointRing-6L</code> 全 6 层</strong>（TI SLVA959 栅极 · <code>PGND</code> · <code>48 V</code> · <code>U/V/W</code>+Kelvin · EtherCAT · 散热）。</sub>
 </p>
 
 <p align="center">
   <img src="assets/demo_per_board_circuits.gif" alt="单板电路特写巡览：PelvicHub-8L · JointRing-6L · FootGRF-4L · CrutchUI-2L" width="840" />
 </p>
 <p align="center">
-  <sub><strong>各电路板独立特写巡览（KiCad 9 风格覆铜焊盘 + 单独 Blender 3D）</strong>：<code>PelvicHub-8L</code>（<code>629</code> 走线, <code>72</code> 电容, <code>2× TC2030</code>）· <code>JointRing-6L</code>（<code>822</code> 圆弧走线, <code>56</code> 电容, <code>Ø26 mm</code>, <code>TC2030</code>）· <code>FootGRF-4L</code>（<code>20</code> 电容, <code>TC2030</code>）· <code>CrutchUI-2L</code>（<code>5</code> 电容）。</sub>
+  <sub><strong>各电路板独立特写巡览（KiCad 9 风格覆铜焊盘 + 单独 Blender 3D）</strong>：<code>PelvicHub-8L</code>（<code>799</code> 走线, <code>72</code> 电容）· <code>JointRing-6L</code>（<code>942</code> 走线, <code>56</code> 电容, <code>Ø26 mm</code>）· <code>FootGRF-4L</code>（<code>208</code> 走线, <code>20</code> 电容）· <code>CrutchUI-2L</code>（<code>63</code> 走线, <code>5</code> 电容）。</sub>
 </p>
 
 <p align="center">
-  <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="穿戴式外骨骼骨盆/大腿/小腿 3 轴伸缩调节机构与注塑 UL94 V-0 PC/ABS IP54 外壳 CAD" width="840" />
+  <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="真实 OpenCASCADE B-Rep 1,981 零件穿戴式外骨骼调节机构与 ASM-100 IP54 骨盆爆炸图" width="840" />
 </p>
 <p align="center">
-  <sub><strong>穿戴式 3 轴尺寸调节机构 &amp; 注塑 IP54 外壳（<code>wearable_sizing_enclosure_cad.py</code> + Blender PBR）</strong>：<strong><code>155–195 cm</code> 实时伸缩</strong>（<strong>骨盆 <code>310–430</code> · 大腿 <code>360–480</code> · 小腿 <code>340–460 mm</code></strong>，<code>SF 27.4×/96.7×</code>）+ <strong>医疗白 <code>PC/ABS</code> 外壳·<code>IP54</code> 密封圈</strong>·快拆 <code>48 V</code> 电池爆炸图。</sub>
+  <sub><strong>真实 B-Rep 穿戴式外骨骼 &amp; 1,981 零件主 eBOM（<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>）</strong>：<strong><code>7</code> 大模块 · <code>157</code> 料号 · 共 <code>1,981</code> 零件（ISO 紧固件 <code>1,004</code> 个）· <code>26.41 kg</code></strong> · <strong><code>155–195 cm</code> 三轴伸缩</strong> + <code>ASM-100</code> <code>PC/ABS</code> IP54 骨盆爆炸图。</sub>
 </p>
 
 <p align="center">
@@ -145,7 +152,7 @@ flowchart LR
 | 12 | **`gait-robot-vision-perception`** | 机载 **RGB-D/双目/ToF 相机** FOV 与隐私设计、深度 **楼梯/坡道/障碍物** 识别、迟滞与 IMU/FSR 回退 | [SKILL.md](./skills/gait-robot-vision-perception/SKILL.md) |
 | 13 | **`gait-robot-rl-sim2real`** | **Sim-to-Real 强化学习**、pHRI/执行器/地形 **域随机化**、Layer-0 **HOCBF 与 NaN/看门狗防护**、零堆 **C++20/C99 MLP** 导出 | [SKILL.md](./skills/gait-robot-rl-sim2real/SKILL.md) |
 | 14 | **`gait-robot-medical-certification`** | **MFDS / FDA 510(k) `PHL` / EU MDR** 认证路径 + **16 项门禁设计差距审计器**（`IEC 80601-2-78`, `ISO 10993`, `IEC 62304`, `524B` SBOM, AI PCCP） | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
-| 15 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** `10^7` 疲劳与电偶腐蚀优化 + **eGaN vs Si MOSFET**、中空轴走线封装与采购指南 | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
+| 15 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** 疲劳与电偶腐蚀优化 + **eGaN vs Si**、中空轴封装 + **MISUMI KR / Mouser KR / DeviceMart / Eleparts 选型搜索与 6 文件 PCB/结构 BOM CSV 导出** | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
 | 16 | **`gait-robot-wireless-ble-mobile-control`** | **BLE 6.0/6.2 & Wi-Fi 6（`nRF54L15` / `ESP32-C5` + `nRF5340/52840/ESP32-S3/C6`）**、`2.44 GHz` `50 Ω` RF 布线与金属/CFRP U.FL 链路预算、KiCad 原理图、GATT 与 **零堆 C99 安全桥接** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
 | 17 | **`gait-robot-opensource-cad-cae-web3d`** | **12 仓库开源 CAD/CAE/Web3D**（`SolidCraft`、`FreeCAD`、`CadQuery`、`build123d`、`OpenSCAD`、`Pyleecan`、`Elmer`、`CalculiX`、`Three.js`、`glTF Transform`、`meshoptimizer`、`Model Viewer`）+ 轴径干涉传播测试 | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
 | 18 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` 交叉滚子轴承（`ISO 281/76` `2M/dp`）**、定制电机制造与 **爆炸图 SVG/SOP**、市售电机（`AK80-9`、`RI70/80`、`Maxon`、`TQ ILM`、`Kollmorgen`）及 **8 项驱动器兼容性** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
@@ -200,7 +207,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文档 | 内容摘要 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 18 项技能官方规范（`v1.27.0`）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 18 项技能官方规范（`v1.28.0`）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、卒中（Mehrholz 2020）、帕金森冻结步态（Kim 2024 *Nature Medicine*）、脑瘫蹲伏步态（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**人机界面损耗、至 Luo（2024）的代谢节能研究脉络 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 气隙半径标度律、QDD/SEA 物理、**Näf（2019）**对准误差分类、Atalante 与 WalkON Suit |
@@ -319,13 +326,15 @@ git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPRO
    > "用 CadQuery/build123d/FreeCAD/OpenSCAD 生成分离命名零件并标注假设的中空轴电机总成，运行轴径 `+4 mm` 干涉传播测试，并导出 Pyleecan/CalculiX 模板、`gltf-transform`+`meshoptimizer` 优化脚本及区分视觉原型与仿真的 Three.js + `<model-viewer>` 预览。"
 9. **关节轴承寿命（`ISO 281`）、电机制造装配图与市售电机/驱动兼容性**
    > "在 `120 Nm` 倾覆力矩下对比 `THK RU66` 与 `6806-2RS` 寿命与安全系数，推荐中空轴市售电机，校核与 `Elmo` / `EPOS4` / `ODrive Pro` / `Custom STM32G474+DRV8353` 的 8 项兼容性，并导出爆炸图 SVG 与装配 SOP。"
+10. **韩国/全球器件搜索与 PCB/结构 BOM 导出（`MISUMI KR` · `Mouser KR` · `DeviceMart` · `Eleparts`）**
+    > "生成 `complete_sci_12dof` 所需的 MISUMI Korea、Mouser KR、DeviceMart 与 Eleparts 官方搜索 URL（零爬虫），标注医疗 CoC 必选器件，并导出 6 文件 BOM 包（Mouser、韩国打样、JLCPCB SMT、MISUMI 结构件 CSV、JSON 与采购指南）。"
 
 ---
 
 ## 运行完整测试套件
 
 ```bash
-# 运行全部 18 项技能单元测试（共 173 个测试）
+# 运行全部 18 项技能单元测试（共 180 个测试）
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -340,7 +349,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity 原生清单 (v1.27.0)
+├── plugin.json                        # Antigravity 原生清单 (v1.28.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code 插件清单
 │   └── marketplace.json               # Claude Code 市场目录
