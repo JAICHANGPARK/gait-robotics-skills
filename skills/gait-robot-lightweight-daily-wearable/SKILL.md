@@ -23,8 +23,8 @@ Engineering runbook for consumer, home, and community walking-assistance robots 
 
 ## 2. Five-Step Daily-Wearable Design Workflow
 
-1. **Lock Mass, Acoustic & Donning Budgets**
-   - Allocate mass centrally around the pelvis/waist (`> 80%` proximal). Target `30–60 s` self-donning with magnetic/BOA buckles, washable pads, IP54 sweat/rain sealing, and `< 45–50 dBA` noise at `1 m` (`PWM > 24 kHz`, helical/polymer planetary stages). Read [01-lightweight-architecture-ux-and-acoustics.md](./references/01-lightweight-architecture-ux-and-acoustics.md).
+1. **Lock Mass, Belt Retention, Acoustic & Donning Budgets**
+   - Allocate mass centrally around the pelvis/waist (`> 80%` proximal). Target `30–60 s` self-donning with magnetic/BOA buckles, washable pads, IP54 sweat/rain sealing, and `< 45–50 dBA` noise at `1 m` (`PWM > 24 kHz`, helical/polymer planetary stages). Size waist belt length adjusters and circumferential thigh wrap straps for anti-slip retention (`≤ 8 kPa` continuous waist pressure, `≤ 35 kPa` anterior thigh burst pressure, webbing `SF ≥ 10`, magnetic buckle `SF ≥ 4`). Read [01-lightweight-architecture-ux-and-acoustics.md](./references/01-lightweight-architecture-ux-and-acoustics.md).
 
 2. **Model Cable & Soft-Tissue Compliance (Soft Exosuits)**
    - Account for Capstan sheath friction ($T_{\text{out}} = T_{\text{in}} e^{-\mu \theta}$), series cable + human soft-tissue stiffness ($1/k_{\text{eff}} = 1/k_c + 1/k_t$), pretension slack removal, and anchor migration limits. Read [02-bowden-cable-and-soft-exosuit-dynamics.md](./references/02-bowden-cable-and-soft-exosuit-dynamics.md).
@@ -35,8 +35,8 @@ Engineering runbook for consumer, home, and community walking-assistance robots 
 4. **Define Dual Modes (Assist + Exercise) & BLE/OTA UX**
    - Expose simple assist levels (`1–5`), optional gentle resistance-exercise mode, daily gait KPI summaries (distance, symmetry, fall-risk trends), and cryptographically signed OTA firmware updates.
 
-5. **Verify Transmission & Mode Classifier**
-   - Run `scripts/bowden_cable_model.py` and `scripts/minimal_sensor_classifier.py` before freezing motor torque margins or state-transition thresholds.
+5. **Verify Belt Retention, Factory-DFM Gate, Transmission & Mode Classifier**
+   - Run `scripts/waist_thigh_belt_sizing.py`, `scripts/dfm_manufacturing_audit.py`, `scripts/bowden_cable_model.py`, and `scripts/minimal_sensor_classifier.py` before freezing strap hardware, enclosure/QDD CAD, motor torque margins, or state-transition thresholds.
 
 ## 3. Reference Index (Progressive Disclosure)
 
@@ -50,6 +50,8 @@ All scripts use **Python 3 standard library only**.
 
 | Script | Purpose | Command |
 | :--- | :--- | :--- |
+| [scripts/waist_thigh_belt_sizing.py](./scripts/waist_thigh_belt_sizing.py) | Waist/thigh circumferential belt sizing, anti-slip friction retention, contact pressure, buckle/webbing SF & donning estimate | `python3 scripts/waist_thigh_belt_sizing.py --demo` |
+| [scripts/dfm_manufacturing_audit.py](./scripts/dfm_manufacturing_audit.py) | Factory-DFM audit gate: zero collisions, single connected assembly, ISO fasteners/torque, thin-wall/O-ring, drivetrain & strap hardware completeness | `python3 scripts/dfm_manufacturing_audit.py --demo` |
 | [scripts/bowden_cable_model.py](./scripts/bowden_cable_model.py) | Capstan friction loss, effective cable+tissue stiffness, and pretension slack stroke | `python3 scripts/bowden_cable_model.py --demo` |
 | [scripts/minimal_sensor_classifier.py](./scripts/minimal_sensor_classifier.py) | Waist-IMU + hip-encoder 5-mode classifier with dwell hysteresis & torque shaping | `python3 scripts/minimal_sensor_classifier.py --demo` |
 | [scripts/test_lightweight_wearable.py](./scripts/test_lightweight_wearable.py) | Unit tests for Capstan monotonicity, series stiffness, and hysteresis stability | `python3 -m unittest -v scripts/test_lightweight_wearable.py` |

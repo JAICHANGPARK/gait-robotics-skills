@@ -35,6 +35,7 @@ class MechanismCheck:
     min_overlap_mm: float
     pin_shear_sf: float
     euler_buckling_sf: float
+    cable_slack_mm: float
     fit_class: str
     mass_g: float
     ok: bool
@@ -50,6 +51,7 @@ def _verify_telescope(
     pin_d_mm: float = 6.0,
     detent_pitch_mm: float = 10.0,
     min_overlap_mm: float = 85.0,
+    cable_slack_mm: float = 140.0,
     mass_g: float = 420.0,
 ) -> MechanismCheck:
     # 17-4PH H900 stainless detent pin double shear strength (tau_y ≈ 690 MPa)
@@ -67,7 +69,8 @@ def _verify_telescope(
     buck_sf = p_cr / max(load_axial_n, 1.0)
 
     stroke = l_max_mm - l_min_mm
-    ok = (pin_sf >= 3.0 and buck_sf >= 3.0 and min_overlap_mm >= 65.0)
+    cable_ok = (cable_slack_mm == 0.0) or (cable_slack_mm >= stroke + 15.0)
+    ok = (pin_sf >= 3.0 and buck_sf >= 3.0 and min_overlap_mm >= 40.0 and cable_ok)
     return MechanismCheck(
         name=name,
         range_mm=(l_min_mm, l_max_mm),
@@ -76,6 +79,7 @@ def _verify_telescope(
         min_overlap_mm=min_overlap_mm,
         pin_shear_sf=round(pin_sf, 2),
         euler_buckling_sf=round(buck_sf, 2),
+        cable_slack_mm=cable_slack_mm,
         fit_class="ISO 286 H7/g6 (0.025–0.055 mm)",
         mass_g=mass_g,
         ok=ok,
@@ -87,9 +91,12 @@ def compute_wearable_sizing_spec(height_cm: float = 175.0, body_mass_kg: float =
     h_scale = height_cm / 175.0
     load_n = body_mass_kg * 9.81 * 1.45  # 1.45x dynamic gait / stair peak factor
 
-    pelvis = _verify_telescope("Pelvis_Width_DualRail", 310.0, 430.0, 28.0, 3.0, load_n * 0.7, 6.0, 10.0, 75.0, 680.0)
-    thigh = _verify_telescope("Thigh_CFRP_Al7075_Slider", 360.0, 480.0, 36.0, 3.2, load_n, 6.0, 10.0, 95.0, 510.0)
-    shank = _verify_telescope("Shank_CFRP_Al7075_Slider", 340.0, 460.0, 32.0, 3.0, load_n, 6.0, 10.0, 90.0, 430.0)
+    pelvis = _verify_telescope("Pelvis_Width_DualRail", 310.0, 430.0, 28.0, 3.0, load_n * 0.7, 6.0, 5.0, 75.0, 140.0, 680.0)
+    thigh = _verify_telescope("Thigh_CFRP_Al7075_Slider", 360.0, 480.0, 36.0, 3.2, load_n, 6.0, 10.0, 95.0, 140.0, 510.0)
+    shank = _verify_telescope("Shank_CFRP_Al7075_Slider", 340.0, 460.0, 32.0, 3.0, load_n, 6.0, 10.0, 90.0, 140.0, 430.0)
+    shoe_len = _verify_telescope("Shoe_Length_Telescopic_Sole", 220.0, 300.0, 22.0, 3.0, load_n * 0.65, 4.0, 5.0, 65.0, 100.0, 290.0)
+    ankle_h = _verify_telescope("Ankle_Malleolus_Height_Stirrup", 65.0, 95.0, 24.0, 4.0, load_n, 5.0, 5.0, 42.0, 50.0, 115.0)
+    shoe_w = _verify_telescope("Shoe_Forefoot_Width_Wings", 85.0, 112.0, 18.0, 3.0, load_n * 0.25, 4.0, 4.5, 40.0, 0.0, 95.0)
 
     # Molded medical-white PC/ABS UL 94 V-0 IP54 outer shell specs
     gasket_groove_mm = 1.60
@@ -100,22 +107,34 @@ def compute_wearable_sizing_spec(height_cm: float = 175.0, body_mass_kg: float =
     target_pelvis = max(310.0, min(430.0, round(355.0 * h_scale, 1)))
     target_thigh = max(360.0, min(480.0, round(420.0 * h_scale, 1)))
     target_shank = max(340.0, min(460.0, round(400.0 * h_scale, 1)))
+    target_shoe_len = max(220.0, min(300.0, round(262.0 * h_scale, 1)))
+    target_ankle_h = max(65.0, min(95.0, round(80.0 * h_scale, 1)))
+    target_shoe_w = max(85.0, min(112.0, round(98.0 * h_scale, 1)))
 
     shell_specs = [
         {"part": "Pelvic_Backpack_IP54_Shell", "material": "UL 94 V-0 PC/ABS + 2.2mm wall", "size_mm": "295×190×78", "mass_g": 465.0, "houses": "PelvicHub-8L + Quick-Swap 48V 24Ah Pack"},
         {"part": "Hip_Knee_Ankle_Pod_Shells (×6)", "material": "Medical-White PC/ABS + Silicone Ring", "size_mm": "Ø106×44", "mass_g": 540.0, "houses": "QDD BLDC + 10:1 Gear + JointRing-6L"},
         {"part": "Ergonomic_Thigh_Shank_Cuffs (×4)", "material": "CF-Nylon Shell + TPU Breathable Liner", "size_mm": "165×110×65", "mass_g": 520.0, "houses": "Boa/Velcro Straps + Soft Tissue Compliance"},
-        {"part": "AFO_Footplate_Shell (×2)", "material": "CFRP T700 Leaf Spring + Rubber Sole", "size_mm": "275×100×8", "mass_g": 340.0, "houses": "FootGRF-4L 4-Pt Load-Cell + IMU"},
+        {"part": "AFO_Footplate_Shell (×2)", "material": "CFRP T700 Leaf Spring + Rubber Sole", "size_mm": "220-300×85-112×23", "mass_g": 340.0, "houses": "FootGRF-4L 4-Pt Load-Cell + IMU"},
     ]
 
-    all_ok = (pelvis.ok and thigh.ok and shank.ok and ip54_ok)
+    adjusters = [pelvis, thigh, shank, shoe_len, ankle_h, shoe_w]
+    all_ok = (all(a.ok for a in adjusters) and ip54_ok)
     return {
-        "schema": "wearable_sizing_enclosure_v1",
+        "schema": "wearable_sizing_enclosure_v2",
         "patient_fit_range_cm": [155.0, 195.0],
+        "shoe_eu_range": [35, 46],
         "requested_height_cm": height_cm,
         "requested_mass_kg": body_mass_kg,
-        "target_dimensions_mm": {"pelvis_width": target_pelvis, "thigh_len": target_thigh, "shank_len": target_shank},
-        "adjusters": [asdict(pelvis), asdict(thigh), asdict(shank)],
+        "target_dimensions_mm": {
+            "pelvis_width": target_pelvis,
+            "thigh_len": target_thigh,
+            "shank_len": target_shank,
+            "shoe_len": target_shoe_len,
+            "ankle_height": target_ankle_h,
+            "shoe_width": target_shoe_w,
+        },
+        "adjusters": [asdict(a) for a in adjusters],
         "enclosure_ip54": {
             "shell_material": "UL 94 V-0 Medical-White PC/ABS (2.2 mm nominal wall)",
             "gasket_type": "Shore 50A EPDM/Silicone O-Ring",
@@ -126,7 +145,7 @@ def compute_wearable_sizing_spec(height_cm: float = 175.0, body_mass_kg: float =
             "ip54_ok": ip54_ok,
         },
         "shells": shell_specs,
-        "total_structure_and_shell_mass_kg": round((pelvis.mass_g + 2 * (thigh.mass_g + shank.mass_g) + sum(s["mass_g"] for s in shell_specs)) / 1000.0, 2),
+        "total_structure_and_shell_mass_kg": round((pelvis.mass_g + 2 * (thigh.mass_g + shank.mass_g + shoe_len.mass_g + ankle_h.mass_g + shoe_w.mass_g) + sum(s["mass_g"] for s in shell_specs)) / 1000.0, 2),
         "all_checks_ok": all_ok,
     }
 

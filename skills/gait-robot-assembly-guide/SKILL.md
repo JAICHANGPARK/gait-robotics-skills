@@ -1,0 +1,57 @@
+---
+name: gait-robot-assembly-guide
+description: >-
+  Generates ISO 13485-style part-by-part Work Instructions (assembly guides),
+  kitting BOM verification tables, Mermaid sub-assembly dependency DAGs,
+  torque/Loctite schedules, Poka-Yoke mistake-proofing tips, ESD/galvanic/battery-last
+  safety invariants, and EOL QC sign-off sheets directly from manufacturing BOM CSVs
+  or master eBOM JSONs. Pure Python 3 stdlib engine supporting both lightweight
+  daily hip-assist robots (GaitLite-W1) and 12-DOF clinical exoskeletons.
+---
+
+# Gait Robot — Part-by-Part Assembly Guide & Work Instructions
+
+Reusable manufacturing runbook that turns structured CAD BOMs (`manufacturing_bom.csv`) and multi-module eBOMs (`master_assembly_ebom.json`) into **shop-floor-ready, ISO 13485-traceable assembly work instructions** (`.md`, `.json`, `.csv`). Pairs directly with [gait-robot-design-blender](../gait-robot-design-blender/SKILL.md), [gait-robot-technical-drawings](../gait-robot-technical-drawings/SKILL.md), and [gait-robot-pcb-hardware-design](../gait-robot-pcb-hardware-design/SKILL.md).
+
+## 1. Five-Step Assembly Guide Workflow
+
+1. **BOM / eBOM Ingestion & Kitting Verification**
+   - Ingest exact part numbers, quantities, materials, processes, and torques from `manufacturing_bom.csv` (`GaitLite-W1`, 51 rows / 146 pcs) or `master_assembly_ebom.json` (`12-DOF Clinical Exoskeleton`, 7 modules / 157 PNs / 1,981 pcs).
+   - Never drop fasteners, shims, seals, or isolation sleeves from the kitting table.
+
+2. **Sub-Assembly DAG & Poka-Yoke Ordering**
+   - Structure builds into independent bench sub-assemblies (Spine/Pelvis, QDD Actuator Pods, Links & Straps, Harness, Final Integration) connected by explicit `depends_on` edges.
+   - Insert mechanical Poka-Yoke checks (keyed slider alignment, encoder airgap concentricity, crossed-roller bearing seating, connector latch click).
+
+3. **Fastener, Torque, Loctite & Safety Standards**
+   - Apply ISO 4762 (`A4-80` / `12.9`) torque limits, threadlocker (`Loctite 243` / `Nord-Lock` wedge washers), star-pattern tightening, heat-set insert temperatures, `G10/GFRP` galvanic isolation barriers before bolting `CFRP`, `ANSI/ESD S20.20` wrist-strap rules on all PCBA steps, and **battery-last** energization ordering. Read [01-iso13485-work-instructions-and-torque-standards.md](./references/01-iso13485-work-instructions-and-torque-standards.md).
+
+4. **Automated 100% BOM & Safety Invariant Validation**
+   - Execute `validate_assembly_plan(plan, bom_parts)` (Kahn's topological sort for DAG acyclicity, 100% part & quantity reconciliation, `galvanic_before_cfrp_bolt`, `battery_last`, `esd_on_pcba`, `torque_within_iso`).
+
+5. **Multi-Format Shop-Floor Export**
+   - Emit `ASSEMBLY_GUIDE.ko.md` (or `.en.md`) with Mermaid `flowchart TD` DAG, step-by-step work instruction cards, consolidated torque schedule, and pre-power-on / EOL QC sign-off tables; plus `assembly_plan.json` (machine-readable) and `assembly_checklist.csv` (traveler sheet).
+
+## 2. Reference Index
+
+- [references/01-iso13485-work-instructions-and-torque-standards.md](./references/01-iso13485-work-instructions-and-torque-standards.md) — ISO 4762 torque/Loctite/Nord-Lock tables (`M2–M6`), star-pattern tightening, heat-set brass insert specs, `G10/GFRP` galvanic isolation, `6802ZZ`/`RU42`/`RU66` bearing press-fit, IP54 `Dow Corning 111` O-ring lubrication, `ANSI/ESD S20.20`, `N52SH` magnet pinch safety, and EOL QC gates.
+
+## 3. Executable Scripts (Pure Python 3 Stdlib Only)
+
+| Script | Purpose | Command |
+| :--- | :--- | :--- |
+| [scripts/assembly_guide_generator.py](./scripts/assembly_guide_generator.py) | Generates & validates `.md` / `.json` / `.csv` part-by-part assembly guides | `python3 scripts/assembly_guide_generator.py --profile gaitlite_w1 --bom-csv <path/manufacturing_bom.csv> --lang ko --out-dir <out>` |
+| [scripts/assembly_guide_generator.py](./scripts/assembly_guide_generator.py) (`exo_12dof_sci`) | 7-module 12-DOF exoskeleton guide from master eBOM JSON | `python3 scripts/assembly_guide_generator.py --profile exo_12dof_sci --ebom-json <path/master_assembly_ebom.json> --lang ko --out-dir <out>` |
+| [scripts/test_assembly_guide_generator.py](./scripts/test_assembly_guide_generator.py) | 7 unit tests (BOM reconciliation, cycle detection, battery-last, over-torque, ESD, export) | `python3 -m unittest -v scripts/test_assembly_guide_generator.py` |
+| [scripts/factory_modular_assembly_sheet.py](./scripts/factory_modular_assembly_sheet.py) | **White-paper ISO 128 / ISO 13485 Factory Shop-Floor Modular Assembly `.svg` generator** (station frames, circular balloons, **per-module sensor comm cables/connectors**, torque/Loctite & EOL QC table — never dark flowcharts!) | `python3 scripts/factory_modular_assembly_sheet.py --preset gaitlite --out-svg ./asm.svg` |
+| [scripts/test_factory_modular_assembly_sheet.py](./scripts/test_factory_modular_assembly_sheet.py) | Unit tests verifying white-paper ISO 128 styling, sensor comm annotations & torque tables for both presets | `python3 -m unittest -v scripts/test_factory_modular_assembly_sheet.py` |
+
+## 4. Assembly Guide QA Checklist
+
+- [ ] **Industrial Factory Assembly Format:** Always generate white-paper ISO 128/5457/7200 shop-floor sheets (real B-Rep exploded views, dashed axes, circular ISO balloons, per-module sensor comm connectors, torque/Loctite/Nord-Lock & QC table) — never dark flowchart boxes!
+
+- [ ] **100% BOM Reconciliation:** `bom_coverage_pct == 100.0`, `missing_parts == []`, `unknown_parts == []`, `qty_mismatches == []`.
+- [ ] **Acyclic Sub-Assembly DAG:** Kahn's topological sort succeeds with zero missing `depends_on` references.
+- [ ] **Safety Invariants Green:** `galvanic_before_cfrp_bolt`, `battery_last`, `esd_on_pcba`, and `torque_within_iso` all report `true`.
+- [ ] **Traceable Sign-Offs:** Every step includes tools, torque/retention spec, Poka-Yoke check, QC criterion, duration estimate, and operator/QC initials slot.
+- [ ] **Pre-Power-On & EOL Gates Present:** Continuity/short check, encoder index check, thermal soak, and emergency-stop / brake release test documented before patient use.

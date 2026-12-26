@@ -12,6 +12,8 @@ from minimal_sensor_classifier import (
     classify_raw_mode,
     recommend_hip_torque_nm,
 )
+from waist_thigh_belt_sizing import evaluate_waist_thigh_belts
+from dfm_manufacturing_audit import _demo_inputs, audit_dfm_package
 
 
 class TestLightweightWearable(unittest.TestCase):
@@ -49,6 +51,76 @@ class TestLightweightWearable(unittest.TestCase):
         self.assertEqual(clf.update(walk_frame), "STANDING")
         self.assertEqual(clf.update(walk_frame), "LEVEL_WALK")
         self.assertEqual(recommend_hip_torque_nm("STANDING", 0.2, assist_level=3), 0.0)
+
+    def test_waist_thigh_belts_nominal_gaitlite_passes(self) -> None:
+        res = evaluate_waist_thigh_belts()
+        self.assertTrue(res["all_checks_ok"])
+        self.assertTrue(res["waist_fit_ok"])
+        self.assertTrue(res["thigh_fit_ok"])
+        self.assertTrue(res["thigh_length_fit_ok"])
+        self.assertGreaterEqual(res["waist_wing_width_mm"], 260.0)
+        self.assertLessEqual(res["waist_wing_width_mm"], 390.0)
+        self.assertGreaterEqual(res["waist_webbing_tail_per_side_mm"], 110.0)
+        self.assertLessEqual(res["waist_contact_pressure_kpa"], 8.0)
+        self.assertLessEqual(res["thigh_paddle_pressure_kpa"], 35.0)
+        self.assertGreaterEqual(res["thigh_webbing_sf"], 10.0)
+        self.assertGreaterEqual(res["thigh_buckle_sf"], 4.0)
+        self.assertLessEqual(res["donning_time_est_s"], 25.0)
+
+    def test_waist_thigh_belts_extremes_fit_range(self) -> None:
+        small = evaluate_waist_thigh_belts(waist_circumference_cm=70.0, thigh_circumference_cm=40.0, thigh_length_cm=36.0)
+        large = evaluate_waist_thigh_belts(waist_circumference_cm=114.0, thigh_circumference_cm=64.0, thigh_length_cm=46.0)
+        self.assertTrue(small["all_checks_ok"])
+        self.assertTrue(large["all_checks_ok"])
+        self.assertLess(small["waist_wing_width_mm"], large["waist_wing_width_mm"])
+        self.assertLess(small["thigh_slider_offset_mm"], large["thigh_slider_offset_mm"])
+
+    def test_waist_thigh_belts_rejects_out_of_range_circumference(self) -> None:
+        big_waist = evaluate_waist_thigh_belts(waist_circumference_cm=130.0)
+        big_thigh = evaluate_waist_thigh_belts(thigh_circumference_cm=72.0)
+        self.assertFalse(big_waist["waist_fit_ok"])
+        self.assertFalse(big_waist["all_checks_ok"])
+        self.assertFalse(big_thigh["thigh_fit_ok"])
+        self.assertFalse(big_thigh["all_checks_ok"])
+
+    def test_thigh_strap_force_and_pressure_scale_with_torque(self) -> None:
+        low = evaluate_waist_thigh_belts(peak_hip_torque_nm=10.0)
+        high = evaluate_waist_thigh_belts(peak_hip_torque_nm=20.0)
+        self.assertAlmostEqual(high["thigh_tangential_force_n"], low["thigh_tangential_force_n"] * 2.0, delta=0.02)
+        self.assertAlmostEqual(high["thigh_paddle_pressure_kpa"], low["thigh_paddle_pressure_kpa"] * 2.0, delta=0.02)
+        self.assertAlmostEqual(high["thigh_wrap_strap_tension_n"], low["thigh_wrap_strap_tension_n"] * 2.0, delta=0.02)
+        self.assertLess(high["thigh_buckle_sf"], low["thigh_buckle_sf"])
+
+    def test_dfm_audit_passes_complete_buildable_package(self) -> None:
+        cad, bom = _demo_inputs()
+        res = audit_dfm_package(cad, bom)
+        self.assertTrue(res["all_checks_ok"])
+        self.assertTrue(res["checks"]["interference_free"])
+        self.assertTrue(res["checks"]["mechanically_connected"])
+        self.assertTrue(res["checks"]["fasteners_ok"])
+
+    def test_dfm_audit_rejects_floating_or_colliding_cad(self) -> None:
+        cad, bom = _demo_inputs()
+        cad["connected_component_count"] = 12
+        cad["mechanically_connected"] = False
+        cad["colliding_pair_count"] = 3
+        cad["interference_free"] = False
+        res = audit_dfm_package(cad, bom)
+        self.assertFalse(res["all_checks_ok"])
+        self.assertFalse(res["checks"]["mechanically_connected"])
+        self.assertFalse(res["checks"]["interference_free"])
+
+    def test_dfm_audit_rejects_overweight_or_no_fasteners(self) -> None:
+        cad, bom = _demo_inputs()
+        bom_no_fst = [r for r in bom if r["category"] != "Fastener"]
+        res = audit_dfm_package(cad, bom_no_fst)
+        self.assertFalse(res["checks"]["fasteners_ok"])
+        self.assertFalse(res["all_checks_ok"])
+        bom_heavy = [dict(r) for r in bom]
+        bom_heavy[0]["total_mass_g"] = "1900.0"
+        res2 = audit_dfm_package(cad, bom_heavy)
+        self.assertFalse(res2["checks"]["mass_ok"])
+        self.assertFalse(res2["all_checks_ok"])
 
 
 if __name__ == "__main__":
