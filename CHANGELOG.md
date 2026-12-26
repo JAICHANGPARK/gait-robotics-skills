@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Cross-linked `docs/06` across Skills #4, #5, #6, and #17.
 
 ### Changed
-- Synchronized manifests, 4 READMEs (`162` Python + `6` Bun TS tests, `83` Python files), `docs/README.md`, and `docs/SKILLS-SPECIFICATION.md` to `v1.26.0`.
+- Synchronized manifests, 4 READMEs (`166` Python + `6` Bun TS tests, `85` Python files), `docs/README.md`, and `docs/SKILLS-SPECIFICATION.md` to `v1.26.0`.
 
 ---
 

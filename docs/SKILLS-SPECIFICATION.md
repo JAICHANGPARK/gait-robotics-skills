@@ -87,7 +87,7 @@ flowchart TD
 | 1 | [`gait-robotics-algorithms`](../skills/gait-robotics-algorithms/SKILL.md) | 인식·**IMU `R_sb`/충격 Madgwick/ZUPT**·균형·AAN·12-DOF·다지형 | 6대 보행장애 × 5대 지형 | 9 (Py 8 + TS 1) | 34 Py + 6 TS |
 | 2 | [`gait-robot-active-control-software`](../skills/gait-robot-active-control-software/SKILL.md) | CTC·DOB/ESO·HZD·HOCBF·RT 코드생성 | 완전·불완전마비 능동 제어 | 4 | 7 |
 | 3 | [`gait-robot-ros2-integration`](../skills/gait-robot-ros2-integration/SKILL.md) | ROS 2 Jazzy/Humble `ros2_control` | 6/12-DOF 실시간 제어기 | 2 | 2 |
-| 4 | [`gait-robot-design-blender`](../skills/gait-robot-design-blender/SKILL.md) | 구동기 사이징·Blender CAD·**PCB 케이스 DFM/DFA(`.STEP`/`.scad`/SOP)**·URDF/MJCF | QDD/SEA/하모닉 기구부 | 5 | 20 |
+| 4 | [`gait-robot-design-blender`](../skills/gait-robot-design-blender/SKILL.md) | 구동기 사이징·Blender CAD·**PCB 케이스 DFM/DFA(`.STEP`/`.scad`/SOP)**·**기구 BOM CAD**·URDF/MJCF | QDD/SEA/하모닉 기구부 | 6 | 24 |
 | 5 | [`gait-robot-electronics-firmware`](../skills/gait-robot-electronics-firmware/SKILL.md) | FOC·**C99 SVPWM/STO**·**IC/MCU/CPU/플래싱 가이드**·회생·버스·열/AFE | 24–48 V 전장/펌웨어 | 5 | 11 |
 | 6 | [`gait-robot-pcb-hardware-design`](../skills/gait-robot-pcb-hardware-design/SKILL.md) | **17-PCB(`8L/6L/4L/2L`)**·커넥터 디레이팅·EM/물리 라우팅·`110/220VAC 2×MOPP` vs 배터리·Cauer 발열·**전동기/드라이버 심화 물리(`docs/06`)**·**OpenPE/Backplane Works** | 4종 로봇 PCB·IPC-2152/2141·KiCad 9/atopile | 6 | 23 |
 | 7 | [`gait-robot-electrical-system-harness`](../skills/gait-robot-electrical-system-harness/SKILL.md) | 배터리·AWG 하네스·**100kg+ 코디자이너**·**케이블 화재/`I²t` 검증** | 4종 로봇 + 45–130 kg 전장부 | 3 | 16 |
@@ -101,7 +101,7 @@ flowchart TD
 | 15 | [`gait-robot-materials-and-components`](../skills/gait-robot-materials-and-components/SKILL.md) | **구조 소재·피로·갈바닉·경량 고신뢰 소자** | **CFRP T700 / Al 7075 / Ti-6Al-4V / eGaN / OptiMOS / 중공축·소싱** | 2 | 7 |
 | 16 | [`gait-robot-wireless-ble-mobile-control`](../skills/gait-robot-wireless-ble-mobile-control/SKILL.md) | **무선 BLE/Wi-Fi·RF 레이아웃·모바일 안전 브리지** | **`nRF5340/nRF52840` vs `ESP32-S3/C6`, `2.44 GHz` `50 Ω`, U.FL, C99 `CRC-16`** | 1 | 6 |
 | 17 | [`gait-robot-opensource-cad-cae-web3d`](../skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) | **오픈소스 12대 저장소 CAD/CAE/Web 3D 워크벤치** | **SolidCraft/FreeCAD/CadQuery/build123d/OpenSCAD/Pyleecan/Elmer/CalculiX/Three.js/glTF/meshopt/Model Viewer** | 1 | 6 |
-| **합계** | **17 Full-Stack Skills** | **SW → ROS 2 → CAD/CAE/Web3D → 소재/소자 → FW → PCB → 전장 → BLE/Wi-Fi → Sim → AI/LLM → Vision → RL → V&V → 인증** | **임상 재활 + 일상 경량** | **52 (Py 51 + TS 1)** | **162 Py + 6 TS** |
+| **합계** | **17 Full-Stack Skills** | **SW → ROS 2 → CAD/CAE/Web3D → 소재/소자 → FW → PCB → 전장 → BLE/Wi-Fi → Sim → AI/LLM → Vision → RL → V&V → 인증** | **임상 재활 + 일상 경량** | **53 (Py 52 + TS 1)** | **166 Py + 6 TS** |
 
 ---
 
@@ -266,8 +266,8 @@ flowchart TD
 
 | 게이트 | 검증 명령 | 합격 기준 |
 | :--- | :--- | :--- |
-| 구문 컴파일 | `python3 -m py_compile <all .py>` | **83개 파일**, 오류 `0` |
-| Python 단위 테스트 | `python3 -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **17개 스킬 162/162 PASS** |
+| 구문 컴파일 | `python3 -m py_compile <all .py>` | **85개 파일**, 오류 `0` |
+| Python 단위 테스트 | `python3 -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **17개 스킬 166/166 PASS** |
 | TypeScript 브리지 | `bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test` | **6/6 PASS** |
 | C++20/C99 라이브 컴파일 | `test_active_control.py`, `test_ros2_integration.py`, `test_generator.py`, `wireless_safety_bridge.h` (`clang++`/`clang` 존재 시) | `-Wall -Wextra -Werror` 통과 및 런타임 어서션 성공 |
 | 매니페스트 & 링크 | JSON 파싱, `SKILL.md` frontmatter(17종), 상대 링크 검사 | 깨진 링크 `0`, 모든 매니페스트 `version: 1.26.0` |
