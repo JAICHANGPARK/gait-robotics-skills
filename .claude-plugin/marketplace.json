@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "18-skill full-stack gait robotics and wearable exoskeleton plugin suite for clinical rehabilitation and lightweight (< 3 kg) daily walking assistance.",
-    "version": "1.32.0"
+    "version": "1.33.0"
   },
   "plugins": [
     {
       "name": "gait-robotics-skills",
       "source": "./",
       "description": "Complete 18-skill full-stack plugin covering gait perception/IMU compensation, active control (DOB/ADRC/HZD/HOCBF), ROS 2 ros2_control, Blender CAD & DFM/DFA enclosures, THK bearings/motor blueprints/COTS motor-driver compatibility, open-source CAD/CAE/Web3D, FOC firmware, real per-pin A*-routed 17-PCB KiCad 9/10 & Specctra .dsn EDA (Kelvin/OpenPE/Backplane Works), electrical harness, BLE/Wi-Fi mobile control, offline HTML5 & MuJoCo 3D sim, Edge AI/LLM, RGB-D vision, Sim-to-Real RL, materials/GaN & MISUMI KR/Mouser/DeviceMart/Eleparts BOM sourcing, and MFDS/FDA 510(k)/EU MDR medical device certification.",
-      "version": "1.32.0",
+      "version": "1.33.0",
       "author": {
         "name": "JAICHANGPARK",
         "url": "https://github.com/JAICHANGPARK"

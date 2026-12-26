@@ -24,6 +24,7 @@ import html
 import json
 import math
 import struct
+import xml.etree.ElementTree as ET
 import zipfile
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -780,8 +781,398 @@ def export_assembly_guide_and_bom(assembly: dict[str, Any], md_path: str | Path,
     Path(md_path).write_text("\n".join(md_lines) + "\n", encoding="utf-8")
 
 
+def export_glb(parts: list[dict[str, Any]], path: str | Path) -> int:
+    """Write valid binary glTF 2.0 (.glb) with per-part PBR materials (mm -> meters)."""
+    bin_buf = bytearray()
+    buffer_views: list[dict[str, Any]] = []
+    accessors: list[dict[str, Any]] = []
+    materials: list[dict[str, Any]] = []
+    meshes: list[dict[str, Any]] = []
+    nodes: list[dict[str, Any]] = []
+    total_tris = 0
+
+    def _pad4(b: bytearray, fill: bytes = b"\x00") -> None:
+        rem = len(b) % 4
+        if rem:
+            b += fill * (4 - rem)
+
+    def _append_bv(raw: bytes, target: int) -> int:
+        nonlocal bin_buf
+        _pad4(bin_buf)
+        off = len(bin_buf)
+        bin_buf += raw
+        bv_idx = len(buffer_views)
+        buffer_views.append({
+            "buffer": 0,
+            "byteOffset": off,
+            "byteLength": len(raw),
+            "target": target,
+        })
+        return bv_idx
+
+    for idx, p in enumerate(parts):
+        hx = str(p.get("color_hex", "#38bdf8")).lstrip("#")
+        if len(hx) < 6:
+            hx = "38bdf8"
+        r, g, b = int(hx[0:2], 16) / 255.0, int(hx[2:4], 16) / 255.0, int(hx[4:6], 16) / 255.0
+        cat = str(p.get("category", "")).lower()
+        metallic = 0.78 if cat in ("actuator", "bearing", "frame") else (0.18 if cat in ("electronics",) else 0.08)
+        roughness = 0.28 if cat in ("bearing", "actuator") else (0.42 if cat in ("frame", "structure") else 0.68)
+        materials.append({
+            "name": p["id"],
+            "pbrMetallicRoughness": {
+                "baseColorFactor": [round(r, 4), round(g, 4), round(b, 4), 1.0],
+                "metallicFactor": metallic,
+                "roughnessFactor": roughness,
+            },
+        })
+
+        # Unroll triangles so every face has crisp CAD normal lighting
+        pos_bytes = bytearray()
+        nrm_bytes = bytearray()
+        idx_bytes = bytearray()
+        min_v = [float("inf"), float("inf"), float("inf")]
+        max_v = [float("-inf"), float("-inf"), float("-inf")]
+        vs = p["vertices"]
+        v_cursor = 0
+        for i0, i1, i2 in p["triangles"]:
+            v0, v1, v2 = vs[i0], vs[i1], vs[i2]
+            n = _tri_normal(v0, v1, v2)
+            for vx, vy, vz in (v0, v1, v2):
+                mx, my, mz = vx * 0.001, vy * 0.001, vz * 0.001
+                pos_bytes += struct.pack("<3f", mx, my, mz)
+                nrm_bytes += struct.pack("<3f", n[0], n[1], n[2])
+                idx_bytes += struct.pack("<I", v_cursor)
+                v_cursor += 1
+                if mx < min_v[0]: min_v[0] = mx
+                if my < min_v[1]: min_v[1] = my
+                if mz < min_v[2]: min_v[2] = mz
+                if mx > max_v[0]: max_v[0] = mx
+                if my > max_v[1]: max_v[1] = my
+                if mz > max_v[2]: max_v[2] = mz
+            total_tris += 1
+
+        if v_cursor == 0:
+            continue
+        bv_pos = _append_bv(bytes(pos_bytes), 34962)  # ARRAY_BUFFER
+        bv_nrm = _append_bv(bytes(nrm_bytes), 34962)
+        bv_idx = _append_bv(bytes(idx_bytes), 34963)  # ELEMENT_ARRAY_BUFFER
+
+        acc_pos = len(accessors)
+        accessors.append({
+            "bufferView": bv_pos, "componentType": 5126, "count": v_cursor, "type": "VEC3",
+            "min": [round(x, 6) for x in min_v], "max": [round(x, 6) for x in max_v],
+        })
+        acc_nrm = len(accessors)
+        accessors.append({"bufferView": bv_nrm, "componentType": 5126, "count": v_cursor, "type": "VEC3"})
+        acc_idx = len(accessors)
+        accessors.append({"bufferView": bv_idx, "componentType": 5125, "count": v_cursor, "type": "SCALAR"})
+
+        m_idx = len(meshes)
+        meshes.append({
+            "name": p["id"],
+            "primitives": [{
+                "attributes": {"POSITION": acc_pos, "NORMAL": acc_nrm},
+                "indices": acc_idx,
+                "material": idx,
+            }],
+        })
+        nodes.append({"name": p["id"], "mesh": m_idx})
+
+    _pad4(bin_buf)
+    gltf = {
+        "asset": {"version": "2.0", "generator": "gait-robotics-skills cad_3d_builds_engine v1.33.0"},
+        "scene": 0,
+        "scenes": [{"name": "GaitExo_Assembly", "nodes": list(range(len(nodes)))}],
+        "nodes": nodes,
+        "meshes": meshes,
+        "materials": materials,
+        "accessors": accessors,
+        "bufferViews": buffer_views,
+        "buffers": [{"byteLength": len(bin_buf)}],
+    }
+    json_bytes = bytearray(json.dumps(gltf, separators=(",", ":")).encode("utf-8"))
+    _pad4(json_bytes, b" ")
+    total_len = 12 + 8 + len(json_bytes) + 8 + len(bin_buf)
+    out = bytearray()
+    out += struct.pack("<4sII", b"glTF", 2, total_len)
+    out += struct.pack("<II", len(json_bytes), 0x4E4F534A) + json_bytes
+    out += struct.pack("<II", len(bin_buf), 0x004E4942) + bin_buf
+    Path(path).write_bytes(bytes(out))
+    return total_tris
+
+
+def _dedup_mesh_part(
+    pid: str,
+    name: str,
+    raw_tris: list[tuple[Vec3, Vec3, Vec3]],
+    color_hex: str = "#38bdf8",
+    material: str = "Imported Mesh",
+    category: str = "imported",
+) -> dict[str, Any]:
+    v_map: dict[tuple[float, float, float], int] = {}
+    verts: list[Vec3] = []
+    tris: list[Tri] = []
+    for tri in raw_tris:
+        idxs = []
+        for x, y, z in tri:
+            key = (round(float(x), 4), round(float(y), 4), round(float(z), 4))
+            idx = v_map.get(key)
+            if idx is None:
+                idx = len(verts)
+                v_map[key] = idx
+                verts.append(key)
+            idxs.append(idx)
+        if len({idxs[0], idxs[1], idxs[2]}) == 3:
+            tris.append((idxs[0], idxs[1], idxs[2]))
+    metrics = compute_mesh_metrics(verts, tris) if verts and tris else {
+        "vertex_count": 0, "triangle_count": 0, "min_mm": [0, 0, 0], "max_mm": [0, 0, 0],
+        "size_mm": [0, 0, 0], "center_mm": [0, 0, 0], "volume_cm3": 0.0,
+        "non_manifold_edges": 0, "watertight": False,
+    }
+    return {
+        "id": pid,
+        "name": name,
+        "category": category,
+        "material": material,
+        "color_hex": color_hex,
+        "mass_kg": round(max(0.01, abs(metrics["volume_cm3"]) * 0.0012), 3),
+        "explode_vec_mm": (0.0, 0.0, 0.0),
+        "stress_mpa": 25.0,
+        "temp_c": 25.0,
+        "fasteners": "Verify per CAD import",
+        "vertices": verts,
+        "triangles": tris,
+        "metrics": metrics,
+    }
+
+
+def import_stl(path: str | Path, part_id: str | None = None, color_hex: str = "#38bdf8") -> dict[str, Any]:
+    """Import a binary or ASCII .STL file into a studio-ready PartMesh dict."""
+    p = Path(path)
+    raw = p.read_bytes()
+    pid = part_id or p.stem.replace(" ", "_")
+    raw_tris: list[tuple[Vec3, Vec3, Vec3]] = []
+
+    is_binary = False
+    if len(raw) >= 84:
+        n_tri = struct.unpack("<I", raw[80:84])[0]
+        if len(raw) == 84 + 50 * n_tri:
+            is_binary = True
+            off = 84
+            for _ in range(n_tri):
+                vals = struct.unpack("<12fH", raw[off:off + 50])
+                off += 50
+                raw_tris.append(((vals[3], vals[4], vals[5]), (vals[6], vals[7], vals[8]), (vals[9], vals[10], vals[11])))
+
+    if not is_binary:
+        cur: list[Vec3] = []
+        for ln in raw.decode("utf-8", errors="ignore").splitlines():
+            s = ln.strip()
+            if s.lower().startswith("vertex "):
+                parts = s.split()
+                if len(parts) >= 4:
+                    cur.append((float(parts[1]), float(parts[2]), float(parts[3])))
+                    if len(cur) == 3:
+                        raw_tris.append((cur[0], cur[1], cur[2]))
+                        cur = []
+    return _dedup_mesh_part(pid, p.stem, raw_tris, color_hex=color_hex, material="Imported STL")
+
+
+def import_obj(path: str | Path) -> list[dict[str, Any]]:
+    """Import a multi-object Wavefront .OBJ file into named PartMesh dicts."""
+    p = Path(path)
+    palette = ["#38bdf8", "#f59e0b", "#22c55e", "#cbd5e1", "#ef4444", "#a855f7"]
+    global_verts: list[Vec3] = []
+    groups: dict[str, list[tuple[Vec3, Vec3, Vec3]]] = {}
+    cur_name = p.stem.replace(" ", "_")
+    groups[cur_name] = []
+
+    for ln in p.read_text(encoding="utf-8", errors="ignore").splitlines():
+        s = ln.strip()
+        if not s or s.startswith("#"):
+            continue
+        if s.startswith(("o ", "g ")):
+            cur_name = s.split(None, 1)[1].strip().replace(" ", "_") or cur_name
+            groups.setdefault(cur_name, [])
+        elif s.startswith("v "):
+            toks = s.split()
+            if len(toks) >= 4:
+                global_verts.append((float(toks[1]), float(toks[2]), float(toks[3])))
+        elif s.startswith("f "):
+            idxs = []
+            for tok in s.split()[1:]:
+                vi = int(tok.split("/")[0])
+                idxs.append(vi - 1 if vi > 0 else len(global_verts) + vi)
+            for k in range(1, len(idxs) - 1):
+                groups[cur_name].append((global_verts[idxs[0]], global_verts[idxs[k]], global_verts[idxs[k + 1]]))
+
+    out: list[dict[str, Any]] = []
+    for i, (gname, rtris) in enumerate(groups.items()):
+        if rtris:
+            out.append(_dedup_mesh_part(gname, gname, rtris, color_hex=palette[i % len(palette)], material="Imported OBJ"))
+    return out
+
+
+def import_3mf(path: str | Path) -> list[dict[str, Any]]:
+    """Import a multi-object colored .3MF ZIP archive into named PartMesh dicts."""
+    palette = ["#38bdf8", "#f59e0b", "#22c55e", "#cbd5e1", "#ef4444", "#a855f7"]
+    parts: list[dict[str, Any]] = []
+    with zipfile.ZipFile(path, "r") as zf:
+        model_name = next((n for n in zf.namelist() if n.lower().endswith(".model")), None)
+        if model_name is None:
+            raise ValueError(f"No .model XML found inside {path}")
+        root = ET.fromstring(zf.read(model_name))
+        ns = ""
+        if root.tag.startswith("{"):
+            ns = root.tag.split("}", 1)[0] + "}"
+        mat_colors: dict[tuple[str, int], str] = {}
+        for bm in root.iter(f"{ns}basematerials"):
+            bid = bm.attrib.get("id", "")
+            for idx, b in enumerate(bm.findall(f"{ns}base")):
+                col = b.attrib.get("displaycolor", "")
+                if col:
+                    mat_colors[(bid, idx)] = col[:7]
+        for idx, obj in enumerate(root.iter(f"{ns}object")):
+            mesh = obj.find(f"{ns}mesh")
+            if mesh is None:
+                continue
+            v_el = mesh.find(f"{ns}vertices")
+            t_el = mesh.find(f"{ns}triangles")
+            if v_el is None or t_el is None:
+                continue
+            verts: list[Vec3] = [
+                (float(v.attrib["x"]), float(v.attrib["y"]), float(v.attrib["z"]))
+                for v in v_el.findall(f"{ns}vertex")
+            ]
+            tris: list[Tri] = [
+                (int(t.attrib["v1"]), int(t.attrib["v2"]), int(t.attrib["v3"]))
+                for t in t_el.findall(f"{ns}triangle")
+            ]
+            pid_attr = obj.attrib.get("pid", "")
+            pidx_attr = int(obj.attrib.get("pindex", "0")) if obj.attrib.get("pindex", "").isdigit() else 0
+            col = mat_colors.get((pid_attr, pidx_attr), palette[idx % len(palette)])
+            oname = obj.attrib.get("name", f"part_{idx + 1}")
+            oid = oname.lower().replace(" ", "_")
+            metrics = compute_mesh_metrics(verts, tris)
+            parts.append({
+                "id": oid,
+                "name": oname,
+                "category": "imported",
+                "material": "Imported 3MF",
+                "color_hex": col,
+                "mass_kg": round(max(0.01, abs(metrics["volume_cm3"]) * 0.0012), 3),
+                "explode_vec_mm": (0.0, 0.0, 0.0),
+                "stress_mpa": 25.0,
+                "temp_c": 25.0,
+                "fasteners": "Verify per 3MF import",
+                "vertices": verts,
+                "triangles": tris,
+                "metrics": metrics,
+            })
+    return parts
+
+
+def build_custom_assembly_from_spec(spec: dict[str, Any]) -> dict[str, Any]:
+    """Compose any arbitrary custom robotics/enclosure assembly from a JSON spec."""
+    name = str(spec.get("name", "custom_3d_build"))
+    parts: list[PartMesh] = []
+    for idx, ps in enumerate(spec.get("parts", [])):
+        kind = str(ps.get("kind", "box"))
+        cx, cy, cz = [float(v) for v in ps.get("center_mm", [0.0, 0.0, 0.0])]
+        if kind == "box":
+            sx, sy, sz = [float(v) for v in ps.get("size_mm", [40.0, 40.0, 40.0])]
+            mesh = make_box_mesh(cx, cy, cz, sx, sy, sz)
+        elif kind == "cylinder":
+            mesh = make_cylinder_mesh(
+                cx, cy, cz,
+                float(ps.get("radius_mm", 20.0)),
+                float(ps.get("length_mm", 30.0)),
+                axis=str(ps.get("axis", "z")),
+                segments=int(ps.get("segments", 20)),
+            )
+        elif kind == "hollow_cylinder":
+            mesh = make_hollow_cylinder_mesh(
+                cx, cy, cz,
+                float(ps.get("r_out_mm", 30.0)),
+                float(ps.get("r_in_mm", 18.0)),
+                float(ps.get("length_mm", 25.0)),
+                axis=str(ps.get("axis", "z")),
+                segments=int(ps.get("segments", 20)),
+            )
+        else:
+            raise ValueError(f"Unsupported custom part kind '{kind}'.")
+        ev = tuple(float(v) for v in ps.get("explode_vec_mm", [0.0, 0.0, 0.0]))
+        parts.append(_make_part(
+            str(ps.get("id", f"part_{idx + 1}")),
+            str(ps.get("name", f"Part {idx + 1}")),
+            str(ps.get("category", "custom")),
+            str(ps.get("material", "Al 7075-T6 / PA12-CF")),
+            str(ps.get("color_hex", "#38bdf8")),
+            float(ps.get("mass_kg", 0.25)),
+            (ev[0], ev[1], ev[2]),
+            float(ps.get("stress_mpa", 30.0)),
+            float(ps.get("temp_c", 28.0)),
+            str(ps.get("fasteners", "TBD")),
+            mesh,
+        ))
+    total_mass = round(sum(p.mass_kg for p in parts), 2)
+    return {
+        "engine_version": "1.33.0",
+        "profile": name,
+        "terrain": "flat_walk",
+        "patient_mass_kg": float(spec.get("patient_mass_kg", 80.0)),
+        "height_mm": float(spec.get("height_mm", 1750.0)),
+        "specs_mm": {
+            "pelvis_width_mm": 340.0, "thigh_length_mm": 420.0, "shank_length_mm": 420.0,
+            "foot_length_mm": 265.0, "thigh_tube_od_mm": 38.0, "thigh_tube_id_mm": 32.0,
+            "wall_thickness_mm": 3.0, "hollow_bore_id_mm": 26.0, "shank_tube_od_mm": 34.0,
+        },
+        "total_parts": len(parts),
+        "total_triangles": sum(p.metrics["triangle_count"] for p in parts),
+        "total_mass_kg": total_mass,
+        "all_watertight": all(p.metrics["watertight"] for p in parts),
+        "verification_status": "custom_spec_concept_verify_in_cad_and_fea",
+        "parts": [asdict(p) for p in parts],
+    }
+
+
+def build_assembly_from_imported_file(path: str | Path, profile_name: str = "imported_model") -> dict[str, Any]:
+    """Dispatch .stl / .obj / .3mf / .json into a studio-ready assembly dict."""
+    p = Path(path)
+    ext = p.suffix.lower()
+    if ext == ".json":
+        return build_custom_assembly_from_spec(json.loads(p.read_text(encoding="utf-8")))
+    if ext == ".stl":
+        parts = [import_stl(p)]
+    elif ext == ".obj":
+        parts = import_obj(p)
+    elif ext == ".3mf":
+        parts = import_3mf(p)
+    else:
+        raise ValueError(f"Unsupported import format '{ext}'; expected .stl, .obj, .3mf, or .json")
+    return {
+        "engine_version": "1.33.0",
+        "profile": profile_name or p.stem,
+        "terrain": "flat_walk",
+        "patient_mass_kg": 80.0,
+        "height_mm": 1750.0,
+        "specs_mm": {
+            "pelvis_width_mm": 340.0, "thigh_length_mm": 420.0, "shank_length_mm": 420.0,
+            "foot_length_mm": 265.0, "thigh_tube_od_mm": 38.0, "thigh_tube_id_mm": 32.0,
+            "wall_thickness_mm": 3.0, "hollow_bore_id_mm": 26.0, "shank_tube_od_mm": 34.0,
+        },
+        "total_parts": len(parts),
+        "total_triangles": sum(pt["metrics"]["triangle_count"] for pt in parts),
+        "total_mass_kg": round(sum(pt["mass_kg"] for pt in parts), 2),
+        "all_watertight": all(pt["metrics"]["watertight"] for pt in parts),
+        "verification_status": "imported_mesh_verify_tolerances_and_fea",
+        "parts": parts,
+    }
+
+
 def export_all_fabrication_files(assembly: dict[str, Any], out_dir: str | Path) -> dict[str, str]:
-    """Export the full 9-file Build It fabrication package."""
+    """Export the full 10-file Build It fabrication package (incl. binary .GLB)."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     parts = assembly["parts"]
@@ -789,6 +1180,7 @@ def export_all_fabrication_files(assembly: dict[str, Any], out_dir: str | Path) 
     stl_p = out / "assembly.stl"
     mf3_p = out / "assembly.3mf"
     step_p = out / "assembly.step"
+    glb_p = out / "assembly.glb"
     obj_p = out / "assembly.obj"
     mtl_p = out / "assembly.mtl"
     cad_py_p = out / "parametric_cadquery_build123d.py"
@@ -799,6 +1191,7 @@ def export_all_fabrication_files(assembly: dict[str, Any], out_dir: str | Path) 
     export_binary_stl(parts, stl_p)
     export_3mf(parts, mf3_p)
     export_step_ap214(parts, step_p)
+    export_glb(parts, glb_p)
     export_obj_and_mtl(parts, obj_p, mtl_p)
     export_parametric_cad_script(assembly, cad_py_p)
     export_cutting_drilling_template_svg(assembly, tpl_p)
@@ -808,6 +1201,7 @@ def export_all_fabrication_files(assembly: dict[str, Any], out_dir: str | Path) 
         "stl": str(stl_p),
         "3mf": str(mf3_p),
         "step": str(step_p),
+        "glb": str(glb_p),
         "obj": str(obj_p),
         "mtl": str(mtl_p),
         "cad_script_py": str(cad_py_p),
@@ -818,8 +1212,9 @@ def export_all_fabrication_files(assembly: dict[str, Any], out_dir: str | Path) 
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Parametric 3D solid mesh & STL/3MF/STEP/OBJ fabrication exporter.")
+    ap = argparse.ArgumentParser(description="Parametric 3D solid mesh & STL/3MF/STEP/GLB/OBJ exporter + importer.")
     ap.add_argument("--profile", choices=["complete_sci_12dof", "incomplete_qdd_6dof", "lightweight_hip_2dof"], default="complete_sci_12dof")
+    ap.add_argument("--import-file", help="Import an existing .stl, .obj, .3mf, or custom .json assembly spec.")
     ap.add_argument("--patient-mass-kg", type=float, default=100.0)
     ap.add_argument("--height-m", type=float, default=1.78)
     ap.add_argument("--terrain", choices=["flat_walk", "ramp_10deg", "stair_ascent"], default="stair_ascent")
@@ -830,23 +1225,26 @@ def main() -> None:
     ap.add_argument("--out-dir", required=True)
     args = ap.parse_args()
 
-    custom: dict[str, float] = {}
-    if args.pelvis_width_mm is not None:
-        custom["pelvis_width_mm"] = args.pelvis_width_mm
-    if args.thigh_od_mm is not None:
-        custom["thigh_tube_od_mm"] = args.thigh_od_mm
-    if args.wall_mm is not None:
-        custom["wall_thickness_mm"] = args.wall_mm
-    if args.bore_id_mm is not None:
-        custom["hollow_bore_id_mm"] = args.bore_id_mm
+    if args.import_file:
+        asm = build_assembly_from_imported_file(args.import_file)
+    else:
+        custom: dict[str, float] = {}
+        if args.pelvis_width_mm is not None:
+            custom["pelvis_width_mm"] = args.pelvis_width_mm
+        if args.thigh_od_mm is not None:
+            custom["thigh_tube_od_mm"] = args.thigh_od_mm
+        if args.wall_mm is not None:
+            custom["wall_thickness_mm"] = args.wall_mm
+        if args.bore_id_mm is not None:
+            custom["hollow_bore_id_mm"] = args.bore_id_mm
 
-    asm = build_exoskeleton_assembly(
-        profile=args.profile,
-        patient_mass_kg=args.patient_mass_kg,
-        height_m=args.height_m,
-        terrain=args.terrain,
-        custom_specs=custom or None,
-    )
+        asm = build_exoskeleton_assembly(
+            profile=args.profile,
+            patient_mass_kg=args.patient_mass_kg,
+            height_m=args.height_m,
+            terrain=args.terrain,
+            custom_specs=custom or None,
+        )
     paths = export_all_fabrication_files(asm, args.out_dir)
     print(json.dumps({
         "profile": asm["profile"],

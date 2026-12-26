@@ -1,4 +1,4 @@
-# Full Claude 3D Builds Workflow (`Design It · Try It · Build It`)
+# Full Claude 3D Builds Workflow (`v1.33.0` — WebGL PBR · Import · Design It · Try It · Build It)
 
 Comprehensive engineering guide for the **offline, zero-CDN, pure-stdlib** Claude 3D Builds-parity workflow inside `gait-robot-interactive-simulator`, implemented by [cad_3d_builds_engine.py](../scripts/cad_3d_builds_engine.py) and [exoskeleton_3d_builds_studio.py](../scripts/exoskeleton_3d_builds_studio.py).
 

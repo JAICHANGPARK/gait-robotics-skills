@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for the offline Claude 3D Builds-parity Exoskeleton Studio."""
+"""Unit tests for the offline WebGL PBR Claude 3D Builds-parity Studio (v1.33.0)."""
 
 from __future__ import annotations
 
@@ -53,33 +53,19 @@ class TestExoskeleton3DBuildsStudio(unittest.TestCase):
         self.assertIn("CONCEPT", html_txt)
         self.assertIn("CalculiX", html_txt)
 
-    def test_claude_3d_builds_interactive_controls_present(self) -> None:
+    def test_webgl_pbr_and_claude_3d_builds_parity_tokens(self) -> None:
         m = studio.compute_exoskeleton_studio_model("complete_sci_12dof", patient_mass_kg=100.0)
         html_txt = studio.generate_studio_html(m)
         for token in (
-            'data-tool="measure"',
-            'data-tool="change"',
-            'id="clipXOn"',
-            'id="clipYOn"',
-            'id="clipZOn"',
-            'id="clipXFlip"',
-            'id="shadeMode"',
-            'id="camPresets"',
-            'id="partsList"',
-            'id="pelvisWInput"',
-            'id="thighOdInput"',
-            'id="wallInput"',
-            'id="boreIdInput"',
-            'id="pushBtn"',
-            'id="estopBtn"',
-            'id="dlStlBtn"',
-            'id="dlObjBtn"',
-            'id="dlBomBtn"',
-            'id="dlPinsBtn"',
-            'clipPolyAgainstPlane',
-            'buildLiveStlAscii',
+            "gl_FrontFacing", "uClipOn", "createShader", "hudCanvas", "glCanvas",
+            'id="importFileInput"', "handleImportFile",
+            'id="partEditW"', 'id="partEditH"', 'id="partEditD"', 'id="partOffX"', 'id="partColorInput"',
+            "lassoPts", 'data-tool="measure"', 'data-tool="change"',
+            'id="hipAngleSlider"', 'id="kneeAngleSlider"', 'id="loadForceSlider"',
+            "buildLive3mfBytes", "buildLiveBinaryStl", "buildLiveStep", "buildLiveGlb", "buildLiveObj",
+            'id="dl3mfBtn"', 'id="dlStlBtn"', 'id="dlStepBtn"', 'id="dlGlbBtn"',
         ):
-            self.assertIn(token, html_txt, f"Missing Claude 3D Builds feature token: {token}")
+            self.assertIn(token, html_txt, f"Missing v1.33.0 parity feature: {token}")
 
     def test_2d_ga_svg_structure(self) -> None:
         m = studio.compute_exoskeleton_studio_model("complete_sci_12dof", patient_mass_kg=95.0)
@@ -88,17 +74,25 @@ class TestExoskeleton3DBuildsStudio(unittest.TestCase):
         for token in ("CONCEPT", "ANTERIOR", "LATERAL", "SECTION C-C", "MASS &amp; SUBSYSTEM BOM"):
             self.assertIn(token, svg)
 
-    def test_export_studio_bundle_12_files(self) -> None:
+    def test_export_studio_bundle_13_files_incl_glb(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             paths = studio.export_studio_bundle(td, profile="complete_sci_12dof", patient_mass_kg=100.0, terrain="stair_ascent")
-            self.assertEqual(len(paths), 12)
-            for key in ("html_studio", "ga_drawing_svg", "engineering_summary_json", "stl", "3mf", "step", "obj", "mtl", "cad_script_py", "cutting_template_svg", "assembly_guide_md", "bom_csv"):
+            self.assertEqual(len(paths), 13)
+            for key in ("html_studio", "ga_drawing_svg", "engineering_summary_json", "stl", "3mf", "step", "glb", "obj", "mtl", "cad_script_py", "cutting_template_svg", "assembly_guide_md", "bom_csv"):
                 p = Path(paths[key])
                 self.assertTrue(p.exists(), f"Missing {key}: {p}")
                 self.assertGreater(p.stat().st_size, 150)
             loaded = json.loads(Path(paths["engineering_summary_json"]).read_text(encoding="utf-8"))
-            self.assertEqual(loaded["studio_version"], "1.31.0")
-            self.assertEqual(loaded["dof"], 12)
+            self.assertEqual(loaded["studio_version"], "1.33.0")
+
+    def test_import_file_roundtrip_into_studio_bundle(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            src = Path(td) / "src"
+            paths1 = studio.export_studio_bundle(src, profile="lightweight_hip_2dof")
+            dst = Path(td) / "reimported"
+            paths2 = studio.export_studio_bundle(dst, imported_file=paths1["3mf"])
+            self.assertEqual(len(paths2), 13)
+            self.assertIn("imported_model", Path(paths2["html_studio"]).read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

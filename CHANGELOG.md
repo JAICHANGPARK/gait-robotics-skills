@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.33.0] - 2026-12-26
+
+### Added & Upgraded — Identical Claude 3D Builds Experience (`Design It · Try It · Build It`)
+- **Offline Hardware-Accelerated WebGL 1.0 PBR 3D Engine** in [`exoskeleton_3d_builds_studio.py`](skills/gait-robot-interactive-simulator/scripts/exoskeleton_3d_builds_studio.py) (zero external CDNs, automatic Canvas 2D fallback):
+  - Real 32-bit Z-buffer (`gl.DEPTH_TEST`), PBR directional/fill/specular shaders, distinct metallic vs matte finishes, **GPU per-pixel X/Y/Z section-plane clipping** (`gl_FrontFacing` amber interior shading), and live 3D Stress/Thermal heatmap coloring.
+  - Transparent 2D HUD overlay for crisp labels, explode guide lines, 3D measurement arrows, numbered Change pins, and **glowing freehand Circle-Lasso Change selections**.
+  - **Per-Part Numeric Editor** (`W / H / D mm`, `Off X / Y / Z mm`, `Color`, `Show/Hide`, `Solo`, `Reset Part`).
+  - **In-Browser `.STL` / `.OBJ` / `.JSON` File Import & Drag-and-Drop** + upgraded **Try it** (`Walk` / `Stair` / `STS` / `Joint Hinge Test`, manual `Hip°`/`Knee°`/`Ankle°`, `0–1500 N` load bending test, `Apply Push +120 N`, `E-Stop / Hardware STO`).
+  - **Full Pure-JS 1-Click In-Browser Exports:** **`.3MF`** (ZIP-store + CRC32 + multi-color XML), **binary `.STL`**, **`ISO-10303-21 .STEP`**, **binary glTF 2.0 `.GLB`**, **`.OBJ`**, template `.SVG`, `BOM .CSV`, `change_requests.json`.
+- **Importers, Custom Composer & Binary `.GLB` Exporter** in [`cad_3d_builds_engine.py`](skills/gait-robot-interactive-simulator/scripts/cad_3d_builds_engine.py):
+  - Added `export_glb()` (`b"glTF"` v2, PBR materials, mm → m), `import_stl()` (binary + ASCII), `import_obj()`, `import_3mf()`, `build_custom_assembly_from_spec()`, `build_assembly_from_imported_file()`, and `--import-file` CLI flag.
+  - Studio export bundle upgraded to **13 synchronized files** (incl. `assembly.glb`).
+- Expanded [`test_cad_3d_builds_engine.py`](skills/gait-robot-interactive-simulator/scripts/test_cad_3d_builds_engine.py) (`13` tests) and [`test_exoskeleton_3d_builds_studio.py`](skills/gait-robot-interactive-simulator/scripts/test_exoskeleton_3d_builds_studio.py) (`8` tests incl. `.3MF` re-import round-trip).
+- Synchronized manifests, 4 READMEs (`README.md`, `README.ko.md`, `README.ja.md`, `README.zh.md`), `docs/README.md`, and `docs/SKILLS-SPECIFICATION.md` to `v1.33.0`.
+
+---
+
 ## [1.32.0] - 2026-12-26
 
 ### Added
