@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+"""Unit tests for pcb_passive_protection_auditor.py (pure Python 3 stdlib)."""
+
+from __future__ import annotations
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import pcb_passive_protection_auditor as aud  # noqa: E402
+
+
+def _make_pcb(fps: list[tuple[str, str, str, list[str]]]) -> str:
+    blocks = ["(kicad_pcb (version 20240108)"]
+    for idx, (fp, ref, val, nets) in enumerate(fps, 1):
+        pad_lines = " ".join(
+            f'(pad "{p_i}" smd rect (net {p_i} "{nn}"))' for p_i, nn in enumerate(nets, 1)
+        )
+        blocks.append(
+            f'\t(footprint "{fp}" (layer "F.Cu")\n'
+            f'\t\t(property "Reference" "{ref}")\n'
+            f'\t\t(property "Value" "{val}")\n'
+            f'\t\t{pad_lines}\n'
+            f'\t)'
+        )
+    blocks.append(")")
+    return "\n".join(blocks)
+
+
+class TestPassiveProtectionAuditor(unittest.TestCase):
+    def _audit_tmp(self, text: str, profile: str) -> dict:
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "test.kicad_pcb"
+            p.write_text(text, encoding="utf-8")
+            return aud.audit_board(p, profile)
+
+    def test_01_catches_floating_regulator_fb(self) -> None:
+        pcb = _make_pcb([
+            ("Package_SO:SOIC-8", "U_5V", "TPS54331", ["BUCK_FB", "BUCK_COMP", "BUCK_SS", "GND"]),
+        ])
+        rep = self._audit_tmp(pcb, "gaitlite_4l")
+        self.assertFalse(rep["all_checks_ok"])
+        self.assertFalse(rep["checks"]["no_floating_ctrl_nets"])
+        self.assertIn("BUCK_FB (pads=1)", rep["details"]["floating_ctrl_nets"])
+
+    def test_02_catches_sparse_joint_ring_3_mosfets(self) -> None:
+        pcb = _make_pcb([
+            ("MOSFET", "Q_A", "IPT015", ["V48", "PH_A"]),
+            ("MOSFET", "Q_B", "IPT015", ["V48", "PH_B"]),
+            ("MOSFET", "Q_C", "IPT015", ["V48", "PH_C"]),
+            ("Res", "R_SH_A", "1mOhm", ["PH_A", "GND"]),
+        ])
+        rep = self._audit_tmp(pcb, "joint_ring_6l")
+        self.assertFalse(rep["all_checks_ok"])
+        self.assertFalse(rep["checks"]["six_mosfets_3phase"])
+        self.assertFalse(rep["checks"]["six_gate_resistors"])
+        self.assertFalse(rep["checks"]["has_fuse_48v_and_tvs"])
+
+    def test_03_passes_complete_crutch_ui_2l(self) -> None:
+        fps = [
+            ("Package_DFN_QFN:UFQFPN-28", "U_MCU", "STM32G031G8U6", ["3V3", "GND", "NRST", "SWDIO", "SWCLK", "IO_1", "IO_2", "IO_3", "IO_4", "RS485_TX", "RS485_RX", "DE_485"]),
+            ("Package_SO:SOIC-8", "U_RS485", "THVD1450", ["3V3", "GND", "RS485_TX", "RS485_RX", "DE_485", "RS485_A", "RS485_B"]),
+            ("Resistor_SMD:R_0402", "R_485_DE", "10k", ["DE_485", "GND"]),
+            ("Diode_SMD:D_SMA", "D_PWR_TVS", "SMAJ5.0A", ["5V_IN", "GND"]),
+            ("Package_TO_SOT_SMD:SOT-23-5", "U_3V3", "TPS7A2033", ["5V_IN", "GND", "3V3"]),
+            ("Resistor_SMD:R_0402", "R_485_T", "120R", ["RS485_A", "RS485_B"]),
+            ("Resistor_SMD:R_0402", "R_485_PU", "470R", ["3V3", "RS485_A"]),
+            ("Resistor_SMD:R_0402", "R_485_PD", "470R", ["RS485_B", "GND"]),
+            ("Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical_SMD", "J_SWD_MCU", "ARM_SWD_10P", ["3V3", "SWDIO", "GND", "SWCLK", "NRST"]),
+            ("Resistor_SMD:R_0402", "R_NRST", "10k", ["3V3", "NRST"]),
+            ("Capacitor_SMD:C_0402", "C_NRST", "100nF", ["NRST", "GND"]),
+            ("Resistor_SMD:R_0402", "R_BOOT0", "10k", ["SWCLK", "GND"]),
+        ]
+        for i, name in enumerate(["STAND", "WALK", "SIT", "PAUSE"], 1):
+            fps.append(("Button_Switch_SMD:SW_SPST_B3U-1000P", f"SW_{name}", name, [f"NET_{i}", "GND"]))
+            fps.append(("Resistor_SMD:R_0402", f"R_PU{i}", "10k", ["3V3", f"NET_{i}"]))
+            fps.append(("Resistor_SMD:R_0402", f"R_SR{i}", "1k", [f"NET_{i}", f"IO_{i}"]))
+            fps.append(("Capacitor_SMD:C_0402", f"C_DB{i}", "100nF", [f"NET_{i}", "GND"]))
+            fps.append(("Diode_SMD:D_SOD-323", f"D_ESD{i}", "TVS", [f"NET_{i}", "GND"]))
+        for i in range(1, 4):
+            fps.append(("LED_SMD:LED_0603", f"D_LED{i}", "LED", [f"LA_{i}", "GND"]))
+            fps.append(("Resistor_SMD:R_0402", f"R_LED{i}", "330R", ["3V3", f"LA_{i}"]))
+        fps.append(("Capacitor_SMD:C_0603", "C_3V3_1", "10uF", ["3V3", "GND"]))
+        fps.append(("Capacitor_SMD:C_0402", "C_3V3_2", "100nF", ["3V3", "GND"]))
+        rep = self._audit_tmp(_make_pcb(fps), "crutch_ui_2l")
+        self.assertTrue(rep["all_checks_ok"], f"Failed: {rep}")
+
+    def test_04_catches_missing_pelvic_hub_vcap_and_bias(self) -> None:
+        pcb = _make_pcb([
+            ("LQFP-100", "U_H7", "STM32H743", ["VCAP1", "VCAP2", "GND"]),
+            ("TQFP-64", "U_ECAT", "LAN9252", ["ETH_BIAS", "GND"]),
+        ])
+        rep = self._audit_tmp(pcb, "pelvic_hub_8l")
+        self.assertFalse(rep["all_checks_ok"])
+        self.assertFalse(rep["checks"]["stm32h7_vcap_and_boot"])
+        self.assertFalse(rep["checks"]["lan9252_bias_and_term"])
+        self.assertFalse(rep["checks"]["has_fuse_48v"])
+
+    def test_05_catches_missing_foot_grf_vref_and_filters(self) -> None:
+        pcb = _make_pcb([
+            ("SSOP-28", "U_ADC", "ADS1256", ["3V3", "GND"]),
+            ("C_0402", "C_1", "100nF", ["3V3", "GND"]),
+        ])
+        rep = self._audit_tmp(pcb, "foot_grf_4l")
+        self.assertFalse(rep["all_checks_ok"])
+        self.assertFalse(rep["checks"]["has_vref_ref5025"])
+        self.assertFalse(rep["checks"]["has_adc_crystal_and_load"])
+        self.assertFalse(rep["checks"]["load_cell_rc_filters"])
+
+    def test_06_passes_complete_joint_ring_6l(self) -> None:
+        fps = [
+            ("Fuse:Fuse_2512", "F_48V", "30A", ["V48_RAW", "V48"]),
+            ("Diode_SMD:D_SMC", "D_TVS48", "SMDJ58CA", ["V48", "GND"]),
+            ("Package_DFN_QFN:QFN-56", "U_DRV", "DRV8353RS", [
+                "V48", "GND", "CPH", "CPL", "VCP", "VGLS",
+                "DRV_HA", "DRV_LA", "DRV_HB", "DRV_LB", "DRV_HC", "DRV_LC",
+                "SP_A", "SN_A", "SP_B", "SN_B", "SP_C", "SN_C",
+            ]),
+            ("Package_DFN_QFN:UFQFPN-48", "U_MCU", "STM32G474CEU6", ["3V3", "GND", "NRST", "SWDIO", "SWCLK", "BOOT0"]),
+            ("Package_SO:SOIC-8", "U_CAN", "TCAN1044V", ["5V", "3V3", "GND", "CAN_H", "CAN_L", "CAN_STB"]),
+            ("Capacitor_SMD:C_0402", "C_CAN_VIO", "100nF", ["3V3", "GND"]),
+            ("Resistor_SMD:R_0402", "R_CAN_STB", "10k", ["CAN_STB", "GND"]),
+            ("Package_SO:SOIC-8-1EP", "U_5V", "LM5164DDAR", ["V48", "GND", "5V_RAW"]),
+            ("Inductor_SMD:L_4x4", "L_5V", "47uH", ["V48", "5V_RAW"]),
+            ("Capacitor_SMD:C_0603", "C_ENC_3V3", "1uF", ["ENC_3V3", "GND"]),
+            ("Package_SO:TSSOP-14", "U_ENC", "AS5047P", ["3V3", "ENC_3V3", "GND"]),
+            ("Capacitor_SMD:C_0603", "C_VM_DRV", "100nF_100V", ["V48", "GND"]),
+            ("Inductor_SMD:L_CommonMode", "L_CAN_CMC", "ACM2012", ["CAN_H", "CAN_L", "CAN_HB", "CAN_LB"]),
+            ("Connector:JST_GH_4P", "J_BUS_IN", "CAN_IN", ["CAN_HB", "CAN_LB", "GND", "3V3"]),
+            ("Connector:JST_GH_4P", "J_BUS_OUT", "CAN_OUT", ["CAN_HB", "CAN_LB", "GND", "3V3"]),
+            ("Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical_SMD", "J_SWD_MCU", "ARM_SWD_10P", ["3V3", "SWDIO", "GND", "SWCLK", "NRST"]),
+            ("Resistor_SMD:R_0402", "R_NRST", "10k", ["3V3", "NRST"]),
+            ("Capacitor_SMD:C_0402", "C_NRST", "100nF", ["NRST", "GND"]),
+            ("Resistor_SMD:R_0402", "R_BOOT0", "10k", ["BOOT0", "GND"]),
+            ("Capacitor_SMD:C_0603", "C_CP", "47nF", ["CPH", "CPL"]),
+            ("Capacitor_SMD:C_0603", "C_VCP", "1uF", ["VCP", "V48"]),
+            ("Capacitor_SMD:C_0603", "C_VGLS", "1uF", ["VGLS", "GND"]),
+        ]
+        for i in range(1, 5):
+            fps.append(("Capacitor_SMD:C_1210", f"C_48_{i}", "10uF_100V", ["V48", "GND"]))
+        for ph in ("A", "B", "C"):
+            for side in ("H", "L"):
+                fps.append(("MOSFET", f"Q_{side}{ph}", "IPT015", ["V48", f"G_{side}{ph}", f"PH_{ph}"]))
+                fps.append(("Res", f"R_G{side}{ph}", "10R", [f"DRV_{side}{ph}", f"G_{side}{ph}"]))
+                fps.append(("Res", f"R_GS{side}{ph}", "10k", [f"G_{side}{ph}", "GND"]))
+            fps.append(("Res", f"R_SH_{ph}", "1mOhm", [f"PH_{ph}", "GND"]))
+            fps.append(("Res", f"R_CS_{ph}P", "100R", [f"PH_{ph}", f"SP_{ph}"]))
+            fps.append(("Res", f"R_CS_{ph}N", "100R", ["GND", f"SN_{ph}"]))
+            fps.append(("Res", f"R_SNUB_{ph}", "4.7R", [f"PH_{ph}", f"SNUB_{ph}"]))
+            fps.append(("Cap", f"C_SNUB_{ph}", "1nF_100V", [f"SNUB_{ph}", "GND"]))
+        fps.append(("Inductor_SMD:L_0603", "FB_5V_PI", "600R@100M", ["5V_RAW", "5V"]))
+        rep = self._audit_tmp(_make_pcb(fps), "joint_ring_6l")
+        self.assertTrue(rep["all_checks_ok"], f"Failed: {rep}")
+
+    def test_09_catches_missing_bms_precharge_and_bat46w(self) -> None:
+        pcb = _make_pcb([
+            ("QFN-36", "U_CHG", "BQ25756RRVR", ["V58_IN", "GND"]),
+            ("TQFP-48", "U_BMS", "BQ76952PFBR", ["VC0", "GND"]),
+            ("D_SOD-323", "D_BTST1", "BAT54WS", ["CHG_BTST1", "CHG_REGN"]),
+        ])
+        rep = self._audit_tmp(pcb, "exo_bms_charger_4l")
+        self.assertFalse(rep["all_checks_ok"])
+        self.assertFalse(rep["checks"]["bq25756_15s_charger_stage"])
+        self.assertFalse(rep["checks"]["bq76952_15s_bms_and_precharge"])
+
+    def test_07_parses_kicad10_pad_net_without_id(self) -> None:
+        pcb = (
+            '(kicad_pcb (version 20260101)\n'
+            '\t(footprint "Connector:PinHeader_2x05" (layer "F.Cu")\n'
+            '\t\t(property "Reference" "J_SWD_RF")\n'
+            '\t\t(property "Value" "RF_SWD")\n'
+            '\t\t(pad "1" smd rect\n\t\t\t(net "RF_SWDIO")\n\t\t)\n'
+            '\t\t(pad "2" smd rect\n\t\t\t(net "RF_SWCLK")\n\t\t)\n'
+            '\t)\n'
+            '\t(footprint "RF:NORA-B206" (layer "F.Cu")\n'
+            '\t\t(property "Reference" "U_RF")\n'
+            '\t\t(property "Value" "NORA-B206")\n'
+            '\t\t(pad "1" smd rect\n\t\t\t(net "RF_SWDIO")\n\t\t)\n'
+            '\t\t(pad "2" smd rect\n\t\t\t(net "RF_SWCLK")\n\t\t)\n'
+            '\t)\n'
+            '\t(segment (start 0 0) (end 1 1) (net "ORPHAN_SEG"))\n'
+            ')'
+        )
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "k10.kicad_pcb"
+            p.write_text(pcb, encoding="utf-8")
+            parsed = aud.parse_kicad_pcb(p)
+        self.assertEqual(parsed["net_pad_counts"].get("RF_SWDIO"), 2)
+        self.assertEqual(parsed["net_pad_counts"].get("RF_SWCLK"), 2)
+        self.assertNotIn("ORPHAN_SEG", parsed["net_pad_counts"])
+
+    def test_08_catches_6v_ldo_directly_on_48v_bus(self) -> None:
+        pcb = _make_pcb([
+            ("Package_TO_SOT_SMD:SOT-23-5", "U_3V3", "TPS7A2033", ["V48_BUS", "GND", "3V3_DIG"]),
+        ])
+        rep = self._audit_tmp(pcb, "joint_ring_6l")
+        self.assertFalse(rep["checks"]["no_overvoltage_ldo_on_48v"])
+        self.assertIn("U_3V3 (TPS7A2033)", rep["details"]["overvoltage_ldo_violations"])
+
+    def test_10_catches_led_mcu_short_and_dumb_status_led(self) -> None:
+        pcb = _make_pcb([
+            ("QFN-28", "U_MCU", "STM32G031G8U6", ["3V3_DIG", "GND", "LK_1"]),
+            ("LED_SMD:LED_0603_1608Metric", "D_LED_PWR", "GRN", ["LK_1", "3V3_DIG"]),
+            ("LED_SMD:LED_0603_1608Metric", "D_LED_STAT", "CYA", ["LED_K", "3V3_DIG"]),
+            ("Resistor_SMD:R_0402", "R_LED1", "330R", ["LED_K", "GND"]),
+        ])
+        rep = self._audit_tmp(pcb, "crutch_ui_2l")
+        self.assertFalse(rep["all_checks_ok"])
+        self.assertFalse(rep["checks"]["led_series_current_limit_no_mcu_short"])
+        self.assertFalse(rep["checks"]["status_fault_leds_mcu_driven"])
+
+
+if __name__ == "__main__":
+    unittest.main()

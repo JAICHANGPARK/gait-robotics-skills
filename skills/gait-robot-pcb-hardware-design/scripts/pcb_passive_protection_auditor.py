@@ -1,0 +1,481 @@
+#!/usr/bin/env python3
+"""
+PCB Passive & Protection Completeness Auditor for Wearable Gait-Robot PCBs.
+
+Pure Python 3 standard library ONLY.
+Parses real `.kicad_pcb` files directly to block sparse/unsafe boards that would
+blow up or catch fire (missing fuses, missing buck/charger feedback dividers,
+missing compensation/soft-start/VCAP caps, missing lower-side MOSFETs or gate
+resistors, missing debounce/ESD/LED limiters).
+
+Profiles:
+  - gaitlite_4l
+  - pelvic_hub_8l
+  - joint_ring_6l
+  - foot_grf_4l
+  - crutch_ui_2l
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from collections import defaultdict
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+
+_REF_RE = re.compile(r'\(property\s+"Reference"\s+"([^"]+)"')
+_VAL_RE = re.compile(r'\(property\s+"Value"\s+"([^"]+)"')
+_FP_RE = re.compile(r'^\s*"([^"]+)"')
+_NET_RE = re.compile(r'\(net\s+(?:\d+\s+)?"([^"]*)"\)')
+_PAD_RE = re.compile(r'\(pad\s+"[^"]*"[^)]*(?:\([^()]*\)(?:[^()]*|\([^()]*\))*)*\)')
+
+_CTRL_NET_PATTERNS = ("FB", "COMP", "SS", "RON", "UVLO", "VCAP", "BIAS")
+
+
+def _extract_top_level_footprints(text: str) -> List[str]:
+    """Extract each top-level (footprint ...) S-expression using balanced parens."""
+    fps: List[str] = []
+    n = len(text)
+    depth = 0
+    in_str = False
+    i = 0
+    while i < n:
+        ch = text[i]
+        if in_str:
+            if ch == "\\" and i + 1 < n:
+                i += 2
+                continue
+            if ch == '"':
+                in_str = False
+        else:
+            if ch == '"':
+                in_str = True
+            elif ch == "(":
+                if depth == 1 and text.startswith("(footprint ", i):
+                    start = i
+                    fp_depth = 1
+                    j = i + 1
+                    in_s2 = False
+                    while j < n and fp_depth > 0:
+                        c2 = text[j]
+                        if in_s2:
+                            if c2 == "\\" and j + 1 < n:
+                                j += 2
+                                continue
+                            if c2 == '"':
+                                in_s2 = False
+                        else:
+                            if c2 == '"':
+                                in_s2 = True
+                            elif c2 == "(":
+                                fp_depth += 1
+                            elif c2 == ")":
+                                fp_depth -= 1
+                        j += 1
+                    fps.append(text[start:j])
+                    i = j
+                    continue
+                depth += 1
+            elif ch == ")":
+                depth = max(0, depth - 1)
+        i += 1
+    return fps
+
+
+def parse_kicad_pcb(pcb_path: Path) -> Dict[str, Any]:
+    """Extract footprints, references, values, and pad->net connectivity from a .kicad_pcb."""
+    text = pcb_path.read_text(encoding="utf-8", errors="ignore")
+    footprints: List[Dict[str, Any]] = []
+    net_pads: Dict[str, int] = defaultdict(int)
+    for fp_body in _extract_top_level_footprints(text):
+        fm = _FP_RE.match(fp_body[len("(footprint "):])
+        fp_name = fm.group(1) if fm else ""
+        rm = _REF_RE.search(fp_body)
+        vm = _VAL_RE.search(fp_body)
+        ref = rm.group(1).strip() if rm else "?"
+        val = vm.group(1).strip() if vm else ""
+        pads_nets = []
+        for nm in _NET_RE.finditer(fp_body):
+            nname = nm.group(1).strip()
+            if nname:
+                pads_nets.append(nname)
+                net_pads[nname] += 1
+        footprints.append(
+            {
+                "ref": ref,
+                "value": val,
+                "footprint": fp_name,
+                "nets": pads_nets,
+            }
+        )
+    return {
+        "path": str(pcb_path),
+        "footprint_count": len(footprints),
+        "footprints": footprints,
+        "net_pad_counts": dict(net_pads),
+    }
+
+
+def _has_ref(refs: set, prefix_or_exact: str) -> bool:
+    u = prefix_or_exact.upper()
+    return any(r.upper() == u or r.upper().startswith(u) for r in refs)
+
+
+def _count_refs(refs: List[str], regex: str) -> int:
+    pat = re.compile(regex, re.IGNORECASE)
+    return sum(1 for r in refs if pat.match(r))
+
+
+def _check_floating_ctrl_nets(net_pad_counts: Dict[str, int]) -> Tuple[bool, List[str]]:
+    floating: List[str] = []
+    for nname, cnt in sorted(net_pad_counts.items()):
+        nu = nname.upper()
+        # Ignore harmless single-char or GND/unconnected names; check token match
+        tokens = re.split(r'[^A-Z0-9]+', nu)
+        if any(tok in _CTRL_NET_PATTERNS for tok in tokens) and cnt < 2:
+            floating.append(f"{nname} (pads={cnt})")
+    return (len(floating) == 0), floating
+
+
+_IGNORED_SINGLE_PAD_NETS = {"NC", "GND", "PE_GND", "AC_L", "AC_N", "V48_RAW", "VBAT_RAW", "VBUS_RAW", "V58_CHG_DOCK"}
+
+
+def _check_no_single_pad_signal_nets(net_pad_counts: Dict[str, int]) -> Tuple[bool, List[str]]:
+    singles: List[str] = []
+    for nname, cnt in sorted(net_pad_counts.items()):
+        nu = nname.upper().strip()
+        if not nu or nu in _IGNORED_SINGLE_PAD_NETS or nu.startswith("UNCONNECTED"):
+            continue
+        if cnt < 2:
+            singles.append(f"{nname} (pads={cnt})")
+    return (len(singles) == 0), singles
+
+
+def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
+    parsed = parse_kicad_pcb(pcb_path)
+    fps = parsed["footprints"]
+    refs = [f["ref"] for f in fps]
+    ref_set = set(refs)
+    net_counts = parsed["net_pad_counts"]
+
+    # Prefix statistics
+    n_r = _count_refs(refs, r"^(R|RT)[A-Z0-9_]*$")
+    n_c = _count_refs(refs, r"^C[A-Z0-9_]*$")
+    n_q = _count_refs(refs, r"^Q[A-Z0-9_]*$")
+    n_f = _count_refs(refs, r"^F[0-9_A-Z]*$") - _count_refs(refs, r"^FB[A-Z0-9_]*$")
+    n_fb = _count_refs(refs, r"^FB[A-Z0-9_]*$")
+    n_d_tvs = sum(
+        1 for f in fps
+        if f["ref"].upper().startswith("D") and any(k in (f["ref"] + " " + f["value"]).upper() for k in ("TVS", "SMDJ", "SMBJ", "ESD", "USBLC6"))
+    )
+    n_bulk = sum(
+        1 for f in fps
+        if f["ref"].upper().startswith("C") and any(k in (f["ref"] + " " + f["footprint"] + " " + f["value"]).upper() for k in ("ELEC", "BULK", "220UF", "100UF", "CP_ELEC"))
+    )
+    n_sw = _count_refs(refs, r"^SW[A-Z0-9_]*$")
+    n_led = sum(
+        1 for f in fps
+        if f["ref"].upper().startswith("D_LED") or f["ref"].upper().startswith("LED") or "LED_" in f["footprint"].upper()
+    )
+
+    checks: Dict[str, bool] = {}
+    details: Dict[str, Any] = {}
+
+    # Universal gate: no floating regulator/core control nets
+    ctrl_ok, floating = _check_floating_ctrl_nets(net_counts)
+    checks["no_floating_ctrl_nets"] = ctrl_ok
+    if not ctrl_ok:
+        details["floating_ctrl_nets"] = floating
+
+    # Universal gate: no 1-pad disconnected signal nets
+    sp_ok, singles = _check_no_single_pad_signal_nets(net_counts)
+    checks["no_single_pad_signal_nets"] = sp_ok
+    if not sp_ok:
+        details["single_pad_signal_nets"] = singles
+
+    # Universal gate: no low-voltage LDO (e.g. TPS7A20xx, 6.5V abs max) directly on high-voltage bus (48V / 21.6V)
+    hv_ldo_violations: List[str] = []
+    for f in fps:
+        vu = f["value"].upper()
+        if any(tok in vu for tok in ("TPS7A20", "AP2112", "AMS1117", "MIC5205")):
+            if any(n in ("V48_BUS", "V48_RAW", "VBAT_21V6", "VBAT_RAW") for n in f["nets"]):
+                hv_ldo_violations.append(f"{f['ref']} ({f['value']})")
+    checks["no_overvoltage_ldo_on_48v"] = len(hv_ldo_violations) == 0
+    if hv_ldo_violations:
+        details["overvoltage_ldo_violations"] = hv_ldo_violations
+
+    # Universal gate: dedicated SWD firmware flashing header + NRST filter + BOOT0 pull-down (on boards with an MCU)
+    has_mcu = any(f["ref"].upper() in ("U_MCU", "U_H7") or "STM32" in f["value"].upper() for f in fps)
+    if has_mcu:
+        swd_ok = (
+            (_has_ref(ref_set, "J_SWD_MCU") or _has_ref(ref_set, "J_SWD_BMS"))
+            and _has_ref(ref_set, "R_NRST")
+            and _has_ref(ref_set, "C_NRST")
+            and (_has_ref(ref_set, "R_BOOT0") or any("STM32G031" in f["value"].upper() for f in fps))
+        )
+        if _has_ref(ref_set, "U_RF"):
+            swd_ok = swd_ok and _has_ref(ref_set, "J_SWD_RF") and ("RF_SWDIO" in net_counts) and ("RF_SWCLK" in net_counts)
+    else:
+        swd_ok = True
+    checks["has_dedicated_swd_and_boot0"] = swd_ok
+
+    # Universal gate: LED series current-limiting check (no LED directly between power rail and MCU GPIO!)
+    power_rails = {"3V3", "3V3_DIG", "3V3_RF", "5V", "5VA", "5V_IN", "V48_BUS", "VBAT_21V6", "VBUS_USBC"}
+    mcu_nets: set = set()
+    for f in fps:
+        if f["ref"].upper() in ("U_MCU", "U_H7") or "STM32" in f["value"].upper():
+            for nn in f["nets"]:
+                if nn and nn not in power_rails and nn not in ("GND", "NC"):
+                    mcu_nets.add(nn)
+    led_short_violations: List[str] = []
+    dumb_status_leds: List[str] = []
+    for f in fps:
+        if f["ref"].upper().startswith("D_LED") or ("LED_" in f["footprint"].upper()):
+            ns = [n for n in f["nets"] if n]
+            has_pwr = any(n in power_rails for n in ns)
+            has_mcu = any(n in mcu_nets for n in ns)
+            if has_pwr and has_mcu:
+                led_short_violations.append(f"{f['ref']} ({','.join(ns)})")
+            if f["ref"].upper() in ("D_LED_STAT", "D_LED_FLT") and mcu_nets and not has_mcu:
+                dumb_status_leds.append(f"{f['ref']} ({','.join(ns)})")
+    checks["led_series_current_limit_no_mcu_short"] = len(led_short_violations) == 0
+    if led_short_violations:
+        details["led_short_violations"] = led_short_violations
+    if any(f["ref"].upper() in ("D_LED_STAT", "D_LED_FLT") for f in fps):
+        checks["status_fault_leds_mcu_driven"] = len(dumb_status_leds) == 0
+        if dumb_status_leds:
+            details["dumb_status_leds"] = dumb_status_leds
+
+    # Universal gate: SW_* tactile buttons have ESD diode + 1k series protection resistors
+    if n_sw > 0:
+        has_sw_esd = _has_ref(ref_set, "D_SW_ESD") or _count_refs(refs, r"^D_ESD\d*$") >= n_sw
+        has_sw_sr = _count_refs(refs, r"^R_SR\d*$") >= n_sw or _count_refs(refs, r"^R_SWS\d*$") >= n_sw
+        checks["buttons_have_series_r_and_esd"] = has_sw_esd and has_sw_sr
+
+    if profile == "gaitlite_4l":
+        checks["has_fuses_bat_and_vbus"] = _has_ref(ref_set, "F_BAT") and _has_ref(ref_set, "F_VBUS")
+        checks["has_tvs_and_usb_esd"] = _has_ref(ref_set, "D_TVS") and _has_ref(ref_set, "D_USB_ESD")
+        checks["has_bulk_electrolytics_ge_2"] = _count_refs(refs, r"^C_ELEC_") >= 2
+        checks["resistor_count_ge_30"] = n_r >= 30
+        checks["capacitor_count_ge_50"] = n_c >= 50
+        checks["tps54331_fb_comp_ss"] = all(
+            _has_ref(ref_set, k) for k in ("R_FB1", "R_FB2", "R_COMP", "C_COMP1", "C_COMP2", "C_SS")
+        )
+        checks["bq25756_4sw_and_shunts"] = (
+            _count_refs(refs, r"^Q_CHG_") >= 4
+            and _has_ref(ref_set, "R_AC_SHUNT")
+            and _has_ref(ref_set, "R_BAT_SHUNT")
+            and _has_ref(ref_set, "R_CHGFB1")
+            and _has_ref(ref_set, "R_CHGFB2")
+            and _has_ref(ref_set, "D_BTST1")
+            and _has_ref(ref_set, "D_BTST2")
+            and _has_ref(ref_set, "C_DRVSUP")
+            and _has_ref(ref_set, "R_ACUV1")
+            and _has_ref(ref_set, "R_ACUV2")
+            and _has_ref(ref_set, "C_ACSNS")
+            and _has_ref(ref_set, "C_BATSNS")
+            and _has_ref(ref_set, "D_STAT1")
+            and _has_ref(ref_set, "D_STAT2")
+            and _has_ref(ref_set, "J_BMS")
+            and any(f["ref"] == "D_BTST1" and "BAT46W" in f["value"].upper() for f in fps)
+            and any(f["ref"] == "U_PD" and "STUSB4500" in f["value"].upper() for f in fps)
+            and any(f["ref"] == "R_TS1" and "5.23" in f["value"] for f in fps)
+            and any(f["ref"] == "R_TS2" and "30.1" in f["value"] for f in fps)
+        )
+        checks["drv8316_buck_resistors"] = _has_ref(ref_set, "R_BK_L") and _has_ref(ref_set, "R_BK_R")
+        checks["vdda_ferrite_and_boot"] = _has_ref(ref_set, "FB_VDDA") and _has_ref(ref_set, "R_NRST") and _has_ref(ref_set, "R_BOOT0")
+        checks["vbat_adc_and_ntc"] = _has_ref(ref_set, "R_VBAT1") and _has_ref(ref_set, "R_VBAT2") and _has_ref(ref_set, "RT_BRD")
+        checks["onboard_hmi_sw_and_leds"] = n_sw >= 4 and n_led >= 3
+        checks["gaitlite_has_estop_and_pwr_kill"] = (
+            _has_ref(ref_set, "J_ESTOP") and _has_ref(ref_set, "R_STO_PD") and _has_ref(ref_set, "Q_PWR_KILL")
+        )
+        checks["diff_canfd_phy_and_damped_spi"] = (
+            _has_ref(ref_set, "U_CAN") and _has_ref(ref_set, "L_CAN_CMC") and _has_ref(ref_set, "D_CAN_ESD")
+            and _has_ref(ref_set, "R_CT1") and _has_ref(ref_set, "R_CT2") and _has_ref(ref_set, "C_CT")
+            and _has_ref(ref_set, "R_CAN_STB")
+            and _has_ref(ref_set, "R_EL1") and _has_ref(ref_set, "R_ER1")
+        )
+        checks["active_regen_chopper_and_emi_filters"] = (
+            _has_ref(ref_set, "Q_BRK") and _has_ref(ref_set, "R_BRK_DUMP") and _has_ref(ref_set, "D_BRK_FW")
+            and _has_ref(ref_set, "U_BRK_CMP") and _has_ref(ref_set, "U_BRK_REF") and _has_ref(ref_set, "FB_5V_PI")
+            and _count_refs(refs, r"^R_SNUB_[LR][UVW]$") >= 6
+            and _count_refs(refs, r"^C_SNUB_[LR][UVW]$") >= 6
+        )
+
+    elif profile == "pelvic_hub_8l":
+        checks["has_fuse_48v"] = _has_ref(ref_set, "F_48V")
+        checks["has_tvs_and_bulk_ge_2"] = n_d_tvs >= 1 and _count_refs(refs, r"^C_48_BULK") >= 2
+        checks["resistor_count_ge_30"] = n_r >= 30
+        checks["capacitor_count_ge_32"] = n_c >= 32
+        checks["lm5164_ctrl_passives"] = all(
+            _has_ref(ref_set, k) for k in ("R_FB1", "R_FB2", "R_RON", "R_UVLO1", "R_UVLO2", "C_BST")
+        )
+        checks["stm32h7_vcap_and_boot"] = (
+            _has_ref(ref_set, "C_VCAP1") and _has_ref(ref_set, "C_VCAP2") and _has_ref(ref_set, "R_NRST") and _has_ref(ref_set, "R_BOOT0")
+        )
+        checks["lan9252_bias_and_term"] = (
+            _has_ref(ref_set, "R_BIAS") and _count_refs(refs, r"^R_ETH[1-4]$") >= 4
+            and _has_ref(ref_set, "C_VDDCR2") and _has_ref(ref_set, "C_ETH_CT")
+        )
+        checks["onboard_hmi_sw_and_leds"] = _has_ref(ref_set, "SW_PWR") and _has_ref(ref_set, "SW_MODE") and _has_ref(ref_set, "SW_ARM") and n_led >= 3
+        checks["dual_canfd_and_rs485_phys"] = (
+            _has_ref(ref_set, "U_CAN_L") and _has_ref(ref_set, "U_CAN_R")
+            and _has_ref(ref_set, "R_CANL_STB") and _has_ref(ref_set, "R_CANR_STB")
+            and _has_ref(ref_set, "U_RS485") and _has_ref(ref_set, "R_485_T")
+            and _has_ref(ref_set, "R_485_PU") and _has_ref(ref_set, "R_485_PD")
+            and _has_ref(ref_set, "R_485_DE")
+        )
+        checks["active_regen_chopper_and_5v_pi_filter"] = (
+            _has_ref(ref_set, "Q_BRK") and _has_ref(ref_set, "J_BRK_DUMP") and _has_ref(ref_set, "D_BRK_FW")
+            and _has_ref(ref_set, "U_BRK_CMP") and _has_ref(ref_set, "U_BRK_REF") and _has_ref(ref_set, "FB_5V_PI")
+        )
+
+    elif profile == "joint_ring_6l":
+        checks["has_fuse_48v_and_tvs"] = _has_ref(ref_set, "F_48V") and _has_ref(ref_set, "D_TVS48")
+        checks["six_mosfets_3phase"] = n_q >= 6
+        checks["six_gate_resistors"] = _count_refs(refs, r"^R_G[HL][ABC]$") >= 6
+        checks["six_gs_pulldowns"] = _count_refs(refs, r"^R_GS[HL][ABC]$") >= 6
+        checks["three_shunts_and_kelvin"] = _count_refs(refs, r"^R_SH_[ABC]$") >= 3 and _count_refs(refs, r"^R_CS_") >= 6
+        checks["drv_cp_vcp_vgls_caps"] = _has_ref(ref_set, "C_CP") and _has_ref(ref_set, "C_VCP") and _has_ref(ref_set, "C_VGLS") and _has_ref(ref_set, "C_VM_DRV")
+        checks["hv_buck_5v_and_enc_3v3"] = _has_ref(ref_set, "U_5V") and _has_ref(ref_set, "L_5V") and _has_ref(ref_set, "C_ENC_3V3")
+        checks["resistor_count_ge_18"] = n_r >= 18
+        checks["bulk_bus_caps_ge_4"] = _count_refs(refs, r"^C_48") >= 4
+        checks["diff_canfd_phy_daisy_chain"] = (
+            _has_ref(ref_set, "U_CAN") and _has_ref(ref_set, "L_CAN_CMC")
+            and _has_ref(ref_set, "C_CAN_VIO") and _has_ref(ref_set, "R_CAN_STB")
+            and _has_ref(ref_set, "J_BUS_IN") and _has_ref(ref_set, "J_BUS_OUT")
+        )
+        checks["phase_rc_snubbers_and_5v_pi_filter"] = (
+            _count_refs(refs, r"^R_SNUB_[ABC]$") >= 3
+            and _count_refs(refs, r"^C_SNUB_[ABC]$") >= 3
+            and _has_ref(ref_set, "FB_5V_PI")
+        )
+
+    elif profile == "foot_grf_4l":
+        checks["has_vref_ref5025"] = _has_ref(ref_set, "U_VREF") and _has_ref(ref_set, "C_VREF_NR") and _has_ref(ref_set, "R_VREF_ESR")
+        checks["has_5va_analog_ldo"] = _has_ref(ref_set, "U_5VA") and _has_ref(ref_set, "R_DRDY")
+        checks["has_adc_crystal_and_load"] = _has_ref(ref_set, "Y_ADC") and _has_ref(ref_set, "C_AX1") and _has_ref(ref_set, "C_AX2")
+        checks["load_cell_rc_filters"] = _count_refs(refs, r"^R_LC") >= 8 and _count_refs(refs, r"^C_LC") >= 4
+        checks["has_esd_diodes_ge_4"] = n_d_tvs >= 4
+        checks["resistor_count_ge_12"] = n_r >= 12
+        checks["capacitor_count_ge_14"] = n_c >= 14
+        checks["local_mcu_and_canfd_phy"] = (
+            _has_ref(ref_set, "U_MCU") and _has_ref(ref_set, "U_CAN") and _has_ref(ref_set, "L_CAN_CMC")
+            and _has_ref(ref_set, "R_CT1") and _has_ref(ref_set, "C_CT")
+            and _has_ref(ref_set, "C_CAN_VIO") and _has_ref(ref_set, "R_CAN_STB")
+        )
+
+    elif profile == "crutch_ui_2l":
+        checks["switches_ge_4"] = n_sw >= 4
+        checks["debounce_caps_ge_4"] = _count_refs(refs, r"^C_DB") >= 4 or n_c >= 6
+        checks["resistors_ge_8"] = n_r >= 8
+        checks["leds_ge_3"] = n_led >= 3
+        checks["esd_tvs_ge_4"] = n_d_tvs >= 4
+        checks["local_3v3_ldo_and_tvs"] = _has_ref(ref_set, "U_3V3") and _has_ref(ref_set, "D_PWR_TVS")
+        checks["local_mcu_and_rs485_phy"] = (
+            _has_ref(ref_set, "U_MCU") and _has_ref(ref_set, "U_RS485")
+            and _has_ref(ref_set, "R_485_T") and _has_ref(ref_set, "R_485_PU") and _has_ref(ref_set, "R_485_PD")
+            and _has_ref(ref_set, "R_485_DE")
+        )
+
+    elif profile == "gaitlite_bms_6s":
+        checks["bq76942_and_cell_filters"] = (
+            any(f["ref"] == "U_BMS" and "BQ76942" in f["value"].upper() for f in fps)
+            and _count_refs(refs, r"^R_VC\d+$") >= 7
+            and _count_refs(refs, r"^C_VC\d+$") >= 7
+            and _has_ref(ref_set, "C_CP1") and _has_ref(ref_set, "Q_REG0")
+            and _has_ref(ref_set, "C_REG18") and _has_ref(ref_set, "C_REG1")
+        )
+        checks["back_to_back_nfets_and_fuse"] = (
+            _has_ref(ref_set, "F_BMS") and _has_ref(ref_set, "Q_CHG") and _has_ref(ref_set, "Q_DSG")
+            and _has_ref(ref_set, "R_G_CHG") and _has_ref(ref_set, "R_G_DSG")
+            and _has_ref(ref_set, "D_Z_CHG") and _has_ref(ref_set, "D_Z_DSG")
+            and _has_ref(ref_set, "D_TVS_BMS") and _has_ref(ref_set, "R_SHUNT")
+        )
+        checks["bq34z100_fuel_gauge_and_divider"] = (
+            any(f["ref"] == "U_GAUGE" and "BQ34Z100" in f["value"].upper() for f in fps)
+            and _has_ref(ref_set, "R_VDIV_TOP") and _has_ref(ref_set, "R_VDIV_BOT")
+            and _has_ref(ref_set, "Q_VEN") and _has_ref(ref_set, "C_REG25")
+            and _has_ref(ref_set, "D_I2C_ESD") and _has_ref(ref_set, "J_BMS_HOST")
+        )
+
+    elif profile == "exo_bms_charger_4l":
+        checks["bq25756_15s_charger_stage"] = (
+            any(f["ref"] == "U_CHG" and "BQ25756" in f["value"].upper() for f in fps)
+            and _has_ref(ref_set, "F_CHG_IN") and _has_ref(ref_set, "D_TVS_IN")
+            and _count_refs(refs, r"^Q_CHG_") >= 4
+            and any(f["ref"] == "D_BTST1" and "BAT46W" in f["value"].upper() for f in fps)
+            and any(f["ref"] == "R_CHGFB2" and "7.32" in f["value"] for f in fps)
+            and any(f["ref"] == "R_TS1" and "5.23" in f["value"] for f in fps)
+            and any(f["ref"] == "R_TS2" and "30.1" in f["value"] for f in fps)
+            and _has_ref(ref_set, "R_AC_SHUNT") and _has_ref(ref_set, "R_BAT_SHUNT")
+        )
+        checks["bq76952_15s_bms_and_precharge"] = (
+            any(f["ref"] == "U_BMS" and "BQ76952" in f["value"].upper() for f in fps)
+            and _count_refs(refs, r"^R_VC\d+$") >= 15
+            and _count_refs(refs, r"^C_VC\d+$") >= 15
+            and _count_refs(refs, r"^Q_CHG\d+$") >= 2
+            and _count_refs(refs, r"^Q_DSG\d+$") >= 2
+            and _has_ref(ref_set, "Q_PCHG") and _has_ref(ref_set, "R_PCHG")
+            and _has_ref(ref_set, "F_PACK") and _has_ref(ref_set, "D_TVS_48V")
+        )
+        checks["fuel_gauge_mcu_can_and_hv_buck"] = (
+            any(f["ref"] == "U_GAUGE" and "BQ34Z100" in f["value"].upper() for f in fps)
+            and _has_ref(ref_set, "R_VDIV_TOP") and _has_ref(ref_set, "R_VDIV_BOT")
+            and _has_ref(ref_set, "U_MCU") and _has_ref(ref_set, "J_SWD_BMS")
+            and _has_ref(ref_set, "U_CAN") and _has_ref(ref_set, "R_CAN_STB")
+            and _has_ref(ref_set, "U_5V") and _has_ref(ref_set, "U_3V3")
+        )
+
+    else:
+        raise ValueError(f"Unknown audit profile: {profile}")
+
+    all_ok = all(checks.values())
+    return {
+        "board": str(pcb_path),
+        "profile": profile,
+        "all_checks_ok": all_ok,
+        "counts": {
+            "total_footprints": parsed["footprint_count"],
+            "resistors": n_r,
+            "capacitors": n_c,
+            "mosfets": n_q,
+            "fuses": n_f,
+            "ferrites": n_fb,
+            "tvs_esd": n_d_tvs,
+            "bulk_caps": n_bulk,
+            "switches": n_sw,
+            "leds": n_led,
+        },
+        "checks": checks,
+        "failed_checks": [k for k, v in checks.items() if not v],
+        "details": details,
+    }
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description="PCB Passive & Protection Completeness Auditor")
+    parser.add_argument("--pcb", type=Path, required=True)
+    parser.add_argument(
+        "--profile",
+        choices=["gaitlite_4l", "gaitlite_bms_6s", "pelvic_hub_8l", "joint_ring_6l", "foot_grf_4l", "crutch_ui_2l", "exo_bms_charger_4l"],
+        required=True,
+    )
+    parser.add_argument("--out-json", type=Path)
+    args = parser.parse_args(argv)
+
+    rep = audit_board(args.pcb, args.profile)
+    txt = json.dumps(rep, indent=2, ensure_ascii=False)
+    if args.out_json:
+        args.out_json.parent.mkdir(parents=True, exist_ok=True)
+        args.out_json.write_text(txt, encoding="utf-8")
+    print(txt)
+    return 0 if rep["all_checks_ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
