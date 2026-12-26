@@ -111,6 +111,15 @@
   <img src="assets/thermal_and_extreme_stress_simulation.png" alt="Skill #24 極限ストレス & 6ノード Cauer RC 放熱・熱検証" width="880" />
 </p>
 <p align="center">
+  <img src="assets/demo_airflow_thermal_cfd.gif" alt="強制空冷ヒートシンク/ファンダクト vs 自然対流滞留 2D CHT 気流シミュレーション GIF" width="860" />
+</p>
+<p align="center">
+  <img src="assets/airflow_cfd_heatsink_simulation.png" alt="Skill #24 強制空冷ダクト 2D CHT CFD & ファン P-Q マッチング (OpenFOAM chtMultiRegionFoam 出力)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>強制空冷ヒートシンク/ファンダクト &amp; 2D CHT 気流 CFD（<code>airflow_cfd_heatsink_simulator.py</code>）</strong>：<code>40×40×10 mm</code> ブロワファン <code>P–Q</code> × Al6061 16フィン + IP54 メッシュ（<strong><code>3.58 CFM @ 10.6 Pa · 1.42 m/s</code></strong>）・<code>MOSFET 127.3 → 38.6°C (−88.7°C)</code>・<code>皮膚接触 48.3 [FAIL] → 29.6°C [IEC 60601-1 PASS]</code>・<strong><code>pelvic_cooling_duct_heatsink.step</code></strong> + <strong>OpenFOAM <code>chtMultiRegionFoam</code></strong> 出力。</sub>
+</p>
+<p align="center">
   <img src="assets/emc_kc_global_certification_guide.png" alt="Skill #25 グローバル EMC/電波認証 (KC, FCC, CE RED, TELEC, SRRC) & 接地設計" width="880" />
 </p>
 
@@ -193,6 +202,12 @@
 </p>
 <p align="center">
   <img src="assets/gaitlite_modular_assembly_diagrams.png" alt="GaitLite-W1 工場標準モジュール組立図 (GW1-ASM-STD-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/pcb_in_enclosure_assembly_drawings.png" alt="ISO 128 筐体内 PCB 基板実装・統合組立図 (ALL-PCBA-ASM-001 Rev 3.4)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>筐体内 PCB 基板統合組立図（<code>pcb_enclosure_assembly_sheet.py</code> · <code>ALL-PCBA-ASM-001 Rev 3.4</code>）</strong>：<strong><code>PelvicHub-8L + BMS + 16フィン/40mmファンダクト</code></strong>（<code>STN-A</code>）・<strong><code>JointRing-6L</code> OD94/ID26</strong> <code>AS5047P 1.0±0.15 mm</code>（<code>STN-B</code>）・<strong><code>GaitLite-4L</code></strong> <code>BLE 6.0</code> RF 窓（<code>STN-C</code>）のスタンドオフ・トルク・TIM・Poka-Yoke・コネクタ仕様。</sub>
 </p>
 <p align="center">
   <img src="assets/exo12dof_modular_assembly_diagrams.png" alt="12-DOF Exo 工場標準モジュール組立図 (EXO-ASM-STD-001)" width="880" />

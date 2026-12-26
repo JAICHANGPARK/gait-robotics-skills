@@ -111,6 +111,15 @@
   <img src="assets/thermal_and_extreme_stress_simulation.png" alt="Skill #24 极限应力与6节点 Cauer RC 热设计/散热验证" width="880" />
 </p>
 <p align="center">
+  <img src="assets/demo_airflow_thermal_cfd.gif" alt="强迫风冷散热片/风扇风道 vs 自然对流滞留 2D CHT 气流仿真动图" width="860" />
+</p>
+<p align="center">
+  <img src="assets/airflow_cfd_heatsink_simulation.png" alt="Skill #24 强迫风冷风道 2D CHT CFD 与风扇 P-Q 曲线匹配 (OpenFOAM chtMultiRegionFoam 导出)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>强迫风冷散热片/风扇风道 &amp; 2D CHT 气流 CFD（<code>airflow_cfd_heatsink_simulator.py</code>）</strong>：<code>40×40×10 mm</code> 鼓风机 <code>P–Q</code> × Al6061 16翅片 + IP54 防尘网（<strong><code>3.58 CFM @ 10.6 Pa · 1.42 m/s</code></strong>）· <code>MOSFET 127.3 → 38.6°C (−88.7°C)</code> · <code>皮肤接触 48.3 [FAIL] → 29.6°C [IEC 60601-1 PASS]</code> · <strong><code>pelvic_cooling_duct_heatsink.step</code></strong> + <strong>OpenFOAM <code>chtMultiRegionFoam</code></strong> 导出。</sub>
+</p>
+<p align="center">
   <img src="assets/emc_kc_global_certification_guide.png" alt="Skill #25 全球 EMC/无线认证 (KC, FCC, CE RED, TELEC, SRRC) 与接地设计" width="880" />
 </p>
 
@@ -193,6 +202,12 @@
 </p>
 <p align="center">
   <img src="assets/gaitlite_modular_assembly_diagrams.png" alt="GaitLite-W1 工厂标准模块装配图 (GW1-ASM-STD-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/pcb_in_enclosure_assembly_drawings.png" alt="ISO 128 机壳内部 PCB 电路板集成装配图 (ALL-PCBA-ASM-001 Rev 3.4)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>机壳内部 PCB 电路板集成装配图（<code>pcb_enclosure_assembly_sheet.py</code> · <code>ALL-PCBA-ASM-001 Rev 3.4</code>）</strong>：<strong><code>PelvicHub-8L + BMS + 16翅片/40mm风扇风道</code></strong>（<code>STN-A</code>）· <strong><code>JointRing-6L</code> OD94/ID26</strong> <code>AS5047P 1.0±0.15 mm</code> 气隙（<code>STN-B</code>）· <strong><code>GaitLite-4L</code></strong> <code>BLE 6.0</code> RF 窗口（<code>STN-C</code>）的铜柱、扭矩、导热垫、防呆销与内部连接器清单。</sub>
 </p>
 <p align="center">
   <img src="assets/exo12dof_modular_assembly_diagrams.png" alt="12-DOF Exo 工厂标准模块装配图 (EXO-ASM-STD-001)" width="880" />

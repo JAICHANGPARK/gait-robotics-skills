@@ -135,6 +135,15 @@
 <p align="center">
   <sub><strong>Skill #24 (<code>gait-robot-thermal-stress-testing</code>)</strong>: 6-노드 Cauer RC 열폭주 vs <code>500 ms</code> 스톨 워치독 &amp; <code>I²t</code> 폴드백 · <strong>6/6 극한 스트레스 PASS</strong>(<code>40°C</code> 60분, <code>100 kg</code> 계단, <code>15 s</code> 스톨, <code>5×</code> STS 회생, <code>Cl. 13</code> 통풍 차단, 저SoC 서지) · 방열핀/포팅/에어로겔-PCM 설계.</sub>
 </p>
+<p align="center">
+  <img src="assets/demo_airflow_thermal_cfd.gif" alt="강제공랭 방열판/팬 덕트 vs 자연대류 정체 2D CHT 공기흐름 실시간 CFD 애니메이션" width="860" />
+</p>
+<p align="center">
+  <img src="assets/airflow_cfd_heatsink_simulation.png" alt="Skill #24 강제공랭 방열판 덕트 2D CHT CFD & 팬 P-Q 곡선 매칭 (OpenFOAM chtMultiRegionFoam 내보내기)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>강제공랭 방열판·팬 덕트 하드웨어 &amp; 2D CHT 공기흐름 CFD (<code>airflow_cfd_heatsink_simulator.py</code>)</strong>: <code>40×40×10 mm</code> 블로워 팬 <code>P–Q</code> × Al6061 16핀 + IP54 메쉬(<strong><code>3.58 CFM @ 10.6 Pa · 1.42 m/s</code></strong>) · <code>MOSFET 127.3 → 38.6°C (−88.7°C)</code> · <code>Regen 129.1 → 45.5°C</code> · <strong><code>피부 접촉 48.3 [FAIL] → 29.6°C [IEC 60601-1 PASS]</code></strong> · <code>35°</code> 외부 배기 루버 · <strong><code>pelvic_cooling_duct_heatsink.step</code></strong>(유효 B-Rep 7 솔리드) + <strong>OpenFOAM <code>chtMultiRegionFoam</code></strong> 케이스 자동 생성.</sub>
+</p>
 
 <p align="center">
   <img src="assets/emc_kc_global_certification_guide.png" alt="Skill #25 글로벌 전자파/전파인증 (한국 KC, FCC, CE RED, TELEC, SRRC) & 접지 설계" width="880" />
@@ -225,6 +234,12 @@
 </p>
 <p align="center">
   <img src="assets/exo12dof_modular_assembly_diagrams.png" alt="12-DOF 임상 외골격 공장 표준 ISO 128 모듈별 폭발 조립도 (EXO-ASM-STD-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/pcb_in_enclosure_assembly_drawings.png" alt="ISO 128 하드웨어 내부 PCB 기판 조립 통합 도면 (ALL-PCBA-ASM-001 Rev 3.4)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>하드웨어 내부 PCB 기판 통합 조립도 (<code>pcb_enclosure_assembly_sheet.py</code> · <code>ALL-PCBA-ASM-001 Rev 3.4</code>)</strong>: 기구물-PCB +Z 분해 조립 스택 3종 — <strong><code>PelvicHub-8L + BMS-4L + Al6061 16핀/40mm 팬 덕트</code></strong>(<code>STN-A</code>), <strong><code>JointRing-6L</code> OD94/ID26</strong> 동축 <code>AS5047P 1.0±0.15 mm</code> 공극(<code>STN-B</code>), <strong><code>GaitLite-4L + BMS-6S</code></strong> <code>BLE 6.0</code> RF 윈도우(<code>STN-C</code>) · 황동 인서트/스탠드오프 · M2.5/M3 토크 · TIM 압착률 · 포카요케 핀 · Star-GND · 내부 커넥터 체결 명세 포함.</sub>
 </p>
 <p align="center">
   <img src="assets/product_industrial_design_covers.png" alt="양 로봇 의료용 PC-ABS 외장 제품 커버 (17 pcs · 1,549.4 g)" width="880" />

@@ -135,6 +135,15 @@
 <p align="center">
   <sub><strong>Skill #24 (<code>gait-robot-thermal-stress-testing</code>)</strong>: 6-node Cauer RC thermal runaway vs <code>500 ms</code> stall watchdog &amp; <code>I²t</code> foldback · <strong>6/6 extreme stress scenarios PASS</strong> (<code>40°C</code> 60 min, <code>100 kg</code> stair, <code>15 s</code> stall, <code>5×</code> STS regen, <code>Cl. 13</code> blocked airflow, low-SoC surge) · Heatsink/potting/aerogel-PCM sizing.</sub>
 </p>
+<p align="center">
+  <img src="assets/demo_airflow_thermal_cfd.gif" alt="Live 2D CHT Forced-Air Cooling Duct vs Passive Stagnation Airflow Streamline Animation" width="860" />
+</p>
+<p align="center">
+  <img src="assets/airflow_cfd_heatsink_simulation.png" alt="Skill #24 Forced-Air Heatsink Duct 2D CHT CFD & Fan P-Q Curve Matching (OpenFOAM chtMultiRegionFoam Export)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>Forced-Air Cooling Duct Hardware &amp; 2D CHT Airflow CFD (<code>airflow_cfd_heatsink_simulator.py</code>)</strong>: <code>40×40×10 mm</code> radial blower matched to Al6061 16-fin + IP54 mesh (<strong><code>3.58 CFM @ 10.6 Pa · 1.42 m/s</code></strong>) · <code>MOSFET 127.3 → 38.6°C (−88.7°C)</code> · <code>Regen 129.1 → 45.5°C</code> · <strong><code>Skin 48.3 [FAIL] → 29.6°C [IEC 60601-1 PASS]</code></strong> · <code>35°</code> outward exhaust louvers · <strong><code>pelvic_cooling_duct_heatsink.step</code></strong> (7 valid B-Rep solids) + <strong>OpenFOAM <code>chtMultiRegionFoam</code></strong> case export.</sub>
+</p>
 
 <p align="center">
   <img src="assets/emc_kc_global_certification_guide.png" alt="Skill #25 Global EMC & RF Certification (Korea KC, FCC, CE RED, TELEC, SRRC) & Grounding" width="880" />
@@ -225,6 +234,12 @@
 </p>
 <p align="center">
   <img src="assets/exo12dof_modular_assembly_diagrams.png" alt="12-DOF Exo Production Shop-Floor Modular Assembly Drawing (EXO-ASM-STD-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/pcb_in_enclosure_assembly_drawings.png" alt="ISO 128 PCBA-in-Hardware Enclosure Integration Assembly Drawings (ALL-PCBA-ASM-001 Rev 3.4)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>PCBA-in-Hardware Integration Assembly (<code>pcb_enclosure_assembly_sheet.py</code> · <code>ALL-PCBA-ASM-001 Rev 3.4</code>)</strong>: Explicit +Z mechanical mounting stacks for <strong><code>PelvicHub-8L + BMS-4L + Al6061 16-Fin/40 mm Fan Duct</code></strong> (<code>STN-A</code>), <strong><code>JointRing-6L</code> OD94/ID26</strong> coaxial <code>AS5047P 1.0±0.15 mm</code> air-gap (<code>STN-B</code>), and <strong><code>GaitLite-4L + BMS-6S</code></strong> <code>BLE 6.0</code> RF window (<code>STN-C</code>) — brass inserts, M2.5/M3 torque, TIM squeeze, Poka-Yoke pins, Star-GND &amp; mated connectors.</sub>
 </p>
 <p align="center">
   <img src="assets/product_industrial_design_covers.png" alt="Industrial Design Outer Product Covers (PC-ABS · 1,549.4 g)" width="880" />
