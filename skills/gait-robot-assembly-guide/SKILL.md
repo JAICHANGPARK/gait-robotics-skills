@@ -45,10 +45,13 @@ Reusable manufacturing runbook that turns structured CAD BOMs (`manufacturing_bo
 | [scripts/test_assembly_guide_generator.py](./scripts/test_assembly_guide_generator.py) | 7 unit tests (BOM reconciliation, cycle detection, battery-last, over-torque, ESD, export) | `python3 -m unittest -v scripts/test_assembly_guide_generator.py` |
 | [scripts/factory_modular_assembly_sheet.py](./scripts/factory_modular_assembly_sheet.py) | **White-paper ISO 128 / ISO 13485 Factory Shop-Floor Modular Assembly `.svg` generator** (station frames, circular balloons, **per-module sensor comm cables/connectors**, torque/Loctite & EOL QC table — never dark flowcharts!) | `python3 scripts/factory_modular_assembly_sheet.py --preset gaitlite --out-svg ./asm.svg` |
 | [scripts/test_factory_modular_assembly_sheet.py](./scripts/test_factory_modular_assembly_sheet.py) | Unit tests verifying white-paper ISO 128 styling, sensor comm annotations & torque tables for both presets | `python3 -m unittest -v scripts/test_factory_modular_assembly_sheet.py` |
+| [scripts/pcb_enclosure_assembly_sheet.py](./scripts/pcb_enclosure_assembly_sheet.py) | **White-paper ISO 128 PCBA-in-Hardware Enclosure Integration Drawing `.svg` generator** (brass standoffs, M2.5/M3 torque, TIM squeeze, Poka-Yoke pins, Star-GND, `BLE 6.0` RF window, `AS5047P` `1.0 mm` air-gap, Al6061 heatsink + 40 mm fan duct & internal connectors) | `python3 scripts/pcb_enclosure_assembly_sheet.py --preset all --out-svg ./pcba_asm.svg` |
+| [scripts/test_pcb_enclosure_assembly_sheet.py](./scripts/test_pcb_enclosure_assembly_sheet.py) | 5 unit tests covering `PelvicHub-8L`, `JointRing-6L`, `GaitLite-4L` hardware mounting annotations & CLI presets | `python3 -m unittest -v scripts/test_pcb_enclosure_assembly_sheet.py` |
 
 ## 4. Assembly Guide QA Checklist
 
 - [ ] **Industrial Factory Assembly Format:** Always generate white-paper ISO 128/5457/7200 shop-floor sheets (real B-Rep exploded views, dashed axes, circular ISO balloons, per-module sensor comm connectors, torque/Loctite/Nord-Lock & QC table) — never dark flowchart boxes!
+- [ ] **PCBA-in-Hardware Integration Drawings:** Never show mechanical shells alone — explicitly draw how each PCB mounts inside its housing (brass inserts/standoffs, M2.5/M3 torque + Loctite 243, TIM pad squeeze %, Poka-Yoke alignment pins, Star-GND/EMI gaskets, RF keepout windows, encoder magnet air-gap, heatsink/fan duct & internal mated connectors).
 
 - [ ] **100% BOM Reconciliation:** `bom_coverage_pct == 100.0`, `missing_parts == []`, `unknown_parts == []`, `qty_mismatches == []`.
 - [ ] **Acyclic Sub-Assembly DAG:** Kahn's topological sort succeeds with zero missing `depends_on` references.
