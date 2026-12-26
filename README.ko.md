@@ -17,7 +17,9 @@
 </p>
 
 <p align="center">
-  <a href="./README.md">English README</a> ·
+  <a href="./README.md">English</a> ·
+  <a href="./README.ja.md">日本語</a> ·
+  <a href="./README.zh.md">简体中文</a> ·
   <a href="./docs/SKILLS-SPECIFICATION.md">스킬 명세서</a> ·
   <a href="./docs/README.md">딥리서치 문서</a> ·
   <a href="./CONTRIBUTING.md">기여 가이드</a>
@@ -173,7 +175,9 @@ gait-robotics-skills/
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT
 ├── README.md
-└── README.ko.md
+├── README.ko.md
+├── README.ja.md
+└── README.zh.md
 ```
 
 ---

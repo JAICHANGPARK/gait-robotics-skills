@@ -1,0 +1,195 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="Gait Robotics Full-Stack Suite" width="96" />
+</p>
+
+<h1 align="center">Gait Robotics Full-Stack Suite</h1>
+
+<p align="center">
+  <strong>臨床用歩行リハビリテーションロボット・軽量（&lt; 3 kg）日常歩行アシスト機器のための 10 種フルスタック・エージェントスキルスイート</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-v1.8.0-06B6D4?style=flat-square" alt="Version v1.8.0" />
+  <img src="https://img.shields.io/badge/skills-10%20Full--Stack-0EA5E9?style=flat-square" alt="10 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-61%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="61 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
+  <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
+</p>
+
+<p align="center">
+  <a href="./README.md">English</a> ·
+  <a href="./README.ko.md">한국어</a> ·
+  <a href="./README.zh.md">简体中文</a> ·
+  <a href="./docs/SKILLS-SPECIFICATION.md">スキル仕様書</a> ·
+  <a href="./docs/README.md">ディープリサーチ文書</a> ·
+  <a href="./CONTRIBUTING.md">コントリビューション</a>
+</p>
+
+---
+
+> **Google Antigravity**、**Claude Code**、**OpenAI Codex** でそのまま利用できる独立型クロスエージェント・プラグインスイートです。**知覚・能動制御アルゴリズム、ゼロヒープ C++20/C99 コード生成、ROS 2 `ros2_control`** から、**機構・Blender CAD・URDF/MJCF**、**FOC ファームウェア・モジュール型 PCB/モータドライバ（IPC-2221/KiCad/Ngspice）・システム電装部（バッテリー/ハーネス/コネクタ/E-Stop）**、**軽量日常装着 UX**、**オフライン HTML5 / MuJoCo 3D シミュレーション**、**HIL・規制・臨床 MCID 検証**までを一貫してカバーします。
+
+---
+
+## 主な特徴
+
+- **完全麻痺（SCI）12-DOF & 患者別人体寸法** — X+Y 連成 3D-LIPM バランス、解析的 2 リンク IK/FK、骨盤幅・体幹高・大腿/下腿長・足関節高・足サイズ・体重の個別オーバーライドに対応。
+- **ワンコマンド正常歩行矯正ソフトウェア生成** — 6 種の歩行障害（`complete_sci`, `stroke_hemiparesis`, `foot_drop`, `parkinsons_fog`, `cp_crouch`, `geriatric_frailty`）向けに、介入前後比較 Python シミュレータ、ゼロヒープ C++20 `ros2_control` ヘッダ、STM32 C99 ヘッダ、任意出力の 13 ファイル ROS 2 パッケージ、JSON 仕様書を一括生成。
+- **軽量日常歩行アシスト（`< 3 kg`）** — ボーデンケーブルの Capstan 摩擦・軟部組織コンプライアンス、`< 50 dBA` 低騒音、30–60 秒単独着脱、最小センサ 5 モード分類器、BLE/署名付き OTA。
+- **ハードウェア完全対応：PCB + 電装システム設計** — 4 種ロボットプロファイル別モジュール型 PCB 分割、三相 MOSFET/ゲート/ケルビンシャント/DC-Link サイジング、IPC-2221 配線幅（`1/2/3 oz`）、BOM、KiCad DRC JSON、Ngspice `.cir`、`S×P` Li-ion/LiFePO4 パック（`IEC 62133-2`）、AWG 往復電圧降下（`≤ 2.5–3%`）、関節部配線曲げ半径（`≥ 8× OD`）、誤挿入防止キー付きコネクタ、二重化 NC E-Stop/STO、Mermaid 単線結線図。
+- **オフライン対話型 Web & MuJoCo 3D シミュレータ** — 外部 CDN 不要の単一 HTML5 Canvas 60 FPS シミュレータ（矢状面/前額面骨格・正常歩行ゴースト・ZMP 支持多角形・角度/トルク/HOCBF オシロスコープ・外乱/痙縮/E-Stop ボタン・JSON 出力）＋ 1 kHz stdlib フォールバック付き MuJoCo 3D 検証ランチャー。
+- **外部依存ゼロ** — すべての Python スクリプトは **Python 3 標準ライブラリのみ**で動作します（`bpy` は Blender/MCP 実行時のみ、`mujoco` は任意）。TypeScript ブリッジは **Bun 標準機能のみ**を使用します。
+
+---
+
+## フルスタック・アーキテクチャ
+
+```mermaid
+flowchart LR
+  A["制御・知覚 (DOB/ESO/HZD/HOCBF)"] --> B["ROS 2 Jazzy/Humble (ros2_control 1 kHz)"]
+  A --> C["機構・Blender CAD (URDF / MJCF)"]
+  C --> B
+  C --> D["電装・FOC ファームウェア (CAN-FD / EtherCAT)"]
+  D --> E["モジュール型 PCB・モータドライバ (KiCad / Ngspice)"]
+  E --> F["電装システム・ハーネス (バッテリー / AWG / E-Stop)"]
+  B --> S["対話型 Web & MuJoCo 3D シミュレータ"]
+  C --> S
+  S --> G["V&V・FMEA・臨床評価 (HIL / IEC / ISO / MCID)"]
+  F --> G
+```
+
+---
+
+## 10 種スキル一覧
+
+> 各スキルの入出力仕様、CLI フラグ、安全不変条件、スキル間データフローの詳細は **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**（韓国語/英語技術識別子）をご参照ください。
+
+| # | スキル | フルスタック層 | エントリー文書 |
+| :-: | :--- | :--- | :--- |
+| 1 | **`gait-robotics-algorithms`** | 知覚（IMU/sEMG/AFO/位相）、3D-LIPM/ICP/ZMP-MPC、AAN + Ames HOCBF、12-DOF 完全 SCI、正常歩行生成器 | [SKILL.md](./skills/gait-robotics-algorithms/SKILL.md) |
+| 2 | **`gait-robot-active-control-software`** | 2 自由度ラグランジュ CTC、透明モード、速度型 **DOB**・**ADRC/ESO**、**HZD ベジェ**、ゼロヒープ **C++20/C99 コード生成** | [SKILL.md](./skills/gait-robot-active-control-software/SKILL.md) |
+| 3 | **`gait-robot-ros2-integration`** | **ROS 2 Jazzy/Humble `ros2_control`**（`SystemInterface`, `ControllerInterface`）、`pluginlib`、Xacro、TF2、検証ツール | [SKILL.md](./skills/gait-robot-ros2-integration/SKILL.md) |
+| 4 | **`gait-robot-design-blender`** | BLDC/QDD/SEA/波動歯車サイジング、**Mooney AF**、Winter 人体寸法、Blender（`bpy` + Lab MCP）CAD、URDF/MJCF 出力 | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
+| 5 | **`gait-robot-electronics-firmware`** | 20–40 kHz d-q FOC、デュアルエンコーダ、回生チョッパ、`2×MOPP`/Type BF 絶縁、CAN-FD/EtherCAT 予算、熱回路網 | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
+| 6 | **`gait-robot-pcb-hardware-design`** | モジュール型 PCB（A–E）、MOSFET/ゲート/ブートストラップ/ケルビンシャント/DC-Link、**IPC-2221**（`1/2/3 oz`）、BOM、**KiCad DRC**・**Ngspice `.cir`** | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
+| 7 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4** + BMS/ヒューズ（`IEC 62133-2`）、AWG（`≤ 3%` 電圧降下）、関節配線（`≥ 8× OD`）、キー付きコネクタ、E-Stop/STO、`.mmd` | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
+| 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` 日常股関節/ソフトエクソスーツ、`< 50 dBA` UX、ボーデン Capstan、最小センサ 5 モード分類器、BLE/OTA | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
+| 9 | **`gait-robot-validation-regulatory`** | HIL ダイナモベンチ・故障注入、ISO 14971 FMEA、IEC 60601-1/80601-2-78/62304 vs ISO 13482、Perera MCID 分析 | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
+| 10 | **`gait-robot-interactive-simulator`** | オフライン **HTML5 Canvas** 60 FPS 歩行・ZMP・HOCBF・E-Stop シミュレータ＋ **MuJoCo 3D**/stdlib 4 シナリオ検証 | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
+
+---
+
+## クイックスタートレシピ
+
+### 1. 患者個別 12-DOF 完全麻痺（SCI）正常歩行ソフトウェアバンドル生成
+```bash
+python3 skills/gait-robotics-algorithms/scripts/generate_gait_software.py \
+  --disorder complete_sci --height 1.72 --mass 70 \
+  --pelvis-width 0.35 --thigh-len 0.43 --shank-len 0.42 \
+  --ankle-height 0.07 --foot-len 0.27 --foot-width 0.10 \
+  --include-ros2 --out-dir ./my_sci_robot
+```
+
+### 2. 同一寸法 12-DOF URDF（`<ros2_control>`）& MuJoCo MJCF 出力
+```bash
+python3 skills/gait-robot-design-blender/scripts/urdf_mjcf_exporter.py \
+  --mode complete_sci --dof-mode 12dof --ros2-control \
+  --height 1.72 --mass 70 --pelvis-width 0.35 --thigh-len 0.43 --shank-len 0.42 \
+  --foot-len 0.27 --foot-width 0.10 --out-dir ./my_sci_robot/models
+```
+
+### 3. モジュール型 PCB・モータドライバ BOM・KiCad DRC・Ngspice `.cir` 生成
+```bash
+python3 skills/gait-robot-pcb-hardware-design/scripts/pcb_and_driver_designer.py \
+  --profile complete_sci_12dof --out-dir ./my_sci_robot/pcb
+```
+
+### 4. 電装システム：バッテリーパック・ハーネス切断表・ピン配列・Mermaid 単線結線図
+```bash
+python3 skills/gait-robot-electrical-system-harness/scripts/electrical_system_harness_designer.py \
+  --profile complete_sci_12dof --out-dir ./my_sci_robot/electrical
+```
+
+### 5. オフライン対話型 HTML5 Web シミュレータ & MuJoCo 3D 検証
+```bash
+# 追加インストール・ネット接続不要でブラウザからそのまま実行
+python3 skills/gait-robot-interactive-simulator/scripts/generate_web_gait_simulator.py \
+  --disorder complete_sci --out ./my_sci_robot/gait_simulator.html
+
+# 4 シナリオ (flat_walk, push_perturbation, estop_fault, sensor_dropout) を自動検証
+python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
+  --mode complete_sci --dof-mode 12dof --mjcf ./my_sci_robot/models/gait_exo_complete_sci.xml --scenario all
+```
+
+---
+
+## ディープリサーチ知識ベース & 仕様書（`docs/`）
+
+| 文書 | 内容 |
+| :--- | :--- |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 10 スキル公式仕様書（`v1.8.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
+| [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、脳卒中（Mehrholz 2020）、パーキンソン病 FOG（Kim 2024 *Nature Medicine*）、CP 尖足/クラウチ歩行（Lerner 2017）、Perera（2006）MCID |
+| [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**インターフェース損失、Luo（2024）までの代謝効率系譜 |
+| [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | ギャップ半径スケーリング、QDD/SEA 物理、**Näf（2019）**アライメント誤差分類、Atalante・WalkON Suit |
+| [04-advanced-control-neurointerfaces-and-ai.md](./docs/04-advanced-control-neurointerfaces-and-ai.md) | **HZD**、**Ames（2019）CBF**、**EES/BSI**（Wagner 2018; Lorach 2023）、Sim-to-Real RL & AMP |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 10 スキル + Antigravity 公式 Robotics / CAD / Blender プラグイン 7 段階 Co-Design ガイド |
+
+---
+
+## クロスエージェント・プラグインのインストール
+
+- **プラグインバンドル一括導入（推奨）：**
+  - **Google Antigravity（ワークスペース）：** `<project>/.agents/plugins/gait-robotics-skills` へコピーまたはシンボリックリンク
+  - **Google Antigravity（グローバル）：** `~/.gemini/config/plugins/gait-robotics-skills`
+  - **Claude Code / OpenAI Codex：** `.claude-plugin/plugin.json` または `.codex-plugin/plugin.json` を参照
+- **個別スキル導入：** `skills/` 配下の任意のフォルダを `.agents/skills/`（または `~/.gemini/config/skills/`、`~/.claude/skills/`、`~/.codex/skills/`）へ配置。
+
+---
+
+## 全テストスイートの実行
+
+```bash
+# 10 スキル全ユニットテストを実行（61 件）
+for d in skills/*/scripts; do
+  python3 -m unittest discover -s "$d" -p "test_*.py" -v
+done
+
+# TypeScript ブリッジテストを実行（6 件）
+bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
+```
+
+---
+
+## リポジトリ構成
+
+```text
+gait-robotics-skills/
+├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.8.0)
+├── .claude-plugin/plugin.json         # Claude Code マニフェスト
+├── .codex-plugin/plugin.json          # OpenAI Codex マニフェスト
+├── .github/workflows/ci.yml           # 自動 CI (Python 3.12 + Bun)
+├── assets/logo.svg                    # ベクターロゴ
+├── rules/AGENTS.md                    # 共通 SI・REP-103・ハード/制御安全ルール
+├── docs/                              # ディープリサーチ論文整理 + SKILLS-SPECIFICATION.md
+├── skills/                            # 独立した 10 種フルスタック・スキル
+├── CONTRIBUTING.md
+├── LICENSE                            # MIT
+├── README.md
+├── README.ko.md
+├── README.ja.md
+└── README.zh.md
+```
+
+---
+
+## コントリビューション
+
+プルリクエストを歓迎します。提出前に [CONTRIBUTING.md](./CONTRIBUTING.md) をご確認ください。すべての Python スクリプトは標準ライブラリのみ、SI 単位・REP-103 座標準拠、検証済み文献のみを引用してください。
+
+## 医療・規制に関する免責事項
+
+本リポジトリのすべての理論、アルゴリズム、回路/PCB/電装仕様、3D モデル、URDF/MJCF、FMEA テンプレート、シミュレータは**教育・研究・シミュレーション・初期プロトタイピング目的**です。**認証された医療機器ではありません**。実際の人体装着および商用化の前には、専用 B-Rep CAD 公差/FEA、認定試験機関による **IEC 60601-1 / 60601-1-2 / 80601-2-78 / IEC 62133-2 / ISO 13482** 試験、IRB 臨床試験、および規制当局（PMDA / FDA / MFDS / CE MDR）の承認が必須です。
+
+## ライセンス
+
+[MIT](./LICENSE)
