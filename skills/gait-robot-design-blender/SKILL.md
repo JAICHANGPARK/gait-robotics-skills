@@ -57,7 +57,7 @@ End-to-end engineering runbook for designing lower-limb exoskeleton and gait-reh
 ## 4. Reference Index (Progressive Disclosure)
 
 - [references/01-actuator-and-motor-sizing.md](./references/01-actuator-and-motor-sizing.md) — BLDC motor physics, QDD vs SEA vs Harmonic vs Bowden, thermal/voltage/battery equations.
-- [references/02-anthropometry-kinematics-and-misalignment.md](./references/02-anthropometry-kinematics-and-misalignment.md) — Winter/Drillis-Contini scaling, polycentric knee misalignment, passive DOFs, beam bending sizing.
+- [references/02-anthropometry-kinematics-and-misalignment.md](./references/02-anthropometry-kinematics-and-misalignment.md) — Winter/Drillis-Contini scaling, polycentric knee misalignment, passive DOFs, beam bending sizing, and **clinical AFO / shoe cradle standard** (coplanar flush deck, 15° rocker outsole, L-yoke malleolus clearance, zero upward protrusions).
 - [references/03-blender-parametric-cad-and-mcp.md](./references/03-blender-parametric-cad-and-mcp.md) — REP-103 coordinate alignment, Blender Lab MCP safe workflow, `bpy` collections, STL export & headless CLI.
 - [references/04-urdf-mjcf-inertia-and-simulation-export.md](./references/04-urdf-mjcf-inertia-and-simulation-export.md) — Parallel Axis Theorem, inertia validity checks, URDF & MuJoCo MJCF templates, algorithm handoff.
 - [references/05-mechanical-safety-and-references.md](./references/05-mechanical-safety-and-references.md) — IEC 80601-2-78 mechanical hard stops, pinch-point guards, quick-release straps, thermal limits, verified DOIs.

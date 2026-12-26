@@ -25,7 +25,7 @@
 | **`ASM-200A`** | [`asm200_qdd_joint_actuator.step`](file:///Users/jaichang/.gemini/antigravity/scratch/heavy-sci-100kg-robot/hardware/brep_assemblies/asm200_qdd_joint_actuator.step) | **102** | 1,321 | `True` | 전수 (`partial=False`) | **0** | `166,720` |
 | **`ASM-300`** | [`asm300_thigh_telescoping_module.step`](file:///Users/jaichang/.gemini/antigravity/scratch/heavy-sci-100kg-robot/hardware/brep_assemblies/asm300_thigh_telescoping_module.step) | **45** | 286 | `True` | 전수 (`partial=False`) | **0** | `405,376` |
 | **`ASM-400`** | [`asm400_shank_telescoping_module.step`](file:///Users/jaichang/.gemini/antigravity/scratch/heavy-sci-100kg-robot/hardware/brep_assemblies/asm400_shank_telescoping_module.step) | **47** | 302 | `True` | 전수 (`partial=False`) | **0** | `301,126` |
-| **`ASM-500`** | [`asm500_afo_shoe_adjuster_module.step`](file:///Users/jaichang/.gemini/antigravity/scratch/heavy-sci-100kg-robot/hardware/brep_assemblies/asm500_afo_shoe_adjuster_module.step) | **47** | 289 | `True` | 전수 (`partial=False`) | **0** | `357,210` |
+| **`ASM-500`** | [`asm500_afo_shoe_adjuster_module.step`](file:///Users/jaichang/.gemini/antigravity/scratch/heavy-sci-100kg-robot/hardware/brep_assemblies/asm500_afo_shoe_adjuster_module.step) | **50** | 300+ | `True` | 전수 (`Rev 4.0`) | **0** | `2,330.1 KB` |
 | **합계** | **5종 실제 다부품 `.STEP` 어셈블리** | **328** | **2,897** | **5/5 True** | **전수 완료** | **0** | **`3,622,133`** |
 
 > 참고: `ASM-200B`(발목/고관절 요 콤팩트 QDD, `PCD 42`, `8:1` 유성기어)는 `ASM-200A`의 스케일 다운 파생 모듈로 `master_assembly_ebom.json`에 반영되어 있으며, 별도 `.STEP` 모델은 향후 추가 예정입니다.
@@ -80,17 +80,20 @@
   - 하단(`SHK_402`): `PCD 42 mm` (`6× M4×12 Gr 12.9` + `2× Ø3` 다웰 핀) → `ASM-200B` 발목 액추에이터 직결.
 - **절연/잠금/배선**: 허벅지와 동일한 `0.5 mm G10/GFRP` 슬리브(`SHK_403`), `Ø6 17-4PH` 핀(`SHK_407`), 티얼 분할 칼라(`SHK_406`), `140 mm` 내부 CAN-FD/48V 서비스 루프, 경골(Tibia) 정면 압박 없는 오픈 커프(`SHK_408/409`).
 
-### 2.4 신발 · 발판 길이 / 발볼 폭 / 발목 높이 조절 기구 (`ASM-500`)
-- **길이 조절 (`220–300 mm`, EU `35–46` 커버)**:
-  - **고정 뒤꿈치 컵(`FT_501A`)** + **슬라이딩 전족 리프스프링 플레이트(`FT_501B`)**의 2-피스 구조.
-  - 좌/우 `CNC Al 7075` 슬롯 가이드 레일(`FT_501C`, `0.8 mm G10/GFRP` 절연 심 `FT_503` 위 체결)에 **`5 mm` 피치 × `16`개 `Ø4.1` 인덱스 홀** 가공.
-  - `2× Ø4` 스프링 인덱스 핀(`FT_501D`, 오렌지 노브) + `4× M4` 캡티브 클램프 볼트로 이중 잠금.
-  - **핵심 센서 정렬 유지**: `HEEL` 로드셀은 `FT_501A` 뒤꿈치에 고정하고, **`MET1` / `MET5` / `TOE` 3개 로드셀은 슬라이딩 전족판(`FT_501B`) 위에 장착**되어 신발 길이를 조절해도 **제1·5 중족골 및 발끝 압력 중심(CoP/GRF)이 항상 해부학적 하중점에 정렬**됩니다.
-- **발목 복사뼈 높이 조절 (`65–95 mm`, `30 mm` 스트로크)**:
-  - **`Ti-6Al-4V Grade 5` 슬롯 스터럽(`FT_502`)**: 내구한도 `500 MPa` 티타늄 요크에 `30 mm` 수직 장공 + `5 mm` 세레이션 락 플레이트(`FT_502B`) + `2× M5` 클램프 볼트 적용. 환자의 외측 복사뼈(Lateral Malleolus) 높이에 맞춰 발목 피치 축을 정확히 일치시킵니다.
-- **발볼 폭 조절 (`85–112 mm`) & 방수 포드**:
-  - 양측 조절식 윙(`FT_501E`) + `Boa®` 인스텝 다이얼(`FT_501F`)로 다양한 족폭 및 부종 환자 대응.
-  - **`FootGRF-4L` 방수 알루미늄 포드(`FT_505`)**: 뒤꿈치 캐비티 내부(`Y = 22 mm`)에 매립하여 `HEEL` 로드셀과 완전 분리·보호하며 하부는 `EPDM 65A` 미끄럼 방지 아웃솔(`FT_507`)로 마감.
+### 2.4 신발 · 발판 길이 / 발볼 폭 / 발목 높이 조절 기구 (`ASM-500`, **Rev 4.0 임상 신발 크래들**)
+- **해부학적 비대칭 윤곽 & 동일 평면(`Z = 15.0 mm`) 무돌출 데크**:
+  - 우족(Right-foot) 해부학적 스플라인 윤곽(내측 종아치 허리, 무지 연장, 제5중족골 볼 곡선)과 **ISO 10993 풀렝스 `EVA/Poron` 풋베드(`FT_508A/B`)** 적용.
+  - 뒤꿈치(`FT_501A`)와 전족 슬라이더(`FT_501B`) 상면이 **동일 평면(`ΔZ = 0.0 mm`)**으로 이어지며, 모든 GRF 로드셀·레일 볼트·`FootGRF-4L` IP67 전자 포드(`FT_505`)를 **상부 데크 아래(sub-surface)**에 완전히 매립하여 감각저하(SCI) 환자의 족저 욕창 위험을 차단했습니다.
+- **연속 접지 `EPDM 65A` 로커 아웃솔 (`ZERO Air Gap`)**:
+  - 후족 `15°` 힐-스트라이크 베벨(`FT_507A`) + 전족 `15°` 토-오프 로커(`FT_507B`, `8.0 mm` 토 스프링)로 전족부까지 바닥에 연속 접지하여 자연스러운 보행 롤오버(Heel-Rocker → Forefoot-Rocker)를 지원합니다.
+- **길이 조절 (`220–300 mm`, EU `35–46` 커버) & 센서 정렬 유지**:
+  - 섀시 내부에 매립된 듀얼 `Al 7075` 가이드 레일(`FT_501C`, `0.5 mm G10/GFRP` 절연 심 `FT_503`, `5 mm × 16` 수평 인덱스 홀) + **외측면 수평 인출식 스프링 퀵핀(`FT_501D`)** + **하부 카운터싱크 `4× M4`** 체결.
+  - `HEEL` 로드셀은 `FT_501A` 하부에 고정하고, **`MET1` / `MET5` / `TOE` 3개 로드셀은 `FT_501B` 전족 하부에 매립**되어 길이를 조절해도 압력 중심(CoP/GRF)이 항상 해부학적 하중점에 정렬됩니다.
+- **모놀리식 `Ti-6Al-4V` 하부 안장 L-요크 & 복사뼈 오프셋 높이 조절 (`65–95 mm`)**:
+  - **`FT_502A` 일체형 `Ti-6Al-4V` L-요크**: 족저 아웃솔 리세스(`Z = 1.2..5.2 mm`)에 매립되어 `4× M6`으로 관통 고정되고, 외측 거셋 마스트가 섀시 바깥(`X = +42.5..+49.5 mm`)으로 상승.
+  - **`FT_502B` 텔레스코픽 클레비스**: `30 mm` 수직 장공 + `FT_502C` 티얼 세레이션 락 + **`2× M5` 체결**로 복사뼈 높이(`65–95 mm`)를 조절하고, 실제 복사뼈 여유 오프셋(`X = +64.5 mm`) 바깥에 `PCD 42 mm` (`OD 58 / ID 26 mm` 중공) 발목 출력 플랜지를 배치했습니다.
+- **임상 신발 크래들 2점 구속 & 보호 구조**:
+  - 아킬레스건 U자 릴리프 노치가 가공된 **`PA12` 힐 카운터(`FT_509`) + `EVA` 내피(`FT_509B`)**, `45°` 발등 **`BOA®` 인스텝 스트랩 아치(`FT_511A/D/E` + `FT_501F`)**, 전족 폭조절 윙(`85–112 mm`, `FT_501E`) 일체형 **마그네틱 버클 스트랩(`FT_511B/C`)**, 감각저하 발가락 보호용 **`TPU` 토 범퍼(`FT_510`)** 완비.
 
 ---
 

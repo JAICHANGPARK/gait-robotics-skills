@@ -171,7 +171,7 @@
   <img src="assets/exo12dof_iso_sheet3_legs.png" alt="12-DOF ISO 128 Sheet 3 大腿/小腿伸缩模块 (EXO-ASM340-301)" width="880" />
 </p>
 <p align="center">
-  <img src="assets/exo12dof_iso_sheet4_afo.png" alt="12-DOF ISO 128 Sheet 4 AFO 鞋部调节模块 (EXO-ASM500-401)" width="880" />
+  <img src="assets/exo12dof_iso_sheet4_afo.png" alt="12-DOF ISO 128 Sheet 4 AFO 鞋托组件 Rev 4.0 (EXO-ASM500-401)" width="880" />
 </p>
 <p align="center">
   <img src="assets/exo12dof_iso_sheet5_motor_gears.png" alt="12-DOF ISO 128 Sheet 5 电机内部·24V抱闸·中空渐开线齿轮 Z=30/12/54 (EXO-MOT-501)" width="880" />

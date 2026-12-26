@@ -200,7 +200,7 @@
   <img src="assets/exo12dof_iso_sheet3_legs.png" alt="12-DOF 임상 외골격 ISO 128 Sheet 3 허벅지/종아리 신축 모듈 (EXO-ASM340-301)" width="880" />
 </p>
 <p align="center">
-  <img src="assets/exo12dof_iso_sheet4_afo.png" alt="12-DOF 임상 외골격 ISO 128 Sheet 4 AFO 신발 조절부 및 발목/GRF (EXO-ASM500-401)" width="880" />
+  <img src="assets/exo12dof_iso_sheet4_afo.png" alt="12-DOF 임상 외골격 ISO 128 Sheet 4 AFO 신발 크래들 및 발목/GRF Rev 4.0 (EXO-ASM500-401)" width="880" />
 </p>
 <p align="center">
   <img src="assets/exo12dof_iso_sheet5_motor_gears.png" alt="12-DOF 임상 외골격 ISO 128 Sheet 5 모터 내부·24V 브레이크·중공 인볼류트 기어 Z=30/12/54 (EXO-MOT-501)" width="880" />
@@ -259,7 +259,7 @@
   <img src="assets/demo_leg_joint_adjuster_detail.gif" alt="실제 B-Rep 기반 골반·허벅지/종아리·관절 PCD52·신발/발목 4막 매크로 조절부 디테일 GIF" width="840" />
 </p>
 <p align="center">
-  <sub><strong>4막 매크로 길이·폭·높이 조절부 디테일 (실제 무간섭 B-Rep STL · Blender 5.3.1 PBR)</strong>: ① <code>ASM-100</code> 골반 듀얼 레일(<code>310↔430 mm</code>, <code>5 mm</code> 래크) · ② <code>ASM-300</code> 허벅지 <code>Ø6 17-4PH</code> 핀·<code>G10/GFRP</code> 절연 슬리브 · ③ <code>ASM-300↔200A</code> <code>PCD 52</code> 체결+커프/<code>Boa®</code> · ④ <code>ASM-500</code> 신발 전족 슬라이드(<code>220↔300 mm</code>, <code>GRF</code> 추적)+티타늄 발목 스터럽(<code>65↔95 mm</code>).</sub>
+  <sub><strong>4막 매크로 길이·폭·높이 조절부 디테일 (실제 무간섭 B-Rep STL · Blender 5.3.1 PBR)</strong>: ① <code>ASM-100</code> 골반 듀얼 레일(<code>310↔430 mm</code>, <code>5 mm</code> 래크) · ② <code>ASM-300</code> 허벅지 <code>Ø6 17-4PH</code> 핀·<code>G10/GFRP</code> 절연 슬리브 · ③ <code>ASM-300↔200A</code> <code>PCD 52</code> 체결+커프/<code>Boa®</code> · ④ <strong><code>ASM-500</code> Rev 4.0 임상 신발 크래들</strong>(해부학적 윤곽·<code>15°</code> 로커 아웃솔·동일 평면 데크·매립형 4-pt <code>GRF</code>·모놀리식 <code>Ti-6Al-4V</code> L-요크·<code>45° BOA®</code> 스트랩).</sub>
 </p>
 
 <p align="center">

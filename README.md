@@ -200,7 +200,7 @@
   <img src="assets/exo12dof_iso_sheet3_legs.png" alt="12-DOF Clinical Exoskeleton ISO 128 Sheet 3 Thigh & Shank Telescoping Modules (EXO-ASM340-301)" width="880" />
 </p>
 <p align="center">
-  <img src="assets/exo12dof_iso_sheet4_afo.png" alt="12-DOF Clinical Exoskeleton ISO 128 Sheet 4 AFO Shoe Adjuster & Foot GRF (EXO-ASM500-401)" width="880" />
+  <img src="assets/exo12dof_iso_sheet4_afo.png" alt="12-DOF Clinical Exoskeleton ISO 128 Sheet 4 AFO Shoe Cradle & Foot GRF Rev 4.0 (EXO-ASM500-401)" width="880" />
 </p>
 <p align="center">
   <img src="assets/exo12dof_iso_sheet5_motor_gears.png" alt="12-DOF Clinical Exoskeleton ISO 128 Sheet 5 Motor Internals, 24V Brake & Hollow Involute Gears Z=30/12/54 (EXO-MOT-501)" width="880" />
@@ -259,7 +259,7 @@
   <img src="assets/demo_leg_joint_adjuster_detail.gif" alt="4-Act Macro Adjuster & Joint Detail GIF from Zero-Collision B-Rep STLs" width="840" />
 </p>
 <p align="center">
-  <sub><strong>4-Act Macro Adjuster &amp; Joint Detail (Real Zero-Collision B-Rep STLs · Blender 5.3.1 PBR)</strong>: (1) <code>ASM-100</code> dual-rail pelvis (<code>310↔430 mm</code>) · (2) <code>ASM-300</code> thigh <code>Ø6 17-4PH</code> pin &amp; <code>G10/GFRP</code> sleeves · (3) <code>ASM-300↔200A</code> <code>PCD 52</code> mating + cuff/<code>Boa®</code> · (4) <code>ASM-500</code> shoe slide (<code>220↔300 mm</code>) + Ti ankle stirrup (<code>65↔95 mm</code>).</sub>
+  <sub><strong>4-Act Macro Adjuster &amp; Joint Detail (Real Zero-Collision B-Rep STLs · Blender 5.3.1 PBR)</strong>: (1) <code>ASM-100</code> dual-rail pelvis (<code>310↔430 mm</code>) · (2) <code>ASM-300</code> thigh <code>Ø6 17-4PH</code> pin &amp; <code>G10/GFRP</code> sleeves · (3) <code>ASM-300↔200A</code> <code>PCD 52</code> mating + cuff/<code>Boa®</code> · (4) <strong><code>ASM-500</code> Rev 4.0 clinical shoe cradle</strong> (anatomical outline, <code>15°</code> rocker outsole, coplanar flush deck, sub-deck 4-pt <code>GRF</code>, monolithic <code>Ti-6Al-4V</code> L-yoke &amp; <code>45° BOA®</code> strap).</sub>
 </p>
 
 <p align="center">
