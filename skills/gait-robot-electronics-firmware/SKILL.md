@@ -65,6 +65,7 @@ All scripts use **Python 3 standard library only**.
 | [scripts/test_joint_central_bus.py](./scripts/test_joint_central_bus.py) | 11 unit tests incl. live **`-std=c99 -Wall -Wextra -Werror`** compile & execution of 16B/24B/20B codecs, aggregator freshness, seq-gaps & watchdogs | `python3 -m unittest -v scripts/test_joint_central_bus.py` |
 
 - Canonical 2-tier bus & physical distance spec: [docs/10-joint-to-central-sensor-bus-architecture.md](../../docs/10-joint-to-central-sensor-bus-architecture.md)
+- Motor angle encoder research (magnetic `AS5047P`/`MT6835`/`TLE5012B`/`RM44`, hollow-shaft `AksIM-2`/`iC-MU`/`IncOder`): [docs/12-motor-angle-encoders-magnetic-offaxis-inductive.md](../../docs/12-motor-angle-encoders-magnetic-offaxis-inductive.md)
 
 ## 5. Hard Electrical Safety Checklist
 
