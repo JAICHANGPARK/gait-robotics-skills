@@ -105,35 +105,7 @@
   <img src="assets/demo_vision_rgbd_stairs.gif" alt="机载 RGB-D 相机与楼梯深度识别" width="520" />
 </p>
 <p align="center">
-  <sub><strong>机载 RGB-D 相机 &amp; 楼梯深度识别</strong>：第三人称 + <code>ego_rgbd_cam</code> RGB + 深度 — <code>stair_ascent (94%)</code>, <code>踏步高 0.17 m</code>, <code>距离 0.89 m</code></sub>
-</p>
-
-### 超轻量日常助行髋部机器人（`GaitLite-W1` Rev 2.0 · `1.92 kg` Factory-DFM 全栈设计）
-
-> 详细设计文档（韩语）：**[docs/GAITLITE_W1_DESIGN_SPEC.ko.md](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)**
-
-<p align="center">
-  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 Rev 2.0 超轻量 1.92 kg 日常助行髋部外骨骼 3 幕 PBR 演示 GIF" width="840" />
-</p>
-<p align="center">
-  <sub><strong><code>GaitLite-W1</code> Rev 2.0 日常助行髋部机器人（<code>docs/GAITLITE_W1_DESIGN_SPEC.ko.md</code>）</strong>：对标 WIRobotics WIM S/EX、Samsung Bot Fit、Hypershell Carbon X、Dnsys X1 与 Angel Suit H10 — <strong><code>1,922.2 g</code>（51 行 BOM）</strong> · <strong><code>205</code> 单一实体／<code>3,487</code> 面／<code>0</code> 干涉／<code>1</code> 个完全连接装配体</strong> · <strong><code>62</code> 颗 ISO DIN 912 SHCS</strong> · <strong><code>11</code> 个独立加工 <code>.STEP</code> + <code>4</code> 个 CNC <code>.DXF</code></strong> · <strong>DFM 门禁 <code>9/9 PASS</code></strong>。</sub>
-</p>
-
-<p align="center">
-  <img src="assets/lightweight_hip_manufacturing_drawings.png" alt="GaitLite-W1 Rev 2.0 剖面制造图（Section A-A QDD、Section B-B 外壳/O型圈/磁吸底座、Detail C 开槽腿托/卡扣）与 51 行工厂 BOM" width="880" />
-</p>
-<p align="center">
-  <sub><strong>Rev 2.0 剖面制造图与 51 行工厂 BOM（<code>manufacturing_bom.csv</code>）</strong>：<strong>Section A-A</strong>（<code>Ø68×26 mm</code> QDD 16 件内部叠层：定子・12 线圈・<code>14× N52SH</code>・<code>6802ZZ</code>・<code>AS5047P</code>・6:1 行星・双滚道 <code>RU42</code>）・<strong>Section B-B</strong>（<code>2.5 mm</code> PC/ABS 壳体・<code>IP54</code> O 型圈・4 针弹簧针底座）・<strong>Detail C</strong>（<code>34×4.0 mm</code> 织带槽 <code>PA12-CF30</code> 腿托・<code>32 mm</code> 环绕绑带・3 杠梯扣・分体磁吸快扣）・<strong><code>1,922.2 g</code>／<code>62</code> 颗 ISO DIN 912 SHCS／<code>11</code> 个 <code>.STEP</code>／<code>4</code> 个 CNC <code>.DXF</code></strong>。</sub>
-</p>
-
-<p align="center">
-  <img src="assets/lightweight_hip_cad_blueprint.png" alt="GaitLite-W1 Rev 2.0 正交 CAD 图纸、1.92 kg 质量预算与商业产品对标表" width="880" />
-</p>
-<p align="center">
-  <img src="assets/lightweight_hip_pcb_artwork.png" alt="GaitLite-4L 88x46 mm 4 层 2 oz 单一主板 A* 零短路布线图" width="880" />
-</p>
-<p align="center">
-  <sub><strong><code>GaitLite-4L</code> 单一 4 层 2 oz 集成主板（<code>88×46 mm</code>）</strong>：<code>STM32G474</code> + <code>2× DRV8316CR</code> + <code>BQ25792</code> USB-C PD 65 W + <code>nRF54L15</code> BLE 6.0 + <code>ICM-42688-P</code> · <strong><code>436</code> 条 A* 走线・<code>199</code> 过孔・短路 <code>0</code>・未布线 <code>0</code></strong>。</sub>
+  <sub><strong>机载 RGB-D 相机与楼梯深度识别</strong>：第三人称 + <code>ego_rgbd_cam</code> RGB + 深度 — <code>stair_ascent (94%)</code>, <code>踏步高 0.17 m</code>, <code>距离 0.89 m</code></sub>
 </p>
 
 ---
@@ -184,7 +156,7 @@ flowchart LR
 | 5 | **`gait-robot-electronics-firmware`** | 20–40 kHz FOC、**C99 SVPWM/STO**、**专用 IC/MCU/CPU 选型（`DRV8353/LMG1210/TMC4671/STSPIN32G4`, `STM32G474/C2000/Jetson`）与烧录指南** | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
 | 6 | **`gait-robot-pcb-hardware-design`** | **17-PCB（`8L/6L/4L/2L`）**、**真实逐引脚网表与多层 A\* 布线器（`2,372 segs / 1,088 vias`，7项DRC `0`／短路 `0`／飞线 `0`）**、KiCad 9/10 焊盘/网表/`lib_symbols` 与 **Specctra `.dsn`**、**Kelvin(`trykelvin.app`) / OpenPE / Backplane Works**、Cauer 热仿真 | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
 | 7 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4**、**100 kg+ 全栈协同设计**、**线缆 `I²t` 防火/预充/压接校验**、AWG（`≤ 2.5%`）、防呆连接器、E-Stop/STO | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
-| 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` 日常髋部/软体助行服、**腰/大腿绑带与压力计算（`waist_thigh_belt_sizing.py`）**、**Factory-DFM 门禁（`dfm_manufacturing_audit.py`）**、`< 50 dBA` UX、鲍登 Capstan、极简传感器 5 模式、BLE/OTA | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
+| 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` 日常髋部/软体助行服、`< 50 dBA` UX、鲍登 Capstan、极简传感器 5 模式分类、BLE/OTA | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
 | 9 | **`gait-robot-validation-regulatory`** | HIL 测功台架与故障注入、ISO 14971 FMEA、IEC 60601-1/80601-2-78/62304 vs ISO 13482、Perera MCID 临床分析 | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
 | 10 | **`gait-robot-interactive-simulator`** | 离线 **HTML5 Canvas** 60 FPS 步态/ZMP/HOCBF/E-Stop 仿真器 + **MuJoCo 3D**/stdlib 4 场景验证器 | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
 | 11 | **`gait-robot-ai-llm-integration`** | 安全 3 层 **Edge AI/RL** 预算 + 受限 **LLM/VLM** 语音 JSON 工具护栏 + 实测 grounded SOAP 临床报告 | [SKILL.md](./skills/gait-robot-ai-llm-integration/SKILL.md) |
