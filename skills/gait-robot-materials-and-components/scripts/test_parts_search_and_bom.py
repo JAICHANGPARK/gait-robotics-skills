@@ -105,6 +105,25 @@ class TestPartsSearchAndBomExporter(unittest.TestCase):
         # Consumer prototyping board must NOT be marked as clinical CoC part
         self.assertNotIn("ESP32-S3-DevKitC-1", mpns)
 
+    def test_new_magnetic_offaxis_inductive_encoders_searchable(self) -> None:
+        expected = {
+            "AS5047P": "AS5047P-ATSM",
+            "MT6835": "MT6835GT-STD",
+            "TLE5012B": "TLE5012BE1000XUMA1",
+            "RM44": "RM44SI0013B",
+            "AksIM-2": "MB053DCC18BENT00",
+            "iC-MU": "iC-MU150",
+            "IncOder": "INC-4-75-211001-SSI",
+        }
+        for kw, mpn in expected.items():
+            hits = exporter.search_parts(query=kw, domain="electronic")
+            self.assertIn(mpn, {h["mpn"] for h in hits}, f"Missing encoder {mpn} for query '{kw}'")
+
+        bom = exporter.build_profile_bom("complete_sci_12dof")
+        bom_mpns = {item["mpn"] for item in bom["electronic_items"]}
+        for mpn in expected.values():
+            self.assertNotIn(mpn, bom_mpns, f"Optional alt encoder {mpn} should not inflate default BOM")
+
 
 if __name__ == "__main__":
     unittest.main()

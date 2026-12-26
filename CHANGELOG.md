@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.40.0] - 2026-12-27
+
+### Added — Motor Angle Encoder Selector, 8-Rule Magnetic/EMI Linter, C99 Dual-Encoder Slip Guard & BOM Catalog (`docs/12`)
+- Added [`motor_angle_encoder_designer.py`](skills/gait-robot-electronics-firmware/scripts/motor_angle_encoder_designer.py) & canonical research doc [`docs/12-motor-angle-encoders-magnetic-offaxis-inductive.md`](docs/12-motor-angle-encoders-magnetic-offaxis-inductive.md):
+  - 12-encoder catalog covering On-Axis ICs (`AS5600`, `AS5047P`, `AS5048A`, `MT6835` TMR 21-bit, `MA732`, `TLE5012B` iGMR `AEC-Q100`), industrial housed modules (`RLS_RM08`, `RLS_RM22`, `RLS_RM44` — clarifying `RM44` vs `RJ45`), and hollow-shaft off-axis rings (`RLS_AKSIM2`, `IC_HAUS_ICMU`, inductive `CELERA_INCODER`).
+  - **8 hard engineering lint rules:** `AS5600_OR_I2C_IN_FOC`, `ON_AXIS_IN_HOLLOW_SHAFT`, `AXIAL_MAGNET_INVALID`, `FERROMAGNETIC_HOLDER_DISTORTION`, `AIRGAP_OUT_OF_SPEC`, `ECCENTRICITY_EXCEEDED`, `SINGLE_ENDED_OFFBOARD_CABLE`, `STRAY_FIELD_UNSHIELDED`.
+  - Exports 4 files incl. strict zero-heap ISO C99 `gait_dual_encoder_guard.h` (zero-homing startup alignment from absolute output shaft, multi-turn wrap tracking, gear-slip & ROM fault latches).
+- Expanded [`parts_search_and_bom_exporter.py`](skills/gait-robot-materials-and-components/scripts/parts_search_and_bom_exporter.py) with 7 optional-alt encoder entries (`EL-ENC-02`..`EL-ENC-08`) searchable with live distributor URLs without inflating default BOM quantities.
+- Added [`test_motor_angle_encoder_designer.py`](skills/gait-robot-electronics-firmware/scripts/test_motor_angle_encoder_designer.py) (`10/10` PASS incl. live `-std=c99 -Wall -Wextra -Werror`) and `test_new_magnetic_offaxis_inductive_encoders_searchable` (`Skill #5: 32/32`, `Skill #15: 14/14` PASS).
+
+---
+
 ## [1.39.0] - 2026-12-26
 
 ### Added — Declarative Subsystem Cutaway Explainer, Visual QA Contact Sheet & Verbatim Quote Verifier (`docs/11`, `boraiks/illustrate` Patterns)

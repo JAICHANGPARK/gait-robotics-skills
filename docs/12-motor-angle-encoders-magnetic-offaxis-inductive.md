@@ -99,3 +99,21 @@ flowchart LR
 6. **iC-Haus — `iC-MU`:** 오프액시스 자기 엔코더 신호처리 IC ([mouser.kr](https://www.mouser.kr/)).
 7. **Celera Motion — `IncOder`:** 비접촉 유도식 중공축 절대 로터리 엔코더 (전자기 간섭 면역).
 8. **SimpleFOC Community Technical Discussions:** `AS5600(I²C)` vs `AS5047P(SPI)` BLDC FOC 루프 속도·EMI 한계 비교 ([simplefoc.com](https://www.simplefoc.com/)).
+
+---
+
+## 8. 실행형 엔코더 설계·린터·BOM 검색 CLI (`v1.40.0`)
+
+```bash
+# 3개 프로파일 듀얼 엔코더 자동 설계 + 8대 물리/자기/EMI 린트 + C99 헤더 내보내기
+python3 skills/gait-robot-electronics-firmware/scripts/motor_angle_encoder_designer.py \
+  --profile complete_sci_12dof --out-dir ./encoder_sci_out
+
+# AS5600(I2C) 고출력 FOC 오용 차단 테스트 (exit 1)
+python3 skills/gait-robot-electronics-firmware/scripts/motor_angle_encoder_designer.py \
+  --profile incomplete_qdd_6dof --motor-encoder AS5600
+
+# BOM 검색 카탈로그에서 신규 엔코더 조회 (Mouser KR / DigiKey KR / DeviceMart / Eleparts URL 자동 생성)
+python3 skills/gait-robot-materials-and-components/scripts/parts_search_and_bom_exporter.py \
+  --search MT6835
+```
