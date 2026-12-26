@@ -1,6 +1,6 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.21.0",
+  "version": "1.22.0",
   "description": "Complete 15-skill full-stack plugin with structural materials/10^7 fatigue/galvanic & eGaN/hollow-shaft component selector, medical device certification & gap auditor (MFDS / FDA 510(k) PHL / EU MDR), 0-100% gait-phase torque LUTs (C++20/C99), 100kg+ co-designer, multi-terrain codegen, ankle/foot triple fusion, 12-DOF complete-SCI, Blender 3D CAD, modular PCB with Cauer RC thermal sim & AI artwork, electrical harness/E-Stop, offline HTML5 & MuJoCo 3D sim, safe 3-layer Edge AI/LLM, RGB-D vision, HOCBF-shielded Sim-to-Real RL, FOC/bus firmware, soft exosuit UX, and HIL/clinical V&V.",
   "author": {
     "name": "JAICHANGPARK",

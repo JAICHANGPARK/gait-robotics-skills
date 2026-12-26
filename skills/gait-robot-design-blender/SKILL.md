@@ -61,6 +61,7 @@ End-to-end engineering runbook for designing lower-limb exoskeleton and gait-reh
 - [references/03-blender-parametric-cad-and-mcp.md](./references/03-blender-parametric-cad-and-mcp.md) — REP-103 coordinate alignment, Blender Lab MCP safe workflow, `bpy` collections, STL export & headless CLI.
 - [references/04-urdf-mjcf-inertia-and-simulation-export.md](./references/04-urdf-mjcf-inertia-and-simulation-export.md) — Parallel Axis Theorem, inertia validity checks, URDF & MuJoCo MJCF templates, algorithm handoff.
 - [references/05-mechanical-safety-and-references.md](./references/05-mechanical-safety-and-references.md) — IEC 80601-2-78 mechanical hard stops, pinch-point guards, quick-release straps, thermal limits, verified DOIs.
+- [references/06-pcb-enclosure-ecad-mcad-and-factory-dfm-dfa.md](./references/06-pcb-enclosure-ecad-mcad-and-factory-dfm-dfa.md) — ECAD–MCAD PCB clearance, `IP54` O-ring squeeze (`15–25%`), mold draft/fillet DFM, **unidirectional `+Z` factory DFA**, asymmetric Poka-Yoke pins, and EOL QC SOP.
 
 ## 5. Executable Scripts
 
@@ -72,6 +73,8 @@ All scripts work with **Python 3 standard library only** (`blender_exoskeleton_g
 | [scripts/urdf_mjcf_exporter.py](./scripts/urdf_mjcf_exporter.py) | Winter anthropometric scaling, inertia validation, URDF & MuJoCo MJCF export | `python3 scripts/urdf_mjcf_exporter.py --demo` |
 | [scripts/blender_exoskeleton_generator.py](./scripts/blender_exoskeleton_generator.py) | Parametric exoskeleton spec (`--dry-run`) and live Blender `bpy` generator/animator/STL exporter | `python3 scripts/blender_exoskeleton_generator.py --dry-run` |
 | [scripts/test_design_tools.py](./scripts/test_design_tools.py) | Unit test suite validating sizing math, XML validity, inertia tensors, and Blender spec safety | `python3 -m unittest -v scripts/test_design_tools.py` |
+| [scripts/pcb_enclosure_cad_generator.py](./scripts/pcb_enclosure_cad_generator.py) | Generates **PCB-matched enclosure CAD** (`Build123d .STEP`, `OpenSCAD`, `Blender bpy`), DFM/DFA checks & **`FACTORY_ASSEMBLY_SOP.md`** | `python3 scripts/pcb_enclosure_cad_generator.py --demo` |
+| [scripts/test_pcb_enclosure_cad.py](./scripts/test_pcb_enclosure_cad.py) | Unit tests for O-ring/thermal pad squeeze, draft/wall DFM failures, asymmetric Poka-Yoke pins & CAD syntax safety | `python3 -m unittest -v scripts/test_pcb_enclosure_cad.py` |
 
 ## 6. Mechanical Safety Checklist
 

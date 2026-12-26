@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.21.0-06B6D4?style=flat-square" alt="Version v1.21.0" />
+  <img src="https://img.shields.io/badge/version-v1.22.0-06B6D4?style=flat-square" alt="Version v1.22.0" />
   <img src="https://img.shields.io/badge/skills-15%20Full--Stack-0EA5E9?style=flat-square" alt="15 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-133%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="133 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-137%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="137 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -92,7 +92,7 @@ flowchart LR
 | 1 | **`gait-robotics-algorithms`** | 感知（**IMU `R_sb`/抗冲击 Madgwick/ZUPT** C++20/C99）、**踝足触地三重融合**、3D-LIPM/ICP/ZMP-MPC、AAN + HOCBF、12-DOF SCI | [SKILL.md](./skills/gait-robotics-algorithms/SKILL.md) |
 | 2 | **`gait-robot-active-control-software`** | 二自由度拉格朗日 CTC、透明模式、速度型 **DOB** 与 **ADRC/ESO**、**HZD 贝塞尔**、零堆分配 **C++20/C99 代码生成** | [SKILL.md](./skills/gait-robot-active-control-software/SKILL.md) |
 | 3 | **`gait-robot-ros2-integration`** | **ROS 2 Jazzy/Humble `ros2_control`**（`SystemInterface`, `ControllerInterface`）、`pluginlib`、Xacro、TF2、校验器 | [SKILL.md](./skills/gait-robot-ros2-integration/SKILL.md) |
-| 4 | **`gait-robot-design-blender`** | BLDC/QDD/SEA/谐波减速器选型、**Mooney AF**、Winter 人体尺寸、Blender（`bpy` + Lab MCP）CAD、URDF/MJCF 导出 | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
+| 4 | **`gait-robot-design-blender`** | BLDC/QDD/谐波选型、**PCB 匹配外壳 CAD 与工厂 DFM/DFA**（`.STEP`/`.scad`/`bpy`/SOP）、Blender CAD、URDF/MJCF | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
 | 5 | **`gait-robot-electronics-firmware`** | 20–40 kHz FOC、**C99 SVPWM/STO**、**专用 IC/MCU/CPU 选型（`DRV8353/LMG1210/TMC4671/STSPIN32G4`, `STM32G474/C2000/Jetson`）与烧录指南** | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
 | 6 | **`gait-robot-pcb-hardware-design`** | 模块化 PCB（A–E）、**电机驱动匹配与 7 模块 `.kicad_sch`**、**Cauer RC 热仿真**、**AI 布局布线** | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
 | 7 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4**、**100 kg+ 全栈协同设计**、**线缆 `I²t` 防火/预充/压接校验**、AWG（`≤ 2.5%`）、防呆连接器、E-Stop/STO | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
@@ -155,7 +155,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文档 | 内容摘要 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 15 项技能官方规范（`v1.21.0`）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 15 项技能官方规范（`v1.22.0`）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、卒中（Mehrholz 2020）、帕金森冻结步态（Kim 2024 *Nature Medicine*）、脑瘫蹲伏步态（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**人机界面损耗、至 Luo（2024）的代谢节能研究脉络 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 气隙半径标度律、QDD/SEA 物理、**Näf（2019）**对准误差分类、Atalante 与 WalkON Suit |
@@ -177,7 +177,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 ## 运行完整测试套件
 
 ```bash
-# 运行全部 15 项技能单元测试（共 133 个测试）
+# 运行全部 15 项技能单元测试（共 137 个测试）
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -192,7 +192,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity 原生清单 (v1.21.0)
+├── plugin.json                        # Antigravity 原生清单 (v1.22.0)
 ├── .claude-plugin/plugin.json         # Claude Code 清单
 ├── .codex-plugin/plugin.json          # OpenAI Codex 清单
 ├── .github/workflows/ci.yml           # 自动化 CI (Python 3.12 + Bun)
