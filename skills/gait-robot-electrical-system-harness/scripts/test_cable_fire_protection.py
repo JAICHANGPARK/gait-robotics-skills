@@ -74,6 +74,34 @@ class TestCableFireAndProtection(unittest.TestCase):
             self.assertIn("BRAKE_BR", audit["branch_segments_needing_local_fuse_or_efuse"])
             self.assertNotIn("TRUNK", audit["branch_segments_needing_local_fuse_or_efuse"])
 
+    def test_audit_harness_nested_sizing_awg_and_local_efuse(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sp = Path(tmp) / "electrical_system_spec.json"
+            sp.write_text(
+                json.dumps({
+                    "battery_pack": {"v_nom_v": 48.0, "recommended_main_fuse_a": 15},
+                    "precharge_circuit": {"total_dclink_uf": 2200.0, "r_precharge_ohm": 20.0},
+                    "harness_runs": [
+                        {"id": "W1", "signal_class": "power", "i_cont_a": 16.0, "i_peak_a": 42.0, "crosses_moving_joint": False, "sizing": {"awg": 10}},
+                        {"id": "W4", "signal_class": "brake", "i_cont_a": 2.0, "i_peak_a": 4.0, "crosses_moving_joint": True, "sizing": {"awg": 18}},
+                    ],
+                }),
+                encoding="utf-8",
+            )
+            before = cfv.audit_harness_json(sp)
+            self.assertFalse(before["all_segments_ok_under_main_fuse_only"])
+            self.assertEqual(before["segments"][0]["awg"], 10)
+            self.assertTrue(before["segments"][0]["ok"])
+            self.assertIn("W4", before["branch_segments_needing_local_fuse_or_efuse"])
+
+            data = json.loads(sp.read_text(encoding="utf-8"))
+            data["harness_runs"][1]["local_fuse_a"] = 5
+            data["harness_runs"][1]["cable_spec"] = "ul3135_silicone_200c"
+            sp.write_text(json.dumps(data), encoding="utf-8")
+            after = cfv.audit_harness_json(sp)
+            self.assertTrue(after["all_segments_ok_under_main_fuse_only"])
+            self.assertEqual(after["branch_segments_needing_local_fuse_or_efuse"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

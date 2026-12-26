@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.18.0-06B6D4?style=flat-square" alt="Version v1.18.0" />
+  <img src="https://img.shields.io/badge/version-v1.18.1-06B6D4?style=flat-square" alt="Version v1.18.1" />
   <img src="https://img.shields.io/badge/skills-15%20Full--Stack-0EA5E9?style=flat-square" alt="15 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-115%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="115 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-116%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="116 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -155,7 +155,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 문서 | 핵심 내용 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **15종 스킬 공식 명세서(`v1.18.0`)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **15종 스킬 공식 명세서(`v1.18.1`)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI(Miller 2016), 뇌졸중(Mehrholz 2020), 파킨슨 FOG(Kim 2024 *Nature Medicine*), 뇌성마비(Lerner 2017), Perera(2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins(2015), Browning(2007), **Mooney(2014) AF**, **Yandell(2017)** 인터페이스 손실, Luo(2024)까지 대사 절감 계보 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 공극 반경 스케일링, QDD/SEA 물리, **Näf(2019)** 정렬 오차 분류체계, Atalante·WalkON Suit |
@@ -177,7 +177,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 ## 전체 테스트 실행
 
 ```bash
-# 15종 스킬 단위 테스트 일괄 실행 (115개 테스트)
+# 15종 스킬 단위 테스트 일괄 실행 (116개 테스트)
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -192,7 +192,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.18.0)
+├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.18.1)
 ├── .claude-plugin/plugin.json         # Claude Code 매니페스트
 ├── .codex-plugin/plugin.json          # OpenAI Codex 매니페스트
 ├── .github/workflows/ci.yml           # 자동 CI (Python 3.12 + Bun)

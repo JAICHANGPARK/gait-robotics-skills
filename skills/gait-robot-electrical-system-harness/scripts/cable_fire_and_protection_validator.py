@@ -243,22 +243,36 @@ def audit_harness_json(spec_path: str | Path, default_power_spec: str = "ul3135_
         sig = str(run.get("signal_class", ""))
         if sig not in ("power", "motor_phase", "brake"):
             continue
-        awg = int(run.get("selected_awg", run.get("awg", 16)))
-        spec_key = default_power_spec if sig in ("power", "motor_phase") else "ul1332_ptfe_200c"
+        sizing = run.get("sizing") if isinstance(run.get("sizing"), dict) else {}
+        awg = int(sizing.get("awg") or run.get("selected_awg") or run.get("awg") or 16)
+        upstream_fuse = float(run.get("local_fuse_a") or main_fuse_a)
+        crosses_joint = bool(run.get("crosses_moving_joint", False))
+        spec_key = str(
+            run.get("cable_spec")
+            or (default_power_spec if (crosses_joint or sig in ("power", "motor_phase")) else "ul1332_ptfe_200c")
+        )
+        has_sleeve = bool(run.get("has_abrasion_sleeve", True))
         seg_results.append(
             validate_cable_segment(
                 awg=awg,
                 cable_spec=spec_key,
                 i_cont_a=float(run.get("i_cont_a", 0.0)),
                 i_peak_a=float(run.get("i_peak_a", 0.0)),
-                upstream_fuse_a=main_fuse_a,
-                crosses_moving_joint=bool(run.get("crosses_moving_joint", False)),
-                has_abrasion_sleeve=True,
+                upstream_fuse_a=upstream_fuse,
+                crosses_moving_joint=crosses_joint,
+                has_abrasion_sleeve=has_sleeve,
                 segment_id=str(run.get("id", "RUN")),
             )
         )
 
-    all_ok = all(s["ok"] for s in seg_results)
+    pre_cfg = data.get("precharge_circuit") if isinstance(data.get("precharge_circuit"), dict) else {}
+    precharge_result = validate_precharge_circuit(
+        v_bus_v=v_nom_v,
+        total_dclink_uf=float(pre_cfg.get("total_dclink_uf", 2200.0)),
+        r_precharge_ohm=float(pre_cfg.get("r_precharge_ohm", 20.0)),
+    )
+
+    all_ok = all(s["ok"] for s in seg_results) and precharge_result["ok"]
     branch_risks = [s["segment_id"] for s in seg_results if not s["fuse_coord_ok"]]
     return {
         "schema": "gait_robot_cable_fire_audit_v1",
@@ -267,7 +281,7 @@ def audit_harness_json(spec_path: str | Path, default_power_spec: str = "ul3135_
         "main_fuse_a": main_fuse_a,
         "segments_checked": len(seg_results),
         "branch_segments_needing_local_fuse_or_efuse": branch_risks,
-        "precharge_reference": validate_precharge_circuit(v_nom_v, 2200.0, 20.0),
+        "precharge_reference": precharge_result,
         "segments": seg_results,
         "all_segments_ok_under_main_fuse_only": all_ok,
         "disclaimer": (
