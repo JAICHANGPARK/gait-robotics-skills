@@ -204,10 +204,10 @@
   <img src="assets/gaitlite_modular_assembly_diagrams.png" alt="GaitLite-W1 工厂标准模块装配图 (GW1-ASM-STD-001)" width="880" />
 </p>
 <p align="center">
-  <img src="assets/pcb_in_enclosure_assembly_drawings.png" alt="ISO 128 机壳内部 PCB 电路板集成装配图 (ALL-PCBA-ASM-001 Rev 3.4)" width="880" />
+  <img src="assets/pcb_in_enclosure_assembly_drawings.png" alt="ISO 128 真实 B-Rep HLR 机壳内 PCB 与电池集成装配图 (ALL-PCBA-BAT-ASM-001 Rev 4.0)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>机壳内部 PCB 电路板集成装配图（<code>pcb_enclosure_assembly_sheet.py</code> · <code>ALL-PCBA-ASM-001 Rev 3.4</code>）</strong>：<strong><code>PelvicHub-8L + BMS + 16翅片/40mm风扇风道</code></strong>（<code>STN-A</code>）· <strong><code>JointRing-6L</code> OD94/ID26</strong> <code>AS5047P 1.0±0.15 mm</code> 气隙（<code>STN-B</code>）· <strong><code>GaitLite-4L</code></strong> <code>BLE 6.0</code> RF 窗口（<code>STN-C</code>）的铜柱、扭矩、导热垫、防呆销与内部连接器清单。</sub>
+  <sub><strong>机壳内 PCB 与电池集成装配图（真实 OpenCASCADE B-Rep HLR · <code>ALL-PCBA-BAT-ASM-001 Rev 4.0</code>）</strong>：<strong><code>PelvicHub-8L + 48V 15S4P LiFePO4 + BMS-4L + 16翅片/40mm风扇风道</code></strong>（<code>STN-A</code>）· <strong><code>JointRing-6L</code> OD94/ID26</strong> <code>AS5047P 1.0±0.15 mm</code> 气隙（<code>STN-B</code>）· <strong><code>GaitLite-4L + 21.6V 6S1P (6× 21700) + BMS-6S</code></strong> 弹簧针底座与 <code>BLE 6.0</code> RF 窗口（<code>STN-C</code>）。</sub>
 </p>
 <p align="center">
   <img src="assets/exo12dof_modular_assembly_diagrams.png" alt="12-DOF Exo 工厂标准模块装配图 (EXO-ASM-STD-001)" width="880" />

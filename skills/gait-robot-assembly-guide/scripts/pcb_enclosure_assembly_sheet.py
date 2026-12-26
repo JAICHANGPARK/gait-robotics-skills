@@ -26,21 +26,23 @@ _STATIONS: Dict[str, Dict[str, Any]] = {
     "pelvic_hub": {
         "code": "STN-A",
         "robot": "exo12dof",
-        "title": "12-DOF EXO · ASM-100 PELVIC BAY (PelvicHub-8L + BMS-4L + Cooling Duct)",
-        "subtitle": "Exploded +Z Electro-Mechanical Stack · 48 V · 40 mm Blower Duct · 35° Outward Louvers",
+        "title": "12-DOF EXO · ASM-100 PELVIC BAY (PelvicHub-8L + 48V 15S4P LiFePO4 + BMS-4L + Duct)",
+        "subtitle": "Exploded +Z Stack · Quick-Swap 15S4P Cassette · 40 mm Blower Duct · 35° Outward Louvers",
         "layers": [
-            {"bal": "1", "label": "Vented PC/ABS Upper Cover (35° Louvers + EPDM O-Ring)", "kind": "shroud", "color": "#ECEFF1", "stroke": "#263238", "note": "4× M3×8 · 0.80 Nm"},
+            {"bal": "1", "label": "Vented PC/ABS Upper Cover (35° Louvers + E-Stop + EPDM O-Ring)", "kind": "shroud", "color": "#ECEFF1", "stroke": "#263238", "note": "4× M3×8 · 0.80 Nm"},
             {"bal": "2", "label": "40×40×10 mm Radial Blower + Al6061 16-Fin Heatsink Duct", "kind": "heatsink", "color": "#CFD8DC", "stroke": "#37474F", "note": "IP54 Intake Mesh · 35° Out"},
             {"bal": "3", "label": "1.0 mm TIM Gap Pads (k=6 W/mK · 25% Squeeze)", "kind": "tim", "color": "#B3E5FC", "stroke": "#0277BD", "note": "MOSFET + 4.7Ω Regen"},
-            {"bal": "4", "label": "PelvicHub-8L (8L ENIG) + Exo-BMS-Charger-4L PCBAs", "kind": "pcb", "color": "#C8E6C9", "stroke": "#1B5E20", "note": "6× M3×6 Torx · 0.60 Nm · Star-GND"},
-            {"bal": "5", "label": "Lower PC/ABS Shell (6× M3 Brass Inserts · 2× Poka-Yoke · EMI Gasket)", "kind": "shell", "color": "#F5F5F5", "stroke": "#424242", "note": "XT60/M12/GH-4P/STO/J_BRK"},
-            {"bal": "6", "label": "2.0 mm Silica Aerogel + 2.0 mm Neoprene Patient Barrier", "kind": "barrier", "color": "#FFE0B2", "stroke": "#E65100", "note": "IEC 60601-1 ≤ 41°C Skin"},
+            {"bal": "4", "label": "PelvicHub-8L (8L ENIG) Mainboard PCBA", "kind": "pcb", "color": "#C8E6C9", "stroke": "#1B5E20", "note": "6× M3×6 Torx · 0.60 Nm · Star-GND"},
+            {"bal": "5", "label": "48V 15S4P LiFePO4 Quick-Swap Battery Cassette (60 Cells) + Exo-BMS-Charger-4L", "kind": "battery_pack", "color": "#E3F2FD", "stroke": "#0D47A1", "note": "Grab Handle · XT60E-M · 58V Dock"},
+            {"bal": "6", "label": "Lower PC/ABS Shell (6× M3 Brass Inserts · 2× Poka-Yoke · EMI Wall)", "kind": "shell", "color": "#F5F5F5", "stroke": "#424242", "note": "XT60/M12/GH-4P/STO/J_BRK"},
+            {"bal": "7", "label": "2.0 mm Silica Aerogel + 2.0 mm Neoprene Patient Barrier", "kind": "barrier", "color": "#FFE0B2", "stroke": "#E65100", "note": "IEC 60601-1 ≤ 41°C Skin"},
         ],
         "schedule": [
             {"bal": "1–2", "station": "STN-A", "part": "Upper IP54 Cover + Al6061 16-Fin Duct + 40mm Fan", "mount": "4× M3 Brass Insert", "torque": "4× M3×8 · 0.80 Nm", "thermal_emi": "35° Outward Louvers · IP54 Mesh", "conn_qc": "Fan PWM Tach OK · <35 dBA"},
             {"bal": "3", "station": "STN-A", "part": "TIM Gap Pads (MOSFET + 4.7Ω Regen)", "mount": "Die-Cut Locating Pocket", "torque": "25% Compression", "thermal_emi": "k=6.0 W/mK · Dielectric", "conn_qc": "Zero Air-Gap / Squeeze Check"},
-            {"bal": "4", "station": "STN-A", "part": "PelvicHub-8L + Exo-BMS-Charger-4L", "mount": "6× Ø7×6 mm Boss + 2× Ø2.5 Pin", "torque": "6× M3×6 · 0.60 Nm + 243", "thermal_emi": "Star-GND Washer @ MH1 · ESD", "conn_qc": "XT60·58V·M12·GH-4P·STO·J_BRK"},
-            {"bal": "5–6", "station": "STN-A", "part": "Lower Shell + Aerogel Skin Barrier", "mount": "PSA 3M 9495LE + EPDM Seal", "torque": "Hand Press + Roller", "thermal_emi": "2 mm Aerogel (k=0.022 W/mK)", "conn_qc": "Hi-Pot 4 kVAC · T_skin ≤ 41°C"},
+            {"bal": "4", "station": "STN-A", "part": "PelvicHub-8L (8L ENIG, 171 FPs)", "mount": "6× Ø7×6 mm Boss + 2× Ø2.5 Pin", "torque": "6× M3×6 · 0.60 Nm + 243", "thermal_emi": "Star-GND Washer @ MH1 · ESD", "conn_qc": "XT60·58V·M12·GH-4P·STO·J_BRK"},
+            {"bal": "5", "station": "STN-A", "part": "48V 15S4P LiFePO4 Pack + Exo-BMS-Charger-4L", "mount": "Slide Rails + Latch", "torque": "4× M2.5 · 0.45 Nm + 243", "thermal_emi": "15S Balance · 20Ω PreCharge", "conn_qc": "XT60E-M · 58V 2×MOPP Dock"},
+            {"bal": "6–7", "station": "STN-A", "part": "Lower Shell + Aerogel Skin Barrier", "mount": "PSA 3M 9495LE + EPDM Seal", "torque": "Hand Press + Roller", "thermal_emi": "2 mm Aerogel (k=0.022 W/mK)", "conn_qc": "Hi-Pot 4 kVAC · T_skin ≤ 41°C"},
         ],
     },
     "joint_ring": {
@@ -64,18 +66,20 @@ _STATIONS: Dict[str, Dict[str, Any]] = {
     "gaitlite_waist": {
         "code": "STN-C",
         "robot": "gaitlite",
-        "title": "GAITLITE-W1 · WAIST SPINE ENCLOSURE (GaitLite-4L + BMS-6S-4L)",
-        "subtitle": "Exploded +Z Stack · <2 kg Daily Hip Exo · BLE 6.0 RF Window Keepout Alignment",
+        "title": "GAITLITE-W1 · WAIST SPINE (GaitLite-4L + 21.6V 6S1P 21700 + BMS-6S-4L)",
+        "subtitle": "Exploded +Z Stack · <2 kg Daily Hip Exo · Quick-Swap 6S1P Pogo Dock · BLE 6.0 RF Window",
         "layers": [
-            {"bal": "12", "label": "PC/ABS Top Clamshell (BLE 6.0 RF Window + USB-C Gasket)", "kind": "shroud", "color": "#ECEFF1", "stroke": "#263238", "note": "4× M3×8 · 0.80 Nm"},
-            {"bal": "13", "label": "1.0 mm TIM Pad + 0.5 mm Kapton Barrier (6S1P Pack)", "kind": "tim", "color": "#B3E5FC", "stroke": "#0277BD", "note": "Thermal Spread to Spine"},
-            {"bal": "14", "label": "GaitLite-4L (4L ENIG) + GaitLite-BMS-6S-4L PCBAs", "kind": "pcb", "color": "#C8E6C9", "stroke": "#1B5E20", "note": "4× M2.5×5 · 0.45 Nm · MH1 Star-GND"},
-            {"bal": "15", "label": "CNC Al 7075 Waist Spine (LW_102) + 4× M2.5 Standoffs", "kind": "shell", "color": "#E0E0E0", "stroke": "#424242", "note": "XT30 · GH-6P · MicroFit-3P"},
+            {"bal": "12", "label": "21.6V 6S1P (6× 21700) Quick-Swap Battery + GaitLite-BMS-6S-4L + Pogo Dock", "kind": "battery_pack", "color": "#E3F2FD", "stroke": "#0D47A1", "note": "LW_108 · 4-Pin Brass Pogo"},
+            {"bal": "13", "label": "PC/ABS Top Clamshell (Battery Bay + BLE 6.0 RF Window + USB-C Gasket)", "kind": "shroud", "color": "#ECEFF1", "stroke": "#263238", "note": "4× M3×8 · 0.80 Nm"},
+            {"bal": "14", "label": "1.0 mm TIM Pad + 0.5 mm Kapton Barrier", "kind": "tim", "color": "#B3E5FC", "stroke": "#0277BD", "note": "Thermal Spread to Spine"},
+            {"bal": "15", "label": "GaitLite-4L (4L ENIG) Mainboard PCBA", "kind": "pcb", "color": "#C8E6C9", "stroke": "#1B5E20", "note": "4× M2.5×5 · 0.45 Nm · MH1 Star-GND"},
+            {"bal": "16", "label": "CNC Al 7075 Waist Spine (LW_102) + 4× M2.5 Standoffs", "kind": "shell", "color": "#E0E0E0", "stroke": "#424242", "note": "XT30 · GH-6P · MicroFit-3P"},
         ],
         "schedule": [
-            {"bal": "12", "station": "STN-C", "part": "PC/ABS Top Clamshell + EPDM Seal", "mount": "4× M3 Brass Insert", "torque": "4× M3×8 · 0.80 Nm", "thermal_emi": "BLE 6.0 RF Window (No Metal)", "conn_qc": "Mass ≤ 2.0 kg · USB-C PD65W"},
-            {"bal": "13–14", "station": "STN-C", "part": "GaitLite-4L + BMS-6S-4L + TIM/Kapton", "mount": "4× M2.5 Standoff + Key Pin", "torque": "4× M2.5×5 · 0.45 Nm + 243", "thermal_emi": "1.0 mm TIM + 0.5 mm Kapton · ESD", "conn_qc": "XT30·GH-6P·MF-3P·TC2030 SWD"},
-            {"bal": "15", "station": "STN-C", "part": "Al 7075 Waist Spine (LW_102)", "mount": "Datum A Machined Seat", "torque": "Deburr + IPA Wipe", "thermal_emi": "Direct Spine Conduction Path", "conn_qc": "Hi-Pot 500V · BLE RSSI OK"},
+            {"bal": "12", "station": "STN-C", "part": "21.6V 6S1P (6× 21700) Pack + GaitLite-BMS-6S-4L", "mount": "Recessed Bay + Pogo Dock", "torque": "4× M2.5 · 0.40 Nm + Latch", "thermal_emi": "BQ76942 + BQ34Z100 JEITA", "conn_qc": "4-Pin Brass Pogo · IEC 62133"},
+            {"bal": "13", "station": "STN-C", "part": "PC/ABS Top Clamshell + EPDM Seal", "mount": "4× M3 Brass Insert", "torque": "4× M3×8 · 0.80 Nm", "thermal_emi": "BLE 6.0 RF Window (No Metal)", "conn_qc": "Mass ≤ 2.0 kg · USB-C PD65W"},
+            {"bal": "14–15", "station": "STN-C", "part": "GaitLite-4L + TIM/Kapton Barrier", "mount": "4× M2.5 Standoff + Key Pin", "torque": "4× M2.5×5 · 0.45 Nm + 243", "thermal_emi": "1.0 mm TIM + 0.5 mm Kapton · ESD", "conn_qc": "XT30·GH-6P·MF-3P·TC2030 SWD"},
+            {"bal": "16", "station": "STN-C", "part": "Al 7075 Waist Spine (LW_102)", "mount": "Datum A Machined Seat", "torque": "Deburr + IPA Wipe", "thermal_emi": "Direct Spine Conduction Path", "conn_qc": "Hi-Pot 500V · BLE RSSI OK"},
         ],
     },
 }
@@ -120,6 +124,17 @@ def _draw_layer_iso(p: List[str], cx: float, cy: float, w: float, h: float, laye
             for k in range(1, 14):
                 fx = (cx - hw) + (w * k / 14.0)
                 p.append(f'<line x1="{fx:.1f}" y1="{cy-hh+2:.1f}" x2="{fx:.1f}" y2="{cy+hh-2:.1f}" stroke="#455A64" stroke-width="1.0"/>')
+        elif kind == "battery_pack":
+            # Cylindrical Li-ion / LiFePO4 cell array + nickel busbar + green BMS header strip
+            n_cells = 6
+            cw_cell = (w - 16.0) / n_cells
+            for k in range(n_cells):
+                bx = (cx - hw + 8.0) + k * cw_cell + cw_cell * 0.5
+                p.append(f'<rect x="{bx-cw_cell*0.38:.1f}" y="{cy-hh+4:.1f}" width="{cw_cell*0.76:.1f}" height="{h-8:.1f}" rx="3" fill="#1565C0" stroke="#0D47A1" stroke-width="0.9"/>')
+            # Nickel busbar across cells
+            p.append(f'<rect x="{cx-hw+6:.1f}" y="{cy-3:.1f}" width="{w-12:.1f}" height="4" fill="#ECEFF1" stroke="#455A64" stroke-width="0.7"/>')
+            # Side BMS strip indicator
+            p.append(f'<rect x="{cx+hw-24:.1f}" y="{cy-hh+2:.1f}" width="20" height="{h-4:.1f}" fill="#2E7D32" stroke="#1B5E20" stroke-width="0.9"/>')
         elif kind == "pcb":
             # Gold ENIG mounting pads + dark IC packages + connector blocks
             for px in (cx - hw + 10, cx, cx + hw - 10):

@@ -236,10 +236,10 @@
   <img src="assets/exo12dof_modular_assembly_diagrams.png" alt="12-DOF Exo Production Shop-Floor Modular Assembly Drawing (EXO-ASM-STD-001)" width="880" />
 </p>
 <p align="center">
-  <img src="assets/pcb_in_enclosure_assembly_drawings.png" alt="ISO 128 PCBA-in-Hardware Enclosure Integration Assembly Drawings (ALL-PCBA-ASM-001 Rev 3.4)" width="880" />
+  <img src="assets/pcb_in_enclosure_assembly_drawings.png" alt="ISO 128 Real B-Rep HLR PCBA & Battery-in-Enclosure Integration Assembly (ALL-PCBA-BAT-ASM-001 Rev 4.0)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>PCBA-in-Hardware Integration Assembly (<code>pcb_enclosure_assembly_sheet.py</code> · <code>ALL-PCBA-ASM-001 Rev 3.4</code>)</strong>: Explicit +Z mechanical mounting stacks for <strong><code>PelvicHub-8L + BMS-4L + Al6061 16-Fin/40 mm Fan Duct</code></strong> (<code>STN-A</code>), <strong><code>JointRing-6L</code> OD94/ID26</strong> coaxial <code>AS5047P 1.0±0.15 mm</code> air-gap (<code>STN-B</code>), and <strong><code>GaitLite-4L + BMS-6S</code></strong> <code>BLE 6.0</code> RF window (<code>STN-C</code>) — brass inserts, M2.5/M3 torque, TIM squeeze, Poka-Yoke pins, Star-GND &amp; mated connectors.</sub>
+  <sub><strong>PCBA &amp; Battery-in-Enclosure Integration (Real OpenCASCADE B-Rep HLR · <code>ALL-PCBA-BAT-ASM-001 Rev 4.0</code> · <code>pcb_enclosure_assembly_sheet.py</code>)</strong>: Explicit +Z mechanical mounting stacks for <strong><code>PelvicHub-8L + 48V 15S4P LiFePO4 Cassette + Exo-BMS-Charger-4L + Al6061 16-Fin/40 mm Fan Duct</code></strong> (<code>STN-A</code>), <strong><code>JointRing-6L</code> OD94/ID26</strong> coaxial <code>AS5047P 1.0±0.15 mm</code> air-gap (<code>STN-B</code>), and <strong><code>GaitLite-4L + 21.6V 6S1P (6× 21700) + GaitLite-BMS-6S-4L</code></strong> pogo dock &amp; <code>BLE 6.0</code> RF window (<code>STN-C</code>).</sub>
 </p>
 <p align="center">
   <img src="assets/product_industrial_design_covers.png" alt="Industrial Design Outer Product Covers (PC-ABS · 1,549.4 g)" width="880" />

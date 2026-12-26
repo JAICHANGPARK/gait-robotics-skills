@@ -236,10 +236,10 @@
   <img src="assets/exo12dof_modular_assembly_diagrams.png" alt="12-DOF 임상 외골격 공장 표준 ISO 128 모듈별 폭발 조립도 (EXO-ASM-STD-001)" width="880" />
 </p>
 <p align="center">
-  <img src="assets/pcb_in_enclosure_assembly_drawings.png" alt="ISO 128 하드웨어 내부 PCB 기판 조립 통합 도면 (ALL-PCBA-ASM-001 Rev 3.4)" width="880" />
+  <img src="assets/pcb_in_enclosure_assembly_drawings.png" alt="ISO 128 실 B-Rep HLR 하드웨어 내부 PCB·배터리 통합 조립도 (ALL-PCBA-BAT-ASM-001 Rev 4.0)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>하드웨어 내부 PCB 기판 통합 조립도 (<code>pcb_enclosure_assembly_sheet.py</code> · <code>ALL-PCBA-ASM-001 Rev 3.4</code>)</strong>: 기구물-PCB +Z 분해 조립 스택 3종 — <strong><code>PelvicHub-8L + BMS-4L + Al6061 16핀/40mm 팬 덕트</code></strong>(<code>STN-A</code>), <strong><code>JointRing-6L</code> OD94/ID26</strong> 동축 <code>AS5047P 1.0±0.15 mm</code> 공극(<code>STN-B</code>), <strong><code>GaitLite-4L + BMS-6S</code></strong> <code>BLE 6.0</code> RF 윈도우(<code>STN-C</code>) · 황동 인서트/스탠드오프 · M2.5/M3 토크 · TIM 압착률 · 포카요케 핀 · Star-GND · 내부 커넥터 체결 명세 포함.</sub>
+  <sub><strong>하드웨어 내부 PCB &amp; 배터리 통합 조립도 (실 OpenCASCADE B-Rep HLR · <code>ALL-PCBA-BAT-ASM-001 Rev 4.0</code> · <code>pcb_enclosure_assembly_sheet.py</code>)</strong>: 기구물-PCB-배터리 +Z 분해 조립 스택 3종 — <strong><code>PelvicHub-8L + 48V 15S4P LiFePO4 카세트 + Exo-BMS-Charger-4L + Al6061 16핀/40mm 팬 덕트</code></strong>(<code>STN-A</code>), <strong><code>JointRing-6L</code> OD94/ID26</strong> 동축 <code>AS5047P 1.0±0.15 mm</code> 공극(<code>STN-B</code>), <strong><code>GaitLite-4L + 21.6V 6S1P (6× 21700) + GaitLite-BMS-6S-4L</code></strong> 포고 독 &amp; <code>BLE 6.0</code> RF 윈도우(<code>STN-C</code>).</sub>
 </p>
 <p align="center">
   <img src="assets/product_industrial_design_covers.png" alt="양 로봇 의료용 PC-ABS 외장 제품 커버 (17 pcs · 1,549.4 g)" width="880" />

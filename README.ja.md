@@ -204,10 +204,10 @@
   <img src="assets/gaitlite_modular_assembly_diagrams.png" alt="GaitLite-W1 工場標準モジュール組立図 (GW1-ASM-STD-001)" width="880" />
 </p>
 <p align="center">
-  <img src="assets/pcb_in_enclosure_assembly_drawings.png" alt="ISO 128 筐体内 PCB 基板実装・統合組立図 (ALL-PCBA-ASM-001 Rev 3.4)" width="880" />
+  <img src="assets/pcb_in_enclosure_assembly_drawings.png" alt="ISO 128 実 B-Rep HLR 筐体内 PCB・バッテリー統合組立図 (ALL-PCBA-BAT-ASM-001 Rev 4.0)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>筐体内 PCB 基板統合組立図（<code>pcb_enclosure_assembly_sheet.py</code> · <code>ALL-PCBA-ASM-001 Rev 3.4</code>）</strong>：<strong><code>PelvicHub-8L + BMS + 16フィン/40mmファンダクト</code></strong>（<code>STN-A</code>）・<strong><code>JointRing-6L</code> OD94/ID26</strong> <code>AS5047P 1.0±0.15 mm</code>（<code>STN-B</code>）・<strong><code>GaitLite-4L</code></strong> <code>BLE 6.0</code> RF 窓（<code>STN-C</code>）のスタンドオフ・トルク・TIM・Poka-Yoke・コネクタ仕様。</sub>
+  <sub><strong>筐体内 PCB・バッテリー統合組立図（実 OpenCASCADE B-Rep HLR · <code>ALL-PCBA-BAT-ASM-001 Rev 4.0</code>）</strong>：<strong><code>PelvicHub-8L + 48V 15S4P LiFePO4 + BMS-4L + 16フィン/40mmファンダクト</code></strong>（<code>STN-A</code>）・<strong><code>JointRing-6L</code> OD94/ID26</strong> <code>AS5047P 1.0±0.15 mm</code>（<code>STN-B</code>）・<strong><code>GaitLite-4L + 21.6V 6S1P (6× 21700) + BMS-6S</code></strong> ポゴドック &amp; <code>BLE 6.0</code> RF 窓（<code>STN-C</code>）。</sub>
 </p>
 <p align="center">
   <img src="assets/exo12dof_modular_assembly_diagrams.png" alt="12-DOF Exo 工場標準モジュール組立図 (EXO-ASM-STD-001)" width="880" />
