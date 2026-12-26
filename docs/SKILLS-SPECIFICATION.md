@@ -1,8 +1,8 @@
 # Gait Robotics Full-Stack Suite — 스킬 명세서 (Skills Specification)
 
-> **버전:** `v1.11.0` | **스킬 수:** 11종 풀스택 모듈 | **런타임:** Python 3 표준 라이브러리 전용 · Bun 내장 전용 (`bpy`/`mujoco`는 선택 사용) | **라이선스:** MIT
+> **버전:** `v1.16.0` | **스킬 수:** 14종 풀스택 모듈 | **런타임:** Python 3 표준 라이브러리 전용 · Bun 내장 전용 (`bpy`/`mujoco`는 선택 사용) | **라이선스:** MIT
 
-본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 소프트웨어·ROS 2·기구/CAD·전장/펌웨어·모듈형 PCB·시스템 전장부·인터랙티브 웹/MuJoCo 시뮬레이션·안전한 3계층 AI/LLM·카메라/비전 인식·Sim-to-Real 강화학습·임상 검증까지 일관되게 개발하기 위한 **13종 에이전트 스킬 공식 명세서**입니다.
+본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 소프트웨어·ROS 2·기구/CAD·전장/펌웨어·모듈형 PCB·시스템 전장부·인터랙티브 웹/MuJoCo 시뮬레이션·안전한 3계층 AI/LLM·카메라/비전 인식·Sim-to-Real 강화학습·임상 검증·**글로벌 의료기기 인증 및 설계 갭 감사(MFDS/FDA 510(k) `PHL`/EU MDR)**까지 일관되게 개발하기 위한 **14종 에이전트 스킬 공식 명세서**입니다.
 
 ---
 
@@ -11,9 +11,9 @@
 ### 1.1 크로스 에이전트 매니페스트
 | 에이전트 | 매니페스트 경로 | 버전 |
 | :--- | :--- | :---: |
-| Google Antigravity | [`plugin.json`](../plugin.json) | `1.15.0` |
-| Claude Code | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.15.0` |
-| OpenAI Codex | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.15.0` |
+| Google Antigravity | [`plugin.json`](../plugin.json) | `1.16.0` |
+| Claude Code | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.16.0` |
+| OpenAI Codex | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.16.0` |
 
 ### 1.2 단위계 및 좌표계 규약 (SI & REP-103)
 - **내부 단위계:** SI 단위(`m`, `kg`, `s`, `rad`, `Nm`, `A`, `V`, `W`)만 사용하며 도(`deg`) 변환은 UI/리포트 경계에서만 수행합니다.
@@ -48,6 +48,7 @@ flowchart TD
   S11["11. gait-robot-ai-llm-integration (3계층 Edge AI / LLM 가드레일 / SOAP 리포트)"]
   S12["12. gait-robot-vision-perception (RGB-D/스테레오/ToF 카메라 / 계단·경사·장애물 인식)"]
   S13["13. gait-robot-rl-sim2real (Sim-to-Real RL / DR / HOCBF 실드 / C++20·C99 MLP)"]
+  S14["14. gait-robot-medical-certification (MFDS / FDA 510(k) PHL / EU MDR & 16-게이트 갭 감사)"]
 
   S1 -->|"Rancho 기준곡선 / 환자 치수 / JSON"| S2
   S1 -->|"완전마비 12-DOF 토크·치수"| S4
@@ -64,18 +65,23 @@ flowchart TD
   S11 -->|"가드레일 검증 지형/보조 힌트"| S1
   S9 -->|"검증된 임상 KPI JSON"| S11
   S7 -->|"배터리·하네스·E-Stop 사양"| S9
+  S9 -->|"V&V/FMEA/MCID 결과"| S14
+  S6 -->|"PCB/발열 리포트"| S14
+  S7 -->|"배터리·BOM·E-Stop"| S14
+  S12 -->|"비전 프라이버시/FOV"| S14
+  S13 -->|"RL HOCBF 스트레스"| S14
 ```
 
 ---
 
-## 3. 13종 스킬 마스터 요약 매트릭스
+## 3. 14종 스킬 마스터 요약 매트릭스
 
 | # | Skill ID | 담당 레이어 | 대상 질환 / 플랫폼 | 실행 스크립트 수 | 단위 테스트 수 |
 | :-: | :--- | :--- | :--- | :-: | :-: |
-| 1 | [`gait-robotics-algorithms`](../skills/gait-robotics-algorithms/SKILL.md) | 인식·균형·AAN·12-DOF·다지형 생성기 | 6대 보행장애 × 5대 지형 | 6 (Py 5 + TS 1) | 20 Py + 6 TS |
+| 1 | [`gait-robotics-algorithms`](../skills/gait-robotics-algorithms/SKILL.md) | 인식·균형·AAN·12-DOF·다지형 생성기 | 6대 보행장애 × 5대 지형 | 8 (Py 7 + TS 1) | 28 Py + 6 TS |
 | 2 | [`gait-robot-active-control-software`](../skills/gait-robot-active-control-software/SKILL.md) | CTC·DOB/ESO·HZD·HOCBF·RT 코드생성 | 완전·불완전마비 능동 제어 | 4 | 7 |
-| 3 | [`gait-robot-ros2-integration`](../skills/gait-robot-ros2-integration/SKILL.md) | ROS 2 Jazzy/Humble `ros2_control` | 6/12-DOF 실시간 제어기 | 2 | 1 |
-| 4 | [`gait-robot-design-blender`](../skills/gait-robot-design-blender/SKILL.md) | 구동기 사이징·Blender CAD·URDF/MJCF | QDD/SEA/하모닉 기구부 | 3 | 12 |
+| 3 | [`gait-robot-ros2-integration`](../skills/gait-robot-ros2-integration/SKILL.md) | ROS 2 Jazzy/Humble `ros2_control` | 6/12-DOF 실시간 제어기 | 2 | 2 |
+| 4 | [`gait-robot-design-blender`](../skills/gait-robot-design-blender/SKILL.md) | 구동기 사이징·Blender CAD·URDF/MJCF | QDD/SEA/하모닉 기구부 | 3 | 13 |
 | 5 | [`gait-robot-electronics-firmware`](../skills/gait-robot-electronics-firmware/SKILL.md) | FOC·회생 클램프·버스·열/전력·AFE | 24–48 V 전장/펌웨어 | 3 | 4 |
 | 6 | [`gait-robot-pcb-hardware-design`](../skills/gait-robot-pcb-hardware-design/SKILL.md) | 모듈형 PCB·**Cauer RC 발열**·**AI 아트워크** | 4종 로봇 PCB·IPC-2152·KiCad 9/atopile | 3 | 9 |
 | 7 | [`gait-robot-electrical-system-harness`](../skills/gait-robot-electrical-system-harness/SKILL.md) | 배터리·AWG 하네스·**100kg+ 통합 코디자이너** | 4종 로봇 + 45–130 kg 전장부 | 2 | 9 |
@@ -85,7 +91,8 @@ flowchart TD
 | 11 | [`gait-robot-ai-llm-integration`](../skills/gait-robot-ai-llm-integration/SKILL.md) | 3계층 Edge AI/LLM·가드레일·리포트 | 의도/FOG/비전/음성 코파일럿/SOAP | 2 | 5 |
 | 12 | [`gait-robot-vision-perception`](../skills/gait-robot-vision-perception/SKILL.md) | 카메라·깊이 비전·지형/장애물 인식 | RGB-D/스테레오/ToF, 계단/경사/프라이버시 | 2 | 5 |
 | 13 | [`gait-robot-rl-sim2real`](../skills/gait-robot-rl-sim2real/SKILL.md) | Sim-to-Real RL·DR·HOCBF 안전 실드 | 잔차 정책, NaN/워치독, C++20/C99 MLP | 2 | 3 |
-| **합계** | **13 Full-Stack Skills** | **SW → ROS 2 → CAD → FW → PCB → 전장 → Sim → AI/LLM → Vision → RL → V&V** | **임상 재활 + 일상 경량** | **37 (Py 36 + TS 1)** | **95 Py + 6 TS** |
+| 14 | [`gait-robot-medical-certification`](../skills/gait-robot-medical-certification/SKILL.md) | **글로벌 의료기기 인증·16게이트 설계 갭 감사** | **MFDS / FDA 510(k) `PHL` / EU MDR / ISO 10993 / 524B SBOM / AI PCCP** | 2 | 7 |
+| **합계** | **14 Full-Stack Skills** | **SW → ROS 2 → CAD → FW → PCB → 전장 → Sim → AI/LLM → Vision → RL → V&V → 인증** | **임상 재활 + 일상 경량** | **39 (Py 38 + TS 1)** | **102 Py + 6 TS** |
 
 ---
 
@@ -217,16 +224,25 @@ flowchart TD
 - **실행 스크립트:** [`rl_env_and_dr_builder.py`](../skills/gait-robot-rl-sim2real/scripts/rl_env_and_dr_builder.py), [`rl_policy_shield_and_export.py`](../skills/gait-robot-rl-sim2real/scripts/rl_policy_shield_and_export.py)
 - **검증 테스트:** [`test_rl_sim2real.py`](../skills/gait-robot-rl-sim2real/scripts/test_rl_sim2real.py) (3 Py, 라이브 C++20/C99 컴파일 포함)
 
+### 4.14 Skill 14 — `gait-robot-medical-certification`
+- **진입 문서:** [`skills/gait-robot-medical-certification/SKILL.md`](../skills/gait-robot-medical-certification/SKILL.md)
+- **트리거 및 범위:** **한국 식약처(MFDS 2~3등급/STED/KGMP/IND)**, **미국 FDA(`21 CFR 890.3480`, `PHL`, 510(k)/De Novo, 5대 Special Controls, Section 524B SBOM, AI/ML PCCP)**, **EU MDR `2017/745`(Rule 9/11, GSPR, Machinery Reg Art 1(6))** 인허가 경로 수립 및 **설계된 로봇 프로젝트 16개 게이트 자동 갭 감사·수정 지침 도출**.
+- **주요 입력:** `--markets {MFDS,FDA,EU_MDR,all}`, `--use-setting {hospital_rehab,personal_home}`, `--impairment {complete_sci,incomplete_qdd,soft_exosuit}`, `--has-ai-vision`, `--has-rl`, `--has-wireless`, `--project-dir <robot_dir>`, `--spec-json`, `--demo`.
+- **주요 출력:** 규제 경로/공통 시험 증거 매트릭스 JSON, 16-게이트 인증 갭 감사 JSON + 우선순위 수정 실행 계획 Markdown 리포트(`CRITICAL`/`MAJOR`/`MINOR`, `CONFIG_BOM_CONSISTENCY` 불일치 탐지, `35°C` 최악 주위온도 `t_skin_peak_c` 검사 포함).
+- **레퍼런스 (4종):** [`01-global-pathways-mfds-fda-eumdr.md`](../skills/gait-robot-medical-certification/references/01-global-pathways-mfds-fda-eumdr.md), [`02-iec80601-2-78-and-hardware-safety-standards.md`](../skills/gait-robot-medical-certification/references/02-iec80601-2-78-and-hardware-safety-standards.md), [`03-software-ai-cybersecurity-usability-and-clinical.md`](../skills/gait-robot-medical-certification/references/03-software-ai-cybersecurity-usability-and-clinical.md), [`04-design-remediation-playbook-prototype-to-medical.md`](../skills/gait-robot-medical-certification/references/04-design-remediation-playbook-prototype-to-medical.md)
+- **실행 스크립트:** [`regulatory_pathway_planner.py`](../skills/gait-robot-medical-certification/scripts/regulatory_pathway_planner.py), [`medical_cert_gap_auditor.py`](../skills/gait-robot-medical-certification/scripts/medical_cert_gap_auditor.py)
+- **검증 테스트:** [`test_medical_certification.py`](../skills/gait-robot-medical-certification/scripts/test_medical_certification.py) (7 Py)
+
 ---
 
 ## 5. 마스터 검증 합격 기준 (Acceptance Gates)
 
 | 게이트 | 검증 명령 | 합격 기준 |
 | :--- | :--- | :--- |
-| 구문 컴파일 | `python3 -m py_compile <all .py>` | **55개 파일**, 오류 `0` |
-| Python 단위 테스트 | `python3 -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **13개 스킬 95/95 PASS** |
+| 구문 컴파일 | `python3 -m py_compile <all .py>` | **58개 파일**, 오류 `0` |
+| Python 단위 테스트 | `python3 -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **14개 스킬 102/102 PASS** |
 | TypeScript 브리지 | `bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test` | **6/6 PASS** |
 | C++20/C99 라이브 컴파일 | `test_active_control.py`, `test_ros2_integration.py`, `test_generator.py` (`clang++`/`clang` 존재 시) | `-Wall -Wextra -Werror` 통과 및 런타임 어서션 성공 |
-| 매니페스트 & 링크 | JSON 파싱, `SKILL.md` frontmatter(13종), 상대 링크 검사 | 깨진 링크 `0`, 모든 매니페스트 `version: 1.15.0` |
+| 매니페스트 & 링크 | JSON 파싱, `SKILL.md` frontmatter(14종), 상대 링크 검사 | 깨진 링크 `0`, 모든 매니페스트 `version: 1.16.0` |
 
 > **의료·규제 안내:** 본 명세서의 모든 산출물은 **교육·연구·시뮬레이션·초기 프로토타이핑 목적**입니다. 실제 인체 착용 및 상용화 전에는 공인 시험소 **IEC 60601-1 / 60601-1-2 / 80601-2-78 / IEC 62133-2 / ISO 13482** 검증, IRB 임상시험 및 규제 당국(식약처/FDA/CE MDR) 인허가가 필수입니다.

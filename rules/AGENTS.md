@@ -32,3 +32,7 @@ These rules apply whenever the `gait-robotics-skills` plugin is active.
 
 9. **Safe Sim-to-Real RL Policy Shielding & Locked-Weights Deployment**
    - Run neural RL policies strictly in **Layer 1 (`50–200 Hz`)** outputting bounded residual corrections wrapped inside **Layer 0 (`1 kHz`)** deterministic safety (**Ames HOCBF** ROM clamp, `NaN`/`Inf` guard, inference watchdog `≤ 15 ms`, slew-rate limit, hard peak torque clamp). Deploy **locked, frozen weights** with zero heap allocation (`std::array` / static C99 arrays) — never allow unsupervised online RL weight mutation during human wear.
+
+10. **Medical Device Certification Gap Audit & Pre-Market Boundaries**
+    - Before claiming clinical or commercial readiness, run the 16-gate gap auditor (`gait-robot-medical-certification`) across **Korea MFDS (2~3등급 / KGMP / IND)**, **US FDA (`21 CFR 890.3480`, `PHL`, 5 Special Controls, Section 524B SBOM, AI/ML PCCP)**, and **EU MDR `2017/745` (Rule 9/11, GSPR, Machinery Reg Art 1(6))**.
+    - Enforce `≤ 41°C` steady-state applied-part surface temperature across worst-case ambient (`35°C`) for insensate SCI skin (`IEC 60601-1` Table 24), intact-skin biocompatibility (`ISO 10993-1/-5/-10/-23`), cross-document BOM consistency (`ISO 13485` Design Transfer), `IEC 62304` Class B/C traceability + SOUP, locked AI/RL SHA-256 checksums, `10^6`-cycle structural fatigue + `< 30 s` manual egress, and accredited lab / QMS / IRB-IND boundaries. Always present gap audits as engineering preparation aids — never as formal certification or legal/regulatory advice.
