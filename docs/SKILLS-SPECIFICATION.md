@@ -11,9 +11,9 @@
 ### 1.1 크로스 에이전트 매니페스트
 | 에이전트 | 매니페스트 경로 | 버전 |
 | :--- | :--- | :---: |
-| Google Antigravity | [`plugin.json`](../plugin.json) | `1.12.0` |
-| Claude Code | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.12.0` |
-| OpenAI Codex | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.12.0` |
+| Google Antigravity | [`plugin.json`](../plugin.json) | `1.13.0` |
+| Claude Code | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.13.0` |
+| OpenAI Codex | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.13.0` |
 
 ### 1.2 단위계 및 좌표계 규약 (SI & REP-103)
 - **내부 단위계:** SI 단위(`m`, `kg`, `s`, `rad`, `Nm`, `A`, `V`, `W`)만 사용하며 도(`deg`) 변환은 UI/리포트 경계에서만 수행합니다.
@@ -85,7 +85,7 @@ flowchart TD
 | 11 | [`gait-robot-ai-llm-integration`](../skills/gait-robot-ai-llm-integration/SKILL.md) | 3계층 Edge AI/LLM·가드레일·리포트 | 의도/FOG/비전/음성 코파일럿/SOAP | 2 | 5 |
 | 12 | [`gait-robot-vision-perception`](../skills/gait-robot-vision-perception/SKILL.md) | 카메라·깊이 비전·지형/장애물 인식 | RGB-D/스테레오/ToF, 계단/경사/프라이버시 | 2 | 5 |
 | 13 | [`gait-robot-rl-sim2real`](../skills/gait-robot-rl-sim2real/SKILL.md) | Sim-to-Real RL·DR·HOCBF 안전 실드 | 잔차 정책, NaN/워치독, C++20/C99 MLP | 2 | 3 |
-| **합계** | **13 Full-Stack Skills** | **SW → ROS 2 → CAD → FW → PCB → 전장 → Sim → AI/LLM → Vision → RL → V&V** | **임상 재활 + 일상 경량** | **32 (Py 31 + TS 1)** | **78 Py + 6 TS** |
+| **합계** | **13 Full-Stack Skills** | **SW → ROS 2 → CAD → FW → PCB → 전장 → Sim → AI/LLM → Vision → RL → V&V** | **임상 재활 + 일상 경량** | **33 (Py 32 + TS 1)** | **83 Py + 6 TS** |
 
 ---
 
@@ -223,10 +223,10 @@ flowchart TD
 
 | 게이트 | 검증 명령 | 합격 기준 |
 | :--- | :--- | :--- |
-| 구문 컴파일 | `python3 -m py_compile <all .py>` | **46개 파일**, 오류 `0` |
-| Python 단위 테스트 | `python3 -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **13개 스킬 78/78 PASS** |
+| 구문 컴파일 | `python3 -m py_compile <all .py>` | **48개 파일**, 오류 `0` |
+| Python 단위 테스트 | `python3 -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **13개 스킬 83/83 PASS** |
 | TypeScript 브리지 | `bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test` | **6/6 PASS** |
 | C++20/C99 라이브 컴파일 | `test_active_control.py`, `test_ros2_integration.py`, `test_generator.py` (`clang++`/`clang` 존재 시) | `-Wall -Wextra -Werror` 통과 및 런타임 어서션 성공 |
-| 매니페스트 & 링크 | JSON 파싱, `SKILL.md` frontmatter(13종), 상대 링크 검사 | 깨진 링크 `0`, 모든 매니페스트 `version: 1.12.0` |
+| 매니페스트 & 링크 | JSON 파싱, `SKILL.md` frontmatter(13종), 상대 링크 검사 | 깨진 링크 `0`, 모든 매니페스트 `version: 1.13.0` |
 
 > **의료·규제 안내:** 본 명세서의 모든 산출물은 **교육·연구·시뮬레이션·초기 프로토타이핑 목적**입니다. 실제 인체 착용 및 상용화 전에는 공인 시험소 **IEC 60601-1 / 60601-1-2 / 80601-2-78 / IEC 62133-2 / ISO 13482** 검증, IRB 임상시험 및 규제 당국(식약처/FDA/CE MDR) 인허가가 필수입니다.

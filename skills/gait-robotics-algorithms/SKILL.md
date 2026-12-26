@@ -88,6 +88,7 @@ Load only the reference file needed for the current task:
 - [references/07-verified-references.md](./references/07-verified-references.md) — Verified DOI bibliography, standards, and textbooks.
 - [references/08-complete-sci-full-body-multijoint-architecture.md](./references/08-complete-sci-full-body-multijoint-architecture.md) — Whole-body 12-DOF complete-SCI architecture (waist/pelvis/hip 3DOF/thigh/knee/shank/ankle 2DOF/foot), anthropometric sensitivity, analytic 2-link IK, and coupled X+Y 3D-LIPM state machine.
 - [references/09-multi-terrain-walking-ramps-and-stairs.md](./references/09-multi-terrain-walking-ramps-and-stairs.md) — Multi-terrain locomotion (`level_walk`, `ramp_ascent`, `ramp_descent`, `stair_ascent`, `stair_descent`), gravitational/regen power equations, C1 cosine blending, MTC clearance & anti-buckle HOCBF.
+- [references/10-ankle-and-foot-contact-triple-fusion.md](./references/10-ankle-and-foot-contact-triple-fusion.md) — 4-zone plantar FSR + foot/shank IMU/encoder + ankle motor-current torque observer triple fusion, 2-of-3 fault isolation, 5-state Perry rocker sub-phases, CoP/ankle torque/power & Swing MTC trip risk.
 
 ## 4. Executable Verification Scripts
 
@@ -100,6 +101,8 @@ All Python scripts rely solely on the Python 3 standard library; the TypeScript 
 | [scripts/complete_sci_fullbody_sim.py](./scripts/complete_sci_fullbody_sim.py) | Patient-specific 12-DOF complete-SCI anthropometry, IK/FK, torque envelope, coupled X/Y 3D-LIPM walk | `python3 scripts/complete_sci_fullbody_sim.py --demo` |
 | [scripts/test_complete_sci_fullbody.py](./scripts/test_complete_sci_fullbody.py) | Unit tests for anthropometric scaling, IK/FK round-trip, and coupled X/Y ZMP stability | `python3 -m unittest -v scripts/test_complete_sci_fullbody.py` |
 | [scripts/gait_phase_estimator.py](./scripts/gait_phase_estimator.py) | AFO, holonomic phase variable, Zeni HS/TO, FOG Freeze Index | `python3 scripts/gait_phase_estimator.py --demo` |
+| [scripts/ankle_foot_contact_fusion.py](./scripts/ankle_foot_contact_fusion.py) | Ankle/foot-contact triple fusion (FSR + IMU/Encoder + Motor observer), 2-of-3 fault isolation, 5 rocker phases, CoP & MTC | `python3 scripts/ankle_foot_contact_fusion.py --demo` |
+| [scripts/test_ankle_foot_fusion.py](./scripts/test_ankle_foot_fusion.py) | Unit tests for CoP/ankle moment, 5 rocker phases, FSR open-circuit fallback, foot-drop MTC & NaN guard | `python3 -m unittest -v scripts/test_ankle_foot_fusion.py` |
 | [scripts/balance_and_mpc.py](./scripts/balance_and_mpc.py) | 3D-LIPM, ICP capture step, receding-horizon ZMP-constrained MPC | `python3 scripts/balance_and_mpc.py --demo` |
 | [scripts/aan_impedance_controller.py](./scripts/aan_impedance_controller.py) | Emken AAN impedance, admittance loop, sEMG proportional assist, SafetySupervisor | `python3 scripts/aan_impedance_controller.py --demo` |
 | [scripts/test_algorithms.py](./scripts/test_algorithms.py) | Unit test suite validating convergence, bounds, decay/growth, and safety limits | `python3 -m unittest -v scripts/test_algorithms.py` |
