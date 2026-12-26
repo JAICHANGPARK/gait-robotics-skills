@@ -49,10 +49,11 @@ if str(THIS_DIR) not in sys.path:
     sys.path.insert(0, str(THIS_DIR))
 from iso_drawing_engine import IsoDrawingSheet, ZONE_ROWS
 
-SKILLS_ASSETS = pathlib.Path("/Users/jaichang/.gemini/antigravity/scratch/gait-robotics-skills/assets")
-GL_CAD_DIR = pathlib.Path("/Users/jaichang/.gemini/antigravity/scratch/lightweight-daily-hip-robot/cad")
+SCRATCH_ROOT = pathlib.Path.home() / ".gemini" / "antigravity" / "scratch"
+SKILLS_ASSETS = pathlib.Path(__file__).resolve().parents[3] / "assets"
+GL_CAD_DIR = SCRATCH_ROOT / "lightweight-daily-hip-robot/cad"
 GL_DRAW_DIR = GL_CAD_DIR / "drawings"
-EXO_QDD_STEP = pathlib.Path("/Users/jaichang/.gemini/antigravity/scratch/heavy-sci-100kg-robot/hardware/brep_assemblies/asm200_qdd_joint_actuator.step")
+EXO_QDD_STEP = SCRATCH_ROOT / "heavy-sci-100kg-robot/hardware/brep_assemblies/asm200_qdd_joint_actuator.step"
 
 Point2D = Tuple[float, float]
 Polyline = List[Point2D]

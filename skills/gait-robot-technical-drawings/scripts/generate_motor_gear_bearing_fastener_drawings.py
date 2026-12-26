@@ -42,11 +42,12 @@ from occt_step_to_iso_drawings import (
     project_hlr,
 )
 
-REPO_ASSETS = pathlib.Path("/Users/jaichang/.gemini/antigravity/scratch/gait-robotics-skills/assets")
-GL_SCRIPT = pathlib.Path("/Users/jaichang/.gemini/antigravity/scratch/lightweight-daily-hip-robot/cad/gaitlite_w1_complete.py")
-GL_DRAW_DIR = pathlib.Path("/Users/jaichang/.gemini/antigravity/scratch/lightweight-daily-hip-robot/cad/drawings")
-EXO_SCRIPT = pathlib.Path("/Users/jaichang/.gemini/antigravity/scratch/heavy-sci-100kg-robot/hardware/brep_assemblies/asm200_qdd_joint_actuator.py")
-EXO_DRAW_DIR = pathlib.Path("/Users/jaichang/.gemini/antigravity/scratch/heavy-sci-100kg-robot/hardware/drawings")
+SCRATCH_ROOT = pathlib.Path.home() / ".gemini" / "antigravity" / "scratch"
+REPO_ASSETS = pathlib.Path(__file__).resolve().parents[3] / "assets"
+GL_SCRIPT = SCRATCH_ROOT / "lightweight-daily-hip-robot/cad/gaitlite_w1_complete.py"
+GL_DRAW_DIR = SCRATCH_ROOT / "lightweight-daily-hip-robot/cad/drawings"
+EXO_SCRIPT = SCRATCH_ROOT / "heavy-sci-100kg-robot/hardware/brep_assemblies/asm200_qdd_joint_actuator.py"
+EXO_DRAW_DIR = SCRATCH_ROOT / "heavy-sci-100kg-robot/hardware/drawings"
 MAC_PDF_JOIN = pathlib.Path("/System/Library/Automator/Combine PDF Pages.action/Contents/MacOS/join")
 
 

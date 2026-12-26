@@ -47,10 +47,11 @@ class TestEmcKcAndGrounding(unittest.TestCase):
             self.assertIn("common_mode_choke_present", rep["failed_checks"])
 
     def test_audit_pcb_emc_passes_real_rev33_boards(self):
+        scratch = Path.home() / ".gemini" / "antigravity" / "scratch"
         real_boards = [
-            Path("/Users/jaichang/.gemini/antigravity/scratch/lightweight-daily-hip-robot/pcb_driver/gaitlite_4l_mainboard.kicad_pcb"),
-            Path("/Users/jaichang/.gemini/antigravity/scratch/heavy-sci-100kg-robot/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l.kicad_pcb"),
-            Path("/Users/jaichang/.gemini/antigravity/scratch/heavy-sci-100kg-robot/hardware/eda_kicad_pro/gait_exo_joint_ring_6l.kicad_pcb"),
+            scratch / "lightweight-daily-hip-robot/pcb_driver/gaitlite_4l_mainboard.kicad_pcb",
+            scratch / "heavy-sci-100kg-robot/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l.kicad_pcb",
+            scratch / "heavy-sci-100kg-robot/hardware/eda_kicad_pro/gait_exo_joint_ring_6l.kicad_pcb",
         ]
         for bp in real_boards:
             if bp.exists():

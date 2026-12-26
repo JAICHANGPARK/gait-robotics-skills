@@ -16,12 +16,15 @@ if str(SCRIPT_DIR) not in sys.path:
 import assembly_guide_generator as agg  # noqa: E402
 
 
-GAITLITE_BOM = Path("/Users/jaichang/.gemini/antigravity/scratch/lightweight-daily-hip-robot/cad/manufacturing_bom.csv")
-EXO12_EBOM = Path("/Users/jaichang/.gemini/antigravity/scratch/heavy-sci-100kg-robot/hardware/master_assembly_cad/master_assembly_ebom.json")
+SCRATCH_ROOT = Path.home() / ".gemini" / "antigravity" / "scratch"
+GAITLITE_BOM = SCRATCH_ROOT / "lightweight-daily-hip-robot/cad/manufacturing_bom.csv"
+EXO12_EBOM = SCRATCH_ROOT / "heavy-sci-100kg-robot/hardware/master_assembly_cad/master_assembly_ebom.json"
 
 
 class TestAssemblyGuideGenerator(unittest.TestCase):
     def test_01_real_gaitlite_bom_100pct_pass(self) -> None:
+        if not GAITLITE_BOM.exists():
+            self.skipTest("Local GaitLite BOM absent")
         bom = agg.load_gaitlite_bom_csv(GAITLITE_BOM)
         self.assertEqual(len(bom), 51)
         plan = agg.build_gaitlite_plan(bom, lang="ko")
@@ -34,6 +37,8 @@ class TestAssemblyGuideGenerator(unittest.TestCase):
         self.assertEqual(res["bom_total_instances"], 146)
 
     def test_02_real_exo12dof_ebom_100pct_pass(self) -> None:
+        if not EXO12_EBOM.exists():
+            self.skipTest("Local Exo12DOF eBOM absent")
         bom, meta = agg.load_exo12dof_ebom_json(EXO12_EBOM)
         self.assertEqual(len(bom), 157)
         plan = agg.build_exo12dof_plan(bom, ebom_meta=meta, lang="ko")

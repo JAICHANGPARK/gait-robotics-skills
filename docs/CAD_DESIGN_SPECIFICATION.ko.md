@@ -2,11 +2,11 @@
 
 > 대상 시스템: **12-DOF 임상 보행재활 외골격 (환자 신장 `155–195 cm` · 체중 `45–100 kg` · 신발 `EU 35–46` 대응)**  
 > 검증 커널: **OpenCASCADE 7.9.3 (`build123d 0.12.0`) B-Rep `.STEP` 5종 · 총 `328` 솔리드 · `2,897` 면 · 간섭(충돌) `0`쌍 (`5/5 interference_free=True`)**  
-> 연계 BOM: [`master_assembly_ebom.json`](file:///Users/jaichang/.gemini/antigravity/scratch/heavy-sci-100kg-robot/hardware/master_assembly_cad/master_assembly_ebom.json) (`7` 모듈, `157` 고유 품번, **`1,981` 물리 부품**, **`1,004` ISO 체결류**, 총 질량 `26.41 kg`)  
-> 도면 플레이트: [`hardware_frame_drawings_and_bom.png`](file:///Users/jaichang/.gemini/antigravity/scratch/gait-robotics-skills/assets/hardware_frame_drawings_and_bom.png) | 매크로 조립/조절 GIF: [`demo_leg_joint_adjuster_detail.gif`](file:///Users/jaichang/.gemini/antigravity/scratch/gait-robotics-skills/assets/demo_leg_joint_adjuster_detail.gif)  
-> ISO 128 HLR 도면 팩 (**7장** `.PDF`/`.SVG`/`.PNG`, Sheet 7 외장 커버 전개도 포함): [`Exo12DOF_ISO_Drawing_Pack.pdf`](file:///Users/jaichang/.gemini/antigravity/scratch/heavy-sci-100kg-robot/hardware/drawings/Exo12DOF_ISO_Drawing_Pack.pdf) · [`Sheet 1 골반`](file:///Users/jaichang/.gemini/antigravity/scratch/gait-robotics-skills/assets/exo12dof_iso_sheet1_pelvis.png) · [`Sheet 2 QDD`](file:///Users/jaichang/.gemini/antigravity/scratch/gait-robotics-skills/assets/exo12dof_iso_qdd_drawing.png) · [`Sheet 3 허벅지/종아리`](file:///Users/jaichang/.gemini/antigravity/scratch/gait-robotics-skills/assets/exo12dof_iso_sheet3_legs.png) · [`Sheet 4 AFO/GRF`](file:///Users/jaichang/.gemini/antigravity/scratch/gait-robotics-skills/assets/exo12dof_iso_sheet4_afo.png) · [`Sheet 5 모터/브레이크/기어`](file:///Users/jaichang/.gemini/antigravity/scratch/gait-robotics-skills/assets/exo12dof_iso_sheet5_motor_gears.png) · [`Sheet 6 RB9016/6806-2RS/ISO 4762`](file:///Users/jaichang/.gemini/antigravity/scratch/gait-robotics-skills/assets/exo12dof_iso_sheet6_bearings_fasteners.png) · [`Sheet 7 외장 커버`](file:///Users/jaichang/.gemini/antigravity/scratch/gait-robotics-skills/assets/exo12dof_cover_exploded_drawing.png)  
-> 5종 PCB 실전 KiCad 10.0.9 + Kelvin v0.2.6 검증 (**Rev 3.1, `496 FPs`**): [`PCBA_ORDERING_MANIFEST.json`](file:///Users/jaichang/.gemini/antigravity/scratch/heavy-sci-100kg-robot/hardware/fab_release/PCBA_ORDERING_MANIFEST.json) (**`PelvicHub-8L` · `BMS-Charger-4L` · `JointRing-6L` · `FootGRF-4L` · `CrutchUI-2L` 전수 `0 DRC Err · 0 ERC Err · 0 Unconnected · all_boards_ready_to_order: true`**)  
-> 의료용 PC-ABS 외장 커버 & 발주 BOM: [`product_industrial_design_covers.png`](file:///Users/jaichang/.gemini/antigravity/scratch/gait-robotics-skills/assets/product_industrial_design_covers.png) (`17 pcs · 1,549.4 g · 4/4 valid=True`) · [`exo12dof_modular_assembly_diagrams.png`](file:///Users/jaichang/.gemini/antigravity/scratch/gait-robotics-skills/assets/exo12dof_modular_assembly_diagrams.png) · [`mechanical_ordering_bom.csv`](file:///Users/jaichang/.gemini/antigravity/scratch/heavy-sci-100kg-robot/hardware/mechanical_ordering_bom.csv) · [`exo12dof_qdd_cutaway.html`](file:///Users/jaichang/.gemini/antigravity/scratch/gait-robotics-skills/docs/illustrate/exo12dof_qdd_cutaway.html)
+> 연계 BOM: `master_assembly_ebom.json` (`$SCRATCH/heavy-sci-100kg-robot/hardware/master_assembly_cad/master_assembly_ebom.json`) (`7` 모듈, `157` 고유 품번, **`1,981` 물리 부품**, **`1,004` ISO 체결류**, 총 질량 `26.41 kg`)  
+> 도면 플레이트: [`hardware_frame_drawings_and_bom.png`](../assets/hardware_frame_drawings_and_bom.png) | 매크로 조립/조절 GIF: [`demo_leg_joint_adjuster_detail.gif`](../assets/demo_leg_joint_adjuster_detail.gif)  
+> ISO 128 HLR 도면 팩 (**7장** `.PDF`/`.SVG`/`.PNG`, Sheet 7 외장 커버 전개도 포함): `Exo12DOF_ISO_Drawing_Pack.pdf` (`$SCRATCH/heavy-sci-100kg-robot/hardware/drawings/Exo12DOF_ISO_Drawing_Pack.pdf`) · [`Sheet 1 골반`](../assets/exo12dof_iso_sheet1_pelvis.png) · [`Sheet 2 QDD`](../assets/exo12dof_iso_qdd_drawing.png) · [`Sheet 3 허벅지/종아리`](../assets/exo12dof_iso_sheet3_legs.png) · [`Sheet 4 AFO/GRF`](../assets/exo12dof_iso_sheet4_afo.png) · [`Sheet 5 모터/브레이크/기어`](../assets/exo12dof_iso_sheet5_motor_gears.png) · [`Sheet 6 RB9016/6806-2RS/ISO 4762`](../assets/exo12dof_iso_sheet6_bearings_fasteners.png) · [`Sheet 7 외장 커버`](../assets/exo12dof_cover_exploded_drawing.png)  
+> 5종 PCB 실전 KiCad 10.0.9 + Kelvin v0.2.6 검증 (**Rev 3.1, `496 FPs`**): `PCBA_ORDERING_MANIFEST.json` (`$SCRATCH/heavy-sci-100kg-robot/hardware/fab_release/PCBA_ORDERING_MANIFEST.json`) (**`PelvicHub-8L` · `BMS-Charger-4L` · `JointRing-6L` · `FootGRF-4L` · `CrutchUI-2L` 전수 `0 DRC Err · 0 ERC Err · 0 Unconnected · all_boards_ready_to_order: true`**)  
+> 의료용 PC-ABS 외장 커버 & 발주 BOM: [`product_industrial_design_covers.png`](../assets/product_industrial_design_covers.png) (`17 pcs · 1,549.4 g · 4/4 valid=True`) · [`exo12dof_modular_assembly_diagrams.png`](../assets/exo12dof_modular_assembly_diagrams.png) · `mechanical_ordering_bom.csv` (`$SCRATCH/heavy-sci-100kg-robot/hardware/mechanical_ordering_bom.csv`) · [`exo12dof_qdd_cutaway.html`](../docs/illustrate/exo12dof_qdd_cutaway.html)
 
 ---
 
@@ -21,11 +21,11 @@
 ### 1.2 OpenCASCADE B-Rep `.STEP` 5대 모듈 무간섭 검증 결과
 | 모듈 ID | B-Rep `.STEP` 파일 | 솔리드 수 | 면 수 | 유효성 (`valid`) | 간섭 검증 범위 | 충돌 쌍 | 체적 (mm³) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`ASM-100`** | [`asm100_pelvis_chassis_shell.step`](file:///Users/jaichang/.gemini/antigravity/scratch/heavy-sci-100kg-robot/hardware/brep_assemblies/asm100_pelvis_chassis_shell.step) | **87** | 699 | `True` | 전수 (`partial=False`) | **0** | `2,391,701` |
-| **`ASM-200A`** | [`asm200_qdd_joint_actuator.step`](file:///Users/jaichang/.gemini/antigravity/scratch/heavy-sci-100kg-robot/hardware/brep_assemblies/asm200_qdd_joint_actuator.step) | **102** | 1,321 | `True` | 전수 (`partial=False`) | **0** | `166,720` |
-| **`ASM-300`** | [`asm300_thigh_telescoping_module.step`](file:///Users/jaichang/.gemini/antigravity/scratch/heavy-sci-100kg-robot/hardware/brep_assemblies/asm300_thigh_telescoping_module.step) | **45** | 286 | `True` | 전수 (`partial=False`) | **0** | `405,376` |
-| **`ASM-400`** | [`asm400_shank_telescoping_module.step`](file:///Users/jaichang/.gemini/antigravity/scratch/heavy-sci-100kg-robot/hardware/brep_assemblies/asm400_shank_telescoping_module.step) | **47** | 302 | `True` | 전수 (`partial=False`) | **0** | `301,126` |
-| **`ASM-500`** | [`asm500_afo_shoe_adjuster_module.step`](file:///Users/jaichang/.gemini/antigravity/scratch/heavy-sci-100kg-robot/hardware/brep_assemblies/asm500_afo_shoe_adjuster_module.step) | **50** | 300+ | `True` | 전수 (`Rev 4.0`) | **0** | `2,330.1 KB` |
+| **`ASM-100`** | `asm100_pelvis_chassis_shell.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm100_pelvis_chassis_shell.step`) | **87** | 699 | `True` | 전수 (`partial=False`) | **0** | `2,391,701` |
+| **`ASM-200A`** | `asm200_qdd_joint_actuator.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm200_qdd_joint_actuator.step`) | **102** | 1,321 | `True` | 전수 (`partial=False`) | **0** | `166,720` |
+| **`ASM-300`** | `asm300_thigh_telescoping_module.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm300_thigh_telescoping_module.step`) | **45** | 286 | `True` | 전수 (`partial=False`) | **0** | `405,376` |
+| **`ASM-400`** | `asm400_shank_telescoping_module.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm400_shank_telescoping_module.step`) | **47** | 302 | `True` | 전수 (`partial=False`) | **0** | `301,126` |
+| **`ASM-500`** | `asm500_afo_shoe_adjuster_module.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm500_afo_shoe_adjuster_module.step`) | **50** | 300+ | `True` | 전수 (`Rev 4.0`) | **0** | `2,330.1 KB` |
 | **합계** | **5종 실제 다부품 `.STEP` 어셈블리** | **328** | **2,897** | **5/5 True** | **전수 완료** | **0** | **`3,622,133`** |
 
 > 참고: `ASM-200B`(발목/고관절 요 콤팩트 QDD, `PCD 42`, `8:1` 유성기어)는 `ASM-200A`의 스케일 다운 파생 모듈로 `master_assembly_ebom.json`에 반영되어 있으며, 별도 `.STEP` 모델은 향후 추가 예정입니다.
@@ -117,7 +117,7 @@
 
 ## 4. 임상 현장 환자 피팅 표준절차 (목표 소요시간 `< 90초`)
 
-1. **사전 측정 (15초)**: 환자 장골능 폭(ASIS), 대전자–슬관절 열극, 슬관절 열극–외측 복사뼈, 족장/족폭 계측 또는 [`wearable_sizing_enclosure_cad.py`](file:///Users/jaichang/.gemini/antigravity/scratch/gait-robotics-skills/skills/gait-robot-design-blender/scripts/wearable_sizing_enclosure_cad.py) 실행.
+1. **사전 측정 (15초)**: 환자 장골능 폭(ASIS), 대전자–슬관절 열극, 슬관절 열극–외측 복사뼈, 족장/족폭 계측 또는 [`wearable_sizing_enclosure_cad.py`](../skills/gait-robot-design-blender/scripts/wearable_sizing_enclosure_cad.py) 실행.
 2. **골반 폭 세팅 (15초)**: `ASM-100` 좌/우 캠 레버 해제 → 황동 `5 mm` 래크 눈금 대칭 설정 → 캠 잠금.
 3. **신발/발목 세팅 (20초)**: `ASM-500` `FT_501D` 오렌지 핀 인출 후 `220–300 mm` 맞춤(`M4` 체결) → `FT_502` 스터럽 슬롯으로 외측 복사뼈 높이(`65–95 mm`) 일치 후 `2× M5` 체결.
 4. **종아리·허벅지 길이 세팅 (25초)**: `ASM-400`/`ASM-300` 오렌지 캠 해제 → `Ø6` `17-4PH` 핀 인출 → `10 mm` 피치 맞춤 → 핀 완전 삽입 확인(`딸깍` 음) → 캠 레버 잠금.
@@ -130,4 +130,4 @@
 
 - **길이·폭·높이 조절부 상세도 (`EXO-ADJ-801`):** [`exo12dof_length_adjuster_detail_drawing.png`](../assets/exo12dof_length_adjuster_detail_drawing.png) — `ASM-300/400` 실제 B-Rep 해칭 단면 + 이중 잠금(`Ø6 17-4PH` 핀 + 분할 칼라 캠) + `0.5 mm G10/GFRP` 갈바닉 슬리브 + `MIN(360)/MAX(480)` 스트로크 + `140 mm` 내부 케이블 슬랙 루프 + `ASM-100` `MGN12H` 듀얼 레일 컷어웨이 + `ASM-500` AFO 3축 조절부.
 - **공장 표준 모듈별 조립도 (`EXO-ASM-STD-001`):** [`exo12dof_modular_assembly_diagrams.png`](../assets/exo12dof_modular_assembly_diagrams.png) — 6개 모듈 실제 HLR 폭발도, `MAT-01`–`MAT-06` 인터페이스/토크 및 모듈별 센서 통신 커넥터 명시.
-- **통합 PDF:** [`Exo12DOF_ISO_Drawing_Pack.pdf`](file:///Users/jaichang/.gemini/antigravity/scratch/heavy-sci-100kg-robot/hardware/drawings/Exo12DOF_ISO_Drawing_Pack.pdf) (**8페이지**, `3,627 KB`).
+- **통합 PDF:** `Exo12DOF_ISO_Drawing_Pack.pdf` (`$SCRATCH/heavy-sci-100kg-robot/hardware/drawings/Exo12DOF_ISO_Drawing_Pack.pdf`) (**8페이지**, `3,627 KB`).
