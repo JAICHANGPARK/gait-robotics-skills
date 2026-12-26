@@ -22,6 +22,7 @@
   <a href="./README.ja.md">日本語</a> ·
   <a href="./docs/SKILLS-SPECIFICATION.md">技能规范文档</a> ·
   <a href="./docs/README.md">深度研究文档</a> ·
+  <a href="./CHANGELOG.md">更新日志</a> ·
   <a href="./CONTRIBUTING.md">贡献指南</a>
 </p>
 
@@ -311,6 +312,7 @@ gait-robotics-skills/
 ├── rules/AGENTS.md                    # 公共 SI / REP-103 / 软硬件安全规则
 ├── docs/                              # 深度研究论文整理 + SKILLS-SPECIFICATION.md
 ├── skills/                            # 15 项独立全栈技能
+├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT
 ├── README.md

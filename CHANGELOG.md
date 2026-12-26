@@ -1,0 +1,178 @@
+# Changelog
+
+All notable changes to **Gait Robotics Full-Stack Suite** (`gait-robotics-skills`) are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [1.23.0] - 2026-12-26
+
+### Added
+- **Cross-agent marketplace catalogs** (`371196f`):
+  - Added `.claude-plugin/marketplace.json` (`source: "./"`, `1.23.0`) for direct Claude Code installation (`/plugin marketplace add` + `/plugin install`).
+  - Added `.agents/plugins/marketplace.json` (`source: { source: "local", path: "./" }`) alongside `.codex-plugin/plugin.json` for OpenAI Codex.
+- **4-language Installation & Usage Guides** (`README.md`, `README.ko.md`, `README.ja.md`, `README.zh.md`):
+  - Copy-pasteable install commands for **Claude Code**, **OpenAI Codex**, **Google Antigravity**, and individual skills.
+  - Skill invocation syntax and 6 ready-to-paste end-to-end prompt examples in each language.
+- **End-to-end showcase GIFs** under `assets/`:
+  - `demo_wearable_clinical_rehab.gif`
+  - `demo_circuit_pcb_artwork.gif`
+  - `demo_hardware_enclosure_cad.gif`
+
+### Changed
+- Synchronized `plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `docs/SKILLS-SPECIFICATION.md`, and `docs/README.md` to `1.23.0`.
+- Extended `.github/workflows/ci.yml` to validate all 5 plugin/marketplace manifests, `SKILL.md` frontmatters, Markdown links, and zero hardcoded `/Users/` local paths.
+
+---
+
+## [1.22.0] - 2026-12-26
+
+### Added
+- **Skill #4 (`gait-robot-design-blender`)** — PCB-matched enclosure CAD & factory DFM/DFA generator (`f192c7d`):
+  - Added `pcb_enclosure_cad_generator.py` supporting Build123d `.STEP`, OpenSCAD `.scad`, and Blender `bpy` outputs.
+  - Models O-ring groove / thermal-pad squeeze, asymmetric Poka-Yoke mounting pins, unidirectional `+Z` factory assembly, and `FACTORY_ASSEMBLY_SOP.md`.
+
+---
+
+## [1.21.0] - 2026-12-26
+
+### Added
+- **Skill #5 (`gait-robot-electronics-firmware`)** — Motor-driver IC datasheet analyzer, MCU/CPU selector, and flashing/bring-up guide (`3c76852`):
+  - Added `motor_ic_mcu_and_flashing_selector.py` covering `DRV8353RS`, `DRV8323RS`, `LMG1210`, `TMC4671`, and `STSPIN32G4` alongside `STM32G474`, `C2000`, and `Jetson Orin`, plus SWD/OpenOCD/UniFlash/FoE bring-up checklists.
+
+---
+
+## [1.20.0] - 2026-12-26
+
+### Added
+- **Skill #6 (`gait-robot-pcb-hardware-design`)** — 5-point motor-driver matcher & 7-block `.kicad_sch` generator (`dff850e`):
+  - Added `motor_driver_matcher_and_schematic.py` exporting `.mmd`, `.csv`, and `.kicad_sch` artifacts.
+- **Skill #5 (`gait-robot-electronics-firmware`)** — Zero-heap C99 3-phase FOC/SVPWM/STO firmware generator (`foc_driver_c99_codegen.py`).
+
+### Fixed
+- Completed full 15-skill audit and fixed 4 stale skill-count references across skill docs and `docs/`.
+
+---
+
+## [1.19.0] - 2026-12-26
+
+### Added
+- **Skill #1 (`gait-robotics-algorithms`)** — IMU attitude alignment & motion compensator (`c8be03d`):
+  - Added `imu_attitude_and_motion_compensator.py` with PCB `R_sb` auto-alignment, shock-gated Madgwick attitude estimation, online gyro bias + ZUPT, trunk-tilt torque compensation, and zero-heap C++20/C99 export.
+
+---
+
+## [1.18.1] - 2026-12-26
+
+### Fixed
+- **Skill #7 (`gait-robot-electrical-system-harness`)** — Updated `cable_fire_and_protection_validator.py` to read nested `sizing.awg` and `local_fuse_a` fields from harness designer reports, with regression tests (`768b302`).
+
+---
+
+## [1.18.0] - 2026-12-26
+
+### Added
+- **Skill #7 (`gait-robot-electrical-system-harness`)** — Cable specifications, Onderdonk `I²t` fusing, DC-Link pre-charge, and crimp contact heating fire validator (`ec7b015`, `cable_fire_and_protection_validator.py`).
+
+---
+
+## [1.17.0] - 2026-12-26
+
+### Added
+- **Skill #15 (`gait-robot-materials-and-components`)** (`2c8705f`):
+  - `structural_material_fatigue_optimizer.py` for CFRP T700, Al 7075-T6, Ti-6Al-4V, 17-4PH, and CF-PEEK (`10^7`-cycle Goodman fatigue & galvanic corrosion checks).
+  - `electronic_component_selector.py` for eGaN vs Si MOSFET comparison, hollow-shaft clean packaging, and sourcing hubs.
+
+---
+
+## [1.16.0] - 2026-12-26
+
+### Added
+- **Skill #14 (`gait-robot-medical-certification`)** (`80687e8`):
+  - `regulatory_pathway_planner.py` for MFDS, FDA 510(k) (`PHL`), and EU MDR pathways under `IEC 80601-2-78`.
+  - `medical_cert_gap_auditor.py` providing a 16-gate design gap audit (`IEC 80601-2-78`, `ISO 10993`, `IEC 62304`, FDA `524B` SBOM, AI PCCP).
+
+---
+
+## [1.15.0] - 2026-12-26
+
+### Added
+- Gait-phase 0–100% continuous support + peak torque LUT planner and 100 kg+ heavy-duty full-stack co-designer (`2d886be`).
+- Live MuJoCo 3D & onboard RGB-D vision showcase GIFs added to READMEs (`3098874`).
+
+---
+
+## [1.14.0] - 2026-12-26
+
+### Added
+- **Skill #6 (`gait-robot-pcb-hardware-design`)** — PCB Cauer RC thermal simulator and AI PCB artwork pipeline (`atopile` / KiCad 9 / FreeRouting) (`286f623`).
+
+---
+
+## [1.13.0] - 2026-12-26
+
+### Added
+- **Skill #1 (`gait-robotics-algorithms`)** — Ankle and foot ground-contact 3-way sensor fusion calculator (`b77ece4`).
+
+---
+
+## [1.12.0] - 2026-12-26
+
+### Added
+- **Skill #12 (`gait-robot-vision-perception`)** — Onboard RGB-D/stereo/ToF camera mount, privacy design, depth-to-3D stair/ramp/obstacle look-ahead, hysteresis, and IMU/FSR dropout fallback (`fcaa919`).
+- **Skill #13 (`gait-robot-rl-sim2real`)** — Sim-to-Real RL with Domain Randomization, Layer-0 HOCBF + NaN/watchdog safety shield, and zero-heap C++20/C99 MLP export (`fcaa919`).
+
+---
+
+## [1.11.0] - 2026-12-26
+
+### Added
+- **Skill #11 (`gait-robot-ai-llm-integration`)** — Safe 3-layer Edge AI/RL latency budgets, bounded LLM/VLM voice JSON tool guardrails, and grounded Perera MCID SOAP clinical reports (`19304e8`).
+
+---
+
+## [1.10.0] - 2026-12-26
+
+### Added
+- 5-terrain locomotion codegen (`level_walk`, `ramp_ascent`, `ramp_descent`, `stair_ascent`, `stair_descent`) with C1 cosine blending (Python, zero-heap C++20, C99) and matching offline HTML5 simulator visuals (`e126afe`).
+
+---
+
+## [1.9.0] - 2026-12-26
+
+### Added
+- Real MuJoCo 3D contact/GRF/pHRI/terrain physics (`human_torso`, 8-point foot `<touch>`, IMU, `flat`/`slope`/`uneven` terrains) and Gazebo Sim `gz_ros2_control` world/launch files (`42a44cf`).
+
+---
+
+## [1.8.0] - 2026-12-26
+
+### Added
+- **Skill #10 (`gait-robot-interactive-simulator`)** — Offline HTML5 Canvas 60 FPS gait/ZMP/HOCBF/E-Stop simulator and 4-scenario MuJoCo 3D / stdlib verifier (`d0542cc`).
+- Added Japanese (`README.ja.md`) and Chinese (`README.zh.md`) README translations cross-linked across all 4 languages (`409f496`).
+
+### Changed
+- Renamed repository to `gait-robotics-skills` (`d0542cc`).
+
+---
+
+## [1.7.0] - 2026-12-26
+
+### Added
+- Initial public release of **Gait Robotics Full-Stack Suite** (`b158ddf`) with Skills #1–#9:
+  1. `gait-robotics-algorithms`
+  2. `gait-robot-active-control-software`
+  3. `gait-robot-ros2-integration`
+  4. `gait-robot-design-blender`
+  5. `gait-robot-electronics-firmware`
+  6. `gait-robot-pcb-hardware-design`
+  7. `gait-robot-electrical-system-harness`
+  8. `gait-robot-lightweight-daily-wearable`
+  9. `gait-robot-validation-regulatory`
+- Deep research monographs (`docs/`), formal `SKILLS-SPECIFICATION.md`, cross-agent manifests (`plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`), `CONTRIBUTING.md`, MIT `LICENSE`, and GitHub Actions CI.
+
+---
+
+[1.23.0]: https://github.com/JAICHANGPARK/gait-robotics-skills/releases/tag/v1.23.0

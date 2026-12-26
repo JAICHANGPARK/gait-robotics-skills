@@ -22,6 +22,7 @@
   <a href="./README.zh.md">简体中文</a> ·
   <a href="./docs/SKILLS-SPECIFICATION.md">스킬 명세서</a> ·
   <a href="./docs/README.md">딥리서치 문서</a> ·
+  <a href="./CHANGELOG.md">변경 이력</a> ·
   <a href="./CONTRIBUTING.md">기여 가이드</a>
 </p>
 
@@ -311,6 +312,7 @@ gait-robotics-skills/
 ├── rules/AGENTS.md                    # 공통 SI·REP-103·하드웨어/제어 안전 규칙
 ├── docs/                              # 딥리서치 논문 정리 + SKILLS-SPECIFICATION.md
 ├── skills/                            # 독립형 15종 풀스택 스킬
+├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT
 ├── README.md

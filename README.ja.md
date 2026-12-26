@@ -22,6 +22,7 @@
   <a href="./README.zh.md">简体中文</a> ·
   <a href="./docs/SKILLS-SPECIFICATION.md">スキル仕様書</a> ·
   <a href="./docs/README.md">ディープリサーチ文書</a> ·
+  <a href="./CHANGELOG.md">変更履歴</a> ·
   <a href="./CONTRIBUTING.md">コントリビューション</a>
 </p>
 
@@ -311,6 +312,7 @@ gait-robotics-skills/
 ├── rules/AGENTS.md                    # 共通 SI・REP-103・ハード/制御安全ルール
 ├── docs/                              # ディープリサーチ論文整理 + SKILLS-SPECIFICATION.md
 ├── skills/                            # 独立した 15 種フルスタック・スキル
+├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT
 ├── README.md

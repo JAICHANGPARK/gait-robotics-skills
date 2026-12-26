@@ -22,6 +22,7 @@
   <a href="./README.zh.md">简体中文</a> ·
   <a href="./docs/SKILLS-SPECIFICATION.md">Skills Specification</a> ·
   <a href="./docs/README.md">Deep Research Docs</a> ·
+  <a href="./CHANGELOG.md">Changelog</a> ·
   <a href="./CONTRIBUTING.md">Contributing</a>
 </p>
 
@@ -311,6 +312,7 @@ gait-robotics-skills/
 ├── rules/AGENTS.md                    # Shared SI, REP-103 & hardware/control safety rules
 ├── docs/                              # Deep research monographs + SKILLS-SPECIFICATION.md
 ├── skills/                            # 15 self-contained full-stack skills
+├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT
 ├── README.md
