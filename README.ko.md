@@ -5,13 +5,13 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>병원용 재활치료 로봇 및 일상 보행보조용 초경량 로봇(&lt; 3 kg)을 위한 15종 풀스택 에이전트 스킬 플러그인 스위트</strong>
+  <strong>병원용 재활치료 로봇 및 일상 보행보조용 초경량 로봇(&lt; 3 kg)을 위한 16종 풀스택 에이전트 스킬 플러그인 스위트</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.23.0-06B6D4?style=flat-square" alt="Version v1.23.0" />
-  <img src="https://img.shields.io/badge/skills-15%20Full--Stack-0EA5E9?style=flat-square" alt="15 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-137%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="137 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.24.0-06B6D4?style=flat-square" alt="Version v1.24.0" />
+  <img src="https://img.shields.io/badge/skills-16%20Full--Stack-0EA5E9?style=flat-square" alt="16 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-146%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="146 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -35,6 +35,13 @@
 ## 실시간 임상 3D 시뮬레이션 쇼케이스
 
 <p align="center">
+  <img src="assets/system_master_blueprint.png" alt="보행재활 외골격 전체 시스템 마스터 설계도 (17 PCBs, 12-DOF, 이중 전원, 15x IMU, BLE 5.3, 794 PDN 커패시터)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>전체 시스템 마스터 설계도</strong>: <code>100–240 VAC 2×MOPP</code> + <code>48 V 15S4P LiFePO4</code> 이중 전원 · <strong>BLE 5.3 / Wi-Fi(<code>nRF52840</code> / <code>ESP32-S3</code>)</strong> 스마트폰 앱 방화벽 · <code>PelvicHub-8L</code> + <code>12× JointRing-6L</code> + <code>2× FootGRF-4L</code> + <code>2× CrutchUI-2L</code> · <strong><code>15× ICM-42688-P</code> IMU</strong> · <strong><code>794</code>개 다중 대역 PDN 커패시터</strong>(<code>Z_pdn &lt; 99 mΩ</code>) · 이중화 NC STO.</sub>
+</p>
+
+<p align="center">
   <img src="assets/demo_wearable_clinical_rehab.gif" alt="102 kg 착용형 12-DOF 임상 보행재활 외골격 + 좌우 물리치료사 보조 동행 3D 시뮬레이션" width="860" />
 </p>
 <p align="center">
@@ -42,10 +49,24 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo_circuit_pcb_artwork.gif" alt="7블록 모터드라이버 회로도, 6층 3oz 링형 PCB 아트워크 및 Cauer RC 열해석" width="840" />
+  <img src="assets/demo_motor_actuator_driver.gif" alt="중공축 QDD BLDC 모터 · 10:1 유성감속기 · 24V 브레이크 · JointRing-6L FOC 드라이버 분해/조립 3D" width="840" />
 </p>
 <p align="center">
-  <sub><strong>회로 설계 · 6층 3 oz PCB 아트워크 · 열/전장 검증</strong>: 7블록 BLDC 드라이버 회로도(<code>DRV8353RS + 6× OptiMOS6 100V + STM32G474</code>) → 6층 중공 링형 PCB 레이어 스윕(<code>16× VIPPO</code>, <code>IPC-2221</code>, 고-di/dt 수동 락 + AI 라우팅) → FOC 15 A 스텝·52 V 회생 클램프 및 4시나리오 Cauer RC 열해석(<code>IEC 60601-1 T_skin ≤ 41°C PASS</code>).</sub>
+  <sub><strong>중공축 QDD 모터 · 감속기 · 브레이크 · 모터드라이버 (Blender PBR + FOC 텔레메트리)</strong>: <code>Ø90/Ø26 mm</code> 분해조립(<code>Al 7075-T651</code> 플랜지 · <code>10:1</code> 유성기어 · 18슬롯 동선 스테이터 · <code>24 V</code> 홀딩 브레이크 · 체결 <code>JointRing-6L</code> PCB) + <strong>40 kHz SVPWM(<code>±50 A pk</code>)</strong> · <strong>Faraday <code>L·dI/dt</code> 스너버 감쇠</strong>(<code>65.0 V &lt; 85 V</code>, <code>T_j = 39.8 °C</code>).</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_circuit_pcb_artwork.gif" alt="17-PCB GaitExo-17PCB-Suite-v5 (8L/6L/4L/2L) A3 회로도 · 다층 2D PCB 아트워크 · 화이트 스튜디오 Blender 3D 렌더" width="840" />
+</p>
+<p align="center">
+  <sub><strong>17-PCB 임상 보행외골격 풀스택 EDA 스위트 (<code>full_eda_board_generator.py</code>)</strong>: 화이트 <strong>A3 회로도 3장</strong> (<code>PelvicHub-8L ×1</code> + <code>JointRing-6L ×12</code> + <code>FootGRF-4L ×2</code> + <code>CrutchUI-2L ×2</code>) · <strong><code>15× ICM-42688-P</code> IMU</strong> · <strong>BLE 5.3 <code>MDBT50Q-1MV2</code> (<code>ESP32-S3</code> 옵션)</strong> <code>50 Ω CPWG</code>/NW 안테나 Keepout · <strong>고유 <code>153</code> / 총 <code>794</code>개 PDN 커패시터</strong> (<code>AN4938</code>, <code>DRV8353RS</code>, <code>LAN9252</code>, <code>CSN1–3</code>) → <strong>Blender 3D ENIG 상·하면 플립</strong> (<code>270</code> 풋프린트 · <code>105× VIPPO</code> · <code>ERC 0 · DRC 0 · Unrouted 0</code>).</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_per_board_circuits.gif" alt="개별 회로 기판 클로즈업 투어: PelvicHub-8L · JointRing-6L · FootGRF-4L · CrutchUI-2L" width="840" />
+</p>
+<p align="center">
+  <sub><strong>보드별 단독 클로즈업 투어 (2D 아트워크 + 솔로 Blender 3D)</strong>: <code>PelvicHub-8L</code>(<code>72</code> caps, BLE Keepout, <code>2×MOPP</code>) · <code>JointRing-6L</code>(<code>56</code> caps, <code>DRV8353RS</code>, <code>Ø26 mm</code> 중공홀) · <code>FootGRF-4L</code>(<code>20</code> caps, <code>SNR 102.4 dB</code>) · <code>CrutchUI-2L</code>(<code>5</code> caps, <code>PESD5V0</code> ESD).</sub>
 </p>
 
 <p align="center">
@@ -97,7 +118,7 @@ flowchart LR
 
 ---
 
-## 포함 스킬 (15종 풀스택 모듈)
+## 포함 스킬 (16종 풀스택 모듈)
 
 > 모든 스킬의 입출력 규약, CLI 옵션, 안전 불변 조건, 스킬 간 데이터 흐름은 **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)** 공식 명세서에 정리되어 있습니다.
 
@@ -108,7 +129,7 @@ flowchart LR
 | 3 | **`gait-robot-ros2-integration`** | **ROS 2 Jazzy/Humble `ros2_control`** (`SystemInterface`, `ControllerInterface`), `pluginlib`, Xacro, TF2, 검증기 | [SKILL.md](./skills/gait-robot-ros2-integration/SKILL.md) |
 | 4 | **`gait-robot-design-blender`** | BLDC/QDD/하모닉 사이징, **PCB 맞춤 케이스 CAD·공장 DFM/DFA**(`.STEP`/`.scad`/`bpy`/SOP), Blender CAD, URDF/MJCF | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
 | 5 | **`gait-robot-electronics-firmware`** | 20–40 kHz FOC, **C99 SVPWM/STO**, **전용 IC/MCU/CPU 선정(`DRV8353/LMG1210/TMC4671/STSPIN32G4`, `STM32G474/C2000/Jetson`) & 플래싱 가이드** | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
-| 6 | **`gait-robot-pcb-hardware-design`** | 모듈형 PCB(A–E), **모터-드라이버 매칭 & 7블록 `.kicad_sch`**, **Cauer RC 발열**, **AI 아트워크**(`atopile`/KiCad 9/FreeRouting) | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
+| 6 | **`gait-robot-pcb-hardware-design`** | **17-PCB(`8L/6L/4L/2L`)**, **고전류 커넥터 디레이팅**, **EM/물리 라우팅·`NT1` 스타 접지**, **`110/220 VAC 2×MOPP` vs 배터리 파워 트리**, Cauer 발열, **Backplane Works/AI EDA** | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
 | 7 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4**, **100 kg+ 코디자이너**, **케이블 `I²t` 화재/프리차지/압착 검증기**, AWG(`≤ 2.5%`), 키드 커넥터, E-Stop/STO | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
 | 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` 일상 고관절/소프트 엑소슈트, `< 50 dBA` UX, 보우덴 Capstan, 최소 센서 5모드 분류기, BLE/OTA | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
 | 9 | **`gait-robot-validation-regulatory`** | HIL 다이나모미터 벤치·고장 주입, ISO 14971 FMEA, IEC 60601-1/80601-2-78/62304 vs ISO 13482, Perera MCID 분석 | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
@@ -118,6 +139,7 @@ flowchart LR
 | 13 | **`gait-robot-rl-sim2real`** | **Sim-to-Real 강화학습**, pHRI/액추에이터/지형 **Domain Randomization**, Layer-0 **HOCBF·NaN/워치독 실드**, Zero-heap **C++20/C99 MLP** | [SKILL.md](./skills/gait-robot-rl-sim2real/SKILL.md) |
 | 14 | **`gait-robot-medical-certification`** | **식약처 MFDS / FDA 510(k) `PHL` / EU MDR** 인증 경로 + **16게이트 설계 갭 감사기** (`IEC 80601-2-78`, `ISO 10993`, `IEC 62304`, `524B` SBOM, AI PCCP) | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
 | 15 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** `10^7` 사이클 피로·갈바닉 검증기 + **eGaN vs Si MOSFET**, 중공축 내부배선 패키징·소싱 허브 | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
+| 16 | **`gait-robot-wireless-ble-mobile-control`** | **BLE/Wi-Fi(`nRF5340/nRF52840` vs `ESP32-S3/C6`)**, `2.44 GHz` `50 Ω` RF 레이아웃·금속/CFRP U.FL 링크버짓, KiCad 회로도·GATT·**무동적할당 C99 안전 브리지** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
 
 ---
 
@@ -169,18 +191,18 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 문서 | 핵심 내용 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **15종 스킬 공식 명세서(`v1.23.0`)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **16종 스킬 공식 명세서(`v1.24.0`)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI(Miller 2016), 뇌졸중(Mehrholz 2020), 파킨슨 FOG(Kim 2024 *Nature Medicine*), 뇌성마비(Lerner 2017), Perera(2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins(2015), Browning(2007), **Mooney(2014) AF**, **Yandell(2017)** 인터페이스 손실, Luo(2024)까지 대사 절감 계보 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 공극 반경 스케일링, QDD/SEA 물리, **Näf(2019)** 정렬 오차 분류체계, Atalante·WalkON Suit |
 | [04-advanced-control-neurointerfaces-and-ai.md](./docs/04-advanced-control-neurointerfaces-and-ai.md) | **HZD**, **Ames(2019) CBF**, **EES/BSI**(Wagner 2018; Lorach 2023), Sim-to-Real RL & AMP |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 15종 스킬 + Antigravity 공식 Robotics/CAD/Blender 플러그인 7단계 Co-Design 가이드 |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 16종 스킬 + Antigravity 공식 Robotics/CAD/Blender 플러그인 7단계 Co-Design 가이드 |
 
 ---
 
 ## 설치 방법 (Claude Code · OpenAI Codex · Google Antigravity)
 
-3개 에이전트 모두에서 **15종 스킬 전체를 플러그인으로 한 번에 설치**할 수 있습니다.
+3개 에이전트 모두에서 **16종 스킬 전체를 플러그인으로 한 번에 설치**할 수 있습니다.
 
 ### 1. Claude Code
 
@@ -280,13 +302,15 @@ git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPRO
    > "CFRP T700, Al 7075-T6, Ti-6Al-4V의 `10^7` 사이클 Goodman 피로·갈바닉 부식 안전성을 비교하고, 중공축 내장용 eGaN vs Si MOSFET 선정 및 케이블 Onderdonk `I²t` 퓨즈·프리차지·압착 발열 화재 위험을 감사해줘."
 6. **글로벌 의료기기 인증 경로 & 16게이트 갭 감사**
    > "식약처(MFDS), FDA 510(k)(`PHL`), EU MDR 및 IEC 80601-2-78 기준 인증 로드맵을 정리하고, 내 로봇 설계 config와 BOM을 기준으로 16게이트 설계 갭 감사를 수행해서 보완할 항목을 우선순위별로 알려줘."
+7. **BLE/Wi-Fi 무선 회로(`nRF5340`/`ESP32-S3`) & 안전한 스마트폰 앱 제어**
+   > "알루미늄 하우징 12-DOF 외골격용 무선 칩(BLE 전용 `nRF5340`/`nRF52840` vs Wi-Fi `ESP32-S3`/`ESP32-C6`)을 선정하고, TX 버스트 레귤레이터/브라운아웃 및 외장 U.FL 안테나 `2.44 GHz` 링크 마진을 검증해서 KiCad 9 회로도·BOM·BLE GATT 프로파일·무동적할당 C99 `CRC-16` 안전 브리지까지 생성해줘."
 
 ---
 
 ## 전체 테스트 실행
 
 ```bash
-# 15종 스킬 단위 테스트 일괄 실행 (137개 테스트)
+# 16종 스킬 단위 테스트 일괄 실행 (146개 테스트)
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -301,7 +325,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.23.0)
+├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.24.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code 플러그인 매니페스트
 │   └── marketplace.json               # Claude Code 마켓플레이스 카탈로그
@@ -311,7 +335,7 @@ gait-robotics-skills/
 ├── assets/logo.svg                    # 벡터 플러그인 로고
 ├── rules/AGENTS.md                    # 공통 SI·REP-103·하드웨어/제어 안전 규칙
 ├── docs/                              # 딥리서치 논문 정리 + SKILLS-SPECIFICATION.md
-├── skills/                            # 독립형 15종 풀스택 스킬
+├── skills/                            # 독립형 16종 풀스택 스킬
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT

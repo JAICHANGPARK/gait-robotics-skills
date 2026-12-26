@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.24.0] - 2026-12-26
+
+### Added
+- **Skill #16 (`gait-robot-wireless-ble-mobile-control`)** — Datasheet-backed BLE/Wi-Fi wireless hardware, RF PCB layout, and safe smartphone control:
+  - Added `wireless_ble_circuit_and_app_designer.py` comparing Nordic (`nRF5340 NORA-B10`, `nRF52840 MDBT50Q`, `nRF54L15` reference) vs Espressif (`ESP32-S3-WROOM-1`, `ESP32-C6-WROOM-1`), computing `2.44 GHz` EM physics (`50 Ω` microstrip width, `λ_g/20` via-fence pitch, crystal load caps, `10 µs` load-step brownout droop `< 100 mV`, Friis link budget with body shadowing & aluminum/CFRP shielding penalty), and exporting 5 synchronized artifacts (`.json`, balanced KiCad 9 `.kicad_sch`, `.csv`, `ble_gatt_profile.json`, zero-heap C99 `wireless_safety_bridge.h`).
+  - Added 3 progressive-disclosure references and 6 unit tests (`test_wireless_ble_designer.py`).
+- **Skill #6 (`gait-robot-pcb-hardware-design`)** — 17-PCB (`8L/6L/4L/2L`) EM/physics EDA & power-tree suite:
+  - Added `full_eda_board_generator.py` and `test_full_eda_board_generator.py` (`PelvicHub-8L ×1`, `JointRing-6L ×12`, `FootGRF-4L ×2`, `CrutchUI-2L ×2`) with EM/physics sign-off, connector derating (`XT90-S`, `Mega-Fit`, `XT60PW-M`, `M3` lugs, `JST-VH`, `Micro-Fit 3.0`, signal-only `JST-GH`), and dual-source `100–240 VAC 2×MOPP` + `48 V 15S4P LiFePO4` power-tree budgeting (`TPS563201 3 A`, `TPS7A47 5.0 V`).
+  - Added `references/06-connectors-em-routing-stackup-and-power-tree.md` covering `UL 1977`/`IEC 60512-5-2` derating, EM/circuit-theory formulas, 2L/4L/6L/8L stackups, `NT1` star-grounding, and `Mean Well RPS` (`2×MOPP` Type BF) vs `MSP` (`MOOP`).
+  - Added **Backplane Works** (`backplaneworks.com`, MIT) local-first Rust + KiCad IPC-API multi-agent workspace to `references/04-pcb-thermal-and-ai-artwork-pipeline.md`.
+
+### Changed
+- Synchronized manifests, CI (`16` skills), 4 READMEs (`146` Python + `6` Bun TS tests), `docs/SKILLS-SPECIFICATION.md`, `docs/README.md`, and `docs/PLUGIN-ECOSYSTEM-CODESIGN.md` to `v1.24.0`.
+
+---
+
 ## [1.23.0] - 2026-12-26
 
 ### Added

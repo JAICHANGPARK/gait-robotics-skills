@@ -5,15 +5,15 @@
     "url": "https://github.com/JAICHANGPARK"
   },
   "metadata": {
-    "description": "15-skill full-stack gait robotics and wearable exoskeleton plugin suite for clinical rehabilitation and lightweight (< 3 kg) daily walking assistance.",
-    "version": "1.23.0"
+    "description": "16-skill full-stack gait robotics and wearable exoskeleton plugin suite for clinical rehabilitation and lightweight (< 3 kg) daily walking assistance.",
+    "version": "1.24.0"
   },
   "plugins": [
     {
       "name": "gait-robotics-skills",
       "source": "./",
-      "description": "Complete 15-skill full-stack plugin covering gait perception/IMU compensation, active control (DOB/ADRC/HZD/HOCBF), ROS 2 ros2_control, Blender CAD & factory DFM/DFA PCB enclosures, FOC firmware & motor-driver IC/MCU selection, modular PCB/KiCad/Ngspice thermal & motor-driver matching, 100kg+ electrical harness & cable I2t fire safety, offline HTML5 & MuJoCo 3D sim, Edge AI/LLM guardrails, RGB-D vision, Sim-to-Real RL, structural materials/GaN, and MFDS/FDA 510(k)/EU MDR medical device certification.",
-      "version": "1.23.0",
+      "description": "Complete 16-skill full-stack plugin covering gait perception/IMU compensation, active control (DOB/ADRC/HZD/HOCBF), ROS 2 ros2_control, Blender CAD & factory DFM/DFA PCB enclosures, FOC firmware & motor-driver IC/MCU selection, 17-PCB (8L/6L/4L/2L) EM/physics/connector/110-220VAC 2xMOPP power-tree & Backplane Works/AI EDA, 100kg+ electrical harness & cable I2t fire safety, BLE/Wi-Fi nRF/ESP32 mobile control, offline HTML5 & MuJoCo 3D sim, Edge AI/LLM guardrails, RGB-D vision, Sim-to-Real RL, structural materials/GaN, and MFDS/FDA 510(k)/EU MDR medical device certification.",
+      "version": "1.24.0",
       "author": {
         "name": "JAICHANGPARK",
         "url": "https://github.com/JAICHANGPARK"
