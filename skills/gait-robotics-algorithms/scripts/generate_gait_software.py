@@ -574,6 +574,14 @@ class {ctrl_name}MultiTerrainController {{
 
   double step(double phase_0_1, double q, double qd, double dt, double cmd_age_s, uint32_t& flags) noexcept {{
     flags = 0u;
+    if (!std::isfinite(phase_0_1) || !std::isfinite(q) || !std::isfinite(qd) ||
+        !std::isfinite(dt) || !std::isfinite(cmd_age_s) || dt <= 0.0 || dt > 0.05) {{
+      latched_flags_ |= (1u << 4);
+      flags = latched_flags_ | (1u << 5);
+      dob_z_ = 0.0;
+      prev_tau_ = 0.0;
+      return 0.0;
+    }}
     const auto& tc = kTerrains[static_cast<size_t>(cur_)];
     const auto& tp = kTerrains[static_cast<size_t>(prev_)];
     blend_t_ = std::min(kBlendDurationS, blend_t_ + dt);
@@ -589,7 +597,17 @@ class {ctrl_name}MultiTerrainController {{
     const double max_rate = {prof.max_rate_nm_s} * ((1.0 - alpha) * tp.torque_scale + alpha * tc.torque_scale);
 
     if (cmd_age_s > {prof.watchdog_s}) {{
-      flags |= (1u << 0);
+      latched_flags_ |= (1u << 0);
+      flags = latched_flags_;
+      prev_tau_ = std::clamp(-{prof.safe_damping} * qd, -max_tau, max_tau);
+      return prev_tau_;
+    }}
+    if (latched_flags_ != 0u) {{
+      flags = latched_flags_ | (1u << 5);
+      if ((latched_flags_ & (1u << 4)) != 0u) {{
+        prev_tau_ = 0.0;
+        return 0.0;
+      }}
       prev_tau_ = std::clamp(-{prof.safe_damping} * qd, -max_tau, max_tau);
       return prev_tau_;
     }}
@@ -599,14 +617,20 @@ class {ctrl_name}MultiTerrainController {{
     dob_z_ += dz * dt;
     const double d_hat = omega_q * {prof.j_nom} * qd - dob_z_;
 
-    double u = kp * (q_ref - q) - kd * qd + {prof.m_l_g} * std::sin(q) + {prof.b_nom} * qd - 0.4 * d_hat;
+    const double ff_dyn = {prof.m_l_g} * std::sin(q) + {prof.b_nom} * qd;
+    double u = kp * (q_ref - q) - kd * qd + ff_dyn - 0.4 * d_hat;
 
-    // 2nd-order Ames HOCBF filter adapted to active terrain ROM
+    // 2nd-order Ames HOCBF filter adapted to active terrain ROM (incl. gravity + damping feedforward)
     const double a1 = 12.0, a2 = 8.0;
-    const double u_max = {prof.j_nom} * (a1 * a2 * (rom_max - q) - (a1 + a2) * qd);
-    const double u_min = {prof.j_nom} * (-(a1 + a2) * qd - a1 * a2 * (q - rom_min));
-    if (u > u_max) {{ u = u_max; flags |= (1u << 1); }}
-    if (u < u_min) {{ u = u_min; flags |= (1u << 1); }}
+    const double u_max = ff_dyn + {prof.j_nom} * (a1 * a2 * (rom_max - q) - (a1 + a2) * qd);
+    const double u_min = ff_dyn + {prof.j_nom} * (-(a1 + a2) * qd - a1 * a2 * (q - rom_min));
+    if (u_min > u_max) {{
+      u = (q >= 0.5 * (rom_min + rom_max)) ? u_max : u_min;
+      flags |= (1u << 1);
+    }} else {{
+      if (u > u_max) {{ u = u_max; flags |= (1u << 1); }}
+      if (u < u_min) {{ u = u_min; flags |= (1u << 1); }}
+    }}
 
     const double max_step = max_rate * dt;
     if (std::fabs(u - prev_tau_) > max_step) {{
@@ -614,8 +638,18 @@ class {ctrl_name}MultiTerrainController {{
       flags |= (1u << 2);
     }}
     u = std::clamp(u, -max_tau, max_tau);
+    if (q >= rom_max && u > 0.0) {{ u = 0.0; flags |= (1u << 6); }}
+    else if (q <= rom_min && u < 0.0) {{ u = 0.0; flags |= (1u << 6); }}
     prev_tau_ = u;
     return u;
+  }}
+
+  bool clear_fault(bool sto_ok = true) noexcept {{
+    if (!sto_ok) return false;
+    latched_flags_ = 0u;
+    dob_z_ = 0.0;
+    prev_tau_ = 0.0;
+    return true;
   }}
 
  private:
@@ -624,6 +658,7 @@ class {ctrl_name}MultiTerrainController {{
   double blend_t_ = kBlendDurationS;
   double dob_z_ = 0.0;
   double prev_tau_ = 0.0;
+  uint32_t latched_flags_ = 0u;
 }};
 
 }}  // namespace gait_ctrl
@@ -675,6 +710,7 @@ typedef struct {{
   double blend_t;
   double dob_z;
   double prev_tau;
+  uint32_t latched_flags;
 }} {pfx}_state_t;
 
 static const double {pfx}_phase_grid[9] = {{ {phase_pts} }};
@@ -688,6 +724,15 @@ static inline void {pfx}_reset({pfx}_state_t* s) {{
   s->blend_t = 0.25;
   s->dob_z = 0.0;
   s->prev_tau = 0.0;
+  s->latched_flags = 0u;
+}}
+
+static inline int {pfx}_clear_fault({pfx}_state_t* s, int sto_ok) {{
+  if (!sto_ok) return 0;
+  s->latched_flags = 0u;
+  s->dob_z = 0.0;
+  s->prev_tau = 0.0;
+  return 1;
 }}
 
 static inline void {pfx}_set_terrain({pfx}_state_t* s, {pfx}_terrain_t next) {{
@@ -716,6 +761,14 @@ static inline double {pfx}_ref_rad(double phase_0_1, {pfx}_terrain_t mode) {{
 
 static inline double {pfx}_step({pfx}_state_t* s, double phase_0_1, double q, double qd, double dt, double cmd_age_s, uint32_t* flags) {{
   *flags = 0u;
+  if (!isfinite(phase_0_1) || !isfinite(q) || !isfinite(qd) ||
+      !isfinite(dt) || !isfinite(cmd_age_s) || dt <= 0.0 || dt > 0.05) {{
+    s->latched_flags |= 16u;
+    *flags = s->latched_flags | 32u;
+    s->dob_z = 0.0;
+    s->prev_tau = 0.0;
+    return 0.0;
+  }}
   const {pfx}_spec_t* tc = &{pfx}_terrains[(int)s->cur];
   const {pfx}_spec_t* tp = &{pfx}_terrains[(int)s->prev];
   s->blend_t += dt;
@@ -731,7 +784,20 @@ static inline double {pfx}_step({pfx}_state_t* s, double phase_0_1, double q, do
   double max_rate = {prof.max_rate_nm_s} * ((1.0 - alpha) * tp->torque_scale + alpha * tc->torque_scale);
 
   if (cmd_age_s > {prof.watchdog_s}) {{
-    *flags |= 1u;
+    s->latched_flags |= 1u;
+    *flags = s->latched_flags;
+    double wd = -{prof.safe_damping} * qd;
+    if (wd > max_tau) wd = max_tau;
+    if (wd < -max_tau) wd = -max_tau;
+    s->prev_tau = wd;
+    return wd;
+  }}
+  if (s->latched_flags != 0u) {{
+    *flags = s->latched_flags | 32u;
+    if ((s->latched_flags & 16u) != 0u) {{
+      s->prev_tau = 0.0;
+      return 0.0;
+    }}
     double wd = -{prof.safe_damping} * qd;
     if (wd > max_tau) wd = max_tau;
     if (wd < -max_tau) wd = -max_tau;
@@ -743,12 +809,18 @@ static inline double {pfx}_step({pfx}_state_t* s, double phase_0_1, double q, do
   double dz = -omega_q * s->dob_z + omega_q * (s->prev_tau + omega_q * {prof.j_nom} * qd - {prof.b_nom} * qd);
   s->dob_z += dz * dt;
   double d_hat = omega_q * {prof.j_nom} * qd - s->dob_z;
-  double u = kp * (q_ref - q) - kd * qd + {prof.m_l_g} * sin(q) + {prof.b_nom} * qd - 0.4 * d_hat;
+  double ff_dyn = {prof.m_l_g} * sin(q) + {prof.b_nom} * qd;
+  double u = kp * (q_ref - q) - kd * qd + ff_dyn - 0.4 * d_hat;
 
-  double u_max = {prof.j_nom} * (96.0 * (rom_max - q) - 20.0 * qd);
-  double u_min = {prof.j_nom} * (-20.0 * qd - 96.0 * (q - rom_min));
-  if (u > u_max) {{ u = u_max; *flags |= 2u; }}
-  if (u < u_min) {{ u = u_min; *flags |= 2u; }}
+  double u_max = ff_dyn + {prof.j_nom} * (96.0 * (rom_max - q) - 20.0 * qd);
+  double u_min = ff_dyn + {prof.j_nom} * (-20.0 * qd - 96.0 * (q - rom_min));
+  if (u_min > u_max) {{
+    u = (q >= 0.5 * (rom_min + rom_max)) ? u_max : u_min;
+    *flags |= 2u;
+  }} else {{
+    if (u > u_max) {{ u = u_max; *flags |= 2u; }}
+    if (u < u_min) {{ u = u_min; *flags |= 2u; }}
+  }}
 
   double max_step = max_rate * dt;
   double delta = u - s->prev_tau;
@@ -758,6 +830,8 @@ static inline double {pfx}_step({pfx}_state_t* s, double phase_0_1, double q, do
   }}
   if (u > max_tau) u = max_tau;
   if (u < -max_tau) u = -max_tau;
+  if (q >= rom_max && u > 0.0) {{ u = 0.0; *flags |= 64u; }}
+  else if (q <= rom_min && u < 0.0) {{ u = 0.0; *flags |= 64u; }}
   s->prev_tau = u;
   return u;
 }}

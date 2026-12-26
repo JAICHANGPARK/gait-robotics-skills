@@ -171,15 +171,47 @@ class TestAANAndSafety(unittest.TestCase):
 
         # Soft ROM virtual wall restoring torque near high stop
         sup.reset()
-        tau_w, flags_w = sup.filter(0.0, q_rad=lim.rom_max_rad, q_dot_rad_s=0.0, dt=0.1)
+        tau_w, flags_w = sup.filter(0.0, q_rad=lim.rom_max_rad, q_dot_rad_s=0.0, dt=0.02)
         self.assertLess(tau_w, 0.0)
         self.assertIn("SOFT_ROM_WALL_HIGH", flags_w)
 
-        # Watchdog damped fallback opposes motion
+        # Watchdog damped fallback opposes motion & latches until manual clear_fault()
         sup.reset()
-        tau_wd, flags_wd = sup.filter(20.0, q_rad=0.5, q_dot_rad_s=2.0, dt=0.1, cmd_age_s=0.05)
+        tau_wd, flags_wd = sup.filter(20.0, q_rad=0.5, q_dot_rad_s=2.0, dt=0.02, cmd_age_s=0.05)
         self.assertLess(tau_wd, 0.0)
         self.assertIn("WATCHDOG_DAMPED_FALLBACK", flags_wd)
+        self.assertTrue(sup.fault_latched)
+        tau_lat, flags_lat = sup.filter(20.0, q_rad=0.5, q_dot_rad_s=2.0, dt=0.02, cmd_age_s=0.0)
+        self.assertLess(tau_lat, 0.0)
+        self.assertIn("FAULT_LATCHED", flags_lat)
+        self.assertFalse(sup.clear_fault(sto_ok=False, cmd_torque_nm=0.0))
+        self.assertFalse(sup.clear_fault(sto_ok=True, cmd_torque_nm=10.0))
+        self.assertTrue(sup.clear_fault(sto_ok=True, cmd_torque_nm=0.0))
+        self.assertFalse(sup.fault_latched)
+
+        # NaN input -> immediate 0.0 Nm shutdown (never max torque!) + latch
+        tau_nan, flags_nan = sup.filter(float("nan"), q_rad=0.5, q_dot_rad_s=0.0, dt=0.01)
+        self.assertEqual(tau_nan, 0.0)
+        self.assertIn("NAN_INPUT_FAULT", flags_nan)
+        tau_after, flags_after = sup.filter(20.0, q_rad=0.5, q_dot_rad_s=0.0, dt=0.01)
+        self.assertEqual(tau_after, 0.0)
+        self.assertIn("FAULT_LATCHED", flags_after)
+        self.assertTrue(sup.clear_fault(sto_ok=True, cmd_torque_nm=0.0))
+
+        # dt overrun guard
+        tau_dt, flags_dt = sup.filter(10.0, q_rad=0.5, q_dot_rad_s=0.0, dt=0.25)
+        self.assertEqual(tau_dt, 0.0)
+        self.assertIn("DT_OVERRUN_FAULT", flags_dt)
+        self.assertTrue(sup.clear_fault(sto_ok=True, cmd_torque_nm=0.0))
+
+        # Hard ROM outward-torque block (never push past anatomical hard stop)
+        tau_hi, flags_hi = sup.filter(40.0, q_rad=lim.rom_max_rad, q_dot_rad_s=0.0, dt=0.01)
+        self.assertLessEqual(tau_hi, 0.0)
+        self.assertIn("HARD_ROM_CLAMP_HIGH", flags_hi)
+        sup.reset()
+        tau_lo, flags_lo = sup.filter(-40.0, q_rad=lim.rom_min_rad, q_dot_rad_s=0.0, dt=0.01)
+        self.assertGreaterEqual(tau_lo, 0.0)
+        self.assertIn("HARD_ROM_CLAMP_LOW", flags_lo)
 
     def test_cbf_rom_forward_invariance(self) -> None:
         # Simulate aggressive torque pushing joint toward rom_max=1.65 rad

@@ -84,6 +84,9 @@ struct {spec.name}Flags {{
   static constexpr uint32_t kCbfIntervened    = (1u << 1);
   static constexpr uint32_t kSlewLimited      = (1u << 2);
   static constexpr uint32_t kTorqueClamped    = (1u << 3);
+  static constexpr uint32_t kInvalidInput     = (1u << 4);
+  static constexpr uint32_t kFaultLatched     = (1u << 5);
+  static constexpr uint32_t kHardRomClamp     = (1u << 6);
 }};
 
 class {spec.name}Controller {{
@@ -92,7 +95,20 @@ class {spec.name}Controller {{
     dob_z_ = 0.0;
     prev_tau_ = 0.0;
     last_d_hat_ = 0.0;
+    fault_latched_ = false;
+    latched_flags_ = 0u;
   }}
+
+  bool clear_fault(bool sto_ok = true) noexcept {{
+    if (!sto_ok) return false;
+    fault_latched_ = false;
+    latched_flags_ = 0u;
+    dob_z_ = 0.0;
+    prev_tau_ = 0.0;
+    return true;
+  }}
+
+  bool is_fault_latched() const noexcept {{ return fault_latched_; }}
 
   double last_disturbance_nm() const noexcept {{ return last_d_hat_; }}
 
@@ -100,9 +116,32 @@ class {spec.name}Controller {{
               double tau_ff, double dt, double cmd_age_s,
               uint32_t& flags) noexcept {{
     flags = 0u;
+    // 0. Non-finite / dt range guard (prevents NaN bypass & DOB blow-up)
+    if (!std::isfinite(q) || !std::isfinite(q_dot) || !std::isfinite(q_d) ||
+        !std::isfinite(q_d_dot) || !std::isfinite(tau_ff) || !std::isfinite(dt) ||
+        !std::isfinite(cmd_age_s) || dt <= 0.0 || dt > kMaxDtS) {{
+      fault_latched_ = true;
+      latched_flags_ |= {spec.name}Flags::kInvalidInput;
+      flags = latched_flags_ | {spec.name}Flags::kFaultLatched;
+      dob_z_ = 0.0;
+      prev_tau_ = 0.0;
+      return 0.0;
+    }}
+
     if (cmd_age_s > kWatchdogS) {{
-      flags |= {spec.name}Flags::kWatchdogFallback;
-      return finalize(-kSafeDamping * q_dot, dt, flags);
+      fault_latched_ = true;
+      latched_flags_ |= {spec.name}Flags::kWatchdogFallback;
+      flags = latched_flags_;
+      return finalize(-kSafeDamping * q_dot, dt, q, flags);
+    }}
+
+    if (fault_latched_) {{
+      flags = latched_flags_ | {spec.name}Flags::kFaultLatched;
+      if ((latched_flags_ & {spec.name}Flags::kInvalidInput) != 0u) {{
+        prev_tau_ = 0.0;
+        return 0.0;
+      }}
+      return finalize(-kSafeDamping * q_dot, dt, q, flags);
     }}
 
     // Velocity-form Q-filter Disturbance Observer (Ohnishi 1996 / Kong 2009)
@@ -114,36 +153,50 @@ class {spec.name}Controller {{
     // Gravity + smooth Coulomb/viscous friction feedforward
     const double g_ff = kMLG * std::sin(q);
     const double f_ff = kBNom * q_dot + kCoulombNm * std::tanh(q_dot / 0.05);
+    const double ff_dyn = g_ff + f_ff;
 
     // Impedance + feedforward - estimated disturbance
     const double u_imp = kKp * (q_d - q) + kKd * (q_d_dot - q_dot) + tau_ff;
-    double u = u_imp + g_ff + f_ff - 0.5 * last_d_hat_;
+    double u = u_imp + ff_dyn - 0.5 * last_d_hat_;
 
-    // 2nd-order Ames (2019) HOCBF ROM invariance filter
+    // 2nd-order Ames (2019) HOCBF ROM invariance filter with gravity + friction feedforward
     const double u_max_cbf =
-        kJNom * (kCbfA1 * kCbfA2 * (kRomMax - q) - (kCbfA1 + kCbfA2) * q_dot);
+        ff_dyn + kJNom * (kCbfA1 * kCbfA2 * (kRomMax - q) - (kCbfA1 + kCbfA2) * q_dot);
     const double u_min_cbf =
-        kJNom * (-(kCbfA1 + kCbfA2) * q_dot - kCbfA1 * kCbfA2 * (q - kRomMin));
-    const double u_cbf = std::clamp(u, u_min_cbf, u_max_cbf);
-    if (std::abs(u_cbf - u) > 1e-9) {{
+        ff_dyn + kJNom * (-(kCbfA1 + kCbfA2) * q_dot - kCbfA1 * kCbfA2 * (q - kRomMin));
+    double u_cbf;
+    if (u_min_cbf > u_max_cbf) {{
+      u_cbf = (q >= 0.5 * (kRomMin + kRomMax)) ? u_max_cbf : u_min_cbf;
       flags |= {spec.name}Flags::kCbfIntervened;
+    }} else {{
+      u_cbf = std::clamp(u, u_min_cbf, u_max_cbf);
+      if (std::abs(u_cbf - u) > 1e-9) {{
+        flags |= {spec.name}Flags::kCbfIntervened;
+      }}
     }}
     u = u_cbf;
 
-    return finalize(u, dt, flags);
+    return finalize(u, dt, q, flags);
   }}
 
  private:
-  double finalize(double tau, double dt, uint32_t& flags) noexcept {{
+  double finalize(double tau, double dt, double q, uint32_t& flags) noexcept {{
     const double max_step = kMaxRateNmS * dt;
     const double delta = tau - prev_tau_;
     if (std::abs(delta) > max_step) {{
       flags |= {spec.name}Flags::kSlewLimited;
       tau = prev_tau_ + std::copysign(max_step, delta);
     }}
-    const double clamped = std::clamp(tau, -kMaxTorqueNm, kMaxTorqueNm);
+    double clamped = std::clamp(tau, -kMaxTorqueNm, kMaxTorqueNm);
     if (clamped != tau) {{
       flags |= {spec.name}Flags::kTorqueClamped;
+    }}
+    if (q >= kRomMax && clamped > 0.0) {{
+      clamped = 0.0;
+      flags |= {spec.name}Flags::kHardRomClamp;
+    }} else if (q <= kRomMin && clamped < 0.0) {{
+      clamped = 0.0;
+      flags |= {spec.name}Flags::kHardRomClamp;
     }}
     prev_tau_ = clamped;
     return clamped;
@@ -162,12 +215,15 @@ class {spec.name}Controller {{
   static constexpr double kMaxRateNmS  = {spec.max_rate_nm_s};
   static constexpr double kSafeDamping = {spec.safe_damping};
   static constexpr double kWatchdogS   = {spec.watchdog_s};
+  static constexpr double kMaxDtS      = 0.05;
   static constexpr double kCbfA1       = {spec.cbf_alpha1};
   static constexpr double kCbfA2       = {spec.cbf_alpha2};
 
   double dob_z_ = 0.0;
   double prev_tau_ = 0.0;
   double last_d_hat_ = 0.0;
+  bool fault_latched_ = false;
+  uint32_t latched_flags_ = 0u;
 }};
 
 }}  // namespace gait_ctrl
@@ -187,15 +243,19 @@ def generate_c99_header(spec: ControllerSpec) -> str:
 #include <math.h>
 #include <stdint.h>
 
-#define {spec.name.upper()}_FLAG_WATCHDOG (1u << 0)
-#define {spec.name.upper()}_FLAG_CBF      (1u << 1)
-#define {spec.name.upper()}_FLAG_SLEW     (1u << 2)
-#define {spec.name.upper()}_FLAG_CLAMP    (1u << 3)
+#define {spec.name.upper()}_FLAG_WATCHDOG   (1u << 0)
+#define {spec.name.upper()}_FLAG_CBF        (1u << 1)
+#define {spec.name.upper()}_FLAG_SLEW       (1u << 2)
+#define {spec.name.upper()}_FLAG_CLAMP      (1u << 3)
+#define {spec.name.upper()}_FLAG_INVALID    (1u << 4)
+#define {spec.name.upper()}_FLAG_LATCHED    (1u << 5)
+#define {spec.name.upper()}_FLAG_HARD_ROM   (1u << 6)
 
 typedef struct {{
   double dob_z;
   double prev_tau;
   double last_d_hat;
+  uint32_t latched_flags;
 }} {prefix}_state_t;
 
 static inline double {prefix}_clamp(double v, double lo, double hi) {{
@@ -208,10 +268,19 @@ static inline void {prefix}_reset({prefix}_state_t* st) {{
   st->dob_z = 0.0;
   st->prev_tau = 0.0;
   st->last_d_hat = 0.0;
+  st->latched_flags = 0u;
+}}
+
+static inline int {prefix}_clear_fault({prefix}_state_t* st, int sto_ok) {{
+  if (!sto_ok) return 0;
+  st->latched_flags = 0u;
+  st->dob_z = 0.0;
+  st->prev_tau = 0.0;
+  return 1;
 }}
 
 static inline double {prefix}_finalize({prefix}_state_t* st, double tau,
-                                       double dt, uint32_t* flags) {{
+                                       double dt, double q, uint32_t* flags) {{
   const double max_step = {spec.max_rate_nm_s} * dt;
   const double delta = tau - st->prev_tau;
   if (fabs(delta) > max_step) {{
@@ -219,9 +288,16 @@ static inline double {prefix}_finalize({prefix}_state_t* st, double tau,
     tau = st->prev_tau + copysign(max_step, delta);
   }}
   {{
-    const double clamped = {prefix}_clamp(tau, -{spec.max_torque_nm}, {spec.max_torque_nm});
+    double clamped = {prefix}_clamp(tau, -{spec.max_torque_nm}, {spec.max_torque_nm});
     if (clamped != tau) {{
       *flags |= {spec.name.upper()}_FLAG_CLAMP;
+    }}
+    if (q >= {spec.rom_max_rad} && clamped > 0.0) {{
+      clamped = 0.0;
+      *flags |= {spec.name.upper()}_FLAG_HARD_ROM;
+    }} else if (q <= {spec.rom_min_rad} && clamped < 0.0) {{
+      clamped = 0.0;
+      *flags |= {spec.name.upper()}_FLAG_HARD_ROM;
     }}
     st->prev_tau = clamped;
     return clamped;
@@ -240,9 +316,29 @@ static inline double {prefix}_step({prefix}_state_t* st,
   const double a2 = {spec.cbf_alpha2};
   *flags = 0u;
 
+  if (!isfinite(q) || !isfinite(q_dot) || !isfinite(q_d) ||
+      !isfinite(q_d_dot) || !isfinite(tau_ff) || !isfinite(dt) ||
+      !isfinite(cmd_age_s) || dt <= 0.0 || dt > 0.05) {{
+    st->latched_flags |= {spec.name.upper()}_FLAG_INVALID;
+    *flags = st->latched_flags | {spec.name.upper()}_FLAG_LATCHED;
+    st->dob_z = 0.0;
+    st->prev_tau = 0.0;
+    return 0.0;
+  }}
+
   if (cmd_age_s > {spec.watchdog_s}) {{
-    *flags |= {spec.name.upper()}_FLAG_WATCHDOG;
-    return {prefix}_finalize(st, -{spec.safe_damping} * q_dot, dt, flags);
+    st->latched_flags |= {spec.name.upper()}_FLAG_WATCHDOG;
+    *flags = st->latched_flags;
+    return {prefix}_finalize(st, -{spec.safe_damping} * q_dot, dt, q, flags);
+  }}
+
+  if (st->latched_flags != 0u) {{
+    *flags = st->latched_flags | {spec.name.upper()}_FLAG_LATCHED;
+    if ((st->latched_flags & {spec.name.upper()}_FLAG_INVALID) != 0u) {{
+      st->prev_tau = 0.0;
+      return 0.0;
+    }}
+    return {prefix}_finalize(st, -{spec.safe_damping} * q_dot, dt, q, flags);
   }}
 
   {{
@@ -255,17 +351,24 @@ static inline double {prefix}_step({prefix}_state_t* st,
   {{
     const double g_ff = {spec.m_l_g} * sin(q);
     const double f_ff = b_nom * q_dot + {spec.coulomb_nm} * tanh(q_dot / 0.05);
+    const double ff_dyn = g_ff + f_ff;
     const double u_imp = {spec.kp_base} * (q_d - q) + {spec.kd_base} * (q_d_dot - q_dot) + tau_ff;
-    double u = u_imp + g_ff + f_ff - 0.5 * st->last_d_hat;
+    double u = u_imp + ff_dyn - 0.5 * st->last_d_hat;
 
-    const double u_max_cbf = j_nom * (a1 * a2 * ({spec.rom_max_rad} - q) - (a1 + a2) * q_dot);
-    const double u_min_cbf = j_nom * (-(a1 + a2) * q_dot - a1 * a2 * (q - {spec.rom_min_rad}));
-    const double u_cbf = {prefix}_clamp(u, u_min_cbf, u_max_cbf);
-    if (fabs(u_cbf - u) > 1e-9) {{
+    const double u_max_cbf = ff_dyn + j_nom * (a1 * a2 * ({spec.rom_max_rad} - q) - (a1 + a2) * q_dot);
+    const double u_min_cbf = ff_dyn + j_nom * (-(a1 + a2) * q_dot - a1 * a2 * (q - {spec.rom_min_rad}));
+    double u_cbf;
+    if (u_min_cbf > u_max_cbf) {{
+      u_cbf = (q >= 0.5 * ({spec.rom_min_rad} + {spec.rom_max_rad})) ? u_max_cbf : u_min_cbf;
       *flags |= {spec.name.upper()}_FLAG_CBF;
+    }} else {{
+      u_cbf = {prefix}_clamp(u, u_min_cbf, u_max_cbf);
+      if (fabs(u_cbf - u) > 1e-9) {{
+        *flags |= {spec.name.upper()}_FLAG_CBF;
+      }}
     }}
     u = u_cbf;
-    return {prefix}_finalize(st, u, dt, flags);
+    return {prefix}_finalize(st, u, dt, q, flags);
   }}
 }}
 

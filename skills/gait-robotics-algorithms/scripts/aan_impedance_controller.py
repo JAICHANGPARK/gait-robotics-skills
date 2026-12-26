@@ -30,6 +30,7 @@ class SafetyLimits:
     max_velocity_rad_s: float = 6.0
     safe_damping_nm_s_rad: float = 4.0
     watchdog_timeout_s: float = 0.008
+    dt_max_s: float = 0.05
 
 
 class SafetySupervisor:
@@ -38,9 +39,29 @@ class SafetySupervisor:
     def __init__(self, limits: SafetyLimits | None = None) -> None:
         self.limits = limits or SafetyLimits()
         self.prev_torque_nm: float = 0.0
+        self.fault_latched: bool = False
+        self.latched_reasons: List[str] = []
 
     def reset(self) -> None:
         self.prev_torque_nm = 0.0
+        self.fault_latched = False
+        self.latched_reasons = []
+
+    def clear_fault(self, sto_ok: bool = True, cmd_torque_nm: float = 0.0) -> bool:
+        """Manually clear latched faults only when STO is closed and command torque is ~0."""
+        if not sto_ok or not math.isfinite(cmd_torque_nm) or abs(cmd_torque_nm) > 0.5:
+            return False
+        self.fault_latched = False
+        self.latched_reasons = []
+        self.prev_torque_nm = 0.0
+        return True
+
+    def _latch(self, reason: str, flags: List[str]) -> None:
+        self.fault_latched = True
+        if reason not in self.latched_reasons:
+            self.latched_reasons.append(reason)
+        if reason not in flags:
+            flags.append(reason)
 
     def filter(
         self,
@@ -49,19 +70,48 @@ class SafetySupervisor:
         q_dot_rad_s: float,
         dt: float,
         cmd_age_s: float = 0.0,
+        sto_ok: bool = True,
     ) -> Tuple[float, List[str]]:
         """Apply safety checks and return (safe_torque_nm, active_flags)."""
-        if dt <= 0.0:
+        if math.isfinite(dt) and dt <= 0.0:
             raise ValueError("dt must be positive")
 
         flags: List[str] = []
         lim = self.limits
 
-        # 1. Watchdog timeout -> safe viscous damped fallback
+        # 0. Non-finite (NaN/Inf) input guard -> immediate latched zero-torque shutdown
+        if not all(math.isfinite(v) for v in (cmd_torque_nm, q_rad, q_dot_rad_s, dt, cmd_age_s)):
+            self._latch("NAN_INPUT_FAULT", flags)
+            self.prev_torque_nm = 0.0
+            return 0.0, flags
+
+        # 0b. Control-loop dt overrun guard -> latch fault (prevents integrator/DOB blow-up)
+        if dt > lim.dt_max_s:
+            self._latch("DT_OVERRUN_FAULT", flags)
+            self.prev_torque_nm = 0.0
+            return 0.0, flags
+
+        # 0c. Hardware STO open -> immediate latched zero-torque shutdown
+        if not sto_ok:
+            self._latch("STO_OPEN_FAULT", flags)
+            self.prev_torque_nm = 0.0
+            return 0.0, flags
+
+        # 1. Watchdog timeout -> latched safe viscous damped fallback
         if cmd_age_s > lim.watchdog_timeout_s:
-            flags.append("WATCHDOG_DAMPED_FALLBACK")
+            self._latch("WATCHDOG_DAMPED_FALLBACK", flags)
             tau = -lim.safe_damping_nm_s_rad * q_dot_rad_s
-            return self._apply_limits(tau, dt, flags)
+            return self._apply_limits(tau, dt, flags, q_rad)
+
+        # 1b. Persistent fault latch until explicit clear_fault()/reset()
+        if self.fault_latched:
+            flags.append("FAULT_LATCHED")
+            flags.extend(r for r in self.latched_reasons if r not in flags)
+            if any(r in self.latched_reasons for r in ("NAN_INPUT_FAULT", "DT_OVERRUN_FAULT", "STO_OPEN_FAULT")):
+                self.prev_torque_nm = 0.0
+                return 0.0, flags
+            tau = -lim.safe_damping_nm_s_rad * q_dot_rad_s
+            return self._apply_limits(tau, dt, flags, q_rad)
 
         tau = cmd_torque_nm
 
@@ -81,9 +131,9 @@ class SafetySupervisor:
             flags.append("SOFT_ROM_WALL_HIGH")
             tau -= lim.soft_wall_stiffness * (q_rad - high_wall)
 
-        return self._apply_limits(tau, dt, flags)
+        return self._apply_limits(tau, dt, flags, q_rad)
 
-    def _apply_limits(self, tau: float, dt: float, flags: List[str]) -> Tuple[float, List[str]]:
+    def _apply_limits(self, tau: float, dt: float, flags: List[str], q_rad: float = 0.0) -> Tuple[float, List[str]]:
         lim = self.limits
         max_delta = lim.max_torque_rate_nm_s * dt
         delta = tau - self.prev_torque_nm
@@ -94,6 +144,14 @@ class SafetySupervisor:
         clamped = max(-lim.max_torque_nm, min(lim.max_torque_nm, tau))
         if clamped != tau:
             flags.append("TORQUE_CLAMPED")
+
+        # 4. Hard ROM outward-torque block (never push joint past anatomical hard stop)
+        if q_rad >= lim.rom_max_rad and clamped > 0.0:
+            clamped = 0.0
+            flags.append("HARD_ROM_CLAMP_HIGH")
+        elif q_rad <= lim.rom_min_rad and clamped < 0.0:
+            clamped = 0.0
+            flags.append("HARD_ROM_CLAMP_LOW")
 
         self.prev_torque_nm = clamped
         return clamped, flags
@@ -212,23 +270,30 @@ def cbf_rom_safety_filter(
     inertia_kg_m2: float = 0.15,
     alpha1: float = 12.0,
     alpha2: float = 8.0,
+    ff_torque_nm: float = 0.0,
 ) -> Tuple[float, bool]:
     """2nd-order High-Order Control Barrier Function (Ames et al., 2019) ROM filter.
 
-    Enforces forward invariance of [rom_min_rad, rom_max_rad] under I * q_ddot = u
-    via minimally invasive torque projection:
-      h_ddot + (alpha1 + alpha2) * h_dot + alpha1 * alpha2 * h >= 0.
+    Enforces forward invariance of [rom_min_rad, rom_max_rad] under I * q_ddot = u - ff_torque_nm
+    (gravity + friction/damping compensation) via minimally invasive torque projection.
     Returns (safe_torque_nm, intervened).
     """
     if inertia_kg_m2 <= 0.0 or rom_min_rad >= rom_max_rad:
         raise ValueError("Invalid inertia or ROM bounds")
+    if not all(math.isfinite(v) for v in (u_nom_nm, q_rad, q_dot_rad_s, ff_torque_nm)):
+        return 0.0, True
 
-    u_max_cbf = inertia_kg_m2 * (
+    u_max_cbf = ff_torque_nm + inertia_kg_m2 * (
         alpha1 * alpha2 * (rom_max_rad - q_rad) - (alpha1 + alpha2) * q_dot_rad_s
     )
-    u_min_cbf = inertia_kg_m2 * (
+    u_min_cbf = ff_torque_nm + inertia_kg_m2 * (
         -(alpha1 + alpha2) * q_dot_rad_s - alpha1 * alpha2 * (q_rad - rom_min_rad)
     )
+    if u_min_cbf > u_max_cbf:
+        # Infeasible corridor (e.g., high velocity near boundary): always restore toward ROM center
+        q_mid = 0.5 * (rom_min_rad + rom_max_rad)
+        u_safe = u_max_cbf if q_rad >= q_mid else u_min_cbf
+        return u_safe, True
     u_safe = max(u_min_cbf, min(u_max_cbf, u_nom_nm))
     return u_safe, (abs(u_safe - u_nom_nm) > 1e-9)
 

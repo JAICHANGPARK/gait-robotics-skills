@@ -131,22 +131,36 @@ int main() {
   gait_ctrl::IncompleteQddHipController ctrl;
   ctrl.reset();
   uint32_t flags = 0;
-  // Watchdog test
+  // Watchdog test + fault latch persistence + manual clear
   double u_wd = ctrl.step(0.5, 2.0, 0.5, 0.0, 0.0, 0.01, 0.05, flags);
   assert((flags & gait_ctrl::IncompleteQddHipFlags::kWatchdogFallback) != 0u);
   assert(u_wd < 0.0);
-  // CBF test near upper ROM (1.20 rad)
+  assert(ctrl.is_fault_latched());
+  double u_lat = ctrl.step(0.5, 2.0, 0.5, 0.0, 0.0, 0.01, 0.0, flags);
+  assert((flags & gait_ctrl::IncompleteQddHipFlags::kFaultLatched) != 0u && u_lat < 0.0);
+  assert(!ctrl.clear_fault(false));
+  assert(ctrl.clear_fault(true));
+  // NaN input -> 0.0 Nm + latched shutdown
+  double u_nan = ctrl.step(NAN, 0.0, 0.5, 0.0, 0.0, 0.001, 0.0, flags);
+  assert(u_nan == 0.0 && (flags & gait_ctrl::IncompleteQddHipFlags::kInvalidInput) != 0u);
+  assert(ctrl.clear_fault(true));
+  // CBF test near upper ROM (1.20 rad) using real gravity/friction-loaded plant
   ctrl.reset();
   double q = 1.0, qd = 2.0;
   bool cbf_hit = false;
   for (int i = 0; i < 600; ++i) {
     double u = ctrl.step(q, qd, 1.8, 0.0, 10.0, 0.001, 0.0, flags);
     if (flags & gait_ctrl::IncompleteQddHipFlags::kCbfIntervened) cbf_hit = true;
-    qd += (u / 0.15) * 0.001;
+    double ff = 8.0 * std::sin(q) + 0.25 * qd + 0.2 * std::tanh(qd / 0.05);
+    qd += ((u - ff) / 0.15) * 0.001;
     q += qd * 0.001;
   }
   assert(cbf_hit);
-  assert(q <= 1.25);
+  assert(q <= 1.21);
+  // Hard ROM outward-torque block at upper stop
+  ctrl.reset();
+  double u_hr = ctrl.step(1.20, 0.0, 1.8, 0.0, 30.0, 0.001, 0.0, flags);
+  assert(u_hr <= 0.0);
   return 0;
 }
 """,

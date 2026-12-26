@@ -111,6 +111,17 @@ static inline void gait_foc_svpwm(
     *dc = fmaxf(0.03f, fminf(0.97f, 0.5f + (vc + v_offset) * inv_vbus));
 }}
 
+static inline bool gait_foc_clear_faults(GaitFocState *st, bool sto_ok, float iq_ref) {{
+    /* Manual fault clear ONLY when hardware STO is closed and iq_ref is safely ~0 A. */
+    if (!sto_ok || !isfinite(iq_ref) || fabsf(iq_ref) >= 0.01f) {{
+        return false;
+    }}
+    st->fault_flags = GAIT_FAULT_NONE;
+    st->int_d = 0.0f;
+    st->int_q = 0.0f;
+    return true;
+}}
+
 static inline GaitFocOut gait_foc_step(
     GaitFocState *st,
     float ia, float ib, float theta_e,
@@ -121,7 +132,7 @@ static inline GaitFocOut gait_foc_step(
 
     if (!isfinite(ia) || !isfinite(ib) || !isfinite(theta_e) ||
         !isfinite(v_bus) || !isfinite(temp_c) || !isfinite(iq_ref) ||
-        !isfinite(dt) || dt <= 0.0f) {{
+        !isfinite(dt) || dt <= 0.0f || dt > 0.01f) {{
         faults |= GAIT_FAULT_NAN;
     }} else {{
         if (!sto_ok) {{ faults |= GAIT_FAULT_STO_OPEN; }}
@@ -135,13 +146,18 @@ static inline GaitFocOut gait_foc_step(
         if (v_bus >= st->v_clamp_v) {{ out.brake_chopper_on = true; }}
     }}
 
-    st->fault_flags = faults;
-    out.fault_flags = faults;
-    if (faults != GAIT_FAULT_NONE) {{
+    /* Latch all faults persistently until explicit gait_foc_clear_faults()! */
+    st->fault_flags |= faults;
+    out.fault_flags = st->fault_flags;
+    if (st->fault_flags != GAIT_FAULT_NONE) {{
         st->int_d = 0.0f;
         st->int_q = 0.0f;
+        out.pwm_enabled = false;
         return out;
     }}
+
+    /* Clamp commanded q-axis current to rated phase peak limit */
+    iq_ref = fmaxf(-st->i_max_a, fminf(st->i_max_a, iq_ref));
 
     float id = 0.0f, iq = 0.0f;
     gait_foc_clarke_park(ia, ib, theta_e, &id, &iq);
