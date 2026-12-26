@@ -51,6 +51,7 @@ Hardware engineering runbook beneath [gait-robot-electronics-firmware](../gait-r
 - [references/02-bldc-motor-driver-circuit-design.md](./references/02-bldc-motor-driver-circuit-design.md) — MOSFET loss & thermal equations, gate drive, bootstrap, dead-time, Kelvin shunt, DC-link, brake chopper, STO, and holding-brake drivers.
 - [references/03-pcb-layout-stackup-emc-and-kicad-spice.md](./references/03-pcb-layout-stackup-emc-and-kicad-spice.md) — 4/6-layer stackups, IPC-2221 formulas, thermal vias, EMI/star ground, `2×MOPP` isolation slots, and KiCad/Ngspice hand-off.
 - [references/04-pcb-thermal-and-ai-artwork-pipeline.md](./references/04-pcb-thermal-and-ai-artwork-pipeline.md) — Transient **Cauer RC** electro-thermal modeling, **IPC-2152** plane-assisted copper, thermal via matrices, **IEC 60601-1 `41°C / 43°C`** skin limits, and modern **AI PCB artwork** (**Quilter, Flux.ai, DeepPCB, JITX, atopile, KiCad 9 IPC API, FreeRouting**).
+- [references/05-motor-driver-matching-and-full-schematic.md](./references/05-motor-driver-matching-and-full-schematic.md) — 5-point **motor-to-driver matching** (Back-EMF, PWM ripple, current, bus/encoder, STO/brake), COTS vs custom drivers, and **7-block 3-phase BLDC schematic** architecture.
 
 ## 4. Executable Scripts
 
@@ -64,6 +65,8 @@ All scripts use **Python 3 standard library only**.
 | [scripts/pcb_thermal_simulator.py](./scripts/pcb_thermal_simulator.py) | 4-node **Cauer RC** transient thermal sim (`T_j/T_c/T_pcb/T_skin`), `R_DS(on)(T_j)`, thermal vias, **IPC-2152**, **IEC 60601-1 `41/43°C`**, throttling & Ngspice `.cir` | `python3 scripts/pcb_thermal_simulator.py --demo` |
 | [scripts/ai_pcb_artwork_planner.py](./scripts/ai_pcb_artwork_planner.py) | Hybrid **AI PCB artwork** constraint planner (**Quilter/DeepPCB/Flux/atopile/KiCad 9 IPC/FreeRouting**) & `.ato` starter exporter | `python3 scripts/ai_pcb_artwork_planner.py --demo` |
 | [scripts/test_pcb_thermal_and_ai_artwork.py](./scripts/test_pcb_thermal_and_ai_artwork.py) | Unit tests for thermal via monotonicity, throttling, Cauer `.cir` export, AI eligibility & FreeRouting/2×MOPP guardrails | `python3 -m unittest -v scripts/test_pcb_thermal_and_ai_artwork.py` |
+| [scripts/motor_driver_matcher_and_schematic.py](./scripts/motor_driver_matcher_and_schematic.py) | Matches motors to COTS/custom drivers (Back-EMF, PWM ripple, STO/brake) and exports **7-block schematic package** (`.json`, `.mmd`, `.csv`, `.kicad_sch`) | `python3 scripts/motor_driver_matcher_and_schematic.py --demo` |
+| [scripts/test_motor_driver_matcher.py](./scripts/test_motor_driver_matcher.py) | Unit tests for low-inductance `20 vs 80 kHz` ripple, SCI COTS matching, undervoltage flag & balanced `.kicad_sch` export | `python3 -m unittest -v scripts/test_motor_driver_matcher.py` |
 
 ## 5. Hard Hardware & PCB Fabrication Checklist
 

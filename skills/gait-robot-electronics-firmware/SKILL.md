@@ -55,6 +55,8 @@ All scripts use **Python 3 standard library only**.
 | [scripts/canfd_bus_budget.py](./scripts/canfd_bus_budget.py) | CAN-FD (1/5 Mbps) & EtherCAT (100 Mbps) cycle latency and bus utilization calculator | `python3 scripts/canfd_bus_budget.py --demo` |
 | [scripts/power_thermal_budget.py](./scripts/power_thermal_budget.py) | System power tree, regen chopper sizing, and junction/skin thermal network checker | `python3 scripts/power_thermal_budget.py --demo` |
 | [scripts/test_electronics_firmware.py](./scripts/test_electronics_firmware.py) | Unit tests for FOC convergence, regen clamp, bus overload detection, and thermal limits | `python3 -m unittest -v scripts/test_electronics_firmware.py` |
+| [scripts/foc_driver_c99_codegen.py](./scripts/foc_driver_c99_codegen.py) | Generates zero-heap **C99 3-phase FOC + SVPWM + STO/OCP/OVP/UVP/OTEMP** firmware header (`foc_motor_driver.h`) | `python3 scripts/foc_driver_c99_codegen.py --v-bus 48 --i-max 50 --out-dir ./fw_out` |
+| [scripts/test_foc_c99_codegen.py](./scripts/test_foc_c99_codegen.py) | Live **`clang -std=c99 -Wall -Wextra -Werror`** compile & fault-matrix tests (STO/OCP/OVP/chopper/NaN) | `python3 -m unittest -v scripts/test_foc_c99_codegen.py` |
 
 ## 5. Hard Electrical Safety Checklist
 
