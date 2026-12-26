@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.22.0-06B6D4?style=flat-square" alt="Version v1.22.0" />
+  <img src="https://img.shields.io/badge/version-v1.23.0-06B6D4?style=flat-square" alt="Version v1.23.0" />
   <img src="https://img.shields.io/badge/skills-15%20Full--Stack-0EA5E9?style=flat-square" alt="15 Full-Stack Skills" />
   <img src="https://img.shields.io/badge/tests-137%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="137 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
@@ -31,22 +31,35 @@
 
 ---
 
-## 实时 MuJoCo 3D 与机载 RGB-D 视觉演示
+## 实时临床 3D 仿真演示
 
-<table>
-  <tr>
-    <th align="center">100 kg 完全截瘫（SCI）12-DOF 物理仿真</th>
-    <th align="center">机载 RGB-D 相机与楼梯深度识别</th>
-  </tr>
-  <tr>
-    <td align="center"><img src="assets/demo_mujoco_3d_sim.gif" alt="100 kg SCI 12-DOF MuJoCo 3D Simulation" width="430" /></td>
-    <td align="center"><img src="assets/demo_vision_rgbd_stairs.gif" alt="Live Onboard RGB-D Stair Detection" width="430" /></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>主动屈膝平衡 · <code>+80 N</code> 推力恢复 · <code>&lt; 1 ms</code> 抱闸锁定 (<code>GRF 697.6 / 697.5 N</code>)</sub></td>
-    <td align="center"><sub>第三人称 + <code>ego_rgbd_cam</code> RGB + 深度: <code>stair_ascent (94%)</code>, <code>踏步高 0.17 m</code>, <code>距离 0.89 m</code></sub></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="assets/demo_wearable_clinical_rehab.gif" alt="102 kg 穿戴式 12-DOF 临床康复外骨骼 + 左右物理治疗师陪同保护 3D 仿真" width="860" />
+</p>
+<p align="center">
+  <sub><strong>使用本技能套件即可完成完整的产品级 3D 临床仿真</strong>：Blender PBR 穿戴式外骨骼 + <strong>左右物理治疗师陪同保护</strong> + 全流程训练（<strong>坐姿穿戴 → 起立 → 深蹲肌力训练 → 坐下 → 4类步态障碍定制步行训练</strong>）+ 实时 3D 轨迹线与关节角/GRF 遥测曲线。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_circuit_pcb_artwork.gif" alt="7 模块电机驱动原理图、6 层 3oz 环形 PCB 版图与 Cauer RC 热分析" width="840" />
+</p>
+<p align="center">
+  <sub><strong>电路设计 · 6 层 3 oz PCB 版图 · 热/电气验证</strong>：7 模块 BLDC 驱动器（<code>DRV8353RS + 6× OptiMOS6 100V + STM32G474</code>）→ 6 层中空环形 PCB 版图扫描（<code>16× VIPPO</code>、<code>IPC-2221</code>、高 di/dt 锁定 + AI 布线）→ FOC 15 A 阶跃、52 V 再生钳位与 4 工况 Cauer RC 热分析（<code>IEC 60601-1 T_skin ≤ 41°C PASS</code>）。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_hardware_enclosure_cad.gif" alt="Blender PBR 3D 机械硬件与 IP54 外壳爆炸图 DFA CAD" width="840" />
+</p>
+<p align="center">
+  <sub><strong>3D 硬件与 IP54 外壳设计（Blender PBR 爆炸图 DFA）</strong>：CNC <code>Al 7075-T651</code> + PC/ABS 关节环形驱动外壳（<code>Ø90×23.6 mm</code>，<code>85.6 g</code>，<code>73 s</code> DFA）与注塑 <code>UL 94 V-0 PC/ABS</code> 骨盆 15S4P 背板仓（<code>147×112×33.5 mm</code>，<code>165.8 g</code>，<code>11/11 DFM/DFA PASS</code>）。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_vision_rgbd_stairs.gif" alt="机载 RGB-D 相机与楼梯深度识别" width="520" />
+</p>
+<p align="center">
+  <sub><strong>机载 RGB-D 相机与楼梯深度识别</strong>：第三人称 + <code>ego_rgbd_cam</code> RGB + 深度 — <code>stair_ascent (94%)</code>, <code>踏步高 0.17 m</code>, <code>距离 0.89 m</code></sub>
+</p>
 
 ---
 
@@ -155,7 +168,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文档 | 内容摘要 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 15 项技能官方规范（`v1.22.0`）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 15 项技能官方规范（`v1.23.0`）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、卒中（Mehrholz 2020）、帕金森冻结步态（Kim 2024 *Nature Medicine*）、脑瘫蹲伏步态（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**人机界面损耗、至 Luo（2024）的代谢节能研究脉络 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 气隙半径标度律、QDD/SEA 物理、**Näf（2019）**对准误差分类、Atalante 与 WalkON Suit |
@@ -164,13 +177,108 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 ---
 
-## 跨智能体插件安装
+## 安装方法（Claude Code · OpenAI Codex · Google Antigravity）
 
-- **完整插件包安装（推荐）：**
-  - **Google Antigravity（工作区）：** 复制或软链至 `<project>/.agents/plugins/gait-robotics-skills`
-  - **Google Antigravity（全局）：** `~/.gemini/config/plugins/gait-robotics-skills`
-  - **Claude Code / OpenAI Codex：** 加载 `.claude-plugin/plugin.json` 或 `.codex-plugin/plugin.json`
-- **单项技能安装：** 将 `skills/` 下任意目录复制或软链至 `.agents/skills/`（或 `~/.gemini/config/skills/`、`~/.claude/skills/`、`~/.codex/skills/`）。
+支持在三大编程智能体中**将全部 15 项技能作为完整插件一键安装**。
+
+### 1. Claude Code
+
+**通过 Marketplace 安装（推荐 — 在 Claude Code 对话框中执行）：**
+```text
+/plugin marketplace add JAICHANGPARK/gait-robotics-skills
+/plugin install gait-robotics-skills@gait-robotics-skills
+```
+
+**或通过终端 CLI 安装：**
+```bash
+claude plugin marketplace add JAICHANGPARK/gait-robotics-skills
+claude plugin install gait-robotics-skills@gait-robotics-skills
+```
+
+**免全局安装（本地开发模式加载）：**
+```bash
+git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git
+claude --plugin-dir ./gait-robotics-skills
+```
+
+输入 `/plugin` 检查安装状态，使用 `/gait-robotics-skills:<技能名>` 可显式调用指定技能。
+
+### 2. OpenAI Codex
+
+**Skills CLI（最快一行命令）：**
+```bash
+npx skills add JAICHANGPARK/gait-robotics-skills
+```
+
+**仓库／本地插件市场（`.agents/plugins/marketplace.json` + `.codex-plugin/plugin.json`）：**
+```bash
+git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git
+cd gait-robotics-skills && codex
+# 在 /plugins 菜单中选择 "Gait Robotics Full-Stack Suite"
+# （或将克隆路径注册至 ~/.agents/plugins/marketplace.json）
+```
+
+**手动链接技能目录（项目级或全局）：**
+```bash
+git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git
+# 项目级
+mkdir -p .agents/skills && ln -s "$(pwd)/gait-robotics-skills/skills/"* .agents/skills/
+# 全局（用户级）
+mkdir -p ~/.codex/skills && ln -s "$(pwd)/gait-robotics-skills/skills/"* ~/.codex/skills/
+```
+
+### 3. Google Antigravity
+
+**工作区插件安装（推荐）：**
+```bash
+git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git .agents/plugins/gait-robotics-skills
+```
+
+**全局插件安装（macOS / Linux）：**
+```bash
+git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git ~/.gemini/config/plugins/gait-robotics-skills
+```
+
+**全局插件安装（Windows PowerShell）：**
+```powershell
+git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPROFILE\.gemini\config\plugins\gait-robotics-skills"
+```
+
+完成后请在 Antigravity **Customizations → Plugins** 中启用 **Gait Robotics Full-Stack Suite**（若未立即显示请刷新或重启）。
+
+### 4. 仅安装单项技能
+
+将 `skills/<技能名>` 目录复制或软链至以下任意位置：
+- `.agents/skills/`（跨智能体工作区）
+- `~/.claude/skills/`（Claude Code）
+- `~/.codex/skills/`（OpenAI Codex）
+- `~/.gemini/config/skills/`（Google Antigravity）
+
+---
+
+## 使用指南（提示词与技能调用）
+
+### 技能触发方式
+- **自然语言自动调用（通用）：** 直接描述患者体型、步态障碍、电机/PCB、外壳或法规认证需求，智能体会自动匹配并运行对应零依赖计算器与代码生成器。
+- **显式调用指定技能：**
+  - **Claude Code：** `/gait-robotics-skills:<技能名>`（例如 `/gait-robotics-skills:gait-robotics-algorithms`）
+  - **OpenAI Codex：** `$<技能名>`（例如 `$gait-robot-pcb-hardware-design`）
+  - **Google Antigravity：** 在对话中直接提及技能名，或使用 `plugin.json` 内置推荐提示词
+
+### 开箱即用实战提示词示例（6 选）
+
+1. **成人 100 kg 完全截瘫（SCI）全栈协同设计**
+   > "为体重 100 kg、身高 1.78 m 成人（骨盆宽 0.37 m、大腿 0.44 m、小腿 0.43 m、足长 0.28 m）设计 12-DOF 完全截瘫康复外骨骼，一次性生成 C++20/C99/ROS 2 控制包、同尺寸 URDF/MJCF、15S 电池与 AWG 线束，并运行 4 场景仿真验证。"
+2. **电机驱动匹配、`.kicad_sch` 原理图与 FOC 固件**
+   > "为 48 V / 峰值 60 A 的 QDD BLDC 执行器（相电感 45 µH）匹配电机驱动器，导出 7 模块 `.kicad_sch` 原理图与 BOM，推荐驱动芯片/MCU（`DRV8353RS`/`LMG1210`、`STM32G474`/`C2000`）与烧录调试步骤，并生成零堆分配 C99 FOC/SVPWM/STO 固件。"
+3. **PCB 匹配外壳 CAD 与工厂装配（DFM/DFA）**
+   > "围绕 96×96 mm 关节驱动 PCB 生成 IP54 铝合金 CNC 外壳（`.STEP`、`.scad`、Blender 脚本），包含 O 型圈槽、导热垫压缩率、防呆定位销、`+Z` 单向装配及 `FACTORY_ASSEMBLY_SOP.md`。"
+4. **IMU 标定与足部接地三重融合**
+   > "以零堆分配 C++20/C99 头文件生成 PCB 安装误差 `R_sb` 自动对齐、冲击门控 Madgwick 姿态解算、在线陀螺偏置/ZUPT、躯干倾角力矩补偿与踝关节/足底三重接触融合模块。"
+5. **轻量化材料疲劳、GaN 器件与线缆防火审计**
+   > "对比 CFRP T700、Al 7075-T6 与 Ti-6Al-4V 的 `10^7` 次循环 Goodman 疲劳与电偶腐蚀，对比中空轴封装 eGaN 与 Si MOSFET，并审计线束的 Onderdonk `I²t` 熔断、预充电及压接温升防火风险。"
+6. **医疗器械认证路径与 16 项差距审计**
+   > "整理基于 IEC 80601-2-78 的 MFDS / FDA 510(k)（`PHL`） / EU MDR 认证路线图，并结合我的机器人配置与 BOM 执行 16 项设计差距审计。"
 
 ---
 
@@ -192,9 +300,12 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity 原生清单 (v1.22.0)
-├── .claude-plugin/plugin.json         # Claude Code 清单
-├── .codex-plugin/plugin.json          # OpenAI Codex 清单
+├── plugin.json                        # Antigravity 原生清单 (v1.23.0)
+├── .claude-plugin/
+│   ├── plugin.json                    # Claude Code 插件清单
+│   └── marketplace.json               # Claude Code 市场目录
+├── .codex-plugin/plugin.json          # OpenAI Codex 插件清单
+├── .agents/plugins/marketplace.json   # OpenAI Codex 市场目录
 ├── .github/workflows/ci.yml           # 自动化 CI (Python 3.12 + Bun)
 ├── assets/logo.svg                    # 矢量图标
 ├── rules/AGENTS.md                    # 公共 SI / REP-103 / 软硬件安全规则

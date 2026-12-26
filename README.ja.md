@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.22.0-06B6D4?style=flat-square" alt="Version v1.22.0" />
+  <img src="https://img.shields.io/badge/version-v1.23.0-06B6D4?style=flat-square" alt="Version v1.23.0" />
   <img src="https://img.shields.io/badge/skills-15%20Full--Stack-0EA5E9?style=flat-square" alt="15 Full-Stack Skills" />
   <img src="https://img.shields.io/badge/tests-137%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="137 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
@@ -31,22 +31,35 @@
 
 ---
 
-## リアルタイム MuJoCo 3D &amp; 車載 RGB-D ビジョン実演
+## リアルタイム臨床 3D シミュレーション実演
 
-<table>
-  <tr>
-    <th align="center">100 kg 完全麻痺（SCI）12-DOF 物理シミュレーション</th>
-    <th align="center">車載 RGB-D カメラ &amp; 階段深度認識</th>
-  </tr>
-  <tr>
-    <td align="center"><img src="assets/demo_mujoco_3d_sim.gif" alt="100 kg SCI 12-DOF MuJoCo 3D Simulation" width="430" /></td>
-    <td align="center"><img src="assets/demo_vision_rgbd_stairs.gif" alt="Live Onboard RGB-D Stair Detection" width="430" /></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>能動膝屈曲 · <code>+80 N</code> 外乱復帰 · <code>&lt; 1 ms</code> ブレーキ保持 (<code>GRF 697.6 / 697.5 N</code>)</sub></td>
-    <td align="center"><sub>3人称 + <code>ego_rgbd_cam</code> RGB + 深度: <code>stair_ascent (94%)</code>, <code>蹴上げ 0.17 m</code>, <code>距離 0.89 m</code></sub></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="assets/demo_wearable_clinical_rehab.gif" alt="102 kg 装着型 12-DOF 臨床リハビリ外骨格 + 左右理学療法士介助 3D シミュレーション" width="860" />
+</p>
+<p align="center">
+  <sub><strong>本スキルスイートでここまで本格的な 3D 臨床シミュレーションを構築できます</strong>：Blender PBR 装着型外骨格 + <strong>左右の理学療法士による介助同行</strong> + 全臨床フロー（<strong>着座装着 → 起立 → スクワット筋力訓練 → 着座 → 4大歩行障害別 歩行訓練</strong>）+ リアルタイム 3D 軌跡トレイル・関節角/GRF グラフ。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_circuit_pcb_artwork.gif" alt="7ブロック モータドライバ回路図・6層 3oz リング型 PCB アートワーク・Cauer RC 熱解析" width="840" />
+</p>
+<p align="center">
+  <sub><strong>回路設計・6層 3 oz PCB アートワーク・熱/電装検証</strong>：7ブロック BLDC ドライバ（<code>DRV8353RS + 6× OptiMOS6 100V + STM32G474</code>）→ 6層中空リング型 PCB アートワーク（<code>16× VIPPO</code>・<code>IPC-2221</code>・高 di/dt ロック + AI 配線）→ FOC 15 A ステップ・52 V 回生クランプ・4 シナリオ Cauer RC 熱解析（<code>IEC 60601-1 T_skin ≤ 41°C PASS</code>）。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_hardware_enclosure_cad.gif" alt="Blender PBR 3D 機構・IP54 エンクロージャ分解/組立 DFA CAD" width="840" />
+</p>
+<p align="center">
+  <sub><strong>3D ハードウェア &amp; IP54 エンクロージャ設計（Blender PBR 分解 DFA）</strong>：CNC <code>Al 7075-T651</code> + PC/ABS 関節リング型ドライバ筐体（<code>Ø90×23.6 mm</code>・<code>85.6 g</code>・<code>73 s</code> DFA）および成形 <code>UL 94 V-0 PC/ABS</code> 骨盤 15S4P バックプレーン筐体（<code>147×112×33.5 mm</code>・<code>165.8 g</code>・<code>11/11 DFM/DFA PASS</code>）。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_vision_rgbd_stairs.gif" alt="車載 RGB-D カメラおよび階段深度認識" width="520" />
+</p>
+<p align="center">
+  <sub><strong>車載 RGB-D カメラ &amp; 階段深度認識</strong>：3人称 + <code>ego_rgbd_cam</code> RGB + 深度 — <code>stair_ascent (94%)</code>, <code>蹴上げ 0.17 m</code>, <code>距離 0.89 m</code></sub>
+</p>
 
 ---
 
@@ -155,7 +168,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文書 | 内容 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 15 スキル公式仕様書（`v1.22.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 15 スキル公式仕様書（`v1.23.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、脳卒中（Mehrholz 2020）、パーキンソン病 FOG（Kim 2024 *Nature Medicine*）、CP 尖足/クラウチ歩行（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**インターフェース損失、Luo（2024）までの代謝効率系譜 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | ギャップ半径スケーリング、QDD/SEA 物理、**Näf（2019）**アライメント誤差分類、Atalante・WalkON Suit |
@@ -164,13 +177,108 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 ---
 
-## クロスエージェント・プラグインのインストール
+## インストール方法（Claude Code · OpenAI Codex · Google Antigravity）
 
-- **プラグインバンドル一括導入（推奨）：**
-  - **Google Antigravity（ワークスペース）：** `<project>/.agents/plugins/gait-robotics-skills` へコピーまたはシンボリックリンク
-  - **Google Antigravity（グローバル）：** `~/.gemini/config/plugins/gait-robotics-skills`
-  - **Claude Code / OpenAI Codex：** `.claude-plugin/plugin.json` または `.codex-plugin/plugin.json` を参照
-- **個別スキル導入：** `skills/` 配下の任意のフォルダを `.agents/skills/`（または `~/.gemini/config/skills/`、`~/.claude/skills/`、`~/.codex/skills/`）へ配置。
+3 つの主要エージェントすべてに **15 種フルスタック・スキル一式をプラグインとして導入**できます。
+
+### 1. Claude Code
+
+**マーケットプレイスから導入（推奨 — Claude Code チャット内で実行）:**
+```text
+/plugin marketplace add JAICHANGPARK/gait-robotics-skills
+/plugin install gait-robotics-skills@gait-robotics-skills
+```
+
+**またはターミナル CLI から実行:**
+```bash
+claude plugin marketplace add JAICHANGPARK/gait-robotics-skills
+claude plugin install gait-robotics-skills@gait-robotics-skills
+```
+
+**グローバル導入なしでローカル／開発モード起動:**
+```bash
+git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git
+claude --plugin-dir ./gait-robotics-skills
+```
+
+確認は `/plugin`、スキル明示呼び出しは `/gait-robotics-skills:<スキル名>` を使用します。
+
+### 2. OpenAI Codex
+
+**Skills CLI（最速ワンライナー）:**
+```bash
+npx skills add JAICHANGPARK/gait-robotics-skills
+```
+
+**リポジトリ／ローカルプラグイン・マーケットプレイス（`.agents/plugins/marketplace.json` + `.codex-plugin/plugin.json`）:**
+```bash
+git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git
+cd gait-robotics-skills && codex
+# /plugins メニューから "Gait Robotics Full-Stack Suite" を選択
+# （またはクローン先を ~/.agents/plugins/marketplace.json に登録）
+```
+
+**手動配置（プロジェクトまたはグローバル）:**
+```bash
+git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git
+# プロジェクト単位
+mkdir -p .agents/skills && ln -s "$(pwd)/gait-robotics-skills/skills/"* .agents/skills/
+# グローバル（ユーザー単位）
+mkdir -p ~/.codex/skills && ln -s "$(pwd)/gait-robotics-skills/skills/"* ~/.codex/skills/
+```
+
+### 3. Google Antigravity
+
+**ワークスペースプラグイン（推奨）:**
+```bash
+git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git .agents/plugins/gait-robotics-skills
+```
+
+**グローバルプラグイン（macOS / Linux）:**
+```bash
+git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git ~/.gemini/config/plugins/gait-robotics-skills
+```
+
+**グローバルプラグイン（Windows PowerShell）:**
+```powershell
+git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPROFILE\.gemini\config\plugins\gait-robotics-skills"
+```
+
+導入後、Antigravity の **Customizations → Plugins** で **Gait Robotics Full-Stack Suite** を有効化してください（反映されない場合は再読み込み／再起動）。
+
+### 4. 個別スキルのみ導入
+
+`skills/<スキル名>` フォルダのみを以下へコピーまたはシンボリックリンクしてください：
+- `.agents/skills/`（ワークスペース共通）
+- `~/.claude/skills/`（Claude Code）
+- `~/.codex/skills/`（OpenAI Codex）
+- `~/.gemini/config/skills/`（Google Antigravity）
+
+---
+
+## 使い方（プロンプト & スキル呼び出しガイド）
+
+### スキルの起動方法
+- **自然言語による自動選択（共通）：** 患者体型・歩行障害・モータ/PCB・筐体・薬事認証など目的を伝えるだけで、該当スキルを自動選択して計算機・コード生成器を実行します。
+- **明示的な呼び出し：**
+  - **Claude Code:** `/gait-robotics-skills:<スキル名>`（例：`/gait-robotics-skills:gait-robotics-algorithms`）
+  - **OpenAI Codex:** `$<スキル名>`（例：`$gait-robot-pcb-hardware-design`）
+  - **Google Antigravity:** チャット内でスキル名を指定、または `plugin.json` の推奨プロンプトを選択
+
+### コピーしてすぐ使える実践プロンプト例（6 選）
+
+1. **成人 100 kg 完全麻痺（SCI）フルスタック統合設計**
+   > 「体重 100 kg・身長 1.78 m（骨盤幅 0.37 m、大腿 0.44 m、下腿 0.43 m、足長 0.28 m）向けの 12-DOF 完全麻痺リハビリ外骨格を設計して。C++20/C99/ROS 2 制御バンドル、同寸法の URDF/MJCF、15S バッテリー・AWG ハーネス設計、4 シナリオ検証まで一括生成して。」
+2. **モータドライバ選定・`.kicad_sch`・FOC ファームウェア**
+   > 「48 V / ピーク 60 A の QDD BLDC アクチュエータ（相インダクタンス 45 µH）に適したモータドライバを選定し、7 ブロック `.kicad_sch` 回路図・BOM・専用 IC/MCU（`DRV8353RS`/`LMG1210`、`STM32G474`/`C2000`）の書き込み／立ち上げ手順とゼロヒープ C99 FOC/SVPWM/STO コードを生成して。」
+3. **PCB 適合筐体 CAD & 工場組立（DFM/DFA）**
+   > 「96×96 mm の関節ドライバ PCB に適合する IP54 アルミ CNC 筐体（`.STEP` / `.scad` / Blender スクリプト）を作成して。O リング溝、サーマルパッド圧縮率、ポカヨケピン、`+Z` 一方向組立、`FACTORY_ASSEMBLY_SOP.md` まで含めて。」
+4. **IMU 補正 & 足部接地 3 重フュージョン**
+   > 「PCB 取付誤差 `R_sb` 自動アライメント、衝撃ゲーティング Madgwick、オンラインジャイロバイアス・ZUPT、体幹傾斜トルク補償、足関節／接地 3 重フュージョンをゼロヒープ C++20/C99 ヘッダとして出力して。」
+5. **軽量素材疲労・GaN 素子・ケーブル発火安全検証**
+   > 「CFRP T700 / Al 7075-T6 / Ti-6Al-4V の `10^7` サイクル Goodman 疲労・異種金属腐食を比較し、中空軸向け eGaN vs Si MOSFET 選定、ハーネスの Onderdonk `I²t` ヒューズ・プリチャージ・圧着発熱リスクを監査して。」
+6. **医療機器認証ロードマップ & 16 ゲートギャップ監査**
+   > 「MFDS / FDA 510(k)（`PHL`） / EU MDR および IEC 80601-2-78 の認証ロードマップを作成し、現在のロボット設計 config と BOM に対して 16 ゲートギャップ監査を実行して。」
 
 ---
 
@@ -192,9 +300,12 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.22.0)
-├── .claude-plugin/plugin.json         # Claude Code マニフェスト
-├── .codex-plugin/plugin.json          # OpenAI Codex マニフェスト
+├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.23.0)
+├── .claude-plugin/
+│   ├── plugin.json                    # Claude Code プラグインマニフェスト
+│   └── marketplace.json               # Claude Code マーケットプレイスカタログ
+├── .codex-plugin/plugin.json          # OpenAI Codex プラグインマニフェスト
+├── .agents/plugins/marketplace.json   # OpenAI Codex マーケットプレイスカタログ
 ├── .github/workflows/ci.yml           # 自動 CI (Python 3.12 + Bun)
 ├── assets/logo.svg                    # ベクターロゴ
 ├── rules/AGENTS.md                    # 共通 SI・REP-103・ハード/制御安全ルール

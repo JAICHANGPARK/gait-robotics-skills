@@ -39,7 +39,7 @@ jobs:
       - name: Run TypeScript bridge tests
         run: bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
-      - name: Validate plugin manifests, SKILL.md frontmatters, and Markdown links
+      - name: Validate plugin & marketplace manifests, SKILL.md frontmatters, Markdown links, and local paths
         run: |
           python3 - <<'PY'
           import json, pathlib, re, sys
@@ -50,9 +50,47 @@ jobs:
           versions = {}
           for jp in [root / "plugin.json", root / ".claude-plugin/plugin.json", root / ".codex-plugin/plugin.json"]:
               data = json.loads(jp.read_text(encoding="utf-8"))
+              if data.get("name") != "gait-robotics-skills":
+                  errors.append(f"Unexpected plugin name in {jp}: {data.get('name')}")
               versions[str(jp)] = data.get("version")
           if len(set(versions.values())) != 1:
               errors.append(f"Manifest version mismatch: {versions}")
+          expected_ver = next(iter(versions.values()))
+
+          claude_mp_path = root / ".claude-plugin/marketplace.json"
+          if not claude_mp_path.exists():
+              errors.append("Missing .claude-plugin/marketplace.json")
+          else:
+              claude_mp = json.loads(claude_mp_path.read_text(encoding="utf-8"))
+              if claude_mp.get("name") != "gait-robotics-skills":
+                  errors.append(f"Unexpected Claude marketplace name: {claude_mp.get('name')}")
+              if claude_mp.get("metadata", {}).get("version") != expected_ver:
+                  errors.append(f"Claude marketplace metadata.version mismatch: {claude_mp.get('metadata', {}).get('version')} != {expected_ver}")
+              cp_entries = [p for p in claude_mp.get("plugins", []) if p.get("name") == "gait-robotics-skills"]
+              if len(cp_entries) != 1:
+                  errors.append(f"Expected 1 gait-robotics-skills entry in Claude marketplace, found {len(cp_entries)}")
+              else:
+                  if cp_entries[0].get("source") != "./":
+                      errors.append(f"Claude marketplace plugin source must be './', got {cp_entries[0].get('source')}")
+                  if cp_entries[0].get("version") != expected_ver:
+                      errors.append(f"Claude marketplace plugin version mismatch: {cp_entries[0].get('version')} != {expected_ver}")
+              versions[str(claude_mp_path)] = claude_mp.get("metadata", {}).get("version")
+
+          codex_mp_path = root / ".agents/plugins/marketplace.json"
+          if not codex_mp_path.exists():
+              errors.append("Missing .agents/plugins/marketplace.json")
+          else:
+              codex_mp = json.loads(codex_mp_path.read_text(encoding="utf-8"))
+              if codex_mp.get("name") != "gait-robotics-skills":
+                  errors.append(f"Unexpected Codex marketplace name: {codex_mp.get('name')}")
+              xp_entries = [p for p in codex_mp.get("plugins", []) if p.get("name") == "gait-robotics-skills"]
+              if len(xp_entries) != 1:
+                  errors.append(f"Expected 1 gait-robotics-skills entry in Codex marketplace, found {len(xp_entries)}")
+              else:
+                  src = xp_entries[0].get("source", {})
+                  if src.get("source") != "local" or src.get("path") != "./":
+                      errors.append(f"Codex marketplace plugin source must be local './', got {src}")
+              versions[str(codex_mp_path)] = "local(./)"
 
           skills = sorted((root / "skills").glob("*/SKILL.md"))
           if len(skills) != 15:
@@ -76,7 +114,25 @@ jobs:
                   if not (md.parent / part).resolve().exists():
                       errors.append(f"Broken link: {md} -> {href}")
 
-          print(f"Manifests: {versions} | Skills: {len(skills)} | Links checked: {checked} | Errors: {len(errors)}")
+          # Check zero hardcoded /Users/ paths in tracked/new text files (skip binary assets & ci.yml itself)
+          binary_exts = {".png", ".gif", ".jpg", ".jpeg", ".webp", ".pdf", ".stl", ".step", ".bin", ".zip"}
+          files_to_scan = sorted(
+              p for p in root.rglob("*")
+              if p.is_file()
+              and ".git" not in p.parts
+              and "__pycache__" not in p.parts
+              and p.suffix.lower() not in binary_exts
+              and p.as_posix() != ".github/workflows/ci.yml"
+          )
+          for fp in files_to_scan:
+              try:
+                  content = fp.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  continue
+              if "/Users/" in content:
+                  errors.append(f"Hardcoded local /Users/ path found in {fp}")
+
+          print(f"Manifests: {versions} | Skills: {len(skills)} | Links checked: {checked} | Files scanned: {len(files_to_scan)} | Errors: {len(errors)}")
           if errors:
               for e in errors:
                   print("ERROR:", e)

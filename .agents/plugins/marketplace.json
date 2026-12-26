@@ -1,0 +1,20 @@
+{
+  "name": "gait-robotics-skills",
+  "interface": {
+    "displayName": "Gait Robotics Full-Stack Suite"
+  },
+  "plugins": [
+    {
+      "name": "gait-robotics-skills",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Engineering"
+    }
+  ]
+}

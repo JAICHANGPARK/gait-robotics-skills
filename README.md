@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.22.0-06B6D4?style=flat-square" alt="Version v1.22.0" />
+  <img src="https://img.shields.io/badge/version-v1.23.0-06B6D4?style=flat-square" alt="Version v1.23.0" />
   <img src="https://img.shields.io/badge/skills-15%20Full--Stack-0EA5E9?style=flat-square" alt="15 Full-Stack Skills" />
   <img src="https://img.shields.io/badge/tests-137%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="137 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
@@ -31,22 +31,35 @@
 
 ---
 
-## Live MuJoCo 3D & Onboard RGB-D Vision Showcase
+## Live Clinical 3D Simulation Showcase
 
-<table>
-  <tr>
-    <th align="center">100 kg 12-DOF Complete-SCI Physics (DOB + HOCBF + E-Stop)</th>
-    <th align="center">Live Onboard RGB-D Camera &amp; Stair Depth Detection</th>
-  </tr>
-  <tr>
-    <td align="center"><img src="assets/demo_mujoco_3d_sim.gif" alt="100 kg SCI 12-DOF MuJoCo 3D Simulation" width="430" /></td>
-    <td align="center"><img src="assets/demo_vision_rgbd_stairs.gif" alt="Live Onboard RGB-D Stair Detection" width="430" /></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Active knee flexion · <code>+80 N</code> push recovery · <code>&lt; 1 ms</code> holding-brake lock (<code>GRF 697.6 / 697.5 N</code>, <code>fell = false</code>)</sub></td>
-    <td align="center"><sub>3rd-person + <code>ego_rgbd_cam</code> RGB + metric depth: <code>stair_ascent (94%)</code>, <code>riser 0.17 m</code>, <code>step 0.89 m</code></sub></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="assets/demo_wearable_clinical_rehab.gif" alt="102 kg Wearable 12-DOF Clinical Rehab Exoskeleton Simulation with Spotter Therapists" width="860" />
+</p>
+<p align="center">
+  <sub><strong>Built end-to-end with this skill suite</strong>: Product-grade Blender PBR wearable exoskeleton + left/right accompanying physical therapists + full clinical workflow (<strong>Seated Donning → Sit-to-Stand → Squat Strength Training → Stand-to-Sit → 4-Disorder SIMBICON Gait Training</strong>) + live 3D COM/foot trails &amp; biomechanics telemetry.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_circuit_pcb_artwork.gif" alt="7-Block Motor Driver Schematic, 6-Layer 3oz Annular PCB Artwork & Cauer RC Thermal Sign-off" width="840" />
+</p>
+<p align="center">
+  <sub><strong>Circuit Schematic, 6-Layer 3 oz PCB Artwork &amp; Thermal Sign-off</strong>: 7-block BLDC driver (<code>DRV8353RS + 6× OptiMOS6 100V + STM32G474</code>) → 6-layer annular ring artwork (<code>16× VIPPO</code>, <code>IPC-2221</code>, hybrid AI/locked zones) → FOC 15 A step, 52 V regen clamp &amp; 4-scenario Cauer RC thermal (<code>IEC 60601-1 T_skin ≤ 41°C PASS</code>).</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_hardware_enclosure_cad.gif" alt="Blender PBR 3D Mechanical Hardware & IP54 Enclosure Exploded DFA View" width="840" />
+</p>
+<p align="center">
+  <sub><strong>3D Hardware &amp; IP54 Enclosure CAD (Blender PBR Exploded DFA)</strong>: CNC <code>Al 7075-T651</code> + PC/ABS annular joint driver ring (<code>Ø90×23.6 mm</code>, <code>85.6 g</code>, <code>73 s</code> DFA) and injection-molded <code>UL 94 V-0 PC/ABS</code> pelvic 15S4P backplane bay (<code>147×112×33.5 mm</code>, <code>165.8 g</code>, <code>11/11 DFM/DFA PASS</code>).</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_vision_rgbd_stairs.gif" alt="Live Onboard RGB-D Stair Detection" width="520" />
+</p>
+<p align="center">
+  <sub><strong>Live Onboard RGB-D Perception</strong>: 3rd-person + <code>ego_rgbd_cam</code> RGB + metric depth — <code>stair_ascent (94%)</code>, <code>riser 0.17 m</code>, <code>step 0.89 m</code></sub>
+</p>
 
 ---
 
@@ -155,7 +168,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | Document | Coverage |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.22.0 specification** for all 15 skills, invariants, I/O contracts, and verification gates |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.23.0 specification** for all 15 skills, invariants, I/O contracts, and verification gates |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI (Miller 2016), Stroke (Mehrholz 2020), Parkinson's FOG (Kim 2024 *Nature Medicine*), CP crouch gait (Lerner 2017), Perera (2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins (2015), Browning (2007), **Mooney (2014) AF**, **Yandell (2017)** interface loss, metabolic economy through Luo (2024) |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | Gap-radius scaling, QDD/SEA physics, **Näf (2019)** misalignment taxonomy, Atalante & WalkON Suit |
@@ -164,13 +177,108 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 ---
 
-## Cross-Agent Plugin Installation
+## Installation (Claude Code · OpenAI Codex · Google Antigravity)
 
-- **Full plugin bundle (recommended):**
-  - **Google Antigravity (workspace):** copy/symlink to `<project>/.agents/plugins/gait-robotics-skills`
-  - **Google Antigravity (global):** `~/.gemini/config/plugins/gait-robotics-skills`
-  - **Claude Code / OpenAI Codex:** load `.claude-plugin/plugin.json` or `.codex-plugin/plugin.json`
-- **Individual skills:** copy or symlink any directory under `skills/` into `.agents/skills/` (or `~/.gemini/config/skills/`, `~/.claude/skills/`, `~/.codex/skills/`).
+Install the entire 15-skill suite as a native plugin in any of the three supported coding agents.
+
+### 1. Claude Code
+
+**Marketplace install (recommended — run inside Claude Code):**
+```text
+/plugin marketplace add JAICHANGPARK/gait-robotics-skills
+/plugin install gait-robotics-skills@gait-robotics-skills
+```
+
+**Or via terminal CLI:**
+```bash
+claude plugin marketplace add JAICHANGPARK/gait-robotics-skills
+claude plugin install gait-robotics-skills@gait-robotics-skills
+```
+
+**Local / development loading (without global install):**
+```bash
+git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git
+claude --plugin-dir ./gait-robotics-skills
+```
+
+Verify installation with `/plugin`, then invoke any skill with `/gait-robotics-skills:<skill-name>`.
+
+### 2. OpenAI Codex
+
+**Skills CLI (fastest one-liner):**
+```bash
+npx skills add JAICHANGPARK/gait-robotics-skills
+```
+
+**Repository / Local Plugin Marketplace (`.agents/plugins/marketplace.json` + `.codex-plugin/plugin.json`):**
+```bash
+git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git
+cd gait-robotics-skills && codex
+# Open /plugins and select "Gait Robotics Full-Stack Suite"
+# (or register the cloned directory in ~/.agents/plugins/marketplace.json)
+```
+
+**Manual project or global skills directory:**
+```bash
+git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git
+# Project-scoped
+mkdir -p .agents/skills && ln -s "$(pwd)/gait-robotics-skills/skills/"* .agents/skills/
+# Global (user-scoped)
+mkdir -p ~/.codex/skills && ln -s "$(pwd)/gait-robotics-skills/skills/"* ~/.codex/skills/
+```
+
+### 3. Google Antigravity
+
+**Workspace plugin (recommended):**
+```bash
+git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git .agents/plugins/gait-robotics-skills
+```
+
+**Global plugin (macOS / Linux):**
+```bash
+git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git ~/.gemini/config/plugins/gait-robotics-skills
+```
+
+**Global plugin (Windows PowerShell):**
+```powershell
+git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPROFILE\.gemini\config\plugins\gait-robotics-skills"
+```
+
+Enable **Gait Robotics Full-Stack Suite** under **Customizations → Plugins** (restart/refresh if a newly cloned folder is not indexed yet).
+
+### 4. Individual Skills Only
+
+Copy or symlink any single directory under `skills/<skill-name>` into:
+- `.agents/skills/` (workspace cross-agent)
+- `~/.claude/skills/` (Claude Code)
+- `~/.codex/skills/` (OpenAI Codex)
+- `~/.gemini/config/skills/` (Google Antigravity)
+
+---
+
+## Usage Guide (How to Prompt & Invoke)
+
+### How Skills Activate
+- **Natural language (all 3 agents):** Describe your patient, exoskeleton, PCB, firmware, enclosure, or certification task. The agent automatically selects the matching skills and executes their zero-dependency calculators/generators.
+- **Explicit skill invocation:**
+  - **Claude Code:** `/gait-robotics-skills:<skill-name>` (e.g., `/gait-robotics-skills:gait-robotics-algorithms`)
+  - **OpenAI Codex:** `$<skill-name>` (e.g., `$gait-robot-pcb-hardware-design`)
+  - **Google Antigravity:** mention the skill name in chat or pick one of the suggested prompts from `plugin.json`
+
+### Example Prompts (Copy & Paste)
+
+1. **100 kg Complete-SCI Full-Stack Co-Design**
+   > "Design a 12-DOF complete-SCI wearable exoskeleton for a 100 kg, 1.78 m adult (pelvis 0.37 m, thigh 0.44 m, shank 0.43 m, foot 0.28 m). Generate the C++20/C99/ROS 2 gait software bundle, matching URDF/MJCF, 15S battery pack, AWG wire harness, and run the 4-scenario simulator check."
+2. **Motor-Driver Matching, `.kicad_sch` & FOC Firmware**
+   > "Match a motor driver for a 48 V / 60 A peak QDD BLDC actuator (45 µH phase inductance), export the 7-block `.kicad_sch` schematic and BOM, recommend motor-driver IC + MCU (`DRV8353RS`/`LMG1210`, `STM32G474`/`C2000`) with flashing/bring-up steps, and generate zero-heap C99 FOC/SVPWM/STO firmware."
+3. **PCB-Matched Enclosure CAD & Factory DFM/DFA**
+   > "Generate an IP54 aluminum CNC enclosure (`.STEP`, `.scad`, and Blender script) around my 96×96 mm joint driver PCB with O-ring groove, thermal pad squeeze, Poka-Yoke mounting pins, unidirectional `+Z` assembly, and `FACTORY_ASSEMBLY_SOP.md`."
+4. **IMU Calibration & Gait Motion Compensation**
+   > "Add PCB-to-body `R_sb` auto-alignment, shock-gated Madgwick attitude estimation, online gyro bias + ZUPT, trunk-tilt torque compensation, and 3-way ankle/foot ground-contact fusion as zero-heap C++20/C99 headers."
+5. **Lightweight Materials, GaN & Cable Fire Safety**
+   > "Compare CFRP T700, Al 7075-T6, and Ti-6Al-4V for 10⁷-cycle Goodman fatigue and galvanic corrosion, compare eGaN vs Si MOSFETs for hollow-shaft packaging, and audit my harness cables for Onderdonk `I²t` fusing, pre-charge, and crimp heating."
+6. **Medical Device Certification & 16-Gate Gap Audit**
+   > "Create a regulatory roadmap for MFDS, FDA 510(k) (`PHL`), and EU MDR under IEC 80601-2-78, and run the 16-gate medical certification gap audit against my robot design config and BOM."
 
 ---
 
@@ -192,9 +300,12 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity native manifest (v1.22.0)
-├── .claude-plugin/plugin.json         # Claude Code manifest
-├── .codex-plugin/plugin.json          # OpenAI Codex manifest
+├── plugin.json                        # Antigravity native manifest (v1.23.0)
+├── .claude-plugin/
+│   ├── plugin.json                    # Claude Code plugin manifest
+│   └── marketplace.json               # Claude Code marketplace catalog
+├── .codex-plugin/plugin.json          # OpenAI Codex plugin manifest
+├── .agents/plugins/marketplace.json   # OpenAI Codex marketplace catalog
 ├── .github/workflows/ci.yml           # Automated CI (Python 3.12 + Bun)
 ├── assets/logo.svg                    # Vector plugin logo
 ├── rules/AGENTS.md                    # Shared SI, REP-103 & hardware/control safety rules
