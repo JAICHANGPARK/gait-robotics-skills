@@ -67,7 +67,11 @@ python3 skills/gait-robot-esp32-nrf-firmware/scripts/esp32_nrf_firmware_generato
 | Script | Purpose | Command |
 | :--- | :--- | :--- |
 | [scripts/esp32_nrf_firmware_generator.py](./scripts/esp32_nrf_firmware_generator.py) | Flash/RAM/BLE budget validator + multi-file Zephyr/NCS, ESP-IDF/NimBLE, C99 header & Flutter Dart SDK generator | `python3 scripts/esp32_nrf_firmware_generator.py --target nrf54l15 --out-dir ./fw_out` |
-| [scripts/test_esp32_nrf_firmware.py](./scripts/test_esp32_nrf_firmware.py) | 10 unit tests incl. live **`-std=c99 -Wall -Wextra -Werror`** compile & execution of `CRC-16`, round-trip codec, clamping, OTA gate & SCI disconnect hold | `python3 -m unittest discover -s scripts -p "test_*.py" -v` |
+| [scripts/wearable_ble_spec_generator.py](./scripts/wearable_ble_spec_generator.py) | Canonical wearable BLE GATT spec & UUID linter (`41` UUIDs, `31 B` adv, `12`-bit fault mask) → **6-file export (`MD`, `JSON`, `C99 .h`, `Dart`, `Swift`, `Kotlin`)** | `python3 scripts/wearable_ble_spec_generator.py --profile complete_sci_12dof --out-dir ./ble_spec_out` |
+| [scripts/test_esp32_nrf_firmware.py](./scripts/test_esp32_nrf_firmware.py) | 10 unit tests incl. live **`-std=c99 -Wall -Wextra -Werror`** compile & execution of `CRC-16`, round-trip codec, clamping, OTA gate & SCI disconnect hold | `python3 -m unittest -v scripts/test_esp32_nrf_firmware.py` |
+| [scripts/test_wearable_ble_spec.py](./scripts/test_wearable_ble_spec.py) | 8 unit tests: linter, `<= 31 B` adv, Skill #16/#20 parity, auth/enc enforcement, C99/Dart/Swift/Kotlin codegen | `python3 -m unittest -v scripts/test_wearable_ble_spec.py` |
+
+- Canonical specification table: [docs/09-wearable-gait-robot-ble-gatt-specification.md](../../docs/09-wearable-gait-robot-ble-gatt-specification.md)
 
 ## 6. Safety & Regulatory Disclaimer
 

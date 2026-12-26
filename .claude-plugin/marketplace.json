@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "20-skill full-stack gait robotics and wearable exoskeleton plugin suite for clinical rehabilitation and lightweight (< 3 kg) daily walking assistance.",
-    "version": "1.35.0"
+    "version": "1.36.0"
   },
   "plugins": [
     {
       "name": "gait-robotics-skills",
       "source": "./",
       "description": "Complete 20-skill full-stack plugin adding gait-robot-esp32-nrf-firmware (Zephyr/NCS nRF54L15 & ESP-IDF/NimBLE ESP32-C5 firmware, MCUboot/OTA rollback, C99 protocol header, Flutter BLE SDK), plus 3D digital-twin builds, gait perception/IMU, active control, ROS 2, Blender CAD, THK bearings/motors, FOC, 17-PCB KiCad 9/10 A* EDA, electrical harness, BLE/Wi-Fi RF, MuJoCo 3D sim, Edge AI/LLM, vision, RL, BOM & medical cert.",
-      "version": "1.35.0",
+      "version": "1.36.0",
       "author": {
         "name": "JAICHANGPARK",
         "url": "https://github.com/JAICHANGPARK"

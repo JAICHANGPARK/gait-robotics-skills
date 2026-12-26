@@ -56,6 +56,7 @@ Hardware, RF layout, and cybersecurity/safety bridge runbook completing the **18
 - [references/01-wireless-soc-datasheets-nrf-vs-esp32.md](./references/01-wireless-soc-datasheets-nrf-vs-esp32.md) — `nRF5340`/`nRF52840`/`nRF54L15` vs `ESP32-S3`/`ESP32-C6` datasheet power/RF specs, pre-certified modules, crystal math, and strapping pins.
 - [references/02-rf-pcb-layout-matching-and-coexistence.md](./references/02-rf-pcb-layout-matching-and-coexistence.md) — `2.44 GHz` EM physics, `50 Ω` CPWG, `π`-match, keepout rules, aluminum/CFRP enclosure shielding, Friis link budget, and BLDC EMI coexistence.
 - [references/03-ble-gatt-mobile-app-protocol-and-safety-bridge.md](./references/03-ble-gatt-mobile-app-protocol-and-safety-bridge.md) — Layer-2 isolation, BLE GATT UUIDs, CRC-16 bridge protocol, standing-only interlock, SCI disconnect hold, security/OTA, and mobile app UX.
+- Canonical BLE GATT UUID Registry & multi-platform codegen (`C99` / `Dart` / `Swift` / `Kotlin`): [docs/09-wearable-gait-robot-ble-gatt-specification.md](../../docs/09-wearable-gait-robot-ble-gatt-specification.md) & [gait-robot-esp32-nrf-firmware](../gait-robot-esp32-nrf-firmware/SKILL.md).
 
 ## 4. Executable Scripts
 

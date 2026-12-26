@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.36.0] - 2026-12-26
+
+### Added — Wearable Gait-Robot BLE GATT Specification, UUID Registry & Multi-Platform Codegen (`docs/09`)
+- Added [`wearable_ble_spec_generator.py`](skills/gait-robot-esp32-nrf-firmware/scripts/wearable_ble_spec_generator.py) & canonical spec [`docs/09-wearable-gait-robot-ble-gatt-specification.md`](docs/09-wearable-gait-robot-ble-gatt-specification.md):
+  - **`41` validated UUIDs** (`5` standard SIG services + `5` custom vendor services / `15` characteristics under `7a40xxxx-5b1e-4c9a-9f10-000000000001`), 100% backward-compatible superset of Skill #16 & Skill #20.
+  - Extends baseline with **Bilateral Kinematics (20 Hz)**, **Thermal/Power Status**, **Patient Anthropometry**, **Sensor Calibration**, **ROM Safety Limits**, **Clinical Session Summary**, **Log Record Pull**, `31 / 31 B` Legacy Advertising spec, and `12`-bit safety fault bitmask.
+  - Generates 6 synchronized files: `wearable_ble_gatt_spec.md`, `wearable_ble_gatt_spec.json`, `gait_ble_uuids.h` (Zephyr `BT_UUID_128_ENCODE` + NimBLE `BLE_UUID128_DECLARE`), `gait_ble_uuids.dart`, `GaitBleUuids.swift`, and `GaitBleUuids.kt`.
+- Added [`test_wearable_ble_spec.py`](skills/gait-robot-esp32-nrf-firmware/scripts/test_wearable_ble_spec.py) (`8/8` PASS incl. strict `-std=c99 -Wall -Wextra -Werror` compile & runtime check; `18/18` total inside Skill #20).
+- Updated Skill #16/#20 cross-links, all manifests, 4 READMEs, `docs/README.md`, and `docs/SKILLS-SPECIFICATION.md` to `v1.36.0`.
+
+---
+
 ## [1.35.0] - 2026-12-26
 
 ### Added — 20th Skill: `gait-robot-esp32-nrf-firmware` (Nordic nRF Zephyr/NCS & ESP32 ESP-IDF/NimBLE Firmware + Flutter BLE SDK)
