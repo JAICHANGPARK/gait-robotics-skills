@@ -32,14 +32,17 @@ End-to-end electro-thermal stress verification runbook complementing [gait-robot
    - Execute `python3 scripts/thermal_and_stress_simulator.py --demo` (or `--profile exo12dof_48v --scenario all`) to check unprotected runaway vs firmware $I^2t$ foldback + `500 ms` stall watchdog.
 2. **Compare Cooling & Heatsink Architectures:**
    - Evaluate `bare_enclosure`, `al6061_24fin_potted_tim`, `al6061_fin_plus_aerogel_pcm`, and `forced_micro_blower` using fin efficiency $\eta_f = \tanh(mL)/(mL)$, $R_{\text{th,ca}}$, added mass (g), and IEC 60601-1 skin temperature margin.
-3. **Run 3D PCB Thermal Field Check (Open-Source Toolchain):**
+3. **Forced-Air Heatsink Duct & Airflow CFD Simulation (PC-Style Cooling):**
+   - Execute `python3 scripts/airflow_cfd_heatsink_simulator.py --demo --ip54-mesh` to match Fan `P-Q` curves (`40×40×10 mm` axial vs radial blower, `25×25×10 mm` joint micro-blower) against Al6061 fin-channel hydraulic resistance ($\Delta P$), solve the 2D coupled airflow/CHT temperature field (Passive vs Forced-Air), and verify `IEC 60601-1 ≤ 41°C` skin contact via aerogel barrier + `35°` outward exhaust louvers.
+   - Export a ready-to-run 3D **OpenFOAM `chtMultiRegionFoam`** case (with real `fan` `jumpTable` `P-Q` boundary condition & localized `fvOptions` heat sources) via `--export-openfoam <dir>`.
+4. **Run 3D PCB Thermal Field Check (Open-Source Toolchain):**
    - For board-level hot spots from real `.kicad_pcb` copper planes & via arrays:
      - **Kelvin `pcb xray`:** `kelvin pcb xray <board.kicad_pcb> --power ... --json`
      - **KiTherm** (`samerps/KiTherm`, browser-driven 3D voxel / Gmsh + Elmer FEM direct from `.kicad_pcb`)
      - **OpenPE** / **FreeCAD `fcad_pcb` + Gmsh + Elmer FEM / CalculiX** for housing-coupled thermal-mechanical warping.
-4. **Embed Real-Time Firmware Thermal Foldback & Stall Watchdog:**
+5. **Embed Real-Time Firmware Thermal Foldback & Stall Watchdog:**
    - Export zero-heap headers via `--emit-c <path>` and `--emit-cpp <path>` (`thermal_derating_guard.{h,hpp}`), compile with `-Wall -Wextra -Werror`.
-5. **Physical Thermal Chamber & IR Camera Sign-Off:**
+6. **Physical Thermal Chamber & IR Camera Sign-Off:**
    - Validate predictions with NTC thermistors, thermocouple skin patch (`IEC 60601-1 Cl. 11`), and FLIR IR camera prior to human trials.
 
 ## 3. Reference Index
@@ -52,6 +55,8 @@ End-to-end electro-thermal stress verification runbook complementing [gait-robot
 | :--- | :--- | :--- |
 | [scripts/thermal_and_stress_simulator.py](./scripts/thermal_and_stress_simulator.py) | 6-node coupled Cauer RC simulator, 6 extreme stress tests, heatsink/fin/PCM designer & C99/C++20 guard codegen | `python3 scripts/thermal_and_stress_simulator.py --demo` |
 | [scripts/test_thermal_and_stress_simulator.py](./scripts/test_thermal_and_stress_simulator.py) | 7 unit tests: unprotected stall runaway, 6/6 protected passes for both robots, heatsink monotonicity, regen pulse safety & C/C++ export | `python3 -m unittest -v scripts/test_thermal_and_stress_simulator.py` |
+| [scripts/airflow_cfd_heatsink_simulator.py](./scripts/airflow_cfd_heatsink_simulator.py) | Forced-air fan `P-Q` vs Al6061 fin-channel resistance matcher, 2D coupled airflow/CHT finite-volume solver, duct hardware spec & OpenFOAM `chtMultiRegionFoam` exporter | `python3 scripts/airflow_cfd_heatsink_simulator.py --demo --ip54-mesh --export-openfoam <dir>` |
+| [scripts/test_airflow_cfd_heatsink_simulator.py](./scripts/test_airflow_cfd_heatsink_simulator.py) | 7 unit tests: `P-Q` convergence, axial vs radial blower high-resistance check, forced vs passive CHT cooling, `IEC 60601-1` skin safety & OpenFOAM export | `python3 -m unittest -v scripts/test_airflow_cfd_heatsink_simulator.py` |
 
 ## 5. Hard Thermal & Stress Safety Checklist
 
@@ -60,3 +65,4 @@ End-to-end electro-thermal stress verification runbook complementing [gait-robot
 - [ ] **Outward Rounded Fins & Inner Barrier:** Direct rounded Al6061 fins strictly outward away from patient clothing/skin; place aerogel/PCM barrier toward cuff side.
 - [ ] **Temperature-Dependent Resistance Feedback:** Always include $R_{\text{cu}}(T)$ (`+0.393%/°C`) and $R_{\text{DS(on)}}(T)$ (`+0.55%/°C`) to capture positive thermal-runaway feedback.
 - [ ] **Regen Dump Resistor Pulse Rating:** Verify `5×` consecutive Sit-to-Stand eccentric braking keeps chassis resistor `< 150°C` (or derates cadence).
+- [ ] **Forced-Air Duct & `P-Q` Fan Margin:** Match fan `P-Q` curve against Al6061 fin-channel + IP54 intake mesh resistance (`ΔP`), keep intake/exhaust open area `≥ 1.5×` fan sweep area, vent exhaust louvers **`35°` outward away from patient skin**, and apply `< 38 dBA` PWM acoustic scheduling.

@@ -25,8 +25,20 @@
    - Start linear torque derating at `T_pcb/T_j ≥ 90°C`, `T_winding ≥ 100°C`, or `T_skin ≥ 38.5°C`.
    - Trip stall protection if `|ω_joint| < 0.05 rad/s` while `|τ_cmd| ≥ 0.80 × τ_peak` for `> 500 ms`.
 
-## 4. References
+## 4. Forced-Air Fan + Finned Heatsink Ducts & OpenFOAM `chtMultiRegionFoam` CFD
 
+Just like PC/laptop blower ducts, high-power exoskeleton pelvic bays (`PelvicHub-8L` + `4.7 Ω 100 W` regen dump resistor) and `ASM-200A` QDD joints can combine an **Al6061-T6 extruded fin array** with a **40×40×10 mm axial/radial blower** (or `25×25×10 mm` joint micro-blower):
+
+1. **Fan `P-Q` vs System Resistance ($\Delta P$):** Always intersect the manufacturer fan `P-Q` curve against total duct pressure drop $\Delta P(Q) = (K_{\text{inlet}} + f\frac{L}{D_h} + K_{\text{louver}} + K_{\text{mesh}})\frac{1}{2}\rho v^2$. Dense fin stacks + **IP54 hydrophobic dust mesh** strongly favor **radial blowers** over axial fans.
+2. **Patient-Safe Exhaust Geometry:** Place the **2 mm silica aerogel + 2 mm neoprene** barrier on the patient side (`IEC 60601-1 ≤ 41°C`), keep intake/exhaust open area `≥ 1.5×` fan sweep area, and angle exhaust louvers **`35°` outward away from the patient's back/limbs**.
+3. **Acoustic PWM Control:** Use quiet clinical profiles (`≤ 32°C → 0%`, `36°C → 40%`, `42°C → 75%`, `≥ 48°C → 100% < 35 dBA`).
+4. **3D Turbulent Airflow & CHT Export (`OpenFOAM chtMultiRegionFoam`):**
+   - `airflow_cfd_heatsink_simulator.py --export-openfoam <dir>` emits a real multi-region case (`system/controlDict`, `constant/regionProperties`, `0/air/p_rgh` with real `fan` `jumpTable`, `constant/solid/pcb_housing/fvOptions` heat sources).
+   - Pair with `pelvic_cooling_duct_heatsink.step` → `snappyHexMesh`/`Gmsh` → `splitMeshRegions -cellZones -overwrite` → `chtMultiRegionFoam` → **ParaView (`paraFoam -touchAll`)** to visualize 3D velocity streamlines, recirculation zones, and pressure drop.
+
+## 5. References
+
+- **OpenFOAM `chtMultiRegionFoam`** — Open-source conjugate heat transfer & `fan` `P-Q` boundary solver (`openfoam.org`)
 - `samerps/KiTherm` — Open-source 3D KiCad thermal simulation (`github.com/samerps/KiTherm`)
 - `Open-Power-Electronics/OpenPE` — Layout Thermal workbench (`Gmsh + Elmer FEM`)
 - **IEC 60601-1 Ed. 3.2**, Clause 11 (Table 24 skin contact limits) & Clause 13 (single fault hazards)
