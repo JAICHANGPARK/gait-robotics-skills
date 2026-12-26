@@ -1,7 +1,7 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.28.0",
-  "description": "Complete 18-skill full-stack plugin adding MISUMI Korea, Mouser KR, DeviceMart & Eleparts parts search and 6-file PCB/hardware BOM CSV export alongside THK RB/RU bearings (ISO 281/76), motor fabrication blueprints, COTS motors & 8-gate driver compatibility, open-source CAD/CAE/Web3D, OpenPE/Backplane Works, BLE/Wi-Fi (nRF/ESP32), 17-PCB EM/physics, materials/eGaN, medical cert (MFDS/FDA/EU MDR), 12-DOF complete-SCI, modular PCB, harness, offline HTML5 & MuJoCo 3D sim, Edge AI/LLM, RGB-D vision, and Sim-to-Real RL.",
+  "version": "1.29.0",
+  "description": "Complete 18-skill full-stack plugin adding real per-pin PCB netlists, multi-layer orthogonal A* routing, 7-rule DRC + Union-Find connectivity (0/0), KiCad 9/10 & Specctra .dsn exports, Kelvin (trykelvin.app) & AI-PCB guardrails alongside MISUMI KR/Mouser/DeviceMart/Eleparts BOM sourcing, THK RB/RU bearings, motor blueprints, COTS motors/drivers, open-source CAD/CAE/Web3D, OpenPE/Backplane Works, BLE/Wi-Fi, medical cert, 12-DOF SCI, harness, sim, AI/LLM, vision & RL.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"

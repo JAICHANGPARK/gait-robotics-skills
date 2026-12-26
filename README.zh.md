@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.28.0-06B6D4?style=flat-square" alt="Version v1.28.0" />
+  <img src="https://img.shields.io/badge/version-v1.29.0-06B6D4?style=flat-square" alt="Version v1.29.0" />
   <img src="https://img.shields.io/badge/skills-18%20Full--Stack-0EA5E9?style=flat-square" alt="18 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-180%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="180 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-181%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="181 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -74,6 +74,17 @@
 </p>
 <p align="center">
   <sub><strong>各电路板独立特写巡览（KiCad 9 风格覆铜焊盘 + 单独 Blender 3D）</strong>：<code>PelvicHub-8L</code>（<code>799</code> 走线, <code>72</code> 电容）· <code>JointRing-6L</code>（<code>942</code> 走线, <code>56</code> 电容, <code>Ø26 mm</code>）· <code>FootGRF-4L</code>（<code>208</code> 走线, <code>20</code> 电容）· <code>CrutchUI-2L</code>（<code>63</code> 走线, <code>5</code> 电容）。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/hardware_frame_drawings_and_bom.png" alt="硬件框架与4部位调节机构 CAD 图纸板（5种零干涉 B-Rep STEP）" width="880" />
+</p>
+<p align="center">
+  <sub><strong>硬件框架与4部位调节机构 CAD 图纸板（<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>）</strong>：OpenCASCADE <code>.STEP</code> 5种（<code>ASM-100/200A/300/400/500</code> · <strong><code>328</code> 实体 · 零干涉</strong>）— 骨盆 <code>310–430</code> · 大腿 <code>360–480</code> · 小腿 <code>340–460</code> · 鞋 <code>220–300</code> / 踝高 <code>65–95</code> / 宽 <code>85–112 mm</code>。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_leg_joint_adjuster_detail.gif" alt="4幕微距调节机构细节 GIF（零干涉 B-Rep STL）" width="840" />
 </p>
 
 <p align="center">
@@ -143,7 +154,7 @@ flowchart LR
 | 3 | **`gait-robot-ros2-integration`** | **ROS 2 Jazzy/Humble `ros2_control`**（`SystemInterface`, `ControllerInterface`）、`pluginlib`、Xacro、TF2、校验器 | [SKILL.md](./skills/gait-robot-ros2-integration/SKILL.md) |
 | 4 | **`gait-robot-design-blender`** | BLDC/QDD/谐波选型、**PCB 匹配外壳 CAD 与工厂 DFM/DFA**（`.STEP`/`.scad`/`bpy`/SOP）、Blender CAD、URDF/MJCF | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
 | 5 | **`gait-robot-electronics-firmware`** | 20–40 kHz FOC、**C99 SVPWM/STO**、**专用 IC/MCU/CPU 选型（`DRV8353/LMG1210/TMC4671/STSPIN32G4`, `STM32G474/C2000/Jetson`）与烧录指南** | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
-| 6 | **`gait-robot-pcb-hardware-design`** | **17-PCB（`8L/6L/4L/2L`）**、**大电流连接器降额**、**电磁/物理布线与 `NT1` 星形接地**、**`110/220 VAC 2×MOPP` vs 电池电源树**、Cauer 热仿真、**Backplane Works/AI EDA** | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
+| 6 | **`gait-robot-pcb-hardware-design`** | **17-PCB（`8L/6L/4L/2L`）**、**真实逐引脚网表与多层 A\* 布线器（`2,372 segs / 1,088 vias`，7项DRC `0`／短路 `0`／飞线 `0`）**、KiCad 9/10 焊盘/网表/`lib_symbols` 与 **Specctra `.dsn`**、**Kelvin(`trykelvin.app`) / OpenPE / Backplane Works**、Cauer 热仿真 | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
 | 7 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4**、**100 kg+ 全栈协同设计**、**线缆 `I²t` 防火/预充/压接校验**、AWG（`≤ 2.5%`）、防呆连接器、E-Stop/STO | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
 | 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` 日常髋部/软体助行服、`< 50 dBA` UX、鲍登 Capstan、极简传感器 5 模式分类、BLE/OTA | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
 | 9 | **`gait-robot-validation-regulatory`** | HIL 测功台架与故障注入、ISO 14971 FMEA、IEC 60601-1/80601-2-78/62304 vs ISO 13482、Perera MCID 临床分析 | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
@@ -207,7 +218,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文档 | 内容摘要 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 18 项技能官方规范（`v1.28.0`）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 18 项技能官方规范（`v1.29.0`）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、卒中（Mehrholz 2020）、帕金森冻结步态（Kim 2024 *Nature Medicine*）、脑瘫蹲伏步态（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**人机界面损耗、至 Luo（2024）的代谢节能研究脉络 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 气隙半径标度律、QDD/SEA 物理、**Näf（2019）**对准误差分类、Atalante 与 WalkON Suit |
@@ -334,7 +345,7 @@ git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPRO
 ## 运行完整测试套件
 
 ```bash
-# 运行全部 18 项技能单元测试（共 180 个测试）
+# 运行全部 18 项技能单元测试（共 181 个测试）
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -349,7 +360,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity 原生清单 (v1.28.0)
+├── plugin.json                        # Antigravity 原生清单 (v1.29.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code 插件清单
 │   └── marketplace.json               # Claude Code 市场目录

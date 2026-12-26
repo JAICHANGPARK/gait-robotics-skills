@@ -103,10 +103,11 @@ def build_ai_artwork_plan(profile: str = "complete_sci_12dof", n_vias_per_fet: i
             "SWD_Debug_Status_LED",
         ],
         "recommended_toolchain": {
-            "primary_hac": "atopile + KiCad 9 IPC API (protobuf/pynng)",
-            "ai_layout_candidate": "Quilter / Flux.ai" if full_ai_eligible else "DeepPCB (pre-placed power stage) + KiCad 9",
-            "open_source_autorouter": "Specctra DSN -> FreeRouting -> .ses",
-            "final_signoff": "KiCad 9 DRC + Cauer Thermal Sim + Ngspice Half-Bridge",
+            "primary_hac": "atopile + KiCad 9/10 IPC API (protobuf/pynng)",
+            "ai_mcp_editor": "Kelvin (trykelvin.app, Rust/wgpu KiCad 10 MCP + DRC-diff review + native autorouter)",
+            "ai_layout_candidate": "Quilter / Flux.ai" if full_ai_eligible else "DeepPCB (pre-placed power stage) + KiCad 9 / Kelvin",
+            "open_source_autorouter": "Built-in A* (.kicad_pcb) or Specctra DSN -> FreeRouting -> .ses",
+            "final_signoff": "KiCad 9/10 DRC (or Kelvin) + Cauer Thermal Sim + Ngspice Half-Bridge",
         },
         "freerouting_cli_args": [
             "-de", f"{profile}.dsn",

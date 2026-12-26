@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.28.0-06B6D4?style=flat-square" alt="Version v1.28.0" />
+  <img src="https://img.shields.io/badge/version-v1.29.0-06B6D4?style=flat-square" alt="Version v1.29.0" />
   <img src="https://img.shields.io/badge/skills-18%20Full--Stack-0EA5E9?style=flat-square" alt="18 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-180%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="180 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-181%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="181 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -74,6 +74,17 @@
 </p>
 <p align="center">
   <sub><strong>基板別クローズアップ（KiCad 9 風銅箔ゾーン・パッド + 単独 Blender 3D）</strong>：<code>PelvicHub-8L</code>（<code>799</code> 配線, <code>72</code> caps）・<code>JointRing-6L</code>（<code>942</code> 配線, <code>56</code> caps, <code>Ø26 mm</code>）・<code>FootGRF-4L</code>（<code>208</code> 配線, <code>20</code> caps）・<code>CrutchUI-2L</code>（<code>63</code> 配線, <code>5</code> caps）。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/hardware_frame_drawings_and_bom.png" alt="ハードウェアフレーム & 4部位調節機構 CAD 図面プレート（5種無干渉 B-Rep STEP）" width="880" />
+</p>
+<p align="center">
+  <sub><strong>ハードウェアフレーム &amp; 4部位調節機構 CAD 図面プレート（<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>）</strong>：OpenCASCADE <code>.STEP</code> 5種（<code>ASM-100/200A/300/400/500</code>・<strong><code>328</code> ソリッド・干渉 <code>0</code></strong>）— 骨盤 <code>310–430</code>・大腿 <code>360–480</code>・下腿 <code>340–460</code>・靴 <code>220–300</code> / 足関節高 <code>65–95</code> / 幅 <code>85–112 mm</code>。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_leg_joint_adjuster_detail.gif" alt="4幕マクロ調節機構ディテール GIF（無干渉 B-Rep STL）" width="840" />
 </p>
 
 <p align="center">
@@ -143,7 +154,7 @@ flowchart LR
 | 3 | **`gait-robot-ros2-integration`** | **ROS 2 Jazzy/Humble `ros2_control`**（`SystemInterface`, `ControllerInterface`）、`pluginlib`、Xacro、TF2、検証ツール | [SKILL.md](./skills/gait-robot-ros2-integration/SKILL.md) |
 | 4 | **`gait-robot-design-blender`** | BLDC/QDD/波動歯車サイジング、**PCB 整合筐体 CAD & 工場 DFM/DFA**（`.STEP`/`.scad`/`bpy`/SOP）、Blender CAD、URDF/MJCF | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
 | 5 | **`gait-robot-electronics-firmware`** | 20–40 kHz FOC、**C99 SVPWM/STO**、**専用 IC/MCU/CPU 選定（`DRV8353/LMG1210/TMC4671/STSPIN32G4`, `STM32G474/C2000/Jetson`）& 書込みガイド** | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
-| 6 | **`gait-robot-pcb-hardware-design`** | **17-PCB（`8L/6L/4L/2L`）**、**大電流コネクタ定格低減**、**EM/物理配線・`NT1` スター接地**、**`110/220 VAC 2×MOPP` vs バッテリー電源ツリー**、Cauer 熱解析、**Backplane Works/AI EDA** | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
+| 6 | **`gait-robot-pcb-hardware-design`** | **17-PCB（`8L/6L/4L/2L`）**、**実ピン別ネットリスト & 多層 A\* ルータ（`2,372 segs / 1,088 vias`、7項目DRC `0`／短絡 `0`／未配線 `0`）**、KiCad 9/10 パッド・ネット・`lib_symbols`＋ **Specctra `.dsn`**、**Kelvin(`trykelvin.app`) / OpenPE / Backplane Works**、Cauer 熱解析 | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
 | 7 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4**, **100 kg+ 統合設計**, **ケーブル `I²t` 発火/プリチャージ/圧着検証**, AWG（`≤ 2.5%`）、キー付きコネクタ、E-Stop/STO | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
 | 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` 日常股関節/ソフトエクソスーツ、`< 50 dBA` UX、ボーデン Capstan、最小センサ 5 モード分類器、BLE/OTA | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
 | 9 | **`gait-robot-validation-regulatory`** | HIL ダイナモベンチ・故障注入、ISO 14971 FMEA、IEC 60601-1/80601-2-78/62304 vs ISO 13482、Perera MCID 分析 | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
@@ -207,7 +218,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文書 | 内容 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 18 スキル公式仕様書（`v1.28.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 18 スキル公式仕様書（`v1.29.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、脳卒中（Mehrholz 2020）、パーキンソン病 FOG（Kim 2024 *Nature Medicine*）、CP 尖足/クラウチ歩行（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**インターフェース損失、Luo（2024）までの代謝効率系譜 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | ギャップ半径スケーリング、QDD/SEA 物理、**Näf（2019）**アライメント誤差分類、Atalante・WalkON Suit |
@@ -334,7 +345,7 @@ git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPRO
 ## 全テストスイートの実行
 
 ```bash
-# 18 スキル全ユニットテストを実行（180 件）
+# 18 スキル全ユニットテストを実行（181 件）
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -349,7 +360,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.28.0)
+├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.29.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code プラグインマニフェスト
 │   └── marketplace.json               # Claude Code マーケットプレイスカタログ

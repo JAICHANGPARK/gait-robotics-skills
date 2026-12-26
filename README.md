@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.28.0-06B6D4?style=flat-square" alt="Version v1.28.0" />
+  <img src="https://img.shields.io/badge/version-v1.29.0-06B6D4?style=flat-square" alt="Version v1.29.0" />
   <img src="https://img.shields.io/badge/skills-18%20Full--Stack-0EA5E9?style=flat-square" alt="18 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-180%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="180 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-181%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="181 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -56,17 +56,17 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo_circuit_pcb_artwork.gif" alt="17-PCB GaitExo-17PCB-Suite-v5 (8L/6L/4L/2L) A3 Schematics, Pad-Anchored Chip-to-Chip 2D PCB Artwork & Pure-White Blender 3D Renders" width="840" />
+  <img src="assets/demo_circuit_pcb_artwork.gif" alt="17-PCB GaitExo-17PCB-Suite-v5 (8L/6L/4L/2L) A3 Schematics, Octilinear A* Zero-Short Routing & Blender 3D Renders" width="840" />
 </p>
 <p align="center">
-  <sub><strong>Full 17-PCB Clinical Exoskeleton EDA Suite (<code>full_eda_board_generator.py</code>)</strong>: 3 white <strong>A3 schematics</strong> · <strong><code>15× ICM-42688-P</code> IMUs</strong> · <strong>BLE 6.0/6.2 <code>NORA-B206-10B</code> (<code>ESP32-C5</code> opt)</strong> · <strong><code>16× TC2030</code> pogo SWD</strong> · <strong><code>153/794</code> PDN caps</strong> · <strong><code>2,012</code> pad-anchored chip-to-chip segments / <code>1,225</code> vias / <code>22</code> copper pours</strong> → <strong>Blender 3D ENIG flip</strong> (<code>279</code> FP · <code>ERC 0 · DRC 0 · Unrouted 0</code>).</sub>
+  <sub><strong>Full 17-PCB Clinical Exoskeleton EDA Suite (<code>full_eda_board_generator.py</code> + <code>octilinear_astar_router.py</code>)</strong>: 3 white <strong>A3 schematics</strong> · <strong><code>15× ICM-42688-P</code> IMUs</strong> · <strong>BLE 6.0/6.2 <code>NORA-B206-10B</code> (<code>ESP32-C5</code> opt)</strong> · <strong><code>16× TC2030</code> pogo SWD</strong> · <strong><code>155/818</code> PDN caps</strong> · <strong><code>1,671</code> A* segments / <code>1,221</code> vias / <code>22</code> copper pours</strong> (<code>Same-Layer Shorts 0 · DRC 0 · Unrouted 0</code>).</sub>
 </p>
 
 <p align="center">
-  <img src="assets/pcb_layer_by_layer_breakdown.png" alt="Per-Layer PCB Copper Artwork Breakdown: All 8 Layers of PelvicHub-8L and All 6 Layers of JointRing-6L" width="880" />
+  <img src="assets/pcb_layer_by_layer_breakdown.png" alt="Complete 20-Layer PCB Copper Artwork Breakdown across All 4 Boards" width="880" />
 </p>
 <p align="center">
-  <sub><strong>Per-Layer PCB Copper Artwork Breakdown</strong>: Top — <strong>all 8 layers of <code>PelvicHub-8L</code></strong> (<code>F.Cu</code> / <code>In1</code> split <code>PGND+ISO_GND</code> / <code>In2</code> <code>H7↔LAN9252</code> HBI &amp; <code>100 Ω</code> EtherCAT / <code>In3</code> split <code>48V+3V3</code> / <code>In4</code> solid GND / <code>In5</code> BLE UART &amp; GRF SPI / <code>In6</code> star-tied <code>AGND</code> / <code>B.Cu</code> thermal &amp; STO). Bottom — <strong>all 6 layers of <code>JointRing-6L</code></strong> (TI SLVA959 gate loops, solid GND, <code>48 V</code> ring, <code>U/V/W</code> phase polygons + Kelvin pairs, solid GND + EtherCAT, thermal).</sub>
+  <sub><strong>Complete 20-Layer PCB Copper Artwork Breakdown (Antipads &amp; 4-Spoke Thermal Reliefs)</strong>: <strong><code>PelvicHub-8L</code> (8L)</strong> · <strong><code>JointRing-6L</code> (6L, in-line shunts, <code>SMDJ58CA</code>, dual NTC, <code>THVD1450</code> RS-422)</strong> · <strong><code>FootGRF-4L</code> (4L)</strong> · <strong><code>CrutchUI-2L</code> (2L)</strong> — <code>Same-Layer Shorts 0 · DRC 0</code>.</sub>
 </p>
 
 <p align="center">
@@ -74,6 +74,20 @@
 </p>
 <p align="center">
   <sub><strong>Per-Board Close-Up Tour (KiCad 9-Style Copper Pours/Pads + Solo Blender 3D)</strong>: <code>PelvicHub-8L</code> (<code>799</code> seg, <code>72</code> caps, <code>2× TC2030</code>, <code>2×MOPP</code>) · <code>JointRing-6L</code> (<code>942</code> seg, <code>56</code> caps, <code>Ø26 mm</code> bore, <code>TC2030</code>) · <code>FootGRF-4L</code> (<code>208</code> seg, <code>20</code> caps) · <code>CrutchUI-2L</code> (<code>63</code> seg, <code>5</code> caps).</sub>
+</p>
+
+<p align="center">
+  <img src="assets/hardware_frame_drawings_and_bom.png" alt="Hardware Frame & 4-Region Adjuster CAD Blueprint Plate (5 Zero-Collision B-Rep STEPs)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>Hardware Frame &amp; 4-Region Adjuster CAD Blueprint Plate (<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>)</strong>: Projected directly from 5 OpenCASCADE <code>.STEP</code> assemblies (<code>ASM-100/200A/300/400/500</code> · <strong><code>328</code> solids · <code>2,897</code> faces · <code>0</code> collisions</strong>) — Pelvis <code>310–430</code> · Thigh <code>360–480</code> · Shank <code>340–460</code> · Shoe <code>220–300</code> / Ankle <code>65–95</code> / Width <code>85–112 mm</code> · <code>1,981</code>-part eBOM.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_leg_joint_adjuster_detail.gif" alt="4-Act Macro Adjuster & Joint Detail GIF from Zero-Collision B-Rep STLs" width="840" />
+</p>
+<p align="center">
+  <sub><strong>4-Act Macro Adjuster &amp; Joint Detail (Real Zero-Collision B-Rep STLs · Blender 5.3.1 PBR)</strong>: (1) <code>ASM-100</code> dual-rail pelvis (<code>310↔430 mm</code>) · (2) <code>ASM-300</code> thigh <code>Ø6 17-4PH</code> pin &amp; <code>G10/GFRP</code> sleeves · (3) <code>ASM-300↔200A</code> <code>PCD 52</code> mating + cuff/<code>Boa®</code> · (4) <code>ASM-500</code> shoe slide (<code>220↔300 mm</code>) + Ti ankle stirrup (<code>65↔95 mm</code>).</sub>
 </p>
 
 <p align="center">
@@ -143,7 +157,7 @@ flowchart LR
 | 3 | **`gait-robot-ros2-integration`** | **ROS 2 Jazzy/Humble `ros2_control`** (`SystemInterface`, `ControllerInterface`), `pluginlib`, Xacro, TF2, validator | [SKILL.md](./skills/gait-robot-ros2-integration/SKILL.md) |
 | 4 | **`gait-robot-design-blender`** | BLDC/QDD/harmonic sizing, **PCB-matched enclosure CAD & factory DFM/DFA** (`.STEP`/`.scad`/`bpy`/SOP), Blender CAD, URDF/MJCF | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
 | 5 | **`gait-robot-electronics-firmware`** | 20–40 kHz FOC, **C99 SVPWM/STO**, **IC/MCU/CPU selector (`DRV8353/LMG1210/TMC4671/STSPIN32G4`, `STM32G474/C2000/Jetson`) & flashing guide** | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
-| 6 | **`gait-robot-pcb-hardware-design`** | **17-PCB (`8L/6L/4L/2L`)**, **connector derating**, **EM/physics routing & `NT1` star-ground**, **`110/220 VAC 2×MOPP` vs battery power tree**, Cauer thermal, **Backplane Works/AI EDA** | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
+| 6 | **`gait-robot-pcb-hardware-design`** | **17-PCB (`8L/6L/4L/2L`)**, **real per-pin netlist & multi-layer A\* router (`2,372 segs / 1,088 vias`, `0` DRC / `0` shorts / `0` airwires)**, real KiCad 9/10 `.kicad_pcb`/`.kicad_sch` + **Specctra `.dsn`**, **Kelvin (`trykelvin.app`) / OpenPE / Backplane Works**, Cauer thermal | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
 | 7 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4**, **100 kg+ co-designer**, **cable `I²t` fire/pre-charge/crimp validator**, AWG (`≤ 2.5%`), keyed connectors, E-Stop/STO | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
 | 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` daily hip/soft-exosuit, `< 50 dBA` UX, Bowden Capstan/tissue compliance, minimal-sensor 5-mode classifier, BLE/OTA | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
 | 9 | **`gait-robot-validation-regulatory`** | HIL dynamometer bench & fault injection, ISO 14971 FMEA, IEC 60601-1/80601-2-78/62304 vs ISO 13482, Perera MCID clinical analysis | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
@@ -207,7 +221,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | Document | Coverage |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.28.0 specification** for all 18 skills, invariants, I/O contracts, and verification gates |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.29.0 specification** for all 18 skills, invariants, I/O contracts, and verification gates |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI (Miller 2016), Stroke (Mehrholz 2020), Parkinson's FOG (Kim 2024 *Nature Medicine*), CP crouch gait (Lerner 2017), Perera (2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins (2015), Browning (2007), **Mooney (2014) AF**, **Yandell (2017)** interface loss, metabolic economy through Luo (2024) |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | Gap-radius scaling, QDD/SEA physics, **Näf (2019)** misalignment taxonomy, Atalante & WalkON Suit |
@@ -334,7 +348,7 @@ Copy or symlink any single directory under `skills/<skill-name>` into:
 ## Running the Full Test Suite
 
 ```bash
-# Run all 18 skill unit-test suites (180 tests)
+# Run all 18 skill unit-test suites (181 tests)
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -349,7 +363,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity native manifest (v1.28.0)
+├── plugin.json                        # Antigravity native manifest (v1.29.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code plugin manifest
 │   └── marketplace.json               # Claude Code marketplace catalog

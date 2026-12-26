@@ -41,12 +41,13 @@
 
 ---
 
-## 4. AI 네이티브 전력전자 & PCB 에이전틱 워크벤치 (13–14)
+## 4. AI 네이티브 전력전자 & PCB 에이전틱 워크벤치 (13–15)
 
 | # | 저장소 | GitHub URL | 핵심 역할 | 보행 로봇 활용 포인트 |
 | :-: | :--- | :--- | :--- | :--- |
 | 13 | **OpenPE** | https://github.com/Open-Power-Electronics/OpenPE | **KiCad 10** + `ngspice` + **`Pulsim`** + **`Gmsh`/`Elmer`** + `Open CASCADE` AI 전력전자 워크벤치 | 20–40 kHz BLDC 모터드라이버 스위칭/기생/열/DC 전압강하/EMC 검증(Antigravity·Claude·Codex 연동) |
 | 14 | **Backplane Works** | https://github.com/BackplaneWorks/Backplane | Rust 로컬 허브(`backplane-hub`) + **KiCad IPC API 포크** + FreeCAD/SolidCraft MCAD | Git 버전 관리 기반 멀티에이전트 회로/PCB/케이스 협업([backplaneworks.com](https://backplaneworks.com/)) |
+| 15 | **Kelvin** | https://github.com/hridaya423/kelvin | Rust + `wgpu` 네이티브 **KiCad 10** EDA + **내장 오토라우터** + **AI MCP (`open`/`search`/`do`/`render`)** (GPL-3.0) | 단일 창 회로/PCB/3D/Gerber 뷰어, 에이전트 변경 **DRC Diff 리뷰**, Altium/Eagle 등 14종 이상 임포트([trykelvin.app](https://trykelvin.app/)) |
 
 ---
 

@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.29.0] - 2026-12-26
+
+### Fixed & Changed
+- **Root-Cause Overhaul of `full_eda_board_generator.py` (Skill #6 — Real Per-Pin Netlist, Multi-Layer A\* Router & Honest 7-Rule DRC)**:
+  - Fixed `R_TERM_ENC` `TypeError` (`"r0603"` missing category argument).
+  - Replaced dummy single-net ICs (**`27 → 0`**) and wrong-pin-count connectors/load cells (`4P`/`6P` headers had 2 pads, Wheatstone sensors had 1 pad) with real per-pin net assignments (`_make_header`, `_make_wheatstone`, real `_make_qfp`/`_make_dual` maps, `STM32G474RET6` `LQFP-80` odd-pin spacing, `DRV8353RS` `VQFN-48` odd-pin spacing).
+  - Added deterministic courtyard overlap resolver (**`40 → 0`** component body collisions) and stackup-faithful zones for `--layers 2|4|6|8`.
+  - Replaced blind straight-line chamfers and dead-end fanout stubs (**`865` trace shorts & `296` orphan nets → `0` / `0`**) with a real **multi-layer orthogonal grid A\* router** (`0.50 mm` grid, `0.14 mm` trace, `0.36/0.20 mm` via, `O(1)` blocked-edge table, outward IC pin escape bias, plane-via stitching, non-VIPPO plane anchor vias, Prim MST, `AGND` priority 1, rip-up/retry).
+  - Upgraded `_audit_board_drc()` to a genuine **7-rule geometric + Union-Find electrical connectivity verifier** (`keepout_violations=0`, `trace_shorts=0`, `pad_trace_shorts=0`, `via_shorts=0`, `footprint_overlaps=0`, `orphan_seg_nets=0`, `single_net_dummy_ics=0`, **`unrouted_airwires=0`** across both `8L nRF54L15` and `4L ESP32-C5` — `2,372` routed segments, `1,088` vias, `818` caps, `132` VIPPOs).
+  - Fixed `export_kicad_pcb()` to emit real `(net ...)` declarations, `(pad ... (net id name))`, `F.SilkS`/`F.CrtYd` `fp_rect`, and exact per-net IDs (never hardcoded `(net 1)`).
+  - Populated `(lib_symbols ...)` and instance properties in `export_kicad_sch()` and `motor_driver_matcher_and_schematic.py`.
+- Refreshed `assets/pcb_layer_by_layer_breakdown.png` (`1920×1080` uncropped render inspected directly).
+
+### Added
+- **Specctra `.dsn` & pure-Python vector `.svg` exports** (`gait_exo_*.dsn`, `gait_exo_*.svg`, `pcb_layer_by_layer_breakdown.svg`) in `full_eda_board_generator.py`.
+- **Kelvin (`trykelvin.app` · `github.com/hridaya423/kelvin`, GPL-3.0)** Rust/`wgpu` native KiCad 10 AI-MCP EDA integrated into `references/04-pcb-thermal-and-ai-artwork-pipeline.md`, `ai_pcb_artwork_planner.py`, `SKILL.md`, and `docs/05-open-source-mechanical-cae-and-eda-stack.md`.
+- **`@Michaelskywal` (Michael Walker) AI-PCB benchmark guardrails** (functional block placement, decoupling proximity, crossing minimization, native DRC vs thermal/SI/EMI/DFM gap) documented in `references/04-pcb-thermal-and-ai-artwork-pipeline.md`.
+- Expanded `test_full_eda_board_generator.py` (`+1` test → `5/5` strict tests covering all 7 DRC rules, Union-Find connectivity, exact 4P/6P/Wheatstone pin counts, KiCad 9 pads/nets/`lib_symbols`, `.dsn`/`.svg` exports, and 4L `ESP32-C5` stackup fidelity).
+
+### Synced
+- Synchronized manifests, 4 READMEs (`181` Python + `6` Bun TS tests, `90` Python files), `docs/SKILLS-SPECIFICATION.md`, and `docs/README.md` to `v1.29.0`.
+
+---
+
 ## [1.28.0] - 2026-12-26
 
 ### Added

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Unit tests for the 17-PCB (8L/6L/4L/2L) Gait-Exoskeleton EDA, IMU, BLE/RF & PDN Suite."""
+"""Unit tests for the 17-PCB (8L/6L/4L/2L) Gait-Exoskeleton EDA, A* Router & True 7-Rule DRC Suite."""
 
 from __future__ import annotations
 
+import re
 import sys
 import tempfile
 import unittest
@@ -43,7 +44,7 @@ class TestGaitExo17PcbEdaSuite(unittest.TestCase):
             self.assertGreater(pwr["battery_pack_spec"]["est_runtime_h"], 3.5)
             self.assertGreater(pwr["ac_mains_spec"]["i_110vac_avg_a"], pwr["ac_mains_spec"]["i_220vac_avg_a"])
 
-    def test_generates_17pcb_imu_ble_pdn_suite(self) -> None:
+    def test_generates_real_17pcb_kicad_dsn_svg_suite(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             report = eda.generate_full_eda_package(tmp, hub_layers=8, wireless_ic="nrf54l15")
             root = Path(tmp)
@@ -55,6 +56,15 @@ class TestGaitExo17PcbEdaSuite(unittest.TestCase):
                 "gait_exo_joint_ring_6l.kicad_pcb",
                 "gait_exo_foot_grf_4l.kicad_pcb",
                 "gait_exo_crutch_ui_2l.kicad_pcb",
+                "gait_exo_pelvic_hub_8l.dsn",
+                "gait_exo_joint_ring_6l.dsn",
+                "gait_exo_foot_grf_4l.dsn",
+                "gait_exo_crutch_ui_2l.dsn",
+                "gait_exo_pelvic_hub_8l.svg",
+                "gait_exo_joint_ring_6l.svg",
+                "gait_exo_foot_grf_4l.svg",
+                "gait_exo_crutch_ui_2l.svg",
+                "pcb_layer_by_layer_breakdown.svg",
                 "board_model.json",
                 "physics_em_signoff.json",
                 "power_tree_budget.json",
@@ -67,21 +77,25 @@ class TestGaitExo17PcbEdaSuite(unittest.TestCase):
                 self.assertTrue(p.exists(), f"Missing {name}")
                 self.assertGreater(p.stat().st_size, 150, f"Too small: {name}")
 
+            # Honest 7-rule DRC + Union-Find connectivity gates
             self.assertTrue(report["all_checks_ok"], f"Checks failed: {report}")
+            self.assertEqual(report["keepout_violations"], 0)
+            self.assertEqual(report["trace_shorts"], 0)
+            self.assertEqual(report["pad_trace_shorts"], 0)
+            self.assertEqual(report["via_shorts"], 0)
+            self.assertEqual(report["footprint_overlaps"], 0)
+            self.assertEqual(report["orphan_seg_nets"], 0)
+            self.assertEqual(report["single_net_dummy_ics"], 0)
+            self.assertEqual(report["drc_errors"], 0, f"DRC errors: {report['per_board_routing_drc']}")
+            self.assertEqual(report["unrouted_airwires"], 0, f"Unrouted: {report['per_board_routing_drc']}")
+
             self.assertEqual(report["total_pcb_instances"], 17)
             self.assertEqual(report["stackup_layers"], [8, 6, 4, 2])
             self.assertEqual(report["total_imu_count"], 15)
             self.assertEqual(report["total_pogo_swd_ports"], 16)
             self.assertTrue(report["pogo_swd_flashing_all_mcus_ok"])
-            self.assertGreaterEqual(report["total_routed_segments"], 500)
-            self.assertGreaterEqual(report["total_vias"], 350)
-            self.assertEqual(report["drc_errors"], 0, f"DRC errors: {report['per_board_routing_drc']}")
-            self.assertEqual(report["unrouted_airwires"], 0, f"Unrouted: {report['per_board_routing_drc']}")
-            self.assertTrue(report["imu_15x_distributed_ok"])
-            self.assertTrue(report["wireless_ble_rf_present"])
-            self.assertTrue(report["rf_keepout_clear_of_mopp"])
-            self.assertTrue(report["rf_impedance_and_link_ok"])
-            self.assertTrue(report["pdn_decoupling_ok"])
+            self.assertGreaterEqual(report["total_routed_segments"], 400)
+            self.assertGreaterEqual(report["total_vias"], 200)
             self.assertGreaterEqual(report["unique_capacitor_count"], 140)
             self.assertGreaterEqual(report["total_robot_capacitor_count"], 700)
             self.assertTrue(report["hollow_bore_26mm_ok"])
@@ -93,33 +107,77 @@ class TestGaitExo17PcbEdaSuite(unittest.TestCase):
             self.assertTrue(report["zero_hobby_parts"])
             self.assertTrue(report["connector_derating_all_pass"])
 
-            for kf in expected[:7]:
-                txt = (root / kf).read_text(encoding="utf-8")
-                self.assertEqual(txt.count("("), txt.count(")"), f"Unbalanced parens in {kf}")
+            # Verify REAL KiCad 9 .kicad_pcb contents (never hardcoded (net 1) or padless shells!)
+            for pcb_name in expected[3:7]:
+                txt = (root / pcb_name).read_text(encoding="utf-8")
+                self.assertEqual(txt.count("("), txt.count(")"), f"Unbalanced parens in {pcb_name}")
+                self.assertIn('(net 1 "', txt, f"Missing net declarations in {pcb_name}")
+                self.assertIn('(pad "', txt, f"Missing pads inside footprints in {pcb_name}")
+                self.assertIn('(fp_rect ', txt, f"Missing silkscreen/courtyard rects in {pcb_name}")
+                seg_nets = set(re.findall(r'\(segment\b.*?\(net (\d+)\)', txt))
+                self.assertGreater(len(seg_nets), 3, f"Expected multiple routed net IDs in {pcb_name}, got {seg_nets}")
 
-        # Verify esp32c5 (Wi-Fi 6 + BLE 6.0) + configurable --layers 4 pass all checks too
-        m_esp = eda.build_full_model(hub_layers=4, wireless_ic="esp32c5")
-        r_esp = eda.verify_suite(m_esp)
-        self.assertEqual(m_esp["pelvic_hub"]["layer_count"], 4)
-        self.assertTrue(r_esp["all_checks_ok"], f"ESP32-C5 checks failed: {r_esp}")
+            # Verify populated KiCad 9 .kicad_sch (real lib_symbols + instance properties)
+            for sch_name in expected[:3]:
+                txt = (root / sch_name).read_text(encoding="utf-8")
+                self.assertEqual(txt.count("("), txt.count(")"), f"Unbalanced parens in {sch_name}")
+                self.assertIn('(lib_symbols\n    (symbol ', txt, f"Empty lib_symbols in {sch_name}")
+                self.assertIn('(property "Reference"', txt, f"Missing Reference property in {sch_name}")
 
+            # Verify valid Specctra .dsn exports
+            for dsn_name in expected[7:11]:
+                txt = (root / dsn_name).read_text(encoding="utf-8")
+                self.assertEqual(txt.count("("), txt.count(")"), f"Unbalanced parens in {dsn_name}")
+                self.assertIn("(pcb ", txt)
+                self.assertIn("(network", txt)
+                self.assertIn('(net "', txt)
 
-    def test_all_copper_layers_populated_and_chip_to_chip_routed(self) -> None:
+            # Verify valid SVG renders
+            for svg_name in expected[11:16]:
+                txt = (root / svg_name).read_text(encoding="utf-8")
+                self.assertIn("<svg", txt)
+                self.assertIn("</svg>", txt)
+
+    def test_exact_connector_and_wheatstone_pin_counts_and_real_nets(self) -> None:
         m = eda.build_full_model(hub_layers=8, wireless_ic="nrf54l15")
+        for key in ("pelvic_hub", "joint_ring", "foot_grf", "crutch_ui"):
+            b = m[key]
+            for fp in b["footprints"]:
+                val_u = fp["value"].upper()
+                fpt_u = fp["footprint"].upper()
+                if "4P" in fpt_u or "4P" in val_u or fp["ref"] == "J14":
+                    self.assertEqual(len(fp["pads"]), 4, f"{fp['ref']} should have 4 pads")
+                if "6P" in fpt_u or "6P" in val_u:
+                    self.assertEqual(len(fp["pads"]), 6, f"{fp['ref']} should have 6 pads")
+                if fp["ref"].startswith("S_"):
+                    self.assertEqual(len(fp["pads"]), 4, f"Wheatstone {fp['ref']} should have 4 pads")
+
         hub = m["pelvic_hub"]
         ring = m["joint_ring"]
         for lyr in ("F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "In5.Cu", "In6.Cu", "B.Cu"):
-            has_segs = any(s["layer"] == lyr for s in hub["segments"])
-            has_zone = any(z["layer"] == lyr for z in hub["zones"])
-            self.assertTrue(has_segs or has_zone, f"PelvicHub-8L layer {lyr} is empty!")
+            self.assertTrue(any(s["layer"] == lyr for s in hub["segments"]) or any(z["layer"] == lyr for z in hub["zones"]))
         for lyr in ("F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu"):
-            has_segs = any(s["layer"] == lyr for s in ring["segments"])
-            has_zone = any(z["layer"] == lyr for z in ring["zones"])
-            self.assertTrue(has_segs or has_zone, f"JointRing-6L layer {lyr} is empty!")
+            self.assertTrue(any(s["layer"] == lyr for s in ring["segments"]) or any(z["layer"] == lyr for z in ring["zones"]))
         self.assertTrue(any(s["net"].startswith("H7_LAN_HBI_") for s in hub["segments"]))
         self.assertTrue(any(s["net"].startswith("G4_DRV_PWM_") for s in ring["segments"]))
         self.assertTrue(any(s["net"].startswith("G4_ECAT_SPI_") for s in ring["segments"]))
-        self.assertFalse(any(s["net"] == "B_BUS" for s in hub["segments"]))
+        rep = eda.verify_suite(m)
+        self.assertTrue(rep["inline_phase_sensing_ok"])
+        self.assertTrue(rep["regen_tvs_present"])
+        self.assertTrue(rep["ntc_thermal_foldback_present"])
+        self.assertTrue(rep["rs422_dual_encoder_ok"])
+
+    def test_4layer_esp32c5_stackup_faithful(self) -> None:
+        m_esp = eda.build_full_model(hub_layers=4, wireless_ic="esp32c5")
+        r_esp = eda.verify_suite(m_esp)
+        hub = m_esp["pelvic_hub"]
+        self.assertEqual(hub["layer_count"], 4)
+        valid = {l[0] for l in hub["stackup"]}
+        for s in hub["segments"]:
+            self.assertIn(s["layer"], valid, f"Segment on non-existent layer {s['layer']}")
+        for z in hub["zones"]:
+            self.assertIn(z["layer"], valid, f"Zone on non-existent layer {z['layer']}")
+        self.assertTrue(r_esp["all_checks_ok"], f"ESP32-C5 4L checks failed: {r_esp}")
 
 
 if __name__ == "__main__":

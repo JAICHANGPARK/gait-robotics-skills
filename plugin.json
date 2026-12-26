@@ -1,8 +1,8 @@
 {
   "name": "gait-robotics-skills",
   "displayName": "Gait Robotics Full-Stack Suite",
-  "version": "1.28.0",
-  "description": "Complete 18-skill full-stack plugin suite adding MISUMI Korea, Mouser KR, DeviceMart & Eleparts zero-scraping parts search and 6-file PCB/hardware BOM CSV export alongside THK RB/RU bearings (ISO 281/76), motor fabrication blueprints, COTS motors & 8-gate driver compatibility, open-source CAD/CAE/Web3D, OpenPE/Backplane Works, BLE/Wi-Fi (nRF/ESP32), 17-PCB EM/physics, materials/eGaN, medical cert (MFDS/FDA/EU MDR), 12-DOF complete-SCI, ROS 2, Blender CAD, FOC firmware, harness/E-Stop, offline HTML5 & MuJoCo 3D sim, Edge AI/LLM, RGB-D vision, and Sim-to-Real RL.",
+  "version": "1.29.0",
+  "description": "Complete 18-skill full-stack plugin suite adding real per-pin PCB netlists, multi-layer orthogonal A* routing, 7-rule DRC + Union-Find connectivity (0/0), KiCad 9/10 pad/net/lib_symbol & Specctra .dsn exports, Kelvin (trykelvin.app) & @Michaelskywal AI-PCB guardrails alongside MISUMI KR/Mouser/DeviceMart/Eleparts BOM sourcing, THK RB/RU bearings, motor blueprints, COTS motors/drivers, open-source CAD/CAE/Web3D, OpenPE/Backplane Works, BLE/Wi-Fi, medical cert (MFDS/FDA/EU MDR), 12-DOF SCI, ROS 2, Blender CAD, FOC, harness, sim, AI/LLM, vision & RL.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"
