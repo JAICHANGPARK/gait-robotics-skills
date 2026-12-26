@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Synchronized `plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `docs/SKILLS-SPECIFICATION.md`, and `docs/README.md` to `1.23.0`.
-- Extended `.github/workflows/ci.yml` to validate all 5 plugin/marketplace manifests, `SKILL.md` frontmatters, Markdown links, and zero hardcoded `/Users/` local paths.
+- Extended `.github/workflows/ci.yml` to validate all 5 plugin/marketplace manifests, `SKILL.md` frontmatters, Markdown links, and zero hardcoded local home-directory paths.
 
 ---
 
