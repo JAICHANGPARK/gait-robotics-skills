@@ -44,6 +44,13 @@ class TestWearableBleSpec(unittest.TestCase):
                 all_uuids.add(ch["uuid"].lower())
         for u in bspec.BASELINE_UUIDS:
             self.assertIn(u.lower(), all_uuids, f"Missing baseline UUID {u}")
+        for pub in (
+            "0x1805", "0x181c", "0x183e", "0x2b29", "0x2b2a", "0x2bed",
+            "8d53dc1d-1db7-4cd3-868b-8a527460aa84",
+            "da2e7828-fbce-4e01-ae9e-261174997c48",
+            "6e400001-b5a3-f393-e0a9-e50e24dcca9e",
+        ):
+            self.assertIn(pub, all_uuids, f"Missing public standard UUID {pub}")
 
     def test_04_custom_writeables_require_auth_and_enc(self) -> None:
         spec = bspec.build_wearable_ble_spec("complete_sci_12dof")
@@ -92,6 +99,8 @@ class TestWearableBleSpec(unittest.TestCase):
             bspec.export_wearable_ble_spec(td, profile="complete_sci_12dof")
             cfile = Path(td) / "chk.c"
             exe = Path(td) / "chk"
+            hdr = (Path(td) / "gait_ble_uuids.h").read_text(encoding="utf-8")
+            self.assertIn("0x000000000001ULL", hdr)
             cfile.write_text(
                 '#include <assert.h>\n#include "gait_ble_uuids.h"\n'
                 "int main(void) {\n"

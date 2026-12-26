@@ -1,4 +1,4 @@
-# 09. 웨어러블 보행로봇 BLE GATT 프로파일 명세서 & UUID 레지스트리 (`v1.36.0`)
+# 09. 웨어러블 보행로봇 BLE GATT 프로파일 명세서 & UUID 레지스트리 (`v1.37.0`)
 
 > **적용 대상:** 완전마비(`complete_sci_12dof`), 불완전마비(`incomplete_qdd_6dof`), 초경량 일상 보행보조(`lightweight_hip_2dof`)  
 > **호환 하드웨어/펌웨어:** Nordic `nRF54L15` / `nRF5340` / `nRF52840` (**Zephyr/NCS**) · Espressif `ESP32-C5` / `C6` / `S3` (**ESP-IDF v5.x + NimBLE**)  
@@ -7,15 +7,39 @@
 
 ---
 
-## 1. 표준 Bluetooth SIG 서비스 (`16-bit UUID`)
+## 0. 공용 표준(Bluetooth SIG & 산업계 디팩토) vs 커스텀 UUID 채택 가이드
+
+> **중요:** `7a40xxxx-...`는 본 저장소가 정의한 커스텀 UUID입니다. **표준화·타사 앱/도구 호환·인증 효율**을 위해 아래 공용 UUID를 우선 재사용하고, 외골격 고유 제어/안전 기능에만 커스텀 UUID를 사용하세요.
+
+| 구분 | 공용 서비스 / 표준 | UUID | 역할 및 채택 권장 |
+| :--- | :--- | :--- | :--- |
+| **Bluetooth SIG** | **GAP / GATT Robust Caching** | `0x1800` / `0x1801` (`0x2B29`, `0x2B2A`) | 기기 식별 + **OTA 후 iOS/Android 오래된 GATT 캐시 방지** |
+| **Bluetooth SIG** | **DIS / BAS (v1.1)** | `0x180A` / `0x180F` (`0x2A19`, `0x2A1A`, `0x2BED`) | 펌웨어/하드웨어 버전, 배터리 잔량·상태 |
+| **Bluetooth SIG** | **Current Time Service (CTS)** | `0x1805` (`0x2A2B`) | 임상 세션 로그 타임스탬프 동기화 |
+| **Bluetooth SIG** | **User Data Service (UDS)** | `0x181C` (`0x2A8E` 신장, `0x2A98` 체중) | 표준 신체 정보 연동 |
+| **Bluetooth SIG** | **Physical Activity Monitor (PAMS)** | `0x183E` (`0x2B40`) | 웨어러블 활동량·세션 표준 |
+| **Bluetooth SIG** | **RSC / FTMS** *(선택)* | `0x1814` / `0x1826` | 보행 케이던스·속도·트레드밀 장비 연동 |
+| **산업계 디팩토** | **MCUmgr SMP (Zephyr/MCUboot)** | `8D53DC1D-1DB7-4CD3-868B-8A527460AA84` (`DA2E7828-...`) | **권장 OTA 표준** — `nRF Connect Device Manager` 앱 즉시 호환 *(구형 Nordic DFU `0xFE59` 대체)* |
+| **산업계 디팩토** | **Nordic UART Service (NUS)** | `6E400001-B5A3-F393-E0A9-E50E24DCCA9E` (`6E400002`/`0003`) | 벤치 디버그/로그 콘솔 *(양산·임상 릴리즈에서는 비활성화 권장)* |
+
+> **상용 출시 주의 (`0xFFFF`):** Advertising `0xFF` Manufacturer Data의 Company ID `0xFFFF`는 **Bluetooth SIG 내부 테스트 전용**입니다. 상용 제품 출하 전 반드시 정식 등록된 16비트 Company ID를 발급받아 교체하세요.
+
+---
+
+## 1. 표준 Bluetooth SIG & 산업계 디팩토 서비스 (`16-bit` / `128-bit`)
 
 | 서비스 | UUID | 주요 특성 (UUID) | 권한 / 용도 |
 | :--- | :---: | :--- | :--- |
 | **GAP** | `0x1800` | Device Name (`0x2A00`), Appearance (`0x2A01` = `0x0540`), PPCP (`0x2A04`) | `Read` — 기기 식별 및 연결 파라미터 |
-| **GATT** | `0x1801` | Service Changed (`0x2A05`) | `Indicate (Enc)` — OTA 후 서비스 갱신 알림 |
+| **GATT** | `0x1801` | Service Changed (`0x2A05`), Client Supported Features (`0x2B29`), Database Hash (`0x2B2A`) | `Indicate/Read/Write` — BT 5.1+ Robust Caching |
 | **DIS** | `0x180A` | Mfg (`0x2A29`), Model (`0x2A24`), Serial (`0x2A25`, Enc), HW (`0x2A27`), FW (`0x2A26`), SW (`0x2A28`), IEEE 11073 (`0x2A2A`), PnP (`0x2A50`) | `Read` — 펌웨어/하드웨어 추적성 & SBOM 연계 |
-| **BAS** | `0x180F` | Battery Level (`0x2A19`), Battery Power State (`0x2A1A`) | `Read, Notify` (`0.2–1 Hz`, `0–100%`) |
+| **BAS** | `0x180F` | Battery Level (`0x2A19`), Battery Power State (`0x2A1A`), Battery Level Status (`0x2BED`) | `Read, Notify` (`0.2–1 Hz`, `0–100%`) |
+| **CTS** | `0x1805` | Current Time (`0x2A2B`) | `Read, Write, Notify` — 임상 로그 시각 동기화 |
+| **UDS** | `0x181C` | Height (`0x2A8E`), Weight (`0x2A98`) | `Auth+Enc` — 표준 신장/체중 연동 |
+| **PAMS** | `0x183E` | General Activity Session Data (`0x2B40`) | `Notify (Enc)` — 활동 세션 표준 |
 | **RSC** *(선택)* | `0x1814` | RSC Measurement (`0x2A53`), RSC Feature (`0x2A54`) | `Notify/Read` — 일반 케이던스/속도 연동 |
+| **MCUmgr SMP** | `8d53dc1d-...` | SMP Characteristic (`da2e7828-...`) | `Auth+Enc` — Zephyr/MCUboot 표준 CBOR OTA |
+| **NUS** *(디버그)* | `6e400001-...` | RX (`6e400002-...`), TX (`6e400003-...`) | `Auth+Enc` — 벤치 진단용 (임상 릴리즈 비활성화) |
 
 ---
 

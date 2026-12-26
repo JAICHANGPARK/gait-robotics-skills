@@ -545,7 +545,10 @@ static inline int gait_fw_apply_cmd(
     st->last_hb_ms = now_ms;
     st->last_seq = cmd->seq;
     st->link_alive = 1U;
-    if (cmd->mode_req <= (uint8_t)GAIT_MODE_EXERCISE) {{
+    if (cmd->mode_req == (uint8_t)GAIT_MODE_SAFE_HOLD) {{
+        /* Safe-hold may ALWAYS be commanded immediately, even mid-walk. */
+        st->active_mode = GAIT_MODE_SAFE_HOLD;
+    }} else if (cmd->mode_req <= (uint8_t)GAIT_MODE_EXERCISE) {{
         if (is_standing != 0U || cmd->mode_req == (uint8_t)st->active_mode) {{
             st->active_mode = (gait_fw_mode_t)cmd->mode_req;
         }}
@@ -628,7 +631,7 @@ CONFIG_SETTINGS=y
 CONFIG_BT_SETTINGS=y
 # Dual-bank MCUboot A/B OTA + Watchdog + Static Buffers
 CONFIG_BOOTLOADER_MCUBOOT=y
-CONFIG_MCUBOOT_IMG_MANAGER=y
+CONFIG_MCUBOOT_BOOTUTIL_LIB=y
 CONFIG_IMG_MANAGER=y
 CONFIG_WATCHDOG=y
 CONFIG_UART_ASYNC_API=y
@@ -643,18 +646,26 @@ CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE=4096
 #include "gait_ble_protocol.h"
 
 static struct bt_uuid_128 g_ctrl_svc_uuid = BT_UUID_INIT_128(
-    BT_UUID_128_ENCODE(0x7a400001, 0x5b1e, 0x4c9a, 0x9f10, 0x000000000001));
+    BT_UUID_128_ENCODE(0x7a400001, 0x5b1e, 0x4c9a, 0x9f10, 0x000000000001ULL));
 static struct bt_uuid_128 g_mode_uuid = BT_UUID_INIT_128(
-    BT_UUID_128_ENCODE(0x7a400002, 0x5b1e, 0x4c9a, 0x9f10, 0x000000000001));
+    BT_UUID_128_ENCODE(0x7a400002, 0x5b1e, 0x4c9a, 0x9f10, 0x000000000001ULL));
 static struct bt_uuid_128 g_assist_uuid = BT_UUID_INIT_128(
-    BT_UUID_128_ENCODE(0x7a400003, 0x5b1e, 0x4c9a, 0x9f10, 0x000000000001));
+    BT_UUID_128_ENCODE(0x7a400003, 0x5b1e, 0x4c9a, 0x9f10, 0x000000000001ULL));
 static struct bt_uuid_128 g_telem_svc_uuid = BT_UUID_INIT_128(
-    BT_UUID_128_ENCODE(0x7a400101, 0x5b1e, 0x4c9a, 0x9f10, 0x000000000001));
+    BT_UUID_128_ENCODE(0x7a400101, 0x5b1e, 0x4c9a, 0x9f10, 0x000000000001ULL));
 static struct bt_uuid_128 g_telem_uuid = BT_UUID_INIT_128(
-    BT_UUID_128_ENCODE(0x7a400102, 0x5b1e, 0x4c9a, 0x9f10, 0x000000000001));
+    BT_UUID_128_ENCODE(0x7a400102, 0x5b1e, 0x4c9a, 0x9f10, 0x000000000001ULL));
 
 static gait_fw_safety_state_t g_safety = {{ GAIT_MODE_STAND, 0U, 0U, 0U, 0U }};
 static uint8_t g_notify_enabled = 0U;
+static volatile uint8_t g_mcu_is_standing = 1U;
+static volatile uint8_t g_mcu_estop = 0U;
+
+void gait_gatt_set_mcu_state(uint8_t is_standing, uint8_t estop_active)
+{{
+    g_mcu_is_standing = (is_standing != 0U) ? 1U : 0U;
+    g_mcu_estop = (estop_active != 0U) ? 1U : 0U;
+}}
 
 static ssize_t on_write_mode(struct bt_conn *conn, const struct bt_gatt_attr *attr,
                              const void *buf, uint16_t len, uint16_t offset, uint8_t flags)
@@ -662,7 +673,7 @@ static ssize_t on_write_mode(struct bt_conn *conn, const struct bt_gatt_attr *at
     ARG_UNUSED(conn); ARG_UNUSED(attr); ARG_UNUSED(offset); ARG_UNUSED(flags);
     if (len != 1U) {{ return BT_GATT_ERR(BT_ATT_ERR_INVALID_ATTRIBUTE_LEN); }}
     gait_fw_cmd_t cmd = {{ g_safety.last_seq + 1U, ((const uint8_t *)buf)[0], g_safety.assist_pct, 0U }};
-    (void)gait_fw_apply_cmd(&g_safety, &cmd, (uint32_t)k_uptime_get_32(), 1U, 0U);
+    (void)gait_fw_apply_cmd(&g_safety, &cmd, (uint32_t)k_uptime_get_32(), g_mcu_is_standing, g_mcu_estop);
     return len;
 }}
 
@@ -672,7 +683,7 @@ static ssize_t on_write_assist(struct bt_conn *conn, const struct bt_gatt_attr *
     ARG_UNUSED(conn); ARG_UNUSED(attr); ARG_UNUSED(offset); ARG_UNUSED(flags);
     if (len != 1U) {{ return BT_GATT_ERR(BT_ATT_ERR_INVALID_ATTRIBUTE_LEN); }}
     gait_fw_cmd_t cmd = {{ g_safety.last_seq + 1U, (uint8_t)g_safety.active_mode, ((const uint8_t *)buf)[0], 0U }};
-    (void)gait_fw_apply_cmd(&g_safety, &cmd, (uint32_t)k_uptime_get_32(), 1U, 0U);
+    (void)gait_fw_apply_cmd(&g_safety, &cmd, (uint32_t)k_uptime_get_32(), g_mcu_is_standing, g_mcu_estop);
     return len;
 }}
 
@@ -785,15 +796,48 @@ CONFIG_FREERTOS_HZ=1000
 #include "gait_ble_protocol.h"
 
 static gait_fw_safety_state_t g_safety = {{ GAIT_MODE_STAND, 0U, 0U, 0U, 0U }};
+static volatile uint8_t g_mcu_is_standing = 1U;
+static volatile uint8_t g_mcu_estop = 0U;
 
-static int on_ctrl_access(uint16_t conn_handle, uint16_t attr_handle,
+void gait_nimble_set_mcu_state(uint8_t is_standing, uint8_t estop_active)
+{{
+    g_mcu_is_standing = (is_standing != 0U) ? 1U : 0U;
+    g_mcu_estop = (estop_active != 0U) ? 1U : 0U;
+}}
+
+static int on_mode_access(uint16_t conn_handle, uint16_t attr_handle,
                           struct ble_gatt_access_ctxt *ctxt, void *arg)
 {{
     (void)conn_handle; (void)attr_handle; (void)arg;
     if (ctxt->op == BLE_GATT_ACCESS_OP_WRITE_CHR && ctxt->om != NULL) {{
-        uint8_t val = ctxt->om->om_data[0];
+        uint8_t val = 0U;
+        if (OS_MBUF_PKTLEN(ctxt->om) != 1U) {{
+            return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
+        }}
+        if (os_mbuf_copydata(ctxt->om, 0, 1, &val) != 0) {{
+            return BLE_ATT_ERR_UNLIKELY;
+        }}
         gait_fw_cmd_t cmd = {{ g_safety.last_seq + 1U, val, g_safety.assist_pct, 0U }};
-        (void)gait_fw_apply_cmd(&g_safety, &cmd, 0U, 1U, 0U);
+        (void)gait_fw_apply_cmd(&g_safety, &cmd, 0U, g_mcu_is_standing, g_mcu_estop);
+        return 0;
+    }}
+    return BLE_ATT_ERR_UNLIKELY;
+}}
+
+static int on_assist_access(uint16_t conn_handle, uint16_t attr_handle,
+                            struct ble_gatt_access_ctxt *ctxt, void *arg)
+{{
+    (void)conn_handle; (void)attr_handle; (void)arg;
+    if (ctxt->op == BLE_GATT_ACCESS_OP_WRITE_CHR && ctxt->om != NULL) {{
+        uint8_t val = 0U;
+        if (OS_MBUF_PKTLEN(ctxt->om) != 1U) {{
+            return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
+        }}
+        if (os_mbuf_copydata(ctxt->om, 0, 1, &val) != 0) {{
+            return BLE_ATT_ERR_UNLIKELY;
+        }}
+        gait_fw_cmd_t cmd = {{ g_safety.last_seq + 1U, (uint8_t)g_safety.active_mode, val, 0U }};
+        (void)gait_fw_apply_cmd(&g_safety, &cmd, 0U, g_mcu_is_standing, g_mcu_estop);
         return 0;
     }}
     return BLE_ATT_ERR_UNLIKELY;
@@ -806,12 +850,12 @@ static const struct ble_gatt_svc_def g_gait_svcs[] = {{
         .characteristics = (struct ble_gatt_chr_def[]){{
             {{
                 .uuid = BLE_UUID128_DECLARE(0x01,0x00,0x00,0x00,0x00,0x00,0x10,0x9f,0x9a,0x4c,0x1e,0x5b,0x02,0x00,0x40,0x7a),
-                .access_cb = on_ctrl_access,
+                .access_cb = on_mode_access,
                 .flags = BLE_GATT_CHR_F_WRITE | BLE_GATT_CHR_F_WRITE_ENC | BLE_GATT_CHR_F_WRITE_AUTHEN,
             }},
             {{
                 .uuid = BLE_UUID128_DECLARE(0x01,0x00,0x00,0x00,0x00,0x00,0x10,0x9f,0x9a,0x4c,0x1e,0x5b,0x03,0x00,0x40,0x7a),
-                .access_cb = on_ctrl_access,
+                .access_cb = on_assist_access,
                 .flags = BLE_GATT_CHR_F_WRITE | BLE_GATT_CHR_F_WRITE_ENC | BLE_GATT_CHR_F_WRITE_AUTHEN,
             }},
             {{ 0 }},
@@ -845,6 +889,8 @@ const struct ble_gatt_svc_def *gait_get_gatt_svcs(void)
 void app_main(void)
 {{
     ESP_ERROR_CHECK(nvs_flash_init());
+    /* Subscribe main task to ESP-IDF v5.x Task Watchdog before calling reset. */
+    (void)esp_task_wdt_add(NULL);
     /* Confirm running dual-bank OTA image once self-tests pass. */
     (void)esp_ota_mark_app_valid_cancel_rollback();
 

@@ -80,9 +80,14 @@ class TestEsp32NrfFirmware(unittest.TestCase):
             main_c = (Path(td) / "nrf_zephyr/src/main.c").read_text(encoding="utf-8")
             self.assertIn("CONFIG_BT_SMP_ENFORCE_MITM=y", prj)
             self.assertIn("CONFIG_BOOTLOADER_MCUBOOT=y", prj)
+            self.assertIn("CONFIG_MCUBOOT_BOOTUTIL_LIB=y", prj)
+            self.assertNotIn("CONFIG_MCUBOOT_IMG_MANAGER=y", prj)
             self.assertIn("CONFIG_HEAP_MEM_POOL_SIZE=0", prj)
             self.assertIn("BT_GATT_SERVICE_DEFINE", gatt_c)
             self.assertIn("BT_GATT_PERM_WRITE_AUTHEN", gatt_c)
+            self.assertIn("g_mcu_is_standing", gatt_c)
+            self.assertIn("gait_gatt_set_mcu_state", gatt_c)
+            self.assertIn("0x000000000001ULL", gatt_c)
             self.assertIn("boot_write_img_confirmed", main_c)
             self.assertFalse((Path(td) / "esp_idf").exists())
 
@@ -99,6 +104,12 @@ class TestEsp32NrfFirmware(unittest.TestCase):
             self.assertIn("CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y", sdk)
             self.assertIn("CONFIG_BT_NIMBLE_SM_SC=y", sdk)
             self.assertIn("BLE_GATT_CHR_F_WRITE_AUTHEN", nimble)
+            self.assertIn("on_mode_access", nimble)
+            self.assertIn("on_assist_access", nimble)
+            self.assertIn("OS_MBUF_PKTLEN", nimble)
+            self.assertIn("os_mbuf_copydata", nimble)
+            self.assertIn("g_mcu_is_standing", nimble)
+            self.assertIn("esp_task_wdt_add(NULL)", app_main)
             self.assertIn("esp_ota_mark_app_valid_cancel_rollback", app_main)
             self.assertFalse((Path(td) / "nrf_zephyr").exists())
 
@@ -189,6 +200,10 @@ class TestEsp32NrfFirmware(unittest.TestCase):
             /* Mode switch allowed when standing. */
             assert(gait_fw_apply_cmd(&st, &walk_cmd, 200U, 1U, 0U) == 0);
             assert(st.active_mode == GAIT_MODE_LEVEL_WALK);
+            /* SAFE_HOLD must ALWAYS be accepted immediately even when NOT standing! */
+            gait_fw_cmd_t hold_cmd = { 2U, (uint8_t)GAIT_MODE_SAFE_HOLD, 80U, 0U };
+            assert(gait_fw_apply_cmd(&st, &hold_cmd, 250U, 0U, 0U) == 0);
+            assert(st.active_mode == GAIT_MODE_SAFE_HOLD);
             /* E-Stop overrides everything. */
             assert(gait_fw_apply_cmd(&st, &walk_cmd, 300U, 1U, 1U) == -2);
             assert(st.assist_pct == 0U && st.active_mode == GAIT_MODE_SAFE_HOLD);

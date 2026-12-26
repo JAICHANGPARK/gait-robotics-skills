@@ -29,7 +29,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-SPEC_VERSION = "1.36.0"
+SPEC_VERSION = "1.37.0"
 
 # Preserved Skill #16 / #20 baseline UUIDs (must ALWAYS remain present)
 BASELINE_UUIDS = {
@@ -100,6 +100,8 @@ def _services_catalog() -> list[dict[str, Any]]:
             "id": "GATT_SVC", "name": "Generic Attribute (GATT)", "uuid": "0x1801", "standard": True,
             "characteristics": [
                 {"id": "GATT_SVC_CHANGED", "name": "Service Changed", "uuid": "0x2A05", "props": ["indicate"], "bytes": 4, "auth": False, "enc": True, "rate": "on_ota", "format": "2× uint16_le"},
+                {"id": "GATT_CLIENT_SUP_FEAT", "name": "Client Supported Features (Robust Caching)", "uuid": "0x2B29", "props": ["read", "write"], "bytes": 1, "auth": False, "enc": True, "rate": "on_connect", "format": "bitfield (BT 5.1+)"},
+                {"id": "GATT_DB_HASH", "name": "Database Hash (Robust Caching)", "uuid": "0x2B2A", "props": ["read"], "bytes": 16, "auth": False, "enc": False, "rate": "on_connect", "format": "AES-CMAC 128-bit"},
             ],
         },
         {
@@ -120,6 +122,40 @@ def _services_catalog() -> list[dict[str, Any]]:
             "characteristics": [
                 {"id": "BAS_LEVEL", "name": "Battery Level (%)", "uuid": "0x2A19", "props": ["read", "notify"], "bytes": 1, "auth": False, "enc": False, "rate": "0.2–1 Hz", "format": "uint8 (0..100)"},
                 {"id": "BAS_POWER_STATE", "name": "Battery Power State", "uuid": "0x2A1A", "props": ["read", "notify"], "bytes": 1, "auth": False, "enc": False, "rate": "on_change", "format": "bitfield"},
+                {"id": "BAS_LEVEL_STATUS", "name": "Battery Level Status", "uuid": "0x2BED", "props": ["read", "notify"], "bytes": 4, "auth": False, "enc": False, "rate": "on_change", "format": "SIG BAS 1.1 bitfield"},
+            ],
+        },
+        {
+            "id": "CTS_SVC", "name": "Current Time Service (CTS — Log Timestamp Sync)", "uuid": "0x1805", "standard": True,
+            "characteristics": [
+                {"id": "CTS_CURRENT_TIME", "name": "Current Time", "uuid": "0x2A2B", "props": ["read", "write", "notify"], "bytes": 10, "auth": False, "enc": True, "rate": "on_connect", "format": "SIG Exact Time 256"},
+            ],
+        },
+        {
+            "id": "UDS_SVC", "name": "User Data Service (UDS — Standard Biometrics)", "uuid": "0x181C", "standard": True,
+            "characteristics": [
+                {"id": "UDS_HEIGHT", "name": "Height", "uuid": "0x2A8E", "props": ["read", "write"], "bytes": 2, "auth": True, "enc": True, "rate": "setup", "format": "uint16 cm"},
+                {"id": "UDS_WEIGHT", "name": "Weight", "uuid": "0x2A98", "props": ["read", "write"], "bytes": 2, "auth": True, "enc": True, "rate": "setup", "format": "uint16 0.005 kg"},
+            ],
+        },
+        {
+            "id": "PAMS_SVC", "name": "Physical Activity Monitor Service (PAMS)", "uuid": "0x183E", "standard": True,
+            "characteristics": [
+                {"id": "PAMS_SESSION_DATA", "name": "General Activity Session Data", "uuid": "0x2B40", "props": ["notify"], "bytes": 20, "auth": False, "enc": True, "rate": "1 Hz", "format": "SIG PAMS"},
+            ],
+        },
+        # ---- De-Facto Industry Standard 128-bit Services (Zephyr / MCUboot / Bench UART) ----
+        {
+            "id": "MCUMGR_SMP_SVC", "name": "MCUmgr SMP OTA Service (Industry Standard)", "uuid": "8d53dc1d-1db7-4cd3-868b-8a527460aa84", "standard": False,
+            "characteristics": [
+                {"id": "MCUMGR_SMP_CHR", "name": "SMP Characteristic (CBOR DFU/Stats)", "uuid": "da2e7828-fbce-4e01-ae9e-261174997c48", "props": ["write_without_response", "notify"], "bytes": 244, "auth": True, "enc": True, "rate": "ota_stream", "format": "MCUmgr CBOR (Zephyr/MCUboot)"},
+            ],
+        },
+        {
+            "id": "NUS_SVC", "name": "Nordic UART Service (NUS — Optional Bench Debug)", "uuid": "6e400001-b5a3-f393-e0a9-e50e24dcca9e", "standard": False,
+            "characteristics": [
+                {"id": "NUS_RX", "name": "NUS RX (Write to Robot Debug)", "uuid": "6e400002-b5a3-f393-e0a9-e50e24dcca9e", "props": ["write", "write_without_response"], "bytes": 244, "auth": True, "enc": True, "rate": "debug_only", "format": "Disable in clinical release"},
+                {"id": "NUS_TX", "name": "NUS TX (Notify from Robot Debug)", "uuid": "6e400003-b5a3-f393-e0a9-e50e24dcca9e", "props": ["notify"], "bytes": 244, "auth": False, "enc": True, "rate": "debug_only", "format": "Disable in clinical release"},
             ],
         },
         {
@@ -182,7 +218,7 @@ def build_wearable_ble_spec(profile: str = "complete_sci_12dof") -> dict[str, An
     adv_structures = [
         {"type": "0x01 Flags", "bytes": 3, "content": "LE General Discoverable + BR/EDR Not Supported (0x06)"},
         {"type": "0x07 Complete List 128-bit UUID", "bytes": 18, "content": "7a400001-5b1e-4c9a-9f10-000000000001 (Gait Control)"},
-        {"type": "0xFF Manufacturer Specific Data", "bytes": 10, "content": f"CompanyID(2B) + ProtoVer(1B) + Profile(0x{pf['profile_code']:02X}) + Mode(1B) + SoC%(1B) + Faults(2B)"},
+        {"type": "0xFF Manufacturer Specific Data", "bytes": 10, "content": f"AD hdr(2B) + 8B payload: CompanyID(2B, 0xFFFF test-only) + ProtoVer(1B) + Profile(0x{pf['profile_code']:02X}) + Mode(1B) + SoC%(1B) + Faults(2B)"},
     ]
     adv_total = sum(a["bytes"] for a in adv_structures)
 
@@ -207,6 +243,7 @@ def build_wearable_ble_spec(profile: str = "complete_sci_12dof") -> dict[str, An
             "scan_rsp_structures": scan_rsp_structures,
             "fast_adv_interval_ms": [20, 40],
             "slow_adv_interval_ms": [500, 1000],
+            "company_id_warning": "0xFFFF is Bluetooth SIG internal testing ONLY — assign a registered 16-bit Company ID before shipping.",
         },
         "link_and_phy": {
             "att_mtu": 247,
@@ -276,7 +313,7 @@ def validate_ble_spec(spec: dict[str, Any]) -> dict[str, Any]:
 def _zephyr_encode_args(u_str: str) -> str:
     u = uuid.UUID(u_str)
     hx = u.hex
-    return f"0x{hx[0:8]}, 0x{hx[8:12]}, 0x{hx[12:16]}, 0x{hx[16:20]}, 0x{hx[20:32]}"
+    return f"0x{hx[0:8]}, 0x{hx[8:12]}, 0x{hx[12:16]}, 0x{hx[16:20]}, 0x{hx[20:32]}ULL"
 
 
 def _nimble_le_bytes(u_str: str) -> str:

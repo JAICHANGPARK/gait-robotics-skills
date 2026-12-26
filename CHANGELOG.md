@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.37.0] - 2026-12-26
+
+### Fixed — BLE / ESP32 / Zephyr Audit Bugs & Public Standards Integration (`docs/09`)
+- **Fixed 7 real audit bugs** across [`esp32_nrf_firmware_generator.py`](skills/gait-robot-esp32-nrf-firmware/scripts/esp32_nrf_firmware_generator.py), [`wireless_ble_circuit_and_app_designer.py`](skills/gait-robot-wireless-ble-mobile-control/scripts/wireless_ble_circuit_and_app_designer.py), and [`wearable_ble_spec_generator.py`](skills/gait-robot-esp32-nrf-firmware/scripts/wearable_ble_spec_generator.py):
+  1. `GAIT_MODE_SAFE_HOLD` mid-walk lockout in `gait_fw_apply_cmd` & `gait_ble_apply_frame` — now allowed immediately regardless of `is_standing`.
+  2. ESP-IDF NimBLE `on_ctrl_access` shared callback overwriting mode with assist bytes — split into `on_mode_access` (`7a400002`) & `on_assist_access` (`7a400003`).
+  3. ESP-IDF NimBLE raw `ctxt->om->om_data[0]` without mbuf chain/length check — replaced with `OS_MBUF_PKTLEN` + `os_mbuf_copydata`.
+  4. ESP-IDF v5.x `esp_task_wdt_reset()` missing `esp_task_wdt_add(NULL)`.
+  5. Zephyr `prj.conf` non-standard `CONFIG_MCUBOOT_IMG_MANAGER=y` — replaced with `CONFIG_MCUBOOT_BOOTUTIL_LIB=y`.
+  6. Hardcoded `is_standing=1U, estop=0U` in Zephyr & NimBLE GATT callbacks — replaced with `volatile g_mcu_is_standing`/`g_mcu_estop` + setter hooks.
+  7. 48-bit Zephyr `BT_UUID_128_ENCODE` hex literal missing `ULL` suffix for 32-bit MCU targets + explicit `0xFFFF` test-only Company ID shipping warning.
+- **Integrated public Bluetooth SIG & industry-standard BLE UUIDs (`41 → 56` validated UUIDs):**
+  - GATT Robust Caching `0x2B29`/`0x2B2A`, BAS `0x2BED`, **CTS `0x1805`**, **UDS `0x181C` (`0x2A8E`/`0x2A98`)**, **PAMS `0x183E` (`0x2B40`)**, **MCUmgr SMP (`8D53DC1D-...` / `DA2E7828-...`)**, and optional **Nordic UART Service (`6E400001-...`)**.
+- Added regression tests (`18/18` Skill #20 + `6/6` Skill #16 PASS, live `clang -std=c99 -Wall -Wextra -Werror` check).
+
+---
+
 ## [1.36.0] - 2026-12-26
 
 ### Added — Wearable Gait-Robot BLE GATT Specification, UUID Registry & Multi-Platform Codegen (`docs/09`)
