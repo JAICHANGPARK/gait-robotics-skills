@@ -24,7 +24,7 @@ Thank you for helping improve open-source engineering skills for clinical gait-r
 # 1. Byte-compile all Python files
 python3 -m compileall -q skills
 
-# 2. Run all 10 skill unit-test suites
+# 2. Run all 11 skill unit-test suites
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done

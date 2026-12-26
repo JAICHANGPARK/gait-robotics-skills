@@ -5,13 +5,13 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>병원용 재활치료 로봇 및 일상 보행보조용 초경량 로봇(&lt; 3 kg)을 위한 10종 풀스택 에이전트 스킬 플러그인 스위트</strong>
+  <strong>병원용 재활치료 로봇 및 일상 보행보조용 초경량 로봇(&lt; 3 kg)을 위한 11종 풀스택 에이전트 스킬 플러그인 스위트</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.10.0-06B6D4?style=flat-square" alt="Version v1.10.0" />
-  <img src="https://img.shields.io/badge/skills-10%20Full--Stack-0EA5E9?style=flat-square" alt="10 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-63%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="63 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.11.0-06B6D4?style=flat-square" alt="Version v1.11.0" />
+  <img src="https://img.shields.io/badge/skills-11%20Full--Stack-0EA5E9?style=flat-square" alt="11 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-68%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="68 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -34,6 +34,7 @@
 ## 핵심 특징
 
 - **완전마비(SCI) 12-DOF & 환자 맞춤 인체 치수** — X+Y 연성 3D-LIPM 균형, 해석적 2링크 IK/FK, 골반폭·몸통 높이·허벅지/종아리 길이·발목 높이·발 크기·체중 직접 지정.
+- **안전한 3계층 AI / LLM 통합** — LLM을 1 kHz/원시 토크 루프에서 완전히 격리하고, Edge NPU/GPU/CPU 지연 예산, 5대 제한 JSON 음성 도구 스키마, 결정론적 변화폭/권한/프롬프트 인젝션 가드레일, 근거 기반 Perera MCID SOAP 임상 리포트 생성을 지원.
 - **다지형 보행 알고리즘 자동 생성 (5모드)** — **평지 걷기(`level_walk`)·경사 오르기(`ramp_ascent`)·경사 내려가기(`ramp_descent`, 회생 제동)·계단 오르기(`stair_ascent`, `1.65×` 토크·확장 MTC ROM)·계단 내려가기(`stair_descent`, Anti-buckle 감쇠·회생)**용 C1 코사인 블렌딩 Python·무동적할당 **C++20**·**C99** 제어기 및 오프라인 HTML5 시뮬레이터 실시간 경사로/계단 시각화.
 - **원클릭 정상 보행 교정 소프트웨어 생성기** — 6대 보행장애(`complete_sci`, `stroke_hemiparesis`, `foot_drop`, `parkinsons_fog`, `cp_crouch`, `geriatric_frailty`)용 전/후 비교 Python 시뮬레이터, 무동적할당 C++20 `ros2_control` 헤더, STM32 C99 헤더, 선택형 ROS 2 13파일 패키지, JSON 사양서를 한 번에 생성.
 - **초경량 일상 보행보조기(`< 3 kg`)** — 보우덴 케이블 Capstan 마찰/연부조직 컴플라이언스, `< 50 dBA` 저소음, 30–60초 단독 착탈, 최소 센서 5모드 분류기, BLE/서명 OTA.
@@ -55,13 +56,15 @@ flowchart LR
   E --> F["시스템 전장부·하네스 (배터리 / AWG / E-Stop)"]
   B --> S["인터랙티브 웹 & MuJoCo 3D 시뮬레이터"]
   C --> S
+  L["Edge AI & LLM 코파일럿 (3계층 가드레일)"] --> A
+  L --> G
   S --> G["V&V·FMEA·임상 (HIL / IEC / ISO / MCID)"]
   F --> G
 ```
 
 ---
 
-## 포함 스킬 (10종 풀스택 모듈)
+## 포함 스킬 (11종 풀스택 모듈)
 
 > 모든 스킬의 입출력 규약, CLI 옵션, 안전 불변 조건, 스킬 간 데이터 흐름은 **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)** 공식 명세서에 정리되어 있습니다.
 
@@ -77,6 +80,7 @@ flowchart LR
 | 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` 일상 고관절/소프트 엑소슈트, `< 50 dBA` UX, 보우덴 Capstan, 최소 센서 5모드 분류기, BLE/OTA | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
 | 9 | **`gait-robot-validation-regulatory`** | HIL 다이나모미터 벤치·고장 주입, ISO 14971 FMEA, IEC 60601-1/80601-2-78/62304 vs ISO 13482, Perera MCID 분석 | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
 | 10 | **`gait-robot-interactive-simulator`** | 오프라인 **HTML5 Canvas** 60 FPS 보행·ZMP·HOCBF·E-Stop 시뮬레이터 + **MuJoCo 3D**/stdlib 4대 시나리오 검증기 | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
+| 11 | **`gait-robot-ai-llm-integration`** | 안전한 3계층 **Edge AI/RL** 예산 + 제한된 **LLM/VLM** 음성 JSON 도구 가드레일 + 근거 기반 SOAP 임상 리포트 | [SKILL.md](./skills/gait-robot-ai-llm-integration/SKILL.md) |
 
 ---
 
@@ -128,12 +132,12 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 문서 | 핵심 내용 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **10종 스킬 공식 명세서(`v1.10.0`)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **11종 스킬 공식 명세서(`v1.11.0`)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI(Miller 2016), 뇌졸중(Mehrholz 2020), 파킨슨 FOG(Kim 2024 *Nature Medicine*), 뇌성마비(Lerner 2017), Perera(2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins(2015), Browning(2007), **Mooney(2014) AF**, **Yandell(2017)** 인터페이스 손실, Luo(2024)까지 대사 절감 계보 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 공극 반경 스케일링, QDD/SEA 물리, **Näf(2019)** 정렬 오차 분류체계, Atalante·WalkON Suit |
 | [04-advanced-control-neurointerfaces-and-ai.md](./docs/04-advanced-control-neurointerfaces-and-ai.md) | **HZD**, **Ames(2019) CBF**, **EES/BSI**(Wagner 2018; Lorach 2023), Sim-to-Real RL & AMP |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 10종 스킬 + Antigravity 공식 Robotics/CAD/Blender 플러그인 7단계 Co-Design 가이드 |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 11종 스킬 + Antigravity 공식 Robotics/CAD/Blender 플러그인 7단계 Co-Design 가이드 |
 
 ---
 
@@ -150,7 +154,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 ## 전체 테스트 실행
 
 ```bash
-# 10종 스킬 단위 테스트 일괄 실행 (63개 테스트)
+# 11종 스킬 단위 테스트 일괄 실행 (68개 테스트)
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -165,14 +169,14 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.10.0)
+├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.11.0)
 ├── .claude-plugin/plugin.json         # Claude Code 매니페스트
 ├── .codex-plugin/plugin.json          # OpenAI Codex 매니페스트
 ├── .github/workflows/ci.yml           # 자동 CI (Python 3.12 + Bun)
 ├── assets/logo.svg                    # 벡터 플러그인 로고
 ├── rules/AGENTS.md                    # 공통 SI·REP-103·하드웨어/제어 안전 규칙
 ├── docs/                              # 딥리서치 논문 정리 + SKILLS-SPECIFICATION.md
-├── skills/                            # 독립형 10종 풀스택 스킬
+├── skills/                            # 독립형 11종 풀스택 스킬
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT
 ├── README.md

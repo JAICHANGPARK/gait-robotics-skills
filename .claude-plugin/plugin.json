@@ -1,7 +1,7 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.10.0",
-  "description": "Complete 10-skill full-stack plugin with multi-terrain (level walk, ramp ascent/descent, stair ascent/descent) normal-gait codegen (Python/C++20/C99/ROS 2 + Gazebo Sim gz_ros2_control), patient anthropometry, 12-DOF complete-SCI balance/IK, Blender 3D CAD, modular PCB/BLDC/KiCad/Ngspice hardware, system electrical/battery/harness/E-Stop engineering, offline HTML5 Canvas & real MuJoCo 3D simulator, FOC/bus firmware, soft exosuit UX, and HIL/regulatory/clinical V&V.",
+  "version": "1.11.0",
+  "description": "Complete 11-skill full-stack plugin with multi-terrain (level/ramp/stair) codegen (Python/C++20/C99/ROS 2 + Gazebo Sim), patient anthropometry, 12-DOF complete-SCI balance/IK, Blender 3D CAD, modular PCB/BLDC/KiCad/Ngspice & electrical harness/E-Stop design, offline HTML5 & real MuJoCo 3D simulator, safe 3-layer Edge AI/LLM voice co-pilot & clinical reporting, FOC/bus firmware, soft exosuit UX, and HIL/regulatory/clinical V&V.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"
@@ -40,6 +40,10 @@
     "simulator",
     "html5-canvas",
     "interactive-sim",
+    "llm",
+    "edge-ai",
+    "guardrails",
+    "voice-copilot",
     "blender",
     "mujoco",
     "iec-80601-2-78",

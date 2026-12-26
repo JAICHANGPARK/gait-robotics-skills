@@ -5,13 +5,13 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>End-to-end 10-skill Agent Plugin Suite for clinical gait-rehabilitation robots and lightweight (&lt; 3 kg) daily walking-assistance wearables</strong>
+  <strong>End-to-end 11-skill Agent Plugin Suite for clinical gait-rehabilitation robots and lightweight (&lt; 3 kg) daily walking-assistance wearables</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.10.0-06B6D4?style=flat-square" alt="Version v1.10.0" />
-  <img src="https://img.shields.io/badge/skills-10%20Full--Stack-0EA5E9?style=flat-square" alt="10 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-63%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="63 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.11.0-06B6D4?style=flat-square" alt="Version v1.11.0" />
+  <img src="https://img.shields.io/badge/skills-11%20Full--Stack-0EA5E9?style=flat-square" alt="11 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-68%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="68 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -34,6 +34,7 @@
 ## Highlights
 
 - **Complete-SCI 12-DOF & Patient Anthropometry** — Coupled X+Y 3D-LIPM walking balance, analytic 2-link IK/FK, and explicit overrides for pelvis width, trunk height, thigh/shank lengths, ankle height, foot size, and body mass.
+- **Safe 3-Layer Edge AI & LLM Integration** — Keeps LLMs strictly outside 1 kHz/raw-torque loops; adds Edge NPU/GPU/CPU latency budgets, 5 bounded JSON voice tool schemas, deterministic delta/permission/prompt-injection guardrails, and grounded Perera MCID SOAP clinical reports.
 - **Multi-Terrain Locomotion Codegen (5 Modes)** — Generates C1 cosine-blended Python, zero-heap **C++20**, and **C99** controllers for **`level_walk`**, **`ramp_ascent`**, **`ramp_descent`** (regen), **`stair_ascent`** (`1.65×` torque, expanded MTC ROM), and **`stair_descent`** (anti-buckle damping + regen), plus matching live ramp/stair visuals in the offline HTML5 simulator.
 - **One-Command Normal-Gait Correction Generator** — Emits a standalone Before-vs-After Python simulator, zero-heap C++20 `ros2_control` header, STM32 C99 header, optional 13-file ROS 2 package, and JSON spec for 6 disorders (`complete_sci`, `stroke_hemiparesis`, `foot_drop`, `parkinsons_fog`, `cp_crouch`, `geriatric_frailty`).
 - **Lightweight Daily Wearables (`< 3 kg`)** — Bowden cable Capstan losses, soft-exosuit tissue compliance, `< 50 dBA` acoustics, 30–60 s donning, zero-FSR/sEMG 5-mode classifier, and BLE/signed OTA specs.
@@ -55,13 +56,15 @@ flowchart LR
   E --> F["Electrical System & Harness (Battery / AWG / E-Stop)"]
   B --> S["Interactive Web & MuJoCo 3D Simulator"]
   C --> S
+  L["Edge AI & LLM Co-Pilot (3-Layer Guardrails)"] --> A
+  L --> G
   S --> G["V&V, FMEA & Clinical (HIL / IEC / ISO / MCID)"]
   F --> G
 ```
 
 ---
 
-## 10-Skill Suite Matrix
+## 11-Skill Suite Matrix
 
 > Full input/output contracts, CLI flags, safety invariants, and inter-skill dataflows are documented in **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**.
 
@@ -77,6 +80,7 @@ flowchart LR
 | 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` daily hip/soft-exosuit, `< 50 dBA` UX, Bowden Capstan/tissue compliance, minimal-sensor 5-mode classifier, BLE/OTA | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
 | 9 | **`gait-robot-validation-regulatory`** | HIL dynamometer bench & fault injection, ISO 14971 FMEA, IEC 60601-1/80601-2-78/62304 vs ISO 13482, Perera MCID clinical analysis | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
 | 10 | **`gait-robot-interactive-simulator`** | Offline **HTML5 Canvas** 60 FPS gait/ZMP/HOCBF/E-Stop simulator + **MuJoCo 3D** & stdlib 1 kHz 4-scenario verifier | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
+| 11 | **`gait-robot-ai-llm-integration`** | Safe 3-layer **Edge AI/RL** budgets + bounded **LLM/VLM** voice JSON tool guardrails + grounded SOAP clinical reports | [SKILL.md](./skills/gait-robot-ai-llm-integration/SKILL.md) |
 
 ---
 
@@ -128,12 +132,12 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | Document | Coverage |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.10.0 specification** for all 10 skills, invariants, I/O contracts, and verification gates |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.11.0 specification** for all 11 skills, invariants, I/O contracts, and verification gates |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI (Miller 2016), Stroke (Mehrholz 2020), Parkinson's FOG (Kim 2024 *Nature Medicine*), CP crouch gait (Lerner 2017), Perera (2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins (2015), Browning (2007), **Mooney (2014) AF**, **Yandell (2017)** interface loss, metabolic economy through Luo (2024) |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | Gap-radius scaling, QDD/SEA physics, **Näf (2019)** misalignment taxonomy, Atalante & WalkON Suit |
 | [04-advanced-control-neurointerfaces-and-ai.md](./docs/04-advanced-control-neurointerfaces-and-ai.md) | **HZD**, **Ames (2019) CBF**, **EES/BSI** (Wagner 2018; Lorach 2023), Sim-to-Real RL & AMP |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 7-stage co-design guide pairing these 10 skills with official Antigravity Robotics / CAD / Blender plugins |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 7-stage co-design guide pairing these 11 skills with official Antigravity Robotics / CAD / Blender plugins |
 
 ---
 
@@ -150,7 +154,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 ## Running the Full Test Suite
 
 ```bash
-# Run all 10 skill unit-test suites (63 tests)
+# Run all 11 skill unit-test suites (68 tests)
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -165,14 +169,14 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity native manifest (v1.10.0)
+├── plugin.json                        # Antigravity native manifest (v1.11.0)
 ├── .claude-plugin/plugin.json         # Claude Code manifest
 ├── .codex-plugin/plugin.json          # OpenAI Codex manifest
 ├── .github/workflows/ci.yml           # Automated CI (Python 3.12 + Bun)
 ├── assets/logo.svg                    # Vector plugin logo
 ├── rules/AGENTS.md                    # Shared SI, REP-103 & hardware/control safety rules
 ├── docs/                              # Deep research monographs + SKILLS-SPECIFICATION.md
-├── skills/                            # 10 self-contained full-stack skills
+├── skills/                            # 11 self-contained full-stack skills
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT
 ├── README.md

@@ -5,13 +5,13 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>面向临床步态康复机器人与轻量化（&lt; 3 kg）日常助行外骨骼的 10 项全栈智能体技能插件套件</strong>
+  <strong>面向临床步态康复机器人与轻量化（&lt; 3 kg）日常助行外骨骼的 11 项全栈智能体技能插件套件</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.10.0-06B6D4?style=flat-square" alt="Version v1.10.0" />
-  <img src="https://img.shields.io/badge/skills-10%20Full--Stack-0EA5E9?style=flat-square" alt="10 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-63%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="63 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.11.0-06B6D4?style=flat-square" alt="Version v1.11.0" />
+  <img src="https://img.shields.io/badge/skills-11%20Full--Stack-0EA5E9?style=flat-square" alt="11 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-68%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="68 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -34,6 +34,7 @@
 ## 核心亮点
 
 - **完全截瘫（SCI）12-DOF 与患者个性化人体尺寸** — 支持 X+Y 耦合 3D-LIPM 步态平衡、解析二连杆 IK/FK，并可显式覆盖骨盆宽度、躯干高度、大腿/小腿长度、踝关节高度、足部尺寸与体重。
+- **安全 3 层 AI / LLM 集成** — 严格将 LLM 隔离在 1 kHz/原始力矩环路之外；提供边缘 NPU/GPU/CPU 延迟预算、5 项受限 JSON 语音工具规范、确定性增量/权限/防注入护栏及基于实测数据的 Perera MCID SOAP 临床报告。
 - **多地形步态算法自动生成（5 模式）** — 面向 **平地（`level_walk`）、上坡（`ramp_ascent`）、下坡（`ramp_descent`，再生制动）、上楼梯（`stair_ascent`，`1.65×` 力矩/扩展 ROM）、下楼梯（`stair_descent`，防屈曲阻尼/再生制动）** 的 C1 余弦过渡 Python、零堆分配 **C++20** 与 **C99** 控制器，以及 HTML5 仿真器实时坡道/楼梯可视化。
 - **一键生成正常步态矫正软件套件** — 面向 6 类步态障碍（`complete_sci`, `stroke_hemiparesis`, `foot_drop`, `parkinsons_fog`, `cp_crouch`, `geriatric_frailty`），自动生成介入前后对比 Python 仿真器、零堆分配 C++20 `ros2_control` 头文件、STM32 C99 头文件、可选 13 文件 ROS 2 功能包及 JSON 规范。
 - **轻量化日常助行设备（`< 3 kg`）** — 鲍登线 Capstan 摩擦与软组织柔顺建模、`< 50 dBA` 低噪声指标、30–60 秒单人穿脱、极简传感器 5 模式分类器、BLE/签名 OTA。
@@ -55,13 +56,15 @@ flowchart LR
   E --> F["系统电气与线束 (电池 / AWG / 急停)"]
   B --> S["交互式 Web 与 MuJoCo 3D 仿真器"]
   C --> S
+  L["Edge AI 与 LLM 副驾驶 (3 层护栏)"] --> A
+  L --> G
   S --> G["V&V / FMEA / 临床评估 (HIL / IEC / ISO / MCID)"]
   F --> G
 ```
 
 ---
 
-## 10 项全栈技能矩阵
+## 11 项全栈技能矩阵
 
 > 完整输入输出契约、CLI 参数、安全不变量与技能间数据流请参见 **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**（韩语/英语技术标识）。
 
@@ -77,6 +80,7 @@ flowchart LR
 | 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` 日常髋部/软体助行服、`< 50 dBA` UX、鲍登 Capstan、极简传感器 5 模式分类、BLE/OTA | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
 | 9 | **`gait-robot-validation-regulatory`** | HIL 测功台架与故障注入、ISO 14971 FMEA、IEC 60601-1/80601-2-78/62304 vs ISO 13482、Perera MCID 临床分析 | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
 | 10 | **`gait-robot-interactive-simulator`** | 离线 **HTML5 Canvas** 60 FPS 步态/ZMP/HOCBF/E-Stop 仿真器 + **MuJoCo 3D**/stdlib 4 场景验证器 | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
+| 11 | **`gait-robot-ai-llm-integration`** | 安全 3 层 **Edge AI/RL** 预算 + 受限 **LLM/VLM** 语音 JSON 工具护栏 + 实测 grounded SOAP 临床报告 | [SKILL.md](./skills/gait-robot-ai-llm-integration/SKILL.md) |
 
 ---
 
@@ -128,12 +132,12 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文档 | 内容摘要 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 10 项技能官方规范（`v1.10.0`）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 11 项技能官方规范（`v1.11.0`）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、卒中（Mehrholz 2020）、帕金森冻结步态（Kim 2024 *Nature Medicine*）、脑瘫蹲伏步态（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**人机界面损耗、至 Luo（2024）的代谢节能研究脉络 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 气隙半径标度律、QDD/SEA 物理、**Näf（2019）**对准误差分类、Atalante 与 WalkON Suit |
 | [04-advanced-control-neurointerfaces-and-ai.md](./docs/04-advanced-control-neurointerfaces-and-ai.md) | **HZD**、**Ames（2019）CBF**、**EES/BSI**（Wagner 2018; Lorach 2023）、Sim-to-Real RL 与 AMP |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 10 项技能 + Antigravity 官方 Robotics / CAD / Blender 插件 7 阶段协同设计指南 |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 11 项技能 + Antigravity 官方 Robotics / CAD / Blender 插件 7 阶段协同设计指南 |
 
 ---
 
@@ -150,7 +154,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 ## 运行完整测试套件
 
 ```bash
-# 运行全部 10 项技能单元测试（共 63 个测试）
+# 运行全部 11 项技能单元测试（共 68 个测试）
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -165,14 +169,14 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity 原生清单 (v1.10.0)
+├── plugin.json                        # Antigravity 原生清单 (v1.11.0)
 ├── .claude-plugin/plugin.json         # Claude Code 清单
 ├── .codex-plugin/plugin.json          # OpenAI Codex 清单
 ├── .github/workflows/ci.yml           # 自动化 CI (Python 3.12 + Bun)
 ├── assets/logo.svg                    # 矢量图标
 ├── rules/AGENTS.md                    # 公共 SI / REP-103 / 软硬件安全规则
 ├── docs/                              # 深度研究论文整理 + SKILLS-SPECIFICATION.md
-├── skills/                            # 10 项独立全栈技能
+├── skills/                            # 11 项独立全栈技能
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT
 ├── README.md

@@ -96,7 +96,7 @@ def generate_ros2_package(
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>{package_name}</name>
-  <version>1.10.0</version>
+  <version>1.11.0</version>
   <description>ROS 2 Jazzy/Humble ros2_control hardware and active controller package for {mode} lower-limb gait robots.</description>
   <maintainer email="maintainer@example.org">Gait Robotics Maintainers</maintainer>
   <license>MIT</license>

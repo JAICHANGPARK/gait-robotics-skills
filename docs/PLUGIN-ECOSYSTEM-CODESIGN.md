@@ -1,6 +1,6 @@
 # 공식 Antigravity 로보틱스·CAD·Blender 플러그인 연계 Co-Design 가이드
 
-본 문서는 이 리포지토리의 **10종 풀스택 보행 로봇 스킬**과 Antigravity 공식 마켓플레이스 **Robotics & CAD 플러그인 스위트**를 연결해 **병원용 재활치료 로봇**과 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 소프트웨어부터 하드웨어·검증까지 일관되게 개발하는 실전 파이프라인입니다.
+본 문서는 이 리포지토리의 **11종 풀스택 보행 로봇 스킬**과 Antigravity 공식 마켓플레이스 **Robotics & CAD 플러그인 스위트**를 연결해 **병원용 재활치료 로봇**과 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 소프트웨어부터 하드웨어·검증까지 일관되게 개발하는 실전 파이프라인입니다.
 
 ---
 
@@ -41,7 +41,7 @@
 
 ---
 
-## 2. 10종 도메인 스킬 + 공식 플러그인 역할 분담표
+## 2. 11종 도메인 스킬 + 공식 플러그인 역할 분담표
 
 | 개발 영역 | 우선 사용할 스킬 / 플러그인 |
 | :--- | :--- |
@@ -55,6 +55,7 @@
 | **`< 3 kg` 일상 보조·소프트 엑소슈트·보우덴 Capstan·최소 센서 5모드·BLE/OTA** | **`gait-robot-lightweight-daily-wearable`** |
 | HIL 벤치·고장 주입·ISO 14971 FMEA·의료/일상 규제 트랙·IRB 임상/MCID 분석 | **`gait-robot-validation-regulatory`** |
 | **오프라인 HTML5 웹 60 FPS 시뮬레이터·MuJoCo 3D/4대 시나리오 검증 런처** | **`gait-robot-interactive-simulator`** |
+| **안전한 3계층 Edge AI/RL 예산·LLM 음성 JSON 도구 가드레일·SOAP 임상 리포트** | **`gait-robot-ai-llm-integration`** |
 | 정밀 공차(`.STEP`)·FEA 응력·PCB/SPICE 시뮬레이션·라이브 뷰어 | **`CAD and Simulation` 플러그인** |
 | 라이브 Blender MCP 조립·재질·보행 애니메이션·렌더 | **`Blender` 플러그인** |
 | 3D 프린팅 커프·브래킷 조기 간섭 점검 | **`Robotics Hardware Design` 플러그인** |

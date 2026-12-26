@@ -1,8 +1,8 @@
 # Gait Robotics Full-Stack Suite — 스킬 명세서 (Skills Specification)
 
-> **버전:** `v1.10.0` | **스킬 수:** 10종 풀스택 모듈 | **런타임:** Python 3 표준 라이브러리 전용 · Bun 내장 전용 (`bpy`/`mujoco`는 선택 사용) | **라이선스:** MIT
+> **버전:** `v1.11.0` | **스킬 수:** 11종 풀스택 모듈 | **런타임:** Python 3 표준 라이브러리 전용 · Bun 내장 전용 (`bpy`/`mujoco`는 선택 사용) | **라이선스:** MIT
 
-본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 소프트웨어·ROS 2·기구/CAD·전장/펌웨어·모듈형 PCB·시스템 전장부·인터랙티브 웹/MuJoCo 시뮬레이션·임상 검증까지 일관되게 개발하기 위한 **10종 에이전트 스킬 공식 명세서**입니다.
+본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 소프트웨어·ROS 2·기구/CAD·전장/펌웨어·모듈형 PCB·시스템 전장부·인터랙티브 웹/MuJoCo 시뮬레이션·안전한 3계층 AI/LLM·임상 검증까지 일관되게 개발하기 위한 **11종 에이전트 스킬 공식 명세서**입니다.
 
 ---
 
@@ -11,9 +11,9 @@
 ### 1.1 크로스 에이전트 매니페스트
 | 에이전트 | 매니페스트 경로 | 버전 |
 | :--- | :--- | :---: |
-| Google Antigravity | [`plugin.json`](../plugin.json) | `1.10.0` |
-| Claude Code | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.10.0` |
-| OpenAI Codex | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.10.0` |
+| Google Antigravity | [`plugin.json`](../plugin.json) | `1.11.0` |
+| Claude Code | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.11.0` |
+| OpenAI Codex | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.11.0` |
 
 ### 1.2 단위계 및 좌표계 규약 (SI & REP-103)
 - **내부 단위계:** SI 단위(`m`, `kg`, `s`, `rad`, `Nm`, `A`, `V`, `W`)만 사용하며 도(`deg`) 변환은 UI/리포트 경계에서만 수행합니다.
@@ -45,6 +45,7 @@ flowchart TD
   S8["8. gait-robot-lightweight-daily-wearable (<3 kg / 보우덴 / 최소 센서 / BLE)"]
   S9["9. gait-robot-validation-regulatory (HIL / ISO 14971 FMEA / MCID 임상)"]
   S10["10. gait-robot-interactive-simulator (오프라인 웹 Canvas / MuJoCo 3D 검증)"]
+  S11["11. gait-robot-ai-llm-integration (3계층 Edge AI / LLM 가드레일 / SOAP 리포트)"]
 
   S1 -->|"Rancho 기준곡선 / 환자 치수 / JSON"| S2
   S1 -->|"완전마비 12-DOF 토크·치수"| S4
@@ -58,12 +59,14 @@ flowchart TD
   S8 -->|"질량·보우덴 효율·센서 요구"| S4
   S3 -->|"1 kHz 제어 패키지"| S10
   S10 -->|"4대 시나리오 통과"| S9
+  S11 -->|"가드레일 검증 지형/보조 힌트"| S1
+  S9 -->|"검증된 임상 KPI JSON"| S11
   S7 -->|"배터리·하네스·E-Stop 사양"| S9
 ```
 
 ---
 
-## 3. 10종 스킬 마스터 요약 매트릭스
+## 3. 11종 스킬 마스터 요약 매트릭스
 
 | # | Skill ID | 담당 레이어 | 대상 질환 / 플랫폼 | 실행 스크립트 수 | 단위 테스트 수 |
 | :-: | :--- | :--- | :--- | :-: | :-: |
@@ -77,7 +80,8 @@ flowchart TD
 | 8 | [`gait-robot-lightweight-daily-wearable`](../skills/gait-robot-lightweight-daily-wearable/SKILL.md) | `< 3 kg` 보우덴/소프트·최소 센서 UX | 일상 보행보조·파킨슨·노인 | 2 | 4 |
 | 9 | [`gait-robot-validation-regulatory`](../skills/gait-robot-validation-regulatory/SKILL.md) | HIL·ISO 14971 FMEA·규제·MCID 임상 | 인허가·임상시험 전 게이트 | 2 | 3 |
 | 10 | [`gait-robot-interactive-simulator`](../skills/gait-robot-interactive-simulator/SKILL.md) | 오프라인 HTML5 웹·MuJoCo 3D 검증 | 6대 보행장애·완전마비 시각화/외란 | 2 | 3 |
-| **합계** | **10 Full-Stack Skills** | **SW → ROS 2 → CAD → FW → PCB → 전장 → Sim → V&V** | **임상 재활 + 일상 경량** | **26 (Py 25 + TS 1)** | **63 Py + 6 TS** |
+| 11 | [`gait-robot-ai-llm-integration`](../skills/gait-robot-ai-llm-integration/SKILL.md) | 3계층 Edge AI/LLM·가드레일·리포트 | 의도/FOG/비전/음성 코파일럿/SOAP | 2 | 5 |
+| **합계** | **11 Full-Stack Skills** | **SW → ROS 2 → CAD → FW → PCB → 전장 → Sim → AI/LLM → V&V** | **임상 재활 + 일상 경량** | **28 (Py 27 + TS 1)** | **68 Py + 6 TS** |
 
 ---
 
@@ -182,16 +186,25 @@ flowchart TD
 - **실행 스크립트:** [`generate_web_gait_simulator.py`](../skills/gait-robot-interactive-simulator/scripts/generate_web_gait_simulator.py), [`mujoco_gait_sim.py`](../skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py)
 - **검증 테스트:** [`test_simulator.py`](../skills/gait-robot-interactive-simulator/scripts/test_simulator.py) (3 Py)
 
+### 4.11 Skill 11 — `gait-robot-ai-llm-integration`
+- **진입 문서:** [`skills/gait-robot-ai-llm-integration/SKILL.md`](../skills/gait-robot-ai-llm-integration/SKILL.md)
+- **트리거 및 범위:** 3계층 AI/LLM 안전 분리(`Layer 0` 1 kHz 결정론적 안전 / `Layer 1` Edge AI·비전·RL / `Layer 2` 제한된 LLM 음성 코파일럿·SOAP 리포트), 결정론적 가드레일(변화폭·권한·프롬프트 인젝션·신뢰도 차단), 엣지 NPU/GPU/CPU 지연 예산 검증.
+- **주요 입력:** `--list-tools`, `--command "<음성 문장>"`, `--impairment {complete_sci,incomplete_qdd}`, `--demo`.
+- **주요 출력:** 5대 JSON Tool Calling 스키마, 가드레일 판정 JSON, Edge AI 지연/RAM/전력 예산 JSON, Perera MCID 근거 기반 임상 리포트 프롬프트 JSON.
+- **레퍼런스 (3종):** [`01-three-layer-ai-llm-safety-architecture.md`](../skills/gait-robot-ai-llm-integration/references/01-three-layer-ai-llm-safety-architecture.md), [`02-edge-ai-intent-vision-rl-and-hilo.md`](../skills/gait-robot-ai-llm-integration/references/02-edge-ai-intent-vision-rl-and-hilo.md), [`03-llm-voice-copilot-guardrails-and-clinical-reports.md`](../skills/gait-robot-ai-llm-integration/references/03-llm-voice-copilot-guardrails-and-clinical-reports.md)
+- **실행 스크립트:** [`llm_safety_guardrail.py`](../skills/gait-robot-ai-llm-integration/scripts/llm_safety_guardrail.py), [`edge_ai_and_clinical_report.py`](../skills/gait-robot-ai-llm-integration/scripts/edge_ai_and_clinical_report.py)
+- **검증 테스트:** [`test_ai_llm_integration.py`](../skills/gait-robot-ai-llm-integration/scripts/test_ai_llm_integration.py) (5 Py)
+
 ---
 
 ## 5. 마스터 검증 합격 기준 (Acceptance Gates)
 
 | 게이트 | 검증 명령 | 합격 기준 |
 | :--- | :--- | :--- |
-| 구문 컴파일 | `python3 -m py_compile <all .py>` | **37개 파일**, 오류 `0` |
-| Python 단위 테스트 | `python3 -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **10개 스킬 63/63 PASS** |
+| 구문 컴파일 | `python3 -m py_compile <all .py>` | **40개 파일**, 오류 `0` |
+| Python 단위 테스트 | `python3 -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **11개 스킬 68/68 PASS** |
 | TypeScript 브리지 | `bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test` | **6/6 PASS** |
 | C++20/C99 라이브 컴파일 | `test_active_control.py`, `test_ros2_integration.py`, `test_generator.py` (`clang++`/`clang` 존재 시) | `-Wall -Wextra -Werror` 통과 및 런타임 어서션 성공 |
-| 매니페스트 & 링크 | JSON 파싱, `SKILL.md` frontmatter(10종), 상대 링크 검사 | 깨진 링크 `0`, 모든 매니페스트 `version: 1.10.0` |
+| 매니페스트 & 링크 | JSON 파싱, `SKILL.md` frontmatter(11종), 상대 링크 검사 | 깨진 링크 `0`, 모든 매니페스트 `version: 1.11.0` |
 
 > **의료·규제 안내:** 본 명세서의 모든 산출물은 **교육·연구·시뮬레이션·초기 프로토타이핑 목적**입니다. 실제 인체 착용 및 상용화 전에는 공인 시험소 **IEC 60601-1 / 60601-1-2 / 80601-2-78 / IEC 62133-2 / ISO 13482** 검증, IRB 임상시험 및 규제 당국(식약처/FDA/CE MDR) 인허가가 필수입니다.

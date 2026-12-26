@@ -5,13 +5,13 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>臨床用歩行リハビリテーションロボット・軽量（&lt; 3 kg）日常歩行アシスト機器のための 10 種フルスタック・エージェントスキルスイート</strong>
+  <strong>臨床用歩行リハビリテーションロボット・軽量（&lt; 3 kg）日常歩行アシスト機器のための 11 種フルスタック・エージェントスキルスイート</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.10.0-06B6D4?style=flat-square" alt="Version v1.10.0" />
-  <img src="https://img.shields.io/badge/skills-10%20Full--Stack-0EA5E9?style=flat-square" alt="10 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-63%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="63 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.11.0-06B6D4?style=flat-square" alt="Version v1.11.0" />
+  <img src="https://img.shields.io/badge/skills-11%20Full--Stack-0EA5E9?style=flat-square" alt="11 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-68%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="68 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -34,6 +34,7 @@
 ## 主な特徴
 
 - **完全麻痺（SCI）12-DOF & 患者別人体寸法** — X+Y 連成 3D-LIPM バランス、解析的 2 リンク IK/FK、骨盤幅・体幹高・大腿/下腿長・足関節高・足サイズ・体重の個別オーバーライドに対応。
+- **安全な 3 層 AI / LLM 統合** — LLM を 1 kHz/生トルク制御から完全分離。Edge NPU/GPU/CPU 遅延予算、5 種の制限付き JSON 音声ツール、決定論的差分/権限/インジェクションガードレール、根拠ベース Perera MCID SOAP 臨床レポート。
 - **多地形歩行アルゴリズム自動生成（5 モード）** — **平地（`level_walk`）・坂道上り（`ramp_ascent`）・坂道下り（`ramp_descent`、回生）・階段上り（`stair_ascent`、`1.65×` トルク/拡張 ROM）・階段下り（`stair_descent`、回生/屈曲防止減衰）**向け C1 コサイン補間 Python・ゼロヒープ **C++20**・**C99** 制御器および Web シミュレータの坂道/階段描画。
 - **ワンコマンド正常歩行矯正ソフトウェア生成** — 6 種の歩行障害（`complete_sci`, `stroke_hemiparesis`, `foot_drop`, `parkinsons_fog`, `cp_crouch`, `geriatric_frailty`）向けに、介入前後比較 Python シミュレータ、ゼロヒープ C++20 `ros2_control` ヘッダ、STM32 C99 ヘッダ、任意出力の 13 ファイル ROS 2 パッケージ、JSON 仕様書を一括生成。
 - **軽量日常歩行アシスト（`< 3 kg`）** — ボーデンケーブルの Capstan 摩擦・軟部組織コンプライアンス、`< 50 dBA` 低騒音、30–60 秒単独着脱、最小センサ 5 モード分類器、BLE/署名付き OTA。
@@ -55,13 +56,15 @@ flowchart LR
   E --> F["電装システム・ハーネス (バッテリー / AWG / E-Stop)"]
   B --> S["対話型 Web & MuJoCo 3D シミュレータ"]
   C --> S
+  L["Edge AI & LLM コパイロット (3 層ガードレール)"] --> A
+  L --> G
   S --> G["V&V・FMEA・臨床評価 (HIL / IEC / ISO / MCID)"]
   F --> G
 ```
 
 ---
 
-## 10 種スキル一覧
+## 11 種スキル一覧
 
 > 各スキルの入出力仕様、CLI フラグ、安全不変条件、スキル間データフローの詳細は **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**（韓国語/英語技術識別子）をご参照ください。
 
@@ -77,6 +80,7 @@ flowchart LR
 | 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` 日常股関節/ソフトエクソスーツ、`< 50 dBA` UX、ボーデン Capstan、最小センサ 5 モード分類器、BLE/OTA | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
 | 9 | **`gait-robot-validation-regulatory`** | HIL ダイナモベンチ・故障注入、ISO 14971 FMEA、IEC 60601-1/80601-2-78/62304 vs ISO 13482、Perera MCID 分析 | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
 | 10 | **`gait-robot-interactive-simulator`** | オフライン **HTML5 Canvas** 60 FPS 歩行・ZMP・HOCBF・E-Stop シミュレータ＋ **MuJoCo 3D**/stdlib 4 シナリオ検証 | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
+| 11 | **`gait-robot-ai-llm-integration`** | 安全な 3 層 **Edge AI/RL** 予算＋制限付き **LLM/VLM** 音声 JSON ガードレール＋根拠ベース SOAP 臨床レポート | [SKILL.md](./skills/gait-robot-ai-llm-integration/SKILL.md) |
 
 ---
 
@@ -128,12 +132,12 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文書 | 内容 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 10 スキル公式仕様書（`v1.10.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 11 スキル公式仕様書（`v1.11.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、脳卒中（Mehrholz 2020）、パーキンソン病 FOG（Kim 2024 *Nature Medicine*）、CP 尖足/クラウチ歩行（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**インターフェース損失、Luo（2024）までの代謝効率系譜 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | ギャップ半径スケーリング、QDD/SEA 物理、**Näf（2019）**アライメント誤差分類、Atalante・WalkON Suit |
 | [04-advanced-control-neurointerfaces-and-ai.md](./docs/04-advanced-control-neurointerfaces-and-ai.md) | **HZD**、**Ames（2019）CBF**、**EES/BSI**（Wagner 2018; Lorach 2023）、Sim-to-Real RL & AMP |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 10 スキル + Antigravity 公式 Robotics / CAD / Blender プラグイン 7 段階 Co-Design ガイド |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 11 スキル + Antigravity 公式 Robotics / CAD / Blender プラグイン 7 段階 Co-Design ガイド |
 
 ---
 
@@ -150,7 +154,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 ## 全テストスイートの実行
 
 ```bash
-# 10 スキル全ユニットテストを実行（63 件）
+# 11 スキル全ユニットテストを実行（68 件）
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -165,14 +169,14 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.10.0)
+├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.11.0)
 ├── .claude-plugin/plugin.json         # Claude Code マニフェスト
 ├── .codex-plugin/plugin.json          # OpenAI Codex マニフェスト
 ├── .github/workflows/ci.yml           # 自動 CI (Python 3.12 + Bun)
 ├── assets/logo.svg                    # ベクターロゴ
 ├── rules/AGENTS.md                    # 共通 SI・REP-103・ハード/制御安全ルール
 ├── docs/                              # ディープリサーチ論文整理 + SKILLS-SPECIFICATION.md
-├── skills/                            # 独立した 10 種フルスタック・スキル
+├── skills/                            # 独立した 11 種フルスタック・スキル
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT
 ├── README.md

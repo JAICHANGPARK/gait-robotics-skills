@@ -23,3 +23,6 @@ These rules apply whenever the `gait-robotics-skills` plugin is active.
 
 6. **Electrical System, Wire Harness & Battery/E-Stop Safety**
    - Use **IEC 62133-2** battery packs with Smart BMS (OV/UV/OC/OT/balancing) and a main fuse sized below trunk wire ampacity; include an AC charger motion-disable interlock; wire dual-channel NC E-Stop/pendant switches directly into the hardware STO loop; keep hot round-trip voltage drop `≤ 3%` (`≤ 2.5%` target); use mechanically keyed non-interchangeable connectors; route high-flex silicone conductors across moving joints with `≥ 8× OD` bend radius and bilateral strain relief; segregate PWM/power, digital bus, and analog sensor cables (3-zone EMI); and target `IP42–IP54` sweat/dust sealing (`IEC 60529`).
+
+7. **AI & LLM Supervisory Safety Boundary**
+   - Never place LLMs/VLMs inside `1 kHz` real-time loops or raw motor-torque paths. Enforce 3-layer isolation (Layer 0 deterministic safety, Layer 1 Edge AI/RL wrapped inside Ames HOCBF + SafetySupervisor, Layer 2 bounded supervisory JSON tool calls validated by deterministic delta/permission/prompt-injection guardrails). Guarantee fail-independent walking if Layer 2 times out or disconnects, and compute clinical metrics deterministically before generating LLM report prose.
