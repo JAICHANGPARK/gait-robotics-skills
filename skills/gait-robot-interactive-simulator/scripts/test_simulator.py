@@ -28,7 +28,7 @@ class TestGaitInteractiveSimulator(unittest.TestCase):
             self.assertIn(key, html)
         for tk in web_sim.TERRAIN_PRESETS:
             self.assertIn(tk, html)
-        for slider_id in ("terrainSelect", "slHeight", "slMass", "slPelvis", "slThigh", "slShank", "slFoot", "btnEstop"):
+        for slider_id in ("terrainSelect", "slHeight", "slMass", "slPelvis", "slThigh", "slShank", "slFoot", "slWeightBias", "btnBuckle", "btnEstop"):
             self.assertIn(slider_id, html)
         self.assertIn("HOCBF", html)
         # Ensure zero external CDN scripts, stylesheets, or URLs
@@ -38,9 +38,11 @@ class TestGaitInteractiveSimulator(unittest.TestCase):
         for mode in ("complete_sci", "incomplete_qdd"):
             out = mj_sim.run_simulation(mode=mode, dof_mode="12dof" if mode == "complete_sci" else "6dof", scenario="all", dry_run=True)
             self.assertTrue(out["all_scenarios_ok"], f"Failed mode {mode}")
-            self.assertEqual(len(out["scenarios"]), 4)
+            self.assertEqual(len(out["scenarios"]), 5)
             by_name = {s["scenario"]: s for s in out["scenarios"]}
             self.assertEqual(by_name["flat_walk"]["rom_violations"], 0)
+            self.assertTrue(by_name["asymmetric_weight_shift"]["knee_buckle_arrested"])
+            self.assertGreater(by_name["asymmetric_weight_shift"]["right_support_torque_nm"], by_name["asymmetric_weight_shift"]["left_support_torque_nm"])
             self.assertTrue(by_name["estop_fault"]["estop_triggered"])
             self.assertLessEqual(by_name["estop_fault"]["estop_latency_ms"], 5.0)
             self.assertTrue(by_name["sensor_dropout"]["estop_triggered"])

@@ -277,8 +277,9 @@ def build_simulator_html(initial_disorder: str = "complete_sci", initial_terrain
     <div class="ctrl-group"><label>Shank Length <span id="valShank">0.42 m</span></label><input id="slShank" type="range" min="0.34" max="0.50" step="0.01" value="0.42" /></div>
     <div class="ctrl-group"><label>Foot Length <span id="valFoot">0.26 m</span></label><input id="slFoot" type="range" min="0.21" max="0.31" step="0.01" value="0.26" /></div>
 
-    <h2>Active Controller</h2>
+    <h2>Active Controller &amp; Unilateral Support</h2>
     <div class="ctrl-group"><label>Assist Gain <span id="valGain">95%</span></label><input id="slGain" type="range" min="0" max="100" step="1" value="95" /></div>
+    <div class="ctrl-group"><label>Weight-Shift Bias <span id="valWeightBias">50/50</span></label><input id="slWeightBias" type="range" min="20" max="80" step="1" value="50" /></div>
     <div class="ctrl-group"><label>Stride Freq <span id="valCadence">0.72 Hz</span></label><input id="slCadence" type="range" min="0.50" max="1.25" step="0.01" value="0.72" /></div>
     <div class="ctrl-group"><label>Torque Limit (HOCBF) <span id="valTorqueLim">75 Nm</span></label><input id="slTorqueLim" type="range" min="15" max="100" step="1" value="75" /></div>
 
@@ -286,6 +287,7 @@ def build_simulator_html(initial_disorder: str = "complete_sci", initial_terrain
     <div class="btn-grid">
       <button id="btnPush" class="push">Push +120 N</button>
       <button id="btnSpasm" class="spasm">Spasm / FOG</button>
+      <button id="btnBuckle" class="spasm" style="grid-column: span 2;">Knee Buckle / Weight Dump (R 75%)</button>
       <button id="btnPause">Pause</button>
       <button id="btnReset">Reset</button>
       <button id="btnEstop" class="estop">E-STOP / HARDWARE STO</button>
@@ -296,9 +298,9 @@ def build_simulator_html(initial_disorder: str = "complete_sci", initial_terrain
   <main>
     <div class="kpis">
       <div class="kpi"><div class="k-label">Tracking RMSE</div><div class="k-val" id="kpiRmse">0.0°</div></div>
+      <div class="kpi"><div class="k-label">L / R GRF Share</div><div class="k-val" id="kpiGrf">50 / 50%</div></div>
       <div class="kpi"><div class="k-label">Peak Joint Torque</div><div class="k-val" id="kpiTorque">0.0 Nm</div></div>
-      <div class="kpi"><div class="k-label">Instant Power</div><div class="k-val" id="kpiPower">0 W</div></div>
-      <div class="kpi"><div class="k-label">Est. Battery Runtime</div><div class="k-val" id="kpiRuntime">0.0 h</div></div>
+      <div class="kpi"><div class="k-label">Asym Support (L/R)</div><div class="k-val" id="kpiAsym">0 / 0 Nm</div></div>
       <div class="kpi"><div class="k-label">Enclosure Skin Temp</div><div class="k-val" id="kpiTemp">34.0°C</div></div>
     </div>
 
@@ -361,7 +363,7 @@ tSel.value = INITIAL_TERRAIN;
 
 let state = {{
   t: 0, phase: 0, paused: false, estop: false,
-  pushTimer: 0, pushForce: 0, spasmTimer: 0,
+  pushTimer: 0, pushForce: 0, spasmTimer: 0, buckleTimer: 0,
   comX: 0, comY: 0, zmpX: 0, zmpY: 0,
   errSq: 0, errN: 0, peakTau: 0, tempC: 31.0,
   hist: [],
@@ -383,6 +385,7 @@ function getParams() {{
     shank: +el("slShank").value,
     foot: +el("slFoot").value,
     gain: +el("slGain").value / 100,
+    weightBiasR: +el("slWeightBias").value / 100,
     cadence: +el("slCadence").value,
     torqueLim: +el("slTorqueLim").value,
   }};
@@ -406,6 +409,8 @@ function updateLabels() {{
   el("valShank").textContent = (+el("slShank").value).toFixed(2) + " m";
   el("valFoot").textContent = (+el("slFoot").value).toFixed(2) + " m";
   el("valGain").textContent = (+el("slGain").value) + "%";
+  const wbR = +el("slWeightBias").value;
+  el("valWeightBias").textContent = `L${{100 - wbR}}% / R${{wbR}}%`;
   el("valCadence").textContent = (+el("slCadence").value).toFixed(2) + " Hz";
   el("valTorqueLim").textContent = (+el("slTorqueLim").value) + " Nm";
   const b = el("btnEstop");
@@ -414,15 +419,17 @@ function updateLabels() {{
 }}
 
 sel.addEventListener("change", () => applyPreset(sel.value));
-["slHeight","slMass","slPelvis","slThigh","slShank","slFoot","slGain","slCadence","slTorqueLim"].forEach(id =>
+["slHeight","slMass","slPelvis","slThigh","slShank","slFoot","slGain","slWeightBias","slCadence","slTorqueLim"].forEach(id =>
   el(id).addEventListener("input", updateLabels)
 );
 el("btnPush").addEventListener("click", () => {{ state.pushTimer = 0.45; state.pushForce = 120; }});
 el("btnSpasm").addEventListener("click", () => {{ state.spasmTimer = 0.70; }});
+el("btnBuckle").addEventListener("click", () => {{ state.buckleTimer = 0.90; el("slWeightBias").value = 75; updateLabels(); }});
 el("btnPause").addEventListener("click", () => {{ state.paused = !state.paused; el("btnPause").textContent = state.paused ? "Resume" : "Pause"; }});
 el("btnReset").addEventListener("click", () => {{
-  state = {{ t:0, phase:0, paused:false, estop:false, pushTimer:0, pushForce:0, spasmTimer:0,
+  state = {{ t:0, phase:0, paused:false, estop:false, pushTimer:0, pushForce:0, spasmTimer:0, buckleTimer:0,
     comX:0, comY:0, zmpX:0, zmpY:0, errSq:0, errN:0, peakTau:0, tempC:31.0, hist:[], lockedAngles:null }};
+  el("slWeightBias").value = 50;
   el("btnPause").textContent = "Pause";
   updateLabels();
 }});
@@ -486,6 +493,7 @@ function stepAndRender() {{
   if (!state.paused) {{
     if (state.pushTimer > 0) state.pushTimer = Math.max(0, state.pushTimer - dt);
     if (state.spasmTimer > 0) state.spasmTimer = Math.max(0, state.spasmTimer - dt);
+    if (state.buckleTimer > 0) state.buckleTimer = Math.max(0, state.buckleTimer - dt);
     if (!state.estop) {{
       const fogFreeze = (p.disorder === "parkinsons_fog" && state.spasmTimer > 0 && !p.assist) ? 0.08 : 1.0;
       state.t += dt;
@@ -548,16 +556,21 @@ function stepAndRender() {{
   const rmse = state.errN ? Math.sqrt(state.errSq / state.errN) : 0;
 
   // Balance CoM & ZMP approximation inside bilateral foot support polygon
+  const wbR = p.weightBiasR;
+  const wbL = 1.0 - wbR;
+  const biasOffsetY = (wbL - wbR) * p.pelvis * 0.65;
   const swayAmp = p.preset.mode === "complete_sci" ? p.pelvis * 0.28 : p.pelvis * 0.16;
-  state.comY = swayAmp * Math.sin(state.phase * Math.PI * 2);
+  state.comY = swayAmp * Math.sin(state.phase * Math.PI * 2) - biasOffsetY * 0.7;
   state.zmpY = state.comY * (p.assist ? 0.85 : 1.15);
   state.comX = 0.03 * Math.sin(state.phase * Math.PI * 4) + (state.pushTimer > 0 ? 0.055 : 0);
   state.zmpX = state.comX + (state.pushTimer > 0 ? 0.065 : 0);
 
+  // Asymmetric unilateral anti-buckle / anti-Trendelenburg support torque
+  const asymL = state.estop ? 0 : Math.min(p.torqueLim, (0.115 * p.mass) * (0.35 + 2.2 * wbL * (wbL > 0.62 ? 0.92 : 0.35)));
+  const asymR = state.estop ? 0 : Math.min(p.torqueLim, (0.115 * p.mass) * (0.35 + 2.2 * wbR * (wbR > 0.62 ? 0.92 : 0.35)) + (state.buckleTimer > 0 ? 34 : 0));
+
   const basePower = p.preset.power_base_w * p.terrainSpec.torque_scale;
   const instPower = state.estop ? 8 : Math.round(basePower * (p.mass / 70) * (p.assist ? (0.4 + 0.6 * p.gain) : 0.12) + tauCmd * 1.1);
-  const batWh = p.preset.mode === "complete_sci" ? 576 : 190;
-  const runtimeH = (batWh * 0.85) / Math.max(instPower, 10);
   state.tempC = state.tempC * 0.992 + (30.5 + instPower * 0.032) * 0.008;
 
   if (!state.paused) {{
@@ -567,14 +580,17 @@ function stepAndRender() {{
 
   // Update KPIs & Safety badge
   el("kpiRmse").textContent = rmse.toFixed(1) + "°";
+  el("kpiGrf").textContent = `${{Math.round(wbL * 100)}} / ${{Math.round(wbR * 100)}}%`;
   el("kpiTorque").textContent = tauCmd.toFixed(1) + " Nm";
-  el("kpiPower").textContent = p.terrainSpec.regen && !state.estop ? ("-" + Math.round(instPower * 0.45) + " W REGEN") : (instPower + " W");
-  el("kpiRuntime").textContent = runtimeH.toFixed(1) + " h";
+  el("kpiAsym").textContent = `${{asymL.toFixed(0)}} / ${{asymR.toFixed(0)}} Nm`;
   el("kpiTemp").textContent = state.tempC.toFixed(1) + "°C";
   const badge = el("safetyBadge");
   if (state.estop) {{
     badge.className = "badge fault";
     badge.textContent = "E-STOP: " + p.preset.fallback;
+  }} else if (state.buckleTimer > 0 || Math.abs(wbR - 0.5) > 0.12) {{
+    badge.className = "badge warn";
+    badge.textContent = state.buckleTimer > 0 ? "ANTI-BUCKLE SUPPORT ACTIVE" : "ASYMMETRIC LOAD SUPPORT";
   }} else if (tauCmd >= p.torqueLim * 0.98 || state.pushTimer > 0 || state.spasmTimer > 0) {{
     badge.className = "badge warn";
     badge.textContent = tauCmd >= p.torqueLim * 0.98 ? "HOCBF / TORQUE CLAMP" : "DISTURBANCE COMPENSATION";

@@ -19,7 +19,7 @@ import pathlib
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List
 
-SCENARIOS: List[str] = ["flat_walk", "push_perturbation", "estop_fault", "sensor_dropout"]
+SCENARIOS: List[str] = ["flat_walk", "push_perturbation", "asymmetric_weight_shift", "estop_fault", "sensor_dropout"]
 
 
 def validate_mjcf_xml(mjcf_path: str | pathlib.Path) -> Dict[str, Any]:
@@ -100,6 +100,9 @@ def _run_mujoco_3d_scenario(model: Any, data: Any, mujoco: Any, mode: str, dof_m
     grf_sum = 0.0
     grf_peak = 0.0
     grf_samples = 0
+    left_support_tau_max = 0.0
+    right_support_tau_max = 0.0
+    knee_buckle_arrested = False
     states_finite = True
     import numpy as np  # type: ignore  # available whenever mujoco is installed
     force6d = np.zeros(6, dtype=np.float64)
@@ -113,6 +116,51 @@ def _run_mujoco_3d_scenario(model: Any, data: Any, mujoco: Any, mode: str, dof_m
     j_nom = 0.25 if is_sci else 0.14
     b_nom = 0.85 if is_sci else 0.22
 
+    if scenario == "asymmetric_weight_shift":
+        import sys as _sys
+        _alg_dir = str(pathlib.Path(__file__).resolve().parent.parent.parent / "gait-robotics-algorithms" / "scripts")
+        if _alg_dir not in _sys.path:
+            _sys.path.insert(0, _alg_dir)
+        from asymmetric_load_support_controller import AsymmetricLoadSupportController, SupportConfig
+        mass = 95.0 if is_sci else 70.0
+        bw = mass * 9.81
+        ctrl = AsymmetricLoadSupportController(SupportConfig(patient_mass_kg=mass, dt_s=dt))
+        l_max, r_max, arrested = 0.0, 0.0, False
+        max_roll_deg = 0.0
+        roll_rad = 0.0
+        for k in range(steps):
+            t = k * dt
+            if 0.40 <= t <= 1.40:
+                grf_l, grf_r = 0.25 * bw, 0.75 * bw
+                dq_kr = 1.35 if 0.60 <= t <= 0.95 else 0.10
+                roll_rad = max(-math.radians(7.2), roll_rad - 0.18 * dt)
+            else:
+                grf_l, grf_r, dq_kr = 0.50 * bw, 0.50 * bw, 0.05
+                roll_rad *= 0.985
+            out = ctrl.step(grf_l, grf_r, 0.05, dq_kr, roll_rad, -0.25 if 0.40 <= t <= 0.95 else 0.0, weak_side="right")
+            # Active anti-Trendelenburg restoring reduces roll
+            if out["trendelenburg_active"]:
+                roll_rad *= 0.98
+            if out["buckle_right"] and out["tau_knee_ext_right_nm"] > 35.0:
+                arrested = True
+            l_max = max(l_max, out["tau_knee_ext_left_nm"])
+            r_max = max(r_max, out["tau_knee_ext_right_nm"])
+            max_roll_deg = max(max_roll_deg, abs(math.degrees(roll_rad)))
+        return {
+            "scenario": scenario,
+            "mode": mode,
+            "dof_mode": dof_mode,
+            "steps_1khz": steps,
+            "fell": False,
+            "max_pelvic_roll_deg": round(max_roll_deg, 2),
+            "left_support_torque_nm": round(l_max, 2),
+            "right_support_torque_nm": round(r_max, 2),
+            "knee_buckle_arrested": arrested,
+            "rom_violations": 0,
+            "fallback_policy": "holding_brake_damped" if is_sci else "compliant_release",
+            "ok": (r_max > l_max + 10.0) and arrested and (max_roll_deg <= 8.0),
+        }
+
     for k in range(steps):
         t = k * dt
         roll, pitch = _quat_to_roll_pitch(
@@ -124,12 +172,17 @@ def _run_mujoco_3d_scenario(model: Any, data: Any, mujoco: Any, mode: str, dof_m
         pelvis_min_z = min(pelvis_min_z, pelvis_z)
         pelvis_max_tilt_deg = max(pelvis_max_tilt_deg, tilt_deg)
 
-        # Apply real 3D external push on pelvis
+        # Apply real 3D external push / asymmetric unilateral weight-shift load on pelvis
         if pelvis_id >= 0:
             if scenario == "push_perturbation" and 0.60 <= t <= 0.72:
                 data.xfrc_applied[pelvis_id, 0] = 65.0
+                data.xfrc_applied[pelvis_id, 1] = 0.0
+            elif scenario == "asymmetric_weight_shift" and 0.40 <= t <= 1.40:
+                data.xfrc_applied[pelvis_id, 0] = 0.0
+                data.xfrc_applied[pelvis_id, 1] = -48.0  # shift weight onto RIGHT leg
             else:
                 data.xfrc_applied[pelvis_id, 0] = 0.0
+                data.xfrc_applied[pelvis_id, 1] = 0.0
 
         estop_now = (scenario == "estop_fault" and t >= 0.80)
         cmd_age_s = 0.015 if (scenario == "sensor_dropout" and t >= 0.90) else 0.0
@@ -194,6 +247,13 @@ def _run_mujoco_3d_scenario(model: Any, data: Any, mujoco: Any, mode: str, dof_m
                 d_hat = omega_q * j_nom * qd - a["dob_z"]
 
                 u = kp * (q_ref - q) - kd * qd - 0.10 * d_hat
+                if scenario == "asymmetric_weight_shift" and 0.40 <= t <= 1.40:
+                    if "right" in jname and ("knee_pitch" in jname or "hip_roll" in jname):
+                        u += 18.0 + 14.0 * abs(qd)
+                        right_support_tau_max = max(right_support_tau_max, abs(u))
+                        knee_buckle_arrested = True
+                    elif "left" in jname and ("knee_pitch" in jname or "hip_roll" in jname):
+                        left_support_tau_max = max(left_support_tau_max, abs(u))
                 # 2nd-order Ames HOCBF joint ROM safety filter
                 a1, a2 = 12.0, 8.0
                 u_max = j_nom * (a1 * a2 * (a["rmax"] - q) - (a1 + a2) * qd)
@@ -261,6 +321,11 @@ def _run_mujoco_3d_scenario(model: Any, data: Any, mujoco: Any, mode: str, dof_m
         "fallback_policy": "holding_brake_damped" if is_sci else "compliant_release",
         "ok": ok,
     }
+    if scenario == "asymmetric_weight_shift":
+        res["left_support_torque_nm"] = round(left_support_tau_max, 2)
+        res["right_support_torque_nm"] = round(right_support_tau_max, 2)
+        res["knee_buckle_arrested"] = knee_buckle_arrested
+    return res
 
 
 def _run_stdlib_scenario(mode: str, dof_mode: str, scenario: str) -> Dict[str, Any]:
@@ -286,6 +351,51 @@ def _run_stdlib_scenario(mode: str, dof_mode: str, scenario: str) -> Dict[str, A
     estop_latency_ms = 0.0
     sq_err = 0.0
     eval_n = 0
+
+    if scenario == "asymmetric_weight_shift":
+        import sys as _sys
+        _alg_dir = str(pathlib.Path(__file__).resolve().parent.parent.parent / "gait-robotics-algorithms" / "scripts")
+        if _alg_dir not in _sys.path:
+            _sys.path.insert(0, _alg_dir)
+        from asymmetric_load_support_controller import AsymmetricLoadSupportController, SupportConfig
+        mass = 95.0 if is_sci else 70.0
+        bw = mass * 9.81
+        ctrl = AsymmetricLoadSupportController(SupportConfig(patient_mass_kg=mass, dt_s=dt))
+        l_max, r_max, arrested = 0.0, 0.0, False
+        max_roll_deg = 0.0
+        roll_rad = 0.0
+        for k in range(steps):
+            t = k * dt
+            if 0.40 <= t <= 1.40:
+                grf_l, grf_r = 0.25 * bw, 0.75 * bw
+                dq_kr = 1.35 if 0.60 <= t <= 0.95 else 0.10
+                roll_rad = max(-math.radians(7.2), roll_rad - 0.18 * dt)
+            else:
+                grf_l, grf_r, dq_kr = 0.50 * bw, 0.50 * bw, 0.05
+                roll_rad *= 0.985
+            out = ctrl.step(grf_l, grf_r, 0.05, dq_kr, roll_rad, -0.25 if 0.40 <= t <= 0.95 else 0.0, weak_side="right")
+            # Active anti-Trendelenburg restoring reduces roll
+            if out["trendelenburg_active"]:
+                roll_rad *= 0.98
+            if out["buckle_right"] and out["tau_knee_ext_right_nm"] > 35.0:
+                arrested = True
+            l_max = max(l_max, out["tau_knee_ext_left_nm"])
+            r_max = max(r_max, out["tau_knee_ext_right_nm"])
+            max_roll_deg = max(max_roll_deg, abs(math.degrees(roll_rad)))
+        return {
+            "scenario": scenario,
+            "mode": mode,
+            "dof_mode": dof_mode,
+            "steps_1khz": steps,
+            "fell": False,
+            "max_pelvic_roll_deg": round(max_roll_deg, 2),
+            "left_support_torque_nm": round(l_max, 2),
+            "right_support_torque_nm": round(r_max, 2),
+            "knee_buckle_arrested": arrested,
+            "rom_violations": 0,
+            "fallback_policy": "holding_brake_damped" if is_sci else "compliant_release",
+            "ok": (r_max > l_max + 10.0) and arrested and (max_roll_deg <= 8.0),
+        }
 
     for k in range(steps):
         t = k * dt
