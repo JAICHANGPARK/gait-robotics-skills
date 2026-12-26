@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Byte-compile all Python scripts
+        run: |
+          python3 - <<'PY'
+          import pathlib, py_compile
+          files = sorted(p for p in pathlib.Path(".").rglob("*.py") if "__pycache__" not in p.parts)
+          for f in files:
+              py_compile.compile(str(f), doraise=True)
+          print(f"Compiled {len(files)} Python files with 0 errors.")
+          PY
+
+      - name: Run all 9 skill unit-test suites
+        run: |
+          for d in skills/*/scripts; do
+            echo "=== Testing $d ==="
+            python3 -m unittest discover -s "$d" -p "test_*.py" -v
+          done
+
+      - name: Run TypeScript bridge tests
+        run: bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
+
+      - name: Validate plugin manifests, SKILL.md frontmatters, and Markdown links
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re, sys
+
+          root = pathlib.Path(".")
+          errors = []
+
+          versions = {}
+          for jp in [root / "plugin.json", root / ".claude-plugin/plugin.json", root / ".codex-plugin/plugin.json"]:
+              data = json.loads(jp.read_text(encoding="utf-8"))
+              versions[str(jp)] = data.get("version")
+          if len(set(versions.values())) != 1:
+              errors.append(f"Manifest version mismatch: {versions}")
+
+          skills = sorted((root / "skills").glob("*/SKILL.md"))
+          if len(skills) != 9:
+              errors.append(f"Expected 9 SKILL.md files, found {len(skills)}")
+          for sm in skills:
+              txt = sm.read_text(encoding="utf-8")
+              if not (txt.startswith("---\n") and "\nname:" in txt and "\ndescription:" in txt):
+                  errors.append(f"Invalid frontmatter: {sm}")
+
+          checked = 0
+          for md in sorted(root.rglob("*.md")):
+              txt = md.read_text(encoding="utf-8")
+              for m in re.finditer(r"\[[^\]]+\]\(([^)]+)\)", txt):
+                  href = m.group(1).strip()
+                  if href.startswith(("http://", "https://", "#", "mailto:", "file://")):
+                      continue
+                  part = href.split("#")[0]
+                  if not part:
+                      continue
+                  checked += 1
+                  if not (md.parent / part).resolve().exists():
+                      errors.append(f"Broken link: {md} -> {href}")
+
+          print(f"Manifests: {versions} | Skills: {len(skills)} | Links checked: {checked} | Errors: {len(errors)}")
+          if errors:
+              for e in errors:
+                  print("ERROR:", e)
+              sys.exit(1)
+          PY

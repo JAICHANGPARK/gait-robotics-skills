@@ -1,0 +1,73 @@
+---
+name: gait-robot-electrical-system-harness
+description: >-
+  Guides system-level electrical engineering and wiring harness design (전장부 설계)
+  for lower-limb gait rehabilitation and wearable assistive robots. Covers SxP
+  Li-ion/LiFePO4 battery pack and Smart BMS/main-fuse/pre-charge sizing (IEC 62133-2),
+  single-line power/signal distribution architecture, AWG copper wire gauge selection
+  with bundled thermal derating and round-trip voltage-drop limits (<= 3%), high-flex
+  silicone routing across moving hip/knee/ankle joints (minimum bend radius >= 8x OD),
+  keyed non-interchangeable connectors and standardized pinout tables, dual-channel NC
+  E-Stop/STO safety chains and AC charger motion interlocks, 3-zone EMI cable
+  segregation and 360-degree shielding, IP42-IP54 electronics bay integration, and
+  export of wire cut-lists, pinouts, Mermaid single-line diagrams, and JSON specs.
+  Use when designing robot wiring harnesses, battery packs, power distribution,
+  connectors, E-Stop/safety chains, or electronics enclosures.
+---
+
+# Gait Robot Electrical System & Harness Engineering (전장부 설계)
+
+System-level electrical integration runbook bridging [gait-robot-pcb-hardware-design](../gait-robot-pcb-hardware-design/SKILL.md), [gait-robot-electronics-firmware](../gait-robot-electronics-firmware/SKILL.md), and [gait-robot-design-blender](../gait-robot-design-blender/SKILL.md) — covering **battery packs, power distribution, wire harnesses, keyed connectors, E-Stop/STO safety chains, EMI segregation, and serviceable electronics bays**.
+
+## 1. Electrical System Architecture Matrix by Robot Class
+
+| Robot Profile | Battery Pack & Chemistry | System Bus & Protection | Harness & Joint Routing | Enclosure & Safety Chain |
+| :--- | :--- | :--- | :--- | :--- |
+| **`lightweight_hip_qdd`** (`< 3 kg`, ISO 13482) | `6S1P` `21700` Li-ion (`21.6 V`, `4.5 Ah`, compact waist pack) | Main fuse, Smart BMS, pre-charge e-fuse, `24 V` local bus | Short internal waist harness (minimal distal mass) | `IP42` low-profile waist bay, power button + HW STO |
+| **`stroke_afo_ankle`** (Unilateral AFO) | `7S1P` `21700` Li-ion (`25.2 V`, `4.5 Ah`, waist/calf pack) | Main fuse, BMS, compact STO + `2×MOPP` Type-BF sEMG drop | High-flex silicone power + shielded sEMG/FSR calf drop | `IP44` sealed calf/waist pods, charger motion interlock |
+| **`clinical_6dof_incomplete`** (6-DOF Rehab) | `13S2P` `21700` Li-ion (`46.8 V`, `9.0 Ah`, pelvic bay) | Main fuse, contactor/pre-charge, brake chopper, dual-bus trunk | 6-joint trunk harness (`hip/knee/ankle`), hinge loops `≥ 8× OD` | `IP54` pelvic backpack, dual-channel NC E-Stop + therapist pendant |
+| **`complete_sci_12dof`** (12-DOF Complete SCI) | `15S2P` `32700` LiFePO4 (`48.0 V`, `12.0 Ah`, rear pelvic bay) | Main fuse, Smart BMS, pre-charge, `24 V` holding-brake rail | 12-joint EtherCAT/48 V daisy-chain + holding-brake harness | `IP54` rugged pelvic bay, dual-channel NC E-Stop + dead-man + charger interlock |
+
+## 2. Five-Step Electrical System (전장부) Design Workflow
+
+1. **Architect Single-Line Power Distribution & `S×P` Battery Pack**
+   - Select cell chemistry (`Li-ion 21700` energy density vs `LiFePO4` cycle life/thermal stability), verify continuous/peak C-rates, runtime (`85%` usable DoD), main fuse (`1.25–1.5× I_cont`, `<` wire ampacity), pre-charge, and DC-DC rails (`48 V → 24 V brake → 12 V SBC → 5 V/3.3 V logic → 2×MOPP AFE`). Read [01-battery-power-distribution-and-safety-chain.md](./references/01-battery-power-distribution-and-safety-chain.md).
+
+2. **Size Every Wire Harness Segment & Joint Hinge Routing**
+   - Pick AWG gauge from derated chassis ampacity and round-trip hot voltage drop (`ΔV / V_bus ≤ 2.5–3%`). Enforce ultra-fine-strand high-flex silicone wire across moving hip/knee/ankle axes with **minimum bend radius `≥ 8× OD`**, bilateral strain relief, and abrasion sleeving. Read [02-wire-harness-awg-voltage-drop-and-joint-routing.md](./references/02-wire-harness-awg-voltage-drop-and-joint-routing.md).
+
+3. **Standardize Keyed Connectors, Pinouts & Safety Chain**
+   - Assign mechanically keyed, non-interchangeable connectors (`XT30/XT60/XT90`, Molex Mega-Fit/Micro-Fit, JST-GH, circular M8/M12) so power, bus, encoder, brake, and sEMG cables can never be cross-mated. Wire dual-channel NC E-Stop, therapist pendant, and AC charger interlock directly into the hardware STO loop.
+
+4. **Apply 3-Zone EMI Cable Segregation & IP42–IP54 Enclosure Integration**
+   - Physically separate Zone 1 (motor PWM/DC bus), Zone 2 (CAN-FD/EtherCAT/SPI), and Zone 3 (sEMG/FSR/load-cell analog); use `360°` shield terminations, common-mode ferrites, conformal coating, sweat/splash sealing (`IEC 60529 IP42–IP54`), and `T_skin ≤ 41°C` thermal barriers. Read [03-connectors-pinouts-emi-shielding-and-enclosure.md](./references/03-connectors-pinouts-emi-shielding-and-enclosure.md).
+
+5. **Export Manufacturing & Review Artifacts**
+   - Run `scripts/electrical_system_harness_designer.py --profile <name> --out-dir <dir>` to generate `electrical_system_spec.json`, `wire_harness_cutlist.csv`, `connector_pinout_table.csv`, and `electrical_block_diagram.mmd`.
+
+## 3. Reference Index (Progressive Disclosure)
+
+- [references/01-battery-power-distribution-and-safety-chain.md](./references/01-battery-power-distribution-and-safety-chain.md) — `Li-ion` vs `LiFePO4` `S×P` sizing, `IEC 62133-2`, main fuse/pre-charge, DC-DC rails, dual-channel NC E-Stop/STO & AC charger interlock.
+- [references/02-wire-harness-awg-voltage-drop-and-joint-routing.md](./references/02-wire-harness-awg-voltage-drop-and-joint-routing.md) — AWG copper resistance & ampacity table, hot round-trip voltage drop formula, high-flex silicone joint routing (`≥ 8× OD`), and distal mass budget.
+- [references/03-connectors-pinouts-emi-shielding-and-enclosure.md](./references/03-connectors-pinouts-emi-shielding-and-enclosure.md) — Keyed connector matrix, 6 standardized pinouts, 3-zone EMI cable segregation, `360°` shields, and `IP42–IP54` electronics bay design.
+
+## 4. Executable Scripts
+
+All scripts use **Python 3 standard library only**.
+
+| Script | Purpose | Command |
+| :--- | :--- | :--- |
+| [scripts/electrical_system_harness_designer.py](./scripts/electrical_system_harness_designer.py) | `S×P` battery/fuse sizer, AWG voltage-drop/ampacity/mass/bend-radius harness calculator, safety-chain & Mermaid diagram generator, CSV/JSON exporter | `python3 scripts/electrical_system_harness_designer.py --demo` |
+| [scripts/electrical_system_harness_designer.py](./scripts/electrical_system_harness_designer.py) | Export full electrical-system manufacturing package (`spec.json`, `wire_harness_cutlist.csv`, `connector_pinout_table.csv`, `electrical_block_diagram.mmd`) | `python3 scripts/electrical_system_harness_designer.py --profile complete_sci_12dof --out-dir ./elec_out` |
+| [scripts/test_electrical_harness.py](./scripts/test_electrical_harness.py) | Unit tests for all 4 profiles, AWG monotonicity, runtime auto-scaling, holding-brake scaling, and exported JSON/CSV/Mermaid validity | `python3 -m unittest discover -s scripts -p "test_*.py" -v` |
+
+## 5. Hard Electrical-System Safety & Integration Checklist
+
+- [ ] **Battery Pack & Main Fuse (`IEC 62133-2`):** Certified cell/pack BMS with cell-level OV/UV/OC/OT cutoff and main fuse sized below trunk wire ampacity.
+- [ ] **AC Charger Motion Interlock:** Hardware interlock disables actuator power whenever plugged into AC mains (unless formally certified `2×MOPP` on-body operation).
+- [ ] **Dual-Channel NC E-Stop → Hardware STO:** Both patient/frame E-Stop and therapist pendant open the STO loop independently of software/ROS 2.
+- [ ] **Round-Trip Voltage Drop:** Every power and brake harness run stays `≤ 2.5–3.0%` hot round-trip voltage drop at continuous load.
+- [ ] **Keyed Non-Interchangeable Connectors:** Power, CAN-FD/EtherCAT, encoder, brake, and sEMG connectors use distinct mechanical keying/families.
+- [ ] **Moving-Joint Strain Relief:** High-flex silicone conductors with `≥ 8× OD` bend radius, bilateral strain-relief clamps, and zero pinch points across full ROM.
+- [ ] **3-Zone EMI & `IP42–IP54` Protection:** PWM/power, digital bus, and microvolt analog cables physically separated; sweat/dust sealing and `T_skin ≤ 41°C` barrier verified.
+- [ ] **Regulatory & Prototyping Disclaimer:** Generated specs, cut-lists, pinouts, and diagrams are for **education, research, simulation, and prototyping**—not certified medical hardware—and require accredited **IEC 60601-1 / 60601-1-2 / 80601-2-78 / IEC 62133-2** (or **ISO 13482**) testing before human trials.

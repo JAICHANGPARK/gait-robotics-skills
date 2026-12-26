@@ -1,0 +1,119 @@
+---
+name: gait-robotics-algorithms
+description: >-
+  Guides the design, mathematical formulation, simulation, safety verification,
+  and multi-stack implementation (Python, C++20/ROS 2, TypeScript) of gait-impairment
+  rehabilitation and assistive robotics algorithms. Use when developing exoskeleton
+  or end-effector gait robot controllers for complete paralysis (SCI AIS A/B) or
+  incomplete paralysis (stroke hemiparesis, SCI AIS C/D, cerebral palsy, Parkinson's
+  FOG), IMU/sEMG continuous gait phase estimators, LIPM/ZMP/ICP/MPC balance
+  planners, impedance/admittance Assist-as-Needed (AAN) controllers, or
+  OpenSim/MuJoCo/Isaac Lab RL and Human-in-the-Loop optimization pipelines.
+---
+
+# Gait Robotics Algorithms
+
+Systematic engineering runbook for designing software and control algorithms for lower-limb rehabilitation and assistive robots. Always keep biomechanical sign conventions, patient impairment class, actuator dynamics, and IEC 80601-2-78 safety envelopes aligned.
+
+## 0. Quick-Start: One-Command Normal-Gait Software Generator
+
+To help users generate ready-to-run **normal-gait correction software** for any of **6 gait disorders** (`complete_sci`, `stroke_hemiparesis`, `foot_drop`, `parkinsons_fog`, `cp_crouch`, `geriatric_frailty`) in one command:
+
+```bash
+# List all 6 supported disorders and synthesized control laws
+python3 scripts/generate_gait_software.py --list-disorders
+
+# Generate full runnable bundle with explicit patient anthropometry (optional overrides)
+python3 scripts/generate_gait_software.py \
+  --disorder complete_sci --height 1.72 --mass 70 \
+  --pelvis-width 0.35 --thigh-len 0.43 --shank-len 0.42 \
+  --ankle-height 0.07 --foot-len 0.27 --foot-width 0.10 \
+  --include-ros2 --out-dir ./my_sci_robot
+
+# Run Before-vs-After normal-gait simulation demo without writing files
+python3 scripts/generate_gait_software.py --disorder foot_drop --demo
+```
+
+Each generated bundle includes a standalone zero-dependency `python/normal_gait_controller.py --simulate` comparing **Unassisted Pathological Walk** vs **Robot-Assisted Normal-Gait Correction** (DOB + impedance/CTC + Ames HOCBF + IEC 80601-2-78 safety limits), plus warning-clean **C++20** and **C99** headers and optional 13-file **ROS 2 `ros2_control`** package.
+
+## 1. Impairment-to-Architecture Routing Matrix
+
+| Patient Profile | Primary Goal | Sensing Modality | Phase Estimator | Mid-Level Planner | Low-Level Controller | Safety Fallback Priority |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Complete Paralysis** (SCI AIS A/B) | Full mobility replacement, posture, standing | IMU, joint encoders, FSR/load cells, optional F/T | State machine + kinematic progress / contralateral cues | 3D-LIPM, ICP push recovery, ZMP Preview / Linear MPC, quintic swing splines | High-bandwidth position/torque tracking with active balance | Controlled viscous damping / posture lock (prevent collapse) |
+| **Incomplete Paralysis / Stroke** (Hemiparesis, AIS C/D) | Neuroplasticity, symmetry, anti-slacking | IMU, joint encoders, sEMG, interaction torque | Adaptive Frequency Oscillator (AFO), holonomic thigh phase variable, contralateral fusion | Virtual tunnel / reference trajectory scaled per joint & side | Impedance/Admittance **Assist-as-Needed (AAN)**, sEMG proportional | Compliant damping release (prevent spastic fight) |
+| **Foot Drop** (Peroneal / Post-stroke) | Toe clearance & push-off propulsion | Foot/shank IMU, insole FSR, TA/GAS sEMG | Fast gait phase + Zeni HS/TO + MTC trigger | Ankle DF/PF torque pulse spline | Cable/QDD soft-exosuit torque control | Zero-tension / compliant free-wheel release |
+| **Cerebral Palsy / Pediatric** | Guided alignment & functional walking | Encoders, load cells, IMU, optional sEMG | Robust phase variable or temporal CNN/TCN | Asymmetric joint-by-joint AAN corridor | Low-inertia impedance with tight pediatric torque limits | Immediate soft-wall + gentle viscous damping |
+| **Parkinson's Disease (FOG)** | Cueing & freezing mitigation | Shank/waist IMU, FSR | Spectral Freeze Index ($E_{3\text{--}8\text{Hz}} / E_{0.5\text{--}3\text{Hz}}$) + phase | Adaptive cadence cueing / step initiation | Transparent impedance + rhythmic torque nudge | Halt actuation gently when tremor/freeze persists |
+
+## 2. Five-Step Algorithm Selection Workflow
+
+1. **Define Clinical Profile & Actuation**
+   - Specify AIS/GMFCS/pathology, unilateral vs bilateral deficit, and hardware type:
+     - **QDD / SEA (torque-controlled, backdrivable):** prefer **impedance control** + direct torque feed-forward.
+     - **High-ratio geared / end-effector frames:** prefer **admittance control** using external F/T sensor feedback.
+   - Lock ISB sagittal conventions (flexion positive) and patient anthropometry. Read [01-biomechanics-and-control-hierarchy.md](./references/01-biomechanics-and-control-hierarchy.md).
+
+2. **Build Perception & Continuous Gait Phase Estimation**
+   - Filter IMUs (Madgwick/Mahony or kinematic-constraint EKF) and preprocess sEMG (20–450 Hz bandpass, 50/60 Hz notch, rectification, 2–6 Hz envelope).
+   - Select **AFO** for rhythmic steady-state speed tracking, **holonomic phase variable** for non-periodic perturbations/stops, or **contralateral fusion / deep temporal models** for severe asymmetry.
+   - Read [02-perception-and-gait-phase-estimation.md](./references/02-perception-and-gait-phase-estimation.md).
+
+3. **Design Mid-Level & Low-Level Control**
+   - **Complete paralysis:** use 3D-LIPM, ICP step recovery, and ZMP-constrained Linear MPC with explicit support-polygon bounds. Read [03-complete-paralysis-balance-and-trajectory.md](./references/03-complete-paralysis-balance-and-trajectory.md).
+   - **Incomplete paralysis:** avoid rigid position tracking (prevents motor *slacking*). Apply Emken-style forgetting-factor AAN impedance, deadzone virtual tunnels, or sEMG-driven Hill-type torque control. Read [04-incomplete-paralysis-aan-and-phri.md](./references/04-incomplete-paralysis-aan-and-phri.md).
+
+4. **Simulate, Learn & Personalize**
+   - Use **OpenSim** for offline anatomical IK/ID/CMC ground truth, **MuJoCo/MyoSuite** for contact-rich musculoskeletal co-simulation, and **Isaac Lab** for massively parallel RL with domain randomization.
+   - Personalize low-dimensional torque splines via **HiLO** (CMA-ES / Bayesian Optimization) when real-world trials are feasible. Read [05-musculoskeletal-sim-rl-and-hilo.md](./references/05-musculoskeletal-sim-rl-and-hilo.md).
+
+5. **Wrap in Safety Envelope & Validate Multi-Stack**
+   - Wrap *every* controller output (classical or RL) inside an **IEC 80601-2-78** deterministic safety supervisor before reaching actuators.
+   - Evaluate clinical outcomes (GPS/GVS, Robinson SI, Patterson swing-time ratio, MTC, CoT) and enforce real-time 1 kHz determinism in C++20/ROS 2. Read [06-safety-clinical-validation-and-stacks.md](./references/06-safety-clinical-validation-and-stacks.md).
+
+## 3. Reference Index (Progressive Disclosure)
+
+Load only the reference file needed for the current task:
+
+- [references/01-biomechanics-and-control-hierarchy.md](./references/01-biomechanics-and-control-hierarchy.md) — Gait cycle norms, ISB signs, Tucker 3-level hierarchy, actuator trade-offs.
+- [references/02-perception-and-gait-phase-estimation.md](./references/02-perception-and-gait-phase-estimation.md) — IMU/sEMG pipelines, AFO equations, phase variables, Zeni HS/TO, MTC, FOG Freeze Index.
+- [references/03-complete-paralysis-balance-and-trajectory.md](./references/03-complete-paralysis-balance-and-trajectory.md) — 3D-LIPM, ICP/DCM, ZMP Preview Control, Linear MPC QP, swing splines, state machines.
+- [references/04-incomplete-paralysis-aan-and-phri.md](./references/04-incomplete-paralysis-aan-and-phri.md) — Slacking hypothesis, Impedance/Admittance, Emken AAN, virtual tunnels, Hill-type sEMG torque.
+- [references/05-musculoskeletal-sim-rl-and-hilo.md](./references/05-musculoskeletal-sim-rl-and-hilo.md) — OpenSim/MuJoCo/Isaac Lab workflows, AMP, Sim-to-Real randomization, HiLO.
+- [references/06-safety-clinical-validation-and-stacks.md](./references/06-safety-clinical-validation-and-stacks.md) — IEC 80601-2-78 safety supervisor, clinical KPIs, Python/C++20 ROS 2/TypeScript templates.
+- [references/07-verified-references.md](./references/07-verified-references.md) — Verified DOI bibliography, standards, and textbooks.
+- [references/08-complete-sci-full-body-multijoint-architecture.md](./references/08-complete-sci-full-body-multijoint-architecture.md) — Whole-body 12-DOF complete-SCI architecture (waist/pelvis/hip 3DOF/thigh/knee/shank/ankle 2DOF/foot), anthropometric sensitivity, analytic 2-link IK, and coupled X+Y 3D-LIPM state machine.
+
+## 4. Executable Verification Scripts
+
+All Python scripts rely solely on the Python 3 standard library; the TypeScript bridge runs directly on Bun with zero external packages.
+
+| Script | Purpose | Command |
+| :--- | :--- | :--- |
+| [scripts/generate_gait_software.py](./scripts/generate_gait_software.py) | One-command normal-gait correction software generator (6 disorders → Python/C++20/C99/ROS 2) | `python3 scripts/generate_gait_software.py --demo` |
+| [scripts/test_generator.py](./scripts/test_generator.py) | E2E verification across all 6 disorders (sim improvement, clang++/clang compile, ROS 2) | `python3 -m unittest -v scripts/test_generator.py` |
+| [scripts/complete_sci_fullbody_sim.py](./scripts/complete_sci_fullbody_sim.py) | Patient-specific 12-DOF complete-SCI anthropometry, IK/FK, torque envelope, coupled X/Y 3D-LIPM walk | `python3 scripts/complete_sci_fullbody_sim.py --demo` |
+| [scripts/test_complete_sci_fullbody.py](./scripts/test_complete_sci_fullbody.py) | Unit tests for anthropometric scaling, IK/FK round-trip, and coupled X/Y ZMP stability | `python3 -m unittest -v scripts/test_complete_sci_fullbody.py` |
+| [scripts/gait_phase_estimator.py](./scripts/gait_phase_estimator.py) | AFO, holonomic phase variable, Zeni HS/TO, FOG Freeze Index | `python3 scripts/gait_phase_estimator.py --demo` |
+| [scripts/balance_and_mpc.py](./scripts/balance_and_mpc.py) | 3D-LIPM, ICP capture step, receding-horizon ZMP-constrained MPC | `python3 scripts/balance_and_mpc.py --demo` |
+| [scripts/aan_impedance_controller.py](./scripts/aan_impedance_controller.py) | Emken AAN impedance, admittance loop, sEMG proportional assist, SafetySupervisor | `python3 scripts/aan_impedance_controller.py --demo` |
+| [scripts/test_algorithms.py](./scripts/test_algorithms.py) | Unit test suite validating convergence, bounds, decay/growth, and safety limits | `python3 -m unittest -v scripts/test_algorithms.py` |
+| [scripts/gait_control_bridge.ts](./scripts/gait_control_bridge.ts) | Browser/GaitLab-compatible TypeScript bridge with mode routing and safety flags | `bun run scripts/gait_control_bridge.ts --test` |
+
+Run these commands from `skills/gait-robotics-algorithms/` (or `cd skills/gait-robotics-algorithms/scripts`).
+
+## 5. Hard Safety & Validation Checklist
+
+Before finalizing any generated gait-robotics controller or algorithm, verify:
+
+- [ ] **Torque & Slew-Rate Limits:** Hard peak torque clamp and `dτ/dt` rate limit enforced in SI units (`Nm`, `Nm/s`).
+- [ ] **Dual ROM Protection:** Soft virtual spring-damper wall inside hard anatomical/mechanical ROM limits.
+- [ ] **Watchdog & Safe Fallback:** Timeout `< 5–10 ms` (at 1 kHz) triggers safe viscous damping (complete SCI) or compliant release (incomplete paralysis/soft exo).
+- [ ] **Overspeed & Spasticity Handling:** Velocity-dependent damping prevents runaway motion; sudden torque spikes trigger compliant release rather than rigid fighting.
+- [ ] **Unit & Sign Verification:** Angles in `rad` inside controllers (convert `deg` only at UI boundary), ISB flexion-positive consistency, verified against `scripts/test_algorithms.py`.
+- [ ] **Regulatory Scope Note:** Clearly state that code is for research/simulation/prototyping and requires HIL testing and IEC 80601-2-78 conformity prior to human clinical use.
+
+## 6. Ecosystem Co-Design
+
+- For hardware/motor sizing, Blender 3D CAD, and URDF/MJCF generation that feeds directly into this skill, use [gait-robot-design-blender](../gait-robot-design-blender/SKILL.md).
+- For integrating with Antigravity's official **Blender**, **CAD and Simulation**, **Robotics Hardware Design**, **Robotics Simulation (MuJoCo)**, **Robotics Planning & Control**, and **Robotics Overview** plugins, read [PLUGIN-ECOSYSTEM-CODESIGN.md](../../docs/PLUGIN-ECOSYSTEM-CODESIGN.md).

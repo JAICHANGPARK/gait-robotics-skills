@@ -1,0 +1,25 @@
+# Gait Robotics Suite — Plugin Safety & Co-Design Rules
+
+These rules apply whenever the `gait-robotics-algorithms` plugin is active.
+
+1. **SI Units & REP-103 Coordinates**
+   - Always use SI units (`m`, `kg`, `s`, `rad`, `Nm`, `A`, `V`, `W`) inside controllers, sizing tools, and URDF/MJCF exporters; convert degrees only at UI or display boundaries.
+   - Follow right-handed **REP-103 Z-up** coordinates (`+X` forward, `+Y` left, `+Z` up) across Blender, URDF, and MuJoCo. For a hanging `-Z` leg, document rotation signs explicitly: **hip flexion** `-Y`, **knee flexion** `+Y`, **ankle dorsiflexion** `-Y`.
+
+2. **Mandatory Safety Envelope (IEC 80601-2-78:2019 + AMD1:2024)**
+   - Never route raw controller or RL policy outputs directly to actuators. Every command must pass through a deterministic safety supervisor enforcing: hard peak torque clamp, slew-rate limit (`dτ/dt`), dual soft virtual ROM wall + independent mechanical hard stops, overspeed viscous damping, and communication watchdog timeout (`< 5–10 ms` at 1 kHz).
+   - Match fault fallback to impairment class: **complete paralysis (SCI AIS A/B)** uses controlled viscous damping / posture lock to prevent collapse; **incomplete paralysis / soft exosuit** uses compliant release to avoid fighting spasticity.
+
+3. **Blender MCP Safety**
+   - When using the official Blender Lab MCP server, never call `bpy.ops.wm.read_factory_settings()` (it unloads the MCP add-on). Remove objects directly instead, apply scales before mesh export, and visually inspect renders from multiple views before finishing.
+
+4. **Physical Validity & Evidence Integrity**
+   - Validate all principal inertia moments (`Ixx, Iyy, Izz > 0`) and triangle inequalities before exporting URDF/MJCF models.
+   - Cite only verified DOIs, standards, or textbooks; never fabricate PMIDs or DOIs.
+   - Clearly state that all generated algorithms, sizing reports, CAD/Blender meshes, and simulation assets are for **education, research, simulation, and prototyping**—not certified medical devices—and require dedicated B-Rep FEA, HIL safety verification, and regulatory clearance prior to human clinical trials.
+
+5. **PCB & Motor-Driver Hardware Safety**
+   - Enforce hardware STO (Safe Torque Off) independent of MCU firmware, MOSFET voltage derating (`V_DS >= 1.5 * V_clamp`), 4-wire Kelvin current-sense shunts with `>= 2x` wattage derating, shoot-through dead-time (`100–300 ns`), IPC-2221 thermal margin (`ΔT <= 20°C`, switching to copper pours/busbars above `8 mm`), and IEC 60601-1 `2×MOPP` creepage/clearance + milled isolation slots for conductive patient-contact boards (e.g., sEMG AFEs).
+
+6. **Electrical System, Wire Harness & Battery/E-Stop Safety**
+   - Use **IEC 62133-2** battery packs with Smart BMS (OV/UV/OC/OT/balancing) and a main fuse sized below trunk wire ampacity; include an AC charger motion-disable interlock; wire dual-channel NC E-Stop/pendant switches directly into the hardware STO loop; keep hot round-trip voltage drop `≤ 3%` (`≤ 2.5%` target); use mechanically keyed non-interchangeable connectors; route high-flex silicone conductors across moving joints with `≥ 8× OD` bend radius and bilateral strain relief; segregate PWM/power, digital bus, and analog sensor cables (3-zone EMI); and target `IP42–IP54` sweat/dust sealing (`IEC 60529`).

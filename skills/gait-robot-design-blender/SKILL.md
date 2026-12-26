@@ -1,0 +1,88 @@
+---
+name: gait-robot-design-blender
+description: >-
+  Guides electromechanical design, motor/gearbox sizing (BLDC, QDD, SEA, harmonic,
+  Bowden cable), Winter anthropometric link layout, passive-DOF misalignment
+  mitigation, procedural Blender (bpy + official Blender Lab MCP) 3D CAD and
+  gait-cycle animation, and URDF/MuJoCo MJCF/STL export for lower-limb gait
+  rehabilitation and assistive robots. Use when designing exoskeleton frames,
+  sizing joint actuators/batteries, generating Blender 3D models or renders,
+  or exporting physically valid inertial robot descriptions for simulation and
+  control co-design with gait-robotics-algorithms.
+---
+
+# Gait Robot Design & Blender CAD
+
+End-to-end engineering runbook for designing lower-limb exoskeleton and gait-rehabilitation hardware that pairs directly with [gait-robotics-algorithms](../gait-robotics-algorithms/SKILL.md). Keep units strictly metric (`m`, `kg`, `s`, `rad`, `Nm`), enforce REP-103 Z-up coordinate conventions across Blender/URDF/MuJoCo, and verify mechanical safety stops independently of software.
+
+## 1. Impairment-to-Hardware Sizing Matrix
+
+| Patient Profile | Target Torque Support | Preferred Actuator Topology | Structural Stiffness & Mass Priority | Mechanical Hard-Stop Priority |
+| :--- | :--- | :--- | :--- | :--- |
+| **Complete Paralysis** (SCI AIS A/B) | ~100% sagittal load & posture | High-ratio harmonic/cycloidal (`N=50–100`) or high-torque planetary + brake | High bending stiffness (`SF ≥ 2.5–3.0`), pelvis/trunk frame | Mandatory rigid stops + locking brake on power loss |
+| **Incomplete Paralysis / Stroke** (AIS C/D, Hemiparesis) | ~25–50% assist-as-needed | **QDD** (`N=6–12`) or **SEA** with high backdrivability | Ultra-low distal inertia (keep shank/ankle light) | Soft ROM margin + independent hard stops |
+| **Foot Drop / Mild Deficit** (Soft Exosuit) | Ankle DF/PF pulse (~15–35% peak) | Waist-mounted BLDC + **Bowden cable** | Minimal distal mass (< 0.5 kg at foot/shank), compliant cuffs | Cable tension fuse + max travel stop |
+| **Pediatric / Cerebral Palsy** | Low-to-moderate scaled by mass | Compact QDD (`N=6–9`) or miniature SEA | Telescopic multi-size adjusters, narrow cuffs | Tight pediatric ROM stops + low thermal limit |
+
+## 2. Five-Step Co-Design Workflow
+
+1. **Anthropometry & Joint Load Envelope**
+   - Scale segment lengths (`thigh ≈ 0.245 H`, `shank ≈ 0.246 H`, `foot ≈ 0.152 H`, `pelvis ≈ 0.191 H`), masses, and CoM locations from target height `H` and mass `M` (Winter, 2009; Drillis & Contini, 1966).
+   - Determine peak/RMS torques and velocities for Hip, Knee, and Ankle. Read [02-anthropometry-kinematics-and-misalignment.md](./references/02-anthropometry-kinematics-and-misalignment.md).
+
+2. **Actuator, Gearbox & Thermal/Battery Sizing**
+   - Compare **QDD**, **SEA**, **Harmonic**, and **Bowden cable** topologies. Verify torque margin, continuous $I^2 R$ copper loss, peak back-EMF voltage vs `V_bus`, reflected inertia $J_{\text{ref}} = N^2 J_m$, and battery Wh/mass.
+   - Read [01-actuator-and-motor-sizing.md](./references/01-actuator-and-motor-sizing.md) and run `scripts/actuator_sizing.py`.
+
+3. **Kinematic Compatibility & Passive DOFs**
+   - Mitigate human knee polycentric ICR drift and oblique ankle misalignment using passive DOFs (`1R+1P` / `2R+1P`), compliant cuffs, and telescopic adjusters (`±5 cm`).
+   - Check structural bending moments and distal mass penalty before locking link geometry.
+
+4. **Procedural 3D CAD & Gait Rig in Blender (`bpy`)**
+   - Use Blender for parametric visual assembly, actuator housings, articulated Rancho 8-phase animation, simplified collision hulls, and STL/OBJ/GLB export. (Note: use dedicated B-Rep CAD such as FreeCAD/CadQuery/SolidWorks for tolerance-critical CNC drawings and FEA.)
+   - Follow REP-103 right-hand Z-up (`+X` forward, `+Y` left, `+Z` up; apply scale before export). Read [03-blender-parametric-cad-and-mcp.md](./references/03-blender-parametric-cad-and-mcp.md).
+
+5. **Inertial Audit & Simulation Export**
+   - Validate all principal inertia moments (`Ixx, Iyy, Izz > 0`) and triangle inequalities (`Ixx + Iyy >= Izz`, etc.).
+   - Export URDF (ROS 2 / Isaac Lab) and MuJoCo MJCF (`scripts/urdf_mjcf_exporter.py`), then pass link masses, joint limits, and `max_torque_nm` into `gait-robotics-algorithms` (`SafetyLimits`, `LIPMBalanceController`). Read [04-urdf-mjcf-inertia-and-simulation-export.md](./references/04-urdf-mjcf-inertia-and-simulation-export.md).
+
+## 3. Blender Lab MCP Guardrails
+
+- Use the official **Blender Lab MCP** server (`blender_blender`) when connected; **never** run `pip`/`uv` against PyPI `blender-mcp` (unrelated package).
+- **NEVER call `bpy.ops.wm.read_factory_settings()`** inside MCP sessions — it unloads the MCP add-on. Clear scene objects directly instead:
+  `for obj in list(bpy.data.objects): bpy.data.objects.remove(obj, do_unlink=True)`
+- Always visually inspect generated geometry via viewport render/screenshot (sagittal, frontal, and isometric views) before completing a CAD task.
+- If `blender_blender` is unavailable, run `scripts/blender_exoskeleton_generator.py --dry-run` to validate parametric dimensions or run headless via `blender --background --python ...`.
+
+## 4. Reference Index (Progressive Disclosure)
+
+- [references/01-actuator-and-motor-sizing.md](./references/01-actuator-and-motor-sizing.md) — BLDC motor physics, QDD vs SEA vs Harmonic vs Bowden, thermal/voltage/battery equations.
+- [references/02-anthropometry-kinematics-and-misalignment.md](./references/02-anthropometry-kinematics-and-misalignment.md) — Winter/Drillis-Contini scaling, polycentric knee misalignment, passive DOFs, beam bending sizing.
+- [references/03-blender-parametric-cad-and-mcp.md](./references/03-blender-parametric-cad-and-mcp.md) — REP-103 coordinate alignment, Blender Lab MCP safe workflow, `bpy` collections, STL export & headless CLI.
+- [references/04-urdf-mjcf-inertia-and-simulation-export.md](./references/04-urdf-mjcf-inertia-and-simulation-export.md) — Parallel Axis Theorem, inertia validity checks, URDF & MuJoCo MJCF templates, algorithm handoff.
+- [references/05-mechanical-safety-and-references.md](./references/05-mechanical-safety-and-references.md) — IEC 80601-2-78 mechanical hard stops, pinch-point guards, quick-release straps, thermal limits, verified DOIs.
+
+## 5. Executable Scripts
+
+All scripts work with **Python 3 standard library only** (`blender_exoskeleton_generator.py` uses `bpy` only when invoked inside Blender or MCP).
+
+| Script | Purpose | Command |
+| :--- | :--- | :--- |
+| [scripts/actuator_sizing.py](./scripts/actuator_sizing.py) | BLDC/QDD/harmonic torque, thermal, voltage, reflected inertia, and battery pack sizing | `python3 scripts/actuator_sizing.py --demo` |
+| [scripts/urdf_mjcf_exporter.py](./scripts/urdf_mjcf_exporter.py) | Winter anthropometric scaling, inertia validation, URDF & MuJoCo MJCF export | `python3 scripts/urdf_mjcf_exporter.py --demo` |
+| [scripts/blender_exoskeleton_generator.py](./scripts/blender_exoskeleton_generator.py) | Parametric exoskeleton spec (`--dry-run`) and live Blender `bpy` generator/animator/STL exporter | `python3 scripts/blender_exoskeleton_generator.py --dry-run` |
+| [scripts/test_design_tools.py](./scripts/test_design_tools.py) | Unit test suite validating sizing math, XML validity, inertia tensors, and Blender spec safety | `python3 -m unittest -v scripts/test_design_tools.py` |
+
+## 6. Mechanical Safety Checklist
+
+- [ ] **Independent Mechanical Hard Stops:** Physical lugs/bumpers placed outside software soft ROM walls (`IEC 80601-2-78`).
+- [ ] **Pinch-Point & Shear Shielding:** Rotating gears, linkages, and telescoping sliders enclosed or guarded.
+- [ ] **Quick-Release Doffing:** Straps and cuffs releasable in `< 30 s` without power.
+- [ ] **Surface Temperature & STO:** Touchable surfaces stay below `41–43°C` continuous; hardware E-Stop / Safe Torque Off present.
+- [ ] **Structural Safety Factor:** Load-bearing struts/joints sized with `SF ≥ 2.5–3.0` for complete-SCI weight-bearing frames.
+- [ ] **Physical Disclaimer:** Generated CAD/URDF/MJCF assets are for research/prototyping and require dedicated B-Rep FEA, manufacturing tolerances, HIL testing, and regulatory clearance before human trials.
+
+## 7. Ecosystem Co-Design
+
+- For control algorithms, perception/phase estimation, LIPM-MPC, AAN impedance, and IEC 80601-2-78 software safety envelopes, pair with [gait-robotics-algorithms](../gait-robotics-algorithms/SKILL.md).
+- For the full 6-stage handoff across **Blender**, **CAD and Simulation**, **Robotics Hardware Design**, **Robotics Simulation (MuJoCo)**, **Robotics Planning & Control**, and **Robotics Overview**, read [PLUGIN-ECOSYSTEM-CODESIGN.md](../../docs/PLUGIN-ECOSYSTEM-CODESIGN.md).

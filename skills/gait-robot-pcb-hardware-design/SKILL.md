@@ -1,0 +1,72 @@
+---
+name: gait-robot-pcb-hardware-design
+description: >-
+  Guides modular electronic circuit schematics, 3-phase BLDC motor-driver hardware
+  design, and fabrication-ready PCB engineering for lower-limb gait rehabilitation
+  and assistive robots. Covers modular PCB partitioning across robot topologies
+  (lightweight hip QDD, stroke AFO, clinical 6-DOF incomplete SCI, 12-DOF complete
+  SCI), MOSFET half-bridge conduction/switching loss and junction thermal sizing,
+  gate-drive resistor and bootstrap capacitance, 4-wire Kelvin current-sense shunts,
+  DC-link bulk capacitors, brake choppers, hardware STO, IPC-2221 trace width and
+  copper weight sizing (1/2/3 oz), IEC 60601-1 2xMOPP creepage/clearance, KiCad
+  DRC rules, and Ngspice .cir half-bridge netlist export. Use when designing custom
+  robot PCBs, motor-driver boards, power backplanes, isolated sEMG AFEs, BOMs, or
+  pre-fabrication SPICE/DRC packages.
+---
+
+# Gait Robot Electronic Circuit, Motor-Driver & PCB Hardware Design
+
+Hardware engineering runbook beneath [gait-robot-electronics-firmware](../gait-robot-electronics-firmware/SKILL.md) and [gait-robot-design-blender](../gait-robot-design-blender/SKILL.md) for turning gait-robot electrical budgets into **modular, fabrication-ready PCBs, 3-phase BLDC motor drivers, BOMs, KiCad DRC rules, and Ngspice `.cir` netlists**. Pair with [gait-robot-electrical-system-harness](../gait-robot-electrical-system-harness/SKILL.md) for system-level `S×P` battery packs, AWG wire harnesses, keyed connectors, E-Stop/STO chains, and `IP42–IP54` enclosures (전장부 설계).
+
+## 1. Modular PCB Architecture Matrix by Robot Design
+
+| Robot Profile | Bus / Current | Copper & Stackup | Modular PCB Set | Estimated PCB Mass |
+| :--- | :--- | :--- | :--- | :--- |
+| **`lightweight_hip_qdd`** (`< 3 kg`, ISO 13482) | `24 V`, `8 A` cont / `22 A` peak, `30 kHz` | 6-layer, `2 oz` Cu | 1× Integrated Waist Dual-QDD/MCU + 2× Encoder Carrier | Compact waist-centralized |
+| **`stroke_afo_ankle`** (Unilateral AFO) | `24 V`, `10 A` cont / `28 A` peak, `25 kHz` | 4/6-layer, `2 oz` Cu | 1× Joint Driver + 1× Compact BMS/STO + 1× Foot FSR/IMU + 1× Type-BF sEMG AFE | Minimized ankle distal mass |
+| **`clinical_6dof_incomplete`** (6-DOF Rehab) | `48 V`, `14 A` cont / `35 A` peak, `25 kHz` | 6-layer, `2 oz` / `3 oz` Cu | 6× Annular Joint Drivers + 1× Central `3 oz` Power/STO Backplane + 1× Type-BF sEMG AFE + 2× Foot FSR/IMU | Distributed joint modules |
+| **`complete_sci_12dof`** (12-DOF Complete SCI) | `48 V`, `18 A` cont / `50 A` peak, `20 kHz` | 6-layer, `3 oz` Cu | 12× Annular Joint Drivers + 1× Central `3 oz` Power/BMS/STO/Holding-Brake Backplane + 2× Foot Load/IMU | Full-body distributed harness |
+
+## 2. Five-Step Electronic Circuit & PCB Fabrication Workflow
+
+1. **Select Modular PCB Partition**
+   - Avoid one monolithic board across different robot classes. Partition high-current switching stages, central BMS/STO safety, isolated patient-contact sEMG AFEs, and rigid-flex foot sensors per [01-modular-pcb-architectures-by-robot-type.md](./references/01-modular-pcb-architectures-by-robot-type.md).
+
+2. **Size 3-Phase BLDC Motor-Driver Circuit & Protection**
+   - Compute MOSFET `V_DS ≥ 1.5 × V_clamp`, hot `R_DS(on)` conduction + switching losses, gate resistor `R_g`, bootstrap capacitor `C_boot`, 4-wire Kelvin shunt resistance/wattage (`≥ 2×` derating), DC-link capacitance/ripple current, RC snubber, active brake chopper, hardware STO pull-down, and holding-brake coil flyback protection per [02-bldc-motor-driver-circuit-design.md](./references/02-bldc-motor-driver-circuit-design.md).
+
+3. **Design PCB Stackup, IPC-2221 Copper Width & IEC 60601-1 Isolation**
+   - Choose 4-layer vs 6-layer stackup (`1 oz / 2 oz / 3 oz`), size power traces via IPC-2221 (`ΔT ≤ 20°C`, switching to copper pours or stitched busbars when width `> 8 mm`), enforce thermal via arrays under MOSFET pads, keep `PGND`/`AGND` star-tied, and apply `2×MOPP` creepage/clearance + milled slots on isolated patient-contact boards per [03-pcb-layout-stackup-emc-and-kicad-spice.md](./references/03-pcb-layout-stackup-emc-and-kicad-spice.md).
+
+4. **Generate Hardware Spec, Starter BOM, KiCad DRC Rules & Ngspice Netlist**
+   - Run `pcb_and_driver_designer.py --profile <name> --out-dir <dir>` to emit `pcb_hardware_spec.json`, `bom_starter.csv`, `kicad_drc_rules.json`, and `motor_driver_halfbridge.cir`.
+   - Pass the generated `.cir` and KiCad design files into Antigravity's official **`cad` plugin** (`ngspice_run_simulation`, `kicad_pcb_and_drc`, `gemcad_viewer_open`) for transient switching verification and PCB layout DRC.
+
+5. **Pre-Fabrication DFM / DFT / EMC Sign-Off**
+   - Verify Gerber/drill layers, BOM/CPL pick-and-place alignment, ICT/SWD test pads, differential impedance coupons (`120 Ω` CAN-FD / `100 Ω` EtherCAT), and thermal relief pads before ordering bare PCBs or PCBA.
+
+## 3. Reference Index (Progressive Disclosure)
+
+- [references/01-modular-pcb-architectures-by-robot-type.md](./references/01-modular-pcb-architectures-by-robot-type.md) — 5 reusable PCB board modules, partitioning rationale, connector & harness matrix across all 4 robot classes.
+- [references/02-bldc-motor-driver-circuit-design.md](./references/02-bldc-motor-driver-circuit-design.md) — MOSFET loss & thermal equations, gate drive, bootstrap, dead-time, Kelvin shunt, DC-link, brake chopper, STO, and holding-brake drivers.
+- [references/03-pcb-layout-stackup-emc-and-kicad-spice.md](./references/03-pcb-layout-stackup-emc-and-kicad-spice.md) — 4/6-layer stackups, IPC-2221 formulas, thermal vias, EMI/star ground, `2×MOPP` isolation slots, and KiCad/Ngspice hand-off.
+
+## 4. Executable Scripts
+
+All scripts use **Python 3 standard library only**.
+
+| Script | Purpose | Command |
+| :--- | :--- | :--- |
+| [scripts/pcb_and_driver_designer.py](./scripts/pcb_and_driver_designer.py) | Modular PCB suite sizer, BLDC MOSFET/shunt/gate/DC-link calculator, IPC-2221 trace width tool, BOM + KiCad DRC + Ngspice `.cir` exporter | `python3 scripts/pcb_and_driver_designer.py --demo` |
+| [scripts/pcb_and_driver_designer.py](./scripts/pcb_and_driver_designer.py) | Export full prototype hardware package (`spec.json`, `bom_starter.csv`, `kicad_drc_rules.json`, `motor_driver_halfbridge.cir`) | `python3 scripts/pcb_and_driver_designer.py --profile complete_sci_12dof --out-dir ./pcb_out` |
+| [scripts/test_pcb_hardware.py](./scripts/test_pcb_hardware.py) | Unit tests for all 4 profiles, IPC-2221 monotonicity, MOSFET/shunt derating, and exported JSON/CSV/SPICE validity | `python3 -m unittest discover -s scripts -p "test_*.py" -v` |
+
+## 5. Hard Hardware & PCB Fabrication Checklist
+
+- [ ] **Hardware STO Independent of MCU:** Gate-driver `EN_GATE` / PWM enable cut by a dual-channel hardwired E-Stop chain.
+- [ ] **MOSFET Voltage Margin:** Selected `V_DS ≥ 1.5 × V_clamp` (covers regen spikes and stray-inductance ringing).
+- [ ] **4-Wire Kelvin Current Sense:** Shunt differential traces routed symmetrically from inner resistor pads to the INA (`≥ 2×` wattage derating).
+- [ ] **Shoot-Through Dead-Time:** Hardware dead-time `100–300 ns` configured in gate driver and MCU complementary PWM timers.
+- [ ] **IPC-2221 Thermal Margin:** Power trace width sized for `ΔT ≤ 20°C` (or replaced with stitched copper pours/busbars above `8 mm`).
+- [ ] **IEC 60601-1 `2×MOPP` Isolation:** Reinforced creepage/clearance and milled isolation slots on any board with conductive patient contact (sEMG/electrodes).
+- [ ] **Regulatory & Prototyping Disclaimer:** Generated specs, BOMs, KiCad rules, and Ngspice netlists are for **education, research, simulation, and prototyping**—not certified medical hardware—and require formal **IEC 60601-1 / IEC 60601-1-2 EMC / IEC 80601-2-78** (or **ISO 13482**) accredited lab testing before human trials.

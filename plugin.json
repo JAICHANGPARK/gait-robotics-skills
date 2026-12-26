@@ -1,0 +1,18 @@
+{
+  "name": "gait-robotics-algorithms",
+  "displayName": "Gait Robotics Full-Stack Suite",
+  "version": "1.7.0",
+  "description": "Complete 9-skill full-stack plugin suite with a one-command normal-gait correction software generator (Python/C++20/C99/ROS 2), explicit patient-specific anthropometry, 12-DOF whole-body complete-SCI architecture, modular PCB/BLDC motor-driver hardware & Ngspice/KiCad design, and system-level electrical/battery/wire-harness/E-Stop design.",
+  "author": {
+    "name": "JAICHANGPARK",
+    "url": "https://github.com/JAICHANGPARK"
+  },
+  "homepage": "https://github.com/JAICHANGPARK/gait-robotics-algorithms",
+  "repository": "https://github.com/JAICHANGPARK/gait-robotics-algorithms",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Generate a complete 12-DOF SCI software bundle with custom pelvis width, thigh/shank lengths, foot size, ROS 2, and URDF/MJCF",
+    "Run a coupled X/Y 3D-LIPM complete-paralysis walk simulation comparing 52 kg vs 95 kg patients and inspect 12-DOF joint torques",
+    "Generate a normal-gait correction bundle for stroke hemiparesis, foot drop, Parkinson's FOG, or CP crouch gait"
+  ]
+}

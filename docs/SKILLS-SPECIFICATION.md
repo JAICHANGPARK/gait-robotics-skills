@@ -1,0 +1,183 @@
+# Gait Robotics Full-Stack Suite — 스킬 명세서 (Skills Specification)
+
+> **버전:** `v1.7.0` | **스킬 수:** 9종 풀스택 모듈 | **런타임:** Python 3 표준 라이브러리 전용 · Bun 내장 전용 (`bpy`는 Blender/MCP 실행 시에만 선택 사용) | **라이선스:** MIT
+
+본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 소프트웨어·ROS 2·기구/CAD·전장/펌웨어·모듈형 PCB·시스템 전장부·임상 검증까지 일관되게 개발하기 위한 **9종 에이전트 스킬 공식 명세서**입니다.
+
+---
+
+## 1. 명세 개요 및 전역 불변 규칙 (Global Invariants)
+
+### 1.1 크로스 에이전트 매니페스트
+| 에이전트 | 매니페스트 경로 | 버전 |
+| :--- | :--- | :---: |
+| Google Antigravity | [`plugin.json`](../plugin.json) | `1.7.0` |
+| Claude Code | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.7.0` |
+| OpenAI Codex | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.7.0` |
+
+### 1.2 단위계 및 좌표계 규약 (SI & REP-103)
+- **내부 단위계:** SI 단위(`m`, `kg`, `s`, `rad`, `Nm`, `A`, `V`, `W`)만 사용하며 도(`deg`) 변환은 UI/리포트 경계에서만 수행합니다.
+- **좌표계:** 오른손 좌표계 **REP-103 Z-up** (`+X` 전방, `+Y` 좌측, `+Z` 상방)을 Blender, URDF, MuJoCo, ROS 2 전체에 통일 적용합니다.
+- **매달린 하지(`-Z`) 회전 부호:** 고관절 굴곡 `-Y`, 고관절 내/외전(Roll) `+X`, 고관절 내/외회전(Yaw) `+Z`, 무릎 굴곡 `+Y`, 발목 배굴(Dorsiflexion) `-Y`, 발목 Roll `+X`.
+
+### 1.3 전역 하드 안전 불변 규칙 ([`rules/AGENTS.md`](../rules/AGENTS.md))
+| 영역 | 강제 기준 / 표준 |
+| :--- | :--- |
+| 제어 안전 감독기 | **IEC 80601-2-78:2019 + AMD1:2024** — 피크 토크 클램프, 슬루율(`dτ/dt`), 이중 가상 ROM + 기계적 하드스톱, 과속 점성 감쇠, `1 kHz` 기준 `< 5–10 ms` 통신 워치독 |
+| 장애별 안전 폴백 | **완전마비(SCI AIS A/B):** 붕괴 방지용 감쇠/유지 브레이크 잠금 · **불완전마비/일상형:** 경직 충돌 방지용 순응 해제(Compliant Release) |
+| PCB & 모터 드라이버 | 독립 **하드웨어 STO**, `V_DS ≥ 1.5 × V_clamp`, 4선 켈빈 션트(`≥ 2×` 정격), 데드타임 `100–300 ns`, **IPC-2221** `ΔT ≤ 20°C`, **IEC 60601-1** `2×MOPP` + Type BF 절연 슬롯 |
+| 시스템 전장부 & 하네스 | **IEC 62133-2** 배터리 팩 + Smart BMS + 주 퓨즈, AC 충전기 모션 인터록, 이중화 NC E-Stop→STO, 왕복 전압강하 `≤ 3%`(`≤ 2.5%` 목표), 키드 커넥터, 관절 굽힘 반경 `≥ 8× OD`, 3존 EMI 분리, `IEC 60529 IP42–IP54` |
+| 피부 온도 & 소음 | 접촉부 **`T_skin ≤ 41°C`**, 일상 보행보조기 **`< 50 dBA`** 목표 |
+
+---
+
+## 2. 스킬 간 End-to-End 데이터 흐름 아키텍처
+
+```mermaid
+flowchart TD
+  S1["1. gait-robotics-algorithms (인식 / 3D-LIPM / 12-DOF / 생성기)"]
+  S2["2. gait-robot-active-control-software (CTC / DOB / ESO / HZD / C++20·C99)"]
+  S3["3. gait-robot-ros2-integration (ROS 2 ros2_control / Xacro / Validator)"]
+  S4["4. gait-robot-design-blender (구동기 사이징 / Blender CAD / URDF·MJCF)"]
+  S5["5. gait-robot-electronics-firmware (FOC / CAN-FD·EtherCAT / 전력·열 예산)"]
+  S6["6. gait-robot-pcb-hardware-design (모듈형 PCB / BOM / KiCad DRC / Ngspice .cir)"]
+  S7["7. gait-robot-electrical-system-harness (배터리 / AWG 하네스 / 커넥터 / E-Stop / .mmd)"]
+  S8["8. gait-robot-lightweight-daily-wearable (<3 kg / 보우덴 / 최소 센서 / BLE)"]
+  S9["9. gait-robot-validation-regulatory (HIL / ISO 14971 FMEA / MCID 임상)"]
+
+  S1 -->|"Rancho 기준곡선 / 환자 치수 / JSON"| S2
+  S1 -->|"완전마비 12-DOF 토크·치수"| S4
+  S2 -->|"Zero-Heap C++20 / C99 헤더"| S3
+  S4 -->|"URDF / MJCF / 치수 / 질량"| S3
+  S4 -->|"모터 피크·RMS 토크 / 전류"| S5
+  S5 -->|"FOC·버스·열/회생 예산"| S6
+  S6 -->|"BOM / KiCad DRC / Ngspice .cir"| S7
+  S1 -->|"경량 일상 요구사항"| S8
+  S8 -->|"질량·보우덴 효율·센서 요구"| S4
+  S3 -->|"1 kHz 제어 패키지"| S9
+  S7 -->|"배터리·하네스·E-Stop 사양"| S9
+```
+
+---
+
+## 3. 9종 스킬 마스터 요약 매트릭스
+
+| # | Skill ID | 담당 레이어 | 대상 질환 / 플랫폼 | 실행 스크립트 수 | 단위 테스트 수 |
+| :-: | :--- | :--- | :--- | :-: | :-: |
+| 1 | [`gait-robotics-algorithms`](../skills/gait-robotics-algorithms/SKILL.md) | 인식·균형·AAN·12-DOF·정상보행 생성기 | 6대 보행장애 전반 | 6 (Py 5 + TS 1) | 19 Py + 6 TS |
+| 2 | [`gait-robot-active-control-software`](../skills/gait-robot-active-control-software/SKILL.md) | CTC·DOB/ESO·HZD·HOCBF·RT 코드생성 | 완전·불완전마비 능동 제어 | 4 | 7 |
+| 3 | [`gait-robot-ros2-integration`](../skills/gait-robot-ros2-integration/SKILL.md) | ROS 2 Jazzy/Humble `ros2_control` | 6/12-DOF 실시간 제어기 | 2 | 1 |
+| 4 | [`gait-robot-design-blender`](../skills/gait-robot-design-blender/SKILL.md) | 구동기 사이징·Blender CAD·URDF/MJCF | QDD/SEA/하모닉 기구부 | 3 | 11 |
+| 5 | [`gait-robot-electronics-firmware`](../skills/gait-robot-electronics-firmware/SKILL.md) | FOC·회생 클램프·버스·열/전력·AFE | 24–48 V 전장/펌웨어 | 3 | 4 |
+| 6 | [`gait-robot-pcb-hardware-design`](../skills/gait-robot-pcb-hardware-design/SKILL.md) | 모듈형 PCB·MOSFET·IPC-2221·KiCad/SPICE | 4종 로봇 프로파일 PCB | 1 | 4 |
+| 7 | [`gait-robot-electrical-system-harness`](../skills/gait-robot-electrical-system-harness/SKILL.md) | 배터리·AWG 하네스·커넥터·E-Stop·전장함 | 4종 로봇 시스템 전장부 | 1 | 5 |
+| 8 | [`gait-robot-lightweight-daily-wearable`](../skills/gait-robot-lightweight-daily-wearable/SKILL.md) | `< 3 kg` 보우덴/소프트·최소 센서 UX | 일상 보행보조·파킨슨·노인 | 2 | 4 |
+| 9 | [`gait-robot-validation-regulatory`](../skills/gait-robot-validation-regulatory/SKILL.md) | HIL·ISO 14971 FMEA·규제·MCID 임상 | 인허가·임상시험 전 게이트 | 2 | 3 |
+| **합계** | **9 Full-Stack Skills** | **SW → ROS 2 → CAD → FW → PCB → 전장 → V&V** | **임상 재활 + 일상 경량** | **24 (Py 23 + TS 1)** | **58 Py + 6 TS** |
+
+---
+
+## 4. 스킬별 상세 명세서
+
+### 4.1 Skill 1 — `gait-robotics-algorithms`
+- **진입 문서:** [`skills/gait-robotics-algorithms/SKILL.md`](../skills/gait-robotics-algorithms/SKILL.md)
+- **트리거 및 범위:** 보행 위상 추정(IMU/sEMG/AFO), 완전마비 3D-LIPM/ICP/ZMP-MPC 및 12-DOF 전신 IK/균형, 불완전마비 AAN 임피던스 + Ames HOCBF, 원클릭 정상보행 교정 소프트웨어 번들 생성.
+- **주요 입력:** 질환 키(`complete_sci`, `stroke_hemiparesis`, `foot_drop`, `parkinsons_fog`, `cp_crouch`, `geriatric_frailty`), 신장(`--height`), 체중(`--mass`), 명시적 인체 치수(`--pelvis-width`, `--trunk-height`, `--thigh-len`, `--shank-len`, `--ankle-height`, `--foot-len`, `--foot-width`), `--include-ros2`.
+- **주요 출력:** 전/후 비교 독립형 Python 시뮬레이터, 무동적할당 C++20/C99 헤더, 선택형 ROS 2 13파일 패키지, JSON 임상/토크 사양서.
+- **레퍼런스 (8종):**
+  - [`01-biomechanics-and-control-hierarchy.md`](../skills/gait-robotics-algorithms/references/01-biomechanics-and-control-hierarchy.md)
+  - [`02-perception-and-gait-phase-estimation.md`](../skills/gait-robotics-algorithms/references/02-perception-and-gait-phase-estimation.md)
+  - [`03-complete-paralysis-balance-and-trajectory.md`](../skills/gait-robotics-algorithms/references/03-complete-paralysis-balance-and-trajectory.md)
+  - [`04-incomplete-paralysis-aan-and-phri.md`](../skills/gait-robotics-algorithms/references/04-incomplete-paralysis-aan-and-phri.md)
+  - [`05-musculoskeletal-sim-rl-and-hilo.md`](../skills/gait-robotics-algorithms/references/05-musculoskeletal-sim-rl-and-hilo.md)
+  - [`06-safety-clinical-validation-and-stacks.md`](../skills/gait-robotics-algorithms/references/06-safety-clinical-validation-and-stacks.md)
+  - [`07-verified-references.md`](../skills/gait-robotics-algorithms/references/07-verified-references.md)
+  - [`08-complete-sci-full-body-multijoint-architecture.md`](../skills/gait-robotics-algorithms/references/08-complete-sci-full-body-multijoint-architecture.md)
+- **실행 스크립트:** [`gait_phase_estimator.py`](../skills/gait-robotics-algorithms/scripts/gait_phase_estimator.py), [`balance_and_mpc.py`](../skills/gait-robotics-algorithms/scripts/balance_and_mpc.py), [`aan_impedance_controller.py`](../skills/gait-robotics-algorithms/scripts/aan_impedance_controller.py), [`complete_sci_fullbody_sim.py`](../skills/gait-robotics-algorithms/scripts/complete_sci_fullbody_sim.py), [`generate_gait_software.py`](../skills/gait-robotics-algorithms/scripts/generate_gait_software.py), [`gait_control_bridge.ts`](../skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts)
+- **검증 테스트:** [`test_algorithms.py`](../skills/gait-robotics-algorithms/scripts/test_algorithms.py), [`test_complete_sci_fullbody.py`](../skills/gait-robotics-algorithms/scripts/test_complete_sci_fullbody.py), [`test_generator.py`](../skills/gait-robotics-algorithms/scripts/test_generator.py) (19 Py + 6 TS)
+
+### 4.2 Skill 2 — `gait-robot-active-control-software`
+- **진입 문서:** [`skills/gait-robot-active-control-software/SKILL.md`](../skills/gait-robot-active-control-software/SKILL.md)
+- **트리거 및 범위:** 2자유도 라그랑지안 Computed Torque Control(CTC), 투명 모드, 속도형 Disturbance Observer(DOB) 및 ADRC/ESO 외란 관측기, HZD 베지어 가상 제약, C1 위상 스케줄링, Ames HOCBF, 무동적할당(zero-heap) C++20/C99 코드 생성.
+- **주요 입력:** 관절 동역학 파라미터(`J`, `B`, `M*L*g`), DOB 차단주파수, Bézier 제어점, 안전 한계(토크/슬루율/ROM/워치독).
+- **주요 출력:** 추적 오차·외란 추정 JSON, 실시간 임베디드용 C++20 `.hpp` 및 C99 `.h` 헤더(`clang++`/`clang -Wall -Wextra -Werror` 컴파일 검증 통과).
+- **레퍼런스 (4종):** [`01-lagrangian-dynamics-ctc-and-transparency.md`](../skills/gait-robot-active-control-software/references/01-lagrangian-dynamics-ctc-and-transparency.md), [`02-disturbance-observer-and-adrc-eso.md`](../skills/gait-robot-active-control-software/references/02-disturbance-observer-and-adrc-eso.md), [`03-hzd-virtual-constraints-and-phase-scheduling.md`](../skills/gait-robot-active-control-software/references/03-hzd-virtual-constraints-and-phase-scheduling.md), [`04-qp-wbc-cbf-and-rt-codegen.md`](../skills/gait-robot-active-control-software/references/04-qp-wbc-cbf-and-rt-codegen.md)
+- **실행 스크립트:** [`active_leg_dynamics_ctc.py`](../skills/gait-robot-active-control-software/scripts/active_leg_dynamics_ctc.py), [`dob_and_eso_observer.py`](../skills/gait-robot-active-control-software/scripts/dob_and_eso_observer.py), [`hzd_bezier_phase_scheduler.py`](../skills/gait-robot-active-control-software/scripts/hzd_bezier_phase_scheduler.py), [`active_controller_codegen.py`](../skills/gait-robot-active-control-software/scripts/active_controller_codegen.py)
+- **검증 테스트:** [`test_active_control.py`](../skills/gait-robot-active-control-software/scripts/test_active_control.py) (7 Py)
+
+### 4.3 Skill 3 — `gait-robot-ros2-integration`
+- **진입 문서:** [`skills/gait-robot-ros2-integration/SKILL.md`](../skills/gait-robot-ros2-integration/SKILL.md)
+- **트리거 및 범위:** ROS 2 Jazzy/Humble `ros2_control` 패키지 자동 생성(`ament_cmake`, `SystemInterface`, `ControllerInterface`, `pluginlib`), `<ros2_control>` Xacro, `controllers.yaml`(1 kHz, `rom_min_rad`/`rom_max_rad` 포함), launch, 커스텀 `.msg`/`.srv`, 정적/동적 검증.
+- **주요 입력:** `--mode` (`incomplete_qdd` / `complete_sci`), `--out-dir`, `--package-name`, `--pkg-dir`.
+- **주요 출력:** 13개 파일로 구성된 `colcon build` 대응 패키지, XML/Xacro/YAML 관절 일치·`update_rate: 1000`·launch AST·C++20 `core_math.hpp` 런타임 검증 JSON.
+- **레퍼런스 (3종):** [`01-ros2-control-architecture-and-realtime.md`](../skills/gait-robot-ros2-integration/references/01-ros2-control-architecture-and-realtime.md), [`02-urdf-xacro-sim-bridges-and-tf2.md`](../skills/gait-robot-ros2-integration/references/02-urdf-xacro-sim-bridges-and-tf2.md), [`03-ros2-interfaces-diagnostics-and-logging.md`](../skills/gait-robot-ros2-integration/references/03-ros2-interfaces-diagnostics-and-logging.md)
+- **실행 스크립트:** [`ros2_package_generator.py`](../skills/gait-robot-ros2-integration/scripts/ros2_package_generator.py), [`ros2_qos_and_urdf_validator.py`](../skills/gait-robot-ros2-integration/scripts/ros2_qos_and_urdf_validator.py)
+- **검증 테스트:** [`test_ros2_integration.py`](../skills/gait-robot-ros2-integration/scripts/test_ros2_integration.py) (1 Py)
+
+### 4.4 Skill 4 — `gait-robot-design-blender`
+- **진입 문서:** [`skills/gait-robot-design-blender/SKILL.md`](../skills/gait-robot-design-blender/SKILL.md)
+- **트리거 및 범위:** BLDC/QDD/SEA/하모닉 구동기 사이징, Mooney Augmentation Factor & Yandell 인터페이스 손실, Winter 인체 치수 및 환자 맞춤 오버라이드, 6-DOF/12-DOF URDF·MuJoCo MJCF 내보내기, Blender `bpy`/공식 Blender Lab MCP 파라미터릭 3D 외골격 생성.
+- **주요 입력:** `--mode`, `--dof-mode` (`6dof`/`12dof`), `--ros2-control`, `--height`, `--mass`, 환자 치수 오버라이드, `--dry-run` / `--out-dir`.
+- **주요 출력:** 구동기/기어비/전력 사이징 JSON, 물리 관성 검증 통과 URDF & MJCF XML, Blender 3D 어셈블리 및 Rancho 보행 애니메이션(`read_factory_settings()` 미호출 보장).
+- **레퍼런스 (5종):** [`01-actuator-and-motor-sizing.md`](../skills/gait-robot-design-blender/references/01-actuator-and-motor-sizing.md), [`02-anthropometry-kinematics-and-misalignment.md`](../skills/gait-robot-design-blender/references/02-anthropometry-kinematics-and-misalignment.md), [`03-blender-parametric-cad-and-mcp.md`](../skills/gait-robot-design-blender/references/03-blender-parametric-cad-and-mcp.md), [`04-urdf-mjcf-inertia-and-simulation-export.md`](../skills/gait-robot-design-blender/references/04-urdf-mjcf-inertia-and-simulation-export.md), [`05-mechanical-safety-and-references.md`](../skills/gait-robot-design-blender/references/05-mechanical-safety-and-references.md)
+- **실행 스크립트:** [`actuator_sizing.py`](../skills/gait-robot-design-blender/scripts/actuator_sizing.py), [`urdf_mjcf_exporter.py`](../skills/gait-robot-design-blender/scripts/urdf_mjcf_exporter.py), [`blender_exoskeleton_generator.py`](../skills/gait-robot-design-blender/scripts/blender_exoskeleton_generator.py)
+- **검증 테스트:** [`test_design_tools.py`](../skills/gait-robot-design-blender/scripts/test_design_tools.py) (11 Py)
+
+### 4.5 Skill 5 — `gait-robot-electronics-firmware`
+- **진입 문서:** [`skills/gait-robot-electronics-firmware/SKILL.md`](../skills/gait-robot-electronics-firmware/SKILL.md)
+- **트리거 및 범위:** 20–40 kHz d-q PMSM FOC 전류 루프, 회생 제동 브레이크 초퍼, IEC 60601-1 `2×MOPP` & Type BF 절연, CAN-FD(단일/듀얼) vs EtherCAT 버스 점유율 예산(`< 50%`), 전력 트리 및 접합부/피부 열 저항 네트워크(`T_j ≤ 125°C`, `T_skin ≤ 41°C`).
+- **주요 입력:** 관절 수, 버스 종류/분할 수(`num_buses`), 모터/MOSFET 손실, 회생 피크 전력, 주위 온도.
+- **주요 출력:** FOC 수렴 및 클램프 시뮬레이션 JSON, 버스 지연/점유율 검증 JSON, 전력/초퍼 저항/열 여유 JSON.
+- **레퍼런스 (4종):** [`01-foc-motor-drive-and-dual-encoders.md`](../skills/gait-robot-electronics-firmware/references/01-foc-motor-drive-and-dual-encoders.md), [`02-power-bms-regen-and-isolation.md`](../skills/gait-robot-electronics-firmware/references/02-power-bms-regen-and-isolation.md), [`03-realtime-bus-and-mcu-rtos.md`](../skills/gait-robot-electronics-firmware/references/03-realtime-bus-and-mcu-rtos.md), [`04-sensor-afe-and-verified-references.md`](../skills/gait-robot-electronics-firmware/references/04-sensor-afe-and-verified-references.md)
+- **실행 스크립트:** [`foc_current_loop_sim.py`](../skills/gait-robot-electronics-firmware/scripts/foc_current_loop_sim.py), [`canfd_bus_budget.py`](../skills/gait-robot-electronics-firmware/scripts/canfd_bus_budget.py), [`power_thermal_budget.py`](../skills/gait-robot-electronics-firmware/scripts/power_thermal_budget.py)
+- **검증 테스트:** [`test_electronics_firmware.py`](../skills/gait-robot-electronics-firmware/scripts/test_electronics_firmware.py) (4 Py)
+
+### 4.6 Skill 6 — `gait-robot-pcb-hardware-design`
+- **진입 문서:** [`skills/gait-robot-pcb-hardware-design/SKILL.md`](../skills/gait-robot-pcb-hardware-design/SKILL.md)
+- **트리거 및 범위:** 로봇 유형별 모듈형 PCB 분할(모듈 A~E), 3상 BLDC MOSFET/게이트/부트스트랩/4선 켈빈 션트/DC-Link/초퍼 설계, IPC-2221 외·내층 트레이스 폭(`1/2/3 oz`), IEC 60601-1 `2×MOPP` 밀링 슬롯, 스타터 BOM, KiCad DRC 규칙 및 Ngspice `.cir` 생성.
+- **주요 입력:** `--profile` (`lightweight_hip_qdd`, `stroke_afo_ankle`, `clinical_6dof_incomplete`, `complete_sci_12dof`), 전압/전류/스위칭주파수/$R_{DS(\text{on})}$/동박 두께 오버라이드, `--out-dir`.
+- **주요 출력:** `pcb_hardware_spec.json`, `bom_starter.csv`, `kicad_drc_rules.json`, 실행 가능한 `motor_driver_halfbridge.cir`.
+- **레퍼런스 (3종):** [`01-modular-pcb-architectures-by-robot-type.md`](../skills/gait-robot-pcb-hardware-design/references/01-modular-pcb-architectures-by-robot-type.md), [`02-bldc-motor-driver-circuit-design.md`](../skills/gait-robot-pcb-hardware-design/references/02-bldc-motor-driver-circuit-design.md), [`03-pcb-layout-stackup-emc-and-kicad-spice.md`](../skills/gait-robot-pcb-hardware-design/references/03-pcb-layout-stackup-emc-and-kicad-spice.md)
+- **실행 스크립트:** [`pcb_and_driver_designer.py`](../skills/gait-robot-pcb-hardware-design/scripts/pcb_and_driver_designer.py)
+- **검증 테스트:** [`test_pcb_hardware.py`](../skills/gait-robot-pcb-hardware-design/scripts/test_pcb_hardware.py) (4 Py)
+
+### 4.7 Skill 7 — `gait-robot-electrical-system-harness`
+- **진입 문서:** [`skills/gait-robot-electrical-system-harness/SKILL.md`](../skills/gait-robot-electrical-system-harness/SKILL.md)
+- **트리거 및 범위:** 시스템 단위 전장부 설계 — `S×P` Li-ion/LiFePO4 배터리·Smart BMS·주 퓨즈(`IEC 62133-2`), 세그먼트별 AWG 선정(번들 디레이팅 + 고온 왕복 전압강하 `≤ 2.5–3%`), 이동 관절 초유연 실리콘 배선(`≥ 8× OD`), 키드 커넥터/표준 핀아웃, 이중화 NC E-Stop/STO & AC 충전기 인터록, 3존 EMI 분리, `IP42–IP54` 전장함.
+- **주요 입력:** `--profile` (4종), `--target-runtime-h`(자동 `parallel_p` 스케일링), `--ambient-c`, `--max-vdrop-pct`, `--out-dir`.
+- **주요 출력:** `electrical_system_spec.json`, `wire_harness_cutlist.csv`, `connector_pinout_table.csv`, `electrical_block_diagram.mmd`(Mermaid 단일선도).
+- **레퍼런스 (3종):** [`01-battery-power-distribution-and-safety-chain.md`](../skills/gait-robot-electrical-system-harness/references/01-battery-power-distribution-and-safety-chain.md), [`02-wire-harness-awg-voltage-drop-and-joint-routing.md`](../skills/gait-robot-electrical-system-harness/references/02-wire-harness-awg-voltage-drop-and-joint-routing.md), [`03-connectors-pinouts-emi-shielding-and-enclosure.md`](../skills/gait-robot-electrical-system-harness/references/03-connectors-pinouts-emi-shielding-and-enclosure.md)
+- **실행 스크립트:** [`electrical_system_harness_designer.py`](../skills/gait-robot-electrical-system-harness/scripts/electrical_system_harness_designer.py)
+- **검증 테스트:** [`test_electrical_harness.py`](../skills/gait-robot-electrical-system-harness/scripts/test_electrical_harness.py) (5 Py)
+
+### 4.8 Skill 8 — `gait-robot-lightweight-daily-wearable`
+- **진입 문서:** [`skills/gait-robot-lightweight-daily-wearable/SKILL.md`](../skills/gait-robot-lightweight-daily-wearable/SKILL.md)
+- **트리거 및 범위:** `< 2.5–3.5 kg` 일상 고관절/소프트 엑소슈트 아키텍처, 30–60초 단독 착탈, `< 50 dBA` 소음, 보우덴 케이블 Capstan 마찰/히스테리시스 & 연부조직 컴플라이언스, 최소 센서(무 FSR/sEMG) 5모드 보행 상태 분류기, BLE GATT/서명 OTA.
+- **주요 입력:** 보우덴 굽힘 각도·마찰 계수·목표 장력, IMU/각속도 시계열 피처.
+- **주요 출력:** 케이블 장력 전달 효율/손실 JSON, 5모드 분류 결과 JSON.
+- **레퍼런스 (3종):** [`01-lightweight-architecture-ux-and-acoustics.md`](../skills/gait-robot-lightweight-daily-wearable/references/01-lightweight-architecture-ux-and-acoustics.md), [`02-bowden-cable-and-soft-exosuit-dynamics.md`](../skills/gait-robot-lightweight-daily-wearable/references/02-bowden-cable-and-soft-exosuit-dynamics.md), [`03-minimal-sensor-intelligence-and-ble-app.md`](../skills/gait-robot-lightweight-daily-wearable/references/03-minimal-sensor-intelligence-and-ble-app.md)
+- **실행 스크립트:** [`bowden_cable_model.py`](../skills/gait-robot-lightweight-daily-wearable/scripts/bowden_cable_model.py), [`minimal_sensor_classifier.py`](../skills/gait-robot-lightweight-daily-wearable/scripts/minimal_sensor_classifier.py)
+- **검증 테스트:** [`test_lightweight_wearable.py`](../skills/gait-robot-lightweight-daily-wearable/scripts/test_lightweight_wearable.py) (4 Py)
+
+### 4.9 Skill 9 — `gait-robot-validation-regulatory`
+- **진입 문서:** [`skills/gait-robot-validation-regulatory/SKILL.md`](../skills/gait-robot-validation-regulatory/SKILL.md)
+- **트리거 및 범위:** 인체 적용 전 HIL 다이나모미터 벤치 & 고장 주입, ISO 14971 FMEA 위험 평가, 의료기기(IEC 60601-1/80601-2-78/62304) vs 개인케어(ISO 13482) 이중 규제 트랙, IRB 임상 프로토콜, Perera (2006) MCID 및 Robinson 대칭성/MTC 낙상 위험 분석.
+- **주요 입력:** FMEA 위험 항목/완화 전후 점수, HIL 벤치 실측값, 전/후 10MWT·대칭성·MTC 데이터.
+- **주요 출력:** 감사 가능한 JSON 출시 게이트 판정서(`vv_fmea_checker.py`) 및 임상 유효성 분석 리포트(`clinical_outcome_analyzer.py`).
+- **레퍼런스 (3종):** [`01-hil-bench-and-fault-injection.md`](../skills/gait-robot-validation-regulatory/references/01-hil-bench-and-fault-injection.md), [`02-regulatory-tracks-fmea-and-iec62304.md`](../skills/gait-robot-validation-regulatory/references/02-regulatory-tracks-fmea-and-iec62304.md), [`03-clinical-trial-protocol-and-outcomes.md`](../skills/gait-robot-validation-regulatory/references/03-clinical-trial-protocol-and-outcomes.md)
+- **실행 스크립트:** [`vv_fmea_checker.py`](../skills/gait-robot-validation-regulatory/scripts/vv_fmea_checker.py), [`clinical_outcome_analyzer.py`](../skills/gait-robot-validation-regulatory/scripts/clinical_outcome_analyzer.py)
+- **검증 테스트:** [`test_validation_regulatory.py`](../skills/gait-robot-validation-regulatory/scripts/test_validation_regulatory.py) (3 Py)
+
+---
+
+## 5. 마스터 검증 합격 기준 (Acceptance Gates)
+
+| 게이트 | 검증 명령 | 합격 기준 |
+| :--- | :--- | :--- |
+| 구문 컴파일 | `python3 -m py_compile <all .py>` | **34개 파일**, 오류 `0` |
+| Python 단위 테스트 | `python3 -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **9개 스킬 58/58 PASS** |
+| TypeScript 브리지 | `bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test` | **6/6 PASS** |
+| C++20/C99 라이브 컴파일 | `test_active_control.py`, `test_ros2_integration.py`, `test_generator.py` (`clang++`/`clang` 존재 시) | `-Wall -Wextra -Werror` 통과 및 런타임 어서션 성공 |
+| 매니페스트 & 링크 | JSON 파싱, `SKILL.md` frontmatter(9종), 상대 링크 검사 | 깨진 링크 `0`, 모든 매니페스트 `version: 1.7.0` |
+
+> **의료·규제 안내:** 본 명세서의 모든 산출물은 **교육·연구·시뮬레이션·초기 프로토타이핑 목적**입니다. 실제 인체 착용 및 상용화 전에는 공인 시험소 **IEC 60601-1 / 60601-1-2 / 80601-2-78 / IEC 62133-2 / ISO 13482** 검증, IRB 임상시험 및 규제 당국(식약처/FDA/CE MDR) 인허가가 필수입니다.

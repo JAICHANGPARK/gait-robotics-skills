@@ -1,0 +1,42 @@
+# 보행 장애 · 로보틱스 딥리서치 지식 베이스 (`docs/`)
+
+본 `docs/` 디렉토리는 **병원용 재활치료 로봇**(완전·불완전마비)과 **일상 보행보조용 초경량 로봇(`< 3 kg`)**의 공학적 설계·제어·임상 근거를 동료 심사(Peer-reviewed) 논문과 국제 표준만으로 정리한 **딥리서치 지식 베이스**입니다.
+
+---
+
+## 1. 문서 목록
+
+| 문서 | 핵심 주제 | 주요 검증 논문 / 표준 |
+| :--- | :--- | :--- |
+| [01-gait-disorders-clinical-research.md](./01-gait-disorders-clinical-research.md) | 척수손상(SCI), 뇌졸중 편마비, 파킨슨 FOG, 뇌성마비(CP) 첨족/웅크림 보행, 노인 보행속도 MCID 임상 메타분석 및 공학 설계 매핑 | Miller (2016), Mehrholz (2020), Kim (2024), Lerner (2017), Perera (2006), Kong (WalkON Suit) |
+| [02-biomechanics-energetics-and-power-output.md](./02-biomechanics-energetics-and-power-output.md) | 생체 관절 일률, 원위부 질량 페널티, **Mooney Augmentation Factor (AF)**, **Yandell 물리 인터페이스 손실**, 대사 비용 절감 연구 계보 | Collins (2015), Browning (2007), Mooney (2014), Yandell (2017), Zhang (2017), Ding (2018), Kim (2019), Sawicki (2020), Slade (2022), Luo (2024) |
+| [03-actuator-physics-mechatronics-and-kinematics.md](./03-actuator-physics-mechatronics-and-kinematics.md) | 전자기 공극 반경 스케일링($\tau \propto r^2 L$), QDD/SEA 물리, **Näf 관절 정렬 오차 보상 분류체계**, Atalante·WalkON Suit 메카트로닉스 | Wensing (2017), Yu (2020), Pratt & Williamson (1995), Näf (2019), Harib (2018), Kong (WalkON Suit) |
+| [04-advanced-control-neurointerfaces-and-ai.md](./04-advanced-control-neurointerfaces-and-ai.md) | **Hybrid Zero Dynamics (HZD)**, **Control Barrier Functions (CBF)**, **경막외 척수자극(EES) / 뇌-척수 인터페이스(BSI)**, Sim-to-Real RL & 신경근골격 모델링 | Harib (2018), Ames (2019), Wagner (2018), Lorach (2023), Luo (2024), Peng (2021), Sartori/Durandau (2012/2019) |
+| [SKILLS-SPECIFICATION.md](./SKILLS-SPECIFICATION.md) | **9종 풀스택 스킬 공식 명세서 (`v1.7.0`)** — 전역 안전/좌표 규약, 스킬 간 데이터 흐름, 입출력/CLI/검증 게이트 | 전체 9종 스킬 + IEC/ISO/IPC 표준 |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./PLUGIN-ECOSYSTEM-CODESIGN.md) | 9종 풀스택 스킬 + Antigravity 공식 **Blender · CAD · MuJoCo · Hardware Design · Planning & Control · Overview** 플러그인 7단계 Co-Design 가이드 | 전체 생태계 통합 |
+
+---
+
+## 2. 랜드마크 정량 성과 비교표 (Verified Milestones)
+
+| 연구 | 대상 / 플랫폼 | 핵심 방법론 | 보고된 대표 정량 성과 |
+| :--- | :--- | :--- | :--- |
+| **Collins et al. (2015, *Nature*)** | 건강 성인 / 무동력 발목 외골격 | 스프링-클러치 수동 탄성 회수 | 보행 대사 비용 **`-7.2%`** |
+| **Miller et al. (2016, *Med. Devices*)** | 척수손상(SCI) 메타분석 | 동력 외골격 보행 훈련 | 훈련 후 **`76%`** 무보조 자립 보행 (낙상 `4.4%`, 골절 `3.4%`) |
+| **Lerner et al. (2017, *Sci. Transl. Med.*)** | 소아 뇌성마비 웅크림 보행 | 동력 슬관절 신전 외골격 | **`6/7명`**이 정형외과 수술 수준에 필적하는 신전 개선 (평균 최대 `~13°`, 개별 최대 `~20.7°`) |
+| **Zhang et al. (2017, *Science*)** | 건강 성인 / 테더드 발목 | CMA-ES HiLO 개인화 | 무토크 대비 대사 비용 **`-24.2%`** |
+| **Kim et al. (2019, *Science*)** | 건강 성인 / 휴대형 소프트 고관절 | 걷기/달리기 자동 전환 슈트 | 대사 비용 걷기 **`-9.3%`**, 달리기 **`-4.0%`** |
+| **Slade et al. (2022, *Nature*)** | 건강 성인 / 실세계 발목 | 휴대형 ML 개인화 최적화 | 실세계 보행 대사 비용 **`-17%`** |
+| **Kim et al. (2024, *Nature Medicine*)** | 파킨슨 FOG 환자 / 소프트 고관절 의복 | 실시간 고관절 굴곡 보조 | 실내 동결 시간 **`39 ± 16% → 0%`**, 보행 거리 **`+55%`**, 변동성 **`-25%`** |
+| **Luo et al. (2024, *Nature*)** | 건강 성인 / 휴대형 고관절 | 무실험 시뮬레이션 RL (`Sim-to-Real`) | 대사 비용 걷기 **`-24.3%`**, 달리기 **`-13.1%`**, 계단 **`-15.4%`** |
+
+---
+
+## 3. 문서 ↔ 스킬·스크립트 추적성 매트릭스
+
+| 딥리서치 문서 | 연계 스킬 | 직접 구현·검증 스크립트 |
+| :--- | :--- | :--- |
+| `01-gait-disorders-clinical-research.md` | `gait-robotics-algorithms`, `gait-robot-validation-regulatory` | `gait_phase_estimator.py`, `clinical_outcome_analyzer.py` |
+| `02-biomechanics-energetics-and-power-output.md` | `gait-robot-design-blender`, `gait-robot-lightweight-daily-wearable` | `actuator_sizing.py` (`compute_augmentation_factor`), `bowden_cable_model.py` |
+| `03-actuator-physics-mechatronics-and-kinematics.md` | `gait-robot-design-blender`, `gait-robot-electronics-firmware`, `gait-robot-pcb-hardware-design`, `gait-robot-electrical-system-harness` | `actuator_sizing.py`, `foc_current_loop_sim.py`, `pcb_and_driver_designer.py`, `electrical_system_harness_designer.py`, `urdf_mjcf_exporter.py` |
+| `04-advanced-control-neurointerfaces-and-ai.md` | `gait-robotics-algorithms`, `gait-robot-active-control-software` | `aan_impedance_controller.py` (`cbf_rom_safety_filter`), `balance_and_mpc.py`, `active_controller_codegen.py`, `dob_and_eso_observer.py` |
