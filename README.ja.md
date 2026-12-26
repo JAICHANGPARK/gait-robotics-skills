@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.18.1-06B6D4?style=flat-square" alt="Version v1.18.1" />
+  <img src="https://img.shields.io/badge/version-v1.19.0-06B6D4?style=flat-square" alt="Version v1.19.0" />
   <img src="https://img.shields.io/badge/skills-15%20Full--Stack-0EA5E9?style=flat-square" alt="15 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-116%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="116 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-122%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="122 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -89,7 +89,7 @@ flowchart LR
 
 | # | スキル | フルスタック層 | エントリー文書 |
 | :-: | :--- | :--- | :--- |
-| 1 | **`gait-robotics-algorithms`** | 知覚（IMU/sEMG/AFO/位相）、**足首・接地 3 重融合**（FSR+IMU+モータ）、3D-LIPM/ICP/ZMP-MPC、AAN + HOCBF、12-DOF SCI | [SKILL.md](./skills/gait-robotics-algorithms/SKILL.md) |
+| 1 | **`gait-robotics-algorithms`** | 知覚（**IMU `R_sb`/衝撃 Madgwick/ZUPT** C++20/C99）、**足首・接地 3 重融合**、3D-LIPM/ICP/ZMP-MPC、AAN + HOCBF、12-DOF SCI | [SKILL.md](./skills/gait-robotics-algorithms/SKILL.md) |
 | 2 | **`gait-robot-active-control-software`** | 2 自由度ラグランジュ CTC、透明モード、速度型 **DOB**・**ADRC/ESO**、**HZD ベジェ**、ゼロヒープ **C++20/C99 コード生成** | [SKILL.md](./skills/gait-robot-active-control-software/SKILL.md) |
 | 3 | **`gait-robot-ros2-integration`** | **ROS 2 Jazzy/Humble `ros2_control`**（`SystemInterface`, `ControllerInterface`）、`pluginlib`、Xacro、TF2、検証ツール | [SKILL.md](./skills/gait-robot-ros2-integration/SKILL.md) |
 | 4 | **`gait-robot-design-blender`** | BLDC/QDD/SEA/波動歯車サイジング、**Mooney AF**、Winter 人体寸法、Blender（`bpy` + Lab MCP）CAD、URDF/MJCF 出力 | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
@@ -155,7 +155,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文書 | 内容 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 15 スキル公式仕様書（`v1.18.1`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 15 スキル公式仕様書（`v1.19.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、脳卒中（Mehrholz 2020）、パーキンソン病 FOG（Kim 2024 *Nature Medicine*）、CP 尖足/クラウチ歩行（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**インターフェース損失、Luo（2024）までの代謝効率系譜 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | ギャップ半径スケーリング、QDD/SEA 物理、**Näf（2019）**アライメント誤差分類、Atalante・WalkON Suit |
@@ -177,7 +177,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 ## 全テストスイートの実行
 
 ```bash
-# 15 スキル全ユニットテストを実行（116 件）
+# 15 スキル全ユニットテストを実行（122 件）
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -192,7 +192,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.18.1)
+├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.19.0)
 ├── .claude-plugin/plugin.json         # Claude Code マニフェスト
 ├── .codex-plugin/plugin.json          # OpenAI Codex マニフェスト
 ├── .github/workflows/ci.yml           # 自動 CI (Python 3.12 + Bun)

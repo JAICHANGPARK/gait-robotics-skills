@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.18.1-06B6D4?style=flat-square" alt="Version v1.18.1" />
+  <img src="https://img.shields.io/badge/version-v1.19.0-06B6D4?style=flat-square" alt="Version v1.19.0" />
   <img src="https://img.shields.io/badge/skills-15%20Full--Stack-0EA5E9?style=flat-square" alt="15 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-116%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="116 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-122%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="122 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -89,7 +89,7 @@ flowchart LR
 
 | # | Skill | Full-Stack Layer | Entry Point |
 | :-: | :--- | :--- | :--- |
-| 1 | **`gait-robotics-algorithms`** | Perception (IMU/sEMG/AFO/phase), **ankle/foot triple fusion** (FSR+IMU+motor), 3D-LIPM/ICP/ZMP-MPC, AAN+HOCBF, 12-DOF SCI | [SKILL.md](./skills/gait-robotics-algorithms/SKILL.md) |
+| 1 | **`gait-robotics-algorithms`** | Perception (**IMU `R_sb`/shock-gated Madgwick/ZUPT** C++20/C99), **ankle/foot triple fusion**, 3D-LIPM/ICP/ZMP-MPC, AAN+HOCBF, 12-DOF SCI | [SKILL.md](./skills/gait-robotics-algorithms/SKILL.md) |
 | 2 | **`gait-robot-active-control-software`** | 2-DOF Lagrangian CTC, transparency, velocity-form **DOB** & **ADRC/ESO**, **HZD Bézier**, zero-heap **C++20 / C99 codegen** | [SKILL.md](./skills/gait-robot-active-control-software/SKILL.md) |
 | 3 | **`gait-robot-ros2-integration`** | **ROS 2 Jazzy/Humble `ros2_control`** (`SystemInterface`, `ControllerInterface`), `pluginlib`, Xacro, TF2, validator | [SKILL.md](./skills/gait-robot-ros2-integration/SKILL.md) |
 | 4 | **`gait-robot-design-blender`** | BLDC/QDD/SEA/harmonic sizing, **Mooney AF**, Winter anthropometry, Blender (`bpy` + Lab MCP) CAD, URDF/MJCF export | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
@@ -155,7 +155,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | Document | Coverage |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.18.1 specification** for all 15 skills, invariants, I/O contracts, and verification gates |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.19.0 specification** for all 15 skills, invariants, I/O contracts, and verification gates |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI (Miller 2016), Stroke (Mehrholz 2020), Parkinson's FOG (Kim 2024 *Nature Medicine*), CP crouch gait (Lerner 2017), Perera (2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins (2015), Browning (2007), **Mooney (2014) AF**, **Yandell (2017)** interface loss, metabolic economy through Luo (2024) |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | Gap-radius scaling, QDD/SEA physics, **Näf (2019)** misalignment taxonomy, Atalante & WalkON Suit |
@@ -177,7 +177,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 ## Running the Full Test Suite
 
 ```bash
-# Run all 15 skill unit-test suites (116 tests)
+# Run all 15 skill unit-test suites (122 tests)
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -192,7 +192,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity native manifest (v1.18.1)
+├── plugin.json                        # Antigravity native manifest (v1.19.0)
 ├── .claude-plugin/plugin.json         # Claude Code manifest
 ├── .codex-plugin/plugin.json          # OpenAI Codex manifest
 ├── .github/workflows/ci.yml           # Automated CI (Python 3.12 + Bun)
