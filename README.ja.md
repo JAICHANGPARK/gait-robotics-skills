@@ -5,12 +5,12 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>臨床用歩行リハビリテーションロボット・軽量（&lt; 3 kg）日常歩行アシスト機器のための 19 種フルスタック・エージェントスキルスイート</strong>
+  <strong>臨床用歩行リハビリテーションロボット・軽量（&lt; 3 kg）日常歩行アシスト機器のための 20 種フルスタック・エージェントスキルスイート</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.34.0-06B6D4?style=flat-square" alt="Version v1.34.0" />
-  <img src="https://img.shields.io/badge/skills-19%20Full--Stack-0EA5E9?style=flat-square" alt="19 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/version-v1.35.0-06B6D4?style=flat-square" alt="Version v1.35.0" />
+  <img src="https://img.shields.io/badge/skills-20%20Full--Stack-0EA5E9?style=flat-square" alt="20 Full-Stack Skills" />
   <img src="https://img.shields.io/badge/tests-181%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="181 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
@@ -143,7 +143,7 @@ flowchart LR
 
 ---
 
-## 19 種スキル一覧
+## 20 種スキル一覧
 
 > 各スキルの入出力仕様、CLI フラグ、安全不変条件、スキル間データフローの詳細は **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**（韓国語/英語技術識別子）をご参照ください。
 
@@ -168,6 +168,7 @@ flowchart LR
 | 17 | **`gait-robot-opensource-cad-cae-web3d`** | **12 リポジトリ OSS CAD/CAE/Web3D**（`SolidCraft`・`FreeCAD`・`CadQuery`・`build123d`・`OpenSCAD`・`Pyleecan`・`Elmer`・`CalculiX`・`Three.js`・`glTF Transform`・`meshoptimizer`・`Model Viewer`）＋軸径変更干渉テスト | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
 | 18 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` クロスローラベアリング（`ISO 281/76` `2M/dp`）**、カスタムモータ製作・**分解 SVG/SOP 図面**、市販モータ（`AK80-9`・`RI70/80`・`Maxon`・`TQ ILM`・`Kollmorgen`）& **8 ゲートドライバ互換性** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
 | 19 | **`gait-robot-3d-engineering-builds`** | **`@meta_pavy` 13 パネル対応オフライン WebGL 3D デジタルツイン・スタジオ**（`36` 水密部品・内部電池/PCB/STO/QDD 断面・白背景 `GA-01`/`GA-02` SVG・12 物理モード・20× 熱断面・モード変形・FEA `SF`・`.3MF/.STL/.STEP/.GLB` 12 ファイル） | [SKILL.md](./skills/gait-robot-3d-engineering-builds/SKILL.md) |
+| 20 | **`gait-robot-esp32-nrf-firmware`** | **ESP32 & Nordic nRF ファームウェア開発**（`nRF54L15/5340/52840` Zephyr/NCS + MCUboot A/B・`ESP32-C5/C6/S3` ESP-IDF v5.x + NimBLE・OTA/RAM/BLE 予算・C99 `CRC-16`/OTA ゲート・**Flutter BLE SDK**） | [SKILL.md](./skills/gait-robot-esp32-nrf-firmware/SKILL.md) |
 
 ---
 
@@ -219,7 +220,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文書 | 内容 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 19 スキル公式仕様書（`v1.34.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 20 スキル公式仕様書（`v1.35.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、脳卒中（Mehrholz 2020）、パーキンソン病 FOG（Kim 2024 *Nature Medicine*）、CP 尖足/クラウチ歩行（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**インターフェース損失、Luo（2024）までの代謝効率系譜 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | ギャップ半径スケーリング、QDD/SEA 物理、**Näf（2019）**アライメント誤差分類、Atalante・WalkON Suit |
@@ -363,7 +364,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.34.0)
+├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.35.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code プラグインマニフェスト
 │   └── marketplace.json               # Claude Code マーケットプレイスカタログ

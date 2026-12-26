@@ -5,12 +5,12 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>面向临床步态康复机器人与轻量化（&lt; 3 kg）日常助行外骨骼的 19 项全栈智能体技能插件套件</strong>
+  <strong>面向临床步态康复机器人与轻量化（&lt; 3 kg）日常助行外骨骼的 20 项全栈智能体技能插件套件</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.34.0-06B6D4?style=flat-square" alt="Version v1.34.0" />
-  <img src="https://img.shields.io/badge/skills-19%20Full--Stack-0EA5E9?style=flat-square" alt="19 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/version-v1.35.0-06B6D4?style=flat-square" alt="Version v1.35.0" />
+  <img src="https://img.shields.io/badge/skills-20%20Full--Stack-0EA5E9?style=flat-square" alt="20 Full-Stack Skills" />
   <img src="https://img.shields.io/badge/tests-181%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="181 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
@@ -143,7 +143,7 @@ flowchart LR
 
 ---
 
-## 19 项全栈技能矩阵
+## 20 项全栈技能矩阵
 
 > 完整输入输出契约、CLI 参数、安全不变量与技能间数据流请参见 **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**（韩语/英语技术标识）。
 
@@ -168,6 +168,7 @@ flowchart LR
 | 17 | **`gait-robot-opensource-cad-cae-web3d`** | **12 仓库开源 CAD/CAE/Web3D**（`SolidCraft`、`FreeCAD`、`CadQuery`、`build123d`、`OpenSCAD`、`Pyleecan`、`Elmer`、`CalculiX`、`Three.js`、`glTF Transform`、`meshoptimizer`、`Model Viewer`）+ 轴径干涉传播测试 | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
 | 18 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` 交叉滚子轴承（`ISO 281/76` `2M/dp`）**、定制电机制造与 **爆炸图 SVG/SOP**、市售电机（`AK80-9`、`RI70/80`、`Maxon`、`TQ ILM`、`Kollmorgen`）及 **8 项驱动器兼容性** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
 | 19 | **`gait-robot-3d-engineering-builds`** | **`@meta_pavy` 13 面板离线 WebGL 3D 数字孪生工作室**（`36` 个水密零件、内部电池/PCB/STO/QDD 剖视、白底 `GA-01`/`GA-02` SVG、12 种物理仿真、20× 热层叠、模态变形、FEA 安全系数、`.3MF/.STL/.STEP/.GLB` 12 文件导出） | [SKILL.md](./skills/gait-robot-3d-engineering-builds/SKILL.md) |
+| 20 | **`gait-robot-esp32-nrf-firmware`** | **ESP32 & Nordic nRF 固件软件开发**（`nRF54L15/5340/52840` Zephyr/NCS + MCUboot A/B · `ESP32-C5/C6/S3` ESP-IDF v5.x + NimBLE · 双分区 OTA/RAM/BLE 预算 · 零堆 C99 `CRC-16`/OTA 门禁 · **Flutter BLE SDK**） | [SKILL.md](./skills/gait-robot-esp32-nrf-firmware/SKILL.md) |
 
 ---
 
@@ -219,7 +220,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文档 | 内容摘要 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 19 项技能官方规范（`v1.34.0`）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 20 项技能官方规范（`v1.35.0`）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、卒中（Mehrholz 2020）、帕金森冻结步态（Kim 2024 *Nature Medicine*）、脑瘫蹲伏步态（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**人机界面损耗、至 Luo（2024）的代谢节能研究脉络 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 气隙半径标度律、QDD/SEA 物理、**Näf（2019）**对准误差分类、Atalante 与 WalkON Suit |
@@ -363,7 +364,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity 原生清单 (v1.34.0)
+├── plugin.json                        # Antigravity 原生清单 (v1.35.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code 插件清单
 │   └── marketplace.json               # Claude Code 市场目录

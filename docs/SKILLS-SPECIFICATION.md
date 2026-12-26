@@ -1,6 +1,6 @@
 # Gait Robotics Full-Stack Suite — 스킬 명세서 (Skills Specification)
 
-> **버전:** `v1.34.0` | **스킬 수:** 19종 풀스택 모듈 | **런타임:** Python 3 표준 라이브러리 전용 · Bun 내장 전용 (`bpy`/`mujoco`는 선택 사용) | **라이선스:** MIT
+> **버전:** `v1.35.0` | **스킬 수:** 20종 풀스택 모듈 | **런타임:** Python 3 표준 라이브러리 전용 · Bun 내장 전용 (`bpy`/`mujoco`는 선택 사용) | **라이선스:** MIT
 
 본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 소프트웨어·ROS 2·기구/CAD·**베어링/모터 제작/시중 구동계 호환**·**오픈소스 CAD/CAE/Web 3D(12대 저장소)**·**구조 소재/피로/경량 소자**·전장/펌웨어·모듈형 PCB(`8L/6L/4L/2L`, **OpenPE/Backplane Works**)·시스템 전장부·**무선 BLE/Wi-Fi 모바일 제어(`nRF`/`ESP32`)**·인터랙티브 웹/MuJoCo 시뮬레이션·안전한 3계층 AI/LLM·카메라/비전 인식·Sim-to-Real 강화학습·임상 검증·**글로벌 의료기기 인증 및 설계 갭 감사(MFDS/FDA 510(k) `PHL`/EU MDR)**까지 일관되게 개발하기 위한 **18종 에이전트 스킬 공식 명세서**입니다.
 
@@ -11,10 +11,10 @@
 ### 1.1 크로스 에이전트 매니페스트 및 마켓플레이스 카탈로그
 | 에이전트 | 매니페스트 / 카탈로그 경로 | 버전 |
 | :--- | :--- | :---: |
-| Google Antigravity | [`plugin.json`](../plugin.json) | `1.34.0` |
-| Claude Code (Plugin) | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.34.0` |
-| Claude Code (Marketplace) | [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | `1.34.0` |
-| OpenAI Codex (Plugin) | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.34.0` |
+| Google Antigravity | [`plugin.json`](../plugin.json) | `1.35.0` |
+| Claude Code (Plugin) | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.35.0` |
+| Claude Code (Marketplace) | [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | `1.35.0` |
+| OpenAI Codex (Plugin) | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.35.0` |
 | OpenAI Codex (Marketplace) | [`.agents/plugins/marketplace.json`](../.agents/plugins/marketplace.json) | `local (./)` |
 
 ### 1.2 단위계 및 좌표계 규약 (SI & REP-103)
@@ -80,7 +80,7 @@ flowchart TD
 
 ---
 
-## 3. 19종 스킬 마스터 요약 매트릭스
+## 3. 20종 스킬 마스터 요약 매트릭스
 
 | # | Skill ID | 담당 레이어 | 대상 질환 / 플랫폼 | 실행 스크립트 수 | 단위 테스트 수 |
 | :-: | :--- | :--- | :--- | :-: | :-: |
@@ -103,7 +103,8 @@ flowchart TD
 | 17 | [`gait-robot-opensource-cad-cae-web3d`](../skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) | **오픈소스 12대 저장소 CAD/CAE/Web 3D 워크벤치** | **SolidCraft/FreeCAD/CadQuery/build123d/OpenSCAD/Pyleecan/Elmer/CalculiX/Three.js/glTF/meshopt/Model Viewer** | 1 | 6 |
 | 18 | [`gait-robot-bearings-motors-and-drivetrain`](../skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) | **베어링(`ISO 281/THK`)·모터 제작·COTS 구동계 호환** | **THK `RB/RU` vs `6806`, 분해 SVG/SOP, `AK80-9/RI70/80/Maxon/TQ/Kollmorgen`, 8게이트 드라이버 호환** | 1 | 7 |
 | 19 | [`gait-robot-3d-engineering-builds`](../skills/gait-robot-3d-engineering-builds/SKILL.md) | **`@meta_pavy` 13-패널 풀시스템 3D 디지털 트윈 스튜디오** | **36 워터타이트 부품(외장/내부 전장·QDD 분해)·백지 2D GA SVG 2매(`GA-01/02`)·12모드 WebGL PBR(20× 열적층/모달 변형/X-Ray 에너지/FEA)·`.3MF/.STL/.STEP/.GLB` 12파일** | 3 | 12 |
-| **합계** | **19 Full-Stack Skills** | **SW → ROS 2 → CAD/CAE/Web3D → 3D Digital-Twin → 베어링/구동계 → 소재/소자/BOM → FW → PCB → 전장 → BLE/Wi-Fi → Sim → AI/LLM → Vision → RL → V&V → 인증** | **임상 재활 + 일상 경량** | **58 (Py 57 + TS 1)** | **193 Py + 6 TS** |
+| 20 | [`gait-robot-esp32-nrf-firmware`](../skills/gait-robot-esp32-nrf-firmware/SKILL.md) | **ESP32 &amp; Nordic nRF 펌웨어 소프트웨어 개발** | **`nRF54L15/5340/52840`(Zephyr/NCS + MCUboot A/B) · `ESP32-C5/C6/S3`(ESP-IDF/NimBLE) · C99 `CRC-16`/OTA 게이트 · Flutter BLE SDK** | 1 | 10 |
+| **합계** | **20 Full-Stack Skills** | **SW → ROS 2 → CAD/CAE/Web3D → 3D Digital-Twin → 베어링/구동계 → 소재/소자/BOM → FW → ESP32/nRF FW → PCB → 전장 → BLE/Wi-Fi → Sim → AI/LLM → Vision → RL → V&V → 인증** | **임상 재활 + 일상 경량** | **59 (Py 58 + TS 1)** | **203 Py + 6 TS** |
 
 ---
 

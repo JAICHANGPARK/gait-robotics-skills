@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.35.0] - 2026-12-26
+
+### Added — 20th Skill: `gait-robot-esp32-nrf-firmware` (Nordic nRF Zephyr/NCS & ESP32 ESP-IDF/NimBLE Firmware + Flutter BLE SDK)
+- Created standalone, zero-dependency 20th skill [`skills/gait-robot-esp32-nrf-firmware/`](skills/gait-robot-esp32-nrf-firmware/SKILL.md) pairing with Skill #16 (`gait-robot-wireless-ble-mobile-control`):
+  - [`esp32_nrf_firmware_generator.py`](skills/gait-robot-esp32-nrf-firmware/scripts/esp32_nrf_firmware_generator.py): 6 targets (`nrf54l15`, `nrf5340`, `nrf52840` Zephyr/NCS + MCUboot A/B; `esp32_c5`, `esp32_c6`, `esp32_s3` ESP-IDF v5.x + FreeRTOS + NimBLE), dual-bank OTA flash/RAM/BLE supervision/MTU budget validator, exact Skill #16 128-bit UUID & `0xA5 0x5A` + `CRC-16-CCITT` wire parity, strict zero-heap ISO C99 header (`common/gait_ble_protocol.h`), Flutter `flutter_blue_plus` client (`mobile/gait_ble_client.dart`), custom service injection, and `FIRMWARE_BUILD_AND_FLASH.md`.
+  - [`test_esp32_nrf_firmware.py`](skills/gait-robot-esp32-nrf-firmware/scripts/test_esp32_nrf_firmware.py): `10/10` unit tests passing including **live `-std=c99 -Wall -Wextra -Werror` compilation & execution** of `CRC-16-CCITT` (`0x29B1`), 8B/20B binary codecs, `[0..100]` clamping, standing-only lock, E-Stop override, OTA safety gate, and SCI `SAFE_HOLD` vs lightweight compliant ramp-down.
+  - References: [`01-nrf-connect-sdk-zephyr-architecture.md`](skills/gait-robot-esp32-nrf-firmware/references/01-nrf-connect-sdk-zephyr-architecture.md), [`02-esp-idf-freertos-nimble-architecture.md`](skills/gait-robot-esp32-nrf-firmware/references/02-esp-idf-freertos-nimble-architecture.md), [`03-ble-gatt-binary-codec-ota-and-mobile-sdk.md`](skills/gait-robot-esp32-nrf-firmware/references/03-ble-gatt-binary-codec-ota-and-mobile-sdk.md).
+- Updated `.github/workflows/ci.yml` (`19` → `20` skills), all plugin/marketplace manifests, 4 READMEs, `docs/README.md`, and `docs/SKILLS-SPECIFICATION.md` to `v1.35.0`.
+
+---
+
 ## [1.34.0] - 2026-12-26
 
 ### Added — 19th Skill: `gait-robot-3d-engineering-builds` (`@meta_pavy` 13-Panel Full-System 3D Digital-Twin Studio)

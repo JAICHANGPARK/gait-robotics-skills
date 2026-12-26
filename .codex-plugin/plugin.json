@@ -1,7 +1,7 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.34.0",
-  "description": "Complete 19-skill full-stack plugin adding gait-robot-3d-engineering-builds (@meta_pavy 13-panel offline WebGL 3D digital-twin studio, 36 watertight parts, GA-01/GA-02 SVGs, 12 physics modes, .3MF/.STL/.STEP/.GLB), plus PCB A*/DRC/KiCad 9/10, MISUMI/Mouser BOM, THK bearings, open-source CAD/CAE/Web3D, BLE/Wi-Fi, medical cert, 12-DOF SCI, harness, sim, AI/LLM, vision & RL.",
+  "version": "1.35.0",
+  "description": "Complete 20-skill full-stack plugin adding gait-robot-esp32-nrf-firmware (Zephyr/NCS nRF54L15 & ESP-IDF/NimBLE ESP32-C5 firmware, MCUboot/OTA rollback, C99 protocol header, Flutter BLE SDK), plus 3D digital-twin builds, PCB A*/DRC/KiCad 9/10, MISUMI/Mouser BOM, THK bearings, open-source CAD/CAE/Web3D, BLE/Wi-Fi RF, medical cert, 12-DOF SCI, harness, sim, AI/LLM, vision & RL.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"
@@ -72,7 +72,7 @@
   "onboardingSkill": "./skills/gait-robotics-algorithms/SKILL.md",
   "interface": {
     "displayName": "Gait Robotics Full-Stack Suite",
-    "shortDescription": "19-skill suite: 3D digital-twin builds, bearings, PCB, SCI & RL.",
+    "shortDescription": "20-skill suite: ESP32/nRF FW, 3D twin, PCB, SCI & RL.",
     "longDescription": "End-to-end 18-skill engineering suite covering structural materials/10^7-cycle fatigue/galvanic safety & eGaN/MISUMI KR/Mouser/DeviceMart/Eleparts BOM sourcing, THK bearings/COTS motors/drivers, open-source CAD/CAE/Web3D, explicit patient anthropometry, multi-terrain Python/C++20/C99/ROS 2 codegen, 12-DOF complete-SCI URDF/MJCF, onboard RGB-D/stereo/ToF vision, HOCBF-shielded Sim-to-Real RL (16-repo ecosystem docs/07), real per-pin A*-routed 17-PCB KiCad 9/10 & 14-point pre-order DFM auditor, offline 3D Builds-style CAD/2D GA/multi-physics studio, electrical harness/E-Stop, BLE/Wi-Fi mobile control, safe 3-layer Edge AI/LLM guardrails, and MFDS/FDA 510(k) PHL/EU MDR medical device certification gap auditing.",
     "developerName": "JAICHANGPARK",
     "category": "Engineering",
