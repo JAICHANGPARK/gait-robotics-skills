@@ -5,12 +5,12 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>병원용 재활치료 로봇 및 일상 보행보조용 초경량 로봇(&lt; 3 kg)을 위한 23종 풀스택 에이전트 스킬 플러그인 스위트</strong>
+  <strong>병원용 재활치료 로봇 및 일상 보행보조용 초경량 로봇(&lt; 3 kg)을 위한 25종 풀스택 에이전트 스킬 플러그인 스위트</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-v1.40.0-06B6D4?style=flat-square" alt="Version v1.40.0" />
-  <img src="https://img.shields.io/badge/skills-23%20Full--Stack-0EA5E9?style=flat-square" alt="23 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/skills-25%20Full--Stack-0EA5E9?style=flat-square" alt="25 Full-Stack Skills" />
   <img src="https://img.shields.io/badge/tests-243%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="243 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
@@ -81,6 +81,27 @@
 > 종합 감사 보고서: [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) · 배터리/BMS/충전 설계서: [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · 전장부: [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · 통신 SI: [COMM_BUS_AND_HARNESS_SPEC.ko.md](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md)
 
 <p align="center">
+  <img src="assets/exo_joint_ring_6l_kelvin_studio.png" alt="JointRing-6L 실제 중공 관절 모터드라이버 6L 3oz 3D PCB (106 FPs, OD94/ID26, DRV8353RS, 6× IPT015N10N5, AS5047P, ICM-42688-P)" width="880" />
+</p>
+<p align="center">
+  <sub><strong><code>JointRing-6L</code> 실제 각 관절 구동부 모터드라이버 PCB (12관절 공통 · <code>OD 94 / ID 26 mm</code> · 6L 3 oz · <code>106 FPs</code> · 0 DRC / 0 ERC)</strong>: <code>DRV8353RS</code> + <strong><code>6× IPT015N10N5</code></strong> + 3상 션트 + <strong><code>AS5047P</code></strong> 14-bit 각도 엔코더 + <strong><code>ICM-42688-P</code></strong> IMU + <code>3× RC 스너버</code> + <code>LM5164</code> + <code>5 V Pi-필터</code> + <code>CAN-FD</code> 데이지체인.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/exo_pelvic_hub_8l_kelvin_studio.png" alt="PelvicHub-8L 중앙 허브 8L 3D PCB (171 FPs, 48V 능동 회생 초퍼, STM32H743, LAN9252, BLE 6.0)" width="880" />
+</p>
+<p align="center">
+  <sub><strong><code>PelvicHub-8L</code> 중앙 허브 PCB (<code>136×96 mm</code> · 8L · <code>171 FPs</code> · 0 DRC / 0 ERC)</strong>: <code>2×MOPP</code> 절연 슬롯 · <code>48 V</code> 능동 회생 제동 초퍼(<code>J_BRK_DUMP 4.7 Ω 100 W</code>) · <code>STM32H743</code> · <code>LAN9252</code> · <code>NORA-B206-10B</code> · 9축 IMU.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/exo_all_boards_3d_gallery.png" alt="나머지 4종 PCB 매크로 3D 스튜디오 갤러리 (Exo-BMS-Charger-4L, GaitLite-BMS-6S-4L, FootGRF-4L, CrutchUI-2L)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>나머지 4종 PCB 매크로 3D 스튜디오 갤러리</strong>: <code>Exo-BMS-Charger-4L</code>(<code>137 FPs</code>) · <code>GaitLite-BMS-6S-4L</code>(<code>55 FPs</code>) · <code>FootGRF-4L</code>(<code>72 FPs</code>) · <code>CrutchUI-2L</code>(<code>54 FPs</code>) — <strong>전 7/7 실제 레이트레이싱 3D PCB 공개 완료!</strong></sub>
+</p>
+
+<p align="center">
   <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Rev 3.3 Apple Matte Black + ENIG 3D Studio 렌더 (235 FPs · 3× FID · 5× ICT TP · J_ESTOP · 4-Btn)" width="880" />
 </p>
 <p align="center">
@@ -106,6 +127,20 @@
 </p>
 <p align="center">
   <sub><strong><code>12-DOF Exo</code> 4종 보드 회로도 (Rev 3.3 · <code>ERC Errors = 0</code>)</strong>: <code>PelvicHub-8L</code>(<code>171 FPs</code>, <code>58V_MED_DOCK</code>+<code>BLE_WAKE</code>+<code>SW_ARM</code>+<code>STO_CHG_LOCK</code>+<code>5×ICT</code>) · <code>JointRing-6L</code>(<code>106 FPs</code>, <code>LM5164 48→5V</code>) · <code>FootGRF-4L</code>(<code>72 FPs</code>, <code>5VA+REF5025</code>) · <code>CrutchUI-2L</code>(<code>54 FPs</code>, 직렬 <code>330R</code> LED 수정).</sub>
+</p>
+
+<p align="center">
+  <img src="assets/thermal_and_extreme_stress_simulation.png" alt="Skill #24 극한 스트레스 & 6-노드 Cauer RC 발열·방열 검증 (IEC 60601-1 41/43°C)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>Skill #24 (<code>gait-robot-thermal-stress-testing</code>)</strong>: 6-노드 Cauer RC 열폭주 vs <code>500 ms</code> 스톨 워치독 &amp; <code>I²t</code> 폴드백 · <strong>6/6 극한 스트레스 PASS</strong>(<code>40°C</code> 60분, <code>100 kg</code> 계단, <code>15 s</code> 스톨, <code>5×</code> STS 회생, <code>Cl. 13</code> 통풍 차단, 저SoC 서지) · 방열핀/포팅/에어로겔-PCM 설계.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/emc_kc_global_certification_guide.png" alt="Skill #25 글로벌 전자파/전파인증 (한국 KC, FCC, CE RED, TELEC, SRRC) & 접지 설계" width="880" />
+</p>
+<p align="center">
+  <sub><strong>Skill #25 (<code>gait-robot-emc-kc-certification</code>)</strong>: <strong>한국 KC (<code>KS C 9832 / 60601-1-2 / KS X 3126</code>), FCC, CE RED, TELEC, SRRC</strong> · Class B <code>+17.6 dB</code> 마진 · 의료용 <code>C_Y ≤ 1.0 nF</code>(<code>90.5 µA &lt; 100 µA</code>) · <code>360°</code> 쉴드 접지(<code>+35.9 dB</code>) · <strong>실제 <code>.kicad_pcb</code> EMC 감사 3/3 PASS</strong>.</sub>
 </p>
 
 <p align="center">

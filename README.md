@@ -5,12 +5,12 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>End-to-end 23-skill Agent Plugin Suite for clinical gait-rehabilitation robots and lightweight (&lt; 3 kg) daily walking-assistance wearables</strong>
+  <strong>End-to-end 25-skill Agent Plugin Suite for clinical gait-rehabilitation robots and lightweight (&lt; 3 kg) daily walking-assistance wearables</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-v1.40.0-06B6D4?style=flat-square" alt="Version v1.40.0" />
-  <img src="https://img.shields.io/badge/skills-23%20Full--Stack-0EA5E9?style=flat-square" alt="23 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/skills-25%20Full--Stack-0EA5E9?style=flat-square" alt="25 Full-Stack Skills" />
   <img src="https://img.shields.io/badge/tests-243%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="243 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
@@ -81,6 +81,27 @@
 > Release Audit: [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) · Battery/BMS/Charger: [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · Harness: [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · Comm SI: [COMM_BUS_AND_HARNESS_SPEC.ko.md](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md)
 
 <p align="center">
+  <img src="assets/exo_joint_ring_6l_kelvin_studio.png" alt="JointRing-6L Actual Annular 6L 3oz Joint Motor-Driver 3D PCB (106 FPs, OD94/ID26, DRV8353RS, 6x IPT015N10N5, AS5047P, ICM-42688-P, 0 DRC / 0 ERC)" width="880" />
+</p>
+<p align="center">
+  <sub><strong><code>JointRing-6L</code> Actual Joint Motor-Driver PCB (All 12 Joints · <code>OD 94 / ID 26 mm</code> · 6L 3 oz · <code>106 FPs</code> · 0 DRC / 0 ERC)</strong>: <code>DRV8353RS</code> + <strong><code>6× IPT015N10N5</code></strong> + 3× shunts + <strong><code>AS5047P</code></strong> 14-bit encoder + <strong><code>ICM-42688-P</code></strong> IMU + <code>3× RC Snubbers</code> + <code>LM5164</code> + <code>5 V Pi-Filter</code> + <code>CAN-FD</code> daisy chain.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/exo_pelvic_hub_8l_kelvin_studio.png" alt="PelvicHub-8L Central Hub 3D PCB (171 FPs, 8L, STM32H743, LAN9252, BLE 6.0, 48V Active Regen Chopper)" width="880" />
+</p>
+<p align="center">
+  <sub><strong><code>PelvicHub-8L</code> Central Hub PCB (<code>136×96 mm</code> · 8L · <code>171 FPs</code> · 0 DRC / 0 ERC)</strong>: <code>2×MOPP</code> slot · <code>48 V</code> active regen brake chopper (<code>J_BRK_DUMP 4.7 Ω 100 W</code>) · <code>STM32H743</code> · <code>LAN9252</code> · <code>NORA-B206-10B</code> · 9-axis IMU.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/exo_all_boards_3d_gallery.png" alt="4-Board Macro 3D Studio Gallery (Exo-BMS-Charger-4L, GaitLite-BMS-6S-4L, FootGRF-4L, CrutchUI-2L)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>Remaining 4-Board Macro 3D Studio Gallery</strong>: <code>Exo-BMS-Charger-4L</code> (<code>137 FPs</code>) · <code>GaitLite-BMS-6S-4L</code> (<code>55 FPs</code>) · <code>FootGRF-4L</code> (<code>72 FPs</code>) · <code>CrutchUI-2L</code> (<code>54 FPs</code>) — <strong>7/7 real raytraced 3D PCBs shown!</strong></sub>
+</p>
+
+<p align="center">
   <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Rev 3.3 Apple Matte Black + ENIG 3D Studio Render" width="880" />
 </p>
 <p align="center">
@@ -106,6 +127,20 @@
 </p>
 <p align="center">
   <sub><strong><code>12-DOF Exo</code> 4-Board Schematics (Rev 3.3 · <code>ERC Errors = 0</code>)</strong>: <code>PelvicHub-8L</code> (<code>171 FPs</code>, <code>58V_MED_DOCK</code>+<code>BLE_WAKE</code>+<code>SW_ARM</code>+<code>STO_CHG_LOCK</code>+<code>5×ICT</code>) · <code>JointRing-6L</code> (<code>106 FPs</code>, <code>LM5164 48→5V</code>) · <code>FootGRF-4L</code> (<code>72 FPs</code>, <code>5VA+REF5025</code>) · <code>CrutchUI-2L</code> (<code>54 FPs</code>, series <code>330R</code> LED fixed).</sub>
+</p>
+
+<p align="center">
+  <img src="assets/thermal_and_extreme_stress_simulation.png" alt="Skill #24 Extreme Stress & 6-Node Cauer RC Thermal / Heatsink Verification (IEC 60601-1 41/43C)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>Skill #24 (<code>gait-robot-thermal-stress-testing</code>)</strong>: 6-node Cauer RC thermal runaway vs <code>500 ms</code> stall watchdog &amp; <code>I²t</code> foldback · <strong>6/6 extreme stress scenarios PASS</strong> (<code>40°C</code> 60 min, <code>100 kg</code> stair, <code>15 s</code> stall, <code>5×</code> STS regen, <code>Cl. 13</code> blocked airflow, low-SoC surge) · Heatsink/potting/aerogel-PCM sizing.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/emc_kc_global_certification_guide.png" alt="Skill #25 Global EMC & RF Certification (Korea KC, FCC, CE RED, TELEC, SRRC) & Grounding" width="880" />
+</p>
+<p align="center">
+  <sub><strong>Skill #25 (<code>gait-robot-emc-kc-certification</code>)</strong>: <strong>Korea KC (<code>KS C 9832 / 60601-1-2 / KS X 3126</code>), FCC, CE RED, TELEC, SRRC</strong> · Class B <code>+17.6 dB</code> margin · <code>C_Y ≤ 1.0 nF</code> (<code>90.5 µA &lt; 100 µA</code>) · <code>360°</code> shield bonding (<code>+35.9 dB</code>) · <strong>Live <code>.kicad_pcb</code> EMC audit PASS (3/3)</strong>.</sub>
 </p>
 
 <p align="center">

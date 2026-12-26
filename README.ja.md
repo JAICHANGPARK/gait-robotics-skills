@@ -5,12 +5,12 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>臨床用歩行リハビリテーションロボット・軽量（&lt; 3 kg）日常歩行アシスト機器のための 23 種フルスタック・エージェントスキルスイート</strong>
+  <strong>臨床用歩行リハビリテーションロボット・軽量（&lt; 3 kg）日常歩行アシスト機器のための 25 種フルスタック・エージェントスキルスイート</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-v1.40.0-06B6D4?style=flat-square" alt="Version v1.40.0" />
-  <img src="https://img.shields.io/badge/skills-23%20Full--Stack-0EA5E9?style=flat-square" alt="23 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/skills-25%20Full--Stack-0EA5E9?style=flat-square" alt="25 Full-Stack Skills" />
   <img src="https://img.shields.io/badge/tests-243%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="243 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
@@ -81,6 +81,21 @@
 > 監査: [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) · バッテリー/BMS/充電: [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · 電装: [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · 通信SI: [COMM_BUS_AND_HARNESS_SPEC.ko.md](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md)
 
 <p align="center">
+  <img src="assets/exo_joint_ring_6l_kelvin_studio.png" alt="JointRing-6L 中空関節モータドライバ 6L 3oz 3D PCB (106 FPs, OD94/ID26)" width="880" />
+</p>
+<p align="center">
+  <sub><strong><code>JointRing-6L</code> 関節駆動部モータドライバ PCB（12関節共通・<code>OD 94 / ID 26 mm</code>・6L 3 oz・<code>106 FPs</code>・0 DRC / 0 ERC）</strong>：<code>DRV8353RS</code> + <code>6× IPT015N10N5</code> + <strong><code>AS5047P</code></strong> + <strong><code>ICM-42688-P</code></strong> + <code>3× RC スナバ</code> + <code>5 V Pi フィルタ</code>。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/exo_pelvic_hub_8l_kelvin_studio.png" alt="PelvicHub-8L 中央ハブ 8L 3D PCB (171 FPs)" width="880" />
+</p>
+
+<p align="center">
+  <img src="assets/exo_all_boards_3d_gallery.png" alt="BMS / 充電器 / FootGRF / CrutchUI 4基板 3D ギャラリー" width="880" />
+</p>
+
+<p align="center">
   <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Rev 3.3 Apple Matte Black + ENIG 3D Studio" width="880" />
 </p>
 <p align="center">
@@ -92,6 +107,13 @@
 <p align="center">
   <img src="assets/exo12dof_4board_schematics.png" alt="12-DOF Exo 4基板 回路図 Rev 3.3 (ERC 0)" width="880" />
 </p>
+<p align="center">
+  <img src="assets/thermal_and_extreme_stress_simulation.png" alt="Skill #24 極限ストレス & 6ノード Cauer RC 放熱・熱検証" width="880" />
+</p>
+<p align="center">
+  <img src="assets/emc_kc_global_certification_guide.png" alt="Skill #25 グローバル EMC/電波認証 (KC, FCC, CE RED, TELEC, SRRC) & 接地設計" width="880" />
+</p>
+
 <p align="center">
   <img src="assets/regen_emi_and_swing_sts_analysis.png" alt="Rev 3.3 逆起電力回生チョッパ・EMI Piフィルタ・つまずき防止 & 100kg 起立(STS)トルク検証" width="880" />
 </p>
