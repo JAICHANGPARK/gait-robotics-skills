@@ -39,6 +39,8 @@ def validate_ros2_package(pkg_dir: str | pathlib.Path, package_name: str = "gait
         "urdf/gait_exo.ros2_control.xacro",
         "config/controllers.yaml",
         "launch/bringup.launch.py",
+        "launch/gazebo_sim.launch.py",
+        "worlds/gait_lab.sdf",
         "msg/GaitTelemetry.msg",
         "srv/SetAssistMode.srv",
     ]
@@ -74,6 +76,21 @@ def validate_ros2_package(pkg_dir: str | pathlib.Path, package_name: str = "gait
         checks["launch_ast_ok"] = True
     except Exception:
         checks["launch_ast_ok"] = False
+
+    gz_launch_path = root / "launch/gazebo_sim.launch.py"
+    try:
+        ast.parse(gz_launch_path.read_text(encoding="utf-8"))
+        checks["gazebo_launch_ast_ok"] = True
+    except Exception:
+        checks["gazebo_launch_ast_ok"] = False
+
+    sdf_path = root / "worlds/gait_lab.sdf"
+    try:
+        sdf_txt = sdf_path.read_text(encoding="utf-8")
+        sdf_root = ET.fromstring(sdf_txt)
+        checks["sdf_1khz_ok"] = (sdf_root.tag == "sdf" and "<max_step_size>0.001</max_step_size>" in sdf_txt)
+    except Exception:
+        checks["sdf_1khz_ok"] = False
 
     # Live C++20 compile + runtime check of core_math.hpp
     clangpp = shutil.which("clang++")

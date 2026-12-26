@@ -17,11 +17,13 @@ class TestROS2Integration(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 pkg = pathlib.Path(tmp) / "gait_exo_ros2_control"
                 gen = generate_ros2_package(pkg, mode=mode)
-                self.assertEqual(gen["files_generated"], 13)
+                self.assertEqual(gen["files_generated"], 15)
 
                 val = validate_ros2_package(pkg)
                 self.assertTrue(val["all_ok"], f"Validation failed for {mode}: {val}")
                 self.assertTrue(val["checks"]["cpp20_core_compile_and_run_ok"])
+                self.assertTrue(val["checks"]["sdf_1khz_ok"])
+                self.assertTrue(val["checks"]["gazebo_launch_ast_ok"])
 
                 yaml_text = (pkg / "config/controllers.yaml").read_text(encoding="utf-8")
                 self.assertIn(f"left_hip_pitch: {expected_hip_max}", yaml_text)

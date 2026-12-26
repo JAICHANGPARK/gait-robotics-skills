@@ -1,6 +1,6 @@
 # Gait Robotics Full-Stack Suite — 스킬 명세서 (Skills Specification)
 
-> **버전:** `v1.8.0` | **스킬 수:** 10종 풀스택 모듈 | **런타임:** Python 3 표준 라이브러리 전용 · Bun 내장 전용 (`bpy`/`mujoco`는 선택 사용) | **라이선스:** MIT
+> **버전:** `v1.9.0` | **스킬 수:** 10종 풀스택 모듈 | **런타임:** Python 3 표준 라이브러리 전용 · Bun 내장 전용 (`bpy`/`mujoco`는 선택 사용) | **라이선스:** MIT
 
 본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 소프트웨어·ROS 2·기구/CAD·전장/펌웨어·모듈형 PCB·시스템 전장부·인터랙티브 웹/MuJoCo 시뮬레이션·임상 검증까지 일관되게 개발하기 위한 **10종 에이전트 스킬 공식 명세서**입니다.
 
@@ -11,9 +11,9 @@
 ### 1.1 크로스 에이전트 매니페스트
 | 에이전트 | 매니페스트 경로 | 버전 |
 | :--- | :--- | :---: |
-| Google Antigravity | [`plugin.json`](../plugin.json) | `1.8.0` |
-| Claude Code | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.8.0` |
-| OpenAI Codex | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.8.0` |
+| Google Antigravity | [`plugin.json`](../plugin.json) | `1.9.0` |
+| Claude Code | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.9.0` |
+| OpenAI Codex | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.9.0` |
 
 ### 1.2 단위계 및 좌표계 규약 (SI & REP-103)
 - **내부 단위계:** SI 단위(`m`, `kg`, `s`, `rad`, `Nm`, `A`, `V`, `W`)만 사용하며 도(`deg`) 변환은 UI/리포트 경계에서만 수행합니다.
@@ -70,14 +70,14 @@ flowchart TD
 | 1 | [`gait-robotics-algorithms`](../skills/gait-robotics-algorithms/SKILL.md) | 인식·균형·AAN·12-DOF·정상보행 생성기 | 6대 보행장애 전반 | 6 (Py 5 + TS 1) | 19 Py + 6 TS |
 | 2 | [`gait-robot-active-control-software`](../skills/gait-robot-active-control-software/SKILL.md) | CTC·DOB/ESO·HZD·HOCBF·RT 코드생성 | 완전·불완전마비 능동 제어 | 4 | 7 |
 | 3 | [`gait-robot-ros2-integration`](../skills/gait-robot-ros2-integration/SKILL.md) | ROS 2 Jazzy/Humble `ros2_control` | 6/12-DOF 실시간 제어기 | 2 | 1 |
-| 4 | [`gait-robot-design-blender`](../skills/gait-robot-design-blender/SKILL.md) | 구동기 사이징·Blender CAD·URDF/MJCF | QDD/SEA/하모닉 기구부 | 3 | 11 |
+| 4 | [`gait-robot-design-blender`](../skills/gait-robot-design-blender/SKILL.md) | 구동기 사이징·Blender CAD·URDF/MJCF | QDD/SEA/하모닉 기구부 | 3 | 12 |
 | 5 | [`gait-robot-electronics-firmware`](../skills/gait-robot-electronics-firmware/SKILL.md) | FOC·회생 클램프·버스·열/전력·AFE | 24–48 V 전장/펌웨어 | 3 | 4 |
 | 6 | [`gait-robot-pcb-hardware-design`](../skills/gait-robot-pcb-hardware-design/SKILL.md) | 모듈형 PCB·MOSFET·IPC-2221·KiCad/SPICE | 4종 로봇 프로파일 PCB | 1 | 4 |
 | 7 | [`gait-robot-electrical-system-harness`](../skills/gait-robot-electrical-system-harness/SKILL.md) | 배터리·AWG 하네스·커넥터·E-Stop·전장함 | 4종 로봇 시스템 전장부 | 1 | 5 |
 | 8 | [`gait-robot-lightweight-daily-wearable`](../skills/gait-robot-lightweight-daily-wearable/SKILL.md) | `< 3 kg` 보우덴/소프트·최소 센서 UX | 일상 보행보조·파킨슨·노인 | 2 | 4 |
 | 9 | [`gait-robot-validation-regulatory`](../skills/gait-robot-validation-regulatory/SKILL.md) | HIL·ISO 14971 FMEA·규제·MCID 임상 | 인허가·임상시험 전 게이트 | 2 | 3 |
 | 10 | [`gait-robot-interactive-simulator`](../skills/gait-robot-interactive-simulator/SKILL.md) | 오프라인 HTML5 웹·MuJoCo 3D 검증 | 6대 보행장애·완전마비 시각화/외란 | 2 | 3 |
-| **합계** | **10 Full-Stack Skills** | **SW → ROS 2 → CAD → FW → PCB → 전장 → Sim → V&V** | **임상 재활 + 일상 경량** | **26 (Py 25 + TS 1)** | **61 Py + 6 TS** |
+| **합계** | **10 Full-Stack Skills** | **SW → ROS 2 → CAD → FW → PCB → 전장 → Sim → V&V** | **임상 재활 + 일상 경량** | **26 (Py 25 + TS 1)** | **62 Py + 6 TS** |
 
 ---
 
@@ -113,7 +113,7 @@ flowchart TD
 - **진입 문서:** [`skills/gait-robot-ros2-integration/SKILL.md`](../skills/gait-robot-ros2-integration/SKILL.md)
 - **트리거 및 범위:** ROS 2 Jazzy/Humble `ros2_control` 패키지 자동 생성(`ament_cmake`, `SystemInterface`, `ControllerInterface`, `pluginlib`), `<ros2_control>` Xacro, `controllers.yaml`(1 kHz, `rom_min_rad`/`rom_max_rad` 포함), launch, 커스텀 `.msg`/`.srv`, 정적/동적 검증.
 - **주요 입력:** `--mode` (`incomplete_qdd` / `complete_sci`), `--out-dir`, `--package-name`, `--pkg-dir`.
-- **주요 출력:** 13개 파일로 구성된 `colcon build` 대응 패키지, XML/Xacro/YAML 관절 일치·`update_rate: 1000`·launch AST·C++20 `core_math.hpp` 런타임 검증 JSON.
+- **주요 출력:** 15개 파일로 구성된 `colcon build` + **Gazebo Sim (`worlds/gait_lab.sdf`, `launch/gazebo_sim.launch.py`, `gz_ros2_control`)** 대응 패키지, XML/Xacro/YAML 관절 일치·`update_rate: 1000`·launch/SDF AST·C++20 `core_math.hpp` 런타임 검증 JSON.
 - **레퍼런스 (3종):** [`01-ros2-control-architecture-and-realtime.md`](../skills/gait-robot-ros2-integration/references/01-ros2-control-architecture-and-realtime.md), [`02-urdf-xacro-sim-bridges-and-tf2.md`](../skills/gait-robot-ros2-integration/references/02-urdf-xacro-sim-bridges-and-tf2.md), [`03-ros2-interfaces-diagnostics-and-logging.md`](../skills/gait-robot-ros2-integration/references/03-ros2-interfaces-diagnostics-and-logging.md)
 - **실행 스크립트:** [`ros2_package_generator.py`](../skills/gait-robot-ros2-integration/scripts/ros2_package_generator.py), [`ros2_qos_and_urdf_validator.py`](../skills/gait-robot-ros2-integration/scripts/ros2_qos_and_urdf_validator.py)
 - **검증 테스트:** [`test_ros2_integration.py`](../skills/gait-robot-ros2-integration/scripts/test_ros2_integration.py) (1 Py)
@@ -188,9 +188,9 @@ flowchart TD
 | 게이트 | 검증 명령 | 합격 기준 |
 | :--- | :--- | :--- |
 | 구문 컴파일 | `python3 -m py_compile <all .py>` | **37개 파일**, 오류 `0` |
-| Python 단위 테스트 | `python3 -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **10개 스킬 61/61 PASS** |
+| Python 단위 테스트 | `python3 -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **10개 스킬 62/62 PASS** |
 | TypeScript 브리지 | `bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test` | **6/6 PASS** |
 | C++20/C99 라이브 컴파일 | `test_active_control.py`, `test_ros2_integration.py`, `test_generator.py` (`clang++`/`clang` 존재 시) | `-Wall -Wextra -Werror` 통과 및 런타임 어서션 성공 |
-| 매니페스트 & 링크 | JSON 파싱, `SKILL.md` frontmatter(10종), 상대 링크 검사 | 깨진 링크 `0`, 모든 매니페스트 `version: 1.8.0` |
+| 매니페스트 & 링크 | JSON 파싱, `SKILL.md` frontmatter(10종), 상대 링크 검사 | 깨진 링크 `0`, 모든 매니페스트 `version: 1.9.0` |
 
 > **의료·규제 안내:** 본 명세서의 모든 산출물은 **교육·연구·시뮬레이션·초기 프로토타이핑 목적**입니다. 실제 인체 착용 및 상용화 전에는 공인 시험소 **IEC 60601-1 / 60601-1-2 / 80601-2-78 / IEC 62133-2 / ISO 13482** 검증, IRB 임상시험 및 규제 당국(식약처/FDA/CE MDR) 인허가가 필수입니다.

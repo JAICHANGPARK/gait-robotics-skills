@@ -27,8 +27,8 @@ Production **ROS 2 Jazzy / Humble** integration runbook connecting the algorithm
 1. **Export REP-103 URDF with `<ros2_control>`**
    - Run `../gait-robot-design-blender/scripts/urdf_mjcf_exporter.py --ros2-control` (or use the generated `urdf/gait_exo.ros2_control.xacro` macro) ensuring all 6 bilateral hip/knee/ankle joints share identical names and REP-103 axes (`hip/ankle: 0 -1 0`, `knee: 0 1 0`).
 
-2. **Scaffold `ament_cmake` C++20 Package**
-   - Run `scripts/ros2_package_generator.py --mode incomplete_qdd|complete_sci --out-dir <ws/src/gait_exo_ros2_control>` to generate `package.xml`, `CMakeLists.txt`, `gait_exo_plugins.xml`, zero-heap `core_math.hpp`, `SystemInterface`, `ControllerInterface`, `controllers.yaml`, `bringup.launch.py`, and custom `.msg`/`.srv`.
+2. **Scaffold `ament_cmake` C++20 Package (+ Gazebo Sim)**
+   - Run `scripts/ros2_package_generator.py --mode incomplete_qdd|complete_sci --out-dir <ws/src/gait_exo_ros2_control>` to generate 15 files: `package.xml`, `CMakeLists.txt`, `gait_exo_plugins.xml`, zero-heap `core_math.hpp`, `SystemInterface`, `ControllerInterface`, `controllers.yaml`, `bringup.launch.py`, `worlds/gait_lab.sdf` (`1 kHz` ODE + `5°` rehab ramp), `launch/gazebo_sim.launch.py` (`gz_ros2_control`), and custom `.msg`/`.srv`.
 
 3. **Wire Real-Time Hardware & Active Control**
    - Connect `read()`/`write()` hooks to your CAN-FD/EtherCAT transport (from [gait-robot-electronics-firmware](../gait-robot-electronics-firmware/SKILL.md)). Keep `update()` strictly non-blocking and heap-free using `realtime_tools::RealtimeBuffer` and `RealtimePublisher`. Read [01-ros2-control-architecture-and-realtime.md](./references/01-ros2-control-architecture-and-realtime.md).

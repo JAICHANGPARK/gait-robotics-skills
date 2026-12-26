@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.8.0-06B6D4?style=flat-square" alt="Version v1.8.0" />
+  <img src="https://img.shields.io/badge/version-v1.9.0-06B6D4?style=flat-square" alt="Version v1.9.0" />
   <img src="https://img.shields.io/badge/skills-10%20Full--Stack-0EA5E9?style=flat-square" alt="10 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-61%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="61 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-62%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="62 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -37,7 +37,7 @@
 - **一键生成正常步态矫正软件套件** — 面向 6 类步态障碍（`complete_sci`, `stroke_hemiparesis`, `foot_drop`, `parkinsons_fog`, `cp_crouch`, `geriatric_frailty`），自动生成介入前后对比 Python 仿真器、零堆分配 C++20 `ros2_control` 头文件、STM32 C99 头文件、可选 13 文件 ROS 2 功能包及 JSON 规范。
 - **轻量化日常助行设备（`< 3 kg`）** — 鲍登线 Capstan 摩擦与软组织柔顺建模、`< 50 dBA` 低噪声指标、30–60 秒单人穿脱、极简传感器 5 模式分类器、BLE/签名 OTA。
 - **完整硬件链路：PCB + 系统级电气线束** — 4 类机器人模块化 PCB 划分、三相 MOSFET/栅极驱动/开尔文采样电阻/直流母线电容计算、IPC-2221 线宽（`1/2/3 oz`）、BOM、KiCad DRC JSON、Ngspice `.cir`、`S×P` 锂电/磷酸铁锂电池包（`IEC 62133-2`）、AWG 往返压降（`≤ 2.5–3%`）、活动关节弯曲半径（`≥ 8× OD`）、防呆键控连接器、双通道常闭 E-Stop/STO 以及 Mermaid 单线系统图。
-- **离线交互式 Web 与 MuJoCo 3D 仿真器** — 零外部 CDN 的单文件 HTML5 Canvas 60 FPS 仿真器（矢状面/冠状面骨架、正常步态虚影、ZMP 支撑多边形、关节角/力矩/HOCBF 实时示波器、推力/痉挛/E-Stop 故障注入与 JSON 导出）+ 内置 1 kHz 标准库回退的 MuJoCo 3D 验证启动器。
+- **真实 3D 物理引擎（MuJoCo + Gazebo Sim）** — 含 `human_torso`、软组织 **pHRI** 绑定柔顺关节、双足 8 点 **GRF** `<touch>`/IMU 传感器与 `flat`/`slope`/`uneven` 地形的 MJCF；真实 `mj_contactForce`、`xfrc_applied` 推力与跌倒检测（已通过 `uv run --with mujoco` 验证）；以及含 `worlds/gait_lab.sdf` 与 `launch/gazebo_sim.launch.py`（`gz_ros2_control`）的 15 文件 ROS 2 功能包。
 - **零外部依赖** — 所有 Python 脚本仅依赖 **Python 3 标准库**（`bpy` 仅在 Blender/MCP 中导入，`mujoco` 为可选）；TypeScript 桥接仅使用 **Bun 内置能力**。
 
 ---
@@ -127,7 +127,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文档 | 内容摘要 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 10 项技能官方规范（`v1.8.0`）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 10 项技能官方规范（`v1.9.0`）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、卒中（Mehrholz 2020）、帕金森冻结步态（Kim 2024 *Nature Medicine*）、脑瘫蹲伏步态（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**人机界面损耗、至 Luo（2024）的代谢节能研究脉络 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 气隙半径标度律、QDD/SEA 物理、**Näf（2019）**对准误差分类、Atalante 与 WalkON Suit |
@@ -149,7 +149,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 ## 运行完整测试套件
 
 ```bash
-# 运行全部 10 项技能单元测试（共 61 个测试）
+# 运行全部 10 项技能单元测试（共 62 个测试）
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -164,7 +164,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity 原生清单 (v1.8.0)
+├── plugin.json                        # Antigravity 原生清单 (v1.9.0)
 ├── .claude-plugin/plugin.json         # Claude Code 清单
 ├── .codex-plugin/plugin.json          # OpenAI Codex 清单
 ├── .github/workflows/ci.yml           # 自动化 CI (Python 3.12 + Bun)

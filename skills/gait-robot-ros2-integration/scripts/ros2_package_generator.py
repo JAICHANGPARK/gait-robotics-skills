@@ -86,16 +86,17 @@ def generate_ros2_package(
     urdf = root / "urdf"
     cfg = root / "config"
     launch = root / "launch"
+    worlds = root / "worlds"
     msg = root / "msg"
     srv = root / "srv"
-    for d in (inc, src, urdf, cfg, launch, msg, srv):
+    for d in (inc, src, urdf, cfg, launch, worlds, msg, srv):
         d.mkdir(parents=True, exist_ok=True)
 
     package_xml = f"""<?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>{package_name}</name>
-  <version>1.8.0</version>
+  <version>1.9.0</version>
   <description>ROS 2 Jazzy/Humble ros2_control hardware and active controller package for {mode} lower-limb gait robots.</description>
   <maintainer email="maintainer@example.org">Gait Robotics Maintainers</maintainer>
   <license>MIT</license>
@@ -116,6 +117,8 @@ def generate_ros2_package(
   <exec_depend>joint_state_broadcaster</exec_depend>
   <exec_depend>robot_state_publisher</exec_depend>
   <exec_depend>xacro</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>gz_ros2_control</exec_depend>
 
   <member_of_group>rosidl_interface_packages</member_of_group>
 
@@ -172,7 +175,7 @@ pluginlib_export_plugin_description_file(controller_interface gait_exo_plugins.x
 
 install(TARGETS ${{PROJECT_NAME}} DESTINATION lib)
 install(DIRECTORY include/ DESTINATION include)
-install(DIRECTORY urdf config launch DESTINATION share/${{PROJECT_NAME}})
+install(DIRECTORY urdf config launch worlds DESTINATION share/${{PROJECT_NAME}})
 install(FILES gait_exo_plugins.xml DESTINATION share/${{PROJECT_NAME}})
 
 ament_package()
@@ -509,20 +512,33 @@ PLUGINLIB_EXPORT_CLASS({package_name}::GaitActiveController, controller_interfac
     xacro_xml = f"""<?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="gait_exo_{mode}">
   <xacro:arg name="use_mock_hardware" default="true"/>
+  <xacro:arg name="use_gazebo" default="false"/>
   <xacro:arg name="mode" default="{mode}"/>
   <ros2_control name="GaitExoSystem" type="system">
     <hardware>
-      <xacro:if value="$(arg use_mock_hardware)">
-        <plugin>mock_components/GenericSystem</plugin>
+      <xacro:if value="$(arg use_gazebo)">
+        <plugin>gz_ros2_control/GazeboSimSystem</plugin>
       </xacro:if>
-      <xacro:unless value="$(arg use_mock_hardware)">
-        <plugin>{package_name}/GaitExoHardwareInterface</plugin>
-        <param name="mode">$(arg mode)</param>
-        <param name="bus_type">{mp['bus_type']}</param>
+      <xacro:unless value="$(arg use_gazebo)">
+        <xacro:if value="$(arg use_mock_hardware)">
+          <plugin>mock_components/GenericSystem</plugin>
+        </xacro:if>
+        <xacro:unless value="$(arg use_mock_hardware)">
+          <plugin>{package_name}/GaitExoHardwareInterface</plugin>
+          <param name="mode">$(arg mode)</param>
+          <param name="bus_type">{mp['bus_type']}</param>
+        </xacro:unless>
       </xacro:unless>
     </hardware>
 {chr(10).join(joint_xml_blocks)}
   </ros2_control>
+  <xacro:if value="$(arg use_gazebo)">
+    <gazebo>
+      <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>$(find {package_name})/config/controllers.yaml</parameters>
+      </plugin>
+    </gazebo>
+  </xacro:if>
 </robot>
 """
 
@@ -612,6 +628,79 @@ bool accepted
 string message
 """
 
+    gait_lab_sdf = """<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="gait_rehab_lab">
+    <physics name="1khz_ode" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <gravity>0 0 -9.81</gravity>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact"/>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rehab_ramp_5deg">
+      <static>true</static>
+      <pose>1.8 0 0.07 0 -0.087266 0</pose>
+      <link name="ramp_link">
+        <collision name="collision"><geometry><box><size>1.6 1.2 0.04</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>1.6 1.2 0.04</size></box></geometry></visual>
+      </link>
+    </model>
+  </world>
+</sdf>
+"""
+
+    gazebo_launch_py = f"""from launch import LaunchDescription
+from launch.actions import IncludeLaunchDescription
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import Command, FindExecutable, PathJoinSubstitution
+from launch_ros.actions import Node
+from launch_ros.substitutions import FindPackageShare
+
+
+def generate_launch_description():
+    pkg_share = FindPackageShare("{package_name}")
+    world_path = PathJoinSubstitution([pkg_share, "worlds", "gait_lab.sdf"])
+    robot_description = {{
+        "robot_description": Command([
+            FindExecutable(name="xacro"), " ",
+            PathJoinSubstitution([pkg_share, "urdf", "gait_exo.ros2_control.xacro"]),
+            " use_gazebo:=true use_mock_hardware:=false mode:={mode}",
+        ])
+    }}
+    gz_sim = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource([
+            PathJoinSubstitution([FindPackageShare("ros_gz_sim"), "launch", "gz_sim.launch.py"])
+        ]),
+        launch_arguments={{"gz_args": ["-r ", world_path]}}.items(),
+    )
+    return LaunchDescription([
+        gz_sim,
+        Node(package="robot_state_publisher", executable="robot_state_publisher", parameters=[robot_description, {{"use_sim_time": True}}]),
+        Node(package="ros_gz_sim", executable="create", arguments=["-topic", "robot_description", "-name", "gait_exo", "-z", "0.95"]),
+        Node(package="ros_gz_bridge", executable="parameter_bridge", arguments=["/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock"]),
+        Node(package="controller_manager", executable="spawner", arguments=["joint_state_broadcaster", "--controller-manager-timeout", "30"]),
+        Node(package="controller_manager", executable="spawner", arguments=["gait_active_controller", "--controller-manager-timeout", "30"]),
+    ])
+"""
+
     files = {
         root / "package.xml": package_xml,
         root / "CMakeLists.txt": cmake,
@@ -624,6 +713,8 @@ string message
         urdf / "gait_exo.ros2_control.xacro": xacro_xml,
         cfg / "controllers.yaml": controllers_yaml,
         launch / "bringup.launch.py": launch_py,
+        launch / "gazebo_sim.launch.py": gazebo_launch_py,
+        worlds / "gait_lab.sdf": gait_lab_sdf,
         msg / "GaitTelemetry.msg": telemetry_msg,
         srv / "SetAssistMode.srv": assist_srv,
     }

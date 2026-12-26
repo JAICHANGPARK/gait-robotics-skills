@@ -188,7 +188,7 @@ def build_simulator_html(initial_disorder: str = "complete_sci") -> str:
 <header>
   <div>
     <h1>Gait Robotics Interactive Simulator (Offline Lab)</h1>
-    <span>gait-robotics-skills v1.8.0 · Rancho 8-Phase · DOB + Impedance + Ames HOCBF + IEC 80601-2-78</span>
+    <span>gait-robotics-skills v1.9.0 · Rancho 8-Phase · DOB + Impedance + Ames HOCBF + IEC 80601-2-78</span>
   </div>
   <div id="safetyBadge" class="badge">SAFETY: NORMAL</div>
 </header>
@@ -364,7 +364,7 @@ el("btnEstop").addEventListener("click", () => {{
 el("btnExport").addEventListener("click", () => {{
   const p = getParams();
   const payload = {{
-    exported_by: "gait-robotics-skills v1.8.0 interactive simulator",
+    exported_by: "gait-robotics-skills v1.9.0 interactive simulator",
     disorder: p.disorder,
     assist_enabled: p.assist,
     anthropometry: {{ height_m: p.height, mass_kg: p.mass, pelvis_width_m: p.pelvis, thigh_len_m: p.thigh, shank_len_m: p.shank, foot_len_m: p.foot }},

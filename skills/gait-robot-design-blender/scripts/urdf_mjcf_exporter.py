@@ -284,14 +284,22 @@ def generate_mjcf(
     mass_kg: float = 70.0,
     mode: str = "incomplete_qdd",
     dof_mode: str = "6dof",
+    terrain: str = "flat",
+    include_phri: bool = True,
     **anthro_overrides: float | None,
 ) -> str:
+    if terrain not in ("flat", "slope", "uneven"):
+        raise ValueError("terrain must be 'flat', 'slope', or 'uneven'")
     a = compute_anthropometry(height_m, mass_kg, mode, dof_mode=dof_mode, **anthro_overrides)
-    pw, lt, ls, lf, fw, ah, hh = (
+    pw, lt, ls, lf, fw, ah = (
         a["pelvis_width_m"], a["thigh_len_m"], a["shank_len_m"],
-        a["foot_len_m"], a["foot_width_m"], a["ankle_height_m"], a["hip_height_m"],
+        a["foot_len_m"], a["foot_width_m"], a["ankle_height_m"],
     )
     m, eff, dmp, rom = a["link_masses_kg"], a["joint_effort_nm"], a["joint_damping"], a["rom_rad"]
+
+    # Foot box center is at -0.5*ah and half-height is 0.3*ah => bottom at -0.8*ah.
+    # Start 2 mm above ground plane z=0 for clean contact settlement with zero initial interpenetration.
+    pelvis_z0 = lt + ls + 0.8 * ah + 0.002
 
     p_ixx, p_iyy, p_izz = _fmt_inertia(box_inertia(m["pelvis"], 0.14, pw + 0.08, 0.12))
     t_ixx, t_iyy, t_izz = _fmt_inertia(cylinder_inertia_z(m["thigh"], 0.03, lt))
@@ -301,16 +309,51 @@ def generate_mjcf(
     lines = [
         f'<mujoco model="gait_exo_{mode}_{dof_mode}">',
         '  <compiler angle="radian" coordinate="local" autolimits="true"/>',
-        '  <option gravity="0 0 -9.81" timestep="0.001"/>',
+        '  <option integrator="implicitfast" timestep="0.001" gravity="0 0 -9.81" cone="elliptic"/>',
+        '  <default>',
+        '    <geom condim="3" friction="1.0 0.01 0.0001" solref="0.015 1" solimp="0.9 0.95 0.001"/>',
+        '    <joint armature="0.02"/>',
+        '  </default>',
         '  <worldbody>',
-        '    <geom name="ground" type="plane" size="5 5 0.1" condim="3" friction="0.9 0.005 0.0001"/>',
-        f'    <body name="pelvis" pos="0 0 {hh:.4f}">',
-        '      <freejoint name="root"/>',
-        f'      <inertial pos="0 0 0" mass="{m["pelvis"]:.3f}" diaginertia="{p_ixx} {p_iyy} {p_izz}"/>',
-        f'      <geom name="pelvis_geom" type="box" size="0.07 {(pw + 0.08) * 0.5:.4f} 0.06"/>',
+        '    <geom name="ground" type="plane" size="8 8 0.1" condim="3" friction="1.0 0.01 0.0001"/>',
     ]
 
+    if terrain == "slope":
+        lines.append('    <geom name="rehab_ramp_5deg" type="box" pos="1.6 0 0.07" size="0.8 0.8 0.02" euler="0 -0.087266 0" friction="1.0 0.01 0.0001"/>')
+    elif terrain == "uneven":
+        lines.append('    <geom name="bump_1" type="box" pos="0.65 0 0.009" size="0.12 0.6 0.009" friction="1.0 0.01 0.0001"/>')
+        lines.append('    <geom name="bump_2" type="box" pos="1.15 0 0.009" size="0.14 0.6 0.009" friction="1.0 0.01 0.0001"/>')
+        lines.append('    <geom name="bump_3" type="box" pos="1.65 0 0.009" size="0.12 0.6 0.009" friction="1.0 0.01 0.0001"/>')
+
+    lines.extend([
+        f'    <body name="pelvis" pos="0 0 {pelvis_z0:.4f}">',
+        '      <freejoint name="root"/>',
+        '      <site name="pelvis_imu" pos="0 0 0" size="0.015"/>',
+        f'      <inertial pos="0 0 0" mass="{m["pelvis"]:.3f}" diaginertia="{p_ixx} {p_iyy} {p_izz}"/>',
+        f'      <geom name="pelvis_geom" type="box" size="0.07 {(pw + 0.08) * 0.5:.4f} 0.06"/>',
+    ])
+
+    if include_phri:
+        torso_h = 0.288 * height_m
+        torso_mass = round(0.52 * mass_kg, 3)
+        ht_ixx, ht_iyy, ht_izz = _fmt_inertia(box_inertia(torso_mass, 0.20, pw, torso_h))
+        lines.extend([
+            f'      <body name="human_torso" pos="0 0 {0.06 + 0.5 * torso_h:.4f}">',
+            '        <joint name="human_waist_pitch" type="hinge" axis="0 -1 0" range="-0.25 0.25" stiffness="900" damping="60"/>',
+            '        <joint name="human_waist_roll" type="hinge" axis="1 0 0" range="-0.20 0.20" stiffness="900" damping="60"/>',
+            f'        <inertial pos="0 0 0" mass="{torso_mass:.3f}" diaginertia="{ht_ixx} {ht_iyy} {ht_izz}"/>',
+            f'        <geom name="human_torso_geom" type="box" size="0.09 {0.46 * pw:.4f} {0.48 * torso_h:.4f}" rgba="0.3 0.65 0.85 0.35"/>',
+            '      </body>',
+        ])
+
     act_lines = ['  <actuator>']
+    sensor_lines = [
+        '  <sensor>',
+        '    <accelerometer name="pelvis_accel" site="pelvis_imu"/>',
+        '    <gyro name="pelvis_gyro" site="pelvis_imu"/>',
+        '    <framequat name="pelvis_quat" objtype="site" objname="pelvis_imu"/>',
+    ]
+
     for side, sign in (("left", 1.0), ("right", -1.0)):
         hip_y = sign * (pw * 0.5 + 0.04)
         lines.append(f'      <body name="{side}_thigh" pos="0 {hip_y:.4f} 0">')
@@ -319,33 +362,75 @@ def generate_mjcf(
             lines.append(f'        <joint name="{side}_hip_yaw" type="hinge" axis="0 0 1" range="{rom["hip_yaw"][0]} {rom["hip_yaw"][1]}" damping="{dmp["hip"]}"/>')
             act_lines.append(f'    <motor name="{side}_hip_roll_motor" joint="{side}_hip_roll" gear="1" ctrlrange="{-eff["hip_roll"]} {eff["hip_roll"]}"/>')
             act_lines.append(f'    <motor name="{side}_hip_yaw_motor" joint="{side}_hip_yaw" gear="1" ctrlrange="{-eff["hip_yaw"]} {eff["hip_yaw"]}"/>')
+            sensor_lines.append(f'    <jointpos name="{side}_hip_roll_pos" joint="{side}_hip_roll"/>')
+            sensor_lines.append(f'    <jointvel name="{side}_hip_roll_vel" joint="{side}_hip_roll"/>')
+            sensor_lines.append(f'    <jointpos name="{side}_hip_yaw_pos" joint="{side}_hip_yaw"/>')
+            sensor_lines.append(f'    <jointvel name="{side}_hip_yaw_vel" joint="{side}_hip_yaw"/>')
+
         lines.extend([
             f'        <joint name="{side}_hip_pitch" type="hinge" axis="0 -1 0" range="{rom["hip"][0]} {rom["hip"][1]}" damping="{dmp["hip"]}"/>',
             f'        <inertial pos="0 0 {-0.5 * lt:.4f}" mass="{m["thigh"]:.3f}" diaginertia="{t_ixx} {t_iyy} {t_izz}"/>',
             f'        <geom name="{side}_thigh_geom" type="capsule" fromto="0 0 0 0 0 {-lt:.4f}" size="0.028"/>',
+        ])
+        if include_phri:
+            c_ixx, c_iyy, c_izz = _fmt_inertia(box_inertia(0.35, 0.08, 0.09, 0.06))
+            lines.extend([
+                f'        <body name="{side}_thigh_cuff" pos="0 0 {-0.55 * lt:.4f}">',
+                f'          <joint name="{side}_thigh_cuff_phri" type="slide" axis="1 0 0" range="-0.018 0.018" stiffness="3000" damping="45" limited="true"/>',
+                f'          <inertial pos="0 0 0" mass="0.350" diaginertia="{c_ixx} {c_iyy} {c_izz}"/>',
+                f'          <geom name="{side}_thigh_cuff_geom" type="box" size="0.04 0.045 0.03" rgba="0.1 0.8 0.6 0.45"/>',
+                '        </body>',
+            ])
+        lines.extend([
             f'        <body name="{side}_shank" pos="0 0 {-lt:.4f}">',
             f'          <joint name="{side}_knee_pitch" type="hinge" axis="0 1 0" range="{rom["knee"][0]} {rom["knee"][1]}" damping="{dmp["knee"]}"/>',
             f'          <inertial pos="0 0 {-0.5 * ls:.4f}" mass="{m["shank"]:.3f}" diaginertia="{s_ixx} {s_iyy} {s_izz}"/>',
             f'          <geom name="{side}_shank_geom" type="capsule" fromto="0 0 0 0 0 {-ls:.4f}" size="0.022"/>',
-            f'          <body name="{side}_foot" pos="0 0 {-ls:.4f}">',
         ])
+        if include_phri:
+            c_ixx, c_iyy, c_izz = _fmt_inertia(box_inertia(0.35, 0.07, 0.08, 0.05))
+            lines.extend([
+                f'          <body name="{side}_shank_cuff" pos="0 0 {-0.5 * ls:.4f}">',
+                f'            <joint name="{side}_shank_cuff_phri" type="slide" axis="1 0 0" range="-0.018 0.018" stiffness="3000" damping="45" limited="true"/>',
+                f'            <inertial pos="0 0 0" mass="0.350" diaginertia="{c_ixx} {c_iyy} {c_izz}"/>',
+                f'            <geom name="{side}_shank_cuff_geom" type="box" size="0.035 0.04 0.025" rgba="0.1 0.8 0.6 0.45"/>',
+                '          </body>',
+            ])
+        lines.append(f'          <body name="{side}_foot" pos="0 0 {-ls:.4f}">')
         if dof_mode == "12dof":
             lines.append(f'            <joint name="{side}_ankle_roll" type="hinge" axis="1 0 0" range="{rom["ankle_roll"][0]} {rom["ankle_roll"][1]}" damping="{dmp["ankle"]}"/>')
             act_lines.append(f'    <motor name="{side}_ankle_roll_motor" joint="{side}_ankle_roll" gear="1" ctrlrange="{-eff["ankle_roll"]} {eff["ankle_roll"]}"/>')
+            sensor_lines.append(f'    <jointpos name="{side}_ankle_roll_pos" joint="{side}_ankle_roll"/>')
+            sensor_lines.append(f'    <jointvel name="{side}_ankle_roll_vel" joint="{side}_ankle_roll"/>')
+
+        fx_c = 0.25 * lf
+        hx_r = -0.25 * lf
+        tx_f = 0.75 * lf
+        fy_h = 0.45 * fw
+        fz_s = -0.78 * ah
         lines.extend([
             f'            <joint name="{side}_ankle_pitch" type="hinge" axis="0 -1 0" range="{rom["ankle"][0]} {rom["ankle"][1]}" damping="{dmp["ankle"]}"/>',
-            f'            <inertial pos="{0.35 * lf:.4f} 0 {-0.5 * ah:.4f}" mass="{m["foot"]:.3f}" diaginertia="{f_ixx} {f_iyy} {f_izz}"/>',
-            f'            <geom name="{side}_foot_geom" type="box" pos="{0.35 * lf:.4f} 0 {-0.5 * ah:.4f}" size="{0.5 * lf:.4f} {0.5 * fw:.4f} {0.3 * ah:.4f}" condim="3" friction="0.9 0.005 0.0001"/>',
+            f'            <inertial pos="{fx_c:.4f} 0 {-0.5 * ah:.4f}" mass="{m["foot"]:.3f}" diaginertia="{f_ixx} {f_iyy} {f_izz}"/>',
+            f'            <geom name="{side}_foot_geom" type="box" pos="{fx_c:.4f} 0 {-0.5 * ah:.4f}" size="{0.5 * lf:.4f} {0.5 * fw:.4f} {0.3 * ah:.4f}" condim="3" friction="1.0 0.01 0.0001"/>',
+            f'            <site name="{side}_heel_med" pos="{hx_r:.4f} {-sign * fy_h:.4f} {fz_s:.4f}" size="0.012"/>',
+            f'            <site name="{side}_heel_lat" pos="{hx_r:.4f} {sign * fy_h:.4f} {fz_s:.4f}" size="0.012"/>',
+            f'            <site name="{side}_toe_med" pos="{tx_f:.4f} {-sign * fy_h:.4f} {fz_s:.4f}" size="0.012"/>',
+            f'            <site name="{side}_toe_lat" pos="{tx_f:.4f} {sign * fy_h:.4f} {fz_s:.4f}" size="0.012"/>',
             '          </body>',
             '        </body>',
             '      </body>',
         ])
+        for corner in ("heel_med", "heel_lat", "toe_med", "toe_lat"):
+            sensor_lines.append(f'    <touch name="{side}_{corner}_touch" site="{side}_{corner}"/>')
         for jname, eff_key in (("hip_pitch", "hip"), ("knee_pitch", "knee"), ("ankle_pitch", "ankle")):
             e = eff[eff_key]
             act_lines.append(f'    <motor name="{side}_{jname}_motor" joint="{side}_{jname}" gear="1" ctrlrange="{-e} {e}"/>')
+            sensor_lines.append(f'    <jointpos name="{side}_{jname}_pos" joint="{side}_{jname}"/>')
+            sensor_lines.append(f'    <jointvel name="{side}_{jname}_vel" joint="{side}_{jname}"/>')
 
     act_lines.append('  </actuator>')
-    lines.extend(['    </body>', '  </worldbody>', *act_lines, '</mujoco>'])
+    sensor_lines.append('  </sensor>')
+    lines.extend(['    </body>', '  </worldbody>', *act_lines, *sensor_lines, '</mujoco>'])
     return "\n".join(lines) + "\n"
 
 
@@ -361,6 +446,8 @@ def main() -> None:
     parser.add_argument("--ankle-height", type=float, default=None)
     parser.add_argument("--mode", choices=["incomplete_qdd", "complete_sci"], default="incomplete_qdd")
     parser.add_argument("--dof-mode", choices=["6dof", "12dof"], default="6dof")
+    parser.add_argument("--terrain", choices=["flat", "slope", "uneven"], default="flat")
+    parser.add_argument("--no-phri", action="store_true", help="Disable human torso & soft-tissue pHRI cuff compliance in MJCF")
     parser.add_argument("--out-dir", type=str, default=None)
     parser.add_argument("--ros2-control", action="store_true")
     parser.add_argument("--demo", action="store_true")
@@ -376,7 +463,7 @@ def main() -> None:
     }
     anthro = compute_anthropometry(args.height, args.mass, args.mode, dof_mode=args.dof_mode, **overrides)
     urdf_xml = generate_urdf(args.height, args.mass, args.mode, include_ros2_control=args.ros2_control, dof_mode=args.dof_mode, **overrides)
-    mjcf_xml = generate_mjcf(args.height, args.mass, args.mode, dof_mode=args.dof_mode, **overrides)
+    mjcf_xml = generate_mjcf(args.height, args.mass, args.mode, dof_mode=args.dof_mode, terrain=args.terrain, include_phri=not args.no_phri, **overrides)
 
     urdf_root = ET.fromstring(urdf_xml)
     mjcf_root = ET.fromstring(mjcf_xml)

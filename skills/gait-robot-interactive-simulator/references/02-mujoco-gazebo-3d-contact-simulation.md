@@ -38,6 +38,6 @@ uv run --with mujoco python3 skills/gait-robot-interactive-simulator/scripts/muj
 ## 3. 공식 플러그인 & ROS 2 Gazebo 연계
 
 - **Antigravity 공식 `Robotics Simulation (MuJoCo)` 플러그인:** 생성된 `.xml` MJCF를 `mujoco-studio`(라이브 GUI), `mujoco-audit`(물리/관성 감사), `sysid-excitation`(시스템 식별), `sim2real-gauntlet`(외란 스트레스 테스트)로 바로 확장합니다.
-- **ROS 2 Gazebo (`gz_ros2_control`):** [`gait-robot-ros2-integration`](../../gait-robot-ros2-integration/SKILL.md)으로 생성한 13파일 C++20 `ros2_control` 패키지와 `urdf_mjcf_exporter.py --ros2-control` Xacro를 연결해 실제 1 kHz 토픽·서비스·TF2 환경에서 통합 검증합니다.
+- **ROS 2 Gazebo (`gz_ros2_control`):** [`gait-robot-ros2-integration`](../../gait-robot-ros2-integration/SKILL.md)으로 생성한 **15파일 C++20 `ros2_control` + Gazebo Sim(`worlds/gait_lab.sdf`, `launch/gazebo_sim.launch.py`, `gz_ros2_control`)** 패키지로 실제 1 kHz 토픽·서비스·TF2·접촉 환경에서 통합 검증합니다.
 
 > **주의:** 시뮬레이션 통과 후에도 인체 적용 전에는 반드시 **물리 HIL 다이나모미터 벤치**, **ISO 14971 FMEA**, 공인 시험소 **IEC 60601-1 / 60601-1-2 / 80601-2-78** (또는 **ISO 13482**) 검증이 필요합니다.

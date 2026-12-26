@@ -23,7 +23,7 @@ Interactive visual simulation and 3D contact-physics verification runbook connec
 | Tier | Engine & Dependencies | Primary Use Case | Key Visual / Quantitative Outputs |
 | :--- | :--- | :--- | :--- |
 | **Tier 1: Interactive Web Simulator** | Self-contained **offline HTML5 Canvas + JS** (zero external CDNs/packages) | Instant visual tuning, before-vs-after normal-gait demos, patient anthropometry inspection, push/spasm/E-Stop stress tests | Sagittal skeleton + healthy ghost, coronal lateral shift + foot **ZMP support polygon**, live angle/torque/HOCBF oscilloscope, KPI cards, JSON config export |
-| **Tier 2: MuJoCo 3D Physics Launcher** | **MuJoCo** (`mj_step`, optional `uv run --with mujoco`) with stdlib `1 kHz` closed-loop fallback | 3D rigid-body ground contact (GRF), foot slip/trip, fall margin, Sim-to-Real stress testing, ROS 2 Gazebo Sim hand-off | JSON verification across `flat_walk`, `push_perturbation`, `estop_fault`, `sensor_dropout` (`rom_violations == 0`, `estop_latency_ms ≤ 5.0`) |
+| **Tier 2: MuJoCo 3D Physics Launcher** | **MuJoCo** (`mj_step`, `mj_contactForce`, `xfrc_applied`, optional `uv run --with mujoco`) with stdlib `1 kHz` closed-loop fallback | 3D rigid-body ground contact (GRF), `human_torso` + soft-tissue pHRI cuff compliance, `flat`/`slope`/`uneven` terrains, fall detection, ROS 2 Gazebo Sim hand-off | JSON verification across `flat_walk`, `push_perturbation`, `estop_fault`, `sensor_dropout` (`fell == False`, `mean_total_grf_n ≈ mg`, `rom_violations == 0`, `estop_latency_ms ≤ 5.0`) |
 
 ## 2. Five-Step Simulation Workflow
 

@@ -150,6 +150,24 @@ class TestUrdfMjcfExporter(unittest.TestCase):
         mj_root = ET.fromstring(mjcf12)
         self.assertEqual(len(mj_root.findall("./actuator/motor")), 12)
 
+    def test_mjcf_phri_grf_sensors_and_terrains(self) -> None:
+        for terrain, expect_geom in (("flat", None), ("slope", "rehab_ramp_5deg"), ("uneven", "bump_1")):
+            xml_str = generate_mjcf(1.72, 70.0, "complete_sci", dof_mode="12dof", terrain=terrain, include_phri=True)
+            mj_root = ET.fromstring(xml_str)
+            self.assertEqual(len(mj_root.findall("./actuator/motor")), 12)
+            self.assertIn("human_torso", xml_str)
+            self.assertIn("thigh_cuff_phri", xml_str)
+            self.assertIn("shank_cuff_phri", xml_str)
+            sensors = mj_root.find("sensor")
+            self.assertIsNotNone(sensors)
+            self.assertEqual(len(sensors.findall("touch")), 8)
+            self.assertEqual(len(sensors.findall("accelerometer")), 1)
+            self.assertEqual(len(sensors.findall("gyro")), 1)
+            self.assertEqual(len(sensors.findall("jointpos")), 12)
+            if expect_geom:
+                geom_names = {g.attrib.get("name") for g in mj_root.findall(".//geom")}
+                self.assertIn(expect_geom, geom_names)
+
 
 class TestBlenderGenerator(unittest.TestCase):
     def test_dry_run_spec_consistency(self) -> None:

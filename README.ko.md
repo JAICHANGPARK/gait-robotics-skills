@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.8.0-06B6D4?style=flat-square" alt="Version v1.8.0" />
+  <img src="https://img.shields.io/badge/version-v1.9.0-06B6D4?style=flat-square" alt="Version v1.9.0" />
   <img src="https://img.shields.io/badge/skills-10%20Full--Stack-0EA5E9?style=flat-square" alt="10 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-61%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="61 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-62%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="62 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -37,7 +37,7 @@
 - **원클릭 정상 보행 교정 소프트웨어 생성기** — 6대 보행장애(`complete_sci`, `stroke_hemiparesis`, `foot_drop`, `parkinsons_fog`, `cp_crouch`, `geriatric_frailty`)용 전/후 비교 Python 시뮬레이터, 무동적할당 C++20 `ros2_control` 헤더, STM32 C99 헤더, 선택형 ROS 2 13파일 패키지, JSON 사양서를 한 번에 생성.
 - **초경량 일상 보행보조기(`< 3 kg`)** — 보우덴 케이블 Capstan 마찰/연부조직 컴플라이언스, `< 50 dBA` 저소음, 30–60초 단독 착탈, 최소 센서 5모드 분류기, BLE/서명 OTA.
 - **하드웨어 풀스택: PCB + 전장부 설계** — 4종 로봇 프로파일 모듈형 PCB 분할, 3상 MOSFET/게이트/켈빈 션트/DC-Link, IPC-2221 트레이스 폭(`1/2/3 oz`), BOM, KiCad DRC JSON, Ngspice `.cir`, `S×P` Li-ion/LiFePO4 배터리(`IEC 62133-2`), AWG 왕복 전압강하(`≤ 2.5–3%`), 관절 배선(`≥ 8× OD`), 키드 커넥터, 이중화 NC E-Stop/STO 및 Mermaid 단일선도.
-- **오프라인 인터랙티브 웹 & MuJoCo 3D 시뮬레이터** — 외부 CDN 없는 단일 HTML5 Canvas 60 FPS 시뮬레이터(측면/정면 보행·정상 고스트·ZMP 지지다각형·실시간 각도/토크/HOCBF 오실로스코프·밀침/경련/E-Stop·JSON 내보내기) + MuJoCo 3D/stdlib 1 kHz 4대 시나리오 검증 런처.
+- **실전 3D 물리엔진(MuJoCo + Gazebo Sim)** — `human_torso`·연부조직 **pHRI** 커프 컴플라이언스·양발 8점 **GRF** `<touch>`/IMU 센서·`flat`/`slope`/`uneven` 지형이 포함된 MJCF, 실제 `mj_contactForce`·`xfrc_applied` 외란·낙상 판정(`uv run --with mujoco` 검증 완료), 그리고 `worlds/gait_lab.sdf`·`launch/gazebo_sim.launch.py`(`gz_ros2_control`)를 포함한 15파일 ROS 2 패키지.
 - **외부 의존성 0개** — 모든 Python 스크립트는 **표준 라이브러리만** 사용합니다(`bpy`는 Blender/MCP 실행 시에만, `mujoco`는 선택 사항). TypeScript 브리지는 **Bun 내장 기능만** 사용합니다.
 
 ---
@@ -127,7 +127,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 문서 | 핵심 내용 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **10종 스킬 공식 명세서(`v1.8.0`)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **10종 스킬 공식 명세서(`v1.9.0`)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI(Miller 2016), 뇌졸중(Mehrholz 2020), 파킨슨 FOG(Kim 2024 *Nature Medicine*), 뇌성마비(Lerner 2017), Perera(2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins(2015), Browning(2007), **Mooney(2014) AF**, **Yandell(2017)** 인터페이스 손실, Luo(2024)까지 대사 절감 계보 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 공극 반경 스케일링, QDD/SEA 물리, **Näf(2019)** 정렬 오차 분류체계, Atalante·WalkON Suit |
@@ -149,7 +149,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 ## 전체 테스트 실행
 
 ```bash
-# 10종 스킬 단위 테스트 일괄 실행 (61개 테스트)
+# 10종 스킬 단위 테스트 일괄 실행 (62개 테스트)
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -164,7 +164,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.8.0)
+├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.9.0)
 ├── .claude-plugin/plugin.json         # Claude Code 매니페스트
 ├── .codex-plugin/plugin.json          # OpenAI Codex 매니페스트
 ├── .github/workflows/ci.yml           # 자동 CI (Python 3.12 + Bun)

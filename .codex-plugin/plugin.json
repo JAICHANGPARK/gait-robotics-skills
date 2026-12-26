@@ -1,7 +1,7 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.8.0",
-  "description": "Complete 10-skill full-stack plugin with patient-specific anthropometry, 12-DOF whole-body complete-SCI simulation/URDF/MJCF, modular PCB/BLDC motor-driver hardware & Ngspice/KiCad design, system-level electrical/battery/wire-harness/E-Stop engineering, offline interactive HTML5 Canvas & MuJoCo 3D gait simulator, and a one-command normal-gait correction software generator (Python/C++20/C99/ROS 2).",
+  "version": "1.9.0",
+  "description": "Complete 10-skill full-stack plugin with patient-specific anthropometry, 12-DOF whole-body complete-SCI simulation/URDF/MJCF (pHRI cuffs, GRF sensors, terrains), Gazebo Sim gz_ros2_control, modular PCB/BLDC motor-driver hardware & Ngspice/KiCad design, system-level electrical/battery/wire-harness/E-Stop engineering, offline interactive HTML5 Canvas & real MuJoCo 3D gait simulator, and a one-command normal-gait correction software generator (Python/C++20/C99/ROS 2).",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"

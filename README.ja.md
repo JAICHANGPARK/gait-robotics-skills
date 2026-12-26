@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.8.0-06B6D4?style=flat-square" alt="Version v1.8.0" />
+  <img src="https://img.shields.io/badge/version-v1.9.0-06B6D4?style=flat-square" alt="Version v1.9.0" />
   <img src="https://img.shields.io/badge/skills-10%20Full--Stack-0EA5E9?style=flat-square" alt="10 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-61%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="61 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-62%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="62 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -37,7 +37,7 @@
 - **ワンコマンド正常歩行矯正ソフトウェア生成** — 6 種の歩行障害（`complete_sci`, `stroke_hemiparesis`, `foot_drop`, `parkinsons_fog`, `cp_crouch`, `geriatric_frailty`）向けに、介入前後比較 Python シミュレータ、ゼロヒープ C++20 `ros2_control` ヘッダ、STM32 C99 ヘッダ、任意出力の 13 ファイル ROS 2 パッケージ、JSON 仕様書を一括生成。
 - **軽量日常歩行アシスト（`< 3 kg`）** — ボーデンケーブルの Capstan 摩擦・軟部組織コンプライアンス、`< 50 dBA` 低騒音、30–60 秒単独着脱、最小センサ 5 モード分類器、BLE/署名付き OTA。
 - **ハードウェア完全対応：PCB + 電装システム設計** — 4 種ロボットプロファイル別モジュール型 PCB 分割、三相 MOSFET/ゲート/ケルビンシャント/DC-Link サイジング、IPC-2221 配線幅（`1/2/3 oz`）、BOM、KiCad DRC JSON、Ngspice `.cir`、`S×P` Li-ion/LiFePO4 パック（`IEC 62133-2`）、AWG 往復電圧降下（`≤ 2.5–3%`）、関節部配線曲げ半径（`≥ 8× OD`）、誤挿入防止キー付きコネクタ、二重化 NC E-Stop/STO、Mermaid 単線結線図。
-- **オフライン対話型 Web & MuJoCo 3D シミュレータ** — 外部 CDN 不要の単一 HTML5 Canvas 60 FPS シミュレータ（矢状面/前額面骨格・正常歩行ゴースト・ZMP 支持多角形・角度/トルク/HOCBF オシロスコープ・外乱/痙縮/E-Stop ボタン・JSON 出力）＋ 1 kHz stdlib フォールバック付き MuJoCo 3D 検証ランチャー。
+- **実戦 3D 物理エンジン（MuJoCo + Gazebo Sim）** — `human_torso`・軟部組織 **pHRI** カフコンプライアンス・両足 8 点 **GRF** `<touch>`/IMU センサ・`flat`/`slope`/`uneven` 地形付き MJCF、実 `mj_contactForce`・`xfrc_applied` 外乱・転倒判定（`uv run --with mujoco` 検証済み）、`worlds/gait_lab.sdf`・`launch/gazebo_sim.launch.py`（`gz_ros2_control`）付き 15 ファイル ROS 2 パッケージ。
 - **外部依存ゼロ** — すべての Python スクリプトは **Python 3 標準ライブラリのみ**で動作します（`bpy` は Blender/MCP 実行時のみ、`mujoco` は任意）。TypeScript ブリッジは **Bun 標準機能のみ**を使用します。
 
 ---
@@ -127,7 +127,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文書 | 内容 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 10 スキル公式仕様書（`v1.8.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 10 スキル公式仕様書（`v1.9.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、脳卒中（Mehrholz 2020）、パーキンソン病 FOG（Kim 2024 *Nature Medicine*）、CP 尖足/クラウチ歩行（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**インターフェース損失、Luo（2024）までの代謝効率系譜 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | ギャップ半径スケーリング、QDD/SEA 物理、**Näf（2019）**アライメント誤差分類、Atalante・WalkON Suit |
@@ -149,7 +149,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 ## 全テストスイートの実行
 
 ```bash
-# 10 スキル全ユニットテストを実行（61 件）
+# 10 スキル全ユニットテストを実行（62 件）
 for d in skills/*/scripts; do
   python3 -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -164,7 +164,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.8.0)
+├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.9.0)
 ├── .claude-plugin/plugin.json         # Claude Code マニフェスト
 ├── .codex-plugin/plugin.json          # OpenAI Codex マニフェスト
 ├── .github/workflows/ci.yml           # 自動 CI (Python 3.12 + Bun)
