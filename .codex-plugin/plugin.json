@@ -1,7 +1,7 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.11.0",
-  "description": "Complete 11-skill full-stack plugin with multi-terrain C1-blended codegen (Python/C++20/C99/ROS 2 + Gazebo Sim), patient anthropometry, 12-DOF complete-SCI URDF/MJCF, modular PCB/KiCad/Ngspice & electrical harness/E-Stop, offline HTML5 & real MuJoCo 3D simulator, and safe 3-layer Edge AI/LLM co-pilot & grounded clinical reporting.",
+  "version": "1.12.0",
+  "description": "Complete 13-skill full-stack plugin with multi-terrain C1-blended codegen (Python/C++20/C99/ROS 2 + Gazebo Sim), patient anthropometry, 12-DOF complete-SCI URDF/MJCF, modular PCB/KiCad/Ngspice & electrical harness/E-Stop, offline HTML5 & real MuJoCo 3D simulator, safe 3-layer Edge AI/LLM co-pilot & grounded clinical reporting, onboard RGB-D/stereo/ToF camera & vision perception, and HOCBF-shielded Sim-to-Real RL.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"
@@ -44,6 +44,12 @@
     "edge-ai",
     "guardrails",
     "voice-copilot",
+    "computer-vision",
+    "rgbd-camera",
+    "stair-detection",
+    "reinforcement-learning",
+    "sim-to-real",
+    "domain-randomization",
     "blender",
     "mujoco",
     "iec-80601-2-78",
@@ -56,8 +62,8 @@
   "onboardingSkill": "./skills/gait-robotics-algorithms/SKILL.md",
   "interface": {
     "displayName": "Gait Robotics Full-Stack Suite",
-    "shortDescription": "11-skill suite: 12-DOF SCI, multi-terrain, ROS 2, PCB/harness, MuJoCo & safe AI/LLM.",
-    "longDescription": "End-to-end 11-skill engineering suite with explicit patient anthropometry, multi-terrain (level/ramp/stair) C1-blended Python/C++20/C99/ROS 2 codegen, 12-DOF complete-SCI URDF/MJCF, modular PCB/KiCad/Ngspice & electrical harness/E-Stop design, offline HTML5 Canvas & real MuJoCo 3D simulator, and safe 3-layer Edge AI / LLM voice co-pilot guardrails & grounded clinical reporting.",
+    "shortDescription": "13-skill suite: 12-DOF SCI, vision/RGB-D, Sim-to-Real RL, ROS 2, PCB/harness & AI.",
+    "longDescription": "End-to-end 13-skill engineering suite with explicit patient anthropometry, multi-terrain (level/ramp/stair) C1-blended Python/C++20/C99/ROS 2 codegen, 12-DOF complete-SCI URDF/MJCF, onboard RGB-D/stereo/ToF camera & vision terrain perception, HOCBF-shielded Sim-to-Real RL with zero-heap C++20/C99 MLP export, modular PCB/KiCad/Ngspice & electrical harness/E-Stop design, offline HTML5 Canvas & real MuJoCo 3D simulator, and safe 3-layer Edge AI / LLM voice co-pilot guardrails & grounded clinical reporting.",
     "developerName": "JAICHANGPARK",
     "category": "Engineering",
     "capabilities": ["Read", "Write"],

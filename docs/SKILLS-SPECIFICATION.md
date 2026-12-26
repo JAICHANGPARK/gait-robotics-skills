@@ -2,7 +2,7 @@
 
 > **버전:** `v1.11.0` | **스킬 수:** 11종 풀스택 모듈 | **런타임:** Python 3 표준 라이브러리 전용 · Bun 내장 전용 (`bpy`/`mujoco`는 선택 사용) | **라이선스:** MIT
 
-본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 소프트웨어·ROS 2·기구/CAD·전장/펌웨어·모듈형 PCB·시스템 전장부·인터랙티브 웹/MuJoCo 시뮬레이션·안전한 3계층 AI/LLM·임상 검증까지 일관되게 개발하기 위한 **11종 에이전트 스킬 공식 명세서**입니다.
+본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 소프트웨어·ROS 2·기구/CAD·전장/펌웨어·모듈형 PCB·시스템 전장부·인터랙티브 웹/MuJoCo 시뮬레이션·안전한 3계층 AI/LLM·카메라/비전 인식·Sim-to-Real 강화학습·임상 검증까지 일관되게 개발하기 위한 **13종 에이전트 스킬 공식 명세서**입니다.
 
 ---
 
@@ -11,9 +11,9 @@
 ### 1.1 크로스 에이전트 매니페스트
 | 에이전트 | 매니페스트 경로 | 버전 |
 | :--- | :--- | :---: |
-| Google Antigravity | [`plugin.json`](../plugin.json) | `1.11.0` |
-| Claude Code | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.11.0` |
-| OpenAI Codex | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.11.0` |
+| Google Antigravity | [`plugin.json`](../plugin.json) | `1.12.0` |
+| Claude Code | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.12.0` |
+| OpenAI Codex | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.12.0` |
 
 ### 1.2 단위계 및 좌표계 규약 (SI & REP-103)
 - **내부 단위계:** SI 단위(`m`, `kg`, `s`, `rad`, `Nm`, `A`, `V`, `W`)만 사용하며 도(`deg`) 변환은 UI/리포트 경계에서만 수행합니다.
@@ -46,6 +46,8 @@ flowchart TD
   S9["9. gait-robot-validation-regulatory (HIL / ISO 14971 FMEA / MCID 임상)"]
   S10["10. gait-robot-interactive-simulator (오프라인 웹 Canvas / MuJoCo 3D 검증)"]
   S11["11. gait-robot-ai-llm-integration (3계층 Edge AI / LLM 가드레일 / SOAP 리포트)"]
+  S12["12. gait-robot-vision-perception (RGB-D/스테레오/ToF 카메라 / 계단·경사·장애물 인식)"]
+  S13["13. gait-robot-rl-sim2real (Sim-to-Real RL / DR / HOCBF 실드 / C++20·C99 MLP)"]
 
   S1 -->|"Rancho 기준곡선 / 환자 치수 / JSON"| S2
   S1 -->|"완전마비 12-DOF 토크·치수"| S4
@@ -66,7 +68,7 @@ flowchart TD
 
 ---
 
-## 3. 11종 스킬 마스터 요약 매트릭스
+## 3. 13종 스킬 마스터 요약 매트릭스
 
 | # | Skill ID | 담당 레이어 | 대상 질환 / 플랫폼 | 실행 스크립트 수 | 단위 테스트 수 |
 | :-: | :--- | :--- | :--- | :-: | :-: |
@@ -81,7 +83,9 @@ flowchart TD
 | 9 | [`gait-robot-validation-regulatory`](../skills/gait-robot-validation-regulatory/SKILL.md) | HIL·ISO 14971 FMEA·규제·MCID 임상 | 인허가·임상시험 전 게이트 | 2 | 3 |
 | 10 | [`gait-robot-interactive-simulator`](../skills/gait-robot-interactive-simulator/SKILL.md) | 오프라인 HTML5 웹·MuJoCo 3D 검증 | 6대 보행장애·완전마비 시각화/외란 | 2 | 3 |
 | 11 | [`gait-robot-ai-llm-integration`](../skills/gait-robot-ai-llm-integration/SKILL.md) | 3계층 Edge AI/LLM·가드레일·리포트 | 의도/FOG/비전/음성 코파일럿/SOAP | 2 | 5 |
-| **합계** | **11 Full-Stack Skills** | **SW → ROS 2 → CAD → FW → PCB → 전장 → Sim → AI/LLM → V&V** | **임상 재활 + 일상 경량** | **28 (Py 27 + TS 1)** | **68 Py + 6 TS** |
+| 12 | [`gait-robot-vision-perception`](../skills/gait-robot-vision-perception/SKILL.md) | 카메라·깊이 비전·지형/장애물 인식 | RGB-D/스테레오/ToF, 계단/경사/프라이버시 | 2 | 5 |
+| 13 | [`gait-robot-rl-sim2real`](../skills/gait-robot-rl-sim2real/SKILL.md) | Sim-to-Real RL·DR·HOCBF 안전 실드 | 잔차 정책, NaN/워치독, C++20/C99 MLP | 2 | 3 |
+| **합계** | **13 Full-Stack Skills** | **SW → ROS 2 → CAD → FW → PCB → 전장 → Sim → AI/LLM → Vision → RL → V&V** | **임상 재활 + 일상 경량** | **32 (Py 31 + TS 1)** | **78 Py + 6 TS** |
 
 ---
 
@@ -195,16 +199,34 @@ flowchart TD
 - **실행 스크립트:** [`llm_safety_guardrail.py`](../skills/gait-robot-ai-llm-integration/scripts/llm_safety_guardrail.py), [`edge_ai_and_clinical_report.py`](../skills/gait-robot-ai-llm-integration/scripts/edge_ai_and_clinical_report.py)
 - **검증 테스트:** [`test_ai_llm_integration.py`](../skills/gait-robot-ai-llm-integration/scripts/test_ai_llm_integration.py) (5 Py)
 
+### 4.12 Skill 12 — `gait-robot-vision-perception`
+- **진입 문서:** [`skills/gait-robot-vision-perception/SKILL.md`](../skills/gait-robot-vision-perception/SKILL.md)
+- **트리거 및 범위:** 로봇 장착 RGB-D/스테레오/ToF 카메라 선정·마운팅·REP-103 광학 프레임, 핀홀 깊이 역투영 및 지형/계단/경사/바닥 장애물 선행 인식, 3프레임 히스테리시스·신뢰도(`≥ 0.80`)·`complete_sci` 계단 확인·`> 200 ms` IMU/FSR 폴백, 하향 틸트(`-30° ~ -45°`) 프라이버시 설계.
+- **주요 입력:** `--preset`, `--mount`, `--pitch-deg`, `--height`, `--emit-xml`, `--scene`, `--depth-json`, `--impairment`, `--demo`.
+- **주요 출력:** 카메라 FOV/사각지대/프라이버시 JSON + URDF/MJCF XML 스니펫, 7개 지형 분석 JSON, `VisionTerrainSupervisor` 안전 결정 JSON.
+- **레퍼런스 (3종):** [`01-camera-selection-mounting-and-calibration.md`](../skills/gait-robot-vision-perception/references/01-camera-selection-mounting-and-calibration.md), [`02-depth-terrain-stairs-obstacles-and-fusion.md`](../skills/gait-robot-vision-perception/references/02-depth-terrain-stairs-obstacles-and-fusion.md), [`03-ros2-vision-pipeline-and-edge-budget.md`](../skills/gait-robot-vision-perception/references/03-ros2-vision-pipeline-and-edge-budget.md)
+- **실행 스크립트:** [`camera_mount_and_fov_designer.py`](../skills/gait-robot-vision-perception/scripts/camera_mount_and_fov_designer.py), [`vision_terrain_analyzer.py`](../skills/gait-robot-vision-perception/scripts/vision_terrain_analyzer.py)
+- **검증 테스트:** [`test_vision_perception.py`](../skills/gait-robot-vision-perception/scripts/test_vision_perception.py) (5 Py)
+
+### 4.13 Skill 13 — `gait-robot-rl-sim2real`
+- **진입 문서:** [`skills/gait-robot-rl-sim2real/SKILL.md`](../skills/gait-robot-rl-sim2real/SKILL.md)
+- **트리거 및 범위:** Sim-to-Real 강화학습 환경/보상 설계, 환자·연조직 pHRI·액추에이터·지형 Domain Randomization, Layer-0 Ames HOCBF + `NaN`/워치독 안전 실드, 동결 가중치(Locked Weights) Zero-heap C++20/C99 MLP 내보내기.
+- **주요 입력:** `--profile {complete_sci_12dof,incomplete_qdd_6dof,lightweight_hip_2dof}`, `--episodes`, `--out-dir`, `--demo`.
+- **주요 출력:** `rl_training_config.json`, 3-시나리오 스트레스 리포트(`nominal_walk`, `severe_dr_push`, `adversarial_rl_spike`), `rl_shielded_policy.hpp`, `rl_shielded_policy.h`.
+- **레퍼런스 (3종):** [`01-sim2real-rl-architecture-and-rewards.md`](../skills/gait-robot-rl-sim2real/references/01-sim2real-rl-architecture-and-rewards.md), [`02-domain-randomization-and-phri-gap.md`](../skills/gait-robot-rl-sim2real/references/02-domain-randomization-and-phri-gap.md), [`03-hocbf-shielded-deployment-and-embedded-export.md`](../skills/gait-robot-rl-sim2real/references/03-hocbf-shielded-deployment-and-embedded-export.md)
+- **실행 스크립트:** [`rl_env_and_dr_builder.py`](../skills/gait-robot-rl-sim2real/scripts/rl_env_and_dr_builder.py), [`rl_policy_shield_and_export.py`](../skills/gait-robot-rl-sim2real/scripts/rl_policy_shield_and_export.py)
+- **검증 테스트:** [`test_rl_sim2real.py`](../skills/gait-robot-rl-sim2real/scripts/test_rl_sim2real.py) (3 Py, 라이브 C++20/C99 컴파일 포함)
+
 ---
 
 ## 5. 마스터 검증 합격 기준 (Acceptance Gates)
 
 | 게이트 | 검증 명령 | 합격 기준 |
 | :--- | :--- | :--- |
-| 구문 컴파일 | `python3 -m py_compile <all .py>` | **40개 파일**, 오류 `0` |
-| Python 단위 테스트 | `python3 -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **11개 스킬 68/68 PASS** |
+| 구문 컴파일 | `python3 -m py_compile <all .py>` | **46개 파일**, 오류 `0` |
+| Python 단위 테스트 | `python3 -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **13개 스킬 78/78 PASS** |
 | TypeScript 브리지 | `bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test` | **6/6 PASS** |
 | C++20/C99 라이브 컴파일 | `test_active_control.py`, `test_ros2_integration.py`, `test_generator.py` (`clang++`/`clang` 존재 시) | `-Wall -Wextra -Werror` 통과 및 런타임 어서션 성공 |
-| 매니페스트 & 링크 | JSON 파싱, `SKILL.md` frontmatter(11종), 상대 링크 검사 | 깨진 링크 `0`, 모든 매니페스트 `version: 1.11.0` |
+| 매니페스트 & 링크 | JSON 파싱, `SKILL.md` frontmatter(13종), 상대 링크 검사 | 깨진 링크 `0`, 모든 매니페스트 `version: 1.12.0` |
 
 > **의료·규제 안내:** 본 명세서의 모든 산출물은 **교육·연구·시뮬레이션·초기 프로토타이핑 목적**입니다. 실제 인체 착용 및 상용화 전에는 공인 시험소 **IEC 60601-1 / 60601-1-2 / 80601-2-78 / IEC 62133-2 / ISO 13482** 검증, IRB 임상시험 및 규제 당국(식약처/FDA/CE MDR) 인허가가 필수입니다.

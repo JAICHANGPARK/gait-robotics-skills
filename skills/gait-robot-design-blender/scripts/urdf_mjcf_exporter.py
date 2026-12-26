@@ -131,6 +131,8 @@ def generate_urdf(
     mode: str = "incomplete_qdd",
     include_ros2_control: bool = False,
     dof_mode: str = "6dof",
+    include_camera: bool = False,
+    camera_mount: str = "pelvis_front",
     **anthro_overrides: float | None,
 ) -> str:
     a = compute_anthropometry(height_m, mass_kg, mode, dof_mode=dof_mode, **anthro_overrides)
@@ -257,6 +259,39 @@ def generate_urdf(
         ])
         joint_records.append((f"{side}_ankle_pitch", eff["ankle"]))
 
+    if include_camera:
+        cam_x, cam_z, down_rad = (0.085, 0.020, 0.6109) if camera_mount == "pelvis_front" else (0.095, 0.300, 0.6981)
+        parts.extend([
+            '  <joint name="ego_rgbd_cam_joint" type="fixed">',
+            '    <parent link="pelvis"/><child link="ego_rgbd_cam_link"/>',
+            f'    <origin xyz="{cam_x:.4f} 0 {cam_z:.4f}" rpy="0 {down_rad:.4f} 0"/>',
+            '  </joint>',
+            '  <link name="ego_rgbd_cam_link">',
+            '    <inertial><origin xyz="0 0 0"/><mass value="0.072"/>',
+            '      <inertia ixx="0.000010" ixy="0" ixz="0" iyy="0.000010" iyz="0" izz="0.000010"/></inertial>',
+            '    <visual><geometry><box size="0.025 0.090 0.025"/></geometry></visual>',
+            '  </link>',
+            '  <joint name="ego_rgbd_cam_optical_joint" type="fixed">',
+            '    <parent link="ego_rgbd_cam_link"/><child link="ego_rgbd_cam_optical_frame"/>',
+            '    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>',
+            '  </joint>',
+            '  <link name="ego_rgbd_cam_optical_frame"/>',
+        ])
+        if include_ros2_control:
+            parts.extend([
+                '  <gazebo reference="ego_rgbd_cam_link">',
+                '    <sensor name="ego_rgbd_cam" type="rgbd_camera">',
+                '      <update_rate>30</update_rate>',
+                '      <camera>',
+                '        <horizontal_fov>1.5184</horizontal_fov>',
+                '        <image><width>640</width><height>480</height><format>R8G8B8</format></image>',
+                '        <clip><near>0.25</near><far>4.0</far></clip>',
+                '      </camera>',
+                '      <topic>/camera</topic>',
+                '    </sensor>',
+                '  </gazebo>',
+            ])
+
     if include_ros2_control:
         parts.extend([
             '  <ros2_control name="GaitExoSystem" type="system">',
@@ -286,10 +321,12 @@ def generate_mjcf(
     dof_mode: str = "6dof",
     terrain: str = "flat",
     include_phri: bool = True,
+    include_camera: bool = False,
+    camera_mount: str = "pelvis_front",
     **anthro_overrides: float | None,
 ) -> str:
-    if terrain not in ("flat", "slope", "uneven"):
-        raise ValueError("terrain must be 'flat', 'slope', or 'uneven'")
+    if terrain not in ("flat", "slope", "uneven", "stairs"):
+        raise ValueError("terrain must be 'flat', 'slope', 'uneven', or 'stairs'")
     a = compute_anthropometry(height_m, mass_kg, mode, dof_mode=dof_mode, **anthro_overrides)
     pw, lt, ls, lf, fw, ah = (
         a["pelvis_width_m"], a["thigh_len_m"], a["shank_len_m"],
@@ -324,6 +361,10 @@ def generate_mjcf(
         lines.append('    <geom name="bump_1" type="box" pos="0.65 0 0.009" size="0.12 0.6 0.009" friction="1.0 0.01 0.0001"/>')
         lines.append('    <geom name="bump_2" type="box" pos="1.15 0 0.009" size="0.14 0.6 0.009" friction="1.0 0.01 0.0001"/>')
         lines.append('    <geom name="bump_3" type="box" pos="1.65 0 0.009" size="0.12 0.6 0.009" friction="1.0 0.01 0.0001"/>')
+    elif terrain == "stairs":
+        lines.append('    <geom name="stair_step_1" type="box" pos="1.04 0 0.085" size="0.14 0.60 0.085" friction="1.0 0.01 0.0001" rgba="0.72 0.76 0.82 1.0"/>')
+        lines.append('    <geom name="stair_step_2" type="box" pos="1.32 0 0.170" size="0.14 0.60 0.170" friction="1.0 0.01 0.0001" rgba="0.58 0.66 0.78 1.0"/>')
+        lines.append('    <geom name="stair_step_3" type="box" pos="1.75 0 0.255" size="0.29 0.60 0.255" friction="1.0 0.01 0.0001" rgba="0.45 0.56 0.72 1.0"/>')
 
     lines.extend([
         f'    <body name="pelvis" pos="0 0 {pelvis_z0:.4f}">',
@@ -332,6 +373,12 @@ def generate_mjcf(
         f'      <inertial pos="0 0 0" mass="{m["pelvis"]:.3f}" diaginertia="{p_ixx} {p_iyy} {p_izz}"/>',
         f'      <geom name="pelvis_geom" type="box" size="0.07 {(pw + 0.08) * 0.5:.4f} 0.06"/>',
     ])
+    if include_camera:
+        cam_x, cam_z, s_d, c_d = (0.085, 0.020, 0.5736, 0.8192) if camera_mount == "pelvis_front" else (0.095, 0.300, 0.6428, 0.7660)
+        lines.extend([
+            f'      <geom name="ego_rgbd_cam_geom" type="box" pos="{cam_x:.4f} 0 {cam_z:.4f}" size="0.013 0.045 0.013" rgba="0.12 0.14 0.18 1.0"/>',
+            f'      <camera name="ego_rgbd_cam" pos="{cam_x + 0.015:.4f} 0 {cam_z:.4f}" xyaxes="0 -1 0 {s_d:.4f} 0 {c_d:.4f}" fovy="58"/>',
+        ])
 
     if include_phri:
         torso_h = 0.288 * height_m
@@ -446,8 +493,10 @@ def main() -> None:
     parser.add_argument("--ankle-height", type=float, default=None)
     parser.add_argument("--mode", choices=["incomplete_qdd", "complete_sci"], default="incomplete_qdd")
     parser.add_argument("--dof-mode", choices=["6dof", "12dof"], default="6dof")
-    parser.add_argument("--terrain", choices=["flat", "slope", "uneven"], default="flat")
+    parser.add_argument("--terrain", choices=["flat", "slope", "uneven", "stairs"], default="flat")
     parser.add_argument("--no-phri", action="store_true", help="Disable human torso & soft-tissue pHRI cuff compliance in MJCF")
+    parser.add_argument("--include-camera", action="store_true", help="Attach onboard RGB-D camera to URDF/Gazebo/MJCF")
+    parser.add_argument("--camera-mount", choices=["pelvis_front", "chest_sternum"], default="pelvis_front")
     parser.add_argument("--out-dir", type=str, default=None)
     parser.add_argument("--ros2-control", action="store_true")
     parser.add_argument("--demo", action="store_true")
@@ -462,8 +511,14 @@ def main() -> None:
         "ankle_height_m": args.ankle_height,
     }
     anthro = compute_anthropometry(args.height, args.mass, args.mode, dof_mode=args.dof_mode, **overrides)
-    urdf_xml = generate_urdf(args.height, args.mass, args.mode, include_ros2_control=args.ros2_control, dof_mode=args.dof_mode, **overrides)
-    mjcf_xml = generate_mjcf(args.height, args.mass, args.mode, dof_mode=args.dof_mode, terrain=args.terrain, include_phri=not args.no_phri, **overrides)
+    urdf_xml = generate_urdf(
+        args.height, args.mass, args.mode, include_ros2_control=args.ros2_control,
+        dof_mode=args.dof_mode, include_camera=args.include_camera, camera_mount=args.camera_mount, **overrides,
+    )
+    mjcf_xml = generate_mjcf(
+        args.height, args.mass, args.mode, dof_mode=args.dof_mode, terrain=args.terrain,
+        include_phri=not args.no_phri, include_camera=args.include_camera, camera_mount=args.camera_mount, **overrides,
+    )
 
     urdf_root = ET.fromstring(urdf_xml)
     mjcf_root = ET.fromstring(mjcf_xml)

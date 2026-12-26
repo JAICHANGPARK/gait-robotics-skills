@@ -75,6 +75,7 @@ def generate_ros2_package(
     out_dir: str | pathlib.Path,
     mode: str = "incomplete_qdd",
     package_name: str = "gait_exo_ros2_control",
+    include_vision: bool = False,
 ) -> Dict:
     """Emit all ROS 2 package files into out_dir and return summary metadata."""
     if mode not in ("incomplete_qdd", "complete_sci"):
@@ -111,7 +112,7 @@ def generate_ros2_package(
   <depend>rclcpp_lifecycle</depend>
   <depend>realtime_tools</depend>
   <depend>std_msgs</depend>
-
+{('  <depend>sensor_msgs</depend>' + chr(10)) if include_vision else ''}
   <exec_depend>rosidl_default_runtime</exec_depend>
   <exec_depend>controller_manager</exec_depend>
   <exec_depend>joint_state_broadcaster</exec_depend>
@@ -119,6 +120,7 @@ def generate_ros2_package(
   <exec_depend>xacro</exec_depend>
   <exec_depend>ros_gz_sim</exec_depend>
   <exec_depend>gz_ros2_control</exec_depend>
+{('  <exec_depend>image_transport</exec_depend>' + chr(10)) if include_vision else ''}
 
   <member_of_group>rosidl_interface_packages</member_of_group>
 
@@ -667,6 +669,12 @@ string message
 </sdf>
 """
 
+    vision_bridge_args = (
+        '"/camera/image_raw@sensor_msgs/msg/Image[gz.msgs.Image", '
+        '"/camera/depth_image@sensor_msgs/msg/Image[gz.msgs.Image", '
+        '"/camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo", '
+        if include_vision else ""
+    )
     gazebo_launch_py = f"""from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
@@ -695,7 +703,7 @@ def generate_launch_description():
         gz_sim,
         Node(package="robot_state_publisher", executable="robot_state_publisher", parameters=[robot_description, {{"use_sim_time": True}}]),
         Node(package="ros_gz_sim", executable="create", arguments=["-topic", "robot_description", "-name", "gait_exo", "-z", "0.95"]),
-        Node(package="ros_gz_bridge", executable="parameter_bridge", arguments=["/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock"]),
+        Node(package="ros_gz_bridge", executable="parameter_bridge", arguments=["/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock", {vision_bridge_args}]),
         Node(package="controller_manager", executable="spawner", arguments=["joint_state_broadcaster", "--controller-manager-timeout", "30"]),
         Node(package="controller_manager", executable="spawner", arguments=["gait_active_controller", "--controller-manager-timeout", "30"]),
     ])
@@ -718,6 +726,25 @@ def generate_launch_description():
         msg / "GaitTelemetry.msg": telemetry_msg,
         srv / "SetAssistMode.srv": assist_srv,
     }
+    if include_vision:
+        files[cfg / "vision_perception.yaml"] = f"""# Layer 1 Onboard RGB-D Vision Perception Config ({mode})
+# Safety invariant: NEVER outputs raw motor torques; > 200 ms falls back to Layer 0 IMU + FSR.
+vision_perception:
+  ros__parameters:
+    camera_frame: ego_rgbd_cam_optical_frame
+    mount: pelvis_front
+    pitch_deg: -35.0
+    rate_hz: 30.0
+    qos_reliability: best_effort
+    qos_depth: 1
+    min_confidence: 0.80
+    hysteresis_frames: 3
+    watchdog_timeout_ms: 200.0
+    obstacle_stop_dist_m: 0.70
+    require_confirm_for_stairs: {"true" if mode == "complete_sci" else "false"}
+    fallback_source: imu_fsr_nominal
+    privacy_save_raw_video: false
+"""
     for path, content in files.items():
         path.write_text(content, encoding="utf-8")
 
@@ -735,16 +762,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate ROS 2 ros2_control C++20 package")
     parser.add_argument("--mode", choices=["incomplete_qdd", "complete_sci"], default="incomplete_qdd")
     parser.add_argument("--package-name", type=str, default="gait_exo_ros2_control")
+    parser.add_argument("--include-vision", action="store_true", help="Include RGB-D vision config, deps & ros_gz_bridge topics")
     parser.add_argument("--out-dir", type=str, default=None)
     parser.add_argument("--demo", action="store_true")
     args = parser.parse_args()
 
     if args.out_dir:
-        res = generate_ros2_package(args.out_dir, args.mode, args.package_name)
+        res = generate_ros2_package(args.out_dir, args.mode, args.package_name, include_vision=args.include_vision)
         print(json.dumps(res, indent=2))
     elif args.demo:
         with tempfile.TemporaryDirectory() as tmp:
-            res = generate_ros2_package(pathlib.Path(tmp) / args.package_name, args.mode, args.package_name)
+            res = generate_ros2_package(pathlib.Path(tmp) / args.package_name, args.mode, args.package_name, include_vision=args.include_vision)
             res["out_dir"] = "<tempdir>"
             print(json.dumps(res, indent=2))
     else:

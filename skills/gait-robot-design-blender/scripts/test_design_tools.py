@@ -168,6 +168,19 @@ class TestUrdfMjcfExporter(unittest.TestCase):
                 geom_names = {g.attrib.get("name") for g in mj_root.findall(".//geom")}
                 self.assertIn(expect_geom, geom_names)
 
+    def test_camera_and_stairs_export(self) -> None:
+        urdf_xml = generate_urdf(1.72, 70.0, "complete_sci", include_ros2_control=True, dof_mode="12dof", include_camera=True, camera_mount="pelvis_front")
+        urdf_root = ET.fromstring(urdf_xml)
+        self.assertIsNotNone(urdf_root.find(".//link[@name='ego_rgbd_cam_optical_frame']"))
+        self.assertIsNotNone(urdf_root.find(".//sensor[@name='ego_rgbd_cam']"))
+
+        mjcf_xml = generate_mjcf(1.72, 70.0, "complete_sci", dof_mode="12dof", terrain="stairs", include_camera=True, camera_mount="pelvis_front")
+        mj_root = ET.fromstring(mjcf_xml)
+        self.assertIsNotNone(mj_root.find(".//camera[@name='ego_rgbd_cam']"))
+        geom_names = {g.attrib.get("name") for g in mj_root.findall(".//geom")}
+        for step in ("stair_step_1", "stair_step_2", "stair_step_3", "ego_rgbd_cam_geom"):
+            self.assertIn(step, geom_names)
+
 
 class TestBlenderGenerator(unittest.TestCase):
     def test_dry_run_spec_consistency(self) -> None:

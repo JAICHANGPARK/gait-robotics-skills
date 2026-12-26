@@ -26,3 +26,9 @@ These rules apply whenever the `gait-robotics-skills` plugin is active.
 
 7. **AI & LLM Supervisory Safety Boundary**
    - Never place LLMs/VLMs inside `1 kHz` real-time loops or raw motor-torque paths. Enforce 3-layer isolation (Layer 0 deterministic safety, Layer 1 Edge AI/RL wrapped inside Ames HOCBF + SafetySupervisor, Layer 2 bounded supervisory JSON tool calls validated by deterministic delta/permission/prompt-injection guardrails). Guarantee fail-independent walking if Layer 2 times out or disconnects, and compute clinical metrics deterministically before generating LLM report prose.
+
+8. **Onboard Camera & Vision Safety / Privacy-by-Design**
+   - Keep RGB-D/stereo/ToF vision strictly in **Layer 1 (`15–30 Hz`)**; never generate raw motor torques directly from pixels or depth maps. Require confidence gating (`>= 0.80`), temporal hysteresis (`>= 3` consistent frames), `complete_sci` stair confirmation, and automatic fallback to **Layer 0 IMU + foot FSR nominal gait** on glare, occlusion, or frame timeouts (`> 200 ms`). Mount cameras pitched downward (`-30°` to `-45°`) so bystander faces stay out of frame, process depth locally in RAM, and never upload raw video.
+
+9. **Safe Sim-to-Real RL Policy Shielding & Locked-Weights Deployment**
+   - Run neural RL policies strictly in **Layer 1 (`50–200 Hz`)** outputting bounded residual corrections wrapped inside **Layer 0 (`1 kHz`)** deterministic safety (**Ames HOCBF** ROM clamp, `NaN`/`Inf` guard, inference watchdog `≤ 15 ms`, slew-rate limit, hard peak torque clamp). Deploy **locked, frozen weights** with zero heap allocation (`std::array` / static C99 arrays) — never allow unsupervised online RL weight mutation during human wear.

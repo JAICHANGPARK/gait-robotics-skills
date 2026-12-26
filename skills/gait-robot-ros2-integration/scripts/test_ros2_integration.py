@@ -28,6 +28,17 @@ class TestROS2Integration(unittest.TestCase):
                 yaml_text = (pkg / "config/controllers.yaml").read_text(encoding="utf-8")
                 self.assertIn(f"left_hip_pitch: {expected_hip_max}", yaml_text)
 
+    def test_generate_with_vision_enabled(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            pkg = pathlib.Path(tmp) / "gait_exo_ros2_control"
+            gen = generate_ros2_package(pkg, mode="complete_sci", include_vision=True)
+            self.assertEqual(gen["files_generated"], 16)
+            self.assertTrue((pkg / "config/vision_perception.yaml").exists())
+            val = validate_ros2_package(pkg)
+            self.assertTrue(val["all_ok"], f"Vision package validation failed: {val}")
+            gz_launch = (pkg / "launch/gazebo_sim.launch.py").read_text(encoding="utf-8")
+            self.assertIn("/camera/depth_image", gz_launch)
+
 
 if __name__ == "__main__":
     unittest.main()
