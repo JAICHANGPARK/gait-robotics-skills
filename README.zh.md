@@ -52,7 +52,7 @@
   <img src="assets/demo_motor_actuator_driver.gif" alt="真实 OpenCASCADE B-Rep ASM-200A 中空轴 QDD 执行器（102 实体）· 交叉滚子轴承 · 行星齿轮 · FOC 驱动板" width="840" />
 </p>
 <p align="center">
-  <sub><strong>真实 B-Rep 中空轴 QDD 执行器（<code>asm200_qdd_joint_actuator.step</code> · Build123d / OpenCASCADE + Blender 5.3 PBR）</strong>：<strong><code>102</code> 个有效实体</strong>（<code>24</code> 散热鳍片 · <code>RB9016</code> ±45° 交叉滚子 · <code>Z=54/30/12</code> 行星 · <code>PCD52</code> <code>M5</code>+<code>Ø4</code> 销 · <code>2× Ti-6Al-4V</code> 限位 · <code>24 V</code> 抱闸 · <code>JointRing-6L</code>）+ <strong>40 kHz SVPWM</strong>。</sub>
+  <sub><strong>真实 B-Rep 中空轴 QDD 执行器（<code>asm200_qdd_joint_actuator.step</code> · Build123d / OpenCASCADE + Blender 5.3 PBR）</strong>：<strong><code>108</code> 个有效实体</strong>（<code>24</code> 散热鳍片 · <code>THK RB6013</code> ±45° 交叉滚子 · <code>2段 9.75:1</code> 行星 · <code>PCD52</code> <code>M5</code>+<code>Ø4</code> 销 · <code>2× Ti-6Al-4V</code> 限位 · <code>24 V</code> 抱闸 · <code>JointRing-6L</code>）+ <strong>40 kHz SVPWM</strong>。</sub>
 </p>
 
 <p align="center">
@@ -81,10 +81,10 @@
 > 审计: [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) · 电池/BMS/充电: [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · 线束: [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · 通信SI: [COMM_BUS_AND_HARNESS_SPEC.ko.md](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md)
 
 <p align="center">
-  <img src="assets/exo_joint_ring_6l_kelvin_studio.png" alt="JointRing-6L 中空关节电机驱动 6L 3oz 3D PCB (106 FPs, OD94/ID26)" width="880" />
+  <img src="assets/exo_joint_ring_6l_kelvin_studio.png" alt="JointRing-6L 中空关节电机驱动 6L 2oz/1oz 3D PCB (106 FPs, OD94/ID26, min 0.13mm)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>JointRing-6L</code> 关节驱动电机驱动板 PCB（12关节通用 · <code>OD 94 / ID 26 mm</code> · 6L 3 oz · <code>106 FPs</code> · 0 DRC / 0 ERC）</strong>：<code>DRV8353RS</code> + <code>6× IPT015N10N5</code> + <strong><code>AS5047P</code></strong> + <strong><code>ICM-42688-P</code></strong> + <code>3× RC 吸收</code> + <code>5 V Pi 滤波</code>。</sub>
+  <sub><strong><code>JointRing-6L</code> 关节驱动电机驱动板 PCB（12关节通用 · <code>OD 94 / ID 26 mm</code> · 6L 2oz/1oz 混合 · <code>min 0.13 mm</code> · <code>106 FPs</code> · 0 DRC / 0 Unc）</strong>：<code>DRV8353RS</code> + <code>6× IPT015N10N5</code> + <strong><code>AS5047P</code></strong> + <strong><code>ICM-42688-P</code></strong> + <code>3× RC 吸收</code> + <code>5 V Pi 滤波</code>。</sub>
 </p>
 
 <p align="center">
@@ -156,7 +156,7 @@
   <img src="assets/hardware_frame_drawings_and_bom.png" alt="硬件框架与4部位调节机构 CAD 图纸板（5种零干涉 B-Rep STEP）" width="880" />
 </p>
 <p align="center">
-  <sub><strong>硬件框架与4部位调节机构 CAD 图纸板（<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>）</strong>：OpenCASCADE <code>.STEP</code> 5种（<code>ASM-100/200A/300/400/500</code> · <strong><code>328</code> 实体 · 零干涉</strong>）— 骨盆 <code>310–430</code> · 大腿 <code>360–480</code> · 小腿 <code>340–460</code> · 鞋 <code>220–300</code> / 踝高 <code>65–95</code> / 宽 <code>85–112 mm</code>。</sub>
+  <sub><strong>硬件框架与4部位调节机构 CAD 图纸板（<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>）</strong>：OpenCASCADE <code>.STEP</code> 5种（<code>ASM-100/200A/300/400/500</code> · <strong><code>347</code> 实体 · <code>3,586</code> 面 · 零干涉</strong>）— 骨盆 <code>310–430</code> · 大腿 <code>360–480</code> · 小腿 <code>340–460</code> · 鞋 <code>220–300</code> / 踝高 <code>65–95</code> / 宽 <code>85–112 mm</code>。</sub>
 </p>
 
 #### 12-DOF 临床外骨骼 ISO 128 / 5457 / 7200 工程图纸集（`Exo12DOF_ISO_Drawing_Pack.pdf`，8 张）
@@ -177,7 +177,7 @@
   <img src="assets/exo12dof_iso_sheet5_motor_gears.png" alt="12-DOF ISO 128 Sheet 5 电机内部·24V抱闸·中空渐开线齿轮 Z=30/12/54 (EXO-MOT-501)" width="880" />
 </p>
 <p align="center">
-  <img src="assets/exo12dof_iso_sheet6_bearings_fasteners.png" alt="12-DOF ISO 128 Sheet 6 RB9016·6806-2RS 轴承与 ISO 4762/Nord-Lock (EXO-BRG-601)" width="880" />
+  <img src="assets/exo12dof_iso_sheet6_bearings_fasteners.png" alt="12-DOF ISO 128 Sheet 6 历史轴承图纸 (Rev 4.0 已升级为 THK RB6013/RB3510)" width="880" />
 </p>
 <p align="center">
   <img src="assets/exo12dof_cover_exploded_drawing.png" alt="12-DOF ISO 128 Sheet 7 外壳爆炸图 (EXO-COV-701)" width="880" />
@@ -228,7 +228,7 @@
   <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="真实 OpenCASCADE B-Rep 1,981 零件穿戴式外骨骼调节机构与 ASM-100 IP54 骨盆爆炸图" width="840" />
 </p>
 <p align="center">
-  <sub><strong>真实 B-Rep 穿戴式外骨骼 &amp; 1,981 零件主 eBOM（<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>）</strong>：<strong><code>7</code> 大模块 · <code>157</code> 料号 · 共 <code>1,981</code> 零件（ISO 紧固件 <code>1,004</code> 个）· <code>26.41 kg</code></strong> · <strong><code>155–195 cm</code> 三轴伸缩</strong> + <code>ASM-100</code> <code>PC/ABS</code> IP54 骨盆爆炸图。</sub>
+  <sub><strong>真实 B-Rep 穿戴式外骨骼 &amp; 1,981 零件主 eBOM（<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>）</strong>：<strong><code>7</code> 大模块 · <code>157</code> 料号 · 共 <code>1,981</code> 零件（ISO 紧固件 <code>1,004</code> 个）· <code>27.86 kg</code></strong> · <strong><code>155–195 cm</code> 三轴伸缩</strong> + <code>ASM-100</code> <code>PC/ABS</code> IP54 骨盆爆炸图。</sub>
 </p>
 
 <p align="center">
@@ -245,12 +245,12 @@
   <sub><strong>机载 RGB-D 相机与楼梯深度识别</strong>：第三人称 + <code>ego_rgbd_cam</code> RGB + 深度 — <code>stair_ascent (94%)</code>, <code>踏步高 0.17 m</code>, <code>距离 0.89 m</code></sub>
 </p>
 
-### 超轻量日常助行髋部机器人（`GaitLite-W1` Rev 2.0 · `1.92 kg` Factory-DFM）
+### 超轻量日常助行髋部机器人（`GaitLite-W1` Rev 4.0 · `2.32 kg` 实测质量 · `6S1P 21700` + `RB3510`）
 
 > 详细设计文档（韩语）：**[docs/GAITLITE_W1_DESIGN_SPEC.ko.md](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)**
 
 <p align="center">
-  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 Rev 2.0 超轻量 1.92 kg 日常助行髋部外骨骼" width="840" />
+  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 实测 2.32 kg 日常助行髋部外骨骼" width="840" />
 </p>
 <p align="center">
   <img src="assets/lightweight_hip_manufacturing_drawings.png" alt="GaitLite-W1 Rev 2.0 剖面制造图与 BOM" width="880" />

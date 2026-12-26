@@ -1,11 +1,11 @@
 # 웨어러블 보행재활 외골격 상세 CAD 설계서 (v2.0)
 
 > 대상 시스템: **12-DOF 임상 보행재활 외골격 (환자 신장 `155–195 cm` · 체중 `45–100 kg` · 신발 `EU 35–46` 대응)**  
-> 검증 커널: **OpenCASCADE 7.9.3 (`build123d 0.12.0`) B-Rep `.STEP` 5종 · 총 `328` 솔리드 · `2,897` 면 · 간섭(충돌) `0`쌍 (`5/5 interference_free=True`)**  
-> 연계 BOM: `master_assembly_ebom.json` (`$SCRATCH/heavy-sci-100kg-robot/hardware/master_assembly_cad/master_assembly_ebom.json`) (`7` 모듈, `157` 고유 품번, **`1,981` 물리 부품**, **`1,004` ISO 체결류**, 총 질량 `26.41 kg`)  
+> 검증 커널: **OpenCASCADE 7.9.3 (`build123d 0.12.0`) B-Rep `.STEP` 5종 · 총 `347` 솔리드 · `3,586` 면 · 유효하지 않은 솔리드 `0`개 · 배터리-쉘 간섭 `0.0 mm³` (`5/5 valid=True`)**  
+> 연계 BOM: `master_assembly_ebom.json` (`$SCRATCH/heavy-sci-100kg-robot/hardware/master_assembly_cad/master_assembly_ebom.json`) (`7` 모듈, `157` 고유 품번, **`1,981` 물리 부품**, **`1,004` ISO 체결류**, 총 질량 **`27.86 kg`**)  
 > 도면 플레이트: [`hardware_frame_drawings_and_bom.png`](../assets/hardware_frame_drawings_and_bom.png) | 매크로 조립/조절 GIF: [`demo_leg_joint_adjuster_detail.gif`](../assets/demo_leg_joint_adjuster_detail.gif)  
-> ISO 128 HLR 도면 팩 (**7장** `.PDF`/`.SVG`/`.PNG`, Sheet 7 외장 커버 전개도 포함): `Exo12DOF_ISO_Drawing_Pack.pdf` (`$SCRATCH/heavy-sci-100kg-robot/hardware/drawings/Exo12DOF_ISO_Drawing_Pack.pdf`) · [`Sheet 1 골반`](../assets/exo12dof_iso_sheet1_pelvis.png) · [`Sheet 2 QDD`](../assets/exo12dof_iso_qdd_drawing.png) · [`Sheet 3 허벅지/종아리`](../assets/exo12dof_iso_sheet3_legs.png) · [`Sheet 4 AFO/GRF`](../assets/exo12dof_iso_sheet4_afo.png) · [`Sheet 5 모터/브레이크/기어`](../assets/exo12dof_iso_sheet5_motor_gears.png) · [`Sheet 6 RB9016/6806-2RS/ISO 4762`](../assets/exo12dof_iso_sheet6_bearings_fasteners.png) · [`Sheet 7 외장 커버`](../assets/exo12dof_cover_exploded_drawing.png)  
-> 5종 PCB 실전 KiCad 10.0.9 + Kelvin v0.2.6 검증 (**Rev 3.1, `496 FPs`**): `PCBA_ORDERING_MANIFEST.json` (`$SCRATCH/heavy-sci-100kg-robot/hardware/fab_release/PCBA_ORDERING_MANIFEST.json`) (**`PelvicHub-8L` · `BMS-Charger-4L` · `JointRing-6L` · `FootGRF-4L` · `CrutchUI-2L` 전수 `0 DRC Err · 0 ERC Err · 0 Unconnected · all_boards_ready_to_order: true`**)  
+> ISO 128 HLR 도면 팩 (**8장** `.PDF`/`.SVG`/`.PNG`, Sheet 7 외장 커버 전개도 + Sheet 8 길이조절부 포함): `Exo12DOF_ISO_Drawing_Pack.pdf` (`$SCRATCH/heavy-sci-100kg-robot/hardware/drawings/Exo12DOF_ISO_Drawing_Pack.pdf`) · [`Sheet 1 골반`](../assets/exo12dof_iso_sheet1_pelvis.png) · [`Sheet 2 QDD`](../assets/exo12dof_iso_qdd_drawing.png) · [`Sheet 3 허벅지/종아리`](../assets/exo12dof_iso_sheet3_legs.png) · [`Sheet 4 AFO/GRF`](../assets/exo12dof_iso_sheet4_afo.png) · [`Sheet 5 모터/브레이크/기어`](../assets/exo12dof_iso_sheet5_motor_gears.png) · [`Sheet 6 베어링/체결류 (레거시)`](../assets/exo12dof_iso_sheet6_bearings_fasteners.png) · [`Sheet 7 외장 커버`](../assets/exo12dof_cover_exploded_drawing.png)  
+> 5종 PCB 실전 KiCad 10.0.9 + Kelvin v0.2.6 검증 (**Rev 4.0, `min_w=0.13 mm`, hybrid `2oz/1oz` + 구리 푸어**): `PCBA_ORDERING_MANIFEST.json` (`$SCRATCH/heavy-sci-100kg-robot/hardware/fab_release/PCBA_ORDERING_MANIFEST.json`) (**`PelvicHub-8L` · `BMS-Charger-4L` · `JointRing-6L` · `FootGRF-4L` · `CrutchUI-2L` 전수 `0 DRC Err · 0 Unconnected`**)  
 > 의료용 PC-ABS 외장 커버 & 발주 BOM: [`product_industrial_design_covers.png`](../assets/product_industrial_design_covers.png) (`17 pcs · 1,549.4 g · 4/4 valid=True`) · [`exo12dof_modular_assembly_diagrams.png`](../assets/exo12dof_modular_assembly_diagrams.png) · `mechanical_ordering_bom.csv` (`$SCRATCH/heavy-sci-100kg-robot/hardware/mechanical_ordering_bom.csv`) · [`exo12dof_qdd_cutaway.html`](../docs/illustrate/exo12dof_qdd_cutaway.html)
 
 ---
@@ -21,14 +21,14 @@
 ### 1.2 OpenCASCADE B-Rep `.STEP` 5대 모듈 무간섭 검증 결과
 | 모듈 ID | B-Rep `.STEP` 파일 | 솔리드 수 | 면 수 | 유효성 (`valid`) | 간섭 검증 범위 | 충돌 쌍 | 체적 (mm³) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`ASM-100`** | `asm100_pelvis_chassis_shell.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm100_pelvis_chassis_shell.step`) | **87** | 699 | `True` | 전수 (`partial=False`) | **0** | `2,391,701` |
-| **`ASM-200A`** | `asm200_qdd_joint_actuator.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm200_qdd_joint_actuator.step`) | **102** | 1,321 | `True` | 전수 (`partial=False`) | **0** | `166,720` |
-| **`ASM-300`** | `asm300_thigh_telescoping_module.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm300_thigh_telescoping_module.step`) | **45** | 286 | `True` | 전수 (`partial=False`) | **0** | `405,376` |
-| **`ASM-400`** | `asm400_shank_telescoping_module.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm400_shank_telescoping_module.step`) | **47** | 302 | `True` | 전수 (`partial=False`) | **0** | `301,126` |
-| **`ASM-500`** | `asm500_afo_shoe_adjuster_module.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm500_afo_shoe_adjuster_module.step`) | **50** | 300+ | `True` | 전수 (`Rev 4.0`) | **0** | `2,330.1 KB` |
-| **합계** | **5종 실제 다부품 `.STEP` 어셈블리** | **328** | **2,897** | **5/5 True** | **전수 완료** | **0** | **`3,622,133`** |
+| **`ASM-100`** | `asm100_pelvis_chassis_shell.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm100_pelvis_chassis_shell.step`) | **97** | 761 | `True` | 전수 (`126×198×76` `15S4P`, `3,050 g`) | **0** | `2,430.3 KB` |
+| **`ASM-200A`** | `asm200_qdd_joint_actuator.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm200_qdd_joint_actuator.step`) | **108** | 1,892 | `True` | 2단 `9.75:1` / `THK RB6013` | **0** | `6,943.8 KB` |
+| **`ASM-300`** | `asm300_thigh_telescoping_module.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm300_thigh_telescoping_module.step`) | **45** | 286 | `True` | 전수 (`partial=False`) | **0** | `1,944.4 KB` |
+| **`ASM-400`** | `asm400_shank_telescoping_module.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm400_shank_telescoping_module.step`) | **47** | 302 | `True` | 전수 (`partial=False`) | **0** | `2,105.2 KB` |
+| **`ASM-500`** | `asm500_afo_shoe_adjuster_module.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm500_afo_shoe_adjuster_module.step`) | **50** | 345 | `True` | 전수 (`Rev 4.0`) | **0** | `2,330.1 KB` |
+| **합계** | **5종 실제 다부품 `.STEP` 어셈블리** | **347** | **3,586** | **5/5 True** | **유효하지 않은 솔리드 `0`** | **0** | **5/5 검증 완료** |
 
-> 참고: `ASM-200B`(발목/고관절 요 콤팩트 QDD, `PCD 42`, `8:1` 유성기어)는 `ASM-200A`의 스케일 다운 파생 모듈로 `master_assembly_ebom.json`에 반영되어 있으며, 별도 `.STEP` 모델은 향후 추가 예정입니다.
+> 참고: `ASM-200B`(발목/고관절 요 콤팩트 QDD, `PCD 42`, `2단 8:1` 유성기어, **`THK RB3510` `ID35/OD60/W10` `100 g`**)는 `ASM-200A`의 스케일 다운 파생 모듈로 `master_assembly_ebom.json`에 반영되어 있으며, 별도 `.STEP` 모델은 향후 추가 예정입니다. `GaitLite-W1` 통합 모델(`gaitlite_w1_complete.step`)은 **`221` 유효 솔리드 · `3,946` 면 · `invalid=0`** (`6.00:1` 단일 유성기어 `m=0.85 Z=12/24/60`, `118×64 mm` PCB, `138×76×25 mm` `6S1P 21700` 배터리 내장, `RB3510`, 실측 기반 총 질량 **`2.32 kg`**)입니다.
 
 ---
 

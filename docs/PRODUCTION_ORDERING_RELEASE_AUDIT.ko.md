@@ -112,3 +112,42 @@
 - **DOB 경직 보상 + 삼중 굴곡(Hip+Knee+Ankle DF) 부스트:** `-33.46 mm` 발 끌림 → **`+54.38 mm`** 안전 클리어런스 회복, **`MAS 4` (`> 65 Nm, 120 ms`)** 시 골절 방지 안전 양보 클램프(`IEC 80601-2-78`).
 - **100 kg 완전마비 기립(STS) 토크 마진:** `120 Nm` QDD 기준 **`1.42×`** (25° 숙임 + 15% 목발) / **`1.39×`** (30° 숙임 무보조), `60 Nm` 미달 시 `≥ 72 kg` 정체(Stall) 실증.
 - **검증 도표:** [`regen_emi_and_swing_sts_analysis.png`](../assets/regen_emi_and_swing_sts_analysis.png) · C99/C++20 헤더 `-Wall -Wextra -Werror` 컴파일 통과.
+
+---
+
+## Rev 4.0 업데이트 내역 (전 영역 생명안전·물리 현실성 재감사: SW 랫치 · PCB 구리 푸어 · 기어/베어링/배터리 실측화)
+
+### 1. Phase 1 — 소프트웨어 & 펌웨어 생명안전 보완 (commit `28707cf`)
+- `aan_impedance_controller.py`, `foc_driver_c99_codegen.py`, `active_controller_codegen.py`, `generate_gait_software.py`:
+  - `NaN`/`Inf` 차단(`isfinite`) 및 `dt_max` 가드(`0.05 s` / FOC `0.01 s`) — 파이썬 `min(40.0, NaN) == 40.0` 버그 원천 제거.
+  - 지속성 고장 랫치(`fault_flags |= faults`, `clear_fault()` 명시적 해제 필수) + `STO` 입력 연동.
+  - 중력/마찰 피드포워드 포함 HOCBF 및 하드 ROM 외향 토크 차단(`HARD_ROM_CLAMP_HIGH/LOW`).
+  - `clang -std=c99 -Werror` & `clang++ -std=c++20 -Werror` 실전 컴파일 및 단위 테스트 전수 통과.
+
+### 2. Phase 2 — 전 7종 KiCad 10 + Kelvin PCB 제조성·전류 용량 재구축 (`min_w = 0.13 mm`, `2oz/1oz` 하이브리드, `DRC = 0`)
+> 기존 `3 oz` 공법에서 식각 불가한 `0.09 mm` 트랙을 **`min_w = 0.130 mm` (외층/전원 `2 oz` + 내층 `1 oz` 하이브리드)** 로 상향하고, 모든 상전류·배터리·션트·스위칭 네트에 Filled Copper Pour 존을 추가한 뒤 `kicad-cli pcb drc --severity-all --refill-zones`로 실측 검증했습니다.
+
+| 보드 | FPs | Tracks | Vias | Min Trace | Copper Zones | Zone Nets | DRC Err / Unc | Warnings |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: | :---: |
+| **`gait_exo_pelvic_hub_8l`** | `171` | `1,435` | `212` | **`0.130 mm`** | `10` | `3V3_DIG, BRK_SW, GND, V48_BUS` | **`0 / 0`** | `58` |
+| **`gait_exo_joint_ring_6l`** | `106` | `767` | `149` | **`0.130 mm`** | `12` | `3V3_DIG, GND, PH_A/B/C, SH_A/B/C, V48_BUS` | **`0 / 0`** | `20` |
+| **`gait_exo_bms_charger_4l`** | `137` | `1,283` | `181` | **`0.130 mm`** | `9` | `3V3_DIG, CELL_48V, CHG_SW1/2, GND, PACK_FUSED, SHUNT_P` | **`0 / 0`** | `207` |
+| **`gait_exo_foot_grf_4l`** | `72` | `612` | `74` | **`0.130 mm`** | `4` | `3V3_DIG, GND` | **`0 / 0`** | `24` |
+| **`gait_exo_crutch_ui_2l`** | `54` | `304` | `24` | **`0.130 mm`** | `2` | `GND` | **`0 / 0`** | `19` |
+| **`gaitlite_4l_mainboard`** | `235` | `2,470` | `389` | **`0.130 mm`** | `10` | `3V3_DIG, BRK_SW, CHG_SW1/2, GND, VBAT_21V6, VBAT_RAW` | **`0 / 0`** | `64` |
+| **`gaitlite_bms_6s_4l`** | `55` | `413` | `58` | **`0.130 mm`** | `7` | `3V3_BMS, GND, PACK_FUSED, SHUNT_P, VBAT_OUT` | **`0 / 0`** | `70` |
+| **합계** | **`830`** | **`7,284`** | **`1,087`** | **`0.130 mm`** | **`54`** | **전 전원/상/션트 푸어 완료** | **`0 / 0`** | `462` |
+
+### 3. Phase 3 — 기구·기어비·베어링·배터리 실측 치수화 및 간섭 `0.0 mm³` 검증
+- **기어 치형 자가교차(Bowtie) 수정:** `backlash_rad` 절대값 감산으로 인한 역치형 버그를 비율 백래시(`pitch_a * (0.19 - backlash_frac * 0.5)`)로 수정하여 6개 마스터 `.step` + 3개 통합 `.step` 전수 **`invalid = 0`**.
+- **실현 가능한 감속비 & 카탈로그 베어링 적용:**
+  - `ASM-200A`: 불가능한 단일단 `10:1` → **2단 유성기어 `9.75:1`** (`S1: m=1.0 Z=30/15/60 = 3.00:1`, `S2: m=1.15 Z=24/15/54 = 3.25:1`), **THK `RB6013`** (`ID60/OD90/W13 mm`, `300 g`).
+  - `ASM-200B`: `Ø72` 하우징 내 불가능한 `RB6013` → **THK `RB3510`** (`ID35/OD60/W10 mm`, `100 g`), **2단 `8:1`**.
+  - `GaitLite-W1`: 정확한 **단일단 `6.00:1`** (`m=0.85 Z=12/24/60`), **THK `RB3510` ×2** (`100 g×2`), **`118×64 mm` PCB** 1:1 매칭.
+- **실제 배터리 체적 수용 및 외장 쉘 확장 (간섭 `0.0 mm³` OpenCASCADE 실측):**
+  - `ASM-100`: `PEL_115` `15S4P LiFePO4` (`126×198×76 mm`, `3,050 g`)를 `Y=-39..-115`에 배치하여 `PEL_102`/`PEL_106`과 완전 분리, `PEL_108` 쉘을 `300×230×103 mm` (`Y=-24..-127`)로 확장 → **`collisions_gt_0p01mm3 = []`**.
+  - `GaitLite-W1`: `LW_108` `6S1P 21700` (`138×76×25 mm`, `495 g`)을 `LW_104` 쉘(`220×92×36 mm`, `Y=-74..-110`)의 `142×80×27 mm` 리세스 베이에 완전 수납 → **`collisions_gt_0p01mm3 = []`**.
+- **정직한 총 질량 재산정:**
+  - `12-DOF Clinical Exoskeleton` 마스터 eBOM: `26.41 kg` → **`27.86 kg`** (`1,981` 파츠, `all_checks_ok: true`).
+  - `GaitLite-W1`: `1.92 kg` → **`2.32 kg`** (`2,317.4 g`, `6S1P 21700` + `RB3510` 실측 반영).
+- **비차단 잔여 고지 사항:** `EXO_Sheet6_Bearings_Fasteners.png`는 기존 `RB9016` 표기 레거시 도면이며, `EXO_Sheet1_Pelvis_ASM100.png` 상단 버튼 지시선 일부는 상승된 쉘 상단 대비 소폭 낮게 가리키나 치수·간섭 검증은 전수 완료되었습니다. 실제 인체 임상 및 사출 금형 발주 전에는 공인 시험소 인증(`IEC 60601-1 / 80601-2-78 / ISO 13482 / UN38.3 / IEC 62133-2 / KC·FCC·CE EMC`) 및 DFM 드래프트/파팅라인 리뷰가 필수입니다.

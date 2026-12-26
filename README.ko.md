@@ -49,10 +49,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo_motor_actuator_driver.gif" alt="실제 OpenCASCADE B-Rep ASM-200A 중공축 QDD 액추에이터(102 솔리드), 크로스롤러 베어링, 유성기어 & FOC 드라이버" width="840" />
+  <img src="assets/demo_motor_actuator_driver.gif" alt="실제 OpenCASCADE B-Rep ASM-200A 중공축 QDD 액추에이터(108 솔리드), 크로스롤러 베어링, 2단 9.75:1 유성기어 & FOC 드라이버" width="840" />
 </p>
 <p align="center">
-  <sub><strong>실제 B-Rep 중공축 QDD 액추에이터 (<code>asm200_qdd_joint_actuator.step</code> · Build123d / OpenCASCADE + Blender 5.3 PBR)</strong>: <strong>유효 솔리드 <code>102</code>개</strong>(냉각핀 <code>24</code> · <code>RB9016</code> ±45° 크로스롤러 · <code>Z=54/30/12</code> 유성기어 · <code>PCD52</code> <code>M5</code> 플랜지+<code>Ø4</code> 다웰 · <code>2× Ti-6Al-4V</code> ROM 스톱 · <code>24 V</code> 브레이크 · <code>JointRing-6L</code> · PC/ABS 쉘+EPDM O-링) + <strong>40 kHz SVPWM</strong> · <strong>Faraday 스너버</strong>(<code>65.0 V &lt; 85 V</code>).</sub>
+  <sub><strong>실제 B-Rep 중공축 QDD 액추에이터 (<code>asm200_qdd_joint_actuator.step</code> · Build123d / OpenCASCADE + Blender 5.3 PBR)</strong>: <strong>유효 솔리드 <code>108</code>개</strong>(냉각핀 <code>24</code> · <code>THK RB6013</code> ±45° 크로스롤러 · <code>2단 9.75:1</code> 유성기어 · <code>PCD52</code> <code>M5</code> 플랜지+<code>Ø4</code> 다웰 · <code>2× Ti-6Al-4V</code> ROM 스톱 · <code>24 V</code> 브레이크 · <code>JointRing-6L</code> · PC/ABS 쉘+EPDM O-링) + <strong>40 kHz SVPWM</strong> · <strong>Faraday 스너버</strong>(<code>65.0 V &lt; 85 V</code>).</sub>
 </p>
 
 <p align="center">
@@ -81,10 +81,10 @@
 > 종합 감사 보고서: [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) · 배터리/BMS/충전 설계서: [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · 전장부: [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · 통신 SI: [COMM_BUS_AND_HARNESS_SPEC.ko.md](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md)
 
 <p align="center">
-  <img src="assets/exo_joint_ring_6l_kelvin_studio.png" alt="JointRing-6L 실제 중공 관절 모터드라이버 6L 3oz 3D PCB (106 FPs, OD94/ID26, DRV8353RS, 6× IPT015N10N5, AS5047P, ICM-42688-P)" width="880" />
+  <img src="assets/exo_joint_ring_6l_kelvin_studio.png" alt="JointRing-6L 실제 중공 관절 모터드라이버 6L 2oz/1oz 3D PCB (106 FPs, OD94/ID26, min 0.13mm, DRV8353RS, 6× IPT015N10N5, AS5047P, ICM-42688-P)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>JointRing-6L</code> 실제 각 관절 구동부 모터드라이버 PCB (12관절 공통 · <code>OD 94 / ID 26 mm</code> · 6L 3 oz · <code>106 FPs</code> · 0 DRC / 0 ERC)</strong>: <code>DRV8353RS</code> + <strong><code>6× IPT015N10N5</code></strong> + 3상 션트 + <strong><code>AS5047P</code></strong> 14-bit 각도 엔코더 + <strong><code>ICM-42688-P</code></strong> IMU + <code>3× RC 스너버</code> + <code>LM5164</code> + <code>5 V Pi-필터</code> + <code>CAN-FD</code> 데이지체인.</sub>
+  <sub><strong><code>JointRing-6L</code> 실제 각 관절 구동부 모터드라이버 PCB (12관절 공통 · <code>OD 94 / ID 26 mm</code> · 6L 2oz/1oz 하이브리드 · <code>min 0.13 mm</code> + 구리 푸어 · <code>106 FPs</code> · 0 DRC / 0 Unc)</strong>: <code>DRV8353RS</code> + <strong><code>6× IPT015N10N5</code></strong> + 3상 션트 + <strong><code>AS5047P</code></strong> 14-bit 각도 엔코더 + <strong><code>ICM-42688-P</code></strong> IMU + <code>3× RC 스너버</code> + <code>LM5164</code> + <code>5 V Pi-필터</code> + <code>CAN-FD</code> 데이지체인.</sub>
 </p>
 
 <p align="center">
@@ -185,7 +185,7 @@
   <img src="assets/hardware_frame_drawings_and_bom.png" alt="하드웨어 프레임 형상 및 4대 조절부 CAD 정투상 도면 플레이트 (5종 무간섭 B-Rep STEP)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>하드웨어 프레임 형상 &amp; 4대 조절부 CAD 정투상 도면 (<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>)</strong>: 실제 OpenCASCADE <code>.STEP</code> 5종(<code>ASM-100/200A/300/400/500</code> · <strong><code>328</code> 솔리드 · <code>2,897</code> 면 · 전수 간섭 <code>0</code>쌍</strong>) 직접 투상 — 골반 <code>310–430</code> · 허벅지 <code>360–480</code> · 종아리 <code>340–460</code> · 신발 <code>220–300</code> / 발목 높이 <code>65–95</code> / 발볼 <code>85–112 mm</code> · <code>1,981</code> 파츠 eBOM.</sub>
+  <sub><strong>하드웨어 프레임 형상 &amp; 4대 조절부 CAD 정투상 도면 (<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>)</strong>: 실제 OpenCASCADE <code>.STEP</code> 5종(<code>ASM-100/200A/300/400/500</code> · <strong><code>347</code> 솔리드 · <code>3,586</code> 면 · 유효하지 않은 솔리드 <code>0</code> · 배터리-쉘 간섭 <code>0.0 mm³</code></strong>) 직접 투상 — 골반 <code>310–430</code> · 허벅지 <code>360–480</code> · 종아리 <code>340–460</code> · 신발 <code>220–300</code> / 발목 높이 <code>65–95</code> / 발볼 <code>85–112 mm</code> · <code>1,981</code> 파츠 eBOM.</sub>
 </p>
 
 #### 12-DOF 임상 외골격 ISO 128 / 5457 / 7200 흑백 엔지니어링 도면 세트 (`Exo12DOF_ISO_Drawing_Pack.pdf`, 7장)
@@ -206,7 +206,7 @@
   <img src="assets/exo12dof_iso_sheet5_motor_gears.png" alt="12-DOF 임상 외골격 ISO 128 Sheet 5 모터 내부·24V 브레이크·중공 인볼류트 기어 Z=30/12/54 (EXO-MOT-501)" width="880" />
 </p>
 <p align="center">
-  <img src="assets/exo12dof_iso_sheet6_bearings_fasteners.png" alt="12-DOF 임상 외골격 ISO 128 Sheet 6 RB9016·6806-2RS 베어링 및 ISO 4762/Nord-Lock/다월핀 (EXO-BRG-601)" width="880" />
+  <img src="assets/exo12dof_iso_sheet6_bearings_fasteners.png" alt="12-DOF 임상 외골격 ISO 128 Sheet 6 레거시 베어링 도면 (실제 Rev 4.0은 THK RB6013/RB3510 적용)" width="880" />
 </p>
 <p align="center">
   <img src="assets/exo12dof_cover_exploded_drawing.png" alt="12-DOF 임상 외골격 ISO 128 Sheet 7 외장 제품 커버 전개도 (EXO-COV-701)" width="880" />
@@ -266,7 +266,7 @@
   <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="실제 OpenCASCADE B-Rep 1,981파츠 착용형 외골격 길이조절 & ASM-100 골반 IP54 분해조립 뷰" width="840" />
 </p>
 <p align="center">
-  <sub><strong>실제 B-Rep 착용형 외골격 &amp; 1,981파츠 마스터 eBOM (<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>)</strong>: <strong><code>7</code>개 모듈 · <code>157</code> 고유 품번 · 총 <code>1,981</code>개 파츠 (ISO 체결품·리테이닝 <code>1,004</code>개) · <code>26.41 kg</code></strong> · <strong><code>155–195 cm</code> 3축 길이조절 스윕</strong> + <code>ASM-100</code> 사출 <code>UL 94 V-0 PC/ABS</code> IP54 골반 분해조립(<code>MGN12H</code> 레일 · <code>48 V</code> 카세트 · BLE 6.0 RF 윈도우 · EPDM O-링 · 황동 인서트 · <code>G10/GFRP</code> 갈바닉 절연).</sub>
+  <sub><strong>실제 B-Rep 착용형 외골격 &amp; 1,981파츠 마스터 eBOM (<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>)</strong>: <strong><code>7</code>개 모듈 · <code>157</code> 고유 품번 · 총 <code>1,981</code>개 파츠 (ISO 체결품·리테이닝 <code>1,004</code>개) · <code>27.86 kg</code></strong> · <strong><code>155–195 cm</code> 3축 길이조절 스윕</strong> + <code>ASM-100</code> 사출 <code>UL 94 V-0 PC/ABS</code> IP54 골반 분해조립(<code>MGN12H</code> 레일 · <code>48 V 15S4P</code> 카세트 · BLE 6.0 RF 윈도우 · EPDM O-링 · 황동 인서트 · <code>G10/GFRP</code> 갈바닉 절연).</sub>
 </p>
 
 <p align="center">
@@ -283,12 +283,12 @@
   <sub><strong>온보드 RGB-D 카메라 &amp; 계단 깊이 실시간 인식</strong>: 3인칭 + <code>ego_rgbd_cam</code> RGB + 깊이맵 — <code>stair_ascent (94%)</code>, <code>단높이 0.17 m</code>, <code>거리 0.89 m</code></sub>
 </p>
 
-### 초경량 일상 보행보조 로봇 (`GaitLite-W1` Rev 2.0 · `1.92 kg` Factory-DFM 풀스택 설계)
+### 초경량 일상 보행보조 로봇 (`GaitLite-W1` Rev 4.0 · `2.32 kg` 실측 정직 질량 · `6S1P 21700` + `RB3510`)
 
 > 상세 한국어 설계서: **[docs/GAITLITE_W1_DESIGN_SPEC.ko.md](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)**
 
 <p align="center">
-  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 Rev 2.0 초경량 1.92 kg 일상 보행보조 고관절 웨어러블 3막 PBR 시연 GIF" width="840" />
+  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 실측 2.32 kg 일상 보행보조 고관절 웨어러블 3막 PBR 시연 GIF" width="840" />
 </p>
 <p align="center">
   <sub><strong><code>GaitLite-W1</code> Rev 2.0 초경량 일상 보행보조 로봇</strong>: <strong><code>1,922.2 g</code> (51라인 BOM)</strong> · <strong><code>205</code> 단일 솔리드 / 간섭 <code>0</code> / 완전 연결 <code>1</code>개</strong> · <strong>개별 <code>.STEP</code> 11종 + CNC <code>.DXF</code> 4종</strong> · <strong>DFM 게이트 <code>9/9 PASS</code></strong>.</sub>

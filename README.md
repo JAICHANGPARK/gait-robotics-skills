@@ -49,10 +49,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo_motor_actuator_driver.gif" alt="Real OpenCASCADE B-Rep ASM-200A Hollow-Shaft QDD Actuator (102 Solids), Crossed Roller Bearing, Planetary Gears & FOC Driver" width="840" />
+  <img src="assets/demo_motor_actuator_driver.gif" alt="Real OpenCASCADE B-Rep ASM-200A Hollow-Shaft QDD Actuator (108 Solids), Crossed Roller Bearing, Planetary Gears & FOC Driver" width="840" />
 </p>
 <p align="center">
-  <sub><strong>Real B-Rep Hollow-Shaft QDD Actuator (<code>asm200_qdd_joint_actuator.step</code> · Build123d / OpenCASCADE + Blender 5.3 PBR)</strong>: <strong><code>102</code> valid B-Rep solids</strong> (<code>24</code> cooling fins · <code>RB9016</code> ±45° crossed roller bearing · <code>Z=54/30/12</code> planetary stage · <code>M5</code> PCD52 flange + <code>Ø4</code> dowels · <code>2× Ti-6Al-4V</code> ROM stops · <code>24 V</code> brake · <code>JointRing-6L</code> · PC/ABS shroud + EPDM O-ring) paired with <strong>40 kHz SVPWM</strong> &amp; <strong>Faraday snubber</strong> (<code>65.0 V &lt; 85 V</code>).</sub>
+  <sub><strong>Real B-Rep Hollow-Shaft QDD Actuator (<code>asm200_qdd_joint_actuator.step</code> · Build123d / OpenCASCADE + Blender 5.3 PBR)</strong>: <strong><code>108</code> valid B-Rep solids</strong> (<code>24</code> cooling fins · <code>THK RB6013</code> ±45° crossed roller bearing · <code>2-stage 9.75:1</code> planetary stage · <code>M5</code> PCD52 flange + <code>Ø4</code> dowels · <code>2× Ti-6Al-4V</code> ROM stops · <code>24 V</code> brake · <code>JointRing-6L</code> · PC/ABS shroud + EPDM O-ring) paired with <strong>40 kHz SVPWM</strong> &amp; <strong>Faraday snubber</strong> (<code>65.0 V &lt; 85 V</code>).</sub>
 </p>
 
 <p align="center">
@@ -81,10 +81,10 @@
 > Release Audit: [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) · Battery/BMS/Charger: [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · Harness: [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · Comm SI: [COMM_BUS_AND_HARNESS_SPEC.ko.md](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md)
 
 <p align="center">
-  <img src="assets/exo_joint_ring_6l_kelvin_studio.png" alt="JointRing-6L Actual Annular 6L 3oz Joint Motor-Driver 3D PCB (106 FPs, OD94/ID26, DRV8353RS, 6x IPT015N10N5, AS5047P, ICM-42688-P, 0 DRC / 0 ERC)" width="880" />
+  <img src="assets/exo_joint_ring_6l_kelvin_studio.png" alt="JointRing-6L Actual Annular 6L 2oz/1oz Hybrid Joint Motor-Driver 3D PCB (106 FPs, OD94/ID26, DRV8353RS, 6x IPT015N10N5, AS5047P, ICM-42688-P, min 0.13mm, 0 DRC / 0 Unc)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>JointRing-6L</code> Actual Joint Motor-Driver PCB (All 12 Joints · <code>OD 94 / ID 26 mm</code> · 6L 3 oz · <code>106 FPs</code> · 0 DRC / 0 ERC)</strong>: <code>DRV8353RS</code> + <strong><code>6× IPT015N10N5</code></strong> + 3× shunts + <strong><code>AS5047P</code></strong> 14-bit encoder + <strong><code>ICM-42688-P</code></strong> IMU + <code>3× RC Snubbers</code> + <code>LM5164</code> + <code>5 V Pi-Filter</code> + <code>CAN-FD</code> daisy chain.</sub>
+  <sub><strong><code>JointRing-6L</code> Actual Joint Motor-Driver PCB (All 12 Joints · <code>OD 94 / ID 26 mm</code> · 6L 2oz/1oz Hybrid · <code>min 0.13 mm</code> + Copper Pours · <code>106 FPs</code> · 0 DRC / 0 Unc)</strong>: <code>DRV8353RS</code> + <strong><code>6× IPT015N10N5</code></strong> + 3× shunts + <strong><code>AS5047P</code></strong> 14-bit encoder + <strong><code>ICM-42688-P</code></strong> IMU + <code>3× RC Snubbers</code> + <code>LM5164</code> + <code>5 V Pi-Filter</code> + <code>CAN-FD</code> daisy chain.</sub>
 </p>
 
 <p align="center">
@@ -185,7 +185,7 @@
   <img src="assets/hardware_frame_drawings_and_bom.png" alt="Hardware Frame & 4-Region Adjuster CAD Blueprint Plate (5 Zero-Collision B-Rep STEPs)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>Hardware Frame &amp; 4-Region Adjuster CAD Blueprint Plate (<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>)</strong>: Projected directly from 5 OpenCASCADE <code>.STEP</code> assemblies (<code>ASM-100/200A/300/400/500</code> · <strong><code>328</code> solids · <code>2,897</code> faces · <code>0</code> collisions</strong>) — Pelvis <code>310–430</code> · Thigh <code>360–480</code> · Shank <code>340–460</code> · Shoe <code>220–300</code> / Ankle <code>65–95</code> / Width <code>85–112 mm</code> · <code>1,981</code>-part eBOM.</sub>
+  <sub><strong>Hardware Frame &amp; 4-Region Adjuster CAD Blueprint Plate (<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>)</strong>: Projected directly from 5 OpenCASCADE <code>.STEP</code> assemblies (<code>ASM-100/200A/300/400/500</code> · <strong><code>347</code> solids · <code>3,586</code> faces · <code>0</code> invalid / <code>0</code> battery-shell overlaps</strong>) — Pelvis <code>310–430</code> · Thigh <code>360–480</code> · Shank <code>340–460</code> · Shoe <code>220–300</code> / Ankle <code>65–95</code> / Width <code>85–112 mm</code> · <code>1,981</code>-part eBOM.</sub>
 </p>
 
 #### 12-DOF Clinical Exoskeleton ISO 128 / 5457 / 7200 Drawing Pack (`Exo12DOF_ISO_Drawing_Pack.pdf`, 7 Sheets)
@@ -206,7 +206,7 @@
   <img src="assets/exo12dof_iso_sheet5_motor_gears.png" alt="12-DOF Clinical Exoskeleton ISO 128 Sheet 5 Motor Internals, 24V Brake & Hollow Involute Gears Z=30/12/54 (EXO-MOT-501)" width="880" />
 </p>
 <p align="center">
-  <img src="assets/exo12dof_iso_sheet6_bearings_fasteners.png" alt="12-DOF Clinical Exoskeleton ISO 128 Sheet 6 RB9016 & 6806-2RS Bearings, ISO 4762 SHCS, Nord-Lock & Dowels (EXO-BRG-601)" width="880" />
+  <img src="assets/exo12dof_iso_sheet6_bearings_fasteners.png" alt="12-DOF Clinical Exoskeleton ISO 128 Sheet 6 Legacy RB9016 & 6806-2RS Bearings, ISO 4762 SHCS, Nord-Lock & Dowels (EXO-BRG-601; live Rev 4.0 uses THK RB6013/RB3510)" width="880" />
 </p>
 <p align="center">
   <img src="assets/exo12dof_cover_exploded_drawing.png" alt="12-DOF Clinical Exoskeleton ISO 128 Sheet 7 Outer Product Covers Exploded Drawing (EXO-COV-701)" width="880" />
@@ -266,7 +266,7 @@
   <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="Real OpenCASCADE B-Rep 1,981-Part Wearable Exoskeleton Sizing Sweep & ASM-100 Sculpted IP54 Pelvis Exploded View" width="840" />
 </p>
 <p align="center">
-  <sub><strong>Real B-Rep Wearable Exoskeleton &amp; 1,981-Part Master eBOM (<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>)</strong>: <strong><code>7</code> modules · <code>157</code> unique PNs · <code>1,981</code> physical parts (<code>1,004</code> ISO fasteners &amp; retaining hardware) · <code>26.41 kg</code></strong> · <strong><code>155–195 cm</code> 3-axis telescoping sweep</strong> + exploded <code>ASM-100</code> sculpted <code>UL 94 V-0 PC/ABS</code> IP54 pelvis (<code>MGN12H</code> rails, <code>48 V</code> cassette, BLE 6.0 RF window, EPDM O-ring, brass inserts, <code>G10/GFRP</code> galvanic isolation).</sub>
+  <sub><strong>Real B-Rep Wearable Exoskeleton &amp; 1,981-Part Master eBOM (<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>)</strong>: <strong><code>7</code> modules · <code>157</code> unique PNs · <code>1,981</code> physical parts (<code>1,004</code> ISO fasteners &amp; retaining hardware) · <code>27.86 kg</code></strong> · <strong><code>155–195 cm</code> 3-axis telescoping sweep</strong> + exploded <code>ASM-100</code> sculpted <code>UL 94 V-0 PC/ABS</code> IP54 pelvis (<code>MGN12H</code> rails, <code>48 V 15S4P</code> cassette, BLE 6.0 RF window, EPDM O-ring, brass inserts, <code>G10/GFRP</code> galvanic isolation).</sub>
 </p>
 
 <p align="center">
@@ -283,12 +283,12 @@
   <sub><strong>Live Onboard RGB-D Perception</strong>: 3rd-person + <code>ego_rgbd_cam</code> RGB + metric depth — <code>stair_ascent (94%)</code>, <code>riser 0.17 m</code>, <code>step 0.89 m</code></sub>
 </p>
 
-### Ultra-Lightweight Daily Walking-Assist Hip Wearable (`GaitLite-W1` Rev 2.0 · `1.92 kg` Factory-DFM)
+### Ultra-Lightweight Daily Walking-Assist Hip Wearable (`GaitLite-W1` Rev 4.0 · `2.32 kg` Honest Mass · `6S1P 21700` + `RB3510`)
 
 > Detailed engineering specification (Korean): **[docs/GAITLITE_W1_DESIGN_SPEC.ko.md](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)**
 
 <p align="center">
-  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 Rev 2.0 1.92 kg Daily Hip Exoskeleton 3-Act PBR Demo" width="840" />
+  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 2.32 kg Daily Hip Exoskeleton 3-Act PBR Demo (6S1P 21700 + RB3510)" width="840" />
 </p>
 <p align="center">
   <sub><strong><code>GaitLite-W1</code> Rev 2.0 Daily Walking-Assist Hip Wearable</strong>: <strong><code>1,922.2 g</code> (51-line BOM)</strong> · <strong><code>205</code> single solids / <code>0</code> collisions / <code>1</code> connected assembly</strong> · <strong><code>11</code> part <code>.STEP</code>s + <code>4</code> CNC <code>.DXF</code>s</strong> · <strong>DFM gate <code>9/9 PASS</code></strong>.</sub>
