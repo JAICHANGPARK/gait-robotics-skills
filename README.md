@@ -5,12 +5,12 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>End-to-end 20-skill Agent Plugin Suite for clinical gait-rehabilitation robots and lightweight (&lt; 3 kg) daily walking-assistance wearables</strong>
+  <strong>End-to-end 23-skill Agent Plugin Suite for clinical gait-rehabilitation robots and lightweight (&lt; 3 kg) daily walking-assistance wearables</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-v1.39.0-06B6D4?style=flat-square" alt="Version v1.39.0" />
-  <img src="https://img.shields.io/badge/skills-20%20Full--Stack-0EA5E9?style=flat-square" alt="20 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/skills-23%20Full--Stack-0EA5E9?style=flat-square" alt="23 Full-Stack Skills" />
   <img src="https://img.shields.io/badge/tests-232%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="232 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
@@ -66,7 +66,7 @@
   <img src="assets/pcb_layer_by_layer_breakdown.png" alt="Complete 20-Layer PCB Copper Artwork Breakdown across All 4 Boards" width="880" />
 </p>
 <p align="center">
-  <sub><strong>Complete 20-Layer PCB Copper Artwork Breakdown (Antipads &amp; 4-Spoke Thermal Reliefs)</strong>: <strong><code>PelvicHub-8L</code> (8L)</strong> · <strong><code>JointRing-6L</code> (6L, in-line shunts, <code>SMDJ58CA</code>, dual NTC, <code>THVD1450</code> RS-422)</strong> · <strong><code>FootGRF-4L</code> (4L)</strong> · <strong><code>CrutchUI-2L</code> (2L)</strong> — <code>Same-Layer Shorts 0 · DRC 0</code>.</sub>
+  <sub><strong>[Verified Real KiCad 10.0.9 + Kelvin v0.2.6 Rev 3.3 Apple Matte Black + ENIG — 7 Boards / <code>830</code> FPs]</strong> <code>GaitLite-4L</code> (235 FPs, 2,914 trk) · <code>GaitLite-BMS-6S</code> (55 FPs, 458 trk) · <code>PelvicHub-8L</code> (171 FPs, 1,394 trk) · <code>Exo-BMS-Charger-4L</code> (137 FPs, 1,466 trk) · <code>JointRing-6L</code> (106 FPs, 826 trk) · <code>FootGRF-4L</code> (72 FPs, 750 trk) · <code>CrutchUI-2L</code> (54 FPs, 342 trk) — <strong>ALL 7 boards official KiCad 10 DRC/ERC: <code>0 Errors · 0 Unconnected · warnings −84.5% (1,438→223) · 7/7 Turnkey ZIPs</code></strong> (<a href="./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md">Release Audit</a>).</sub>
 </p>
 
 <p align="center">
@@ -76,11 +76,133 @@
   <sub><strong>Per-Board Close-Up Tour (KiCad 9-Style Copper Pours/Pads + Solo Blender 3D)</strong>: <code>PelvicHub-8L</code> (<code>799</code> seg, <code>72</code> caps, <code>2× TC2030</code>, <code>2×MOPP</code>) · <code>JointRing-6L</code> (<code>942</code> seg, <code>56</code> caps, <code>Ø26 mm</code> bore, <code>TC2030</code>) · <code>FootGRF-4L</code> (<code>208</code> seg, <code>20</code> caps) · <code>CrutchUI-2L</code> (<code>63</code> seg, <code>5</code> caps).</sub>
 </p>
 
+### Official KiCad 10 Schematics — All 7 Boards (Rev 3.3 · Apple Matte Black + ENIG · `830 FPs` · `ERC 0 Errors`)
+
+> Release Audit: [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) · Battery/BMS/Charger: [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · Harness: [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · Comm SI: [COMM_BUS_AND_HARNESS_SPEC.ko.md](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md)
+
+<p align="center">
+  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Rev 3.3 Apple Matte Black + ENIG 3D Studio Render" width="880" />
+</p>
+<p align="center">
+  <sub><strong><code>GaitLite-4L</code> Rev 3.3 Apple Matte Black + ENIG (<code>118×64 mm</code> · 64-sample GPU Studio)</strong>: Zero-clutter silkscreen · <code>3× FID</code> · <code>5× ENIG ICT</code> · <code>J_ESTOP</code> NC · 2×2 4-button + <code>USBLC6</code> · <code>MCU_LED_STAT/FLT</code> · <code>Q_PWR_KILL</code>.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/gaitlite_4l_schematic.png" alt="GaitLite-4L Mainboard Official KiCad 10 Schematic (Rev 3.3 · 235 FPs · ERC 0)" width="880" />
+</p>
+<p align="center">
+  <sub><strong><code>GaitLite-4L</code> Mainboard Schematic (Rev 3.3 · A1 · <code>235 FPs</code> · <code>ERC Errors = 0</code>)</strong>: Apple-style <code>01..12</code> functional zones · <code>STUSB4500QTR</code> PD 3.0 + <code>BQ25756RRVR</code> (<code>BAT46W</code>, <code>CHG_FBG</code>, JEITA <code>5.23k/30.1k</code>) + <code>2× DRV8316CR</code> + <code>STM32G474RET6</code> + <code>J_ESTOP</code> + 4-Btn + <code>J_BMS</code>.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/bms_charger_schematics.png" alt="Smart BMS and Charger Official KiCad 10 Schematics (GaitLite-BMS-6S 55 FPs + Exo12DOF-BMS-Charger-4L 137 FPs · ERC 0)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>Smart BMS &amp; Charger Schematics (Rev 3.3 · A1 · <code>ERC Errors = 0</code>)</strong>: Left <code>GaitLite-BMS-6S-4L</code> (<code>55 FPs</code> · <code>BQ76942PFBR</code> + <code>BQ34Z100PW-R2</code>) · Right <code>Exo12DOF-BMS-Charger-4L</code> (<code>137 FPs</code> · <code>BQ25756</code> + <code>BQ76952PFBR</code> 15S <code>VC15→VC14</code> + <code>20 Ω</code> pre-charge + <code>STM32G031</code>/CAN-FD).</sub>
+</p>
+
+<p align="center">
+  <img src="assets/exo12dof_4board_schematics.png" alt="12-DOF Clinical Exoskeleton 4-Board Official KiCad 10 Schematics (Rev 3.3 · ERC 0)" width="880" />
+</p>
+<p align="center">
+  <sub><strong><code>12-DOF Exo</code> 4-Board Schematics (Rev 3.3 · <code>ERC Errors = 0</code>)</strong>: <code>PelvicHub-8L</code> (<code>171 FPs</code>, <code>58V_MED_DOCK</code>+<code>BLE_WAKE</code>+<code>SW_ARM</code>+<code>STO_CHG_LOCK</code>+<code>5×ICT</code>) · <code>JointRing-6L</code> (<code>106 FPs</code>, <code>LM5164 48→5V</code>) · <code>FootGRF-4L</code> (<code>72 FPs</code>, <code>5VA+REF5025</code>) · <code>CrutchUI-2L</code> (<code>54 FPs</code>, series <code>330R</code> LED fixed).</sub>
+</p>
+
+<p align="center">
+  <img src="assets/regen_emi_and_swing_sts_analysis.png" alt="Rev 3.3 Electromagnetic Back-EMF Regen, EMI Pi-Filter, Anti-Foot-Drag Swing & 100 kg STS Torque Verification" width="880" />
+</p>
+<p align="center">
+  <sub><strong>Rev 3.3 EM Protection &amp; Clinical Control Verification</strong>: Autonomous <strong>Active Regen Brake Choppers</strong> (<code>Exo 365.4 → 56.48 V</code>, <code>130.5 J</code> · <code>GaitLite 307.5 → 26.53 V</code>, <code>22.6 J</code>) · <strong><code>4.7 Ω + 1 nF</code> Phase RC Snubbers</strong> · <strong><code>600 Ω</code> 5 V LC Pi-Filter</strong> (<code>1 MHz −62.0 dB</code>, <code>0.38 mVpp</code>) · <strong>Anti-Foot-Drag</strong> (<code>GRF &lt; 10% BW</code> gate, <code>−33.5 → +54.4 mm</code>, <code>MAS 4</code> yield) · <strong><code>100 kg</code> STS Margin</strong> (<code>1.39–1.42×</code> vs <code>120 Nm</code> QDD).</sub>
+</p>
+
+<p align="center">
+  <img src="assets/battery_bms_charger_architecture.png" alt="Battery Sizing, Runtime, Inrush Suppression & BMS/Charger PCBs (Rev 3.1)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/swd_firmware_flashing_map.png" alt="SWD / BOOT0 / NRST Firmware Flashing Map" width="880" />
+</p>
+<p align="center">
+  <img src="assets/electrical_harness_and_comm_architecture.png" alt="Electrical Harness & Comm-Bus Architecture" width="880" />
+</p>
+<p align="center">
+  <img src="assets/comm_bus_oscilloscope_si_guide.png" alt="Comm-Bus Oscilloscope SI Guide (Skill #23)" width="880" />
+</p>
+
+### KiCad 10.0.9 vs Kelvin v0.2.6 (Rust) Hybrid Workflow
+
+| Metric | KiCad 10.0.9 | Kelvin v0.2.6 (Rust) | Recommended Role |
+| :--- | :---: | :---: | :--- |
+| Official footprints, `.kicad_sch` / `.kicad_pcb` | **Source of truth (100%)** | Native KiCad compat | **KiCad 10** authoring |
+| Autoroute (`235 FPs / 380 nets`) | Manual / external | **`27.7 s` (`0 open`)** | **Kelvin v0.2.6** routing |
+| Final DRC / ERC, Gerber / Excellon / POS | **Authoritative release gate** | Secondary | **KiCad 10 CLI** sign-off |
+| GPU Studio raytrace (`64 samples`) | Basic raytracer | **`15.8 s` (`172/179` 3D)** | **Kelvin v0.2.6** visual QA |
+
 <p align="center">
   <img src="assets/hardware_frame_drawings_and_bom.png" alt="Hardware Frame & 4-Region Adjuster CAD Blueprint Plate (5 Zero-Collision B-Rep STEPs)" width="880" />
 </p>
 <p align="center">
   <sub><strong>Hardware Frame &amp; 4-Region Adjuster CAD Blueprint Plate (<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>)</strong>: Projected directly from 5 OpenCASCADE <code>.STEP</code> assemblies (<code>ASM-100/200A/300/400/500</code> · <strong><code>328</code> solids · <code>2,897</code> faces · <code>0</code> collisions</strong>) — Pelvis <code>310–430</code> · Thigh <code>360–480</code> · Shank <code>340–460</code> · Shoe <code>220–300</code> / Ankle <code>65–95</code> / Width <code>85–112 mm</code> · <code>1,981</code>-part eBOM.</sub>
+</p>
+
+#### 12-DOF Clinical Exoskeleton ISO 128 / 5457 / 7200 Drawing Pack (`Exo12DOF_ISO_Drawing_Pack.pdf`, 7 Sheets)
+
+<p align="center">
+  <img src="assets/exo12dof_iso_sheet1_pelvis.png" alt="12-DOF Clinical Exoskeleton ISO 128 Sheet 1 Pelvis Chassis (EXO-ASM100-101)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_iso_qdd_drawing.png" alt="12-DOF Clinical Exoskeleton ISO 128 Sheet 2 ASM-200A QDD Actuator (EXO-QDD-201)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_iso_sheet3_legs.png" alt="12-DOF Clinical Exoskeleton ISO 128 Sheet 3 Thigh & Shank Telescoping Modules (EXO-ASM340-301)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_iso_sheet4_afo.png" alt="12-DOF Clinical Exoskeleton ISO 128 Sheet 4 AFO Shoe Adjuster & Foot GRF (EXO-ASM500-401)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_iso_sheet5_motor_gears.png" alt="12-DOF Clinical Exoskeleton ISO 128 Sheet 5 Motor Internals, 24V Brake & Hollow Involute Gears Z=30/12/54 (EXO-MOT-501)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_iso_sheet6_bearings_fasteners.png" alt="12-DOF Clinical Exoskeleton ISO 128 Sheet 6 RB9016 & 6806-2RS Bearings, ISO 4762 SHCS, Nord-Lock & Dowels (EXO-BRG-601)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_cover_exploded_drawing.png" alt="12-DOF Clinical Exoskeleton ISO 128 Sheet 7 Outer Product Covers Exploded Drawing (EXO-COV-701)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_length_adjuster_detail_drawing.png" alt="12-DOF Clinical Exoskeleton ISO 128 Sheet 8 Length/Width/Height Adjusters Detail Drawing (EXO-ADJ-801)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>12-DOF Clinical Exoskeleton 8-Sheet ISO 128 HLR Pack (<code>EXO-ASM100-101</code> · <code>EXO-QDD-201</code> · <code>EXO-ASM340-301</code> · <code>EXO-ASM500-401</code> · <code>EXO-MOT-501</code> · <code>EXO-BRG-601</code> · <code>EXO-COV-701</code> · <code>EXO-ADJ-801</code>)</strong>: Real B-Rep sections + <strong>dual-lock length adjusters (<code>0.5 mm G10</code>, <code>MIN/MAX</code> stroke, <code>140 mm</code> cable loops)</strong> + 8-page vector PDF.</sub>
+</p>
+
+### 3D Cable Harnesses · Nailboard Drawings · Factory Shop-Floor Modular Assembly (ISO 128 / 13485)
+
+<p align="center">
+  <img src="assets/gaitlite_length_adjuster_detail_drawing.png" alt="GaitLite-W1 ISO 128 Sheet 7 Thigh/Waist/AP Adjusters & Fidlock Threading (GW1-ADJ-701)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_cable_harness_assembly.png" alt="GaitLite-W1 3D Cable Harness & Nailboard Assembly (W1–W7 · GW1-HAR-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_cable_harness_assembly.png" alt="12-DOF Exo 3-Zone EMI Cable Harness & Nailboard Assembly (W1–W12 · EXO-HAR-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_modular_assembly_diagrams.png" alt="GaitLite-W1 Production Shop-Floor Modular Assembly Drawing (GW1-ASM-STD-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_modular_assembly_diagrams.png" alt="12-DOF Exo Production Shop-Floor Modular Assembly Drawing (EXO-ASM-STD-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/product_industrial_design_covers.png" alt="Industrial Design Outer Product Covers (PC-ABS · 1,549.4 g)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>New User-Friendly Pure-Stdlib Skill Tools (Rev 3.3)</strong>: <code>apple_pcb_layout_hygiene.py</code> · <code>cable_harness_nailboard_generator.py</code> · <code>length_adjuster_iso_drawing.py</code> · <code>factory_modular_assembly_sheet.py</code> · <code>battery_pack_and_charger_designer.py</code>.</sub>
+</p>
+<p align="center">
+  <img src="assets/illustrate_gaitlite_w1_cutaway.png" alt="GaitLite-W1 boraiks/illustrate 3D Cutaway" width="435" />
+  <img src="assets/illustrate_exo12dof_qdd_cutaway.png" alt="12-DOF QDD boraiks/illustrate 3D Cutaway" width="435" />
+</p>
+<p align="center">
+  <sub>Interactive 3D Cutaway HTML: <a href="./docs/illustrate/gaitlite_w1_cutaway.html">gaitlite_w1_cutaway.html</a> · <a href="./docs/illustrate/exo12dof_qdd_cutaway.html">exo12dof_qdd_cutaway.html</a></sub>
 </p>
 
 <p align="center">
@@ -109,6 +231,68 @@
 </p>
 <p align="center">
   <sub><strong>Live Onboard RGB-D Perception</strong>: 3rd-person + <code>ego_rgbd_cam</code> RGB + metric depth — <code>stair_ascent (94%)</code>, <code>riser 0.17 m</code>, <code>step 0.89 m</code></sub>
+</p>
+
+### Ultra-Lightweight Daily Walking-Assist Hip Wearable (`GaitLite-W1` Rev 2.0 · `1.92 kg` Factory-DFM)
+
+> Detailed engineering specification (Korean): **[docs/GAITLITE_W1_DESIGN_SPEC.ko.md](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)**
+
+<p align="center">
+  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 Rev 2.0 1.92 kg Daily Hip Exoskeleton 3-Act PBR Demo" width="840" />
+</p>
+<p align="center">
+  <sub><strong><code>GaitLite-W1</code> Rev 2.0 Daily Walking-Assist Hip Wearable</strong>: <strong><code>1,922.2 g</code> (51-line BOM)</strong> · <strong><code>205</code> single solids / <code>0</code> collisions / <code>1</code> connected assembly</strong> · <strong><code>11</code> part <code>.STEP</code>s + <code>4</code> CNC <code>.DXF</code>s</strong> · <strong>DFM gate <code>9/9 PASS</code></strong>.</sub>
+</p>
+<p align="center">
+  <img src="assets/lightweight_hip_manufacturing_drawings.png" alt="GaitLite-W1 Rev 2.0 Cross-Section Manufacturing Drawings & BOM" width="880" />
+</p>
+<p align="center">
+  <img src="assets/lightweight_hip_cad_blueprint.png" alt="GaitLite-W1 Rev 2.0 Orthographic CAD Blueprint & Benchmark" width="880" />
+</p>
+
+#### `GaitLite-W1` ISO 128 / 5457 / 7200 Drawing Pack (`gait-robot-technical-drawings`, 6 Sheets)
+
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet1_ga.png" alt="GaitLite-W1 ISO 128 Sheet 1 (GW1-GA-101)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet2_sections.png" alt="GaitLite-W1 ISO 128 Sheet 2 (GW1-SEC-201)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet3_parts.png" alt="GaitLite-W1 ISO 128 Sheet 3 (GW1-DET-301)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet4_exploded.png" alt="GaitLite-W1 ISO 128 Sheet 4 (GW1-EXP-401)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet5_motor_gears.png" alt="GaitLite-W1 ISO 128 Sheet 5 Motor Internals, 14-Pole Rotor & Involute Planetary Gears Z=18/12/42 (GW1-MOT-501)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet6_bearings_fasteners.png" alt="GaitLite-W1 ISO 128 Sheet 6 6802ZZ & RU42 Bearings, ISO 4762 M2.5–M4 & Galvanic Joint Stack-Up (GW1-BRG-601)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/lightweight_hip_pcb_artwork.png" alt="GaitLite-4L 118x64 mm 4-Layer 2 oz Mainboard Genuine KiCad 10.0.9 + Kelvin v0.2.6 Rust 3D & Layers" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Rev 3.1 Kelvin v0.2.6 64-sample Studio 3D Raytraced PCB Render" width="435" />
+  <img src="assets/gaitlite_pcb_imu_macro.png" alt="GaitLite-4L ICM-42688-P LGA-14 + MLCC Decoupling Macro 3D Render" width="435" />
+</p>
+<p align="center">
+  <sub><strong><code>GaitLite-4L</code> Rev 3.1 Mainboard (<code>118×64 mm</code> · KiCad 10.0.9 + Kelvin v0.2.6 Rust) + Dedicated <code>GaitLite-BMS-6S</code> (<code>55 FPs</code>)</strong>: <code>184</code> official KiCad 10 footprints w/ <code>.step</code> 3D models · <code>STM32G474RET6</code> + <code>2× DRV8316CR</code> + <strong><code>STUSB4500QTR</code> PD 3.0</strong> + <strong><code>TI BQ25756RRVR</code> (<code>BAT46W 100V</code>, <code>CHG_FBG</code>, JEITA <code>5.23k/30.1k</code>)</strong> + <code>J_BMS</code> + <code>nRF54L15</code> BLE 6.0 + <strong>True 9-Axis IMU (<code>ICM-42688-P</code> LGA-14 + <code>BMM350</code> WLCSP-9 + <code>TPS7A2018</code> 1.8 V LDO, <code>54.45 mm</code> from motor)</strong> · <strong><code>2,580</code> tracks · <code>316</code> vias · <code>KiCad 10 DRC/ERC: 0 Errors · 0 Unconnected</code> · <code>29</code> Gerber/Excellon files</strong>.</sub>
+</p>
+<p align="center">
+  <img src="assets/gaitlite_mold_and_3dp_dfm.png" alt="GaitLite-W1 Injection-Mold Tooling (.STEP) and 3D-Printing (.3MF/.STL) DFM Pack" width="880" />
+</p>
+<p align="center">
+  <sub><strong><code>GaitLite-W1</code> Injection-Mold (<code>.STEP</code>) &amp; 3D-Printing (<code>.3MF</code>/<code>.STL</code>) DFM Pack</strong>: <code>1.5°–2.0°</code> draft · <code>0.60×</code> anti-sink ribs · IP54 O-ring <code>21.2%</code> squeeze · 0 undercuts (<strong>Mold <code>3/3 PASS</code></strong>) · Watertight <code>Z=0</code> · <code>250×250 mm</code> full plate <code>123.9 KB</code> (<strong>3DP <code>4/4 PASS</code></strong>).</sub>
+</p>
+
+#### Part-by-Part Assembly Guides (Work Instructions — `gait-robot-assembly-guide`, ISO 13485)
+<p align="center">
+  <img src="assets/parts_assembly_guide_overview.png" alt="ISO 13485 Part-by-Part Assembly Guide Overview Poster for GaitLite-W1 and 12-DOF Clinical Exoskeleton" width="880" />
+</p>
+<p align="center">
+  <sub><strong><code>gait-robot-assembly-guide</code> Verified (<code>7/7 Unit Tests OK</code> · Pure Python 3 Stdlib)</strong>: <strong>GaitLite-W1</strong> (<code>51</code> PNs / <code>146</code> pcs · 9 steps · 156 min · <a href="./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md">Assembly Guide KO</a>) · <strong>12-DOF Clinical Exoskeleton</strong> (<code>157</code> PNs / <code>1,981</code> pcs · 7 modules / 15 steps · 454 min · <a href="./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md">Assembly Guide KO</a>) · Skill: <a href="./skills/gait-robot-assembly-guide/SKILL.md">SKILL.md</a> · <code>100% BOM · Kahn DAG · ESD · G10 Galvanic · Battery-Last · ISO Torque</code>.</sub>
 </p>
 
 ---
@@ -146,7 +330,7 @@ flowchart LR
 
 ---
 
-## 20-Skill Suite Matrix
+## 22-Skill Suite Matrix
 
 > Full input/output contracts, CLI flags, safety invariants, and inter-skill dataflows are documented in **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**.
 
@@ -172,6 +356,9 @@ flowchart LR
 | 18 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` crossed-roller bearings (`ISO 281/76` `2M/dp`)**, custom motor fabrication & **exploded SVG/SOP blueprint**, COTS motors (`AK80-9`, `RI70/80`, `Maxon`, `TQ ILM`, `Kollmorgen`) & **8-gate driver compatibility** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
 | 19 | **`gait-robot-3d-engineering-builds`** | **`@meta_pavy` 13-panel offline WebGL 3D digital-twin + subsystem cutaway explainers** (`36` watertight parts, `GA-01`/`GA-02` SVGs, `12` physics modes, `.3MF/.STL/.STEP/.GLB` 12-file bundle, **6 `subject.json` cutaway explainers, verbatim quote gate & 4-state visual QA**) | [SKILL.md](./skills/gait-robot-3d-engineering-builds/SKILL.md) |
 | 20 | **`gait-robot-esp32-nrf-firmware`** | **ESP32 & Nordic nRF firmware development** (`nRF54L15/5340/52840` Zephyr/NCS + MCUboot A/B · `ESP32-C5/C6/S3` ESP-IDF v5.x + NimBLE · dual-bank OTA/RAM/BLE budget · zero-heap ISO C99 `CRC-16`/OTA gate · **Flutter BLE SDK**) | [SKILL.md](./skills/gait-robot-esp32-nrf-firmware/SKILL.md) |
+| 21 | **`gait-robot-technical-drawings`** | **ISO 128 / 5457 / 7200 monochrome engineering drawing engine** (`OCP.HLRBRep_Algo` hidden-line removal, hatched cross-sections, exploded BOM, `1–16 × A–M` zone border, `.SVG/.PDF/.PNG`) | [SKILL.md](./skills/gait-robot-technical-drawings/SKILL.md) |
+| 22 | **`gait-robot-assembly-guide`** | **ISO 13485 part-by-part assembly guide (Work Instructions) generator** (100% BOM/eBOM reconciliation, Mermaid `flowchart TD` DAG, torque/Loctite schedule, Poka-Yoke, `ESD`/`G10 galvanic`/`Battery-Last` invariants, `.md/.json/.csv`) | [SKILL.md](./skills/gait-robot-assembly-guide/SKILL.md) |
+| 23 | **`gait-robot-comm-bus-signal-integrity`** | **Robot comm-bus signal integrity (SI) & harness designer** (`I2C/UART` 2 m limit physics, `CAN-FD 5 Mbps` split `60.4+60.4 Ω+4.7 nF` / `stub ≤ 0.10 m`, `RS-485 3.3 V` `470 Ω` bias, `EtherCAT` harnesses) | [SKILL.md](./skills/gait-robot-comm-bus-signal-integrity/SKILL.md) |
 
 ---
 

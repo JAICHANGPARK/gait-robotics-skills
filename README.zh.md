@@ -5,12 +5,12 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>面向临床步态康复机器人与轻量化（&lt; 3 kg）日常助行外骨骼的 20 项全栈智能体技能插件套件</strong>
+  <strong>面向临床步态康复机器人与轻量化（&lt; 3 kg）日常助行外骨骼的 23 项全栈智能体技能插件套件</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-v1.39.0-06B6D4?style=flat-square" alt="Version v1.39.0" />
-  <img src="https://img.shields.io/badge/skills-20%20Full--Stack-0EA5E9?style=flat-square" alt="20 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/skills-23%20Full--Stack-0EA5E9?style=flat-square" alt="23 Full-Stack Skills" />
   <img src="https://img.shields.io/badge/tests-232%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="232 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
@@ -66,7 +66,7 @@
   <img src="assets/pcb_layer_by_layer_breakdown.png" alt="PCB 分层覆铜版图拆解：PelvicHub-8L 全8层与 JointRing-6L 全6层" width="880" />
 </p>
 <p align="center">
-  <sub><strong>PCB 分层覆铜版图拆解</strong>：上排 <strong><code>PelvicHub-8L</code> 全 8 层</strong>（<code>F.Cu</code>–<code>B.Cu</code>，分割 <code>PGND+ISO_GND</code> · <code>H7↔LAN9252</code> HBI/<code>100 Ω</code> EtherCAT · <code>48V+3V3</code> · BLE/GRF · <code>AGND</code>），下排 <strong><code>JointRing-6L</code> 全 6 层</strong>（TI SLVA959 栅极 · <code>PGND</code> · <code>48 V</code> · <code>U/V/W</code>+Kelvin · EtherCAT · 散热）。</sub>
+  <sub><strong>[KiCad 10.0.9 + Kelvin v0.2.6 Rev 3.3 Apple Matte Black + ENIG 实测验证 — 全部 7 款 / <code>830</code> FPs]</strong> <code>GaitLite-4L</code> (235 FPs, 2,914 trk) · <code>GaitLite-BMS-6S</code> (55 FPs, 458 trk) · <code>PelvicHub-8L</code> (171 FPs, 1,394 trk) · <code>Exo-BMS-Charger-4L</code> (137 FPs, 1,466 trk) · <code>JointRing-6L</code> (106 FPs, 826 trk) · <code>FootGRF-4L</code> (72 FPs, 750 trk) · <code>CrutchUI-2L</code> (54 FPs, 342 trk) — <strong>全部 7 款官方 KiCad 10 DRC/ERC：<code>0 Errors · 0 Unconnected · warnings −84.5% (1,438→223) · 7/7 Turnkey ZIPs</code></strong>（<a href="./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md">综合审计报告</a>）。</sub>
 </p>
 
 <p align="center">
@@ -76,11 +76,111 @@
   <sub><strong>各电路板独立特写巡览（KiCad 9 风格覆铜焊盘 + 单独 Blender 3D）</strong>：<code>PelvicHub-8L</code>（<code>799</code> 走线, <code>72</code> 电容）· <code>JointRing-6L</code>（<code>942</code> 走线, <code>56</code> 电容, <code>Ø26 mm</code>）· <code>FootGRF-4L</code>（<code>208</code> 走线, <code>20</code> 电容）· <code>CrutchUI-2L</code>（<code>63</code> 走线, <code>5</code> 电容）。</sub>
 </p>
 
+### 全部 7 款电路板官方 KiCad 10 原理图（Rev 3.3 · Apple Matte Black + ENIG · `830 FPs` · `ERC 0`）
+
+> 审计: [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) · 电池/BMS/充电: [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · 线束: [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · 通信SI: [COMM_BUS_AND_HARNESS_SPEC.ko.md](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md)
+
+<p align="center">
+  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Rev 3.3 Apple Matte Black + ENIG 3D Studio" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_4l_schematic.png" alt="GaitLite-4L 原理图 Rev 3.3 (235 FPs · ERC 0)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/bms_charger_schematics.png" alt="Smart BMS 与充电器原理图 Rev 3.3 (ERC 0)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_4board_schematics.png" alt="12-DOF Exo 4板原理图 Rev 3.3 (ERC 0)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/regen_emi_and_swing_sts_analysis.png" alt="Rev 3.3 反电动势回生斩波·EMI Pi滤波·防拖脚摆动与100kg起立(STS)力矩验证" width="880" />
+</p>
+<p align="center">
+  <sub><strong>Rev 3.3 电磁保护与临床控制验证</strong>：硬件自主<strong>有源回生制动斩波</strong>（<code>Exo 365.4 → 56.48 V</code>, <code>130.5 J</code> · <code>GaitLite 307.5 → 26.53 V</code>, <code>22.6 J</code>）· <strong><code>4.7 Ω + 1 nF</code> 三相 RC 吸收</strong> · <strong><code>600 Ω</code> 5 V Pi 滤波</strong>（<code>−62.0 dB</code>, <code>0.38 mVpp</code>）· <strong>防拖脚摆动</strong>（<code>−33.5 → +54.4 mm</code>, <code>MAS 4</code> 保护）· <strong><code>100 kg</code> 起立(STS)余量</strong>（<code>1.39–1.42×</code>）。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/battery_bms_charger_architecture.png" alt="电池容量计算与BMS PCB (Rev 3.3)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/swd_firmware_flashing_map.png" alt="SWD / BOOT0 / NRST 烧录接口图" width="880" />
+</p>
+<p align="center">
+  <img src="assets/electrical_harness_and_comm_architecture.png" alt="电气线束与通信架构图" width="880" />
+</p>
+<p align="center">
+  <img src="assets/comm_bus_oscilloscope_si_guide.png" alt="通信 SI 示波器指南 (Skill #23)" width="880" />
+</p>
+
+### KiCad 10.0.9 vs Kelvin v0.2.6 (Rust) 对比与混合工作流
+
+| 指标 | KiCad 10.0.9 | Kelvin v0.2.6 (Rust) | 推荐职责 |
+| :--- | :---: | :---: | :--- |
+| 官方封装与 `.kicad_sch`/`.kicad_pcb` | **权威源 (100%)** | 原生兼容 | **KiCad 10** 设计管理 |
+| 自动布线 (`235 FPs / 380 nets`) | 手动/外部 | **`27.7 s` (`0 open`)** | **Kelvin v0.2.6** 高速布线 |
+| 最终 DRC/ERC · Gerber/Excellon/POS | **投产门禁** | 辅助 | **KiCad 10 CLI** 终检导出 |
+| GPU Studio 3D 渲染 (`64 samples`) | 基础 | **`15.3 s` (`188/195` 3D)** | **Kelvin v0.2.6** 视觉评审 |
+
 <p align="center">
   <img src="assets/hardware_frame_drawings_and_bom.png" alt="硬件框架与4部位调节机构 CAD 图纸板（5种零干涉 B-Rep STEP）" width="880" />
 </p>
 <p align="center">
   <sub><strong>硬件框架与4部位调节机构 CAD 图纸板（<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>）</strong>：OpenCASCADE <code>.STEP</code> 5种（<code>ASM-100/200A/300/400/500</code> · <strong><code>328</code> 实体 · 零干涉</strong>）— 骨盆 <code>310–430</code> · 大腿 <code>360–480</code> · 小腿 <code>340–460</code> · 鞋 <code>220–300</code> / 踝高 <code>65–95</code> / 宽 <code>85–112 mm</code>。</sub>
+</p>
+
+#### 12-DOF 临床外骨骼 ISO 128 / 5457 / 7200 工程图纸集（`Exo12DOF_ISO_Drawing_Pack.pdf`，8 张）
+
+<p align="center">
+  <img src="assets/exo12dof_iso_sheet1_pelvis.png" alt="12-DOF ISO 128 Sheet 1 骨盆机架 (EXO-ASM100-101)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_iso_qdd_drawing.png" alt="12-DOF ISO 128 Sheet 2 ASM-200A QDD 执行器 (EXO-QDD-201)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_iso_sheet3_legs.png" alt="12-DOF ISO 128 Sheet 3 大腿/小腿伸缩模块 (EXO-ASM340-301)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_iso_sheet4_afo.png" alt="12-DOF ISO 128 Sheet 4 AFO 鞋部调节模块 (EXO-ASM500-401)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_iso_sheet5_motor_gears.png" alt="12-DOF ISO 128 Sheet 5 电机内部·24V抱闸·中空渐开线齿轮 Z=30/12/54 (EXO-MOT-501)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_iso_sheet6_bearings_fasteners.png" alt="12-DOF ISO 128 Sheet 6 RB9016·6806-2RS 轴承与 ISO 4762/Nord-Lock (EXO-BRG-601)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_cover_exploded_drawing.png" alt="12-DOF ISO 128 Sheet 7 外壳爆炸图 (EXO-COV-701)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_length_adjuster_detail_drawing.png" alt="12-DOF ISO 128 Sheet 8 长度/宽度/高度调节机构详图 (EXO-ADJ-801)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>12-DOF 临床外骨骼 8 张 ISO 128 HLR 图纸集</strong>：<code>EXO-ASM100-101</code>～<code>EXO-ADJ-801</code>（双锁长度调节·<code>0.5 mm G10</code>·<code>140 mm</code> 线束余量环·8 页合并 PDF）。</sub>
+</p>
+
+### 3D 线束 · Nailboard 图纸 · 工厂标准模块装配图（ISO 128 / 13485）
+
+<p align="center">
+  <img src="assets/gaitlite_length_adjuster_detail_drawing.png" alt="GaitLite-W1 ISO 128 Sheet 7 调节机构详图 (GW1-ADJ-701)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_cable_harness_assembly.png" alt="GaitLite-W1 线束与 Nailboard 图纸 (GW1-HAR-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_cable_harness_assembly.png" alt="12-DOF Exo 线束与 Nailboard 图纸 (EXO-HAR-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_modular_assembly_diagrams.png" alt="GaitLite-W1 工厂标准模块装配图 (GW1-ASM-STD-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_modular_assembly_diagrams.png" alt="12-DOF Exo 工厂标准模块装配图 (EXO-ASM-STD-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/product_industrial_design_covers.png" alt="产品外观外壳 (PC-ABS · 1,549.4 g)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/illustrate_gaitlite_w1_cutaway.png" alt="GaitLite-W1 boraiks/illustrate 3D 剖视图" width="435" />
+  <img src="assets/illustrate_exo12dof_qdd_cutaway.png" alt="12-DOF QDD boraiks/illustrate 3D 剖视图" width="435" />
 </p>
 
 <p align="center">
@@ -106,6 +206,62 @@
 </p>
 <p align="center">
   <sub><strong>机载 RGB-D 相机与楼梯深度识别</strong>：第三人称 + <code>ego_rgbd_cam</code> RGB + 深度 — <code>stair_ascent (94%)</code>, <code>踏步高 0.17 m</code>, <code>距离 0.89 m</code></sub>
+</p>
+
+### 超轻量日常助行髋部机器人（`GaitLite-W1` Rev 2.0 · `1.92 kg` Factory-DFM）
+
+> 详细设计文档（韩语）：**[docs/GAITLITE_W1_DESIGN_SPEC.ko.md](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)**
+
+<p align="center">
+  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 Rev 2.0 超轻量 1.92 kg 日常助行髋部外骨骼" width="840" />
+</p>
+<p align="center">
+  <img src="assets/lightweight_hip_manufacturing_drawings.png" alt="GaitLite-W1 Rev 2.0 剖面制造图与 BOM" width="880" />
+</p>
+<p align="center">
+  <img src="assets/lightweight_hip_cad_blueprint.png" alt="GaitLite-W1 Rev 2.0 正交 CAD 图纸" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet1_ga.png" alt="GaitLite-W1 ISO 128 Sheet 1 (GW1-GA-101)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet2_sections.png" alt="GaitLite-W1 ISO 128 Sheet 2 (GW1-SEC-201)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet3_parts.png" alt="GaitLite-W1 ISO 128 Sheet 3 (GW1-DET-301)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet4_exploded.png" alt="GaitLite-W1 ISO 128 Sheet 4 (GW1-EXP-401)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet5_motor_gears.png" alt="GaitLite-W1 ISO 128 Sheet 5 电机内部·14极转子·渐开线齿轮 Z=18/12/42 (GW1-MOT-501)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet6_bearings_fasteners.png" alt="GaitLite-W1 ISO 128 Sheet 6 6802ZZ·RU42 轴承与 ISO 4762 M2.5–M4 (GW1-BRG-601)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/lightweight_hip_pcb_artwork.png" alt="GaitLite-4L 118x64 mm 4 层 2 oz 主板 KiCad 10.0.9 + Kelvin v0.2.6 Rust (Rev 3.3 Apple Matte Black + ENIG)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Kelvin v0.2.6 棚拍级 3D PCB 渲染图 (Apple Matte Black + ENIG)" width="435" />
+  <img src="assets/gaitlite_pcb_kelvin_studio-hero.png" alt="GaitLite-4L STM32G474 微距 3D 渲染图" width="435" />
+</p>
+<p align="center">
+  <sub><strong><code>GaitLite-4L</code> 单一 4 层 2 oz 集成主板（<code>118×64 mm</code> · Rev 3.3 Apple Matte Black + ENIG · KiCad 10.0.9 + Kelvin v0.2.6）</strong>：官方封装 <code>208</code> 个 · <code>STM32G474RET6</code> + <code>2× DRV8316CR</code> + <code>STUSB4500</code> PD 3.0 + <strong><code>TI BQ25756RRVR</code></strong> + <code>nRF54L15</code> BLE 6.0 + <strong><code>ICM-42688-P</code> + <code>BMM350</code>（距电机 <code>54.45 mm</code>）</strong> + <code>J_ESTOP</code> + 4按键 + <code>3×FID / 5×ICT</code> · <strong><code>2,759</code> 条走线 · <code>359</code> 过孔 · <code>DRC/ERC: 0 Errors · 0 Unconnected</code>（64-sample Studio）</strong>。</sub>
+</p>
+<p align="center">
+  <img src="assets/gaitlite_mold_and_3dp_dfm.png" alt="GaitLite-W1 注塑模具（.STEP）与 3D 打印（.3MF/.STL）DFM 交付包" width="880" />
+</p>
+<p align="center">
+  <sub><strong><code>GaitLite-W1</code> 注塑模具（<code>.STEP</code>）&amp; 3D 打印（<code>.3MF</code>/<code>.STL</code>）DFM 交付包</strong>：模具 <code>3/3 PASS</code>・3DP <code>4/4 PASS</code>（<code>250×250 mm</code> 集成打印盘 <code>123.9 KB</code>）。</sub>
+</p>
+
+#### 分零件装配指南（作业指导书 — `gait-robot-assembly-guide`, ISO 13485）
+<p align="center">
+  <img src="assets/parts_assembly_guide_overview.png" alt="GaitLite-W1 与 12-DOF 临床外骨骼 ISO 13485 分零件装配指南总览海报" width="880" />
+</p>
+<p align="center">
+  <sub><strong><code>gait-robot-assembly-guide</code> 已验证（<code>7/7 Unit Tests OK</code> · Pure Python 3 Stdlib）</strong>：<strong>GaitLite-W1</strong>（<code>51</code> PNs / <code>146</code> pcs · 9 步 · 156 分钟 · <a href="./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md">装配指南 KO</a>）· <strong>12-DOF 临床外骨骼</strong>（<code>157</code> PNs / <code>1,981</code> pcs · 7 模块 15 步 · 454 分钟 · <a href="./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md">装配指南 KO</a>）· 技能：<a href="./skills/gait-robot-assembly-guide/SKILL.md">SKILL.md</a>。</sub>
 </p>
 
 ---
@@ -143,7 +299,7 @@ flowchart LR
 
 ---
 
-## 20 项全栈技能矩阵
+## 22 项全栈技能矩阵
 
 > 完整输入输出契约、CLI 参数、安全不变量与技能间数据流请参见 **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**（韩语/英语技术标识）。
 
@@ -169,6 +325,9 @@ flowchart LR
 | 18 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` 交叉滚子轴承（`ISO 281/76` `2M/dp`）**、定制电机制造与 **爆炸图 SVG/SOP**、市售电机（`AK80-9`、`RI70/80`、`Maxon`、`TQ ILM`、`Kollmorgen`）及 **8 项驱动器兼容性** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
 | 19 | **`gait-robot-3d-engineering-builds`** | **`@meta_pavy` 13 面板 3D 数字孪生 + 子系统剖视讲解器**（`36` 水密零件、`GA-01`/`GA-02` SVG、12 物理、`.3MF/.STL/.STEP/.GLB` 12 文件、**6 种 `subject.json` 剖视・原文引用核验・4 状态视觉 QA**） | [SKILL.md](./skills/gait-robot-3d-engineering-builds/SKILL.md) |
 | 20 | **`gait-robot-esp32-nrf-firmware`** | **ESP32 & Nordic nRF 固件软件开发**（`nRF54L15/5340/52840` Zephyr/NCS + MCUboot A/B · `ESP32-C5/C6/S3` ESP-IDF v5.x + NimBLE · 双分区 OTA/RAM/BLE 预算 · 零堆 C99 `CRC-16`/OTA 门禁 · **Flutter BLE SDK**） | [SKILL.md](./skills/gait-robot-esp32-nrf-firmware/SKILL.md) |
+| 21 | **`gait-robot-technical-drawings`** | **ISO 128 / 5457 / 7200 单色工程制图引擎**（`OCP.HLRBRep_Algo` 消隐、剖面线、爆炸图 BOM、`1–16 × A–M` 图幅分区、`.SVG/.PDF/.PNG` 自动导出） | [SKILL.md](./skills/gait-robot-technical-drawings/SKILL.md) |
+| 22 | **`gait-robot-assembly-guide`** | **ISO 13485 分零件装配指南（Work Instructions）生成器**（100% BOM/eBOM 核对、Mermaid DAG、扭矩/Loctite 表、防呆设计、`ESD`/`G10 电偶隔离`/`Battery-Last` 校验、`.md/.json/.csv` 导出） | [SKILL.md](./skills/gait-robot-assembly-guide/SKILL.md) |
+| 23 | **`gait-robot-comm-bus-signal-integrity`** | **步态机器人通信总线信号完整性（SI）与线束设计器**（`I2C/UART` 2 m 极限校验 · `CAN-FD 5 Mbps` split `60.4+60.4 Ω+4.7 nF` / `stub ≤ 0.10 m` · `RS-485 3.3 V` `470 Ω` 偏置 · `EtherCAT` 线束） | [SKILL.md](./skills/gait-robot-comm-bus-signal-integrity/SKILL.md) |
 
 ---
 

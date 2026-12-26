@@ -5,12 +5,12 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>병원용 재활치료 로봇 및 일상 보행보조용 초경량 로봇(&lt; 3 kg)을 위한 20종 풀스택 에이전트 스킬 플러그인 스위트</strong>
+  <strong>병원용 재활치료 로봇 및 일상 보행보조용 초경량 로봇(&lt; 3 kg)을 위한 23종 풀스택 에이전트 스킬 플러그인 스위트</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-v1.39.0-06B6D4?style=flat-square" alt="Version v1.39.0" />
-  <img src="https://img.shields.io/badge/skills-20%20Full--Stack-0EA5E9?style=flat-square" alt="20 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/skills-23%20Full--Stack-0EA5E9?style=flat-square" alt="23 Full-Stack Skills" />
   <img src="https://img.shields.io/badge/tests-232%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="232 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
@@ -66,7 +66,7 @@
   <img src="assets/pcb_layer_by_layer_breakdown.png" alt="전 4종 보드 20-레이어 구리 아트워크 상세 분해도 (PelvicHub-8L · JointRing-6L · FootGRF-4L · CrutchUI-2L)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>전 4종 보드 20-레이어 구리 아트워크 분해도 (안티패드·4-스포크 서멀 릴리프 반영)</strong>: <strong><code>PelvicHub-8L</code>(8층)</strong> · <strong><code>JointRing-6L</code>(6층, 인라인 션트·<code>SMDJ58CA</code>·듀얼 NTC·<code>THVD1450</code> RS-422)</strong> · <strong><code>FootGRF-4L</code>(4층)</strong> · <strong><code>CrutchUI-2L</code>(2층)</strong> — <code>Same-Layer Shorts 0 · DRC 0</code>.</sub>
+  <sub><strong>[KiCad 10.0.9 + Kelvin v0.2.6 Rev 3.3 Apple Matte Black + ENIG 실전 검증 완료 — 7종 보드 / <code>830</code> FPs]</strong> <code>GaitLite-4L</code>(235 FPs, 2,914 trk) · <code>GaitLite-BMS-6S</code>(55 FPs, 458 trk) · <code>PelvicHub-8L</code>(171 FPs, 1,394 trk) · <code>Exo-BMS-Charger-4L</code>(137 FPs, 1,466 trk) · <code>JointRing-6L</code>(106 FPs, 826 trk) · <code>FootGRF-4L</code>(72 FPs, 750 trk) · <code>CrutchUI-2L</code>(54 FPs, 342 trk) — <strong>전 7종 공식 KiCad 10 DRC/ERC: <code>0 Errors · 0 Unconnected · warnings −84.5% (1,438→223) · 7/7 Turnkey ZIPs</code></strong> (<a href="./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md">종합 감사 보고서</a>).</sub>
 </p>
 
 <p align="center">
@@ -76,11 +76,133 @@
   <sub><strong>보드별 단독 클로즈업 투어 (KiCad 9 스타일 2D 패드·푸어·드릴 + 솔로 Blender 3D)</strong>: <code>PelvicHub-8L</code>(<code>799</code> 배선, <code>72</code> caps, <code>2× TC2030</code>) · <code>JointRing-6L</code>(<code>942</code> 배선, <code>56</code> caps, <code>Ø26 mm</code> 중공홀) · <code>FootGRF-4L</code>(<code>208</code> 배선, <code>20</code> caps) · <code>CrutchUI-2L</code>(<code>63</code> 배선, <code>5</code> caps).</sub>
 </p>
 
+### 전 7종 보드 공식 KiCad 10 회로도 (Rev 3.3 · Apple Matte Black + ENIG · `830 FPs` · `ERC 0 Error`)
+
+> 종합 감사 보고서: [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) · 배터리/BMS/충전 설계서: [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · 전장부: [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · 통신 SI: [COMM_BUS_AND_HARNESS_SPEC.ko.md](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md)
+
+<p align="center">
+  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Rev 3.3 Apple Matte Black + ENIG 3D Studio 렌더 (235 FPs · 3× FID · 5× ICT TP · J_ESTOP · 4-Btn)" width="880" />
+</p>
+<p align="center">
+  <sub><strong><code>GaitLite-4L</code> Rev 3.3 Apple Matte Black + ENIG (<code>118×64 mm</code> · 64-sample GPU Studio)</strong>: 클린 실크스크린 · <code>3× FID</code> 광학 피듀셜 · <code>5× ENIG ICT</code> 테스트포인트 · <code>J_ESTOP</code> 하드웨어 NC · 2×2 4버튼+<code>USBLC6</code> ESD · <code>MCU_LED_STAT/FLT</code> · <code>Q_PWR_KILL</code>.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/gaitlite_4l_schematic.png" alt="GaitLite-4L 메인보드 공식 KiCad 10 회로도 (Rev 3.3 · 235 FPs · ERC 0 Error)" width="880" />
+</p>
+<p align="center">
+  <sub><strong><code>GaitLite-4L</code> 메인보드 회로도 (Rev 3.3 · A1 · <code>235 FPs</code> · <code>ERC Errors = 0</code>)</strong>: Apple 스타일 <code>01..12</code> 기능 존 · <code>STUSB4500QTR</code> PD 3.0 + <code>BQ25756RRVR</code> (<code>BAT46W</code>, <code>CHG_FBG</code>, JEITA <code>5.23k/30.1k</code>) + <code>2× DRV8316CR</code> + <code>STM32G474RET6</code> + <code>J_ESTOP</code> + 4버튼 + <code>J_BMS</code>.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/bms_charger_schematics.png" alt="신규 Smart BMS 및 충전기 공식 KiCad 10 회로도 (GaitLite-BMS-6S 55 FPs + Exo12DOF-BMS-Charger-4L 137 FPs · ERC 0 Error)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>신규 Smart BMS &amp; 충전기 회로도 (Rev 3.3 · A1 · <code>ERC Errors = 0</code>)</strong>: 좌 <code>GaitLite-BMS-6S-4L</code>(<code>55 FPs</code> · <code>BQ76942PFBR</code> + <code>BQ34Z100PW-R2</code>) · 우 <code>Exo12DOF-BMS-Charger-4L</code>(<code>137 FPs</code> · <code>BQ25756</code> + <code>BQ76952PFBR</code> 15S <code>VC15→VC14</code> + <code>20 Ω</code> 프리차지 + <code>STM32G031</code>/CAN-FD).</sub>
+</p>
+
+<p align="center">
+  <img src="assets/exo12dof_4board_schematics.png" alt="12-DOF 임상 외골격 4종 보드 공식 KiCad 10 회로도 (Rev 3.3 · ERC 0 Error)" width="880" />
+</p>
+<p align="center">
+  <sub><strong><code>12-DOF Exo</code> 4종 보드 회로도 (Rev 3.3 · <code>ERC Errors = 0</code>)</strong>: <code>PelvicHub-8L</code>(<code>171 FPs</code>, <code>58V_MED_DOCK</code>+<code>BLE_WAKE</code>+<code>SW_ARM</code>+<code>STO_CHG_LOCK</code>+<code>5×ICT</code>) · <code>JointRing-6L</code>(<code>106 FPs</code>, <code>LM5164 48→5V</code>) · <code>FootGRF-4L</code>(<code>72 FPs</code>, <code>5VA+REF5025</code>) · <code>CrutchUI-2L</code>(<code>54 FPs</code>, 직렬 <code>330R</code> LED 수정).</sub>
+</p>
+
+<p align="center">
+  <img src="assets/regen_emi_and_swing_sts_analysis.png" alt="Rev 3.3 전자기학 역기전력 회생 초퍼, EMI Pi-필터, 발 끌림 방지 & 100 kg 기립(STS) 토크 검증 도표" width="880" />
+</p>
+<p align="center">
+  <sub><strong>Rev 3.3 전자기학 보호 &amp; 임상 제어 검증</strong>: 하드웨어 자율 <strong>능동 회생 제동 초퍼</strong>(<code>Exo 365.4 → 56.48 V</code>, <code>130.5 J</code> · <code>GaitLite 307.5 → 26.53 V</code>, <code>22.6 J</code>) · <strong><code>4.7 Ω + 1 nF</code> 3상 RC 스너버</strong> · <strong><code>600 Ω</code> 5 V LC Pi-필터</strong>(<code>1 MHz −62.0 dB</code>, <code>0.38 mVpp</code>) · <strong>발 끌림 방지</strong>(<code>GRF &lt; 10% BW</code> 게이트, <code>−33.5 → +54.4 mm</code>, <code>MAS 4</code> 안전 양보) · <strong><code>100 kg</code> 기립(STS) 토크 마진</strong>(<code>1.39–1.42×</code>).</sub>
+</p>
+
+<p align="center">
+  <img src="assets/battery_bms_charger_architecture.png" alt="배터리 용량/런타임/돌입전류 분석 및 신규 BMS/충전기 PCB (Rev 3.1)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/swd_firmware_flashing_map.png" alt="SWD / BOOT0 / NRST 펌웨어 플래싱 맵" width="880" />
+</p>
+<p align="center">
+  <img src="assets/electrical_harness_and_comm_architecture.png" alt="전장부 단선결선 및 통신 버스 통합 아키텍처" width="880" />
+</p>
+<p align="center">
+  <img src="assets/comm_bus_oscilloscope_si_guide.png" alt="통신 SI 오실로스코프 파형 가이드 (Skill #23)" width="880" />
+</p>
+
+### KiCad 10.0.9 vs Kelvin v0.2.6 (Rust) 실전 비교 & 하이브리드 권장 워크플로우
+
+| 항목 | KiCad 10.0.9 | Kelvin v0.2.6 (Rust) | 권장 역할 |
+| :--- | :---: | :---: | :--- |
+| 공식 풋프린트 · `.kicad_sch` / `.kicad_pcb` | **표준 원본 (100%)** | KiCad 포맷 호환 | **KiCad 10** 원본 생성·관리 |
+| 오토라우팅 속도 (`235 FPs / 380 nets`) | 수동/외부 의존 | **`27.7 s` (`0 open`)** | **Kelvin v0.2.6** 고속 라우팅 |
+| 최종 DRC / ERC · Gerber / Excellon / POS | **권위 있는 출하 게이트** | 보조 검증 | **KiCad 10 CLI** 최종 검증·출력 |
+| GPU Studio 포토리얼 3D 렌더 (`64 samples`) | 기본 Raytracer | **`15.8 s` (`172/179` 3D)** | **Kelvin v0.2.6** 리뷰/문서 렌더 |
+
 <p align="center">
   <img src="assets/hardware_frame_drawings_and_bom.png" alt="하드웨어 프레임 형상 및 4대 조절부 CAD 정투상 도면 플레이트 (5종 무간섭 B-Rep STEP)" width="880" />
 </p>
 <p align="center">
   <sub><strong>하드웨어 프레임 형상 &amp; 4대 조절부 CAD 정투상 도면 (<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>)</strong>: 실제 OpenCASCADE <code>.STEP</code> 5종(<code>ASM-100/200A/300/400/500</code> · <strong><code>328</code> 솔리드 · <code>2,897</code> 면 · 전수 간섭 <code>0</code>쌍</strong>) 직접 투상 — 골반 <code>310–430</code> · 허벅지 <code>360–480</code> · 종아리 <code>340–460</code> · 신발 <code>220–300</code> / 발목 높이 <code>65–95</code> / 발볼 <code>85–112 mm</code> · <code>1,981</code> 파츠 eBOM.</sub>
+</p>
+
+#### 12-DOF 임상 외골격 ISO 128 / 5457 / 7200 흑백 엔지니어링 도면 세트 (`Exo12DOF_ISO_Drawing_Pack.pdf`, 7장)
+
+<p align="center">
+  <img src="assets/exo12dof_iso_sheet1_pelvis.png" alt="12-DOF 임상 외골격 ISO 128 Sheet 1 골반 섀시 및 폭 조절부 (EXO-ASM100-101)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_iso_qdd_drawing.png" alt="12-DOF 임상 외골격 ISO 128 Sheet 2 ASM-200A QDD 액추에이터 (EXO-QDD-201)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_iso_sheet3_legs.png" alt="12-DOF 임상 외골격 ISO 128 Sheet 3 허벅지/종아리 신축 모듈 (EXO-ASM340-301)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_iso_sheet4_afo.png" alt="12-DOF 임상 외골격 ISO 128 Sheet 4 AFO 신발 조절부 및 발목/GRF (EXO-ASM500-401)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_iso_sheet5_motor_gears.png" alt="12-DOF 임상 외골격 ISO 128 Sheet 5 모터 내부·24V 브레이크·중공 인볼류트 기어 Z=30/12/54 (EXO-MOT-501)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_iso_sheet6_bearings_fasteners.png" alt="12-DOF 임상 외골격 ISO 128 Sheet 6 RB9016·6806-2RS 베어링 및 ISO 4762/Nord-Lock/다월핀 (EXO-BRG-601)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_cover_exploded_drawing.png" alt="12-DOF 임상 외골격 ISO 128 Sheet 7 외장 제품 커버 전개도 (EXO-COV-701)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_length_adjuster_detail_drawing.png" alt="12-DOF 임상 외골격 ISO 128 Sheet 8 길이·폭·높이 조절부 상세설계도 (EXO-ADJ-801)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>12-DOF 임상 외골격 8장 ISO 128 HLR 도면 팩 (<code>EXO-ASM100-101</code> · <code>EXO-QDD-201</code> · <code>EXO-ASM340-301</code> · <code>EXO-ASM500-401</code> · <code>EXO-MOT-501</code> · <code>EXO-BRG-601</code> · <code>EXO-COV-701</code> · <code>EXO-ADJ-801</code>)</strong>: OpenCASCADE B-Rep 단면·투상 + <strong>길이 조절부(이중 잠금 핀/칼라·<code>0.5 mm G10</code>·<code>MIN/MAX</code> 스트로크·<code>140 mm</code> 케이블 루프)</strong> + 8페이지 통합 PDF.</sub>
+</p>
+
+### 3D 케이블 하네스 · Nailboard 조립도 · 공장 표준 모듈별 조립도 (ISO 128 / 13485)
+
+<p align="center">
+  <img src="assets/gaitlite_length_adjuster_detail_drawing.png" alt="GaitLite-W1 ISO 128 Sheet 7 허벅지·허리·AP 조절부 및 Fidlock 스트랩 상세설계도 (GW1-ADJ-701)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_cable_harness_assembly.png" alt="GaitLite-W1 3D 케이블 하네스 & Nailboard 조립도 (W1–W7 · GW1-HAR-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_cable_harness_assembly.png" alt="12-DOF 임상 외골격 3-Zone EMI 케이블 하네스 & Nailboard 조립도 (W1–W12 · EXO-HAR-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_modular_assembly_diagrams.png" alt="GaitLite-W1 공장 표준 ISO 128 모듈별 폭발 조립도 (GW1-ASM-STD-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_modular_assembly_diagrams.png" alt="12-DOF 임상 외골격 공장 표준 ISO 128 모듈별 폭발 조립도 (EXO-ASM-STD-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/product_industrial_design_covers.png" alt="양 로봇 의료용 PC-ABS 외장 제품 커버 (17 pcs · 1,549.4 g)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>신규 사용자 친화 Pure-Stdlib 스킬 도구 (Rev 3.3)</strong>: <code>apple_pcb_layout_hygiene.py</code>(Matte Black+ENIG·피듀셜·ICT) · <code>cable_harness_nailboard_generator.py</code>(Nailboard SVG) · <code>length_adjuster_iso_drawing.py</code>(조절부 ISO 128 SVG) · <code>factory_modular_assembly_sheet.py</code>(공장 표준 조립도 SVG) · <code>battery_pack_and_charger_designer.py</code>(배터리/BMS/충전기).</sub>
+</p>
+<p align="center">
+  <img src="assets/illustrate_gaitlite_w1_cutaway.png" alt="GaitLite-W1 boraiks/illustrate 3D 단면도" width="435" />
+  <img src="assets/illustrate_exo12dof_qdd_cutaway.png" alt="12-DOF QDD boraiks/illustrate 3D 단면도" width="435" />
+</p>
+<p align="center">
+  <sub>인터랙티브 3D 단면 HTML: <a href="./docs/illustrate/gaitlite_w1_cutaway.html">gaitlite_w1_cutaway.html</a> · <a href="./docs/illustrate/exo12dof_qdd_cutaway.html">exo12dof_qdd_cutaway.html</a></sub>
 </p>
 
 <p align="center">
@@ -109,6 +231,68 @@
 </p>
 <p align="center">
   <sub><strong>온보드 RGB-D 카메라 &amp; 계단 깊이 실시간 인식</strong>: 3인칭 + <code>ego_rgbd_cam</code> RGB + 깊이맵 — <code>stair_ascent (94%)</code>, <code>단높이 0.17 m</code>, <code>거리 0.89 m</code></sub>
+</p>
+
+### 초경량 일상 보행보조 로봇 (`GaitLite-W1` Rev 2.0 · `1.92 kg` Factory-DFM 풀스택 설계)
+
+> 상세 한국어 설계서: **[docs/GAITLITE_W1_DESIGN_SPEC.ko.md](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)**
+
+<p align="center">
+  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 Rev 2.0 초경량 1.92 kg 일상 보행보조 고관절 웨어러블 3막 PBR 시연 GIF" width="840" />
+</p>
+<p align="center">
+  <sub><strong><code>GaitLite-W1</code> Rev 2.0 초경량 일상 보행보조 로봇</strong>: <strong><code>1,922.2 g</code> (51라인 BOM)</strong> · <strong><code>205</code> 단일 솔리드 / 간섭 <code>0</code> / 완전 연결 <code>1</code>개</strong> · <strong>개별 <code>.STEP</code> 11종 + CNC <code>.DXF</code> 4종</strong> · <strong>DFM 게이트 <code>9/9 PASS</code></strong>.</sub>
+</p>
+<p align="center">
+  <img src="assets/lightweight_hip_manufacturing_drawings.png" alt="GaitLite-W1 Rev 2.0 단면 제조도 및 51라인 공장 BOM" width="880" />
+</p>
+<p align="center">
+  <img src="assets/lightweight_hip_cad_blueprint.png" alt="GaitLite-W1 Rev 2.0 정투상 CAD 도면 및 벤치마크" width="880" />
+</p>
+
+#### `GaitLite-W1` ISO 128 / 5457 / 7200 흑백 엔지니어링 도면 세트 (`gait-robot-technical-drawings`, 6장)
+
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet1_ga.png" alt="GaitLite-W1 ISO 128 Sheet 1 (GW1-GA-101)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet2_sections.png" alt="GaitLite-W1 ISO 128 Sheet 2 (GW1-SEC-201)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet3_parts.png" alt="GaitLite-W1 ISO 128 Sheet 3 (GW1-DET-301)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet4_exploded.png" alt="GaitLite-W1 ISO 128 Sheet 4 (GW1-EXP-401)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet5_motor_gears.png" alt="GaitLite-W1 ISO 128 Sheet 5 모터 내부·14극 로터·인볼류트 유성기어 Z=18/12/42 (GW1-MOT-501)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet6_bearings_fasteners.png" alt="GaitLite-W1 ISO 128 Sheet 6 6802ZZ·RU42 베어링 및 ISO 4762 M2.5–M4/갈바닉 조인트 (GW1-BRG-601)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/lightweight_hip_pcb_artwork.png" alt="GaitLite-4L 118x64 mm 4층 2 oz 단일 메인보드 KiCad 10.0.9 + Kelvin v0.2.6 Rust 3D 및 4층 아트워크" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Rev 3.1 Kelvin v0.2.6 64-샘플 스튜디오 3D 레이트레이스 PCB 렌더" width="435" />
+  <img src="assets/gaitlite_pcb_imu_macro.png" alt="GaitLite-4L ICM-42688-P LGA-14 + MLCC 디커플링 매크로 3D 렌더" width="435" />
+</p>
+<p align="center">
+  <sub><strong><code>GaitLite-4L</code> Rev 3.1 메인보드 (<code>118×64 mm</code> · KiCad 10.0.9 + Kelvin v0.2.6 Rust) + 전용 <code>GaitLite-BMS-6S</code> (<code>55 FPs</code>)</strong>: 공식 KiCad 10 풋프린트 <code>184</code>개 + 내장 <code>.step</code> 3D 모델 · <code>STM32G474RET6</code> + <code>2× DRV8316CR</code> + <strong><code>STUSB4500QTR</code> PD 3.0</strong> + <strong><code>TI BQ25756RRVR</code> (<code>BAT46W 100V</code>, <code>CHG_FBG</code>, JEITA <code>5.23k/30.1k</code>)</strong> + <code>J_BMS</code> + <code>nRF54L15</code> BLE 6.0 + <strong>진짜 9축 IMU (<code>ICM-42688-P</code> LGA-14 + <code>BMM350</code> WLCSP-9 + <code>TPS7A2018</code> 1.8 V LDO, 모터 최원거리 <code>54.45 mm</code>)</strong> · <strong><code>2,580</code> 트랙 · <code>316</code> 비아 · <code>KiCad 10 DRC/ERC: 0 Errors · 0 Unconnected</code> · Gerber/Excellon <code>29</code>개 파일</strong>.</sub>
+</p>
+<p align="center">
+  <img src="assets/gaitlite_mold_and_3dp_dfm.png" alt="GaitLite-W1 사출 금형 제작용(.STEP) 및 3D 프린팅(.3MF/.STL) DFM 검증 팩" width="880" />
+</p>
+<p align="center">
+  <sub><strong><code>GaitLite-W1</code> 금형 제작(<code>.STEP</code>) &amp; 3D 프린팅(<code>.3MF</code>/<code>.STL</code>) DFM 팩</strong>: 구배각 <code>1.5°–2.0°</code> · 보강리브 <code>0.60×</code> 살두께 · IP54 O-링 <code>21.2%</code> 압축 · 무언더컷 (<strong>금형 <code>3/3 PASS</code></strong>) · Watertight <code>Z=0</code> 안착 · <code>250×250 mm</code> 통합 빌드플레이트 <code>123.9 KB</code> (<strong>3DP <code>4/4 PASS</code></strong>).</sub>
+</p>
+
+#### 부품별 조립 가이드 (Work Instructions — `gait-robot-assembly-guide`, ISO 13485)
+<p align="center">
+  <img src="assets/parts_assembly_guide_overview.png" alt="GaitLite-W1 및 12-DOF 임상 외골격 ISO 13485 부품별 조립 가이드 개요 포스터" width="880" />
+</p>
+<p align="center">
+  <sub><strong><code>gait-robot-assembly-guide</code> 자동 검증 완료 (<code>7/7 Unit Tests OK</code> · Pure Python 3 Stdlib)</strong>: <strong>GaitLite-W1</strong> (<code>51</code> PNs / <code>146</code> pcs · 9단계 · 156분 · <a href="./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md">조립 가이드 KO</a>) · <strong>12-DOF 임상 외골격</strong> (<code>157</code> PNs / <code>1,981</code> pcs · 7모듈 15단계 · 454분 · <a href="./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md">조립 가이드 KO</a>) · 스킬 문서: <a href="./skills/gait-robot-assembly-guide/SKILL.md">SKILL.md</a> · <code>100% BOM 대조 · Kahn DAG 무순환 · ESD · G10 갈바닉 · Battery-Last · ISO 토크</code>.</sub>
 </p>
 
 ---
@@ -146,7 +330,7 @@ flowchart LR
 
 ---
 
-## 포함 스킬 (20종 풀스택 모듈)
+## 포함 스킬 (22종 풀스택 모듈)
 
 > 모든 스킬의 입출력 규약, CLI 옵션, 안전 불변 조건, 스킬 간 데이터 흐름은 **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)** 공식 명세서에 정리되어 있습니다.
 
@@ -172,6 +356,9 @@ flowchart LR
 | 18 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` 크로스롤러 베어링(`ISO 281/76` `2M/dp`)**, 커스텀 모터 제작·**분해 SVG/SOP 도면**, 시중 모터(`AK80-9`·`RI70/80`·`Maxon`·`TQ ILM`·`Kollmorgen`) & **8게이트 드라이버 호환성** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
 | 19 | **`gait-robot-3d-engineering-builds`** | **`@meta_pavy` 13-패널 3D 디지털 트윈 + 서브시스템 컷어웨이 해설서** (`36` 워터타이트 부품·`GA-01`/`GA-02` SVG·12 물리·`.3MF/.STL/.STEP/.GLB` 12파일·**6대 `subject.json` 컷어웨이·원문 인용 대조·4상태 시각 QA**) | [SKILL.md](./skills/gait-robot-3d-engineering-builds/SKILL.md) |
 | 20 | **`gait-robot-esp32-nrf-firmware`** | **ESP32 & Nordic nRF 펌웨어 소프트웨어 개발** (`nRF54L15/5340/52840` Zephyr/NCS + MCUboot A/B · `ESP32-C5/C6/S3` ESP-IDF v5.x + NimBLE · 듀얼뱅크 OTA/RAM/BLE 예산 · Zero-heap C99 `CRC-16`/OTA 게이트 · **Flutter BLE SDK**) | [SKILL.md](./skills/gait-robot-esp32-nrf-firmware/SKILL.md) |
+| 21 | **`gait-robot-technical-drawings`** | **ISO 128 / 5457 / 7200 흑백 엔지니어링 도면 엔진** (`OCP.HLRBRep_Algo` 은선제거·단면 해칭·분해도·BOM·`1–16 × A–M` 구역 격자·`.SVG/.PDF/.PNG` 자동 생성) | [SKILL.md](./skills/gait-robot-technical-drawings/SKILL.md) |
+| 22 | **`gait-robot-assembly-guide`** | **ISO 13485 부품별 조립 가이드(Work Instructions) 생성기** (100% BOM/eBOM 대조 · Mermaid `flowchart TD` 공정 DAG · 토크/Loctite · Poka-Yoke · `ESD`/`G10 갈바닉`/`Battery-Last` 검증 · `.md/.json/.csv` 출력) | [SKILL.md](./skills/gait-robot-assembly-guide/SKILL.md) |
+| 23 | **`gait-robot-comm-bus-signal-integrity`** | **보행로봇 통신 버스 신호무결성(SI) & 케이블 설계기** (`I2C/UART` 2 m 한계 물리 검증 · `CAN-FD 5 Mbps` split `60.4+60.4 Ω+4.7 nF` / `stub ≤ 0.10 m` · `RS-485 3.3 V` `470 Ω` 바이어스 · `EtherCAT` 하네스) | [SKILL.md](./skills/gait-robot-comm-bus-signal-integrity/SKILL.md) |
 
 ---
 

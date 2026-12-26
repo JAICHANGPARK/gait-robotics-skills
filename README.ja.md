@@ -5,12 +5,12 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>臨床用歩行リハビリテーションロボット・軽量（&lt; 3 kg）日常歩行アシスト機器のための 20 種フルスタック・エージェントスキルスイート</strong>
+  <strong>臨床用歩行リハビリテーションロボット・軽量（&lt; 3 kg）日常歩行アシスト機器のための 23 種フルスタック・エージェントスキルスイート</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-v1.39.0-06B6D4?style=flat-square" alt="Version v1.39.0" />
-  <img src="https://img.shields.io/badge/skills-20%20Full--Stack-0EA5E9?style=flat-square" alt="20 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/skills-23%20Full--Stack-0EA5E9?style=flat-square" alt="23 Full-Stack Skills" />
   <img src="https://img.shields.io/badge/tests-232%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="232 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
@@ -66,7 +66,7 @@
   <img src="assets/pcb_layer_by_layer_breakdown.png" alt="PCB レイヤ別銅箔アートワーク分解図：PelvicHub-8L 全8層・JointRing-6L 全6層" width="880" />
 </p>
 <p align="center">
-  <sub><strong>PCB レイヤ別銅箔アートワーク分解図</strong>：上段 <strong><code>PelvicHub-8L</code> 全 8 層</strong>（<code>F.Cu</code>〜<code>B.Cu</code>、分割 <code>PGND+ISO_GND</code>・<code>H7↔LAN9252</code> HBI/<code>100 Ω</code> EtherCAT・<code>48V+3V3</code>・BLE/GRF・<code>AGND</code>）、下段 <strong><code>JointRing-6L</code> 全 6 層</strong>（TI SLVA959 ゲート・<code>PGND</code>・<code>48 V</code>・<code>U/V/W</code>+Kelvin・EtherCAT・放熱）。</sub>
+  <sub><strong>[KiCad 10.0.9 + Kelvin v0.2.6 Rev 3.3 Apple Matte Black + ENIG 実検証済 — 全7種 / <code>830</code> FPs]</strong> <code>GaitLite-4L</code> (235 FPs, 2,914 trk)・<code>GaitLite-BMS-6S</code> (55 FPs, 458 trk)・<code>PelvicHub-8L</code> (171 FPs, 1,394 trk)・<code>Exo-BMS-Charger-4L</code> (137 FPs, 1,466 trk)・<code>JointRing-6L</code> (106 FPs, 826 trk)・<code>FootGRF-4L</code> (72 FPs, 750 trk)・<code>CrutchUI-2L</code> (54 FPs, 342 trk) — <strong>全7種公式 KiCad 10 DRC/ERC: <code>0 Errors · 0 Unconnected · warnings −84.5% (1,438→223) · 7/7 Turnkey ZIPs</code></strong>（<a href="./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md">総合監査</a>）。</sub>
 </p>
 
 <p align="center">
@@ -76,11 +76,111 @@
   <sub><strong>基板別クローズアップ（KiCad 9 風銅箔ゾーン・パッド + 単独 Blender 3D）</strong>：<code>PelvicHub-8L</code>（<code>799</code> 配線, <code>72</code> caps）・<code>JointRing-6L</code>（<code>942</code> 配線, <code>56</code> caps, <code>Ø26 mm</code>）・<code>FootGRF-4L</code>（<code>208</code> 配線, <code>20</code> caps）・<code>CrutchUI-2L</code>（<code>63</code> 配線, <code>5</code> caps）。</sub>
 </p>
 
+### 全7種ボード公式 KiCad 10 回路図（Rev 3.3 · Apple Matte Black + ENIG · `830 FPs` · `ERC 0`）
+
+> 監査: [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) · バッテリー/BMS/充電: [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · 電装: [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · 通信SI: [COMM_BUS_AND_HARNESS_SPEC.ko.md](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md)
+
+<p align="center">
+  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Rev 3.3 Apple Matte Black + ENIG 3D Studio" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_4l_schematic.png" alt="GaitLite-4L 回路図 Rev 3.3 (235 FPs · ERC 0)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/bms_charger_schematics.png" alt="Smart BMS & 充電器 回路図 Rev 3.3 (ERC 0)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_4board_schematics.png" alt="12-DOF Exo 4基板 回路図 Rev 3.3 (ERC 0)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/regen_emi_and_swing_sts_analysis.png" alt="Rev 3.3 逆起電力回生チョッパ・EMI Piフィルタ・つまずき防止 & 100kg 起立(STS)トルク検証" width="880" />
+</p>
+<p align="center">
+  <sub><strong>Rev 3.3 電磁気保護 &amp; 臨床制御検証</strong>：自律<strong>アクティブ回生ブレーキチョッパ</strong>（<code>Exo 365.4 → 56.48 V</code>, <code>130.5 J</code>・<code>GaitLite 307.5 → 26.53 V</code>, <code>22.6 J</code>）・<strong><code>4.7 Ω + 1 nF</code> RC スナバ</strong>・<strong><code>600 Ω</code> 5 V Pi フィルタ</strong>（<code>−62.0 dB</code>, <code>0.38 mVpp</code>）・<strong>足引きずり防止</strong>（<code>−33.5 → +54.4 mm</code>, <code>MAS 4</code> 保護）・<strong><code>100 kg</code> 起立(STS)マージン</strong>（<code>1.39–1.42×</code>）。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/battery_bms_charger_architecture.png" alt="バッテリー容量計算・BMS PCB (Rev 3.3)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/swd_firmware_flashing_map.png" alt="SWD / BOOT0 / NRST 書込マップ" width="880" />
+</p>
+<p align="center">
+  <img src="assets/electrical_harness_and_comm_architecture.png" alt="電装・通信構成図" width="880" />
+</p>
+<p align="center">
+  <img src="assets/comm_bus_oscilloscope_si_guide.png" alt="通信 SI オシロガイド (Skill #23)" width="880" />
+</p>
+
+### KiCad 10.0.9 vs Kelvin v0.2.6 (Rust) 比較 & ハイブリッド運用
+
+| 項目 | KiCad 10.0.9 | Kelvin v0.2.6 (Rust) | 推奨用途 |
+| :--- | :---: | :---: | :--- |
+| 公式フットプリント・`.kicad_sch`/`.kicad_pcb` | **正本 (100%)** | 互換 | **KiCad 10** 設計管理 |
+| 自動配線 (`235 FPs / 380 nets`) | 手動/外部 | **`27.7 s` (`0 open`)** | **Kelvin v0.2.6** 高速配線 |
+| 最終 DRC/ERC・Gerber/Excellon/POS | **出荷ゲート** | 補助 | **KiCad 10 CLI** 最終検証 |
+| GPU Studio 3D 描画 (`64 samples`) | 基本 | **`15.3 s` (`188/195` 3D)** | **Kelvin v0.2.6** 視覚確認 |
+
 <p align="center">
   <img src="assets/hardware_frame_drawings_and_bom.png" alt="ハードウェアフレーム & 4部位調節機構 CAD 図面プレート（5種無干渉 B-Rep STEP）" width="880" />
 </p>
 <p align="center">
   <sub><strong>ハードウェアフレーム &amp; 4部位調節機構 CAD 図面プレート（<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>）</strong>：OpenCASCADE <code>.STEP</code> 5種（<code>ASM-100/200A/300/400/500</code>・<strong><code>328</code> ソリッド・干渉 <code>0</code></strong>）— 骨盤 <code>310–430</code>・大腿 <code>360–480</code>・下腿 <code>340–460</code>・靴 <code>220–300</code> / 足関節高 <code>65–95</code> / 幅 <code>85–112 mm</code>。</sub>
+</p>
+
+#### 12-DOF 臨床外骨格 ISO 128 / 5457 / 7200 図面パック（`Exo12DOF_ISO_Drawing_Pack.pdf`・全8枚）
+
+<p align="center">
+  <img src="assets/exo12dof_iso_sheet1_pelvis.png" alt="12-DOF ISO 128 Sheet 1 骨盤シャーシ (EXO-ASM100-101)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_iso_qdd_drawing.png" alt="12-DOF ISO 128 Sheet 2 ASM-200A QDD アクチュエータ (EXO-QDD-201)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_iso_sheet3_legs.png" alt="12-DOF ISO 128 Sheet 3 大腿・下腿伸縮モジュール (EXO-ASM340-301)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_iso_sheet4_afo.png" alt="12-DOF ISO 128 Sheet 4 AFO 靴調節部 (EXO-ASM500-401)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_iso_sheet5_motor_gears.png" alt="12-DOF ISO 128 Sheet 5 モータ内部・24Vブレーキ・中空インボリュート歯車 Z=30/12/54 (EXO-MOT-501)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_iso_sheet6_bearings_fasteners.png" alt="12-DOF ISO 128 Sheet 6 RB9016・6806-2RS ベアリング・ISO 4762/Nord-Lock (EXO-BRG-601)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_cover_exploded_drawing.png" alt="12-DOF ISO 128 Sheet 7 外装カバー分解図 (EXO-COV-701)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_length_adjuster_detail_drawing.png" alt="12-DOF ISO 128 Sheet 8 長さ・幅・高さ調節機構詳細図 (EXO-ADJ-801)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>12-DOF 臨床外骨格 8 枚 ISO 128 HLR 図面パック</strong>：<code>EXO-ASM100-101</code>〜<code>EXO-ADJ-801</code>（長さ調節二重ロック・<code>0.5 mm G10</code>・<code>140 mm</code> ケーブルループ・8ページ統合 PDF）。</sub>
+</p>
+
+### 3D ケーブルハーネス · Nailboard 図面 · 工場標準モジュール組立図（ISO 128 / 13485）
+
+<p align="center">
+  <img src="assets/gaitlite_length_adjuster_detail_drawing.png" alt="GaitLite-W1 ISO 128 Sheet 7 調節機構詳細図 (GW1-ADJ-701)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_cable_harness_assembly.png" alt="GaitLite-W1 ケーブルハーネス & Nailboard (GW1-HAR-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_cable_harness_assembly.png" alt="12-DOF Exo ケーブルハーネス & Nailboard (EXO-HAR-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_modular_assembly_diagrams.png" alt="GaitLite-W1 工場標準モジュール組立図 (GW1-ASM-STD-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_modular_assembly_diagrams.png" alt="12-DOF Exo 工場標準モジュール組立図 (EXO-ASM-STD-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/product_industrial_design_covers.png" alt="製品外装カバー (PC-ABS · 1,549.4 g)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/illustrate_gaitlite_w1_cutaway.png" alt="GaitLite-W1 boraiks/illustrate 3D 断面" width="435" />
+  <img src="assets/illustrate_exo12dof_qdd_cutaway.png" alt="12-DOF QDD boraiks/illustrate 3D 断面" width="435" />
 </p>
 
 <p align="center">
@@ -106,6 +206,62 @@
 </p>
 <p align="center">
   <sub><strong>車載 RGB-D カメラ &amp; 階段深度認識</strong>：3人称 + <code>ego_rgbd_cam</code> RGB + 深度 — <code>stair_ascent (94%)</code>, <code>蹴上げ 0.17 m</code>, <code>距離 0.89 m</code></sub>
+</p>
+
+### 超軽量日常歩行アシストロボット（`GaitLite-W1` Rev 2.0 · `1.92 kg` Factory-DFM）
+
+> 詳細設計書（韓国語）：**[docs/GAITLITE_W1_DESIGN_SPEC.ko.md](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)**
+
+<p align="center">
+  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 Rev 2.0 超軽量 1.92 kg 日常歩行アシスト股関節ウェアラブル" width="840" />
+</p>
+<p align="center">
+  <img src="assets/lightweight_hip_manufacturing_drawings.png" alt="GaitLite-W1 Rev 2.0 断面製造図・BOM" width="880" />
+</p>
+<p align="center">
+  <img src="assets/lightweight_hip_cad_blueprint.png" alt="GaitLite-W1 Rev 2.0 正投影 CAD 図面" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet1_ga.png" alt="GaitLite-W1 ISO 128 Sheet 1 (GW1-GA-101)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet2_sections.png" alt="GaitLite-W1 ISO 128 Sheet 2 (GW1-SEC-201)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet3_parts.png" alt="GaitLite-W1 ISO 128 Sheet 3 (GW1-DET-301)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet4_exploded.png" alt="GaitLite-W1 ISO 128 Sheet 4 (GW1-EXP-401)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet5_motor_gears.png" alt="GaitLite-W1 ISO 128 Sheet 5 モータ内部・14極ロータ・インボリュート歯車 Z=18/12/42 (GW1-MOT-501)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_iso_sheet6_bearings_fasteners.png" alt="GaitLite-W1 ISO 128 Sheet 6 6802ZZ・RU42 軸受・ISO 4762 M2.5–M4 (GW1-BRG-601)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/lightweight_hip_pcb_artwork.png" alt="GaitLite-4L 118x64 mm 4層 2 oz メインボード KiCad 10.0.9 + Kelvin v0.2.6 Rust (Rev 3.3 Apple Matte Black + ENIG)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Kelvin v0.2.6 スタジオ 3D PCB レンダー (Apple Matte Black + ENIG)" width="435" />
+  <img src="assets/gaitlite_pcb_kelvin_studio-hero.png" alt="GaitLite-4L STM32G474 マクロ 3D レンダー" width="435" />
+</p>
+<p align="center">
+  <sub><strong><code>GaitLite-4L</code> 単一 4層 2 oz 統合メインボード（<code>118×64 mm</code>・Rev 3.3 Apple Matte Black + ENIG・KiCad 10.0.9 + Kelvin v0.2.6）</strong>：公式フットプリント <code>208</code> 個・<code>STM32G474RET6</code> + <code>2× DRV8316CR</code> + <code>STUSB4500</code> PD 3.0 + <strong><code>TI BQ25756RRVR</code></strong> + <code>nRF54L15</code> BLE 6.0 + <strong><code>ICM-42688-P</code> + <code>BMM350</code>（モータから <code>54.45 mm</code>）</strong> + <code>J_ESTOP</code> + 4ボタン + <code>3×FID / 5×ICT</code> · <strong><code>2,759</code> トラック・<code>359</code> ビア・<code>DRC/ERC: 0 Errors · 0 Unconnected</code>（64-sample Studio）</strong>。</sub>
+</p>
+<p align="center">
+  <img src="assets/gaitlite_mold_and_3dp_dfm.png" alt="GaitLite-W1 金型製作（.STEP）および 3D プリント（.3MF/.STL）DFM パック" width="880" />
+</p>
+<p align="center">
+  <sub><strong><code>GaitLite-W1</code> 射出成形金型（<code>.STEP</code>）＆ 3D プリント（<code>.3MF</code>/<code>.STL</code>）DFM パック</strong>：金型 <code>3/3 PASS</code>・3DP <code>4/4 PASS</code>（<code>250×250 mm</code> 統合プレート <code>123.9 KB</code>）。</sub>
+</p>
+
+#### 部品別組立ガイド（作業指示書 — `gait-robot-assembly-guide`, ISO 13485）
+<p align="center">
+  <img src="assets/parts_assembly_guide_overview.png" alt="GaitLite-W1・12-DOF 臨床外骨格 ISO 13485 部品別組立ガイド概要ポスター" width="880" />
+</p>
+<p align="center">
+  <sub><strong><code>gait-robot-assembly-guide</code> 検証済（<code>7/7 Unit Tests OK</code>・Pure Python 3 Stdlib）</strong>：<strong>GaitLite-W1</strong>（<code>51</code> PNs / <code>146</code> pcs・9 工程・156 分・<a href="./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md">組立ガイド KO</a>）・<strong>12-DOF 臨床外骨格</strong>（<code>157</code> PNs / <code>1,981</code> pcs・7 モジュール 15 工程・454 分・<a href="./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md">組立ガイド KO</a>）・スキル：<a href="./skills/gait-robot-assembly-guide/SKILL.md">SKILL.md</a>。</sub>
 </p>
 
 ---
@@ -143,7 +299,7 @@ flowchart LR
 
 ---
 
-## 20 種スキル一覧
+## 22 種スキル一覧
 
 > 各スキルの入出力仕様、CLI フラグ、安全不変条件、スキル間データフローの詳細は **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**（韓国語/英語技術識別子）をご参照ください。
 
@@ -169,6 +325,9 @@ flowchart LR
 | 18 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` クロスローラベアリング（`ISO 281/76` `2M/dp`）**、カスタムモータ製作・**分解 SVG/SOP 図面**、市販モータ（`AK80-9`・`RI70/80`・`Maxon`・`TQ ILM`・`Kollmorgen`）& **8 ゲートドライバ互換性** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
 | 19 | **`gait-robot-3d-engineering-builds`** | **`@meta_pavy` 13 パネル 3D デジタルツイン + サブシステム断面解説**（`36` 水密部品・`GA-01`/`GA-02` SVG・12 物理・`.3MF/.STL/.STEP/.GLB` 12 ファイル・**6 種 `subject.json` 断面解説・引用検証・4 状態視覚 QA**） | [SKILL.md](./skills/gait-robot-3d-engineering-builds/SKILL.md) |
 | 20 | **`gait-robot-esp32-nrf-firmware`** | **ESP32 & Nordic nRF ファームウェア開発**（`nRF54L15/5340/52840` Zephyr/NCS + MCUboot A/B・`ESP32-C5/C6/S3` ESP-IDF v5.x + NimBLE・OTA/RAM/BLE 予算・C99 `CRC-16`/OTA ゲート・**Flutter BLE SDK**） | [SKILL.md](./skills/gait-robot-esp32-nrf-firmware/SKILL.md) |
+| 21 | **`gait-robot-technical-drawings`** | **ISO 128 / 5457 / 7200 モノクロ製図エンジン**（`OCP.HLRBRep_Algo` 隠線除去・断面ハッチング・分解図 BOM・`1–16 × A–M` 枠・`.SVG/.PDF/.PNG` 自動出力） | [SKILL.md](./skills/gait-robot-technical-drawings/SKILL.md) |
+| 22 | **`gait-robot-assembly-guide`** | **ISO 13485 部品別組立ガイド（Work Instructions）生成器**（100% BOM/eBOM 突合・Mermaid DAG・トルク/Loctite 表・ポカヨケ・`ESD`/`G10 ガルバニック`/`Battery-Last` 検証・`.md/.json/.csv` 出力） | [SKILL.md](./skills/gait-robot-assembly-guide/SKILL.md) |
+| 23 | **`gait-robot-comm-bus-signal-integrity`** | **歩行ロボット通信バス SI & ケーブル設計器**（`I2C/UART` 2 m 限界検証・`CAN-FD 5 Mbps` split `60.4+60.4 Ω+4.7 nF` / `stub ≤ 0.10 m`・`RS-485 3.3 V` `470 Ω` バイアス・`EtherCAT` ハーネス） | [SKILL.md](./skills/gait-robot-comm-bus-signal-integrity/SKILL.md) |
 
 ---
 
