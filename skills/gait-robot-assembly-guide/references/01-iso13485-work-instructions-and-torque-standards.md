@@ -39,7 +39,7 @@ Reference specification for generating repeatable, medical-device-grade assembly
 
 - **Consolidate Drive Sizes:** Target **3–4 standard metric hex-key sizes** (`M2.5 / M3 / M4 / M5` ISO 4762 SHCS) across the entire robot (`GaitLite-W1`: `3` keys / `62` screws; `EXO-12DOF`: `4` keys / `1,004` screws).
 - **Shear-Dowel Offloading (Halve Bolt Count Safely):** Pair every motor↔frame flange with **`2× ISO 2338` m6 dowel pins** + an **`H7/g6` spigot pilot**. Dowels carry radial torque shear while bolts carry pure axial preload — enabling `6×` bolts instead of `10–12×` while maintaining fail-safe redundancy (`zero` single-point failure on human-load joints).
-- **Tool-Free Patient Adjustments:** Use spring-loaded detent pins, split-clamp cam levers, `Boa®` L6 dials, and `Fidlock` magnetic buckles instead of hex screws on every daily fitting axis.
+- **Tool-Free Patient Adjustments:** Use spring-loaded detent pins, split-clamp cam levers, cam-ratchet ladder straps, and twin-tab quick-release buckles instead of hex screws on every daily fitting axis.
 - **Snap/Lip Enclosure Reduction:** Use interlocking tongue-and-groove lips + perimeter `EPDM` O-ring to reduce cover screws to `4–6× M3` into brass heat-set inserts.
 - **Minimum Thread Engagement:** Maintain `≥ 1.8D–2.0D` in `Al 7075-T6`, and specify stainless `Heli-Coil` / `Keensert` inserts on any aluminum flange expected to see `> 5` service disassembly cycles.
 

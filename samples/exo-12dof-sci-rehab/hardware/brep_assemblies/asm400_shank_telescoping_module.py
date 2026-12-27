@@ -6,7 +6,7 @@ Dimensions & topology match master_assembly_ebom.json (ASM-400, 340–460 mm str
   - Aero-oval CFRP T700 outer strut (32x25 mm stadium profile, w=3.0 mm, flush cable raceway cover)
   - Precision keyed Al 7075-T651 inner slider (25.4x18.4 mm, 12x Ø6.05 mm detent holes @ 10 mm pitch)
   - Teal anodized split-clamp locking collar + 2x M5 pinch bolts + Ø6 17-4PH detent pin + cam lever
-  - Contoured ergonomic curved tibia cuff (PA12-CF30 shell + ISO 10993 TPU liner + Boa dial)
+  - Contoured ergonomic curved tibia cuff (PA12-CF30 shell + ISO 10993 TPU liner + cam-ratchet ladder tensioner)
   - Lower CNC Al 7075 ankle stirrup clevis yoke (PCD 42 mm + 6x M4 SHCS + 2x Ø3 dowels)
 """
 

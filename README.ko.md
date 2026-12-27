@@ -208,6 +208,19 @@
 
 </details>
 
+<details>
+<summary><strong>신규: 마비 환자 신발 착용 발 센서 복원력 (<code>docs/33</code>) &amp; 클린룸 독자 설계·지식재산권 가이드 (<code>docs/34</code>)</strong></summary>
+
+<p align="center">
+  <img src="assets/myosuite_80m_paralytic_shoe_contact_dashboard.png" alt="80근육 마비 환자 신발 착용 발 센서 복원력 대시보드" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_paralytic_shoe_contact.gif" alt="80근육 마비 환자 신발 착용 발 센서 테스트: NO ROBOT vs 기존 센서 vs 마비·신발 대응 GIF" width="840" />
+</p>
+
+<sub><strong>마비 환자 신발 착용 발 센서 복원력 (<code>docs/33</code> · Zero-Heap C99 <code>paralytic_shoe_foot_contact.h</code>):</strong> 실물 MuJoCo <code>3.17.0 mj_contactForce</code> × 80근육 <code>MyoLegs</code> × Rev 6.2 C-아치 (<code>30% BWS</code> + <code>38 N</code> 신발·캠-래칫 스트랩 예압 + <code>70%</code> EVA 충격 감쇠 + <code>t=5.5–7.0 s</code> 신발 내 뒤꿈치 들림 고장). <strong>기존 일반 센서:</strong> 정확도 <code>97.03%</code> / 유각기 오인식 <code>6.21%</code> / 전환 트리거 <code>134</code>회. <strong>마비·신발 대응 모드(자동 영점 보정):</strong> <strong>정확도 <code>99.35%</code> / 유각기 오인식 <code>0.0%</code> / 전환 트리거 <code>269</code>회(<code>2.0×</code>) / 뒤꿈치 들림 감지 <code>100.0%</code></strong>.</sub><br/>
+<sub><strong>클린룸 독자 설계 &amp; IP 위생 감사 (<code>docs/34</code>):</strong> 자동 감사기 <a href="skills/gait-robot-design-blender/scripts/ip_cleanroom_auditor.py"><code>ip_cleanroom_auditor.py</code></a>가 비규제 스킬·CAD B-Rep·펌웨어 헤더 내 경쟁 시제품 모방 표현 및 특허 결속 상표를 차단합니다(범용 공학 용어: <em>캠-래칫 래더 스트랩</em>, <em>트윈탭 퀵릴리즈 버클</em>, <em>후크-앤-루프 스트랩</em>). <em>※ 엔지니어링 IP 위생 도구이며, 상용화 전 변리사의 정식 FTO(침해 방지 조사)를 대체하지 않습니다.</em></sub>
+
+</details>
+
 ### 실물 MuJoCo 4.2.0 × 네이티브 컴파일 C99 바이너리 폐루프 HIL (`Rev 5.4`)
 
 > **정직한 정정 안내:** 기존에 단순 수식(`sin()`/`exp()`)으로 그렸던 합성 2D GIF 5종은 모두 삭제했습니다. 앞으로는 **실제 MuJoCo 3D 물리엔진(`mj_step`) + 실제 `clang` 컴파일 바이너리**가 연동된 검증 결과만 라이브 GIF로 게시합니다. ([`algorithm_simulation_lab.html`](./samples/exo-12dof-sci-rehab/sim/algorithm_simulation_lab.html), [`sensor_mcu_hil_simulator.html`](./samples/exo-12dof-sci-rehab/sim/sensor_mcu_hil_simulator.html)는 교육·단위테스트용 경량 도구로만 구분 표기합니다.)

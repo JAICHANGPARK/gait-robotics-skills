@@ -377,7 +377,7 @@ def render_ga_sheet_2_svg(assembly: dict[str, Any], twin: dict[str, Any]) -> str
     <text x="0" y="130">8L FOC Mainboard [interior]</text><text x="215" y="130">FR-4 Tg170 / 2 oz Cu</text><text x="392" y="130">8× M3 Standoff</text>
     <text x="0" y="152">Dual STO Relay [interior]</text><text x="215" y="152">PBT UL94 V-0 AgSnO2</text><text x="392" y="152">4× M3 Locknut</text>
     <text x="0" y="174">THK RB Bearing [interior]</text><text x="215" y="174">SUJ2 Cross-Roller</text><text x="392" y="174">12× M4 Bolts</text>
-    <text x="0" y="196">Interface Cuffs [cuff]</text><text x="215" y="196">PA12-CF30 + EVA</text><text x="392" y="196">BOA / Fidlock</text>
+    <text x="0" y="196">Interface Cuffs [cuff]</text><text x="215" y="196">PA12-CF30 + EVA</text><text x="392" y="196">Cam-Ratchet / Twin-Tab QR</text>
     <text x="0" y="218">Cable Conduit [outfitting]</text><text x="215" y="218">TPU FR V-0 Shielded</text><text x="392" y="218">6× P-Clip M3</text>
     <text x="0" y="240" font-weight="700">Total Parts: {assembly["part_count"]} (Watertight: {assembly["all_watertight"]})</text>
   </g>

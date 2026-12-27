@@ -17,6 +17,7 @@ from ankle_foot_contact_fusion import (
     AnkleSensorFrame,
     FootGeometry,
     simulate_gait_cycle,
+    simulate_paralytic_shoe_scenario,
 )
 
 
@@ -71,6 +72,70 @@ class TestAnkleFootTripleFusion(unittest.TestCase):
         self.assertTrue(math.isfinite(res["est_ankle_moment_nm"]))
         self.assertIn("fsr", res["faulted_sensors"])
         self.assertIn("imu_enc", res["faulted_sensors"])
+
+    def test_lifted_shoe_tare_eliminates_false_swing_stance_on_light_patient(self) -> None:
+        geom = FootGeometry(body_mass_kg=45.0, foot_len_m=0.24, foot_width_m=0.09)
+        preload_ch = 10.0  # 40 N total shoe + cam-ratchet strap clamping preload
+        lifted = AnkleSensorFrame(
+            preload_ch, preload_ch, preload_ch, preload_ch,
+            1.6, 9.81, 0.0, 0.0, 0.0, 0.0, toe_height_m=0.04,
+            contralateral_grf_n=320.0,
+        )
+        legacy = AnkleFootTripleFusion(geom, paralytic_shoe_mode=False)
+        res_legacy = legacy.update(lifted)
+        # On a 45 kg patient under light loading, 40 N preload alone inflates p_fsr dangerously
+        self.assertGreater(res_legacy["total_grf_n"], 35.0)
+
+        aware = AnkleFootTripleFusion(geom, paralytic_shoe_mode=True)
+        offsets = aware.calibrate_lifted_shoe_tare([lifted, lifted, lifted])
+        self.assertEqual(offsets, (10.0, 10.0, 10.0, 10.0))
+        res_aware = aware.update(lifted)
+        self.assertFalse(res_aware["in_contact"])
+        self.assertEqual(res_aware["total_grf_n"], 0.0)
+        self.assertTrue(res_aware["tare_applied"])
+
+    def test_paralytic_shoe_bws_eva_flat_landing_beats_legacy(self) -> None:
+        legacy = simulate_paralytic_shoe_scenario(paralytic_shoe_mode=False)
+        aware = simulate_paralytic_shoe_scenario(paralytic_shoe_mode=True)
+        self.assertGreaterEqual(aware["contact_accuracy_pct"], 94.0)
+        self.assertLess(aware["false_swing_stance_pct"], 5.0)
+        self.assertGreater(aware["pre_swing_trigger_ticks"], 0)
+        self.assertGreaterEqual(aware["contact_accuracy_pct"], legacy["contact_accuracy_pct"])
+        self.assertLessEqual(aware["false_swing_stance_pct"], legacy["false_swing_stance_pct"])
+
+    def test_paralyzed_ankle_zero_qd_triggers_preswing_via_bilateral_shift(self) -> None:
+        geom = FootGeometry(body_mass_kg=55.0, foot_len_m=0.255, foot_width_m=0.095)
+        aware = AnkleFootTripleFusion(geom, paralytic_shoe_mode=True)
+        # Prime stance contact
+        aware.update(
+            AnkleSensorFrame(
+                90.0, 90.0, 90.0, 90.0,
+                0.05, 9.81, 0.0, 0.0, 0.0, 3.0, toe_height_m=0.0,
+                contralateral_grf_n=40.0, heel_cup_seated_kpa=5.0,
+            )
+        )
+        # Shift load to contralateral foot while paralyzed ankle qd == 0.0
+        res = aware.update(
+            AnkleSensorFrame(
+                15.0, 15.0, 30.0, 30.0,
+                0.20, 9.81, 0.02, 0.0, 0.0, 2.5, toe_height_m=0.0,
+                contralateral_grf_n=320.0, heel_cup_seated_kpa=4.8,
+            )
+        )
+        self.assertTrue(res["in_contact"])
+        self.assertEqual(res["phase"], "PRE_SWING_TOE_OFF")
+        self.assertLessEqual(res["load_share"], 0.36)
+
+    def test_in_shoe_heel_lift_warning_triggers_below_threshold(self) -> None:
+        aware = AnkleFootTripleFusion(paralytic_shoe_mode=True)
+        res_ok = aware.update(
+            AnkleSensorFrame(80.0, 80.0, 80.0, 80.0, 0.1, 9.81, 0.0, 0.0, 0.0, 2.5, heel_cup_seated_kpa=5.0)
+        )
+        self.assertFalse(res_ok["in_shoe_heel_lift_warn"])
+        res_lift = aware.update(
+            AnkleSensorFrame(80.0, 80.0, 80.0, 80.0, 0.1, 9.81, 0.0, 0.0, 0.0, 2.5, heel_cup_seated_kpa=0.8)
+        )
+        self.assertTrue(res_lift["in_shoe_heel_lift_warn"])
 
 
 if __name__ == "__main__":

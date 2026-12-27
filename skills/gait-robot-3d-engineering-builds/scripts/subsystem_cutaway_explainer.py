@@ -468,7 +468,7 @@ BUILTIN_SUBSYSTEMS: dict[str, dict[str, Any]] = {
                 "caption": "Complete-SCI exoskeletons rely on holding brakes so a blackout never folds the standing patient.",
                 "source_title": "SCI Clinical Safety Engineering",
                 "source_path": "docs/01-gait-disorders-clinical-research.md",
-                "source_quote": "완전마비용 로봇은 **정전 시 즉시 붕괴를 막는 기계식 유지 브레이크/고감쇠 폴백**과 **자립 균형/자가 착용(WalkON Suit 계열)**이 결정적 경쟁력입니다.",
+                "source_quote": "완전마비용 로봇은 **정전 시 즉시 붕괴를 막는 기계식 유지 브레이크/고감쇠 폴백**과 **자립 균형/자가 착용(자립 균형 전신 외골격 아키텍처)**이 결정적 경쟁력입니다.",
             },
             {
                 "title": "Independent Clinical Outcomes",

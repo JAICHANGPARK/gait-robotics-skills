@@ -230,7 +230,7 @@ def _build_all_parts() -> list[PartLine]:
     add("QDD-225", m, "Holding Brake", "Brake Compression Springs Ø4×8", "iso_fastener", "SWP-B Music Wire", 6, nq, 0.55, "Coiled", "MISUMI", "Fail-safe clamping force")
     add("QDD-226", m, "Driver & Cover", "JointRing-6L Annular FOC PCB (Populated)", "electronics_em", "6L FR-4 TG170 2oz ENIG", 1, nq, 38.0, "SMT", "Custom EDA", "56 PDN caps, TC2030, ICM-42688-P")
     add("QDD-227", m, "Driver & Cover", "Dual Off-Axis Magnetic Encoder Ring", "electronics_em", "Bonded Ferrite + 304", 2, nq, 7.5, "COTS", "RLS / iC-Haus", "19-bit motor + output pos")
-    add("QDD-228", m, "Driver & Cover", "Slim Sculpted Outer Shroud (≤48 mm stack)", "molded_shell", "UL 94 V-0 PC/ABS Med-White", 1, nq, 48.0, "Injection Mold", "Custom", "Angel/WalkON flush profile")
+    add("QDD-228", m, "Driver & Cover", "Slim Sculpted Outer Shroud (≤48 mm stack)", "molded_shell", "UL 94 V-0 PC/ABS Med-White", 1, nq, 48.0, "Injection Mold", "Custom", "Original stepped-chamfer low-stack shroud (<=48 mm)")
     add("QDD-229", m, "Driver & Cover", "Anodized Cyan Status Bezel Ring", "cnc_structural", "Al 6061-T6 Cyan Anod.", 1, nq, 12.0, "CNC Turn", "Custom", "Signature industrial accent")
     add("QDD-230", m, "Driver & Cover", "Rear Shroud EPDM O-Ring Ø1.5 mm", "seal_elastomer", "Shore 50A EPDM", 1, nq, 3.2, "Molded", "Parker", "21.3% squeeze in 1.18 mm groove")
     add("QDD-231", m, "Driver & Cover", "Thermal Interface Gap Pad (Ø84 Annular)", "seal_elastomer", "3.5 W/mK Silicone", 1, nq, 5.4, "Die-Cut", "Laird", "MOSFET cooling path to housing")
@@ -278,7 +278,7 @@ def _build_all_parts() -> list[PartLine]:
     add("THG-309", m, "Clamp Mechanism", "Ergonomic Cam-Lock Lever + Bushing", "cnc_structural", "Al 6061-T6 + Brass Bush", 1, 2, 34.0, "CNC Mill", "Custom", "Secondary tool-less lock")
     add("THG-310", m, "Ergonomic Cuff", "Contoured Thigh Cuff Shell (H=120, 200°) + ±15mm ICR Slider", "molded_shell", "PA12-CF30 (UL 94 V-0)", 1, 2, 225.0, "Injection Mold", "Custom", "p_cyc=17.1 kPa, p_pk=25.7 kPa")
     add("THG-311", m, "Ergonomic Cuff", "Breathable Skin-Contact Liner Pad", "seal_elastomer", "USP Class VI TPU + Silicone", 1, 2, 74.0, "Compression Mold", "ISO 10993 Certified", "Washable hygienic liner")
-    add("THG-312", m, "Ergonomic Cuff", "Boa-Style Ratchet Dial + Coated Lace", "safety_compliance", "PA + SS Wire", 1, 2, 26.0, "COTS", "BOA / Li2", "Uniform circumferential tension")
+    add("THG-312", m, "Ergonomic Cuff", "Cam-Lever Micro-Ratchet Ladder Strap", "safety_compliance", "PA + SS Wire", 1, 2, 26.0, "COTS", "COTS Generic Orthotic", "Uniform circumferential tension")
     # Thigh Fasteners
     add("FST-T01", m, "Fasteners", "ISO 4762 M5×18 Gr 12.9 Pinch Bolt (Collar)", "iso_fastener", "ISO 4762 Gr 12.9", 2, 2, 4.1, "Cold Forged", "McMaster", "Split collar clamping")
     add("FST-T02", m, "Fasteners", "DIN 985 M5 Nylock Nut (Collar)", "iso_fastener", "A4-80 + PA Insert", 2, 2, 1.3, "Cold Forged", "MISUMI", "Captive collar nut")

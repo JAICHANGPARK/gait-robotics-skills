@@ -26,7 +26,7 @@ _PRESETS: Dict[str, Dict[str, Any]] = {
     "gaitlite": {
         "drawing_no": "GW1-ASM-STD-001",
         "title": "GAITLITE-W1 PRODUCTION MODULAR ASSEMBLY SHEET (ISO 13485 · REV 4.0)",
-        "dfa_summary": "Fastener DFA: 62 screws consolidated into 3 metric hex keys (M2.5=4 · M3=44 · M4=14) · Dowels carry shear · Tool-free slider & Fidlock straps",
+        "dfa_summary": "Fastener DFA: 62 screws consolidated into 3 metric hex keys (M2.5=4 · M3=44 · M4=14) · Dowels carry shear · Tool-free slider & twin-tab QR straps",
         "modules": [
             {"id": "MOD-1", "bal": "1–4", "kind": "pelvis", "name": "Waist Spine, 6S1P BMS & GaitLite-4L", "mate": "Datum A -> MOD-2 (LW-111 Ø54 H7)", "comm": "XT30 · GH-4P (BMS/STO/CAN) · GH-6P", "torque": "4×M2.5 · 0.45 Nm", "lock": "Loctite 222 (Purple) + Star-GND", "qc": "5V/3.3V ICT TP · BLE 6.0 OK"},
             {"id": "MOD-2", "bal": "5–8", "kind": "qdd", "name": "Bilateral Hip QDD Pod (6:1 + RB3510)", "mate": "PCD Ø58/Ø35 + 2×Ø3 m6 Dowels", "comm": "W2/W3 MF-3P · W4 GH-6P (AS5047P)", "torque": "6×M3 · 1.50 Nm", "lock": "Loctite 243 (Blue) · Brg 609", "qc": "Backdrive < 0.25 Nm"},

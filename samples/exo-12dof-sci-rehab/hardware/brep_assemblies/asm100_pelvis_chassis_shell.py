@@ -1,6 +1,6 @@
 """ASM-100 Pelvis Dual-Rail Adjuster & Sculpted IP54 Chassis — Real Multi-Part Build123d B-Rep Assembly.
 
-WalkON Suit F1 / Angel Legs-inspired sculpted medical industrial design (NOT a plain box!):
+Original clean-room sculpted medical industrial design (NOT a plain box!):
   - Chamfered/sculpted UL 94 V-0 PC/ABS rear backpack shell w/ cooling louvers, cyan LED status bar,
     and top RF-transparent BLE 6.0 window for nRF54L15 U.FL patch antenna
   - Continuous EPDM O-ring seated cleanly in perimeter groove

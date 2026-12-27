@@ -794,7 +794,7 @@ def build_all_exo(sheets_filter: Optional[set[str]]) -> None:
                 {"pn": "FT-502A", "name": "Ti-6Al-4V Lower L-Yoke", "mat": "Ti-6Al-4V Gr 5", "proc": "5-Axis CNC · Peen", "shapes": pick_many(s500, "FT_502A"), "gdt": "⊥ 0.020 [A]", "ra": "Ra 0.8 fillet", "fit": "65–95 mm serrated", "note": "SF 7649 primer REQUIRED before Loctite 243/263 on Ti-6Al-4V."},
                 {"pn": "FT-501A", "name": "CFRP Heel Chassis Deck", "mat": "Toray T700 3K", "proc": "Comp. Mold · UV Clear", "shapes": pick_many(s500, "FT_501A"), "gdt": "PROF 0.30 [A]", "ra": "Matte UV", "fit": "GRF pod pocket", "note": "Houses FootGRF-4L IP67 pod & length-adjuster rail seats."},
                 {"pn": "FT-501C", "name": "Length Adjuster Rail (L)", "mat": "Al 7075-T6", "proc": "3-Axis CNC · Hard Anod.", "shapes": pick_many(s500, "FT_501C_Al7075_Length_Rail_L"), "gdt": "□ 0.030 [A]", "ra": "Ra 0.8 rail", "fit": "220–300 mm (5 mm)", "note": "Side Ø4 quick-pin indexing (EU 35–46) w/ GFRP shim isolation."},
-                {"pn": "THG-310", "name": "PA12-CF30 Thigh Cuff Shell", "mat": "PA12-CF30", "proc": "SLS / Inj. Mold", "shapes": pick_many(s300, "THG_310_PA12CF"), "gdt": "PROF 0.25 [A]", "ra": "Bead-Blast", "fit": "Boa® L6 + M4 plate", "note": "BAN: NO anaerobic Loctite on PA12-CF! Use Nyloc / steel plate."},
+                {"pn": "THG-310", "name": "PA12-CF30 Thigh Cuff Shell", "mat": "PA12-CF30", "proc": "SLS / Inj. Mold", "shapes": pick_many(s300, "THG_310_PA12CF"), "gdt": "PROF 0.25 [A]", "ra": "Bead-Blast", "fit": "Cam-Ratchet + M4 plate", "note": "BAN: NO anaerobic Loctite on PA12-CF! Use Nyloc / steel plate."},
                 {"pn": "PEL-108", "name": "PC/ABS Backpack Shell", "mat": "PC/ABS UL94 V-0", "proc": "Inj. Mold · 2.0° Draft", "shapes": pick_many(s100, "PEL_108"), "gdt": "PROF 0.20 [A]", "ra": "SPI C-2", "fit": "2.5 mm wall + O-ring", "note": "Heat-set M3 brass inserts @ 230°C; NO Loctite on PC/ABS!"},
                 {"pn": "THG-303", "name": "G10/GFRP Galvanic Sleeve", "mat": "FR-4 / G10", "proc": "CNC Tube · 0.5 mm", "shapes": pick_many(s300, "THG_303_GFRP_Galvanic_Sleeve_Upper"), "gdt": "○ 0.05 [A]", "ra": "Ra 1.6", "fit": "> 10 MΩ barrier", "note": "Eliminates CFRP↔Al 7075 galvanic pitting in sweat/saline."},
             ],
@@ -908,7 +908,7 @@ def build_all_exo(sheets_filter: Optional[set[str]]) -> None:
                 ("5", pick_many(s300, "THG_307", "FST_T01"), (0, 0, -45), "Split Collar"),
                 ("6", pick_many(s300, "THG_308", "THG_309"), (-68, 0, -45), "Detent Pin + Cam"),
                 ("7", pick_many(s300, "THG_305"), (0, 0, -108), "Keyed Slider"),
-                ("8", pick_many(s300, "THG_310", "THG_311", "THG_312"), (78, 0, -108), "ICR + Cuff + Boa"),
+                ("8", pick_many(s300, "THG_310", "THG_311", "THG_312"), (78, 0, -108), "ICR + Cuff + Cam-Ratchet"),
                 ("9", pick_many(s300, "THG_302"), (0, 0, -172), "Lower Knee Clevis"),
             ],
             view_dir=(1.05, -1.25, 0.42),
@@ -951,7 +951,7 @@ def build_all_exo(sheets_filter: Optional[set[str]]) -> None:
             ["L2", "Press 2× ISO 2338 Ø4 dowels into THG-301/SHK-401; mate QDD-202 PCD Ø52; star-torque 6×M5.", "Loctite 243 + NL-X5", "9.8 Nm · DTI OK"],
             ["L3", "Slide keyed slider (THG-305/SHK-405) inside G10+CFRP; fit split collar & Y-axis Ø6 pin.", "243 Metal Ears Only", "1,000 N Pull"],
             ["L4", "Mount MGN12H ±15 mm ICR rail to knee clevis; star-torque 8×M3×10 (reduces shear −36%).", "Loctite 243 + NL-X3", "Smooth ±15 mm"],
-            ["L5", "Bolt PA12-CF30 cuffs via steel backing plates (NO Loctite on plastic!) & attach Boa® dial.", "Dry / Nyloc Only", "Zero pinch ROM"],
+            ["L5", "Bolt PA12-CF30 cuffs via steel backing plates (NO Loctite on plastic!) & attach cam-ratchet strap.", "Dry / Nyloc Only", "Zero pinch ROM"],
             ["L6", "Route W2/W4/W6 harness in dorsal 8 mm raceway w/ 140 mm slack loop to Shank & AFO.", "P-Clip + Braid", "0 N @ MAX stroke"],
         ]
         sh.draw_table(sh.ix + 6, by, [34, 344, 108, 104], "LEG FRAME ASSEMBLY SEQUENCE (L1–L6 · LOCTITE & QC GATES)", ["STEP", "ASSEMBLY ACTION (REAL B-REP PART NOS)", "LOCTITE / BARRIER", "TORQUE / QC"], l_rows, row_h=17.5, fs=4.6)
@@ -1132,7 +1132,7 @@ def build_all_gaitlite(sheets_filter: Optional[set[str]]) -> None:
             bx_t, by_t = ftx((17.5 * math.cos(math.radians(ang_deg)), 17.5 * math.sin(math.radians(ang_deg))))
             sh.ax.add_patch(Circle((bx_t, by_t), 3.6, facecolor="#FFFFFF", ec="#0A0A0A", lw=0.65, zorder=9))
             sh.ax.text(bx_t, by_t, lbl, ha="center", va="center", fontsize=4.0, fontweight="bold", zorder=10)
-        sh.ax.text(p3[0] + p3[2] * 0.48, p3[1] + 22, "DFA FASTENER MINIMIZATION:\n• Total 62 screws across entire robot\n• 3 hex keys ONLY: M2.5 / M3 / M4\n• 2× Ø3 m6 dowels absorb hip shear\n• Tool-free slider & Fidlock straps\n• Mark w/ Dykem Cross-Check paint", va="top", fontsize=4.5, color="#111111", family="DejaVu Sans")
+        sh.ax.text(p3[0] + p3[2] * 0.48, p3[1] + 22, "DFA FASTENER MINIMIZATION:\n• Total 62 screws across entire robot\n• 3 hex keys ONLY: M2.5 / M3 / M4\n• 2× Ø3 m6 dowels absorb hip shear\n• Tool-free slider & twin-tab QR straps\n• Mark w/ Dykem Cross-Check paint", va="top", fontsize=4.5, color="#111111", family="DejaVu Sans")
 
         by = sh.iy + 328
         sh.draw_table(sh.ix + 6, by, [36, 56, 56, 118, 36, 98], "LOCTITE / RETAINING COMPOUND / ACTIVATOR MATRIX (METAL vs PLASTIC)", ["COLOR", "GRADE", "TYPE", "TARGET JOINTS", "CURE", "MANDATORY RULE"], LOCTITE_ROWS, row_h=9.6, fs=4.4)
@@ -1198,7 +1198,7 @@ def build_all_gaitlite(sheets_filter: Optional[set[str]]) -> None:
             ["L3", "Install Ø6 H7 passive abduction hinge pin w/ polymer washers (±12° stop).", "PTFE Film", "0 lateral play"],
             ["L4", "Slide keyed LW-306 into LW-303; tighten LW-304 split collar (M4×14).", "243 Metal Ear Only", "3.0 Nm / ≥400 N"],
             ["L5", "Attach LW-307 yoke & LW-308 PA12-CF30 paddle (Nyloc / steel plate — NO Loctite!).", "Dry / Nyloc", "±8° self-align"],
-            ["L6", "Snap LW-309 TPU pad, thread 32 mm Fidlock strap & clip W4 SPI cable dorsally.", "P-Clip + Slack", "0 pinch @ 60 mm"],
+            ["L6", "Snap LW-309 TPU pad, thread 32 mm twin-tab QR strap & clip W4 SPI cable dorsally.", "P-Clip + Slack", "0 pinch @ 60 mm"],
         ]
         sh.draw_table(sh.ix + 6, by, [34, 344, 108, 104], "THIGH ARM ASSEMBLY SEQUENCE (L1–L6 · LOCTITE & QC GATES)", ["STEP", "ASSEMBLY ACTION (REAL B-REP PART NOS)", "LOCTITE / BARRIER", "TORQUE / QC"], gl_rows, row_h=17.5, fs=4.6)
         sh.draw_title_block(sh.ix + sh.iw - 214.0, by + 56.0, 202.0, 68.0)

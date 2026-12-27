@@ -211,17 +211,17 @@ def _gaitlite_plan() -> Dict[str, Any]:
         },
         {
             "step": 11, "bag": "Bag 7", "phase": "mech",
-            "title_ko": "허벅지 패들 · 쿠션 패드 · Fidlock 마그네틱 버클 장착",
-            "title_en": "Thigh Paddles, Cushion Pads & Fidlock Buckles",
+            "title_ko": "허벅지 패들 · 쿠션 패드 · 트윈탭 퀵릴리즈 버클 장착",
+            "title_en": "Thigh Paddles, Cushion Pads & Twin-Tab QR Buckles",
             "stl_prefixes": ["LW_307", "LW_308", "LW_309", "LW_311", "LW_312", "LW_313", "LW_114", "LW_115", "LW_116"],
             "parts": [
                 {"pn": "LW_307/308/309", "name": "Clevis Yoke, PA12-CF Paddle & Pad L/R", "qty": 6},
                 {"pn": "LW_311..313", "name": "Thigh Magnetic Buckles & Pull Tabs", "qty": 8},
-                {"pn": "LW_114..116", "name": "Waist Fidlock & Ladder Locks", "qty": 6},
+                {"pn": "LW_114..116", "name": "Waist Twin-Tab QR & Ladder Locks", "qty": 6},
             ],
             "fasteners": "M4×10 Nyloc (4ea) · 2.2 Nm (플라스틱 위 록타이트 금지)",
             "tools": ["2.5 mm Hex", "7 mm Spanner"],
-            "notes_ko": "Fidlock 마그네틱 버클을 5회 탈착해 한 손(30–60초 착탈 목표)으로 매끄럽게 체결되는지 점검하세요.",
+            "notes_ko": "트윈탭 퀵릴리즈 버클을 5회 탈착해 한 손(30–60초 착탈 목표)으로 매끄럽게 체결되는지 점검하세요.",
             "sub_qty": 2, "is_cable": False, "is_cover_close": False, "is_battery_last": False,
         },
         {

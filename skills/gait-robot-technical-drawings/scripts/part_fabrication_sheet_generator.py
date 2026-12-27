@@ -616,7 +616,7 @@ def _build_sheets(preset: str) -> List[Dict[str, Any]]:
                 },
                 {
                     "pn": "THG-309", "name": "Ergonomic Thigh/Shank Cuff (×4)", "mat": "PA12-CF30", "proc": "SLS / Inj. Mold · 3.2 wall",
-                    "gdt": ("⌓", "0.25", "A"), "ra": "Bead-Blast Matte", "spec": "R68×88 mm · 4× M4 steel backing plate · Boa® L6 boss · NO LOCTITE!",
+                    "gdt": ("⌓", "0.25", "A"), "ra": "Bead-Blast Matte", "spec": "R68×88 mm · 4× M4 steel backing plate · cam-ratchet boss · NO LOCTITE!",
                     "draw": lambda x, y, w, h: _draw_curved_shell_or_cuff(x, y, w, h, "136.0 mm", "88.0", "3.2 wall", "CRITICAL: NO anaerobic Loctite on PA12-CF! Use Nyloc / steel plate", louvers=False, slots=True),
                 },
                 {
@@ -730,7 +730,7 @@ def _build_sheets(preset: str) -> List[Dict[str, Any]]:
                 "1. Molded/SLS parts (LW-104, LW-308): NEVER apply Loctite 222/243/263 directly on polymer; use brass inserts or Nyloc.",
                 "2. Lightweight DFA: Total 62 machine screws consolidated into M2.5 (4), M3 (44), M4 (14) — 3 hex keys total!",
                 "3. Always fit LW-302 G10/GFRP 0.5 mm sleeve on LW-303 CFRP blade before tightening LW-304 Al 6061 split collar.",
-                "4. All skin-contact cushions (LW-101, LW-309) certified to ISO 10993-5/-10; 32/38 mm Fidlock straps ≥ 350 N shear.",
+                "4. All skin-contact cushions (LW-101, LW-309) certified to ISO 10993-5/-10; 32/38 mm twin-tab QR straps ≥ 350 N shear.",
             ],
         },
     ]

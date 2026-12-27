@@ -66,6 +66,14 @@ uv run python skills/gait-robot-master-orchestrator/scripts/verify_all_skills_re
 | [references/02-design-time-agentic-and-sim-to-human-gate.md](./references/02-design-time-agentic-and-sim-to-human-gate.md) | Two-phase **Design-Time Agentic / Run-Time Deterministic** architecture (Rule 14) & 3-stage protection gate |
 | [references/01-asme-vv40-uncertainty-hil-and-reliability-assurance.md](./references/01-asme-vv40-uncertainty-hil-and-reliability-assurance.md) | Mathematical equations, V&V 40 credibility framework, HIL thresholds & AI-vs-human tape-out boundary |
 
-## 4. Honest AI vs. Physical Verification Boundary
+## 4. Clean-Room Originality & Anti-Imitation Policy (`docs/34`)
+
+Every robot generated through this orchestrator **must be an original, clean-room, first-principles design** — never an imitation of commercial prototypes or existing exoskeleton trade dress, silhouettes, or patented third-party closure mechanisms.
+
+- **Anti-Imitation Gate:** Run `python3 skills/gait-robot-design-blender/scripts/ip_cleanroom_auditor.py --scan-repo` to block competitor robot naming/imitation cues and trademarked closure lock-ins in non-regulatory skills, CAD scripts, and firmware.
+- **Generic Open Hardware Terminology:** Use `cam-ratchet ladder strap`, `twin-tab quick-release buckle`, `hook-and-loop strap`, and ISO/DIN fasteners rather than patented brand-specific assemblies.
+- **Legal Boundary:** Engineering clean-room hygiene reduces obvious copyright/trademark/patent hazards, but **does not constitute legal advice** or replace a formal **Freedom-to-Operate (FTO)** search by a registered patent attorney before commercial production.
+
+## 5. Honest AI vs. Physical Verification Boundary
 
 Every generated package automatically emits `PRE_ORDER_HUMAN_SIGNOFF_CHECKLIST.md`. Passing all digital gates (`10/10` cross-domain + `16/16` V&V 40 corners + `12/12` IEC 62304 CM) proves **internal engineering coherence and simulation credibility** — it does **not** replace physical HIL dynamometer testing, manufacturing DFM/datasheet 1:1 inspection, accredited `IEC 60601-1 / 60601-1-2 / 80601-2-78` lab testing, `ISO 10993` biocompatibility, or regulatory approval (`MFDS / FDA / EU MDR`).

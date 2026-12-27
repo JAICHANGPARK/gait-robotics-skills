@@ -4,7 +4,7 @@
 Compares 3 crystal-clear side-by-side conditions at 1.00x REAL-TIME:
   1. NO ROBOT (Bare 80-Muscle SCI Patient)
   2. ROBOT: LOOSE CUFF (Collared 9-22 mm strap slip, 25% Yandell torque transfer)
-  3. ROBOT: TIGHT Boa® CUFF (Collared 9 mm fit, 100% torque transfer)
+  3. ROBOT: TIGHT RATCHET CUFF (Collared 9 mm fit, 100% torque transfer)
 
 Replaces unrealistic mid-air leg detachment with physically collared `mjEQ_WELD`
 (`solref=0.012..0.036, solimp=0.92..0.72`) paired with authentic Yandell (2017)
@@ -37,7 +37,7 @@ DEFAULT_OUT_JSON = REPO_ROOT / "samples" / "exo-12dof-sci-rehab" / "sim" / "myos
 DEFAULT_OUT_SHEET = pathlib.Path(tempfile.gettempdir()) / "check_myosuite_cuff_tightness.png"
 
 CUFF_LEVELS: List[Dict[str, Any]] = [
-    {"key": "TIGHT_CLINICAL", "label": "Tight Boa®\n(100% eff)", "solref": 0.012, "solimp": 0.92, "torque_eff": 1.00},
+    {"key": "TIGHT_CLINICAL", "label": "Tight Ratchet\n(100% eff)", "solref": 0.012, "solimp": 0.92, "torque_eff": 1.00},
     {"key": "SLIGHT_LOOSE", "label": "Slight Loose\n(78% eff)", "solref": 0.018, "solimp": 0.88, "torque_eff": 0.78},
     {"key": "MODERATE_LOOSE", "label": "Mod. Loose\n(58% eff)", "solref": 0.024, "solimp": 0.84, "torque_eff": 0.58},
     {"key": "LOOSE_DRAG", "label": "Loose Slip\n(40% eff)", "solref": 0.030, "solimp": 0.78, "torque_eff": 0.40},
@@ -495,7 +495,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         c = Image.new("RGB", (W, H), (11, 17, 32))
         dr = ImageDraw.Draw(c)
         t_s = tight_res["cap"]["t"][i]
-        dr.text((10, 6), "MYOSUITE 80-MUSCLE CUFF FIT TEST:  1. NO ROBOT   vs   2. ROBOT (LOOSE CUFF)   vs   3. ROBOT (TIGHT Boa®)", fill=(241, 245, 249), font=f_t)
+        dr.text((10, 6), "MYOSUITE 80-MUSCLE CUFF FIT TEST:  1. NO ROBOT   vs   2. ROBOT (LOOSE CUFF)   vs   3. ROBOT (TIGHT RATCHET)", fill=(241, 245, 249), font=f_t)
         dr.text((10, 22), f"1.00x REAL-TIME · t={t_s:.2f} s · Identical 165/130/85 Nm Motors · Collared Strap Slip (14.6-90.9 mm, ZERO Detachment)", fill=(148, 163, 184), font=f_s)
 
         # Col 1: NO ROBOT (x=0..235)
@@ -514,7 +514,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         c.paste(Image.fromarray(tight_res["frames"][i]), (480, 40))
         dr.rectangle((480, 40, 715, 375), outline=(34, 211, 238), width=2)
         dr.rectangle((485, 45, 692, 65), fill=(14, 116, 144))
-        dr.text((490, 49), "3. ROBOT: TIGHT Boa® (100%)", fill=(255, 255, 255), font=f_b)
+        dr.text((490, 49), "3. ROBOT: TIGHT RATCHET (100%)", fill=(255, 255, 255), font=f_b)
 
         # Col 4: Live 3-Curve Telemetry (x=726..970)
         PX, PW = 726, 244
@@ -547,7 +547,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         )
         dr.text(
             (10, 414),
-            f"3. TIGHT Boa® (100%): lift {ts['max_r_foot_clr_cm']:.1f}cm | drag {ts['toe_drag_swing_pct']:.0f}% | slip {t_dr:.1f}mm | pelZ {ts['mean_pelvis_z_m']:.2f}m | dist {ts['distance_m']:.2f}m [{ts_tag}]",
+            f"3. TIGHT RATCHET (100%): lift {ts['max_r_foot_clr_cm']:.1f}cm | drag {ts['toe_drag_swing_pct']:.0f}% | slip {t_dr:.1f}mm | pelZ {ts['mean_pelvis_z_m']:.2f}m | dist {ts['distance_m']:.2f}m [{ts_tag}]",
             fill=(103, 232, 249), font=f_b,
         )
         out_frames.append(c)

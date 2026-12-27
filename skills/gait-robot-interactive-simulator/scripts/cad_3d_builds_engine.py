@@ -379,7 +379,7 @@ def build_exoskeleton_assembly(
             f"thigh_cuff_{side}", f"{tag} Thigh pHRI Interface Cuff", "cuff",
             "PA12 MJF + Medical EVA", "#64748b",
             0.34 if not is_light else 0.16,
-            (sgn * 35.0, -10.0, 75.0), 14.0, skin_temp_c, "BOA / Magnetic Quick-Release Strap",
+            (sgn * 35.0, -10.0, 75.0), 14.0, skin_temp_c, "Cam-Ratchet / Twin-Tab Quick-Release Strap",
             make_box_mesh(sx * 0.82, thigh_cy - 18.0, 26.0, 72.0, 68.0, 92.0),
         ))
 
@@ -413,7 +413,7 @@ def build_exoskeleton_assembly(
                 f"shank_cuff_{side}", f"{tag} Shank pHRI Interface Cuff", "cuff",
                 "PA12 MJF + Medical EVA", "#64748b",
                 0.28,
-                (sgn * 35.0, -50.0, 70.0), 11.0, skin_temp_c - 2.0, "BOA / Quick-Release Strap",
+                (sgn * 35.0, -50.0, 70.0), 11.0, skin_temp_c - 2.0, "Cam-Ratchet / Quick-Release Strap",
                 make_box_mesh(sx * 0.84, shank_cy - 10.0, 22.0, 66.0, 60.0, 82.0),
             ))
             # Ankle actuator (12-DOF active) & Foot GRF insole plate
@@ -756,7 +756,7 @@ def export_assembly_guide_and_bom(assembly: dict[str, Any], md_path: str | Path,
         "3. **Install PelvicHub-8L PCB:** Mount on `6× M3` (`5 mm` hex) standoffs verifying **`>= 2.89 mm`** corner keepout from live traces. Check `2×MOPP` milled isolation slot is clean and dry.",
         "4. **Press & Bolt QDD Actuators + THK Crossed-Roller Bearings:** Check H7/g6 bearing seats cleanly; torque `6× M5 SHCS` to **`6.0 Nm`** in a star pattern. Confirm hollow bore (`Ø{:.0f} mm`) has zero burrs.".format(sp["hollow_bore_id_mm"]),
         "5. **Mount Annular JointRing-6L PCBs:** Secure with `6× M3` brass standoffs; route phase/CAN/EtherCAT harness cleanly through the hollow bore with PTFE sleeve chafing protection.",
-        "6. **Clamp Thigh/Shank Tubes & pHRI Cuffs:** Align left/right joint axes within `±0.5°`; torque split-collar M5 clamps to **`5.5 Nm`** and install BOA/EVA patient cuffs.",
+        "6. **Clamp Thigh/Shank Tubes & pHRI Cuffs:** Align left/right joint axes within `±0.5°`; torque split-collar M5 clamps to **`5.5 Nm`** and install cam-ratchet/EVA patient cuffs.",
         "7. **Install Foot GRF Load Plates & Check Polarity:** Secure `4× M4` countersunk Ti screws; verify 4-channel Wheatstone bridge polarity and zero-offset before energizing.",
         "8. **First Power-On & Hardware STO Safety Test:** Power via current-limited bench PSU FIRST (`48 V / 2 A`). Confirm dual-channel Hardware E-Stop/STO immediately cuts gate drive power independent of MCU firmware (`<= 5 ms`).",
         "",

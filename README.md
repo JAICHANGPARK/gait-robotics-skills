@@ -208,6 +208,19 @@
 
 </details>
 
+<details>
+<summary><strong>NEW: Paralytic Shoe-On-Robot Foot-Sensor Resilience (<code>docs/33</code>) &amp; Clean-Room IP/Anti-Imitation Guide (<code>docs/34</code>)</strong></summary>
+
+<p align="center">
+  <img src="assets/myosuite_80m_paralytic_shoe_contact_dashboard.png" alt="MyoLegs 80-Muscle Paralytic Shoe Foot-Sensor Resilience Dashboard" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_paralytic_shoe_contact.gif" alt="MyoLegs 80-Muscle Paralytic Shoe Foot-Sensor Resilience: NO ROBOT vs Legacy vs Paralytic Shoe-Aware GIF" width="840" />
+</p>
+
+<sub><strong>Paralytic Shoe Foot-Sensor Resilience (<code>docs/33</code> · Zero-Heap C99 <code>paralytic_shoe_foot_contact.h</code>):</strong> Real MuJoCo <code>3.17.0 mj_contactForce</code> × 80-muscle <code>MyoLegs</code> × Rev 6.2 C-Arch under <code>30% BWS</code> + <code>38 N</code> shoe/cam-ratchet strap preload + <code>70%</code> EVA midsole damping + <code>t=5.5–7.0 s</code> heel-lift fault. <strong>Legacy Normal Sensor:</strong> <code>97.03%</code> acc / <code>6.21%</code> false swing stance / <code>134</code> pre-swing ticks. <strong>Paralytic Shoe-Aware (tared):</strong> <strong><code>99.35%</code> acc / <code>0.0%</code> false swing stance / <code>269</code> pre-swing ticks (<code>2.0×</code>) / <code>100.0%</code> heel-lift alert</strong>.</sub><br/>
+<sub><strong>Clean-Room Original Design &amp; IP Hygiene (<code>docs/34</code>):</strong> Automated <a href="skills/gait-robot-design-blender/scripts/ip_cleanroom_auditor.py"><code>ip_cleanroom_auditor.py</code></a> enforces zero competitor imitation cues and zero patented closure trademarks across non-regulatory skills, CAD B-Rep scripts, and firmware headers (generic open terms: <em>cam-ratchet ladder strap</em>, <em>twin-tab quick-release buckle</em>, <em>hook-and-loop strap</em>). <em>Note: engineering hygiene only — formal patent-attorney FTO required before commercialization.</em></sub>
+
+</details>
+
 ### Real MuJoCo 4.2.0 × Native Compiled C99 Binary Closed-Loop HIL (`Rev 5.4`)
 
 > **Honesty note:** Earlier synthetic 2D GIFs (`sin()`/`exp()` proxies) were removed. Only genuine physics-engine (`mj_step`) and native `clang`-compiled binary simulations are shown as live GIFs. Offline unit-test visualizers ([`algorithm_simulation_lab.html`](./samples/exo-12dof-sci-rehab/sim/algorithm_simulation_lab.html), [`sensor_mcu_hil_simulator.html`](./samples/exo-12dof-sci-rehab/sim/sensor_mcu_hil_simulator.html)) are kept explicitly as lightweight educational/unit-test tools — not 3D physics proofs.

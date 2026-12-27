@@ -1,6 +1,6 @@
 """ASM-500 Bilateral AFO Shoe/Footplate Length, Width & Ankle-Height Adjuster — Rev 4.0 Clinical B-Rep Assembly.
 
-Realistic clinical exoskeleton foot/shoe cradle (EksoNR / ReWalk / Angel Legs inspired), EU 35–46:
+Realistic clinical exoskeleton foot/shoe cradle (original clean-room first-principles design), EU 35–46:
   - Asymmetric anatomical right-foot silhouette (heel cup, medial arch waist, flared hallux/metatarsal forefoot)
   - Continuous ground-contact EPDM 65A rocker outsole (15° heel-strike bevel + 12° forefoot toe-off rocker, ZERO air gap)
   - Coplanar flush telescoping chassis (Z = 6.0..15.0 mm SAME top deck height heel-to-toe):
@@ -13,7 +13,7 @@ Realistic clinical exoskeleton foot/shoe cradle (EksoNR / ReWalk / Angel Legs in
   - Monolithic under-sole Ti-6Al-4V L-yoke saddle (FT_502A) + telescoping slotted ankle clevis (FT_502B)
     with true lateral malleolus clearance offset, PCD 42 hollow flange & 2× M5 serrated lock (FT_502C)
   - Clinical shoe cradle: PA12 heel counter w/ Achilles relief + EVA pad, adjustable forefoot width wings
-    (85–112 mm), protective TPU toe bumper, 45° instep BOA® strap arch + dorsal pad, forefoot strap w/ magnetic buckle
+    (85–112 mm), protective TPU toe bumper, 45° instep cam-ratchet ladder strap arch + dorsal pad, forefoot strap w/ twin-tab quick-release buckle
 
 Coordinate frame (Right Foot):
   - X: medial (-X) to lateral (+X, ankle actuator side)

@@ -605,7 +605,7 @@ def generate_gaitlite_pack() -> None:
                 {"p1": (-120, -118), "p2": (120, -118), "text": "220.0 CORE"},
             ],
             callouts=[
-                {"xy": (0, 118), "xytext": (82, 128), "text": "LW-114 2-Part Fidlock®"},
+                {"xy": (0, 118), "xytext": (82, 128), "text": "LW-114 2-Part Twin-Tab QR"},
                 {"xy": (-58, 115), "xytext": (-172, 126), "text": "LW-115 Ladder-Lock (L)"},
                 {"xy": (151, 13), "xytext": (108, 72), "text": "[2–3] HMI Pod (R)"},
                 {"xy": (175, -18), "xytext": (132, -88), "text": "LW-311 Mag-Buckle (R)"},

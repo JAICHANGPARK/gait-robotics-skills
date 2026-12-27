@@ -114,7 +114,7 @@ def compute_wearable_sizing_spec(height_cm: float = 175.0, body_mass_kg: float =
     shell_specs = [
         {"part": "Pelvic_Backpack_IP54_Shell", "material": "UL 94 V-0 PC/ABS + 2.2mm wall", "size_mm": "295×190×78", "mass_g": 465.0, "houses": "PelvicHub-8L + Quick-Swap 48V 24Ah Pack"},
         {"part": "Hip_Knee_Ankle_Pod_Shells (×6)", "material": "Medical-White PC/ABS + Silicone Ring", "size_mm": "Ø106×44", "mass_g": 540.0, "houses": "QDD BLDC + 10:1 Gear + JointRing-6L"},
-        {"part": "Ergonomic_Thigh_Shank_Cuffs (×4)", "material": "CF-Nylon Shell + TPU Breathable Liner", "size_mm": "165×110×65", "mass_g": 520.0, "houses": "Boa/Velcro Straps + Soft Tissue Compliance"},
+        {"part": "Ergonomic_Thigh_Shank_Cuffs (×4)", "material": "CF-Nylon Shell + TPU Breathable Liner", "size_mm": "165×110×65", "mass_g": 520.0, "houses": "Cam-Ratchet / Hook-and-Loop Straps + Soft Tissue Compliance"},
         {"part": "AFO_Footplate_Shell (×2)", "material": "CFRP T700 Leaf Spring + Rubber Sole", "size_mm": "220-300×85-112×23", "mass_g": 340.0, "houses": "FootGRF-4L 4-Pt Load-Cell + IMU"},
     ]
 

@@ -30,8 +30,8 @@ _PRESETS: Dict[str, Dict[str, Any]] = {
             {"axis": "Waist Width (LW_111/112)", "range": "260–390 mm", "stroke": "130 mm", "pitch": "5 mm", "overlap": "54 mm", "lock": "Slotted Wing + Teal Clamp", "fit": "H8/g7", "sf": "≥ 8×", "slack": "45 mm"},
             {"axis": "Hip Fore-Aft AP (LW_111B)", "range": "±20 mm", "stroke": "40 mm", "pitch": "5 mm", "overlap": "28 mm", "lock": "AP Slider + Orange Pin", "fit": "H7/g6", "sf": "≥ 10×", "slack": "30 mm"},
             {"axis": "Thigh Length (LW_303–306)", "range": "380–440 mm", "stroke": "60 mm", "pitch": "10 mm", "overlap": "48 mm", "lock": "LW_305 Plunger + Split Collar", "fit": "H7/g6", "sf": "≥ 12×", "slack": "45 mm"},
-            {"axis": "Waist Belt (LW_113–116)", "range": "68–118 cm", "stroke": "50 cm", "pitch": "Cont.", "overlap": "110 mm tail", "lock": "Fidlock + 3-Bar Ladder-Lock", "fit": "Webbing", "sf": "SF 122/21", "slack": "N/A"},
-            {"axis": "Thigh Wrap (LW_310–313)", "range": "38–66 cm", "stroke": "28 cm", "pitch": "Cont.", "overlap": "80 mm tail", "lock": "Mag-Buckle + 3-Bar + Velcro", "fit": "Webbing", "sf": "SF 56/9.8", "slack": "N/A"},
+            {"axis": "Waist Belt (LW_113–116)", "range": "68–118 cm", "stroke": "50 cm", "pitch": "Cont.", "overlap": "110 mm tail", "lock": "Twin-Tab QR + 3-Bar Ladder-Lock", "fit": "Webbing", "sf": "SF 122/21", "slack": "N/A"},
+            {"axis": "Thigh Wrap (LW_310–313)", "range": "38–66 cm", "stroke": "28 cm", "pitch": "Cont.", "overlap": "80 mm tail", "lock": "Twin-Tab QR + 3-Bar + Hook-and-Loop", "fit": "Webbing", "sf": "SF 56/9.8", "slack": "N/A"},
         ],
         "steps": [
             ("1. LOOSEN M4", "Quarter-turn split collar"),
@@ -50,7 +50,7 @@ _PRESETS: Dict[str, Dict[str, Any]] = {
             {"axis": "Shank Length (ASM-400)", "range": "340–460 mm", "stroke": "120 mm", "pitch": "10 mm", "overlap": "90 mm", "lock": "Ø6 17-4PH Pin + Teal Collar + Cam", "fit": "H7/g6", "sf": "≥ 15×", "slack": "140 mm"},
             {"axis": "Shoe Length (ASM-500)", "range": "220–300 mm", "stroke": "80 mm", "pitch": "5 mm", "overlap": "65 mm", "lock": "Dual Al7075 Rail + 2×Ø4 + 4×M4", "fit": "H7/g6", "sf": "≥ 10×", "slack": "100 mm"},
             {"axis": "Ankle Height (ASM-500)", "range": "65–95 mm", "stroke": "30 mm", "pitch": "5 mm", "overlap": "42 mm", "lock": "Ti-6Al-4V Serrated + 2×M5", "fit": "H7/g6", "sf": "≥ 10×", "slack": "50 mm"},
-            {"axis": "Forefoot Width (ASM-500)", "range": "85–112 mm", "stroke": "27 mm", "pitch": "4.5 mm", "overlap": "40 mm", "lock": "Slotted Wings + Boa Dial", "fit": "H8/f7", "sf": "≥ 10×", "slack": "N/A"},
+            {"axis": "Forefoot Width (ASM-500)", "range": "85–112 mm", "stroke": "27 mm", "pitch": "4.5 mm", "overlap": "40 mm", "lock": "Slotted Wings + Cam-Ratchet Strap", "fit": "H8/f7", "sf": "≥ 10×", "slack": "N/A"},
         ],
         "steps": [
             ("1. RELEASE CAM", "Open split collar clamp"),

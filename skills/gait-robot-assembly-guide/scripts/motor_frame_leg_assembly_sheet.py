@@ -467,7 +467,7 @@ def _leg_spec(preset: str) -> Dict[str, Any]:
                 ("6", "THG-307 Teal Split-Clamp Collar + 2×M5 + Cam"),
                 ("7", "THG-308 Ø6 17-4PH Detent Pin (Y-Neutral Axis!)"),
                 ("8", "THG-305 Keyed Al 7075 Slider (360–480 mm, 10 Holes)"),
-                ("9", "THG-309 PA12-CF30 Cuff + ISO 10993 TPU + Boa®"),
+                ("9", "THG-309 PA12-CF30 Cuff + ISO 10993 TPU + Cam-Ratchet"),
                 ("10", "THG-302 Lower Knee Clevis + MGN12H ±15 mm ICR"),
                 ("11", "W2/W4/W6 Cable Loop (140 mm Service Slack)"),
                 ("12", "QDD-200A Knee Actuator ↔ SHK-401 Upper Clevis"),
@@ -488,7 +488,7 @@ def _leg_spec(preset: str) -> Dict[str, Any]:
                 ("L2", "Press 2× ISO 2338 dowels into THG-301 / SHK-401; mate to QDD-202 PCD Ø52 spigot.", "Loctite 243 (Blue)", "6×M5 · 9.8 Nm NL-X5"),
                 ("L3", "Slide keyed Al 7075 slider (THG-305) into G10+CFRP strut; install collar (THG-307) & Y-axis pin.", "Dry Slide / 243 ears", "1,000 N Pull Test"),
                 ("L4", "Mount MGN12H ±15 mm ICR rail to THG-302 pocket (Ra 0.8); torque 8× M3×10 in star order.", "Loctite 243 + NL-X3", "Smooth ±15 mm travel"),
-                ("L5", "Bolt PA12-CF30 cuffs (THG-309) via steel backing plates (NO Loctite on plastic!) & attach Boa®.", "Nyloc / Dry Steel", "Zero pinch @ ROM"),
+                ("L5", "Bolt PA12-CF30 cuffs (THG-309) via steel backing plates (NO Loctite on plastic!) & attach cam-ratchet strap.", "Nyloc / Dry Steel", "Zero pinch @ ROM"),
                 ("L6", "Route W2/W4/W6 harness through dorsal 8 mm raceway w/ 140 mm slack loop to Shank & AFO.", "P-Clip + Braid", "0 N tension @ MAX"),
             ],
         }
@@ -510,7 +510,7 @@ def _leg_spec(preset: str) -> Dict[str, Any]:
             ("9", "LW-306 Keyed Thigh Length Slider (19×9, 60 mm)"),
             ("10", "LW-307 Concentric Clevis Paddle Yoke (±8° Pivot)"),
             ("11", "LW-308 PA12-CF30 Paddle (124 cm², NO Loctite!)"),
-            ("12", "LW-309..313 TPU Pad + 32 mm Fidlock Mag Strap"),
+            ("12", "LW-309..313 TPU Pad + 32 mm Twin-Tab QR Strap"),
         ],
         "sec_b_title": "SECTION B–B — Ø6 PASSIVE ABDUCTION HINGE (±12°)",
         "sec_b_lines": [
@@ -525,7 +525,7 @@ def _leg_spec(preset: str) -> Dict[str, Any]:
             ("L3", "Install Ø6 H7 passive abduction hinge pin w/ polymer thrust washers (±12° stop).", "Light PTFE Lube", "0 lateral play"),
             ("L4", "Slide keyed LW-306 slider into LW-303; tighten LW-304 collar (M4×14, 3.0 Nm).", "243 Metal Ear Only", "≥ 400 N Detent Pull"),
             ("L5", "Attach LW-307 yoke & LW-308 PA12-CF30 paddle (Nyloc/backing plate — NO Loctite!).", "Dry / Steel Plate", "±8° self-align OK"),
-            ("L6", "Snap LW-309 TPU cushion, thread 32 mm Fidlock strap & clip W4 SPI cable dorsally.", "P-Clip + Slack", "0 pinch @ 60 mm"),
+            ("L6", "Snap LW-309 TPU cushion, thread 32 mm twin-tab QR strap & clip W4 SPI cable dorsally.", "P-Clip + Slack", "0 pinch @ 60 mm"),
         ],
     }
 

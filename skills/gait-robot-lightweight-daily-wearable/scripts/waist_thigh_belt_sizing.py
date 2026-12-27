@@ -5,8 +5,8 @@ Pure Python 3 standard library only — zero external dependencies.
 
 Models everyday hip-assist wearables (e.g. GaitLite-W1, WIM S/EX, Hypershell/Dnsys class)
 where the robot secures to the wearer via a waist belt (with dual ladder-lock adjusters +
-front Fidlock-style magnetic quick-buckle) and bilateral circumferential thigh wrap straps
-(with quick-release magnetic buckles, ladder-lock adjusters, and Velcro cinch pull-tabs).
+front twin-tab quick-release buckle) and bilateral circumferential thigh wrap straps
+(with quick-release magnetic buckles, ladder-lock adjusters, and hook-and-loop cinch pull-tabs).
 """
 
 from __future__ import annotations
@@ -101,7 +101,7 @@ def evaluate_waist_thigh_belts(
         THIGH_SLIDER_TRAVEL_MM,
     )
 
-    # Thigh wrap-strap loop sizing: total cut accommodates max thigh (66 cm) + 90 mm Velcro overlap margin
+    # Thigh wrap-strap loop sizing: total cut accommodates max thigh (66 cm) + 90 mm hook-and-loop overlap margin
     thigh_strap_total_mm = THIGH_MAX_CM * 10.0 + 90.0
     thigh_strap_tail_mm = max(0.0, thigh_strap_total_mm - thigh_circumference_cm * 10.0)
 
@@ -140,7 +140,7 @@ def evaluate_waist_thigh_belts(
     webbing_sf_ok = min(thigh_webbing_sf, waist_webbing_sf) >= WEBBING_MIN_SF
     buckle_sf_ok = min(thigh_buckle_sf, waist_buckle_sf) >= MAG_BUCKLE_MIN_SF
 
-    # Donning time breakdown (seconds): Fidlock waist 4 s + dual ladder-lock 4 s + L/R thigh buckles 6 s + L/R Velcro cinch 6 s
+    # Donning time breakdown (seconds): twin-tab QR waist 4 s + dual ladder-lock 4 s + L/R thigh buckles 6 s + L/R hook-and-loop cinch 6 s
     donning_breakdown_s = {
         "waist_fidlock_s": 4.0,
         "waist_dual_ladderlock_s": 4.0,

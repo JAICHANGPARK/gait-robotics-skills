@@ -751,7 +751,7 @@ def build_full_engineering_assembly(
     parts.append(_make_part(
         "waist_harness_cuff", "Waist Ergonomic Pad & Harness", "cuff", "cuff",
         "EVA Foam + TPU Knit", "#0284c7", 0.75 if not is_light else 0.22,
-        [80, 0, 120], 4.2, th["t_cuff_skin_c"], sf["cuff_pressure_kpa"], "Fidlock Buckle",
+        [80, 0, 120], 4.2, th["t_cuff_skin_c"], sf["cuff_pressure_kpa"], "Twin-Tab QR Buckle",
         _make_box(18, 0, hip_z + 48, 42, pw * 0.98, 96),
     ))
     for side, sgn in (("L", +1.0), ("R", -1.0)):
@@ -759,13 +759,13 @@ def build_full_engineering_assembly(
         parts.append(_make_part(
             f"thigh_cuff_{side}", f"Thigh Compression Cuff ({side})", "cuff", "cuff",
             "PA12-CF30 + EVA", "#06b6d4", 0.34 if not is_light else 0.14,
-            [70, sgn * 65, 0], 6.5, th["t_cuff_skin_c"] - 1.2, sf["cuff_pressure_kpa"] * 0.92, "2× BOA Strap",
+            [70, sgn * 65, 0], 6.5, th["t_cuff_skin_c"] - 1.2, sf["cuff_pressure_kpa"] * 0.92, "2× Cam-Ratchet Strap",
             _make_box(38, hy * 0.72, knee_z + tl * 0.52, 54, 112, 68),
         ))
         parts.append(_make_part(
             f"shank_cuff_{side}", f"Shank Interface Cuff ({side})", "cuff", "cuff",
             "PA12-CF30 + EVA", "#06b6d4", 0.28 if not is_light else 0.06,
-            [70, sgn * 65, -35], 5.1, th["t_cuff_skin_c"] - 2.0, sf["cuff_pressure_kpa"] * 0.80, "1× BOA Strap",
+            [70, sgn * 65, -35], 5.1, th["t_cuff_skin_c"] - 2.0, sf["cuff_pressure_kpa"] * 0.80, "1× Cam-Ratchet Strap",
             _make_box(30, hy * 0.74, ah + sl * 0.62, 48, 98, 60),
         ))
         parts.append(_make_part(

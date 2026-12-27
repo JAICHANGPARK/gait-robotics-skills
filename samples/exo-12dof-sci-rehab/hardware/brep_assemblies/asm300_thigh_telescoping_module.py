@@ -6,7 +6,7 @@ Dimensions & topology match master_assembly_ebom.json (ASM-300):
   - Aero-oval CFRP T700 outer strut (36x28 mm stadium profile, w=3.2 mm, cable raceway cover)
   - Precision keyed Al 7075-T651 inner slider (10x Ø6.05 mm detent holes @ 10 mm pitch)
   - Teal anodized split-clamp locking collar w/ pinch ears, 2x M5 SHCS, Ø6 17-4PH detent pin & cam lever
-  - Contoured ergonomic curved thigh cuff (PA12-CF30 shell + ISO 10993 TPU liner + 4x M4 bolts + Boa dial)
+  - Contoured ergonomic curved thigh cuff (PA12-CF30 shell + ISO 10993 TPU liner + 4x M4 bolts + cam-ratchet ladder tensioner)
   - Lower CNC Al 7075 knee-mating clevis yoke (PCD 68 mm + 6x M4 SHCS + 2x Ø3 dowels)
 """
 
@@ -244,7 +244,7 @@ with BuildPart() as cuff_liner:
     extrude(amount=116.0)
 add_part(cuff_liner.part, "THG_311_ISO10993_TPU_Liner", C_TPU)
 
-# Boa-style ratchet dial mounted cleanly on cuff outer surface (-X side)
+# Cam-ratchet ladder tensioner mounted cleanly on cuff outer surface (-X side)
 with BuildPart() as boa:
     with Locations((-165.7, -14.0, 264.0)):
         Cylinder(11.0, 7.5, rotation=(0, -90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))

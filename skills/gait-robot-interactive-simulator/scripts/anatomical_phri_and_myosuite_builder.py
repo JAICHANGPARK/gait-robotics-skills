@@ -403,7 +403,7 @@ def generate_myosuite_myolegs_exo_bridge() -> str:
 Supports two synchronized visual modes on the EXACT same 500 Hz MuJoCo physics:
   - visual_style="clothed": Realistic clothed rehab patient (athletic compression jersey,
     compression pants, socks, cushioned EVA rehab sneakers, mass-conserved swinging arms)
-    wearing wrap-around carbon/neoprene Rev 6.1 cuffs, Boa straps, dorsal pack & BWS tether.
+    wearing wrap-around carbon/neoprene Rev 6.1 cuffs, cam-ratchet ladder straps, dorsal pack & BWS tether.
   - visual_style="xray_cutaway": Translucent garments (alpha=0.22) revealing all 80 active
     crimson Hill-type lower-limb muscles and skeleton operating inside the clothes.
 

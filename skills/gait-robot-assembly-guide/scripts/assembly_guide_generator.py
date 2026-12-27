@@ -414,7 +414,7 @@ def build_gaitlite_plan(bom_parts: List[Dict[str, Any]], lang: str = "ko") -> Di
             "safety_warnings": [
                 t("M4 나사는 대각선 순서(30%→70%→100%)로 체결해 아치 뒤틀림을 방지.", "Torque M4 bolts diagonally (30%→70%→100%) to prevent spine twist."),
             ],
-            "qc_check": t("Fidlock 마그네틱 버클(LW-114) 350 N 전단 걸림·원터치 해제 확인, 요추 패드(LW-101) 중앙 정렬.", "Verify Fidlock buckle (LW-114) snap latch & clean release; lumbar pad (LW-101) centered."),
+            "qc_check": t("트윈탭 퀵릴리즈 버클(LW-114) 350 N 전단 걸림·원터치 해제 확인, 요추 패드(LW-101) 중앙 정렬.", "Verify twin-tab QR buckle (LW-114) snap latch & clean release; lumbar pad (LW-101) centered."),
             "esd_required": False,
             "is_pcba_step": False,
             "is_galvanic_step": False,
@@ -713,7 +713,7 @@ def build_exo12dof_plan(
     s10_parts = take_pns(
         lambda p: p["part_no"] in ("THG-303", "SHK-403", "FT-503")
     )
-    # Step 11: ASM-300 Thigh Telescope Struts, Clevises, Clamps, Boa Cuff & Fasteners
+    # Step 11: ASM-300 Thigh Telescope Struts, Clevises, Clamps, Cam-Ratchet Cuff & Fasteners
     s11_parts = take_pns(lambda p: p["module_id"] == "ASM-300")
     # Step 12: ASM-400 Shank Telescope Struts, Clevises, Clamps, Tibia Cuff & Fasteners
     s12_parts = take_pns(lambda p: p["module_id"] == "ASM-400")
@@ -968,7 +968,7 @@ def build_exo12dof_plan(
         {
             "step_id": "EX-11",
             "module": "ASM-300",
-            "title": t("허벅지 텔레스코프 CFRP 스트럿·스플릿 클램프·Boa 커프 조립", "Thigh Telescope CFRP Struts, Split Clamps & Boa Cuffs"),
+            "title": t("허벅지 텔레스코프 CFRP 스트럿·스플릿 클램프·캠-래칫 커프 조립", "Thigh Telescope CFRP Struts, Split Clamps & Cam-Ratchet Cuffs"),
             "depends_on": ["EX-07", "EX-10"],
             "duration_min": 25,
             "parts": s11_parts,
@@ -981,7 +981,7 @@ def build_exo12dof_plan(
             ],
             "poka_yoke": t("EX-10 G10/GFRP 절연 슬리브 위에 에어로 오벌 CFRP 튜브(THG-304) 삽입 후 Ø6 퀵릴리즈 핀 작동 검증.", "Confirm G10 sleeve inside split collar before torquing; cycle Ø6 quick-release detent."),
             "safety_warnings": [t("절연 슬리브 누락 시 즉시 분해 후 EX-10 재실시.", "STOP & rework EX-10 immediately if any G10 sleeve is missing.")],
-            "qc_check": t("Boa 다이얼(THG-312) 장력 체결/해제 원활, 케이블 레이스웨이 커버(THG-306) 단차 없음.", "Boa dial cycles smoothly; side raceway cover (THG-306) flush."),
+            "qc_check": t("캠-래칫 스트랩(THG-312) 장력 체결/해제 원활, 케이블 레이스웨이 커버(THG-306) 단차 없음.", "Cam-ratchet strap cycles smoothly; side raceway cover (THG-306) flush."),
             "esd_required": False,
             "is_pcba_step": False,
             "is_galvanic_step": False,
@@ -1280,8 +1280,8 @@ def render_markdown_guide(
         f"- **Required Hex Keys:** **`{len(unique_keys)}` sizes** (`{', '.join(unique_keys) or 'ISO 4762'}`) — target `≤ 4` {'PASS ✅' if len(unique_keys) <= 4 else 'REVIEW ⚠️'}",
     ))
     lines.append(t(
-        "- **최소화 원칙:** ① 모터↔프레임 결합부에 `2× ISO 2338` 다웰핀 + `H7/g6` 스파이곳을 적용해 전단력을 핀이 부담하도록 하여 볼트 수 절감(단, 인체 하중 조인트는 단일고장점 방지를 위해 대칭 `6×` 이상 유지) · ② 환자 길이 조절부는 나사 대신 디텐트 핀/캠 레버/Fidlock/Boa 적용 · ③ 커버류는 텅앤그루브 리브+EPDM O-링으로 나사 수 최소화.",
-        "- **Minimization Rules:** (1) Offload radial shear to `2× ISO 2338` dowel pins + `H7/g6` spigot pilots so bolts carry axial preload only (keep `≥ 6×` symmetric bolts on primary human-load joints for zero single-point failure); (2) use tool-free detents/cam levers/Fidlock/Boa on patient adjustment axes; (3) use interlocking lips + EPDM O-rings to minimize cover screws.",
+        "- **최소화 원칙:** ① 모터↔프레임 결합부에 `2× ISO 2338` 다웰핀 + `H7/g6` 스파이곳을 적용해 전단력을 핀이 부담하도록 하여 볼트 수 절감(단, 인체 하중 조인트는 단일고장점 방지를 위해 대칭 `6×` 이상 유지) · ② 환자 길이 조절부는 나사 대신 디텐트 핀/캠 레버/트윈탭 버클/캠-래칫 적용 · ③ 커버류는 텅앤그루브 리브+EPDM O-링으로 나사 수 최소화.",
+        "- **Minimization Rules:** (1) Offload radial shear to `2× ISO 2338` dowel pins + `H7/g6` spigot pilots so bolts carry axial preload only (keep `≥ 6×` symmetric bolts on primary human-load joints for zero single-point failure); (2) use tool-free detents/cam levers/twin-tab buckles/cam-ratchet straps on patient adjustment axes; (3) use interlocking lips + EPDM O-rings to minimize cover screws.",
     ))
     lines.append("")
 
