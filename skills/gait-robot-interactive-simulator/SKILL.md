@@ -79,3 +79,9 @@ All scripts use **Python 3 standard library only** (`mujoco` is imported strictl
 - `compute_anthropometric_control_params(...)` in [scripts/mujoco_gait_sim.py](./scripts/mujoco_gait_sim.py) scales **3D-IK leg lengths (`L_thigh`, `L_shank`), foot-size ZMP toe margin (`foot_scale = foot_toe / 0.213`), ankle height (`pz_ds`), LIPM natural frequency (`ω₀ = √(g / pz_ds)`), pelvic lateral shift (`y_hip`), and mass-proportional PD gains (`mass_gain_scale`)** across `155–195 cm` (`EU 35–46`).
 - **Real physics catch:** shrinking the foot from `290 mm` to `EU 41 (265 mm)` without `foot_scale` pushed anterior ZMP advance onto the toe edge (`margin ≈ 0 mm`), tipping `Stroke +EXO` and bare-human trials. Applying `foot_scale` + `adv_scale` + stoop compensation fixed all `4/4` disorders and `3/3` heights.
 - `audit_before_after_disorder_correction(...)` verifies that every disorder profile improves significantly from **Before (bare human, no robot)** to **After (wearing 12-DOF exo)**: prevents `Complete SCI` `0 Nm` collapse, restores `Stroke` foot-drop clearance (`+3.7 cm`), eliminates `Parkinson's` `1,500 ms` FOG freeze, and corrects `Sarcopenia` crouched pitch (`9.4° → 6.2°`).
+
+### 5.4 Real-World Clinical Field Scenarios (PT+BWS, Foot-Drag Circumduction & Waist/Pelvic Gait)
+- `audit_compensatory_gait_reduction(...)` in [scripts/mujoco_gait_sim.py](./scripts/mujoco_gait_sim.py) enforces three field-realistic rehab gates:
+  1. **`complete_sci_field_rehab`:** visible **physical therapist handle spotting** (`PEL-125`, `mean 3.9 N`) + **overhead `20%` ceiling BWS harness** (`PEL-126`, `216.4 N`) + `CrutchUI-2L` preventing `0 Nm` collapse.
+  2. **`foot_drag_circumduction`:** reduces swing floor-drag (`76.4% → 12.0%`), cuts outward semicircle circumduction (`10.8 → 8.0 cm`), and raises clearance (`2.4 → 5.8 cm`).
+  3. **`pelvic_waist_compensation`:** cuts Trendelenburg/hip-hiking coronal roll (`11.7° → 6.6°`) and waist yaw twist (`10.3° → 5.1°`).

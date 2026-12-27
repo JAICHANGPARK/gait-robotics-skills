@@ -306,3 +306,14 @@
   - **SCI 전용 비만 기준:** 일반 BMI는 근육 소실로 인한 체지방을 과소평가하므로 **과체중 `≥ 22 kg/m²` · 비만 `≥ 25 kg/m²`** 적용.
   - **상용/FDA 외골격 허용 한계 대비 당사 Rev 6.1 설계(`100 kg` 환자 + `35.30 kg` 로봇 = `135.30 kg`):** `ReWalk` **`100 kg` (`160–190 cm`)** · `EksoNR` **`100 kg` (`155–191 cm`)** · `Indego` **`113 kg` (`155–191 cm`, 골반 폭 `≤ 42.2 cm`)** → 당사 `100 kg / 155–195 cm` 설계 범위는 글로벌 상용 FDA 표준에 정합.
 - **신규 순수 표준라이브러리 스킬 게이트:** `compute_anthropometric_control_params()`, `audit_before_after_disorder_correction()` (`skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py`).
+
+---
+
+## 부록 · Rev 6.5 업데이트 (2026-12-27): 실제 임상 필드 3대 시나리오 (완전마비 PT+BWS · 발 끌림/회선 · 허리/골반 보상)
+
+- **시각 검증 자료:** [`assets/demo_clinical_field_compensations.gif`](../assets/demo_clinical_field_compensations.gif) (`880×420`, `72` 프레임, 물리치료사 `PEL-125` 스포터 + 천장 `PEL-126` 20% BWS 하네스 + 발 끌림 회선 + 허리/골반 보상 분할 비교) · [`assets/clinical_field_compensations_verification.png`](../assets/clinical_field_compensations_verification.png) (4패널 실측 대시보드).
+- **실측 요약 (`175 cm / 75 kg / EU 41`, `500 Hz` MuJoCo):**
+  - **완전마비(PT+BWS):** 미착용 `0 Nm` 주저앉음 (`0.29 s`) → **Rev 6.1 + `PEL-125` PT 스포터(`3.9 N`) + `PEL-126` 20% BWS(`216.4 N`) + `CrutchUI-2L`: `39.7 cm · R-Clr 5.6 cm · Roll 5.6° (PASS)`**.
+  - **발 끌림 · 회선보행:** 미착용 `drag 76.4% · 외측 회선 10.8 cm · R-Clr 2.4 cm · 보폭 12.3 cm` → **Rev 6.1: `drag 12.0% (-84%) · 회선 8.0 cm (-26%) · R-Clr 5.8 cm · 보폭 37.8 cm (PASS)`**.
+  - **허리 · 골반 보상(Trendelenburg/Hip-Hiking):** 미착용 `Roll 11.7° · Yaw 10.3° · 보폭 8.0 cm` → **Rev 6.1: `Roll 6.6° (-44%) · Yaw 5.1° (-50%) · 보폭 37.0 cm (PASS)`**.
+- **문헌 정리 & 신규 스킬 게이트:** [`docs/15`](15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md) Part 3 · `audit_compensatory_gait_reduction()` (`skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py`).

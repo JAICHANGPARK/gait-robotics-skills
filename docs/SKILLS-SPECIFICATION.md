@@ -228,8 +228,8 @@ flowchart TD
 
 #### E.1 `gait-robot-interactive-simulator`
 - **진입 문서:** [`skills/gait-robot-interactive-simulator/SKILL.md`](../skills/gait-robot-interactive-simulator/SKILL.md)
-- **핵심 범위:** 오프라인 HTML5 Canvas 60 FPS 시뮬레이터 + MuJoCo 3D / stdlib 1 kHz 5대 시나리오 + `135.3 kg` 풀로드/신체치수 ZMP·FOC 텔레메트리·Before/After 검증([`docs/15`](../docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md)).
-- **주요 스크립트 (4종, 28 Py):** [`generate_web_gait_simulator.py`](../skills/gait-robot-interactive-simulator/scripts/generate_web_gait_simulator.py), [`mujoco_gait_sim.py`](../skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py) 외 2종
+- **핵심 범위:** 오프라인 HTML5 Canvas 60 FPS 시뮬레이터 + MuJoCo 3D / stdlib 1 kHz 5대 시나리오 + `135.3 kg` 풀로드/신체치수 ZMP·FOC 텔레메트리·Before/After·**임상 필드 3대 시나리오(완전마비 PT+BWS · 발 끌림/회선 · 허리/골반 보상)** 검증(`audit_compensatory_gait_reduction`, [`docs/15`](../docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md)).
+- **주요 스크립트 (4종, 29 Py):** [`generate_web_gait_simulator.py`](../skills/gait-robot-interactive-simulator/scripts/generate_web_gait_simulator.py), [`mujoco_gait_sim.py`](../skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py) 외 2종
 
 #### E.2 `gait-robot-3d-engineering-builds`
 - **진입 문서:** [`skills/gait-robot-3d-engineering-builds/SKILL.md`](../skills/gait-robot-3d-engineering-builds/SKILL.md)

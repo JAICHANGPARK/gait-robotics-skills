@@ -77,6 +77,13 @@
 </p>
 
 <p align="center">
+  <img src="assets/demo_clinical_field_compensations.gif" alt="実臨床フィールド3大シナリオ：完全麻痺PT+天井BWS・足引きずり/分回し歩行・腰/骨盤代償歩行 GIF" width="860" />
+</p>
+<p align="center">
+  <sub><strong>実臨床フィールド 3 シナリオ（<code>500 Hz</code> MuJoCo）</strong>：(1) <strong>完全麻痺 SCI</strong> <code>0 Nm 崩壊</code> → <strong>PT <code>PEL-125</code> 把持補助（<code>3.9 N</code>）+ 天井 <code>PEL-126</code> 20% BWS（<code>216 N</code>）+ 松葉杖</strong>（<code>39.7 cm</code>）; (2) <strong>足引きずり・分回し歩行</strong> <code>引ずり 76% / 外側 10.8 cm</code> → <strong><code>12% / 8.0 cm / R-Clr 5.8 cm</code></strong>; (3) <strong>腰・骨盤代償（Trendelenburg）</strong> <code>Roll 11.7° / Yaw 10.3°</code> → <strong><code>6.6° / 5.1° / 37.0 cm</code></strong>（<a href="assets/clinical_field_compensations_verification.png"><strong>ダッシュボード PNG</strong></a>・<a href="docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md"><strong><code>docs/15</code></strong></a>）。</sub>
+</p>
+
+<p align="center">
   <img src="assets/demo_motor_actuator_driver.gif" alt="OpenCASCADE B-Rep ASM-200A 中空軸 QDD アクチュエータ（102 ソリッド）・クロスローラ軸受・遊星ギア・FOC ドライバ" width="840" />
 </p>
 <p align="center">

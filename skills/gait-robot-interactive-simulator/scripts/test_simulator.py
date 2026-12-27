@@ -210,6 +210,53 @@ class TestGaitInteractiveSimulator(unittest.TestCase):
         self.assertFalse(bad_pd["passed"])
         self.assertIn("parkinsons_fog_eliminated", bad_pd["failed_checks"])
 
+    def test_clinical_field_compensatory_gait_gate(self) -> None:
+        # 1. Complete SCI with PT handle spotting + 20% BWS harness
+        ok_sci = mj_sim.audit_compensatory_gait_reduction(
+            "complete_sci_field_rehab",
+            {"fell": True, "step_length_m": 0.0},
+            {"fell": False, "step_length_m": 0.397, "r_clear_cm": 5.6, "bws_mean_n": 216.4, "pt_spot_mean_n": 3.9},
+        )
+        self.assertTrue(ok_sci["passed"], ok_sci["failed_checks"])
+        bad_sci = mj_sim.audit_compensatory_gait_reduction(
+            "complete_sci_field_rehab",
+            {"fell": True, "step_length_m": 0.0},
+            {"fell": False, "step_length_m": 0.397, "r_clear_cm": 5.6, "bws_mean_n": 0.0, "pt_spot_mean_n": 0.0},
+        )
+        self.assertFalse(bad_sci["passed"])
+        self.assertIn("bws_harness_active", bad_sci["failed_checks"])
+        self.assertIn("pt_handle_spotting_active", bad_sci["failed_checks"])
+
+        # 2. Foot-drag & circumduction reduction
+        ok_fd = mj_sim.audit_compensatory_gait_reduction(
+            "foot_drag_circumduction",
+            {"fell": False, "step_length_m": 0.123, "drag_pct": 76.4, "circumduction_cm": 10.8, "r_clear_cm": 2.4},
+            {"fell": False, "step_length_m": 0.378, "drag_pct": 12.0, "circumduction_cm": 8.0, "r_clear_cm": 5.8},
+        )
+        self.assertTrue(ok_fd["passed"], ok_fd["failed_checks"])
+        bad_fd = mj_sim.audit_compensatory_gait_reduction(
+            "foot_drag_circumduction",
+            {"fell": False, "step_length_m": 0.123, "drag_pct": 76.4, "circumduction_cm": 10.8, "r_clear_cm": 2.4},
+            {"fell": False, "step_length_m": 0.350, "drag_pct": 55.0, "circumduction_cm": 11.2, "r_clear_cm": 3.0},
+        )
+        self.assertFalse(bad_fd["passed"])
+        self.assertIn("drag_reduced", bad_fd["failed_checks"])
+
+        # 3. Waist / pelvic Trendelenburg compensation reduction
+        ok_pv = mj_sim.audit_compensatory_gait_reduction(
+            "pelvic_waist_compensation",
+            {"fell": False, "step_length_m": 0.080, "max_roll_deg": 11.7, "max_yaw_deg": 10.3},
+            {"fell": False, "step_length_m": 0.370, "max_roll_deg": 6.6, "max_yaw_deg": 5.1},
+        )
+        self.assertTrue(ok_pv["passed"], ok_pv["failed_checks"])
+        bad_pv = mj_sim.audit_compensatory_gait_reduction(
+            "pelvic_waist_compensation",
+            {"fell": False, "step_length_m": 0.080, "max_roll_deg": 11.7, "max_yaw_deg": 10.3},
+            {"fell": False, "step_length_m": 0.350, "max_roll_deg": 10.5, "max_yaw_deg": 9.8},
+        )
+        self.assertFalse(bad_pv["passed"])
+        self.assertIn("pelvic_roll_reduced", bad_pv["failed_checks"])
+
 
 if __name__ == "__main__":
     unittest.main()

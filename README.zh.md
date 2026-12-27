@@ -77,6 +77,13 @@
 </p>
 
 <p align="center">
+  <img src="assets/demo_clinical_field_compensations.gif" alt="真实临床现场三大场景：完全性SCI治疗师+天轨BWS・拖脚画圈步态・腰/骨盆代偿步态 GIF" width="860" />
+</p>
+<p align="center">
+  <sub><strong>真实临床现场三大场景（<code>500 Hz</code> MuJoCo）</strong>：(1) <strong>完全性 SCI</strong> <code>0 Nm 塌陷</code> → <strong>治疗师 <code>PEL-125</code> 扶把（<code>3.9 N</code>）+ 天轨 <code>PEL-126</code> 20% BWS（<code>216 N</code>）+ 拐杖</strong>（<code>39.7 cm</code>）；(2) <strong>拖脚画圈步态</strong> <code>拖地 76% / 外划 10.8 cm</code> → <strong><code>12% / 8.0 cm / R-Clr 5.8 cm</code></strong>；(3) <strong>腰/骨盆代偿（Trendelenburg）</strong> <code>Roll 11.7° / Yaw 10.3°</code> → <strong><code>6.6° / 5.1° / 37.0 cm</code></strong>（<a href="assets/clinical_field_compensations_verification.png"><strong>四面板验证图 PNG</strong></a> · <a href="docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md"><strong><code>docs/15</code></strong></a>）。</sub>
+</p>
+
+<p align="center">
   <img src="assets/demo_motor_actuator_driver.gif" alt="真实 OpenCASCADE B-Rep ASM-200A 中空轴 QDD 执行器（102 实体）· 交叉滚子轴承 · 行星齿轮 · FOC 驱动板" width="840" />
 </p>
 <p align="center">

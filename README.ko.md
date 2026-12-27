@@ -77,6 +77,13 @@
 </p>
 
 <p align="center">
+  <img src="assets/demo_clinical_field_compensations.gif" alt="실제 임상 필드 3대 시나리오: 완전마비 물리치료사 스포팅+천장 BWS 하네스 · 발 끌림/회선보행 · 허리/골반 보상 보행 GIF" width="860" />
+</p>
+<p align="center">
+  <sub><strong>실제 임상 필드 3대 시나리오 (<code>500 Hz</code> MuJoCo · <code>175 cm / 75 kg / EU 41</code>)</strong>: (1) <strong>완전마비(SCI)</strong> <code>0 Nm 주저앉음</code> → <strong>Rev 6.1 + 물리치료사 <code>PEL-125</code> 손잡이 스포팅(<code>3.9 N</code>) + 천장 <code>PEL-126</code> 20% BWS 하네스(<code>216 N</code>) + 목발</strong>(<code>39.7 cm · Roll 5.6°</code>); (2) <strong>발 끌림 · 회선보행</strong> <code>끌림 76% / 외측 10.8 cm / R-Clr 2.4 cm</code> → <strong><code>끌림 12% / 8.0 cm / 5.8 cm</code></strong>; (3) <strong>허리 · 골반 보상(Trendelenburg/Hip-Hiking)</strong> <code>Roll 11.7° / Yaw 10.3° / 8.0 cm</code> → <strong><code>Roll 6.6° / Yaw 5.1° / 37.0 cm</code></strong> (<a href="assets/clinical_field_compensations_verification.png"><strong>4패널 필드 대시보드 PNG</strong></a> · <a href="docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md"><strong>문헌·교훈 <code>docs/15</code></strong></a>).</sub>
+</p>
+
+<p align="center">
   <img src="assets/demo_motor_actuator_driver.gif" alt="실제 OpenCASCADE B-Rep ASM-200A 중공축 QDD 액추에이터(108 솔리드), 크로스롤러 베어링, 2단 9.75:1 유성기어 & FOC 드라이버" width="840" />
 </p>
 <p align="center">

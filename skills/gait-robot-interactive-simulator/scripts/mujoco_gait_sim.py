@@ -771,6 +771,54 @@ def audit_before_after_disorder_correction(
     }
 
 
+def audit_compensatory_gait_reduction(
+    pattern: str,
+    before: Dict[str, Any],
+    after: Dict[str, Any],
+) -> Dict[str, Any]:
+    """Pure-stdlib pass/fail audit for real-world clinical field compensations & PT/BWS support.
+
+    Supported patterns:
+      - "complete_sci_field_rehab": requires BWS harness (>= 100 N) + PT spotting (> 0 N) & collapse prevention
+      - "foot_drag_circumduction": requires swing drag reduction (>= 40% abs drop) & clearance >= 4.5 cm
+      - "pelvic_waist_compensation": requires coronal pelvic roll & waist yaw reduction (>= 25% drop)
+    """
+    checks: Dict[str, bool] = {
+        "after_no_fall": not bool(after.get("fell", True)),
+        "after_step_restored": float(after.get("step_length_m", 0.0)) >= 0.30,
+    }
+    if pattern == "complete_sci_field_rehab":
+        checks["before_collapsed"] = bool(before.get("fell", False))
+        checks["bws_harness_active"] = float(after.get("bws_mean_n", 0.0)) >= 100.0
+        checks["pt_handle_spotting_active"] = float(after.get("pt_spot_mean_n", 0.0)) > 0.0
+        checks["clearance_safe"] = float(after.get("r_clear_cm", 0.0)) >= 4.5
+    elif pattern == "foot_drag_circumduction":
+        checks["drag_reduced"] = (
+            float(before.get("drag_pct", 0.0)) >= 50.0
+            and float(after.get("drag_pct", 100.0)) <= 20.0
+            and float(before.get("drag_pct", 0.0)) - float(after.get("drag_pct", 100.0)) >= 40.0
+        )
+        checks["circumduction_reduced"] = float(after.get("circumduction_cm", 99.0)) < float(before.get("circumduction_cm", 0.0))
+        checks["clearance_safe"] = float(after.get("r_clear_cm", 0.0)) >= 4.5
+    elif pattern == "pelvic_waist_compensation":
+        b_roll = float(before.get("max_roll_deg", 0.0))
+        a_roll = float(after.get("max_roll_deg", 99.0))
+        b_yaw = float(before.get("max_yaw_deg", 0.0))
+        a_yaw = float(after.get("max_yaw_deg", 99.0))
+        checks["pelvic_roll_reduced"] = b_roll >= 9.0 and a_roll <= 0.75 * b_roll
+        checks["waist_yaw_reduced"] = b_yaw >= 8.0 and a_yaw <= 0.75 * b_yaw
+    else:
+        checks["known_pattern"] = False
+
+    failed = [k for k, ok in checks.items() if not ok]
+    return {
+        "pattern": pattern,
+        "passed": len(failed) == 0,
+        "checks": checks,
+        "failed_checks": failed,
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="MuJoCo 3D physics & stdlib fallback gait verifier")
     parser.add_argument("--mode", choices=["complete_sci", "incomplete_qdd"], default="complete_sci")

@@ -77,6 +77,13 @@
 </p>
 
 <p align="center">
+  <img src="assets/demo_clinical_field_compensations.gif" alt="Real-World Clinical Field Scenarios: Complete SCI PT Spotter + Ceiling BWS Harness, Foot-Drag Circumduction & Waist/Pelvic Gait GIF" width="860" />
+</p>
+<p align="center">
+  <sub><strong>Real-World Clinical Field Scenarios (<code>500 Hz</code> MuJoCo · <code>175 cm / 75 kg / EU 41</code>)</strong>: (1) <strong>Complete SCI</strong> <code>0 Nm Collapse</code> → <strong>Rev 6.1 Exo + Physical Therapist spotting <code>PEL-125</code> handle (<code>3.9 N</code>) + <code>20%</code> Ceiling BWS (<code>PEL-126, 216 N</code>) + <code>CrutchUI-2L</code></strong> (<code>39.7 cm · Roll 5.6°</code>); (2) <strong>Foot-Drag &amp; Circumduction</strong> <code>Drag 76% / Arc 10.8 cm / R-Clr 2.4 cm</code> → <strong><code>Drag 12% / Arc 8.0 cm / R-Clr 5.8 cm</code></strong>; (3) <strong>Waist / Pelvic Gait (Trendelenburg/Hip-Hiking)</strong> <code>Roll 11.7° / Yaw 10.3° / Step 8.0 cm</code> → <strong><code>Roll 6.6° / Yaw 5.1° / Step 37.0 cm</code></strong> (<a href="assets/clinical_field_compensations_verification.png"><strong>4-Panel Field Dashboard PNG</strong></a> · <a href="docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md"><strong>Research &amp; Lessons <code>docs/15</code></strong></a>).</sub>
+</p>
+
+<p align="center">
   <img src="assets/demo_motor_actuator_driver.gif" alt="Real OpenCASCADE B-Rep ASM-200A Hollow-Shaft QDD Actuator (108 Solids), Crossed Roller Bearing, Planetary Gears & FOC Driver" width="840" />
 </p>
 <p align="center">
