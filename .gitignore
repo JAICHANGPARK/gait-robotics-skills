@@ -19,4 +19,5 @@ Thumbs.db
 # Runtime / Lock artifacts
 uv.lock
 MUJOCO_LOG.TXT
-samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/.history/
+**/.history/
+*_unrouted.kicad_*

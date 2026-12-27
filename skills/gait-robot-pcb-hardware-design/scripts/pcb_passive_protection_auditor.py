@@ -486,6 +486,18 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
         swd_ok = True
     checks["has_dedicated_swd_and_boot0"] = swd_ok
 
+    # Universal MCU gate: SWD debugger ESD + 33R damping + 10k PU/PD conditioning
+    if has_mcu:
+        is_g031_boot0_shared = any("STM32G031" in f["value"].upper() for f in fps) and _has_ref(ref_set, "R_BOOT0")
+        checks["swd_debugger_protection_and_conditioning"] = (
+            _has_ref(ref_set, "D_SWD_ESD")
+            and _has_ref(ref_set, "R_SWDIO")
+            and _has_ref(ref_set, "R_SWCLK")
+            and _has_ref(ref_set, "R_SWD_PU")
+            and (_has_ref(ref_set, "R_SWD_PD") or is_g031_boot0_shared)
+        )
+        checks["vdda_dual_cap_decoupling"] = _count_refs(refs, r"^C_VDDA\d*$") >= 2
+
     # Universal gate: LED series current-limiting check (no LED directly between power rail and MCU GPIO!)
     power_rails = {"3V3", "3V3_DIG", "3V3_RF", "5V", "5VA", "5V_IN", "V48_BUS", "VBAT_21V6", "VBUS_USBC"}
     mcu_nets: set = set()
@@ -601,6 +613,20 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
             and _has_ref(ref_set, "R_ECAT_RST") and _has_ref(ref_set, "C_ECAT_RST") and _has_ref(ref_set, "R_E2PSIZE")
             and _has_ref(ref_set, "J_CHG_OUT") and _has_ref(ref_set, "F_CHG")
         )
+        pin_nets_map = _parse_fp_pin_nets(pcb_path)
+        h7_pins = pin_nets_map.get("U_H7", {})
+        rbias_ok = any(f["ref"] == "R_BIAS" and "12.1K" in f["value"].upper() for f in fps)
+        vcap1_ok = any(f["ref"] == "C_VCAP1" and "2.2UF" in f["value"].upper() for f in fps)
+        vcap2_ok = any(f["ref"] == "C_VCAP2" and "2.2UF" in f["value"].upper() for f in fps)
+        h7_pwr_ok = (
+            h7_pins.get("6") == "3V3_DIG"
+            and h7_pins.get("10") == "GND"
+            and h7_pins.get("15") == "3V3_DIG"
+            and h7_pins.get("19") == "GND"
+            and h7_pins.get("20") == "VDDA"
+            and h7_pins.get("21") == "VDDA"
+        )
+        checks["stm32h7_vcap_vref_vbat_and_lan9252_rbias_12k1"] = rbias_ok and vcap1_ok and vcap2_ok and h7_pwr_ok
         checks["onboard_hmi_sw_and_leds"] = _has_ref(ref_set, "SW_PWR") and _has_ref(ref_set, "SW_MODE") and _has_ref(ref_set, "SW_ARM") and n_led >= 3
         checks["has_external_hmi_panel_breakout"] = (
             _has_ref(ref_set, "J_HMI_PANEL")
@@ -807,19 +833,73 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
     }
 
 
+def _extract_child_sexprs(body: str, prefix: str) -> List[str]:
+    """Extract balanced-paren S-expressions starting with prefix inside body."""
+    items: List[str] = []
+    n = len(body)
+    in_str = False
+    i = 0
+    while i < n:
+        ch = body[i]
+        if in_str:
+            if ch == "\\" and i + 1 < n:
+                i += 2
+                continue
+            if ch == '"':
+                in_str = False
+        else:
+            if ch == '"':
+                in_str = True
+            elif ch == "(" and body.startswith(prefix, i):
+                start = i
+                depth = 1
+                j = i + 1
+                in_s2 = False
+                while j < n and depth > 0:
+                    c2 = body[j]
+                    if in_s2:
+                        if c2 == "\\" and j + 1 < n:
+                            j += 2
+                            continue
+                        if c2 == '"':
+                            in_s2 = False
+                    else:
+                        if c2 == '"':
+                            in_s2 = True
+                        elif c2 == "(":
+                            depth += 1
+                        elif c2 == ")":
+                            depth -= 1
+                    j += 1
+                items.append(body[start:j])
+                i = j
+                continue
+        i += 1
+    return items
+
+
 def _parse_fp_pin_nets(pcb_path: Path) -> Dict[str, Dict[str, str]]:
     """Return {ref: {pad_number: net_name}} for all footprints in a .kicad_pcb."""
     text = pcb_path.read_text(encoding="utf-8", errors="ignore")
     out: Dict[str, Dict[str, str]] = {}
-    pad_re = re.compile(r'\(pad\s+"([^"]+)"[\s\S]*?\(net\s+(?:\d+\s+)?"([^"]*)"\)')
+    pnum_re = re.compile(r'^\(pad\s+"([^"]*)"')
+    pnet_re = re.compile(r'\(net\s+(?:\d+\s+)?"([^"]*)"\)')
     for fp_body in _extract_top_level_footprints(text):
         rm = _REF_RE.search(fp_body)
         if not rm:
             continue
         ref = rm.group(1).strip()
         pmap: Dict[str, str] = {}
-        for pm in pad_re.finditer(fp_body):
-            pmap[pm.group(1)] = pm.group(2).strip()
+        for pad_blk in _extract_child_sexprs(fp_body, "(pad "):
+            pm_num = pnum_re.match(pad_blk)
+            if not pm_num:
+                continue
+            pm_net = pnet_re.search(pad_blk)
+            if not pm_net:
+                continue
+            nname = pm_net.group(1).strip()
+            if nname:
+                pmap[pm_num.group(1)] = nname
         out[ref] = pmap
     return out
 

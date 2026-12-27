@@ -615,11 +615,20 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric",
                 "C_NTC", "100nF", 74.2, 25.6, pad_nets={"1": "TEMP_ADC", "2": "GND"})
 
-    # Standard ARM Cortex-M 10-Pin 1.27mm SWD Header + BOOT0 DFU Jumper (DS12288: PB8/Pin61)
+    # Standard ARM Cortex-M 10-Pin 1.27mm SWD Header (Rev 4.5: 10k PU/PD + USBLC6-4SC6 ESD) + BOOT0 DFU Jumper (DS12288: PB8/Pin61)
     kb.place_fp(board, nm, "Connector_PinHeader_1.27mm.pretty", "PinHeader_2x05_P1.27mm_Vertical_SMD",
                 "J_SWD_MCU", "ARM_SWD_10P", 53.5, 52.8, rot_deg=90.0, pad_nets={
                     "1": "3V3_DIG", "2": "SWDIO_HDR", "3": "GND", "4": "SWCLK_HDR", "5": "GND",
                     "6": "SWO", "7": "NC", "8": "NC", "9": "GND", "10": "NRST",
+                })
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric",
+                "R_SWD_PU", "10k", 47.2, 48.9, pad_nets={"1": "3V3_DIG", "2": "SWDIO_M"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric",
+                "R_SWD_PD", "10k", 58.5, 50.6, pad_nets={"1": "SWCLK_M", "2": "GND"})
+    kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "SOT-23-6",
+                "D_SWD_ESD", "USBLC6-4SC6", 46.8, 51.6, pad_nets={
+                    "1": "SWDIO_HDR", "2": "GND", "3": "SWCLK_HDR",
+                    "4": "SWO", "5": "3V3_DIG", "6": "NRST",
                 })
     kb.place_fp(board, nm, "Connector_PinHeader_2.54mm.pretty", "PinHeader_1x02_P2.54mm_Vertical",
                 "J_BOOT0", "BOOT0_DFU", 64.5, 16.8, rot_deg=90.0, pad_nets={"1": "3V3_DIG", "2": "BOOT0"})

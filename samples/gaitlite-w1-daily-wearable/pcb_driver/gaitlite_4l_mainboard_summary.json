@@ -3,10 +3,10 @@
   "width_mm": 134.0,
   "height_mm": 66.0,
   "copper_layers": 4,
-  "footprints": 269,
+  "footprints": 272,
   "nets": 184,
-  "tracks": 3029,
-  "vias": 449,
+  "tracks": 3232,
+  "vias": 480,
   "zones": 10,
   "drc": {
     "errors": 0,

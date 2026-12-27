@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import importlib.util
 import json
 import pathlib
 import py_compile
@@ -25,6 +26,74 @@ import reliability_and_hil_trust_auditor as rel_aud  # noqa: E402
 
 
 EXPECTED_SKILLS_COUNT = 28
+PRODUCTION_SAMPLE_PCBS = (
+    ("samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l.kicad_pcb", "pelvic_hub_8l"),
+    ("samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_joint_ring_6l.kicad_pcb", "joint_ring_6l"),
+    ("samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_foot_grf_4l.kicad_pcb", "foot_grf_4l"),
+    ("samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_crutch_ui_2l.kicad_pcb", "crutch_ui_2l"),
+    ("samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_bms_charger_4l.kicad_pcb", "exo_bms_charger_4l"),
+    ("samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_4l_mainboard.kicad_pcb", "gaitlite_4l"),
+    ("samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_bms_6s_4l.kicad_pcb", "gaitlite_bms_6s"),
+)
+EXPECTED_DOSSIER_B_SVGS = (
+    "samples/exo-12dof-sci-rehab/release_dossier/stages/B_modular_assembly_sheet/exo12dof_modular_asm.svg",
+    "samples/exo-12dof-sci-rehab/release_dossier/stages/B_motor_frame_leg_drawings/EXO_Motor_Frame_Coupling_Loctite.svg",
+    "samples/exo-12dof-sci-rehab/release_dossier/stages/B_motor_frame_leg_drawings/EXO_Sheet3_Legs_ASM300_400.svg",
+    "samples/exo-12dof-sci-rehab/release_dossier/stages/B_part_fab_drawings/EXO_FAB01_Pelvis_QDD_Parts.svg",
+    "samples/exo-12dof-sci-rehab/release_dossier/stages/B_part_fab_drawings/EXO_FAB02_Leg_Frame_Parts.svg",
+    "samples/exo-12dof-sci-rehab/release_dossier/stages/B_part_fab_drawings/EXO_FAB03_Foot_Cuff_Mold_Parts.svg",
+    "samples/gaitlite-w1-daily-wearable/release_dossier/stages/B_modular_assembly_sheet/gaitlite_modular_asm.svg",
+    "samples/gaitlite-w1-daily-wearable/release_dossier/stages/B_motor_frame_leg_drawings/GW1_Motor_Frame_Coupling_Loctite.svg",
+    "samples/gaitlite-w1-daily-wearable/release_dossier/stages/B_motor_frame_leg_drawings/GW1_Sheet8_Leg_Frame_Assembly.svg",
+    "samples/gaitlite-w1-daily-wearable/release_dossier/stages/B_part_fab_drawings/GW1_FAB01_Spine_Wings_QDD_Parts.svg",
+    "samples/gaitlite-w1-daily-wearable/release_dossier/stages/B_part_fab_drawings/GW1_FAB02_Leg_Arm_Mold_Parts.svg",
+)
+STALE_REV4_MARKERS = ("REV 4.0", "LEG Rev 4.0", "Rev 4.0 Full Exploded")
+
+
+def _load_pcb_script(repo_root: pathlib.Path, mod_name: str, filename: str) -> Any:
+    script_path = repo_root / "skills/gait-robot-pcb-hardware-design/scripts" / filename
+    spec = importlib.util.spec_from_file_location(mod_name, script_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Failed to load {script_path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _extract_sch_refs(sch_path: pathlib.Path) -> set[str]:
+    text = sch_path.read_text(encoding="utf-8", errors="ignore")
+    ls_idx = text.find("(lib_symbols")
+    if ls_idx != -1:
+        depth = 0
+        in_str = False
+        j = ls_idx
+        n = len(text)
+        while j < n:
+            ch = text[j]
+            if in_str:
+                if ch == "\\" and j + 1 < n:
+                    j += 2
+                    continue
+                if ch == '"':
+                    in_str = False
+            else:
+                if ch == '"':
+                    in_str = True
+                elif ch == "(":
+                    depth += 1
+                elif ch == ")":
+                    depth -= 1
+                    if depth == 0:
+                        text = text[:ls_idx] + text[j + 1:]
+                        break
+            j += 1
+    refs: set[str] = set()
+    for m in re.finditer(r'\(symbol\s+\(lib_id\s+"[^"]+"\)(?:[\s\S]*?)\(property\s+"Reference"\s+"([^"]+)"', text):
+        ref = m.group(1).strip()
+        if ref and not ref.startswith("#"):
+            refs.add(ref)
+    return refs
 OPTIONAL_CAD_SCRIPTS = {
     "generate_motor_gear_bearing_fastener_drawings.py",
     "occt_step_to_iso_drawings.py",
@@ -139,14 +208,14 @@ def run_repo_reliability_audit(repo_root: pathlib.Path, run_live_orchestration: 
     else:
         checks["dual_flagship_orchestration_ok"] = True
 
-    # 6. HIL residual comparator self-test + Rules 1-13 + zero hardcoded local home paths
+    # 6. HIL residual comparator self-test + Rules 1-15 + zero hardcoded local home paths
     good_sim = [{"torque_nm": 100.0, "iq_a": 20.0, "vbus_v": 47.0}, {"torque_nm": 200.0, "iq_a": 40.0, "vbus_v": 46.0}]
     good_hil = [{"torque_nm": 102.0, "iq_a": 20.4, "vbus_v": 46.7}, {"torque_nm": 197.0, "iq_a": 39.2, "vbus_v": 45.7}]
     bad_hil = [{"torque_nm": 125.0, "iq_a": 28.0, "vbus_v": 42.0}, {"torque_nm": 160.0, "iq_a": 50.0, "vbus_v": 40.0}]
     hil_good = rel_aud.audit_sim_vs_hil_residuals(good_sim, good_hil, 2.5, 38.5, 48.0)
     hil_bad = rel_aud.audit_sim_vs_hil_residuals(good_sim, bad_hil, 8.2, 44.0, 48.0)
     rules_txt = (repo_root / "rules/AGENTS.md").read_text(encoding="utf-8")
-    rules_ok = all(f"{i}. **" in rules_txt for i in range(1, 14))
+    rules_ok = all(f"{i}. **" in rules_txt for i in range(1, 16))
 
     no_users_ok = True
     forbidden_local_prefix = "/" + "Users" + "/"
@@ -161,9 +230,84 @@ def run_repo_reliability_audit(repo_root: pathlib.Path, run_live_orchestration: 
         except UnicodeDecodeError:
             continue
 
-    checks["hil_selftest_and_rules13_ok"] = bool(hil_good["passed"] and (not hil_bad["passed"]) and rules_ok and no_users_ok)
+    checks["hil_selftest_and_rules15_ok"] = bool(hil_good["passed"] and (not hil_bad["passed"]) and rules_ok and no_users_ok)
     if not rules_ok:
-        errors.append("rules/AGENTS.md missing one or more numbered rules 1-13")
+        errors.append("rules/AGENTS.md missing one or more numbered rules 1-15")
+
+    # 7. Production samples: 7/7 PCB datasheet/connector/SWD audit + inter-board parity + 7/7 PCB<->SCH + 15-zone zoning + 11/11 B-Rep dossier SVGs
+    pcb_aud = _load_pcb_script(repo_root, "pcb_passive_protection_auditor", "pcb_passive_protection_auditor.py")
+    sch_gen = _load_pcb_script(repo_root, "kicad10_schematic_generator", "kicad10_schematic_generator.py")
+    pcb_passed = 0
+    pcb_sch_passed = 0
+    zoning_clean = 0
+    samples_ok = True
+    for rel_pcb, prof in PRODUCTION_SAMPLE_PCBS:
+        pcb_p = repo_root / rel_pcb
+        if not pcb_p.exists():
+            samples_ok = False
+            errors.append(f"Missing production PCB: {rel_pcb}")
+            continue
+        rep = pcb_aud.audit_board(pcb_p, prof)
+        if rep["all_checks_ok"]:
+            pcb_passed += 1
+        else:
+            samples_ok = False
+            errors.append(f"Production PCB audit FAILED ({rel_pcb} / {prof}): {rep['failed_checks']}")
+        misplaced = [
+            c["ref"] for c in sch_gen.extract_pcb_netlist(pcb_p)
+            if sch_gen.classify_block(c) == "CONNECTORS" and not c["ref"].startswith("J_")
+        ]
+        if not misplaced:
+            zoning_clean += 1
+        else:
+            samples_ok = False
+            errors.append(f"Schematic modular zoning misclassified non-J in CONNECTORS ({rel_pcb}): {misplaced[:8]}")
+        sch_p = pcb_p.with_suffix(".kicad_sch")
+        if not sch_p.exists():
+            samples_ok = False
+            errors.append(f"Missing sibling schematic: {sch_p.relative_to(repo_root)}")
+        else:
+            pcb_refs = {f["ref"] for f in pcb_aud.parse_kicad_pcb(pcb_p)["footprints"]}
+            sch_refs = _extract_sch_refs(sch_p)
+            if pcb_refs == sch_refs:
+                pcb_sch_passed += 1
+            else:
+                samples_ok = False
+                errors.append(
+                    f"PCB<->SCH ref mismatch ({rel_pcb}): only_pcb={sorted(pcb_refs - sch_refs)[:8]} "
+                    f"only_sch={sorted(sch_refs - pcb_refs)[:8]}"
+                )
+
+    exo_parity = pcb_aud.audit_exo_interboard_power_parity(
+        repo_root / "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro"
+    )
+    if not exo_parity["all_parity_ok"]:
+        samples_ok = False
+        errors.append(f"EXO inter-board power parity FAILED: {exo_parity['failed_checks']}")
+
+    dossier_svgs_ok_count = 0
+    for rel_svg in EXPECTED_DOSSIER_B_SVGS:
+        svg_p = repo_root / rel_svg
+        if not svg_p.exists():
+            samples_ok = False
+            errors.append(f"Missing B-stage dossier SVG: {rel_svg}")
+            continue
+        svg_txt = svg_p.read_text(encoding="utf-8", errors="ignore")
+        stale_hits = [m for m in STALE_REV4_MARKERS if m in svg_txt]
+        if stale_hits:
+            samples_ok = False
+            errors.append(f"Stale Rev 4.0 box-SVG marker in {rel_svg}: {stale_hits}")
+        else:
+            dossier_svgs_ok_count += 1
+
+    checks["production_samples_pcb_datasheet_and_brep_parity_ok"] = samples_ok
+    production_samples_audit = {
+        "pcb_boards_passed": f"{pcb_passed}/{len(PRODUCTION_SAMPLE_PCBS)}",
+        "exo_interboard_parity_ok": exo_parity["all_parity_ok"],
+        "pcb_sch_parity": f"{pcb_sch_passed}/{len(PRODUCTION_SAMPLE_PCBS)}",
+        "schematic_zoning_clean": f"{zoning_clean}/{len(PRODUCTION_SAMPLE_PCBS)}",
+        "dossier_brep_svgs": f"{dossier_svgs_ok_count}/{len(EXPECTED_DOSSIER_B_SVGS)}",
+    }
 
     return {
         "passed": len(errors) == 0,
@@ -171,6 +315,7 @@ def run_repo_reliability_audit(repo_root: pathlib.Path, run_live_orchestration: 
         "py_files_compiled": len(py_files),
         "versions": versions,
         "checks": checks,
+        "production_samples_audit": production_samples_audit,
         "flagships": flagship_summary,
         "errors": errors,
     }

@@ -16,6 +16,7 @@ if str(SCRIPT_DIR) not in sys.path:
 
 import master_robot_orchestrator as orch  # noqa: E402
 import reliability_and_hil_trust_auditor as rel  # noqa: E402
+import verify_all_skills_reliability as verifier  # noqa: E402
 
 
 class TestMasterOrchestratorAndReliability(unittest.TestCase):
@@ -137,6 +138,17 @@ class TestMasterOrchestratorAndReliability(unittest.TestCase):
                 fp = od / rel_path
                 self.assertTrue(fp.exists(), rel_path)
                 self.assertEqual(orch._sha256_file(fp), digest, rel_path)
+
+    def test_ci_production_samples_pcb_and_brep_parity(self) -> None:
+        report = verifier.run_repo_reliability_audit(REPO_ROOT, run_live_orchestration=False)
+        self.assertTrue(report["passed"], report["errors"])
+        self.assertTrue(report["checks"]["production_samples_pcb_datasheet_and_brep_parity_ok"])
+        self.assertTrue(report["checks"]["hil_selftest_and_rules15_ok"])
+        self.assertEqual(report["production_samples_audit"]["pcb_boards_passed"], "7/7")
+        self.assertEqual(report["production_samples_audit"]["pcb_sch_parity"], "7/7")
+        self.assertEqual(report["production_samples_audit"]["schematic_zoning_clean"], "7/7")
+        self.assertEqual(report["production_samples_audit"]["dossier_brep_svgs"], "11/11")
+        self.assertTrue(report["production_samples_audit"]["exo_interboard_parity_ok"])
 
 
 if __name__ == "__main__":

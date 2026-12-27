@@ -64,6 +64,8 @@ Reusable drafting runbook that converts 3D B-Rep `.STEP` assemblies into **monoc
 ## 5. Drafting QA Checklist
 
 - [ ] **NO-CARTOON / REAL B-REP MANDATE (JIS B 0001 / ISO 128):** NEVER draw hand-coded colored SVG boxes/rectangles as mechanical fabrication or exploded assembly drawings. Always load the real `.STEP`/`build123d` B-Rep solids and project true OpenCASCADE HLR (`project_to_viewport` centered at origin, `10 m` orthographic distance) + real planar hatched cuts (`build123d.section()`) in pure monochrome black ink on white paper!
+- [ ] **Release Dossier Parity (`ZERO STALE REV 4.0 BOX SVGS`):** Whenever regenerating `Rev 5.0` OpenCASCADE JIS B 0001 B-Rep SVGs, ALWAYS sync all 11 outputs over any legacy files inside `samples/*/release_dossier/stages/B_*` and update `robot_ssot_manifest.json` `artifacts_sha256` hashes. Repo CI (`verify_all_skills_reliability.py`) blocks any stale `Rev 4.0` box-mock SVG left in `release_dossier/stages/B_*`.
+- [ ] **Title-Block Wrapping & Full CMM/Material Legends:** Wrap long drawing titles across 2 lines (`textwrap.wrap`) instead of slicing (`[:48]`), never truncate CMM datum descriptions, and print complete material/hatch legends without placeholder shorthand.
 - [ ] **Pure Monochrome Engineering Clarity:** White paper, black ink hierarchy, zero decorative gradients or cartoon fills.
 - [ ] **Standards Frame Complete:** Outer trim frame, `1–16 × A–M` zone indices, centering marks, revision history, and inverted status banner in ISO 7200 title block.
 - [ ] **Exact Real-Geometry Projections:** Every silhouette, bore, fin, gear tooth, O-ring gland, and strap slot projected from real B-Rep via `HLRBRep_Algo` / `section()`.

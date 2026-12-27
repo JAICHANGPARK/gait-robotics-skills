@@ -1,71 +1,66 @@
-{
-  "rev": "4.4",
-  "all_parity_ok": true,
-  "boards": [
-    {
-      "board": "gait_exo_pelvic_hub_8l",
-      "layers": 8,
-      "footprints": 215,
-      "nets": 140,
-      "tracks": 1935,
-      "vias": 283,
-      "error_count": 0,
-      "warning_count": 65,
-      "unconnected_count": 0,
-      "outward_connectors": "12/12",
-      "passed": true
-    },
-    {
-      "board": "gait_exo_joint_ring_6l",
-      "layers": 6,
-      "footprints": 133,
-      "nets": 96,
-      "tracks": 1112,
-      "vias": 230,
-      "error_count": 0,
-      "warning_count": 28,
-      "unconnected_count": 0,
-      "outward_connectors": "7/7",
-      "passed": true
-    },
-    {
-      "board": "gait_exo_foot_grf_4l",
-      "layers": 4,
-      "footprints": 93,
-      "nets": 64,
-      "tracks": 722,
-      "vias": 93,
-      "error_count": 0,
-      "warning_count": 25,
-      "unconnected_count": 0,
-      "outward_connectors": "6/6",
-      "passed": true
-    },
-    {
-      "board": "gait_exo_crutch_ui_2l",
-      "layers": 2,
-      "footprints": 54,
-      "nets": 25,
-      "tracks": 302,
-      "vias": 31,
-      "error_count": 0,
-      "warning_count": 18,
-      "unconnected_count": 0,
-      "outward_connectors": "1/1",
-      "passed": true
-    },
-    {
-      "board": "gait_exo_bms_charger_4l",
-      "layers": 4,
-      "footprints": 144,
-      "nets": 113,
-      "tracks": 1516,
-      "vias": 216,
-      "error_count": 0,
-      "warning_count": 220,
-      "unconnected_count": 0,
-      "outward_connectors": "4/4",
-      "passed": true
-    }
-  ]
-}
+[
+  {
+    "board": "gait_exo_crutch_ui_2l",
+    "layers": 2,
+    "pcb_out": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_crutch_ui_2l.kicad_pcb",
+    "footprints": 59,
+    "nets": 28,
+    "tracks": 355,
+    "vias": 34,
+    "zones": 2,
+    "error_count": 0,
+    "warning_count": 20,
+    "unconnected_count": 0,
+    "passed": true,
+    "sample_errors": [],
+    "gerber_files": 27
+  },
+  {
+    "board": "gait_exo_foot_grf_4l",
+    "layers": 4,
+    "pcb_out": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_foot_grf_4l.kicad_pcb",
+    "footprints": 99,
+    "nets": 66,
+    "tracks": 738,
+    "vias": 100,
+    "zones": 4,
+    "error_count": 0,
+    "warning_count": 28,
+    "unconnected_count": 0,
+    "passed": true,
+    "sample_errors": [],
+    "gerber_files": 29
+  },
+  {
+    "board": "gait_exo_joint_ring_6l",
+    "layers": 6,
+    "pcb_out": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_joint_ring_6l.kicad_pcb",
+    "footprints": 138,
+    "nets": 98,
+    "tracks": 1289,
+    "vias": 236,
+    "zones": 12,
+    "error_count": 0,
+    "warning_count": 28,
+    "unconnected_count": 0,
+    "passed": true,
+    "sample_errors": [],
+    "gerber_files": 31
+  },
+  {
+    "board": "gait_exo_pelvic_hub_8l",
+    "layers": 8,
+    "pcb_out": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l.kicad_pcb",
+    "footprints": 220,
+    "nets": 142,
+    "tracks": 1997,
+    "vias": 283,
+    "zones": 10,
+    "error_count": 0,
+    "warning_count": 65,
+    "unconnected_count": 0,
+    "passed": true,
+    "sample_errors": [],
+    "gerber_files": 33
+  }
+]

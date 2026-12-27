@@ -266,6 +266,16 @@ def build_board() -> pcbnew.BOARD:
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_MX2", "18pF", 57.8, 55.0, pad_nets={"1": "MCU_OSC_OUT", "2": "GND"})
     kb.place_fp(board, nm, "Inductor_SMD.pretty", "L_0603_1608Metric", "FB_VDDA", "600R", 68.2, 56.0, pad_nets={"1": "3V3_DIG", "2": "VDDA"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_VDDA", "1uF", 68.2, 58.0, pad_nets={"1": "VDDA", "2": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_VDDA2", "100nF", 68.2, 60.0, pad_nets={"1": "VDDA", "2": "GND"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_SWDIO", "33R", 68.2, 62.0, pad_nets={"1": "BMS_SWDIO_HDR", "2": "MCU_SWDIO"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_SWCLK", "33R", 68.2, 63.8, pad_nets={"1": "BMS_SWCLK_HDR", "2": "MCU_SWCLK"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_SWD_PU", "10k", 68.2, 65.6, pad_nets={"1": "3V3_DIG", "2": "MCU_SWDIO"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_SWD_PD", "10k", 74.0, 70.2, pad_nets={"1": "MCU_SWCLK", "2": "GND"})
+    kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "SOT-23-6",
+                "D_SWD_ESD", "USBLC6-4SC6", 74.0, 57.5, pad_nets={
+                    "1": "BMS_SWDIO_HDR", "2": "GND", "3": "BMS_SWCLK_HDR",
+                    "4": "MCU_NRST", "5": "3V3_DIG", "6": "MCU_NRST",
+                })
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_BOOT0", "10k", 68.2, 68.5, pad_nets={"1": "MCU_BOOT0", "2": "GND"})
     kb.place_fp(board, nm, "Connector_PinHeader_2.54mm.pretty", "PinHeader_1x02_P2.54mm_Vertical", "J_BOOT0", "BOOT0_DFU", 56.5, 69.5, rot_deg=90.0, pad_nets={"1": "3V3_DIG", "2": "MCU_BOOT0"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_NRST", "10k", 56.5, 58.0, pad_nets={"1": "3V3_DIG", "2": "MCU_NRST"})
@@ -273,7 +283,7 @@ def build_board() -> pcbnew.BOARD:
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_MCU_D", "100nF", 56.5, 64.0, pad_nets={"1": "3V3_DIG", "2": "GND"})
     kb.place_fp(board, nm, "Connector_PinHeader_1.27mm.pretty", "PinHeader_2x05_P1.27mm_Vertical_SMD",
                 "J_SWD_BMS", "ARM_SWD_10P", 74.0, 64.0, pad_nets={
-                    "1": "3V3_DIG", "2": "MCU_SWDIO", "3": "GND", "4": "MCU_SWCLK", "5": "GND",
+                    "1": "3V3_DIG", "2": "BMS_SWDIO_HDR", "3": "GND", "4": "BMS_SWCLK_HDR", "5": "GND",
                     "6": "NC", "7": "NC", "8": "NC", "9": "GND", "10": "MCU_NRST",
                 })
 

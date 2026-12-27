@@ -75,6 +75,12 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
             ("Resistor_SMD:R_0402", "R_NRST", "10k", ["3V3", "NRST"]),
             ("Capacitor_SMD:C_0402", "C_NRST", "100nF", ["NRST", "GND"]),
             ("Resistor_SMD:R_0402", "R_BOOT0", "10k", ["SWCLK", "GND"]),
+            ("Package_TO_SOT_SMD:SOT-23-6", "D_SWD_ESD", "USBLC6-4SC6", ["SWDIO_HDR", "GND", "SWCLK_HDR", "NRST", "3V3", "NRST"]),
+            ("Resistor_SMD:R_0402", "R_SWDIO", "33R", ["SWDIO_HDR", "SWDIO"]),
+            ("Resistor_SMD:R_0402", "R_SWCLK", "33R", ["SWCLK_HDR", "SWCLK"]),
+            ("Resistor_SMD:R_0402", "R_SWD_PU", "10k", ["3V3", "SWDIO"]),
+            ("Capacitor_SMD:C_0402", "C_VDDA", "100nF", ["3V3", "GND"]),
+            ("Capacitor_SMD:C_0402", "C_VDDA2", "1uF", ["3V3", "GND"]),
         ]
         for i, name in enumerate(["STAND", "WALK", "SIT", "PAUSE"], 1):
             fps.append(("Button_Switch_SMD:SW_SPST_B3U-1000P", f"SW_{name}", name, [f"NET_{i}", "GND"]))
@@ -154,6 +160,13 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
             ("Resistor_SMD:R_0402", "R_NRST", "10k", ["3V3", "NRST"]),
             ("Capacitor_SMD:C_0402", "C_NRST", "100nF", ["NRST", "GND"]),
             ("Resistor_SMD:R_0402", "R_BOOT0", "10k", ["BOOT0", "GND"]),
+            ("Package_TO_SOT_SMD:SOT-23-6", "D_SWD_ESD", "USBLC6-4SC6", ["SWDIO_HDR", "GND", "SWCLK_HDR", "NRST", "3V3", "NRST"]),
+            ("Resistor_SMD:R_0402", "R_SWDIO", "33R", ["SWDIO_HDR", "SWDIO"]),
+            ("Resistor_SMD:R_0402", "R_SWCLK", "33R", ["SWCLK_HDR", "SWCLK"]),
+            ("Resistor_SMD:R_0402", "R_SWD_PU", "10k", ["3V3", "SWDIO"]),
+            ("Resistor_SMD:R_0402", "R_SWD_PD", "10k", ["SWCLK", "GND"]),
+            ("Capacitor_SMD:C_0402", "C_VDDA1", "1uF", ["VDDA", "GND"]),
+            ("Capacitor_SMD:C_0402", "C_VDDA2", "100nF", ["VDDA", "GND"]),
             ("Capacitor_SMD:C_0603", "C_CP", "47nF", ["CPH", "CPL"]),
             ("Capacitor_SMD:C_0603", "C_VCP", "1uF", ["VCP", "V48"]),
             ("Capacitor_SMD:C_0603", "C_VGLS", "1uF", ["VGLS", "GND"]),
@@ -414,6 +427,61 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
         ])
         rep_drv = self._audit_tmp(pcb_drv, "joint_ring_6l")
         self.assertFalse(rep_drv["checks"]["drv8353_has_phase_feedback_vref_and_3ch_csa"])
+
+    def test_16_swd_debugger_vdda_and_h7_lan9252_datasheet_gates(self) -> None:
+        # Missing SWD ESD/33R/PU/PD and missing second VDDA cap must fail
+        pcb_swd_bad = _make_pcb([
+            ("LQFP-64", "U_MCU", "STM32G474RET6", ["3V3_DIG", "GND"]),
+            ("Capacitor_SMD:C_0402", "C_VDDA", "1uF", ["VDDA", "GND"]),
+        ])
+        rep_swd = self._audit_tmp(pcb_swd_bad, "gaitlite_4l")
+        self.assertFalse(rep_swd["checks"]["swd_debugger_protection_and_conditioning"])
+        self.assertFalse(rep_swd["checks"]["vdda_dual_cap_decoupling"])
+
+        # Wrong LAN9252 R_BIAS (12.4k instead of 12.1k), wrong VCAP (4.7uF instead of 2.2uF), wrong H7 pins
+        pcb_h7_bad = _make_pcb([
+            ("LQFP-100", "U_H7", "STM32H743VIT6", ["GND"] * 21),
+            ("Resistor_SMD:R_0402", "R_BIAS", "12.4k_1%", ["ECAT_BIAS", "GND"]),
+            ("Capacitor_SMD:C_0603", "C_VCAP1", "4.7uF", ["VCAP1", "GND"]),
+            ("Capacitor_SMD:C_0603", "C_VCAP2", "4.7uF", ["VCAP2", "GND"]),
+        ])
+        rep_h7_bad = self._audit_tmp(pcb_h7_bad, "pelvic_hub_8l")
+        self.assertFalse(rep_h7_bad["checks"]["stm32h7_vcap_vref_vbat_and_lan9252_rbias_12k1"])
+
+        # Exact DS12110/AN4938 + DS00001909 values must pass
+        h7_nets = ["NC"] * 21
+        h7_nets[5] = "3V3_DIG"   # pin 6 VBAT
+        h7_nets[9] = "GND"       # pin 10 VSS
+        h7_nets[14] = "3V3_DIG"  # pin 15 VDD
+        h7_nets[18] = "GND"      # pin 19 VSSA
+        h7_nets[19] = "VDDA"     # pin 20 VREF+
+        h7_nets[20] = "VDDA"     # pin 21 VDDA
+        pcb_h7_ok = _make_pcb([
+            ("LQFP-100", "U_H7", "STM32H743VIT6", h7_nets),
+            ("Resistor_SMD:R_0402", "R_BIAS", "12.1k_1%", ["ECAT_BIAS", "GND"]),
+            ("Capacitor_SMD:C_0603", "C_VCAP1", "2.2uF", ["VCAP1", "GND"]),
+            ("Capacitor_SMD:C_0603", "C_VCAP2", "2.2uF", ["VCAP2", "GND"]),
+        ])
+        rep_h7_ok = self._audit_tmp(pcb_h7_ok, "pelvic_hub_8l")
+        self.assertTrue(rep_h7_ok["checks"]["stm32h7_vcap_vref_vbat_and_lan9252_rbias_12k1"])
+
+        # Unconnected pad "1" (no net) before connected pad "6" ("3V3_DIG") must NOT steal pad "6"'s net
+        unconn_pcb = (
+            '(kicad_pcb (version 20240108)\n'
+            '\t(footprint "LQFP-100" (layer "F.Cu")\n'
+            '\t\t(property "Reference" "U_H7")\n'
+            '\t\t(property "Value" "STM32H743VIT6")\n'
+            '\t\t(pad "1" smd rect (at 0 0) (size 0.3 1.0))\n'
+            '\t\t(pad "6" smd rect (at 1 0) (size 0.3 1.0) (net 1 "3V3_DIG"))\n'
+            '\t)\n'
+            ')'
+        )
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "unconn.kicad_pcb"
+            p.write_text(unconn_pcb, encoding="utf-8")
+            pm = aud._parse_fp_pin_nets(p)
+        self.assertNotIn("1", pm["U_H7"])
+        self.assertEqual(pm["U_H7"]["6"], "3V3_DIG")
 
 
 if __name__ == "__main__":

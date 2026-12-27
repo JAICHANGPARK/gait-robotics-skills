@@ -135,23 +135,29 @@ def classify_block(comp: Dict[str, Any]) -> str:
     v = comp["value"].upper()
     if (r.startswith("H") and r[1:].isdigit()) or r.startswith("FID"):
         return "MTG"
-    if any(k in r for k in ("J_SWD", "J_BOOT", "R_BOOT", "R_NRST", "C_NRST", "R_SWD", "R_RF_RST", "C_RF_RST")):
+    if any(k in r for k in ("J_SWD", "J_BOOT", "R_BOOT", "R_NRST", "C_NRST", "R_SWD", "D_SWD", "R_RF_RST", "C_RF_RST")):
         return "SWD_FLASH"
-    if any(k in r for k in ("F_", "D_TVS", "D_USB", "D_ESD", "D_PWR_TVS", "C_ELEC", "C_48", "C_VBUS", "C_IN", "R_CC", "R_V48", "C_V48", "R_VBAT", "C_VBAT", "J_BAT", "J_USBC", "J_AC", "J_CHG", "J_CELL", "J_PACK", "R_PCHG", "Q_PCHG", "R_CHGLK", "C_CHGLK")):
+    if any(k in r for k in ("U_BRK", "Q_BRK", "D_BRK", "R_BRK", "C_BRK", "R_SNUB", "C_SNUB", "J_BRK")):
+        return "REGEN_EMI"
+    if any(k in r for k in ("U_TEMP", "C_THUB", "C_TSKIN", "C_TBRD", "C_FET", "C_STN", "D_STN", "R_FET", "R_STN", "R_TALRT", "RT_", "R_NTC", "C_NTC", "J_STATOR", "J_TEMP")):
+        return "THERMAL_MON"
+    if any(k in r for k in ("U_FRAM", "U_NAND", "C_FRAM", "C_NAND", "C_SD", "R_SD", "R_FRAM", "R_NAND", "R_MEM", "D_SD_ESD", "J_SD")):
+        return "STORAGE_MEM"
+    if any(k in r for k in ("F_", "D_TVS", "D_CHG_TVS", "D_USB", "D_ESD", "D_PWR_TVS", "C_ELEC", "C_48", "C_VBUS", "C_IN", "R_CC", "R_V48", "C_V48", "R_VBAT", "C_VBAT", "C_CHG_V", "R_CHG_V", "R_BMS_SHUNT", "J_BAT", "J_USBC", "J_AC", "J_CHG", "J_CELL", "J_PACK", "R_PCHG", "Q_PCHG", "R_CHGLK", "C_CHGLK")):
         return "POWER_PROT"
     if any(k in r for k in ("U_BMS", "U_GAUGE", "Q_DSG", "Q_REG0", "Q_VEN", "D_Z_", "R_VC", "C_VC", "C_CP1", "R_REG0", "C_REG1", "C_REGIN", "C_REG25", "R_SRP", "R_SRN", "C_SR", "R_ALERT", "R_VDIV", "C_GAUGE", "D_I2C", "J_BAL", "J_NTC", "J_BMS")):
         return "BMS_MONITOR"
-    if any(k in r for k in ("U_PD", "R_PD", "C_PD", "U_CHG", "Q_CHG", "L_CHG", "D_BTST", "D_STAT", "R_STAT", "C_DRVSUP", "R_ACUV", "C_ACSNS", "C_BATSNS", "R_CG", "R_AC_", "R_BAT_", "R_CHG", "R_ICHG", "R_ILIM", "R_TS", "C_REGN", "C_BT", "U_5V", "L_5V", "D_5V", "C_5V", "C_BUCK", "R_FB", "R_COMP", "C_COMP", "C_SS", "R_EN", "R_RON", "R_UVLO", "C_BST", "C_VCC", "U_3V3", "C_3V3")):
+    if any(k in r for k in ("U_PD", "R_PD", "C_PD", "U_CHG", "Q_CHG", "L_CHG", "D_BTST", "D_STAT", "R_STAT", "C_DRVSUP", "R_ACUV", "C_ACSNS", "C_BATSNS", "R_CG", "R_AC_", "R_BAT_", "R_CHG", "R_ICHG", "R_ILIM", "R_TS", "C_REGN", "C_BT", "U_5V", "L_5V", "D_5V", "C_5V", "FB_5V_PI", "C_BUCK", "R_FB", "R_COMP", "C_COMP", "C_SS", "R_EN", "R_RON", "R_UVLO", "C_BST", "C_VCC", "U_3V3", "C_3V3")):
         return "REG_CHARGER"
     if any(k in r for k in ("U_RF", "U_RFLDO", "C_RF", "R_RF", "J_ANT")):
         return "BLE_RF"
     if any(k in r for k in ("U_IMU", "U_MAG", "U_1V8", "C_IMU", "C_IM", "C_1V8", "C_BMM", "C_MVDD", "C_CRST", "R_SDA", "R_SCL", "U_ENC", "C_ENC", "U_ADC", "U_VREF", "C_VR", "C_VREF_NR", "R_VREF_ESR", "R_DRDY", "Y_ADC", "C_AX", "R_ADC", "FB_AVDD", "C_AV", "C_DV", "R_LC", "C_LC", "J_LC")):
         return "SENSORS"
-    if any(k in r for k in ("U_DRV", "Q_HA", "Q_LA", "Q_HB", "Q_LB", "Q_HC", "Q_LC", "R_G", "R_GS", "R_SH", "R_CS", "C_CS", "C_VM", "C_CP", "C_VCP", "C_VGLS", "C_DVDD", "C_AVDD", "C_BK", "R_BK_", "R_NFLT", "R_DRVOFF", "J_MOT")):
+    if any(k in r for k in ("U_DRV", "C_DRV_VREF", "Q_HA", "Q_LA", "Q_HB", "Q_LB", "Q_HC", "Q_LC", "R_G", "R_GS", "R_SH", "R_CS", "C_CS", "R_SO_", "C_SO_", "C_VM", "C_CP", "C_VCP", "C_VGLS", "C_DVDD", "C_AVDD", "C_BK", "R_BK_", "R_NFLT", "R_DRVOFF", "J_MOT", "J_PHASE", "J_BRAKE", "J_ENC_EXT")):
         return "MOTOR_DRV"
-    if r.startswith(("SW_", "TP_", "Q_PWR")) or any(k in r for k in ("LED", "R_LED", "R_SW", "R_PU", "R_SR", "R_PWR", "D_SW", "C_DB", "C_SW", "R_STO", "C_STO")):
+    if r.startswith(("SW_", "TP_", "Q_PWR")) or any(k in r for k in ("LED", "R_LED", "R_SW", "R_PU", "R_SR", "R_PWR", "D_SW", "D_HMI", "R_HPU", "R_HSR", "R_HLED", "C_HDB", "C_DB", "C_SW", "R_STO", "C_STO", "J_HMI", "J_ESTOP")):
         return "HMI_UI"
-    if any(k in r for k in ("U_MCU", "U_H7", "U_ECAT", "C_MCU", "C_H", "C_EC", "C_VCAP", "C_VDDCR", "R_BIAS", "R_ETH", "C_ETH", "Y1", "Y_8", "Y_ECAT", "C_X", "C_EX", "FB_VDDA", "C_VDDA", "R_NTC", "RT_", "C_NTC", "R_SPI", "R_SER", "R_BLE")):
+    if any(k in r for k in ("U_MCU", "U_H7", "U_ECAT", "U_EE", "C_EE", "R_EE", "R_E2PSIZE", "R_ECAT_RST", "C_ECAT_RST", "C_MCU", "C_M1", "C_M2", "C_H", "C_EC", "C_VCAP", "C_VDDCR", "R_BIAS", "R_ETH", "C_ETH", "Y1", "Y_8", "Y_MCU", "Y_ECAT", "C_X", "C_MX", "C_EX", "FB_VDDA", "C_VDDA", "R_SPI", "R_SER", "R_BLE")):
         return "MCU_CORE"
     if any(k in r for k in ("U_CAN", "U_RS485", "L_CAN_CMC", "L_CMC", "D_CAN", "D_485", "R_CT", "C_CT", "R_CAN", "R_485", "C_CAN", "C_485", "R_EL", "R_ER", "D_ENC", "J_CAN", "J_BUS", "J_CRUTCH", "J_UI", "J_ENC")):
         return "COMM_PHY"
@@ -162,17 +168,20 @@ def classify_block(comp: Dict[str, Any]) -> str:
 
 _BLOCK_TITLES = {
     "POWER_PROT": "01. POWER INPUT, FUSES, TVS / ESD & BULK",
-    "REG_CHARGER": "02. BUCK / LDO, USB-C PD & 6S/15S CHARGER",
-    "BMS_MONITOR": "03. SMART BMS (BQ76942/952) & FUEL GAUGE",
-    "MCU_CORE": "04. CENTRAL MCU, CLOCKS, VDDA & ETHERCAT",
-    "BLE_RF": "05. BLE 6.0 RF ISLAND (nRF54L15 / 50-OHM)",
-    "SENSORS": "06. 9-AXIS IMU, ENCODER & LOAD-CELL ADC",
-    "MOTOR_DRV": "07. GATE DRIVERS, 3-PHASE BRIDGE & SHUNTS",
-    "HMI_UI": "08. SAFETY STO, HMI SWITCHES, LEDs & ICT",
-    "COMM_PHY": "09. DIFFERENTIAL COMM PHY (CAN-FD / RS-485)",
-    "SWD_FLASH": "10. FIRMWARE FLASHING (ARM SWD / BOOT0 / NRST)",
-    "CONNECTORS": "11. BOARD-EDGE HEADERS & INTERFACES",
-    "MTG": "12. CHASSIS GND MOUNTING & FIDUCIALS",
+    "REG_CHARGER": "02. BUCK / LDO, 5V PI-FILTER & CHARGER",
+    "REGEN_EMI": "03. ACTIVE REGEN CHOPPER & RC SNUBBERS",
+    "BMS_MONITOR": "04. SMART BMS (BQ76942/952) & FUEL GAUGE",
+    "MCU_CORE": "05. CENTRAL MCU, HSE, VDDA & ETHERCAT SII",
+    "SWD_FLASH": "06. MCU SWD DEBUGGER, ESD, NRST & BOOT0",
+    "BLE_RF": "07. BLE 6.0 RF ISLAND (nRF54L15 / 50-OHM)",
+    "SENSORS": "08. 9-AXIS IMU, ENCODER & LOAD-CELL ADC",
+    "THERMAL_MON": "09. PCB / FET / STATOR / SKIN THERMAL SENSING",
+    "STORAGE_MEM": "10. PATIENT LOG STORAGE (microSD/FRAM/NAND)",
+    "MOTOR_DRV": "11. GATE DRIVERS, 3-PHASE BRIDGE, SHUNTS & PORTS",
+    "COMM_PHY": "12. DIFFERENTIAL COMM PHY (CAN-FD / RS-485)",
+    "HMI_UI": "13. SAFETY STO, F_PANEL HMI, SWITCHES & LEDs",
+    "CONNECTORS": "14. BOARD-EDGE HEADERS & INTERFACES",
+    "MTG": "15. CHASSIS GND MOUNTING & FIDUCIALS",
 }
 
 
@@ -330,7 +339,12 @@ def generate_kicad_sch(pcb_path: Path, out_sch: Path, title: str = "") -> Dict[s
 
     # Assign block columns greedily balancing height
     col_y = [26.0, 26.0, 26.0]
-    block_order = ["POWER_PROT", "REG_CHARGER", "BMS_MONITOR", "MCU_CORE", "BLE_RF", "SENSORS", "MOTOR_DRV", "HMI_UI", "COMM_PHY", "SWD_FLASH", "CONNECTORS", "MTG"]
+    block_order = [
+        "POWER_PROT", "REG_CHARGER", "REGEN_EMI", "BMS_MONITOR",
+        "MCU_CORE", "SWD_FLASH", "BLE_RF", "SENSORS",
+        "THERMAL_MON", "STORAGE_MEM", "MOTOR_DRV", "COMM_PHY",
+        "HMI_UI", "CONNECTORS", "MTG",
+    ]
 
     body_elems: List[str] = []
     wired_local_nets = 0

@@ -99,3 +99,7 @@ All scripts use **Python 3 standard library only** (`mujoco` is imported strictl
 - **NEVER** demo pathological gait at healthy-adult speeds (`> 0.8 m/s`) or ship hidden fast-forward GIFs (`playback_ratio > 1.05`).
 - Always run `audit_clinical_speed_and_realtime_credibility(disorder, speed_mps, cadence_spm, ds_ratio_pct, sim_dt_per_frame_ms, gif_duration_ms)` before publishing simulation GIFs or claims, citing **Louie et al. (2015)** (`complete_sci`: `0.10–0.45 m/s`, mean `0.26 m/s`), **Perry et al. (1995)** (`stroke`: `< 0.40 m/s` household), and **Studenski et al. (2011)** (`frailty`: `< 0.80 m/s`).
 - Stamp every clinical GIF frame header with **`1.0x REAL-TIME`** and live speed (`m/s`).
+
+### 5.7 Zero-BLE Real-Time Control-Room Telemetry Boundary (`docs/27`)
+- **BLE (`15–30 ms` jitter, multi-joint saturation) and live SWD CPU-Halt debugging are forbidden** for `1 kHz` closed-loop sensor/control monitoring because control-loop execution competes with telemetry bandwidth.
+- Always route unified 6-joint/12-joint mission-control telemetry through hardware-offloaded **DMA `1 kHz EtherCAT / USB-C CDC` + `< 2 µs SEGGER RTT` + `500 Hz microSD`** via `scripts/unified_telemetry_control_room.py` (`gait_telemetry_hub.h`, zero-heap C99), reserving BLE strictly for **`5–10 Hz` slow UI/configuration**.

@@ -4,7 +4,7 @@ description: >-
   Single-command end-to-end master orchestrator, ASME V&V 40-2018 /
   NASA-STD-7009A 16-corner worst-case uncertainty auditor, HIL bench residual
   validator, cross-domain consistency checker, human tape-out sign-off gate,
-  and repo-wide 27-skill reliability certification runner. Propagates one
+  and repo-wide 28-skill reliability certification runner. Propagates one
   patient/product Single Source of Truth (SSOT) manifest with SHA-256 checksums
   across Groups A-E (control/ROS 2, mechanics/CAD/assembly, PCB/harness/SI/thermal,
   BLE/RF-EMC, MuJoCo/anatomical pHRI/MFDS-FDA-EU MDR/IEC 62304 CM). Use whenever
@@ -13,9 +13,9 @@ description: >-
   compare simulation predictions against physical HIL bench data.
 ---
 
-# Gait Robot Master Orchestrator & Reliability Assurance (`v1.46.0`)
+# Gait Robot Master Orchestrator & Reliability Assurance (`v1.49.0`)
 
-Top-level orchestration and engineering trust layer unifying all **27 skills** across Domains A–E under one reproducible **Single Source of Truth (`robot_ssot_manifest.json`)**.
+Top-level orchestration and engineering trust layer unifying all **28 skills** across Domains A–E under one reproducible **Single Source of Truth (`robot_ssot_manifest.json`)**.
 
 ## 1. Six-Stage One-Command Pipeline
 
@@ -26,7 +26,7 @@ Top-level orchestration and engineering trust layer unifying all **27 skills** a
 | **3. ASME V&V 40 16-Corner Sweep** | `{hot_cu_105c, eol_pack_esr_1p25, gear_eff_drop_0p92, patient_mass_1p10}` + cuff misalignment (`±5 mm`), fabric friction (`±25%`), MAS 3 impulse | Verifies `Iq`, `SVPWM ≤ 92%`, `V_bus_min`, `T_skin ≤ 41.0°C`, `P_skin ≤ 35 kPa`, `SF_static ≥ 2.0` on all 16/16 corners |
 | **4. Physical HIL Protocol & Residuals** | Emits 8-test dynamometer bench protocol (`hil_bench_protocol.json`, `hil_bench_template.csv`) + Sim-vs-HIL RMSE comparator | `Torque/Current RMSE ≤ 5%`, `V_bus error ≤ 3%`, `E-Stop STO ≤ 5.0 ms`, `T_skin ≤ 41.0°C` |
 | **5. Cross-Domain & Human Sign-Off** | 10 hard cross-domain consistency gates + SHA-256 checksums for every artifact | `robot_ssot_manifest.json`, `ORCHESTRATION_SUMMARY.md`, `PRE_ORDER_HUMAN_SIGNOFF_CHECKLIST.md` |
-| **6. Repo-Wide 27-Skill Certification** | `verify_all_skills_reliability.py` wired directly into `.github/workflows/ci.yml` | Frontmatter, `py_compile`, stdlib isolation, manifest parity, live end-to-end runs on BOTH flagship profiles |
+| **6. Repo-Wide 28-Skill Certification** | `verify_all_skills_reliability.py` wired directly into `.github/workflows/ci.yml` | Frontmatter, `py_compile`, stdlib isolation, manifest parity, live dual-flagship runs, **Rules 1–15**, **7/7 production PCB datasheet/connector/`PCB↔SCH` parity**, **11/11 real B-Rep dossier SVGs** |
 
 ## 2. Quick-Start CLI (`uv`-First, Pure Python 3 Stdlib)
 
@@ -49,7 +49,7 @@ uv run python skills/gait-robot-master-orchestrator/scripts/reliability_and_hil_
 uv run python skills/gait-robot-master-orchestrator/scripts/reliability_and_hil_trust_auditor.py \
   --hil-csv ./measured_hil_run.csv --profile complete_sci_12dof
 
-# 5) Run repo-wide 27-skill reliability certification (same gate run in CI)
+# 5) Run repo-wide 28-skill reliability certification (same gate run in CI)
 uv run python skills/gait-robot-master-orchestrator/scripts/verify_all_skills_reliability.py
 ```
 
@@ -59,7 +59,7 @@ uv run python skills/gait-robot-master-orchestrator/scripts/verify_all_skills_re
 | :--- | :--- |
 | [scripts/master_robot_orchestrator.py](./scripts/master_robot_orchestrator.py) | Single-command SSOT builder, real subprocess runner across Groups A–E, SHA-256 manifest, 10-gate consistency audit & human sign-off checklist |
 | [scripts/reliability_and_hil_trust_auditor.py](./scripts/reliability_and_hil_trust_auditor.py) | ASME V&V 40-2018 16-corner worst-case sweep, 8-test HIL bench protocol/CSV exporter & Sim-vs-HIL residual validator |
-| [scripts/verify_all_skills_reliability.py](./scripts/verify_all_skills_reliability.py) | Repo-wide 27-skill CI certification gate (frontmatter, compile, pure-stdlib, manifest parity, dual-flagship end-to-end runs, HIL self-test, Rule 1–13 check) |
+| [scripts/verify_all_skills_reliability.py](./scripts/verify_all_skills_reliability.py) | Repo-wide 28-skill CI certification gate (frontmatter, compile, pure-stdlib, manifest parity, dual-flagship end-to-end runs, HIL self-test, **Rules 1–15**, **7/7 `samples/` PCB datasheet/connector/inter-board/`PCB↔SCH` parity**, **11/11 zero-stale-Rev4 B-Rep dossier SVGs**) |
 | [scripts/test_master_orchestrator_and_reliability.py](./scripts/test_master_orchestrator_and_reliability.py) | 10 unit & live end-to-end integration tests |
 | [scripts/agentic_closed_loop_debug_harness.py](./scripts/agentic_closed_loop_debug_harness.py) | Design-Time Agentic closed-loop `Sim -> Observe -> Repair -> Re-Sim` harness, 6 KO/EN zero-shot edge-case MJCF synthesizers, SHA-256 run-time freeze bundle & 3-stage `Sim -> Bench 25% -> Human` C99/C++20 gate ([docs/28](../../docs/28-agentic-robotics-closed-loop-debug-and-sim-to-human-gate.md)) |
 | [scripts/test_agentic_closed_loop_debug_harness.py](./scripts/test_agentic_closed_loop_debug_harness.py) | 8 unit tests: KO/EN edge-case synthesis, self-healing convergence, IEC 80601-2-78 ceilings, bypass blocks, SHA-256 tamper check & live `clang`/`clang++ -Werror` parity |
