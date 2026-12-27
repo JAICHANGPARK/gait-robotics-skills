@@ -97,6 +97,48 @@ class TestStructuralFractureFatigueAuditor(unittest.TestCase):
         self.assertGreaterEqual(new["bridge_sf_bump"], 4.5)
         self.assertGreaterEqual(new["slider_sf_bump"], 3.0)
 
+    def test_asymmetric_coronal_lean_and_contraindication(self) -> None:
+        old = aud.audit_asymmetric_coronal_lean(
+            29.2, 21.2, 3.5, 25.4, 18.4, 3.5,
+            "Ti_6Al_4V", "X",
+            hip_crb_c0_kn=24.3, hip_crb_dp_mm=75.0,
+            ankle_crb_c0_kn=11.5, ankle_crb_dp_mm=45.0,
+            ankle_saddle_w_mm=38.0, ankle_saddle_t_mm=8.5,
+            ankle_clevis_net_w_mm=29.4, ankle_clevis_t_mm=10.5,
+        )
+        self.assertFalse(old["passed"])
+        self.assertIn("detent_hole_neutral_axis_ok", old["failed_checks"])
+        self.assertIn("shank_coronal_fatigue_ok", old["failed_checks"])
+        self.assertIn("ankle_crb_c0_ok", old["failed_checks"])
+        self.assertIn("hip_crb_c0_ok", old["failed_checks"])
+        self.assertIn("ankle_saddle_inv_ok", old["failed_checks"])
+
+        new = aud.audit_asymmetric_coronal_lean(
+            29.2, 21.2, 3.5, 25.4, 18.4, 3.5,
+            "Ti_6Al_4V", "Y",
+            hip_crb_c0_kn=42.1, hip_crb_dp_mm=96.0,
+            ankle_crb_c0_kn=24.3, ankle_crb_dp_mm=75.0,
+            ankle_saddle_w_mm=40.0, ankle_saddle_t_mm=11.0,
+            ankle_clevis_net_w_mm=31.4, ankle_clevis_t_mm=12.5,
+        )
+        self.assertTrue(new["passed"])
+        self.assertGreaterEqual(new["hip_crb_sf_c0"], 3.5)
+        self.assertGreaterEqual(new["ankle_crb_sf_c0"], 2.9)
+        self.assertGreaterEqual(new["ankle_saddle_inv_sf"], 3.2)
+
+        contra = aud.audit_asymmetric_coronal_lean(
+            29.2, 21.2, 3.5, 25.4, 18.4, 3.5,
+            "Ti_6Al_4V", "Y",
+            hip_crb_c0_kn=42.1, hip_crb_dp_mm=96.0,
+            ankle_crb_c0_kn=24.3, ankle_crb_dp_mm=75.0,
+            ankle_saddle_w_mm=40.0, ankle_saddle_t_mm=11.0,
+            ankle_clevis_net_w_mm=31.4, ankle_clevis_t_mm=12.5,
+            is_weight_bearing=False,
+            patient_requires_unilateral_weight_support=True,
+        )
+        self.assertFalse(contra["passed"])
+        self.assertIn("weight_bearing_indication_ok", contra["failed_checks"])
+
     def test_demo_before_fails_after_passes(self) -> None:
         demo = aud.run_demo()
         self.assertFalse(demo["before_all_ok"])

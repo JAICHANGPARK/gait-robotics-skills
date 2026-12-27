@@ -176,3 +176,38 @@
 - **정직한 총 질량 갱신:** `12-DOF Clinical Exo` eBOM **`29.68 kg`** (`1,981` 파츠, `all_checks_ok: true`), `GaitLite-W1` **`2.38 kg`** (`2,381.4 g`).
 - **3D FEA 준비 완료 부품 (`valid=True`):** `FT_502A_Ti64_Lower_L_Yoke.step`, `THG_305_Ti64_Slider.step`, `SHK_405_Ti64_Slider.step`, `PEL_102_Reinforced_Arm.step`, `LW_111_Waist_Wing.step`, `LW_306_Slider.step` (`$SCRATCH/*/fea_parts/`).
 - **스킬 재발 방지 게이트:** `structural_fracture_fatigue_auditor.py` (3DP 플라스틱 하중부 즉시 FAIL, `2.5×BW`, `10⁷` 노치 피로, 레일 `C0`, 측면 충격 & 실관절) 및 `vv_fmea_checker.py`의 `evaluate_structural_prehuman_gate()` 신설 완료.
+
+---
+
+## Rev 6.0 업데이트 내역 (비대칭 관상면 쏠림 하중 · 인체계측 · 신경/피부 인체공학 다학제 재검토)
+
+> **검증 범위 고지 (`STRICT_REAL_SOLVE = True`):** `gmsh` + `calculix-ccx` 네이티브 3D FEA 바이너리가 로컬에 미설치되어 있어 **`fea_3d_status = PENDING_NATIVE_CALCULIX_GMSH_BINARY`** 상태입니다. 아래 수치는 모두 `structural_rev6.json` / `biomech_rev6.json`의 **폐형식(Closed-Form) 구조·피로 + 인체공학·물리 게이트**와 **OpenCASCADE B-Rep `0.0 mm³` 간섭 검증**에서 실측 산출되었습니다. 시각 요약: [`multidisciplinary_ergo_coronal_audit.png`](../assets/multidisciplinary_ergo_coronal_audit.png).
+
+### 1. 비대칭 관상면 쏠림 & 크로스롤러 베어링 보강 전/후 실측 비교
+
+| 항목 | Rev 4/5 (수정 전 · FAIL) | Rev 6.0 (보강 후 · PASS) | 요구 기준 | 판정 |
+| :--- | :---: | :---: | :---: | :---: |
+| `ASM-300` 허벅지 슬라이더 `Ø6` 디텐트 홀 (관상면 `10⁷` 피로) | `X`축 관통 · **`SF = 1.13`** | **`Y`축(관상 중립축)** · **`SF = 3.61`** | `≥ 1.5` | **PASS** |
+| `ASM-400` 종아리 슬라이더 `Ø6` 디텐트 홀 (관상면 `10⁷` 피로) | `X`축 관통 · **`SF = 0.93`** | **`Y`축(관상 중립축)** · **`SF = 3.22`** | `≥ 1.5` | **PASS** |
+| `ASM-200A` 고관절 크로스롤러 베어링 (`400 Nm` 쏠림) | `THK RB6013` (`24.3 kN`) · **`SF = 1.85`** | **`THK RB8016`** (`42.1 kN`) · **`SF = 3.89`** | `≥ 2.5` | **PASS** |
+| `ASM-200B` 발목 크로스롤러 베어링 (`212.5 Nm` `20°` 내/외번) | `THK RB3510` (`11.5 kN`) · **`SF = 0.96`** | **`THK RB6013`** (`24.3 kN`) · **`SF = 2.98`** | `≥ 2.5` | **PASS** |
+| `ASM-500` `FT_502A` 안장 (`20°` 내/외번 `212.5 Nm`) | `38×8.5 mm` · **`SF = 1.89`** | **`40×11.0 mm`** · **`SF = 3.34`** | `≥ 2.5` | **PASS** |
+| `ASM-500` `FT_502B` 클레비스 (`20°` 내/외번 `212.5 Nm`) | `29.4×10.5 mm` · **`SF = 2.24`** | **`31.4×12.5 mm`** · **`SF = 3.39`** | `≥ 2.5` | **PASS** |
+
+- **정직한 B-Rep 치수 차이 고지:** `asm200_qdd_joint_actuator.step`은 현재 `OD94 / THK RB6013` 치수(업그레이드된 `ASM-200B`와 동등)를 유지하며, `ASM-200A`의 `OD116 / THK RB8016` (`700 g`) 사양은 `master_assembly_ebom.json`에 정직하게 반영되어 있습니다.
+
+### 2. 인체계측(`ANSUR II`) · 욕창/신경 보호 · 물리/전기안전 게이트 전/후 비교
+
+| 항목 | Rev 4/5 (수정 전) | Rev 6.0 (보강 후) | 요구 기준 | 판정 |
+| :--- | :---: | :---: | :---: | :---: |
+| `12-DOF` 허벅지 커프 피부 압력 (주기 / 피크) | `30.0 / 45.1 kPa` (**FAIL**) | **`17.1 / 25.7 kPa`** (`H=120 mm, 200°`) | `≤ 25 / 35 kPa` | **PASS** |
+| `12-DOF` 종아리 커프 피부 압력 (주기 / 피크) | `37.4 / 57.6 kPa` (**FAIL**) | **`19.5 / 30.1 kPa`** (`H=115 mm, 200°`) | `≤ 25 / 35 kPa` | **PASS** |
+| 총비골신경(CPN) 비골두 여유 거리 | `22.0 mm` (**FAIL**) | **`38.0 mm`** (`Z=195..310`) | `≥ 35 mm` | **PASS** |
+| 다중심 슬관절 ICR 수동 축방향 순응 슬라이더 | `0.0 mm` (**FAIL**) | **`±15.0 mm`** (`THG_310B` / `SHK_408B`) | `≥ ±12 mm` | **PASS** |
+| `GaitLite-W1` `ANSUR II` 골반 내폭 범위 | `296 mm` 고정 (**FAIL**) | **`370 mm` 공칭 (`330–420 mm` 조절)** | `5th F–95th M` | **PASS** |
+| `GaitLite-W1` 대퇴 패들 피부 압력 (주기 / 피크) | `9.4 / 14.0 kPa` | **`5.4 / 8.1 kPa`** (`R52×76 mm, 124 cm²`) | `≤ 25 / 35 kPa` | **PASS** |
+| `GaitLite-W1` 비체중지지(Non-WB) 금기 라벨 | 미표기 (**FAIL**) | **체중지지 보행장애 사용금지 명시** | 필수 | **PASS** |
+
+- **B-Rep 무간섭 & 질량 검증:** `ASM-100..500` **총 `349` 솔리드 · `3,597` 면 · `invalid = 0` · `ASM-300/400` 충돌 `[]`**, `GaitLite-W1` **`225` 솔리드 · `3,978` 면 · `COLLISIONS = []`**. 정직한 총 질량: `12-DOF Clinical Exo` **`34.84 kg`** (`master_assembly_ebom.json`, `all_checks_ok: true`), `GaitLite-W1` **`2.44 kg`** (`2,439.4 g`).
+- **신규/확장 순수 표준라이브러리 스킬 게이트:** `audit_asymmetric_coronal_lean()` (`structural_fracture_fatigue_auditor.py`) 및 `biomechanics_ergonomics_auditor.py` 신설.
+- **인체 착용 전 필수 잔여 검증:** ① 로컬 `gmsh` + `calculix-ccx` 설치 후 `fea_parts/*.step` 6종 3D 사면체 FEA 실행, ② `2.5×BW` 정적 더미 하중 시험 + `10⁶`회 피로 벤치 시험, ③ `IEC 60601-1 / 80601-2-78 / ISO 13482` 및 `2×MOPP` 충전 절연 공인 시험.

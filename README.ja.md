@@ -52,7 +52,7 @@
   <img src="assets/demo_motor_actuator_driver.gif" alt="OpenCASCADE B-Rep ASM-200A 中空軸 QDD アクチュエータ（102 ソリッド）・クロスローラ軸受・遊星ギア・FOC ドライバ" width="840" />
 </p>
 <p align="center">
-  <sub><strong>実 B-Rep 中空軸 QDD アクチュエータ（<code>asm200_qdd_joint_actuator.step</code>・Build123d / OpenCASCADE + Blender 5.3 PBR）</strong>：<strong>有効ソリッド <code>108</code> 個</strong>（冷却フィン <code>24</code>・<code>THK RB6013</code> ±45° クロスローラ・<code>2段 9.75:1</code> 遊星・<code>PCD52</code> <code>M5</code>+<code>Ø4</code> ピン・<code>2× Ti-6Al-4V</code> 終端ストッパ・<code>24 V</code> ブレーキ・<code>JointRing-6L</code>）＋ <strong>40 kHz SVPWM</strong>。</sub>
+  <sub><strong>実 B-Rep 中空軸 QDD アクチュエータ（<code>asm200_qdd_joint_actuator.step</code>・Build123d / OpenCASCADE + Blender 5.3 PBR）</strong>：<strong>有効ソリッド <code>108</code> 個</strong>（冷却フィン <code>24</code>・<code>OD94 / THK RB6013</code> STEP=<code>ASM-200B</code>, Rev 6.0 eBOM <code>ASM-200A</code> は <code>THK RB8016</code>・<code>2段 9.75:1</code> 遊星・<code>PCD52</code> <code>M5</code>+<code>Ø4</code> ピン・<code>2× Ti-6Al-4V</code> 終端ストッパ・<code>24 V</code> ブレーキ・<code>JointRing-6L</code>）＋ <strong>40 kHz SVPWM</strong>。</sub>
 </p>
 
 <p align="center">
@@ -156,7 +156,7 @@
   <img src="assets/hardware_frame_drawings_and_bom.png" alt="ハードウェアフレーム & 4部位調節機構 CAD 図面プレート（5種無干渉 B-Rep STEP）" width="880" />
 </p>
 <p align="center">
-  <sub><strong>ハードウェアフレーム &amp; 4部位調節機構 CAD 図面プレート（<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>）</strong>：OpenCASCADE <code>.STEP</code> 5種（<code>ASM-100/200A/300/400/500</code>・<strong><code>347</code> ソリッド・<code>3,589</code> 面・干渉 <code>0</code></strong>）— 骨盤 <code>310–430</code>・大腿 <code>360–480</code>・下腿 <code>340–460</code>・靴 <code>220–300</code> / 足関節高 <code>65–95</code> / 幅 <code>85–112 mm</code>・<a href="assets/structural_fracture_fatigue_audit.png"><strong>Rev 5.0 破壊・疲労安全監査</strong></a>。</sub>
+  <sub><strong>ハードウェアフレーム &amp; 4部位調節機構 CAD 図面プレート（<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>）</strong>：OpenCASCADE <code>.STEP</code> 5種（<code>ASM-100/200A/300/400/500</code>・<strong><code>349</code> ソリッド・<code>3,597</code> 面・干渉 <code>0</code></strong>）— 骨盤 <code>310–430</code>・大腿 <code>360–480</code>・下腿 <code>340–460</code>・靴 <code>220–300</code> / 足関節高 <code>65–95</code> / 幅 <code>85–112 mm</code>・<a href="assets/structural_fracture_fatigue_audit.png"><strong>Rev 5.0 破壊・疲労監査</strong></a>・<a href="assets/multidisciplinary_ergo_coronal_audit.png"><strong>Rev 6.0 前額面・人間工学監査</strong></a>。</sub>
 </p>
 
 #### 12-DOF 臨床外骨格 ISO 128 / 5457 / 7200 図面パック（`Exo12DOF_ISO_Drawing_Pack.pdf`・全8枚）
@@ -177,7 +177,7 @@
   <img src="assets/exo12dof_iso_sheet5_motor_gears.png" alt="12-DOF ISO 128 Sheet 5 モータ内部・24Vブレーキ・中空インボリュート歯車 Z=30/12/54 (EXO-MOT-501)" width="880" />
 </p>
 <p align="center">
-  <img src="assets/exo12dof_iso_sheet6_bearings_fasteners.png" alt="12-DOF ISO 128 Sheet 6 レガシーベアリング図面 (Rev 4.0 は THK RB6013/RB3510 適用)" width="880" />
+  <img src="assets/exo12dof_iso_sheet6_bearings_fasteners.png" alt="12-DOF ISO 128 Sheet 6 レガシーベアリング図面 (Rev 6.0 は THK RB8016/RB6013 適用)" width="880" />
 </p>
 <p align="center">
   <img src="assets/exo12dof_cover_exploded_drawing.png" alt="12-DOF ISO 128 Sheet 7 外装カバー分解図 (EXO-COV-701)" width="880" />
@@ -228,7 +228,7 @@
   <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="OpenCASCADE B-Rep 1,981 部品 装着型外骨格サイズ調整・ASM-100 IP54 骨盤分解図" width="840" />
 </p>
 <p align="center">
-  <sub><strong>実 B-Rep 装着型外骨格 &amp; 1,981 部品マスター eBOM（<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>）</strong>：<strong><code>7</code> モジュール・<code>157</code> 品番・総 <code>1,981</code> 部品（ISO 締結部品 <code>1,004</code> 個）・<code>29.68 kg</code></strong>・<strong><code>155–195 cm</code> 3 軸伸縮</strong>＋<code>ASM-100</code> <code>PC/ABS</code> IP54 骨盤分解図（<code>HGR15R</code>）。</sub>
+  <sub><strong>実 B-Rep 装着型外骨格 &amp; 1,981 部品マスター eBOM（<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>）</strong>：<strong><code>7</code> モジュール・<code>157</code> 品番・総 <code>1,981</code> 部品（ISO 締結部品 <code>1,004</code> 個）・<code>34.84 kg</code></strong>・<strong><code>155–195 cm</code> 3 軸伸縮</strong>＋<code>ASM-100</code> <code>PC/ABS</code> IP54 骨盤分解図（<code>HGR15R</code> / <code>RB8016/RB6013</code> / Y 軸穴 / <code>±15 mm</code> ICR）。</sub>
 </p>
 
 <p align="center">
@@ -245,12 +245,12 @@
   <sub><strong>車載 RGB-D カメラ &amp; 階段深度認識</strong>：3人称 + <code>ego_rgbd_cam</code> RGB + 深度 — <code>stair_ascent (94%)</code>, <code>蹴上げ 0.17 m</code>, <code>距離 0.89 m</code></sub>
 </p>
 
-### 超軽量日常歩行アシストロボット（`GaitLite-W1` Rev 5.0 · `2.38 kg` 実測質量 · `6S1P 21700` + `RB3510`）
+### 超軽量日常歩行アシストロボット（`GaitLite-W1` Rev 6.0 · `2.44 kg` 実測質量 · `ANSUR II` `330–420 mm` · 非荷重補助専用）
 
 > 詳細設計書（韓国語）：**[docs/GAITLITE_W1_DESIGN_SPEC.ko.md](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)**
 
 <p align="center">
-  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 実測 2.38 kg 日常歩行アシスト股関節ウェアラブル" width="840" />
+  <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 実測 2.44 kg 日常歩行アシスト股関節ウェアラブル" width="840" />
 </p>
 <p align="center">
   <img src="assets/lightweight_hip_manufacturing_drawings.png" alt="GaitLite-W1 Rev 2.0 断面製造図・BOM" width="880" />

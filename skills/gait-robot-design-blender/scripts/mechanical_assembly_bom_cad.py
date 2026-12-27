@@ -200,12 +200,12 @@ def _build_all_parts() -> list[PartLine]:
     # =========================================================================
     m = "ASM-200A"
     nq = 6
-    add("QDD-201", m, "Housing", "Finned Main Stator Housing (Ø94/Ø26, 24 Fins)", "cnc_structural", "Al 7075-T651 Hard Anod.", 1, nq, 238.0, "5-Axis CNC", "Custom", "Integrated heat sink + bearing bore")
+    add("QDD-201", m, "Housing", "Finned Main Stator Housing (Ø116/Ø26, 24 Fins)", "cnc_structural", "Al 7075-T651 Hard Anod.", 1, nq, 310.0, "5-Axis CNC", "Custom", "Scaled Hip/Knee variant for RB8016")
     add("QDD-202", m, "Housing", "Sculpted Output Flange (PCD 52, 6 Pockets)", "cnc_structural", "Al 7075-T651", 1, nq, 94.0, "5-Axis CNC", "Custom", "Mates ASM-300/400 clevis")
-    add("QDD-203", m, "Housing", "CRB Outer Bearing Retainer Ring", "cnc_structural", "Al 7075-T651", 1, nq, 28.0, "CNC Turn", "Custom", "Axial preload clamp for RB6013")
+    add("QDD-203", m, "Housing", "CRB Outer Bearing Retainer Ring", "cnc_structural", "Al 7075-T651", 1, nq, 42.0, "CNC Turn", "Custom", "Axial preload clamp for RB8016")
     add("QDD-204", m, "Safety", "ROM Mechanical Hard-Stop Pin Ø6×14", "safety_compliance", "Ti-6Al-4V Grade 5", 2, nq, 3.6, "CNC Turn", "Custom", "IEC 80601-2-78 end-stop")
-    add("QDD-205", m, "Crossed Roller Bearing", "RB6013 Outer Race Ring (ID60/OD90/W13)", "powertrain_bearing", "SUJ2 / 52100 Steel", 1, nq, 165.0, "Precision Ground", "THK / IKO", "High moment load capacity (300g set)")
-    add("QDD-206", m, "Crossed Roller Bearing", "RB6013 Inner Race Ring", "powertrain_bearing", "SUJ2 / 52100 Steel", 1, nq, 125.0, "Precision Ground", "THK / IKO", "Bolted to output flange")
+    add("QDD-205", m, "Crossed Roller Bearing", "RB8016 Outer Race Ring (ID80/OD110/W16)", "powertrain_bearing", "SUJ2 / 52100 Steel", 1, nq, 395.0, "Precision Ground", "THK / IKO", "C0=42.1 kN · 400 Nm collapse SF=3.89 (700g set)")
+    add("QDD-206", m, "Crossed Roller Bearing", "RB8016 Inner Race Ring", "powertrain_bearing", "SUJ2 / 52100 Steel", 1, nq, 305.0, "Precision Ground", "THK / IKO", "Bolted to output flange")
     add("QDD-207", m, "Crossed Roller Bearing", "Orthogonal Cylindrical Rollers Ø4.5×4.5", "powertrain_bearing", "SUJ2 Hardened HRC62", 16, nq, 0.56, "Ground", "THK / IKO", "Alternating ±45° orientation")
     add("QDD-208", m, "Crossed Roller Bearing", "Spacer Separator Blocks (PTFE/PEEK)", "powertrain_bearing", "PEEK", 16, nq, 0.08, "Injection Mold", "THK / IKO", "Eliminates roller skew")
     add("QDD-209", m, "Crossed Roller Bearing", "Rotary Lip Seal NBR (Ø78×Ø90×5)", "seal_elastomer", "NBR 70A", 1, nq, 6.2, "Molded", "NOK / SKF", "Output dust/splash barrier")
@@ -247,9 +247,9 @@ def _build_all_parts() -> list[PartLine]:
     # =========================================================================
     m = "ASM-200B"
     nc = 6
-    add("QDC-251", m, "Housing", "Compact Finned Housing (Ø72/Ø22)", "cnc_structural", "Al 7075-T651", 1, nc, 142.0, "5-Axis CNC", "Custom", "Low distal inertia")
+    add("QDC-251", m, "Housing", "Compact Finned Housing (Ø96/Ø26)", "cnc_structural", "Al 7075-T651", 1, nc, 238.0, "5-Axis CNC", "Custom", "Sized for RB6013 coronal load")
     add("QDC-252", m, "Housing", "Compact Output Flange (PCD 42)", "cnc_structural", "Al 7075-T651", 1, nc, 58.0, "5-Axis CNC", "Custom", "Mates stirrup / hip yaw")
-    add("QDC-253", m, "Bearing", "Compact CRB Bearing RB3510 (ID35/OD60/W10)", "powertrain_bearing", "SUJ2 Steel", 1, nc, 100.0, "COTS", "THK / IKO", "Off-axis ankle/hip loads (THK catalog)")
+    add("QDC-253", m, "Bearing", "Crossed Roller Bearing RB6013 (ID60/OD90/W13)", "powertrain_bearing", "SUJ2 Steel", 1, nc, 300.0, "COTS", "THK / IKO", "C0=24.3 kN · 212.5 Nm collapse SF=2.98")
     add("QDC-254", m, "Gear Train", "Compact 2-Stage 8:1 Planetary Sub-Kit", "powertrain_bearing", "20MnCr5 / 42CrMo4", 1, nc, 118.0, "CNC Hob + Grind", "Custom", "Matched QDD backdrivability")
     add("QDC-255", m, "EM Motor", "Frameless Outrunner Stator+Rotor Pair", "electronics_em", "Si-Steel + Cu + N52SH", 1, nc, 195.0, "Assembly", "Custom", "12-slot concentrated")
     add("QDC-256", m, "Driver & Cover", "JointRing-6L Compact FOC PCB", "electronics_em", "6L FR-4 TG170 ENIG", 1, nc, 32.0, "SMT", "Custom EDA", "56 PDN caps, TC2030, IMU")
@@ -268,12 +268,12 @@ def _build_all_parts() -> list[PartLine]:
     add("THG-302", m, "Lower Clevis", "CNC Knee-Mating Clevis Yoke (PCD 68)", "cnc_structural", "Al 7075-T651", 1, 2, 124.0, "5-Axis CNC", "Custom", "Mates ASM-200A knee")
     add("THG-303", m, "Galvanic Isolation", "G10/GFRP Galvanic Barrier Sleeve (0.5 mm)", "composite_link", "FR-4 / G10 Epoxy-Glass", 2, 2, 8.5, "CNC Turn", "Custom", "Breaks CFRP↔Al SCE corrosion!")
     add("THG-304", m, "Telescope Strut", "Aero-Oval Outer Tube (36×28, w=3.2)", "composite_link", "CFRP T700/Epoxy QI", 1, 2, 148.0, "Autoclave Wrap", "Custom", "SF_fatigue > 3.0 @ 10^7 cyc")
-    add("THG-305", m, "Telescope Strut", "Keyed Inner Slider (3.5 mm wall, 10 Detent Holes)", "cnc_structural", "Ti-6Al-4V Grade 5", 1, 2, 246.0, "CNC Mill + Turn", "Custom", "Infinite 10^7 fatigue SF=2.39, static SF=6.84")
+    add("THG-305", m, "Telescope Strut", "Keyed Inner Slider (3.5 mm wall, Y-axis Holes)", "cnc_structural", "Ti-6Al-4V Grade 5", 1, 2, 246.0, "CNC Mill + Turn", "Custom", "Sag 10^7 SF=2.36 / Cor 10^7 SF=3.61")
     add("THG-306", m, "Telescope Strut", "Flush Side Cable Raceway Cover Plate", "molded_shell", "UL 94 V-0 PC/ABS", 1, 2, 22.0, "Injection Mold", "Custom", "Hides EtherCAT/48V trunk")
     add("THG-307", m, "Clamp Mechanism", "Teal Anodized Split-Clamp Locking Collar", "cnc_structural", "Al 7075-T651 Teal Anod.", 1, 2, 56.0, "5-Axis CNC", "Custom", "Uniform friction clamp")
     add("THG-308", m, "Clamp Mechanism", "Quick-Release Spring Detent Pin Ø6", "safety_compliance", "17-4PH H900 SS", 1, 2, 24.0, "COTS", "JW Winco", "Double-shear SF 27.4×")
     add("THG-309", m, "Clamp Mechanism", "Ergonomic Cam-Lock Lever + Bushing", "cnc_structural", "Al 6061-T6 + Brass Bush", 1, 2, 34.0, "CNC Mill", "Custom", "Secondary tool-less lock")
-    add("THG-310", m, "Ergonomic Cuff", "Contoured Curved Thigh Cuff Shell", "molded_shell", "PA12-CF30 (UL 94 V-0)", 1, 2, 145.0, "Injection Mold", "Custom", "Open front quick-donning")
+    add("THG-310", m, "Ergonomic Cuff", "Contoured Thigh Cuff Shell (H=120, 200°) + ±15mm ICR Slider", "molded_shell", "PA12-CF30 (UL 94 V-0)", 1, 2, 225.0, "Injection Mold", "Custom", "p_cyc=17.1 kPa, p_pk=25.7 kPa")
     add("THG-311", m, "Ergonomic Cuff", "Breathable Skin-Contact Liner Pad", "seal_elastomer", "USP Class VI TPU + Silicone", 1, 2, 74.0, "Compression Mold", "ISO 10993 Certified", "Washable hygienic liner")
     add("THG-312", m, "Ergonomic Cuff", "Boa-Style Ratchet Dial + Coated Lace", "safety_compliance", "PA + SS Wire", 1, 2, 26.0, "COTS", "BOA / Li2", "Uniform circumferential tension")
     # Thigh Fasteners
@@ -294,10 +294,10 @@ def _build_all_parts() -> list[PartLine]:
     add("SHK-402", m, "Lower Clevis", "CNC Ankle Stirrup Clevis (PCD 42)", "cnc_structural", "Al 7075-T651", 1, 2, 82.0, "5-Axis CNC", "Custom", "Mates ASM-200B ankle")
     add("SHK-403", m, "Galvanic Isolation", "G10/GFRP Galvanic Barrier Sleeve (0.5 mm)", "composite_link", "FR-4 / G10 Epoxy-Glass", 2, 2, 6.8, "CNC Turn", "Custom", "Zero CFRP↔Al direct contact")
     add("SHK-404", m, "Telescope Strut", "Oval Shank Outer Tube (32×25, w=3.0)", "composite_link", "CFRP T700/Epoxy QI", 1, 2, 118.0, "Autoclave Wrap", "Custom", "Minimal swing-leg inertia")
-    add("SHK-405", m, "Telescope Strut", "Keyed Shank Inner Slider (3.5 mm wall, 12 Detent Holes)", "cnc_structural", "Ti-6Al-4V Grade 5", 1, 2, 217.0, "CNC Mill + Turn", "Custom", "Infinite 10^7 fatigue SF=2.02, static SF=5.65")
+    add("SHK-405", m, "Telescope Strut", "Keyed Shank Inner Slider (3.5 mm wall, Y-axis Holes)", "cnc_structural", "Ti-6Al-4V Grade 5", 1, 2, 217.0, "CNC Mill + Turn", "Custom", "Sag 10^7 SF=1.97 / Cor 10^7 SF=3.22")
     add("SHK-406", m, "Clamp Mechanism", "Teal Anodized Split-Clamp Collar + Cam", "cnc_structural", "Al 7075-T651 Teal Anod.", 1, 2, 48.0, "5-Axis CNC", "Custom", "Secondary friction clamp")
     add("SHK-407", m, "Clamp Mechanism", "Quick-Release Spring Detent Pin Ø6", "safety_compliance", "17-4PH H900 SS", 1, 2, 24.0, "COTS", "JW Winco", "10 mm index pitch")
-    add("SHK-408", m, "Tibia Cuff", "Contoured Tibia Cuff Shell + Boa Dial", "molded_shell", "PA12-CF30 (UL 94 V-0)", 1, 2, 112.0, "Injection Mold", "Custom", "Slim profile, zero calf rub")
+    add("SHK-408", m, "Tibia Cuff", "Contoured Tibia Cuff (H=115, 200°, 35mm CPN clr) + ±15mm ICR", "molded_shell", "PA12-CF30 (UL 94 V-0)", 1, 2, 185.0, "Injection Mold", "Custom", "p_cyc=19.5 kPa, p_pk=30.1 kPa")
     add("SHK-409", m, "Tibia Cuff", "Breathable Tibia Skin-Contact Pad", "seal_elastomer", "USP Class VI TPU + Silicone", 1, 2, 56.0, "Compression Mold", "ISO 10993 Certified", "Skin-contact compliant")
     add("SHK-410", m, "Cable Mgmt", "Snap-In Internal Cable Clip (PA66)", "molded_shell", "UL 94 V-0 PA66", 4, 2, 1.8, "Injection Mold", "HellermannTyton", "Zero external snagging")
     # Shank Fasteners
@@ -313,7 +313,7 @@ def _build_all_parts() -> list[PartLine]:
     # =========================================================================
     m = "ASM-500"
     add("FT-501", m, "Structure", "CFRP T700 Leaf-Spring AFO Sole (275×100)", "composite_link", "CFRP T700/Epoxy", 1, 2, 138.0, "Autoclave Cure", "Custom", "Energy return push-off")
-    add("FT-502", m, "Structure", "Ti-6Al-4V Reinforced L-Yoke & Clevis (8.5/12/10.5 mm, 2×M6 @28)", "cnc_structural", "Ti-6Al-4V Grade 5", 1, 2, 244.0, "5-Axis CNC", "Custom", "2.5×BW SF ≥ 3.50 (saddle/mast/clevis/M6)")
+    add("FT-502", m, "Structure", "Ti-6Al-4V Coronal-Safe L-Yoke & Clevis (11/12/12.5 mm, 2×M6 @28)", "cnc_structural", "Ti-6Al-4V Grade 5", 1, 2, 295.0, "5-Axis CNC", "Custom", "20° inv/ev 212.5 Nm SF ≥ 3.34")
     add("FT-503", m, "Structure", "G10/GFRP Galvanic Shim Plate", "composite_link", "FR-4 / G10", 2, 2, 4.2, "Waterjet", "Custom", "Isolates sole from Ti/Al")
     add("FT-504", m, "GRF Sensing", "Compact Shear-Beam Load-Cell Puck", "electronics_em", "17-4PH + Strain Gauge", 4, 2, 18.0, "COTS", "TE / Futek Class", "4-pt CoP & GRF sensing")
     add("FT-505", m, "GRF Sensing", "Sealed FootGRF-4L Aluminum Pod + PCB", "electronics_em", "4L FR-4 + Al 6061 Pod", 1, 2, 54.0, "SMT + CNC", "Custom EDA", "20 PDN caps, TC2030, IMU")

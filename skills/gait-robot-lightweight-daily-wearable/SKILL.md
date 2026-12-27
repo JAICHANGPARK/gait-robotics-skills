@@ -62,6 +62,8 @@ All scripts use **Python 3 standard library only**.
 - [ ] **Self-Donning & Washability:** One-hand quick-release buckling in `< 60 s`; removable skin-contact liners.
 - [ ] **Acoustic & Thermal Comfort:** `< 45–50 dBA` at 1 m (`PWM ≥ 24 kHz`); skin-contact surface `≤ 41°C`.
 - [ ] **No-Power Transparency:** Backdrivable unpowered feel (or instant zero-tension cable release on fault).
+- [ ] **Weight-Bearing Contraindication (MANDATORY):** Daily-assist wearables (`GaitLite-W1` class) are **NOT weight-bearing frames** — explicitly prohibit use by complete-SCI or severe unilateral-collapse patients requiring full body-weight support.
+- [ ] **ANSUR II Adult Hip Fit & Ergonomics:** Inner hip breadth adjustable across **`330–410 mm` (`325–415+ mm`)**, cuff/paddle pressure `≤ 25 kPa` cyclic / `≤ 35 kPa` peak (`gait-robot-design-blender/scripts/biomechanics_ergonomics_auditor.py`).
 - [ ] **Lateral Bump Impact & Real Abduction Hinge:** Survive accidental `150 N` (`33 Nm`) lateral thigh-cuff bump with **`SF ≥ 2.5`**, and include a **real through-bored articulating coronal abduction hinge** (never decorative caps) — verify with `gait-robot-design-blender/scripts/structural_fracture_fatigue_auditor.py`.
 - [ ] **No 3D-Printed Thermoplastics in Load Paths:** Restrict `PLA`/`PETG`/`ABS`/SLA resin/unreinforced `PA12` to non-structural covers/pads; CNC `Al 7075`/`Ti-6Al-4V` or molded `CFRP` for load-bearing wings, blades, and sliders.
 - [ ] **Compliance Track:** Align personal-care/daily-assist devices with **ISO 13482** (and **IEC 80601-2-78** if marketed as a medical rehabilitation device).

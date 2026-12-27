@@ -323,8 +323,107 @@ def audit_lightweight_lateral_impact(
     }
 
 
+def audit_asymmetric_coronal_lean(
+    thigh_outer_w_mm: float,
+    thigh_outer_h_mm: float,
+    thigh_wall_mm: float,
+    shank_outer_w_mm: float,
+    shank_outer_h_mm: float,
+    shank_wall_mm: float,
+    slider_material: str,
+    detent_hole_axis: str,
+    hip_crb_c0_kn: float,
+    hip_crb_dp_mm: float,
+    ankle_crb_c0_kn: float,
+    ankle_crb_dp_mm: float,
+    ankle_saddle_w_mm: float,
+    ankle_saddle_t_mm: float,
+    ankle_clevis_net_w_mm: float,
+    ankle_clevis_t_mm: float,
+    ankle_material: str = "Ti_6Al_4V",
+    stumble_force_n: float = 2500.0,
+    hip_coronal_collapse_nm: float = 400.0,
+    thigh_coronal_collapse_nm: float = 300.0,
+    thigh_coronal_cyclic_nm: float = 150.0,
+    shank_coronal_collapse_nm: float = 250.0,
+    shank_coronal_cyclic_nm: float = 120.0,
+    ankle_inv_ev_nm: float = 212.5,
+    is_weight_bearing: bool = True,
+    patient_requires_unilateral_weight_support: bool = True,
+    min_sf_static: float = 2.5,
+    min_sf_fatigue: float = 1.5,
+) -> Dict[str, Any]:
+    """Audit 100% single-leg left/right leaning (coronal collapse, hole axis, CRB C0, ankle inv/ev)."""
+    smat = MATERIALS[slider_material]
+    amat = MATERIALS[ankle_material]
+    hole_on_neutral_axis = detent_hole_axis.strip().upper() == "Y"
+
+    _, iw_t, _ = _stadium_section(thigh_outer_w_mm, thigh_outer_h_mm, thigh_wall_mm)
+    _, iw_s, _ = _stadium_section(shank_outer_w_mm, shank_outer_h_mm, shank_wall_mm)
+
+    if hole_on_neutral_axis:
+        net_t, kf_t = 1.0, 1.15
+        net_s, kf_s = 1.0, 1.15
+    else:
+        net_t, kf_t = 0.65, 2.40
+        net_s, kf_s = 0.60, 2.40
+
+    sig_t_pk = ((thigh_coronal_collapse_nm * 1000.0) * (thigh_outer_w_mm / 2.0) / iw_t) / net_t
+    sig_t_fat = ((thigh_coronal_cyclic_nm * 1000.0) * (thigh_outer_w_mm / 2.0) / iw_t) / net_t * kf_t
+    sig_s_pk = ((shank_coronal_collapse_nm * 1000.0) * (shank_outer_w_mm / 2.0) / iw_s) / net_s
+    sig_s_fat = ((shank_coronal_cyclic_nm * 1000.0) * (shank_outer_w_mm / 2.0) / iw_s) / net_s * kf_s
+
+    sf_thigh_cor_pk = smat["Sy"] / sig_t_pk
+    sf_thigh_cor_fat = smat["Sf_1e7"] / sig_t_fat
+    sf_shank_cor_pk = smat["Sy"] / sig_s_pk
+    sf_shank_cor_fat = smat["Sf_1e7"] / sig_s_fat
+
+    p0_hip_kn = (stumble_force_n + 2.0 * (hip_coronal_collapse_nm * 1000.0) / hip_crb_dp_mm) / 1000.0
+    p0_ank_kn = (stumble_force_n + 2.0 * (ankle_inv_ev_nm * 1000.0) / ankle_crb_dp_mm) / 1000.0
+    sf_hip_crb = hip_crb_c0_kn / p0_hip_kn
+    sf_ank_crb = ankle_crb_c0_kn / p0_ank_kn
+
+    sig_sad_inv = ((ankle_inv_ev_nm * 1000.0) * (ankle_saddle_t_mm / 2.0)) / _rect_I(ankle_saddle_w_mm, ankle_saddle_t_mm)
+    sig_clv_inv = ((ankle_inv_ev_nm * 1000.0) * (ankle_clevis_t_mm / 2.0)) / _rect_I(ankle_clevis_net_w_mm, ankle_clevis_t_mm)
+    sf_sad_inv = amat["Sy"] / sig_sad_inv
+    sf_clv_inv = amat["Sy"] / sig_clv_inv
+
+    weight_support_ok = (not patient_requires_unilateral_weight_support) or bool(is_weight_bearing)
+
+    checks = {
+        "detent_hole_neutral_axis_ok": hole_on_neutral_axis,
+        "thigh_coronal_static_ok": sf_thigh_cor_pk >= min_sf_static,
+        "thigh_coronal_fatigue_ok": sf_thigh_cor_fat >= min_sf_fatigue,
+        "shank_coronal_static_ok": sf_shank_cor_pk >= min_sf_static,
+        "shank_coronal_fatigue_ok": sf_shank_cor_fat >= min_sf_fatigue,
+        "hip_crb_c0_ok": sf_hip_crb >= min_sf_static,
+        "ankle_crb_c0_ok": sf_ank_crb >= min_sf_static,
+        "ankle_saddle_inv_ok": sf_sad_inv >= min_sf_static,
+        "ankle_clevis_inv_ok": sf_clv_inv >= min_sf_static,
+        "weight_bearing_indication_ok": weight_support_ok,
+    }
+    return {
+        "gate": "asymmetric_coronal_lean",
+        "detent_hole_axis": detent_hole_axis.upper(),
+        "thigh_coronal_sf_static": round(sf_thigh_cor_pk, 2),
+        "thigh_coronal_sf_fatigue": round(sf_thigh_cor_fat, 2),
+        "shank_coronal_sf_static": round(sf_shank_cor_pk, 2),
+        "shank_coronal_sf_fatigue": round(sf_shank_cor_fat, 2),
+        "hip_crb_p0_kn": round(p0_hip_kn, 2),
+        "hip_crb_sf_c0": round(sf_hip_crb, 2),
+        "ankle_crb_p0_kn": round(p0_ank_kn, 2),
+        "ankle_crb_sf_c0": round(sf_ank_crb, 2),
+        "ankle_saddle_inv_sf": round(sf_sad_inv, 2),
+        "ankle_clevis_inv_sf": round(sf_clv_inv, 2),
+        "weight_bearing_indication_ok": weight_support_ok,
+        "checks": checks,
+        "failed_checks": [k for k, v in checks.items() if not v],
+        "passed": all(checks.values()),
+    }
+
+
 def run_demo() -> Dict[str, Any]:
-    """Compare BEFORE (Rev 4.0 vulnerable) vs AFTER (Rev 5.0 reinforced) audits."""
+    """Compare BEFORE (Rev 4.0/5.0 vulnerable) vs AFTER (Rev 6.0 reinforced) audits."""
     before = {
         "materials": check_load_bearing_materials({
             "FT_502A": "Ti_6Al_4V",
@@ -357,6 +456,15 @@ def run_demo() -> Dict[str, Any]:
             bridge_w_mm=16.0, bridge_t_mm=6.0,
             slider_w_mm=19.0, slider_t_mm=6.0,
             material="Al_7075_T651", has_real_abduction_hinge=False,
+        ),
+        "asymmetric_coronal": audit_asymmetric_coronal_lean(
+            thigh_outer_w_mm=29.2, thigh_outer_h_mm=21.2, thigh_wall_mm=3.5,
+            shank_outer_w_mm=25.4, shank_outer_h_mm=18.4, shank_wall_mm=3.5,
+            slider_material="Ti_6Al_4V", detent_hole_axis="X",
+            hip_crb_c0_kn=24.3, hip_crb_dp_mm=75.0,
+            ankle_crb_c0_kn=11.5, ankle_crb_dp_mm=45.0,
+            ankle_saddle_w_mm=38.0, ankle_saddle_t_mm=8.5,
+            ankle_clevis_net_w_mm=29.4, ankle_clevis_t_mm=10.5,
         ),
     }
     after = {
@@ -393,6 +501,15 @@ def run_demo() -> Dict[str, Any]:
             bridge_w_mm=22.0, bridge_t_mm=9.5,
             slider_w_mm=19.0, slider_t_mm=9.0,
             material="Al_7075_T651", has_real_abduction_hinge=True,
+        ),
+        "asymmetric_coronal": audit_asymmetric_coronal_lean(
+            thigh_outer_w_mm=29.2, thigh_outer_h_mm=21.2, thigh_wall_mm=3.5,
+            shank_outer_w_mm=25.4, shank_outer_h_mm=18.4, shank_wall_mm=3.5,
+            slider_material="Ti_6Al_4V", detent_hole_axis="Y",
+            hip_crb_c0_kn=42.1, hip_crb_dp_mm=96.0,
+            ankle_crb_c0_kn=24.3, ankle_crb_dp_mm=75.0,
+            ankle_saddle_w_mm=40.0, ankle_saddle_t_mm=11.0,
+            ankle_clevis_net_w_mm=31.4, ankle_clevis_t_mm=12.5,
         ),
     }
     return {
