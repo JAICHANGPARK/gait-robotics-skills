@@ -45,7 +45,7 @@
   <img src="assets/demo_wearable_clinical_rehab.gif" alt="102 kg Wearable 12-DOF Clinical Rehab Exoskeleton Simulation with Spotter Therapists" width="860" />
 </p>
 <p align="center">
-  <sub><strong>Built end-to-end with this skill suite</strong>: Product-grade Blender PBR wearable exoskeleton + left/right accompanying physical therapists + full clinical workflow (<strong>Seated Donning → Sit-to-Stand → Squat Strength Training → Stand-to-Sit → Clinical ZMP 4-Rocker Gait Training</strong>: <code>48–51 spm</code> · <code>41.4–41.6 cm</code> step · <code>45–47%</code> double support · <code>58.5°</code> knee · <code>−14.5°</code> hip ext · <code>≤ 6.8°</code> tilt) + live 3D COM/foot trails &amp; telemetry (<a href="assets/demo_mujoco_3d_sim.gif"><strong>Unobstructed Side-3/4 Gait GIF</strong></a>).</sub>
+  <sub><strong>Built end-to-end with this skill suite</strong>: <strong>Real Rev 6.0 OpenCASCADE B-Rep CAD mounted 1:1 in MuJoCo (<code>ASM-100..500</code>, 73 OBJs)</strong> + left/right accompanying physical therapists + full clinical workflow (<strong>Seated Donning → Sit-to-Stand → Squat Strength Training → Stand-to-Sit → Clinical ZMP 4-Rocker Gait Training</strong>: <code>48–51 spm</code> · <code>41.4–41.6 cm</code> step · <code>45–47%</code> double support · <code>58.5°</code> knee · <code>−14.5°</code> hip ext · <code>≤ 6.8°</code> tilt) + live 3D COM/foot trails &amp; telemetry (<a href="assets/demo_mujoco_3d_sim.gif"><strong>Unobstructed Side-3/4 Gait GIF</strong></a>).</sub>
 </p>
 
 <p align="center">

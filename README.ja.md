@@ -45,7 +45,7 @@
   <img src="assets/demo_wearable_clinical_rehab.gif" alt="102 kg 装着型 12-DOF 臨床リハビリ外骨格 + 左右理学療法士介助 3D シミュレーション" width="860" />
 </p>
 <p align="center">
-  <sub><strong>本スキルスイートでここまで本格的な 3D 臨床シミュレーションを構築できます</strong>：Blender PBR 装着型外骨格 + <strong>左右の理学療法士による介助同行</strong> + 全臨床フロー（<strong>着座装着 → 起立 → スクワット筋力訓練 → 着座 → 臨床 ZMP 4-ロッカー歩行訓練</strong>：<code>48–51 spm</code>・歩幅 <code>41.4–41.6 cm</code>・両脚支持 <code>45–47%</code>・膝屈曲 <code>58.5°</code>・股関節伸展 <code>−14.5°</code>・体幹傾斜 <code>≤ 6.8°</code>）+ リアルタイム 3D 軌跡・GRF グラフ（<a href="assets/demo_mujoco_3d_sim.gif"><strong>側面 3/4 歩行クローズアップ GIF</strong></a>）。</sub>
+  <sub><strong>本スキルスイートでここまで本格的な 3D 臨床シミュレーションを構築できます</strong>：<strong>実 Rev 6.0 OpenCASCADE B-Rep CAD を MuJoCo へ 1:1 搭載（<code>ASM-100..500</code>・OBJ 73種）</strong> + <strong>左右の理学療法士による介助同行</strong> + 全臨床フロー（<strong>着座装着 → 起立 → スクワット筋力訓練 → 着座 → 臨床 ZMP 4-ロッカー歩行訓練</strong>：<code>48–51 spm</code>・歩幅 <code>41.4–41.6 cm</code>・両脚支持 <code>45–47%</code>・膝屈曲 <code>58.5°</code>・股関節伸展 <code>−14.5°</code>・体幹傾斜 <code>≤ 6.8°</code>）+ リアルタイム 3D 軌跡・GRF グラフ（<a href="assets/demo_mujoco_3d_sim.gif"><strong>側面 3/4 歩行クローズアップ GIF</strong></a>）。</sub>
 </p>
 
 <p align="center">
