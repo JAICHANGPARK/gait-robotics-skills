@@ -965,7 +965,12 @@ def build_myolegs_rev61_model(
             fromto=[0.0, 0.195, 0.295, 0.0, 0.195, 1.35],
             size=[0.0045, 0.0, 0.0], mass=0.0, rgba=c_tether, contype=0, conaffinity=0,
         )
-        _attach_realcad_group(exo_pel, "realcad_pelvis", [0.0, 0.056, -0.055], [0.90, 0.90, 0.90])
+        _attach_realcad_group(
+            exo_pel,
+            "realcad_pelvis",
+            [0.0, float(hip_r[1] - pelvis_p[1]), float(hip_r[2] - pelvis_p[2])],
+            [0.90, 0.90, 0.90],
+        )
         _add_wrap_ring(exo_pel, [0.0, 0.068, 0.018], 0.170, "world_z", 0.024, c_liner, n_seg=16, mass=0.037, ry=0.122)
         _add_wrap_ring(exo_pel, [0.0, 0.068, 0.018], 0.177, "world_z", 0.010, c_strap, n_seg=16, mass=0.0, ry=0.128)
         exo_pel.add_geom(

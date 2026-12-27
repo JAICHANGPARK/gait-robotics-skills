@@ -49,6 +49,18 @@ class TestBiomechanicsErgonomicsAuditor(unittest.TestCase):
         self.assertTrue(bio.audit_electrical_patient_safety(True, True, True, is_weight_bearing=False)["passed"])
         self.assertFalse(bio.audit_electrical_patient_safety(False, True, True, is_weight_bearing=True)["passed"])
 
+    def test_pelvic_hip_coaxial_carch(self) -> None:
+        missing = bio.audit_pelvic_hip_coaxial_carch(0.0, 20.0, 56.0, 16.0)
+        self.assertFalse(missing["passed"])
+        self.assertIn("anterior_reach_coaxial_ok", missing["failed_checks"])
+        thin = bio.audit_pelvic_hip_coaxial_carch(95.0, 20.0, 28.0, 8.0)
+        self.assertFalse(thin["passed"])
+        self.assertIn("carch_static_sf_ok", thin["failed_checks"])
+        ok = bio.audit_pelvic_hip_coaxial_carch(95.0, 20.0, 56.0, 16.0)
+        self.assertTrue(ok["passed"], ok["failed_checks"])
+        self.assertGreaterEqual(ok["sf_static"], 10.0)
+        self.assertGreaterEqual(ok["sf_fatigue"], 4.0)
+
     def test_demo_before_fails_after_passes(self) -> None:
         d = bio.run_demo()
         self.assertFalse(d["before_all_ok"])

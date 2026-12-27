@@ -143,10 +143,51 @@ for sx in (-1, 1):
             )
         extrude(amount=10.2)
     add_part(wcam.part, f"PEL_107_Width_Cam_Lever_{side}", C_EPDM)
-    # Hip Actuator Mounting Flange centered on 16mm arm at Y=-44.6 mm (X=sx*184.1 mm)
+    # PEL_102B Forward Wrap-Around Pelvic C-Arch (Al 7075-T651, 56x16 mm iliac beam)
+    # Bridges rear width arm (Y=-36.5 mm) anteriorly +95 mm past lumbar pad (Y=+21.6 mm)
+    # directly to the patient Greater Trochanter hip axis (Y_HIP=+116.6 mm, Z=0.0 mm).
+    # Clear of PEL_108 shell (|X|<=150 mm) by 18.0 mm; inner clear breadth = 336 mm (ANSUR II).
+    y_hip = 116.6
+    with BuildPart() as carch:
+        with BuildSketch(Plane.YZ.offset(sx * 168.0)):
+            # Rear elbow + anterior iliac beam wrapping forward to hip boss center
+            Polygon(
+                (-36.5, -34.0),
+                (-10.0, -28.0),
+                (y_hip, -28.0),
+                (y_hip,  28.0),
+                (-10.0,  28.0),
+                (-36.5,  34.0),
+                align=None,
+            )
+            with Locations((y_hip, 0.0)):
+                Circle(radius=43.0)
+            with Locations((y_hip, 0.0)):
+                Circle(radius=16.0, mode=Mode.SUBTRACT)
+            for oy_slot in (12.0, 50.0):
+                with Locations((oy_slot, 0.0)):
+                    RectangleRounded(26.0, 20.0, radius=6.0, mode=Mode.SUBTRACT)
+        extrude(amount=sx * 16.0)
+        # 6x M5 clearance holes on PCD 68 mm matching PEL_103 flange
+        for k in range(6):
+            a = k * 60.0
+            with BuildSketch(Plane.YZ.offset(sx * 167.8)):
+                with Locations((y_hip + 34.0 * math.cos(math.radians(a)), 34.0 * math.sin(math.radians(a)))):
+                    Circle(radius=2.75)
+            extrude(amount=sx * 16.6, mode=Mode.SUBTRACT)
+    add_part(carch.part, f"PEL_102B_Forward_Hip_CArch_{side}", C_ALU)
+
+    # 2x M6 Gr 12.9 Elbow Coupling Bolts tying PEL_102 rear face -> PEL_102B C-Arch
+    for bi, bz_e in enumerate((-18.0, 18.0), 1):
+        with BuildPart() as eb:
+            with Locations((sx * 176.0, -52.8, bz_e)):
+                Cylinder(5.0, 6.0, rotation=(90, 0, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
+        add_part(eb.part, f"FST_P16_CArch_Elbow_M6_{side}_{bi}", C_BOLT)
+
+    # Hip Actuator Mounting Flange coaxial with Greater Trochanter (Y=+116.6 mm, X=sx*184.1 mm)
     with BuildPart() as hfl:
         with BuildSketch(Plane.YZ.offset(sx * 184.1)):
-            with Locations((-44.6, 0.0)):
+            with Locations((y_hip, 0.0)):
                 Circle(radius=43.0)
                 Circle(radius=16.0, mode=Mode.SUBTRACT)
         extrude(amount=sx * 10.0)
@@ -154,18 +195,18 @@ for sx in (-1, 1):
         for k in range(6):
             a = k * 60.0
             with BuildSketch(Plane.YZ.offset(sx * 183.9)):
-                with Locations((-44.6 + 34.0 * math.cos(math.radians(a)), 34.0 * math.sin(math.radians(a)))):
+                with Locations((y_hip + 34.0 * math.cos(math.radians(a)), 34.0 * math.sin(math.radians(a)))):
                     Circle(radius=2.75)
             extrude(amount=sx * 10.6, mode=Mode.SUBTRACT)
     add_part(hfl.part, f"PEL_103_Hip_Flange_PCD68_{side}", C_ALU_DARK)
 
-    # PEL_103B Fore-Aft (AP, Y-axis ±20 mm) Slotted Hip Alignment Slider Block
+    # PEL_103B Fore-Aft (AP, Y-axis ±20 mm) Slotted Hip Alignment Slider Block (clear above R=43 boss)
     with BuildPart() as ap_sl:
-        with BuildSketch(Plane.XY.offset(37.5)):
-            with Locations((sx * 176.25, -44.6)):
+        with BuildSketch(Plane.XY.offset(44.0)):
+            with Locations((sx * 176.0, y_hip)):
                 RectangleRounded(14.5, 28.0, radius=2.5)
             for oy in (-10.0, -5.0, 0.0, 5.0, 10.0):
-                with Locations((sx * 176.25, -44.6 + oy)):
+                with Locations((sx * 176.0, y_hip + oy)):
                     Circle(radius=2.0, mode=Mode.SUBTRACT)
         extrude(amount=6.0)
     add_part(ap_sl.part, f"PEL_103B_AP_Slider_{side}", C_TEAL)
@@ -173,12 +214,12 @@ for sx in (-1, 1):
     # PEL_103C Hip Abduction/Adduction Clevis Bracket (±15° coronal yoke ears above/below PEL_103 Ø86 flange)
     for zi, sz_e in enumerate((1.0, -1.0), 1):
         with BuildPart() as abd:
-            with Locations((sx * 189.0, -44.6, sz_e * 47.1)):
+            with Locations((sx * 189.0, y_hip, sz_e * 47.1)):
                 Box(8.8, 16.0, 7.8, align=(Align.CENTER, Align.CENTER, Align.CENTER))
         add_part(abd.part, f"PEL_103C_Abd_Clevis_{side}_{zi}", C_TEAL)
     for k in range(6):
         a = k * 60.0
-        by = -44.6 + 34.0 * math.cos(math.radians(a))
+        by = y_hip + 34.0 * math.cos(math.radians(a))
         bz = 34.0 * math.sin(math.radians(a))
         with BuildPart() as hb:
             with Locations((sx * 194.2, by, bz)):

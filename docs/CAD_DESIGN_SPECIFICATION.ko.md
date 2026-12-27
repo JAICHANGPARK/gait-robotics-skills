@@ -21,7 +21,7 @@
 ### 1.2 OpenCASCADE B-Rep `.STEP` 5대 모듈 무간섭 검증 결과
 | 모듈 ID | B-Rep `.STEP` 파일 | 솔리드 수 | 면 수 | 유효성 (`valid`) | 간섭 검증 범위 | 충돌 쌍 | 체적 (mm³) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`ASM-100`** | `asm100_pelvis_chassis_shell.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm100_pelvis_chassis_shell.step`) | **113** | 856 | `True` | `HGR15R` + `16 mm` 암 + `15S4P` + **`PEL-125/126`** | **0** | `2.6 MB` |
+| **`ASM-100`** | `asm100_pelvis_chassis_shell.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm100_pelvis_chassis_shell.step`) | **124** | 900+ | `True` | `HGR15R` + `16 mm` 암 + **`PEL-102B` `95 mm` 전방 C-아치** + `15S4P` + **`PEL-125/126`** | **0** | `3.2 MB` |
 | **`ASM-200A`** | `asm200_qdd_joint_actuator.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm200_qdd_joint_actuator.step`) | **108** | 1,892 | `True` | 2단 `9.75:1` / **`THK RB8016` (eBOM; STEP은 `OD94/RB6013`)** | **0** | `6,943.8 KB` |
 | **`ASM-300`** | `asm300_thigh_telescoping_module.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm300_thigh_telescoping_module.step`) | **46** | 289 | `True` | **`Ti-6Al-4V` `3.5 mm`, Y축 홀, `120 mm` 커프, `±15 mm` ICR** | **0** | `2,010+ KB` |
 | **`ASM-400`** | `asm400_shank_telescoping_module.step` (`$SCRATCH/heavy-sci-100kg-robot/hardware/brep_assemblies/asm400_shank_telescoping_module.step`) | **48** | 305 | `True` | **`Ti-6Al-4V` `3.5 mm`, Y축 홀, `115 mm` 커프, `±15 mm` ICR** | **0** | `2,200+ KB` |
@@ -57,6 +57,7 @@
   - **4× 플랜지 캐리지(`PEL_105`)**: 좌/우 각 `2`개씩 상·하 레일을 잡아 골반 굽힘 모멘트(`420 Nm` 피크)를 우력(couple)으로 분산 지지.
   - **5 mm 인덱스 래크(`PEL_107`)**: 상단 황동 래크 바(`21`개 홀, `Ø2.9 mm`, `10 mm` 표기 × 좌우 `5 mm` 대칭 증분).
   - **분할 클램프 칼라(`PEL_106`) + 오렌지 캠 레버(`PEL_107_Width_Cam_Lever`)**: 좌/우 신축 암(`PEL_102`) 외곽에 `0.2 mm` 간극으로 감싸는 클램핑 칼라; 쉘 측면 `16×136 mm` 패스스루 슬롯을 통해 백팩 하우징과 간섭 없이 `310–430 mm` 이동.
+  - **전방 랩어라운드 골반 C-아치 (`PEL-102B_Forward_Hip_CArch_{L,R}`, Rev 6.2 필수 수정)**: 기존 후방 폭조절 암(`PEL-102`, `Y = -36.6 mm`) 끝에 `PEL-103` 플랜지가 직결되어 인체 고관절(대전자)보다 `~95 mm` 후방에 떠 있던 결함을 해결. `Al 7075-T651` `56×16 mm` 일리악 빔(`W_z = 8,363 mm³`, `SF_stat = 14.5× / SF_fat = 4.6× @ 290 Nm`)이 `Y = -36.5 → +116.6 mm`(요추 패드 전면 대비 **`+95.0 mm` 전방**, 백팩 외곽 대비 `18.0 mm` 이격, 내폭 `336 mm`)까지 감싸 내려와 `PEL-103` `PCD Ø68` 플랜지와 좌/우 고관절 QDD 모터를 **대전자 회전축에 동축 직결**(`FST-P16` `2×M6` 엘보 체결, `PEL-103B` `±20 mm` AP 슬라이더 유지, `124/124 valid=True`, 간섭 `0.0 mm³`).
   - **요추 깊이 조절**: 환자 접촉부 `ISO 10993` 통기성 패드(`PEL_113`)와 내부 쉘(`PEL_109`) 사이 `5 / 10 / 15 mm` 스냅 심(`±15 mm`).
 - **공차 및 조립 기준**: 레일 평행도 `≤ 0.02 mm / 244 mm`, 슬라이딩 맞춤 `ISO 286 H7/g6`, `M3` 레일 체결 토크 `2.15 Nm` (`Nord-Lock X3`).
 - **무공구 조절 절차**: ① 좌/우 오렌지 캠 레버 해제 → ② 황동 래크 눈금에 맞춰 양측 대칭 슬라이드(환자 장골능 폭 `+20 mm` 여유) → ③ 캠 레버 잠금 → ④ 측면 흔들림(play) `0 mm` 확인.

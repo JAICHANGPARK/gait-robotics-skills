@@ -124,6 +124,42 @@ def audit_physics_metabolic_and_thermal(
     }
 
 
+def audit_pelvic_hip_coaxial_carch(
+    lumbar_to_hip_reach_mm: float,
+    ap_adjustment_mm: float,
+    beam_height_mm: float,
+    beam_thickness_mm: float,
+    peak_sagittal_moment_nm: float = 290.0,
+    yield_mpa: float = 480.0,
+    endurance_mpa: float = 160.0,
+    kt_notch: float = 1.6,
+    req_min_reach_mm: float = 85.0,
+    req_max_reach_mm: float = 115.0,
+) -> Dict[str, Any]:
+    """Verify pelvic backpack wraps anteriorly via a C-arch so hip QDD is coaxial with Greater Trochanter."""
+    w_z_mm3 = (beam_thickness_mm * (beam_height_mm ** 2)) / 6.0
+    sigma_mpa = (peak_sagittal_moment_nm * 1000.0) / max(w_z_mm3, 1e-6)
+    sf_static = yield_mpa / max(sigma_mpa, 1e-6)
+    sf_fatigue = endurance_mpa / max(sigma_mpa * kt_notch * 0.5, 1e-6)
+    checks = {
+        "anterior_reach_coaxial_ok": req_min_reach_mm <= lumbar_to_hip_reach_mm <= req_max_reach_mm,
+        "ap_adjustment_ok": ap_adjustment_mm >= 15.0,
+        "carch_static_sf_ok": sf_static >= 2.5,
+        "carch_fatigue_sf_ok": sf_fatigue >= 1.5,
+    }
+    return {
+        "gate": "pelvic_hip_coaxial_carch",
+        "lumbar_to_hip_reach_mm": round(lumbar_to_hip_reach_mm, 1),
+        "ap_adjustment_mm": round(ap_adjustment_mm, 1),
+        "w_z_mm3": round(w_z_mm3, 1),
+        "sf_static": round(sf_static, 2),
+        "sf_fatigue": round(sf_fatigue, 2),
+        "checks": checks,
+        "failed_checks": [k for k, v in checks.items() if not v],
+        "passed": all(checks.values()),
+    }
+
+
 def audit_electrical_patient_safety(
     has_2xmopp_charger: bool,
     has_hardwired_sto: bool,
@@ -150,6 +186,7 @@ def run_demo() -> Dict[str, Any]:
         "exo_thigh_cuff": audit_cuff_skin_pressure("exo_thigh", 56.0, 84.0, 180.0, 444.0, 667.0),
         "exo_shank_cuff": audit_cuff_skin_pressure("exo_shank", 41.5, 74.0, 180.0, 361.0, 556.0),
         "exo_nerve_icr": audit_nerve_and_icr_alignment(22.0, 0.0, 15.0),
+        "exo_pelvis_carch": audit_pelvic_hip_coaxial_carch(0.0, 20.0, 56.0, 16.0),
         "gaitlite_hip_fit": audit_anthropometry_ansur2(296.0, 296.0),
         "gaitlite_paddle": audit_cuff_skin_pressure("gaitlite_thigh", 45.6, 50.0, 180.0, 67.0, 100.0),
         "gaitlite_ee": audit_electrical_patient_safety(True, True, has_non_wb_contraindication_label=False, is_weight_bearing=False),
@@ -159,6 +196,7 @@ def run_demo() -> Dict[str, Any]:
         "exo_thigh_cuff": audit_cuff_skin_pressure("exo_thigh", 62.0, 120.0, 200.0, 444.0, 667.0),
         "exo_shank_cuff": audit_cuff_skin_pressure("exo_shank", 46.0, 115.0, 200.0, 361.0, 556.0),
         "exo_nerve_icr": audit_nerve_and_icr_alignment(38.0, 15.0, 16.5),
+        "exo_pelvis_carch": audit_pelvic_hip_coaxial_carch(95.0, 20.0, 56.0, 16.0),
         "exo_physics": audit_physics_metabolic_and_thermal(7.19, 12.0, 9.0, 1.8, 39.2, 24.0, is_daily_assist=False),
         "exo_ee": audit_electrical_patient_safety(True, True, is_weight_bearing=True),
         "gaitlite_hip_fit": audit_anthropometry_ansur2(325.0, 415.0),

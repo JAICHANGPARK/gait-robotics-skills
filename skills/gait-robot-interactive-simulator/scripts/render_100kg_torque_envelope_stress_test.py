@@ -196,20 +196,20 @@ def _build_135kg_mjcf(
     asset_xml, gmap = _collect_realcad_assets(realcad_dir, tier_key)
     pal = _realcad_palette(tier_key)
 
-    pel_cad = _emit_group_geoms(gmap, "realcad_pelvis", "0 0 0.04", pal)
-    r_hip_cad = _emit_group_geoms(gmap, "realcad_right_hip_act", "0 0.008 0", pal)
-    r_th_cad = _emit_group_geoms(gmap, "realcad_right_thigh", "0 0.008 0", pal)
-    r_kn_cad = _emit_group_geoms(gmap, "realcad_right_knee_act", "0 0.008 0", pal)
-    r_sh_cad = _emit_group_geoms(gmap, "realcad_right_shank", "0 0.008 0", pal)
-    r_ak_cad = _emit_group_geoms(gmap, "realcad_right_ankle_act", "0 0.008 0", pal)
-    r_ft_cad = _emit_group_geoms(gmap, "realcad_right_foot", "0 0.008 0.006", pal)
+    pel_cad = _emit_group_geoms(gmap, "realcad_pelvis", "0 0 0", pal)
+    r_hip_cad = _emit_group_geoms(gmap, "realcad_right_hip_act", "0 -0.007 0", pal)
+    r_th_cad = _emit_group_geoms(gmap, "realcad_right_thigh", "0 -0.007 0", pal)
+    r_kn_cad = _emit_group_geoms(gmap, "realcad_right_knee_act", "0 -0.007 0", pal)
+    r_sh_cad = _emit_group_geoms(gmap, "realcad_right_shank", "0 -0.007 0", pal)
+    r_ak_cad = _emit_group_geoms(gmap, "realcad_right_ankle_act", "0 -0.007 0", pal)
+    r_ft_cad = _emit_group_geoms(gmap, "realcad_right_foot", "0 -0.007 0.006", pal)
 
-    l_hip_cad = _emit_group_geoms(gmap, "realcad_left_hip_act", "0 -0.008 0", pal)
-    l_th_cad = _emit_group_geoms(gmap, "realcad_left_thigh", "0 -0.008 0", pal)
-    l_kn_cad = _emit_group_geoms(gmap, "realcad_left_knee_act", "0 -0.008 0", pal)
-    l_sh_cad = _emit_group_geoms(gmap, "realcad_left_shank", "0 -0.008 0", pal)
-    l_ak_cad = _emit_group_geoms(gmap, "realcad_left_ankle_act", "0 -0.008 0", pal)
-    l_ft_cad = _emit_group_geoms(gmap, "realcad_left_foot", "0 -0.008 0.006", pal)
+    l_hip_cad = _emit_group_geoms(gmap, "realcad_left_hip_act", "0 0.007 0", pal)
+    l_th_cad = _emit_group_geoms(gmap, "realcad_left_thigh", "0 0.007 0", pal)
+    l_kn_cad = _emit_group_geoms(gmap, "realcad_left_knee_act", "0 0.007 0", pal)
+    l_sh_cad = _emit_group_geoms(gmap, "realcad_left_shank", "0 0.007 0", pal)
+    l_ak_cad = _emit_group_geoms(gmap, "realcad_left_ankle_act", "0 0.007 0", pal)
+    l_ft_cad = _emit_group_geoms(gmap, "realcad_left_foot", "0 0.007 0.006", pal)
 
     c_shirt = "0.28 0.38 0.50 1" if tier_key == "NO_ROBOT" else "0.22 0.30 0.40 1"
     c_pants = "0.18 0.22 0.28 1"
@@ -255,7 +255,7 @@ def _build_135kg_mjcf(
       <geom name="head_floor_stop" type="sphere" pos="0 0 0.70" size="0.105" rgba="0 0 0 0" friction="0.8 0.02 0.002"/>
 {pel_cad}
 
-      <body name="thigh_r" pos="0 -0.108 0">
+      <body name="thigh_r" pos="0 -0.130 0">
         <joint name="hip_r" type="hinge" axis="0 -1 0" range="-40 120" damping="4.0"/>
         <inertial pos="0 0 -0.20" mass="14.80" diaginertia="0.24 0.24 0.04"/>
         <geom type="capsule" fromto="0 0 0 0 0 -0.44" size="0.062" rgba="{c_pants}" contype="0" conaffinity="0"/>
@@ -277,7 +277,7 @@ def _build_135kg_mjcf(
         </body>
       </body>
 
-      <body name="thigh_l" pos="0 0.108 0">
+      <body name="thigh_l" pos="0 0.130 0">
         <joint name="hip_l" type="hinge" axis="0 -1 0" range="-40 120" damping="4.0"/>
         <inertial pos="0 0 -0.20" mass="14.80" diaginertia="0.24 0.24 0.04"/>
         <geom type="capsule" fromto="0 0 0 0 0 -0.44" size="0.062" rgba="{c_pants}" contype="0" conaffinity="0"/>
