@@ -60,6 +60,7 @@ Engineering runbook for adding **onboard cameras and metric depth perception** t
 - [references/01-camera-selection-mounting-and-calibration.md](./references/01-camera-selection-mounting-and-calibration.md) — Stereo/IR/ToF physics, optical frames, IMU extrinsics, shock isolation, EMI harness, privacy tilt.
 - [references/02-depth-terrain-stairs-obstacles-and-fusion.md](./references/02-depth-terrain-stairs-obstacles-and-fusion.md) — Pinhole unprojection, slope regression, stair riser/tread extraction, obstacle MTC, hysteresis & dropout fallback.
 - [references/03-ros2-vision-pipeline-and-edge-budget.md](./references/03-ros2-vision-pipeline-and-edge-budget.md) — ROS 2 `BestEffort` QoS, Gazebo RGB-D bridge, 30 Hz edge latency budget, HIPAA/PIPA/IEC 62304 compliance.
+- **Layer-1 VIO → Multi-IMU 3D Spatial Frame Fusion:** Feed bounded `15–30 Hz` RGB-D VIO pose updates `(pos_world_m, yaw_rad, age_ms, confidence)` into [`../gait-robotics-algorithms/scripts/imu_spatial_pose_and_motion_estimator.py`](../gait-robotics-algorithms/scripts/imu_spatial_pose_and_motion_estimator.py) (see [`../../docs/29-multi-imu-3d-spatial-frame-and-motion-estimation.md`](../../docs/29-multi-imu-3d-spatial-frame-and-motion-estimation.md)). Stale (`> 200 ms`), low-confidence (`< 0.70`), and outlier (`> 0.75 m` / `> 0.50 rad`) updates are rejected automatically, falling back to pure-IMU local frame tracking.
 
 ## 5. Executable Scripts
 

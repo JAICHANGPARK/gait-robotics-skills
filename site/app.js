@@ -643,6 +643,7 @@
   };
 
   const DOC_LINKS = [
+    ["docs/29-multi-imu-3d-spatial-frame-and-motion-estimation.md", "Multi-IMU 3D spatial frame, skeleton, ZARU and VIO", "docs/29"],
     ["docs/28-agentic-robotics-closed-loop-debug-and-sim-to-human-gate.md", "Agentic closed-loop debug and 3-stage gate", "docs/28"],
     ["docs/24-pelvic-driven-gait-and-multi-imu-sensor-fusion.md", "Pelvic-driven intent and 15-IMU joint fusion", "docs/24"],
     ["docs/23-per-board-temperature-sensing-and-thermal-telemetry.md", "Per-board NTC, TMP117 and CAN-FD telemetry", "docs/23"],

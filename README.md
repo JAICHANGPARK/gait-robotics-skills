@@ -102,7 +102,14 @@
   <img src="assets/demo_disorder_before_after_exo.gif" alt="4-Disorder Before (No Robot) vs After (With 12-DOF Rev 6.1 Exo) Split-Screen MuJoCo 500 Hz Simulation GIF" width="860" />
 </p>
 <p align="center">
-  <sub><strong>4-Disorder Before/After Exoskeleton &amp; 3-Height Anthropometry Adaptation (<code>500 Hz</code> MuJoCo · <code>175 cm / 75 kg / EU 41</code>)</strong>: Left = bare patient (<strong>No Robot</strong>), Right = same patient in <strong>Rev 6.1 12-DOF Exo</strong>. <strong>Complete SCI</strong> <code>0 Nm Collapse (0.29 s)</code> → <strong><code>39.1 cm · 6.1°</code></strong> · <strong>Stroke (R-Hemi)</strong> <code>17.0 cm / R-Clr 2.1 cm</code> → <strong><code>37.8 cm / 5.8 cm</code></strong> · <strong>Parkinson's FOG</strong> <code>1.5 s Freeze / 3.3 cm / 12.9°</code> → <strong><code>40.4 cm / 0 ms FOG</code></strong> · <strong>Sarcopenia</strong> <code>9.0 cm / 9.4°</code> → <strong><code>36.6 cm / 6.2°</code></strong>. Caught &amp; fixed EU 41 foot-size ZMP toe-edge tip via <code>foot_scale</code>; all <strong>3/3 heights</strong> (<code>155/175/195 cm</code>) PASS (<a href="assets/disorder_and_anthropometry_verification.png"><strong>4-Panel Verification Dashboard PNG</strong></a>).</sub>
+  <sub><strong>4-Disorder Before/After Exoskeleton (<code>500 Hz</code> MuJoCo · <code>1.00× REAL-TIME</code> · Live Distance Bars &amp; ΔHUD · <code>175 cm / 75 kg / EU 41</code>)</strong>: Left = bare patient (<strong>No Robot</strong>), Right = same patient in <strong>Rev 6.1 12-DOF Exo</strong>. <strong>Complete SCI</strong> <code>Collapse 0.01 m / pelZ 0.47 m</code> → <strong><code>1.55 m / 0.89 m / 35.2 cm</code></strong> · <strong>Stroke (R-Hemi)</strong> <code>0.81 m / 16.0 cm / Clr 3.3 cm</code> → <strong><code>1.37 m / 33.2 cm / 5.8 cm</code></strong> · <strong>Parkinson's FOG</strong> <code>0.10 m / 1.9 cm</code> → <strong><code>1.69 m / 36.5 cm</code></strong> · <strong>Sarcopenia</strong> <code>0.38 m / 7.9 cm</code> → <strong><code>1.34 m / 32.4 cm</code></strong> (<a href="assets/disorder_and_anthropometry_verification.png"><strong>4-Panel Verification Dashboard PNG</strong></a>).</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_incomplete_sci_and_cp_crouch_before_after.gif" alt="Incomplete SCI (AIS C/D) & Cerebral Palsy Crouch Gait Before (No Robot) vs After (+Rev 6.1 12-DOF Exo) MuJoCo 500 Hz GIF" width="860" />
+</p>
+<p align="center">
+  <sub><strong>Missing Clinical Pathologies Added — Incomplete SCI (AIS C/D) &amp; CP Crouch Gait (<code>500 Hz</code> MuJoCo · <code>1.00× REAL-TIME</code>)</strong>: <strong>Incomplete SCI</strong> <code>0.09 m / pelZ 0.846 m / 1.9 cm</code> → <strong><code>1.56 m / 0.891 m / 33.4 cm / Clr 5.4 cm</code></strong> · <strong>CP Crouch Gait</strong> <code>0.11 m / crouched pelZ 0.787 m / 2.2 cm</code> → <strong><code>1.54 m / upright 0.892 m (+10.5 cm) / 32.7 cm / Clr 5.4 cm</code></strong>.</sub>
 </p>
 
 <details>
@@ -116,19 +123,19 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo_anatomical_musculoskeletal_phri.gif" alt="Anatomical 18-Muscle Rajagopal Musculoskeletal, 2-Segment MTP Toe, Voigt Cuff pHRI, Polycentric Knee ICR Slider & Spastic Stroke MAS 3 Simulation GIF" width="860" />
+  <img src="assets/demo_anatomical_musculoskeletal_phri.gif" alt="TRUE 18-Muscle Rajagopal Anatomical Before (No Robot) vs After (+Rev 6.1 Exo) & Rigid vs ±15 mm ICR MuJoCo 500 Hz GIF" width="860" />
 </p>
 <p align="center">
-  <sub><strong>Anatomical Musculoskeletal &amp; Soft-Tissue pHRI (<code>500 Hz</code> MuJoCo <code>4.2</code> · <code>nbody=27, ntendon=18, nu=32</code>)</strong>: 18 bilateral <strong>Rajagopal (2016)</strong> Hill-type muscles + <strong>Riener &amp; Edrich (1999)</strong> passive elastic moments + 2-segment MTP toe rocker (<code>0.78×foot_toe, 115 Nm/rad</code>) + Voigt cuff pHRI. <strong>SCI + Rigid 1-Axis Knee (No ICR)</strong> triggers <strong><code>38.3 kPa / 140.3 N / 15.0 mm</code></strong> (<strong>ULCER WARN &gt;35 kPa</strong>, <code>91.8% Eff</code>) → <strong>Rev 6.1 <code>±15 mm</code> ICR Slider</strong> cuts peak pressure to <strong><code>24.5 kPa (-36%) / 97.5 N (-31%) / 10.4 mm</code></strong> (<code>95.7% Eff, +3.9%</code>, <strong>PASS</strong>); <strong>Spastic Stroke (<code>MAS 3</code>)</strong> handles <code>49.4 Nm / 1,294.2 N</code> spasm at <code>24.1 kPa</code> (<strong>PASS</strong>) (<a href="assets/anatomical_musculoskeletal_phri_verification.png"><strong>4-Panel Anatomical Verification PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong>Biomechanics &amp; Bridge <code>docs/17</code></strong></a>).</sub>
+  <sub><strong>TRUE 18-Muscle Anatomical Before vs After &amp; Soft-Tissue pHRI (<code>500 Hz</code> MuJoCo <code>4.2</code> · <code>1.00× REAL-TIME</code> · 18 Rajagopal Muscles)</strong>: <strong>Act 1 Complete SCI</strong>: <code>NO ROBOT falls (0.01 m / pelZ 0.47 m)</code> → <strong><code>+Rev 6.1 walks 1.67 m / pelZ 0.893 m / 36.5 cm</code></strong> · <strong>Act 2 Spastic Stroke (MAS 3)</strong>: <code>0.61 m / 13.2 cm / Clr 3.8 cm</code> → <strong><code>1.18 m / 29.2 cm / Clr 6.0 cm / 24.4 kPa</code></strong> · <strong>Act 3 Rigid 1-Axis Knee vs ±15 mm ICR</strong>: <strong><code>41.3 kPa / 150.2 N (ULCER WARN)</code></strong> → <strong><code>26.3 kPa (-36%) / 104.3 N (-31%)</code></strong> (<a href="assets/anatomical_musculoskeletal_phri_verification.png"><strong>4-Panel Anatomical PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>).</sub>
 </p>
 
 </details>
 
 <p align="center">
-  <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="Clothed Patient + 80-Muscle X-Ray Cutaway MyoSuite / MyoLegs + Rev 6.1 Exoskeleton Aerospace Digital Twin GIF" width="860" />
+  <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="TRUE 80-Muscle MyoSuite / MyoLegs BEFORE (No Robot) vs AFTER (+Rev 6.1 12-DOF Exo) MuJoCo 3.17.0 GIF" width="860" />
 </p>
 <p align="center">
-  <sub><strong>Clothed Human + 80-Muscle Cutaway × Rev 6.1 Twin (<code>uv</code> · MuJoCo <code>3.17</code> · <code>1.00× REAL-TIME · 9.0 s · Fy=0 N</code>)</strong>: Left: clothed rehab patient (athletic jersey, compression tights, cushioned EVA sneakers, swinging arms, wrap-around cuffs, BWS tether). Center: translucent-clothes X-ray cutaway revealing <strong>80 active crimson lower-limb muscles</strong> (<code>74.98 kg</code> human conserved, <code>93.36 kg</code> total, <code>GRF+BWS = 99.9% mg</code>, EVA peak <code>1.10 BW</code>). <strong>Recalibrated to peer-reviewed SCI speed: <code>0.258 m/s (+2.32 m · 40.8 spm)</code> vs Louie et al. 2015 mean <code>0.26 m/s</code></strong> · knee <code>70.0°</code> · lift <code>10.9 / 26.0 cm</code> · <code>pitch +4.9° / +2.2°</code> · skin <code>10.3 / 16.8 kPa</code> · FOC <code>267.9 Nm · 55.2 A · SVPWM 65.6% · 45.77 V · 2.36 h</code> <em>(slow-dwell flags: slip <code>13.9 mm</code>, AFO drift <code>28.8 mm</code>)</em> (<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4-Panel Audit PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a> · <a href="docs/25-clinical-gait-speed-credibility-and-realtime-validation.md"><strong><code>docs/25</code> Clinical Speed Validation</strong></a>).</sub>
+  <sub><strong>TRUE 80-Muscle MyoSuite/MyoLegs BEFORE (No Robot) vs AFTER (+Rev 6.1 EXO) (<code>uv</code> · MuJoCo <code>3.17.0</code> · <code>1.00× REAL-TIME · 9.0 s · Fy=0 N</code>)</strong>: Left = bare 80-muscle SCI patient (<code>NO ROBOT, act=0.05</code>: <strong>knees buckle · <code>1.18 m (0.132 m/s) · pelZ 0.754 m · lift 3.2 cm · GRF 7.8% BW</code></strong>). Center = exact same 80-muscle patient in <strong>Rev 6.1 12-DOF Exo</strong> (<code>mode="compliant"</code>: <strong>upright <code>pelZ 0.932 m (+17.8 cm) · 2.32 m (0.258 m/s, Louie 2015: 0.26 m/s) · lift 10.1 cm (3.2×) · GRF 68.5% BW (8.8×) · skin 10.8/16.8 kPa</code></strong>). Right = live 4-channel Red vs Cyan curves (<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4-Panel Audit PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a> · <a href="docs/25-clinical-gait-speed-credibility-and-realtime-validation.md"><strong><code>docs/25</code></strong></a>).</sub>
 </p>
 
 ### Real MuJoCo 4.2.0 × Native Compiled C99 Binary Closed-Loop HIL (`Rev 5.4`)
@@ -471,6 +478,12 @@
 
 <p align="center">
   <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 2.44 kg Daily Hip Exoskeleton 3-Act PBR Demo (6S1P 21700 + RB3510 + ANSUR II 370 mm + Real Ø6 Hinge)" width="840" />
+</p>
+<p align="center">
+  <img src="assets/demo_gaitlite_w1_mujoco_before_after.gif" alt="GaitLite-W1 2.44 kg 2-DOF Hip-Only Exoskeleton Real MuJoCo 500 Hz Before vs After Walking Verification GIF" width="860" />
+</p>
+<p align="center">
+  <sub><strong><code>GaitLite-W1</code> Real <code>500 Hz</code> MuJoCo 2-DOF Hip-Only Before vs After (<code>1.00× REAL-TIME</code> · NO Knee/Ankle Metal · <code>≤18 Nm</code>)</strong>: <strong>Elderly Sarcopenia</strong> <code>0.48 m / pelZ 0.846 m / 9.9 cm / Clr 2.4 cm</code> → <strong><code>1.68 m (3.5×) / 0.894 m / 33.9 cm / 4.9 cm</code></strong> · <strong>Incomplete SCI (AIS C/D)</strong> <code>0.18 m / pelZ 0.852 m / 3.8 cm / Clr 2.1 cm</code> → <strong><code>1.63 m (9.1×) / 0.893 m / 34.1 cm / 5.4 cm</code></strong>.</sub>
 </p>
 <p align="center">
   <sub><strong><code>GaitLite-W1</code> Rev 2.0 Daily Walking-Assist Hip Wearable</strong>: <strong><code>1,922.2 g</code> (51-line BOM)</strong> · <strong><code>205</code> single solids / <code>0</code> collisions / <code>1</code> connected assembly</strong> · <strong><code>11</code> part <code>.STEP</code>s + <code>4</code> CNC <code>.DXF</code>s</strong> · <strong>DFM gate <code>9/9 PASS</code></strong>.</sub>

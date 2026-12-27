@@ -1,0 +1,32 @@
+{
+  "bare_no_robot": {
+    "muscle_act_scale": 0.05,
+    "total_mass_kg": 74.98,
+    "distance_m": 1.18,
+    "avg_speed_ms": 0.132,
+    "mean_pelvis_z_m": 0.754,
+    "max_foot_clr_cm": 3.2,
+    "max_knee_deg": 97.2,
+    "mean_grf_pct_bw": 7.8,
+    "mean_skin_kpa": 0.0,
+    "peak_skin_kpa": 0.0
+  },
+  "rev61_with_exo": {
+    "muscle_act_scale": 0.12,
+    "total_mass_kg": 93.36,
+    "distance_m": 2.32,
+    "avg_speed_ms": 0.258,
+    "mean_pelvis_z_m": 0.932,
+    "max_foot_clr_cm": 10.1,
+    "max_knee_deg": 70.0,
+    "mean_grf_pct_bw": 68.5,
+    "mean_skin_kpa": 10.8,
+    "peak_skin_kpa": 16.8
+  },
+  "gif": {
+    "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_myosuite_80muscle_cosim.gif",
+    "frames": 58,
+    "duration_ms": 120,
+    "size_kb": 3409.3
+  }
+}

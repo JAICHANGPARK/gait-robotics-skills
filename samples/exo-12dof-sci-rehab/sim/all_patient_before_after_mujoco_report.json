@@ -1,0 +1,416 @@
+{
+  "anatomical": {
+    "gif": {
+      "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_anatomical_musculoskeletal_phri.gif",
+      "frames": 72,
+      "duration_ms": 200,
+      "size_kb": 4824.3
+    },
+    "acts": [
+      {
+        "left": {
+          "disorder": "complete_sci",
+          "exo_mounted": false,
+          "gaitlite_2dof": false,
+          "unassisted": true,
+          "anatomical": true,
+          "icr_enabled": true,
+          "fell": true,
+          "distance_m": 0.01,
+          "min_pelvis_z_m": 0.47,
+          "final_step_cm": 0.0,
+          "max_foot_clr_cm": 0.0,
+          "peak_skin_kpa": 3.2,
+          "peak_shear_n": 19.2,
+          "peak_hip_assist_nm": 0.0
+        },
+        "right": {
+          "disorder": "complete_sci",
+          "exo_mounted": true,
+          "gaitlite_2dof": false,
+          "unassisted": false,
+          "anatomical": true,
+          "icr_enabled": true,
+          "fell": false,
+          "distance_m": 1.67,
+          "min_pelvis_z_m": 0.893,
+          "final_step_cm": 36.5,
+          "max_foot_clr_cm": 5.2,
+          "peak_skin_kpa": 26.3,
+          "peak_shear_n": 104.3,
+          "peak_hip_assist_nm": 0.0
+        }
+      },
+      {
+        "left": {
+          "disorder": "stroke_hemiplegia",
+          "exo_mounted": false,
+          "gaitlite_2dof": false,
+          "unassisted": true,
+          "anatomical": true,
+          "icr_enabled": true,
+          "fell": false,
+          "distance_m": 0.61,
+          "min_pelvis_z_m": 0.889,
+          "final_step_cm": 13.2,
+          "max_foot_clr_cm": 3.8,
+          "peak_skin_kpa": 16.4,
+          "peak_shear_n": 67.4,
+          "peak_hip_assist_nm": 0.0
+        },
+        "right": {
+          "disorder": "stroke_hemiplegia",
+          "exo_mounted": true,
+          "gaitlite_2dof": false,
+          "unassisted": false,
+          "anatomical": true,
+          "icr_enabled": true,
+          "fell": false,
+          "distance_m": 1.18,
+          "min_pelvis_z_m": 0.891,
+          "final_step_cm": 29.2,
+          "max_foot_clr_cm": 6.0,
+          "peak_skin_kpa": 24.4,
+          "peak_shear_n": 97.4,
+          "peak_hip_assist_nm": 0.0
+        }
+      },
+      {
+        "left": {
+          "disorder": "complete_sci",
+          "exo_mounted": true,
+          "gaitlite_2dof": false,
+          "unassisted": false,
+          "anatomical": true,
+          "icr_enabled": false,
+          "fell": false,
+          "distance_m": 1.67,
+          "min_pelvis_z_m": 0.893,
+          "final_step_cm": 36.5,
+          "max_foot_clr_cm": 5.2,
+          "peak_skin_kpa": 41.3,
+          "peak_shear_n": 150.2,
+          "peak_hip_assist_nm": 0.0
+        },
+        "right": {
+          "disorder": "complete_sci",
+          "exo_mounted": true,
+          "gaitlite_2dof": false,
+          "unassisted": false,
+          "anatomical": true,
+          "icr_enabled": true,
+          "fell": false,
+          "distance_m": 1.67,
+          "min_pelvis_z_m": 0.893,
+          "final_step_cm": 36.5,
+          "max_foot_clr_cm": 5.2,
+          "peak_skin_kpa": 26.3,
+          "peak_shear_n": 104.3,
+          "peak_hip_assist_nm": 0.0
+        }
+      }
+    ]
+  },
+  "gaitlite_w1": {
+    "gif": {
+      "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_gaitlite_w1_mujoco_before_after.gif",
+      "frames": 56,
+      "duration_ms": 200,
+      "size_kb": 3509.5
+    },
+    "acts": [
+      {
+        "left": {
+          "disorder": "sarcopenia_strength",
+          "exo_mounted": false,
+          "gaitlite_2dof": false,
+          "unassisted": true,
+          "anatomical": true,
+          "icr_enabled": true,
+          "fell": false,
+          "distance_m": 0.48,
+          "min_pelvis_z_m": 0.846,
+          "final_step_cm": 9.9,
+          "max_foot_clr_cm": 2.4,
+          "peak_skin_kpa": 31.3,
+          "peak_shear_n": 127.8,
+          "peak_hip_assist_nm": 0.0
+        },
+        "right": {
+          "disorder": "sarcopenia_strength",
+          "exo_mounted": false,
+          "gaitlite_2dof": true,
+          "unassisted": false,
+          "anatomical": true,
+          "icr_enabled": true,
+          "fell": false,
+          "distance_m": 1.68,
+          "min_pelvis_z_m": 0.894,
+          "final_step_cm": 33.9,
+          "max_foot_clr_cm": 4.9,
+          "peak_skin_kpa": 18.6,
+          "peak_shear_n": 73.8,
+          "peak_hip_assist_nm": 18.0
+        }
+      },
+      {
+        "left": {
+          "disorder": "incomplete_sci",
+          "exo_mounted": false,
+          "gaitlite_2dof": false,
+          "unassisted": true,
+          "anatomical": true,
+          "icr_enabled": true,
+          "fell": false,
+          "distance_m": 0.18,
+          "min_pelvis_z_m": 0.852,
+          "final_step_cm": 3.8,
+          "max_foot_clr_cm": 2.1,
+          "peak_skin_kpa": 28.8,
+          "peak_shear_n": 117.3,
+          "peak_hip_assist_nm": 0.0
+        },
+        "right": {
+          "disorder": "incomplete_sci",
+          "exo_mounted": false,
+          "gaitlite_2dof": true,
+          "unassisted": false,
+          "anatomical": true,
+          "icr_enabled": true,
+          "fell": false,
+          "distance_m": 1.63,
+          "min_pelvis_z_m": 0.893,
+          "final_step_cm": 34.1,
+          "max_foot_clr_cm": 5.4,
+          "peak_skin_kpa": 20.4,
+          "peak_shear_n": 81.0,
+          "peak_hip_assist_nm": 18.0
+        }
+      }
+    ]
+  },
+  "incomplete_sci_and_cp_crouch": {
+    "gif": {
+      "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_incomplete_sci_and_cp_crouch_before_after.gif",
+      "frames": 56,
+      "duration_ms": 200,
+      "size_kb": 3671.2
+    },
+    "acts": [
+      {
+        "left": {
+          "disorder": "incomplete_sci",
+          "exo_mounted": false,
+          "gaitlite_2dof": false,
+          "unassisted": true,
+          "anatomical": false,
+          "icr_enabled": true,
+          "fell": false,
+          "distance_m": 0.09,
+          "min_pelvis_z_m": 0.846,
+          "final_step_cm": 1.9,
+          "max_foot_clr_cm": 2.2,
+          "peak_skin_kpa": 0.0,
+          "peak_shear_n": 0.0,
+          "peak_hip_assist_nm": 0.0
+        },
+        "right": {
+          "disorder": "incomplete_sci",
+          "exo_mounted": true,
+          "gaitlite_2dof": false,
+          "unassisted": false,
+          "anatomical": false,
+          "icr_enabled": true,
+          "fell": false,
+          "distance_m": 1.56,
+          "min_pelvis_z_m": 0.891,
+          "final_step_cm": 33.4,
+          "max_foot_clr_cm": 5.4,
+          "peak_skin_kpa": 0.0,
+          "peak_shear_n": 0.0,
+          "peak_hip_assist_nm": 0.0
+        }
+      },
+      {
+        "left": {
+          "disorder": "cp_crouch",
+          "exo_mounted": false,
+          "gaitlite_2dof": false,
+          "unassisted": true,
+          "anatomical": false,
+          "icr_enabled": true,
+          "fell": false,
+          "distance_m": 0.11,
+          "min_pelvis_z_m": 0.787,
+          "final_step_cm": 2.2,
+          "max_foot_clr_cm": 3.2,
+          "peak_skin_kpa": 0.0,
+          "peak_shear_n": 0.0,
+          "peak_hip_assist_nm": 0.0
+        },
+        "right": {
+          "disorder": "cp_crouch",
+          "exo_mounted": true,
+          "gaitlite_2dof": false,
+          "unassisted": false,
+          "anatomical": false,
+          "icr_enabled": true,
+          "fell": false,
+          "distance_m": 1.54,
+          "min_pelvis_z_m": 0.892,
+          "final_step_cm": 32.7,
+          "max_foot_clr_cm": 5.4,
+          "peak_skin_kpa": 0.0,
+          "peak_shear_n": 0.0,
+          "peak_hip_assist_nm": 0.0
+        }
+      }
+    ]
+  },
+  "four_disorders": {
+    "gif": {
+      "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_disorder_before_after_exo.gif",
+      "frames": 96,
+      "duration_ms": 200,
+      "size_kb": 6156.5
+    },
+    "acts": [
+      {
+        "left": {
+          "disorder": "complete_sci",
+          "exo_mounted": false,
+          "gaitlite_2dof": false,
+          "unassisted": true,
+          "anatomical": false,
+          "icr_enabled": true,
+          "fell": true,
+          "distance_m": 0.01,
+          "min_pelvis_z_m": 0.473,
+          "final_step_cm": 0.0,
+          "max_foot_clr_cm": 0.0,
+          "peak_skin_kpa": 0.0,
+          "peak_shear_n": 0.0,
+          "peak_hip_assist_nm": 0.0
+        },
+        "right": {
+          "disorder": "complete_sci",
+          "exo_mounted": true,
+          "gaitlite_2dof": false,
+          "unassisted": false,
+          "anatomical": false,
+          "icr_enabled": true,
+          "fell": false,
+          "distance_m": 1.55,
+          "min_pelvis_z_m": 0.891,
+          "final_step_cm": 35.2,
+          "max_foot_clr_cm": 5.2,
+          "peak_skin_kpa": 0.0,
+          "peak_shear_n": 0.0,
+          "peak_hip_assist_nm": 0.0
+        }
+      },
+      {
+        "left": {
+          "disorder": "stroke_hemiplegia",
+          "exo_mounted": false,
+          "gaitlite_2dof": false,
+          "unassisted": true,
+          "anatomical": false,
+          "icr_enabled": true,
+          "fell": false,
+          "distance_m": 0.81,
+          "min_pelvis_z_m": 0.891,
+          "final_step_cm": 16.0,
+          "max_foot_clr_cm": 3.3,
+          "peak_skin_kpa": 0.0,
+          "peak_shear_n": 0.0,
+          "peak_hip_assist_nm": 0.0
+        },
+        "right": {
+          "disorder": "stroke_hemiplegia",
+          "exo_mounted": true,
+          "gaitlite_2dof": false,
+          "unassisted": false,
+          "anatomical": false,
+          "icr_enabled": true,
+          "fell": false,
+          "distance_m": 1.37,
+          "min_pelvis_z_m": 0.891,
+          "final_step_cm": 33.2,
+          "max_foot_clr_cm": 5.8,
+          "peak_skin_kpa": 0.0,
+          "peak_shear_n": 0.0,
+          "peak_hip_assist_nm": 0.0
+        }
+      },
+      {
+        "left": {
+          "disorder": "parkinsons_fog",
+          "exo_mounted": false,
+          "gaitlite_2dof": false,
+          "unassisted": true,
+          "anatomical": false,
+          "icr_enabled": true,
+          "fell": false,
+          "distance_m": 0.1,
+          "min_pelvis_z_m": 0.855,
+          "final_step_cm": 1.9,
+          "max_foot_clr_cm": 2.6,
+          "peak_skin_kpa": 0.0,
+          "peak_shear_n": 0.0,
+          "peak_hip_assist_nm": 0.0
+        },
+        "right": {
+          "disorder": "parkinsons_fog",
+          "exo_mounted": true,
+          "gaitlite_2dof": false,
+          "unassisted": false,
+          "anatomical": false,
+          "icr_enabled": true,
+          "fell": false,
+          "distance_m": 1.69,
+          "min_pelvis_z_m": 0.89,
+          "final_step_cm": 36.5,
+          "max_foot_clr_cm": 5.6,
+          "peak_skin_kpa": 0.0,
+          "peak_shear_n": 0.0,
+          "peak_hip_assist_nm": 0.0
+        }
+      },
+      {
+        "left": {
+          "disorder": "sarcopenia_strength",
+          "exo_mounted": false,
+          "gaitlite_2dof": false,
+          "unassisted": true,
+          "anatomical": false,
+          "icr_enabled": true,
+          "fell": false,
+          "distance_m": 0.38,
+          "min_pelvis_z_m": 0.843,
+          "final_step_cm": 7.9,
+          "max_foot_clr_cm": 3.2,
+          "peak_skin_kpa": 0.0,
+          "peak_shear_n": 0.0,
+          "peak_hip_assist_nm": 0.0
+        },
+        "right": {
+          "disorder": "sarcopenia_strength",
+          "exo_mounted": true,
+          "gaitlite_2dof": false,
+          "unassisted": false,
+          "anatomical": false,
+          "icr_enabled": true,
+          "fell": false,
+          "distance_m": 1.34,
+          "min_pelvis_z_m": 0.891,
+          "final_step_cm": 32.4,
+          "max_foot_clr_cm": 5.0,
+          "peak_skin_kpa": 0.0,
+          "peak_shear_n": 0.0,
+          "peak_hip_assist_nm": 0.0
+        }
+      }
+    ]
+  }
+}

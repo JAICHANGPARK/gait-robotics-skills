@@ -142,6 +142,38 @@ DISORDER_PROFILES: Dict[str, Dict[str, Any]] = {
         "right_dorsiflex_add": 0.00,
         "trunk_stiff_mult": 1.04,
     },
+    "incomplete_sci": {
+        "label": "Incomplete SCI (AIS C/D)",
+        "algorithm_summary": "Compliant AAN (0.96x) for partial residual lower-limb strength & symmetric swing",
+        "default_speed": 0.32,
+        "t_step": 1.08,
+        "step_len": 0.35,
+        "ds_frac": 0.36,
+        "z_clear": 0.068,
+        "heel_pitch": 0.12,
+        "toeoff_pitch": -0.14,
+        "y_shift": 0.074,
+        "left_stiff_mult": 0.96,
+        "right_stiff_mult": 0.96,
+        "right_dorsiflex_add": 0.04,
+        "trunk_stiff_mult": 1.02,
+    },
+    "cp_crouch": {
+        "label": "Cerebral Palsy (Crouch Gait)",
+        "algorithm_summary": "Anti-crouch stance knee extension assist + elevated upright ZMP tracking",
+        "default_speed": 0.31,
+        "t_step": 1.08,
+        "step_len": 0.34,
+        "ds_frac": 0.36,
+        "z_clear": 0.066,
+        "heel_pitch": 0.12,
+        "toeoff_pitch": -0.14,
+        "y_shift": 0.074,
+        "left_stiff_mult": 1.04,
+        "right_stiff_mult": 1.04,
+        "right_dorsiflex_add": 0.06,
+        "trunk_stiff_mult": 1.04,
+    },
 }
 
 
@@ -724,6 +756,14 @@ class WearableGaitController:
                 step_len = 0.21 * self.leg_scale
                 t_ds, t_ss = 0.38, 0.60
                 z_clear = 0.028
+            elif self.disorder == "incomplete_sci":
+                step_len = 0.15 * self.leg_scale
+                t_ds, t_ss = 0.42, 0.62
+                z_clear = 0.022
+            elif self.disorder == "cp_crouch":
+                step_len = 0.14 * self.leg_scale
+                t_ds, t_ss = 0.40, 0.60
+                z_clear = 0.024
             elif self.disorder == "stroke_hemiplegia":
                 step_len = 0.25 * self.leg_scale
                 t_ds, t_ss = 0.36, 0.60
@@ -795,6 +835,14 @@ class WearableGaitController:
                 pitch_des = 0.06 if self.disorder == "foot_drag_circumduction" else 0.09
                 pz_ds = self.pz_ds - 0.045 * self.leg_scale  # crouched knee-flexed weakness
                 pz_amp = 0.010
+            elif self.disorder == "incomplete_sci":
+                pitch_des = 0.08
+                pz_ds = self.pz_ds - 0.038 * self.leg_scale  # partial weakness crouch
+                pz_amp = 0.009
+            elif self.disorder == "cp_crouch":
+                pitch_des = 0.13  # forward trunk lean during persistent crouch
+                pz_ds = self.pz_ds - 0.095 * self.leg_scale  # deep 35-48 deg stance crouch!
+                pz_amp = 0.008
             elif self.disorder == "stroke_hemiplegia":
                 pitch_des = 0.05
                 roll_bias = 0.0
@@ -1144,8 +1192,9 @@ class WearableGaitController:
                         u *= 0.85  # weak dorsiflexion -> foot-drop drag
                     elif j.endswith(("hip_pitch", "knee_pitch")):
                         cmin *= 0.90; cmax *= 0.90
-                elif self.disorder in ("sarcopenia_strength", "foot_drag_circumduction", "pelvic_waist_compensation") and j.endswith(("hip_pitch", "knee_pitch", "ankle_pitch")):
-                    cmin *= 0.88; cmax *= 0.88
+                elif self.disorder in ("sarcopenia_strength", "foot_drag_circumduction", "pelvic_waist_compensation", "incomplete_sci", "cp_crouch") and j.endswith(("hip_pitch", "knee_pitch", "ankle_pitch")):
+                    cap = 0.80 if self.disorder == "incomplete_sci" else 0.88
+                    cmin *= cap; cmax *= cap
                 elif self.disorder == "parkinsons_fog" and self.fog_active and j.endswith(("knee_pitch", "ankle_pitch")):
                     u += 8.0 * math.sin(2.0 * math.pi * 6.0 * self._gait_time_s)  # 6 Hz FOG festination tremor
             uc = max(cmin, min(cmax, u))

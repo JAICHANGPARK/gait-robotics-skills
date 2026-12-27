@@ -102,7 +102,14 @@
   <img src="assets/demo_disorder_before_after_exo.gif" alt="4대 보행장애 Before(로봇 미착용) vs After(Rev 6.1 12-DOF 외골격 착용) MuJoCo 500 Hz 분할 시뮬레이션 GIF" width="860" />
 </p>
 <p align="center">
-  <sub><strong>4대 보행장애 Before/After 외골격 교정 &amp; 3단계 신체치수 자동 적응 (<code>500 Hz</code> MuJoCo · <code>175 cm / 75 kg / EU 41</code>)</strong>: 좌측 = 맨몸 환자(<strong>미착용</strong>), 우측 = 동일 환자 <strong>Rev 6.1 12-DOF 외골격 착용</strong>. <strong>완전마비(SCI)</strong> <code>0 Nm 주저앉음 (0.29 s)</code> → <strong><code>39.1 cm · 6.1°</code></strong> · <strong>뇌졸중(우측 편마비)</strong> <code>17.0 cm / R-Clr 2.1 cm</code> → <strong><code>37.8 cm / 5.8 cm</code></strong> · <strong>파킨슨 FOG</strong> <code>1.5 s 동결 / 3.3 cm / 12.9°</code> → <strong><code>40.4 cm / FOG 0 ms</code></strong> · <strong>근감소증</strong> <code>9.0 cm / 9.4°</code> → <strong><code>36.6 cm / 6.2°</code></strong>. EU 41 발 길이 ZMP 발끝 전도를 실측 적발해 <code>foot_scale</code>로 해결했으며 <strong>3종 신장(<code>155/175/195 cm</code>) 전원 PASS</strong> (<a href="assets/disorder_and_anthropometry_verification.png"><strong>4패널 실측 대시보드 PNG</strong></a>).</sub>
+  <sub><strong>4대 보행장애 Before/After 외골격 교정 (<code>500 Hz</code> MuJoCo · <code>1.00× 실시간</code> · 실시간 이동거리 바 &amp; ΔHUD · <code>175 cm / 75 kg / EU 41</code>)</strong>: 좌측 = 맨몸 환자(<strong>미착용</strong>), 우측 = 동일 환자 <strong>Rev 6.1 12-DOF 외골격 착용</strong>. <strong>완전마비(SCI)</strong> <code>전도 0.01 m / pelZ 0.47 m</code> → <strong><code>1.55 m / 0.89 m / 35.2 cm</code></strong> · <strong>뇌졸중(우측 편마비)</strong> <code>0.81 m / 16.0 cm / Clr 3.3 cm</code> → <strong><code>1.37 m / 33.2 cm / 5.8 cm</code></strong> · <strong>파킨슨 FOG</strong> <code>0.10 m / 1.9 cm</code> → <strong><code>1.69 m / 36.5 cm</code></strong> · <strong>근감소증</strong> <code>0.38 m / 7.9 cm</code> → <strong><code>1.34 m / 32.4 cm</code></strong> (<a href="assets/disorder_and_anthropometry_verification.png"><strong>4패널 실측 대시보드 PNG</strong></a>).</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_incomplete_sci_and_cp_crouch_before_after.gif" alt="불완전 마비(AIS C/D) & 뇌성마비 웅크림 보행(CP Crouch) Before vs After MuJoCo 500 Hz GIF" width="860" />
+</p>
+<p align="center">
+  <sub><strong>신규 추가 임상 케이스 — 불완전 마비(AIS C/D) &amp; 뇌성마비 웅크림 보행(<code>500 Hz</code> MuJoCo · <code>1.00× 실시간</code>)</strong>: <strong>불완전 마비</strong> <code>0.09 m / pelZ 0.846 m / 1.9 cm</code> → <strong><code>1.56 m / 0.891 m / 33.4 cm / Clr 5.4 cm</code></strong> · <strong>뇌성마비(CP Crouch)</strong> <code>0.11 m / 웅크림 pelZ 0.787 m / 2.2 cm</code> → <strong><code>1.54 m / 직립 0.892 m (+10.5 cm) / 32.7 cm / Clr 5.4 cm</code></strong>.</sub>
 </p>
 
 <details>
@@ -116,19 +123,19 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo_anatomical_musculoskeletal_phri.gif" alt="해부학적 18근육 Rajagopal 근골격 · 2분절 MTP 발가락 · Voigt 연조직 커프 pHRI · 다중심 무릎 ICR 슬라이더 · 경직성 뇌졸중 MAS 3 시뮬레이션 GIF" width="860" />
+  <img src="assets/demo_anatomical_musculoskeletal_phri.gif" alt="실제 18근육 Rajagopal 해부학 Before(미착용) vs After(Rev 6.1 착용) & 강체 1축 vs ±15 mm ICR MuJoCo 500 Hz GIF" width="860" />
 </p>
 <p align="center">
-  <sub><strong>해부학적 근골격 &amp; 연조직 pHRI (<code>500 Hz</code> MuJoCo <code>4.2</code> · <code>nbody=27, ntendon=18, nu=32</code>)</strong>: 양측 18개 <strong>Rajagopal (2016)</strong> Hill형 근육 + <strong>Riener &amp; Edrich (1999)</strong> 수동 탄성 모멘트 + 2분절 MTP 발가락 로커(<code>0.78×foot_toe, 115 Nm/rad</code>) + Voigt 커프 pHRI. <strong>SCI + 강체 1축 무릎(NO ICR)</strong>의 <strong><code>38.3 kPa / 140.3 N / 15.0 mm</code></strong>(<strong>ULCER WARN &gt;35 kPa</strong>, <code>91.8% Eff</code>) → <strong>Rev 6.1 <code>±15 mm</code> ICR 슬라이더</strong> 적용 시 <strong><code>24.5 kPa (-36%) / 97.5 N (-31%) / 10.4 mm</code></strong>(<code>95.7% Eff, +3.9%</code>, <strong>PASS</strong>)로 감소. <strong>경직성 뇌졸중(<code>MAS 3</code>)</strong>의 <code>49.4 Nm / 1,294.2 N</code> 경직 반사도 <code>24.1 kPa</code>로 안정 통과(<strong>PASS</strong>) (<a href="assets/anatomical_musculoskeletal_phri_verification.png"><strong>4패널 해부학 검증 PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong>생체역학·브리지 <code>docs/17</code></strong></a>).</sub>
+  <sub><strong>실제 18근육 해부학 Before vs After &amp; 연조직 pHRI (<code>500 Hz</code> MuJoCo <code>4.2</code> · <code>1.00× 실시간</code> · Rajagopal 18근육)</strong>: <strong>Act 1 완전마비(SCI)</strong> <code>미착용 전도(0.01 m / pelZ 0.47 m)</code> → <strong><code>+Rev 6.1 1.67 m / pelZ 0.893 m / 36.5 cm</code></strong> · <strong>Act 2 경직성 뇌졸중(MAS 3)</strong> <code>0.61 m / 13.2 cm / Clr 3.8 cm</code> → <strong><code>1.18 m / 29.2 cm / Clr 6.0 cm / 24.4 kPa</code></strong> · <strong>Act 3 강체 1축 무릎 vs ±15 mm ICR</strong> <strong><code>41.3 kPa / 150.2 N (욕창 경고)</code></strong> → <strong><code>26.3 kPa (-36%) / 104.3 N (-31%)</code></strong> (<a href="assets/anatomical_musculoskeletal_phri_verification.png"><strong>4패널 해부학 PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>).</sub>
 </p>
 
 </details>
 
 <p align="center">
-  <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="착의 환자 + 80근육 X-Ray 컷어웨이 MyoSuite / MyoLegs + Rev 6.1 항공우주급 디지털 트윈 GIF" width="860" />
+  <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="실제 80근육 MyoSuite / MyoLegs BEFORE(로봇 미착용) vs AFTER(+Rev 6.1 12-DOF 외골격) MuJoCo 3.17.0 GIF" width="860" />
 </p>
 <p align="center">
-  <sub><strong>착의 인체 + 80-근육 X-Ray 컷어웨이 × 당사 Rev 6.1 트윈 (<code>uv</code> · MuJoCo <code>3.17</code> · <code>1.00× 실시간 · 9.0 s · Fy=0 N</code>)</strong>: 좌측은 실제 착용 상태(운동복 저지·압박 타이츠·EVA 쿠션 운동화·팔 스윙·감싸는 카본/네오프렌 커프·BWS 테더), 중앙은 반투명 의복 내부의 <strong>80개 하지 근육</strong>(<code>인체 74.98 kg</code> 보존·총 <code>93.36 kg</code>·<code>GRF+BWS = 99.9% mg</code>·EVA 피크 <code>1.10 BW</code>). <strong>전문의 피드백 반영 임상 속도 교정: <code>0.258 m/s (+2.32 m · 40.8 spm)</code> (Louie et al. 2015 SCI 평균 <code>0.26 m/s</code> 정합)</strong> · 무릎 <code>70.0°</code> · 들림 <code>10.9 / 26.0 cm</code> · <code>pitch +4.9° / +2.2°</code> · 피부압 <code>10.3 / 16.8 kPa</code> · FOC <code>267.9 Nm · 55.2 A · SVPWM 65.6% · 45.77 V · 2.36 h</code> <em>(저속 체류 지표: 슬립 <code>13.9 mm</code>·발판 드리프트 <code>28.8 mm</code>)</em> (<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4패널 감사 PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a> · <a href="docs/25-clinical-gait-speed-credibility-and-realtime-validation.md"><strong><code>docs/25</code> 임상 속도 검증</strong></a>).</sub>
+  <sub><strong>실제 80근육 MyoSuite/MyoLegs BEFORE(미착용) vs AFTER(+Rev 6.1 착용) (<code>uv</code> · MuJoCo <code>3.17.0</code> · <code>1.00× 실시간 · 9.0 s · Fy=0 N</code>)</strong>: 좌측 = 맨몸 80근육 SCI 환자(<code>미착용, act=0.05</code>: <strong>무릎 꺾임 주저앉음 · <code>1.18 m (0.132 m/s) · pelZ 0.754 m · 발 들림 3.2 cm · 지면반력 7.8% BW</code></strong>). 중앙 = 동일 80근육 환자 <strong>Rev 6.1 12-DOF 착용</strong>(<code>mode="compliant"</code>: <strong>직립 <code>pelZ 0.932 m (+17.8 cm) · 2.32 m (0.258 m/s, Louie 2015: 0.26 m/s) · 들림 10.1 cm (3.2×) · 지면반력 68.5% BW (8.8×) · 피부압 10.8/16.8 kPa</code></strong>). 우측 = 실시간 4채널 Red vs Cyan 비교 그래프 (<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4패널 감사 PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a> · <a href="docs/25-clinical-gait-speed-credibility-and-realtime-validation.md"><strong><code>docs/25</code></strong></a>).</sub>
 </p>
 
 ### 실물 MuJoCo 4.2.0 × 네이티브 컴파일 C99 바이너리 폐루프 HIL (`Rev 5.4`)
@@ -471,6 +478,12 @@
 
 <p align="center">
   <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 실측 2.44 kg 일상 보행보조 고관절 웨어러블 3막 PBR 시연 GIF (ANSUR II 370 mm + 실관통 Ø6 외전 힌지)" width="840" />
+</p>
+<p align="center">
+  <img src="assets/demo_gaitlite_w1_mujoco_before_after.gif" alt="GaitLite-W1 실측 2.44 kg 2-DOF 고관절 전용 MuJoCo 500 Hz Before vs After 보행 검증 GIF" width="860" />
+</p>
+<p align="center">
+  <sub><strong><code>GaitLite-W1</code> 실물 <code>500 Hz</code> MuJoCo 2-DOF 고관절 전용 Before vs After (<code>1.00× 실시간</code> · 무릎/발목 프레임 없음 · <code>≤18 Nm</code>)</strong>: <strong>고령 근감소증</strong> <code>0.48 m / pelZ 0.846 m / 9.9 cm / Clr 2.4 cm</code> → <strong><code>1.68 m (3.5×) / 0.894 m / 33.9 cm / 4.9 cm</code></strong> · <strong>불완전 마비(AIS C/D)</strong> <code>0.18 m / pelZ 0.852 m / 3.8 cm / Clr 2.1 cm</code> → <strong><code>1.63 m (9.1×) / 0.893 m / 34.1 cm / 5.4 cm</code></strong>.</sub>
 </p>
 <p align="center">
   <sub><strong><code>GaitLite-W1</code> Rev 6.0 초경량 일상 보행보조 로봇</strong>: <strong><code>2,439.4 g</code> (`2.44 kg`)</strong> · <strong><code>225</code> 유효 솔리드 / <code>3,978</code> 면 / 간섭 <code>0</code></strong> · <strong><code>ANSUR II</code> 골반 내폭 <code>370 mm</code> (<code>330–420 mm</code> 조절)</strong> · <strong><code>R52×76 mm</code> 패들 (<code>5.4 / 8.1 kPa</code>)</strong> · <strong>체중지지 보행장애 사용금지</strong>.</sub>
