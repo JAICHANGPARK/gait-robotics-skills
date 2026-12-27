@@ -643,14 +643,14 @@
   };
 
   const DOC_LINKS = [
+    ["docs/28-agentic-robotics-closed-loop-debug-and-sim-to-human-gate.md", "Agentic closed-loop debug and 3-stage gate", "docs/28"],
     ["docs/24-pelvic-driven-gait-and-multi-imu-sensor-fusion.md", "Pelvic-driven intent and 15-IMU joint fusion", "docs/24"],
     ["docs/23-per-board-temperature-sensing-and-thermal-telemetry.md", "Per-board NTC, TMP117 and CAN-FD telemetry", "docs/23"],
     ["docs/22-user-personalization-hilo-bo-cmaes-and-rma.md", "HiLO (GP-BO/CMA-ES) and Locked-Weight RMA", "docs/22"],
     ["docs/21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md", "SE(3) dynamics, hybrid impact, EKF and LQR", "docs/21"],
     ["docs/20-master-orchestration-asme-vv40-hil-and-reliability.md", "Master SSOT orchestrator and ASME V&V 40", "docs/20"],
     ["docs/19-iec62304-software-configuration-management-and-lifecycle.md", "IEC 62304 SCMP and CycloneDX 1.5 SBOM", "docs/19"],
-    ["docs/18-scientific-foundations-theories-papers-and-standards.md", "51 verified DOIs and 40+ standards index", "docs/18"],
-    ["docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md", "Musculoskeletal pHRI and MyoSuite twin", "docs/17"]
+    ["docs/18-scientific-foundations-theories-papers-and-standards.md", "51 verified DOIs and 40+ standards index", "docs/18"]
   ];
 
   let state = {

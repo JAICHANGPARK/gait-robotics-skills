@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Added — Design-Time Agentic Closed-Loop Debug Harness, 6 Edge-Case Synthesizers, 3-Stage `Sim → Bench 25% → Human` Gate & Rule 14 (`docs/28`)
+- **Harness ([`agentic_closed_loop_debug_harness.py`](skills/gait-robot-master-orchestrator/scripts/agentic_closed_loop_debug_harness.py)):** Pure Python 3 stdlib closed-loop `Sim → Observe → Repair → Re-Sim` debug harness with 6 KO/EN zero-shot edge-case MJCF synthesizers (`door_threshold`, `wet_tile_slip`, `narrow_stair_turn`, `elevator_gap`, `low_chair_sts`, `lateral_shove_spasm`), IEC 80601-2-78 ceiling clamps (`T_skin ≤ 41°C`, `SVPWM ≤ 92%`), SHA-256 immutable run-time freeze bundles, sequential 3-stage protection gate (`SIM_ONLY → BENCH_25PCT → HUMAN_VERIFIED`), and zero-heap C99/C++20 codegen (`8/8` unit tests PASS incl. live `clang`/`clang++ -Werror` parity).
+- **Docs & Governance:** Added [`docs/28-agentic-robotics-closed-loop-debug-and-sim-to-human-gate.md`](docs/28-agentic-robotics-closed-loop-debug-and-sim-to-human-gate.md), [`references/02-design-time-agentic-and-sim-to-human-gate.md`](skills/gait-robot-master-orchestrator/references/02-design-time-agentic-and-sim-to-human-gate.md), **Rule 14** in `rules/AGENTS.md` (Design-Time Agentic / Run-Time Deterministic boundary), and linked `docs/28` in GitHub Pages (`site/app.js`).
+
+---
+
 ## [1.49.0] - 2026-12-27
 
 ### Added — Pelvic-Driven Gait Intent, Hip-Hiking Clearance Compensation & 15-IMU Distributed Joint Fusion (`docs/24`)

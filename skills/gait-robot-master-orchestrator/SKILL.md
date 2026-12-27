@@ -61,6 +61,9 @@ uv run python skills/gait-robot-master-orchestrator/scripts/verify_all_skills_re
 | [scripts/reliability_and_hil_trust_auditor.py](./scripts/reliability_and_hil_trust_auditor.py) | ASME V&V 40-2018 16-corner worst-case sweep, 8-test HIL bench protocol/CSV exporter & Sim-vs-HIL residual validator |
 | [scripts/verify_all_skills_reliability.py](./scripts/verify_all_skills_reliability.py) | Repo-wide 27-skill CI certification gate (frontmatter, compile, pure-stdlib, manifest parity, dual-flagship end-to-end runs, HIL self-test, Rule 1–13 check) |
 | [scripts/test_master_orchestrator_and_reliability.py](./scripts/test_master_orchestrator_and_reliability.py) | 10 unit & live end-to-end integration tests |
+| [scripts/agentic_closed_loop_debug_harness.py](./scripts/agentic_closed_loop_debug_harness.py) | Design-Time Agentic closed-loop `Sim -> Observe -> Repair -> Re-Sim` harness, 6 KO/EN zero-shot edge-case MJCF synthesizers, SHA-256 run-time freeze bundle & 3-stage `Sim -> Bench 25% -> Human` C99/C++20 gate ([docs/28](../../docs/28-agentic-robotics-closed-loop-debug-and-sim-to-human-gate.md)) |
+| [scripts/test_agentic_closed_loop_debug_harness.py](./scripts/test_agentic_closed_loop_debug_harness.py) | 8 unit tests: KO/EN edge-case synthesis, self-healing convergence, IEC 80601-2-78 ceilings, bypass blocks, SHA-256 tamper check & live `clang`/`clang++ -Werror` parity |
+| [references/02-design-time-agentic-and-sim-to-human-gate.md](./references/02-design-time-agentic-and-sim-to-human-gate.md) | Two-phase **Design-Time Agentic / Run-Time Deterministic** architecture (Rule 14) & 3-stage protection gate |
 | [references/01-asme-vv40-uncertainty-hil-and-reliability-assurance.md](./references/01-asme-vv40-uncertainty-hil-and-reliability-assurance.md) | Mathematical equations, V&V 40 credibility framework, HIL thresholds & AI-vs-human tape-out boundary |
 
 ## 4. Honest AI vs. Physical Verification Boundary
