@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.48.0-06B6D4?style=flat-square" alt="Version v1.48.0" />
+  <img src="https://img.shields.io/badge/version-v1.49.0-06B6D4?style=flat-square" alt="Version v1.49.0" />
   <img src="https://img.shields.io/badge/skills-28%20Full--Stack-0EA5E9?style=flat-square" alt="28 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-525%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="525 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-533%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="533 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/runtime-uv%20(Python%203.12)-6366F1?style=flat-square" alt="uv Python 3.12" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -274,6 +274,12 @@
 </p>
 <p align="center">
   <img src="assets/exo12dof_modular_assembly_diagrams.png" alt="12-DOF Exo 工厂标准模块装配图 (EXO-ASM-STD-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/EXO_AllParts_3DP_BuildPlates.png" alt="EXO-12DOF 全零件 3D 打印构建板 (122 STLs, 22 .3MF)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/GW1_AllParts_3DP_BuildPlates.png" alt="GaitLite-W1 全零件 3D 打印构建板 (80 STLs, 7 .3MF)" width="880" />
 </p>
 <p align="center">
   <img src="assets/exo12dof_motor_frame_coupling_assembly.png" alt="12-DOF Exo 电机与机架连接剖面图及乐泰胶标准 (EXO-CPL-202)" width="880" />

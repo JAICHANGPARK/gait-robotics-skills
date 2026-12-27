@@ -1,0 +1,797 @@
+{
+  "robot": "GW1",
+  "count": 113,
+  "items": [
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_103_GaitLite_4L_Mainboard_PCB",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electronic PCB / IC / capacitor (see KiCad 10 PCB & Gerber packages)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_PCB_M25_LB",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_PCB_M25_LT",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_PCB_M25_RB",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_PCB_M25_RT",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_103_STM32G474_FOC",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electronic PCB / IC / capacitor (see KiCad 10 PCB & Gerber packages)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_103_DRV8316_L",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electronic PCB / IC / capacitor (see KiCad 10 PCB & Gerber packages)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_103_DRV8316_R",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electronic PCB / IC / capacitor (see KiCad 10 PCB & Gerber packages)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_103_nRF54L15_BLE6",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electronic PCB / IC / capacitor (see KiCad 10 PCB & Gerber packages)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_103_BQ25792_USBC",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electronic PCB / IC / capacitor (see KiCad 10 PCB & Gerber packages)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_104B_IP54_ORing",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Elastomer O-ring / electrical connector (COTS)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Shell_M3_LB",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Shell_M3_LT",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Shell_M3_RB",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Shell_M3_RT",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_108B_Pogo_Power_Dock",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Elastomer O-ring / electrical connector (COTS)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_110_USBC_PD_Port",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Elastomer O-ring / electrical connector (COTS)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Wing_M4_L_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Wing_M4_L_2",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_113_Waist_Belt_Strap_L",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Woven textile webbing strap (COTS sewing / nylon)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Belt_M3_L_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Belt_M3_L_2",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Wing_M4_R_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Wing_M4_R_2",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_113_Waist_Belt_Strap_R",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Woven textile webbing strap (COTS sewing / nylon)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Belt_M3_R_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Belt_M3_R_2",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_QDD_Mount_M3_L_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_QDD_Mount_M3_L_2",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_QDD_Mount_M3_L_3",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_QDD_Mount_M3_L_4",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_QDD_Mount_M3_L_5",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_QDD_Mount_M3_L_6",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204C_6802ZZ_Bearing_L",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Rolling-element bearing / race / roller (COTS hardened steel)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_L_01",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_L_02",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_L_03",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_L_04",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_L_05",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_L_06",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_L_07",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_L_08",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_L_09",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_L_10",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_L_11",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_L_12",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_L_13",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_L_14",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204D_AS5047P_Encoder_PCB_L",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electronic PCB / IC / capacitor (see KiCad 10 PCB & Gerber packages)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204E_Encoder_Magnet_L",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_209_RU42_Outer_Race_L",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Rolling-element bearing / race / roller (COTS hardened steel)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_209B_RU42_Inner_Race_L",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Rolling-element bearing / race / roller (COTS hardened steel)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Cap_M3_L_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Cap_M3_L_2",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Cap_M3_L_3",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Cap_M3_L_4",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Cap_M3_L_5",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Cap_M3_L_6",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_QDD_Mount_M3_R_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_QDD_Mount_M3_R_2",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_QDD_Mount_M3_R_3",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_QDD_Mount_M3_R_4",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_QDD_Mount_M3_R_5",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_QDD_Mount_M3_R_6",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204C_6802ZZ_Bearing_R",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Rolling-element bearing / race / roller (COTS hardened steel)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_R_01",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_R_02",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_R_03",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_R_04",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_R_05",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_R_06",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_R_07",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_R_08",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_R_09",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_R_10",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_R_11",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_R_12",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_R_13",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204B_N52SH_Magnet_R_14",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204D_AS5047P_Encoder_PCB_R",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electronic PCB / IC / capacitor (see KiCad 10 PCB & Gerber packages)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_204E_Encoder_Magnet_R",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_209_RU42_Outer_Race_R",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Rolling-element bearing / race / roller (COTS hardened steel)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_209B_RU42_Inner_Race_R",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Rolling-element bearing / race / roller (COTS hardened steel)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Cap_M3_R_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Cap_M3_R_2",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Cap_M3_R_3",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Cap_M3_R_4",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Cap_M3_R_5",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Cap_M3_R_6",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Arm_M3_L_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Arm_M3_L_2",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Arm_M3_L_3",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Arm_M3_L_4",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Arm_M3_L_5",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Arm_M3_L_6",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Collar_M4_L",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Yoke_M4_L_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Yoke_M4_L_2",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Paddle_M4_L_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Paddle_M4_L_2",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_310_Thigh_Wrap_Belt_Strap_L",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Woven textile webbing strap (COTS sewing / nylon)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Arm_M3_R_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Arm_M3_R_2",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Arm_M3_R_3",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Arm_M3_R_4",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Arm_M3_R_5",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Arm_M3_R_6",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Collar_M4_R",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Yoke_M4_R_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Yoke_M4_R_2",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Paddle_M4_R_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Paddle_M4_R_2",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_310_Thigh_Wrap_Belt_Strap_R",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Woven textile webbing strap (COTS sewing / nylon)"
+    }
+  ]
+}

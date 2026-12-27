@@ -30,6 +30,7 @@ OPTIONAL_CAD_SCRIPTS = {
     "occt_step_to_iso_drawings.py",
     "occt_jis_assembly_and_fab_drawings.py",
     "occt_robot_power_cable_overlay.py",
+    "export_all_parts_3dp_pack.py",
 }
 
 

@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.48.0-06B6D4?style=flat-square" alt="Version v1.48.0" />
+  <img src="https://img.shields.io/badge/version-v1.49.0-06B6D4?style=flat-square" alt="Version v1.49.0" />
   <img src="https://img.shields.io/badge/skills-28%20Full--Stack-0EA5E9?style=flat-square" alt="28 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-525%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="525 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-533%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="533 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/runtime-uv%20(Python%203.12)-6366F1?style=flat-square" alt="uv Python 3.12" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -303,6 +303,15 @@
 </p>
 <p align="center">
   <img src="assets/exo12dof_modular_assembly_diagrams.png" alt="12-DOF Exo Production Shop-Floor Modular Assembly Drawing (EXO-ASM-STD-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/EXO_AllParts_3DP_BuildPlates.png" alt="EXO-12DOF All-Parts 3D-Printable Build Plates (122 STLs, 22 .3MF plates, 250x250x250 mm)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/GW1_AllParts_3DP_BuildPlates.png" alt="GaitLite-W1 All-Parts 3D-Printable Build Plates (80 STLs, 7 .3MF plates, 250x250x250 mm)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>All-Parts 3D-Printable STL &amp; Multi-Plate <code>.3MF</code> Packs (<code>export_all_parts_3dp_pack.py</code> · <code>250×250×250 mm</code>)</strong>: 100% of non-COTS mechanical hardware — <strong>EXO-12DOF <code>122/122</code> watertight STLs (`22` <code>.3MF</code> plates, `5` oversized auto-split)</strong> · <strong>GaitLite-W1 <code>80/80</code> watertight STLs (`7` <code>.3MF</code> plates)</strong>. Tier 1 load-bearing frames = <strong>Metal LPBF for human wear</strong> (desktop <code>PA12-CF</code> fit-check only); Tier 2 = direct <code>PA12-CF/SLS</code>; Tier 3 = direct <code>TPU 95A/85A</code>.</sub>
 </p>
 <p align="center">
   <img src="assets/exo12dof_motor_frame_coupling_assembly.png" alt="12-DOF Exo Motor-to-Frame Coupling, Shear-Dowel Load Path & Loctite Standard (EXO-CPL-202)" width="880" />

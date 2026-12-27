@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.48.0-06B6D4?style=flat-square" alt="Version v1.48.0" />
+  <img src="https://img.shields.io/badge/version-v1.49.0-06B6D4?style=flat-square" alt="Version v1.49.0" />
   <img src="https://img.shields.io/badge/skills-28%20Full--Stack-0EA5E9?style=flat-square" alt="28 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-525%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="525 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-533%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="533 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/runtime-uv%20(Python%203.12)-6366F1?style=flat-square" alt="uv Python 3.12" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -303,6 +303,15 @@
 </p>
 <p align="center">
   <img src="assets/exo12dof_modular_assembly_diagrams.png" alt="12-DOF 임상 외골격 공장 표준 ISO 128 모듈별 폭발 조립도 (EXO-ASM-STD-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/EXO_AllParts_3DP_BuildPlates.png" alt="EXO-12DOF 전 부품 3D 프린팅 빌드 플레이트 (122 STLs, 22 .3MF 플레이트, 250×250×250 mm)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/GW1_AllParts_3DP_BuildPlates.png" alt="GaitLite-W1 전 부품 3D 프린팅 빌드 플레이트 (80 STLs, 7 .3MF 플레이트, 250×250×250 mm)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>전 부품 3D 프린팅 STL &amp; 멀티 플레이트 <code>.3MF</code> 팩 (<code>export_all_parts_3dp_pack.py</code> · <code>250×250×250 mm</code>)</strong>: 비-COTS 전 기계 부품 100% — <strong>EXO-12DOF <code>122/122</code> 수밀 STL (<code>22</code>장 <code>.3MF</code>, <code>250 mm</code> 초과 <code>5</code>종 자동 분할)</strong> · <strong>GaitLite-W1 <code>80/80</code> 수밀 STL (<code>7</code>장 <code>.3MF</code>)</strong>. Tier 1 하중 프레임 = <strong>실착용 시 금속 LPBF/CNC 필수</strong>(데스크톱 <code>PA12-CF</code>는 핏체크 전용), Tier 2 = <code>PA12-CF/SLS</code> 실사용, Tier 3 = <code>TPU 95A/85A</code> 실사용.</sub>
 </p>
 <p align="center">
   <img src="assets/exo12dof_motor_frame_coupling_assembly.png" alt="12-DOF 임상 외골격 모터-프레임 결합 단면도, 다웰핀 하중 경로 및 록타이트 기준표 (EXO-CPL-202)" width="880" />
