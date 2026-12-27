@@ -560,8 +560,8 @@ def run_simulation(steps: int = 4500, steady_start_step: int = 960, capture_ever
         "bmm350_emi_rejected_samples": mag_rej,
         "final_yaw_uncertainty_deg": round(math.degrees(latest_est.yaw_uncertainty_rad) if latest_est else 0.0, 2),
         "gif": {
-            "path": str(DEFAULT_OUT_GIF),
-            "sheet_path": str(DEFAULT_OUT_SHEET),
+            "path": DEFAULT_OUT_GIF.resolve().relative_to(REPO_ROOT.resolve()).as_posix() if DEFAULT_OUT_GIF.resolve().is_relative_to(REPO_ROOT.resolve()) else DEFAULT_OUT_GIF.name,
+            "sheet_path": DEFAULT_OUT_SHEET.name,
             "frames": n,
             "duration_ms": 120,
             "size_kb": round(DEFAULT_OUT_GIF.stat().st_size / 1024.0, 1),

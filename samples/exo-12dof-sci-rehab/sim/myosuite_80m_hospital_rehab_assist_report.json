@@ -67,8 +67,8 @@
       "failed_checks": []
     },
     "gif": {
-      "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_myosuite_80m_rehab_overhead_bws_rear_pt.gif",
-      "sheet_path": "/var/folders/5f/5cdjr19d76sf4j511p_vt90r0000gn/T/check_rehab_bws_rear_pt.png",
+      "path": "assets/demo_myosuite_80m_rehab_overhead_bws_rear_pt.gif",
+      "sheet_path": "check_rehab_bws_rear_pt.png",
       "frames": 58,
       "duration_ms": 120,
       "size_kb": 3358.8
@@ -142,8 +142,8 @@
       "failed_checks": []
     },
     "gif": {
-      "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_myosuite_80m_rehab_side_pt_stroke.gif",
-      "sheet_path": "/var/folders/5f/5cdjr19d76sf4j511p_vt90r0000gn/T/check_rehab_side_pt_stroke.png",
+      "path": "assets/demo_myosuite_80m_rehab_side_pt_stroke.gif",
+      "sheet_path": "check_rehab_side_pt_stroke.png",
       "frames": 58,
       "duration_ms": 120,
       "size_kb": 3113.5
@@ -286,8 +286,8 @@
     }
   },
   "rehab_3tier_progression_gif": {
-    "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_myosuite_80m_rehab_3tier_progression.gif",
-    "sheet_path": "/var/folders/5f/5cdjr19d76sf4j511p_vt90r0000gn/T/check_rehab_3tier_progression.png",
+    "path": "assets/demo_myosuite_80m_rehab_3tier_progression.gif",
+    "sheet_path": "check_rehab_3tier_progression.png",
     "frames": 60,
     "duration_ms": 150,
     "size_kb": 3435.0

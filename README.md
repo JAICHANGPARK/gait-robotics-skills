@@ -233,6 +233,8 @@
 
 </details>
 
+> **Shift-Left Engineering Gate (`Rev 6.4` · [`docs/36`](docs/36-shift-left-cross-domain-verification-architecture.md)):** Run `uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py` (or install `.git/hooks/pre-commit` via `bash scripts/install_shift_left_hooks.sh`) for `< 1 s` **8-gate cross-domain checks** (`CAD↔eBOM↔3DP`, `Firmware↔PCB` & DRC, `2×MOPP` keepout pad clearance, clinical cuff limits `≤ 4.27 kPa`, C99 `-Werror`, IP clean-room, portable paths, and Markdown link integrity) — enforced at Design-Time, Pre-Route, Pre-Commit, and CI.
+
 ### Real MuJoCo 4.2.0 × Native Compiled C99 Binary Closed-Loop HIL (`Rev 5.4`)
 
 > **Honesty note:** Earlier synthetic 2D GIFs (`sin()`/`exp()` proxies) were removed. Only genuine physics-engine (`mj_step`) and native `clang`-compiled binary simulations are shown as live GIFs. Offline unit-test visualizers ([`algorithm_simulation_lab.html`](./samples/exo-12dof-sci-rehab/sim/algorithm_simulation_lab.html), [`sensor_mcu_hil_simulator.html`](./samples/exo-12dof-sci-rehab/sim/sensor_mcu_hil_simulator.html)) are kept explicitly as lightweight educational/unit-test tools — not 3D physics proofs.

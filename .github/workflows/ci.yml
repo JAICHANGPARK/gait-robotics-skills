@@ -20,6 +20,9 @@ jobs:
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
 
+      - name: Run Shift-Left Cross-Domain Contract Gate (< 1 s fail-fast)
+        run: uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py
+
       - name: Byte-compile all Python scripts
         run: |
           uv --version && uv run python --version

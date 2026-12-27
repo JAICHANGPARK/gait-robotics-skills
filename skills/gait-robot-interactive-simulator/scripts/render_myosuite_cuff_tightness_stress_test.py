@@ -569,7 +569,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         "physics_model": "Collared mjEQ_WELD (solref=0.012..0.036, solimp=0.92..0.72) + Yandell (2017) strap-slack torque-transfer attenuation (100%..25%)",
         "no_robot_baseline": bs,
         "sweep": sweep_summaries,
-        "gif": {"path": str(DEFAULT_OUT_GIF), "sheet_path": str(DEFAULT_OUT_SHEET), "frames": n, "duration_ms": 120, "size_kb": round(DEFAULT_OUT_GIF.stat().st_size / 1024.0, 1)},
+        "gif": {"path": DEFAULT_OUT_GIF.resolve().relative_to(REPO_ROOT.resolve()).as_posix() if DEFAULT_OUT_GIF.resolve().is_relative_to(REPO_ROOT.resolve()) else DEFAULT_OUT_GIF.name, "sheet_path": DEFAULT_OUT_SHEET.name, "frames": n, "duration_ms": 120, "size_kb": round(DEFAULT_OUT_GIF.stat().st_size / 1024.0, 1)},
     }
     DEFAULT_OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     DEFAULT_OUT_JSON.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

@@ -75,7 +75,45 @@ def _run_drc(pcb_path: Path, out_json: Path) -> dict:
     }
 
 
+def _assert_no_pads_in_keepouts(board: pcbnew.BOARD, stem: str) -> list[str]:
+    """Shift-left pre-route guard: fail fast if any copper pad sits inside a track-prohibited keepout."""
+    violations: list[str] = []
+    keepouts = []
+    for z in board.Zones():
+        if z.GetIsRuleArea() and z.GetDoNotAllowTracks():
+            bb = z.GetBoundingBox()
+            keepouts.append((
+                bb.GetLeft() / 1e6, bb.GetTop() / 1e6,
+                bb.GetRight() / 1e6, bb.GetBottom() / 1e6,
+                set(z.GetLayerSet().Seq()),
+            ))
+    if not keepouts:
+        return violations
+    for fp in board.GetFootprints():
+        ref = fp.GetReference()
+        for pad in fp.Pads():
+            if pad.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH:
+                continue
+            pp = pad.GetPosition()
+            px, py = pp.x / 1e6, pp.y / 1e6
+            pad_layers = set(pad.GetLayerSet().Seq())
+            for x0, y0, x1, y1, k_layers in keepouts:
+                if not (pad_layers & k_layers):
+                    continue
+                if x0 < px < x1 and y0 < py < y1:
+                    msg = (
+                        f"[{stem}] SHIFT-LEFT KEEPOUT VIOLATION: {ref}.{pad.GetNumber()} "
+                        f"({px:.2f},{py:.2f}) inside keepout ({x0:.1f},{y0:.1f})-({x1:.1f},{y1:.1f})"
+                    )
+                    print(msg)
+                    violations.append(msg)
+    if violations:
+        raise RuntimeError(f"[{stem}] {len(violations)} pad(s) inside track-prohibited keepout; aborting before Kelvin autoroute.")
+    return violations
+
+
 def _finalize(board: pcbnew.BOARD, stem: str, layers: list[str], ncls: dict, nassign: dict, preroute_only: bool) -> dict:
+    _assert_no_pads_in_keepouts(board, stem)
     unr = _save_with_pro(board, f"{stem}_unrouted", ncls, nassign)
     pre = _run_drc(unr, OUT_DIR / f"{stem}_preroute_drc.json")
     non_th = [e for e in pre["sample_errors"] if e[0] != "starved_thermal"]

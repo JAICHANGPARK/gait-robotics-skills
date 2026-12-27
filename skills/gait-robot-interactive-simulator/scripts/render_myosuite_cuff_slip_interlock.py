@@ -569,7 +569,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         "c99_header": "samples/exo-12dof-sci-rehab/software/cuff_fit_safety_interlock.h",
         "fault_time_s": FAULT_TIME_S,
         "conditions": [s0, s1, s2],
-        "gif": {"path": str(DEFAULT_OUT_GIF), "sheet_path": str(DEFAULT_OUT_SHEET), "frames": n, "duration_ms": 120, "size_kb": round(DEFAULT_OUT_GIF.stat().st_size / 1024.0, 1)},
+        "gif": {"path": DEFAULT_OUT_GIF.resolve().relative_to(REPO_ROOT.resolve()).as_posix() if DEFAULT_OUT_GIF.resolve().is_relative_to(REPO_ROOT.resolve()) else DEFAULT_OUT_GIF.name, "sheet_path": DEFAULT_OUT_SHEET.name, "frames": n, "duration_ms": 120, "size_kb": round(DEFAULT_OUT_GIF.stat().st_size / 1024.0, 1)},
     }
     DEFAULT_OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     DEFAULT_OUT_JSON.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

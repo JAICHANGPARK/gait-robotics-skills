@@ -233,6 +233,8 @@
 
 </details>
 
+> **Shift-Left 엔지니어링 게이트 (`Rev 6.4` · [`docs/36`](docs/36-shift-left-cross-domain-verification-architecture.md)):** `uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py` 또는 `bash scripts/install_shift_left_hooks.sh` (`.git/hooks/pre-commit` 자동 실행)로 `< 1 s` 내 **8개 교차 도메인 계약 게이트**(`CAD↔eBOM↔3DP`, `Firmware↔PCB`·DRC, `2×MOPP` keepout 패드 여유, 임상 커프 압력 한계 `≤ 4.27 kPa`, C99 `-Werror`, IP 클린룸, 상대 경로 이식성, Markdown 링크 무결성)를 설계·라우팅 전·커밋 전·CI 단계에서 즉시 차단합니다.
+
 ### 실물 MuJoCo 4.2.0 × 네이티브 컴파일 C99 바이너리 폐루프 HIL (`Rev 5.4`)
 
 > **정직한 정정 안내:** 기존에 단순 수식(`sin()`/`exp()`)으로 그렸던 합성 2D GIF 5종은 모두 삭제했습니다. 앞으로는 **실제 MuJoCo 3D 물리엔진(`mj_step`) + 실제 `clang` 컴파일 바이너리**가 연동된 검증 결과만 라이브 GIF로 게시합니다. ([`algorithm_simulation_lab.html`](./samples/exo-12dof-sci-rehab/sim/algorithm_simulation_lab.html), [`sensor_mcu_hil_simulator.html`](./samples/exo-12dof-sci-rehab/sim/sensor_mcu_hil_simulator.html)는 교육·단위테스트용 경량 도구로만 구분 표기합니다.)

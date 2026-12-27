@@ -60,8 +60,8 @@
     "failed_checks": []
   },
   "gif": {
-    "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_myosuite_80m_incomplete_sci_aan.gif",
-    "sheet_path": "/var/folders/5f/5cdjr19d76sf4j511p_vt90r0000gn/T/check_myosuite_incomplete_sci_aan.png",
+    "path": "assets/demo_myosuite_80m_incomplete_sci_aan.gif",
+    "sheet_path": "check_myosuite_incomplete_sci_aan.png",
     "frames": 58,
     "duration_ms": 120,
     "size_kb": 3956.7

@@ -622,8 +622,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         "physics": phys,
         "conditions": [s0, s1, s2],
         "gif": {
-            "path": str(DEFAULT_OUT_GIF),
-            "sheet_path": str(DEFAULT_OUT_SHEET),
+            "path": DEFAULT_OUT_GIF.resolve().relative_to(REPO_ROOT.resolve()).as_posix() if DEFAULT_OUT_GIF.resolve().is_relative_to(REPO_ROOT.resolve()) else DEFAULT_OUT_GIF.name,
+            "sheet_path": DEFAULT_OUT_SHEET.name,
             "frames": n,
             "duration_ms": 120,
             "size_kb": round(DEFAULT_OUT_GIF.stat().st_size / 1024.0, 1),

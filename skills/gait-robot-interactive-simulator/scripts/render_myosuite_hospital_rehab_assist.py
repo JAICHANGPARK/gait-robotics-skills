@@ -738,8 +738,8 @@ def _save_gif_and_sheet(
         sheet.paste(out_frames[k], pos)
     sheet.save(out_sheet, format="PNG")
     return {
-        "path": str(out_gif),
-        "sheet_path": str(out_sheet),
+        "path": out_gif.resolve().relative_to(REPO_ROOT.resolve()).as_posix() if out_gif.resolve().is_relative_to(REPO_ROOT.resolve()) else out_gif.name,
+        "sheet_path": out_sheet.name,
         "frames": n,
         "duration_ms": duration_ms,
         "size_kb": round(out_gif.stat().st_size / 1024.0, 1),

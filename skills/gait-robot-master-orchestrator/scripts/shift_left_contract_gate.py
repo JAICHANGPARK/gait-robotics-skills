@@ -1,0 +1,504 @@
+#!/usr/bin/env python3
+"""Shift-Left Cross-Domain Contract Gate (`SL-1` .. `SL-8`).
+
+Pure Python 3 standard library only (zero third-party imports).
+Designed to run in < 3 s at Design-Time, Git pre-commit, and CI fail-fast stage.
+
+Gates:
+  SL-1  CAD <-> eBOM <-> 3DP SSOT Parity (exact 23.00:1 Wolfrom, 6x M6, Rev 6.3 safety solids)
+  SL-2  Firmware <-> PCB Physical Port & 7/7 Post-Route DRC Gate (err=0, unc=0)
+  SL-3  PCB Keepout (2xMOPP / RF) Pad Clearance Gate across all 7 production .kicad_pcb files
+  SL-4  Clinical Safety Constants SSOT (C99 header <-> MuJoCo simulator cuff limits <= 4.27 kPa)
+  SL-5  Zero-Heap C99 Firmware Headers Compile Gate (`cc -std=c99 -Wall -Wextra -Werror`)
+  SL-6  Clean-Room Originality & IP Hygiene Gate (0 competitor / trademark violations)
+  SL-7  Portable Paths Gate (0 hardcoded local home or temp-folder paths in tracked files)
+  SL-8  Markdown Documentation Link Integrity Gate (0 broken relative links)
+
+Usage:
+  uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py
+  uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py --json-out out.json
+"""
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import math
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import time
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+PRODUCTION_PCBS: Tuple[str, ...] = (
+    "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l.kicad_pcb",
+    "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_joint_ring_6l.kicad_pcb",
+    "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_foot_grf_4l.kicad_pcb",
+    "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_crutch_ui_2l.kicad_pcb",
+    "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_bms_charger_4l.kicad_pcb",
+    "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_4l_mainboard.kicad_pcb",
+    "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_bms_6s_4l.kicad_pcb",
+)
+
+MANDATORY_REV63_SOLIDS: Tuple[Tuple[str, str, str], ...] = (
+    ("QDD_225B_Manual_Brake_Release_Cam", "asm200_qdd_joint_actuator.py", "QDD_225B_Manual_Brake_Release_Cam"),
+    ("PEL_127_IP54_Baffle_ePTFE_Vent_L", "asm100_pelvis_chassis_shell.py", "PEL_127_IP54_Baffle_ePTFE_Vent_{side}"),
+    ("PEL_127_IP54_Baffle_ePTFE_Vent_R", "asm100_pelvis_chassis_shell.py", "PEL_127_IP54_Baffle_ePTFE_Vent_{side}"),
+    ("PEL_128_Battery_Lumbar_Thermal_Barrier", "asm100_pelvis_chassis_shell.py", "PEL_128_Battery_Lumbar_Thermal_Barrier"),
+    ("PEL_129_Battery_Rear_Relief_Vent", "asm100_pelvis_chassis_shell.py", "PEL_129_Battery_Rear_Relief_Vent"),
+    ("THG_313_Cuff_FSR_Buckle_Sensor", "asm300_thigh_telescoping_module.py", "THG_313_Cuff_FSR_Buckle_Sensor"),
+    ("SHK_411_Cuff_FSR_Buckle_Sensor", "asm400_shank_telescoping_module.py", "SHK_411_Cuff_FSR_Buckle_Sensor"),
+    ("FT_512_HeelCup_Seated_FSR", "asm500_afo_shoe_adjuster_module.py", "FT_512_HeelCup_Seated_FSR"),
+    ("FT_504B_Overload_Stop_HEEL", "asm500_afo_shoe_adjuster_module.py", "FT_504B_Overload_Stop_{nm}"),
+    ("FT_504B_Overload_Stop_MET1", "asm500_afo_shoe_adjuster_module.py", "FT_504B_Overload_Stop_{nm}"),
+    ("FT_504B_Overload_Stop_MET5", "asm500_afo_shoe_adjuster_module.py", "FT_504B_Overload_Stop_{nm}"),
+    ("FT_504B_Overload_Stop_TOE", "asm500_afo_shoe_adjuster_module.py", "FT_504B_Overload_Stop_{nm}"),
+)
+
+LANDIS_CAPILLARY_LIMIT_KPA = 4.27  # 32 mmHg
+COPPER_LAYER_NAMES = {"F.Cu", "B.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "In5.Cu", "In6.Cu"}
+BINARY_EXTS = {
+    ".png", ".gif", ".jpg", ".jpeg", ".webp", ".pdf", ".stl", ".step", ".bin", ".zip", ".3mf", ".glb", ".mp4", ".wav",
+}
+
+
+def _extract_balanced_blocks(text: str, prefix: str) -> List[str]:
+    """Extract top-level balanced S-expression blocks starting with `prefix`."""
+    blocks: List[str] = []
+    idx = 0
+    n = len(text)
+    while True:
+        pos = text.find(prefix, idx)
+        if pos == -1:
+            break
+        # Ensure prefix starts at token boundary (preceded by whitespace or '(')
+        if pos > 0 and text[pos - 1] not in (" ", "\t", "\n", "\r", "("):
+            idx = pos + len(prefix)
+            continue
+        depth = 0
+        in_str = False
+        j = pos
+        while j < n:
+            ch = text[j]
+            if in_str:
+                if ch == "\\" and j + 1 < n:
+                    j += 2
+                    continue
+                if ch == '"':
+                    in_str = False
+            else:
+                if ch == '"':
+                    in_str = True
+                elif ch == "(":
+                    depth += 1
+                elif ch == ")":
+                    depth -= 1
+                    if depth == 0:
+                        blocks.append(text[pos : j + 1])
+                        idx = j + 1
+                        break
+            j += 1
+        else:
+            break
+    return blocks
+
+
+def _expand_copper_layers(raw_tokens: Sequence[str], board_copper_layers: Sequence[str]) -> set[str]:
+    out: set[str] = set()
+    for tok in raw_tokens:
+        t = tok.strip('"')
+        if t == "*.Cu":
+            out.update(board_copper_layers)
+        elif t == "F&B.Cu":
+            out.update({"F.Cu", "B.Cu"})
+        elif t in COPPER_LAYER_NAMES:
+            out.add(t)
+    return out
+
+
+def find_keepout_pad_violations(pcb_text: str, pcb_label: str = "<pcb>") -> List[str]:
+    """Pure-Python KiCad `.kicad_pcb` checker for copper pads inside track-prohibited keepouts."""
+    # Board copper layers present
+    board_copper = sorted(set(re.findall(r'"((?:F|B|In\d+)\.Cu)"', pcb_text)) & COPPER_LAYER_NAMES)
+    if not board_copper:
+        board_copper = ["F.Cu", "B.Cu"]
+
+    # Extract keepout zones where tracks are not_allowed
+    keepouts: List[Tuple[float, float, float, float, set[str]]] = []
+    for zb in _extract_balanced_blocks(pcb_text, "(zone"):
+        ko_match = re.search(r"\(keepout\b[\s\S]*?\(tracks\s+not_allowed\)", zb)
+        if not ko_match:
+            continue
+        lay_m = re.search(r"\(layers?\s+([^)]+)\)", zb)
+        k_layers = _expand_copper_layers(lay_m.group(1).split() if lay_m else ["*.Cu"], board_copper)
+        poly_m = re.search(r"\(polygon\s*\(pts\s+([\s\S]*?)\)\s*\)", zb)
+        if not poly_m:
+            continue
+        pts = [(float(x), float(y)) for x, y in re.findall(r"\(xy\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\)", poly_m.group(1))]
+        if len(pts) < 3:
+            continue
+        xs = [p[0] for p in pts]
+        ys = [p[1] for p in pts]
+        keepouts.append((min(xs), min(ys), max(xs), max(ys), k_layers))
+
+    if not keepouts:
+        return []
+
+    violations: List[str] = []
+    for fb in _extract_balanced_blocks(pcb_text, "(footprint "):
+        # Reference
+        ref_m = re.search(r'\(property\s+"Reference"\s+"([^"]+)"', fb)
+        if not ref_m:
+            ref_m = re.search(r'\(fp_text\s+reference\s+"([^"]+)"', fb)
+        ref = ref_m.group(1) if ref_m else "?"
+
+        # Footprint top-level (at fx fy [frot]) before first (pad
+        head = fb.split("(pad ", 1)[0]
+        at_m = re.search(r"\n\s*\(at\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)(?:\s+(-?\d+(?:\.\d+)?))?\)", head)
+        if not at_m:
+            at_m = re.search(r"\(at\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)(?:\s+(-?\d+(?:\.\d+)?))?\)", head)
+        if not at_m:
+            continue
+        fx = float(at_m.group(1))
+        fy = float(at_m.group(2))
+        frot_deg = float(at_m.group(3)) if at_m.group(3) else 0.0
+        rad = math.radians(frot_deg)
+        c, s = math.cos(rad), math.sin(rad)
+
+        for pb in _extract_balanced_blocks(fb, "(pad "):
+            pm = re.match(r'\(pad\s+"?([^"\s)]+)"?\s+(smd|thru_hole|np_thru_hole|connect)\s+', pb)
+            if not pm or pm.group(2) == "np_thru_hole":
+                continue
+            pad_num = pm.group(1)
+            pat_m = re.search(r"\(at\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)", pb)
+            if not pat_m:
+                continue
+            px, py = float(pat_m.group(1)), float(pat_m.group(2))
+            # KiCad board coords are Y-down; positive footprint angle rotates CCW in screen coords
+            wx = fx + px * c + py * s
+            wy = fy - px * s + py * c
+
+            play_m = re.search(r"\(layers\s+([^)]+)\)", pb)
+            if not play_m:
+                continue
+            p_layers = _expand_copper_layers(play_m.group(1).split(), board_copper)
+            if not p_layers:
+                continue
+
+            for x0, y0, x1, y1, k_layers in keepouts:
+                if not (p_layers & k_layers):
+                    continue
+                if x0 < wx < x1 and y0 < wy < y1:
+                    violations.append(
+                        f"{pcb_label}: {ref}.{pad_num} ({wx:.2f},{wy:.2f}) inside keepout ({x0:.1f},{y0:.1f})-({x1:.1f},{y1:.1f})"
+                    )
+    return violations
+
+
+def _check_sl1_cad_ebom_3dp(repo_root: pathlib.Path) -> Dict[str, Any]:
+    errors: List[str] = []
+    asm_dir = repo_root / "samples/exo-12dof-sci-rehab/hardware/brep_assemblies"
+    asm200_p = asm_dir / "asm200_qdd_joint_actuator.py"
+    bom_p = repo_root / "skills/gait-robot-design-blender/scripts/mechanical_assembly_bom_cad.py"
+    manifest_p = repo_root / "samples/exo-12dof-sci-rehab/hardware/print_3dp_all_parts/PRINT_3DP_MANIFEST.json"
+
+    if not asm200_p.exists() or not bom_p.exists() or not manifest_p.exists():
+        return {"passed": False, "errors": ["Missing asm200, mechanical_assembly_bom_cad.py, or PRINT_3DP_MANIFEST.json"]}
+
+    asm200_txt = asm200_p.read_text(encoding="utf-8")
+    m1 = re.search(r"Z_S1,\s*Z_P1,\s*Z_R1\s*=\s*(\d+),\s*(\d+),\s*(\d+)", asm200_txt)
+    m2 = re.search(r"Z_P,\s*Z_R\s*=\s*(\d+),\s*(\d+)", asm200_txt)
+    ratio = None
+    if not (m1 and m2):
+        errors.append("Could not parse Wolfrom gear tooth constants in asm200_qdd_joint_actuator.py")
+    else:
+        zs1, zp1, zr1 = (int(m1.group(i)) for i in (1, 2, 3))
+        zp2, zr2 = (int(m2.group(i)) for i in (1, 2))
+        denom = 1.0 - (zr1 * zp2) / (zr2 * zp1)
+        if abs(denom) < 1e-9:
+            errors.append("Wolfrom denominator is zero")
+        else:
+            ratio = (1.0 + zr1 / zs1) / denom
+            if abs(ratio - 23.0) >= 1e-6:
+                errors.append(f"Wolfrom gear ratio drift: expected 23.00:1, got {ratio:.6f}:1")
+
+    if "FST_Q01_M6_Output_" not in asm200_txt:
+        errors.append("asm200 missing FST_Q01_M6_Output_ bolts")
+
+    bom_txt = bom_p.read_text(encoding="utf-8")
+    for token in ("23.0:1", "QDD-225B", "PEL-127", "PEL-128", "PEL-129", "M6×18 Gr 12.9"):
+        if token not in bom_txt:
+            errors.append(f"mechanical_assembly_bom_cad.py missing SSOT token: {token}")
+
+    manifest = json.loads(manifest_p.read_text(encoding="utf-8"))
+    exported = int(manifest.get("exported_stl_files", 0))
+    watertight = int(manifest.get("watertight_count", 0))
+    fits = int(manifest.get("fits_250mm_count", 0))
+    if not (exported > 0 and watertight == exported and fits == exported):
+        errors.append(f"3DP manifest integrity mismatch: exported={exported}, watertight={watertight}, fits_250mm={fits}")
+
+    manifest_part_names = {
+        str(p.get("part_name", "")) if isinstance(p, dict) else str(p)
+        for p in manifest.get("parts", [])
+    }
+    manifest_raw = manifest_p.read_text(encoding="utf-8")
+    for solid_name, asm_file, asm_pat in MANDATORY_REV63_SOLIDS:
+        asm_p = asm_dir / asm_file
+        asm_txt = asm_p.read_text(encoding="utf-8") if asm_p.exists() else ""
+        if not asm_p.exists() or (solid_name not in asm_txt and asm_pat not in asm_txt):
+            errors.append(f"Missing solid '{solid_name}' (or '{asm_pat}') in {asm_file}")
+        if solid_name not in manifest_part_names and solid_name not in manifest_raw:
+            errors.append(f"Missing solid '{solid_name}' in PRINT_3DP_MANIFEST.json")
+
+    return {
+        "passed": not errors,
+        "wolfrom_ratio": round(ratio, 4) if ratio is not None else None,
+        "exported_stls": exported,
+        "mandatory_solids_checked": len(MANDATORY_REV63_SOLIDS),
+        "errors": errors,
+    }
+
+
+def _check_sl2_firmware_pcb_drc(repo_root: pathlib.Path) -> Dict[str, Any]:
+    errors: List[str] = []
+    fw_pcb_pairs = (
+        (
+            "samples/exo-12dof-sci-rehab/software/cuff_fit_safety_interlock.h",
+            "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l.kicad_pcb",
+            "J_CUFF_FIT",
+        ),
+        (
+            "samples/exo-12dof-sci-rehab/software/paralytic_shoe_foot_contact.h",
+            "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_foot_grf_4l.kicad_pcb",
+            "J_HEEL_CUP",
+        ),
+    )
+    for fw_rel, pcb_rel, port_ref in fw_pcb_pairs:
+        fw_p = repo_root / fw_rel
+        pcb_p = repo_root / pcb_rel
+        if not fw_p.exists():
+            errors.append(f"Missing firmware header: {fw_rel}")
+            continue
+        if not pcb_p.exists():
+            errors.append(f"Missing PCB file: {pcb_rel}")
+            continue
+        if f'"{port_ref}"' not in pcb_p.read_text(encoding="utf-8", errors="ignore"):
+            errors.append(f"Firmware {fw_rel} requires physical port {port_ref}, missing in {pcb_rel}")
+
+    drc_checked = 0
+    for pcb_rel in PRODUCTION_PCBS:
+        drc_p = repo_root / pcb_rel.replace(".kicad_pcb", "_drc.json")
+        if not drc_p.exists():
+            errors.append(f"Missing DRC report: {drc_p.relative_to(repo_root)}")
+            continue
+        drc = json.loads(drc_p.read_text(encoding="utf-8"))
+        errs = sum(1 for v in drc.get("violations", []) if v.get("severity") == "error")
+        unc = len(drc.get("unconnected_items", []))
+        drc_checked += 1
+        if errs != 0 or unc != 0:
+            errors.append(f"DRC gate failed ({drc_p.name}): err={errs}, unc={unc}")
+
+    return {"passed": not errors, "drc_reports_checked": drc_checked, "errors": errors}
+
+
+def _check_sl3_keepout_clearance(repo_root: pathlib.Path) -> Dict[str, Any]:
+    errors: List[str] = []
+    for pcb_rel in PRODUCTION_PCBS:
+        pcb_p = repo_root / pcb_rel
+        if not pcb_p.exists():
+            errors.append(f"Missing PCB file: {pcb_rel}")
+            continue
+        v = find_keepout_pad_violations(pcb_p.read_text(encoding="utf-8", errors="ignore"), pcb_p.name)
+        errors.extend(v)
+    return {"passed": not errors, "pcbs_checked": len(PRODUCTION_PCBS), "errors": errors}
+
+
+def _check_sl4_safety_constants_ssot(repo_root: pathlib.Path) -> Dict[str, Any]:
+    errors: List[str] = []
+    c_p = repo_root / "samples/exo-12dof-sci-rehab/software/cuff_fit_safety_interlock.h"
+    py_p = repo_root / "skills/gait-robot-interactive-simulator/scripts/render_myosuite_cuff_slip_interlock.py"
+    if not c_p.exists() or not py_p.exists():
+        return {"passed": False, "errors": ["Missing cuff interlock C99 header or MuJoCo render script"]}
+
+    c_txt = c_p.read_text(encoding="utf-8")
+    py_txt = py_p.read_text(encoding="utf-8")
+
+    expected = {
+        "CUFF_FSR_MIN_KPA": 2.5,
+        "CUFF_FSR_STATIC_MAX_KPA": 4.2,
+        "CUFF_FSR_MAX_KPA": 25.0,
+        "CUFF_STATIC_RELIEF_S": 1800.0,
+    }
+    parsed: Dict[str, float] = {}
+    for name, exp_val in expected.items():
+        mc = re.search(rf"#define\s+{name}\s+(\d+(?:\.\d+)?)f?", c_txt)
+        mp = re.search(rf"^{name}\s*=\s*(\d+(?:\.\d+)?)", py_txt, re.M)
+        if not mc:
+            errors.append(f"C99 header missing #define {name}")
+            continue
+        if not mp:
+            errors.append(f"Python simulator missing {name}")
+            continue
+        cv, pv = float(mc.group(1)), float(mp.group(1))
+        parsed[name] = cv
+        if abs(cv - exp_val) > 1e-6:
+            errors.append(f"C99 {name}={cv} != expected {exp_val}")
+        if abs(cv - pv) > 1e-6:
+            errors.append(f"Mismatch {name}: C99={cv} vs Python={pv}")
+
+    static_max = parsed.get("CUFF_FSR_STATIC_MAX_KPA", 999.0)
+    if static_max > LANDIS_CAPILLARY_LIMIT_KPA:
+        errors.append(f"CUFF_FSR_STATIC_MAX_KPA ({static_max} kPa) exceeds Landis 32 mmHg ({LANDIS_CAPILLARY_LIMIT_KPA} kPa)")
+
+    return {"passed": not errors, "constants": parsed, "errors": errors}
+
+
+def _check_sl5_c99_headers(repo_root: pathlib.Path) -> Dict[str, Any]:
+    cc = shutil.which("cc") or shutil.which("clang") or shutil.which("gcc")
+    headers = sorted(repo_root.glob("samples/*/software/*.h"))
+    if not cc:
+        return {"passed": True, "skipped": True, "compiler": None, "headers_checked": 0, "errors": []}
+    if len(headers) < 4:
+        return {"passed": False, "compiler": cc, "headers_checked": len(headers), "errors": [f"Expected >=4 C99 headers, found {len(headers)}"]}
+
+    errors: List[str] = []
+    for hp in headers:
+        src = f'#include "{hp.as_posix()}"\nint main(void) {{ return 0; }}\n'
+        proc = subprocess.run(
+            [cc, "-std=c99", "-Wall", "-Wextra", "-Werror", "-x", "c", "-fsyntax-only", "-"],
+            input=src,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0:
+            errors.append(f"C99 compile failed ({hp.relative_to(repo_root)}): {proc.stderr.strip()[:240]}")
+    return {"passed": not errors, "compiler": pathlib.Path(cc).name, "headers_checked": len(headers), "errors": errors}
+
+
+def _check_sl6_ip_cleanroom(repo_root: pathlib.Path) -> Dict[str, Any]:
+    mod_p = repo_root / "skills/gait-robot-design-blender/scripts/ip_cleanroom_auditor.py"
+    if not mod_p.exists():
+        return {"passed": False, "errors": ["Missing ip_cleanroom_auditor.py"]}
+    spec = importlib.util.spec_from_file_location("ip_cleanroom_auditor", mod_p)
+    if spec is None or spec.loader is None:
+        return {"passed": False, "errors": ["Failed to load ip_cleanroom_auditor.py"]}
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    findings, scanned = mod.scan_repo(repo_root)
+    policy_issues = mod.check_cleanroom_policies(repo_root)
+    all_issues = list(findings) + list(policy_issues)
+    errs = [f"{i.get('category')}: {i.get('path')}:{i.get('line')} ({i.get('term')})" for i in all_issues[:12]]
+    return {"passed": len(all_issues) == 0, "files_scanned": scanned, "violations": len(all_issues), "errors": errs}
+
+
+def _list_repo_files(repo_root: pathlib.Path) -> List[pathlib.Path]:
+    if (repo_root / ".git").exists() and shutil.which("git"):
+        proc = subprocess.run(
+            ["git", "-C", str(repo_root), "ls-files"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode == 0 and proc.stdout.strip():
+            return [repo_root / line for line in proc.stdout.splitlines() if line.strip()]
+    return sorted(
+        p for p in repo_root.rglob("*")
+        if p.is_file() and ".git" not in p.parts and "__pycache__" not in p.parts and ".venv" not in p.parts
+    )
+
+
+def _check_sl7_portable_paths(repo_root: pathlib.Path) -> Dict[str, Any]:
+    forbidden_home = "/" + "Users" + "/"
+    forbidden_tmp = "/" + "var" + "/" + "folders" + "/"
+    errors: List[str] = []
+    scanned = 0
+    for fp in _list_repo_files(repo_root):
+        if not fp.is_file():
+            continue
+        rel = fp.relative_to(repo_root).as_posix()
+        if rel == ".github/workflows/ci.yml" or rel.startswith("samples/_archive/"):
+            continue
+        if fp.suffix.lower() in BINARY_EXTS:
+            continue
+        try:
+            content = fp.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        scanned += 1
+        if forbidden_home in content:
+            errors.append(f"Hardcoded local home path in {rel}")
+        if forbidden_tmp in content:
+            errors.append(f"Hardcoded local temp path in {rel}")
+    return {"passed": not errors, "files_scanned": scanned, "errors": errors[:20]}
+
+
+def _check_sl8_markdown_links(repo_root: pathlib.Path) -> Dict[str, Any]:
+    errors: List[str] = []
+    checked = 0
+    for fp in _list_repo_files(repo_root):
+        if not fp.is_file() or fp.suffix.lower() != ".md":
+            continue
+        rel = fp.relative_to(repo_root).as_posix()
+        if rel.startswith("samples/_archive/"):
+            continue
+        txt = fp.read_text(encoding="utf-8", errors="ignore")
+        for m in re.finditer(r"\[[^\]]+\]\(([^)]+)\)", txt):
+            href = m.group(1).strip()
+            if href.startswith(("http://", "https://", "#", "mailto:", "file://")):
+                continue
+            part = href.split("#")[0]
+            if not part:
+                continue
+            checked += 1
+            if not (fp.parent / part).resolve().exists():
+                errors.append(f"Broken link: {rel} -> {href}")
+    return {"passed": not errors, "links_checked": checked, "errors": errors[:20]}
+
+
+def run_shift_left_gate(repo_root: pathlib.Path, fast: bool = False) -> Dict[str, Any]:
+    """Execute all 8 Shift-Left cross-domain contract gates."""
+    t0 = time.perf_counter()
+    gates: Dict[str, Dict[str, Any]] = {
+        "sl1_cad_ebom_3dp_ssot_parity": _check_sl1_cad_ebom_3dp(repo_root),
+        "sl2_firmware_pcb_port_and_drc_parity": _check_sl2_firmware_pcb_drc(repo_root),
+        "sl3_pcb_keepout_pad_clearance": _check_sl3_keepout_clearance(repo_root),
+        "sl4_clinical_safety_constants_ssot": _check_sl4_safety_constants_ssot(repo_root),
+        "sl5_c99_headers_werror_compile": _check_sl5_c99_headers(repo_root),
+        "sl6_ip_cleanroom_zero_violations": _check_sl6_ip_cleanroom(repo_root),
+        "sl7_portable_paths_zero_local_home": _check_sl7_portable_paths(repo_root),
+        "sl8_markdown_links_zero_broken": {"passed": True, "skipped": True, "links_checked": 0, "errors": []}
+        if fast
+        else _check_sl8_markdown_links(repo_root),
+    }
+    elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
+    failed = [k for k, v in gates.items() if not v.get("passed")]
+    return {
+        "passed": len(failed) == 0,
+        "gates_passed": len(gates) - len(failed),
+        "gates_total": len(gates),
+        "failed_gates": failed,
+        "elapsed_ms": elapsed_ms,
+        "gates": gates,
+    }
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description="Shift-Left 8-Gate Cross-Domain Contract Checker")
+    parser.add_argument("--fast", action="store_true", help="Skip full Markdown link scan for ultra-fast checks")
+    parser.add_argument("--json-out", type=str, default=None, help="Optional JSON report path")
+    args = parser.parse_args(argv)
+
+    repo_root = pathlib.Path(__file__).resolve().parents[3]
+    report = run_shift_left_gate(repo_root, fast=args.fast)
+    out = json.dumps(report, indent=2, ensure_ascii=False)
+    if args.json_out:
+        pathlib.Path(args.json_out).write_text(out + "\n", encoding="utf-8")
+    print(out)
+    return 0 if report["passed"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

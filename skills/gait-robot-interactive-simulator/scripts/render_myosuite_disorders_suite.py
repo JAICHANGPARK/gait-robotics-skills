@@ -817,7 +817,7 @@ def _save_gif_and_sheet(
             if out_gif.resolve().is_relative_to(REPO_ROOT.resolve())
             else out_gif.name
         ),
-        "sheet_path": str(out_sheet),
+        "sheet_path": out_sheet.name,
         "frames": n,
         "duration_ms": duration_ms,
         "size_kb": round(out_gif.stat().st_size / 1024.0, 1),

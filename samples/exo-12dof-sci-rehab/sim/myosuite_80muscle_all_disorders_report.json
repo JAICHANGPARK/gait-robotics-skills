@@ -190,7 +190,7 @@
     },
     "gif": {
       "path": "assets/demo_myosuite_80m_stroke_hemiplegia.gif",
-      "sheet_path": "/var/folders/5f/5cdjr19d76sf4j511p_vt90r0000gn/T/check_myosuite_stroke.png",
+      "sheet_path": "check_myosuite_stroke.png",
       "frames": 58,
       "duration_ms": 120,
       "size_kb": 3447.2
@@ -296,7 +296,7 @@
     },
     "gif": {
       "path": "assets/demo_myosuite_80m_cp_crouch.gif",
-      "sheet_path": "/var/folders/5f/5cdjr19d76sf4j511p_vt90r0000gn/T/check_myosuite_cp_crouch.png",
+      "sheet_path": "check_myosuite_cp_crouch.png",
       "frames": 58,
       "duration_ms": 120,
       "size_kb": 3218.8
@@ -402,7 +402,7 @@
     },
     "gif": {
       "path": "assets/demo_myosuite_80m_parkinsons_fog.gif",
-      "sheet_path": "/var/folders/5f/5cdjr19d76sf4j511p_vt90r0000gn/T/check_myosuite_parkinsons_fog.png",
+      "sheet_path": "check_myosuite_parkinsons_fog.png",
       "frames": 58,
       "duration_ms": 120,
       "size_kb": 3321.1
@@ -608,7 +608,7 @@
   },
   "sarcopenia_footdrop_gif": {
     "path": "assets/demo_myosuite_80m_sarcopenia_footdrop.gif",
-    "sheet_path": "/var/folders/5f/5cdjr19d76sf4j511p_vt90r0000gn/T/check_myosuite_sarcopenia_footdrop.png",
+    "sheet_path": "check_myosuite_sarcopenia_footdrop.png",
     "frames": 56,
     "duration_ms": 160,
     "size_kb": 3248.9

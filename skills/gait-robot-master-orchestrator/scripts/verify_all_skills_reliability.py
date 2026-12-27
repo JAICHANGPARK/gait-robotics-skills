@@ -23,6 +23,7 @@ if str(SCRIPT_DIR) not in sys.path:
 
 import master_robot_orchestrator as orch  # noqa: E402
 import reliability_and_hil_trust_auditor as rel_aud  # noqa: E402
+import shift_left_contract_gate as sl_gate  # noqa: E402
 
 
 EXPECTED_SKILLS_COUNT = 28
@@ -216,7 +217,7 @@ def run_repo_reliability_audit(repo_root: pathlib.Path, run_live_orchestration: 
     hil_good = rel_aud.audit_sim_vs_hil_residuals(good_sim, good_hil, 2.5, 38.5, 48.0)
     hil_bad = rel_aud.audit_sim_vs_hil_residuals(good_sim, bad_hil, 8.2, 44.0, 48.0)
     rules_txt = (repo_root / "rules/AGENTS.md").read_text(encoding="utf-8")
-    rules_ok = all(f"{i}. **" in rules_txt for i in range(1, 16))
+    rules_ok = all(f"{i}. **" in rules_txt for i in range(1, 17))
 
     no_users_ok = True
     forbidden_local_prefix = "/" + "Users" + "/"
@@ -233,7 +234,7 @@ def run_repo_reliability_audit(repo_root: pathlib.Path, run_live_orchestration: 
 
     checks["hil_selftest_and_rules15_ok"] = bool(hil_good["passed"] and (not hil_bad["passed"]) and rules_ok and no_users_ok)
     if not rules_ok:
-        errors.append("rules/AGENTS.md missing one or more numbered rules 1-15")
+        errors.append("rules/AGENTS.md missing one or more numbered rules 1-16")
 
     # 7. Production samples: 7/7 PCB datasheet/connector/SWD audit + inter-board parity + 7/7 PCB<->SCH + 15-zone zoning + 11/11 B-Rep dossier SVGs
     pcb_aud = _load_pcb_script(repo_root, "pcb_passive_protection_auditor", "pcb_passive_protection_auditor.py")
@@ -302,6 +303,13 @@ def run_repo_reliability_audit(repo_root: pathlib.Path, run_live_orchestration: 
             dossier_svgs_ok_count += 1
 
     checks["production_samples_pcb_datasheet_and_brep_parity_ok"] = samples_ok
+
+    # 8. Shift-Left 8-Gate Cross-Domain Contract Checker (SL-1..SL-8)
+    sl_report = sl_gate.run_shift_left_gate(repo_root)
+    checks["shift_left_contract_gate_ok"] = bool(sl_report["passed"])
+    if not sl_report["passed"]:
+        errors.append(f"Shift-left contract gate FAILED: {sl_report['failed_gates']}")
+
     production_samples_audit = {
         "pcb_boards_passed": f"{pcb_passed}/{len(PRODUCTION_SAMPLE_PCBS)}",
         "exo_interboard_parity_ok": exo_parity["all_parity_ok"],
@@ -316,6 +324,13 @@ def run_repo_reliability_audit(repo_root: pathlib.Path, run_live_orchestration: 
         "py_files_compiled": len(py_files),
         "versions": versions,
         "checks": checks,
+        "shift_left_gate": {
+            "passed": sl_report["passed"],
+            "gates_passed": sl_report["gates_passed"],
+            "gates_total": sl_report["gates_total"],
+            "elapsed_ms": sl_report["elapsed_ms"],
+            "failed_gates": sl_report["failed_gates"],
+        },
         "production_samples_audit": production_samples_audit,
         "flagships": flagship_summary,
         "errors": errors,

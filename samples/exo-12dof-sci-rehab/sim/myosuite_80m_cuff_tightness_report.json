@@ -136,8 +136,8 @@
     }
   ],
   "gif": {
-    "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_myosuite_80m_tight_vs_loose_cuff.gif",
-    "sheet_path": "/var/folders/5f/5cdjr19d76sf4j511p_vt90r0000gn/T/check_myosuite_cuff_tightness.png",
+    "path": "assets/demo_myosuite_80m_tight_vs_loose_cuff.gif",
+    "sheet_path": "check_myosuite_cuff_tightness.png",
     "frames": 58,
     "duration_ms": 120,
     "size_kb": 3855.3
