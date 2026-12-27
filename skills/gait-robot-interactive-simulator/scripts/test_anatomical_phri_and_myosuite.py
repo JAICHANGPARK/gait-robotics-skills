@@ -94,6 +94,40 @@ class TestAnatomicalPhriAndMyoSuite(unittest.TestCase):
         for k in ("pressure_cyclic_ok", "pressure_peak_ok", "garment_slip_ok", "shear_traction_ok", "yandell_eff_ok"):
             self.assertIn(k, bad["failed_checks"])
 
+    def test_reverse_reaction_and_fastener_integrity_pass_and_fail(self) -> None:
+        good = anat.audit_reverse_reaction_and_fastener_integrity(
+            peak_hip_nm=165.0,
+            peak_knee_nm=130.0,
+            peak_ankle_nm=85.0,
+            peak_thigh_moment_nm=229.6,
+            peak_thigh_force_n=617.0,
+            peak_shank_moment_nm=129.8,
+            peak_shank_force_n=390.0,
+            mean_bws_pct_bw=33.0,
+            peak_virtual_rot_nm=285.0,
+        )
+        self.assertTrue(good["passed"], good["failed_checks"])
+        self.assertTrue(good["motor_within_rating"])
+        self.assertGreaterEqual(good["sf_bolt_slip_mat02"], 1.50)
+        self.assertGreaterEqual(good["sf_bolt_slip_mat06"], 1.50)
+        self.assertGreaterEqual(good["sf_cfrp_thigh_fatigue_1e7"], 1.50)
+        self.assertGreaterEqual(good["sf_cfrp_shank_fatigue_1e7"], 1.50)
+        self.assertIn("virtual_support_disclosure", good)
+
+        bad = anat.audit_reverse_reaction_and_fastener_integrity(
+            peak_hip_nm=264.5,
+            peak_knee_nm=169.7,
+            peak_ankle_nm=134.0,
+            peak_thigh_moment_nm=287.7,
+            peak_thigh_force_n=917.6,
+            peak_shank_moment_nm=183.5,
+            peak_shank_force_n=387.7,
+        )
+        self.assertFalse(bad["passed"])
+        self.assertFalse(bad["motor_within_rating"])
+        for k in ("motor_within_rating", "mat02_bolt_slip_ok", "mat06_bolt_slip_ok"):
+            self.assertIn(k, bad["failed_checks"])
+
     def test_myosuite_bridge_and_cli_export(self) -> None:
         bridge = anat.generate_myosuite_myolegs_exo_bridge()
         for token in (

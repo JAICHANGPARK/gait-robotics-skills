@@ -1179,10 +1179,10 @@ def build_myolegs_rev61_model(
             )
             cuff_eq_names.append(eq_ft.name)
 
-            for jkey, jname, kp_gain, kd_gain, ctrl_lo, ctrl_hi in (
-                (f"hip_{side}", f"rev61_hip_pitch_{side}", 700.0, 50.0, -0.65, 1.85),
-                (f"knee_{side}", f"rev61_knee_pitch_{side}", 560.0, 38.0, 0.0, 2.00),
-                (f"ankle_{side}", f"rev61_ankle_pitch_{side}", 300.0, 24.0, -0.65, 0.55),
+            for jkey, jname, kp_gain, kd_gain, flim, ctrl_lo, ctrl_hi in (
+                (f"hip_{side}", f"rev61_hip_pitch_{side}", 480.0, 40.0, 165.0, -0.65, 1.85),
+                (f"knee_{side}", f"rev61_knee_pitch_{side}", 380.0, 30.0, 130.0, 0.0, 2.00),
+                (f"ankle_{side}", f"rev61_ankle_pitch_{side}", 210.0, 18.0, 85.0, -0.65, 0.55),
             ):
                 act = spec.add_actuator(
                     name=f"rev61_act_{jkey}",
@@ -1194,7 +1194,7 @@ def build_myolegs_rev61_model(
                     gainprm=[kp_gain] + [0.0] * 9,
                     biasprm=[0.0, -kp_gain, -kd_gain] + [0.0] * 7,
                     ctrlrange=[ctrl_lo, ctrl_hi],
-                    forcerange=[-280.0, 280.0],
+                    forcerange=[-flim, flim],
                 )
                 act.ctrllimited = True
                 act.forcelimited = True
@@ -1697,6 +1697,125 @@ def main() -> None:
 if __name__ == "__main__":
     main()
 '''
+
+
+def audit_reverse_reaction_and_fastener_integrity(
+    peak_hip_nm: float,
+    peak_knee_nm: float,
+    peak_ankle_nm: float,
+    peak_thigh_moment_nm: float,
+    peak_thigh_force_n: float,
+    peak_shank_moment_nm: float,
+    peak_shank_force_n: float,
+    mean_bws_pct_bw: float = 0.0,
+    peak_virtual_rot_nm: float = 0.0,
+) -> Dict[str, Any]:
+    """Pure-stdlib Newton-3rd-law reverse-reaction, bolt-slip (VDI 2230), dowel & CFRP audit.
+
+    Matches Rev 6.1 CAD specifications in docs/CAD_DESIGN_SPECIFICATION.ko.md:
+      - Motor hardware caps: Hip <= 165 Nm, Knee <= 130 Nm, Ankle <= 85 Nm
+      - MAT-02 / MAT-04 (PCD 52 mm): 6x M5 Gr 12.9 @ 9.8 Nm (K=0.18, mu=0.15 -> T_slip=254.8 Nm)
+        + 2x Ø4 ISO 2338 hardened dowels (tau_allow=450 MPa -> T_dowel=294.1 Nm)
+      - MAT-06 (PCD 42 mm): 6x M4 Gr 12.9 @ 4.9 Nm (K=0.18, mu=0.15 -> T_slip=128.6 Nm)
+        + 2x Ø3 ISO 2338 hardened dowels (tau_allow=450 MPa -> T_dowel=133.6 Nm)
+      - THG-304 CFRP T700 QI (36x28x3.2 mm): conservative weak-axis S_y=2489 mm^3, A=368 mm^2
+      - SHK-404 CFRP T700 QI (32x25x3.0 mm): conservative weak-axis S_y=1840 mm^3, A=306 mm^2
+      - THG-308 Ø6 mm 17-4PH H900 double-shear detent pin: 39,019 N capacity
+    """
+    hip_cap, knee_cap, ankle_cap = 165.0, 130.0, 85.0
+    t_tol = 0.5
+
+    # Preload & friction-slip capacities (before dowel pins even engage)
+    fp_m5 = 9.8 / (0.18 * 0.005)
+    t_slip_52 = 6.0 * fp_m5 * 0.15 * 0.026  # 254.8 Nm
+    t_dowel_52 = 2.0 * (math.pi * 2.0 * 2.0) * 450.0 * 0.026  # 294.05 Nm
+
+    fp_m4 = 4.9 / (0.18 * 0.004)
+    t_slip_42 = 6.0 * fp_m4 * 0.15 * 0.021  # 128.625 Nm
+    t_dowel_42 = 2.0 * (math.pi * 1.5 * 1.5) * 450.0 * 0.021  # 133.60 Nm
+
+    eps = 1e-6
+    sf_slip_mat02 = t_slip_52 / max(abs(peak_hip_nm), eps)
+    sf_slip_mat04 = t_slip_52 / max(abs(peak_knee_nm), eps)
+    sf_slip_mat06 = t_slip_42 / max(abs(peak_ankle_nm), eps)
+    sf_slip_min = min(sf_slip_mat02, sf_slip_mat04, sf_slip_mat06)
+
+    sf_dowel_mat02 = (t_slip_52 + t_dowel_52) / max(abs(peak_hip_nm), eps)
+    sf_dowel_mat04 = (t_slip_52 + t_dowel_52) / max(abs(peak_knee_nm), eps)
+    sf_dowel_mat06 = (t_slip_42 + t_dowel_42) / max(abs(peak_ankle_nm), eps)
+    sf_dowel_min = min(sf_dowel_mat02, sf_dowel_mat04, sf_dowel_mat06)
+
+    # CFRP T700 QI tube combined weak-axis bending + axial stress (MPa)
+    sigma_ult_cfrp, sigma_fat_1e7_cfrp = 600.0, 240.0
+    th_stress = (abs(peak_thigh_moment_nm) * 1000.0 / 2489.0) + (abs(peak_thigh_force_n) / 368.0)
+    sh_stress = (abs(peak_shank_moment_nm) * 1000.0 / 1840.0) + (abs(peak_shank_force_n) / 306.0)
+    sf_th_stat = sigma_ult_cfrp / max(th_stress, eps)
+    sf_th_fat = sigma_fat_1e7_cfrp / max(th_stress, eps)
+    sf_sh_stat = sigma_ult_cfrp / max(sh_stress, eps)
+    sf_sh_fat = sigma_fat_1e7_cfrp / max(sh_stress, eps)
+
+    # Double-shear Ø6 17-4PH H900 detent pin
+    f_pin_cap = 2.0 * (math.pi * 3.0 * 3.0) * 690.0
+    sf_pin = f_pin_cap / max(abs(peak_thigh_force_n), abs(peak_shank_force_n), eps)
+
+    motor_within_rating = (
+        abs(peak_hip_nm) <= hip_cap + t_tol
+        and abs(peak_knee_nm) <= knee_cap + t_tol
+        and abs(peak_ankle_nm) <= ankle_cap + t_tol
+    )
+    checks = {
+        "motor_within_rating": motor_within_rating,
+        "mat02_bolt_slip_ok": sf_slip_mat02 >= 1.50,
+        "mat04_bolt_slip_ok": sf_slip_mat04 >= 1.50,
+        "mat06_bolt_slip_ok": sf_slip_mat06 >= 1.50,
+        "dowel_shear_ok": sf_dowel_min >= 2.50,
+        "thigh_cfrp_static_ok": sf_th_stat >= 2.50,
+        "thigh_cfrp_fatigue_ok": sf_th_fat >= 1.50,
+        "shank_cfrp_static_ok": sf_sh_stat >= 2.50,
+        "shank_cfrp_fatigue_ok": sf_sh_fat >= 1.50,
+        "detent_pin_shear_ok": sf_pin >= 10.0,
+    }
+    failed = [k for k, ok in checks.items() if not ok]
+    return {
+        "passed": len(failed) == 0,
+        "motor_caps_nm": {"hip": hip_cap, "knee": knee_cap, "ankle": ankle_cap},
+        "peak_torque_nm": {
+            "hip": round(abs(peak_hip_nm), 1),
+            "knee": round(abs(peak_knee_nm), 1),
+            "ankle": round(abs(peak_ankle_nm), 1),
+        },
+        "motor_saturation_pct": {
+            "hip": round(100.0 * abs(peak_hip_nm) / hip_cap, 1),
+            "knee": round(100.0 * abs(peak_knee_nm) / knee_cap, 1),
+            "ankle": round(100.0 * abs(peak_ankle_nm) / ankle_cap, 1),
+        },
+        "motor_within_rating": motor_within_rating,
+        "cfrc_int_peak": {
+            "thigh_moment_nm": round(abs(peak_thigh_moment_nm), 1),
+            "thigh_force_n": round(abs(peak_thigh_force_n), 1),
+            "shank_moment_nm": round(abs(peak_shank_moment_nm), 1),
+            "shank_force_n": round(abs(peak_shank_force_n), 1),
+        },
+        "sf_bolt_slip_mat02": round(sf_slip_mat02, 2),
+        "sf_bolt_slip_mat04": round(sf_slip_mat04, 2),
+        "sf_bolt_slip_mat06": round(sf_slip_mat06, 2),
+        "sf_bolt_slip_min": round(sf_slip_min, 2),
+        "sf_dowel_shear_min": round(sf_dowel_min, 2),
+        "thigh_cfrp_stress_mpa": round(th_stress, 1),
+        "sf_cfrp_thigh_static": round(sf_th_stat, 2),
+        "sf_cfrp_thigh_fatigue_1e7": round(sf_th_fat, 2),
+        "shank_cfrp_stress_mpa": round(sh_stress, 1),
+        "sf_cfrp_shank_static": round(sf_sh_stat, 2),
+        "sf_cfrp_shank_fatigue_1e7": round(sf_sh_fat, 2),
+        "sf_detent_pin": round(sf_pin, 1),
+        "virtual_support_disclosure": {
+            "bws_z_mean_pct_bw": round(mean_bws_pct_bw, 1),
+            "virtual_pelvis_rot_nm_pk": round(peak_virtual_rot_nm, 1),
+            "note": "Overhead BWS harness + virtual trunk/crutch stabilization proxy (no physical crutches attached in MyoLegs scene)",
+        },
+        "checks": checks,
+        "failed_checks": failed,
+    }
 
 
 def audit_anatomical_human_model(mjcf_xml: str) -> Dict[str, Any]:

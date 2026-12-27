@@ -135,8 +135,35 @@
   <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="TRUE 80-Muscle MyoSuite / MyoLegs BEFORE (No Robot) vs AFTER (OUR Real OpenCASCADE B-Rep Rev 6.1 Exo) MuJoCo 3.17.0 GIF" width="860" />
 </p>
 <p align="center">
-  <sub><strong>TRUE 80-Muscle MyoSuite/MyoLegs × OUR Real OpenCASCADE B-Rep CAD (<code>ASM-100..500</code>, 73 <code>.obj</code> parts · MuJoCo <code>3.17.0</code> · <code>1.00× REAL-TIME · 9.0 s · Fy=0 N</code>)</strong>: Left = bare 80-muscle SCI patient (<code>NO ROBOT, act=0.05</code>: <strong>knees buckle · <code>1.18 m (0.132 m/s) · pelZ 0.754 m · lift 3.2 cm · GRF 7.8% BW</code></strong>). Center = exact same 80-muscle patient wearing <strong>our actual 1:1 B-Rep <code>Rev 6.1</code> exoskeleton</strong> (IP54 ceramic backpack, grab handle, machined QDD hip/knee/ankle actuators, CFRP struts, teal collars, Ti-6Al-4V AFO plates: <strong>upright <code>pelZ 0.932 m (+17.8 cm) · 2.32 m (0.258 m/s, Louie 2015: 0.26 m/s) · lift 10.1 cm (3.2×) · GRF 68.5% BW (8.8×) · skin 10.8/16.8 kPa</code></strong>). Right = live 4-channel Red vs Cyan curves (<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4-Panel Audit PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a> · <a href="docs/25-clinical-gait-speed-credibility-and-realtime-validation.md"><strong><code>docs/25</code></strong></a>).</sub>
+  <sub><strong>TRUE 80-Muscle MyoSuite/MyoLegs × OUR Real OpenCASCADE B-Rep CAD (<code>ASM-100..500</code>, 73 <code>.obj</code> parts · MuJoCo <code>3.17.0</code> · <code>1.00× REAL-TIME · 9.0 s · Fy=0 N</code> · Real Motor Caps <code>165/130/85 Nm</code>)</strong>: Left = bare 80-muscle SCI patient (<code>NO ROBOT, act=0.05</code>: <strong><code>1.18 m (0.132 m/s) · pelZ 0.754 m · lift 3.2 cm · GRF 7.8% BW</code></strong>). Center = exact same 80-muscle patient wearing <strong>our actual 1:1 B-Rep <code>Rev 6.1</code> exoskeleton</strong> (<strong><code>pelZ 0.926 m (+17.2 cm) · 1.99 m (0.221 m/s) · lift 8.7 cm · GRF 65.8% BW · H/K/A 165/93/58 Nm · Bolt SF_slip 1.54 · CFRP SF_fat 3.00 PASS</code></strong>; virtual BWS <code>34.4% BW</code>). (<a href="assets/myosuite_80muscle_all_disorders_dashboard.png"><strong>6-Panel Multi-Disorder &amp; Reaction Dashboard PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a> · <a href="docs/25-clinical-gait-speed-credibility-and-realtime-validation.md"><strong><code>docs/25</code></strong></a>).</sub>
 </p>
+
+<details>
+<summary><strong>Expand 5 More 80-Muscle MyoSuite/MyoLegs Gait-Disorder Simulations &amp; Reverse-Reaction Structural Audit (Stroke · CP Crouch · Parkinson's FOG · Elderly Sarcopenia · Foot-Drop/Trendelenburg)</strong></summary>
+
+<p align="center">
+  <img src="assets/myosuite_80muscle_all_disorders_dashboard.png" alt="6-Disorder 80-Muscle MyoSuite/MyoLegs Before/After & Reverse-Reaction Bolt/CFRP Structural Integrity 6-Panel Dashboard" width="860" />
+</p>
+
+| Disorder (80-Muscle `MyoLegs`, `1.00× REAL-TIME`) | BEFORE (`NO ROBOT`) | AFTER (`OUR B-Rep Rev 6.1`, `≤165/130/85 Nm`) | Peak `H/K/A` (Nm) | Min Bolt Slip `SF` (`≥1.50`) | `THG-304` CFRP `10⁷` `SF` (`≥1.50`) | Virtual BWS Proxy |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| **Complete SCI (AIS A/B)** | `1.18 m · pelZ 0.75 m · lift 3.2 cm · GRF 7.8%` | **`1.99 m (0.22 m/s) · 0.93 m · 8.7 cm · 65.8%`** | `165 / 93 / 58` | **`1.54` PASS** | **`3.00` PASS** | `34.4% BW` |
+| **Stroke R-Hemiplegia** (`R-Knee` stiff + foot-drop) | `-1.31 m · pelZ 0.79 m · R-lift 0.0 cm · R-knee 0.5°` | **`+1.63 m (0.18 m/s) · 0.95 m · 9.0 cm · 69.4°`** | `165 / 128 / 85` | **`1.51` PASS** | **`3.17` PASS** | `23.8% BW` |
+| **CP Crouch Gait** (bilat. hams/psoas spasticity) | `1.14 m · pelZ 0.60 m · R-knee 104° · GRF 10.5%` | **`2.23 m (0.25 m/s) · 0.91 m · 11.5–72° · 60.0%`** | `165 / 126 / 54` | **`1.54` PASS** | **`3.04` PASS** | `39.9% BW` |
+| **Parkinson's FOG** (`3.2–6.2 s` freeze + `6 Hz` tremor) | `0.80 m · pelZ 0.76 m · 80-Mus 61% spike` | **`1.11 m (0.12 m/s) · 0.93 m · no freeze · 66.7%`** | `165 / 130 / 85` | **`1.51` PASS** | **`2.61` PASS** | `33.4% BW` |
+| **Elderly Sarcopenia** (`Act 1/2`, global weakness) | `1.70 m · pelZ 0.67 m · lift 2.6 cm · GRF 9.7%` | **`1.80 m (0.27 m/s) · 0.93 m · 9.9 cm · 68.0%`** | `165 / 95 / 55` | **`1.54` PASS** | **`2.56` PASS** | `31.9% BW` |
+| **R-Foot-Drop & Trendelenburg** (`Act 2/2`, `glmed_r=0.02`) | `0.60 m · pelZ 0.77 m · Roll 15.4° · GRF 30.5%` | **`1.38 m (0.21 m/s) · 0.93 m · Roll 2.1° (-86%)`** | `165 / 106 / 85` | **`1.51` PASS** | **`3.33` PASS** | `32.6% BW` |
+
+<p align="center">
+  <img src="assets/demo_myosuite_80m_stroke_hemiplegia.gif" alt="80-Muscle MyoSuite Stroke Right-Hemiplegia & Spastic Foot-Drop Before vs After GIF" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_cp_crouch.gif" alt="80-Muscle MyoSuite Cerebral Palsy Crouch Gait Before vs After GIF" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_parkinsons_fog.gif" alt="80-Muscle MyoSuite Parkinson's Rigidity & Freezing of Gait Before vs After GIF" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_sarcopenia_footdrop.gif" alt="80-Muscle MyoSuite Elderly Sarcopenia and Right Foot-Drop / Trendelenburg 2-Act Before vs After GIF" width="840" />
+</p>
+
+<sub><em>Transparency note:</em> Every <code>+EXO</code> run calls <code>mujoco.mj_rnePostConstraint</code> at <code>500 Hz</code> to verify Newton-3rd-law reverse reaction loads (<code>cfrc_int</code>) against real hardware ratings (<code>165/130/85 Nm</code>), <code>MAT-02/04/06</code> bolt friction-slip (VDI 2230, <code>SF≥1.50</code>) + dowel shear backups, and <code>THG-304/SHK-404</code> CFRP 10⁷ fatigue limits. Overhead BWS forces (<code>23.8–39.9% BW</code>) approximate harness/crutch stabilization since no physical crutches are attached in the <code>MyoLegs</code> scene.</sub>
+
+</details>
 
 ### Real MuJoCo 4.2.0 × Native Compiled C99 Binary Closed-Loop HIL (`Rev 5.4`)
 

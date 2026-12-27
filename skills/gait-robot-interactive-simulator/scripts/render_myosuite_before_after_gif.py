@@ -112,6 +112,19 @@ def _run_myolegs_rollout(
     all_grf_pct, all_clr, all_pelz, all_skin = [], [], [], []
     max_knee_deg = 0.0
     dist_final = 0.0
+    pk_hip_nm, pk_knee_nm, pk_ankle_nm = 0.0, 0.0, 0.0
+    pk_th_m, pk_th_f, pk_sh_m, pk_sh_f = 0.0, 0.0, 0.0, 0.0
+    bws_z_sum, bws_n, pk_virt_rot = 0.0, 0, 0.0
+    th_bids = (
+        [mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, f"rev61_exo_thigh_{sd}") for sd in ("r", "l")]
+        if mode != "bare"
+        else []
+    )
+    sh_bids = (
+        [mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, f"rev61_exo_shank_{sd}") for sd in ("r", "l")]
+        if mode != "bare"
+        else []
+    )
 
     for s in range(steps):
         t = float(data.time)
@@ -136,7 +149,8 @@ def _run_myolegs_rollout(
         data.xfrc_applied[pelvis_id, 0] = 420.0 * (x_ref - float(pos[0])) - 100.0 * float(vel[3])
         data.xfrc_applied[pelvis_id, 1] = 0.0
         data.xfrc_applied[pelvis_id, 2] = fz
-        data.xfrc_applied[pelvis_id, 3:6] = -kp_rot * err_r - kd_rot * vel[0:3]
+        trq_rot = -kp_rot * err_r - kd_rot * vel[0:3]
+        data.xfrc_applied[pelvis_id, 3:6] = trq_rot
 
         mujoco.mj_step(model, data)
 
@@ -179,6 +193,25 @@ def _run_myolegs_rollout(
             all_clr.append(clr_cm)
             all_pelz.append(pelz)
             all_skin.append(skin_kpa)
+            bws_z_sum += fz
+            bws_n += 1
+            pk_virt_rot = max(pk_virt_rot, float(np.linalg.norm(trq_rot)))
+            if mode != "bare":
+                mujoco.mj_rnePostConstraint(model, data)
+                for an, ix in meta["exo_act_indices"].items():
+                    v = abs(float(data.actuator_force[ix]))
+                    if "_hip_" in an:
+                        pk_hip_nm = max(pk_hip_nm, v)
+                    elif "_knee_" in an:
+                        pk_knee_nm = max(pk_knee_nm, v)
+                    elif "_ankle_" in an:
+                        pk_ankle_nm = max(pk_ankle_nm, v)
+                for bid in th_bids:
+                    pk_th_m = max(pk_th_m, float(np.linalg.norm(data.cfrc_int[bid, 0:3])))
+                    pk_th_f = max(pk_th_f, float(np.linalg.norm(data.cfrc_int[bid, 3:6])))
+                for bid in sh_bids:
+                    pk_sh_m = max(pk_sh_m, float(np.linalg.norm(data.cfrc_int[bid, 0:3])))
+                    pk_sh_f = max(pk_sh_f, float(np.linalg.norm(data.cfrc_int[bid, 3:6])))
 
         if s >= steady_start_step and (s - steady_start_step) % capture_every == 0 and len(frames) < 58:
             cam.lookat[:] = [0.0, float(data.xpos[pelvis_id, 1]) - 0.02, 0.86]
@@ -194,6 +227,38 @@ def _run_myolegs_rollout(
 
     renderer.close()
     sim_dur = steps * float(model.opt.timestep)
+    mean_bws_pct = 100.0 * (bws_z_sum / max(bws_n, 1)) / max(bw_n, 1.0)
+    struct_audit = None
+    if mode != "bare":
+        sys.path.insert(0, str(SCRIPT_DIR))
+        import anatomical_phri_and_myosuite_builder as builder  # noqa: E402
+        struct_audit = builder.audit_reverse_reaction_and_fastener_integrity(
+            peak_hip_nm=pk_hip_nm,
+            peak_knee_nm=pk_knee_nm,
+            peak_ankle_nm=pk_ankle_nm,
+            peak_thigh_moment_nm=pk_th_m,
+            peak_thigh_force_n=pk_th_f,
+            peak_shank_moment_nm=pk_sh_m,
+            peak_shank_force_n=pk_sh_f,
+            mean_bws_pct_bw=mean_bws_pct,
+            peak_virtual_rot_nm=pk_virt_rot,
+        )
+    summary: Dict[str, Any] = {
+        "muscle_act_scale": muscle_act_scale,
+        "total_mass_kg": round(total_mass, 2),
+        "distance_m": round(dist_final, 2),
+        "avg_speed_ms": round(dist_final / max(sim_dur, 1e-6), 3),
+        "mean_pelvis_z_m": round(sum(all_pelz) / max(len(all_pelz), 1), 3),
+        "max_foot_clr_cm": round(max(all_clr) if all_clr else 0.0, 1),
+        "max_knee_deg": round(max_knee_deg, 1),
+        "mean_grf_pct_bw": round(sum(all_grf_pct) / max(len(all_grf_pct), 1), 1),
+        "mean_skin_kpa": round(sum(all_skin) / max(len(all_skin), 1), 1),
+        "peak_skin_kpa": round(max(all_skin) if all_skin else 0.0, 1),
+        "mean_bws_pct_bw": round(mean_bws_pct, 1),
+        "peak_virtual_rot_nm": round(pk_virt_rot, 1),
+    }
+    if struct_audit is not None:
+        summary["structural_reaction_audit"] = struct_audit
     return {
         "mode": mode,
         "frames": frames,
@@ -204,18 +269,7 @@ def _run_myolegs_rollout(
         "knee_deg": cap_knee,
         "grf_pct": cap_grf_pct,
         "skin_kpa": cap_skin_kpa,
-        "summary": {
-            "muscle_act_scale": muscle_act_scale,
-            "total_mass_kg": round(total_mass, 2),
-            "distance_m": round(dist_final, 2),
-            "avg_speed_ms": round(dist_final / max(sim_dur, 1e-6), 3),
-            "mean_pelvis_z_m": round(sum(all_pelz) / max(len(all_pelz), 1), 3),
-            "max_foot_clr_cm": round(max(all_clr) if all_clr else 0.0, 1),
-            "max_knee_deg": round(max_knee_deg, 1),
-            "mean_grf_pct_bw": round(sum(all_grf_pct) / max(len(all_grf_pct), 1), 1),
-            "mean_skin_kpa": round(sum(all_skin) / max(len(all_skin), 1), 1),
-            "peak_skin_kpa": round(max(all_skin) if all_skin else 0.0, 1),
-        },
+        "summary": summary,
     }
 
 
@@ -336,13 +390,20 @@ def compose_gif(
         fy = HDR + VH + 4
         dr.rectangle((0, fy, W, H), fill=(15, 23, 42))
         bs, es = bare["summary"], exo["summary"]
+        sa = es.get("structural_reaction_audit") or {}
+        pt = sa.get("peak_torque_nm") or {}
+        badge_txt = (
+            f"H/K/A {pt.get('hip',0):.0f}/{pt.get('knee',0):.0f}/{pt.get('ankle',0):.0f}Nm | "
+            f"BoltSF {sa.get('sf_bolt_slip_min',0):.2f} | CFRP SF {sa.get('sf_cfrp_thigh_fatigue_1e7',0):.1f} "
+            f"{'PASS' if sa.get('passed') else 'FAIL'}"
+        )
         dr.text(
             (10, fy + 8),
-            f"FINAL 9.0s:  NO ROBOT {bs['distance_m']:.2f}m | pelZ {bs['mean_pelvis_z_m']:.2f}m | GRF {bs['mean_grf_pct_bw']:.0f}%    -->    "
-            f"+REV 6.1 {es['distance_m']:.2f}m ({es['avg_speed_ms']:.3f} m/s) | pelZ {es['mean_pelvis_z_m']:.2f}m | "
-            f"GRF {es['mean_grf_pct_bw']:.0f}% | Skin {es['mean_skin_kpa']:.1f}/{es['peak_skin_kpa']:.1f} kPa",
-            fill=(167, 243, 208),
-            font=f_smb,
+            f"NO ROBOT {bs['distance_m']:.2f}m | pelZ {bs['mean_pelvis_z_m']:.2f}m  -->  "
+            f"+REV6.1 {es['distance_m']:.2f}m ({es['avg_speed_ms']:.2f}m/s) | pelZ {es['mean_pelvis_z_m']:.2f}m | "
+            f"GRF {es['mean_grf_pct_bw']:.0f}% | {badge_txt}",
+            fill=(167, 243, 208) if sa.get("passed", True) else (252, 165, 165),
+            font=f_badge,
         )
         out_frames.append(canvas)
 

@@ -83,3 +83,33 @@ uv run python skills/gait-robot-interactive-simulator/scripts/anatomical_phri_an
 | **Our Clothed Rev 6.1 (`0.34 Hz`)** | **`74.98 / 93.36`** | **`+2.32 m` (`0.258 m/s`)** | **`-20.3..+38.6°` / `70.0°`** | **`10.9 / 26.0 cm`** | **`+4.9° / +2.2°` · `0.891 m`** | **`69.7% / 99.9% / 1.10 BW`** | `371 / 713 N` (`-67%`) · **`13.9 mm`*** | **`10.3 / 16.8 kPa`** | **`267.9 Nm / 55.2 A / 65.6% / 45.77 V` (`2.36 h`)** | **Slow-Dwell Flag*** |
 
 - **\*정직한 저속 체류 발견 (`docs/25`):** `0.71 → 0.258 m/s` 감속으로 입각기 정적 체류 시간이 2배 증가함에 따라 피부 압력(`10.3 / 16.8 kPa`), FOC 마진(`SVPWM 65.6%`), 충격(`1.10 BW`)은 모두 여유롭게 통과했지만, **의복 슬립(`13.9 mm`, 기준 `≤ 12.0 mm`)** · **발판 로컬 드리프트(`28.8 mm`, 기준 `≤ 18.0 mm`)** · **`pelvis_z_min` (`0.891 m`, 기준 `≥ 0.90 m`)**가 경미하게 플래그되어 실제 저속 재활 시 종아리/발목 커프 스트랩 예압 보강 필요성을 확인했습니다.
+
+---
+
+## 6. 다중 보행장애 6종 × 실물 모터 정격(`165/130/85 Nm`) × 역반력·볼트/CFRP 구조 검증 (`Rev 6.8`)
+
+초기 `forcerange = [-280, +280] Nm` 일괄 설정의 비현실성을 제거하고, **실제 하드웨어 정격(`고관절 ≤ 165 Nm / 무릎 ≤ 130 Nm / 발목 ≤ 85 Nm`)**과 **매 `500 Hz` 물리 스텝 `mujoco.mj_rnePostConstraint` 내부 역반력(`cfrc_int`) → VDI 2230 볼트 마찰 미끄럼 · ISO 2338 다웰 전단 · CFRP `10⁷` 피로 자동 판정(`audit_reverse_reaction_and_fastener_integrity`)**을 6종 보행장애 전체에 통합했습니다.
+
+- **스크립트:** [`render_myosuite_disorders_suite.py`](../skills/gait-robot-interactive-simulator/scripts/render_myosuite_disorders_suite.py) (`test_myosuite_disorders_suite.py` `7/7 PASS`, `test_anatomical_phri_and_myosuite.py` `9/9 PASS`)
+- **종합 데이터:** [`myosuite_80muscle_all_disorders_report.json`](../samples/exo-12dof-sci-rehab/sim/myosuite_80muscle_all_disorders_report.json) · [`myosuite_80muscle_all_disorders_dashboard.png`](../assets/myosuite_80muscle_all_disorders_dashboard.png)
+
+### 6.1 체결·프레임 역하중 한계 기준 (`docs/CAD_DESIGN_SPECIFICATION.ko.md` 일치)
+| 구조 요소 | 실제 설계 규격 | 허용 한계 / 게이트 |
+| :--- | :--- | :--- |
+| **`MAT-02 / MAT-04`** (고관절/무릎 플랜지) | `PCD 52 mm`, `6× M5 Gr 12.9 @ 9.8 Nm` (`K=0.18, μ=0.15`) + `2× Ø4` 다웰 | 볼트 마찰 미끄럼 **`254.8 Nm`** (`SF ≥ 1.50`) · 다웰 전단 백업 **`+294.1 Nm`** (`SF ≥ 2.50`) |
+| **`MAT-06`** (발목 플랜지) | `PCD 42 mm`, `6× M4 Gr 12.9 @ 4.9 Nm` + `2× Ø3` 다웰 | 볼트 마찰 미끄럼 **`128.6 Nm`** (`SF ≥ 1.50`) · 다웰 전단 백업 **`+133.6 Nm`** (`SF ≥ 2.50`) |
+| **`THG-304` / `SHK-404`** CFRP 튜브 | T700 QI `36×28×3.2 mm` (`S_y=2489 mm³`) / `32×25×3.0 mm` (`S_y=1840 mm³`) | 정적 `600 MPa` (`SF ≥ 2.50`) · `10⁷` 피로 `240 MPa` (`SF ≥ 1.50`) |
+| **`THG-308`** 디텐트 핀 | `Ø6 mm 17-4PH H900` 이중 전단 | **`39,019 N`** (`SF ≥ 10.0`) |
+
+### 6.2 6-질환 실측 Before/After 및 역반력 안전율 (`MuJoCo 3.17.0`, `1.00× 실시간`)
+| 질환 (`MyoLegs` 80근육) | `NO ROBOT` (`m / pelZ / GRF`) | `+OUR B-Rep Rev 6.1` (`m / m/s / pelZ / GRF`) | 피크 `H/K/A` (Nm) | `THG-304` 역모멘트/력 | `Bolt SF` (`M02/M04/M06`) | `CFRP 10⁷ SF` (허벅지/종아리) | 가상 BWS / 회전 모멘트 | 10-게이트 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Complete SCI (AIS A/B)** | `1.18 / 0.754 / 7.8%` | **`1.99 / 0.221 / 0.926 / 65.8%`** | `165 / 93 / 58` | `195.4 Nm / 570 N` | `1.54 / 2.73 / 2.23` | `3.00 / 4.23` | `34.4% BW / 215.8 Nm` | **PASS** |
+| **Stroke R-Hemiplegia** | `-1.31 / 0.787 / 37.3%` *(R무릎 `0.5°`)* | **`1.63 / 0.181 / 0.947 / 76.3%`** *(R무릎 `69.4°`)* | `165 / 128 / 85` | `185.9 Nm / 369 N` | `1.54 / 1.99 / 1.51` | `3.17 / 3.53` | `23.8% BW / 218.9 Nm` | **PASS** |
+| **CP Crouch Gait** | `1.14 / 0.597 / 10.5%` *(무릎 `104°`)* | **`2.23 / 0.248 / 0.914 / 60.0%`** *(무릎 `11.5–72°`)* | `165 / 126 / 54` | `192.7 Nm / 591 N` | `1.54 / 2.02 / 2.40` | `3.04 / 3.05` | `39.9% BW / 280.5 Nm` | **PASS** |
+| **Parkinson's FOG** (`3.2–6.2 s`) | `0.80 / 0.759 / 43.0%` *(동결 `61%`)* | **`1.11 / 0.123 / 0.928 / 66.7%`** *(동결 해제)* | `165 / 130 / 85` | `224.0 Nm / 692 N` | `1.54 / 1.96 / 1.51` | `2.61 / 3.35` | `33.4% BW / 173.8 Nm` | **PASS** |
+| **Elderly Sarcopenia** (`Act 1/2`) | `1.70 / 0.672 / 9.7%` | **`1.80 / 0.273 / 0.931 / 68.0%`** | `165 / 95 / 55` | `229.6 Nm / 576 N` | `1.54 / 2.68 / 2.35` | `2.56 / 4.21` | `31.9% BW / 225.3 Nm` | **PASS** |
+| **R-Foot-Drop / Trendel.** (`Act 2/2`) | `0.60 / 0.771 / 30.5%` *(롤 `15.4°`)* | **`1.38 / 0.208 / 0.929 / 67.7%`** *(롤 `2.1°`)* | `165 / 106 / 85` | `175.0 Nm / 686 N` | `1.54 / 2.41 / 1.51` | `3.33 / 4.10` | `32.6% BW / 285.2 Nm` | **PASS** |
+
+- **시각 산출물 (`≤ 3.4 MB` each, `1.00×` 실시간):** [`demo_myosuite_80muscle_cosim.gif`](../assets/demo_myosuite_80muscle_cosim.gif) · [`demo_myosuite_80m_stroke_hemiplegia.gif`](../assets/demo_myosuite_80m_stroke_hemiplegia.gif) · [`demo_myosuite_80m_cp_crouch.gif`](../assets/demo_myosuite_80m_cp_crouch.gif) · [`demo_myosuite_80m_parkinsons_fog.gif`](../assets/demo_myosuite_80m_parkinsons_fog.gif) · [`demo_myosuite_80m_sarcopenia_footdrop.gif`](../assets/demo_myosuite_80m_sarcopenia_footdrop.gif).
+- **참고 (투명성 & 인증 한계):** `MyoLegs` 씬에는 물리 목발이 없어 골반 수직 지지력(`23.8–39.9% BW`)과 체간 회전 안정화 모멘트(`173.8–285.2 Nm`)가 천장 BWS 하네스/치료사 근사로 작용합니다. *참고: Act 2(`Foot-Drop/Trendelenburg`) 미착용 시 `max_r_foot_clr_cm=14.8 cm`는 정상 들림이 아니라 무릎 꺾임(`103°`)에 따른 비정상 보상/버클링 값입니다.* 실제 인체 적용 전 실물 다이나모미터 시험, 볼트 진동 풀림(Junker) 피로 시험, `IEC 60601-1 / 80601-2-78` 공인 시험이 필수입니다.

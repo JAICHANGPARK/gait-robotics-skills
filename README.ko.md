@@ -135,8 +135,35 @@
   <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="실제 80근육 MyoSuite / MyoLegs BEFORE(로봇 미착용) vs AFTER(우리 실물 B-Rep Rev 6.1 외골격) MuJoCo 3.17.0 GIF" width="860" />
 </p>
 <p align="center">
-  <sub><strong>실제 80근육 MyoSuite/MyoLegs × 우리 실물 OpenCASCADE B-Rep CAD (<code>ASM-100..500</code>, 73개 <code>.obj</code> · MuJoCo <code>3.17.0</code> · <code>1.00× 실시간 · 9.0 s · Fy=0 N</code>)</strong>: 좌측 = 맨몸 80근육 SCI 환자(<code>미착용, act=0.05</code>: <strong>무릎 꺾임 주저앉음 · <code>1.18 m (0.132 m/s) · pelZ 0.754 m · 발 들림 3.2 cm · 지면반력 7.8% BW</code></strong>). 중앙 = 동일 80근육 환자가 <strong>우리가 직접 설계한 1:1 B-Rep <code>Rev 6.1</code> 외골격 착용</strong>(IP54 화이트 백팩·스포터 손잡이·QDD 고관절/무릎/발목 모터·CFRP 스트럿·틸 칼라·Ti-6Al-4V AFO 발판: <strong>직립 <code>pelZ 0.932 m (+17.8 cm) · 2.32 m (0.258 m/s, Louie 2015: 0.26 m/s) · 들림 10.1 cm (3.2×) · 지면반력 68.5% BW (8.8×) · 피부압 10.8/16.8 kPa</code></strong>). 우측 = 실시간 4채널 Red vs Cyan 비교 그래프 (<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4패널 감사 PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a> · <a href="docs/25-clinical-gait-speed-credibility-and-realtime-validation.md"><strong><code>docs/25</code></strong></a>).</sub>
+  <sub><strong>실제 80근육 MyoSuite/MyoLegs × 우리 실물 OpenCASCADE B-Rep CAD (<code>ASM-100..500</code>, 73개 <code>.obj</code> · MuJoCo <code>3.17.0</code> · <code>1.00× 실시간 · 9.0 s · Fy=0 N</code> · 실물 모터 정격 <code>165/130/85 Nm</code>)</strong>: 좌측 = 맨몸 80근육 SCI 환자(<code>미착용, act=0.05</code>: <strong><code>1.18 m (0.132 m/s) · pelZ 0.754 m · 들림 3.2 cm · GRF 7.8% BW</code></strong>). 중앙 = 동일 환자가 <strong>우리 실물 B-Rep <code>Rev 6.1</code> 외골격 착용</strong>(<strong><code>pelZ 0.926 m (+17.2 cm) · 1.99 m (0.221 m/s) · 들림 8.7 cm · GRF 65.8% BW · H/K/A 165/93/58 Nm · 볼트 미끄럼 SF 1.54 · CFRP 피로 SF 3.00 PASS</code></strong>; 가상 BWS <code>34.4% BW</code>). (<a href="assets/myosuite_80muscle_all_disorders_dashboard.png"><strong>6질환 비교·역하중 안전율 6패널 대시보드 PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a> · <a href="docs/25-clinical-gait-speed-credibility-and-realtime-validation.md"><strong><code>docs/25</code></strong></a>).</sub>
 </p>
+
+<details>
+<summary><strong>추가 5종 80근육 MyoSuite/MyoLegs 보행장애 시뮬레이션 &amp; 역반력·볼트/CFRP 구조 검증 펼치기 (뇌졸중 · 뇌성마비 크라우치 · 파킨슨 FOG · 근감소증 · 하수족/트렌델렌부르크)</strong></summary>
+
+<p align="center">
+  <img src="assets/myosuite_80muscle_all_disorders_dashboard.png" alt="6종 보행장애 80근육 MyoSuite/MyoLegs Before/After 및 역반력·볼트/CFRP 안전율 6패널 대시보드" width="860" />
+</p>
+
+| 보행장애 (`MyoLegs` 80근육, `1.00× 실시간`) | 미착용 (`NO ROBOT`) | 착용 후 (`OUR B-Rep Rev 6.1`, `≤165/130/85 Nm`) | 피크 `H/K/A` (Nm) | 최소 볼트 미끄럼 `SF` (`≥1.50`) | `THG-304` CFRP `10⁷` `SF` (`≥1.50`) | 가상 BWS 근사 |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| **완전마비 SCI (AIS A/B)** | `1.18 m · pelZ 0.75 m · 들림 3.2 cm · GRF 7.8%` | **`1.99 m (0.22 m/s) · 0.93 m · 8.7 cm · 65.8%`** | `165 / 93 / 58` | **`1.54` PASS** | **`3.00` PASS** | `34.4% BW` |
+| **뇌졸중 우측 편마비** (경직 무릎+하수족) | `-1.31 m · pelZ 0.79 m · 우측 들림 0.0 cm · 무릎 0.5°` | **`+1.63 m (0.18 m/s) · 0.95 m · 9.0 cm · 69.4°`** | `165 / 128 / 85` | **`1.51` PASS** | **`3.17` PASS** | `23.8% BW` |
+| **뇌성마비 크라우치 보행** (양측 햄스트링 경직) | `1.14 m · pelZ 0.60 m · 우측 무릎 104° · GRF 10.5%` | **`2.23 m (0.25 m/s) · 0.91 m · 11.5–72° · 60.0%`** | `165 / 126 / 54` | **`1.54` PASS** | **`3.04` PASS** | `39.9% BW` |
+| **파킨슨 FOG** (`3.2–6.2 s` 동결+`6 Hz` 진전) | `0.80 m · pelZ 0.76 m · 근활성 61% 스파이크` | **`1.11 m (0.12 m/s) · 0.93 m · 동결 해제 · 66.7%`** | `165 / 130 / 85` | **`1.51` PASS** | **`2.61` PASS** | `33.4% BW` |
+| **노인성 근감소증** (`Act 1/2`, 전신 근력 저하) | `1.70 m · pelZ 0.67 m · 들림 2.6 cm · GRF 9.7%` | **`1.80 m (0.27 m/s) · 0.93 m · 9.9 cm · 68.0%`** | `165 / 95 / 55` | **`1.54` PASS** | **`2.56` PASS** | `31.9% BW` |
+| **우측 하수족 · 트렌델렌부르크** (`Act 2/2`) | `0.60 m · pelZ 0.77 m · 골반 롤 15.4° · GRF 30.5%` | **`1.38 m (0.21 m/s) · 0.93 m · 롤 2.1° (-86%)`** | `165 / 106 / 85` | **`1.51` PASS** | **`3.33` PASS** | `32.6% BW` |
+
+<p align="center">
+  <img src="assets/demo_myosuite_80m_stroke_hemiplegia.gif" alt="80근육 MyoSuite 뇌졸중 우측 편마비 및 경직성 하수족 Before vs After GIF" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_cp_crouch.gif" alt="80근육 MyoSuite 뇌성마비 크라우치 보행 Before vs After GIF" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_parkinsons_fog.gif" alt="80근육 MyoSuite 파킨슨병 강직 및 보행동결(FOG) Before vs After GIF" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_sarcopenia_footdrop.gif" alt="80근육 MyoSuite 노인성 근감소증 및 우측 하수족·트렌델렌부르크 2-Act Before vs After GIF" width="840" />
+</p>
+
+<sub><em>물리 투명성 고지:</em> 모든 <code>+EXO</code> 실행은 <code>500 Hz</code> 매 스텝 <code>mujoco.mj_rnePostConstraint</code>로 링크 내부 역반력(<code>cfrc_int</code>)을 추출해 실물 모터 정격(<code>165/130/85 Nm</code>), <code>MAT-02/04/06</code> 볼트 마찰 미끄럼(VDI 2230, <code>SF≥1.50</code>)+다웰 전단 백업, <code>THG-304/SHK-404</code> CFRP 10⁷ 피로 한계를 검증합니다. <code>MyoLegs</code> 씬에는 물리 목발이 없어 천장 BWS 하네스 근사 지지력(<code>23.8–39.9% BW</code>)이 병행 적용되었습니다.</sub>
+
+</details>
 
 ### 실물 MuJoCo 4.2.0 × 네이티브 컴파일 C99 바이너리 폐루프 HIL (`Rev 5.4`)
 
