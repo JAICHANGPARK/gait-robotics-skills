@@ -516,7 +516,13 @@ class JisSheet:
         ax.text(x + 4.0, y + 21.5, self.project, fontsize=5.6, fontweight="bold", color="#0A0A0A", family="DejaVu Sans", zorder=8)
         ax.plot([x, x + w], [y + 26.5, y + 26.5], color="#0A0A0A", lw=0.6, zorder=8)
         ax.text(x + 4.0, y + 31.5, "DRAWING TITLE", fontsize=4.2, color="#555555", family="DejaVu Sans", zorder=8)
-        ax.text(x + 4.0, y + 38.0, self.title[:48], fontsize=5.4, fontweight="bold", color="#0A0A0A", family="DejaVu Sans", zorder=8)
+        import textwrap
+        t_lines = textwrap.wrap(self.title, width=48)[:2]
+        if len(t_lines) == 1:
+            ax.text(x + 4.0, y + 38.5, t_lines[0], fontsize=4.6, fontweight="bold", color="#0A0A0A", family="DejaVu Sans", zorder=8)
+        else:
+            ax.text(x + 4.0, y + 37.2, t_lines[0], fontsize=4.15, fontweight="bold", color="#0A0A0A", family="DejaVu Sans", zorder=8)
+            ax.text(x + 4.0, y + 43.2, t_lines[1], fontsize=4.15, fontweight="bold", color="#0A0A0A", family="DejaVu Sans", zorder=8)
         # JIS Third-Angle Projection symbol on right
         sx, sy = x + w - 34.0, y + 36.5
         ax.add_patch(MplPoly([(sx - 12, sy - 3), (sx - 12, sy + 3), (sx - 2, sy + 5.5), (sx - 2, sy - 5.5)], closed=True, fill=False, ec="#0A0A0A", lw=0.6, zorder=8))
@@ -620,12 +626,12 @@ def _build_fab_sheet(
         sh.ax.plot([px, px + cw], [fy, fy], color="#AAAAAA", lw=0.45)
         sh.ax.text(px + 3.5, fy + 6.5, f'GD&T: {pt["gdt"]}   |   {pt["ra"]}   |   Fit/Key: {pt["fit"]}', fontsize=4.6, fontweight="bold", color="#0A0A0A", family="DejaVu Sans")
         sh.ax.text(px + 3.5, fy + 14.2, pt["note"], fontsize=4.35, color="#333333", family="DejaVu Sans")
-        sched_rows.append([pt["pn"], pt["name"][:24], pt["mat"], f"{dx_mm:.1f}×{dy_mm:.1f}×{dz_mm:.1f}", pt["gdt"]])
+        sched_rows.append([pt["pn"], pt["name"], pt["mat"], f"{dx_mm:.1f}×{dy_mm:.1f}×{dz_mm:.1f}", pt["gdt"]])
 
     # Bottom Band
     by = gy + rows * (ch + gap) + 3.0
     bh = (sh.iy + sh.ih) - by - 5.0
-    sh.draw_table(gx, by, [48, 92, 62, 68, 52], "REAL B-REP CMM INSPECTION & FABRICATION SCHEDULE", ["PART NO", "NAME", "MATERIAL", "BBOX (mm)", "GD&T"], sched_rows, row_h=8.0, fs=4.4)
+    sh.draw_table(gx, by, [44, 110, 56, 66, 46], "REAL B-REP CMM INSPECTION & FABRICATION SCHEDULE", ["PART NO", "NAME", "MATERIAL", "BBOX (mm)", "GD&T"], sched_rows, row_h=8.0, fs=4.25)
     # Notes box
     nx = gx + 328.0
     nw = 280.0
@@ -934,7 +940,7 @@ def build_all_exo(sheets_filter: Optional[set[str]]) -> None:
         sh.draw_section_in_box(p3, sec_xz, pad_frac=0.12, lw=0.52)
 
         # Panel 4: REAL Transverse XY Section B-B at detent height Z=196 mm
-        p4 = sh.panel_box(sh.ix + 554, sh.iy + 248, 251, 139, "SECTION B–B — REAL XY CUT @ Z=196 mm", "CFRP Oval xxx · G10 · Ti64 Slider · Y-Neutral Pin")
+        p4 = sh.panel_box(sh.ix + 554, sh.iy + 248, 251, 139, "SECTION B–B — REAL XY CUT @ Z=196 mm", "CFRP Oval 36×28 (hatch: xxx) · G10 · Ti64 · Y-Pin")
         sec_xy = slice_section_faces(s300, Plane.XY.offset(196.0))
         sh.draw_section_in_box(p4, sec_xy, pad_frac=0.16, lw=0.58)
 
