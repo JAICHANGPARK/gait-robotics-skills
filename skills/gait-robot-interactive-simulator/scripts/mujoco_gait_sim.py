@@ -22,6 +22,46 @@ from typing import Any, Dict, List
 SCENARIOS: List[str] = ["flat_walk", "push_perturbation", "asymmetric_weight_shift", "estop_fault", "sensor_dropout"]
 
 
+def audit_clinical_gait_naturalness(
+    cadence_spm: float,
+    step_length_m: float,
+    ds_ratio_pct: float,
+    swing_knee_peak_deg: float,
+    stance_hip_ext_deg: float,
+    max_tilt_deg: float,
+    fell: bool = False,
+) -> Dict[str, Any]:
+    """Pure-stdlib gate verifying MuJoCo walking gait matches clinical rehab kinematics.
+
+    Rejects frantic micro-stepping (>85 spm, <0.25 m step, <15% double support),
+    stiff-legged shuffling (<35 deg swing knee flexion or missing hip extension),
+    excessive trunk sway (>12 deg), or any fall event.
+    """
+    checks = {
+        "cadence_clinical_ok": 35.0 <= cadence_spm <= 85.0,
+        "step_length_ok": 0.25 <= step_length_m <= 0.60,
+        "double_support_ok": 15.0 <= ds_ratio_pct <= 55.0,
+        "swing_knee_flexion_ok": 35.0 <= swing_knee_peak_deg <= 70.0,
+        "stance_hip_extension_ok": stance_hip_ext_deg <= -2.0,
+        "upright_trunk_ok": max_tilt_deg <= 12.0,
+        "no_fall_ok": not fell,
+    }
+    failed = [k for k, v in checks.items() if not v]
+    return {
+        "gate": "clinical_gait_naturalness",
+        "cadence_spm": round(cadence_spm, 1),
+        "step_length_m": round(step_length_m, 3),
+        "ds_ratio_pct": round(ds_ratio_pct, 1),
+        "swing_knee_peak_deg": round(swing_knee_peak_deg, 1),
+        "stance_hip_ext_deg": round(stance_hip_ext_deg, 1),
+        "max_tilt_deg": round(max_tilt_deg, 1),
+        "fell": fell,
+        "checks": checks,
+        "failed_checks": failed,
+        "passed": len(failed) == 0,
+    }
+
+
 def validate_mjcf_xml(mjcf_path: str | pathlib.Path) -> Dict[str, Any]:
     """Check MJCF XML well-formedness and count joints, actuators, and sensors."""
     p = pathlib.Path(mjcf_path)

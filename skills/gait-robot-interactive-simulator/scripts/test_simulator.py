@@ -59,6 +59,34 @@ class TestGaitInteractiveSimulator(unittest.TestCase):
             self.assertGreaterEqual(out["mjcf_info"]["num_joints"], 12)
             self.assertTrue(out["all_scenarios_ok"])
 
+    def test_clinical_gait_naturalness_gate(self) -> None:
+        bad = mj_sim.audit_clinical_gait_naturalness(
+            cadence_spm=215.0,
+            step_length_m=0.106,
+            ds_ratio_pct=0.0,
+            swing_knee_peak_deg=53.2,
+            stance_hip_ext_deg=2.0,
+            max_tilt_deg=4.4,
+            fell=False,
+        )
+        self.assertFalse(bad["passed"])
+        self.assertIn("cadence_clinical_ok", bad["failed_checks"])
+        self.assertIn("step_length_ok", bad["failed_checks"])
+        self.assertIn("double_support_ok", bad["failed_checks"])
+        self.assertIn("stance_hip_extension_ok", bad["failed_checks"])
+
+        good = mj_sim.audit_clinical_gait_naturalness(
+            cadence_spm=50.0,
+            step_length_m=0.417,
+            ds_ratio_pct=47.1,
+            swing_knee_peak_deg=58.4,
+            stance_hip_ext_deg=-14.7,
+            max_tilt_deg=6.2,
+            fell=False,
+        )
+        self.assertTrue(good["passed"], f"Unexpected failures: {good['failed_checks']}")
+        self.assertEqual(good["failed_checks"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

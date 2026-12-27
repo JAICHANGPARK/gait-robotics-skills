@@ -33,6 +33,18 @@ uv run --with mujoco python3 skills/gait-robot-interactive-simulator/scripts/muj
 | **`estop_fault`** | 주행 중 하드웨어 E-Stop 트리거 | `estop_triggered == True`, `estop_latency_ms ≤ 5.0` (완전마비: 감쇠/잠금, 불완전마비: 순응 해제) |
 | **`sensor_dropout`** | 통신/엔코더 프레임 끊김 (`> 10 ms`) | 워치독 감지 및 안전 폴백 즉시 진입, 토크 폭주 없음 |
 
+### 2.1 임상 보행 자연스러움 게이트 (`audit_clinical_gait_naturalness`)
+비현실적인 종종걸음/호핑(예: `215 spm`, `0.106 m` 보폭, `0%` 양발지지)을 차단하기 위해 전신 MuJoCo 보행 시뮬레이션에는 **Clinical ZMP + Capture-Point(DCM) 4-로커 3D-IK 제어기**와 아래 게이트 통과가 필수입니다:
+
+| 지표 | 허용 범위 (임상 재활 외골격 기준) | 차단 대상 |
+| :--- | :---: | :--- |
+| 케이던스 (`cadence_spm`) | **`35 – 85 spm`** | 과속 종종걸음 (`> 85 spm`) |
+| 보폭 (`step_length_m`) | **`0.25 – 0.60 m`** | 미세 발 끌기 (`< 0.25 m`) |
+| 양발지지 비율 (`ds_ratio_pct`) | **`15 – 55%`** | 뜀박질/불안정 전환 (`< 15%`) |
+| 유각기 슬관절 굴곡 (`swing_knee_peak_deg`) | **`35 – 70°`** | 뻣뻣한 직선 보행 (`< 35°`) |
+| 입각기 고관절 신전 (`stance_hip_ext_deg`) | **`≤ -2.0°`** | 후방 신전 없는 제자리 걷기 |
+| 체간 최대 기울기 (`max_tilt_deg`) | **`≤ 12.0°`**, **`fell == False`** | 상체 전/측방 흔들림·낙상 |
+
 ---
 
 ## 3. 공식 플러그인 & ROS 2 Gazebo 연계
