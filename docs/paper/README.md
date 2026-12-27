@@ -1,6 +1,6 @@
-# arXiv Paper — Gait Robotics Full-Stack Suite (`v1.48.0`)
+# arXiv Paper — Gait Robotics Full-Stack Suite (`v1.49.0`)
 
-`gait-robotics-skills` **28개 풀스택 스킬 스위트**의 아키텍처, **4계층 실시간 소프트웨어/제어 알고리즘**(CTC·Tustin DOB·RK4 ESO·HZD Bézier·Ames HOCBF·AAN·ROS 2·Zero-Heap C99/C++20), 개인화(HiLO), 보드별 열 센싱(`TMP117`/`TMP1075`/`CAN-FD`), **ASME V&V 40-2018 16-코너 최악 공차 스윕**, 듀얼 플래그십 사례 연구(`EXO-12DOF` vs. `GaitLite-W1`), 실측 결함 적발 교훈 및 의료 규제 경계를 정리한 **arXiv 제출용 LaTeX 논문 패키지**입니다.
+`gait-robotics-skills` **28개 풀스택 스킬 스위트**의 임상 배경(보행장애·완전마비·불완전마비), **4계층 실시간 소프트웨어/제어 알고리즘**(CTC·Tustin DOB·RK4 ESO·HZD Bézier·Ames HOCBF·AAN·골반 추진/15-IMU 융합·ROS 2·Zero-Heap C99/C++20), 개인화(HiLO), 보드별 열 센싱(`TMP117`/`TMP1075`/`CAN-FD`), **ASME V&V 40-2018 16-코너 최악 공차 스윕**, 듀얼 플래그십 사례 연구(`EXO-12DOF` vs. `GaitLite-W1`), 실측 결함 적발 교훈 및 의료 규제 경계를 정리한 **arXiv 제출용 LaTeX 논문 패키지**입니다.
 
 ---
 
@@ -8,7 +8,7 @@
 
 | 파일 | 설명 |
 | :--- | :--- |
-| [`main.tex`](./main.tex) | 전체 영문 논문 원고 (`cs.RO`, `cs.SE`, `eess.SY`, `cs.AI` — 8개 섹션, TikZ 아키텍처 다이어그램 2종, 8개 정량 표, 8개 그림) |
+| [`main.tex`](./main.tex) | 전체 영문 논문 원고 (`cs.RO`, `cs.SE`, `eess.SY`, `cs.AI` — 8개 섹션 + Clinical Background, TikZ 아키텍처 다이어그램 2종, 9개 정량 표, 8개 그림) |
 | [`references.bib`](./references.bib) | Crossref + DataCite 100% HTTP 200 검증 **92건** 참고문헌 (동료심사 논문/교과서/arXiv **79건** + 국제 안전/설계/규제 표준 **13건**) |
 | [`arxiv.sty`](./arxiv.sty) | `pdfLaTeX` 및 `XeTeX`/`Tectonic` 양쪽 호환 arXiv 프리프린트 스타일 파일 |
 | [`main.pdf`](./main.pdf) | 컴파일 완료된 최종 PDF 논문 |
