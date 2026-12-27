@@ -10,7 +10,7 @@
 | Impedance Control | Annular OD94/ID26mm; 120Ω CAN-FD daisy-chain; LM5164 48->5V buck + DRV8353RS 6-FET (±10%) |
 | Min Track / Space | 0.10 mm / 0.10 mm (Power 0.35–0.55 mm) |
 | Min Drill / Via | 0.15 mm (0.35 mm pad) · Via-in-pad resin plugged & capped for QFN/LGA EP |
-| Total Footprints / BOM Lines | **106 FPs / 48 unique BOM lines** (Unmapped: `0`) |
+| Total Footprints / BOM Lines | **140 FPs / 61 unique BOM lines** (Unmapped: `0`) |
 | KiCad 10 Official DRC | **`0` Errors · `0` Unconnected** |
 | KiCad 10 Official ERC | **`0` Errors** |
 | Datasheet/Safety Audit | **`all_checks_ok = True`** |

@@ -1,8 +1,8 @@
 # PCB 커넥터 방향 전수 감사 · 수정 내역 및 매칭 케이블 구매/핀아웃 가이드 (`docs/26`)
 
 > **작성 기준:** 2026-12-27 · KiCad `10.0.9` + Kelvin `v0.2.6` + 순수 Python 표준 라이브러리 자동 감사기(`audit_kicad_connector_orientations()`)  
-> **적용 범위:** 양산형 7종 전체 PCB (`EXO-12DOF` 5종 + `GaitLite-W1` 2종, 총 **`963 FPs`**, 수평 엣지 커넥터 **`47`개**, 수직/내부 헤더·안테나 포함 전체 커넥터)  
-> **핵심 결과:** 수평 엣지 커넥터 **`39`개 중 `32`개 안쪽 불량 전수 수정**, **발목 전원·핀아웃 버그 4건 수정**, **PC 메인보드 `F_PANEL` 방식 외장 제어 버튼 GPIO 브레이크아웃(`J_HMI_PANEL`)**, **`JointRing-6L` 물리 포트 3종(`J_PHASE_UVW`/`J_BRAKE`/`J_ENC_EXT`)**, 그리고 **전 7종 IC 핀별 데이터시트 포렌식 감사 누락 7건 수정(`Rev 4.4`: `LAN9252 24AA16` SII EEPROM/`RST#`, `J_CHG_OUT`, `DRV8353RS` 위상/CSA, `FootGRF-4L` 8 MHz HSE, `Exo-BMS-4L` `STM32G431` FDCAN 업그레이드, `GaitLite-4L` 2ch FOC CSA/`FB_BK`/`VREF`, `BQ76942` 6S `VC10-VC9` 규칙)**을 완료하여 **`47/47 (100%)` 외곽 정상**, **7/7 보드 DRC `0 ERR / 0 UNC`**, **7/7 `.kicad_sch` ERC `0 Errors`**, **단일핀 미연결 넷 `0`건**을 달성했습니다.
+> **적용 범위:** 양산형 7종 전체 PCB (`EXO-12DOF` 5종 `676 FPs` + `GaitLite-W1` 2종 `328 FPs`, 총 **`1,004 FPs`** / 전자소자 **`963`**, 수평 엣지 커넥터 **`47`개**)  
+> **핵심 결과 (`Rev 4.7`):** 수평 엣지 커넥터 **`47/47 (100%)` 외곽 정상**, 공식 데이터시트 핀아웃 교정(`LAN9252 DS00001909`, `BQ76952PFBR SLUSDU1`, `DRV8353RS SLVSES1` + `SDO 10k` 풀업, `ADS1256 SBAS288`, `STM32H743 HSE+LSE`), **7/7 보드 DRC `0 ERR / 0 UNC`**, **7/7 `.kicad_sch` ERC `0 Errors`**, **7/7 `ORDERING_PACKAGE.zip` 리패키징(`0` 미매핑 BOM)**을 달성했습니다.
 
 ---
 
@@ -28,14 +28,14 @@ KiCad 10(화면상 **Y-down 좌표계**, 반시계 회전 CCW)에서 각 공식 
 
 | PCB 보드 | 크기 / 층수 | FPs / Nets / Tracks / Vias | Before 안쪽 불량 | After 외곽 정상 | KiCad 10 DRC | 주요 회전·위치 수정 내역 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`gait_exo_pelvic_hub_8l`** | `136×96 mm` / 8L | `215 / 140 / 1,935 / 283` | **`8 / 10`** | **`12 / 12`** | **`0 ERR / 0 UNC`** (`65 WARN`) | **`+24AA16` SII EEPROM/`RST#`/`E2PSIZE`** · **`+J_CHG_OUT 15A`/`F_CHG`/`SMDJ60A`** · `+J_HMI_PANEL 8P` |
-| **`gait_exo_joint_ring_6l`** | `OD94/ID26` / 6L | `133 / 96 / 1,112 / 230` | **`1 / 3`** | **`7 / 7`** | **`0 ERR / 0 UNC`** (`28 WARN`) | **`+J_PHASE_UVW/J_BRAKE/J_ENC_EXT`** · **`+DRV8353 VDRAIN/SH/SL/VREF/3-ch CSA`** |
-| **`gait_exo_bms_charger_4l`** | `124×76 mm` / 4L | `144 / 113 / 1,516 / 216` | **`4 / 4`** | **`4 / 4`** | **`0 ERR / 0 UNC`** (`220 WARN`) | **`STM32G031`→`STM32G431KBU6` (실제 FDCAN + 8 MHz HSE + `BOOT0` + `VDDA`)** |
-| **`gait_exo_foot_grf_4l`** | `88×48 mm` / 4L | `93 / 64 / 722 / 93` | **`5 / 5`** | **`6 / 6`** | **`0 ERR / 0 UNC`** (`25 WARN`) | **`+Y_MCU 8 MHz HSE`** (CAN-FD 5 Mbps 클록 정밀도) · `48V→5.48V` 로컬 벅 |
-| **`gait_exo_crutch_ui_2l`** | `68×36 mm` / 2L | `54 / 26 / 302 / 31` | **`1 / 1`** | **`1 / 1`** | **`0 ERR / 0 UNC`** (`18 WARN`) | `J_UI` `180°→0°` (RS-485 `STM32G031` 이상 없음) |
-| **`gaitlite_4l_mainboard`** | `134×66 mm` / 4L | `269 / 184 / 3,029 / 449` | **`8 / 11`** | **`12 / 12`** | **`0 ERR / 0 UNC`** (`76 WARN`) | **`+2-ch FOC CSA (SOB)` · `+FB_BK/VREF`** · `+J_HMI_PANEL 6P` |
+| **`gait_exo_pelvic_hub_8l`** | `136×96 mm` / 8L | `225 / 146 / 1,931 / 288` | **`8 / 10`** | **`12 / 12`** | **`0 ERR / 0 UNC`** (`65 WARN`) | **`LAN9252 DS00001909` (`1/2/11/52..55/57`)** · `H7 HSE+LSE` · `24AA16` · `J_CHG_OUT` · `J_HMI_PANEL` |
+| **`gait_exo_joint_ring_6l`** | `OD94/ID26` / 6L | `140 / 99 / 999 / 202` | **`1 / 3`** | **`7 / 7`** | **`0 ERR / 0 UNC`** (`28 WARN`) | **`DRV8353RS SLVSES1` 전핀 + `R_DRV_SDO 10k`** · `J_PHASE_UVW/J_BRAKE/J_ENC_EXT` |
+| **`gait_exo_bms_charger_4l`** | `124×76 mm` / 4L | `151 / 116 / 1,630 / 214` | **`4 / 4`** | **`4 / 4`** | **`0 ERR / 0 UNC`** (`239 WARN`) | **`BQ76952PFBR SLUSDU1` 48-TQFP 정식 핀 교정** · `STM32G431` FDCAN+HSE |
+| **`gait_exo_foot_grf_4l`** | `88×48 mm` / 4L | `101 / 68 / 765 / 101` | **`5 / 5`** | **`6 / 6`** | **`0 ERR / 0 UNC`** (`28 WARN`) | **`ADS1256 SBAS288` (`XTAL 19/20`)** · `+Y_MCU 8 MHz HSE` · `48V→5.48V` 벅 |
+| **`gait_exo_crutch_ui_2l`** | `68×36 mm` / 2L | `59 / 28 / 353 / 35` | **`1 / 1`** | **`1 / 1`** | **`0 ERR / 0 UNC`** (`20 WARN`) | `J_UI` `180°→0°` (RS-485 `STM32G031` SWD ESD 완비) |
+| **`gaitlite_4l_mainboard`** | `134×66 mm` / 4L | `273 / 184 / 3,232 / 449` | **`8 / 11`** | **`12 / 12`** | **`0 ERR / 0 UNC`** (`76 WARN`) | **`+R_OSC_EXT`** · `2-ch FOC CSA` · `FB_BK/VREF` · `J_HMI_PANEL 6P` |
 | **`gaitlite_bms_6s_4l`** | `80×42 mm` / 4L | `55 / 42 / 462 / 62` | **`5 / 5`** | **`5 / 5`** | **`0 ERR / 0 UNC`** (`68 WARN`) | **`BQ76942 6S VC10-VC9` 최상위 셀(`VC6_TOP`) 규칙 수정** |
-| **합계** | **7종 전수** | **`963 FPs`** | **`32 / 39` 불량** | **`47 / 47` 정상** | **7/7 `0 ERR / 0 UNC`** | **7/7 `.kicad_sch` `ERC 0` · 단일핀 넷 `0`건 · `test_15` 데이터시트 게이트** |
+| **합계** | **7종 전수** | **`1,004 FPs`** | **`32 / 39` 불량** | **`47 / 47` 정상** | **7/7 `0 ERR / 0 UNC`** | **7/7 `.kicad_sch` `ERC 0` · 7/7 발주 ZIP(`0` 미매핑) · `test_17` 핀 회귀 게이트** |
 
 ### 1.3 재발 방지 자동 게이트 실행 방법
 

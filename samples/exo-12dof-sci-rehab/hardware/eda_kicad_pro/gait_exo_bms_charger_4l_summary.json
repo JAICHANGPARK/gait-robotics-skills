@@ -5,8 +5,8 @@
   "copper_layers": 4,
   "footprints": 151,
   "nets": 116,
-  "tracks": 1469,
-  "vias": 209,
+  "tracks": 1630,
+  "vias": 214,
   "zones": 9,
   "drc": {
     "errors": 0,

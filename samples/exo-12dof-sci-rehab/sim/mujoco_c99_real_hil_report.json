@@ -1,0 +1,30 @@
+{
+  "gate_off": {
+    "steps_executed": 4800,
+    "max_tilt_deg": 91.18,
+    "min_pelvis_z_m": 0.066,
+    "max_abs_tau_nm": 70.0,
+    "total_blocked_c99": 0,
+    "crc16_verified_frames": 0,
+    "seen_fault_bits_union": 0,
+    "seen_fault_bits_hex": "0x00",
+    "all_6_gates_tripped": false
+  },
+  "c99_gate_on": {
+    "steps_executed": 4800,
+    "max_tilt_deg": 2.97,
+    "min_pelvis_z_m": 0.938,
+    "max_abs_tau_nm": 6.6,
+    "total_blocked_c99": 3211,
+    "crc16_verified_frames": 4800,
+    "seen_fault_bits_union": 63,
+    "seen_fault_bits_hex": "0x3F",
+    "all_6_gates_tripped": true
+  },
+  "gif": {
+    "path": "assets/demo_mujoco_c99_real_hil_closed_loop.gif",
+    "frames": 96,
+    "fps": 20,
+    "size_kb": 3651.6
+  }
+}

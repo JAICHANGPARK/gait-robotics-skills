@@ -153,7 +153,7 @@ def classify_block(comp: Dict[str, Any]) -> str:
         return "BLE_RF"
     if any(k in r for k in ("U_IMU", "U_MAG", "U_1V8", "C_IMU", "C_IM", "C_1V8", "C_BMM", "C_MVDD", "C_CRST", "R_SDA", "R_SCL", "U_ENC", "C_ENC", "U_ADC", "U_VREF", "C_VR", "C_VREF_NR", "R_VREF_ESR", "R_DRDY", "Y_ADC", "C_AX", "R_AX_EXT", "R_ADC", "FB_AVDD", "C_AV", "C_DV", "R_LC", "C_LC", "J_LC")):
         return "SENSORS"
-    if any(k in r for k in ("U_DRV", "C_DRV_VREF", "Q_HA", "Q_LA", "Q_HB", "Q_LB", "Q_HC", "Q_LC", "R_G", "R_GS", "R_SH", "R_CS", "C_CS", "R_SO_", "C_SO_", "C_VM", "C_CP", "C_VCP", "C_VGLS", "C_DVDD", "C_AVDD", "C_BK", "R_BK_", "R_NFLT", "R_DRVOFF", "J_MOT", "J_PHASE", "J_BRAKE", "J_ENC_EXT")):
+    if any(k in r for k in ("U_DRV", "C_DRV_VREF", "Q_HA", "Q_LA", "Q_HB", "Q_LB", "Q_HC", "Q_LC", "R_G", "R_GS", "R_SH", "R_CS", "C_CS", "R_SO_", "C_SO_", "C_VM", "C_CP", "C_VCP", "C_VGLS", "C_DVDD", "C_AVDD", "C_BK", "R_BK_", "R_NFLT", "R_DRV", "J_MOT", "J_PHASE", "J_BRAKE", "J_ENC_EXT")):
         return "MOTOR_DRV"
     if r.startswith(("SW_", "TP_", "Q_PWR")) or any(k in r for k in ("LED", "R_LED", "R_SW", "R_PU", "R_SR", "R_PWR", "D_SW", "D_HMI", "R_HPU", "R_HSR", "R_HLED", "C_HDB", "C_DB", "C_SW", "R_STO", "C_STO", "J_HMI", "J_ESTOP")):
         return "HMI_UI"

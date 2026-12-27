@@ -111,7 +111,7 @@ uint8_t hil_ingest_joint(
     return ok;
 }
 
-uint16_t hil_pack_and_check_crc(uint32_t ts_us, int16_t q0_mrad, int16_t tau0_cnm) {
+uint8_t hil_pack_and_check_crc(uint32_t ts_us, int16_t q0_mrad, int16_t tau0_cnm) {
     uint8_t wr = (uint8_t)(g_ctx.dbl.active_idx ^ 1u);
     gait_tlm_frame_t *fr = &g_ctx.dbl.buf[wr];
     memset(fr, 0, sizeof(*fr));
@@ -124,9 +124,9 @@ uint16_t hil_pack_and_check_crc(uint32_t ts_us, int16_t q0_mrad, int16_t tau0_cn
     uint16_t crc = gait_tlm_crc16_ccitt((const uint8_t *)fr, sizeof(*fr) - 2u);
     fr->crc16_ccitt = crc;
     g_ctx.dbl.active_idx = wr;
-    /* Recompute to verify wire integrity */
+    /* Recompute to verify wire integrity (returns 1u on match so CRC 0x0000 never false-fails) */
     uint16_t chk = gait_tlm_crc16_ccitt((const uint8_t *)fr, sizeof(*fr) - 2u);
-    return (chk == fr->crc16_ccitt) ? crc : 0u;
+    return (chk == fr->crc16_ccitt) ? 1u : 0u;
 }
 """
 
@@ -165,12 +165,12 @@ def compile_native_c99_hil_lib(sw_dir: pathlib.Path, work_dir: pathlib.Path) -> 
     ]
     lib.hil_ingest_joint.restype = ctypes.c_uint8
     lib.hil_pack_and_check_crc.argtypes = [ctypes.c_uint32, ctypes.c_int16, ctypes.c_int16]
-    lib.hil_pack_and_check_crc.restype = ctypes.c_uint16
+    lib.hil_pack_and_check_crc.restype = ctypes.c_uint8
     return lib_path, lib
 
 
 def verify_c99_hil_library_standalone(sw_dir: pathlib.Path = DEFAULT_SW_DIR) -> Dict[str, Any]:
-    """Pure-stdlib + clang CI self-test proving the native C99 library compiles & executes."""
+    """Pure-stdlib + clang CI self-test proving the native C99 library compiles & exercises all 6/6 gates."""
     with tempfile.TemporaryDirectory() as td:
         _, lib = compile_native_c99_hil_lib(sw_dir, pathlib.Path(td))
         frame_bytes = int(lib.hil_tlm_frame_bytes())
@@ -181,15 +181,45 @@ def verify_c99_hil_library_standalone(sw_dir: pathlib.Path = DEFAULT_SW_DIR) -> 
         safe_q = ctypes.c_int16(0)
         fmask = ctypes.c_uint32(0)
         blk = ctypes.c_uint32(0)
+        seen_bits = 0
 
         r1 = int(lib.hil_ingest_joint(0, 1000, 120, 120, 1, 1, 0, ctypes.byref(safe_q), ctypes.byref(fmask), ctypes.byref(blk)))
         q_ok = safe_q.value
-        # Inject CRC-failed +1500 mrad spike
-        r2 = int(lib.hil_ingest_joint(0, 2000, 1620, 1620, 0, 1, 0, ctypes.byref(safe_q), ctypes.byref(fmask), ctypes.byref(blk)))
+        # 1. STALE (>2 ms gap)
+        lib.hil_ingest_joint(0, 5000, 120, 120, 1, 1, 0, ctypes.byref(safe_q), ctypes.byref(fmask), ctypes.byref(blk))
+        seen_bits |= int(fmask.value)
+        # 2. CRC (>=3 consecutive bad CRCs)
+        for k in range(3):
+            r2 = int(lib.hil_ingest_joint(0, 6000 + k * 1000, 1620, 1620, 0, 1, 0, ctypes.byref(safe_q), ctypes.byref(fmask), ctypes.byref(blk)))
+            seen_bits |= int(fmask.value)
         q_held = safe_q.value
-        crc_val = int(lib.hil_pack_and_check_crc(2000, q_held, 2400))
+        # 3. RANGE (>1700 mrad)
+        lib.hil_ingest_joint(0, 9000, 2600, 2600, 1, 1, 0, ctypes.byref(safe_q), ctypes.byref(fmask), ctypes.byref(blk))
+        seen_bits |= int(fmask.value)
+        # 4. STUCK (>=20 identical samples)
+        for k in range(22):
+            lib.hil_ingest_joint(0, 10000 + k * 1000, 120, 120, 1, 1, 0, ctypes.byref(safe_q), ctypes.byref(fmask), ctypes.byref(blk))
+            seen_bits |= int(fmask.value)
+        # 5. XCHECK (>80 mrad dual-encoder divergence)
+        lib.hil_ingest_joint(0, 33000, 120, 340, 1, 1, 0, ctypes.byref(safe_q), ctypes.byref(fmask), ctypes.byref(blk))
+        seen_bits |= int(fmask.value)
+        # 6. EMI_BURST (>5 pulses in 20 ms)
+        for k in range(7):
+            lib.hil_ingest_joint(0, 34000 + k * 1000, 130 + k, 130 + k, 1, 1, 1, ctypes.byref(safe_q), ctypes.byref(fmask), ctypes.byref(blk))
+            seen_bits |= int(fmask.value)
 
-        passed = (frame_bytes == 436) and (post_ok == 0) and (post_bad != 0) and (r1 == 1) and (r2 == 0) and (q_held == q_ok) and (crc_val != 0)
+        crc_ok = int(lib.hil_pack_and_check_crc(41000, q_held, 2400))
+
+        passed = (
+            (frame_bytes == 436)
+            and (post_ok == 0)
+            and (post_bad != 0)
+            and (r1 == 1)
+            and (r2 == 0)
+            and (q_held == q_ok)
+            and (crc_ok == 1)
+            and ((seen_bits & 0x3F) == 0x3F)
+        )
         return {
             "passed": passed,
             "tlm_frame_bytes": frame_bytes,
@@ -197,7 +227,8 @@ def verify_c99_hil_library_standalone(sw_dir: pathlib.Path = DEFAULT_SW_DIR) -> 
             "post_bad_caught": post_bad != 0,
             "q_held_on_crc_fault": q_held,
             "blocked_cnt": int(blk.value),
-            "crc16_sample": hex(crc_val),
+            "crc16_ok": crc_ok,
+            "seen_fault_bits_hex": f"0x{seen_bits & 0x3F:02X}",
         }
 
 
@@ -221,10 +252,12 @@ _ACT_JOINTS = [
 ]
 
 _FAULT_WINDOWS = [
-    (0.60, 1.00, "SPI_BITFLIP", "1/4 SPI +1.4 rad BIT-FLIP (CRC FAIL)"),
-    (1.40, 1.80, "STALE_DROP", "2/4 CAN-FD 6 ms DROP (STALE)"),
-    (2.20, 2.60, "STUCK_ENC", "3/4 STUCK ENCODER 30 ms"),
-    (3.00, 3.40, "PWM_EMI", "4/4 20 kHz PWM EMI BURST"),
+    (0.40, 0.80, "SPI_BITFLIP", "1/6 SPI +1.4 rad BIT-FLIP (CRC)"),
+    (1.10, 1.50, "STALE_DROP", "2/6 CAN-FD 10 ms DROP (STALE)"),
+    (1.80, 2.20, "RANGE_OVER", "3/6 ROM OVERFLOW +2.6 rad (RANGE)"),
+    (2.50, 2.90, "STUCK_ENC", "4/6 STUCK ENCODER 400 ms (STUCK)"),
+    (3.20, 3.60, "XCHECK_SLIP", "5/6 DUAL-ENC SLIP 0.22 rad (XCHECK)"),
+    (3.90, 4.30, "PWM_EMI", "6/6 20 kHz PWM EMI BURST (EMI)"),
 ]
 
 
@@ -233,17 +266,28 @@ def _inject_sensor_fault(t: float, step: int, q_true: float, stuck_ref: Dict[str
     for t0, t1, tag, _ in _FAULT_WINDOWS:
         if t0 <= t < t1:
             if tag == "SPI_BITFLIP":
-                # Severe +1.4 rad bit-flip on odd windows
+                # Severe +1.4 rad bit-flip with bad CRC (trips GAIT_SHG_FAULT_CRC 0x02)
                 if (step % 8) < 5:
                     return q_true + 1.40, q_true + 1.40, 0, 1, 0, tag
             elif tag == "STALE_DROP":
+                # Dropped CAN-FD frames > 2 ms gap (trips GAIT_SHG_FAULT_STALE 0x01)
                 if (step % 30) >= 2 and (step % 30) < 12:
                     return q_true + 0.35, q_true, 1, 0, 0, tag
+            elif tag == "RANGE_OVER":
+                # Physical ROM overflow > +1.70 rad (trips GAIT_SHG_FAULT_RANGE 0x04)
+                if (step % 6) < 4:
+                    return 2.60, 2.60, 1, 1, 0, tag
             elif tag == "STUCK_ENC":
+                # Frozen encoder bits > 20 ms (trips GAIT_SHG_FAULT_STUCK 0x08)
                 if "val" not in stuck_ref:
                     stuck_ref["val"] = q_true
                 return stuck_ref["val"], q_true, 1, 1, 0, tag
+            elif tag == "XCHECK_SLIP":
+                # Dual-encoder coupling slip > 80 mrad (trips GAIT_SHG_FAULT_XCHECK 0x10)
+                if (step % 6) < 4:
+                    return q_true + 0.22, q_true, 1, 1, 0, tag
             elif tag == "PWM_EMI":
+                # >5 EMI pulses per 20 ms rolling window (trips GAIT_SHG_FAULT_EMI_BURST 0x20)
                 if (step % 3) == 0:
                     return q_true + (-1.20 if (step % 2) else 1.25), q_true + 0.25, 0, 1, 1, tag
             return q_true, q_true, 1, 1, 0, tag
@@ -254,8 +298,8 @@ def _inject_sensor_fault(t: float, step: int, q_true: float, stuck_ref: Dict[str
 def _run_single_mujoco_rollout(
     mjcf_path: pathlib.Path,
     c_lib: Optional[ctypes.CDLL],
-    duration_s: float = 4.0,
-    capture_fps: int = 10,
+    duration_s: float = 4.8,
+    capture_fps: int = 20,
 ) -> Dict[str, Any]:
     import mujoco
     import numpy as np
@@ -311,6 +355,7 @@ def _run_single_mujoco_rollout(
     log_blocked: List[int] = []
     crc_ok_cnt = 0
     total_blocked = 0
+    seen_fault_bits_union = 0
     max_tilt = 0.0
     min_pz = 9.0
     max_abs_tau = 0.0
@@ -356,6 +401,7 @@ def _run_single_mujoco_rollout(
                         total_blocked = int(blk_cnt.value)
                         lhp_used_this_tick = q_used
                         lhp_fmask_this_tick = int(fmask.value)
+                        seen_fault_bits_union |= lhp_fmask_this_tick
                 else:
                     q_used = q_meas_raw
                     if ji == 3:
@@ -380,7 +426,7 @@ def _run_single_mujoco_rollout(
         # Pack real 436-byte telemetry frame & verify CRC-16 in C99 on every tick
         if c_lib is not None:
             crc_r = int(c_lib.hil_pack_and_check_crc(step * 1000, int(round(lhp_used_this_tick * 1000.0)), int(round(float(data.ctrl[act_idx[3]]) * 100.0))))
-            if crc_r != 0:
+            if crc_r == 1:
                 crc_ok_cnt += 1
 
         mujoco.mj_step(model, data)
@@ -429,6 +475,9 @@ def _run_single_mujoco_rollout(
             "max_abs_tau_nm": round(max_abs_tau, 1),
             "total_blocked_c99": total_blocked,
             "crc16_verified_frames": crc_ok_cnt,
+            "seen_fault_bits_union": seen_fault_bits_union,
+            "seen_fault_bits_hex": f"0x{seen_fault_bits_union & 0x3F:02X}",
+            "all_6_gates_tripped": (seen_fault_bits_union & 0x3F) == 0x3F,
         },
     }
 
@@ -438,7 +487,7 @@ def render_mujoco_c99_gif(
     run_on: Dict[str, Any],
     out_gif: pathlib.Path,
     contact_sheet_path: Optional[pathlib.Path] = None,
-    fps: int = 10,
+    fps: int = 20,
 ) -> Dict[str, Any]:
     import io
     import matplotlib
@@ -491,7 +540,7 @@ def render_mujoco_c99_gif(
         ax_q.plot(ts[:cur], run_on["q_raw_deg"][:cur], color=RED, lw=1.3, label="Raw Corrupted")
         ax_q.plot(ts[:cur], run_on["q_used_deg"][:cur], color=CYAN, lw=1.9, label="C99 Sanitized")
         ax_q.set_xlim(0.0, ts[-1])
-        ax_q.set_ylim(-85, 95)
+        ax_q.set_ylim(-95, 165)
         ax_q.grid(True, color=GRID, lw=0.6)
         ax_q.set_title(f"L-Hip Sensor (deg) | fault_mask=0x{fmask_v:02X} ({tag})", color=AMBER if tag != "NOMINAL" else TXT, fontsize=7.6, fontweight="bold", pad=5, loc="left")
         ax_q.set_xlabel("Time (s)", color=MUTED, fontsize=6.9)
@@ -511,7 +560,7 @@ def render_mujoco_c99_gif(
         ax_t.set_ylim(-76, 76)
         ax_t.grid(True, color=GRID, lw=0.6)
         ax_t.set_title(f"Real mjData.ctrl Torque (pk OFF {run_off['summary']['max_abs_tau_nm']} vs ON {run_on['summary']['max_abs_tau_nm']} Nm)", color=TXT, fontsize=7.5, fontweight="bold", pad=5, loc="left")
-        ax_t.set_xlabel("Time (s) — Faults: SPI / CAN / STUCK / EMI", color=MUTED, fontsize=6.9)
+        ax_t.set_xlabel("Time (s) — All 6/6 C99 Gates: CRC / STALE / RANGE / STUCK / XCHECK / EMI", color=MUTED, fontsize=6.6)
         ax_t.set_ylabel("Torque (Nm)", color=MUTED, fontsize=6.9)
         ax_t.tick_params(colors=MUTED, labelsize=6.6)
         for sp in ax_t.spines.values(): sp.set_color(BORDER)
@@ -566,9 +615,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--mjcf", type=pathlib.Path, default=DEFAULT_MJCF)
     ap.add_argument("--sw-dir", type=pathlib.Path, default=DEFAULT_SW_DIR)
     ap.add_argument("--out-gif", type=pathlib.Path)
+    ap.add_argument("--gif-out", dest="out_gif", type=pathlib.Path)
+    ap.add_argument("--json-out", type=pathlib.Path)
     ap.add_argument("--contact-sheet", type=pathlib.Path)
     ap.add_argument("--c-selftest-only", action="store_true")
-    ap.add_argument("--duration", type=float, default=4.0)
+    ap.add_argument("--duration", type=float, default=4.8)
+    ap.add_argument("--fps", type=int, default=20)
     args = ap.parse_args(argv)
 
     if args.c_selftest_only:
@@ -578,15 +630,19 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     with tempfile.TemporaryDirectory() as td:
         _, lib = compile_native_c99_hil_lib(args.sw_dir, pathlib.Path(td))
-        run_off = _run_single_mujoco_rollout(args.mjcf, None, duration_s=args.duration)
-        run_on = _run_single_mujoco_rollout(args.mjcf, lib, duration_s=args.duration)
+        run_off = _run_single_mujoco_rollout(args.mjcf, None, duration_s=args.duration, capture_fps=args.fps)
+        run_on = _run_single_mujoco_rollout(args.mjcf, lib, duration_s=args.duration, capture_fps=args.fps)
         report: Dict[str, Any] = {
             "gate_off": run_off["summary"],
             "c99_gate_on": run_on["summary"],
         }
         if args.out_gif:
-            report["gif"] = render_mujoco_c99_gif(run_off, run_on, args.out_gif, args.contact_sheet)
-        print(json.dumps(report, indent=2))
+            report["gif"] = render_mujoco_c99_gif(run_off, run_on, args.out_gif, args.contact_sheet, fps=args.fps)
+        txt = json.dumps(report, indent=2)
+        if args.json_out:
+            args.json_out.parent.mkdir(parents=True, exist_ok=True)
+            args.json_out.write_text(txt + "\n", encoding="utf-8")
+        print(txt)
     return 0
 
 

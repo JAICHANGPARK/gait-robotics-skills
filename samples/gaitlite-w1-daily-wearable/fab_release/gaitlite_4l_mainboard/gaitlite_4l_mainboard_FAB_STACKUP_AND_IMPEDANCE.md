@@ -10,7 +10,7 @@
 | Impedance Control | 50Ω RF (U.FL/BLE 6.0); 90Ω USB-C; 120Ω CAN-FD; PD 3.0 65W + BQ25756 BAT46W 100V (±10%) |
 | Min Track / Space | 0.10 mm / 0.10 mm (Power 0.35–0.55 mm) |
 | Min Drill / Via | 0.15 mm (0.35 mm pad) · Via-in-pad resin plugged & capped for QFN/LGA EP |
-| Total Footprints / BOM Lines | **235 FPs / 108 unique BOM lines** (Unmapped: `0`) |
+| Total Footprints / BOM Lines | **273 FPs / 117 unique BOM lines** (Unmapped: `0`) |
 | KiCad 10 Official DRC | **`0` Errors · `0` Unconnected** |
 | KiCad 10 Official ERC | **`0` Errors** |
 | Datasheet/Safety Audit | **`all_checks_ok = True`** |

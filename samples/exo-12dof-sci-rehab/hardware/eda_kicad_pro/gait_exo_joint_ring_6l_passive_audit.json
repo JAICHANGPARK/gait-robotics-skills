@@ -3,13 +3,13 @@
   "profile": "joint_ring_6l",
   "all_checks_ok": true,
   "counts": {
-    "total_footprints": 133,
-    "resistors": 48,
+    "total_footprints": 140,
+    "resistors": 54,
     "capacitors": 46,
     "mosfets": 7,
     "fuses": 1,
     "ferrites": 2,
-    "tvs_esd": 4,
+    "tvs_esd": 5,
     "bulk_caps": 0,
     "switches": 0,
     "leds": 0
@@ -21,6 +21,8 @@
     "no_overvoltage_ldo_on_48v": true,
     "canfd_board_has_hse_crystal_and_fdcan_mcu": true,
     "has_dedicated_swd_and_boot0": true,
+    "swd_debugger_protection_and_conditioning": true,
+    "vdda_dual_cap_decoupling": true,
     "led_series_current_limit_no_mcu_short": true,
     "has_fuse_48v_and_tvs": true,
     "has_48v_power_input_connector": true,
@@ -32,6 +34,7 @@
     "six_gs_pulldowns": true,
     "three_shunts_and_kelvin": true,
     "drv8353_has_phase_feedback_vref_and_3ch_csa": true,
+    "drv8353_official_rgz48_pins_and_sdo_pullup": true,
     "drv_cp_vcp_vgls_caps": true,
     "hv_buck_5v_and_enc_3v3": true,
     "resistor_count_ge_18": true,
@@ -61,73 +64,27 @@
     "all_outward_ok": true,
     "connectors": [
       {
-        "ref": "J_ENC_EXT",
-        "value": "ENC_OUT_6P",
-        "footprint": "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",
+        "ref": "J_STATOR_NTC",
+        "value": "RT_STATOR_103AT",
+        "footprint": "JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal",
         "xy": [
-          84.5,
-          57.5
+          28.5,
+          13.0
         ],
-        "rot_deg": 90.0,
+        "rot_deg": 180.0,
         "nearest_edge": "OUTER_RIM",
-        "edge_dist_mm": 4.29,
+        "edge_dist_mm": 4.83,
         "entry_vec": [
-          1.0,
-          0.0
+          0.0,
+          -1.0
         ],
         "outward_vec": [
-          0.963,
-          0.27
+          -0.478,
+          -0.878
         ],
-        "dot": 0.963,
+        "dot": 0.878,
         "ok": true,
-        "recommended_rot_deg": 90.0
-      },
-      {
-        "ref": "J_BUS_OUT",
-        "value": "CANFD_OUT",
-        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
-        "xy": [
-          84.5,
-          45.5
-        ],
-        "rot_deg": 90.0,
-        "nearest_edge": "OUTER_RIM",
-        "edge_dist_mm": 5.57,
-        "entry_vec": [
-          1.0,
-          0.0
-        ],
-        "outward_vec": [
-          0.999,
-          -0.04
-        ],
-        "dot": 0.999,
-        "ok": true,
-        "recommended_rot_deg": 90.0
-      },
-      {
-        "ref": "J_BUS_IN",
-        "value": "CANFD_IN",
-        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
-        "xy": [
-          84.5,
-          35.2
-        ],
-        "rot_deg": 90.0,
-        "nearest_edge": "OUTER_RIM",
-        "edge_dist_mm": 3.95,
-        "entry_vec": [
-          1.0,
-          0.0
-        ],
-        "outward_vec": [
-          0.954,
-          -0.3
-        ],
-        "dot": 0.954,
-        "ok": true,
-        "recommended_rot_deg": 90.0
+        "recommended_rot_deg": 180.0
       },
       {
         "ref": "J_BRAKE",
@@ -176,6 +133,75 @@
         "recommended_rot_deg": 0.0
       },
       {
+        "ref": "J_ENC_EXT",
+        "value": "ENC_OUT_6P",
+        "footprint": "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",
+        "xy": [
+          84.5,
+          57.5
+        ],
+        "rot_deg": 90.0,
+        "nearest_edge": "OUTER_RIM",
+        "edge_dist_mm": 4.29,
+        "entry_vec": [
+          1.0,
+          0.0
+        ],
+        "outward_vec": [
+          0.963,
+          0.27
+        ],
+        "dot": 0.963,
+        "ok": true,
+        "recommended_rot_deg": 90.0
+      },
+      {
+        "ref": "J_BUS_IN",
+        "value": "CANFD_IN",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          84.5,
+          35.2
+        ],
+        "rot_deg": 90.0,
+        "nearest_edge": "OUTER_RIM",
+        "edge_dist_mm": 3.95,
+        "entry_vec": [
+          1.0,
+          0.0
+        ],
+        "outward_vec": [
+          0.954,
+          -0.3
+        ],
+        "dot": 0.954,
+        "ok": true,
+        "recommended_rot_deg": 90.0
+      },
+      {
+        "ref": "J_BUS_OUT",
+        "value": "CANFD_OUT",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          84.5,
+          45.5
+        ],
+        "rot_deg": 90.0,
+        "nearest_edge": "OUTER_RIM",
+        "edge_dist_mm": 5.57,
+        "entry_vec": [
+          1.0,
+          0.0
+        ],
+        "outward_vec": [
+          0.999,
+          -0.04
+        ],
+        "dot": 0.999,
+        "ok": true,
+        "recommended_rot_deg": 90.0
+      },
+      {
         "ref": "J_PWR_48V",
         "value": "48V_IN_24A",
         "footprint": "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
@@ -197,29 +223,6 @@
         "dot": 1.0,
         "ok": true,
         "recommended_rot_deg": -90.0
-      },
-      {
-        "ref": "J_STATOR_NTC",
-        "value": "RT_STATOR_103AT",
-        "footprint": "JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal",
-        "xy": [
-          28.5,
-          13.0
-        ],
-        "rot_deg": 180.0,
-        "nearest_edge": "OUTER_RIM",
-        "edge_dist_mm": 4.83,
-        "entry_vec": [
-          0.0,
-          -1.0
-        ],
-        "outward_vec": [
-          -0.478,
-          -0.878
-        ],
-        "dot": 0.878,
-        "ok": true,
-        "recommended_rot_deg": 180.0
       }
     ],
     "failures": []

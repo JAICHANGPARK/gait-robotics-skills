@@ -3,13 +3,13 @@
   "profile": "foot_grf_4l",
   "all_checks_ok": true,
   "counts": {
-    "total_footprints": 93,
-    "resistors": 27,
-    "capacitors": 33,
+    "total_footprints": 101,
+    "resistors": 33,
+    "capacitors": 34,
     "mosfets": 0,
     "fuses": 1,
     "ferrites": 2,
-    "tvs_esd": 6,
+    "tvs_esd": 7,
     "bulk_caps": 0,
     "switches": 0,
     "leds": 0
@@ -21,11 +21,14 @@
     "no_overvoltage_ldo_on_48v": true,
     "canfd_board_has_hse_crystal_and_fdcan_mcu": true,
     "has_dedicated_swd_and_boot0": true,
+    "swd_debugger_protection_and_conditioning": true,
+    "vdda_dual_cap_decoupling": true,
     "led_series_current_limit_no_mcu_short": true,
     "has_vref_ref5025": true,
     "has_5va_analog_ldo": true,
     "has_local_48v_to_5v5_buck_and_3v3_ldo": true,
     "has_adc_crystal_and_load": true,
+    "ads1256_xtal_official_pins_19_20": true,
     "load_cell_rc_filters": true,
     "has_esd_diodes_ge_4": true,
     "resistor_count_ge_12": true,
@@ -49,11 +52,11 @@
     "all_outward_ok": true,
     "connectors": [
       {
-        "ref": "J_LC2",
-        "value": "GRF_CH2",
+        "ref": "J_LC1",
+        "value": "GRF_CH1",
         "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
         "xy": [
-          32.0,
+          15.0,
           4.2
         ],
         "rot_deg": 180.0,
@@ -95,27 +98,27 @@
         "recommended_rot_deg": 0.0
       },
       {
-        "ref": "J_BUS",
-        "value": "CANFD_4P",
+        "ref": "J_LC3",
+        "value": "GRF_CH3",
         "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
         "xy": [
-          32.0,
-          44.0
+          49.0,
+          4.2
         ],
-        "rot_deg": 0.0,
-        "nearest_edge": "BOT(+Y)",
-        "edge_dist_mm": 0.1,
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 0.3,
         "entry_vec": [
           0.0,
-          1.0
+          -1.0
         ],
         "outward_vec": [
           0.0,
-          1.0
+          -1.0
         ],
         "dot": 1.0,
         "ok": true,
-        "recommended_rot_deg": 0.0
+        "recommended_rot_deg": 180.0
       },
       {
         "ref": "J_LC4",
@@ -141,34 +144,34 @@
         "recommended_rot_deg": 180.0
       },
       {
-        "ref": "J_LC3",
-        "value": "GRF_CH3",
+        "ref": "J_BUS",
+        "value": "CANFD_4P",
         "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
         "xy": [
-          49.0,
-          4.2
+          32.0,
+          44.0
         ],
-        "rot_deg": 180.0,
-        "nearest_edge": "TOP(-Y)",
-        "edge_dist_mm": 0.3,
+        "rot_deg": 0.0,
+        "nearest_edge": "BOT(+Y)",
+        "edge_dist_mm": 0.1,
         "entry_vec": [
           0.0,
-          -1.0
+          1.0
         ],
         "outward_vec": [
           0.0,
-          -1.0
+          1.0
         ],
         "dot": 1.0,
         "ok": true,
-        "recommended_rot_deg": 180.0
+        "recommended_rot_deg": 0.0
       },
       {
-        "ref": "J_LC1",
-        "value": "GRF_CH1",
+        "ref": "J_LC2",
+        "value": "GRF_CH2",
         "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
         "xy": [
-          15.0,
+          32.0,
           4.2
         ],
         "rot_deg": 180.0,

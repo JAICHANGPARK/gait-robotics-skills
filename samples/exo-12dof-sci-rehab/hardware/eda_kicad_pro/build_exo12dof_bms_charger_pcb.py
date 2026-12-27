@@ -178,19 +178,19 @@ def build_board() -> pcbnew.BOARD:
             c_bot = f"VC{ch-1}"
         kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", f"C_VC{ch}", "100nF_100V", bx, 13.8, rot_deg=90.0, pad_nets={"1": f"VC{ch}", "2": c_bot})
 
-    # U_BMS BQ76952PFBR (TQFP-48-1EP 7x7mm) — 15S: Pin 1 (VC15) shorted to VC14 per TI Table 16-3!
+    # U_BMS BQ76952PFBR (TQFP-48-1EP 7x7mm) — TI SLUSDU1 / KiCad 10 official BQ76952PFB; 15S: Pin 1 (VC15) shorted to VC14!
     kb.place_fp(board, nm, "Package_QFP.pretty", "TQFP-48-1EP_7x7mm_P0.5mm_EP5x5mm",
                 "U_BMS", "BQ76952PFBR", 82.0, 26.5, pad_nets={
                     "1": "VC14", "2": "VC14", "3": "VC13", "4": "VC12",
                     "5": "VC11", "6": "VC10", "7": "VC9", "8": "VC8",
                     "9": "VC7", "10": "VC6", "11": "VC5", "12": "VC4",
                     "13": "VC3", "14": "VC2", "15": "VC1", "16": "VC0",
-                    "17": "GND", "18": "BMS_SRP", "19": "BMS_SRN",
-                    "20": "TS1", "21": "TS2", "22": "TS3",
-                    "23": "I2C_SDA", "24": "I2C_SCL",
-                    "36": "REGIN", "37": "REG18", "38": "3V3_BMS", "39": "BREG",
-                    "43": "BMS_CP1", "44": "BMS_PCHG", "45": "BMS_DSG", "46": "BMS_CHG",
-                    "47": "PACK_FUSED", "48": "VC16", "49": "GND",
+                    "17": "GND", "18": "BMS_SRP", "20": "BMS_SRN",
+                    "21": "TS1", "22": "TS2", "23": "TS3",
+                    "24": "REG18", "26": "I2C_SCL", "27": "I2C_SDA",
+                    "35": "3V3_BMS", "36": "REGIN", "37": "BREG",
+                    "40": "BMS_PCHG", "43": "BMS_DSG", "45": "BMS_CHG",
+                    "46": "BMS_CP1", "47": "PACK_FUSED", "48": "VC16", "49": "GND",
                 })
     kb.add_thermal_via_array(board, nm, 82.0, 26.5, nx=3, ny=3, pitch_mm=1.1, net_name="GND")
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0603_1608Metric", "C_CP1", "1uF_100V", 74.0, 23.0, pad_nets={"1": "BMS_CP1", "2": "PACK_FUSED"})

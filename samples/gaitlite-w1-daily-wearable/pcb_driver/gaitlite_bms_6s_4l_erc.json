@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-27T18:04:20",
+    "date": "2026-12-27T19:01:56",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -22,13 +22,14 @@
     ],
     "included_severities": [
         "error",
-        "warning"
+        "warning",
+        "exclusion"
     ],
     "kicad_version": "10.0.9",
     "sheets": [
         {
             "path": "/",
-            "uuid_path": "/47f64589-1aa5-4e9d-9011-43064ab241c6",
+            "uuid_path": "/c6b1f718-b6f5-4828-9526-1b3dab747415",
             "violations": [
                 {
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
@@ -39,7 +40,7 @@
                                 "x": 58.42,
                                 "y": 45.72
                             },
-                            "uuid": "018de869-bc4b-4296-8f2e-7a3b8eec3593"
+                            "uuid": "d769910e-c128-49ad-96d1-96ce5ab1b188"
                         }
                     ],
                     "severity": "warning",
@@ -54,7 +55,7 @@
                                 "x": 58.42,
                                 "y": 45.72
                             },
-                            "uuid": "018de869-bc4b-4296-8f2e-7a3b8eec3593"
+                            "uuid": "d769910e-c128-49ad-96d1-96ce5ab1b188"
                         }
                     ],
                     "severity": "warning",
@@ -69,7 +70,7 @@
                                 "x": 58.42,
                                 "y": 91.44
                             },
-                            "uuid": "1c8719cc-c2b2-4c8a-b4a5-654b4e28c187"
+                            "uuid": "526c048c-698f-4656-aef2-65c1f69423db"
                         }
                     ],
                     "severity": "warning",
@@ -84,7 +85,7 @@
                                 "x": 58.42,
                                 "y": 91.44
                             },
-                            "uuid": "1c8719cc-c2b2-4c8a-b4a5-654b4e28c187"
+                            "uuid": "526c048c-698f-4656-aef2-65c1f69423db"
                         }
                     ],
                     "severity": "warning",
@@ -99,7 +100,7 @@
                                 "x": 58.42,
                                 "y": 135.89
                             },
-                            "uuid": "039918a5-7a6b-41dd-b346-d87d1bd87a03"
+                            "uuid": "96251c07-2378-4a52-bdc2-81271e8751aa"
                         }
                     ],
                     "severity": "warning",
@@ -114,7 +115,7 @@
                                 "x": 58.42,
                                 "y": 135.89
                             },
-                            "uuid": "039918a5-7a6b-41dd-b346-d87d1bd87a03"
+                            "uuid": "96251c07-2378-4a52-bdc2-81271e8751aa"
                         }
                     ],
                     "severity": "warning",
@@ -129,7 +130,7 @@
                                 "x": 97.79,
                                 "y": 45.72
                             },
-                            "uuid": "daf43235-c6d8-4b24-9f11-363bbcbd6630"
+                            "uuid": "0f9b2ec2-0699-4d6c-8b7a-c186c14349b2"
                         }
                     ],
                     "severity": "warning",
@@ -144,7 +145,7 @@
                                 "x": 97.79,
                                 "y": 45.72
                             },
-                            "uuid": "daf43235-c6d8-4b24-9f11-363bbcbd6630"
+                            "uuid": "0f9b2ec2-0699-4d6c-8b7a-c186c14349b2"
                         }
                     ],
                     "severity": "warning",
@@ -159,7 +160,7 @@
                                 "x": 97.79,
                                 "y": 135.89
                             },
-                            "uuid": "a38c1539-c688-458e-a1f6-6c596e63f329"
+                            "uuid": "7ec9f42b-2afe-46d5-a692-465f26d909ea"
                         }
                     ],
                     "severity": "warning",
@@ -174,7 +175,7 @@
                                 "x": 97.79,
                                 "y": 135.89
                             },
-                            "uuid": "a38c1539-c688-458e-a1f6-6c596e63f329"
+                            "uuid": "7ec9f42b-2afe-46d5-a692-465f26d909ea"
                         }
                     ],
                     "severity": "warning",
@@ -189,7 +190,7 @@
                                 "x": 135.89,
                                 "y": 45.72
                             },
-                            "uuid": "cbc2ff21-4834-4464-bbf1-71822ffb69e0"
+                            "uuid": "b2fc9148-1cdf-4117-beb4-156ef5d89792"
                         }
                     ],
                     "severity": "warning",
@@ -204,7 +205,7 @@
                                 "x": 135.89,
                                 "y": 45.72
                             },
-                            "uuid": "cbc2ff21-4834-4464-bbf1-71822ffb69e0"
+                            "uuid": "b2fc9148-1cdf-4117-beb4-156ef5d89792"
                         }
                     ],
                     "severity": "warning",
@@ -219,7 +220,7 @@
                                 "x": 135.89,
                                 "y": 135.89
                             },
-                            "uuid": "44d9249b-a14e-41e9-bfc2-7db188071750"
+                            "uuid": "52bb9f3e-6953-4491-96af-96df2d385309"
                         }
                     ],
                     "severity": "warning",
@@ -234,7 +235,7 @@
                                 "x": 135.89,
                                 "y": 135.89
                             },
-                            "uuid": "44d9249b-a14e-41e9-bfc2-7db188071750"
+                            "uuid": "52bb9f3e-6953-4491-96af-96df2d385309"
                         }
                     ],
                     "severity": "warning",
@@ -249,7 +250,7 @@
                                 "x": 175.26,
                                 "y": 45.72
                             },
-                            "uuid": "e8c98d9a-9e7e-4001-b59b-05b2c47fac5e"
+                            "uuid": "b1438f28-9eca-4d66-bf00-4682cc4433b1"
                         }
                     ],
                     "severity": "warning",
@@ -264,7 +265,7 @@
                                 "x": 175.26,
                                 "y": 45.72
                             },
-                            "uuid": "e8c98d9a-9e7e-4001-b59b-05b2c47fac5e"
+                            "uuid": "b1438f28-9eca-4d66-bf00-4682cc4433b1"
                         }
                     ],
                     "severity": "warning",
@@ -279,7 +280,7 @@
                                 "x": 175.26,
                                 "y": 135.89
                             },
-                            "uuid": "bda0d393-3b86-477f-a336-bbfcfc7600fb"
+                            "uuid": "534d33fd-347f-4640-afd9-a788c8113f18"
                         }
                     ],
                     "severity": "warning",
@@ -294,7 +295,7 @@
                                 "x": 175.26,
                                 "y": 135.89
                             },
-                            "uuid": "bda0d393-3b86-477f-a336-bbfcfc7600fb"
+                            "uuid": "534d33fd-347f-4640-afd9-a788c8113f18"
                         }
                     ],
                     "severity": "warning",
@@ -309,7 +310,7 @@
                                 "x": 213.36,
                                 "y": 135.89
                             },
-                            "uuid": "145c3666-40b3-4f6c-998e-60073ad6fdbf"
+                            "uuid": "f82a72aa-9690-44d4-9c24-f3af4155225f"
                         }
                     ],
                     "severity": "warning",
@@ -324,7 +325,7 @@
                                 "x": 213.36,
                                 "y": 135.89
                             },
-                            "uuid": "145c3666-40b3-4f6c-998e-60073ad6fdbf"
+                            "uuid": "f82a72aa-9690-44d4-9c24-f3af4155225f"
                         }
                     ],
                     "severity": "warning",
@@ -339,7 +340,7 @@
                                 "x": 328.93,
                                 "y": 97.79
                             },
-                            "uuid": "aade2701-3e75-41c7-a9cb-f6a4001e607d"
+                            "uuid": "f57fed2b-6d1e-435e-b362-6034fa95cd10"
                         }
                     ],
                     "severity": "warning",
@@ -354,7 +355,7 @@
                                 "x": 328.93,
                                 "y": 97.79
                             },
-                            "uuid": "aade2701-3e75-41c7-a9cb-f6a4001e607d"
+                            "uuid": "f57fed2b-6d1e-435e-b362-6034fa95cd10"
                         }
                     ],
                     "severity": "warning",
@@ -369,7 +370,7 @@
                                 "x": 328.93,
                                 "y": 142.24
                             },
-                            "uuid": "5c18d87d-6904-4de8-883c-e685b6dc55c8"
+                            "uuid": "59e5f030-605a-42f2-ba84-899b0dc9f81a"
                         }
                     ],
                     "severity": "warning",
@@ -384,7 +385,7 @@
                                 "x": 328.93,
                                 "y": 142.24
                             },
-                            "uuid": "5c18d87d-6904-4de8-883c-e685b6dc55c8"
+                            "uuid": "59e5f030-605a-42f2-ba84-899b0dc9f81a"
                         }
                     ],
                     "severity": "warning",
@@ -399,7 +400,7 @@
                                 "x": 330.2,
                                 "y": 49.53
                             },
-                            "uuid": "a4ec5bee-1d9f-4dc7-9231-6074685b2aaf"
+                            "uuid": "fb658a81-42fe-4cf1-a90e-2fba8f52ad28"
                         }
                     ],
                     "severity": "warning",
@@ -414,7 +415,7 @@
                                 "x": 330.2,
                                 "y": 49.53
                             },
-                            "uuid": "a4ec5bee-1d9f-4dc7-9231-6074685b2aaf"
+                            "uuid": "fb658a81-42fe-4cf1-a90e-2fba8f52ad28"
                         }
                     ],
                     "severity": "warning",
@@ -429,7 +430,7 @@
                                 "x": 367.03,
                                 "y": 142.24
                             },
-                            "uuid": "78d89ee0-395f-4077-91c4-dfa0cb127962"
+                            "uuid": "59bf3e9d-dd37-4605-970e-0486a0b33a9d"
                         }
                     ],
                     "severity": "warning",
@@ -444,7 +445,7 @@
                                 "x": 367.03,
                                 "y": 142.24
                             },
-                            "uuid": "78d89ee0-395f-4077-91c4-dfa0cb127962"
+                            "uuid": "59bf3e9d-dd37-4605-970e-0486a0b33a9d"
                         }
                     ],
                     "severity": "warning",
@@ -459,7 +460,7 @@
                                 "x": 406.4,
                                 "y": 142.24
                             },
-                            "uuid": "c3988013-ccf8-474f-9106-fde65a7ea658"
+                            "uuid": "cb11e253-5ac0-460a-b6e0-b4c743bc9d88"
                         }
                     ],
                     "severity": "warning",
@@ -474,7 +475,7 @@
                                 "x": 406.4,
                                 "y": 142.24
                             },
-                            "uuid": "c3988013-ccf8-474f-9106-fde65a7ea658"
+                            "uuid": "cb11e253-5ac0-460a-b6e0-b4c743bc9d88"
                         }
                     ],
                     "severity": "warning",
@@ -489,7 +490,7 @@
                                 "x": 444.5,
                                 "y": 142.24
                             },
-                            "uuid": "c2cf4912-447a-4f6e-86e2-d3dba14b67c0"
+                            "uuid": "63d0eb0c-2950-46f8-8ced-1d967e6c524e"
                         }
                     ],
                     "severity": "warning",
@@ -504,7 +505,7 @@
                                 "x": 444.5,
                                 "y": 142.24
                             },
-                            "uuid": "c2cf4912-447a-4f6e-86e2-d3dba14b67c0"
+                            "uuid": "63d0eb0c-2950-46f8-8ced-1d967e6c524e"
                         }
                     ],
                     "severity": "warning",
@@ -519,7 +520,7 @@
                                 "x": 599.44,
                                 "y": 143.51
                             },
-                            "uuid": "858c6000-b666-4572-be4c-9de515788895"
+                            "uuid": "50e08a70-bdd2-4c16-a751-dedd5a7baf7f"
                         }
                     ],
                     "severity": "warning",
@@ -534,7 +535,7 @@
                                 "x": 599.44,
                                 "y": 143.51
                             },
-                            "uuid": "858c6000-b666-4572-be4c-9de515788895"
+                            "uuid": "50e08a70-bdd2-4c16-a751-dedd5a7baf7f"
                         }
                     ],
                     "severity": "warning",
@@ -549,7 +550,7 @@
                                 "x": 599.44,
                                 "y": 172.72
                             },
-                            "uuid": "7261e592-5e03-4c92-a440-294e88263842"
+                            "uuid": "033762b5-c768-4d69-ba94-838ccec92191"
                         }
                     ],
                     "severity": "warning",
@@ -564,7 +565,7 @@
                                 "x": 599.44,
                                 "y": 172.72
                             },
-                            "uuid": "7261e592-5e03-4c92-a440-294e88263842"
+                            "uuid": "033762b5-c768-4d69-ba94-838ccec92191"
                         }
                     ],
                     "severity": "warning",
@@ -579,7 +580,7 @@
                                 "x": 599.44,
                                 "y": 231.14
                             },
-                            "uuid": "fc024ad0-ece5-4809-a18b-518fbe6e14da"
+                            "uuid": "0d78a5f6-680b-429c-ad0e-c144ab6d09cd"
                         }
                     ],
                     "severity": "warning",
@@ -594,7 +595,7 @@
                                 "x": 599.44,
                                 "y": 231.14
                             },
-                            "uuid": "fc024ad0-ece5-4809-a18b-518fbe6e14da"
+                            "uuid": "0d78a5f6-680b-429c-ad0e-c144ab6d09cd"
                         }
                     ],
                     "severity": "warning",
@@ -609,7 +610,7 @@
                                 "x": 599.44,
                                 "y": 257.81
                             },
-                            "uuid": "7ff0f1d9-7840-4c18-92e3-45f3877cf69d"
+                            "uuid": "5e931d42-7f3c-4e02-a49e-8394213cf8a1"
                         }
                     ],
                     "severity": "warning",
@@ -624,7 +625,7 @@
                                 "x": 599.44,
                                 "y": 257.81
                             },
-                            "uuid": "7ff0f1d9-7840-4c18-92e3-45f3877cf69d"
+                            "uuid": "5e931d42-7f3c-4e02-a49e-8394213cf8a1"
                         }
                     ],
                     "severity": "warning",
@@ -639,7 +640,7 @@
                                 "x": 599.44,
                                 "y": 339.09
                             },
-                            "uuid": "e404e5e3-3f3b-46ba-8829-42f301380c60"
+                            "uuid": "73c9137e-cecc-44a8-a7dd-38d83556c507"
                         }
                     ],
                     "severity": "warning",
@@ -654,7 +655,7 @@
                                 "x": 599.44,
                                 "y": 339.09
                             },
-                            "uuid": "e404e5e3-3f3b-46ba-8829-42f301380c60"
+                            "uuid": "73c9137e-cecc-44a8-a7dd-38d83556c507"
                         }
                     ],
                     "severity": "warning",
@@ -669,7 +670,7 @@
                                 "x": 600.71,
                                 "y": 203.2
                             },
-                            "uuid": "53bc783d-ecb2-414b-b64a-63f22a24a006"
+                            "uuid": "1bd5c58e-8050-4c9c-8cc8-a2f4e2e9d2c3"
                         }
                     ],
                     "severity": "warning",
@@ -684,7 +685,7 @@
                                 "x": 600.71,
                                 "y": 203.2
                             },
-                            "uuid": "53bc783d-ecb2-414b-b64a-63f22a24a006"
+                            "uuid": "1bd5c58e-8050-4c9c-8cc8-a2f4e2e9d2c3"
                         }
                     ],
                     "severity": "warning",
@@ -699,7 +700,7 @@
                                 "x": 604.52,
                                 "y": 77.47
                             },
-                            "uuid": "10bc5955-4d1a-46df-a574-a7f8cf563abc"
+                            "uuid": "1c4f3c51-3ea8-4a59-9b6c-55aa24161bf0"
                         }
                     ],
                     "severity": "warning",
@@ -714,7 +715,7 @@
                                 "x": 604.52,
                                 "y": 77.47
                             },
-                            "uuid": "10bc5955-4d1a-46df-a574-a7f8cf563abc"
+                            "uuid": "1c4f3c51-3ea8-4a59-9b6c-55aa24161bf0"
                         }
                     ],
                     "severity": "warning",
@@ -729,7 +730,7 @@
                                 "x": 604.52,
                                 "y": 290.83
                             },
-                            "uuid": "caf8d954-3af8-4495-80fa-4152dd74ce17"
+                            "uuid": "130dbd9e-73c9-4f4d-93c3-0cef721c62fd"
                         }
                     ],
                     "severity": "warning",
@@ -744,7 +745,7 @@
                                 "x": 604.52,
                                 "y": 290.83
                             },
-                            "uuid": "caf8d954-3af8-4495-80fa-4152dd74ce17"
+                            "uuid": "130dbd9e-73c9-4f4d-93c3-0cef721c62fd"
                         }
                     ],
                     "severity": "warning",
@@ -759,7 +760,7 @@
                                 "x": 637.54,
                                 "y": 143.51
                             },
-                            "uuid": "8b72348d-d867-4653-968c-e6db2611b7cd"
+                            "uuid": "072c5fd8-c000-450f-8854-47394d0f4aed"
                         }
                     ],
                     "severity": "warning",
@@ -774,7 +775,7 @@
                                 "x": 637.54,
                                 "y": 143.51
                             },
-                            "uuid": "8b72348d-d867-4653-968c-e6db2611b7cd"
+                            "uuid": "072c5fd8-c000-450f-8854-47394d0f4aed"
                         }
                     ],
                     "severity": "warning",
@@ -789,7 +790,7 @@
                                 "x": 637.54,
                                 "y": 172.72
                             },
-                            "uuid": "e0f57962-c973-4c35-8125-3f6a3b32d107"
+                            "uuid": "2e31ef32-5a7c-4fb7-8aaf-bcf033f39a61"
                         }
                     ],
                     "severity": "warning",
@@ -804,7 +805,7 @@
                                 "x": 637.54,
                                 "y": 172.72
                             },
-                            "uuid": "e0f57962-c973-4c35-8125-3f6a3b32d107"
+                            "uuid": "2e31ef32-5a7c-4fb7-8aaf-bcf033f39a61"
                         }
                     ],
                     "severity": "warning",
@@ -819,7 +820,7 @@
                                 "x": 637.54,
                                 "y": 231.14
                             },
-                            "uuid": "437b5a07-ee19-43a7-8ff3-87b1283b5679"
+                            "uuid": "2bb63a12-d94b-4504-bde3-0266258213c2"
                         }
                     ],
                     "severity": "warning",
@@ -834,7 +835,7 @@
                                 "x": 637.54,
                                 "y": 231.14
                             },
-                            "uuid": "437b5a07-ee19-43a7-8ff3-87b1283b5679"
+                            "uuid": "2bb63a12-d94b-4504-bde3-0266258213c2"
                         }
                     ],
                     "severity": "warning",
@@ -849,7 +850,7 @@
                                 "x": 637.54,
                                 "y": 257.81
                             },
-                            "uuid": "3fb989f6-1664-4145-a19e-c703a0ccb30d"
+                            "uuid": "8d79b394-698e-4518-a271-29386e5a309c"
                         }
                     ],
                     "severity": "warning",
@@ -864,7 +865,7 @@
                                 "x": 637.54,
                                 "y": 257.81
                             },
-                            "uuid": "3fb989f6-1664-4145-a19e-c703a0ccb30d"
+                            "uuid": "8d79b394-698e-4518-a271-29386e5a309c"
                         }
                     ],
                     "severity": "warning",
@@ -879,7 +880,7 @@
                                 "x": 638.81,
                                 "y": 339.09
                             },
-                            "uuid": "1b8cfeaf-d6e1-41b6-9ffe-a574d870345a"
+                            "uuid": "92d5a9b4-4cbb-4551-bd33-e376e6351855"
                         }
                     ],
                     "severity": "warning",
@@ -894,7 +895,7 @@
                                 "x": 638.81,
                                 "y": 339.09
                             },
-                            "uuid": "1b8cfeaf-d6e1-41b6-9ffe-a574d870345a"
+                            "uuid": "92d5a9b4-4cbb-4551-bd33-e376e6351855"
                         }
                     ],
                     "severity": "warning",
@@ -909,7 +910,7 @@
                                 "x": 641.35,
                                 "y": 203.2
                             },
-                            "uuid": "35e83a27-8b0d-4c7e-9f44-040f2726cc2b"
+                            "uuid": "3c73309f-0199-49cf-945a-1173fe5c23b2"
                         }
                     ],
                     "severity": "warning",
@@ -924,7 +925,7 @@
                                 "x": 641.35,
                                 "y": 203.2
                             },
-                            "uuid": "35e83a27-8b0d-4c7e-9f44-040f2726cc2b"
+                            "uuid": "3c73309f-0199-49cf-945a-1173fe5c23b2"
                         }
                     ],
                     "severity": "warning",
@@ -939,7 +940,7 @@
                                 "x": 647.7,
                                 "y": 77.47
                             },
-                            "uuid": "a6c99739-5fb4-4ee7-9fe5-e6811670cd36"
+                            "uuid": "8323f070-5aa8-4936-96c3-db381d0ceaa1"
                         }
                     ],
                     "severity": "warning",
@@ -954,7 +955,7 @@
                                 "x": 647.7,
                                 "y": 77.47
                             },
-                            "uuid": "a6c99739-5fb4-4ee7-9fe5-e6811670cd36"
+                            "uuid": "8323f070-5aa8-4936-96c3-db381d0ceaa1"
                         }
                     ],
                     "severity": "warning",
@@ -969,7 +970,7 @@
                                 "x": 652.78,
                                 "y": 290.83
                             },
-                            "uuid": "74b00bf1-6ccc-42de-9ede-4a77e45a1597"
+                            "uuid": "097ce5e9-e151-4f63-9981-b16ade3e51b1"
                         }
                     ],
                     "severity": "warning",
@@ -984,7 +985,7 @@
                                 "x": 652.78,
                                 "y": 290.83
                             },
-                            "uuid": "74b00bf1-6ccc-42de-9ede-4a77e45a1597"
+                            "uuid": "097ce5e9-e151-4f63-9981-b16ade3e51b1"
                         }
                     ],
                     "severity": "warning",
@@ -999,7 +1000,7 @@
                                 "x": 675.64,
                                 "y": 143.51
                             },
-                            "uuid": "3eb3d0ab-1245-460c-b154-6acb034bbb2d"
+                            "uuid": "8e3c37c8-cfdb-4685-8536-8fc89f828f21"
                         }
                     ],
                     "severity": "warning",
@@ -1014,7 +1015,7 @@
                                 "x": 675.64,
                                 "y": 143.51
                             },
-                            "uuid": "3eb3d0ab-1245-460c-b154-6acb034bbb2d"
+                            "uuid": "8e3c37c8-cfdb-4685-8536-8fc89f828f21"
                         }
                     ],
                     "severity": "warning",
@@ -1029,7 +1030,7 @@
                                 "x": 675.64,
                                 "y": 172.72
                             },
-                            "uuid": "66e2a835-5151-4f75-9b50-3d0b0278b06a"
+                            "uuid": "15f1e264-5b03-471b-bd35-63e0c68ecea5"
                         }
                     ],
                     "severity": "warning",
@@ -1044,7 +1045,7 @@
                                 "x": 675.64,
                                 "y": 172.72
                             },
-                            "uuid": "66e2a835-5151-4f75-9b50-3d0b0278b06a"
+                            "uuid": "15f1e264-5b03-471b-bd35-63e0c68ecea5"
                         }
                     ],
                     "severity": "warning",
@@ -1059,7 +1060,7 @@
                                 "x": 675.64,
                                 "y": 231.14
                             },
-                            "uuid": "6afdc6f2-2527-4d38-ba0e-8300b5d5e7f8"
+                            "uuid": "18ad47ce-28c2-47d6-ab19-37f496cef75b"
                         }
                     ],
                     "severity": "warning",
@@ -1074,7 +1075,7 @@
                                 "x": 675.64,
                                 "y": 231.14
                             },
-                            "uuid": "6afdc6f2-2527-4d38-ba0e-8300b5d5e7f8"
+                            "uuid": "18ad47ce-28c2-47d6-ab19-37f496cef75b"
                         }
                     ],
                     "severity": "warning",
@@ -1089,7 +1090,7 @@
                                 "x": 675.64,
                                 "y": 257.81
                             },
-                            "uuid": "e3ff4168-cf5e-44e1-aebf-6be866dc941e"
+                            "uuid": "dd63b62e-a539-472c-bcf5-37466452ea30"
                         }
                     ],
                     "severity": "warning",
@@ -1104,7 +1105,7 @@
                                 "x": 675.64,
                                 "y": 257.81
                             },
-                            "uuid": "e3ff4168-cf5e-44e1-aebf-6be866dc941e"
+                            "uuid": "dd63b62e-a539-472c-bcf5-37466452ea30"
                         }
                     ],
                     "severity": "warning",
@@ -1119,7 +1120,7 @@
                                 "x": 679.45,
                                 "y": 339.09
                             },
-                            "uuid": "b6951c1c-fc87-4af0-b6c0-8bcfdbab20bc"
+                            "uuid": "5994a9c9-edf2-4ce2-abc4-55f63537d95c"
                         }
                     ],
                     "severity": "warning",
@@ -1134,7 +1135,7 @@
                                 "x": 679.45,
                                 "y": 339.09
                             },
-                            "uuid": "b6951c1c-fc87-4af0-b6c0-8bcfdbab20bc"
+                            "uuid": "5994a9c9-edf2-4ce2-abc4-55f63537d95c"
                         }
                     ],
                     "severity": "warning",
@@ -1149,7 +1150,7 @@
                                 "x": 681.99,
                                 "y": 203.2
                             },
-                            "uuid": "4e7647d0-880a-4053-98f4-3fd87f9cc439"
+                            "uuid": "b8477c6a-67f1-4a73-b071-ba9d77c5a0d9"
                         }
                     ],
                     "severity": "warning",
@@ -1164,7 +1165,7 @@
                                 "x": 681.99,
                                 "y": 203.2
                             },
-                            "uuid": "4e7647d0-880a-4053-98f4-3fd87f9cc439"
+                            "uuid": "b8477c6a-67f1-4a73-b071-ba9d77c5a0d9"
                         }
                     ],
                     "severity": "warning",
@@ -1179,7 +1180,7 @@
                                 "x": 685.8,
                                 "y": 77.47
                             },
-                            "uuid": "4733f82c-d601-4c84-a779-185c197cfd70"
+                            "uuid": "1b8a57b9-daf8-4a7d-8828-14b19582ec90"
                         }
                     ],
                     "severity": "warning",
@@ -1194,7 +1195,7 @@
                                 "x": 685.8,
                                 "y": 77.47
                             },
-                            "uuid": "4733f82c-d601-4c84-a779-185c197cfd70"
+                            "uuid": "1b8a57b9-daf8-4a7d-8828-14b19582ec90"
                         }
                     ],
                     "severity": "warning",
@@ -1209,7 +1210,7 @@
                                 "x": 695.96,
                                 "y": 290.83
                             },
-                            "uuid": "d7e92cbf-92ff-4b01-b348-b16b8a730010"
+                            "uuid": "b2446257-3c1e-4d37-b2f7-2c185e235510"
                         }
                     ],
                     "severity": "warning",
@@ -1224,7 +1225,7 @@
                                 "x": 695.96,
                                 "y": 290.83
                             },
-                            "uuid": "d7e92cbf-92ff-4b01-b348-b16b8a730010"
+                            "uuid": "b2446257-3c1e-4d37-b2f7-2c185e235510"
                         }
                     ],
                     "severity": "warning",
@@ -1239,7 +1240,7 @@
                                 "x": 715.01,
                                 "y": 143.51
                             },
-                            "uuid": "b28ec0f4-93a8-4b4b-8263-e986de825e82"
+                            "uuid": "627f2851-279a-4075-a3bf-0b19fb4bb8b1"
                         }
                     ],
                     "severity": "warning",
@@ -1254,7 +1255,7 @@
                                 "x": 715.01,
                                 "y": 143.51
                             },
-                            "uuid": "b28ec0f4-93a8-4b4b-8263-e986de825e82"
+                            "uuid": "627f2851-279a-4075-a3bf-0b19fb4bb8b1"
                         }
                     ],
                     "severity": "warning",
@@ -1269,7 +1270,7 @@
                                 "x": 715.01,
                                 "y": 172.72
                             },
-                            "uuid": "9c41934b-083e-4834-b94c-d54267b671f1"
+                            "uuid": "859647a7-5ba9-4133-a58e-6ea0eec52908"
                         }
                     ],
                     "severity": "warning",
@@ -1284,7 +1285,7 @@
                                 "x": 715.01,
                                 "y": 172.72
                             },
-                            "uuid": "9c41934b-083e-4834-b94c-d54267b671f1"
+                            "uuid": "859647a7-5ba9-4133-a58e-6ea0eec52908"
                         }
                     ],
                     "severity": "warning",
@@ -1299,7 +1300,7 @@
                                 "x": 715.01,
                                 "y": 231.14
                             },
-                            "uuid": "72423834-e39c-45ca-88e1-73730a84a7a5"
+                            "uuid": "1c4d2476-d460-403e-a649-8e4dc5588124"
                         }
                     ],
                     "severity": "warning",
@@ -1314,7 +1315,7 @@
                                 "x": 715.01,
                                 "y": 231.14
                             },
-                            "uuid": "72423834-e39c-45ca-88e1-73730a84a7a5"
+                            "uuid": "1c4d2476-d460-403e-a649-8e4dc5588124"
                         }
                     ],
                     "severity": "warning",
@@ -1329,7 +1330,7 @@
                                 "x": 715.01,
                                 "y": 257.81
                             },
-                            "uuid": "c04e7340-aa77-43c3-9424-00cd38966e1b"
+                            "uuid": "d41063fd-5fcd-4b5d-b115-b0562dfdfaa2"
                         }
                     ],
                     "severity": "warning",
@@ -1344,7 +1345,7 @@
                                 "x": 715.01,
                                 "y": 257.81
                             },
-                            "uuid": "c04e7340-aa77-43c3-9424-00cd38966e1b"
+                            "uuid": "d41063fd-5fcd-4b5d-b115-b0562dfdfaa2"
                         }
                     ],
                     "severity": "warning",
@@ -1359,7 +1360,7 @@
                                 "x": 720.09,
                                 "y": 339.09
                             },
-                            "uuid": "ab209ca4-da11-49d0-aaf1-119ffaf2fc46"
+                            "uuid": "2397d135-ef84-4630-852a-89918d96e86c"
                         }
                     ],
                     "severity": "warning",
@@ -1374,7 +1375,7 @@
                                 "x": 720.09,
                                 "y": 339.09
                             },
-                            "uuid": "ab209ca4-da11-49d0-aaf1-119ffaf2fc46"
+                            "uuid": "2397d135-ef84-4630-852a-89918d96e86c"
                         }
                     ],
                     "severity": "warning",
@@ -1389,7 +1390,7 @@
                                 "x": 722.63,
                                 "y": 203.2
                             },
-                            "uuid": "f3de4ed5-fa12-4f69-9a94-b29e6d7d0b9e"
+                            "uuid": "efd64f06-30b3-4178-8c91-696772e6be63"
                         }
                     ],
                     "severity": "warning",
@@ -1404,7 +1405,7 @@
                                 "x": 722.63,
                                 "y": 203.2
                             },
-                            "uuid": "f3de4ed5-fa12-4f69-9a94-b29e6d7d0b9e"
+                            "uuid": "efd64f06-30b3-4178-8c91-696772e6be63"
                         }
                     ],
                     "severity": "warning",
@@ -1419,7 +1420,7 @@
                                 "x": 725.17,
                                 "y": 77.47
                             },
-                            "uuid": "987c11b9-fc85-4370-afc3-2302482e0b7b"
+                            "uuid": "1bb1bd13-08b3-4ac3-aa02-d0698c806fd8"
                         }
                     ],
                     "severity": "warning",
@@ -1434,7 +1435,7 @@
                                 "x": 725.17,
                                 "y": 77.47
                             },
-                            "uuid": "987c11b9-fc85-4370-afc3-2302482e0b7b"
+                            "uuid": "1bb1bd13-08b3-4ac3-aa02-d0698c806fd8"
                         }
                     ],
                     "severity": "warning",
@@ -1449,7 +1450,7 @@
                                 "x": 735.33,
                                 "y": 290.83
                             },
-                            "uuid": "e2630f9a-cb7d-43e8-8133-e7813757ea3c"
+                            "uuid": "1c1df180-393f-49f9-9af9-bca26ba79400"
                         }
                     ],
                     "severity": "warning",
@@ -1464,7 +1465,7 @@
                                 "x": 735.33,
                                 "y": 290.83
                             },
-                            "uuid": "e2630f9a-cb7d-43e8-8133-e7813757ea3c"
+                            "uuid": "1c1df180-393f-49f9-9af9-bca26ba79400"
                         }
                     ],
                     "severity": "warning",
@@ -1479,7 +1480,7 @@
                                 "x": 753.11,
                                 "y": 143.51
                             },
-                            "uuid": "7fd1e95e-83bb-442f-8ce6-f9833b4518bb"
+                            "uuid": "a34a8096-452c-4b84-b528-b073aaa275d5"
                         }
                     ],
                     "severity": "warning",
@@ -1494,7 +1495,7 @@
                                 "x": 753.11,
                                 "y": 143.51
                             },
-                            "uuid": "7fd1e95e-83bb-442f-8ce6-f9833b4518bb"
+                            "uuid": "a34a8096-452c-4b84-b528-b073aaa275d5"
                         }
                     ],
                     "severity": "warning",
@@ -1509,7 +1510,7 @@
                                 "x": 753.11,
                                 "y": 231.14
                             },
-                            "uuid": "b4a89524-c7f8-45e9-a18e-e7ecd302f539"
+                            "uuid": "2450e482-1b01-46c1-82d5-09e70e6a655a"
                         }
                     ],
                     "severity": "warning",
@@ -1524,7 +1525,7 @@
                                 "x": 753.11,
                                 "y": 231.14
                             },
-                            "uuid": "b4a89524-c7f8-45e9-a18e-e7ecd302f539"
+                            "uuid": "2450e482-1b01-46c1-82d5-09e70e6a655a"
                         }
                     ],
                     "severity": "warning",
@@ -1539,7 +1540,7 @@
                                 "x": 753.11,
                                 "y": 257.81
                             },
-                            "uuid": "2d602173-cd22-40f5-83f1-f4af8c18afde"
+                            "uuid": "db41a5a1-076b-4d35-911e-7cf34a117c44"
                         }
                     ],
                     "severity": "warning",
@@ -1554,7 +1555,7 @@
                                 "x": 753.11,
                                 "y": 257.81
                             },
-                            "uuid": "2d602173-cd22-40f5-83f1-f4af8c18afde"
+                            "uuid": "db41a5a1-076b-4d35-911e-7cf34a117c44"
                         }
                     ],
                     "severity": "warning",
@@ -1569,7 +1570,7 @@
                                 "x": 754.38,
                                 "y": 172.72
                             },
-                            "uuid": "ac1332ac-6690-4140-8f0a-2be2d7983a3d"
+                            "uuid": "c5ace470-6856-4195-a706-278c7e3e1b51"
                         }
                     ],
                     "severity": "warning",
@@ -1584,7 +1585,7 @@
                                 "x": 754.38,
                                 "y": 172.72
                             },
-                            "uuid": "ac1332ac-6690-4140-8f0a-2be2d7983a3d"
+                            "uuid": "c5ace470-6856-4195-a706-278c7e3e1b51"
                         }
                     ],
                     "severity": "warning",
@@ -1599,7 +1600,7 @@
                                 "x": 758.19,
                                 "y": 339.09
                             },
-                            "uuid": "105fffa7-e0a7-4fea-bd2d-b77599a201bc"
+                            "uuid": "0dd5463d-b540-432c-a840-3b48695259ac"
                         }
                     ],
                     "severity": "warning",
@@ -1614,7 +1615,7 @@
                                 "x": 758.19,
                                 "y": 339.09
                             },
-                            "uuid": "105fffa7-e0a7-4fea-bd2d-b77599a201bc"
+                            "uuid": "0dd5463d-b540-432c-a840-3b48695259ac"
                         }
                     ],
                     "severity": "warning",
@@ -1629,7 +1630,7 @@
                                 "x": 760.73,
                                 "y": 203.2
                             },
-                            "uuid": "bc7d2419-3c5e-4cf3-8890-fe8c07cb83ac"
+                            "uuid": "ddab0248-4f4e-4f38-a0f9-612c3c5ae3ad"
                         }
                     ],
                     "severity": "warning",
@@ -1644,7 +1645,7 @@
                                 "x": 760.73,
                                 "y": 203.2
                             },
-                            "uuid": "bc7d2419-3c5e-4cf3-8890-fe8c07cb83ac"
+                            "uuid": "ddab0248-4f4e-4f38-a0f9-612c3c5ae3ad"
                         }
                     ],
                     "severity": "warning",
@@ -1659,7 +1660,7 @@
                                 "x": 763.27,
                                 "y": 77.47
                             },
-                            "uuid": "6babd29b-949c-4d70-8c56-ec7912e54ee6"
+                            "uuid": "eae48ae4-f525-42d8-bed0-7d82ba0c60d2"
                         }
                     ],
                     "severity": "warning",
@@ -1674,7 +1675,7 @@
                                 "x": 763.27,
                                 "y": 77.47
                             },
-                            "uuid": "6babd29b-949c-4d70-8c56-ec7912e54ee6"
+                            "uuid": "eae48ae4-f525-42d8-bed0-7d82ba0c60d2"
                         }
                     ],
                     "severity": "warning",
@@ -1689,7 +1690,7 @@
                                 "x": 772.16,
                                 "y": 204.47
                             },
-                            "uuid": "8e7c9f4c-7810-419c-a40d-90eed136bc17"
+                            "uuid": "4c2e8a26-c9be-48fd-97ba-ac99995e7ecb"
                         },
                         {
                             "description": "수직선, 길이 17.78 mm",
@@ -1697,7 +1698,7 @@
                                 "x": 772.16,
                                 "y": 203.2
                             },
-                            "uuid": "a68d35a4-48b4-4fa1-97f0-976caad3a5e8"
+                            "uuid": "61c449f6-33fd-4d73-bb76-a141d9d6d337"
                         }
                     ],
                     "severity": "warning",
@@ -1712,7 +1713,7 @@
                                 "x": 787.4,
                                 "y": 172.72
                             },
-                            "uuid": "dcd8a37b-2626-4acc-ac55-0b7f94e0c0da"
+                            "uuid": "025406fd-2d69-44ca-9579-3914e0b14994"
                         },
                         {
                             "description": "라벨 'VC6_TOP'",
@@ -1720,7 +1721,7 @@
                                 "x": 772.16,
                                 "y": 204.47
                             },
-                            "uuid": "8e7c9f4c-7810-419c-a40d-90eed136bc17"
+                            "uuid": "4c2e8a26-c9be-48fd-97ba-ac99995e7ecb"
                         }
                     ],
                     "severity": "warning",

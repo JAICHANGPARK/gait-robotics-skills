@@ -329,16 +329,16 @@ def build_pelvic_hub_8l():
         kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", ref_r, "10k", x, 80.5, pad_nets={"1": raw, "2": clean})
         kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", ref_c, "100nF", x, 82.5, pad_nets={"1": clean, "2": "GND"})
 
-    # LAN9252 (Microchip DS00001909 TQFP-64: OSCI=Pin 1, OSCO=Pin 2!) + R_BIAS 12.1k + 4x 49.9R + 25MHz + VDDCR + 24AA16 SII EEPROM
+    # LAN9252 (Microchip DS00001909 TQFP-64: OSCI=1, OSCO=2, RST#=11, TXNA=52, TXPA=53, RXNA=54, RXPA=55, RBIAS=57) + R_BIAS 12.1k + 4x 49.9R + 25MHz + VDDCR + 24AA16 SII EEPROM
     kb.place_fp(board, nm, "Package_QFP.pretty", "TQFP-64_10x10mm_P0.5mm",
                 "U_ECAT", "LAN9252", 34.0, 58.0, pad_nets={
                     "1": "EXI", "2": "EXO_IC",
                     "16": "3V3_DIG", "32": "3V3_DIG", "48": "3V3_DIG", "49": "ECAT_VDDCR",
-                    "8": "GND", "24": "GND", "40": "GND", "56": "GND", "62": "ECAT_BIAS",
-                    "10": "ETH_TXP", "11": "ECAT_RST_N", "12": "ETH_RXP", "13": "ETH_RXN",
+                    "8": "GND", "24": "GND", "40": "GND", "56": "GND", "57": "ECAT_BIAS",
+                    "11": "ECAT_RST_N",
                     "28": "ECAT_SCK_R", "29": "ECAT_MISO_R", "30": "ECAT_MOSI_R", "31": "ECAT_CS_R",
                     "42": "ECAT_EESDA", "43": "ECAT_EESCL", "45": "ECAT_E2PSIZE",
-                    "61": "ETH_TXN",
+                    "52": "ETH_TXN", "53": "ETH_TXP", "54": "ETH_RXN", "55": "ETH_RXP",
                 })
     kb.place_fp(board, nm, "Package_SO.pretty", "SOIC-8_3.9x4.9mm_P1.27mm",
                 "U_EE", "24AA16T-I/SN", 16.5, 86.2, pad_nets={
@@ -603,19 +603,19 @@ def build_joint_ring_6l():
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_TSDA", "4.7k", CX - 4.8, CY - 36.2, pad_nets={"1": "3V3_DIG", "2": "TEMP_SDA"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_TALRT", "10k", CX - 4.8, CY - 34.4, pad_nets={"1": "3V3_DIG", "2": "TEMP_ALERT_N"})
 
-    # South: DRV8353RS + FULL 6-MOSFET 3-Phase Bridge + 6x Gate 10R + 6x GS 10k + 3x Shunts + Kelvin RC!
+    # South: DRV8353RS (TI SLVSES1 RGZ-48 VQFN) + FULL 6-MOSFET 3-Phase Bridge + 6x Gate 10R + 6x GS 10k + 3x Shunts + Kelvin RC!
     kb.place_fp(board, nm, "Package_DFN_QFN.pretty", "Texas_RGZ0048A_VQFN-48-1EP_7x7mm_P0.5mm_EP5.15x5.15mm",
                 "U_DRV", "DRV8353RS", CX, CY + 23.0, pad_nets={
-                    "1": "V48_BUS", "2": "GND", "3": "CPH", "4": "CPL", "5": "VCP", "6": "VGLS", "7": "DVDD",
-                    "10": "PWM_HA", "11": "PWM_LA", "12": "PWM_HB", "13": "PWM_LB", "14": "PWM_HC", "15": "PWM_LC",
-                    "16": "DRV_EN", "17": "DRV_NFLT",
-                    "20": "DRV_SCK", "21": "DRV_MISO", "22": "DRV_MOSI", "23": "DRV_CS",
-                    "25": "GHA_D", "26": "GLA_D", "27": "GHB_D", "28": "GLB_D", "29": "GHC_D", "30": "GLC_D",
-                    "31": "SP_A", "32": "SN_A", "33": "SP_B", "34": "SN_B", "35": "SP_C", "36": "SN_C",
-                    "8": "V48_BUS", "37": "PH_A", "38": "PH_B", "39": "PH_C",
-                    "40": "SH_A", "41": "SH_B", "42": "SH_C",
-                    "43": "3V3_DIG", "44": "SOA_R", "45": "SOB_R", "46": "SOC_R",
-                    "47": "GND", "48": "GND",
+                    "1": "GND", "2": "VGLS", "3": "CPL", "4": "CPH",
+                    "5": "V48_BUS", "6": "V48_BUS", "7": "VCP",
+                    "8": "GHA_D", "9": "PH_A", "10": "GLA_D", "11": "SP_A", "12": "SN_A",
+                    "13": "SN_B", "14": "SP_B", "15": "GLB_D", "16": "PH_B", "17": "GHB_D",
+                    "18": "GHC_D", "19": "PH_C", "20": "GLC_D", "21": "SP_C", "22": "SN_C",
+                    "23": "SOC_R", "24": "SOB_R", "25": "SOA_R", "26": "3V3_DIG", "27": "GND",
+                    "28": "DRV_NFLT", "29": "DRV_MISO", "30": "DRV_MOSI", "31": "DRV_SCK", "32": "DRV_CS",
+                    "33": "DRV_EN",
+                    "34": "PWM_HA", "35": "PWM_LA", "36": "PWM_HB", "37": "PWM_LB", "38": "PWM_HC", "39": "PWM_LC",
+                    "40": "DVDD", "41": "GND",
                     "49": "GND",
                 })
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_DRV_VREF", "100nF", CX + 8.4, CY + 18.8, rot_deg=90.0, pad_nets={"1": "3V3_DIG", "2": "GND"})
@@ -634,6 +634,7 @@ def build_joint_ring_6l():
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0603_1608Metric", "C_VM_DRV", "100nF_100V", CX - 8.2, CY + 18.8, rot_deg=90.0, pad_nets={"1": "V48_BUS", "2": "GND"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_NFLT", "10k", CX + 5.2, CY + 18.8, pad_nets={"1": "3V3_DIG", "2": "DRV_NFLT"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_EN", "10k", CX + 5.2, CY + 20.6, pad_nets={"1": "DRV_EN", "2": "GND"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_DRV_SDO", "10k", CX + 5.2, CY + 22.4, pad_nets={"1": "3V3_DIG", "2": "DRV_MISO"})
 
     # 6 MOSFETs symmetrically flanking DRV8353RS along lower ring annulus (all strictly inside R=[14.5, 41.5])
     mos_6 = [

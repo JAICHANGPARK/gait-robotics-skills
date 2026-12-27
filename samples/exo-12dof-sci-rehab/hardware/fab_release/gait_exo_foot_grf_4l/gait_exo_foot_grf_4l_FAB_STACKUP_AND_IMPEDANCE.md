@@ -10,7 +10,7 @@
 | Impedance Control | 24-bit ADS1256 (5VA LDO + REF5025 NR) + 4-ch load-cell Kelvin RC + 120Ω CAN-FD (±10%) |
 | Min Track / Space | 0.10 mm / 0.10 mm (Power 0.35–0.55 mm) |
 | Min Drill / Via | 0.15 mm (0.35 mm pad) · Via-in-pad resin plugged & capped for QFN/LGA EP |
-| Total Footprints / BOM Lines | **72 FPs / 34 unique BOM lines** (Unmapped: `0`) |
+| Total Footprints / BOM Lines | **101 FPs / 50 unique BOM lines** (Unmapped: `0`) |
 | KiCad 10 Official DRC | **`0` Errors · `0` Unconnected** |
 | KiCad 10 Official ERC | **`0` Errors** |
 | Datasheet/Safety Audit | **`all_checks_ok = True`** |

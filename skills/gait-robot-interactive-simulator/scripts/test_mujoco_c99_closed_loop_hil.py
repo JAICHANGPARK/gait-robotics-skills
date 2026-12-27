@@ -23,6 +23,8 @@ class TestMuJoCoC99ClosedLoopHil(unittest.TestCase):
         self.assertEqual(res["tlm_frame_bytes"], 436)
         self.assertEqual(res["post_ok"], 0)
         self.assertTrue(res["post_bad_caught"])
+        self.assertEqual(res["crc16_ok"], 1)
+        self.assertEqual(res["seen_fault_bits_hex"], "0x3F")
         self.assertGreaterEqual(res["blocked_cnt"], 1)
 
 

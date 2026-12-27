@@ -124,12 +124,19 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
             ("Fuse:Fuse_2512", "F_48V", "30A", ["V48_RAW", "V48"]),
             ("Diode_SMD:D_SMC", "D_TVS48", "SMDJ58CA", ["V48", "GND"]),
             ("Package_DFN_QFN:QFN-56", "U_DRV", "DRV8353RS", [
-                "V48", "GND", "CPH", "CPL", "VCP", "VGLS",
-                "DRV_HA", "DRV_LA", "DRV_HB", "DRV_LB", "DRV_HC", "DRV_LC",
-                "SP_A", "SN_A", "SP_B", "SN_B", "SP_C", "SN_C",
-                "PH_A", "PH_B", "PH_C", "SH_A", "SH_B", "SH_C",
-                "SOA_R", "SOB_R", "SOC_R", "3V3",
+                "GND", "VGLS", "CPL", "CPH", "V48", "V48", "VCP",
+                "GHA_D", "PH_A", "GLA_D", "SP_A", "SN_A",
+                "SN_B", "SP_B", "GLB_D", "PH_B", "GHB_D",
+                "GHC_D", "PH_C", "GLC_D", "SP_C", "SN_C",
+                "SOC_R", "SOB_R", "SOA_R", "3V3", "GND",
+                "DRV_NFLT", "DRV_MISO", "DRV_MOSI", "DRV_SCK", "DRV_CS",
+                "DRV_EN",
+                "PWM_HA", "PWM_LA", "PWM_HB", "PWM_LB", "PWM_HC", "PWM_LC",
+                "DVDD", "GND",
+                "SH_A", "SH_B", "SH_C",
             ]),
+            ("Resistor_SMD:R_0402", "R_DRV_SDO", "10k", ["3V3", "DRV_MISO"]),
+            ("Capacitor_SMD:C_0402", "C_DVDD", "1uF", ["DVDD", "GND"]),
             ("Capacitor_SMD:C_0402", "C_DRV_VREF", "100nF", ["3V3", "GND"]),
             ("Res", "R_SO_A", "100R", ["SOA_R", "SOA_ADC"]),
             ("Cap", "C_SO_A", "1nF", ["SOA_ADC", "GND"]),
@@ -138,7 +145,13 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
             ("Res", "R_SO_C", "100R", ["SOC_R", "SOC_ADC"]),
             ("Cap", "C_SO_C", "1nF", ["SOC_ADC", "GND"]),
             ("Crystal:Crystal_SMD_3225", "Y_8MHz", "8MHz", ["OSC_IN", "OSC_OUT", "GND"]),
-            ("Package_DFN_QFN:UFQFPN-48", "U_MCU", "STM32G474CEU6", ["3V3", "GND", "NRST", "SWDIO", "SWCLK", "BOOT0", "ENC_CLK", "ENC_MISO", "ENC_MOSI", "ENC_EXT_CS", "SOA_ADC", "SOB_ADC", "SOC_ADC", "OSC_IN", "OSC_OUT"]),
+            ("Package_DFN_QFN:UFQFPN-48", "U_MCU", "STM32G474CEU6", [
+                "3V3", "GND", "NRST", "SWDIO", "SWCLK", "BOOT0",
+                "ENC_CLK", "ENC_MISO", "ENC_MOSI", "ENC_EXT_CS",
+                "SOA_ADC", "SOB_ADC", "SOC_ADC", "OSC_IN", "OSC_OUT",
+                "DRV_NFLT", "DRV_MISO", "DRV_MOSI", "DRV_SCK", "DRV_CS", "DRV_EN",
+                "PWM_HA", "PWM_LA", "PWM_HB", "PWM_LB", "PWM_HC", "PWM_LC",
+            ]),
             ("Package_SO:SOIC-8", "U_CAN", "TCAN1044V", ["5V", "3V3", "GND", "CAN_H", "CAN_L", "CAN_STB"]),
             ("Capacitor_SMD:C_0402", "C_CAN_VIO", "100nF", ["3V3", "GND"]),
             ("Resistor_SMD:R_0402", "R_CAN_STB", "10k", ["CAN_STB", "GND"]),
@@ -176,7 +189,7 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
         for ph in ("A", "B", "C"):
             for side in ("H", "L"):
                 fps.append(("MOSFET", f"Q_{side}{ph}", "IPT015", ["V48", f"G_{side}{ph}", f"PH_{ph}"]))
-                fps.append(("Res", f"R_G{side}{ph}", "10R", [f"DRV_{side}{ph}", f"G_{side}{ph}"]))
+                fps.append(("Res", f"R_G{side}{ph}", "10R", [f"G{side}{ph}_D", f"G_{side}{ph}"]))
                 fps.append(("Res", f"R_GS{side}{ph}", "10k", [f"G_{side}{ph}", "GND"]))
             fps.append(("Res", f"R_SH_{ph}", "1mOhm", [f"SH_{ph}", "GND"]))
             fps.append(("Res", f"R_CS_{ph}P", "100R", [f"PH_{ph}", f"SP_{ph}"]))
@@ -482,6 +495,52 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
             pm = aud._parse_fp_pin_nets(p)
         self.assertNotIn("1", pm["U_H7"])
         self.assertEqual(pm["U_H7"]["6"], "3V3_DIG")
+
+
+    def test_17_official_silicon_pinouts_lan9252_bq76952_drv8353(self) -> None:
+        # LAN9252 with wrong PHY/RBIAS pins (old 10/12/13/61/62) must fail
+        ec_bad = (
+            '(kicad_pcb (version 20240108)\n'
+            '\t(footprint "TQFP-64" (layer "F.Cu")\n'
+            '\t\t(property "Reference" "U_ECAT")\n'
+            '\t\t(property "Value" "LAN9252")\n'
+            '\t\t(pad "1" smd rect (net 1 "EXI"))\n'
+            '\t\t(pad "2" smd rect (net 2 "EXO_IC"))\n'
+            '\t\t(pad "10" smd rect (net 3 "ETH_TXP"))\n'
+            '\t\t(pad "11" smd rect (net 4 "ECAT_RST_N"))\n'
+            '\t\t(pad "61" smd rect (net 5 "ETH_TXN"))\n'
+            '\t\t(pad "62" smd rect (net 6 "ECAT_BIAS"))\n'
+            '\t)\n)'
+        )
+        rep_ec_bad = self._audit_tmp(ec_bad, "pelvic_hub_8l")
+        self.assertFalse(rep_ec_bad["checks"]["lan9252_official_phy_and_rbias_pins"])
+
+        # BQ76952 with shifted pins (old 19=SRN, 23=SDA, 24=SCL) must fail
+        bms_bad = (
+            '(kicad_pcb (version 20240108)\n'
+            '\t(footprint "TQFP-48" (layer "F.Cu")\n'
+            '\t\t(property "Reference" "U_BMS")\n'
+            '\t\t(property "Value" "BQ76952PFBR")\n'
+            '\t\t(pad "18" smd rect (net 1 "BMS_SRP"))\n'
+            '\t\t(pad "19" smd rect (net 2 "BMS_SRN"))\n'
+            '\t\t(pad "23" smd rect (net 3 "I2C_SDA"))\n'
+            '\t\t(pad "24" smd rect (net 4 "I2C_SCL"))\n'
+            '\t)\n)'
+        )
+        rep_bms_bad = self._audit_tmp(bms_bad, "exo_bms_charger_4l")
+        self.assertFalse(rep_bms_bad["checks"]["bq76952_official_tqfp48_pins"])
+
+        # DRV8353RS missing SDO pull-up must fail
+        drv_bad = (
+            '(kicad_pcb (version 20240108)\n'
+            '\t(footprint "VQFN-48" (layer "F.Cu")\n'
+            '\t\t(property "Reference" "U_DRV")\n'
+            '\t\t(property "Value" "DRV8353RS")\n'
+            '\t\t(pad "29" smd rect (net 1 "DRV_MISO"))\n'
+            '\t)\n)'
+        )
+        rep_drv_bad = self._audit_tmp(drv_bad, "joint_ring_6l")
+        self.assertFalse(rep_drv_bad["checks"]["drv8353_official_rgz48_pins_and_sdo_pullup"])
 
 
 if __name__ == "__main__":

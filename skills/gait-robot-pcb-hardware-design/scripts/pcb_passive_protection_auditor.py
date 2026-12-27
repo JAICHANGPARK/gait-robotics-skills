@@ -641,6 +641,17 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
             and ec_pins.get("2", "").startswith("EXO")
             and _has_ref(ref_set, "R_EX_EXT")
         )
+        # Microchip DS00001909 TQFP-64 official PHY & RBIAS pins
+        checks["lan9252_official_phy_and_rbias_pins"] = (
+            ec_pins.get("1") == "EXI"
+            and ec_pins.get("2", "").startswith("EXO")
+            and "RST" in ec_pins.get("11", "").upper()
+            and "TXN" in ec_pins.get("52", "").upper()
+            and "TXP" in ec_pins.get("53", "").upper()
+            and "RXN" in ec_pins.get("54", "").upper()
+            and "RXP" in ec_pins.get("55", "").upper()
+            and "BIAS" in ec_pins.get("57", "").upper()
+        )
         checks["onboard_hmi_sw_and_leds"] = _has_ref(ref_set, "SW_PWR") and _has_ref(ref_set, "SW_MODE") and _has_ref(ref_set, "SW_ARM") and n_led >= 3
         checks["has_external_hmi_panel_breakout"] = (
             _has_ref(ref_set, "J_HMI_PANEL")
@@ -684,12 +695,41 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
         checks["drv8353_has_phase_feedback_vref_and_3ch_csa"] = (
             any(
                 f["ref"] == "U_DRV"
-                and {"PH_A", "PH_B", "PH_C", "SH_A", "SH_B", "SH_C", "SOA_R", "SOB_R", "SOC_R"}.issubset(set(f["nets"]))
+                and {"PH_A", "PH_B", "PH_C", "SP_A", "SN_A", "SP_B", "SN_B", "SP_C", "SN_C", "SOA_R", "SOB_R", "SOC_R"}.issubset(set(f["nets"]))
                 for f in fps
             )
             and _count_refs(refs, r"^R_SO_[ABC]$") >= 3
             and _count_refs(refs, r"^C_SO_[ABC]$") >= 3
             and _has_ref(ref_set, "C_DRV_VREF")
+        )
+        # TI SLVSES1 RGZ-48 official pinout & mandatory open-drain SDO pull-up
+        drv_pins = _parse_fp_pin_nets(pcb_path).get("U_DRV", {})
+        drv_miso_net = drv_pins.get("29", "").upper()
+        has_sdo_pullup = any(
+            f["ref"].upper().startswith("R")
+            and any("MISO" in n.upper() or "SDO" in n.upper() for n in f["nets"])
+            and any("3V3" in n.upper() for n in f["nets"])
+            for f in fps
+        )
+        checks["drv8353_official_rgz48_pins_and_sdo_pullup"] = (
+            drv_pins.get("2") == "VGLS"
+            and drv_pins.get("3") == "CPL"
+            and drv_pins.get("4") == "CPH"
+            and drv_pins.get("5") in ("V48_BUS", "V48", "VM")
+            and drv_pins.get("7") == "VCP"
+            and "GHA" in drv_pins.get("8", "").upper()
+            and "GHB" in drv_pins.get("17", "").upper()
+            and "GHC" in drv_pins.get("18", "").upper()
+            and "SOA" in drv_pins.get("25", "").upper()
+            and "3V3" in drv_pins.get("26", "").upper()
+            and "NFLT" in drv_pins.get("28", "").upper()
+            and ("MISO" in drv_miso_net or "SDO" in drv_miso_net)
+            and ("MOSI" in drv_pins.get("30", "").upper() or "SDI" in drv_pins.get("30", "").upper())
+            and "SCK" in drv_pins.get("31", "").upper()
+            and "CS" in drv_pins.get("32", "").upper()
+            and "EN" in drv_pins.get("33", "").upper()
+            and drv_pins.get("40") == "DVDD"
+            and has_sdo_pullup
         )
         checks["drv_cp_vcp_vgls_caps"] = _has_ref(ref_set, "C_CP") and _has_ref(ref_set, "C_VCP") and _has_ref(ref_set, "C_VGLS") and _has_ref(ref_set, "C_VM_DRV")
         checks["hv_buck_5v_and_enc_3v3"] = _has_ref(ref_set, "U_5V") and _has_ref(ref_set, "L_5V") and _has_ref(ref_set, "C_ENC_3V3")
@@ -796,6 +836,25 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
             and _count_refs(refs, r"^Q_DSG\d+$") >= 2
             and _has_ref(ref_set, "Q_PCHG") and _has_ref(ref_set, "R_PCHG")
             and _has_ref(ref_set, "F_PACK") and _has_ref(ref_set, "D_TVS_48V")
+        )
+        # TI SLUSDU1 / KiCad 10 official BQ76952PFB 48-TQFP pinout (19 & 44 are NC)
+        bms_pins = _parse_fp_pin_nets(pcb_path).get("U_BMS", {})
+        checks["bq76952_official_tqfp48_pins"] = (
+            "SRP" in bms_pins.get("18", "").upper()
+            and "19" not in bms_pins
+            and "SRN" in bms_pins.get("20", "").upper()
+            and bms_pins.get("24") == "REG18"
+            and "SCL" in bms_pins.get("26", "").upper()
+            and "SDA" in bms_pins.get("27", "").upper()
+            and ("3V3" in bms_pins.get("35", "").upper() or "REG1" in bms_pins.get("35", "").upper())
+            and bms_pins.get("36") == "REGIN"
+            and bms_pins.get("37") == "BREG"
+            and "PCHG" in bms_pins.get("40", "").upper()
+            and "DSG" in bms_pins.get("43", "").upper()
+            and "44" not in bms_pins
+            and "CHG" in bms_pins.get("45", "").upper()
+            and "CP1" in bms_pins.get("46", "").upper()
+            and ("PACK" in bms_pins.get("47", "").upper() or "BAT" in bms_pins.get("47", "").upper())
         )
         checks["fuel_gauge_mcu_can_and_hv_buck"] = (
             any(f["ref"] == "U_GAUGE" and "BQ34Z100" in f["value"].upper() for f in fps)

@@ -3,13 +3,13 @@
   "profile": "exo_bms_charger_4l",
   "all_checks_ok": true,
   "counts": {
-    "total_footprints": 144,
-    "resistors": 54,
-    "capacitors": 43,
+    "total_footprints": 151,
+    "resistors": 59,
+    "capacitors": 44,
     "mosfets": 11,
     "fuses": 2,
     "ferrites": 1,
-    "tvs_esd": 3,
+    "tvs_esd": 4,
     "bulk_caps": 1,
     "switches": 0,
     "leds": 2
@@ -21,9 +21,12 @@
     "no_overvoltage_ldo_on_48v": true,
     "canfd_board_has_hse_crystal_and_fdcan_mcu": true,
     "has_dedicated_swd_and_boot0": true,
+    "swd_debugger_protection_and_conditioning": true,
+    "vdda_dual_cap_decoupling": true,
     "led_series_current_limit_no_mcu_short": true,
     "bq25756_15s_charger_stage": true,
     "bq76952_15s_bms_and_precharge": true,
+    "bq76952_official_tqfp48_pins": true,
     "fuel_gauge_mcu_can_and_hv_buck": true
   },
   "failed_checks": [],
@@ -44,52 +47,6 @@
     "failed_count": 0,
     "all_outward_ok": true,
     "connectors": [
-      {
-        "ref": "J_CAN_BMS",
-        "value": "CANFD_4P",
-        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
-        "xy": [
-          108.0,
-          71.2
-        ],
-        "rot_deg": 0.0,
-        "nearest_edge": "BOT(+Y)",
-        "edge_dist_mm": 0.9,
-        "entry_vec": [
-          0.0,
-          1.0
-        ],
-        "outward_vec": [
-          0.0,
-          1.0
-        ],
-        "dot": 1.0,
-        "ok": true,
-        "recommended_rot_deg": 0.0
-      },
-      {
-        "ref": "J_BAL_B",
-        "value": "BAL_15S_HI",
-        "footprint": "JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal",
-        "xy": [
-          94.0,
-          4.2
-        ],
-        "rot_deg": 180.0,
-        "nearest_edge": "TOP(-Y)",
-        "edge_dist_mm": 0.3,
-        "entry_vec": [
-          0.0,
-          -1.0
-        ],
-        "outward_vec": [
-          0.0,
-          -1.0
-        ],
-        "dot": 1.0,
-        "ok": true,
-        "recommended_rot_deg": 180.0
-      },
       {
         "ref": "J_BAL_A",
         "value": "BAL_15S_LO",
@@ -119,6 +76,52 @@
         "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
         "xy": [
           109.5,
+          4.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 0.3,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
+      {
+        "ref": "J_CAN_BMS",
+        "value": "CANFD_4P",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          108.0,
+          71.2
+        ],
+        "rot_deg": 0.0,
+        "nearest_edge": "BOT(+Y)",
+        "edge_dist_mm": 0.9,
+        "entry_vec": [
+          0.0,
+          1.0
+        ],
+        "outward_vec": [
+          0.0,
+          1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 0.0
+      },
+      {
+        "ref": "J_BAL_B",
+        "value": "BAL_15S_HI",
+        "footprint": "JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal",
+        "xy": [
+          94.0,
           4.2
         ],
         "rot_deg": 180.0,

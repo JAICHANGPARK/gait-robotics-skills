@@ -10,7 +10,7 @@
 | Impedance Control | 120Ω RS-485 470Ω fail-safe bias + SMAJ5.0A TVS + local 3.3V LDO (±10%) |
 | Min Track / Space | 0.10 mm / 0.10 mm (Power 0.35–0.55 mm) |
 | Min Drill / Via | 0.15 mm (0.35 mm pad) · Via-in-pad resin plugged & capped for QFN/LGA EP |
-| Total Footprints / BOM Lines | **54 FPs / 26 unique BOM lines** (Unmapped: `0`) |
+| Total Footprints / BOM Lines | **59 FPs / 29 unique BOM lines** (Unmapped: `0`) |
 | KiCad 10 Official DRC | **`0` Errors · `0` Unconnected** |
 | KiCad 10 Official ERC | **`0` Errors** |
 | Datasheet/Safety Audit | **`all_checks_ok = True`** |
