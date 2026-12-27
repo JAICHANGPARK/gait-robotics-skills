@@ -1,8 +1,8 @@
-# 18 — 핵심 이론 · 검증된 동료심사 논문 · 국제 표준 · 오픈소스 생태계 총람 (`v1.44.0`)
+# 18 — 핵심 이론 · 검증된 동료심사 논문 · 국제 표준 · 오픈소스 생태계 총람 (`v1.47.0`)
 
-본 문서는 **`gait-robotics-skills` 27개 풀스택 스킬(5대 도메인 A–E)**이 어떤 **물리·생체역학·제어 이론**, **동료심사 논문(저장소 내 검증된 `51`개 고유 DOI + 핵심 교과서/임상 문헌)**, **국제·국가 안전/전파/의료 규제 표준**, 그리고 **오픈소스 시뮬레이션·EDA·RL 생태계**를 기반으로 설계·구현되었는지 한눈에 추적할 수 있는 **마스터 과학적 근거 총람**입니다.
+본 문서는 **`gait-robotics-skills` 28개 풀스택 스킬(5대 도메인 A–E)**이 어떤 **물리·생체역학·제어 이론**, **동료심사 논문(저장소 내 검증된 `51`개 고유 DOI + 핵심 교과서/임상 문헌)**, **국제·국가 안전/전파/의료 규제 표준**, 그리고 **오픈소스 시뮬레이션·EDA·RL 생태계**를 기반으로 설계·구현되었는지 한눈에 추적할 수 있는 **마스터 과학적 근거 총람**입니다.
 
-> **검증 원칙 (Zero Fabrication):** 본 문서에 수록된 모든 DOI, 표준 번호, 정량 성과, 오픈소스 저장소는 이미 저장소(`docs/01`–`docs/19`, `skills/*/references/*.md`)에 수록·검증된 자료만 취합했습니다.  
+> **검증 원칙 (Zero Fabrication):** 본 문서에 수록된 모든 DOI, 표준 번호, 정량 성과, 오픈소스 저장소는 이미 저장소(`docs/01`–`docs/22`, `skills/*/references/*.md`)에 수록·검증된 자료만 취합했습니다.  
 > **근거 계층 구분:** ① 동료심사 임상·생체역학·제어·물리 논문 → ② 국제·국가 안전/EMC/전파/의료 규제 표준 → ③ 반도체/베어링/엔코더 데이터시트 및 앱노트 → ④ 오픈소스 솔버·생태계.
 
 ---
@@ -11,17 +11,17 @@
 
 | 항목 | 규모 | 비고 |
 | :--- | :---: | :--- |
-| **풀스택 스킬 수** | **27종** (5대 도메인 A–E) | [`SKILLS-SPECIFICATION.md`](./SKILLS-SPECIFICATION.md) |
-| **딥리서치 / 명세 문서** | **19편** (`docs/01`–`docs/19`) | [`docs/README.md`](./README.md) |
+| **풀스택 스킬 수** | **28종** (5대 도메인 A–E) | [`SKILLS-SPECIFICATION.md`](./SKILLS-SPECIFICATION.md) |
+| **딥리서치 / 명세 문서** | **22편** (`docs/01`–`docs/22`) | [`docs/README.md`](./README.md) |
 | **고유 검증 DOI 논문** | **`51`건** + 핵심 교과서/임상 문헌 | 섹션 3 전체 목록 수록 |
 | **적용 국제·국가 표준** | **`40+`종** | IEC · ISO · IEEE · IPC · KC · FCC · CE RED · TELEC · SRRC · FDA · EU MDR · MFDS |
 | **통합 오픈소스 생태계** | **`45+` 저장소** | CAD/CAE/Web3D 14 · RL/Sim2Real 16 · AI-PCB · RF/EM 7 · MyoSuite · illustrate |
 
 ---
 
-## 1. 27개 스킬 × 핵심 이론 × 대표 논문 × 표준 마스터 추적표
+## 1. 28개 스킬 × 핵심 이론 × 대표 논문 × 표준 마스터 추적표
 
-### Group A — 소프트웨어 · 제어 알고리즘 · ROS 2 · 비전 · AI/RL (6종)
+### Group A — 소프트웨어 · 제어 알고리즘 · ROS 2 · 비전 · AI/RL · 개인화 HiLO (7종)
 
 | # | 스킬 | 핵심 이론 · 수학 모델 | 대표 논문 / 저자 | 적용 표준 / 문서 |
 | :-: | :--- | :--- | :--- | :--- |
@@ -31,6 +31,7 @@
 | 4 | [`gait-robot-vision-perception`](../skills/gait-robot-vision-perception/SKILL.md) | 핀홀 깊이 역투영, 계단/경사/장애물 선행 인식, 히스테리시스 + 드롭아웃 IMU/FSR 폴백, 하향 프라이버시 틸트 | Perera (2006), Kim (2024 FOG 지형 보조 맥락) | `IEC 80601-2-78` · `ISO 14971` |
 | 5 | [`gait-robot-rl-sim2real`](../skills/gait-robot-rl-sim2real/SKILL.md) | Sim-to-Real RL, Domain Randomization, AMP 모션 사전분포, Layer-0 HOCBF 안전 실드 | Peng (2021), Luo (2024), Ames (2019), Slade (2022) | `IEC 80601-2-78` · `docs/04, 07` |
 | 6 | [`gait-robot-ai-llm-integration`](../skills/gait-robot-ai-llm-integration/SKILL.md) | 3계층 안전 분리(`L0` 결정론 / `L1` Edge AI / `L2` 제한된 LLM), 프롬프트 인젝션/변화폭 가드레일, 근거 기반 SOAP 리포트 | Perera (2006), FDA AI/ML PCCP 프레임워크 | `IEC 62304` · `IEC 81001-5-1` · `docs/04` |
+| 7 | [`gait-robot-user-personalization-hilo`](../skills/gait-robot-user-personalization-hilo/SKILL.md) | **HiLO** (RBF GP Bayesian Optimization & Diagonal CMA-ES), 3분 초기 캘리브레이션, **SHA-256 동결 RMA 컨텍스트 적응**, 다회차 재활 감량(MCID `+0.10 m/s`), 안전 롤백 | Zhang (2017), Ding (2018), Slade (2022), Perera (2006) | `IEC 80601-2-78` · `IEC 62304` · `FDA PCCP` · `docs/22` |
 
 ### Group B — 기구 하드웨어 · CAD/CAE · 소재 · 도면 · 조립 (7종)
 

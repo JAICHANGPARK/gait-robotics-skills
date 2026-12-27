@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.47.0] - 2026-12-27
+
+### Added — 28th Skill `gait-robot-user-personalization-hilo`: Safe-Bounded HiLO (GP-BO / CMA-ES), Locked-Weight RMA & Multi-Session Weaning (`docs/22`)
+- **Skill #28 ([`gait-robot-user-personalization-hilo`](skills/gait-robot-user-personalization-hilo/SKILL.md), Group A):** Pure Python 3 stdlib personalization suite covering **healthy daily walkers (`healthy_daily_walk`) + all 6 clinical disorders** (`complete_sci`, `stroke_hemiparesis`, `foot_drop`, `cp_crouch`, `parkinsons_fog`, `geriatric_frailty`).
+- **Engine ([`hilo_personalization_engine.py`](skills/gait-robot-user-personalization-hilo/scripts/hilo_personalization_engine.py)):** 3-minute baseline calibration, smooth asymmetric raised-cosine assist waveform, pure-stdlib **RBF-kernel Gaussian Process Bayesian Optimization** (Cholesky + LCB) and **Diagonal CMA-ES**, per-trial slew limits, immediate `SAFETY_ROLLBACK` on ROM/drag/spasm/`>41°C`/discomfort faults, **SHA-256-locked RMA context adapter** (tamper check raises `RuntimeError`; zero online neural-weight mutation), Perera (2006) MCID multi-session weaning (`complete_sci >= 60%` floor), and zero-heap **C99/C++20 `user_profile` export** (`10/10` unit tests PASS incl. live `clang`/`clang++ -Werror` parity; `-67.3%` cost reduction in 18-trial GP-BO demo).
+- Added [`docs/22-user-personalization-hilo-bo-cmaes-and-rma.md`](docs/22-user-personalization-hilo-bo-cmaes-and-rma.md), cross-linked `gait-robot-rl-sim2real` & `gait-robot-ai-llm-integration`, fixed broken `./paper/*` links in `docs/README.md`, updated `.github/workflows/ci.yml` & `verify_all_skills_reliability.py` (`27 → 28`), and synchronized all 5 manifests (`pyproject.toml`, `plugin.json`, `.claude-plugin/*`, `.codex-plugin/plugin.json`), `docs/SKILLS-SPECIFICATION.md`, `docs/18`, and 4 READMEs (`112` exec scripts, **`517 Py + 6 TS`**).
+
+---
+
 ## [1.46.0] - 2026-12-27
 
 ### Added & Fixed — Dynamics Audit, 3-DOF Hybrid GRF/Impact/`SE(3)`, VHIP-Flywheel, Joseph EKF & DARE LQR (`docs/21`)

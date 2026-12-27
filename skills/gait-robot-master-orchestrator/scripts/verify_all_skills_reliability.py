@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repo-Wide 27-Skill Reliability Certification Gate (Wired into CI).
+"""Repo-Wide 28-Skill Reliability Certification Gate (Wired into CI).
 
 Pure Python 3 standard library only (zero third-party imports).
 """
@@ -24,10 +24,11 @@ import master_robot_orchestrator as orch  # noqa: E402
 import reliability_and_hil_trust_auditor as rel_aud  # noqa: E402
 
 
-EXPECTED_SKILLS_COUNT = 27
+EXPECTED_SKILLS_COUNT = 28
 OPTIONAL_CAD_SCRIPTS = {
     "generate_motor_gear_bearing_fastener_drawings.py",
     "occt_step_to_iso_drawings.py",
+    "occt_jis_assembly_and_fab_drawings.py",
 }
 
 
@@ -35,7 +36,7 @@ def run_repo_reliability_audit(repo_root: pathlib.Path, run_live_orchestration: 
     errors: List[str] = []
     checks: Dict[str, bool] = {}
 
-    # 1. All 27 skills have valid SKILL.md frontmatter & scripts/ directory
+    # 1. All 28 skills have valid SKILL.md frontmatter & scripts/ directory
     skill_dirs = sorted(p for p in (repo_root / "skills").iterdir() if p.is_dir())
     fm_ok = len(skill_dirs) == EXPECTED_SKILLS_COUNT
     if not fm_ok:
@@ -58,7 +59,7 @@ def run_repo_reliability_audit(repo_root: pathlib.Path, run_live_orchestration: 
         if not m_name or m_name.group(1).strip().strip("\"'") != sd.name or not m_desc:
             fm_ok = False
             errors.append(f"Invalid frontmatter name/description in {sd.name}/SKILL.md")
-    checks["skills_27_frontmatter_ok"] = fm_ok
+    checks["skills_28_frontmatter_ok"] = fm_ok
 
     # 2. Byte-compile all .py files across skills/
     py_files = sorted(
@@ -174,7 +175,7 @@ def run_repo_reliability_audit(repo_root: pathlib.Path, run_live_orchestration: 
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Repo-wide 27-skill reliability certification gate")
+    parser = argparse.ArgumentParser(description="Repo-wide 28-skill reliability certification gate")
     parser.add_argument("--skip-live-orchestration", action="store_true")
     parser.add_argument("--json-out", type=str, default=None)
     args = parser.parse_args()

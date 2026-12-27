@@ -1,11 +1,11 @@
 # Gait Robotics Full-Stack Suite — 스킬 명세서 (Skills Specification)
 
-> **버전:** `v1.46.0` | **스킬 수:** 27종 풀스택 모듈 (**5대 도메인 그룹 정렬**) | **런타임:** **`uv` 기반 Python 3.12** (`.python-version` / `pyproject.toml`, 표준 라이브러리 전용 · 선택 extra `sim`/`cad`/`rf`) · Bun 내장 전용 | **라이선스:** MIT
+> **버전:** `v1.47.0` | **스킬 수:** 28종 풀스택 모듈 (**5대 도메인 그룹 정렬**) | **런타임:** **`uv` 기반 Python 3.12** (`.python-version` / `pyproject.toml`, 표준 라이브러리 전용 · 선택 extra `sim`/`cad`/`rf`) · Bun 내장 전용 | **라이선스:** MIT
 
-본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 개발하기 위한 **27종 에이전트 스킬 공식 명세서**입니다.
+본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 개발하기 위한 **28종 에이전트 스킬 공식 명세서**입니다.
 
 > **디렉토리 호환성 안내:** Antigravity / Claude Code / OpenAI Codex 플러그인 로더와 CI 검증 규칙과의 100% 호환성을 위해 디스크상의 물리 경로는 1단계 플랫 구조(`skills/<skill-id>/SKILL.md`)를 그대로 유지하며, 본 명세서 및 4개 언어 README에서 **5대 공학 도메인 그룹(A~E)**으로 논리 분류·정렬해 관리합니다.  
-> **과학적 근거 · 논문 · 표준 총람:** 27개 스킬 전체의 기반 이론, 검증된 `51`개 고유 DOI 동료심사 논문, `40+` 국제 표준은 [`18-scientific-foundations-theories-papers-and-standards.md`](./18-scientific-foundations-theories-papers-and-standards.md)에서, 의료기기 소프트웨어 형상관리(IEC 62304 Clause 5–9 / IEEE 828 / FDA 2023 / MFDS) 심층 가이드는 [`19-iec62304-software-configuration-management-and-lifecycle.md`](./19-iec62304-software-configuration-management-and-lifecycle.md)에서, 통합 마스터 오케스트레이션 및 ASME V&V 40 / HIL 신뢰성 인증은 [`20-master-orchestration-asme-vv40-hil-and-reliability.md`](./20-master-orchestration-asme-vv40-hil-and-reliability.md)에서 확인할 수 있습니다.
+> **과학적 근거 · 논문 · 표준 총람:** 28개 스킬 전체의 기반 이론, 검증된 `51`개 고유 DOI 동료심사 논문, `40+` 국제 표준은 [`18-scientific-foundations-theories-papers-and-standards.md`](./18-scientific-foundations-theories-papers-and-standards.md)에서, 의료기기 소프트웨어 형상관리(IEC 62304 Clause 5–9)는 [`19`](./19-iec62304-software-configuration-management-and-lifecycle.md), 마스터 오케스트레이션/ASME V&V 40은 [`20`](./20-master-orchestration-asme-vv40-hil-and-reliability.md), 강체 동역학/EKF/LQR은 [`21`](./21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md), 사용자별 HiLO 개인화(`GP-BO`/`CMA-ES`/`Locked-Weight RMA`)는 [`22`](./22-user-personalization-hilo-bo-cmaes-and-rma.md)에서 확인할 수 있습니다.
 
 ---
 
@@ -14,11 +14,11 @@
 ### 1.1 크로스 에이전트 매니페스트 및 마켓플레이스 카탈로그
 | 에이전트 | 매니페스트 / 카탈로그 경로 | 버전 |
 | :--- | :--- | :---: |
-| Python (`uv`) | [`pyproject.toml`](../pyproject.toml) · [`.python-version`](../.python-version) | `1.46.0` (`3.12`) |
-| Google Antigravity | [`plugin.json`](../plugin.json) | `1.46.0` |
-| Claude Code (Plugin) | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.46.0` |
-| Claude Code (Marketplace) | [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | `1.46.0` |
-| OpenAI Codex (Plugin) | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.46.0` |
+| Python (`uv`) | [`pyproject.toml`](../pyproject.toml) · [`.python-version`](../.python-version) | `1.47.0` (`3.12`) |
+| Google Antigravity | [`plugin.json`](../plugin.json) | `1.47.0` |
+| Claude Code (Plugin) | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.47.0` |
+| Claude Code (Marketplace) | [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | `1.47.0` |
+| OpenAI Codex (Plugin) | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.47.0` |
 | OpenAI Codex (Marketplace) | [`.agents/plugins/marketplace.json`](../.agents/plugins/marketplace.json) | `local (./)` |
 
 ### 1.2 단위계 및 좌표계 규약 (SI & REP-103)
@@ -42,7 +42,7 @@
 
 ```mermaid
 flowchart TD
-  A["Group A: 소프트웨어 · 제어 · ROS 2 · 비전 · AI/RL (6종)"]
+  A["Group A: 소프트웨어 · 제어 · ROS 2 · 비전 · AI/RL · 개인화 HiLO (7종)"]
   B["Group B: 기구 하드웨어 · CAD/CAE · 소재 · 도면 · 조립 (7종)"]
   C["Group C: 전자회로 · PCB · 전장 하네스 · 통신 SI · 발열 (4종)"]
   D["Group D: 펌웨어 · 무선 BLE/Wi-Fi · 전파/EMC 인증 (4종)"]
@@ -59,16 +59,17 @@ flowchart TD
 
 ---
 
-## 3. 27종 스킬 마스터 요약 매트릭스 (5대 도메인 그룹 정렬)
+## 3. 28종 스킬 마스터 요약 매트릭스 (5대 도메인 그룹 정렬)
 
 | 그룹 | # | Skill ID | 담당 레이어 | 실행 스크립트 | 단위 테스트 |
 | :--- | :-: | :--- | :--- | :-: | :-: |
-| **A. 소프트웨어 · 제어 · AI/RL (6)** | 1 | [`gait-robotics-algorithms`](../skills/gait-robotics-algorithms/SKILL.md) | 인식·IMU/ZUPT·오도메트리(`docs/13`)·발끌림·마스터 FSM/회전/후진/걸림·낙상/클로누스(`docs/14`)·12-DOF | 13 (Py 12 + TS 1) | 70 Py + 6 TS |
-| **A. 소프트웨어 · 제어 · AI/RL (6)** | 2 | [`gait-robot-active-control-software`](../skills/gait-robot-active-control-software/SKILL.md) | 2-DOF CTC·DOB/ESO·HZD·HOCBF·인체 치수 스케일링·Zero-Heap C++20/C99 | 4 | 8 |
-| **A. 소프트웨어 · 제어 · AI/RL (6)** | 3 | [`gait-robot-ros2-integration`](../skills/gait-robot-ros2-integration/SKILL.md) | ROS 2 Jazzy/Humble `ros2_control`·`crc16_ccitt` 코덱·`anthropometry:` YAML | 2 | 3 |
-| **A. 소프트웨어 · 제어 · AI/RL (6)** | 4 | [`gait-robot-vision-perception`](../skills/gait-robot-vision-perception/SKILL.md) | RGB-D/스테레오/ToF 카메라·계단/경사/장애물 인식·프라이버시·IMU/FSR 폴백 | 2 | 5 |
-| **A. 소프트웨어 · 제어 · AI/RL (6)** | 5 | [`gait-robot-rl-sim2real`](../skills/gait-robot-rl-sim2real/SKILL.md) | Sim-to-Real RL·Domain Randomization·HOCBF 실드·Zero-Heap MLP | 2 | 3 |
-| **A. 소프트웨어 · 제어 · AI/RL (6)** | 6 | [`gait-robot-ai-llm-integration`](../skills/gait-robot-ai-llm-integration/SKILL.md) | 3계층 Edge AI/LLM·가드레일·근거 기반 SOAP 임상 리포트 | 2 | 5 |
+| **A. 소프트웨어 · 제어 · AI/RL · 개인화 (7)** | 1 | [`gait-robotics-algorithms`](../skills/gait-robotics-algorithms/SKILL.md) | 인식·IMU/ZUPT·오도메트리(`docs/13`)·발끌림·FSM/회전/클로누스(`docs/14`)·**VHIP·EKF/LQR(`docs/21`)** | 14 (Py 13 + TS 1) | 76 Py + 6 TS |
+| **A. 소프트웨어 · 제어 · AI/RL · 개인화 (7)** | 2 | [`gait-robot-active-control-software`](../skills/gait-robot-active-control-software/SKILL.md) | REP-103 2/3-DOF CTC·`SE(3)` PoE·충격 맵(`docs/21`)·Tustin DOB/RK4 ESO·HZD·HOCBF | 5 | 15 |
+| **A. 소프트웨어 · 제어 · AI/RL · 개인화 (7)** | 3 | [`gait-robot-ros2-integration`](../skills/gait-robot-ros2-integration/SKILL.md) | ROS 2 Jazzy/Humble `ros2_control`·`crc16_ccitt` 코덱·`anthropometry:` YAML | 2 | 3 |
+| **A. 소프트웨어 · 제어 · AI/RL · 개인화 (7)** | 4 | [`gait-robot-vision-perception`](../skills/gait-robot-vision-perception/SKILL.md) | RGB-D/스테레오/ToF 카메라·계단/경사/장애물 인식·프라이버시·IMU/FSR 폴백 | 2 | 5 |
+| **A. 소프트웨어 · 제어 · AI/RL · 개인화 (7)** | 5 | [`gait-robot-rl-sim2real`](../skills/gait-robot-rl-sim2real/SKILL.md) | Sim-to-Real RL·Domain Randomization·HOCBF 실드·Zero-Heap MLP | 2 | 3 |
+| **A. 소프트웨어 · 제어 · AI/RL · 개인화 (7)** | 6 | [`gait-robot-ai-llm-integration`](../skills/gait-robot-ai-llm-integration/SKILL.md) | 3계층 Edge AI/LLM·가드레일·근거 기반 SOAP 임상 리포트 | 2 | 5 |
+| **A. 소프트웨어 · 제어 · AI/RL · 개인화 (7)** | 7 | [`gait-robot-user-personalization-hilo`](../skills/gait-robot-user-personalization-hilo/SKILL.md) | **3분 캘리브레이션·Safe HiLO (`GP-BO`/`CMA-ES`)·`Locked-Weight RMA`·다회차 감량(`docs/22`)** | 1 | 10 |
 | **B. 기구 하드웨어 · CAD · 소재 · 제조 (7)** | 7 | [`gait-robot-design-blender`](../skills/gait-robot-design-blender/SKILL.md) | 구동기 사이징·Blender CAD·PCB 케이스 DFM/DFA·URDF/MJCF | 9 | 43 |
 | **B. 기구 하드웨어 · CAD · 소재 · 제조 (7)** | 8 | [`gait-robot-lightweight-daily-wearable`](../skills/gait-robot-lightweight-daily-wearable/SKILL.md) | `< 3 kg` 보우덴/소프트 엑소슈트·`< 50 dBA` UX·최소 센서 분류기 | 4 | 11 |
 | **B. 기구 하드웨어 · CAD · 소재 · 제조 (7)** | 9 | [`gait-robot-materials-and-components`](../skills/gait-robot-materials-and-components/SKILL.md) | CFRP/Ti/Al 7075 피로·갈바닉·eGaN/Si·MISUMI/Mouser/디바이스마트/엘레파츠 BOM | 3 | 14 |
@@ -90,7 +91,7 @@ flowchart TD
 | **E. 시뮬레이션 · V&V · 의료 인증 · SW CM · 오케스트레이션 (6)** | 25 | [`gait-robot-medical-certification`](../skills/gait-robot-medical-certification/SKILL.md) | MFDS / FDA 510(k) `PHL` / EU MDR 경로 & 16게이트 설계 갭 감사 | 2 | 7 |
 | **E. 시뮬레이션 · V&V · 의료 인증 · SW CM · 오케스트레이션 (6)** | 26 | [`gait-robot-iec62304-sw-lifecycle-cm`](../skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) | **IEC 62304 §5–9·IEEE 828 SCMP·SOUP·추적성·CycloneDX 1.5 SBOM·12게이트 감사(`docs/19`)** | 2 | 10 |
 | **E. 시뮬레이션 · V&V · 의료 인증 · SW CM · 오케스트레이션 (6)** | 27 | [`gait-robot-master-orchestrator`](../skills/gait-robot-master-orchestrator/SKILL.md) | **원샷 SSOT 오케스트레이터·ASME V&V 40 16-코너 스윕·HIL 잔차·27-스킬 CI 인증(`docs/20`)** | 3 | 10 |
-| **합계** | **27** | **5대 도메인 그룹 · 27 Full-Stack Skills** | **SW → 기구/제조 → PCB/전장/발열 → FW/무선/전파 → 시뮬/인증/SW CM/오케스트레이션** | **105 (Py 104 + TS 1)** | **481 Py + 6 TS** |
+| **합계** | **28** | **5대 도메인 그룹 · 28 Full-Stack Skills** | **SW/HiLO → 기구/제조 → PCB/전장/발열 → FW/무선/전파 → 시뮬/인증/SW CM/오케스트레이션** | **112 (Py 111 + TS 1)** | **517 Py + 6 TS** |
 
 ---
 
@@ -270,11 +271,11 @@ flowchart TD
 
 | 게이트 | 검증 명령 | 합격 기준 |
 | :--- | :--- | :--- |
-| 구문 컴파일 | `uv run python -m py_compile <all .py>` | **178개 추적 `.py` 파일**, 오류 `0` |
-| Python 단위 테스트 | `uv run python -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **27개 스킬 (5대 그룹) 481/481 PASS** |
-| 27-스킬 신뢰성 인증 | `uv run python skills/gait-robot-master-orchestrator/scripts/verify_all_skills_reliability.py` | **대표 2종 End-to-End · ASME V&V 40 16/16 · stdlib 격리 · Rule 1–13 PASS** |
+| 구문 컴파일 | `uv run python -m py_compile <all .py>` | **231개 `.py` 파일**, 오류 `0` |
+| Python 단위 테스트 | `uv run python -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **28개 스킬 (5대 그룹) 517/517 PASS** |
+| 28-스킬 신뢰성 인증 | `uv run python skills/gait-robot-master-orchestrator/scripts/verify_all_skills_reliability.py` | **대표 2종 End-to-End · ASME V&V 40 16/16 · stdlib 격리 · Rule 1–13 PASS** |
 | TypeScript 브리지 | `bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test` | **6/6 PASS** |
-| C++20/C99 라이브 컴파일 | `test_active_control.py`, `test_ros2_integration.py`, `test_generator.py`, `test_clinical_fsm_turning_and_recovery.py`, `test_gait_odometry.py`, `wireless_safety_bridge.h` (`clang++`/`clang` 존재 시) | `-Wall -Wextra -Werror` 통과 및 런타임 어서션 성공 |
-| 매니페스트 & 링크 | JSON/`pyproject.toml`(`tomllib`) 파싱, `SKILL.md` frontmatter(27종), 상대 링크 검사, 로컬 홈 절대경로 무포함 | 깨진 링크 `0`, 모든 매니페스트 & `pyproject.toml` `version: 1.46.0` |
+| C++20/C99 라이브 컴파일 | `test_active_control.py`, `test_hybrid_leg_3dof_and_se3_dynamics.py`, `test_hilo_personalization.py`, `test_ros2_integration.py`, `test_generator.py`, `test_clinical_fsm_turning_and_recovery.py`, `test_gait_odometry.py`, `wireless_safety_bridge.h` (`clang++`/`clang` 존재 시) | `-Wall -Wextra -Werror` 통과 및 런타임 어서션 성공 |
+| 매니페스트 & 링크 | JSON/`pyproject.toml`(`tomllib`) 파싱, `SKILL.md` frontmatter(28종), 상대 링크 검사, 로컬 홈 절대경로 무포함 | 깨진 링크 `0`, 모든 매니페스트 & `pyproject.toml` `version: 1.47.0` |
 
 > **의료·규제 안내:** 본 명세서의 모든 산출물은 **교육·연구·시뮬레이션·초기 프로토타이핑 목적**입니다. 실제 인체 착용 및 상용화 전에는 공인 시험소 **IEC 60601-1 / 60601-1-2 / 80601-2-78 / IEC 62133-2 / ISO 13482 / KC·FCC·CE RED·TELEC·SRRC** 검증, IRB 임상시험 및 규제 당국 인허가가 필수입니다.

@@ -5,13 +5,13 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>End-to-end 27-skill Agent Plugin Suite for clinical gait-rehabilitation robots and lightweight (&lt; 3 kg) daily walking-assistance wearables</strong>
+  <strong>End-to-end 28-skill Agent Plugin Suite for clinical gait-rehabilitation robots and lightweight (&lt; 3 kg) daily walking-assistance wearables</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.46.0-06B6D4?style=flat-square" alt="Version v1.46.0" />
-  <img src="https://img.shields.io/badge/skills-27%20Full--Stack-0EA5E9?style=flat-square" alt="27 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-481%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="481 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.47.0-06B6D4?style=flat-square" alt="Version v1.47.0" />
+  <img src="https://img.shields.io/badge/skills-28%20Full--Stack-0EA5E9?style=flat-square" alt="28 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-517%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="517 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/runtime-uv%20(Python%203.12)-6366F1?style=flat-square" alt="uv Python 3.12" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -470,7 +470,7 @@ flowchart LR
 
 > All 27 skills keep flat `skills/<skill-id>/` paths for plugin-loader compatibility while being logically grouped into **5 domains (A–E)**. Full I/O contracts, CLI flags, safety invariants, and inter-skill dataflows are documented in **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**.
 
-### Group A — Software, Control Algorithms, ROS 2, Vision & AI/RL (6)
+### Group A — Software, Control Algorithms, ROS 2, Vision, AI/RL & HiLO Personalization (7)
 | # | Skill | Domain Layer | Entry Point |
 | :-: | :--- | :--- | :--- |
 | 1 | **`gait-robotics-algorithms`** | Perception (`R_sb` IMU/ZUPT), FK+ZUPT odometry (`docs/13`), triple foot fusion, foot-drag guard, **Master FSM/turning/backward/trip-slip-fall/clonus notch (`docs/14`)**, 12-DOF SCI | [SKILL.md](./skills/gait-robotics-algorithms/SKILL.md) |
@@ -479,6 +479,7 @@ flowchart LR
 | 4 | **`gait-robot-vision-perception`** | Onboard **RGB-D/stereo/ToF camera**, **stair/ramp/obstacle** look-ahead, privacy tilt & IMU/FSR fallback | [SKILL.md](./skills/gait-robot-vision-perception/SKILL.md) |
 | 5 | **`gait-robot-rl-sim2real`** | **Sim-to-Real RL**, Domain Randomization, Layer-0 **HOCBF + NaN/watchdog shield**, zero-heap **C++20/C99 MLP** | [SKILL.md](./skills/gait-robot-rl-sim2real/SKILL.md) |
 | 6 | **`gait-robot-ai-llm-integration`** | Safe 3-layer **Edge AI/LLM** budgets, bounded voice JSON tool guardrails & grounded SOAP clinical reports | [SKILL.md](./skills/gait-robot-ai-llm-integration/SKILL.md) |
+| 7 | **`gait-robot-user-personalization-hilo`** | **3-min calibration · Safe HiLO (`GP-BO`/`CMA-ES`)** · **Locked-Weight RMA** · multi-session weaning · C99/C++20 profiles (`docs/22`) | [SKILL.md](./skills/gait-robot-user-personalization-hilo/SKILL.md) |
 
 ### Group B — Mechanical Hardware, CAD/CAE, Materials, Drawings & Assembly (7)
 | # | Skill | Domain Layer | Entry Point |
@@ -567,7 +568,7 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 
 | Document | Coverage |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.46.0 specification** for all 27 skills (5 engineering domains, `uv`-managed Python 3.12), invariants, I/O contracts, and verification gates |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.47.0 specification** for all 28 skills (5 engineering domains, `uv`-managed Python 3.12), invariants, I/O contracts, and verification gates |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI (Miller 2016), Stroke (Mehrholz 2020), Parkinson's FOG (Kim 2024 *Nature Medicine*), CP crouch gait (Lerner 2017), Perera (2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins (2015), Browning (2007), **Mooney (2014) AF**, **Yandell (2017)** interface loss, metabolic economy through Luo (2024) |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | Gap-radius scaling, QDD/SEA physics, **Näf (2019)** misalignment taxonomy, Atalante & WalkON Suit |
@@ -585,7 +586,9 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 | [16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md](./docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) | **BLE/Wi-Fi radio-certification hardware, `SAR`/`MPE` & open-source EM simulation stack** (modular `FCC 15.203`, harmonic LPF/`SWF`/`DTM`, collocation SAR, `openEMS`/`gerber2ems`/`Palace`/`scikit-rf`/`Ngspice RF`) |
 | [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **Master scientific foundations, theories, verified `51`-DOI bibliography, `40+` standards & `45+` open-source ecosystems** mapped across all 27 skills |
 | [19-iec62304-software-configuration-management-and-lifecycle.md](./docs/19-iec62304-software-configuration-management-and-lifecycle.md) | **Medical device SW configuration management & lifecycle guide (`v1.44.0`)** — `IEC 62304` §5–9, `IEEE 828` SCMP, `ISO 13485`, **MFDS STED**, **FDA June 2023 Basic/Enhanced & Sec. 524B SBOM**, EU MDR Annex II |
-| [20-master-orchestration-asme-vv40-hil-and-reliability.md](./docs/20-master-orchestration-asme-vv40-hil-and-reliability.md) | **Master SSOT Orchestrator · ASME V&V 40 16-Corner Sweep · HIL Residuals · 27-Skill CI Gate (`v1.46.0`)** — End-to-end reliability & human sign-off boundary |
+| [20-master-orchestration-asme-vv40-hil-and-reliability.md](./docs/20-master-orchestration-asme-vv40-hil-and-reliability.md) | **Master SSOT Orchestrator · ASME V&V 40 16-Corner Sweep · HIL Residuals · 28-Skill CI Gate (`v1.46.0`)** — End-to-end reliability & human sign-off boundary |
+| [21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md](./docs/21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md) | **Rigid-body dynamics · `SE(3)` PoE · 3-DOF hybrid GRF/impact · VHIP/Flywheel-LIPM · Joseph EKF · DARE LQR & 4 textbooks** |
+| [22-user-personalization-hilo-bo-cmaes-and-rma.md](./docs/22-user-personalization-hilo-bo-cmaes-and-rma.md) | **Per-user personalization · Safe HiLO (`GP-BO`/`CMA-ES`) · Locked-Weight RMA · weaning (`v1.47.0`)** |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 7-stage co-design guide pairing these 27 skills with official Antigravity Robotics / CAD / Blender plugins |
 
 ---
@@ -708,7 +711,7 @@ Copy or symlink any single directory under `skills/<skill-name>` into:
 > **Python Runtime (`uv`):** All core scripts use zero external dependencies managed via [`pyproject.toml`](./pyproject.toml) and [`.python-version`](./.python-version) (`3.12`, `[tool.uv] package = false`). Run core tools directly with `uv run python ...`, and optional stacks with `uv run --extra sim|cad|rf python ...`.
 
 ```bash
-# Run all 27 skill unit-test suites (481 tests) via uv
+# Run all 28 skill unit-test suites (517 tests) via uv
 for d in skills/*/scripts; do
   uv run python -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -725,7 +728,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 gait-robotics-skills/
 ├── .python-version                    # Pinned Python 3.12 for uv
 ├── pyproject.toml                     # uv config (zero core deps + sim/cad/rf extras)
-├── plugin.json                        # Antigravity native manifest (v1.46.0)
+├── plugin.json                        # Antigravity native manifest (v1.47.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code plugin manifest
 │   └── marketplace.json               # Claude Code marketplace catalog

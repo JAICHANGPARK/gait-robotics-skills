@@ -5,13 +5,13 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>面向临床步态康复机器人与轻量化（&lt; 3 kg）日常助行外骨骼的 27 项全栈智能体技能插件套件</strong>
+  <strong>面向临床步态康复机器人与轻量化（&lt; 3 kg）日常助行外骨骼的 28 项全栈智能体技能插件套件</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.46.0-06B6D4?style=flat-square" alt="Version v1.46.0" />
-  <img src="https://img.shields.io/badge/skills-27%20Full--Stack-0EA5E9?style=flat-square" alt="27 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-481%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="481 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.47.0-06B6D4?style=flat-square" alt="Version v1.47.0" />
+  <img src="https://img.shields.io/badge/skills-28%20Full--Stack-0EA5E9?style=flat-square" alt="28 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-517%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="517 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/runtime-uv%20(Python%203.12)-6366F1?style=flat-square" alt="uv Python 3.12" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -416,11 +416,11 @@ flowchart LR
 
 ---
 
-## 27 项全栈技能矩阵（5 大工程领域分组）
+## 28 项全栈技能矩阵（5 大工程领域分组）
 
 > 为兼容各插件加载器，磁盘路径保持 `skills/<skill-id>/` 一级结构；本表与 **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)** 按 **5 大工程领域（A–E）** 逻辑分组排序。
 
-### Group A — 软件・控制・ROS 2・视觉・AI/RL（6）
+### Group A — 软件・控制・ROS 2・视觉・AI/RL・个性化 HiLO（7）
 | # | 技能 | 领域层 | 入口文档 |
 | :-: | :--- | :--- | :--- |
 | 1 | **`gait-robotics-algorithms`** | 感知(`R_sb` IMU/ZUPT)・里程计(`docs/13`)・足部三重融合・拖脚防护・**主 FSM/转向/后退/摔倒恢复/阵挛抑制(`docs/14`)** | [SKILL.md](./skills/gait-robotics-algorithms/SKILL.md) |
@@ -429,6 +429,7 @@ flowchart LR
 | 4 | **`gait-robot-vision-perception`** | 机载 **RGB-D/双目/ToF**・楼梯/坡道/障碍物识别・隐私倾角・IMU/FSR 回退 | [SKILL.md](./skills/gait-robot-vision-perception/SKILL.md) |
 | 5 | **`gait-robot-rl-sim2real`** | **Sim-to-Real RL**・域随机化・Layer-0 **HOCBF/NaN/看门狗**・零堆 **MLP** | [SKILL.md](./skills/gait-robot-rl-sim2real/SKILL.md) |
 | 6 | **`gait-robot-ai-llm-integration`** | 3 层 **Edge AI/LLM** 预算・语音 JSON 护栏・循证 SOAP 临床报告 | [SKILL.md](./skills/gait-robot-ai-llm-integration/SKILL.md) |
+| 7 | **`gait-robot-user-personalization-hilo`** | **3 分钟标定・Safe HiLO (`GP-BO`/`CMA-ES`)**・**Locked-Weight RMA**・渐进减辅・C99/C++20 档案（`docs/22`） | [SKILL.md](./skills/gait-robot-user-personalization-hilo/SKILL.md) |
 
 ### Group B — 机构硬件・CAD/CAE・材料・制图・装配（7）
 | # | 技能 | 领域层 | 入口文档 |
@@ -517,7 +518,7 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 
 | 文档 | 内容摘要 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 27 项技能官方规范（`v1.46.0`・5 大领域分组・`uv` Python 3.12）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 28 项技能官方规范（`v1.47.0`・5 大领域分组・`uv` Python 3.12）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、卒中（Mehrholz 2020）、帕金森冻结步态（Kim 2024 *Nature Medicine*）、脑瘫蹲伏步态（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**人机界面损耗、至 Luo（2024）的代谢节能研究脉络 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 气隙半径标度律、QDD/SEA 物理、**Näf（2019）**对准误差分类、Atalante 与 WalkON Suit |
@@ -535,7 +536,9 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 | [16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md](./docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) | **BLE/Wi-Fi 射频认证硬件・`SAR`/`MPE`・开源 EM 仿真**（模块复用・`FL_RF`/`SWF`/`DTM`・`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`） |
 | [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **核心理论・已验证 `51` DOI 同行评审论文・`40+` 国际标准・`45+` 开源生态总览**（全部 27 项技能溯源表） |
 | [19-iec62304-software-configuration-management-and-lifecycle.md](./docs/19-iec62304-software-configuration-management-and-lifecycle.md) | **医疗器械软件配置管理 (SCM) 与生命周期指南（`v1.44.0`）** — `IEC 62304` §5–9・`IEEE 828`・**MFDS / FDA 2023 / EU MDR**・`CycloneDX 1.5` SBOM |
-| [20-master-orchestration-asme-vv40-hil-and-reliability.md](./docs/20-master-orchestration-asme-vv40-hil-and-reliability.md) | **主控 SSOT 编排器・ASME V&V 40 16 角扫掠・HIL 残差审计・27 技能 CI 认证（`v1.46.0`）** |
+| [20-master-orchestration-asme-vv40-hil-and-reliability.md](./docs/20-master-orchestration-asme-vv40-hil-and-reliability.md) | **主控 SSOT 编排器・ASME V&V 40 16 角扫掠・HIL 残差审计・28 技能 CI 认证（`v1.46.0`）** |
+| [21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md](./docs/21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md) | **刚体动力学・`SE(3)` PoE・3-DOF 混合 GRF/冲击・VHIP・Joseph EKF・DARE LQR** |
+| [22-user-personalization-hilo-bo-cmaes-and-rma.md](./docs/22-user-personalization-hilo-bo-cmaes-and-rma.md) | **用户个性化・Safe HiLO (`GP-BO`/`CMA-ES`)・Locked-Weight RMA・渐进减辅（`v1.47.0`）** |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 27 项技能 + Antigravity 官方 Robotics / CAD / Blender 插件 7 阶段协同设计指南 |
 
 ---
@@ -658,7 +661,7 @@ git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPRO
 > **Python 运行时 (`uv`):** 核心脚本零外部依赖，由 [`pyproject.toml`](./pyproject.toml) 与 [`.python-version`](./.python-version)（`3.12`, `[tool.uv] package = false`）统一管理。核心脚本使用 `uv run python ...`，可选依赖使用 `uv run --extra sim|cad|rf python ...`。
 
 ```bash
-# 通过 uv 运行全部 27 项技能单元测试（共 481 个测试）
+# 通过 uv 运行全部 28 项技能单元测试（共 517 个测试）
 for d in skills/*/scripts; do
   uv run python -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -675,7 +678,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 gait-robotics-skills/
 ├── .python-version                    # uv 固定 Python 3.12
 ├── pyproject.toml                     # uv 配置（零核心依赖 + sim/cad/rf extra）
-├── plugin.json                        # Antigravity 原生清单 (v1.46.0)
+├── plugin.json                        # Antigravity 原生清单 (v1.47.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code 插件清单
 │   └── marketplace.json               # Claude Code 市场目录
@@ -686,7 +689,7 @@ gait-robotics-skills/
 ├── rules/AGENTS.md                    # 公共 SI / REP-103 / uv / 软硬件安全规则
 ├── docs/                              # 深度研究论文整理 + SKILLS-SPECIFICATION.md
 ├── samples/                           # 完整参考机器人 2 款 (EXO-12DOF / GaitLite-W1)
-├── skills/                            # 27 项独立全栈技能
+├── skills/                            # 28 项独立全栈技能
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT

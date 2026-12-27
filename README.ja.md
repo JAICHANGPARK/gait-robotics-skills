@@ -5,13 +5,13 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>臨床用歩行リハビリテーションロボット・軽量（&lt; 3 kg）日常歩行アシスト機器のための 27 種フルスタック・エージェントスキルスイート</strong>
+  <strong>臨床用歩行リハビリテーションロボット・軽量（&lt; 3 kg）日常歩行アシスト機器のための 28 種フルスタック・エージェントスキルスイート</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.46.0-06B6D4?style=flat-square" alt="Version v1.46.0" />
-  <img src="https://img.shields.io/badge/skills-27%20Full--Stack-0EA5E9?style=flat-square" alt="27 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-481%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="481 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.47.0-06B6D4?style=flat-square" alt="Version v1.47.0" />
+  <img src="https://img.shields.io/badge/skills-28%20Full--Stack-0EA5E9?style=flat-square" alt="28 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-517%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="517 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/runtime-uv%20(Python%203.12)-6366F1?style=flat-square" alt="uv Python 3.12" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -420,7 +420,7 @@ flowchart LR
 
 > プラグインローダー互換性のため物理パスは `skills/<skill-id>/` を維持しつつ、本表および **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)** では **5 領域（A〜E）** に論理分類しています。
 
-### Group A — ソフトウェア・制御・ROS 2・ビジョン・AI/RL（6）
+### Group A — ソフトウェア・制御・ROS 2・ビジョン・AI/RL・個別最適化 HiLO（7）
 | # | スキル | 領域層 | エントリー |
 | :-: | :--- | :--- | :--- |
 | 1 | **`gait-robotics-algorithms`** | 知覚(`R_sb` IMU/ZUPT)・オドメトリ(`docs/13`)・足部3重融合・足引きずり防止・**臨床FSM/旋回/後退/転倒回復/クローヌス(`docs/14`)** | [SKILL.md](./skills/gait-robotics-algorithms/SKILL.md) |
@@ -429,6 +429,7 @@ flowchart LR
 | 4 | **`gait-robot-vision-perception`** | 車載 **RGB-D/ステレオ/ToF**・階段/坂道/障害物認識・プライバシー・IMU/FSR フォールバック | [SKILL.md](./skills/gait-robot-vision-perception/SKILL.md) |
 | 5 | **`gait-robot-rl-sim2real`** | **Sim-to-Real RL**・Domain Randomization・Layer-0 **HOCBF/NaN/WD**・ゼロヒープ **MLP** | [SKILL.md](./skills/gait-robot-rl-sim2real/SKILL.md) |
 | 6 | **`gait-robot-ai-llm-integration`** | 3層 **Edge AI/LLM** 予算・音声 JSON ガードレール・根拠ベース SOAP 臨床レポート | [SKILL.md](./skills/gait-robot-ai-llm-integration/SKILL.md) |
+| 7 | **`gait-robot-user-personalization-hilo`** | **3分校正・Safe HiLO (`GP-BO`/`CMA-ES`)**・**Locked-Weight RMA**・漸減支援・C99/C++20 プロファイル（`docs/22`） | [SKILL.md](./skills/gait-robot-user-personalization-hilo/SKILL.md) |
 
 ### Group B — 機構ハードウェア・CAD/CAE・材料・製図・組立（7）
 | # | スキル | 領域層 | エントリー |
@@ -517,7 +518,7 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 
 | 文書 | 内容 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 27 スキル公式仕様書（`v1.46.0`・5 領域グループ・`uv` Python 3.12）** — 共通不変条件、入出力契約、CLI、検証ゲート |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 28 スキル公式仕様書（`v1.47.0`・5 領域グループ・`uv` Python 3.12）** — 共通不変条件、入出力契約、CLI、検証ゲート |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、脳卒中（Mehrholz 2020）、パーキンソン病 FOG（Kim 2024 *Nature Medicine*）、CP 尖足/クラウチ歩行（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**インターフェース損失、Luo（2024）までの代謝効率系譜 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | ギャップ半径スケーリング、QDD/SEA 物理、**Näf（2019）**アライメント誤差分類、Atalante・WalkON Suit |
@@ -535,7 +536,9 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 | [16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md](./docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) | **BLE/Wi-Fi 電波認証ハードウェア・`SAR`/`MPE`・OSS EM シミュレーション**（モジュール再利用・`FL_RF`/`SWF`/`DTM`・`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`） |
 | [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **基礎理論・検証済み `51` DOI 査読論文・`40+` 国際規格・`45+` OSS エコシステム総覧**（全 27 スキル対応表） |
 | [19-iec62304-software-configuration-management-and-lifecycle.md](./docs/19-iec62304-software-configuration-management-and-lifecycle.md) | **医療機器ソフトウェア構成管理 (SCM)・ライフサイクル規格ガイド（`v1.44.0`）** — `IEC 62304` §5–9・`IEEE 828`・**MFDS / FDA 2023 / EU MDR**・`CycloneDX 1.5` SBOM |
-| [20-master-orchestration-asme-vv40-hil-and-reliability.md](./docs/20-master-orchestration-asme-vv40-hil-and-reliability.md) | **統合マスターオーケストレータ・ASME V&V 40 16コーナー検証・HIL 残差監査・27スキル CI 認証（`v1.46.0`）** |
+| [20-master-orchestration-asme-vv40-hil-and-reliability.md](./docs/20-master-orchestration-asme-vv40-hil-and-reliability.md) | **統合マスターオーケストレータ・ASME V&V 40 16コーナー検証・HIL 残差監査・28スキル CI 認証（`v1.46.0`）** |
+| [21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md](./docs/21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md) | **剛体動力学・`SE(3)` PoE・3-DOF ハイブリッド GRF/衝撃・VHIP・Joseph EKF・DARE LQR** |
+| [22-user-personalization-hilo-bo-cmaes-and-rma.md](./docs/22-user-personalization-hilo-bo-cmaes-and-rma.md) | **個人最適化・Safe HiLO (`GP-BO`/`CMA-ES`)・Locked-Weight RMA・段階的支援低減（`v1.47.0`）** |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 27 スキル + Antigravity 公式 Robotics / CAD / Blender プラグイン 7 段階 Co-Design ガイド |
 
 ---
@@ -658,7 +661,7 @@ git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPRO
 > **Python ランタイム (`uv`):** コアスクリプトは [`pyproject.toml`](./pyproject.toml) / [`.python-version`](./.python-version)（`3.12`, `[tool.uv] package = false`）管理の**外部依存ゼロ**です。基本実行は `uv run python ...`、任意パッケージは `uv run --extra sim|cad|rf python ...` を使用してください。
 
 ```bash
-# uv で 27 スキル全ユニットテストを実行（481 件）
+# uv で 28 スキル全ユニットテストを実行（517 件）
 for d in skills/*/scripts; do
   uv run python -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -675,7 +678,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 gait-robotics-skills/
 ├── .python-version                    # uv 固定 Python 3.12
 ├── pyproject.toml                     # uv 設定（コア依存なし + sim/cad/rf extra）
-├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.46.0)
+├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.47.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code プラグインマニフェスト
 │   └── marketplace.json               # Claude Code マーケットプレイスカタログ
@@ -686,7 +689,7 @@ gait-robotics-skills/
 ├── rules/AGENTS.md                    # 共通 SI・REP-103・uv・ハード/制御安全ルール
 ├── docs/                              # ディープリサーチ論文整理 + SKILLS-SPECIFICATION.md
 ├── samples/                           # リファレンスロボット 2 種 (EXO-12DOF / GaitLite-W1)
-├── skills/                            # 独立した 27 種フルスタック・スキル
+├── skills/                            # 独立した 28 種フルスタック・スキル
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT

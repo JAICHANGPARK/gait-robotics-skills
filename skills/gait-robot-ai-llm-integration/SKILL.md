@@ -16,7 +16,7 @@ description: >-
 
 # Gait Robot AI & LLM Integration (Safe 3-Layer Architecture)
 
-Engineering runbook for integrating **Edge AI / RL / Vision** and **supervisory LLMs / VLMs** cleanly and safely alongside [gait-robotics-algorithms](../gait-robotics-algorithms/SKILL.md), [gait-robot-active-control-software](../gait-robot-active-control-software/SKILL.md), [gait-robot-ros2-integration](../gait-robot-ros2-integration/SKILL.md), and [gait-robot-validation-regulatory](../gait-robot-validation-regulatory/SKILL.md).
+Engineering runbook for integrating **Edge AI / RL / Vision** and **supervisory LLMs / VLMs** cleanly and safely alongside [gait-robotics-algorithms](../gait-robotics-algorithms/SKILL.md), [gait-robot-active-control-software](../gait-robot-active-control-software/SKILL.md), [gait-robot-user-personalization-hilo](../gait-robot-user-personalization-hilo/SKILL.md) (for bounded HiLO/GP-BO/CMA-ES & Locked-Weight RMA user personalization), [gait-robot-ros2-integration](../gait-robot-ros2-integration/SKILL.md), and [gait-robot-validation-regulatory](../gait-robot-validation-regulatory/SKILL.md).
 
 > **Hard Safety Invariant:** LLMs/VLMs **NEVER** output raw motor torques (`Nm`) or sit inside the `1 kHz` real-time control loop. Every Edge AI / RL / LLM output must pass through deterministic safety boundaries (**Ames HOCBF**, **IEC 80601-2-78** supervisor, and bounded JSON tool-call guardrails).
 

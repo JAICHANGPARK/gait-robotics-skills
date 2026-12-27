@@ -1,7 +1,7 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.46.0",
-  "description": "Complete 27-skill full-stack plugin grouped into 5 domains (uv-managed Python 3.12, zero core external deps), with IEC 62304 Clause 5-9 SW CM dossier, CycloneDX 1.5 SBOM, Master SSOT Orchestrator & ASME V&V 40 16-corner reliability gate.",
+  "version": "1.47.0",
+  "description": "Complete 28-skill full-stack plugin grouped into 5 domains (uv-managed Python 3.12, zero core external deps), with Safe-Bounded HiLO (GP-BO/CMA-ES) & Locked-Weight RMA personalization, IEC 62304 SW CM, CycloneDX 1.5 SBOM, Master SSOT Orchestrator & ASME V&V 40 reliability gate.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"
@@ -72,8 +72,8 @@
   "onboardingSkill": "./skills/gait-robotics-algorithms/SKILL.md",
   "interface": {
     "displayName": "Gait Robotics Full-Stack Suite",
-    "shortDescription": "26-skill 5-domain suite: SW, CAD, PCB, RF & IEC 62304.",
-    "longDescription": "End-to-end 26-skill engineering suite covering clinical gait-control algorithms (Master FSM, curved/pivot turning, backward stepping, trip/slip/fall recovery, foot-drag clearance, 6.5 Hz clonus notch, sEMG MDF fatigue AAN, FK+ZUPT odometry, 12-DOF SCI), explicit patient anthropometry propagation across Python/C++20/C99/ROS 2, Blender/OpenSCAD/ISO-128 technical drawings, 3D digital-twin builds, ISO 13485 assembly guides, THK bearings/motors, materials/fatigue/BOM sourcing, FOC/ESP32/nRF BLE firmware, 2-tier comm-bus SI, 17-PCB KiCad 9/10 EDA, electrical harness, thermal/CFD stress testing, global EMC/KC certification, MuJoCo 3D sim, Edge AI/LLM guardrails, vision, HOCBF-shielded RL, MFDS/FDA/EU MDR medical certification auditing, and IEC 62304 Clause 5-9 software configuration management / CycloneDX 1.5 SBOM dossier automation.",
+    "shortDescription": "28-skill 5-domain suite: Dynamics, HiLO, PCB & Cert.",
+    "longDescription": "End-to-end 28-skill engineering suite covering clinical gait-control algorithms (Master FSM, turning/backward, trip/slip/fall recovery, foot-drag clearance, 6.5 Hz clonus notch, sEMG MDF fatigue AAN, FK+ZUPT odometry, Joseph EKF, DARE LQR, 12-DOF SCI), REP-103 2-DOF/3-DOF hybrid GRF/impact/SE(3) dynamics, Safe-Bounded HiLO (GP-BO/CMA-ES) & Locked-Weight RMA user personalization, explicit patient anthropometry propagation across Python/C++20/C99/ROS 2, Blender/OpenSCAD/ISO-128 technical drawings, 3D digital-twin builds, ISO 13485 assembly guides, THK bearings/motors, materials/fatigue/BOM sourcing, FOC/ESP32/nRF BLE firmware, 2-tier comm-bus SI, 17-PCB KiCad 9/10 EDA, electrical harness, thermal/CFD stress testing, global EMC/KC certification, MuJoCo/MyoSuite 3D sim, Edge AI/LLM guardrails, vision, HOCBF-shielded RL, MFDS/FDA/EU MDR certification auditing, IEC 62304 SW CM / CycloneDX 1.5 SBOM, and Master SSOT Orchestrator / ASME V&V 40 16-corner reliability gate.",
     "developerName": "JAICHANGPARK",
     "category": "Engineering",
     "capabilities": ["Read", "Write"],

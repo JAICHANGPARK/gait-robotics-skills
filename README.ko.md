@@ -5,13 +5,13 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>병원용 재활치료 로봇 및 일상 보행보조용 초경량 로봇(&lt; 3 kg)을 위한 27종 풀스택 에이전트 스킬 플러그인 스위트</strong>
+  <strong>병원용 재활치료 로봇 및 일상 보행보조용 초경량 로봇(&lt; 3 kg)을 위한 28종 풀스택 에이전트 스킬 플러그인 스위트</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.46.0-06B6D4?style=flat-square" alt="Version v1.46.0" />
-  <img src="https://img.shields.io/badge/skills-27%20Full--Stack-0EA5E9?style=flat-square" alt="27 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-481%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="481 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.47.0-06B6D4?style=flat-square" alt="Version v1.47.0" />
+  <img src="https://img.shields.io/badge/skills-28%20Full--Stack-0EA5E9?style=flat-square" alt="28 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-517%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="517 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/runtime-uv%20(Python%203.12)-6366F1?style=flat-square" alt="uv Python 3.12" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -466,11 +466,11 @@ flowchart LR
 
 ---
 
-## 포함 스킬 (27종 풀스택 · 5대 도메인 그룹 정렬)
+## 포함 스킬 (28종 풀스택 · 5대 도메인 그룹 정렬)
 
 > 플러그인 로더 호환성을 위해 디스크 경로는 `skills/<skill-id>/` 1단계 구조를 유지하고, 아래 매트릭스와 **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)** 에서 **5대 공학 도메인(A~E)**으로 분류·정렬해 관리합니다.
 
-### Group A — 소프트웨어 · 제어 알고리즘 · ROS 2 · 비전 · AI/RL (6종)
+### Group A — 소프트웨어 · 제어 알고리즘 · ROS 2 · 비전 · AI/RL · 개인화 HiLO (7종)
 | # | 스킬 | 담당 레이어 | 진입 문서 |
 | :-: | :--- | :--- | :--- |
 | 1 | **`gait-robotics-algorithms`** | 인식(`R_sb` IMU/ZUPT)·오도메트리(`docs/13`)·3중 발 접지·발 끌림 방지·**마스터 FSM/회전/후진/걸림·낙상/클로누스(`docs/14`)**·12-DOF | [SKILL.md](./skills/gait-robotics-algorithms/SKILL.md) |
@@ -479,6 +479,7 @@ flowchart LR
 | 4 | **`gait-robot-vision-perception`** | 온보드 **RGB-D/스테레오/ToF 카메라**·계단/경사/장애물 인식·프라이버시·IMU/FSR 폴백 | [SKILL.md](./skills/gait-robot-vision-perception/SKILL.md) |
 | 5 | **`gait-robot-rl-sim2real`** | **Sim-to-Real RL**·Domain Randomization·Layer-0 **HOCBF/NaN/워치독 실드**·Zero-Heap **MLP** | [SKILL.md](./skills/gait-robot-rl-sim2real/SKILL.md) |
 | 6 | **`gait-robot-ai-llm-integration`** | 3계층 **Edge AI/LLM** 예산·음성 JSON 가드레일·근거 기반 SOAP 임상 리포트 | [SKILL.md](./skills/gait-robot-ai-llm-integration/SKILL.md) |
+| 7 | **`gait-robot-user-personalization-hilo`** | **3분 캘리브레이션 · Safe HiLO (`GP-BO`/`CMA-ES`)** · **Locked-Weight RMA** · 다회차 감량 · C99/C++20 프로파일(`docs/22`) | [SKILL.md](./skills/gait-robot-user-personalization-hilo/SKILL.md) |
 
 ### Group B — 기구 하드웨어 · CAD/CAE · 소재 · 도면 · 조립 (7종)
 | # | 스킬 | 담당 레이어 | 진입 문서 |
@@ -567,7 +568,7 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 
 | 문서 | 핵심 내용 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **27종 스킬 공식 명세서(`v1.46.0`, 5대 도메인 그룹 정렬, `uv` Python 3.12)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **28종 스킬 공식 명세서(`v1.47.0`, 5대 도메인 그룹 정렬, `uv` Python 3.12)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI(Miller 2016), 뇌졸중(Mehrholz 2020), 파킨슨 FOG(Kim 2024 *Nature Medicine*), 뇌성마비(Lerner 2017), Perera(2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins(2015), Browning(2007), **Mooney(2014) AF**, **Yandell(2017)** 인터페이스 손실, Luo(2024)까지 대사 절감 계보 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 공극 반경 스케일링, QDD/SEA 물리, **Näf(2019)** 정렬 오차 분류체계, Atalante·WalkON Suit |
@@ -585,7 +586,9 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 | [16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md](./docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) | **BLE/Wi-Fi 전파인증 하드웨어·회로 · `SAR`/`MPE` · 오픈소스 EM 시뮬레이션 스택** (모듈 재사용·`FL_RF`/`SWF`/`DTM`·`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`/`Ngspice RF`) |
 | [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **핵심 이론 · 검증된 `51` 고유 DOI 동료심사 논문 · `40+` 국제 표준 · `45+` 오픈소스 생태계 총람** (27개 스킬 전체 근거 추적표) |
 | [19-iec62304-software-configuration-management-and-lifecycle.md](./docs/19-iec62304-software-configuration-management-and-lifecycle.md) | **의료기기 소프트웨어 형상관리(SCM) & 수명주기 규격 심층 가이드 (`v1.44.0`)** — `IEC 62304` §5–9, `IEEE 828` SCMP, `ISO 13485`, **MFDS STED**, **FDA 2023 Basic/Enhanced & 524B SBOM**, EU MDR Annex II |
-| [20-master-orchestration-asme-vv40-hil-and-reliability.md](./docs/20-master-orchestration-asme-vv40-hil-and-reliability.md) | **통합 마스터 오케스트레이터 · ASME V&V 40 16-코너 스윕 · HIL 잔차 검증 · 27-스킬 CI 인증 (`v1.46.0`)** |
+| [20-master-orchestration-asme-vv40-hil-and-reliability.md](./docs/20-master-orchestration-asme-vv40-hil-and-reliability.md) | **통합 마스터 오케스트레이터 · ASME V&V 40 16-코너 스윕 · HIL 잔차 검증 · 28-스킬 CI 인증 (`v1.46.0`)** |
+| [21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md](./docs/21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md) | **강체 동역학 · `SE(3)` PoE · 3-DOF 하이브리드 GRF/충격 · VHIP · Joseph EKF · DARE LQR & 4대 교과서 총람** |
+| [22-user-personalization-hilo-bo-cmaes-and-rma.md](./docs/22-user-personalization-hilo-bo-cmaes-and-rma.md) | **사용자별 개인화 · Safe HiLO (`GP-BO`/`CMA-ES`) · Locked-Weight RMA · 다회차 재활 감량 (`v1.47.0`)** |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 27종 스킬 + Antigravity 공식 Robotics/CAD/Blender 플러그인 7단계 Co-Design 가이드 |
 
 ---
@@ -708,7 +711,7 @@ git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPRO
 > **Python 런타임 (`uv`):** 모든 핵심 스크립트는 [`pyproject.toml`](./pyproject.toml)과 [`.python-version`](./.python-version)(`3.12`, `[tool.uv] package = false`)에 고정된 **외부 의존성 0개** 구조입니다. 기본 실행은 `uv run python ...`, 선택 패키지(`mujoco`/`build123d`/`scikit-rf`)는 `uv run --extra sim|cad|rf python ...`으로 실행하세요.
 
 ```bash
-# uv로 27종 스킬 단위 테스트 일괄 실행 (481개 테스트)
+# uv로 28종 스킬 단위 테스트 일괄 실행 (517개 테스트)
 for d in skills/*/scripts; do
   uv run python -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -725,7 +728,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 gait-robotics-skills/
 ├── .python-version                    # uv 고정 Python 3.12
 ├── pyproject.toml                     # uv 설정 (코어 무의존성 + sim/cad/rf extra)
-├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.46.0)
+├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.47.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code 플러그인 매니페스트
 │   └── marketplace.json               # Claude Code 마켓플레이스 카탈로그
@@ -736,7 +739,7 @@ gait-robotics-skills/
 ├── rules/AGENTS.md                    # 공통 SI·REP-103·uv·하드웨어/제어 안전 규칙
 ├── docs/                              # 딥리서치 논문 정리 + SKILLS-SPECIFICATION.md
 ├── samples/                           # 완성형 레퍼런스 로봇 2종 (EXO-12DOF · GaitLite-W1)
-├── skills/                            # 독립형 27종 풀스택 스킬
+├── skills/                            # 독립형 28종 풀스택 스킬
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT
