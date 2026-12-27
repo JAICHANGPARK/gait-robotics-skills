@@ -134,6 +134,13 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
             ("Inductor_SMD:L_CommonMode", "L_CAN_CMC", "ACM2012", ["CAN_H", "CAN_L", "CAN_HB", "CAN_LB"]),
             ("Connector:JST_GH_4P", "J_BUS_IN", "CAN_IN", ["CAN_HB", "CAN_LB", "GND", "3V3"]),
             ("Connector:JST_GH_4P", "J_BUS_OUT", "CAN_OUT", ["CAN_HB", "CAN_LB", "GND", "3V3"]),
+            ("TerminalBlock_Phoenix:MKDS_3P", "J_PHASE_UVW", "MOTOR_UVW_24A", ["PH_A", "PH_B", "PH_C"]),
+            ("Connector_JST:JST_XH_S2B", "J_BRAKE", "BRAKE_48V_2P", ["V48_BUS", "BRK_SW"]),
+            ("SOT-23", "Q_BRK", "DMN10H220L_100V", ["BRK_G", "GND", "BRK_SW"]),
+            ("Res", "R_BRK_G", "100R", ["BRK_G", "GND"]),
+            ("D_SMA", "D_BRK_FW", "SS310", ["V48_BUS", "BRK_SW"]),
+            ("Connector_JST:JST_GH_6P", "J_ENC_EXT", "ENC_OUT_6P", ["3V3", "GND", "ENC_CLK", "ENC_MISO", "ENC_MOSI", "ENC_EXT_CS"]),
+            ("QFN-48", "U_MCU", "STM32G474CEU6", ["3V3", "GND", "ENC_CLK", "ENC_MISO", "ENC_MOSI", "ENC_EXT_CS"]),
             ("Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical_SMD", "J_SWD_MCU", "ARM_SWD_10P", ["3V3", "SWDIO", "GND", "SWCLK", "NRST"]),
             ("Resistor_SMD:R_0402", "R_NRST", "10k", ["3V3", "NRST"]),
             ("Capacitor_SMD:C_0402", "C_NRST", "100nF", ["NRST", "GND"]),
@@ -348,6 +355,30 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
         ])
         rep = self._audit_tmp(pcb, "pelvic_hub_8l")
         self.assertFalse(rep["checks"]["has_external_hmi_panel_breakout"])
+
+    def test_14_motor_driver_ports_gate(self) -> None:
+        # Missing J_PHASE_UVW, J_BRAKE, J_ENC_EXT on JointRing-6L must fail
+        pcb_bad = _make_pcb([
+            ("TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal", "J_PWR_48V", "48V", ["V48_RAW", "GND"]),
+        ])
+        rep_bad = self._audit_tmp(pcb_bad, "joint_ring_6l")
+        self.assertFalse(rep_bad["checks"]["has_3phase_motor_output_port"])
+        self.assertFalse(rep_bad["checks"]["has_failsafe_brake_driver_and_port"])
+        self.assertFalse(rep_bad["checks"]["has_external_output_encoder_port"])
+
+        # Complete JointRing-6L port set must pass all 3 new gates
+        pcb_ok = _make_pcb([
+            ("TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal", "J_PWR_48V", "48V", ["V48_RAW", "GND"]),
+            ("TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal", "J_PHASE_UVW", "UVW", ["PH_A", "PH_B", "PH_C"]),
+            ("Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal", "J_BRAKE", "BRK", ["V48_BUS", "BRK_SW"]),
+            ("Package_TO_SOT_SMD:SOT-23", "Q_BRK", "DMN10H220L_100V", ["BRK_G", "GND", "BRK_SW"]),
+            ("Diode_SMD:D_SMA", "D_BRK_FW", "SS310", ["V48_BUS", "BRK_SW"]),
+            ("Connector_JST:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal", "J_ENC_EXT", "ENC", ["3V3_DIG", "GND", "ENC_CLK", "ENC_MISO", "ENC_MOSI", "ENC_EXT_CS"]),
+        ])
+        rep_ok = self._audit_tmp(pcb_ok, "joint_ring_6l")
+        self.assertTrue(rep_ok["checks"]["has_3phase_motor_output_port"])
+        self.assertTrue(rep_ok["checks"]["has_failsafe_brake_driver_and_port"])
+        self.assertTrue(rep_ok["checks"]["has_external_output_encoder_port"])
 
 
 if __name__ == "__main__":

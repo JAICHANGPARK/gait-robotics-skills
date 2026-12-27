@@ -1,8 +1,8 @@
 # PCB 커넥터 방향 전수 감사 · 수정 내역 및 매칭 케이블 구매/핀아웃 가이드 (`docs/26`)
 
 > **작성 기준:** 2026-12-27 · KiCad `10.0.9` + Kelvin `v0.2.6` + 순수 Python 표준 라이브러리 자동 감사기(`audit_kicad_connector_orientations()`)  
-> **적용 범위:** 양산형 7종 전체 PCB (`EXO-12DOF` 5종 + `GaitLite-W1` 2종, 총 **`918 FPs`**, 수평 엣지 커넥터 **`43`개**, 수직/내부 헤더·안테나 포함 전체 커넥터)  
-> **핵심 결과:** 수평 엣지 커넥터 **`39`개 중 `32`개 안쪽 불량 전수 수정**, **발목 전원·핀아웃 버그 4건 수정**, 그리고 **PC 메인보드 `F_PANEL` 방식 외장 제어 버튼 GPIO 브레이크아웃(`J_HMI_PANEL`, `PelvicHub-8L` 8P + `GaitLite-4L` 6P)** 및 1:1 회로도(`.kicad_sch`, **ERC `0 Errors`**) 재생성을 완료하여 **`43/43 (100%)` 외곽 정상 출구**, **7/7 보드 공식 KiCad 10 DRC `0 Errors / 0 Unconnected`**, **Passive/안전/정합성 감사 `7/7 ALL_PASS`**를 달성했습니다.
+> **적용 범위:** 양산형 7종 전체 PCB (`EXO-12DOF` 5종 + `GaitLite-W1` 2종, 총 **`927 FPs`**, 수평 엣지 커넥터 **`46`개**, 수직/내부 헤더·안테나 포함 전체 커넥터)  
+> **핵심 결과:** 수평 엣지 커넥터 **`39`개 중 `32`개 안쪽 불량 전수 수정**, **발목 전원·핀아웃 버그 4건 수정**, **PC 메인보드 `F_PANEL` 방식 외장 제어 버튼 GPIO 브레이크아웃(`J_HMI_PANEL`, `PelvicHub-8L` 8P + `GaitLite-4L` 6P)**, 그리고 **`JointRing-6L` 모터 드라이버 물리 포트 3종 추가(`J_PHASE_UVW` 3상 단자대 · `J_BRAKE` 48 V 홀딩 브레이크 · `J_ENC_EXT` 외장 출력축 엔코더 SPI)** 및 1:1 회로도(`.kicad_sch`, **ERC `0 Errors`**) 재생성을 완료하여 **`46/46 (100%)` 외곽 정상 출구**, **7/7 보드 공식 KiCad 10 DRC `0 Errors / 0 Unconnected`**, **Passive/안전/정합성 감사 `7/7 ALL_PASS`**를 달성했습니다.
 
 ---
 
@@ -15,6 +15,7 @@ KiCad 10(화면상 **Y-down 좌표계**, 반시계 회전 CCW)에서 각 공식 
 | 커넥터 패밀리 | `rot=0°` 삽입구 벡터 | TOP (`-Y`) | BOT (`+Y`) | RIGHT (`+X`) | LEFT (`-X`) | KiCad 10 내장 `.step` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `JST_GH_SM*Horizontal` | `(0, +1)` (`+Y`) | **`180°`** | **`0°`** | **`90°`** | **`-90°`** | O (정상 렌더) |
+| `JST_XH_S*Horizontal` | `(0, +1)` (`+Y`) | **`180°`** | **`0°`** | **`90°`** | **`-90°`** | O (정상 렌더) |
 | `TerminalBlock_Phoenix_MKDS*Horizontal` | `(0, +1)` (`+Y`) | **`180°`** | **`0°`** | **`90°`** | **`-90°`** | O (정상 렌더) |
 | `USB_C_Receptacle_GCT_USB4105*Horizontal` | `(0, +1)` (`+Y`) | **`180°`** | **`0°`** | **`90°`** | **`-90°`** | O (정상 렌더) |
 | `microSD_HC_Hirose_DM3AT*` | `(0, +1)` (`+Y`) | **`180°`** | **`0°`** | **`90°`** | **`-90°`** | O (정상 렌더) |
@@ -28,13 +29,13 @@ KiCad 10(화면상 **Y-down 좌표계**, 반시계 회전 CCW)에서 각 공식 
 | PCB 보드 | 크기 / 층수 | FPs / Nets / Tracks / Vias | Before 안쪽 불량 | After 외곽 정상 | KiCad 10 DRC | 주요 회전·위치 수정 내역 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **`gait_exo_pelvic_hub_8l`** | `136×96 mm` / 8L | `202 / 134 / 1,818 / 269` | **`8 / 10`** | **`11 / 11`** | **`0 ERR / 0 UNC`** (`63 WARN`) | `J_BAT` `15A` · `J_CRUTCH 5V` · **`+J_HMI_PANEL` (`8P F_PANEL` GPIO: `PD5/6/7/PB4/5`)** |
-| **`gait_exo_joint_ring_6l`** | `OD94/ID26` / 6L | `117 / 86 / 800 / 171` | **`1 / 3`** | **`4 / 4`** | **`0 ERR / 0 UNC`** (`24 WARN`) | `J_STATOR_NTC` `180°` + **`J_PWR_48V` (`MKDS 2P`, `-90°` WEST 림 외곽 추가)** |
+| **`gait_exo_joint_ring_6l`** | `OD94/ID26` / 6L | `126 / 89 / 1,016 / 209` | **`1 / 3`** | **`7 / 7`** | **`0 ERR / 0 UNC`** (`28 WARN`) | `J_STATOR_NTC` `180°` · `J_PWR_48V` `-90°` · **`+J_PHASE_UVW (3P 24A)` · `+J_BRAKE (XH 48V)` · `+J_ENC_EXT (6P SPI)`** |
 | **`gait_exo_bms_charger_4l`** | `124×76 mm` / 4L | `137 / 109 / 1,335 / 193` | **`4 / 4`** | **`4 / 4`** | **`0 ERR / 0 UNC`** (`209 WARN`) | `J_BAL_A`/`J_BAL_B` `0°→180°` · `J_NTC` `(109.5, 4.2), 90°→180°` · `J_CAN_BMS` `180°→0°` |
 | **`gait_exo_foot_grf_4l`** | `88×48 mm` / 4L | `90 / 62 / 705 / 90` | **`5 / 5`** | **`6 / 6`** | **`0 ERR / 0 UNC`** (`25 WARN`) | `J_LC1..4` `180°` · **`J_PWR_48V` + 로컬 `LM5164 48V→5.48V` 벅 + `U_3V3`** · `J_BUS` 핀아웃 일치 |
 | **`gait_exo_crutch_ui_2l`** | `68×36 mm` / 2L | `54 / 26 / 302 / 31` | **`1 / 1`** | **`1 / 1`** | **`0 ERR / 0 UNC`** (`18 WARN`) | `J_UI` `180°→0°` (스마트 목발 포드 / 핸드헬드 / 무전원 크러치 양방향 호환) |
 | **`gaitlite_4l_mainboard`** | `134×66 mm` / 4L | `263 / 182 / 3,108 / 441` | **`8 / 11`** | **`12 / 12`** | **`0 ERR / 0 UNC`** (`73 WARN`) | 전 11개 외곽 수정 + **`+J_HMI_PANEL` (`6P F_PANEL` GPIO: `U_MCU 59/9/58/28`)** |
 | **`gaitlite_bms_6s_4l`** | `80×42 mm` / 4L | `55 / 42 / 443 / 64` | **`5 / 5`** | **`5 / 5`** | **`0 ERR / 0 UNC`** (`68 WARN`) | `J_BAL_7P`/`J_NTC`/`J_BMS_HOST` `0°→180°` · `J_CELL` `(15.5, 22.0), -90°→90°` · `J_PACK_OUT` `(64.5, 28.7), 90°→-90°` *(D_I2C_ESD 0.65 mm 간섭 동시 해소)* |
-| **합계** | **7종 전수** | **`918 FPs`** | **`32 / 39` 불량** | **`43 / 43` 정상** | **7/7 `0 ERR / 0 UNC`** | **CI: `audit_kicad_connector_orientations()` + `audit_exo_interboard_power_parity()` + `J_HMI_PANEL`** |
+| **합계** | **7종 전수** | **`927 FPs`** | **`32 / 39` 불량** | **`46 / 46` 정상** | **7/7 `0 ERR / 0 UNC`** | **CI: `audit_kicad_connector_orientations()` + `audit_exo_interboard_power_parity()` + `J_HMI_PANEL` + 모터 드라이버 포트 3종** |
 
 ### 1.3 재발 방지 자동 게이트 실행 방법
 
@@ -77,18 +78,21 @@ python3 skills/gait-robot-pcb-hardware-design/scripts/pcb_passive_protection_aud
 | **`J_ANT`** | 2.4 GHz BLE 외장 안테나 | 수직 상면 (`0°`) | `Hirose U.FL-R-SMT-1` | **`U.FL` ↔ `RP-SMA`** 피그테일 | `1.13 mm` / `RG178` 동축 점퍼 | `50 Ω` 저손실 동축 + 2.4 GHz 안테나 | `1: RF_50`, `2: GND` |
 | **`J_BOOT0`** | DFU 부트로더 선택 점퍼 | 수직 상면 (`0°`) | `1×2 2.54 mm` 핀헤더 | **`2.54 mm` 표준 점퍼 션트** | 2핀 숏트캡 (평시 분리) | - | `1: 3V3_DIG`, `2: BOOT0` |
 
-### 2.2 `JointRing-6L` (`gait_exo_joint_ring_6l`, 관절 12개 공용 · 6개 커넥터)
+### 2.2 `JointRing-6L` (`gait_exo_joint_ring_6l`, 관절 12개 공용 · 9개 커넥터 · Rev 4.3)
 
 | Ref | 역할 | 출구 방향 (`Rot`) | 보드측 커넥터 (MPN) | **케이블측 매칭 플러그** | **크림프 / 기성 케이블** | 권장 전선 / 규격 | 핀아웃 (`1..N`) |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
 | **`J_PWR_48V`** | 48 V 주전원 입력 (`24 A`) | LEFT 외주림 (`-90°`) | `Phoenix MKDS-1,5-2-5.08` | 나사식 2P 직결 (페룰 마감) | **`AI 2,5-8 BU`** (14 AWG 페룰) | `12–14 AWG` 실리콘 (섀시 PDB `W2/W3` 직결) | `1: V48_RAW(+)`, `2: GND(-)` |
+| **`J_PHASE_UVW`** | **BLDC 모터 3상 출력 (`24 A / 300 V`)** | SOUTH 외주림 (`0°`) | `Phoenix MKDS-1,5-3-5.08` | 나사식 3P 직결 (페룰 마감) | **`AI 1,5-8 BK`** (16 AWG 페룰) | `14–16 AWG` 3심 연질 실리콘 | `1: PH_A(U)`, `2: PH_B(V)`, `3: PH_C(W)` |
+| **`J_BRAKE`** | **48 V 페일세이프 홀딩 브레이크 출력** | NE 외주림 (`180°`) | `JST S2B-XH-A` (`250V / 3A`) | **`JST XHP-2`** | `SXH-001T-P0.6` (`22–24 AWG`) | `22 AWG` 2심 (`DMN10H220L` + `SS310` 프리휠링 보호) | `1: V48_BUS(+)`, `2: BRK_SW(-)` |
+| **`J_ENC_EXT`** | **외장 출력축 절대 엔코더 SPI** | RIGHT 외주림 (`90°`) | `JST SM06B-GHS-TB` | **`JST GHR-06V-S`** | `SSHL-002T-P0.2` / `AGHGH28K305` | `28 AWG` 6심 실드 (`USBLC6` ESD + `10 kΩ` CS) | `1: 3V3`, `2: GND`, `3: CLK`, `4: MISO`, `5: MOSI`, `6: ENC_EXT_CS` |
 | **`J_BUS_IN`** | CAN-FD + Enable 입력 | RIGHT 외주림 (`90°`) | `JST SM04B-GHS-TB` | **`JST GHR-04V-S`** | `SSHL-002T-P0.2` / `AGHGH26K305` | `26 AWG` 트위스트 실드(`120 Ω`) | `1: CANH_EXT`, `2: CANL_EXT`, `3: DRV_EN`, `4: GND` |
 | **`J_BUS_OUT`** | CAN-FD 다음 관절 데이지체인 | RIGHT 외주림 (`90°`) | `JST SM04B-GHS-TB` | **`JST GHR-04V-S`** | `SSHL-002T-P0.2` / `AGHGH26K305` | `26 AWG` 트위스트 실드(`120 Ω`) | `1: CANH_EXT`, `2: CANL_EXT`, `3: DRV_EN`, `4: GND` |
 | **`J_STATOR_NTC`** | 모터 권선 NTC (`103AT`) 입력 | OUTER_RIM 상좌 (`180°`) | `JST SM02B-GHS-TB` | **`JST GHR-02V-S`** | `SSHL-002T-P0.2` / `AGHGH28K305` | `28 AWG` 2심 내열 테플론(`125°C+`) | `1: STATOR_NTC_ADC`, `2: GND` |
 | **`J_SWD_MCU`** | `STM32G474` 펌웨어 플래싱 | 수직 상면 (`0°`) | `2×5 1.27 mm` SMD 헤더 | **`10P 1.27 mm IDC` 소켓** | `ST-LINK V3SET` 10P 리본 | `28 AWG` 10심 플랫 리본 | `1: 3V3`, `2: SWDIO`, `3/5/9: GND`, `4: SWCLK`, `10: NRST` |
 | **`J_BOOT0`** | DFU 부트로더 선택 점퍼 | 수직 상면 (`0°`) | `1×2 2.54 mm` 핀헤더 | **`2.54 mm` 표준 점퍼 션트** | 2핀 숏트캡 (평시 분리) | - | `1: 3V3_DIG`, `2: BOOT0` |
 
-> **참고 (모터 3상):** `JointRing-6L`의 48 V 버스 입력은 외곽 `J_PWR_48V`(`MKDS-1,5-2-5.08`, 24 A) 커넥터로 정규화되었으며, 모터 3상(`PH_A/B/C`)은 공간·내진동성을 위해 스테이터 코일 인출 납땜 패드 직결(`14–16 AWG` 실리콘선) 구조입니다.
+> **참고 (Rev 4.3 완비):** 기존 스테이터 납땜 패드 직결 방식 대신, 실제 정비·양산 조립이 가능한 **`J_PHASE_UVW` (`Phoenix MKDS-1,5-3-5.08`, 24 A)**, **`J_BRAKE` (`JST XH 2P`, 48 V 페일세이프 브레이크 + `DMN10H220L` + `SS310`)**, **`J_ENC_EXT` (`JST GH 6P`, 외장 출력축 절대 엔코더 SPI + `USBLC6` ESD)**까지 전량 실물 외곽 커넥터로 정규화했습니다. (`test_14_motor_driver_ports_gate`로 누락 방지 자동 검증)
 
 ### 2.3 `Exo-BMS-Charger-4L` (`gait_exo_bms_charger_4l`, 15S4P LiFePO4 BMS·충전기 · 8개 커넥터)
 

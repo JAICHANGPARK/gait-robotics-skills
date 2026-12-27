@@ -12,8 +12,8 @@
   <img src="https://img.shields.io/badge/version-v1.49.0-06B6D4?style=flat-square" alt="Version v1.49.0" />
   <img src="https://img.shields.io/badge/skills-28%20Full--Stack-0EA5E9?style=flat-square" alt="28 Full-Stack Skills" />
   <img src="https://img.shields.io/badge/tests-545%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="545 Python + 6 TS Tests" />
-  <img src="https://img.shields.io/badge/PCBs-7%20Boards%20%C2%B7%20918%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="7 PCBs 918 FPs 0 DRC" />
-  <img src="https://img.shields.io/badge/connectors-43%2F43%20Outward-14B8A6?style=flat-square" alt="43/43 Outward Connectors" />
+  <img src="https://img.shields.io/badge/PCBs-7%20Boards%20%C2%B7%20927%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="7 PCBs 927 FPs 0 DRC" />
+  <img src="https://img.shields.io/badge/connectors-46%2F46%20Outward-14B8A6?style=flat-square" alt="46/46 Outward Connectors" />
   <img src="https://img.shields.io/badge/3D%20Print-201%20Unique%20STLs%20%C2%B7%2029%203MF-F97316?style=flat-square" alt="201 Unique STLs and 29 3MF Plates" />
   <img src="https://img.shields.io/badge/docs-26%20Guides%20%2B%20arXiv%20PDF-EC4899?style=flat-square" alt="26 Docs + arXiv PDF" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
@@ -343,7 +343,7 @@
   <img src="assets/gaitlite_motor_frame_coupling_assembly.png" alt="GaitLite-W1 电机与机架连接剖面图及乐泰胶标准 (GW1-CPL-202)" width="880" />
 </p>
 <p align="center">
-  <img src="assets/gaitlite_leg_frame_assembly_drawing.png" alt="GaitLite-W1 大腿框架、Ø6 被动外展铰链与绑带爆炸装配图 (GW1-LEG-301 Rev 4.0)" width="880" />
+  <img src="assets/gaitlite_leg_frame_assembly_drawing.png" alt="GaitLite-W1 大腿框架、Ø6 被动外展铰链与绑带真实 B-Rep 爆炸装配图 (GW1-LEG-301 Rev 5.0)" width="880" />
 </p>
 <p align="center">
   <img src="assets/exo12dof_fab01_pelvis_qdd_parts.png" alt="12-DOF Exo 单零件加工图 1 — 骨盆与 QDD (EXO-FAB-01)" width="880" />
@@ -621,7 +621,7 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 | [23-per-board-temperature-sensing-and-thermal-telemetry.md](./docs/23-per-board-temperature-sensing-and-thermal-telemetry.md) | **逐板温度传感器（`TMP117`/`TMP1075`/`103AT` NTC）・`ALERT→STO`・8B CAN-FD** |
 | [24-pelvic-driven-gait-and-multi-imu-sensor-fusion.md](./docs/24-pelvic-driven-gait-and-multi-imu-sensor-fusion.md) | **骨盆驱动步态意图・Hip-Hiking 补偿・15-IMU 分布式融合** |
 | [25-clinical-gait-speed-credibility-and-realtime-validation.md](./docs/25-clinical-gait-speed-credibility-and-realtime-validation.md) | **临床步速可信度标准（`0.258 m/s`, Louie 2015）・`1.00×` 实时 GIF** |
-| [26-pcb-connector-orientation-and-mating-cable-bom.ko.md](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) | **PCB 连接器朝向（`43/43`）・`J_HMI_PANEL` GPIO・脚踝 `48V/5.48V`（`918 FPs`）・线材 BOM** |
+| [26-pcb-connector-orientation-and-mating-cable-bom.ko.md](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) | **PCB 连接器朝向（`46/46`）・`JointRing-6L` 电机接口（`UVW/BRAKE/ENC_EXT`）・`J_HMI_PANEL`（`927 FPs`）・线材 BOM** |
 | [27-unified-realtime-telemetry-and-control-room.ko.md](./docs/27-unified-realtime-telemetry-and-control-room.ko.md) | **完全排除 BLE 监控（`CAN-FD` 0% 抓包 / `LAN9252` DMA / `RTT` / `microSD`）・电机热仿真验证** |
 
 ### 新增 — 乐高式 0→完成 装配手册 & 统一监控 / 电机热仿真

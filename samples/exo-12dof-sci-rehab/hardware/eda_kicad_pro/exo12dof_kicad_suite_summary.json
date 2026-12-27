@@ -1,5 +1,5 @@
 {
-  "rev": "4.2",
+  "rev": "4.3",
   "all_parity_ok": true,
   "boards": [
     {
@@ -18,14 +18,14 @@
     {
       "board": "gait_exo_joint_ring_6l",
       "layers": 6,
-      "footprints": 117,
-      "nets": 85,
-      "tracks": 800,
-      "vias": 171,
+      "footprints": 126,
+      "nets": 89,
+      "tracks": 1016,
+      "vias": 209,
       "error_count": 0,
-      "warning_count": 24,
+      "warning_count": 28,
       "unconnected_count": 0,
-      "outward_connectors": "4/4",
+      "outward_connectors": "7/7",
       "passed": true
     },
     {

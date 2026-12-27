@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-27T16:05:25",
+    "date": "2026-12-27T16:22:20",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -28,7 +28,7 @@
     "sheets": [
         {
             "path": "/",
-            "uuid_path": "/0ea6bb4b-62a9-4e25-9189-0a61b1e4bf98",
+            "uuid_path": "/66c781ac-6f73-40e7-8183-7796d83d3d47",
             "violations": [
                 {
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
@@ -39,7 +39,7 @@
                                 "x": 58.42,
                                 "y": 45.72
                             },
-                            "uuid": "61094a08-4d79-47af-9513-60ba1845f9d4"
+                            "uuid": "df564f4e-0462-4290-a4b5-45adcec3a24d"
                         }
                     ],
                     "severity": "warning",
@@ -54,7 +54,7 @@
                                 "x": 58.42,
                                 "y": 45.72
                             },
-                            "uuid": "61094a08-4d79-47af-9513-60ba1845f9d4"
+                            "uuid": "df564f4e-0462-4290-a4b5-45adcec3a24d"
                         }
                     ],
                     "severity": "warning",
@@ -69,7 +69,7 @@
                                 "x": 58.42,
                                 "y": 63.5
                             },
-                            "uuid": "498b5266-f3d0-4db3-82f9-9057f3f792d5"
+                            "uuid": "fe427927-b91c-47f2-930e-0b683f807cdc"
                         }
                     ],
                     "severity": "warning",
@@ -84,7 +84,7 @@
                                 "x": 58.42,
                                 "y": 63.5
                             },
-                            "uuid": "498b5266-f3d0-4db3-82f9-9057f3f792d5"
+                            "uuid": "fe427927-b91c-47f2-930e-0b683f807cdc"
                         }
                     ],
                     "severity": "warning",
@@ -99,7 +99,7 @@
                                 "x": 58.42,
                                 "y": 143.51
                             },
-                            "uuid": "e3672a21-89c8-49cd-940f-886b76842421"
+                            "uuid": "8c7e2a46-cc02-4d79-b961-d669570a42cc"
                         }
                     ],
                     "severity": "warning",
@@ -114,7 +114,37 @@
                                 "x": 58.42,
                                 "y": 143.51
                             },
-                            "uuid": "e3672a21-89c8-49cd-940f-886b76842421"
+                            "uuid": "8c7e2a46-cc02-4d79-b961-d669570a42cc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_BRK_G [R_BRK_G]",
+                            "pos": {
+                                "x": 58.42,
+                                "y": 309.88
+                            },
+                            "uuid": "bec37046-d677-44dd-af56-e63e060f84bc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_BRK_G [R_BRK_G]",
+                            "pos": {
+                                "x": 58.42,
+                                "y": 309.88
+                            },
+                            "uuid": "bec37046-d677-44dd-af56-e63e060f84bc"
                         }
                     ],
                     "severity": "warning",
@@ -127,9 +157,9 @@
                             "description": "심볼 R_SNUB_C [R_SNUB_C]",
                             "pos": {
                                 "x": 58.42,
-                                "y": 306.07
+                                "y": 335.28
                             },
-                            "uuid": "ac4962ed-b07f-4a68-8a9d-a712ff84476b"
+                            "uuid": "6dcc8b2b-01ef-47c0-9c24-4c474ba9c53d"
                         }
                     ],
                     "severity": "warning",
@@ -142,9 +172,9 @@
                             "description": "심볼 R_SNUB_C [R_SNUB_C]",
                             "pos": {
                                 "x": 58.42,
-                                "y": 306.07
+                                "y": 335.28
                             },
-                            "uuid": "ac4962ed-b07f-4a68-8a9d-a712ff84476b"
+                            "uuid": "6dcc8b2b-01ef-47c0-9c24-4c474ba9c53d"
                         }
                     ],
                     "severity": "warning",
@@ -154,12 +184,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 J_PWR_48V [J_PWR_48V]",
+                            "description": "심볼 C_STN_NTC [C_STN_NTC]",
                             "pos": {
                                 "x": 58.42,
-                                "y": 325.12
+                                "y": 358.14
                             },
-                            "uuid": "1995bd11-9660-4a72-9518-19557a17aa5f"
+                            "uuid": "df8c4c2c-d35a-4e56-ba64-5d6539d1ccdd"
                         }
                     ],
                     "severity": "warning",
@@ -169,12 +199,42 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 J_PWR_48V [J_PWR_48V]",
+                            "description": "심볼 C_STN_NTC [C_STN_NTC]",
                             "pos": {
                                 "x": 58.42,
-                                "y": 325.12
+                                "y": 358.14
                             },
-                            "uuid": "1995bd11-9660-4a72-9518-19557a17aa5f"
+                            "uuid": "df8c4c2c-d35a-4e56-ba64-5d6539d1ccdd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_M2 [C_M2]",
+                            "pos": {
+                                "x": 58.42,
+                                "y": 375.92
+                            },
+                            "uuid": "9fe8f850-a5bb-449d-9a00-0b9fd59c0843"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_M2 [C_M2]",
+                            "pos": {
+                                "x": 58.42,
+                                "y": 375.92
+                            },
+                            "uuid": "9fe8f850-a5bb-449d-9a00-0b9fd59c0843"
                         }
                     ],
                     "severity": "warning",
@@ -189,7 +249,7 @@
                                 "x": 59.69,
                                 "y": 229.87
                             },
-                            "uuid": "104c912e-f479-461f-a879-e3f055368ad7"
+                            "uuid": "8f62f081-38a5-43b7-a731-9c0036347237"
                         }
                     ],
                     "severity": "warning",
@@ -204,7 +264,7 @@
                                 "x": 59.69,
                                 "y": 229.87
                             },
-                            "uuid": "104c912e-f479-461f-a879-e3f055368ad7"
+                            "uuid": "8f62f081-38a5-43b7-a731-9c0036347237"
                         }
                     ],
                     "severity": "warning",
@@ -219,7 +279,7 @@
                                 "x": 63.5,
                                 "y": 118.11
                             },
-                            "uuid": "8284dd8c-4fb7-4dbc-bccb-ec43b9141dd9"
+                            "uuid": "82f712f7-ce23-4dbb-92ae-7b3c93544220"
                         }
                     ],
                     "severity": "warning",
@@ -234,7 +294,7 @@
                                 "x": 63.5,
                                 "y": 118.11
                             },
-                            "uuid": "8284dd8c-4fb7-4dbc-bccb-ec43b9141dd9"
+                            "uuid": "82f712f7-ce23-4dbb-92ae-7b3c93544220"
                         }
                     ],
                     "severity": "warning",
@@ -249,7 +309,7 @@
                                 "x": 63.5,
                                 "y": 193.04
                             },
-                            "uuid": "c78af350-6f48-48bc-b84e-c066799a4a33"
+                            "uuid": "1800c367-9974-4a29-bccf-437f9cb4fdcb"
                         }
                     ],
                     "severity": "warning",
@@ -264,7 +324,7 @@
                                 "x": 63.5,
                                 "y": 193.04
                             },
-                            "uuid": "c78af350-6f48-48bc-b84e-c066799a4a33"
+                            "uuid": "1800c367-9974-4a29-bccf-437f9cb4fdcb"
                         }
                     ],
                     "severity": "warning",
@@ -279,7 +339,7 @@
                                 "x": 63.5,
                                 "y": 283.21
                             },
-                            "uuid": "1775456d-f5eb-4794-acd6-aaa4b45ae330"
+                            "uuid": "a55aeb4f-12e7-4e41-a53c-d7977592606e"
                         }
                     ],
                     "severity": "warning",
@@ -294,7 +354,7 @@
                                 "x": 63.5,
                                 "y": 283.21
                             },
-                            "uuid": "1775456d-f5eb-4794-acd6-aaa4b45ae330"
+                            "uuid": "a55aeb4f-12e7-4e41-a53c-d7977592606e"
                         }
                     ],
                     "severity": "warning",
@@ -309,7 +369,7 @@
                                 "x": 97.79,
                                 "y": 45.72
                             },
-                            "uuid": "2ec174cb-ee8e-46ab-abdf-a0c1338d0455"
+                            "uuid": "04611992-96c0-4a04-8265-e0fc18d16c69"
                         }
                     ],
                     "severity": "warning",
@@ -324,7 +384,7 @@
                                 "x": 97.79,
                                 "y": 45.72
                             },
-                            "uuid": "2ec174cb-ee8e-46ab-abdf-a0c1338d0455"
+                            "uuid": "04611992-96c0-4a04-8265-e0fc18d16c69"
                         }
                     ],
                     "severity": "warning",
@@ -339,7 +399,7 @@
                                 "x": 97.79,
                                 "y": 63.5
                             },
-                            "uuid": "4105608d-86e9-4a3f-90f4-089370676a98"
+                            "uuid": "0a1510d7-29a6-4207-8a12-7dd646fe52c3"
                         }
                     ],
                     "severity": "warning",
@@ -354,7 +414,7 @@
                                 "x": 97.79,
                                 "y": 63.5
                             },
-                            "uuid": "4105608d-86e9-4a3f-90f4-089370676a98"
+                            "uuid": "0a1510d7-29a6-4207-8a12-7dd646fe52c3"
                         }
                     ],
                     "severity": "warning",
@@ -369,7 +429,7 @@
                                 "x": 97.79,
                                 "y": 143.51
                             },
-                            "uuid": "390bf5ac-549a-46ad-aba5-df5020d72bc0"
+                            "uuid": "877269c3-a9ed-48eb-9c62-3b95636ddd56"
                         }
                     ],
                     "severity": "warning",
@@ -384,7 +444,7 @@
                                 "x": 97.79,
                                 "y": 143.51
                             },
-                            "uuid": "390bf5ac-549a-46ad-aba5-df5020d72bc0"
+                            "uuid": "877269c3-a9ed-48eb-9c62-3b95636ddd56"
                         }
                     ],
                     "severity": "warning",
@@ -394,12 +454,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 C_SNUB_C [C_SNUB_C]",
+                            "description": "심볼 R_BRK_PD [R_BRK_PD]",
                             "pos": {
                                 "x": 97.79,
-                                "y": 306.07
+                                "y": 309.88
                             },
-                            "uuid": "6ce6b1d5-446f-4481-8a6a-d71eb21f291e"
+                            "uuid": "f506a8e3-78ac-4f5e-8932-fcd3c5a2aaf3"
                         }
                     ],
                     "severity": "warning",
@@ -409,12 +469,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 C_SNUB_C [C_SNUB_C]",
+                            "description": "심볼 R_BRK_PD [R_BRK_PD]",
                             "pos": {
                                 "x": 97.79,
-                                "y": 306.07
+                                "y": 309.88
                             },
-                            "uuid": "6ce6b1d5-446f-4481-8a6a-d71eb21f291e"
+                            "uuid": "f506a8e3-78ac-4f5e-8932-fcd3c5a2aaf3"
                         }
                     ],
                     "severity": "warning",
@@ -424,12 +484,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 FB_5V_PI [FB_5V_PI]",
+                            "description": "심볼 C_SNUB_A [C_SNUB_A]",
                             "pos": {
                                 "x": 97.79,
-                                "y": 325.12
+                                "y": 335.28
                             },
-                            "uuid": "6fe35f20-b432-4857-acca-b0edaba1930a"
+                            "uuid": "4d17afed-e76e-45b5-9341-9585f77b3a40"
                         }
                     ],
                     "severity": "warning",
@@ -439,12 +499,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 FB_5V_PI [FB_5V_PI]",
+                            "description": "심볼 C_SNUB_A [C_SNUB_A]",
                             "pos": {
                                 "x": 97.79,
-                                "y": 325.12
+                                "y": 335.28
                             },
-                            "uuid": "6fe35f20-b432-4857-acca-b0edaba1930a"
+                            "uuid": "4d17afed-e76e-45b5-9341-9585f77b3a40"
                         }
                     ],
                     "severity": "warning",
@@ -454,12 +514,72 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 C_CAN_VIO [C_CAN_VIO]",
+                            "description": "심볼 D_STN_ESD [D_STN_ESD]",
                             "pos": {
-                                "x": 100.33,
+                                "x": 97.79,
+                                "y": 358.14
+                            },
+                            "uuid": "bbe5d440-acc9-4c4b-9c22-315e2a6d9eb8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 D_STN_ESD [D_STN_ESD]",
+                            "pos": {
+                                "x": 97.79,
+                                "y": 358.14
+                            },
+                            "uuid": "bbe5d440-acc9-4c4b-9c22-315e2a6d9eb8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_M1 [C_M1]",
+                            "pos": {
+                                "x": 97.79,
+                                "y": 375.92
+                            },
+                            "uuid": "ddbf3650-9acf-4eec-86da-60d6ec17559e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_M1 [C_M1]",
+                            "pos": {
+                                "x": 97.79,
+                                "y": 375.92
+                            },
+                            "uuid": "ddbf3650-9acf-4eec-86da-60d6ec17559e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 D_ENC_ESD [D_ENC_ESD]",
+                            "pos": {
+                                "x": 101.6,
                                 "y": 229.87
                             },
-                            "uuid": "8b87d474-1108-431e-81a2-7ac395e5f41a"
+                            "uuid": "734f902f-04b7-4f08-afdc-d770d5855626"
                         }
                     ],
                     "severity": "warning",
@@ -469,12 +589,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 C_CAN_VIO [C_CAN_VIO]",
+                            "description": "심볼 D_ENC_ESD [D_ENC_ESD]",
                             "pos": {
-                                "x": 100.33,
+                                "x": 101.6,
                                 "y": 229.87
                             },
-                            "uuid": "8b87d474-1108-431e-81a2-7ac395e5f41a"
+                            "uuid": "734f902f-04b7-4f08-afdc-d770d5855626"
                         }
                     ],
                     "severity": "warning",
@@ -489,7 +609,7 @@
                                 "x": 107.95,
                                 "y": 283.21
                             },
-                            "uuid": "3852b18a-fb5d-457c-990e-aef8909b9ce5"
+                            "uuid": "5c7b246a-4cd4-4c2c-9533-ccd05ac34799"
                         }
                     ],
                     "severity": "warning",
@@ -504,7 +624,7 @@
                                 "x": 107.95,
                                 "y": 283.21
                             },
-                            "uuid": "3852b18a-fb5d-457c-990e-aef8909b9ce5"
+                            "uuid": "5c7b246a-4cd4-4c2c-9533-ccd05ac34799"
                         }
                     ],
                     "severity": "warning",
@@ -519,7 +639,7 @@
                                 "x": 109.22,
                                 "y": 193.04
                             },
-                            "uuid": "97dda90f-30a4-413f-9739-23c362fa3b78"
+                            "uuid": "1779b3f3-2fb8-4c5a-8fe9-59ea7e6fc7fd"
                         }
                     ],
                     "severity": "warning",
@@ -534,7 +654,7 @@
                                 "x": 109.22,
                                 "y": 193.04
                             },
-                            "uuid": "97dda90f-30a4-413f-9739-23c362fa3b78"
+                            "uuid": "1779b3f3-2fb8-4c5a-8fe9-59ea7e6fc7fd"
                         }
                     ],
                     "severity": "warning",
@@ -549,7 +669,7 @@
                                 "x": 113.03,
                                 "y": 118.11
                             },
-                            "uuid": "8eb26816-d795-48d9-ab2c-0971b02d2662"
+                            "uuid": "bf95847e-222e-4b5a-8adf-92e6c7f23cf7"
                         }
                     ],
                     "severity": "warning",
@@ -564,7 +684,7 @@
                                 "x": 113.03,
                                 "y": 118.11
                             },
-                            "uuid": "8eb26816-d795-48d9-ab2c-0971b02d2662"
+                            "uuid": "bf95847e-222e-4b5a-8adf-92e6c7f23cf7"
                         }
                     ],
                     "severity": "warning",
@@ -579,7 +699,7 @@
                                 "x": 135.89,
                                 "y": 45.72
                             },
-                            "uuid": "8774a31f-0879-4f1f-9548-c868bd107d94"
+                            "uuid": "ecf358e5-6929-46a3-bbf4-e5bd1e879517"
                         }
                     ],
                     "severity": "warning",
@@ -594,7 +714,7 @@
                                 "x": 135.89,
                                 "y": 45.72
                             },
-                            "uuid": "8774a31f-0879-4f1f-9548-c868bd107d94"
+                            "uuid": "ecf358e5-6929-46a3-bbf4-e5bd1e879517"
                         }
                     ],
                     "severity": "warning",
@@ -609,7 +729,7 @@
                                 "x": 135.89,
                                 "y": 63.5
                             },
-                            "uuid": "c4b602f7-3886-4ea9-8995-9fadea19e5d3"
+                            "uuid": "988568b1-55c3-42b8-9deb-fcc9ec9b2db8"
                         }
                     ],
                     "severity": "warning",
@@ -624,7 +744,7 @@
                                 "x": 135.89,
                                 "y": 63.5
                             },
-                            "uuid": "c4b602f7-3886-4ea9-8995-9fadea19e5d3"
+                            "uuid": "988568b1-55c3-42b8-9deb-fcc9ec9b2db8"
                         }
                     ],
                     "severity": "warning",
@@ -634,12 +754,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 R_SNUB_B [R_SNUB_B]",
+                            "description": "심볼 C_SNUB_B [C_SNUB_B]",
                             "pos": {
                                 "x": 135.89,
-                                "y": 306.07
+                                "y": 335.28
                             },
-                            "uuid": "c41f6b92-cc88-4912-8a0c-f3c7bcf73238"
+                            "uuid": "084c168a-d8b1-44d1-aee4-c35d9d00adea"
                         }
                     ],
                     "severity": "warning",
@@ -649,12 +769,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 R_SNUB_B [R_SNUB_B]",
+                            "description": "심볼 C_SNUB_B [C_SNUB_B]",
                             "pos": {
                                 "x": 135.89,
-                                "y": 306.07
+                                "y": 335.28
                             },
-                            "uuid": "c41f6b92-cc88-4912-8a0c-f3c7bcf73238"
+                            "uuid": "084c168a-d8b1-44d1-aee4-c35d9d00adea"
                         }
                     ],
                     "severity": "warning",
@@ -664,12 +784,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 C_TBRD [C_TBRD]",
+                            "description": "심볼 J_PWR_48V [J_PWR_48V]",
                             "pos": {
                                 "x": 135.89,
-                                "y": 325.12
+                                "y": 358.14
                             },
-                            "uuid": "dda961ce-db98-47f5-b6fc-7bb821395a0d"
+                            "uuid": "552dfed9-ad71-4a0b-b2cf-9b1043776817"
                         }
                     ],
                     "severity": "warning",
@@ -679,12 +799,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 C_TBRD [C_TBRD]",
+                            "description": "심볼 J_PWR_48V [J_PWR_48V]",
                             "pos": {
                                 "x": 135.89,
-                                "y": 325.12
+                                "y": 358.14
                             },
-                            "uuid": "dda961ce-db98-47f5-b6fc-7bb821395a0d"
+                            "uuid": "552dfed9-ad71-4a0b-b2cf-9b1043776817"
                         }
                     ],
                     "severity": "warning",
@@ -694,12 +814,72 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 C_CAN [C_CAN]",
+                            "description": "심볼 C_FET_NTC [C_FET_NTC]",
                             "pos": {
-                                "x": 138.43,
+                                "x": 135.89,
+                                "y": 375.92
+                            },
+                            "uuid": "cf480754-a853-4d2d-85de-0e593adda762"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_FET_NTC [C_FET_NTC]",
+                            "pos": {
+                                "x": 135.89,
+                                "y": 375.92
+                            },
+                            "uuid": "cf480754-a853-4d2d-85de-0e593adda762"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 J_PHASE_UVW [J_PHASE_UVW]",
+                            "pos": {
+                                "x": 137.16,
+                                "y": 309.88
+                            },
+                            "uuid": "b49dceab-373b-4a8e-806c-01f9008d2250"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 J_PHASE_UVW [J_PHASE_UVW]",
+                            "pos": {
+                                "x": 137.16,
+                                "y": 309.88
+                            },
+                            "uuid": "b49dceab-373b-4a8e-806c-01f9008d2250"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_CAN_VIO [C_CAN_VIO]",
+                            "pos": {
+                                "x": 140.97,
                                 "y": 229.87
                             },
-                            "uuid": "88928cd9-1cac-4096-9ef4-a06dade070c2"
+                            "uuid": "5062be66-f803-4d5c-b373-a9615e215470"
                         }
                     ],
                     "severity": "warning",
@@ -709,12 +889,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 C_CAN [C_CAN]",
+                            "description": "심볼 C_CAN_VIO [C_CAN_VIO]",
                             "pos": {
-                                "x": 138.43,
+                                "x": 140.97,
                                 "y": 229.87
                             },
-                            "uuid": "88928cd9-1cac-4096-9ef4-a06dade070c2"
+                            "uuid": "5062be66-f803-4d5c-b373-a9615e215470"
                         }
                     ],
                     "severity": "warning",
@@ -724,12 +904,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 R_STN_PU [R_STN_PU]",
+                            "description": "심볼 Q_BRK [Q_BRK]",
                             "pos": {
-                                "x": 146.05,
+                                "x": 147.32,
                                 "y": 283.21
                             },
-                            "uuid": "b60ff458-6ebc-4745-af46-0471c282717a"
+                            "uuid": "d4b43973-87ab-4c72-b28e-6e377cf507f6"
                         }
                     ],
                     "severity": "warning",
@@ -739,12 +919,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 R_STN_PU [R_STN_PU]",
+                            "description": "심볼 Q_BRK [Q_BRK]",
                             "pos": {
-                                "x": 146.05,
+                                "x": 147.32,
                                 "y": 283.21
                             },
-                            "uuid": "b60ff458-6ebc-4745-af46-0471c282717a"
+                            "uuid": "d4b43973-87ab-4c72-b28e-6e377cf507f6"
                         }
                     ],
                     "severity": "warning",
@@ -759,7 +939,7 @@
                                 "x": 148.59,
                                 "y": 193.04
                             },
-                            "uuid": "abf67586-3ebe-4b86-bf82-05d0d17c319c"
+                            "uuid": "fed475b3-af51-4026-b95d-e32bff66c547"
                         }
                     ],
                     "severity": "warning",
@@ -774,7 +954,7 @@
                                 "x": 148.59,
                                 "y": 193.04
                             },
-                            "uuid": "abf67586-3ebe-4b86-bf82-05d0d17c319c"
+                            "uuid": "fed475b3-af51-4026-b95d-e32bff66c547"
                         }
                     ],
                     "severity": "warning",
@@ -789,7 +969,7 @@
                                 "x": 156.21,
                                 "y": 118.11
                             },
-                            "uuid": "eacb2cc0-b364-44be-aa6b-fdf8db6d0cd0"
+                            "uuid": "74a7c898-4513-4498-b76b-4d244fe227a8"
                         }
                     ],
                     "severity": "warning",
@@ -804,7 +984,7 @@
                                 "x": 156.21,
                                 "y": 118.11
                             },
-                            "uuid": "eacb2cc0-b364-44be-aa6b-fdf8db6d0cd0"
+                            "uuid": "74a7c898-4513-4498-b76b-4d244fe227a8"
                         }
                     ],
                     "severity": "warning",
@@ -819,7 +999,7 @@
                                 "x": 175.26,
                                 "y": 45.72
                             },
-                            "uuid": "3b365ec4-5211-4402-bdc7-fbd4572b2a1d"
+                            "uuid": "131ef584-2123-479d-9c94-1c79fdb1a799"
                         }
                     ],
                     "severity": "warning",
@@ -834,7 +1014,7 @@
                                 "x": 175.26,
                                 "y": 45.72
                             },
-                            "uuid": "3b365ec4-5211-4402-bdc7-fbd4572b2a1d"
+                            "uuid": "131ef584-2123-479d-9c94-1c79fdb1a799"
                         }
                     ],
                     "severity": "warning",
@@ -849,7 +1029,7 @@
                                 "x": 175.26,
                                 "y": 63.5
                             },
-                            "uuid": "2b0000b3-f28a-4961-845c-af4be9476795"
+                            "uuid": "0a2edd65-1662-4ebb-8d68-e8c5862482d4"
                         }
                     ],
                     "severity": "warning",
@@ -864,7 +1044,7 @@
                                 "x": 175.26,
                                 "y": 63.5
                             },
-                            "uuid": "2b0000b3-f28a-4961-845c-af4be9476795"
+                            "uuid": "0a2edd65-1662-4ebb-8d68-e8c5862482d4"
                         }
                     ],
                     "severity": "warning",
@@ -874,12 +1054,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 C_SNUB_B [C_SNUB_B]",
+                            "description": "심볼 C_SNUB_C [C_SNUB_C]",
                             "pos": {
                                 "x": 175.26,
-                                "y": 306.07
+                                "y": 335.28
                             },
-                            "uuid": "0c30c1cc-93f1-452b-818f-9befb42d8cb3"
+                            "uuid": "9a692127-ebe1-4a92-846b-42997dab1205"
                         }
                     ],
                     "severity": "warning",
@@ -889,12 +1069,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 C_SNUB_B [C_SNUB_B]",
+                            "description": "심볼 C_SNUB_C [C_SNUB_C]",
                             "pos": {
                                 "x": 175.26,
-                                "y": 306.07
+                                "y": 335.28
                             },
-                            "uuid": "0c30c1cc-93f1-452b-818f-9befb42d8cb3"
+                            "uuid": "9a692127-ebe1-4a92-846b-42997dab1205"
                         }
                     ],
                     "severity": "warning",
@@ -904,12 +1084,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 C_M2 [C_M2]",
+                            "description": "심볼 FB_5V_PI [FB_5V_PI]",
                             "pos": {
                                 "x": 175.26,
-                                "y": 325.12
+                                "y": 358.14
                             },
-                            "uuid": "d3314c36-5091-4b9e-a014-dc7e604dc370"
+                            "uuid": "70d186c3-6c90-40b5-b2ff-d525fd8e6a8a"
                         }
                     ],
                     "severity": "warning",
@@ -919,12 +1099,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 C_M2 [C_M2]",
+                            "description": "심볼 FB_5V_PI [FB_5V_PI]",
                             "pos": {
                                 "x": 175.26,
-                                "y": 325.12
+                                "y": 358.14
                             },
-                            "uuid": "d3314c36-5091-4b9e-a014-dc7e604dc370"
+                            "uuid": "70d186c3-6c90-40b5-b2ff-d525fd8e6a8a"
                         }
                     ],
                     "severity": "warning",
@@ -934,12 +1114,72 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 C_STN_NTC [C_STN_NTC]",
+                            "description": "심볼 R_SNUB_A [R_SNUB_A]",
                             "pos": {
-                                "x": 185.42,
+                                "x": 177.8,
+                                "y": 309.88
+                            },
+                            "uuid": "f64cfaaf-6f94-4747-a9a8-0c08ee1e52cc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_SNUB_A [R_SNUB_A]",
+                            "pos": {
+                                "x": 177.8,
+                                "y": 309.88
+                            },
+                            "uuid": "f64cfaaf-6f94-4747-a9a8-0c08ee1e52cc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_CAN [C_CAN]",
+                            "pos": {
+                                "x": 180.34,
+                                "y": 229.87
+                            },
+                            "uuid": "499252e1-0e0a-4200-859d-5448d124f411"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_CAN [C_CAN]",
+                            "pos": {
+                                "x": 180.34,
+                                "y": 229.87
+                            },
+                            "uuid": "499252e1-0e0a-4200-859d-5448d124f411"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 D_BRK_FW [D_BRK_FW]",
+                            "pos": {
+                                "x": 187.96,
                                 "y": 283.21
                             },
-                            "uuid": "2af2c1cd-5459-483c-b74f-d4a6e8664173"
+                            "uuid": "1842fa36-ec51-4e69-8006-5130e41633da"
                         }
                     ],
                     "severity": "warning",
@@ -949,12 +1189,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 C_STN_NTC [C_STN_NTC]",
+                            "description": "심볼 D_BRK_FW [D_BRK_FW]",
                             "pos": {
-                                "x": 185.42,
+                                "x": 187.96,
                                 "y": 283.21
                             },
-                            "uuid": "2af2c1cd-5459-483c-b74f-d4a6e8664173"
+                            "uuid": "1842fa36-ec51-4e69-8006-5130e41633da"
                         }
                     ],
                     "severity": "warning",
@@ -969,7 +1209,7 @@
                                 "x": 189.23,
                                 "y": 193.04
                             },
-                            "uuid": "3ce71823-92b4-48c1-b96f-44853a9e8a28"
+                            "uuid": "7fa44356-af48-4008-baf6-677fbc9d924b"
                         }
                     ],
                     "severity": "warning",
@@ -984,7 +1224,7 @@
                                 "x": 189.23,
                                 "y": 193.04
                             },
-                            "uuid": "3ce71823-92b4-48c1-b96f-44853a9e8a28"
+                            "uuid": "7fa44356-af48-4008-baf6-677fbc9d924b"
                         }
                     ],
                     "severity": "warning",
@@ -999,7 +1239,7 @@
                                 "x": 195.58,
                                 "y": 118.11
                             },
-                            "uuid": "efc38931-90a9-4237-9cc0-ad15110412eb"
+                            "uuid": "794a3b0f-c9a7-4094-9d9c-2e1258e0b88a"
                         }
                     ],
                     "severity": "warning",
@@ -1014,7 +1254,7 @@
                                 "x": 195.58,
                                 "y": 118.11
                             },
-                            "uuid": "efc38931-90a9-4237-9cc0-ad15110412eb"
+                            "uuid": "794a3b0f-c9a7-4094-9d9c-2e1258e0b88a"
                         }
                     ],
                     "severity": "warning",
@@ -1029,7 +1269,7 @@
                                 "x": 213.36,
                                 "y": 45.72
                             },
-                            "uuid": "ef333199-fddd-49bf-93e2-463813a32c78"
+                            "uuid": "7a94cc9d-bdc7-49bd-84c6-500495a9a953"
                         }
                     ],
                     "severity": "warning",
@@ -1044,7 +1284,7 @@
                                 "x": 213.36,
                                 "y": 45.72
                             },
-                            "uuid": "ef333199-fddd-49bf-93e2-463813a32c78"
+                            "uuid": "7a94cc9d-bdc7-49bd-84c6-500495a9a953"
                         }
                     ],
                     "severity": "warning",
@@ -1059,7 +1299,7 @@
                                 "x": 213.36,
                                 "y": 63.5
                             },
-                            "uuid": "6ff857a4-9d29-42a0-b6c1-8fb66a6e914a"
+                            "uuid": "bbc66417-e592-4c3f-bb5d-19378bcf7621"
                         }
                     ],
                     "severity": "warning",
@@ -1074,7 +1314,7 @@
                                 "x": 213.36,
                                 "y": 63.5
                             },
-                            "uuid": "6ff857a4-9d29-42a0-b6c1-8fb66a6e914a"
+                            "uuid": "bbc66417-e592-4c3f-bb5d-19378bcf7621"
                         }
                     ],
                     "severity": "warning",
@@ -1084,12 +1324,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 R_SNUB_A [R_SNUB_A]",
+                            "description": "심볼 R_STN_PU [R_STN_PU]",
                             "pos": {
                                 "x": 213.36,
-                                "y": 306.07
+                                "y": 335.28
                             },
-                            "uuid": "832d630d-fed0-4950-80d9-fd1457c49160"
+                            "uuid": "ae34a8da-8cce-4ed6-923e-96925849fc42"
                         }
                     ],
                     "severity": "warning",
@@ -1099,12 +1339,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 R_SNUB_A [R_SNUB_A]",
+                            "description": "심볼 R_STN_PU [R_STN_PU]",
                             "pos": {
                                 "x": 213.36,
-                                "y": 306.07
+                                "y": 335.28
                             },
-                            "uuid": "832d630d-fed0-4950-80d9-fd1457c49160"
+                            "uuid": "ae34a8da-8cce-4ed6-923e-96925849fc42"
                         }
                     ],
                     "severity": "warning",
@@ -1114,12 +1354,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 C_M1 [C_M1]",
+                            "description": "심볼 C_TBRD [C_TBRD]",
                             "pos": {
                                 "x": 213.36,
-                                "y": 325.12
+                                "y": 358.14
                             },
-                            "uuid": "f2d3d6fb-2353-4753-881e-65c680ff8561"
+                            "uuid": "52bb986a-4540-46b4-bde2-9176109d3c69"
                         }
                     ],
                     "severity": "warning",
@@ -1129,12 +1369,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 C_M1 [C_M1]",
+                            "description": "심볼 C_TBRD [C_TBRD]",
                             "pos": {
                                 "x": 213.36,
-                                "y": 325.12
+                                "y": 358.14
                             },
-                            "uuid": "f2d3d6fb-2353-4753-881e-65c680ff8561"
+                            "uuid": "52bb986a-4540-46b4-bde2-9176109d3c69"
                         }
                     ],
                     "severity": "warning",
@@ -1144,12 +1384,42 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 D_STN_ESD [D_STN_ESD]",
+                            "description": "심볼 R_SNUB_B [R_SNUB_B]",
                             "pos": {
-                                "x": 223.52,
+                                "x": 215.9,
+                                "y": 309.88
+                            },
+                            "uuid": "6eeaf3fd-bc7b-4e51-a217-cac12ef727f7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_SNUB_B [R_SNUB_B]",
+                            "pos": {
+                                "x": 215.9,
+                                "y": 309.88
+                            },
+                            "uuid": "6eeaf3fd-bc7b-4e51-a217-cac12ef727f7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 J_BRAKE [J_BRAKE]",
+                            "pos": {
+                                "x": 226.06,
                                 "y": 283.21
                             },
-                            "uuid": "0d7847a7-5dca-4997-902d-06e4021dc622"
+                            "uuid": "78cc5bc6-d191-467b-ba1f-154437bc5634"
                         }
                     ],
                     "severity": "warning",
@@ -1159,12 +1429,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 D_STN_ESD [D_STN_ESD]",
+                            "description": "심볼 J_BRAKE [J_BRAKE]",
                             "pos": {
-                                "x": 223.52,
+                                "x": 226.06,
                                 "y": 283.21
                             },
-                            "uuid": "0d7847a7-5dca-4997-902d-06e4021dc622"
+                            "uuid": "78cc5bc6-d191-467b-ba1f-154437bc5634"
                         }
                     ],
                     "severity": "warning",
@@ -1179,7 +1449,7 @@
                                 "x": 229.87,
                                 "y": 193.04
                             },
-                            "uuid": "e9099699-24c8-4b41-9f93-ad5747bdc7e0"
+                            "uuid": "d6fb5f3e-e728-462a-8a2a-6bf649c6b055"
                         }
                     ],
                     "severity": "warning",
@@ -1194,7 +1464,7 @@
                                 "x": 229.87,
                                 "y": 193.04
                             },
-                            "uuid": "e9099699-24c8-4b41-9f93-ad5747bdc7e0"
+                            "uuid": "d6fb5f3e-e728-462a-8a2a-6bf649c6b055"
                         }
                     ],
                     "severity": "warning",
@@ -1209,7 +1479,7 @@
                                 "x": 233.68,
                                 "y": 118.11
                             },
-                            "uuid": "59434c0d-2222-4e96-b845-d5458101c9dc"
+                            "uuid": "873c93cc-2447-451f-b710-793f117552ba"
                         }
                     ],
                     "severity": "warning",
@@ -1224,7 +1494,7 @@
                                 "x": 233.68,
                                 "y": 118.11
                             },
-                            "uuid": "59434c0d-2222-4e96-b845-d5458101c9dc"
+                            "uuid": "873c93cc-2447-451f-b710-793f117552ba"
                         }
                     ],
                     "severity": "warning",
@@ -1239,7 +1509,7 @@
                                 "x": 251.46,
                                 "y": 45.72
                             },
-                            "uuid": "c418e19e-d214-4513-91f4-e78d006fc95c"
+                            "uuid": "997bfedb-dcc3-4898-8550-acd95dba075b"
                         }
                     ],
                     "severity": "warning",
@@ -1254,67 +1524,7 @@
                                 "x": 251.46,
                                 "y": 45.72
                             },
-                            "uuid": "c418e19e-d214-4513-91f4-e78d006fc95c"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "lib_symbol_issues"
-                },
-                {
-                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
-                    "items": [
-                        {
-                            "description": "심볼 C_SNUB_A [C_SNUB_A]",
-                            "pos": {
-                                "x": 251.46,
-                                "y": 306.07
-                            },
-                            "uuid": "30330ca0-9b0e-4cac-985f-3751b783600d"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
-                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
-                    "items": [
-                        {
-                            "description": "심볼 C_SNUB_A [C_SNUB_A]",
-                            "pos": {
-                                "x": 251.46,
-                                "y": 306.07
-                            },
-                            "uuid": "30330ca0-9b0e-4cac-985f-3751b783600d"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "lib_symbol_issues"
-                },
-                {
-                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
-                    "items": [
-                        {
-                            "description": "심볼 C_FET_NTC [C_FET_NTC]",
-                            "pos": {
-                                "x": 251.46,
-                                "y": 325.12
-                            },
-                            "uuid": "4a110a94-3867-4eef-8d04-35cbc9191696"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
-                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
-                    "items": [
-                        {
-                            "description": "심볼 C_FET_NTC [C_FET_NTC]",
-                            "pos": {
-                                "x": 251.46,
-                                "y": 325.12
-                            },
-                            "uuid": "4a110a94-3867-4eef-8d04-35cbc9191696"
+                            "uuid": "997bfedb-dcc3-4898-8550-acd95dba075b"
                         }
                     ],
                     "severity": "warning",
@@ -1329,7 +1539,7 @@
                                 "x": 328.93,
                                 "y": 85.09
                             },
-                            "uuid": "0e6f14ed-ada3-4bf8-8df9-512110f4b94f"
+                            "uuid": "14ba8299-39f8-4941-8fe2-f4f358324357"
                         }
                     ],
                     "severity": "warning",
@@ -1344,7 +1554,7 @@
                                 "x": 328.93,
                                 "y": 85.09
                             },
-                            "uuid": "0e6f14ed-ada3-4bf8-8df9-512110f4b94f"
+                            "uuid": "14ba8299-39f8-4941-8fe2-f4f358324357"
                         }
                     ],
                     "severity": "warning",
@@ -1359,7 +1569,7 @@
                                 "x": 328.93,
                                 "y": 109.22
                             },
-                            "uuid": "a5ea354b-77ae-4def-b6fc-99ac606ad2b5"
+                            "uuid": "8356c44f-ea72-4d63-b745-39facb3eb214"
                         }
                     ],
                     "severity": "warning",
@@ -1374,7 +1584,7 @@
                                 "x": 328.93,
                                 "y": 109.22
                             },
-                            "uuid": "a5ea354b-77ae-4def-b6fc-99ac606ad2b5"
+                            "uuid": "8356c44f-ea72-4d63-b745-39facb3eb214"
                         }
                     ],
                     "severity": "warning",
@@ -1384,12 +1594,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 C_5V_IN [C_5V_IN]",
+                            "description": "심볼 C_5V_PI [C_5V_PI]",
                             "pos": {
                                 "x": 328.93,
                                 "y": 127.0
                             },
-                            "uuid": "a0e59dea-aec0-477e-abcb-7d736f9db13b"
+                            "uuid": "a964c07b-8d1b-4628-b639-1f92b31e765c"
                         }
                     ],
                     "severity": "warning",
@@ -1399,12 +1609,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 C_5V_IN [C_5V_IN]",
+                            "description": "심볼 C_5V_PI [C_5V_PI]",
                             "pos": {
                                 "x": 328.93,
                                 "y": 127.0
                             },
-                            "uuid": "a0e59dea-aec0-477e-abcb-7d736f9db13b"
+                            "uuid": "a964c07b-8d1b-4628-b639-1f92b31e765c"
                         }
                     ],
                     "severity": "warning",
@@ -1419,7 +1629,7 @@
                                 "x": 328.93,
                                 "y": 278.13
                             },
-                            "uuid": "07b19d49-684d-4e85-b1fc-5cccdea5b739"
+                            "uuid": "65bef04a-68c6-45c8-96db-c1fbc9947413"
                         }
                     ],
                     "severity": "warning",
@@ -1434,7 +1644,7 @@
                                 "x": 328.93,
                                 "y": 278.13
                             },
-                            "uuid": "07b19d49-684d-4e85-b1fc-5cccdea5b739"
+                            "uuid": "65bef04a-68c6-45c8-96db-c1fbc9947413"
                         }
                     ],
                     "severity": "warning",
@@ -1449,7 +1659,7 @@
                                 "x": 328.93,
                                 "y": 299.72
                             },
-                            "uuid": "b969b526-825e-43ee-ad5f-0a64693a9ee0"
+                            "uuid": "ad209b58-c127-4c77-81f8-1ca771b2bd04"
                         }
                     ],
                     "severity": "warning",
@@ -1464,7 +1674,7 @@
                                 "x": 328.93,
                                 "y": 299.72
                             },
-                            "uuid": "b969b526-825e-43ee-ad5f-0a64693a9ee0"
+                            "uuid": "ad209b58-c127-4c77-81f8-1ca771b2bd04"
                         }
                     ],
                     "severity": "warning",
@@ -1479,7 +1689,7 @@
                                 "x": 328.93,
                                 "y": 328.93
                             },
-                            "uuid": "5fc0bf02-d9cd-4068-b6da-8aa307e3a4cc"
+                            "uuid": "857d681d-bf41-4272-8532-f3e4298ea8c3"
                         }
                     ],
                     "severity": "warning",
@@ -1494,7 +1704,7 @@
                                 "x": 328.93,
                                 "y": 328.93
                             },
-                            "uuid": "5fc0bf02-d9cd-4068-b6da-8aa307e3a4cc"
+                            "uuid": "857d681d-bf41-4272-8532-f3e4298ea8c3"
                         }
                     ],
                     "severity": "warning",
@@ -1509,7 +1719,7 @@
                                 "x": 328.93,
                                 "y": 361.95
                             },
-                            "uuid": "fea35d6f-11be-47a5-84d7-bb564a852504"
+                            "uuid": "b8a28e47-c62d-411d-8da6-22e1438f0ad5"
                         }
                     ],
                     "severity": "warning",
@@ -1524,7 +1734,7 @@
                                 "x": 328.93,
                                 "y": 361.95
                             },
-                            "uuid": "fea35d6f-11be-47a5-84d7-bb564a852504"
+                            "uuid": "b8a28e47-c62d-411d-8da6-22e1438f0ad5"
                         }
                     ],
                     "severity": "warning",
@@ -1539,7 +1749,7 @@
                                 "x": 328.93,
                                 "y": 425.45
                             },
-                            "uuid": "9ca07201-3c7a-4607-8018-9c407d8eefc4"
+                            "uuid": "d2b96676-1a50-4d0c-971d-1f2ef0d9534b"
                         }
                     ],
                     "severity": "warning",
@@ -1554,7 +1764,7 @@
                                 "x": 328.93,
                                 "y": 425.45
                             },
-                            "uuid": "9ca07201-3c7a-4607-8018-9c407d8eefc4"
+                            "uuid": "d2b96676-1a50-4d0c-971d-1f2ef0d9534b"
                         }
                     ],
                     "severity": "warning",
@@ -1569,7 +1779,7 @@
                                 "x": 330.2,
                                 "y": 389.89
                             },
-                            "uuid": "5373fb28-cdf8-4f0b-b4bc-72749bad4a5b"
+                            "uuid": "d42d35f4-9cf9-4feb-95a5-8f836d06a7f1"
                         }
                     ],
                     "severity": "warning",
@@ -1584,7 +1794,7 @@
                                 "x": 330.2,
                                 "y": 389.89
                             },
-                            "uuid": "5373fb28-cdf8-4f0b-b4bc-72749bad4a5b"
+                            "uuid": "d42d35f4-9cf9-4feb-95a5-8f836d06a7f1"
                         }
                     ],
                     "severity": "warning",
@@ -1599,7 +1809,7 @@
                                 "x": 334.01,
                                 "y": 52.07
                             },
-                            "uuid": "ffac24ff-bf04-4645-8bad-1409be6c4bf9"
+                            "uuid": "c55cfe7f-a9bd-40c6-9e0e-c9612fd18914"
                         }
                     ],
                     "severity": "warning",
@@ -1614,7 +1824,7 @@
                                 "x": 334.01,
                                 "y": 52.07
                             },
-                            "uuid": "ffac24ff-bf04-4645-8bad-1409be6c4bf9"
+                            "uuid": "c55cfe7f-a9bd-40c6-9e0e-c9612fd18914"
                         }
                     ],
                     "severity": "warning",
@@ -1629,7 +1839,7 @@
                                 "x": 334.01,
                                 "y": 203.2
                             },
-                            "uuid": "7bf34b51-ff90-46a5-8182-7d57151a3492"
+                            "uuid": "ad2d7dd0-91ea-4499-b337-300f7cf93cf0"
                         }
                     ],
                     "severity": "warning",
@@ -1644,7 +1854,7 @@
                                 "x": 334.01,
                                 "y": 203.2
                             },
-                            "uuid": "7bf34b51-ff90-46a5-8182-7d57151a3492"
+                            "uuid": "ad2d7dd0-91ea-4499-b337-300f7cf93cf0"
                         }
                     ],
                     "severity": "warning",
@@ -1659,7 +1869,7 @@
                                 "x": 367.03,
                                 "y": 85.09
                             },
-                            "uuid": "a12bc99a-d61e-4583-acee-ab5ea73e28c7"
+                            "uuid": "2855a00d-fc1e-4cfc-be24-ef293ff6cf76"
                         }
                     ],
                     "severity": "warning",
@@ -1674,7 +1884,7 @@
                                 "x": 367.03,
                                 "y": 85.09
                             },
-                            "uuid": "a12bc99a-d61e-4583-acee-ab5ea73e28c7"
+                            "uuid": "2855a00d-fc1e-4cfc-be24-ef293ff6cf76"
                         }
                     ],
                     "severity": "warning",
@@ -1689,7 +1899,7 @@
                                 "x": 367.03,
                                 "y": 109.22
                             },
-                            "uuid": "10b45f53-6e8f-4a81-ad25-a82f17c4f43e"
+                            "uuid": "3288f8c3-3e4d-4e09-a55d-31223e0a0697"
                         }
                     ],
                     "severity": "warning",
@@ -1704,7 +1914,7 @@
                                 "x": 367.03,
                                 "y": 109.22
                             },
-                            "uuid": "10b45f53-6e8f-4a81-ad25-a82f17c4f43e"
+                            "uuid": "3288f8c3-3e4d-4e09-a55d-31223e0a0697"
                         }
                     ],
                     "severity": "warning",
@@ -1714,12 +1924,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 C_3V3_O [C_3V3_O]",
+                            "description": "심볼 C_5V_IN [C_5V_IN]",
                             "pos": {
                                 "x": 367.03,
                                 "y": 127.0
                             },
-                            "uuid": "6ed17a66-e0ec-4364-a6a3-fbfed0e30fbe"
+                            "uuid": "a3a8177d-3031-4c93-9b47-c5ed74284f81"
                         }
                     ],
                     "severity": "warning",
@@ -1729,12 +1939,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 C_3V3_O [C_3V3_O]",
+                            "description": "심볼 C_5V_IN [C_5V_IN]",
                             "pos": {
                                 "x": 367.03,
                                 "y": 127.0
                             },
-                            "uuid": "6ed17a66-e0ec-4364-a6a3-fbfed0e30fbe"
+                            "uuid": "a3a8177d-3031-4c93-9b47-c5ed74284f81"
                         }
                     ],
                     "severity": "warning",
@@ -1749,7 +1959,7 @@
                                 "x": 367.03,
                                 "y": 278.13
                             },
-                            "uuid": "d3323013-60b5-48e3-b928-53acb2f84833"
+                            "uuid": "726500f7-1ac5-4f24-a3d2-f2949ff48200"
                         }
                     ],
                     "severity": "warning",
@@ -1764,7 +1974,7 @@
                                 "x": 367.03,
                                 "y": 278.13
                             },
-                            "uuid": "d3323013-60b5-48e3-b928-53acb2f84833"
+                            "uuid": "726500f7-1ac5-4f24-a3d2-f2949ff48200"
                         }
                     ],
                     "severity": "warning",
@@ -1779,7 +1989,7 @@
                                 "x": 367.03,
                                 "y": 299.72
                             },
-                            "uuid": "33cb77b4-d0e3-46d5-9c00-73160b4bfe0f"
+                            "uuid": "fded064c-48be-4682-b853-22f870199113"
                         }
                     ],
                     "severity": "warning",
@@ -1794,7 +2004,7 @@
                                 "x": 367.03,
                                 "y": 299.72
                             },
-                            "uuid": "33cb77b4-d0e3-46d5-9c00-73160b4bfe0f"
+                            "uuid": "fded064c-48be-4682-b853-22f870199113"
                         }
                     ],
                     "severity": "warning",
@@ -1809,7 +2019,7 @@
                                 "x": 367.03,
                                 "y": 328.93
                             },
-                            "uuid": "2df28d21-8abc-493d-b519-407693a9fba2"
+                            "uuid": "485898e5-6804-4b54-8cd3-7973b0d6298e"
                         }
                     ],
                     "severity": "warning",
@@ -1824,7 +2034,7 @@
                                 "x": 367.03,
                                 "y": 328.93
                             },
-                            "uuid": "2df28d21-8abc-493d-b519-407693a9fba2"
+                            "uuid": "485898e5-6804-4b54-8cd3-7973b0d6298e"
                         }
                     ],
                     "severity": "warning",
@@ -1839,7 +2049,7 @@
                                 "x": 367.03,
                                 "y": 425.45
                             },
-                            "uuid": "890f7dc3-6bb8-4a2b-be3f-75e80533cc27"
+                            "uuid": "ee9f75e3-a0b9-492f-ad9b-74a5956826e7"
                         }
                     ],
                     "severity": "warning",
@@ -1854,7 +2064,7 @@
                                 "x": 367.03,
                                 "y": 425.45
                             },
-                            "uuid": "890f7dc3-6bb8-4a2b-be3f-75e80533cc27"
+                            "uuid": "ee9f75e3-a0b9-492f-ad9b-74a5956826e7"
                         }
                     ],
                     "severity": "warning",
@@ -1869,7 +2079,7 @@
                                 "x": 368.3,
                                 "y": 361.95
                             },
-                            "uuid": "3857541f-566c-4a5d-9905-97f5b094b783"
+                            "uuid": "69402c4a-60ab-400c-87f8-25db736a467e"
                         }
                     ],
                     "severity": "warning",
@@ -1884,7 +2094,7 @@
                                 "x": 368.3,
                                 "y": 361.95
                             },
-                            "uuid": "3857541f-566c-4a5d-9905-97f5b094b783"
+                            "uuid": "69402c4a-60ab-400c-87f8-25db736a467e"
                         }
                     ],
                     "severity": "warning",
@@ -1899,7 +2109,7 @@
                                 "x": 369.57,
                                 "y": 389.89
                             },
-                            "uuid": "8fccbda2-e935-4f60-b572-16690c90414f"
+                            "uuid": "d7de846a-161c-41d5-bad5-2006dbca81fb"
                         }
                     ],
                     "severity": "warning",
@@ -1914,7 +2124,7 @@
                                 "x": 369.57,
                                 "y": 389.89
                             },
-                            "uuid": "8fccbda2-e935-4f60-b572-16690c90414f"
+                            "uuid": "d7de846a-161c-41d5-bad5-2006dbca81fb"
                         }
                     ],
                     "severity": "warning",
@@ -1929,7 +2139,7 @@
                                 "x": 377.19,
                                 "y": 52.07
                             },
-                            "uuid": "cba8ce8c-b9f2-491b-879a-c3973ad8de5b"
+                            "uuid": "f60108c9-52b4-4995-9d24-3f609d695417"
                         }
                     ],
                     "severity": "warning",
@@ -1944,7 +2154,7 @@
                                 "x": 377.19,
                                 "y": 52.07
                             },
-                            "uuid": "cba8ce8c-b9f2-491b-879a-c3973ad8de5b"
+                            "uuid": "f60108c9-52b4-4995-9d24-3f609d695417"
                         }
                     ],
                     "severity": "warning",
@@ -1959,7 +2169,7 @@
                                 "x": 377.19,
                                 "y": 203.2
                             },
-                            "uuid": "edccad23-857c-43bd-8ba3-fcdf81da4c70"
+                            "uuid": "e7fd8633-bddf-41a1-9847-8bcb2363d48e"
                         }
                     ],
                     "severity": "warning",
@@ -1974,7 +2184,7 @@
                                 "x": 377.19,
                                 "y": 203.2
                             },
-                            "uuid": "edccad23-857c-43bd-8ba3-fcdf81da4c70"
+                            "uuid": "e7fd8633-bddf-41a1-9847-8bcb2363d48e"
                         }
                     ],
                     "severity": "warning",
@@ -1989,7 +2199,7 @@
                                 "x": 406.4,
                                 "y": 85.09
                             },
-                            "uuid": "99db83e0-f0ba-4c66-a346-6f091496df34"
+                            "uuid": "9e91f342-57ba-4a61-ad7b-09b84b1d0064"
                         }
                     ],
                     "severity": "warning",
@@ -2004,7 +2214,7 @@
                                 "x": 406.4,
                                 "y": 85.09
                             },
-                            "uuid": "99db83e0-f0ba-4c66-a346-6f091496df34"
+                            "uuid": "9e91f342-57ba-4a61-ad7b-09b84b1d0064"
                         }
                     ],
                     "severity": "warning",
@@ -2014,12 +2224,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 R_EN [R_EN]",
+                            "description": "심볼 R_ENC_ECS [R_ENC_ECS]",
                             "pos": {
                                 "x": 406.4,
                                 "y": 109.22
                             },
-                            "uuid": "ae8e2b87-5f64-4cbd-80fc-dfd738bc66ab"
+                            "uuid": "20d30a2d-68bc-48d6-90b1-67c33e17b979"
                         }
                     ],
                     "severity": "warning",
@@ -2029,12 +2239,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 R_EN [R_EN]",
+                            "description": "심볼 R_ENC_ECS [R_ENC_ECS]",
                             "pos": {
                                 "x": 406.4,
                                 "y": 109.22
                             },
-                            "uuid": "ae8e2b87-5f64-4cbd-80fc-dfd738bc66ab"
+                            "uuid": "20d30a2d-68bc-48d6-90b1-67c33e17b979"
                         }
                     ],
                     "severity": "warning",
@@ -2044,12 +2254,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 C_3V3_I [C_3V3_I]",
+                            "description": "심볼 C_3V3_O [C_3V3_O]",
                             "pos": {
                                 "x": 406.4,
                                 "y": 127.0
                             },
-                            "uuid": "d69eba2e-7247-427d-96ea-f651c5e02a58"
+                            "uuid": "cefed6f7-6b29-44a4-8f4b-b7f73f30d3b6"
                         }
                     ],
                     "severity": "warning",
@@ -2059,12 +2269,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 C_3V3_I [C_3V3_I]",
+                            "description": "심볼 C_3V3_O [C_3V3_O]",
                             "pos": {
                                 "x": 406.4,
                                 "y": 127.0
                             },
-                            "uuid": "d69eba2e-7247-427d-96ea-f651c5e02a58"
+                            "uuid": "cefed6f7-6b29-44a4-8f4b-b7f73f30d3b6"
                         }
                     ],
                     "severity": "warning",
@@ -2079,7 +2289,7 @@
                                 "x": 406.4,
                                 "y": 278.13
                             },
-                            "uuid": "69bcd838-7595-4562-9e1e-220c82e3e85e"
+                            "uuid": "a08170d2-bb7f-400d-a96d-bfb1342566c8"
                         }
                     ],
                     "severity": "warning",
@@ -2094,7 +2304,7 @@
                                 "x": 406.4,
                                 "y": 278.13
                             },
-                            "uuid": "69bcd838-7595-4562-9e1e-220c82e3e85e"
+                            "uuid": "a08170d2-bb7f-400d-a96d-bfb1342566c8"
                         }
                     ],
                     "severity": "warning",
@@ -2109,7 +2319,7 @@
                                 "x": 406.4,
                                 "y": 299.72
                             },
-                            "uuid": "332af99a-7f22-45e5-858e-5537ca7f4c33"
+                            "uuid": "224c2da8-91e7-4c96-b1c6-35d777ddf003"
                         }
                     ],
                     "severity": "warning",
@@ -2124,7 +2334,7 @@
                                 "x": 406.4,
                                 "y": 299.72
                             },
-                            "uuid": "332af99a-7f22-45e5-858e-5537ca7f4c33"
+                            "uuid": "224c2da8-91e7-4c96-b1c6-35d777ddf003"
                         }
                     ],
                     "severity": "warning",
@@ -2139,7 +2349,7 @@
                                 "x": 406.4,
                                 "y": 328.93
                             },
-                            "uuid": "c9fb81f9-a651-4627-a7a2-f42278f3d9f4"
+                            "uuid": "315367e9-fa7b-49be-b24b-618ba2074c05"
                         }
                     ],
                     "severity": "warning",
@@ -2154,7 +2364,7 @@
                                 "x": 406.4,
                                 "y": 328.93
                             },
-                            "uuid": "c9fb81f9-a651-4627-a7a2-f42278f3d9f4"
+                            "uuid": "315367e9-fa7b-49be-b24b-618ba2074c05"
                         }
                     ],
                     "severity": "warning",
@@ -2169,7 +2379,7 @@
                                 "x": 406.4,
                                 "y": 425.45
                             },
-                            "uuid": "255fa150-6258-428b-9f51-c2a0495114a5"
+                            "uuid": "23c6a5c7-dcda-4dc6-84a9-a9a671f3febb"
                         }
                     ],
                     "severity": "warning",
@@ -2184,7 +2394,7 @@
                                 "x": 406.4,
                                 "y": 425.45
                             },
-                            "uuid": "255fa150-6258-428b-9f51-c2a0495114a5"
+                            "uuid": "23c6a5c7-dcda-4dc6-84a9-a9a671f3febb"
                         }
                     ],
                     "severity": "warning",
@@ -2199,7 +2409,7 @@
                                 "x": 408.94,
                                 "y": 361.95
                             },
-                            "uuid": "8d106918-f1a9-4c63-9f27-4210ef119f03"
+                            "uuid": "7cd2d32d-09a2-4c7f-971a-f8f333f8c542"
                         }
                     ],
                     "severity": "warning",
@@ -2214,7 +2424,7 @@
                                 "x": 408.94,
                                 "y": 361.95
                             },
-                            "uuid": "8d106918-f1a9-4c63-9f27-4210ef119f03"
+                            "uuid": "7cd2d32d-09a2-4c7f-971a-f8f333f8c542"
                         }
                     ],
                     "severity": "warning",
@@ -2229,7 +2439,7 @@
                                 "x": 410.21,
                                 "y": 389.89
                             },
-                            "uuid": "eb56a659-a3ad-428a-931e-933019ff4b81"
+                            "uuid": "1a5d356c-cb43-410d-b45e-63fae1070073"
                         }
                     ],
                     "severity": "warning",
@@ -2244,7 +2454,7 @@
                                 "x": 410.21,
                                 "y": 389.89
                             },
-                            "uuid": "eb56a659-a3ad-428a-931e-933019ff4b81"
+                            "uuid": "1a5d356c-cb43-410d-b45e-63fae1070073"
                         }
                     ],
                     "severity": "warning",
@@ -2259,7 +2469,7 @@
                                 "x": 416.56,
                                 "y": 52.07
                             },
-                            "uuid": "b7388952-1046-4f9a-90bd-ce77ea9cb906"
+                            "uuid": "5820f91e-d6d0-47f1-b4d4-5caf484672b2"
                         }
                     ],
                     "severity": "warning",
@@ -2274,7 +2484,7 @@
                                 "x": 416.56,
                                 "y": 52.07
                             },
-                            "uuid": "b7388952-1046-4f9a-90bd-ce77ea9cb906"
+                            "uuid": "5820f91e-d6d0-47f1-b4d4-5caf484672b2"
                         }
                     ],
                     "severity": "warning",
@@ -2289,7 +2499,7 @@
                                 "x": 416.56,
                                 "y": 203.2
                             },
-                            "uuid": "b1aac8bb-aa1e-4de8-b718-f50d463157d0"
+                            "uuid": "08a0581a-cc0a-410c-92fd-15bd2b20f70f"
                         }
                     ],
                     "severity": "warning",
@@ -2304,7 +2514,7 @@
                                 "x": 416.56,
                                 "y": 203.2
                             },
-                            "uuid": "b1aac8bb-aa1e-4de8-b718-f50d463157d0"
+                            "uuid": "08a0581a-cc0a-410c-92fd-15bd2b20f70f"
                         }
                     ],
                     "severity": "warning",
@@ -2319,7 +2529,7 @@
                                 "x": 444.5,
                                 "y": 85.09
                             },
-                            "uuid": "9ff769b2-9c48-44de-9390-faf52cef58c1"
+                            "uuid": "8027cee3-2087-40c9-b4e4-cc96bc3e61fd"
                         }
                     ],
                     "severity": "warning",
@@ -2334,7 +2544,7 @@
                                 "x": 444.5,
                                 "y": 85.09
                             },
-                            "uuid": "9ff769b2-9c48-44de-9390-faf52cef58c1"
+                            "uuid": "8027cee3-2087-40c9-b4e4-cc96bc3e61fd"
                         }
                     ],
                     "severity": "warning",
@@ -2344,12 +2554,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 C_ENC_3V3 [C_ENC_3V3]",
+                            "description": "심볼 R_EN [R_EN]",
                             "pos": {
                                 "x": 444.5,
                                 "y": 109.22
                             },
-                            "uuid": "b70d96e7-13a2-4a55-bfc2-be4ab74c6e49"
+                            "uuid": "5ac68a4b-6940-4c2f-a816-a9d71b13657b"
                         }
                     ],
                     "severity": "warning",
@@ -2359,12 +2569,42 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 C_ENC_3V3 [C_ENC_3V3]",
+                            "description": "심볼 R_EN [R_EN]",
                             "pos": {
                                 "x": 444.5,
                                 "y": 109.22
                             },
-                            "uuid": "b70d96e7-13a2-4a55-bfc2-be4ab74c6e49"
+                            "uuid": "5ac68a4b-6940-4c2f-a816-a9d71b13657b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_3V3_I [C_3V3_I]",
+                            "pos": {
+                                "x": 444.5,
+                                "y": 127.0
+                            },
+                            "uuid": "a144b82a-98c9-42c7-a2b2-6b3d783a7661"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_3V3_I [C_3V3_I]",
+                            "pos": {
+                                "x": 444.5,
+                                "y": 127.0
+                            },
+                            "uuid": "a144b82a-98c9-42c7-a2b2-6b3d783a7661"
                         }
                     ],
                     "severity": "warning",
@@ -2379,7 +2619,7 @@
                                 "x": 444.5,
                                 "y": 278.13
                             },
-                            "uuid": "54a171df-58d3-4a98-a689-019ab9c8a12a"
+                            "uuid": "736afbdf-8863-435f-9cf2-de74e0c01cc3"
                         }
                     ],
                     "severity": "warning",
@@ -2394,7 +2634,7 @@
                                 "x": 444.5,
                                 "y": 278.13
                             },
-                            "uuid": "54a171df-58d3-4a98-a689-019ab9c8a12a"
+                            "uuid": "736afbdf-8863-435f-9cf2-de74e0c01cc3"
                         }
                     ],
                     "severity": "warning",
@@ -2409,7 +2649,7 @@
                                 "x": 444.5,
                                 "y": 299.72
                             },
-                            "uuid": "91882d7b-f062-44f8-b073-4dc50a6170b9"
+                            "uuid": "54b6715f-9a2d-48ef-98aa-dd0d8e324f6e"
                         }
                     ],
                     "severity": "warning",
@@ -2424,7 +2664,7 @@
                                 "x": 444.5,
                                 "y": 299.72
                             },
-                            "uuid": "91882d7b-f062-44f8-b073-4dc50a6170b9"
+                            "uuid": "54b6715f-9a2d-48ef-98aa-dd0d8e324f6e"
                         }
                     ],
                     "severity": "warning",
@@ -2439,7 +2679,7 @@
                                 "x": 444.5,
                                 "y": 328.93
                             },
-                            "uuid": "d2b0406f-dbc6-4aaa-ba36-bd3bf11c4761"
+                            "uuid": "f0bae4c9-0bc3-4cc7-a876-e9626a4196c3"
                         }
                     ],
                     "severity": "warning",
@@ -2454,7 +2694,7 @@
                                 "x": 444.5,
                                 "y": 328.93
                             },
-                            "uuid": "d2b0406f-dbc6-4aaa-ba36-bd3bf11c4761"
+                            "uuid": "f0bae4c9-0bc3-4cc7-a876-e9626a4196c3"
                         }
                     ],
                     "severity": "warning",
@@ -2469,7 +2709,7 @@
                                 "x": 444.5,
                                 "y": 425.45
                             },
-                            "uuid": "1a1aa5fd-21aa-4898-8bde-8e3cf99f037a"
+                            "uuid": "1d61ad2a-12d8-46d2-bdff-46359d67d50f"
                         }
                     ],
                     "severity": "warning",
@@ -2484,7 +2724,7 @@
                                 "x": 444.5,
                                 "y": 425.45
                             },
-                            "uuid": "1a1aa5fd-21aa-4898-8bde-8e3cf99f037a"
+                            "uuid": "1d61ad2a-12d8-46d2-bdff-46359d67d50f"
                         }
                     ],
                     "severity": "warning",
@@ -2499,7 +2739,7 @@
                                 "x": 448.31,
                                 "y": 361.95
                             },
-                            "uuid": "df8fae5e-1c76-4db9-8e6a-ce602d6f25d9"
+                            "uuid": "0e264f6a-9313-43d1-9ad7-cec6115b4fa3"
                         }
                     ],
                     "severity": "warning",
@@ -2514,7 +2754,7 @@
                                 "x": 448.31,
                                 "y": 361.95
                             },
-                            "uuid": "df8fae5e-1c76-4db9-8e6a-ce602d6f25d9"
+                            "uuid": "0e264f6a-9313-43d1-9ad7-cec6115b4fa3"
                         }
                     ],
                     "severity": "warning",
@@ -2529,7 +2769,7 @@
                                 "x": 449.58,
                                 "y": 389.89
                             },
-                            "uuid": "06eabf1f-e32e-4798-b0cb-805e226e71d0"
+                            "uuid": "9aedb355-32d7-4223-94d4-4d0920d0518d"
                         }
                     ],
                     "severity": "warning",
@@ -2544,7 +2784,7 @@
                                 "x": 449.58,
                                 "y": 389.89
                             },
-                            "uuid": "06eabf1f-e32e-4798-b0cb-805e226e71d0"
+                            "uuid": "9aedb355-32d7-4223-94d4-4d0920d0518d"
                         }
                     ],
                     "severity": "warning",
@@ -2559,7 +2799,7 @@
                                 "x": 454.66,
                                 "y": 52.07
                             },
-                            "uuid": "3ef1a1d3-1e6e-4afb-ac0d-b21216ca49e7"
+                            "uuid": "eeb73148-6c2a-4876-b349-daf92635635f"
                         }
                     ],
                     "severity": "warning",
@@ -2574,7 +2814,7 @@
                                 "x": 454.66,
                                 "y": 52.07
                             },
-                            "uuid": "3ef1a1d3-1e6e-4afb-ac0d-b21216ca49e7"
+                            "uuid": "eeb73148-6c2a-4876-b349-daf92635635f"
                         }
                     ],
                     "severity": "warning",
@@ -2589,7 +2829,7 @@
                                 "x": 454.66,
                                 "y": 203.2
                             },
-                            "uuid": "3667953e-11ea-465e-8309-ea6e4f15bb5f"
+                            "uuid": "44306da2-73a1-4be0-b809-ac042462d76b"
                         }
                     ],
                     "severity": "warning",
@@ -2604,7 +2844,7 @@
                                 "x": 454.66,
                                 "y": 203.2
                             },
-                            "uuid": "3667953e-11ea-465e-8309-ea6e4f15bb5f"
+                            "uuid": "44306da2-73a1-4be0-b809-ac042462d76b"
                         }
                     ],
                     "severity": "warning",
@@ -2614,12 +2854,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 C_5V_PI [C_5V_PI]",
+                            "description": "심볼 C_ENC_3V3 [C_ENC_3V3]",
                             "pos": {
                                 "x": 483.87,
                                 "y": 109.22
                             },
-                            "uuid": "23bd6809-91f4-4255-a01a-7019b2b344da"
+                            "uuid": "7841f96a-d278-482d-97d6-9af9b0f3df12"
                         }
                     ],
                     "severity": "warning",
@@ -2629,12 +2869,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 C_5V_PI [C_5V_PI]",
+                            "description": "심볼 C_ENC_3V3 [C_ENC_3V3]",
                             "pos": {
                                 "x": 483.87,
                                 "y": 109.22
                             },
-                            "uuid": "23bd6809-91f4-4255-a01a-7019b2b344da"
+                            "uuid": "7841f96a-d278-482d-97d6-9af9b0f3df12"
                         }
                     ],
                     "severity": "warning",
@@ -2649,7 +2889,7 @@
                                 "x": 483.87,
                                 "y": 278.13
                             },
-                            "uuid": "402fee6e-c69d-468d-aa20-ad6f7a90d530"
+                            "uuid": "3d0f0d22-f24f-4015-8a99-aa5ffdf89b52"
                         }
                     ],
                     "severity": "warning",
@@ -2664,7 +2904,7 @@
                                 "x": 483.87,
                                 "y": 278.13
                             },
-                            "uuid": "402fee6e-c69d-468d-aa20-ad6f7a90d530"
+                            "uuid": "3d0f0d22-f24f-4015-8a99-aa5ffdf89b52"
                         }
                     ],
                     "severity": "warning",
@@ -2679,7 +2919,7 @@
                                 "x": 483.87,
                                 "y": 299.72
                             },
-                            "uuid": "8fa0f2e5-c567-4923-85ca-29d8a7e37716"
+                            "uuid": "ac45b429-ff21-4752-8900-e06582883550"
                         }
                     ],
                     "severity": "warning",
@@ -2694,7 +2934,7 @@
                                 "x": 483.87,
                                 "y": 299.72
                             },
-                            "uuid": "8fa0f2e5-c567-4923-85ca-29d8a7e37716"
+                            "uuid": "ac45b429-ff21-4752-8900-e06582883550"
                         }
                     ],
                     "severity": "warning",
@@ -2709,7 +2949,7 @@
                                 "x": 483.87,
                                 "y": 425.45
                             },
-                            "uuid": "b5688afe-9054-4ed5-bf4e-b29ce54d9461"
+                            "uuid": "32408784-7442-458f-8b7e-1fa7691ab038"
                         }
                     ],
                     "severity": "warning",
@@ -2724,7 +2964,7 @@
                                 "x": 483.87,
                                 "y": 425.45
                             },
-                            "uuid": "b5688afe-9054-4ed5-bf4e-b29ce54d9461"
+                            "uuid": "32408784-7442-458f-8b7e-1fa7691ab038"
                         }
                     ],
                     "severity": "warning",
@@ -2739,7 +2979,7 @@
                                 "x": 485.14,
                                 "y": 85.09
                             },
-                            "uuid": "81b7ac5f-db93-4d6d-8f72-1b45a985168b"
+                            "uuid": "91ebb99c-4586-4218-9faa-132c5aeae8d0"
                         }
                     ],
                     "severity": "warning",
@@ -2754,7 +2994,7 @@
                                 "x": 485.14,
                                 "y": 85.09
                             },
-                            "uuid": "81b7ac5f-db93-4d6d-8f72-1b45a985168b"
+                            "uuid": "91ebb99c-4586-4218-9faa-132c5aeae8d0"
                         }
                     ],
                     "severity": "warning",
@@ -2769,7 +3009,7 @@
                                 "x": 485.14,
                                 "y": 328.93
                             },
-                            "uuid": "6b16b51b-20b3-41f0-9d0b-a270c99778d1"
+                            "uuid": "8dae88ed-a20d-4de4-adff-5f39460441a8"
                         }
                     ],
                     "severity": "warning",
@@ -2784,7 +3024,7 @@
                                 "x": 485.14,
                                 "y": 328.93
                             },
-                            "uuid": "6b16b51b-20b3-41f0-9d0b-a270c99778d1"
+                            "uuid": "8dae88ed-a20d-4de4-adff-5f39460441a8"
                         }
                     ],
                     "severity": "warning",
@@ -2799,7 +3039,7 @@
                                 "x": 488.95,
                                 "y": 361.95
                             },
-                            "uuid": "2790aeb6-1ef3-44d2-b682-c34d02467b22"
+                            "uuid": "025a17aa-1729-4057-b154-6941ecfb1b2f"
                         }
                     ],
                     "severity": "warning",
@@ -2814,7 +3054,7 @@
                                 "x": 488.95,
                                 "y": 361.95
                             },
-                            "uuid": "2790aeb6-1ef3-44d2-b682-c34d02467b22"
+                            "uuid": "025a17aa-1729-4057-b154-6941ecfb1b2f"
                         }
                     ],
                     "severity": "warning",
@@ -2829,7 +3069,7 @@
                                 "x": 490.22,
                                 "y": 389.89
                             },
-                            "uuid": "50cf169e-27a5-45ae-a765-784a0d8cc242"
+                            "uuid": "c6878364-c771-4d41-937d-84823793346a"
                         }
                     ],
                     "severity": "warning",
@@ -2844,7 +3084,7 @@
                                 "x": 490.22,
                                 "y": 389.89
                             },
-                            "uuid": "50cf169e-27a5-45ae-a765-784a0d8cc242"
+                            "uuid": "c6878364-c771-4d41-937d-84823793346a"
                         }
                     ],
                     "severity": "warning",
@@ -2859,7 +3099,7 @@
                                 "x": 494.03,
                                 "y": 52.07
                             },
-                            "uuid": "acd33ca1-a255-4b40-a37d-94a9000b2ad9"
+                            "uuid": "1bdbdedb-8494-478f-b021-c7edfb63a3b8"
                         }
                     ],
                     "severity": "warning",
@@ -2874,7 +3114,7 @@
                                 "x": 494.03,
                                 "y": 52.07
                             },
-                            "uuid": "acd33ca1-a255-4b40-a37d-94a9000b2ad9"
+                            "uuid": "1bdbdedb-8494-478f-b021-c7edfb63a3b8"
                         }
                     ],
                     "severity": "warning",
@@ -2889,7 +3129,7 @@
                                 "x": 494.03,
                                 "y": 203.2
                             },
-                            "uuid": "322728dc-6c36-4cbb-b992-a4e20ed72cbc"
+                            "uuid": "8fef4650-365c-428c-9b46-01f35ec031e9"
                         }
                     ],
                     "severity": "warning",
@@ -2904,7 +3144,7 @@
                                 "x": 494.03,
                                 "y": 203.2
                             },
-                            "uuid": "322728dc-6c36-4cbb-b992-a4e20ed72cbc"
+                            "uuid": "8fef4650-365c-428c-9b46-01f35ec031e9"
                         }
                     ],
                     "severity": "warning",
@@ -2919,7 +3159,7 @@
                                 "x": 599.44,
                                 "y": 45.72
                             },
-                            "uuid": "91521a62-b305-4976-921c-96fbdb498409"
+                            "uuid": "b46188b0-dde8-49a7-ad06-a939afb259bd"
                         }
                     ],
                     "severity": "warning",
@@ -2934,7 +3174,7 @@
                                 "x": 599.44,
                                 "y": 45.72
                             },
-                            "uuid": "91521a62-b305-4976-921c-96fbdb498409"
+                            "uuid": "b46188b0-dde8-49a7-ad06-a939afb259bd"
                         }
                     ],
                     "severity": "warning",
@@ -2944,12 +3184,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 R_NTC_PU [R_NTC_PU]",
+                            "description": "심볼 RT_FET [RT_FET]",
                             "pos": {
                                 "x": 599.44,
-                                "y": 180.34
+                                "y": 184.15
                             },
-                            "uuid": "7743244e-1af5-425e-a6a3-ac3d00141101"
+                            "uuid": "d82b9db3-8f69-4567-82e5-5a1b1a5a8697"
                         }
                     ],
                     "severity": "warning",
@@ -2959,12 +3199,42 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 R_NTC_PU [R_NTC_PU]",
+                            "description": "심볼 RT_FET [RT_FET]",
                             "pos": {
                                 "x": 599.44,
-                                "y": 180.34
+                                "y": 184.15
                             },
-                            "uuid": "7743244e-1af5-425e-a6a3-ac3d00141101"
+                            "uuid": "d82b9db3-8f69-4567-82e5-5a1b1a5a8697"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_VDDA1 [C_VDDA1]",
+                            "pos": {
+                                "x": 599.44,
+                                "y": 205.74
+                            },
+                            "uuid": "82c5aed0-8a3e-4089-8614-249d5e61cb09"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_VDDA1 [C_VDDA1]",
+                            "pos": {
+                                "x": 599.44,
+                                "y": 205.74
+                            },
+                            "uuid": "82c5aed0-8a3e-4089-8614-249d5e61cb09"
                         }
                     ],
                     "severity": "warning",
@@ -2977,9 +3247,9 @@
                             "description": "심볼 H4 [H4]",
                             "pos": {
                                 "x": 599.44,
-                                "y": 284.48
+                                "y": 307.34
                             },
-                            "uuid": "4f65bb6f-29a8-4931-946a-4f44ab8d4b28"
+                            "uuid": "cd3396b1-a989-4ccb-a056-9f37c1bc7b72"
                         }
                     ],
                     "severity": "warning",
@@ -2992,9 +3262,9 @@
                             "description": "심볼 H4 [H4]",
                             "pos": {
                                 "x": 599.44,
-                                "y": 284.48
+                                "y": 307.34
                             },
-                            "uuid": "4f65bb6f-29a8-4931-946a-4f44ab8d4b28"
+                            "uuid": "cd3396b1-a989-4ccb-a056-9f37c1bc7b72"
                         }
                     ],
                     "severity": "warning",
@@ -3009,7 +3279,7 @@
                                 "x": 604.52,
                                 "y": 121.92
                             },
-                            "uuid": "255ba3a2-df88-499a-9bee-a501abf43e5f"
+                            "uuid": "dbeda781-123e-4539-aa7f-8c71e5dab71a"
                         }
                     ],
                     "severity": "warning",
@@ -3024,7 +3294,7 @@
                                 "x": 604.52,
                                 "y": 121.92
                             },
-                            "uuid": "255ba3a2-df88-499a-9bee-a501abf43e5f"
+                            "uuid": "dbeda781-123e-4539-aa7f-8c71e5dab71a"
                         }
                     ],
                     "severity": "warning",
@@ -3037,9 +3307,9 @@
                             "description": "심볼 J_SWD_MCU [J_SWD_MCU]",
                             "pos": {
                                 "x": 604.52,
-                                "y": 233.68
+                                "y": 256.54
                             },
-                            "uuid": "de5ab2f3-b18a-4be3-b238-93e65703cc9d"
+                            "uuid": "b41c3057-cca5-4baa-a220-b84e3bcf2b60"
                         }
                     ],
                     "severity": "warning",
@@ -3052,9 +3322,9 @@
                             "description": "심볼 J_SWD_MCU [J_SWD_MCU]",
                             "pos": {
                                 "x": 604.52,
-                                "y": 233.68
+                                "y": 256.54
                             },
-                            "uuid": "de5ab2f3-b18a-4be3-b238-93e65703cc9d"
+                            "uuid": "b41c3057-cca5-4baa-a220-b84e3bcf2b60"
                         }
                     ],
                     "severity": "warning",
@@ -3069,7 +3339,7 @@
                                 "x": 637.54,
                                 "y": 45.72
                             },
-                            "uuid": "c64e4c80-f34f-4e33-9aaa-c1e01f0c5aad"
+                            "uuid": "a6e8f5be-9072-4965-88c7-31c8fb8a3aa9"
                         }
                     ],
                     "severity": "warning",
@@ -3084,7 +3354,37 @@
                                 "x": 637.54,
                                 "y": 45.72
                             },
-                            "uuid": "c64e4c80-f34f-4e33-9aaa-c1e01f0c5aad"
+                            "uuid": "a6e8f5be-9072-4965-88c7-31c8fb8a3aa9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_NTC_PU [R_NTC_PU]",
+                            "pos": {
+                                "x": 637.54,
+                                "y": 184.15
+                            },
+                            "uuid": "320fb2aa-38fc-4b39-a96e-d40e71b909a0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_NTC_PU [R_NTC_PU]",
+                            "pos": {
+                                "x": 637.54,
+                                "y": 184.15
+                            },
+                            "uuid": "320fb2aa-38fc-4b39-a96e-d40e71b909a0"
                         }
                     ],
                     "severity": "warning",
@@ -3097,9 +3397,9 @@
                             "description": "심볼 H3 [H3]",
                             "pos": {
                                 "x": 637.54,
-                                "y": 284.48
+                                "y": 307.34
                             },
-                            "uuid": "31bb6394-3e3a-4cf8-a634-4b40aad0574d"
+                            "uuid": "35a071a7-5218-4d73-8996-c75c9618e5b2"
                         }
                     ],
                     "severity": "warning",
@@ -3112,39 +3412,9 @@
                             "description": "심볼 H3 [H3]",
                             "pos": {
                                 "x": 637.54,
-                                "y": 284.48
+                                "y": 307.34
                             },
-                            "uuid": "31bb6394-3e3a-4cf8-a634-4b40aad0574d"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "lib_symbol_issues"
-                },
-                {
-                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
-                    "items": [
-                        {
-                            "description": "심볼 Y_8MHz [Y_8MHz]",
-                            "pos": {
-                                "x": 638.81,
-                                "y": 180.34
-                            },
-                            "uuid": "f4fde2a7-d6fa-4b0c-8564-d1e4e7173459"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
-                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
-                    "items": [
-                        {
-                            "description": "심볼 Y_8MHz [Y_8MHz]",
-                            "pos": {
-                                "x": 638.81,
-                                "y": 180.34
-                            },
-                            "uuid": "f4fde2a7-d6fa-4b0c-8564-d1e4e7173459"
+                            "uuid": "35a071a7-5218-4d73-8996-c75c9618e5b2"
                         }
                     ],
                     "severity": "warning",
@@ -3159,7 +3429,7 @@
                                 "x": 647.7,
                                 "y": 121.92
                             },
-                            "uuid": "9c4b1b1a-620d-4603-80f9-aaa0958485de"
+                            "uuid": "ffb7829f-eceb-4760-9d81-194c8b08bde7"
                         }
                     ],
                     "severity": "warning",
@@ -3174,7 +3444,7 @@
                                 "x": 647.7,
                                 "y": 121.92
                             },
-                            "uuid": "9c4b1b1a-620d-4603-80f9-aaa0958485de"
+                            "uuid": "ffb7829f-eceb-4760-9d81-194c8b08bde7"
                         }
                     ],
                     "severity": "warning",
@@ -3187,9 +3457,9 @@
                             "description": "심볼 C_NRST [C_NRST]",
                             "pos": {
                                 "x": 647.7,
-                                "y": 233.68
+                                "y": 256.54
                             },
-                            "uuid": "0e74fb86-80d0-435e-b50a-e862cb27bb09"
+                            "uuid": "6b3d912d-6cf1-4522-845e-4091f2d1f4b6"
                         }
                     ],
                     "severity": "warning",
@@ -3202,9 +3472,9 @@
                             "description": "심볼 C_NRST [C_NRST]",
                             "pos": {
                                 "x": 647.7,
-                                "y": 233.68
+                                "y": 256.54
                             },
-                            "uuid": "0e74fb86-80d0-435e-b50a-e862cb27bb09"
+                            "uuid": "6b3d912d-6cf1-4522-845e-4091f2d1f4b6"
                         }
                     ],
                     "severity": "warning",
@@ -3217,9 +3487,9 @@
                             "description": "심볼 H2 [H2]",
                             "pos": {
                                 "x": 675.64,
-                                "y": 284.48
+                                "y": 307.34
                             },
-                            "uuid": "63628434-12f3-46be-87d9-b71734bfbf9b"
+                            "uuid": "570d64b5-a741-4d8c-8400-03bfee135e5d"
                         }
                     ],
                     "severity": "warning",
@@ -3232,9 +3502,9 @@
                             "description": "심볼 H2 [H2]",
                             "pos": {
                                 "x": 675.64,
-                                "y": 284.48
+                                "y": 307.34
                             },
-                            "uuid": "63628434-12f3-46be-87d9-b71734bfbf9b"
+                            "uuid": "570d64b5-a741-4d8c-8400-03bfee135e5d"
                         }
                     ],
                     "severity": "warning",
@@ -3244,12 +3514,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 FB_VDDA [FB_VDDA]",
+                            "description": "심볼 Y_8MHz [Y_8MHz]",
                             "pos": {
-                                "x": 678.18,
-                                "y": 180.34
+                                "x": 676.91,
+                                "y": 184.15
                             },
-                            "uuid": "4444177a-ea42-4896-aa54-a70c61ccd053"
+                            "uuid": "2be3257e-b8d2-4761-8541-11e9672fc309"
                         }
                     ],
                     "severity": "warning",
@@ -3259,12 +3529,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 FB_VDDA [FB_VDDA]",
+                            "description": "심볼 Y_8MHz [Y_8MHz]",
                             "pos": {
-                                "x": 678.18,
-                                "y": 180.34
+                                "x": 676.91,
+                                "y": 184.15
                             },
-                            "uuid": "4444177a-ea42-4896-aa54-a70c61ccd053"
+                            "uuid": "2be3257e-b8d2-4761-8541-11e9672fc309"
                         }
                     ],
                     "severity": "warning",
@@ -3279,7 +3549,7 @@
                                 "x": 685.8,
                                 "y": 121.92
                             },
-                            "uuid": "2b699bb9-fa60-41da-ad7e-66069e1e674b"
+                            "uuid": "fe95bed8-25e5-4c21-a423-2cf8ffe08c40"
                         }
                     ],
                     "severity": "warning",
@@ -3294,7 +3564,7 @@
                                 "x": 685.8,
                                 "y": 121.92
                             },
-                            "uuid": "2b699bb9-fa60-41da-ad7e-66069e1e674b"
+                            "uuid": "fe95bed8-25e5-4c21-a423-2cf8ffe08c40"
                         }
                     ],
                     "severity": "warning",
@@ -3307,9 +3577,9 @@
                             "description": "심볼 R_NRST [R_NRST]",
                             "pos": {
                                 "x": 685.8,
-                                "y": 233.68
+                                "y": 256.54
                             },
-                            "uuid": "f2f165c4-de5d-4d7b-b53f-ac78e13ae468"
+                            "uuid": "b8cdc78d-0205-48e8-9604-a99f85af1ed6"
                         }
                     ],
                     "severity": "warning",
@@ -3322,9 +3592,9 @@
                             "description": "심볼 R_NRST [R_NRST]",
                             "pos": {
                                 "x": 685.8,
-                                "y": 233.68
+                                "y": 256.54
                             },
-                            "uuid": "f2f165c4-de5d-4d7b-b53f-ac78e13ae468"
+                            "uuid": "b8cdc78d-0205-48e8-9604-a99f85af1ed6"
                         }
                     ],
                     "severity": "warning",
@@ -3337,9 +3607,9 @@
                             "description": "심볼 H1 [H1]",
                             "pos": {
                                 "x": 715.01,
-                                "y": 284.48
+                                "y": 307.34
                             },
-                            "uuid": "5c486e3d-5d37-44e7-aa0b-3d21ac485b95"
+                            "uuid": "299ba81a-c20d-45f8-a20a-9a05eb002d07"
                         }
                     ],
                     "severity": "warning",
@@ -3352,9 +3622,9 @@
                             "description": "심볼 H1 [H1]",
                             "pos": {
                                 "x": 715.01,
-                                "y": 284.48
+                                "y": 307.34
                             },
-                            "uuid": "5c486e3d-5d37-44e7-aa0b-3d21ac485b95"
+                            "uuid": "299ba81a-c20d-45f8-a20a-9a05eb002d07"
                         }
                     ],
                     "severity": "warning",
@@ -3364,12 +3634,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 C_VDDA2 [C_VDDA2]",
+                            "description": "심볼 FB_VDDA [FB_VDDA]",
                             "pos": {
                                 "x": 717.55,
-                                "y": 180.34
+                                "y": 184.15
                             },
-                            "uuid": "e967816a-e37a-43df-8b53-4a7890bf327e"
+                            "uuid": "170cb67f-9419-42a0-a707-10ab39519f2c"
                         }
                     ],
                     "severity": "warning",
@@ -3379,12 +3649,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 C_VDDA2 [C_VDDA2]",
+                            "description": "심볼 FB_VDDA [FB_VDDA]",
                             "pos": {
                                 "x": 717.55,
-                                "y": 180.34
+                                "y": 184.15
                             },
-                            "uuid": "e967816a-e37a-43df-8b53-4a7890bf327e"
+                            "uuid": "170cb67f-9419-42a0-a707-10ab39519f2c"
                         }
                     ],
                     "severity": "warning",
@@ -3397,9 +3667,9 @@
                             "description": "심볼 R_BOOT0 [R_BOOT0]",
                             "pos": {
                                 "x": 725.17,
-                                "y": 233.68
+                                "y": 256.54
                             },
-                            "uuid": "1be7a7e4-2c79-42f2-9305-6f4ae5e2a9c7"
+                            "uuid": "ac13a23e-4a79-48ac-9795-9f65beced336"
                         }
                     ],
                     "severity": "warning",
@@ -3412,9 +3682,9 @@
                             "description": "심볼 R_BOOT0 [R_BOOT0]",
                             "pos": {
                                 "x": 725.17,
-                                "y": 233.68
+                                "y": 256.54
                             },
-                            "uuid": "1be7a7e4-2c79-42f2-9305-6f4ae5e2a9c7"
+                            "uuid": "ac13a23e-4a79-48ac-9795-9f65beced336"
                         }
                     ],
                     "severity": "warning",
@@ -3424,12 +3694,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 J_STATOR_NTC [J_STATOR_NTC]",
+                            "description": "심볼 J_ENC_EXT [J_ENC_EXT]",
                             "pos": {
-                                "x": 726.44,
+                                "x": 730.25,
                                 "y": 121.92
                             },
-                            "uuid": "6b30ff12-c16f-4c5f-a42f-290ebbcc80a7"
+                            "uuid": "7556ed22-5439-4fc1-bb64-003e82d3659f"
                         }
                     ],
                     "severity": "warning",
@@ -3439,12 +3709,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 J_STATOR_NTC [J_STATOR_NTC]",
+                            "description": "심볼 J_ENC_EXT [J_ENC_EXT]",
                             "pos": {
-                                "x": 726.44,
+                                "x": 730.25,
                                 "y": 121.92
                             },
-                            "uuid": "6b30ff12-c16f-4c5f-a42f-290ebbcc80a7"
+                            "uuid": "7556ed22-5439-4fc1-bb64-003e82d3659f"
                         }
                     ],
                     "severity": "warning",
@@ -3454,12 +3724,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 C_VDDA1 [C_VDDA1]",
+                            "description": "심볼 C_VDDA2 [C_VDDA2]",
                             "pos": {
                                 "x": 755.65,
-                                "y": 180.34
+                                "y": 184.15
                             },
-                            "uuid": "fd5bf451-8c16-495b-b3c5-94695ba367a1"
+                            "uuid": "20d2b1e5-d1d6-4653-bbcb-a09b4952337d"
                         }
                     ],
                     "severity": "warning",
@@ -3469,12 +3739,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 C_VDDA1 [C_VDDA1]",
+                            "description": "심볼 C_VDDA2 [C_VDDA2]",
                             "pos": {
                                 "x": 755.65,
-                                "y": 180.34
+                                "y": 184.15
                             },
-                            "uuid": "fd5bf451-8c16-495b-b3c5-94695ba367a1"
+                            "uuid": "20d2b1e5-d1d6-4653-bbcb-a09b4952337d"
                         }
                     ],
                     "severity": "warning",
@@ -3487,9 +3757,9 @@
                             "description": "심볼 J_BOOT0 [J_BOOT0]",
                             "pos": {
                                 "x": 763.27,
-                                "y": 233.68
+                                "y": 256.54
                             },
-                            "uuid": "a22a2e2e-5ebe-4986-95b8-9c68965a8e5e"
+                            "uuid": "22aea8b6-2b43-4c10-9d50-48b50afb92f1"
                         }
                     ],
                     "severity": "warning",
@@ -3502,9 +3772,9 @@
                             "description": "심볼 J_BOOT0 [J_BOOT0]",
                             "pos": {
                                 "x": 763.27,
-                                "y": 233.68
+                                "y": 256.54
                             },
-                            "uuid": "a22a2e2e-5ebe-4986-95b8-9c68965a8e5e"
+                            "uuid": "22aea8b6-2b43-4c10-9d50-48b50afb92f1"
                         }
                     ],
                     "severity": "warning",
@@ -3514,12 +3784,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 RT_FET [RT_FET]",
+                            "description": "심볼 J_STATOR_NTC [J_STATOR_NTC]",
                             "pos": {
-                                "x": 765.81,
+                                "x": 774.7,
                                 "y": 121.92
                             },
-                            "uuid": "ee35c3b4-7768-4195-b32e-b412b7a8d8ca"
+                            "uuid": "0076d5ec-86f4-4bc6-8609-9ed8a71ea1f1"
                         }
                     ],
                     "severity": "warning",
@@ -3529,12 +3799,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 RT_FET [RT_FET]",
+                            "description": "심볼 J_STATOR_NTC [J_STATOR_NTC]",
                             "pos": {
-                                "x": 765.81,
+                                "x": 774.7,
                                 "y": 121.92
                             },
-                            "uuid": "ee35c3b4-7768-4195-b32e-b412b7a8d8ca"
+                            "uuid": "0076d5ec-86f4-4bc6-8609-9ed8a71ea1f1"
                         }
                     ],
                     "severity": "warning",

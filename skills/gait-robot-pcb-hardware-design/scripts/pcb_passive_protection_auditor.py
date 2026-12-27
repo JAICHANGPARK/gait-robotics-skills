@@ -215,6 +215,8 @@ def _connector_local_entry_spec(fp_name: str) -> Optional[Tuple[float, float, fl
         return None
     if "JST_GH_SM" in u and "HORIZONTAL" in u:
         return (0.0, 1.0, 3.9)
+    if "JST_XH_S" in u and "HORIZONTAL" in u:
+        return (0.0, 1.0, 10.4)
     if "TERMINALBLOCK_PHOENIX_MKDS" in u and "HORIZONTAL" in u:
         return (0.0, 1.0, 5.7)
     if "USB_C_RECEPTACLE_GCT_USB4105" in u and "HORIZONTAL" in u:
@@ -540,6 +542,10 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
         checks["vdda_ferrite_and_boot"] = _has_ref(ref_set, "FB_VDDA") and _has_ref(ref_set, "R_NRST") and _has_ref(ref_set, "R_BOOT0")
         checks["vbat_adc_and_ntc"] = _has_ref(ref_set, "R_VBAT1") and _has_ref(ref_set, "R_VBAT2") and _has_ref(ref_set, "RT_BRD")
         checks["onboard_hmi_sw_and_leds"] = n_sw >= 4 and n_led >= 3
+        checks["has_dual_3phase_motor_output_ports"] = (
+            any(f["ref"] == "J_MOT_L" and {"ML_U", "ML_V", "ML_W"}.issubset(set(f["nets"])) for f in fps)
+            and any(f["ref"] == "J_MOT_R" and {"MR_U", "MR_V", "MR_W"}.issubset(set(f["nets"])) for f in fps)
+        )
         checks["has_external_hmi_panel_breakout"] = _has_ref(ref_set, "J_HMI_PANEL")
         checks["gaitlite_has_estop_and_pwr_kill"] = (
             _has_ref(ref_set, "J_ESTOP") and _has_ref(ref_set, "R_STO_PD") and _has_ref(ref_set, "Q_PWR_KILL")
@@ -596,6 +602,17 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
         checks["has_fuse_48v_and_tvs"] = _has_ref(ref_set, "F_48V") and _has_ref(ref_set, "D_TVS48")
         checks["has_48v_power_input_connector"] = any(
             f["ref"] == "J_PWR_48V" and "V48_RAW" in f["nets"] and "GND" in f["nets"] for f in fps
+        )
+        checks["has_3phase_motor_output_port"] = any(
+            f["ref"] == "J_PHASE_UVW" and {"PH_A", "PH_B", "PH_C"}.issubset(set(f["nets"])) for f in fps
+        )
+        checks["has_failsafe_brake_driver_and_port"] = (
+            any(f["ref"] == "J_BRAKE" and {"V48_BUS", "BRK_SW"}.issubset(set(f["nets"])) for f in fps)
+            and _has_ref(ref_set, "Q_BRK")
+            and _has_ref(ref_set, "D_BRK_FW")
+        )
+        checks["has_external_output_encoder_port"] = any(
+            f["ref"] == "J_ENC_EXT" and {"ENC_CLK", "ENC_MISO", "ENC_MOSI", "ENC_EXT_CS"}.issubset(set(f["nets"])) for f in fps
         )
         checks["six_mosfets_3phase"] = n_q >= 6
         checks["six_gate_resistors"] = _count_refs(refs, r"^R_G[HL][ABC]$") >= 6

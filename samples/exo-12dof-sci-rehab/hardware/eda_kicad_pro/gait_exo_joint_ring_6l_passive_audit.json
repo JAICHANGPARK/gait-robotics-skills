@@ -3,13 +3,13 @@
   "profile": "joint_ring_6l",
   "all_checks_ok": true,
   "counts": {
-    "total_footprints": 117,
-    "resistors": 42,
+    "total_footprints": 126,
+    "resistors": 45,
     "capacitors": 42,
-    "mosfets": 6,
+    "mosfets": 7,
     "fuses": 1,
     "ferrites": 2,
-    "tvs_esd": 3,
+    "tvs_esd": 4,
     "bulk_caps": 0,
     "switches": 0,
     "leds": 0
@@ -23,6 +23,9 @@
     "led_series_current_limit_no_mcu_short": true,
     "has_fuse_48v_and_tvs": true,
     "has_48v_power_input_connector": true,
+    "has_3phase_motor_output_port": true,
+    "has_failsafe_brake_driver_and_port": true,
+    "has_external_output_encoder_port": true,
     "six_mosfets_3phase": true,
     "six_gate_resistors": true,
     "six_gs_pulldowns": true,
@@ -51,10 +54,79 @@
   "connector_orientation_audit": {
     "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_joint_ring_6l.kicad_pcb",
     "board_shape": "circle",
-    "checked_count": 4,
+    "checked_count": 7,
     "failed_count": 0,
     "all_outward_ok": true,
     "connectors": [
+      {
+        "ref": "J_BUS_IN",
+        "value": "CANFD_IN",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          84.5,
+          35.2
+        ],
+        "rot_deg": 90.0,
+        "nearest_edge": "OUTER_RIM",
+        "edge_dist_mm": 3.95,
+        "entry_vec": [
+          1.0,
+          0.0
+        ],
+        "outward_vec": [
+          0.954,
+          -0.3
+        ],
+        "dot": 0.954,
+        "ok": true,
+        "recommended_rot_deg": 90.0
+      },
+      {
+        "ref": "J_BUS_OUT",
+        "value": "CANFD_OUT",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          84.5,
+          45.5
+        ],
+        "rot_deg": 90.0,
+        "nearest_edge": "OUTER_RIM",
+        "edge_dist_mm": 5.57,
+        "entry_vec": [
+          1.0,
+          0.0
+        ],
+        "outward_vec": [
+          0.999,
+          -0.04
+        ],
+        "dot": 0.999,
+        "ok": true,
+        "recommended_rot_deg": 90.0
+      },
+      {
+        "ref": "J_PHASE_UVW",
+        "value": "MOTOR_UVW_24A",
+        "footprint": "TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",
+        "xy": [
+          41.92,
+          85.2
+        ],
+        "rot_deg": 0.0,
+        "nearest_edge": "OUTER_RIM",
+        "edge_dist_mm": 2.81,
+        "entry_vec": [
+          0.0,
+          1.0
+        ],
+        "outward_vec": [
+          -0.132,
+          0.991
+        ],
+        "dot": 0.991,
+        "ok": true,
+        "recommended_rot_deg": 0.0
+      },
       {
         "ref": "J_STATOR_NTC",
         "value": "RT_STATOR_103AT",
@@ -79,52 +151,6 @@
         "recommended_rot_deg": 180.0
       },
       {
-        "ref": "J_BUS_OUT",
-        "value": "CANFD_OUT",
-        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
-        "xy": [
-          84.5,
-          51.5
-        ],
-        "rot_deg": 90.0,
-        "nearest_edge": "OUTER_RIM",
-        "edge_dist_mm": 5.36,
-        "entry_vec": [
-          1.0,
-          0.0
-        ],
-        "outward_vec": [
-          0.993,
-          0.119
-        ],
-        "dot": 0.993,
-        "ok": true,
-        "recommended_rot_deg": 90.0
-      },
-      {
-        "ref": "J_BUS_IN",
-        "value": "CANFD_IN",
-        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
-        "xy": [
-          84.5,
-          39.5
-        ],
-        "rot_deg": 90.0,
-        "nearest_edge": "OUTER_RIM",
-        "edge_dist_mm": 4.93,
-        "entry_vec": [
-          1.0,
-          0.0
-        ],
-        "outward_vec": [
-          0.981,
-          -0.196
-        ],
-        "dot": 0.981,
-        "ok": true,
-        "recommended_rot_deg": 90.0
-      },
-      {
         "ref": "J_PWR_48V",
         "value": "48V_IN_24A",
         "footprint": "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
@@ -146,6 +172,52 @@
         "dot": 1.0,
         "ok": true,
         "recommended_rot_deg": -90.0
+      },
+      {
+        "ref": "J_BRAKE",
+        "value": "BRAKE_48V_2P",
+        "footprint": "JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal",
+        "xy": [
+          66.2,
+          15.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "OUTER_RIM",
+        "edge_dist_mm": 0.64,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.517,
+          -0.856
+        ],
+        "dot": 0.856,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
+      {
+        "ref": "J_ENC_EXT",
+        "value": "ENC_OUT_6P",
+        "footprint": "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",
+        "xy": [
+          84.5,
+          57.5
+        ],
+        "rot_deg": 90.0,
+        "nearest_edge": "OUTER_RIM",
+        "edge_dist_mm": 4.29,
+        "entry_vec": [
+          1.0,
+          0.0
+        ],
+        "outward_vec": [
+          0.963,
+          0.27
+        ],
+        "dot": 0.963,
+        "ok": true,
+        "recommended_rot_deg": 90.0
       }
     ],
     "failures": []
