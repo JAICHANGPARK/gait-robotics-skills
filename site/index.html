@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gait Robotics Full-Stack Suite</title>
-  <meta name="description" content="Open-source 28-skill agent suite for clinical gait rehabilitation robots and lightweight daily walking wearables with 93 visual assets, 1080p launch videos, and offline 3D demos." />
+  <meta name="description" content="Open-source 28-skill agent suite for clinical gait rehabilitation robots and lightweight daily walking wearables with complete engineering asset atlas, 1080p launch videos, and offline 3D demos." />
   <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,15 +20,16 @@
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="#robots" data-i18n="nav.robots">Robots</a>
+        <a href="#simulations" data-i18n="nav.simulations">Simulations</a>
         <a href="#hardware" data-i18n="nav.hardware">Hardware</a>
         <a href="#atlas" data-i18n="nav.atlas">Atlas</a>
         <a href="#skills" data-i18n="nav.skills">Skills</a>
         <a href="#docs" data-i18n="nav.docs">Docs</a>
       </nav>
-      <div class="segmented lang-switch" role="group" aria-label="Language selector">
-        <button type="button" class="seg-btn is-active" data-lang="en">EN</button>
-        <button type="button" class="seg-btn" data-lang="ko">한국어</button>
-      </div>
+      <label class="lang-picker">
+        <span class="sr-only" data-i18n="lang.label">Language</span>
+        <select id="langSelect" class="lang-select" aria-label="Language selector"></select>
+      </label>
     </div>
   </header>
 
@@ -37,12 +38,14 @@
       <div class="container hero-copy">
         <h1 data-i18n="hero.title">Build clinical gait robots from control law to silicon.</h1>
         <p class="hero-sub" data-i18n="hero.sub">Twenty-eight verified engineering skills uniting dynamics, HiLO personalization, CAD, 17-board KiCad PCBs, thermal protection, and medical compliance.</p>
-        <a class="btn-primary" href="#atlas" data-i18n="hero.cta">Browse all 96 assets and demos</a>
+        <a class="btn-primary" id="heroCta" href="#atlas" data-i18n="hero.cta">Browse all assets and demos</a>
       </div>
 
       <div class="container hero-stage">
         <div class="segmented stage-tabs" id="heroStageTabs" role="tablist" aria-label="Flagship video and simulation views">
           <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-stage="clinical" data-i18n="stage.clinical">Clinical rehab</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage="hmi3mode" data-i18n="stage.hmi3mode">3-mode HMI</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage="c99hil" data-i18n="stage.c99hil">MuJoCo × C99 HIL</button>
           <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage="video60" data-i18n="stage.video60">60s launch video</button>
           <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage="videoFull" data-i18n="stage.videoFull">Full keynote</button>
           <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage="myosuite" data-i18n="stage.myosuite">80-muscle twin</button>
@@ -64,7 +67,7 @@
       <div class="container">
         <div class="section-head">
           <h2 data-i18n="robots.title">Two reference robots ready to inspect</h2>
-          <p data-i18n="robots.sub">Switch across seven engineering views for both the 12-DOF clinical rehabilitation exoskeleton and the 2.44 kg daily walking hip wearable, then launch standalone offline 3D and gait demos.</p>
+          <p data-i18n="robots.sub">Switch across nine engineering views for both the 12-DOF clinical rehabilitation exoskeleton and the 2.44 kg daily walking hip wearable, then launch standalone offline 3D and gait demos.</p>
         </div>
 
         <div class="controls-row">
@@ -80,6 +83,8 @@
             <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="drawing" data-i18n="view.drawing">ISO drawing</button>
             <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="print3d" data-i18n="view.print3d">3DP plates</button>
             <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="assembly" data-i18n="view.assembly">Assembly</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="lego" data-i18n="view.lego">LEGO manual</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="hmi" data-i18n="view.hmi">HMI panel</button>
           </div>
         </div>
 
@@ -101,21 +106,10 @@
       <div class="container">
         <div class="section-head">
           <h2 data-i18n="sim.title">Verified biomechanics and field stress tests</h2>
-          <p data-i18n="sim.sub">Every control rule is stressed in 500 Hz physics simulations covering gait disorders, coronal perturbations, full-load motor telemetry, vision stairs, CAD enclosures, and forced-air cooling.</p>
+          <p data-i18n="sim.sub">Every control rule is stressed in 500 Hz physics simulations covering gait disorders, C99 HIL closed loops, coronal perturbations, full-load motor telemetry, vision stairs, CAD enclosures, and forced-air cooling.</p>
         </div>
 
-        <div class="segmented sim-tabs" id="simScenarioTabs" role="tablist" aria-label="Simulation scenarios">
-          <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-sim="disorders" data-i18n="sim.disorders">Before vs after</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-sim="fullload" data-i18n="sim.fullload">135 kg telemetry</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-sim="coronal" data-i18n="sim.coronal">Lateral sway</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-sim="treadmill" data-i18n="sim.treadmill">Treadmill BWS</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-sim="phri" data-i18n="sim.phri">Soft-tissue pHRI</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-sim="field" data-i18n="sim.field">Field compensations</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-sim="vision" data-i18n="sim.vision">RGB-D stairs</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-sim="parallel" data-i18n="sim.parallel">Parallel bars</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-sim="enclosure" data-i18n="sim.enclosure">Enclosure CAD</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-sim="airflow" data-i18n="sim.airflow">Thermal CFD</button>
-        </div>
+        <div class="segmented sim-tabs" id="simScenarioTabs" role="tablist" aria-label="Simulation scenarios"></div>
 
         <div class="sim-layout">
           <button type="button" class="visual-trigger sim-media" id="simZoomBtn" aria-label="Inspect full-resolution simulation">
@@ -134,7 +128,7 @@
       <div class="container">
         <div class="section-head">
           <h2 data-i18n="hw.title">Production PCBs with per-board thermal interlocks</h2>
-          <p data-i18n="hw.sub">All seven KiCad 10 and Kelvin boards pass zero-error DRC and ERC, paired with board-level NTC, TMP117, and TMP1075 temperature monitoring and 3D cable thermal redesigns.</p>
+          <p data-i18n="hw.sub">All seven KiCad 10 and Kelvin boards pass zero-error DRC and ERC, paired with board-level NTC, TMP117, and TMP1075 temperature monitoring, official IEEE clock/crystal circuits, and unified real-time telemetry.</p>
         </div>
 
         <div class="pcb-gallery">
@@ -148,7 +142,7 @@
             <button type="button" class="tile-btn" data-open-asset="assets/exo_pelvic_hub_8l_kelvin_studio-hero.png" aria-label="Zoom PelvicHub-8L studio render">
               <img src="./assets/exo_pelvic_hub_8l_kelvin_studio-hero.png" alt="PelvicHub-8L studio PCB render" loading="lazy" decoding="async" />
             </button>
-            <figcaption data-i18n="hw.cap.hub">PelvicHub-8L central power, STO latch, STM32H7, BLE 6.0, and dual TMP117 skin interlocks.</figcaption>
+            <figcaption data-i18n="hw.cap.hub">PelvicHub-8L central power, STO latch, STM32H7, LAN9252, and dual TMP117 skin interlocks.</figcaption>
           </figure>
           <figure class="pcb-tile">
             <button type="button" class="tile-btn" data-open-asset="assets/exo_joint_ring_6l_kelvin_studio-hero.png" aria-label="Zoom JointRing-6L studio render">
@@ -167,6 +161,18 @@
               <img src="./assets/EXO_GW1_Backpack_Case_Thermal_IO_Redesign.png" alt="EXO-12DOF and GaitLite-W1 backpack case thermal IO redesign" loading="lazy" decoding="async" />
             </button>
             <figcaption data-i18n="hw.cap.case">Backpack enclosure thermal exhaust, waterproof I/O ports, USB-C PD, and storage bay redesign.</figcaption>
+          </figure>
+          <figure class="pcb-tile">
+            <button type="button" class="tile-btn" data-open-asset="assets/unified_control_room_and_motor_thermal.png" aria-label="Zoom unified real-time control room and motor thermal dashboard">
+              <img src="./assets/unified_control_room_and_motor_thermal.png" alt="Unified real-time control room and 6-node Cauer motor thermal dashboard" loading="lazy" decoding="async" />
+            </button>
+            <figcaption data-i18n="hw.cap.ctrlroom">Zero-overhead real-time control room (CAN-FD sniffer, LAN9252 DMA, RTT, microSD) and 6-node Cauer motor thermal curves.</figcaption>
+          </figure>
+          <figure class="pcb-tile">
+            <button type="button" class="tile-btn" data-open-asset="assets/mcu_clock_crystal_circuits_rev46.png" aria-label="Zoom Rev 4.6 official MCU clock and crystal circuits">
+              <img src="./assets/mcu_clock_crystal_circuits_rev46.png" alt="Rev 4.6 official MCU clock and crystal circuits" loading="lazy" decoding="async" />
+            </button>
+            <figcaption data-i18n="hw.cap.clocks">Rev 4.6 official MCU clock, HSE/LSE crystal load-capacitor sizing, and IEEE-verified pinout circuits across 7 boards.</figcaption>
           </figure>
         </div>
 
@@ -207,12 +213,13 @@
       <div class="container">
         <div class="section-head">
           <h2 data-i18n="atlas.title">Complete engineering asset atlas</h2>
-          <p data-i18n="atlas.sub">Browse every simulation GIF, CAD and ISO 128 fabrication drawing, 3DP build plate, KiCad schematic, 3D power harness map, verification dashboard, 1080p launch video, and offline HTML demo. Click any item to inspect full resolution.</p>
+          <p data-i18n="atlas.sub">Every simulation GIF, CAD and ISO 128 fabrication drawing, LEGO assembly manual, 3DP build plate, KiCad schematic, 3D power harness map, verification dashboard, 1080p launch video, and offline HTML demo — auto-indexed directly from the repository.</p>
         </div>
 
         <div class="atlas-toolbar">
           <div class="segmented atlas-tabs" id="atlasCategoryTabs" role="tablist" aria-label="Asset atlas categories">
-            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-cat="featured" data-i18n="cat.featured">Featured</button>
+            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-cat="all" data-i18n="cat.all">All</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cat="featured" data-i18n="cat.featured">Featured</button>
             <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cat="gifs" data-i18n="cat.gifs">Simulations</button>
             <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cat="cad" data-i18n="cat.cad">CAD and ISO</button>
             <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cat="pcb" data-i18n="cat.pcb">PCB and EDA</button>
@@ -222,7 +229,7 @@
           </div>
           <label class="search-field">
             <span class="sr-only" data-i18n="atlas.searchLabel">Search all assets</span>
-            <input type="search" id="atlasSearchInput" placeholder="Search assets (ISO, 3DP, BMS...)" autocomplete="off" />
+            <input type="search" id="atlasSearchInput" placeholder="Search assets (ISO, 3DP, LEGO, BMS...)" autocomplete="off" />
           </label>
         </div>
 
@@ -325,12 +332,15 @@
         <div class="lightbox-nav">
           <button type="button" class="lightbox-btn" id="lightboxPrevBtn" data-i18n="lb.prev">Previous</button>
           <button type="button" class="lightbox-btn" id="lightboxNextBtn" data-i18n="lb.next">Next</button>
+          <span class="lightbox-counter" id="lightboxCounter"></span>
         </div>
         <a id="lightboxOpenRaw" href="#" target="_blank" rel="noopener noreferrer" data-i18n="lb.open">Open full file</a>
       </div>
     </div>
   </dialog>
 
+  <script src="./assets_manifest.js"></script>
+  <script src="./i18n.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
