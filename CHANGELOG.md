@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.46.0] - 2026-12-27
+
+### Added & Fixed — Dynamics Audit, 3-DOF Hybrid GRF/Impact/`SE(3)`, VHIP-Flywheel, Joseph EKF & DARE LQR (`docs/21`)
+- **Priority-1 Audited Fixes:**
+  - [`active_leg_dynamics_ctc.py`](skills/gait-robot-active-control-software/scripts/active_leg_dynamics_ctc.py): Unified default REP-103 knee-flexion sign (`knee_flexion_positive=True`, $\theta_2=q_1-q_2$), added reflected rotor inertias ($N_i^2 J_{mi}$), stance foot Jacobian $J^T F_{\text{GRF}}$, and `step_rk4()`.
+  - [`complete_sci_fullbody_sim.py`](skills/gait-robotics-algorithms/scripts/complete_sci_fullbody_sim.py): Tightened single-support coronal ZMP bounds from double-stance width to true single-foot width (`[side_y - foot_half_y, side_y + foot_half_y]`, `zmp_y_violations == 0`).
+  - [`mujoco_gait_sim.py`](skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py): Fixed unreachable dead code after `return` for `asymmetric_weight_shift` metrics.
+  - [`urdf_mjcf_exporter.py`](skills/gait-robot-design-blender/scripts/urdf_mjcf_exporter.py): Replaced fixed `armature="0.02"` with mode-specific reflected rotor inertia (`0.0050` QDD / `0.0350` clinical SCI).
+  - [`dob_and_eso_observer.py`](skills/gait-robot-active-control-software/scripts/dob_and_eso_observer.py): Added bilinear Tustin DOB (`step_tustin`) and RK4 3rd-order ESO (`step_rk4`).
+  - [`actuator_sizing.py`](skills/gait-robot-design-blender/scripts/actuator_sizing.py): Added rotor acceleration torque (`J_m * N * |qdd_peak|`), `evaluate_regenerative_torque()`, and optional PMSM $d$-$q$ voltage ellipse.
+- **Priority-2 New Pure-Stdlib Dynamics & Textbook Foundations (`@sarthakforges` + 4 Classics):**
+  - Added [`hybrid_leg_3dof_and_se3_dynamics.py`](skills/gait-robot-active-control-software/scripts/hybrid_leg_3dof_and_se3_dynamics.py) (`SO(3)`/`SE(3)` PoE & Spatial Jacobian, 3-DOF REP-103 leg with skew-symmetric $\dot{M}-2C$ & RK4 energy conservation, 5-DOF HZD heel-strike inelastic impact map $\Delta_{\dot{q}}$, coupled 2-DOF zero-heap C++20/C99 codegen; `7/7` tests PASS incl. live `clang++`/`clang` `-Werror`).
+  - Upgraded [`balance_and_mpc.py`](skills/gait-robotics-algorithms/scripts/balance_and_mpc.py) with VHIP & Flywheel-LIPM generalized ZMP / DCM (`compute_generalized_zmp`, `compute_vhip_omega`, `compute_vhip_dcm`).
+  - Added [`ekf_and_state_space_control.py`](skills/gait-robotics-algorithms/scripts/ekf_and_state_space_control.py) (Joseph-form EKF with Mahalanobis gating + discrete controllability/DARE LQR/spectral-radius stability; `6/6` tests PASS).
+- Added [`docs/21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md`](docs/21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md) crosswalk and updated `docs/README.md`, `docs/18`, and both `SKILL.md` files.
+
+---
+
 ## [1.45.0] - 2026-12-27
 
 ### Changed — Standardized Python Execution on `uv` Across All 26 Skills, Rules, Docs & CI
