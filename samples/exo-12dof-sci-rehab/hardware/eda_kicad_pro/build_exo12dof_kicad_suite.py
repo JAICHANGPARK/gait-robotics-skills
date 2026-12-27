@@ -304,7 +304,7 @@ def build_pelvic_hub_8l():
                     "77": "MCU_LED_STAT", "78": "MCU_LED_FLT", "79": "SW_ARM_N", "80": "BRK_STAT",
                     "85": "TEMP_ALERT_N",
                     "86": "BTN_STAND_N", "87": "BTN_WALK_N", "88": "BTN_SIT_N",
-                    "90": "BTN_PAUSE_N", "91": "MCU_HMI_LED",
+                    "90": "BTN_PAUSE_N", "91": "MCU_HMI_LED", "92": "CUFF_BUCKLE_SW",
                     "33": "SD_CLK", "34": "SD_CMD", "35": "SD_D0", "36": "SD_D1",
                     "37": "SD_D2", "38": "SD_D3", "39": "SD_CD_N",
                     "51": "FRAM_SCK", "52": "FRAM_MISO", "53": "FRAM_MOSI", "54": "FRAM_CS_N",
@@ -431,6 +431,14 @@ def build_pelvic_hub_8l():
                     "4": "BTN_STAND_R", "5": "BTN_WALK_R", "6": "BTN_SIT_R", "7": "BTN_PAUSE_R",
                     "8": "HMI_LED_EXT", "MP": "GND",
                 })
+    # Rev 6.3 (docs/32): Outward 5-Pin Cuff-Fit FSR (I2C) + Buckle Switch (PB6 pin 92) Port w/ ESD + Pull-up + Debounce
+    kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM05B-GHS-TB_1x05-1MP_P1.25mm_Horizontal",
+                "J_CUFF_FIT", "CUFF_FIT_5P", 68.2, 4.2, rot_deg=180.0, pad_nets={
+                    "1": "3V3_DIG", "2": "GND", "3": "I2C_MAG_SCL", "4": "I2C_MAG_SDA", "5": "CUFF_BUCKLE_SW", "MP": "GND",
+                })
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_CUFF_PU", "10k", 62.5, 9.2, rot_deg=0.0, pad_nets={"1": "3V3_DIG", "2": "CUFF_BUCKLE_SW"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_CUFF", "100nF", 62.5, 11.2, rot_deg=0.0, pad_nets={"1": "CUFF_BUCKLE_SW", "2": "GND"})
+    kb.place_fp(board, nm, "Diode_SMD.pretty", "D_SOD-323", "D_CUFF_ESD", "TVS_5V", 62.2, 13.8, rot_deg=0.0, pad_nets={"1": "CUFF_BUCKLE_SW", "2": "GND"})
     kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "SOT-23-6",
                 "D_HMI_ESD", "USBLC6-4SC6", 70.5, 85.0, pad_nets={
                     "1": "BTN_STAND_R", "2": "GND", "3": "BTN_WALK_R",
@@ -832,6 +840,13 @@ def build_foot_grf_4l():
         kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", f"R_LC{i}N", "100R", x + 2.0, 10.2, pad_nets={"1": f"LC{i}_NR", "2": f"LC{i}_N"})
         kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", f"C_LC{i}", "10nF", x, 12.2, pad_nets={"1": f"LC{i}_P", "2": f"LC{i}_N"})
         kb.place_fp(board, nm, "Diode_SMD.pretty", "D_SOD-323", f"D_ESD{i}", "TVS_5V", x + 6.0, 10.8, rot_deg=90.0, pad_nets={"1": f"LC{i}_PR", "2": "GND"})
+    # Rev 6.3 (docs/33): In-Shoe Heel-Cup Seated Pressure Sensor Port (PB0 / ADC1_IN15 pin 18) w/ 10k PD + 100nF + ESD
+    kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal", "J_HEEL_CUP", "HEEL_CUP_2P", 77.5, 4.2, rot_deg=180.0, pad_nets={
+        "1": "3V3_DIG", "2": "HEEL_CUP_ADC", "MP": "GND",
+    })
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_HEEL_PD", "10k", 76.2, 9.8, pad_nets={"1": "HEEL_CUP_ADC", "2": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_HEEL", "100nF", 79.4, 9.8, pad_nets={"1": "HEEL_CUP_ADC", "2": "GND"})
+    kb.place_fp(board, nm, "Diode_SMD.pretty", "D_SOD-323", "D_HEEL_ESD", "TVS_5V", 82.8, 10.8, rot_deg=90.0, pad_nets={"1": "HEEL_CUP_ADC", "2": "GND"})
 
     # ADS1256 (EXACT TI SBAS288 SSOP-28 5.3x10.2mm, NO EPAD! SYNC=14, RST=15, DVDD=16, DGND=17, XTAL2=18, XTAL1=19, CS=20, DRDY=21, DOUT=22, DIN=23, SCLK=24)
     kb.place_fp(board, nm, "Package_SO.pretty", "SSOP-28_5.3x10.2mm_P0.65mm",
@@ -878,7 +893,7 @@ def build_foot_grf_4l():
                     "1": "3V3_DIG", "2": "MCU_OSC_IN", "3": "MCU_OSC_OUT_IC", "4": "NRST", "5": "ADC_DRDY",
                     "6": "SPI_SCK", "7": "SPI_MISO", "8": "SPI_MOSI", "9": "ADC_CS_B", "10": "IMU_CS",
                     "11": "ADC_RST", "12": "ADC_SYNC", "13": "STO_MON", "14": "GND", "15": "VDDA",
-                    "16": "GND", "17": "3V3_DIG", "21": "CAN_RX", "22": "CAN_TX",
+                    "16": "GND", "17": "3V3_DIG", "18": "HEEL_CUP_ADC", "21": "CAN_RX", "22": "CAN_TX",
                     "23": "SWDIO", "24": "SWCLK", "31": "BOOT0", "32": "GND", "33": "GND",
                 })
     kb.place_fp(board, nm, "Inductor_SMD.pretty", "L_0603_1608Metric", "FB_VDDA", "600R", 54.0, 34.0, pad_nets={"1": "3V3_DIG", "2": "VDDA"})

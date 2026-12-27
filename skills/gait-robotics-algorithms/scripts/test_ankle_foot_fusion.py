@@ -137,6 +137,91 @@ class TestAnkleFootTripleFusion(unittest.TestCase):
         )
         self.assertTrue(res_lift["in_shoe_heel_lift_warn"])
 
+    def test_chatter_wire_fault_triggers_upper_leg_fallback(self) -> None:
+        aware = AnkleFootTripleFusion(paralytic_shoe_mode=True)
+        res = None
+        for i in range(6):
+            g_val = 90.0 if (i % 2 == 0) else 0.0  # 360 N <-> 0 N frayed wire chatter
+            res = aware.update(
+                AnkleSensorFrame(
+                    g_val, g_val, g_val, g_val,
+                    0.1, 9.81, 0.0, 0.0, 0.0, 0.0, toe_height_m=0.0,
+                    hip_torque_nm=60.0, knee_torque_nm=35.0,
+                    shank_gyro_y_rad_s=0.1, fk_foot_delta_z_m=0.0,
+                )
+            )
+        assert res is not None
+        self.assertTrue(res["fsr_chatter_fault"])
+        self.assertTrue(res["sensorless_fallback_active"])
+        self.assertTrue(res["hmi_foot_fault_alert"])
+        self.assertAlmostEqual(res["recommended_speed_scale"], 0.75)
+        self.assertTrue(res["in_contact"])
+
+    def test_stuck_value_fault_triggers_upper_leg_fallback(self) -> None:
+        aware = AnkleFootTripleFusion(paralytic_shoe_mode=True)
+        res = None
+        for _ in range(42):
+            res = aware.update(
+                AnkleSensorFrame(
+                    30.0, 30.0, 30.0, 30.0,  # Frozen 120 N while shank moves!
+                    1.2, 9.81, 0.0, 0.0, 0.0, 0.0, toe_height_m=0.06,
+                    hip_torque_nm=6.0, knee_torque_nm=5.0,
+                    shank_gyro_y_rad_s=1.2, fk_foot_delta_z_m=0.065,
+                )
+            )
+        assert res is not None
+        self.assertTrue(res["fsr_stuck_fault"])
+        self.assertTrue(res["sensorless_fallback_active"])
+        self.assertFalse(res["in_contact"])
+
+    def test_zero_foot_sensor_disabled_mode_tracks_stance_and_swing(self) -> None:
+        aware = AnkleFootTripleFusion(paralytic_shoe_mode=True)
+        st = aware.update(
+            AnkleSensorFrame(
+                0.0, 0.0, 0.0, 0.0, 0.05, 9.81, 0.0, 0.0, 0.0, 0.0,
+                hip_torque_nm=65.0, knee_torque_nm=40.0,
+                shank_gyro_y_rad_s=0.1, fk_foot_delta_z_m=0.002,
+                foot_sensor_disabled=True,
+            )
+        )
+        self.assertTrue(st["sensorless_fallback_active"])
+        self.assertFalse(st["hmi_foot_fault_alert"])
+        self.assertFalse(st["in_shoe_heel_lift_warn"])
+        self.assertAlmostEqual(st["recommended_speed_scale"], 1.0)
+        self.assertTrue(st["in_contact"])
+
+        sw = aware.update(
+            AnkleSensorFrame(
+                0.0, 0.0, 0.0, 0.0, 1.5, 9.81, 0.0, 0.0, 0.0, 0.0,
+                hip_torque_nm=8.0, knee_torque_nm=6.0,
+                shank_gyro_y_rad_s=1.4, fk_foot_delta_z_m=0.075,
+                foot_sensor_disabled=True,
+            )
+        )
+        self.assertFalse(sw["in_contact"])
+        self.assertEqual(sw["phase"], "SWING")
+
+    def test_midwalk_open_circuit_switches_cleanly_to_upper_leg(self) -> None:
+        aware = AnkleFootTripleFusion(paralytic_shoe_mode=True)
+        for _ in range(5):
+            aware.update(
+                AnkleSensorFrame(
+                    0.0, 0.0, 0.0, 0.0, 0.1, 12.0, 0.0, 0.0, 0.0, 10.0, toe_height_m=0.0,
+                    hip_torque_nm=70.0, knee_torque_nm=42.0,
+                    shank_gyro_y_rad_s=0.1, fk_foot_delta_z_m=0.0,
+                )
+            )
+        res = aware.update(
+            AnkleSensorFrame(
+                0.0, 0.0, 0.0, 0.0, 0.1, 9.81, 0.0, 0.0, 0.0, 10.0, toe_height_m=0.0,
+                hip_torque_nm=70.0, knee_torque_nm=42.0,
+                shank_gyro_y_rad_s=0.1, fk_foot_delta_z_m=0.0,
+            )
+        )
+        self.assertIn("fsr", res["faulted_sensors"])
+        self.assertTrue(res["sensorless_fallback_active"])
+        self.assertTrue(res["in_contact"])
+
 
 if __name__ == "__main__":
     unittest.main()

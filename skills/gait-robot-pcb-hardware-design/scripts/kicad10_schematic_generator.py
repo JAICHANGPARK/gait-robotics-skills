@@ -143,19 +143,19 @@ def classify_block(comp: Dict[str, Any]) -> str:
         return "THERMAL_MON"
     if any(k in r for k in ("U_FRAM", "U_NAND", "C_FRAM", "C_NAND", "C_SD", "R_SD", "R_FRAM", "R_NAND", "R_MEM", "D_SD_ESD", "J_SD")):
         return "STORAGE_MEM"
-    if any(k in r for k in ("F_", "D_TVS", "D_CHG_TVS", "D_USB", "D_ESD", "D_PWR_TVS", "C_ELEC", "C_48", "C_VBUS", "C_IN", "R_CC", "R_V48", "C_V48", "R_VBAT", "C_VBAT", "C_CHG_V", "R_CHG_V", "R_BMS_SHUNT", "J_BAT", "J_USBC", "J_AC", "J_CHG", "J_CELL", "J_PACK", "R_PCHG", "Q_PCHG", "R_CHGLK", "C_CHGLK")):
+    if any(k in r for k in ("F_", "D_TVS", "D_CHG_TVS", "D_USB", "D_ESD", "D_PWR_TVS", "C_ELEC", "C_48", "C_VBUS", "C_USB_IN", "Q_VBUS_SW", "C_IN", "R_CC", "R_V48", "C_V48", "R_VBAT", "C_VBAT", "C_CHG_V", "R_CHG_V", "R_BMS_SHUNT", "J_BAT", "J_USBC", "J_AC", "J_CHG", "J_CELL", "J_PACK", "R_PCHG", "Q_PCHG", "R_CHGLK", "C_CHGLK")):
         return "POWER_PROT"
     if any(k in r for k in ("U_BMS", "U_GAUGE", "Q_DSG", "Q_REG0", "Q_VEN", "D_Z_", "R_VC", "C_VC", "C_CP1", "R_REG0", "C_REG1", "C_REGIN", "C_REG25", "R_SRP", "R_SRN", "C_SR", "R_ALERT", "R_VDIV", "C_GAUGE", "D_I2C", "J_BAL", "J_NTC", "J_BMS")):
         return "BMS_MONITOR"
-    if any(k in r for k in ("U_PD", "R_PD", "C_PD", "U_CHG", "Q_CHG", "L_CHG", "D_BTST", "D_STAT", "R_STAT", "C_DRVSUP", "R_ACUV", "C_ACSNS", "C_BATSNS", "R_CG", "R_AC_", "R_BAT_", "R_CHG", "R_ICHG", "R_ILIM", "R_TS", "C_REGN", "C_BT", "U_5V", "L_5V", "D_5V", "C_5V", "FB_5V_PI", "C_BUCK", "R_FB", "R_COMP", "C_COMP", "C_SS", "R_EN", "R_RON", "R_UVLO", "C_BST", "C_VCC", "U_3V3", "C_3V3")):
+    if any(k in r for k in ("U_PD", "R_PD", "C_PD", "U_CHG", "Q_CHG", "L_CHG", "D_BTST", "D_STAT", "R_STAT", "C_DRVSUP", "R_ACUV", "C_ACSNS", "C_BATSNS", "R_CG", "R_AC_", "R_BAT_", "R_CHG", "R_ICHG", "R_ILIM", "R_TS", "C_REGN", "C_BT", "U_5V", "L_5V", "D_5V", "C_5V", "FB_5V_PI", "C_BUCK", "R_FB", "R_COMP", "C_COMP", "C_SS", "R_EN", "R_RON", "R_UVLO", "C_BST", "C_VCC", "U_3V3", "L_3V3", "C_3V3", "R_3V3_EN", "R_3V3_FB", "R_PGOOD", "R_FSW", "R_LD")):
         return "REG_CHARGER"
     if any(k in r for k in ("U_RF", "U_RFLDO", "C_RF", "R_RF", "J_ANT")):
         return "BLE_RF"
-    if any(k in r for k in ("U_IMU", "U_MAG", "U_1V8", "C_IMU", "C_IM", "C_1V8", "C_BMM", "C_MVDD", "C_CRST", "R_SDA", "R_SCL", "U_ENC", "C_ENC", "U_ADC", "U_VREF", "C_VR", "C_VREF_NR", "R_VREF_ESR", "R_DRDY", "Y_ADC", "C_AX", "R_AX_EXT", "R_ADC", "FB_AVDD", "C_AV", "C_DV", "R_LC", "C_LC", "J_LC")):
+    if any(k in r for k in ("U_IMU", "U_MAG", "U_1V8", "C_IMU", "C_IM", "C_1V8", "C_BMM", "C_MVDD", "C_CRST", "R_SDA", "R_SCL", "U_ENC", "C_ENC", "U_ADC", "U_VREF", "C_VR", "C_VREF_NR", "R_VREF_ESR", "R_DRDY", "Y_ADC", "C_AX", "R_AX_EXT", "R_ADC", "FB_AVDD", "C_AV", "C_DV", "R_LC", "C_LC", "J_LC", "J_HEEL_CUP", "R_HEEL", "C_HEEL", "D_HEEL", "J_CUFF_FIT", "R_CUFF", "C_CUFF", "D_CUFF")):
         return "SENSORS"
     if any(k in r for k in ("U_DRV", "C_DRV_VREF", "Q_HA", "Q_LA", "Q_HB", "Q_LB", "Q_HC", "Q_LC", "R_G", "R_GS", "R_SH", "R_CS", "C_CS", "R_SO_", "C_SO_", "C_VM", "C_CP", "C_VCP", "C_VGLS", "C_DVDD", "C_AVDD", "C_BK", "R_BK_", "R_NFLT", "R_DRV", "J_MOT", "J_PHASE", "J_BRAKE", "J_ENC_EXT")):
         return "MOTOR_DRV"
-    if r.startswith(("SW_", "TP_", "Q_PWR")) or any(k in r for k in ("LED", "R_LED", "R_SW", "R_PU", "R_SR", "R_PWR", "D_SW", "D_HMI", "R_HPU", "R_HSR", "R_HLED", "C_HDB", "C_DB", "C_SW", "R_STO", "C_STO", "J_HMI", "J_ESTOP")):
+    if r.startswith(("SW_", "TP_", "Q_PWR")) or any(k in r for k in ("LED", "R_LED", "R_SW", "R_PU", "R_SR", "R_PWR", "D_SW", "D_HMI", "D_STO_AND", "D_STO_OR", "R_HPU", "R_HSR", "R_HLED", "C_HDB", "C_DB", "C_SW", "R_STO", "C_STO", "J_HMI", "J_ESTOP")):
         return "HMI_UI"
     if any(k in r for k in ("U_MCU", "U_H7", "U_ECAT", "U_EE", "C_EE", "R_EE", "R_E2PSIZE", "R_ECAT_RST", "C_ECAT_RST", "C_MCU", "C_M1", "C_M2", "C_H", "C_EC", "C_VCAP", "C_VDDCR", "R_BIAS", "R_ETH", "C_ETH", "Y1", "Y_8", "Y_LSE", "Y_MCU", "Y_ECAT", "C_X", "C_LSE", "C_MX", "C_EX", "R_OSC_EXT", "R_MX_EXT", "R_EX_EXT", "FB_VDDA", "C_VDDA", "R_SPI", "R_SER", "R_BLE")):
         return "MCU_CORE"

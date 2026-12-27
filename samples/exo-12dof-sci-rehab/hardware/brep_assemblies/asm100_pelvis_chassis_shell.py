@@ -501,5 +501,29 @@ for sx in (-1, 1):
             Box(12.0, 11.4, 34.4, align=(Align.CENTER, Align.CENTER, Align.CENTER))
     add_part(dpost.part, f"PEL_126B_Internal_Gusset_{side}", C_STEEL)
 
+# 10. Rev 6.3 IP54 Splash-Labyrinth Baffles + Hydrophobic ePTFE Vent Membranes (PEL-127, L/R)
+#     Mounted cleanly on interior face of louver wall (Y=-131.5..-133.5, clear of battery/PCB).
+for side, cx_v, w_v, zc_v, h_v in [
+    ("L", -56.0, 74.0, -6.0, 68.0),
+    ("R", 56.0, 62.0, -38.0, 50.0),
+]:
+    with BuildPart() as baf:
+        with Locations((cx_v, -132.4, zc_v)):
+            Box(w_v, 1.8, h_v, align=(Align.CENTER, Align.CENTER, Align.CENTER))
+    add_part(baf.part, f"PEL_127_IP54_Baffle_ePTFE_Vent_{side}", C_ALU_DARK)
+
+# 11. Rev 6.3 Battery-to-Lumbar Ceramic-Mica Thermal Barrier (PEL-128, IEC 62133-2)
+#     Positioned cleanly between PEL_106 collar (Y=-52.8) and PEL_115 battery front face (Y=-54.0).
+with BuildPart() as thbar:
+    with Locations((-68.0, -53.4, 0.0)):
+        Box(122.0, 1.0, 190.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
+add_part(thbar.part, "PEL_128_Battery_Lumbar_Thermal_Barrier", C_YELLOW)
+
+# 12. Rev 6.3 Directed Rear-Bottom Battery Pressure-Relief Vent Cap (PEL-129, away from patient back!)
+with BuildPart() as rvent:
+    with Locations((-68.0, -142.2, -96.0)):
+        Cylinder(9.5, 3.2, rotation=(90, 0, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
+add_part(rvent.part, "PEL_129_Battery_Rear_Relief_Vent", C_RED)
+
 result = Compound(children=solids)
 print(f"ASM-100 Pelvis chassis total real B-Rep solids: {len(solids)}")

@@ -1,0 +1,41 @@
+{
+  "c99_header": "samples/exo-12dof-sci-rehab/software/paralytic_shoe_foot_contact.h",
+  "physics": {
+    "total_model_mass_kg": 93.36,
+    "mean_pelvis_z_m": 0.926,
+    "chatter_start_s": 4.0,
+    "snap_start_s": 4.5,
+    "post_fault_ticks": 2499
+  },
+  "conditions": [
+    {
+      "mode": "BARE_SCI",
+      "mean_pelvis_z_m": 0.592
+    },
+    {
+      "mode": "LEGACY_NO_FALLBACK",
+      "post_fault_accuracy_pct": 80.11,
+      "chatter_detected": false,
+      "recommended_speed_scale": 1.0
+    },
+    {
+      "mode": "UPPER_LEG_SENSORLESS_FALLBACK",
+      "post_fault_accuracy_pct": 96.0,
+      "chatter_detected": true,
+      "detect_latency_ms": 8.0,
+      "recommended_speed_scale": 0.75,
+      "faulted_sensors": [
+        "fsr",
+        "imu_enc",
+        "motor"
+      ]
+    }
+  ],
+  "gif": {
+    "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_myosuite_80m_foot_sensor_failure_fallback.gif",
+    "sheet_path": "/var/folders/5f/5cdjr19d76sf4j511p_vt90r0000gn/T/check_myosuite_foot_sensor_failure_fallback.png",
+    "frames": 58,
+    "duration_ms": 120,
+    "size_kb": 3811.5
+  }
+}

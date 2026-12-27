@@ -381,6 +381,18 @@ def build_asm500():
             with Locations((lx, ly, lz)):
                 Cylinder(8.2, 5.8, align=(Align.CENTER, Align.CENTER, Align.MIN))
         add_part(lc.part, f"FT_504_GRF_LoadCell_{nm}", C_BRASS)
+        # Rev 6.3: Ti-6Al-4V Mechanical Overload Stopper Ring (0.25 mm gap under 150% rated load!)
+        with BuildPart() as ostop:
+            with Locations((lx, ly, lz)):
+                Cylinder(9.4, 5.55, align=(Align.CENTER, Align.CENTER, Align.MIN))
+                Cylinder(8.5, 5.65, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)
+        add_part(ostop.part, f"FT_504B_Overload_Stop_{nm}", C_TI)
+
+    # Rev 6.3 (docs/33): In-Shoe Heel-Cup Seated Pressure Sensor (1.5 kPa heel-lift warning!)
+    with BuildPart() as hfsr:
+        with Locations((0.0, -30.0, 22.9)):
+            Cylinder(9.0, 1.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    add_part(hfsr.part, "FT_512_HeelCup_Seated_FSR", C_ORANGE)
 
     # ------------------------------------------------------------------
     # 7. Full-Length Ergonomic ISO 10993 EVA + Poron Footbed (Z = r(Y)+17.0..22.8)

@@ -31,12 +31,23 @@ class TestMyoSuiteCuffSlipInterlock(unittest.TestCase):
         self.assertFalse(fsm.try_start(28.0, True))
         self.assertTrue(fsm.fault_mask & ci.CUFF_FAULT_OVERPRESSURE)
 
-        self.assertFalse(fsm.try_start(5.0, False))
+        self.assertFalse(fsm.try_start(3.8, False))
         self.assertTrue(fsm.fault_mask & ci.CUFF_FAULT_BUCKLE_OPEN)
 
-        self.assertTrue(fsm.try_start(5.2, True))
+        # Static standing fit target (2.5 - 4.2 kPa <= 32 mmHg Landis limit)
+        self.assertTrue(fsm.try_start(3.6, True))
         self.assertEqual(fsm.state, ci.CUFF_STATE_READY_WALK)
         self.assertEqual(fsm.hmi_amber_alert, 0)
+
+    def test_static_pressure_relief_alert_after_1800s(self) -> None:
+        fsm = ci.CuffFitSafetyInterlock()
+        self.assertTrue(fsm.try_start(3.6, True))
+        for _ in range(180):
+            fsm.step(10.0, 5.5, True, 10.0, 10.0, 5.0)
+        self.assertTrue(fsm.fault_mask & ci.CUFF_WARN_PRESSURE_RELIEF)
+        self.assertEqual(fsm.state, ci.CUFF_STATE_SOFT_WARN)
+        self.assertLessEqual(fsm.torque_scale, 1.0)
+        self.assertEqual(fsm.hmi_amber_alert, 1)
 
     def test_midwalk_slip_triggers_safe_hold_without_torque_boost(self) -> None:
         fsm = ci.CuffFitSafetyInterlock()

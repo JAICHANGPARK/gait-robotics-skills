@@ -34,10 +34,12 @@ DEFAULT_OUT_DASH = REPO_ROOT / "assets" / "myosuite_80m_cuff_slip_interlock_dash
 DEFAULT_OUT_JSON = REPO_ROOT / "samples" / "exo-12dof-sci-rehab" / "sim" / "myosuite_80m_cuff_slip_interlock_report.json"
 DEFAULT_OUT_SHEET = pathlib.Path(tempfile.gettempdir()) / "check_myosuite_cuff_slip_interlock.png"
 
-CUFF_FSR_MIN_KPA = 3.0
+CUFF_FSR_MIN_KPA = 2.5
+CUFF_FSR_STATIC_MAX_KPA = 4.2
 CUFF_FSR_MAX_KPA = 25.0
-CUFF_FSR_CLEAR_MIN_KPA = 4.0
+CUFF_FSR_CLEAR_MIN_KPA = 2.8
 CUFF_FSR_CLEAR_MAX_KPA = 20.0
+CUFF_STATIC_RELIEF_S = 1800.0
 CUFF_SLIP_WARN_DEG = 6.0
 CUFF_SLIP_FAULT_DEG = 8.0
 CUFF_SLIP_CLEAR_DEG = 3.0
@@ -58,6 +60,7 @@ CUFF_FAULT_OVERPRESSURE = 1 << 1
 CUFF_FAULT_BUCKLE_OPEN = 1 << 2
 CUFF_FAULT_ANGLE_SLIP = 1 << 3
 CUFF_FAULT_LINEAR_SLIP = 1 << 4
+CUFF_WARN_PRESSURE_RELIEF = 1 << 5
 
 FAULT_TIME_S = 3.60
 
@@ -76,6 +79,7 @@ class CuffFitSafetyInterlock:
     fault_mask: int = CUFF_FAULT_NONE
     fault_timer_s: float = 0.0
     clear_timer_s: float = 0.0
+    static_overpressure_timer_s: float = 0.0
     gait_speed_scale: float = 0.0
     torque_scale: float = 1.0
     hmi_amber_alert: int = 0
@@ -125,6 +129,12 @@ class CuffFitSafetyInterlock:
             mask |= CUFF_FAULT_ANGLE_SLIP
         if drift_mm > CUFF_DRIFT_FAULT_MM:
             mask |= CUFF_FAULT_LINEAR_SLIP
+        if fsr_kpa > CUFF_FSR_STATIC_MAX_KPA:
+            self.static_overpressure_timer_s += dt_s
+            if self.static_overpressure_timer_s >= CUFF_STATIC_RELIEF_S:
+                mask |= CUFF_WARN_PRESSURE_RELIEF
+        else:
+            self.static_overpressure_timer_s = 0.0
         self.fault_mask = mask
 
         if self.state in (CUFF_STATE_PRE_CHECK, CUFF_STATE_BLOCKED_PREWALK):
@@ -154,7 +164,8 @@ class CuffFitSafetyInterlock:
                 self.clear_timer_s = 0.0
             return
 
-        if mask != CUFF_FAULT_NONE:
+        crit_mask = mask & ~CUFF_WARN_PRESSURE_RELIEF
+        if crit_mask != CUFF_FAULT_NONE:
             self.fault_timer_s += dt_s
             self.torque_scale = 0.85
             self.hmi_amber_alert = 1
@@ -166,7 +177,7 @@ class CuffFitSafetyInterlock:
             return
 
         self.fault_timer_s = 0.0
-        if ang_slip_deg > CUFF_SLIP_WARN_DEG:
+        if ang_slip_deg > CUFF_SLIP_WARN_DEG or (mask & CUFF_WARN_PRESSURE_RELIEF):
             self.state = CUFF_STATE_SOFT_WARN
             self.torque_scale = 0.85
             self.hmi_amber_alert = 1

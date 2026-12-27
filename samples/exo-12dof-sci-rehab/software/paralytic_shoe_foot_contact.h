@@ -44,11 +44,13 @@ typedef enum {
 } ParalyticFootPhase;
 
 enum {
-    PFOOT_FAULT_NONE       = 0u,
-    PFOOT_FAULT_FSR        = (1u << 0),
-    PFOOT_FAULT_IMU        = (1u << 1),
-    PFOOT_FAULT_MOTOR      = (1u << 2),
-    PFOOT_WARN_HEEL_LIFT   = (1u << 3)
+    PFOOT_FAULT_NONE        = 0u,
+    PFOOT_FAULT_FSR         = (1u << 0),
+    PFOOT_FAULT_IMU         = (1u << 1),
+    PFOOT_FAULT_MOTOR       = (1u << 2),
+    PFOOT_WARN_HEEL_LIFT    = (1u << 3),
+    PFOOT_FAULT_FSR_CHATTER = (1u << 4),
+    PFOOT_FAULT_FSR_STUCK   = (1u << 5)
 };
 
 typedef struct {
@@ -69,6 +71,15 @@ typedef struct {
     uint8_t fused_in_contact;
     uint32_t fault_counts[3]; /* 0:fsr, 1:imu, 2:motor */
     uint32_t fault_mask;
+
+    uint8_t has_prev_raw_grf;
+    float prev_raw_grf;
+    uint8_t chatter_ring[20];
+    uint32_t chatter_idx;
+    uint32_t chatter_len;
+    uint32_t stuck_ticks;
+    uint8_t fsr_chatter_fault;
+    uint8_t fsr_stuck_fault;
 } ParalyticFootCtx;
 
 typedef struct {
@@ -87,6 +98,12 @@ typedef struct {
     float kt_nm_a;
     float gear_ratio;
     float toe_height_m;
+    /* Rev 6.3 Zero-Foot-Sensor / Upper-Leg Fallback inputs (optional; 0 if unused) */
+    float hip_torque_nm;
+    float knee_torque_nm;
+    float shank_gyro_y_rad_s;
+    float fk_foot_delta_z_m;
+    uint8_t foot_sensor_disabled;
 } ParalyticFootInput;
 
 typedef struct {
@@ -111,6 +128,12 @@ typedef struct {
     float ankle_mech_power_w;
     float mtc_mm;
     uint8_t foot_drop_trip_risk;
+    /* Rev 6.3 diagnostic & fallback outputs */
+    uint8_t sensorless_fallback_active;
+    uint8_t fsr_chatter_fault;
+    uint8_t fsr_stuck_fault;
+    uint8_t hmi_foot_fault_alert;
+    float recommended_speed_scale;
 } ParalyticFootOutput;
 
 static inline float pfoot_clampf(float x, float lo, float hi) {
@@ -145,6 +168,16 @@ static inline void paralytic_foot_init(
         ctx->fault_counts[i] = 0u;
     }
     ctx->fault_mask = PFOOT_FAULT_NONE;
+    ctx->has_prev_raw_grf = 0u;
+    ctx->prev_raw_grf = 0.0f;
+    for (i = 0u; i < 20u; ++i) {
+        ctx->chatter_ring[i] = 0u;
+    }
+    ctx->chatter_idx = 0u;
+    ctx->chatter_len = 0u;
+    ctx->stuck_ticks = 0u;
+    ctx->fsr_chatter_fault = 0u;
+    ctx->fsr_stuck_fault = 0u;
 }
 
 static inline void paralytic_foot_tare_sample(
@@ -223,6 +256,37 @@ static inline void paralytic_foot_step(
     float p_fsr = 0.5f;
 
     if (fsr_valid != 0u) {
+        float raw_sum =
+            ((in->heel_med_n > 0.0f) ? in->heel_med_n : 0.0f) +
+            ((in->heel_lat_n > 0.0f) ? in->heel_lat_n : 0.0f) +
+            ((in->toe_med_n > 0.0f) ? in->toe_med_n : 0.0f) +
+            ((in->toe_lat_n > 0.0f) ? in->toe_lat_n : 0.0f);
+        if (in->foot_sensor_disabled == 0u) {
+            if (ctx->has_prev_raw_grf != 0u) {
+                float dg = fabsf(raw_sum - ctx->prev_raw_grf);
+                uint32_t k, ch_cnt = 0u;
+                float sh_gy = isfinite(in->shank_gyro_y_rad_s) ? fabsf(in->shank_gyro_y_rad_s) : 0.0f;
+                ctx->chatter_ring[ctx->chatter_idx] = (dg > 60.0f) ? 1u : 0u;
+                ctx->chatter_idx = (ctx->chatter_idx + 1u) % 20u;
+                if (ctx->chatter_len < 20u) ctx->chatter_len += 1u;
+                for (k = 0u; k < ctx->chatter_len; ++k) ch_cnt += ctx->chatter_ring[k];
+                if (ch_cnt >= 4u) {
+                    ctx->fsr_chatter_fault = 1u;
+                    ctx->fault_mask |= (PFOOT_FAULT_FSR | PFOOT_FAULT_FSR_CHATTER);
+                }
+                if (dg < 0.05f && sh_gy > 0.35f) {
+                    ctx->stuck_ticks += 1u;
+                    if (ctx->stuck_ticks >= 40u) {
+                        ctx->fsr_stuck_fault = 1u;
+                        ctx->fault_mask |= (PFOOT_FAULT_FSR | PFOOT_FAULT_FSR_STUCK);
+                    }
+                } else {
+                    ctx->stuck_ticks = 0u;
+                }
+            }
+            ctx->prev_raw_grf = raw_sum;
+            ctx->has_prev_raw_grf = 1u;
+        }
         float hm = (in->heel_med_n - t0 > 0.0f) ? (in->heel_med_n - t0) : 0.0f;
         float hl = (in->heel_lat_n - t1 > 0.0f) ? (in->heel_lat_n - t1) : 0.0f;
         float tm = (in->toe_med_n - t2 > 0.0f) ? (in->toe_med_n - t2) : 0.0f;
@@ -300,21 +364,39 @@ static inline void paralytic_foot_step(
         }
     }
 
-    float w_fsr = ((ctx->fault_mask & PFOOT_FAULT_FSR) != 0u) ? 0.0f : 0.50f;
-    float w_imu = ((ctx->fault_mask & PFOOT_FAULT_IMU) != 0u) ? 0.0f : 0.25f;
-    float w_mot = ((ctx->fault_mask & PFOOT_FAULT_MOTOR) != 0u) ? 0.0f : 0.25f;
-    float w_sum = w_fsr + w_imu + w_mot;
-    float p_fused = (w_sum > 1e-6f)
-        ? ((w_fsr * p_fsr + w_imu * p_imu + w_mot * p_motor) / w_sum)
-        : 0.5f;
-
-    if (ctx->fused_in_contact != 0u) {
-        if (p_fused < 0.38f) {
-            ctx->fused_in_contact = 0u;
+    if (in->foot_sensor_disabled != 0u) {
+        ctx->fault_mask |= PFOOT_FAULT_FSR;
+    }
+    uint8_t use_upper_fb = (uint8_t)(
+        (in->foot_sensor_disabled != 0u) || ((ctx->fault_mask & PFOOT_FAULT_FSR) != 0u)
+    );
+    float p_fused;
+    if (use_upper_fb != 0u) {
+        float ht = isfinite(in->hip_torque_nm) ? fabsf(in->hip_torque_nm) : 0.0f;
+        float ktq = isfinite(in->knee_torque_nm) ? fabsf(in->knee_torque_nm) : 0.0f;
+        float fk_dz = isfinite(in->fk_foot_delta_z_m) ? in->fk_foot_delta_z_m : 0.0f;
+        float sh_gy = isfinite(in->shank_gyro_y_rad_s) ? fabsf(in->shank_gyro_y_rad_s) : 0.0f;
+        float p_sup = pfoot_clampf((ht + ktq - 18.0f) / 55.0f, 0.0f, 1.0f);
+        float p_fk = pfoot_clampf(1.0f - fmaxf(0.0f, fk_dz - 0.012f) / 0.040f, 0.0f, 1.0f);
+        float p_sh = pfoot_clampf(1.0f - fmaxf(0.0f, sh_gy - 0.30f) / 1.2f, 0.0f, 1.0f);
+        p_fused = pfoot_clampf(0.45f * p_fk + 0.35f * p_sup + 0.20f * p_sh, 0.0f, 1.0f);
+        if (ctx->fused_in_contact != 0u) {
+            if (p_fused < 0.38f) ctx->fused_in_contact = 0u;
+        } else {
+            if (p_fused > 0.56f) ctx->fused_in_contact = 1u;
         }
     } else {
-        if (p_fused > 0.58f) {
-            ctx->fused_in_contact = 1u;
+        float w_fsr = ((ctx->fault_mask & PFOOT_FAULT_FSR) != 0u) ? 0.0f : 0.50f;
+        float w_imu = ((ctx->fault_mask & PFOOT_FAULT_IMU) != 0u) ? 0.0f : 0.25f;
+        float w_mot = ((ctx->fault_mask & PFOOT_FAULT_MOTOR) != 0u) ? 0.0f : 0.25f;
+        float w_sum = w_fsr + w_imu + w_mot;
+        p_fused = (w_sum > 1e-6f)
+            ? ((w_fsr * p_fsr + w_imu * p_imu + w_mot * p_motor) / w_sum)
+            : 0.5f;
+        if (ctx->fused_in_contact != 0u) {
+            if (p_fused < 0.38f) ctx->fused_in_contact = 0u;
+        } else {
+            if (p_fused > 0.58f) ctx->fused_in_contact = 1u;
         }
     }
 
@@ -333,6 +415,18 @@ static inline void paralytic_foot_step(
         } else {
             phase = PFOOT_PHASE_FLAT_FOOT;
         }
+    } else if (use_upper_fb != 0u) {
+        float sh_gy_s = isfinite(in->shank_gyro_y_rad_s) ? in->shank_gyro_y_rad_s : 0.0f;
+        float fk_dz_s = isfinite(in->fk_foot_delta_z_m) ? in->fk_foot_delta_z_m : 0.0f;
+        if (in->foot_accel_z_mps2 > 11.2f || fk_dz_s < 0.008f) {
+            phase = PFOOT_PHASE_HEEL_STRIKE;
+        } else if (sh_gy_s > 0.65f && p_fused < 0.72f) {
+            phase = PFOOT_PHASE_PRE_SWING_TOE_OFF;
+        } else if (in->ankle_q_rad > 0.06f) {
+            phase = PFOOT_PHASE_HEEL_OFF;
+        } else {
+            phase = PFOOT_PHASE_FLAT_FOOT;
+        }
     } else {
         if (in->foot_accel_z_mps2 > 11.2f) {
             phase = PFOOT_PHASE_HEEL_STRIKE;
@@ -346,7 +440,7 @@ static inline void paralytic_foot_step(
         }
     }
 
-    uint8_t heel_lift_warn = (uint8_t)(heel_kpa < PFOOT_HEEL_LIFT_MIN_KPA);
+    uint8_t heel_lift_warn = (uint8_t)((heel_kpa < PFOOT_HEEL_LIFT_MIN_KPA) && (in->foot_sensor_disabled == 0u));
     if (heel_lift_warn != 0u) {
         ctx->fault_mask |= PFOOT_WARN_HEEL_LIFT;
     } else {
@@ -356,6 +450,7 @@ static inline void paralytic_foot_step(
     float est_moment = (fsr_healthy != 0u && total_grf > 5.0f) ? (total_grf * x_cop) : tau_ext;
     float qd_safe = isfinite(in->ankle_qd_rad_s) ? in->ankle_qd_rad_s : 0.0f;
     float mtc_mm = isfinite(in->toe_height_m) ? fmaxf(0.0f, in->toe_height_m) * 1000.0f : 0.0f;
+    uint8_t hmi_fault_alert = (uint8_t)((use_upper_fb != 0u) && (in->foot_sensor_disabled == 0u));
 
     out->in_contact = ctx->fused_in_contact;
     out->in_shoe_heel_lift_warn = heel_lift_warn;
@@ -378,6 +473,11 @@ static inline void paralytic_foot_step(
     out->ankle_mech_power_w = est_moment * qd_safe;
     out->mtc_mm = mtc_mm;
     out->foot_drop_trip_risk = (uint8_t)((phase == PFOOT_PHASE_SWING) && (mtc_mm < 15.0f));
+    out->sensorless_fallback_active = use_upper_fb;
+    out->fsr_chatter_fault = ctx->fsr_chatter_fault;
+    out->fsr_stuck_fault = ctx->fsr_stuck_fault;
+    out->hmi_foot_fault_alert = hmi_fault_alert;
+    out->recommended_speed_scale = (hmi_fault_alert != 0u) ? 0.75f : 1.0f;
 }
 
 #ifdef __cplusplus

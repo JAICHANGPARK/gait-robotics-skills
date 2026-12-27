@@ -227,7 +227,13 @@ add_part(cuff_liner.part, "SHK_409_ISO10993_TPU_Liner", C_TPU)
 with BuildPart() as boa:
     with Locations((-130.7, -12.0, 252.0)):
         Cylinder(10.0, 7.0, rotation=(0, -90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
-add_part(boa.part, "SHK_408_Boa_Ratchet_Dial", C_CYAN)
+add_part(boa.part, "SHK_408_Cam_Ratchet_Tensioner", C_CYAN)
+
+# Rev 6.3 (docs/32): In-Cuff FSR Preload Pad + Buckle Microswitch Sensor Module (SHK_411)
+with BuildPart() as scfsr:
+    with Locations((-117.5, 0.0, 252.0)):
+        Box(1.4, 20.0, 28.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
+add_part(scfsr.part, "SHK_411_Cuff_FSR_Buckle_Sensor", C_TEAL)
 
 # 8. Lower CNC Al 7075 Ankle Stirrup Clevis Yoke (PCD 42 mm + 6x M4 + 2x Ø3 dowels)
 with BuildPart() as low_clevis:

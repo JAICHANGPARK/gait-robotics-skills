@@ -221,6 +221,18 @@
 
 </details>
 
+<details>
+<summary><strong>NEW: Rev 6.3 Master Remediation — 9 Cross-Domain Fixes &amp; Zero-Foot-Sensor Fallback (<code>docs/35</code>)</strong></summary>
+
+<p align="center">
+  <img src="assets/myosuite_80m_foot_sensor_failure_fallback_dashboard.png" alt="MyoLegs 80-Muscle Foot-Sensor Chatter and Cable-Snap Survival Dashboard" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_foot_sensor_failure_fallback.gif" alt="MyoLegs 80-Muscle Foot-Sensor Failure Fallback: BARE_SCI vs Legacy vs Upper-Leg Sensorless Fallback GIF" width="840" />
+</p>
+
+<sub><strong>Rev 6.3 Certified Across All 7 PCBs, 5 B-Rep Assemblies &amp; 28 Skills (<code>docs/35</code>):</strong> Resolved all 8 Group-A gaps + Item 9 foot-sensor failure resilience — <strong><code>7/7</code> PCB DRC <code>err=0/unc=0</code> &amp; ERC <code>0</code> (<code>1,034</code> synced components)</strong>, <strong><code>7/7</code> <code>PCB↔SCH</code> &amp; modular zoning clean</strong>, exact <strong><code>23.00:1</code> Wolfrom compound planetary + <code>6× M6 Gr 12.9</code> + <code>QDD-225B</code> manual brake release</strong>, <strong><code>PEL-127</code> IP54 ePTFE vents + <code>PEL-128/129</code> lumbar barrier &amp; rear relief vent</strong>, <strong><code>J_HEEL_CUP</code> (<code>FootGRF-4L</code>) + <code>J_CUFF_FIT</code> (<code>PelvicHub-8L</code>)</strong>, reconciled <strong><code>2.5–4.2 kPa</code> static / <code>≤ 25 kPa</code> cyclic cuff limits</strong>, and <strong><code>134</code>-part / <code>139</code>-STL <code>EXO</code> 3DP pack</strong>. Real MuJoCo <code>3.17.0</code> cable-snap test: <strong><code>96.0%</code> post-fault accuracy (vs <code>80.11%</code> legacy) / <code>8.0 ms</code> chatter detect / <code>0.75×</code> speed derate</strong>. <em>Digital verification only — physical FEA, IEC 60601-1 / 80601-2-78 lab testing, ISO 10993, and patent-attorney FTO remain mandatory before clinical use.</em></sub>
+
+</details>
+
 ### Real MuJoCo 4.2.0 × Native Compiled C99 Binary Closed-Loop HIL (`Rev 5.4`)
 
 > **Honesty note:** Earlier synthetic 2D GIFs (`sin()`/`exp()` proxies) were removed. Only genuine physics-engine (`mj_step`) and native `clang`-compiled binary simulations are shown as live GIFs. Offline unit-test visualizers ([`algorithm_simulation_lab.html`](./samples/exo-12dof-sci-rehab/sim/algorithm_simulation_lab.html), [`sensor_mcu_hil_simulator.html`](./samples/exo-12dof-sci-rehab/sim/sensor_mcu_hil_simulator.html)) are kept explicitly as lightweight educational/unit-test tools — not 3D physics proofs.

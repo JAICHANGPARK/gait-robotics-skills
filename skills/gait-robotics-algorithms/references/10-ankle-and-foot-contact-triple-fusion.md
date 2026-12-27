@@ -56,3 +56,12 @@ Weak and paralyzed patients wear everyday shoes (EVA-cushioned athletic footwear
 | **5. In-shoe heel lift / inversion** | Foot lifting off footbed inside the shoe is invisible to under-deck load cells | Dedicated **in-shoe heel-cup seated pressure sensor**: assert `in_shoe_heel_lift_warn = True` when `heel_cup_seated_kpa < 1.5 kPa` |
 
 - **Verified MuJoCo/MyoLegs (`80` muscles × Rev 6.2 CAD, `30% BWS`, `38 N` preload, `70%` EVA damping):** Legacy `97.03%` acc / **`6.21%` false swing stance** / `134` pre-swing ticks → Paralytic Shoe-Aware **`99.35%` acc / `0.0%` false swing stance / `269` pre-swing ticks / `100.0%` heel-lift detection** ([`docs/33`](../../../docs/33-paralytic-shoe-on-robot-foot-sensor-resilience.md)).
+
+## 6. Real-World Foot-Sensor Failure Survival & Zero-Foot-Sensor Fallback (`Rev 6.3`, `docs/35`)
+
+In real clinical deployments, ankle cables, insole FSRs, and footplate load cells are the **#1 field failure item**. `AnkleFootTripleFusion(paralytic_shoe_mode=True)` and [`paralytic_shoe_foot_contact.h`](../../../samples/exo-12dof-sci-rehab/software/paralytic_shoe_foot_contact.h) add three survival mechanisms:
+
+- **Frayed-Wire Chatter Detector (`PFOOT_FAULT_FSR_CHATTER`):** `≥ 4` jumps with `|ΔF_z| > 60 N` inside a 20-tick rolling window latches `fsr` faulted immediately (prevents `disagree_frames` reset blind spot).
+- **Stuck-Value Detector (`PFOOT_FAULT_FSR_STUCK`):** `|ΔF_z| < 0.05 N` for `≥ 40` consecutive ticks while `|shank_gyro_y| > 0.35 rad/s` latches `fsr` faulted even when the frozen value is finite and in-range.
+- **`SENSORLESS_UPPER_LEG_FALLBACK` (`foot_sensor_disabled=True` or `fsr` faulted):** Estimates stance/swing purely from **above-ankle sensors**: `p_upper = 0.45·p_fk(Δz_foot) + 0.35·p_sup(|τ_hip|+|τ_knee|) + 0.20·p_sh(shank_gyro_y)`. On mid-walk fault, asserts `hmi_foot_fault_alert = True` and caps `recommended_speed_scale = 0.75×`.
+- **Verified MuJoCo/MyoLegs Cable-Snap Test (`t=4.0–4.5 s` chatter → `t ≥ 4.5 s` `0 N` snap):** Legacy blind **`80.11%`** post-fault accuracy → Upper-Leg Fallback **`96.0%` (`+15.9%p`)**, chatter caught in **`8.0 ms`** ([`docs/35`](../../../docs/35-rev63-master-remediation-and-sensorless-foot-fallback.md)).

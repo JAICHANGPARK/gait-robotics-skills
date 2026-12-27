@@ -23,10 +23,12 @@
 extern "C" {
 #endif
 
-#define CUFF_FSR_MIN_KPA          3.0f
-#define CUFF_FSR_MAX_KPA         25.0f
-#define CUFF_FSR_CLEAR_MIN_KPA    4.0f
+#define CUFF_FSR_MIN_KPA          2.5f
+#define CUFF_FSR_STATIC_MAX_KPA   4.2f    /* <= 4.27 kPa / 32 mmHg Landis capillary limit */
+#define CUFF_FSR_MAX_KPA         25.0f    /* Cyclic walking peak limit */
+#define CUFF_FSR_CLEAR_MIN_KPA    2.8f
 #define CUFF_FSR_CLEAR_MAX_KPA   20.0f
+#define CUFF_STATIC_RELIEF_S   1800.0f    /* 30 min continuous > 4.2 kPa standing relief alert */
 #define CUFF_SLIP_WARN_DEG        6.0f
 #define CUFF_SLIP_FAULT_DEG       8.0f
 #define CUFF_SLIP_CLEAR_DEG       3.0f
@@ -48,8 +50,9 @@ enum {
     CUFF_FAULT_LOOSE_PRELOAD = (1u << 0),
     CUFF_FAULT_OVERPRESSURE  = (1u << 1),
     CUFF_FAULT_BUCKLE_OPEN   = (1u << 2),
-    CUFF_FAULT_ANGLE_SLIP    = (1u << 3),
-    CUFF_FAULT_LINEAR_SLIP   = (1u << 4)
+    CUFF_FAULT_ANGLE_SLIP     = (1u << 3),
+    CUFF_FAULT_LINEAR_SLIP    = (1u << 4),
+    CUFF_WARN_PRESSURE_RELIEF = (1u << 5)
 };
 
 typedef struct {
@@ -57,9 +60,10 @@ typedef struct {
     uint32_t fault_mask;
     float fault_timer_s;
     float clear_timer_s;
+    float static_overpressure_timer_s;
     float gait_speed_scale;   /* [0.0, 1.0]: 0.0 == upright safe hold */
     float torque_scale;       /* ALWAYS <= 1.0f (never boosts torque on slip!) */
-    uint8_t hmi_amber_alert;  /* 1 == "RE-TIGHTEN CUFF" banner */
+    uint8_t hmi_amber_alert;  /* 1 == "RE-TIGHTEN CUFF" / "RELIEF" banner */
 } CuffInterlockCtx;
 
 static inline void cuff_interlock_init(CuffInterlockCtx *ctx) {
@@ -67,6 +71,7 @@ static inline void cuff_interlock_init(CuffInterlockCtx *ctx) {
     ctx->fault_mask = CUFF_FAULT_NONE;
     ctx->fault_timer_s = 0.0f;
     ctx->clear_timer_s = 0.0f;
+    ctx->static_overpressure_timer_s = 0.0f;
     ctx->gait_speed_scale = 0.0f;
     ctx->torque_scale = 1.0f;
     ctx->hmi_amber_alert = 0u;
@@ -125,6 +130,14 @@ static inline void cuff_interlock_step(
     if (drift_mm > CUFF_DRIFT_FAULT_MM) {
         mask |= CUFF_FAULT_LINEAR_SLIP;
     }
+    if (fsr_kpa > CUFF_FSR_STATIC_MAX_KPA) {
+        ctx->static_overpressure_timer_s += dt_s;
+        if (ctx->static_overpressure_timer_s >= CUFF_STATIC_RELIEF_S) {
+            mask |= CUFF_WARN_PRESSURE_RELIEF;
+        }
+    } else {
+        ctx->static_overpressure_timer_s = 0.0f;
+    }
     ctx->fault_mask = mask;
 
     if (ctx->state == CUFF_STATE_PRE_CHECK || ctx->state == CUFF_STATE_BLOCKED_PREWALK) {
@@ -161,7 +174,8 @@ static inline void cuff_interlock_step(
         return;
     }
 
-    if (mask != CUFF_FAULT_NONE) {
+    uint32_t crit_mask = (mask & ~CUFF_WARN_PRESSURE_RELIEF);
+    if (crit_mask != CUFF_FAULT_NONE) {
         ctx->fault_timer_s += dt_s;
         ctx->torque_scale = 0.85f;
         ctx->hmi_amber_alert = 1u;
@@ -175,9 +189,9 @@ static inline void cuff_interlock_step(
     }
 
     ctx->fault_timer_s = 0.0f;
-    if (ang_slip_deg > CUFF_SLIP_WARN_DEG) {
+    if (ang_slip_deg > CUFF_SLIP_WARN_DEG || (mask & CUFF_WARN_PRESSURE_RELIEF) != 0u) {
         ctx->state = CUFF_STATE_SOFT_WARN;
-        ctx->torque_scale = 0.85f; /* Soft engagement, NEVER > 1.0 */
+        ctx->torque_scale = 0.85f; /* Soft engagement / relief alert, NEVER > 1.0 */
         ctx->hmi_amber_alert = 1u;
     } else {
         ctx->state = CUFF_STATE_READY_WALK;

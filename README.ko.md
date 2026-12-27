@@ -221,6 +221,18 @@
 
 </details>
 
+<details>
+<summary><strong>신규: Rev 6.3 마스터 통합 정비 — 9개 교차 도메인 수정 &amp; 발 센서 단선 폴백 (<code>docs/35</code>)</strong></summary>
+
+<p align="center">
+  <img src="assets/myosuite_80m_foot_sensor_failure_fallback_dashboard.png" alt="80근육 발 센서 채터링 및 케이블 단선 생존 대시보드" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_foot_sensor_failure_fallback.gif" alt="80근육 발 센서 단선 폴백: BARE_SCI vs 기존 로직 vs 상부다리 무센서 폴백 GIF" width="840" />
+</p>
+
+<sub><strong>Rev 6.3 전체 7종 PCB·5종 B-Rep·28개 스킬 통합 인증 (<code>docs/35</code>):</strong> A그룹 8건 + 9번 발 센서 고장 대응 일괄 완료 — <strong><code>7/7</code> PCB DRC <code>err=0/unc=0</code> · ERC <code>0</code> (<code>1,034</code> 소자 동기화)</strong>, <strong><code>7/7</code> <code>PCB↔SCH</code>·모듈 구역화 통과</strong>, 정밀 <strong><code>23.00:1</code> Wolfrom 복합 유성감속기 + <code>6× M6 Gr 12.9</code> + <code>QDD-225B</code> 수동 브레이크 해제 레버</strong>, <strong><code>PEL-127</code> IP54 ePTFE 벤트 + <code>PEL-128/129</code> 요추 열차단·후방 배기</strong>, <strong><code>J_HEEL_CUP</code> (<code>FootGRF-4L</code>) + <code>J_CUFF_FIT</code> (<code>PelvicHub-8L</code>)</strong>, <strong>커프 정적 <code>2.5–4.2 kPa</code> / 보행 피크 <code>≤ 25 kPa</code> 기준 일원화</strong>, <strong><code>EXO</code> 3DP 팩(<code>134</code>부품·<code>139</code>개 수밀 STL)</strong>. 실물 MuJoCo <code>3.17.0</code> 단선 시뮬: <strong>고장 후 정확도 <code>96.0%</code> (기존 <code>80.11%</code> 대비 <code>+15.89%p</code>) / 채터링 감지 <code>8.0 ms</code> / 속도 <code>0.75×</code> 감속</strong>. <em>※ 디지털 검증 결과이며, 임상·상용화 전 실물 FEA, IEC 60601-1 / 80601-2-78 공인시험, ISO 10993 및 변리사 FTO가 필수입니다.</em></sub>
+
+</details>
+
 ### 실물 MuJoCo 4.2.0 × 네이티브 컴파일 C99 바이너리 폐루프 HIL (`Rev 5.4`)
 
 > **정직한 정정 안내:** 기존에 단순 수식(`sin()`/`exp()`)으로 그렸던 합성 2D GIF 5종은 모두 삭제했습니다. 앞으로는 **실제 MuJoCo 3D 물리엔진(`mj_step`) + 실제 `clang` 컴파일 바이너리**가 연동된 검증 결과만 라이브 GIF로 게시합니다. ([`algorithm_simulation_lab.html`](./samples/exo-12dof-sci-rehab/sim/algorithm_simulation_lab.html), [`sensor_mcu_hil_simulator.html`](./samples/exo-12dof-sci-rehab/sim/sensor_mcu_hil_simulator.html)는 교육·단위테스트용 경량 도구로만 구분 표기합니다.)

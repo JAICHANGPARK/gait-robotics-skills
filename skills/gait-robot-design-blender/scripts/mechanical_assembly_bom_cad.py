@@ -212,13 +212,13 @@ def _build_all_parts() -> list[PartLine]:
     add("QDD-207", m, "Crossed Roller Bearing", "Orthogonal Cylindrical Rollers Ø4.5×4.5", "powertrain_bearing", "SUJ2 Hardened HRC62", 16, nq, 0.56, "Ground", "THK / IKO", "Alternating ±45° orientation")
     add("QDD-208", m, "Crossed Roller Bearing", "Spacer Separator Blocks (PTFE/PEEK)", "powertrain_bearing", "PEEK", 16, nq, 0.08, "Injection Mold", "THK / IKO", "Eliminates roller skew")
     add("QDD-209", m, "Crossed Roller Bearing", "Rotary Lip Seal NBR (Ø78×Ø90×5)", "seal_elastomer", "NBR 70A", 1, nq, 6.2, "Molded", "NOK / SKF", "Output dust/splash barrier")
-    add("QDD-210", m, "Planetary 2-Stage 9.75:1", "Internal Ring Gear S1 Z=60 m=1.0 / S2 Z=54 m=1.15", "powertrain_bearing", "42CrMo4 Nitride HRC58", 1, nq, 112.0, "Wire EDM / Shaping", "Custom", "S1 3.00:1 × S2 3.25:1 = 9.75:1")
-    add("QDD-211", m, "Planetary 2-Stage 9.75:1", "Sun Gear S1 Z=30 m=1.0 / S2 Z=24 m=1.15 (Hollow Bore)", "powertrain_bearing", "20MnCr5 Case-Hardened", 1, nq, 46.0, "CNC Hob + Grind", "Custom", "Keyed to rotor bell")
-    add("QDD-212", m, "Planetary 2-Stage 9.75:1", "Planet Gear S1 Z=15 m=1.0 / S2 Z=15 m=1.15", "powertrain_bearing", "20MnCr5 Case-Hardened", 3, nq, 24.5, "CNC Hob + Grind", "Custom", "Equal 120° load share")
-    add("QDD-213", m, "Planetary 2-Stage 9.75:1", "Hardened Planet Carrier Pin Ø6×12", "powertrain_bearing", "100Cr6 HRC60", 3, nq, 2.7, "Centerless Grind", "MISUMI", "Press-fit in carrier")
-    add("QDD-214", m, "Planetary 2-Stage 9.75:1", "Needle Roller Cage K6×9×8", "powertrain_bearing", "52100 + PA66 Cage", 3, nq, 1.9, "COTS", "INA / SKF", "Low friction planet journal")
-    add("QDD-215", m, "Planetary 2-Stage 9.75:1", "Machined 3-Arm Planet Carrier Plate", "cnc_structural", "Al 7075-T651", 1, nq, 62.0, "5-Axis CNC", "Custom", "Drives output flange")
-    add("QDD-216", m, "Planetary 2-Stage 9.75:1", "Bronze Thrust Washer Ø6×Ø12×0.5", "powertrain_bearing", "CuSn8 Phosphor Bronze", 6, nq, 0.35, "Stamped", "MISUMI", "2× per planet gear")
+    add("QDD-210", m, "Compound Planetary 23.0:1", "Ring Gear S1 Z=72 / Output Ring S2 Z=69 m=0.85", "powertrain_bearing", "42CrMo4 Nitride HRC58", 1, nq, 128.0, "Wire EDM / Shaping", "Custom", "Wolfrom 23.00:1 clinical (200 Nm peak)")
+    add("QDD-211", m, "Compound Planetary 23.0:1", "Sun Gear S1 Z=36 m=0.85 (Ø26 Hollow Bore)", "powertrain_bearing", "20MnCr5 Case-Hardened", 1, nq, 48.0, "CNC Hob + Grind", "Custom", "R_s1=15.3 mm clears Ø26 hollow shaft")
+    add("QDD-212", m, "Compound Planetary 23.0:1", "Stepped Planet Gear S1 Z=18 / S2 Z=15 m=0.85", "powertrain_bearing", "20MnCr5 Case-Hardened", 3, nq, 28.5, "CNC Hob + Grind", "Custom", "Equal 120° load share, R_P=22.95 mm")
+    add("QDD-213", m, "Compound Planetary 23.0:1", "Hardened Planet Carrier Pin Ø6×12", "powertrain_bearing", "100Cr6 HRC60", 3, nq, 2.7, "Centerless Grind", "MISUMI", "Press-fit in carrier")
+    add("QDD-214", m, "Compound Planetary 23.0:1", "Needle Roller Cage K6×9×8", "powertrain_bearing", "52100 + PA66 Cage", 3, nq, 1.9, "COTS", "INA / SKF", "Low friction planet journal")
+    add("QDD-215", m, "Compound Planetary 23.0:1", "Machined 3-Arm Planet Carrier Plate", "cnc_structural", "Al 7075-T651", 1, nq, 62.0, "5-Axis CNC", "Custom", "Drives output ring coupling")
+    add("QDD-216", m, "Compound Planetary 23.0:1", "Bronze Thrust Washer Ø6×Ø12×0.5", "powertrain_bearing", "CuSn8 Phosphor Bronze", 6, nq, 0.35, "Stamped", "MISUMI", "2× per planet gear")
     add("QDD-217", m, "EM Motor & Rotor", "Laminated 18-Slot Stator Core", "electronics_em", "M235-35A Si-Steel 0.35mm", 1, nq, 185.0, "Stamped Stack", "Custom", "Low core loss @ 40 kHz")
     add("QDD-218", m, "EM Motor & Rotor", "Copper Concentrated Stator Bobbin/Coil", "electronics_em", "MW35-C Enam. Cu Class H", 18, nq, 9.2, "CNC Wind", "Custom", "180°C rated insulation")
     add("QDD-219", m, "EM Motor & Rotor", "Halbach NdFeB Arc Magnet Segment (N52SH)", "electronics_em", "NdFeB N52SH NiCuNi", 20, nq, 4.3, "Sintered", "Arnold / TDK", "High air-gap flux density")
@@ -228,6 +228,7 @@ def _build_all_parts() -> list[PartLine]:
     add("QDD-223", m, "Holding Brake", "24 V Electromagnetic Brake Stator + Coil", "electronics_em", "Steel + Class H Cu", 1, nq, 128.0, "Assembly", "Kendrion / Miki", "Fail-safe spring-applied")
     add("QDD-224", m, "Holding Brake", "Slotted Sintered Friction Disc", "powertrain_bearing", "Bronze-Matrix Composite", 1, nq, 31.0, "Sintered", "Kendrion / Miki", "Zero-backlash holding")
     add("QDD-225", m, "Holding Brake", "Brake Compression Springs Ø4×8", "iso_fastener", "SWP-B Music Wire", 6, nq, 0.55, "Coiled", "MISUMI", "Fail-safe clamping force")
+    add("QDD-225B", m, "Holding Brake", "Manual Power-Off Brake Release Cam Lever (Red)", "safety_compliance", "Al 7075-T651 Red Anod.", 1, nq, 14.0, "CNC Mill", "Custom", "<3 s tool-free emergency doffing release")
     add("QDD-226", m, "Driver & Cover", "JointRing-6L Annular FOC PCB (Populated)", "electronics_em", "6L FR-4 TG170 2oz ENIG", 1, nq, 38.0, "SMT", "Custom EDA", "56 PDN caps, TC2030, ICM-42688-P")
     add("QDD-227", m, "Driver & Cover", "Dual Off-Axis Magnetic Encoder Ring", "electronics_em", "Bonded Ferrite + 304", 2, nq, 7.5, "COTS", "RLS / iC-Haus", "19-bit motor + output pos")
     add("QDD-228", m, "Driver & Cover", "Slim Sculpted Outer Shroud (≤48 mm stack)", "molded_shell", "UL 94 V-0 PC/ABS Med-White", 1, nq, 48.0, "Injection Mold", "Custom", "Original stepped-chamfer low-stack shroud (<=48 mm)")
@@ -235,7 +236,7 @@ def _build_all_parts() -> list[PartLine]:
     add("QDD-230", m, "Driver & Cover", "Rear Shroud EPDM O-Ring Ø1.5 mm", "seal_elastomer", "Shore 50A EPDM", 1, nq, 3.2, "Molded", "Parker", "21.3% squeeze in 1.18 mm groove")
     add("QDD-231", m, "Driver & Cover", "Thermal Interface Gap Pad (Ø84 Annular)", "seal_elastomer", "3.5 W/mK Silicone", 1, nq, 5.4, "Die-Cut", "Laird", "MOSFET cooling path to housing")
     # Fasteners per primary QDD (×6)
-    add("FST-Q01", m, "Fasteners", "ISO 4762 M5×16 Gr 12.9 SHCS (Output PCD 52)", "iso_fastener", "ISO 4762 Gr 12.9", 6, nq, 3.8, "Cold Forged", "McMaster (gemcad-cots)", "Output flange to clevis")
+    add("FST-Q01", m, "Fasteners", "ISO 4762 M6×18 Gr 12.9 SHCS (Output PCD 52)", "iso_fastener", "ISO 4762 Gr 12.9", 6, nq, 5.8, "Cold Forged", "McMaster (gemcad-cots)", "200 Nm slip-safe flange to clevis")
     add("FST-Q02", m, "Fasteners", "Nord-Lock X5 Wedge Washer Pair (M5)", "iso_fastener", "DIN 25201", 6, nq, 0.9, "Stamped", "Nord-Lock", "Torque-peak retention")
     add("FST-Q03", m, "Fasteners", "ISO 2338 Dowel Pin Ø4×10 (Output Locate)", "iso_fastener", "100Cr6 Hardened", 2, nq, 1.0, "Ground", "MISUMI", "Zero shear slip at PCD 52")
     add("FST-Q04", m, "Fasteners", "ISO 4762 M4×12 Gr 12.9 SHCS (CRB Retainer)", "iso_fastener", "ISO 4762 Gr 12.9", 8, nq, 1.9, "Cold Forged", "McMaster", "Bearing axial clamping")
@@ -356,6 +357,13 @@ def _build_all_parts() -> list[PartLine]:
     add("PEL-122", "ASM-100", "Fasteners", "Nord-Lock X4 Wedge Washer (M4)", "iso_fastener", "DIN 25201", 8, 1, 0.62, "Stamped", "Nord-Lock", "Latch retention")
     add("PEL-123", "ASM-100", "Fasteners", "Captive Quarter-Turn Cam Fastener", "iso_fastener", "316 SS / Spring", 4, 1, 4.8, "COTS", "Southco", "Tool-less service lid")
     add("PEL-124", "ASM-100", "Cable Mgmt", "Adhesive Cable Anchor Tie Base", "molded_shell", "UL 94 V-0 PA66", 16, 1, 0.7, "COTS", "Panduit", "Internal harness dress")
+    add("PEL-127", "ASM-100", "IP54 Thermal", "IP54 Splash-Labyrinth Baffle + ePTFE Vent", "seal_elastomer", "Al 6061 + ePTFE Membrane", 2, 1, 18.0, "CNC + Die-Cut", "Gore / Custom", "Passes IEC 60529 IP54 louver spray")
+    add("PEL-128", "ASM-100", "Battery Safety", "Battery-to-Lumbar Ceramic-Mica Thermal Barrier", "safety_compliance", "1.5 mm Mica Composite", 1, 1, 62.0, "Waterjet", "Custom", "IEC 62133-2 thermal shielding")
+    add("PEL-129", "ASM-100", "Battery Safety", "Directed Rear-Bottom Pressure-Relief Vent Cap", "safety_compliance", "EPDM + Al 6061", 1, 1, 12.0, "CNC + Mold", "Custom", "Vents away from patient spine")
+    add("THG-313", "ASM-300", "Cuff Sensing", "In-Cuff FSR Preload Pad + Buckle Microswitch", "electronics_em", "Silicone + PCB + Sw", 1, 2, 14.0, "Assembly", "Custom", "docs/32 2.5-4.2 kPa static gate")
+    add("SHK-411", "ASM-400", "Cuff Sensing", "In-Cuff FSR Preload Pad + Buckle Microswitch", "electronics_em", "Silicone + PCB + Sw", 1, 2, 12.0, "Assembly", "Custom", "docs/32 2.5-4.2 kPa static gate")
+    add("FT-504B", "ASM-500", "GRF Protection", "Ti-6Al-4V Load-Cell Overload Stopper Ring (0.25 mm)", "safety_compliance", "Ti-6Al-4V Grade 5", 4, 2, 5.5, "CNC Turn", "Custom", "Bypass 150% overload to deck")
+    add("FT-512", "ASM-500", "Foot Sensing", "In-Shoe Heel-Cup Seated Pressure Sensor (1.5 kPa)", "electronics_em", "Silicone FSR Pod", 1, 2, 8.5, "Assembly", "Custom", "docs/33 in-shoe heel-lift detect")
     add("FST-T09", "ASM-300", "Fasteners", "DIN 985 M4 Nylock Nut (Cuff Clamp)", "iso_fastener", "A4-80 + PA", 4, 2, 0.9, "Cold Forged", "MISUMI", "Vibration proof cuff")
     add("FST-S07", "ASM-400", "Fasteners", "DIN 985 M5 Nylock Nut (Collar)", "iso_fastener", "A4-80 + PA", 2, 2, 1.3, "Cold Forged", "MISUMI", "Collar pinch lock")
     add("FT-511", "ASM-500", "Fasteners", "Nord-Lock X4 Wedge Washer (M4)", "iso_fastener", "DIN 25201", 14, 2, 0.62, "Stamped", "Nord-Lock", "Load-cell + stirrup lock")
@@ -365,8 +373,8 @@ def _build_all_parts() -> list[PartLine]:
 
 def _audit_fasteners() -> list[FastenerJointCheck]:
     specs = [
-        ("J-PEL-HIP", "ASM-100 ↔ ASM-200A (Hip)", "M5", "12.9", 12, "Al 7075-T651", 10.5, 19.5, "Nord-Lock X5 + Loctite 243"),
-        ("J-QDD-OUT", "ASM-200A ↔ ASM-300 (Hip/Knee)", "M5", "12.9", 36, "Al 7075-T651", 10.0, 19.5, "Nord-Lock X5 + 2× Ø4 Dowel"),
+        ("J-PEL-HIP", "ASM-100 ↔ ASM-200A (Hip)", "M6", "12.9", 12, "Al 7075-T651", 12.0, 23.0, "Nord-Lock X6 + Loctite 243"),
+        ("J-QDD-OUT", "ASM-200A ↔ ASM-300 (Hip/Knee)", "M6", "12.9", 36, "Al 7075-T651", 12.0, 23.0, "Nord-Lock X6 + 2× Ø4 Dowel"),
         ("J-QDD-CRB", "ASM-200A CRB Retainer", "M4", "12.9", 48, "Al 7075-T651", 7.8, 16.0, "Loctite 243"),
         ("J-QDD-COV", "ASM-200A Outer Shroud", "M3", "A4-80", 36, "Brass Heat-Set M3", 6.2, 12.8, "Brass insert + EPDM preload"),
         ("J-PEL-SHL", "ASM-100 IP54 Shell", "M3", "A4-80", 12, "Brass Heat-Set M3", 6.2, 12.8, "Brass insert + EPDM O-ring"),

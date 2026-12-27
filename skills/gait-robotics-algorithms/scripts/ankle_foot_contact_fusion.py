@@ -67,10 +67,17 @@ class AnkleSensorFrame:
     toe_height_m: float = 0.0
     contralateral_grf_n: float = 0.0
     heel_cup_seated_kpa: float = 5.0
+    hip_torque_nm: float = 0.0
+    knee_torque_nm: float = 0.0
+    shank_gyro_y_rad_s: float = 0.0
+    fk_foot_delta_z_m: float = 0.0
+    foot_sensor_disabled: bool = False
 
 
 class AnkleFootTripleFusion:
-    """Triple-modality foot-contact fusion with 2-of-3 fault isolation."""
+    """Triple-modality foot-contact fusion with 2-of-3 fault isolation, chatter/stuck
+    detectors, and Zero-Foot-Sensor upper-leg fallback.
+    """
 
     def __init__(
         self,
@@ -88,12 +95,22 @@ class AnkleFootTripleFusion:
         self.faulted_sensors: set[str] = set()
         self._tare_offsets: Tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0)
         self._tare_applied: bool = False
+        self._prev_raw_grf: float | None = None
+        self._chatter_window: List[int] = []
+        self._stuck_ticks: int = 0
+        self.fsr_chatter_fault: bool = False
+        self.fsr_stuck_fault: bool = False
 
     def reset(self, keep_tare: bool = True) -> None:
         self._fsr_in_contact = False
         self._fused_in_contact = False
         self._fault_counts = {"fsr": 0, "imu_enc": 0, "motor": 0}
         self.faulted_sensors.clear()
+        self._prev_raw_grf = None
+        self._chatter_window.clear()
+        self._stuck_ticks = 0
+        self.fsr_chatter_fault = False
+        self.fsr_stuck_fault = False
         if not keep_tare:
             self.clear_tare()
 
@@ -137,6 +154,27 @@ class AnkleFootTripleFusion:
         load_share = 0.0
 
         if fsr_valid:
+            raw_sum = sum(max(0.0, f) for f in forces)
+            if self.paralytic_shoe_mode and not frame.foot_sensor_disabled:
+                if self._prev_raw_grf is not None:
+                    dg = abs(raw_sum - self._prev_raw_grf)
+                    # Chatter detector: frayed ankle wire jumping > 60 N repeatedly inside 20 ticks
+                    self._chatter_window.append(1 if dg > 60.0 else 0)
+                    if len(self._chatter_window) > 20:
+                        self._chatter_window.pop(0)
+                    if sum(self._chatter_window) >= 4:
+                        self.fsr_chatter_fault = True
+                        self.faulted_sensors.add("fsr")
+                    # Stuck detector: frozen finite reading (< 0.05 N delta for 40 ticks) while shank moves
+                    sh_gy = abs(frame.shank_gyro_y_rad_s) if math.isfinite(frame.shank_gyro_y_rad_s) else 0.0
+                    if dg < 0.05 and sh_gy > 0.35:
+                        self._stuck_ticks += 1
+                        if self._stuck_ticks >= 40:
+                            self.fsr_stuck_fault = True
+                            self.faulted_sensors.add("fsr")
+                    else:
+                        self._stuck_ticks = 0
+                self._prev_raw_grf = raw_sum
             hm = max(0.0, frame.heel_med_n - t0)
             hl = max(0.0, frame.heel_lat_n - t1)
             tm = max(0.0, frame.toe_med_n - t2)
@@ -229,21 +267,42 @@ class AnkleFootTripleFusion:
                 else:
                     self._fault_counts[ch] = 0
 
-        # --- Dynamic Weight Renormalization ---
-        base_w = {"fsr": 0.50, "imu_enc": 0.25, "motor": 0.25}
-        active_w = {k: (0.0 if k in self.faulted_sensors else v) for k, v in base_w.items()}
-        w_sum = sum(active_w.values())
-        if w_sum <= 1e-6:
-            p_fused = 0.5
+        # --- Dynamic Weight Renormalization & Zero-Foot-Sensor Upper-Leg Fallback ---
+        if frame.foot_sensor_disabled:
+            self.faulted_sensors.add("fsr")
+        use_upper_fallback = self.paralytic_shoe_mode and (
+            frame.foot_sensor_disabled or ("fsr" in self.faulted_sensors)
+        )
+        if use_upper_fallback:
+            ht = abs(frame.hip_torque_nm) if math.isfinite(frame.hip_torque_nm) else 0.0
+            ktq = abs(frame.knee_torque_nm) if math.isfinite(frame.knee_torque_nm) else 0.0
+            fk_dz = frame.fk_foot_delta_z_m if math.isfinite(frame.fk_foot_delta_z_m) else 0.0
+            sh_gy = abs(frame.shank_gyro_y_rad_s) if math.isfinite(frame.shank_gyro_y_rad_s) else 0.0
+            p_sup = _clamp((ht + ktq - 18.0) / 55.0, 0.0, 1.0)
+            p_fk = _clamp(1.0 - max(0.0, fk_dz - 0.012) / 0.040, 0.0, 1.0)
+            p_sh = _clamp(1.0 - max(0.0, sh_gy - 0.30) / 1.2, 0.0, 1.0)
+            p_fused = _clamp(0.45 * p_fk + 0.35 * p_sup + 0.20 * p_sh, 0.0, 1.0)
+            if self._fused_in_contact:
+                if p_fused < 0.38:
+                    self._fused_in_contact = False
+            else:
+                if p_fused > 0.56:
+                    self._fused_in_contact = True
         else:
-            p_fused = (active_w["fsr"] * p_fsr + active_w["imu_enc"] * p_imu + active_w["motor"] * p_motor) / w_sum
+            base_w = {"fsr": 0.50, "imu_enc": 0.25, "motor": 0.25}
+            active_w = {k: (0.0 if k in self.faulted_sensors else v) for k, v in base_w.items()}
+            w_sum = sum(active_w.values())
+            if w_sum <= 1e-6:
+                p_fused = 0.5
+            else:
+                p_fused = (active_w["fsr"] * p_fsr + active_w["imu_enc"] * p_imu + active_w["motor"] * p_motor) / w_sum
 
-        if self._fused_in_contact:
-            if p_fused < 0.38:
-                self._fused_in_contact = False
-        else:
-            if p_fused > 0.58:
-                self._fused_in_contact = True
+            if self._fused_in_contact:
+                if p_fused < 0.38:
+                    self._fused_in_contact = False
+            else:
+                if p_fused > 0.58:
+                    self._fused_in_contact = True
 
         # --- 5-State Perry Rocker Sub-Phase Classifier ---
         fsr_healthy = "fsr" not in self.faulted_sensors
@@ -269,6 +328,17 @@ class AnkleFootTripleFusion:
                     phase = "HEEL_STRIKE"
                 else:
                     phase = "FLAT_FOOT"
+        elif use_upper_fallback:
+            sh_gy_s = frame.shank_gyro_y_rad_s if math.isfinite(frame.shank_gyro_y_rad_s) else 0.0
+            fk_dz_s = frame.fk_foot_delta_z_m if math.isfinite(frame.fk_foot_delta_z_m) else 0.0
+            if frame.foot_accel_z_mps2 > 11.2 or fk_dz_s < 0.008:
+                phase = "HEEL_STRIKE"
+            elif sh_gy_s > 0.65 and p_fused < 0.72:
+                phase = "PRE_SWING_TOE_OFF"
+            elif frame.ankle_q_rad > 0.06:
+                phase = "HEEL_OFF"
+            else:
+                phase = "FLAT_FOOT"
         else:
             # 2-of-3 degraded mode (FSR faulted): infer rocker phase from IMU + motor observer
             if frame.foot_accel_z_mps2 > (11.2 if self.paralytic_shoe_mode else 14.0):
@@ -288,7 +358,9 @@ class AnkleFootTripleFusion:
         ankle_power_w = est_ankle_moment_nm * qd_safe
         mtc_mm = (max(0.0, frame.toe_height_m) * 1000.0) if math.isfinite(frame.toe_height_m) else 0.0
         trip_risk = (phase == "SWING") and (mtc_mm < 15.0)
-        in_shoe_heel_lift_warn = heel_kpa < 1.5
+        in_shoe_heel_lift_warn = (heel_kpa < 1.5) and (not frame.foot_sensor_disabled)
+        hmi_foot_fault_alert = bool(use_upper_fallback and not frame.foot_sensor_disabled)
+        rec_speed_scale = 0.75 if hmi_foot_fault_alert else 1.0
 
         return {
             "in_contact": self._fused_in_contact,
@@ -315,6 +387,11 @@ class AnkleFootTripleFusion:
             "load_share": round(load_share, 3),
             "heel_cup_seated_kpa": round(heel_kpa, 2),
             "in_shoe_heel_lift_warn": in_shoe_heel_lift_warn,
+            "sensorless_fallback_active": use_upper_fallback,
+            "fsr_chatter_fault": self.fsr_chatter_fault,
+            "fsr_stuck_fault": self.fsr_stuck_fault,
+            "hmi_foot_fault_alert": hmi_foot_fault_alert,
+            "recommended_speed_scale": rec_speed_scale,
         }
 
 

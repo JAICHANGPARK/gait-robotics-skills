@@ -1,6 +1,6 @@
 {
   "robot": "EXO",
-  "count": 241,
+  "count": 245,
   "items": [
     {
       "module": "ASM100_Pelvis",
@@ -158,6 +158,20 @@
     },
     {
       "module": "ASM100_Pelvis",
+      "part_name": "FST_P16_CArch_Elbow_M6_L_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "ASM100_Pelvis",
+      "part_name": "FST_P16_CArch_Elbow_M6_L_2",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "ASM100_Pelvis",
       "part_name": "FST_P01_Hip_M5_L_1",
       "qty_module": 1,
       "qty_robot": 1,
@@ -194,6 +208,20 @@
     {
       "module": "ASM100_Pelvis",
       "part_name": "FST_P01_Hip_M5_L_6",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "ASM100_Pelvis",
+      "part_name": "FST_P16_CArch_Elbow_M6_R_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "ASM100_Pelvis",
+      "part_name": "FST_P16_CArch_Elbow_M6_R_2",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
@@ -844,42 +872,42 @@
     },
     {
       "module": "ASM200_QDD",
-      "part_name": "FST_Q01_M5_Output_1",
+      "part_name": "FST_Q01_M6_Output_1",
       "qty_module": 1,
       "qty_robot": 6,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM200_QDD",
-      "part_name": "FST_Q01_M5_Output_2",
+      "part_name": "FST_Q01_M6_Output_2",
       "qty_module": 1,
       "qty_robot": 6,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM200_QDD",
-      "part_name": "FST_Q01_M5_Output_3",
+      "part_name": "FST_Q01_M6_Output_3",
       "qty_module": 1,
       "qty_robot": 6,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM200_QDD",
-      "part_name": "FST_Q01_M5_Output_4",
+      "part_name": "FST_Q01_M6_Output_4",
       "qty_module": 1,
       "qty_robot": 6,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM200_QDD",
-      "part_name": "FST_Q01_M5_Output_5",
+      "part_name": "FST_Q01_M6_Output_5",
       "qty_module": 1,
       "qty_robot": 6,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM200_QDD",
-      "part_name": "FST_Q01_M5_Output_6",
+      "part_name": "FST_Q01_M6_Output_6",
       "qty_module": 1,
       "qty_robot": 6,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"

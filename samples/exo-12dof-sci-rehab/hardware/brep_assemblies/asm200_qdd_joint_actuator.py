@@ -205,6 +205,14 @@ with BuildPart() as brk_disc:
     extrude(amount=1.35)
 add_part(brk_disc.part, "QDD_224_Brake_Friction_Disc", C_BRAKE)
 
+# 3B. Manual Power-Off Emergency Brake-Release Cam Lever (QDD_225B, Red Anod., < 3 s tool-free release!)
+with BuildPart() as brk_cam:
+    with Locations((0.0, -50.2, 16.2)):
+        Box(12.0, 6.2, 3.6, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    with Locations((0.0, -54.2, 16.2)):
+        Cylinder(3.2, 3.6, align=(Align.CENTER, Align.CENTER, Align.MIN))
+add_part(brk_cam.part, "QDD_225B_Manual_Brake_Release_Cam", C_RED if "C_RED" in globals() else (0.86, 0.16, 0.14, 1.0))
+
 # 4. 18-Slot Laminated Stator Core (with explicit radial coil pockets clearing ALL 18 coils!) + Rotor Bell + 6806-2RS
 with BuildPart() as stator_core:
     with BuildSketch(Plane.XY.offset(20.4)):
@@ -246,31 +254,36 @@ with BuildPart() as brg_6806:
     extrude(amount=7.0)
 add_part(brg_6806.part, "QDD_221_Bearing_6806_2RS", C_ALU)
 
-# 5. TRUE 2-STAGE PLANETARY GEARBOX (9.75:1 exact! Zero hallucination!)
-#    Stage 1: m=1.00, Z_s1=30, Z_p1=15, Z_r1=60 -> 30+2*15=60 exact -> N1 = 1+60/30 = 3.00:1
-#    Stage 2: m=1.15, Z_s2=24, Z_p2=15, Z_r2=54 -> 24+2*15=54 exact -> N2 = 1+54/24 = 3.25:1
-#    Total Reduction: N_total = 3.00 * 3.25 = 9.75:1 (peak 121 Nm from 13.5 Nm stator!)
-M_S1 = 1.00
-Z_S1, Z_P1, Z_R1 = 30, 15, 60
-R_P1 = 0.5 * M_S1 * (Z_S1 + Z_P1)  # 22.50 mm
+# 5. TRUE 2-STAGE COMPOUND PLANETARY (WOLFROM) GEARBOX (23.00:1 exact! Zero hallucination! 200 Nm clinical spec!)
+#    Stage 1 (m=0.85): Z_s1=36 (R_s1=15.3 > 13.2 bore), Z_p1=18, Z_r1=72 (N1 = 3.00:1, R_P = 22.95 mm)
+#    Stage 2 (m=0.85): stepped planet Z_p2=15, floating output ring Z_r2=69 (R_r2 - R_p2 = 22.95 mm exact!)
+#    Total Reduction: N_total = (1 + 72/36) / (1 - (72*15)/(69*18)) = 23.00:1 (peak 200 Nm from 8.7 Nm stator!)
+M_S1 = 0.85
+Z_S1, Z_P1, Z_R1 = 36, 18, 72
+R_P1 = 0.5 * M_S1 * (Z_S1 + Z_P1)  # 22.95 mm
 ring_g1 = make_int_ring_gear(Z_R1, M_S1, 38.8, 3.2, 30.0)
-add_part(ring_g1, "QDD_210A_Ring_Gear_S1_Z60", C_STEEL)
-sun_g1 = make_ext_gear(Z_S1, M_S1, 10.5, 3.2, 30.0, rot_deg=0.0)
-add_part(sun_g1, "QDD_211A_Sun_Gear_S1_Z30", C_ALU)
+add_part(ring_g1, "QDD_210A_Ring_Gear_S1_Z72", C_STEEL)
+sun_g1 = make_ext_gear(Z_S1, M_S1, 13.2, 3.2, 30.0, rot_deg=0.0)
+add_part(sun_g1, "QDD_211A_Sun_Gear_S1_Z36", C_ALU)
 for k in range(3):
     ang_deg = k * 120.0
     cx = R_P1 * math.cos(math.radians(ang_deg))
     cy = R_P1 * math.sin(math.radians(ang_deg))
-    pg1 = make_ext_gear(Z_P1, M_S1, 2.8, 3.0, 30.1, rot_deg=ang_deg + 12.0)
+    pg1 = make_ext_gear(Z_P1, M_S1, 2.8, 3.0, 30.1, rot_deg=ang_deg + 10.0)
     add_part(pg1.moved(Location((cx, cy, 0.0))), f"QDD_212A_Planet_S1_{k+1}", C_STEEL)
 
-M_G = 1.15
-Z_S, Z_P, Z_R = 24, 15, 54  # 24+2*15=54 exact -> N2 = 3.25:1
-R_P_CTR = 0.5 * M_G * (Z_S + Z_P)  # 22.425 mm
+M_G = 0.85
+Z_P, Z_R = 15, 69  # stepped planet + floating output ring -> 23.00:1 exact @ R_P = 22.95 mm
+R_P_CTR = 0.5 * M_G * (Z_R - Z_P)  # 22.95 mm exact!
 ring_gear = make_int_ring_gear(Z_R, M_G, 38.8, 3.4, 33.4)
-add_part(ring_gear, "QDD_210B_Ring_Gear_S2_Z54", C_STEEL)
-sun_gear = make_ext_gear(Z_S, M_G, 10.5, 3.4, 33.4, rot_deg=0.0)
-add_part(sun_gear, "QDD_211B_Sun_Gear_S2_Z24", C_ALU)
+add_part(ring_gear, "QDD_210B_Ring_Gear_S2_Z69_Out", C_STEEL)
+# Stepped coupling sleeve (no separate S2 sun gear; hollow shaft clears cleanly inside R_s1=15.3 mm!)
+with BuildPart() as step_hub:
+    with BuildSketch(Plane.XY.offset(33.4)):
+        Circle(radius=14.6)
+        Circle(radius=13.2, mode=Mode.SUBTRACT)
+    extrude(amount=3.3)
+add_part(step_hub.part, "QDD_211B_Hollow_Spacer_Sleeve", C_ALU)
 
 for k in range(3):
     ang_deg = k * 120.0
@@ -345,7 +358,7 @@ for k in range(8):
     by = 41.5 * math.sin(math.radians(a))
     add_part(make_shcs(3.3, 3.0, 1.9, 10.2, 45.25, bx, by, direction=1), f"FST_Q04_M4_Retainer_{k+1}", C_BOLT)
 
-# 7. Sculpted Output Flange (PCD 52 mm, 6x M5 CB + 2x Ø4 Dowels + 6 Weight-Relief Pockets) (Z=43.05 .. 47.05)
+# 7. Sculpted Output Flange (PCD 52 mm, 6x M6 Gr 12.9 CB + 2x Ø4 Dowels + 6 Weight-Relief Pockets) (Z=43.05 .. 47.05)
 with BuildPart() as flange:
     with BuildSketch(Plane.XY.offset(43.05)):
         Circle(radius=34.0)
@@ -355,13 +368,13 @@ with BuildPart() as flange:
             with Locations((23.5 * math.cos(math.radians(a)), 23.5 * math.sin(math.radians(a)))):
                 SlotCenterToCenter(7.0, 4.4, rotation=a + 90.0)
     extrude(amount=4.0)
-    # 6x M5 counterbore holes at PCD 52 -> R=26.0
+    # 6x M6 clearance holes at PCD 52 -> R=26.0 (200 Nm clinical slip-safe!)
     for k in range(6):
         a = k * 60.0
         bx, by = 26.0 * math.cos(math.radians(a)), 26.0 * math.sin(math.radians(a))
         with BuildSketch(Plane.XY.offset(42.9)):
             with Locations((bx, by)):
-                Circle(radius=2.75)
+                Circle(radius=3.3)
         extrude(amount=4.3, mode=Mode.SUBTRACT)
     # 2x Ø4 dowel holes
     for a in (90.0, 270.0):
@@ -374,7 +387,7 @@ add_part(flange.part, "QDD_202_Output_Flange_PCD52", C_ALU)
 for k in range(6):
     a = k * 60.0
     bx, by = 26.0 * math.cos(math.radians(a)), 26.0 * math.sin(math.radians(a))
-    add_part(make_shcs(4.25, 4.0, 2.45, 3.8, 47.1, bx, by, direction=1), f"FST_Q01_M5_Output_{k+1}", C_BOLT)
+    add_part(make_shcs(5.0, 4.8, 2.95, 3.8, 47.1, bx, by, direction=1), f"FST_Q01_M6_Output_{k+1}", C_BOLT)
 
 for idx, a in enumerate((90.0, 270.0)):
     dx, dy = 19.0 * math.cos(math.radians(a)), 19.0 * math.sin(math.radians(a))

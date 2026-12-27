@@ -248,7 +248,13 @@ add_part(cuff_liner.part, "THG_311_ISO10993_TPU_Liner", C_TPU)
 with BuildPart() as boa:
     with Locations((-165.7, -14.0, 264.0)):
         Cylinder(11.0, 7.5, rotation=(0, -90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
-add_part(boa.part, "THG_312_Boa_Ratchet_Dial", C_CYAN)
+add_part(boa.part, "THG_312_Cam_Ratchet_Tensioner", C_CYAN)
+
+# Rev 6.3 (docs/32): In-Cuff FSR Preload Pad + Buckle Microswitch Sensor Module (THG_313)
+with BuildPart() as cfsr:
+    with Locations((-152.2, 0.0, 264.0)):
+        Box(1.2, 20.0, 32.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
+add_part(cfsr.part, "THG_313_Cuff_FSR_Buckle_Sensor", C_ORANGE if "C_ORANGE" in globals() else C_TEAL)
 
 # 8. Lower CNC Al 7075 Knee-Mating Clevis Yoke (PCD 68 mm + 6x M4 SHCS + 2x Ø3 Dowels)
 with BuildPart() as low_clevis:
