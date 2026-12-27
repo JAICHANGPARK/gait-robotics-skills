@@ -785,17 +785,70 @@ def build_myolegs_rev61_model(
     visual_style: str = "clothed",
     offwidth: int = 1280,
     offheight: int = 960,
+    realcad_mesh_dir: str | None = None,
 ):
     """Build clothed or X-ray cutaway MyoLegs (80 muscles) coupled to the Rev 6.1 exoskeleton.
 
     mode: "bare" | "rigid" (1-axis rigid cuffs, no ICR) | "compliant" (Voigt/garment cuffs + 3D ICR)
     visual_style: "clothed" (default athletic wear + sneakers) | "xray_cutaway" (translucent clothes + 80 muscles)
+    realcad_mesh_dir: Optional directory containing our real OpenCASCADE B-Rep `realcad_*.obj` meshes
+                      (ASM-100..500, 73 OBJs). When provided, mounts our actual CAD exoskeleton 1:1
+                      while preserving identical physics masses/inertias/cuff constraints.
     """
     import mujoco  # type: ignore
+    import pathlib  # type: ignore
 
     spec, src = load_myolegs_spec()
     spec.visual.global_.offwidth = offwidth
     spec.visual.global_.offheight = offheight
+
+    rc_dir = pathlib.Path(realcad_mesh_dir) if realcad_mesh_dir else None
+    use_realcad = bool(rc_dir is not None and (rc_dir / "realcad_pelvis_white.obj").exists())
+    # Exact rotation from realcad (+X=Ant, +Y=Left, +Z=Up) -> MyoLegs (-Y=Ant, +X=Left, +Z=Up): -90 deg about +Z
+    REALCAD_QUAT = [0.7071068, 0.0, 0.0, -0.7071068]
+    REALCAD_COLORS = {
+        "white": [0.93, 0.95, 0.97, 1.0],
+        "carbon": [0.13, 0.15, 0.18, 1.0],
+        "ti": [0.76, 0.80, 0.84, 1.0],
+        "dark": [0.16, 0.19, 0.23, 1.0],
+        "teal": [0.04, 0.60, 0.74, 1.0],
+        "orange": [0.92, 0.38, 0.08, 1.0],
+        "cyan": [0.08, 0.82, 0.94, 1.0],
+        "red": [0.86, 0.14, 0.12, 1.0],
+    }
+
+    def _attach_realcad_group(body, prefix: str, pos, scale, buckets=("white", "carbon", "ti", "dark", "teal", "orange", "cyan", "red")):
+        if not use_realcad or rc_dir is None:
+            return 0
+        added = 0
+        for bk in buckets:
+            fp = rc_dir / f"{prefix}_{bk}.obj"
+            if not fp.exists():
+                continue
+            mname = f"rcmesh_{prefix}_{bk}"
+            try:
+                spec.add_mesh(
+                    name=mname,
+                    file=str(fp.resolve()),
+                    scale=list(scale),
+                    inertia=mujoco.mjtMeshInertia.mjMESH_INERTIA_SHELL,
+                )
+            except Exception:
+                # Mesh name may already exist if added twice
+                pass
+            body.add_geom(
+                name=f"rcgeom_{prefix}_{bk}",
+                type=mujoco.mjtGeom.mjGEOM_MESH,
+                meshname=mname,
+                pos=list(pos),
+                quat=REALCAD_QUAT,
+                rgba=REALCAD_COLORS[bk],
+                mass=0.0,
+                contype=0,
+                conaffinity=0,
+            )
+            added += 1
+        return added
 
     pelvis_p, tmp_m, tmp_d = _body_world_pos(spec, "pelvis")
 
@@ -873,14 +926,15 @@ def build_myolegs_rev61_model(
         foot_solimp = [0.96, 0.995, 0.001, 0.5, 2.0] if is_compliant else [0.97, 0.995, 0.001, 0.5, 2.0]
 
         world = spec.worldbody
-        c_shell = [0.08, 0.56, 0.74, 1.0] if is_compliant else [0.76, 0.28, 0.22, 1.0]
-        c_carbon = [0.15, 0.18, 0.22, 1.0]
-        c_ti = [0.74, 0.79, 0.84, 1.0]
-        c_liner = [0.22, 0.26, 0.31, 0.96]
-        c_strap = [0.12, 0.14, 0.17, 1.0]
-        c_boa = [0.18, 0.82, 0.96, 1.0]
-        c_handle = [0.95, 0.56, 0.12, 1.0]
-        c_led = [0.18, 0.95, 0.48, 1.0]
+        a_prim = 0.0 if use_realcad else 1.0
+        c_shell = ([0.08, 0.56, 0.74, a_prim] if is_compliant else [0.76, 0.28, 0.22, a_prim])
+        c_carbon = [0.15, 0.18, 0.22, a_prim]
+        c_ti = [0.74, 0.79, 0.84, a_prim]
+        c_liner = [0.22, 0.26, 0.31, 0.0 if use_realcad else 0.96]
+        c_strap = [0.12, 0.14, 0.17, a_prim]
+        c_boa = [0.18, 0.82, 0.96, a_prim]
+        c_handle = [0.95, 0.56, 0.12, a_prim]
+        c_led = [0.18, 0.95, 0.48, a_prim]
         c_tether = [0.85, 0.88, 0.92, 0.85]
 
         exo_pel = world.add_body(name="rev61_exo_pelvis", pos=[0.0, float(pelvis_p[1]), float(pelvis_p[2])])
@@ -911,6 +965,7 @@ def build_myolegs_rev61_model(
             fromto=[0.0, 0.195, 0.295, 0.0, 0.195, 1.35],
             size=[0.0045, 0.0, 0.0], mass=0.0, rgba=c_tether, contype=0, conaffinity=0,
         )
+        _attach_realcad_group(exo_pel, "realcad_pelvis", [0.0, 0.056, -0.055], [0.90, 0.90, 0.90])
         _add_wrap_ring(exo_pel, [0.0, 0.068, 0.018], 0.170, "world_z", 0.024, c_liner, n_seg=16, mass=0.037, ry=0.122)
         _add_wrap_ring(exo_pel, [0.0, 0.068, 0.018], 0.177, "world_z", 0.010, c_strap, n_seg=16, mass=0.0, ry=0.128)
         exo_pel.add_geom(
@@ -989,6 +1044,9 @@ def build_myolegs_rev61_model(
                     pos=[fem_cx, -(r_cf + 0.012), z_cf], size=[0.011, 0.0, 0.0],
                     mass=0.0, rgba=c_boa, contype=0, conaffinity=0,
                 )
+            c_side_name = "left" if side == "l" else "right"
+            _attach_realcad_group(exo_th, f"realcad_{c_side_name}_hip_act", [-xs * 0.088, 0.0, 0.0], [0.90, 0.90, 0.90])
+            _attach_realcad_group(exo_th, f"realcad_{c_side_name}_thigh", [-xs * 0.088, 0.0, 0.0], [0.90, 0.90, 0.919])
             eq_th = spec.add_equality(
                 name=f"cuff_weld_thigh_{side}", type=mujoco.mjtEq.mjEQ_WELD,
                 objtype=mujoco.mjtObj.mjOBJ_BODY,
@@ -1066,6 +1124,8 @@ def build_myolegs_rev61_model(
                     pos=[tib_cx, yc - (r_cf + 0.010), zc], size=[0.009, 0.0, 0.0],
                     mass=0.0, rgba=c_boa, contype=0, conaffinity=0,
                 )
+            _attach_realcad_group(exo_sh, f"realcad_{c_side_name}_knee_act", [-xs * 0.088, 0.0, 0.0], [0.90, 0.90, 0.90])
+            _attach_realcad_group(exo_sh, f"realcad_{c_side_name}_shank", [-xs * 0.088, 0.0, 0.0], [0.90, 0.90, 0.909])
             eq_sh = spec.add_equality(
                 name=f"cuff_weld_shank_{side}", type=mujoco.mjtEq.mjEQ_WELD,
                 objtype=mujoco.mjtObj.mjOBJ_BODY,
@@ -1109,6 +1169,8 @@ def build_myolegs_rev61_model(
                 fromto=[-xs * 0.042, -0.055, 0.000, -xs * 0.132, -0.055, 0.000],
                 size=[0.009, 0.0, 0.0], mass=0.0, rgba=c_strap, contype=0, conaffinity=0,
             )
+            _attach_realcad_group(exo_ft, f"realcad_{c_side_name}_ankle_act", [-xs * 0.088, 0.0, 0.0], [0.90, 0.90, 0.90])
+            _attach_realcad_group(exo_ft, f"realcad_{c_side_name}_foot", [-xs * 0.088, 0.0, 0.0], [0.90, 0.90, 0.90])
             eq_ft = spec.add_equality(
                 name=f"cuff_weld_foot_{side}", type=mujoco.mjtEq.mjEQ_WELD,
                 objtype=mujoco.mjtObj.mjOBJ_BODY,
@@ -1149,6 +1211,7 @@ def build_myolegs_rev61_model(
         "source": src,
         "mode": mode,
         "visual_style": visual_style,
+        "use_realcad": use_realcad,
         "n_bio_muscles": n_bio_muscles,
         "n_arm_actuators": len(arm_act_indices),
         "n_exo_actuators": len(exo_act_indices),

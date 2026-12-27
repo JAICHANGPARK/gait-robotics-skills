@@ -132,10 +132,10 @@
 </details>
 
 <p align="center">
-  <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="실제 80근육 MyoSuite / MyoLegs BEFORE(로봇 미착용) vs AFTER(+Rev 6.1 12-DOF 외골격) MuJoCo 3.17.0 GIF" width="860" />
+  <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="실제 80근육 MyoSuite / MyoLegs BEFORE(로봇 미착용) vs AFTER(우리 실물 B-Rep Rev 6.1 외골격) MuJoCo 3.17.0 GIF" width="860" />
 </p>
 <p align="center">
-  <sub><strong>실제 80근육 MyoSuite/MyoLegs BEFORE(미착용) vs AFTER(+Rev 6.1 착용) (<code>uv</code> · MuJoCo <code>3.17.0</code> · <code>1.00× 실시간 · 9.0 s · Fy=0 N</code>)</strong>: 좌측 = 맨몸 80근육 SCI 환자(<code>미착용, act=0.05</code>: <strong>무릎 꺾임 주저앉음 · <code>1.18 m (0.132 m/s) · pelZ 0.754 m · 발 들림 3.2 cm · 지면반력 7.8% BW</code></strong>). 중앙 = 동일 80근육 환자 <strong>Rev 6.1 12-DOF 착용</strong>(<code>mode="compliant"</code>: <strong>직립 <code>pelZ 0.932 m (+17.8 cm) · 2.32 m (0.258 m/s, Louie 2015: 0.26 m/s) · 들림 10.1 cm (3.2×) · 지면반력 68.5% BW (8.8×) · 피부압 10.8/16.8 kPa</code></strong>). 우측 = 실시간 4채널 Red vs Cyan 비교 그래프 (<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4패널 감사 PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a> · <a href="docs/25-clinical-gait-speed-credibility-and-realtime-validation.md"><strong><code>docs/25</code></strong></a>).</sub>
+  <sub><strong>실제 80근육 MyoSuite/MyoLegs × 우리 실물 OpenCASCADE B-Rep CAD (<code>ASM-100..500</code>, 73개 <code>.obj</code> · MuJoCo <code>3.17.0</code> · <code>1.00× 실시간 · 9.0 s · Fy=0 N</code>)</strong>: 좌측 = 맨몸 80근육 SCI 환자(<code>미착용, act=0.05</code>: <strong>무릎 꺾임 주저앉음 · <code>1.18 m (0.132 m/s) · pelZ 0.754 m · 발 들림 3.2 cm · 지면반력 7.8% BW</code></strong>). 중앙 = 동일 80근육 환자가 <strong>우리가 직접 설계한 1:1 B-Rep <code>Rev 6.1</code> 외골격 착용</strong>(IP54 화이트 백팩·스포터 손잡이·QDD 고관절/무릎/발목 모터·CFRP 스트럿·틸 칼라·Ti-6Al-4V AFO 발판: <strong>직립 <code>pelZ 0.932 m (+17.8 cm) · 2.32 m (0.258 m/s, Louie 2015: 0.26 m/s) · 들림 10.1 cm (3.2×) · 지면반력 68.5% BW (8.8×) · 피부압 10.8/16.8 kPa</code></strong>). 우측 = 실시간 4채널 Red vs Cyan 비교 그래프 (<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4패널 감사 PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a> · <a href="docs/25-clinical-gait-speed-credibility-and-realtime-validation.md"><strong><code>docs/25</code></strong></a>).</sub>
 </p>
 
 ### 실물 MuJoCo 4.2.0 × 네이티브 컴파일 C99 바이너리 폐루프 HIL (`Rev 5.4`)

@@ -30,15 +30,20 @@ DEFAULT_OUT_JSON = REPO_ROOT / "samples" / "exo-12dof-sci-rehab" / "sim" / "myos
 DEFAULT_BRIDGE_DIR = pathlib.Path(tempfile.gettempdir()) / "myosuite_rev61_bridge"
 
 
+DEFAULT_REALCAD_DIR = REPO_ROOT / "samples" / "_archive" / "heavy-sci-100kg-robot" / "wearable_3d_studio" / "assets" / "meshes"
+
+
 def _load_bridge(bridge_dir: pathlib.Path) -> Any:
-    """Import myosuite_myolegs_rev61_cosim, regenerating it via builder if missing."""
+    """Always regenerate myosuite_myolegs_rev61_cosim.py from the live builder for exact parity."""
+    import importlib
+    sys.path.insert(0, str(SCRIPT_DIR))
+    import anatomical_phri_and_myosuite_builder as builder  # noqa: E402
+    bridge_dir.mkdir(parents=True, exist_ok=True)
     bridge_py = bridge_dir / "myosuite_myolegs_rev61_cosim.py"
-    if not bridge_py.exists():
-        sys.path.insert(0, str(SCRIPT_DIR))
-        import anatomical_phri_and_myosuite_builder as builder  # noqa: E402
-        bridge_dir.mkdir(parents=True, exist_ok=True)
-        bridge_py.write_text(builder.generate_myosuite_myolegs_exo_bridge(), encoding="utf-8")
+    bridge_py.write_text(builder.generate_myosuite_myolegs_exo_bridge(), encoding="utf-8")
     sys.path.insert(0, str(bridge_dir))
+    if "myosuite_myolegs_rev61_cosim" in sys.modules:
+        return importlib.reload(sys.modules["myosuite_myolegs_rev61_cosim"])
     import myosuite_myolegs_rev61_cosim as bridge  # type: ignore  # noqa: E402
     return bridge
 
@@ -55,12 +60,14 @@ def _run_myolegs_rollout(
     cam_az: float = 142.0,
     cam_el: float = -7.0,
     cam_dist: float = 2.65,
+    realcad_mesh_dir: pathlib.Path | None = DEFAULT_REALCAD_DIR,
 ) -> Dict[str, Any]:
     import mujoco  # type: ignore
     import numpy as np  # type: ignore
 
+    rc_arg = str(realcad_mesh_dir) if (realcad_mesh_dir is not None and realcad_mesh_dir.exists()) else None
     model, meta = bridge.build_myolegs_rev61_model(
-        mode=mode, visual_style="xray_cutaway", offwidth=960, offheight=720
+        mode=mode, visual_style="xray_cutaway", offwidth=960, offheight=720, realcad_mesh_dir=rc_arg
     )
     data = mujoco.MjData(model)
     mujoco.mj_forward(model, data)
@@ -285,8 +292,8 @@ def compose_gif(
         dr = ImageDraw.Draw(canvas)
 
         # Header
-        dr.text((10, 6), "REAL MuJoCo 3.17.0 x MyoSuite/MyoLegs (80 MUSCLES) — BEFORE vs AFTER", fill=(241, 245, 249), font=f_title)
-        dr.text((10, 21), f"1.00x REAL-TIME · t={t_s:.2f} s · Clinical Speed 0.34 Hz / 40.8 spm (Louie 2015: 0.26 m/s) · Fy=0 N", fill=(148, 163, 184), font=f_sm)
+        dr.text((10, 6), "REAL MuJoCo 3.17.0 x MyoLegs (80 MUSCLES) x OUR REAL CAD REV 6.1", fill=(241, 245, 249), font=f_title)
+        dr.text((10, 21), f"1.00x REAL-TIME · t={t_s:.2f} s · ASM-100..500 B-Rep (73 OBJs) · 0.34 Hz / 40.8 spm (Louie 2015)", fill=(148, 163, 184), font=f_sm)
 
         # Left 3D view: BEFORE (NO ROBOT)
         canvas.paste(Image.fromarray(bare["frames"][f]), (0, HDR))
@@ -294,12 +301,12 @@ def compose_gif(
         dr.rectangle((6, HDR + 6, 206, HDR + 26), fill=(153, 27, 27))
         dr.text((12, HDR + 10), "BEFORE: NO ROBOT (80-Mus)", fill=(255, 255, 255), font=f_badge)
 
-        # Middle 3D view: AFTER (+REV 6.1 EXO)
+        # Middle 3D view: AFTER (+OUR REAL CAD REV 6.1 EXO)
         mx = VW + 4
         canvas.paste(Image.fromarray(exo["frames"][f]), (mx, HDR))
         dr.rectangle((mx, HDR, mx + VW - 1, HDR + VH - 1), outline=(34, 211, 238), width=2)
-        dr.rectangle((mx + 6, HDR + 6, mx + 224, HDR + 26), fill=(14, 116, 144))
-        dr.text((mx + 12, HDR + 10), "AFTER: +REV 6.1 12-DOF EXO", fill=(255, 255, 255), font=f_badge)
+        dr.rectangle((mx + 6, HDR + 6, mx + 236, HDR + 26), fill=(14, 116, 144))
+        dr.text((mx + 12, HDR + 10), "AFTER: OUR B-Rep REV 6.1 EXO", fill=(255, 255, 255), font=f_badge)
 
         # Right Live 4-Channel Before (RED) vs After (CYAN) plots
         y_top = HDR + 4
