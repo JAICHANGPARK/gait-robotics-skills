@@ -540,6 +540,7 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
         checks["vdda_ferrite_and_boot"] = _has_ref(ref_set, "FB_VDDA") and _has_ref(ref_set, "R_NRST") and _has_ref(ref_set, "R_BOOT0")
         checks["vbat_adc_and_ntc"] = _has_ref(ref_set, "R_VBAT1") and _has_ref(ref_set, "R_VBAT2") and _has_ref(ref_set, "RT_BRD")
         checks["onboard_hmi_sw_and_leds"] = n_sw >= 4 and n_led >= 3
+        checks["has_external_hmi_panel_breakout"] = _has_ref(ref_set, "J_HMI_PANEL")
         checks["gaitlite_has_estop_and_pwr_kill"] = (
             _has_ref(ref_set, "J_ESTOP") and _has_ref(ref_set, "R_STO_PD") and _has_ref(ref_set, "Q_PWR_KILL")
         )
@@ -572,6 +573,13 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
             and _has_ref(ref_set, "C_VDDCR2") and _has_ref(ref_set, "C_ETH_CT")
         )
         checks["onboard_hmi_sw_and_leds"] = _has_ref(ref_set, "SW_PWR") and _has_ref(ref_set, "SW_MODE") and _has_ref(ref_set, "SW_ARM") and n_led >= 3
+        checks["has_external_hmi_panel_breakout"] = (
+            _has_ref(ref_set, "J_HMI_PANEL")
+            and _has_ref(ref_set, "D_HMI_ESD")
+            and _count_refs(refs, r"^R_HPU\d+$") >= 4
+            and _count_refs(refs, r"^R_HSR\d+$") >= 4
+            and _count_refs(refs, r"^C_HDB\d+$") >= 4
+        )
         checks["dual_canfd_and_rs485_phys"] = (
             _has_ref(ref_set, "U_CAN_L") and _has_ref(ref_set, "U_CAN_R")
             and _has_ref(ref_set, "R_CANL_STB") and _has_ref(ref_set, "R_CANR_STB")

@@ -161,7 +161,7 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_NAND", "100nF", 111.0, 45.0, pad_nets={"1": "3V3_DIG", "2": "GND"})
 
     kb.place_fp(board, nm, "Package_SO.pretty", "SOIC-8_3.9x4.9mm_P1.27mm",
-                "U_FRAM", "DNP_OPT_FRAM", 116.5, 55.5, pad_nets={
+                "U_FRAM", "DNP_OPT_FRAM", 116.5, 53.0, pad_nets={
                     "1": "FRAM_CS_N", "2": "MEM_MISO", "3": "3V3_DIG", "4": "GND",
                     "5": "MEM_MOSI", "6": "MEM_SCK_R", "7": "3V3_DIG", "8": "3V3_DIG",
                 })
@@ -469,6 +469,13 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
     kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
                 "J_BMS", "BMS_HOST_4P", 102.5, 59.5, rot_deg=0.0, pad_nets={
                     "1": "I2C_MAG_SDA", "2": "I2C_MAG_SCL", "3": "CHG_TS", "4": "GND", "MP": "GND",
+                })
+    # Rev 4.2: External Waist-Pack HMI Panel Button Breakout (J_HMI_PANEL, 6P JST-GH, BOT +Y outward)
+    # Wired parallel to onboard SW_PWR/MODE/UP/DN protection channels (D_SW_ESD + 10k PU + 100nF + 1k SR -> U_MCU 59/9/58/28)
+    kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",
+                "J_HMI_PANEL", "WAIST_HMI_6P", 116.5, 61.5, rot_deg=0.0, pad_nets={
+                    "1": "3V3_DIG", "2": "GND", "3": "SW_PWR_R",
+                    "4": "SW_MODE_R", "5": "SW_UP_R", "6": "SW_DN_R", "MP": "GND",
                 })
 
     # =========================================================================

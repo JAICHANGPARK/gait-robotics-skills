@@ -340,6 +340,15 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
             self.assertFalse(rep_bad["all_parity_ok"])
             self.assertFalse(rep_bad["checks"]["pelvic_crutch_5v_matches_crutch_ui_5v_in"])
 
+    def test_13_catches_missing_external_hmi_panel_breakout(self) -> None:
+        pcb = _make_pcb([
+            ("Button_Switch_SMD:SW_SPST_B3U-1000P", "SW_PWR", "PWR", ["SW_PWR_R", "GND"]),
+            ("Button_Switch_SMD:SW_SPST_B3U-1000P", "SW_MODE", "MODE", ["SW_MODE_R", "GND"]),
+            ("Button_Switch_SMD:SW_SPST_B3U-1000P", "SW_ARM", "ARM", ["SW_ARM_R", "GND"]),
+        ])
+        rep = self._audit_tmp(pcb, "pelvic_hub_8l")
+        self.assertFalse(rep["checks"]["has_external_hmi_panel_breakout"])
+
 
 if __name__ == "__main__":
     unittest.main()

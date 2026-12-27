@@ -289,6 +289,8 @@ def build_pelvic_hub_8l():
                     "68": "V48_ADC", "69": "SW_PWR_N", "70": "SW_MODE_N", "71": "PWR_KILL",
                     "77": "MCU_LED_STAT", "78": "MCU_LED_FLT", "79": "SW_ARM_N", "80": "BRK_STAT",
                     "85": "TEMP_ALERT_N",
+                    "86": "BTN_STAND_N", "87": "BTN_WALK_N", "88": "BTN_SIT_N",
+                    "90": "BTN_PAUSE_N", "91": "MCU_HMI_LED",
                     "33": "SD_CLK", "34": "SD_CMD", "35": "SD_D0", "36": "SD_D1",
                     "37": "SD_D2", "38": "SD_D3", "39": "SD_CD_N",
                     "51": "FRAM_SCK", "52": "FRAM_MISO", "53": "FRAM_MOSI", "54": "FRAM_CS_N",
@@ -345,8 +347,9 @@ def build_pelvic_hub_8l():
     ], 1):
         kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", f"R_SER{idx}", "33R", x, y, pad_nets={"1": n1, "2": n2})
 
-    # ARM Cortex-M 10-Pin 1.27mm SWD Header + BOOT0 Jumper + Onboard HMI (SW_PWR, SW_MODE, 3 LEDs)
-    kb.place_fp(board, nm, "Connector_PinHeader_1.27mm.pretty", "PinHeader_2x05_P1.27mm_Vertical_SMD", "J_SWD_MCU", "ARM_SWD_10P", 82.0, 74.0, pad_nets={
+    # ARM Cortex-M 10-Pin 1.27mm SWD Header + BOOT0 Jumper + Onboard HMI (SW_PWR, SW_MODE, SW_ARM, 3 LEDs)
+    # + External Backpack Panel Control Breakout (J_HMI_PANEL, 8P JST-GH, 5 dedicated STM32H743 GPIOs: PD5/PD6/PD7/PB4/PB5)
+    kb.place_fp(board, nm, "Connector_PinHeader_1.27mm.pretty", "PinHeader_2x05_P1.27mm_Vertical_SMD", "J_SWD_MCU", "ARM_SWD_10P", 82.0, 72.2, pad_nets={
         "1": "3V3_DIG", "2": "SWDIO", "3": "GND", "4": "SWCLK", "5": "GND",
         "6": "SWO", "7": "NC", "8": "NC", "9": "GND", "10": "NRST",
     })
@@ -372,8 +375,32 @@ def build_pelvic_hub_8l():
         ("D_LED_STAT", "CYA", "R_LED2", "LED_STAT_A", "MCU_LED_STAT", 80.0),
         ("D_LED_FLT", "RED", "R_LED3", "LED_FLT_A", "MCU_LED_FLT", 88.0),
     ]:
-        kb.place_fp(board, nm, "LED_SMD.pretty", "LED_0603_1608Metric", lr, col, lx, 84.0, pad_nets={"1": k_net, "2": a_net})
-        kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", rr, "330R", lx, 87.0, pad_nets={"1": "3V3_DIG", "2": a_net})
+        kb.place_fp(board, nm, "LED_SMD.pretty", "LED_0603_1608Metric", lr, col, lx, 77.8, pad_nets={"1": k_net, "2": a_net})
+        kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", rr, "330R", lx, 80.2, pad_nets={"1": "3V3_DIG", "2": a_net})
+
+    # Rev 4.2: External Backpack Panel Button Breakout (J_HMI_PANEL, 8P JST-GH, BOT +Y outward)
+    # Dedicated GPIOs on STM32H743: PD5(86)=STAND, PD6(87)=WALK, PD7(88)=SIT, PB4(90)=PAUSE, PB5(91)=HMI_LED
+    kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal",
+                "J_HMI_PANEL", "BACKPACK_HMI_8P", 82.0, 91.5, rot_deg=0.0, pad_nets={
+                    "1": "3V3_DIG", "2": "GND", "3": "SW_PWR_R",
+                    "4": "BTN_STAND_R", "5": "BTN_WALK_R", "6": "BTN_SIT_R", "7": "BTN_PAUSE_R",
+                    "8": "HMI_LED_EXT", "MP": "GND",
+                })
+    kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "SOT-23-6",
+                "D_HMI_ESD", "USBLC6-2SC6", 70.5, 85.0, pad_nets={
+                    "1": "BTN_STAND_R", "2": "GND", "3": "BTN_WALK_R",
+                    "4": "BTN_SIT_R", "5": "3V3_DIG", "6": "BTN_PAUSE_R",
+                })
+    for idx_h, (raw_h, mcu_h, hx) in enumerate([
+        ("BTN_STAND_R", "BTN_STAND_N", 76.2),
+        ("BTN_WALK_R", "BTN_WALK_N", 80.0),
+        ("BTN_SIT_R", "BTN_SIT_N", 83.8),
+        ("BTN_PAUSE_R", "BTN_PAUSE_N", 87.6),
+    ], 1):
+        kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", f"R_HPU{idx_h}", "10k", hx, 82.8, pad_nets={"1": "3V3_DIG", "2": raw_h})
+        kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", f"C_HDB{idx_h}", "100nF", hx, 84.5, pad_nets={"1": raw_h, "2": "GND"})
+        kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", f"R_HSR{idx_h}", "1k", hx, 86.2, pad_nets={"1": raw_h, "2": mcu_h})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_HLED", "330R", 92.2, 84.2, pad_nets={"1": "MCU_HMI_LED", "2": "HMI_LED_EXT"})
 
     # True 9-axis IMU zone
     kb.place_fp(board, nm, "Package_LGA.pretty", "LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y", "U_IMU", "ICM-42688-P", 54.0, 18.0, pad_nets={"1": "IMU_MISO", "4": "IMU_INT1", "5": "3V3_DIG", "6": "GND", "7": "GND", "8": "3V3_DIG", "12": "IMU_CS_N", "13": "IMU_SCK", "14": "IMU_MOSI"})
@@ -455,7 +482,7 @@ def build_pelvic_hub_8l():
 
     for vx in range(24, 96, 4):
         kb.add_via(board, nm, vx, 1.5, "GND", 0.42, 0.22)
-        if not (57.0 <= vx <= 67.0) and not (37.0 <= vx <= 47.0):
+        if not (57.0 <= vx <= 67.0) and not (37.0 <= vx <= 47.0) and not (73.0 <= vx <= 92.0):
             kb.add_via(board, nm, vx, H - 1.5, "GND", 0.42, 0.22)
     for vy in range(10, int(H) - 10, 6):
         kb.add_via(board, nm, 97.0, vy, "GND", 0.42, 0.22)

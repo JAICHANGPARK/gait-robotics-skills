@@ -3,13 +3,13 @@
   "profile": "pelvic_hub_8l",
   "all_checks_ok": true,
   "counts": {
-    "total_footprints": 187,
-    "resistors": 60,
-    "capacitors": 59,
+    "total_footprints": 202,
+    "resistors": 69,
+    "capacitors": 63,
     "mosfets": 2,
     "fuses": 4,
     "ferrites": 2,
-    "tvs_esd": 7,
+    "tvs_esd": 8,
     "bulk_caps": 2,
     "switches": 3,
     "leds": 3
@@ -31,6 +31,7 @@
     "stm32h7_vcap_and_boot": true,
     "lan9252_bias_and_term": true,
     "onboard_hmi_sw_and_leds": true,
+    "has_external_hmi_panel_breakout": true,
     "dual_canfd_and_rs485_phys": true,
     "active_regen_chopper_and_5v_pi_filter": true
   },
@@ -52,32 +53,32 @@
   "connector_orientation_audit": {
     "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l.kicad_pcb",
     "board_shape": "rect",
-    "checked_count": 10,
+    "checked_count": 11,
     "failed_count": 0,
     "all_outward_ok": true,
     "connectors": [
       {
-        "ref": "J_CHG_DOCK",
-        "value": "58V_MED_DOCK",
-        "footprint": "TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",
+        "ref": "J_ESTOP",
+        "value": "DUAL_NC_STO",
+        "footprint": "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",
         "xy": [
-          129.0,
-          30.2
+          42.0,
+          90.0
         ],
-        "rot_deg": 90.0,
-        "nearest_edge": "RIGHT(+X)",
-        "edge_dist_mm": 1.3,
+        "rot_deg": 0.0,
+        "nearest_edge": "BOT(+Y)",
+        "edge_dist_mm": 2.1,
         "entry_vec": [
-          1.0,
-          0.0
+          0.0,
+          1.0
         ],
         "outward_vec": [
-          1.0,
-          0.0
+          0.0,
+          1.0
         ],
         "dot": 1.0,
         "ok": true,
-        "recommended_rot_deg": 90.0
+        "recommended_rot_deg": 0.0
       },
       {
         "ref": "J_CAN_L",
@@ -103,6 +104,52 @@
         "recommended_rot_deg": 180.0
       },
       {
+        "ref": "J_CHG_DOCK",
+        "value": "58V_MED_DOCK",
+        "footprint": "TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",
+        "xy": [
+          129.0,
+          30.2
+        ],
+        "rot_deg": 90.0,
+        "nearest_edge": "RIGHT(+X)",
+        "edge_dist_mm": 1.3,
+        "entry_vec": [
+          1.0,
+          0.0
+        ],
+        "outward_vec": [
+          1.0,
+          0.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 90.0
+      },
+      {
+        "ref": "J_ETH1",
+        "value": "ECAT_IN",
+        "footprint": "RJ45_Abracon_ARJP11A-MA_Horizontal",
+        "xy": [
+          21.2,
+          65.5
+        ],
+        "rot_deg": -90.0,
+        "nearest_edge": "LEFT(-X)",
+        "edge_dist_mm": 0.0,
+        "entry_vec": [
+          -1.0,
+          0.0
+        ],
+        "outward_vec": [
+          -1.0,
+          0.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": -90.0
+      },
+      {
         "ref": "J_TEMP_SKIN",
         "value": "TMP117_SKIN_LR",
         "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
@@ -126,6 +173,29 @@
         "recommended_rot_deg": 180.0
       },
       {
+        "ref": "J_HMI_PANEL",
+        "value": "BACKPACK_HMI_8P",
+        "footprint": "JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal",
+        "xy": [
+          82.0,
+          91.5
+        ],
+        "rot_deg": 0.0,
+        "nearest_edge": "BOT(+Y)",
+        "edge_dist_mm": 0.6,
+        "entry_vec": [
+          0.0,
+          1.0
+        ],
+        "outward_vec": [
+          0.0,
+          1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 0.0
+      },
+      {
         "ref": "J_CAN_R",
         "value": "CANFD_R",
         "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
@@ -147,75 +217,6 @@
         "dot": 1.0,
         "ok": true,
         "recommended_rot_deg": 180.0
-      },
-      {
-        "ref": "J_BRK_DUMP",
-        "value": "BRK_DUMP_4R7_100W",
-        "footprint": "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
-        "xy": [
-          119.58,
-          8.8
-        ],
-        "rot_deg": 180.0,
-        "nearest_edge": "TOP(-Y)",
-        "edge_dist_mm": 3.1,
-        "entry_vec": [
-          0.0,
-          -1.0
-        ],
-        "outward_vec": [
-          0.0,
-          -1.0
-        ],
-        "dot": 1.0,
-        "ok": true,
-        "recommended_rot_deg": 180.0
-      },
-      {
-        "ref": "J_USBC",
-        "value": "USB_C_DIAG",
-        "footprint": "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
-        "xy": [
-          3.8,
-          35.2
-        ],
-        "rot_deg": -90.0,
-        "nearest_edge": "LEFT(-X)",
-        "edge_dist_mm": 1.2,
-        "entry_vec": [
-          -1.0,
-          0.0
-        ],
-        "outward_vec": [
-          -1.0,
-          0.0
-        ],
-        "dot": 1.0,
-        "ok": true,
-        "recommended_rot_deg": -90.0
-      },
-      {
-        "ref": "J_ESTOP",
-        "value": "DUAL_NC_STO",
-        "footprint": "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",
-        "xy": [
-          42.0,
-          90.0
-        ],
-        "rot_deg": 0.0,
-        "nearest_edge": "BOT(+Y)",
-        "edge_dist_mm": 2.1,
-        "entry_vec": [
-          0.0,
-          1.0
-        ],
-        "outward_vec": [
-          0.0,
-          1.0
-        ],
-        "dot": 1.0,
-        "ok": true,
-        "recommended_rot_deg": 0.0
       },
       {
         "ref": "J_CRUTCH",
@@ -264,16 +265,39 @@
         "recommended_rot_deg": -90.0
       },
       {
-        "ref": "J_ETH1",
-        "value": "ECAT_IN",
-        "footprint": "RJ45_Abracon_ARJP11A-MA_Horizontal",
+        "ref": "J_BRK_DUMP",
+        "value": "BRK_DUMP_4R7_100W",
+        "footprint": "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
         "xy": [
-          21.2,
-          65.5
+          119.58,
+          8.8
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 3.1,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
+      {
+        "ref": "J_USBC",
+        "value": "USB_C_DIAG",
+        "footprint": "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+        "xy": [
+          3.8,
+          35.2
         ],
         "rot_deg": -90.0,
         "nearest_edge": "LEFT(-X)",
-        "edge_dist_mm": 0.0,
+        "edge_dist_mm": 1.2,
         "entry_vec": [
           -1.0,
           0.0

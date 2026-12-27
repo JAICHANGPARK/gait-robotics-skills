@@ -1,6 +1,6 @@
 # 통합 실시간 관제 · 모터 열 시뮬레이션 · HMI 제어 우선순위 및 발목 전원 정합성 검증 (`docs/27`)
 
-> **작성 기준:** 2026-12-27 · Pure Python 3 표준 라이브러리 검증 도구(`unified_telemetry_control_room.py`, `thermal_and_stress_simulator.py`, `pcb_passive_protection_auditor.py`) · KiCad `10.0.9` + Kelvin `v0.2.6` (**Rev 4.1, `902 FPs`, `41/41` 외곽 커넥터, `7/7` DRC `0 ERR / 0 UNC`**)
+> **작성 기준:** 2026-12-27 · Pure Python 3 표준 라이브러리 검증 도구(`unified_telemetry_control_room.py`, `thermal_and_stress_simulator.py`, `pcb_passive_protection_auditor.py`) · KiCad `10.0.9` + Kelvin `v0.2.6` (**Rev 4.2, `918 FPs`, `43/43` 외곽 커넥터, `7/7` DRC `0 ERR / 0 UNC`, `4/4` 재생성 `.kicad_sch` `ERC 0`**)
 
 ![모터·드라이버 열 시뮬레이션 & 4계층 통합 실시간 관제 아키텍처](../assets/unified_control_room_and_motor_thermal.png)
 
@@ -10,7 +10,7 @@
 
 | 사용자 질문 | 핵심 결론 | 본 저장소 구현/검증 근거 |
 | :--- | :--- | :--- |
-| **BLE로 모든 센서를 관제하면 지연(Latency)이 있지 않나?** | **맞습니다.** BLE 6.0(`nRF54L15`)은 **`15–30 ms` 지연, `20–50 Hz`**이므로 제어 루프/실시간 파형 감시에는 부적합하며 **태블릿·스마트폰 UI 전용**으로만 격리(DMZ)합니다. | `TRANSPORTS["ble6_ui"]` (`22 ms`) |
+| **관제 모니터링에 BLE를 써야 하나?** | **아니요 — 관제 모니터링에서 BLE를 완전히 배제합니다.** MCU는 센서 취득뿐 아니라 실시간 FOC/MPC 제어 알고리즘을 동시에 돌리므로, `15–30 ms` 지연·지터가 큰 BLE 스택을 관제에 쓰면 **6관절/전 센서 수신이 밀리고 제어 루프를 방해**합니다. | **유선·하드웨어 오프로드 전용:** `CAN-FD` 패시브 스니퍼(**`0%` 추가 CPU 부하**) · `LAN9252` EtherCAT ESC DMA (`<0.65%`) · 무정지 `SEGGER RTT` (`1.8 µs`) |
 | **그러면 MCU 디버그 모드(SWD)로 실시간 모니터링해야 하나?** | **실보행 중 일반 SWD 디버거 정지(`Halt / Breakpoint`)는 절대 금지!** CPU가 멈추면 `20 kHz` FOC PWM이 정지/홀드되어 토크 폭주·낙상 사고를 유발합니다. 대신 **무정지 `SEGGER RTT` (`<2 µs` 오버헤드)** 또는 **`EtherCAT`/`USB-C` `1 kHz` 스트리밍**을 사용합니다. | [`gait_telemetry_hub.h`](../samples/exo-12dof-sci-rehab/software/gait_telemetry_hub.h) |
 | **모터 발열·과열 온도 시뮬레이션도 가능한가?** | **가능합니다.** 6노드 연성 Cauer RC 과도 열 해석기(`Tw`, `Tj`, `Tpcb`, `Tregen`, `Thousing`, `Tskin`)로 **두 로봇 × 6개 극한 시나리오**를 모두 통과(`IEC 60601-1` 피부 `43°C` / 권선 `120°C` 이하)했습니다. | `thermal_and_stress_simulator.py` |
 | **발목까지 가는 48 V / 5 V 전원이 충분한가?** | **실제 감사로 버그 4건을 잡아 수정 완료했습니다.** `FootGRF-4L`의 `1.85 m 5 V` 케이블 강하(`4.75 V` LDO 드롭아웃 위험)를 **`48 V` 탭 → 보드 내 `LM5164DDAR 5.48 V` 로컬 벅**으로 근본 해결했고, **`JointRing-6L`**에 `J_PWR_48V` 단자를 추가했습니다. | `audit_exo_interboard_power_parity()` = **`PASS`** |
@@ -22,12 +22,12 @@
 
 | 계층 | 전송 채널 | 지연시간 | CPU 부하 | 최대 주기 | 역할 및 안전 규칙 |
 | :---: | :--- | :---: | :---: | :---: | :--- |
-| **Tier-1A** | **`SEGGER RTT` (무정지 SWD 링버퍼)** | **`0.05 ms`** | **`1.8 µs`** | **`5 kHz`** | 실험실 벤치 `20 kHz` FOC 전류(`Iq/Id`)·위상·열폭주 무정지 오실로스코프 |
-| **Tier-1B** | **`EtherCAT / 100BASE-TX UDP` (`J_ETH1`)** | **`0.50 ms`** | `6.5 µs` | **`1–4 kHz`** | 병원/재활실 통합 관제 모니터([`unified_control_room_monitor.html`](../samples/exo-12dof-sci-rehab/sim/unified_control_room_monitor.html)) 전 센서 실시간 스트리밍 |
-| **Tier-1B** | **`USB-C CDC/Bulk` (`J_USBC`, COBS+CRC16)** | **`1.00 ms`** | `8.0 µs` | **`1 kHz`** | 유선 노트북 직결 현장 점검 (`GaitLite-W1` / `EXO-12DOF`) |
-| **Tier-2** | **`CAN-FD 5 Mbps` 패시브 탭** | `0.80 ms` | `4.0 µs` | `1 kHz` | 관절 드라이버·`FootGRF`·`BMS` 프레임 직접 스니핑 (8 B 열 텔레메트리 포함) |
-| **Tier-2** | **`microSD` DMA 링버퍼 (`Hirose DM3AT`)** | `2.00 ms` | `3.5 µs` | **`500 Hz`** | 야외 보행 전 센서 무손실 블랙박스 (`32–64 GB SLC/pSLC`, `47 µF` 홀드업) |
-| **Tier-3** | **`BLE 6.0` (`nRF54L15` 코프로세서)** | `22.0 ms` | `1.0 µs` | `20–50 Hz` | 스마트폰/치료사 태블릿 요약 UI·모드 전환 전용 (제어 루프 물리 격리) |
+| **Tier-0** | **`CAN-FD 5 Mbps` 패시브 버스 스니퍼 (`J_CAN_L/R` 탭)** | **`0.80 ms`** | **`0.0 µs (0%)`** | **`1 kHz`** | **관제 MCU 부하 제로!** 이미 버스에 흐르는 12관절·GRF·BMS 프레임을 외장 `PCAN-USB FD` / `SocketCAN`으로 직접 도청 |
+| **Tier-1A** | **`SEGGER RTT` (무정지 SWD 링버퍼)** | **`0.05 ms`** | **`1.8 µs`** | **`5 kHz`** | 실험실 벤치 `20 kHz` FOC 전류(`Iq/Id`)·위상·열폭주 무정지 오실로스코프 (SRAM DMA `memcpy`만 수행) |
+| **Tier-1B** | **`EtherCAT / 100BASE-TX UDP` (`LAN9252` ESC + SPI DMA)** | **`0.50 ms`** | **`6.5 µs (<0.65%)`** | **`1–4 kHz`** | **하드웨어 오프로딩!** 436 B 더블버퍼만 DMA로 넘기면 `LAN9252` ASIC이 이더넷 송수신 전담 ([`unified_control_room_monitor.html`](../samples/exo-12dof-sci-rehab/sim/unified_control_room_monitor.html)) |
+| **Tier-1B** | **`USB-C CDC/Bulk` (`J_USBC`, DMA + COBS+CRC16)** | **`1.00 ms`** | `8.0 µs` | **`1 kHz`** | 유선 노트북 직결 현장 점검 (`GaitLite-W1` / `EXO-12DOF`) |
+| **Tier-2** | **`microSD` SDMMC DMA 링버퍼 (`Hirose DM3AT`)** | `2.00 ms` | `3.5 µs` | **`500 Hz`** | 야외 보행 전 센서 무손실 블랙박스 (`32–64 GB SLC/pSLC`, `47 µF` 홀드업) |
+| **관제 제외** | **BLE 6.0 (`nRF54L15`)** | `15–30 ms` | *스택 지터* | `20–50 Hz` | **실시간 관제 모니터링 경로에서 완전 배제** (선택형 스마트폰 보조 리모콘 용도 한정) |
 | **금지** | **MCU SWD Halt / Breakpoint** | **`>999 ms`** | **정지** | `0 Hz` | **실보행 중 절대 금지** — CPU 정지 시 PWM 홀드/토크 상실로 낙상 위험 |
 
 ### 2.1 제로-힙 바이너리 프레임 크기 (`gait_telemetry_hub.h`)
@@ -42,7 +42,7 @@
 
 | 우선순위 | 조작 수단 | 하드웨어 / 포트 | 특징 및 호환성 |
 | :---: | :--- | :--- | :--- |
-| **1순위 (기본)** | **백팩/본체 물리 버튼** | `PelvicHub-8L` `SW_PWR / SW_MODE / SW_ARM` + `J_ESTOP` | 외부 액세서리 없이 단독 기립·보행·착석·비상정지 가능 |
+| **1순위 (기본)** | **백팩/본체 물리 버튼 (`F_PANEL` 외장 GPIO)** | `PelvicHub-8L` **`J_HMI_PANEL` (`8P JST-GH`, `PD5/6/7/PB4/5`)** · `GaitLite-4L` **`J_HMI_PANEL` (`6P JST-GH`)** + `J_ESTOP` | PC 메인보드처럼 커넥터로 외장 패널 버튼을 바로 연결 (온보드 `USBLC6` ESD + `10k` 풀업 + `100nF` + `1k` 직렬 보호) |
 | **2순위 (확장)** | **유선 핸드헬드 리모컨 / `CrutchUI-2L` 스마트 목발 포드** | `J_CRUTCH` (`5V / GND / RS485_A / RS485_B`) | 탈부착 4버튼(`STAND/WALK/SIT/PAUSE`) + LED 3개; **일반 무전원 목발 사용 시 IP54 방수 캡 마감** (`470 Ω` 페일세이프 바이어스로 오픈 상태 오동작 제로) |
 | **3순위 (모니터링)** | **BLE 6.0 태블릿 / `EtherCAT` 관제실** | `nRF54L15` / `LAN9252` (`J_ETH1`) | 물리치료사 상태 감시·파라미터 조정·원격 비상정지 보조 |
 
@@ -72,7 +72,7 @@
 | 3 | `FootGRF-4L` `1.85 m 5 V` 케이블 강하(`4.75 V`) + `J_BUS` 핀아웃 불일치 | **`J_PWR_48V` + `F_48V 1A` + `D_TVS48` + `LM5164DDAR (48V→5.48V)` + `TPS7A2033`** 추가 (`90 FPs`), `J_BUS` 핀맵 `1:CANH, 2:CANL, 3:STO_MON, 4:GND` 통일 | **0 ERR / 0 UNC** |
 | 4 | `PelvicHub J_CRUTCH[1]` `3V3_DIG` vs `CrutchUI J_UI[1]` `5V_IN` | `PelvicHub J_CRUTCH[1]`을 **`5V`**로 정정 + 듀얼모드(`IP54 캡` 호환) 명시 | **PASS** |
 
-- **전 7종 PCB 통합 결과:** 총 **`902 FPs`**, 수평 엣지 커넥터 **`41/41 (100%)` 외곽 정상**, **7/7 DRC `0 ERR / 0 UNC`**, `audit_exo_interboard_power_parity()` = **`True`**.
+- **전 7종 PCB 통합 결과 (`Rev 4.2`):** 총 **`918 FPs`**, 수평 엣지 커넥터 **`43/43 (100%)` 외곽 정상**, **7/7 DRC `0 ERR / 0 UNC`**, **`4/4` 재생성 `.kicad_sch` `ERC 0`**, `audit_exo_interboard_power_parity()` = **`True`**, `has_external_hmi_panel_breakout` = **`True`**.
 - **발목 `48 V` 전압강하 마진 (`60°C` 구리 기준):** `W2/W3` (`AWG 12`, `1.25 m`, `35 A` 피크) 강하 **`-0.94 V (1.96%)`** → 정격 **`47.06 V`** 도달(`10% SoC`에서도 `clinical_24_1` `30.7 V` SVPWM 피크 및 `DRV8353RS` `9 V` UVLO 대비 충분한 여유 확보).
 
 > ⚠️ **인증 고지:** 본 설계·시뮬레이션 자료는 교육·연구·프로토타이핑 참고용이며, 실제 인체 임상 적용 전 공인 시험기관의 **IEC 60601-1 / IEC 60601-1-2 EMC / IEC 80601-2-78** (또는 **ISO 13482**) 적합성 시험이 필수입니다.
