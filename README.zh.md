@@ -45,7 +45,7 @@
   <img src="assets/demo_wearable_clinical_rehab.gif" alt="102 kg 穿戴式 12-DOF 临床康复外骨骼 + 左右物理治疗师陪同保护 3D 仿真" width="860" />
 </p>
 <p align="center">
-  <sub><strong>使用本技能套件即可完成完整的产品级 3D 临床仿真</strong>：<strong>真实 Rev 6.0 OpenCASCADE B-Rep CAD 1:1 导入 MuJoCo（<code>ASM-100..500</code> · 73个 OBJ）</strong> + <strong>左右物理治疗师陪同保护</strong> + 全流程训练（<strong>坐姿穿戴 → 起立 → 深蹲肌力训练 → 坐下 → 临床 ZMP 4-摇杆步行训练</strong>：<code>48–51 spm</code> · 步幅 <code>41.4–41.6 cm</code> · 双足支撑 <code>45–47%</code> · 屈膝 <code>58.5°</code> · 髋伸展 <code>−14.5°</code> · 躯干倾角 <code>≤ 6.8°</code>）+ 实时 3D 轨迹与 GRF 曲线（<a href="assets/demo_mujoco_3d_sim.gif"><strong>侧面 3/4 步行特写 GIF</strong></a>）。</sub>
+  <sub><strong>使用本技能套件即可完成完整的产品级 3D 临床仿真</strong>：<strong>真实 Rev 6.0 OpenCASCADE B-Rep CAD 1:1 导入 MuJoCo（<code>ASM-100..500</code> · 73个 OBJ）</strong> + <strong>双手 <code>CrutchUI-2L</code> 前臂拐杖与临床平行杠扶手</strong> + <strong>左右物理治疗师陪同保护</strong> + 全流程训练（<strong>坐姿穿戴 → 起立 → 深蹲肌力训练 → 坐下 → 临床 ZMP 4-摇杆步行训练</strong>：<code>48–51 spm</code> · 步幅 <code>41.1–41.3 cm</code> · 双足支撑 <code>45–47%</code> · 屈膝 <code>58.4°</code> · 髋伸展 <code>−13.8°</code> · 躯干倾角 <code>≤ 7.2°</code>）+ 实时 3D 轨迹与 GRF 曲线（<a href="assets/demo_mujoco_3d_sim.gif"><strong>侧面 3/4 平行杠·拐杖步行 GIF</strong></a>）。</sub>
 </p>
 
 <p align="center">

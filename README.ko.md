@@ -45,7 +45,7 @@
   <img src="assets/demo_wearable_clinical_rehab.gif" alt="102 kg 착용형 12-DOF 임상 보행재활 외골격 + 좌우 물리치료사 보조 동행 3D 시뮬레이션" width="860" />
 </p>
 <p align="center">
-  <sub><strong>본 스킬 스위트로 이렇게 실제 제품급 3D 임상 시뮬레이션까지 구축할 수 있습니다</strong>: <strong>실제 Rev 6.0 OpenCASCADE B-Rep CAD 1:1 MuJoCo 탑재 (<code>ASM-100..500</code>, OBJ 73종)</strong> + <strong>좌·우 물리치료사 보조 동행</strong> + 전체 임상 워크플로우(<strong>앉아서 착용 → 일어서기 → 스쿼트 근력훈련 → 앉기 → 임상 ZMP 4-로커 보행훈련</strong>: <code>48–51 spm</code> · 보폭 <code>41.4–41.6 cm</code> · 양발지지 <code>45–47%</code> · 슬관절 <code>58.5°</code> · 고관절 신전 <code>−14.5°</code> · 체간 기울기 <code>≤ 6.8°</code>) + 실시간 3D 궤적·GRF 그래프 (<a href="assets/demo_mujoco_3d_sim.gif"><strong>측면 3/4 보행 단독 클로즈업 GIF</strong></a>).</sub>
+  <sub><strong>본 스킬 스위트로 이렇게 실제 제품급 3D 임상 시뮬레이션까지 구축할 수 있습니다</strong>: <strong>실제 Rev 6.0 OpenCASCADE B-Rep CAD 1:1 MuJoCo 탑재 (<code>ASM-100..500</code>, OBJ 73종)</strong> + <strong>양손 <code>CrutchUI-2L</code> 전완목발·임상 평행봉 손잡이</strong> + <strong>좌·우 물리치료사 보조 동행</strong> + 전체 임상 워크플로우(<strong>앉아서 착용 → 일어서기 → 스쿼트 근력훈련 → 앉기 → 임상 ZMP 4-로커 보행훈련</strong>: <code>48–51 spm</code> · 보폭 <code>41.1–41.3 cm</code> · 양발지지 <code>45–47%</code> · 슬관절 <code>58.4°</code> · 고관절 신전 <code>−13.8°</code> · 체간 기울기 <code>≤ 7.2°</code>) + 실시간 3D 궤적·GRF 그래프 (<a href="assets/demo_mujoco_3d_sim.gif"><strong>측면 3/4 평행봉·목발 보행 GIF</strong></a>).</sub>
 </p>
 
 <p align="center">
