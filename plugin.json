@@ -1,8 +1,8 @@
 {
   "name": "gait-robotics-skills",
   "displayName": "Gait Robotics Full-Stack Suite",
-  "version": "1.45.0",
-  "description": "Complete 26-skill full-stack plugin suite grouped into 5 domains (uv-managed Python 3.12 with zero core external dependencies), covering Software/Control/AI, Mechanical CAD/Drawings/Assembly, Electronics/PCB/Harness/SI/Thermal, Firmware/BLE-WiFi/RF-EMC, Sim/3D-Twin/V&V, Medical Certification & IEC 62304 SW Configuration Management / CycloneDX 1.5 SBOM.",
+  "version": "1.46.0",
+  "description": "Complete 27-skill full-stack plugin suite grouped into 5 domains (uv-managed Python 3.12 with zero core external dependencies), covering Software/Control/AI, Mechanical CAD/Drawings/Assembly, Electronics/PCB/Harness/SI/Thermal, Firmware/BLE-WiFi/RF-EMC, Sim/3D-Twin/V&V, Medical Certification, IEC 62304 SW CM / CycloneDX 1.5 SBOM & Master SSOT Orchestrator / ASME V&V 40 Reliability Gate.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"
@@ -13,6 +13,7 @@
   "suggestedPrompts": [
     "Generate a complete 12-DOF SCI software bundle with custom pelvis width, thigh/shank lengths, foot size, ROS 2, and URDF/MJCF",
     "Run a coupled X/Y 3D-LIPM complete-paralysis walk simulation comparing 52 kg vs 95 kg patients and inspect 12-DOF joint torques",
-    "Generate a normal-gait correction bundle for stroke hemiparesis, foot drop, Parkinson's FOG, or CP crouch gait"
+    "Generate a normal-gait correction bundle for stroke hemiparesis, foot drop, Parkinson's FOG, or CP crouch gait",
+    "Orchestrate an end-to-end complete SCI 12-DOF or lightweight daily wearable robot package with SSOT SHA-256 manifest, ASME V&V 40 16-corner sweep, and HIL bench protocol"
   ]
 }

@@ -1,6 +1,6 @@
 # 공식 Antigravity 로보틱스·CAD·Blender 플러그인 연계 Co-Design 가이드
 
-본 문서는 이 리포지토리의 **26종 풀스택 보행 로봇 스킬**과 Antigravity 공식 마켓플레이스 **Robotics & CAD 플러그인 스위트**를 연결해 **병원용 재활치료 로봇**과 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 소프트웨어부터 하드웨어·검증까지 일관되게 개발하는 실전 파이프라인입니다.
+본 문서는 이 리포지토리의 **27종 풀스택 보행 로봇 스킬**과 Antigravity 공식 마켓플레이스 **Robotics & CAD 플러그인 스위트**를 연결해 **병원용 재활치료 로봇**과 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 소프트웨어부터 하드웨어·검증까지 일관되게 개발하는 실전 파이프라인입니다.
 
 ---
 
@@ -41,7 +41,7 @@
 
 ---
 
-## 2. 26종 도메인 스킬 + 공식 플러그인 역할 분담표
+## 2. 27종 도메인 스킬 + 공식 플러그인 역할 분담표
 
 | 개발 영역 | 우선 사용할 스킬 / 플러그인 |
 | :--- | :--- |
@@ -71,6 +71,7 @@
 | HIL 벤치·고장 주입·ISO 14971 FMEA·의료/일상 규제 트랙·IRB 임상/MCID 분석 | **`gait-robot-validation-regulatory`** |
 | **MFDS / FDA 510(k) `PHL` / EU MDR 경로 & 16게이트 설계 갭 감사** | **`gait-robot-medical-certification`** |
 | **IEC 62304 §5–9 · IEEE 828 SCMP · SOUP · 추적성 · CycloneDX 1.5 SBOM · 12게이트 감사** | **`gait-robot-iec62304-sw-lifecycle-cm`** |
+| **단일 명령 SSOT 오케스트레이션 · ASME V&V 40 16-코너 스윕 · HIL 잔차 검증 · 27-스킬 CI 인증** | **`gait-robot-master-orchestrator`** |
 | 정밀 공차(`.STEP`)·FEA 응력·PCB/SPICE 시뮬레이션·라이브 뷰어 | **`CAD and Simulation` 플러그인** |
 | 라이브 Blender MCP 조립·재질·보행 애니메이션·렌더 | **`Blender` 플러그인** |
 | 3D 프린팅 커프·브래킷 조기 간섭 점검 | **`Robotics Hardware Design` 플러그인** |

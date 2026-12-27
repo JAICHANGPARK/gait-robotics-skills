@@ -1,6 +1,6 @@
 # 18 — 핵심 이론 · 검증된 동료심사 논문 · 국제 표준 · 오픈소스 생태계 총람 (`v1.44.0`)
 
-본 문서는 **`gait-robotics-skills` 26개 풀스택 스킬(5대 도메인 A–E)**이 어떤 **물리·생체역학·제어 이론**, **동료심사 논문(저장소 내 검증된 `51`개 고유 DOI + 핵심 교과서/임상 문헌)**, **국제·국가 안전/전파/의료 규제 표준**, 그리고 **오픈소스 시뮬레이션·EDA·RL 생태계**를 기반으로 설계·구현되었는지 한눈에 추적할 수 있는 **마스터 과학적 근거 총람**입니다.
+본 문서는 **`gait-robotics-skills` 27개 풀스택 스킬(5대 도메인 A–E)**이 어떤 **물리·생체역학·제어 이론**, **동료심사 논문(저장소 내 검증된 `51`개 고유 DOI + 핵심 교과서/임상 문헌)**, **국제·국가 안전/전파/의료 규제 표준**, 그리고 **오픈소스 시뮬레이션·EDA·RL 생태계**를 기반으로 설계·구현되었는지 한눈에 추적할 수 있는 **마스터 과학적 근거 총람**입니다.
 
 > **검증 원칙 (Zero Fabrication):** 본 문서에 수록된 모든 DOI, 표준 번호, 정량 성과, 오픈소스 저장소는 이미 저장소(`docs/01`–`docs/19`, `skills/*/references/*.md`)에 수록·검증된 자료만 취합했습니다.  
 > **근거 계층 구분:** ① 동료심사 임상·생체역학·제어·물리 논문 → ② 국제·국가 안전/EMC/전파/의료 규제 표준 → ③ 반도체/베어링/엔코더 데이터시트 및 앱노트 → ④ 오픈소스 솔버·생태계.
@@ -11,7 +11,7 @@
 
 | 항목 | 규모 | 비고 |
 | :--- | :---: | :--- |
-| **풀스택 스킬 수** | **26종** (5대 도메인 A–E) | [`SKILLS-SPECIFICATION.md`](./SKILLS-SPECIFICATION.md) |
+| **풀스택 스킬 수** | **27종** (5대 도메인 A–E) | [`SKILLS-SPECIFICATION.md`](./SKILLS-SPECIFICATION.md) |
 | **딥리서치 / 명세 문서** | **19편** (`docs/01`–`docs/19`) | [`docs/README.md`](./README.md) |
 | **고유 검증 DOI 논문** | **`51`건** + 핵심 교과서/임상 문헌 | 섹션 3 전체 목록 수록 |
 | **적용 국제·국가 표준** | **`40+`종** | IEC · ISO · IEEE · IPC · KC · FCC · CE RED · TELEC · SRRC · FDA · EU MDR · MFDS |
@@ -19,7 +19,7 @@
 
 ---
 
-## 1. 26개 스킬 × 핵심 이론 × 대표 논문 × 표준 마스터 추적표
+## 1. 27개 스킬 × 핵심 이론 × 대표 논문 × 표준 마스터 추적표
 
 ### Group A — 소프트웨어 · 제어 알고리즘 · ROS 2 · 비전 · AI/RL (6종)
 
@@ -71,6 +71,7 @@
 | 24 | [`gait-robot-validation-regulatory`](../skills/gait-robot-validation-regulatory/SKILL.md) | HIL 고장 주입, FMEA 위험우선수위(RPN), Robinson 대칭성 지수, MCID 최소 임상 변화량 | Miller (2016), Mehrholz (2020), Perera (2006), Robinson (1987) | `ISO 14971` · `ISO 14155` · `IEC 62304` · `IEC 80601-2-78` |
 | 25 | [`gait-robot-medical-certification`](../skills/gait-robot-medical-certification/SKILL.md) | 16게이트 설계 갭 감사, 생체적합성, 사이버보안 SBOM, AI/ML 변경관리 계획(PCCP) | Miller (2016), 규제 가이던스 매트릭스 | `MFDS STED/KGMP` · `FDA 21 CFR 890.3480 (PHL) / 524B` · `EU MDR 2017/745` · `ISO 10993` |
 | 26 | [`gait-robot-iec62304-sw-lifecycle-cm`](../skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) | 형상 식별(CI/SHA-256), 변경통제(CCB/CR/ECO), 문제해결·§9.6 경향분석, SOUP 버전 고정, 양방향 추적성, FCA/PCA 감사, CycloneDX 1.5 SBOM | 국제 SW 수명주기·형상관리 표준 체계 | `IEC 62304 Clauses 5–9` · `IEEE 828-2012` · `ISO 13485` · `FDA June 2023` · `MDCG 2019-11` · `docs/19` |
+| 27 | [`gait-robot-master-orchestrator`](../skills/gait-robot-master-orchestrator/SKILL.md) | 단일 SSOT 파라미터 전파, 16-코너 최악 공차 불확실성 스윕($2^4$), HIL 잔차 RMSE 검증, SHA-256 무결성 매니페스트, AI-인간 출하 사인오프 경계 | ASME V&V 40 신뢰도 프레임워크 · NASA-STD-7009A 검증 체계 | `ASME V&V 40-2018` · `NASA-STD-7009A` · `IEC 80601-2-78` · `IEC 60601-1` · `docs/20` |
 
 ---
 

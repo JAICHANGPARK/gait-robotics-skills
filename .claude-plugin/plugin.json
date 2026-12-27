@@ -1,7 +1,7 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.45.0",
-  "description": "Complete 26-skill full-stack plugin grouped into 5 domains (uv-managed Python 3.12 with zero core external dependencies), covering Software/Control/AI, Mechanical CAD/Drawings/Assembly, Electronics/PCB/Harness/SI/Thermal, Firmware/BLE-WiFi/RF-EMC, Sim/3D-Twin/V&V, Medical Certification & IEC 62304 SW Configuration Management / CycloneDX 1.5 SBOM.",
+  "version": "1.46.0",
+  "description": "Complete 27-skill full-stack plugin grouped into 5 domains (uv-managed Python 3.12 with zero core external dependencies), covering Software/Control/AI, Mechanical CAD/Drawings/Assembly, Electronics/PCB/Harness/SI/Thermal, Firmware/BLE-WiFi/RF-EMC, Sim/3D-Twin/V&V, Medical Certification, IEC 62304 SW CM / CycloneDX 1.5 SBOM & Master SSOT Orchestrator / ASME V&V 40 Reliability Gate.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"

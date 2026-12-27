@@ -45,3 +45,7 @@ These rules apply whenever the `gait-robotics-skills` plugin is active.
 12. **`uv`-First Python Execution & Reproducible Environments**
    - Always invoke repository Python scripts and unit tests via **`uv run python <script.py>`** or **`uv run python -m unittest ...`**, anchored to root `.python-version` (`3.12`) and `pyproject.toml`.
    - Keep core skill scripts **pure Python 3 standard library only** (`dependencies = []`, `[tool.uv] package = false`). When optional simulation, CAD, or RF libraries (`mujoco`, `build123d`, `scikit-rf`, `myosuite`) are needed, use `uv run --extra sim|cad|rf python ...` or an isolated `uv venv` + `uv pip install` — never run bare `pip install` against system Python.
+
+13. **End-to-End SSOT Orchestration, ASME V&V 40 Uncertainty & HIL Validation Boundary**
+   - For full-stack robot generation requests, route through `gait-robot-master-orchestrator` using a single **SSOT manifest (`robot_ssot_manifest.json`)** with SHA-256 artifact checksums across Groups A–E, rather than manually inventing inconsistent parameters per skill.
+   - Always run the **ASME V&V 40-2018 16-corner worst-case sweep** (`hot_cu_105c`, `eol_pack_esr_1p25`, `gear_eff_drop_0p92`, `patient_mass_1p10`) and emit `hil_bench_protocol.json`, `hil_bench_template.csv`, and `PRE_ORDER_HUMAN_SIGNOFF_CHECKLIST.md`. Never claim simulation pass equals clinical or manufacturing readiness without physical HIL dynamometer residual verification (`RMSE ≤ 5%`, `E-Stop ≤ 5.0 ms`, `T_skin ≤ 41.0°C`) and accredited lab certification.

@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.45.0-06B6D4?style=flat-square" alt="Version v1.45.0" />
-  <img src="https://img.shields.io/badge/skills-26%20Full--Stack-0EA5E9?style=flat-square" alt="26 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-471%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="471 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.46.0-06B6D4?style=flat-square" alt="Version v1.46.0" />
+  <img src="https://img.shields.io/badge/skills-27%20Full--Stack-0EA5E9?style=flat-square" alt="27 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-481%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="481 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/runtime-uv%20(Python%203.12)-6366F1?style=flat-square" alt="uv Python 3.12" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -434,6 +434,7 @@ flowchart LR
 | 24 | **`gait-robot-validation-regulatory`** | HIL ダイナモ・故障注入・ISO 14971 FMEA・IEC 60601/80601/62304・MCID | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
 | 25 | **`gait-robot-medical-certification`** | **MFDS / FDA 510(k) `PHL` / EU MDR** 経路＋ **16ゲート設計ギャップ監査** | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
 | 26 | **`gait-robot-iec62304-sw-lifecycle-cm`** | **IEC 62304 §5–9・IEEE 828 SCMP** 10ファイル生成・**SOUP**・**CycloneDX 1.5 SBOM**・**12ゲート監査**（`docs/19`） | [SKILL.md](./skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) |
+| 27 | **`gait-robot-master-orchestrator`** | **単一コマンド SSOT オーケストレータ**・**ASME V&V 40 16コーナー**・**HIL 残差検証**・**27スキル CI 認証**（`docs/20`） | [SKILL.md](./skills/gait-robot-master-orchestrator/SKILL.md) |
 
 ---
 
@@ -485,7 +486,7 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 
 | 文書 | 内容 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 26 スキル公式仕様書（`v1.45.0`・5 領域グループ・`uv` Python 3.12）** — 共通不変条件、入出力契約、CLI、検証ゲート |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 27 スキル公式仕様書（`v1.46.0`・5 領域グループ・`uv` Python 3.12）** — 共通不変条件、入出力契約、CLI、検証ゲート |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、脳卒中（Mehrholz 2020）、パーキンソン病 FOG（Kim 2024 *Nature Medicine*）、CP 尖足/クラウチ歩行（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**インターフェース損失、Luo（2024）までの代謝効率系譜 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | ギャップ半径スケーリング、QDD/SEA 物理、**Näf（2019）**アライメント誤差分類、Atalante・WalkON Suit |
@@ -501,9 +502,10 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 | [13-gait-odometry-distance-speed-and-cadence.md](./docs/13-gait-odometry-distance-speed-and-cadence.md) | **リアルタイム歩行オドメトリ**（FK + ZUPT 融合、距離・速度・歩幅・ケイデンス・`10MWT`/`6MWT`・C++20/C99） |
 | [14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md](./docs/14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md) | **臨床マスター FSM・旋回/後退・つまずき/滑り/転倒回復・クローヌス抑制・人体寸法伝播**（足引きずり統合・`6.5 Hz` ノッチ・筋疲労 AAN・ICP・トレッドミル/BWS） |
 | [16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md](./docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) | **BLE/Wi-Fi 電波認証ハードウェア・`SAR`/`MPE`・OSS EM シミュレーション**（モジュール再利用・`FL_RF`/`SWF`/`DTM`・`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`） |
-| [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **基礎理論・検証済み `51` DOI 査読論文・`40+` 国際規格・`45+` OSS エコシステム総覧**（全 26 スキル対応表） |
+| [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **基礎理論・検証済み `51` DOI 査読論文・`40+` 国際規格・`45+` OSS エコシステム総覧**（全 27 スキル対応表） |
 | [19-iec62304-software-configuration-management-and-lifecycle.md](./docs/19-iec62304-software-configuration-management-and-lifecycle.md) | **医療機器ソフトウェア構成管理 (SCM)・ライフサイクル規格ガイド（`v1.44.0`）** — `IEC 62304` §5–9・`IEEE 828`・**MFDS / FDA 2023 / EU MDR**・`CycloneDX 1.5` SBOM |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 26 スキル + Antigravity 公式 Robotics / CAD / Blender プラグイン 7 段階 Co-Design ガイド |
+| [20-master-orchestration-asme-vv40-hil-and-reliability.md](./docs/20-master-orchestration-asme-vv40-hil-and-reliability.md) | **統合マスターオーケストレータ・ASME V&V 40 16コーナー検証・HIL 残差監査・27スキル CI 認証（`v1.46.0`）** |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 27 スキル + Antigravity 公式 Robotics / CAD / Blender プラグイン 7 段階 Co-Design ガイド |
 
 ---
 
@@ -625,7 +627,7 @@ git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPRO
 > **Python ランタイム (`uv`):** コアスクリプトは [`pyproject.toml`](./pyproject.toml) / [`.python-version`](./.python-version)（`3.12`, `[tool.uv] package = false`）管理の**外部依存ゼロ**です。基本実行は `uv run python ...`、任意パッケージは `uv run --extra sim|cad|rf python ...` を使用してください。
 
 ```bash
-# uv で 26 スキル全ユニットテストを実行（470 件）
+# uv で 27 スキル全ユニットテストを実行（481 件）
 for d in skills/*/scripts; do
   uv run python -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -642,7 +644,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 gait-robotics-skills/
 ├── .python-version                    # uv 固定 Python 3.12
 ├── pyproject.toml                     # uv 設定（コア依存なし + sim/cad/rf extra）
-├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.45.0)
+├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.46.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code プラグインマニフェスト
 │   └── marketplace.json               # Claude Code マーケットプレイスカタログ

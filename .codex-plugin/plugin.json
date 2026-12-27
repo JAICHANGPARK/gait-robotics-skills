@@ -1,7 +1,7 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.45.0",
-  "description": "Complete 26-skill full-stack plugin grouped into 5 domains (uv-managed Python 3.12, zero core external deps), with IEC 62304 Clause 5-9 SW CM dossier generation, IEEE 828 SCMP, CycloneDX 1.5 SBOM & 12-gate compliance auditing.",
+  "version": "1.46.0",
+  "description": "Complete 27-skill full-stack plugin grouped into 5 domains (uv-managed Python 3.12, zero core external deps), with IEC 62304 Clause 5-9 SW CM dossier, CycloneDX 1.5 SBOM, Master SSOT Orchestrator & ASME V&V 40 16-corner reliability gate.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"

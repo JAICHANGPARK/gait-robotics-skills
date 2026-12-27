@@ -1,0 +1,68 @@
+---
+name: gait-robot-master-orchestrator
+description: >-
+  Single-command end-to-end master orchestrator, ASME V&V 40-2018 /
+  NASA-STD-7009A 16-corner worst-case uncertainty auditor, HIL bench residual
+  validator, cross-domain consistency checker, human tape-out sign-off gate,
+  and repo-wide 27-skill reliability certification runner. Propagates one
+  patient/product Single Source of Truth (SSOT) manifest with SHA-256 checksums
+  across Groups A-E (control/ROS 2, mechanics/CAD/assembly, PCB/harness/SI/thermal,
+  BLE/RF-EMC, MuJoCo/anatomical pHRI/MFDS-FDA-EU MDR/IEC 62304 CM). Use whenever
+  a user asks to design or generate a complete wearable gait robot from a single
+  prompt, audit cross-skill reliability, run worst-case tolerance sweeps, or
+  compare simulation predictions against physical HIL bench data.
+---
+
+# Gait Robot Master Orchestrator & Reliability Assurance (`v1.46.0`)
+
+Top-level orchestration and engineering trust layer unifying all **27 skills** across Domains A–E under one reproducible **Single Source of Truth (`robot_ssot_manifest.json`)**.
+
+## 1. Six-Stage One-Command Pipeline
+
+| Stage | Domains Executed | Real Outputs & Hard Gates |
+| :--- | :--- | :--- |
+| **1. SSOT Derivation** | Patient & product profile (`complete_sci_12dof`, `stroke_hemiparesis_6dof`, `foot_drop_afo`, `parkinsons_fog_hip`, `cp_crouch_knee`, `lightweight_daily_hip`) | Winter (2009) anthropometry, gear ratios, nominal voltage (`48 V` / `21.6 V`), skin limit (`41.0°C`), IEC 62304 class |
+| **2. Group A–E Subprocess Execution** | Real CLI runs across SW/ROS 2, Mechanics/DFM/Assembly, Harness/Battery/SI/PCB/Thermal, BLE/EMC, MuJoCo/Anatomical/MedCert/IEC 62304 CM | Isolated artifacts under `out_dir/stages/<group>_<step>/` with exact return-code tracking |
+| **3. ASME V&V 40 16-Corner Sweep** | `{hot_cu_105c, eol_pack_esr_1p25, gear_eff_drop_0p92, patient_mass_1p10}` + cuff misalignment (`±5 mm`), fabric friction (`±25%`), MAS 3 impulse | Verifies `Iq`, `SVPWM ≤ 92%`, `V_bus_min`, `T_skin ≤ 41.0°C`, `P_skin ≤ 35 kPa`, `SF_static ≥ 2.0` on all 16/16 corners |
+| **4. Physical HIL Protocol & Residuals** | Emits 8-test dynamometer bench protocol (`hil_bench_protocol.json`, `hil_bench_template.csv`) + Sim-vs-HIL RMSE comparator | `Torque/Current RMSE ≤ 5%`, `V_bus error ≤ 3%`, `E-Stop STO ≤ 5.0 ms`, `T_skin ≤ 41.0°C` |
+| **5. Cross-Domain & Human Sign-Off** | 10 hard cross-domain consistency gates + SHA-256 checksums for every artifact | `robot_ssot_manifest.json`, `ORCHESTRATION_SUMMARY.md`, `PRE_ORDER_HUMAN_SIGNOFF_CHECKLIST.md` |
+| **6. Repo-Wide 27-Skill Certification** | `verify_all_skills_reliability.py` wired directly into `.github/workflows/ci.yml` | Frontmatter, `py_compile`, stdlib isolation, manifest parity, live end-to-end runs on BOTH flagship profiles |
+
+## 2. Quick-Start CLI (`uv`-First, Pure Python 3 Stdlib)
+
+```bash
+# 1) Generate a complete end-to-end robot engineering package from ONE profile
+uv run python skills/gait-robot-master-orchestrator/scripts/master_robot_orchestrator.py \
+  --profile complete_sci_12dof --height-cm 175 --mass-kg 95 --foot-eu 42 \
+  --markets MFDS,FDA,EU_MDR --out-dir ./sci_robot_package
+
+# 2) Run lightweight (< 3 kg) daily wearable full-stack orchestration
+uv run python skills/gait-robot-master-orchestrator/scripts/master_robot_orchestrator.py \
+  --profile lightweight_daily_hip --height-cm 170 --mass-kg 70 --foot-eu 40 \
+  --out-dir ./gaitlite_package
+
+# 3) Run ASME V&V 40 16-corner tolerance sweep + HIL bench template generator
+uv run python skills/gait-robot-master-orchestrator/scripts/reliability_and_hil_trust_auditor.py \
+  --profile complete_sci_12dof --out-dir ./hil_out
+
+# 4) Compare measured physical HIL CSV against simulation predictions
+uv run python skills/gait-robot-master-orchestrator/scripts/reliability_and_hil_trust_auditor.py \
+  --hil-csv ./measured_hil_run.csv --profile complete_sci_12dof
+
+# 5) Run repo-wide 27-skill reliability certification (same gate run in CI)
+uv run python skills/gait-robot-master-orchestrator/scripts/verify_all_skills_reliability.py
+```
+
+## 3. Executable Scripts & References
+
+| File | Purpose |
+| :--- | :--- |
+| [scripts/master_robot_orchestrator.py](./scripts/master_robot_orchestrator.py) | Single-command SSOT builder, real subprocess runner across Groups A–E, SHA-256 manifest, 10-gate consistency audit & human sign-off checklist |
+| [scripts/reliability_and_hil_trust_auditor.py](./scripts/reliability_and_hil_trust_auditor.py) | ASME V&V 40-2018 16-corner worst-case sweep, 8-test HIL bench protocol/CSV exporter & Sim-vs-HIL residual validator |
+| [scripts/verify_all_skills_reliability.py](./scripts/verify_all_skills_reliability.py) | Repo-wide 27-skill CI certification gate (frontmatter, compile, pure-stdlib, manifest parity, dual-flagship end-to-end runs, HIL self-test, Rule 1–13 check) |
+| [scripts/test_master_orchestrator_and_reliability.py](./scripts/test_master_orchestrator_and_reliability.py) | 10 unit & live end-to-end integration tests |
+| [references/01-asme-vv40-uncertainty-hil-and-reliability-assurance.md](./references/01-asme-vv40-uncertainty-hil-and-reliability-assurance.md) | Mathematical equations, V&V 40 credibility framework, HIL thresholds & AI-vs-human tape-out boundary |
+
+## 4. Honest AI vs. Physical Verification Boundary
+
+Every generated package automatically emits `PRE_ORDER_HUMAN_SIGNOFF_CHECKLIST.md`. Passing all digital gates (`10/10` cross-domain + `16/16` V&V 40 corners + `12/12` IEC 62304 CM) proves **internal engineering coherence and simulation credibility** — it does **not** replace physical HIL dynamometer testing, manufacturing DFM/datasheet 1:1 inspection, accredited `IEC 60601-1 / 60601-1-2 / 80601-2-78` lab testing, `ISO 10993` biocompatibility, or regulatory approval (`MFDS / FDA / EU MDR`).
