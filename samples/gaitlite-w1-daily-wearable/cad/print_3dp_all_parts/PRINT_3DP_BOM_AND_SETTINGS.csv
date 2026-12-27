@@ -1,7 +1,7 @@
 Part_Name,Module,Qty_Per_Robot,Tier,Recommended_Material,Layer_mm,Walls,Infill_pct,BBox_mm,Watertight,Fits_250mm,STL_KB,STL_File
-LW_101_ISO10993_Lumbar_Pad,GW1_Complete,1,TIER3_TPU_95A_85A_DIRECT,FDM TPU 95A / 85A (direct-use elastomer),0.2,3,25,188.0x62.0x9.0,True,True,45.8,parts_stl/LW_101_ISO10993_Lumbar_Pad.stl
+LW_101_ISO10993_Lumbar_Pad,GW1_Complete,1,TIER3_TPU_95A_85A_DIRECT,FDM TPU 95A / 85A (direct-use elastomer),0.2,3,25,188.0x62.0x9.0,True,True,53.0,parts_stl/LW_101_ISO10993_Lumbar_Pad.stl
 LW_102_CNC_Al7075_Spine_Arch,GW1_Complete,1,TIER1_METAL_LPBF_OR_PA12CF_PROTO,LPBF Ti-6Al-4V / AlSi10Mg / 17-4PH (Desktop PA12-CF fit-check ONLY),0.2,6,60,208.0x66.0x9.0,True,True,108.9,parts_stl/LW_102_CNC_Al7075_Spine_Arch.stl
-LW_104_PCABS_Rear_Clamshell,GW1_Complete,1,TIER2_PA12CF_SLS_OR_FDM_DIRECT,SLS/MJF PA12 or FDM PA12-CF / PC-ABS / ASA (direct-use),0.2,4,40,220.0x92.0x36.0,True,True,111.8,parts_stl/LW_104_PCABS_Rear_Clamshell.stl
+LW_104_PCABS_Rear_Clamshell,GW1_Complete,1,TIER2_PA12CF_SLS_OR_FDM_DIRECT,SLS/MJF PA12 or FDM PA12-CF / PC-ABS / ASA (direct-use),0.2,4,40,234.0x92.0x36.0,True,True,164.7,parts_stl/LW_104_PCABS_Rear_Clamshell.stl
 LW_105_BLE6_RF_Window,GW1_Complete,1,TIER2_PA12CF_SLS_OR_FDM_DIRECT,SLS/MJF PA12 or FDM PA12-CF / PC-ABS / ASA (direct-use),0.2,4,40,23.8x17.8x3.5,True,True,7.7,parts_stl/LW_105_BLE6_RF_Window.stl
 LW_106_Cyan_LED_Ring,GW1_Complete,1,TIER2_PA12CF_SLS_OR_FDM_DIRECT,SLS/MJF PA12 or FDM PA12-CF / PC-ABS / ASA (direct-use),0.2,4,40,22.0x22.0x1.4,True,True,14.1,parts_stl/LW_106_Cyan_LED_Ring.stl
 LW_107B_Front_HMI_Pod_R,GW1_Complete,1,TIER2_PA12CF_SLS_OR_FDM_DIRECT,SLS/MJF PA12 or FDM PA12-CF / PC-ABS / ASA (direct-use),0.2,4,40,19.0x5.8x3.2,True,True,0.7,parts_stl/LW_107B_Front_HMI_Pod_R.stl
@@ -11,6 +11,7 @@ LW_107C_Btn_PWR_MODE_R,GW1_Complete,1,TIER2_PA12CF_SLS_OR_FDM_DIRECT,SLS/MJF PA1
 LW_107_Knurled_Mode_Dial,GW1_Complete,1,TIER2_PA12CF_SLS_OR_FDM_DIRECT,SLS/MJF PA12 or FDM PA12-CF / PC-ABS / ASA (direct-use),0.2,4,40,24.36x24.36x7.0,True,True,84.3,parts_stl/LW_107_Knurled_Mode_Dial.stl
 LW_108_Battery_21V6_Cassette,GW1_Complete,1,TIER2_PA12CF_SLS_OR_FDM_DIRECT,SLS/MJF PA12 or FDM PA12-CF / PC-ABS / ASA (direct-use),0.2,4,40,138.0x76.0x25.0,True,True,7.7,parts_stl/LW_108_Battery_21V6_Cassette.stl
 LW_109_Spring_Latch,GW1_Complete,1,TIER2_PA12CF_SLS_OR_FDM_DIRECT,SLS/MJF PA12 or FDM PA12-CF / PC-ABS / ASA (direct-use),0.2,4,40,28.0x14.0x4.0,True,True,0.7,parts_stl/LW_109_Spring_Latch.stl
+LW_110B_IP54_USBC_mSD_Flap,GW1_Complete,1,TIER3_TPU_95A_85A_DIRECT,FDM TPU 95A / 85A (direct-use elastomer),0.2,3,25,46.0x22.0x2.8,True,True,7.7,parts_stl/LW_110B_IP54_USBC_mSD_Flap.stl
 LW_111B_AP_Slider_Block_L,GW1_Complete,1,TIER1_METAL_LPBF_OR_PA12CF_PROTO,LPBF Ti-6Al-4V / AlSi10Mg / 17-4PH (Desktop PA12-CF fit-check ONLY),0.2,6,60,36.0x5.8x5.7,True,True,43.8,parts_stl/LW_111B_AP_Slider_Block_L.stl
 LW_111B_AP_Slider_Block_R,GW1_Complete,1,TIER1_METAL_LPBF_OR_PA12CF_PROTO,LPBF Ti-6Al-4V / AlSi10Mg / 17-4PH (Desktop PA12-CF fit-check ONLY),0.2,6,60,36.0x5.8x5.7,True,True,43.8,parts_stl/LW_111B_AP_Slider_Block_R.stl
 LW_111C_AP_Lock_Pin_L,GW1_Complete,1,TIER1_METAL_LPBF_OR_PA12CF_PROTO,LPBF Ti-6Al-4V / AlSi10Mg / 17-4PH (Desktop PA12-CF fit-check ONLY),0.2,6,60,5.2x5.2x2.2,True,True,6.9,parts_stl/LW_111C_AP_Lock_Pin_L.stl

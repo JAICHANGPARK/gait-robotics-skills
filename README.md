@@ -132,17 +132,17 @@
 > Release Audit: [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) · Battery/BMS/Charger: [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · Harness: [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · Comm SI: [COMM_BUS_AND_HARNESS_SPEC.ko.md](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md)
 
 <p align="center">
-  <img src="assets/exo_joint_ring_6l_kelvin_studio.png" alt="JointRing-6L Actual Annular 6L 2oz/1oz Hybrid Joint Motor-Driver 3D PCB (106 FPs, OD94/ID26, DRV8353RS, 6x IPT015N10N5, AS5047P, ICM-42688-P, min 0.13mm, 0 DRC / 0 Unc)" width="880" />
+  <img src="assets/exo_joint_ring_6l_kelvin_studio.png" alt="JointRing-6L Actual Annular 6L 2oz/1oz Hybrid Joint Motor-Driver 3D PCB (116 FPs, OD94/ID26, RT_FET, J_STATOR_NTC, TMP1075, 0 DRC / 0 Unc)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>JointRing-6L</code> Actual Joint Motor-Driver PCB (All 12 Joints · <code>OD 94 / ID 26 mm</code> · 6L 2oz/1oz Hybrid · <code>min 0.13 mm</code> + Copper Pours · <code>106 FPs</code> · 0 DRC / 0 Unc)</strong>: <code>DRV8353RS</code> + <strong><code>6× IPT015N10N5</code></strong> + 3× shunts + <strong><code>AS5047P</code></strong> 14-bit encoder + <strong><code>ICM-42688-P</code></strong> IMU + <code>3× RC Snubbers</code> + <code>LM5164</code> + <code>5 V Pi-Filter</code> + <code>CAN-FD</code> daisy chain.</sub>
+  <sub><strong><code>JointRing-6L</code> Actual Joint Motor-Driver PCB (All 12 Joints · <code>OD 94 / ID 26 mm</code> · 6L 2oz/1oz Hybrid · <code>116 FPs / 86 nets / 831 tracks / 155 vias</code> · 0 DRC / 0 Unc)</strong>: <code>DRV8353RS</code> + <strong><code>6× IPT015N10N5</code></strong> + <strong><code>AS5047P</code></strong> + <strong><code>ICM-42688-P</code></strong> + <strong><code>RT_FET</code> + <code>J_STATOR_NTC (103AT)</code> + <code>U_TEMP_BRD (TMP1075)</code></strong> + <code>3× RC Snubbers</code> + <code>5 V Pi-Filter</code>.</sub>
 </p>
 
 <p align="center">
-  <img src="assets/exo_pelvic_hub_8l_kelvin_studio.png" alt="PelvicHub-8L Central Hub 3D PCB (187 FPs, 8L, USB-C USB4105, microSD, 16 GB eMMC, 2 Mbit FRAM, 58V Dock, XT60)" width="880" />
+  <img src="assets/exo_pelvic_hub_8l_kelvin_studio.png" alt="PelvicHub-8L Central Hub 3D PCB (187 FPs, 8L, USB-C USB4105, microSD primary, DNP FRAM, TMP1075, TMP117 skin, 0 DRC / 0 Unc)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>PelvicHub-8L</code> Central Hub PCB (<code>136×96 mm</code> · 8L · <code>187 FPs</code> · Matte Black + ENIG · 0 DRC / 0 Unc)</strong>: Visible 3D <strong><code>USB-C (GCT USB4105)</code></strong> · <strong><code>microSD (Hirose DM3AT, 47µF holdup)</code></strong> · soldered <strong><code>16 GB eMMC 5.1 (LFBGA-100)</code></strong> · <strong><code>2 Mbit FRAM</code></strong> · <code>58.4 V 2×MOPP</code> dock + <code>XT60</code> · <code>STM32H743</code> · <code>LAN9252</code> · <code>BLE 6.0</code>.</sub>
+  <sub><strong><code>PelvicHub-8L</code> Central Hub PCB (<code>136×96 mm</code> · 8L · <code>187 FPs / 124 nets / 1,582 tracks / 253 vias</code> · Matte Black + ENIG · 0 DRC / 0 Unc)</strong>: 3D <strong><code>USB-C (GCT USB4105)</code></strong> · cost-optimized <strong><code>microSD Primary (Hirose DM3AT, 47µF holdup)</code></strong> + <strong><code>DNP</code> optional <code>FRAM</code> pad</strong> (<code>eMMC</code> removed to cut BOM) · <strong><code>U_TEMP_HUB (TMP1075)</code></strong> + <strong><code>U_TEMP_SKIN (TMP117)</code></strong> + <strong><code>J_TEMP_SKIN</code></strong> · <code>58.4 V 2×MOPP</code> dock + <code>XT60</code> · <code>STM32H743</code> · <code>LAN9252</code> · <code>BLE 6.0</code>.</sub>
 </p>
 
 <p align="center">
@@ -153,10 +153,17 @@
 </p>
 
 <p align="center">
-  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L 4-Layer Matte Black + ENIG 3D Studio Render (248 FPs, USB-C PD 65W, microSD, 128 MB QSPI SLC NAND, 2 Mbit FRAM)" width="880" />
+  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L 4-Layer Matte Black + ENIG 3D Studio Render (262 FPs, microSD primary, DNP NAND/FRAM, RT_FET_L/R, J_STATOR_NTC, TMP117 skin)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>GaitLite-4L</code> Matte Black + ENIG (<code>134×66 mm</code> · 4L · <code>248 FPs</code> · 0 DRC / 0 Unc)</strong>: Visible 3D <strong><code>USB-C PD 65W (USB4105)</code></strong> · <strong><code>microSD (DM3AT, 47µF holdup)</code></strong> · <strong><code>21.6 V Phoenix 2P (24 A)</code></strong> · soldered <strong><code>128 MB QSPI SLC NAND (W25N01GV)</code></strong> · <strong><code>2 Mbit FRAM</code></strong> (offloaded to <code>nRF54L15</code>) · <code>3× FID</code> · <code>5× ENIG ICT</code> · <code>J_ESTOP</code> NC.</sub>
+  <sub><strong><code>GaitLite-4L</code> Matte Black + ENIG (<code>134×66 mm</code> · 4L · <code>262 FPs / 182 nets / 2,922 tracks / 426 vias</code> · 0 DRC / 0 Unc)</strong>: 3D <strong><code>USB-C PD 65W (USB4105)</code></strong> · cost-optimized <strong><code>microSD Primary (DM3AT, 47µF holdup)</code></strong> + <strong><code>DNP</code> optional <code>NAND/FRAM</code> pads</strong> (<code>$0</code> base BOM) · <strong><code>RT_FET_L/R</code> + <code>J_STATOR_NTC (L/R 103AT)</code> + <code>U_TEMP_SKIN (TMP117 0x49)</code></strong> · <code>21.6 V Phoenix 2P (24 A)</code> · <code>nRF54L15</code> offload · <code>J_ESTOP</code> NC.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/EXO_GW1_Backpack_Case_Thermal_IO_Redesign.png" alt="EXO-12DOF and GaitLite-W1 Redesigned Backpack and Waist Cases (Real 3D B-Rep, IP54 USB-C/microSD Flaps, Cooling Louvers, TMP117 Skin Probes)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>Backpack &amp; Waist Case Redesign (Real OpenCASCADE B-Rep · Zero Cartoon Primitives)</strong>: <strong>EXO-12DOF (<code>ASM-100 + EXO_ID_01/01B</code>)</strong> tool-free IP54 <code>USB-C + microSD</code> TPU door (<code>PEL_119 / EXO_ID_01B</code>), opposite-side <code>58.4 V 2×MOPP</code> charge dock (<code>PEL_120</code>), dual-zone chimney cooling louvers &amp; dual lumbar <code>TMP117</code> probes (<code>PEL_121 L/R</code>) · <strong>GaitLite-W1 (<code>LW_104</code>, <code>234×92×36 mm &lt; 250 mm</code> single-piece 3DP)</strong> East-edge <code>USB-C PD 65W + microSD</code> TPU flap (<code>LW_110B</code>), micro-louvers &amp; flush lumbar <code>TMP117</code> probe (<code>LW_101B</code>).</sub>
 </p>
 
 <p align="center">
@@ -305,13 +312,13 @@
   <img src="assets/exo12dof_modular_assembly_diagrams.png" alt="12-DOF Exo Production Shop-Floor Modular Assembly Drawing (EXO-ASM-STD-001)" width="880" />
 </p>
 <p align="center">
-  <img src="assets/EXO_AllParts_3DP_BuildPlates.png" alt="EXO-12DOF All-Parts 3D-Printable Build Plates (122 STLs, 22 .3MF plates, 250x250x250 mm)" width="880" />
+  <img src="assets/EXO_AllParts_3DP_BuildPlates.png" alt="EXO-12DOF All-Parts 3D-Printable Build Plates (120 unique / 125 STLs, 22 .3MF plates, 250x250x250 mm)" width="880" />
 </p>
 <p align="center">
-  <img src="assets/GW1_AllParts_3DP_BuildPlates.png" alt="GaitLite-W1 All-Parts 3D-Printable Build Plates (80 STLs, 7 .3MF plates, 250x250x250 mm)" width="880" />
+  <img src="assets/GW1_AllParts_3DP_BuildPlates.png" alt="GaitLite-W1 All-Parts 3D-Printable Build Plates (81 unique / 81 STLs, 7 .3MF plates, 250x250x250 mm)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>All-Parts 3D-Printable STL &amp; Multi-Plate <code>.3MF</code> Packs (<code>export_all_parts_3dp_pack.py</code> · <code>250×250×250 mm</code>)</strong>: 100% of non-COTS mechanical hardware — <strong>EXO-12DOF <code>122/122</code> watertight STLs (`22` <code>.3MF</code> plates, `5` oversized auto-split)</strong> · <strong>GaitLite-W1 <code>80/80</code> watertight STLs (`7` <code>.3MF</code> plates)</strong>. Tier 1 load-bearing frames = <strong>Metal LPBF for human wear</strong> (desktop <code>PA12-CF</code> fit-check only); Tier 2 = direct <code>PA12-CF/SLS</code>; Tier 3 = direct <code>TPU 95A/85A</code>.</sub>
+  <sub><strong>All-Parts 3D-Printable STL &amp; Multi-Plate <code>.3MF</code> Packs (<code>export_all_parts_3dp_pack.py</code> · <code>250×250×250 mm</code>)</strong>: 100% of non-COTS mechanical hardware — <strong>EXO-12DOF <code>120</code> unique / <code>125</code> watertight STLs (<code>22</code> <code>.3MF</code> plates, <code>5</code> oversized auto-split, <code>241</code> COTS excluded)</strong> · <strong>GaitLite-W1 <code>81</code> unique / <code>81</code> watertight STLs (<code>7</code> <code>.3MF</code> plates, <code>114</code> COTS excluded)</strong>. Tier 1 load-bearing frames = <strong>Metal LPBF for human wear</strong> (desktop <code>PA12-CF</code> fit-check only); Tier 2 = direct <code>PA12-CF/SLS</code>; Tier 3 = direct <code>TPU 95A/85A</code> (incl. IP54 <code>USB-C/microSD</code> flaps!).</sub>
 </p>
 <p align="center">
   <img src="assets/exo12dof_motor_frame_coupling_assembly.png" alt="12-DOF Exo Motor-to-Frame Coupling, Shear-Dowel Load Path & Loctite Standard (EXO-CPL-202)" width="880" />

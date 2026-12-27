@@ -154,7 +154,7 @@ def gear_pts(z, m, internal=False, backlash_frac=0.04):
 #    Battery Dock, Waist Wings + Ø66 mm Hip Flanges, 38 mm Waist Belt + Hardware
 # ============================================================================
 
-# LW_101 ISO 10993 Lumbar Pad (Y = -68.0 .. -59.0, flush at Y=-68.0 on LW_102)
+# LW_101 ISO 10993 Lumbar Pad (Y = -68.0 .. -59.0, flush at Y=-68.0 on LW_102) + TMP117 Skin-Temp Probe Pocket
 with BuildPart() as lpad:
     with BuildSketch(Plane.XZ.offset(68.0)):
         with Locations((0.0, 26.0)):
@@ -162,8 +162,16 @@ with BuildPart() as lpad:
             for ox in (-60.0, -30.0, 0.0, 30.0, 60.0):
                 with Locations((ox, 0.0)):
                     SlotCenterToCenter(28.0, 6.5, rotation=90.0, mode=Mode.SUBTRACT)
+            with Locations((45.0, 12.0)):
+                Circle(radius=6.5, mode=Mode.SUBTRACT)
     extrude(amount=-9.0)
 add_part(lpad.part, "LW_101_ISO10993_Lumbar_Pad", C_TPU)
+
+# LW_101B Flush Lumbar TMP117 (±0.1°C) Skin-Temperature Sensor Probe (IEC 60601-1 39.5/41.0°C)
+with BuildPart() as tprobe:
+    with Locations((45.0, -63.5, 38.0)):
+        Cylinder(5.8, 8.6, rotation=(90, 0, 0), align=(Align.CENTER, Align.CENTER, Align.CENTER))
+add_part(tprobe.part, "LW_101B_TMP117_Skin_Probe", C_CYAN)
 
 # LW_102 CNC Al 7075 Spine Arch (Y = -74.0 .. -68.0) + 4 integral PCB standoffs to Y = -77.0
 with BuildPart() as spine:
@@ -191,14 +199,14 @@ with BuildPart() as spine:
             extrude(amount=-6.0, mode=Mode.SUBTRACT)
 add_part(spine.part, "LW_102_CNC_Al7075_Spine_Arch", C_CHAMP)
 
-# LW_103 GaitLite-4L 4-Layer Mainboard PCB (EXACT 118×64×1.6 mm matching KiCad 10 gaitlite_4l_mainboard.kicad_pcb!)
+# LW_103 GaitLite-4L 4-Layer Mainboard PCB (EXACT 134×66×1.6 mm matching upgraded KiCad 10 gaitlite_4l_mainboard.kicad_pcb!)
 with BuildPart() as mpcb:
     with BuildSketch(Plane.XZ.offset(77.0)):
         with Locations((0.0, 26.0)):
-            RectangleRounded(118.0, 64.0, radius=3.0)
+            RectangleRounded(134.0, 66.0, radius=3.0)
             for sx in (-1.0, 1.0):
                 for sz in (-1.0, 1.0):
-                    with Locations((sx * 54.0, sz * 27.0)):
+                    with Locations((sx * 62.0, sz * 28.0)):
                         Circle(radius=1.35, mode=Mode.SUBTRACT)
     extrude(amount=1.6)
 add_part(mpcb.part, "LW_103_GaitLite_4L_Mainboard_PCB", C_PCB)
@@ -225,20 +233,20 @@ for nm, ox, oz, bw, bh, col in [
         extrude(amount=1.7)
     add_part(ic.part, f"LW_103_{nm}", col)
 
-# LW_104 Hollowed 2.5 mm Wall PC/ABS Rear Clamshell (220x92x36 mm, Y = -110.0 .. -74.0, encloses 6S1P 21700 pack & clears LW_112!)
+# LW_104 Hollowed 2.5 mm Wall PC/ABS Rear Clamshell (234x92x36 mm < 250 mm single-piece 3DP! Fits 134x66 mm PCB + USB-C/microSD IP54 flap + cooling louvers!)
 with BuildPart() as shell:
     with BuildSketch(Plane.XZ.offset(74.0)):
         with Locations((0.0, 26.0)):
-            RectangleRounded(220.0, 92.0, radius=20.0)
+            RectangleRounded(234.0, 92.0, radius=20.0)
     extrude(amount=36.0)  # Y = -74.0 .. -110.0
     # Hollow inner PCB cavity (2.5 mm perimeter wall, depth 6.5 mm -> floor at Y=-80.5)
     with BuildSketch(Plane.XZ.offset(74.0)):
         with Locations((0.0, 26.0)):
-            RectangleRounded(210.0, 82.0, radius=15.0)
+            RectangleRounded(224.0, 82.0, radius=15.0)
             # Keep 4 corner fastener boss pillars solid
             for sx in (-1.0, 1.0):
                 for sz in (-1.0, 1.0):
-                    with Locations((sx * 96.0, sz * 30.0)):
+                    with Locations((sx * 103.0, sz * 30.0)):
                         Circle(radius=5.2, mode=Mode.SUBTRACT)
     extrude(amount=6.5, mode=Mode.SUBTRACT)
     # Recessed rear battery dock bay (142×80 mm, Y=-110.0..-83.0 -> leaves 2.5 mm solid floor + 2.0 mm radial gap!)
@@ -246,6 +254,18 @@ with BuildPart() as shell:
         with Locations((0.0, 26.0)):
             RectangleRounded(142.0, 80.0, radius=10.5)
     extrude(amount=-27.0, mode=Mode.SUBTRACT)
+    # East-edge quick-access USB-C PD 65W + microSD service bay cutout (+X wall)
+    with BuildSketch(Plane.YZ.offset(117.0)):
+        with Locations((-88.0, 26.0)):
+            RectangleRounded(20.0, 44.0, radius=4.0)
+    extrude(amount=-8.0, mode=Mode.SUBTRACT)
+    # Micro-louver thermal exhaust slots on rear side shoulders (over Dual DRV8316 / BQ25756 heat zone)
+    for sx in (-1.0, 1.0):
+        with BuildSketch(Plane.XZ.offset(110.0)):
+            for k in range(3):
+                with Locations((sx * 86.0, 6.0 + k * 7.0)):
+                    SlotCenterToCenter(20.0, 2.8)
+        extrude(amount=-4.5, mode=Mode.SUBTRACT)
     # Blind-mate pogo connector port slot through 2.5 mm battery floor (Y=-83.0..-80.5)
     with BuildSketch(Plane.XZ.offset(83.0)):
         with Locations((0.0, 12.0)):
@@ -254,29 +274,37 @@ with BuildPart() as shell:
     # IP54 O-ring perimeter gland groove on front mating face (Y=-74.0..-75.3)
     with BuildSketch(Plane.XZ.offset(74.0)):
         with Locations((0.0, 26.0)):
-            RectangleRounded(217.2, 89.5, radius=18.6)
-            RectangleRounded(214.0, 85.7, radius=17.0, mode=Mode.SUBTRACT)
+            RectangleRounded(231.2, 89.5, radius=18.6)
+            RectangleRounded(228.0, 85.7, radius=17.0, mode=Mode.SUBTRACT)
     extrude(amount=1.3, mode=Mode.SUBTRACT)
     # RF-transparent BLE 6.0 window recess on upper right rear face
     with BuildSketch(Plane.XZ.offset(110.0)):
-        with Locations((84.0, 38.0)):
+        with Locations((86.0, 42.0)):
             RectangleRounded(24.0, 18.0, radius=4.0)
     extrude(amount=-3.5, mode=Mode.SUBTRACT)
-    # 4× M3 rear through-holes at (±96, 26±30)
+    # 4× M3 rear through-holes at (±103, 26±30)
     for sx in (-1.0, 1.0):
         for sz in (-1.0, 1.0):
             with BuildSketch(Plane.XZ.offset(110.0)):
-                with Locations((sx * 96.0, 26.0 + sz * 30.0)):
+                with Locations((sx * 103.0, 26.0 + sz * 30.0)):
                     Circle(radius=1.7)
             extrude(amount=-36.0, mode=Mode.SUBTRACT)
 add_part(shell.part, "LW_104_PCABS_Rear_Clamshell", C_PEARL)
+
+# LW_110B Captive TPU 95A IP54 Silicone Flap for East-edge USB-C PD 65W + microSD bay (tool-free swap!)
+with BuildPart() as io_flap:
+    with BuildSketch(Plane.YZ.offset(117.1)):
+        with Locations((-88.0, 26.0)):
+            RectangleRounded(22.0, 46.0, radius=4.5)
+    extrude(amount=2.8)
+add_part(io_flap.part, "LW_110B_IP54_USBC_mSD_Flap", C_TPU)
 
 # LW_104B IP54 Elastomer O-Ring seated flush in gland groove (Y = -75.3 .. -74.0)
 with BuildPart() as oring:
     with BuildSketch(Plane.XZ.offset(74.0)):
         with Locations((0.0, 26.0)):
-            RectangleRounded(216.9, 89.2, radius=18.45)
-            RectangleRounded(214.3, 86.0, radius=17.15, mode=Mode.SUBTRACT)
+            RectangleRounded(230.9, 89.2, radius=18.45)
+            RectangleRounded(228.3, 86.0, radius=17.15, mode=Mode.SUBTRACT)
     extrude(amount=1.3)
 add_part(oring.part, "LW_104B_IP54_ORing", C_ORING)
 

@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-27T14:07:00",
+    "date": "2026-12-27T14:24:40",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -38,537 +38,12 @@
             "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
             "items": [
                 {
-                    "description": "J_ANT 의 참조 필드",
-                    "pos": {
-                        "x": 5.5,
-                        "y": 22.8
-                    },
-                    "uuid": "a2f8e6b7-dc43-4d3d-bcad-4b7d9b72994a"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_BRK_DUMP 의 참조 필드",
-                    "pos": {
-                        "x": 117.04,
-                        "y": 2.48
-                    },
-                    "uuid": "0321d782-e13b-4fff-9eb4-ed662433d599"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "TP_5V 의 참조 필드",
-                    "pos": {
-                        "x": 95.0,
-                        "y": 47.552
-                    },
-                    "uuid": "ce7f5257-2378-4494-aedb-f8b28708df41"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "SW_ARM 의 참조 필드",
-                    "pos": {
-                        "x": 91.0,
-                        "y": 63.5
-                    },
-                    "uuid": "08c650e0-feb6-4439-b21e-497336c76402"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_BRK_REF 의 참조 필드",
-                    "pos": {
-                        "x": 113.5,
-                        "y": 83.6
-                    },
-                    "uuid": "2811c2ee-5ad4-4456-86b2-bc7e5767a397"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_3V3 의 참조 필드",
-                    "pos": {
-                        "x": 75.0,
-                        "y": 29.6
-                    },
-                    "uuid": "5a30713b-84ad-459f-8978-29efed9eb936"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_USBC 의 참조 필드",
-                    "pos": {
-                        "x": 9.3,
-                        "y": 35.2
-                    },
-                    "uuid": "48abbff8-bf32-4619-b47c-01597c3f62ce"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_EMMC 의 참조 필드",
-                    "pos": {
-                        "x": 35.0,
-                        "y": 25.5
-                    },
-                    "uuid": "e6afd151-ed8c-4ad1-839c-aa29fb2e19e3"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_CHG_DOCK 의 참조 필드",
-                    "pos": {
-                        "x": 124.32,
-                        "y": 25.08
-                    },
-                    "uuid": "36985e7d-e02a-4eb1-b8c6-a77894cf1b52"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "FID1 의 참조 필드",
-                    "pos": {
-                        "x": 5.5,
-                        "y": 9.55
-                    },
-                    "uuid": "631da63d-e5ab-43b6-92ec-1d9a1ae38abf"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_CAN_R 의 참조 필드",
-                    "pos": {
-                        "x": 89.1,
-                        "y": 22.0
-                    },
-                    "uuid": "6a425876-8d40-4a68-8b20-acf4ed4bff49"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_SWD_RF 의 참조 필드",
-                    "pos": {
-                        "x": 26.0,
-                        "y": 17.2
-                    },
-                    "uuid": "ec39fe7c-a319-4b10-bab6-de98820ef335"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_ECAT 의 참조 필드",
-                    "pos": {
-                        "x": 34.0,
-                        "y": 50.65
-                    },
-                    "uuid": "bf51fc3d-6a90-4d5d-8f81-5825263feea7"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_5V 의 참조 필드",
-                    "pos": {
-                        "x": 78.0,
-                        "y": 38.6
-                    },
-                    "uuid": "ff62f57c-c16d-4677-a286-d4b431d07c08"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_BRK_CMP 의 참조 필드",
-                    "pos": {
-                        "x": 106.5,
-                        "y": 83.6
-                    },
-                    "uuid": "6b6cf419-2307-473d-953d-cffe1162f10e"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "SW_MODE 의 참조 필드",
-                    "pos": {
-                        "x": 81.5,
-                        "y": 63.5
-                    },
-                    "uuid": "16a22165-6e58-491a-b31d-fd798ef9671c"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_CRUTCH 의 참조 필드",
-                    "pos": {
-                        "x": 62.0,
-                        "y": 95.4
-                    },
-                    "uuid": "101018b2-dae4-49fb-92d9-6c0a03511072"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "TP_GND 의 참조 필드",
-                    "pos": {
-                        "x": 95.0,
-                        "y": 56.552
-                    },
-                    "uuid": "c3463d55-b5bd-47ff-814c-5482d53923d8"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_ESTOP 의 참조 필드",
-                    "pos": {
-                        "x": 42.0,
-                        "y": 93.9
-                    },
-                    "uuid": "5eb69b52-a4ba-4b38-95ef-12db6f84aa38"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "H2 의 참조 필드",
-                    "pos": {
-                        "x": 131.0,
-                        "y": 0.85
-                    },
-                    "uuid": "e668ba00-0a8a-4a51-a2a0-72797d66e142"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_SWD_MCU 의 참조 필드",
-                    "pos": {
-                        "x": 82.0,
-                        "y": 69.715
-                    },
-                    "uuid": "f53626b8-0f13-43f3-8d8a-148e672c73ee"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "H3 의 참조 필드",
-                    "pos": {
-                        "x": 5.0,
-                        "y": 86.85
-                    },
-                    "uuid": "178a5ea6-7ba5-49ff-9572-8d2ca1a20c20"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_CAN_L 의 참조 필드",
-                    "pos": {
-                        "x": 72.0,
-                        "y": 6.6
-                    },
-                    "uuid": "791c80a2-e0a0-4fc2-a176-b6893d21c0ac"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
                     "description": "J_ETH1 의 참조 필드",
                     "pos": {
                         "x": 10.29,
                         "y": 81.1
                     },
-                    "uuid": "aa98a032-69b0-48b7-a852-5ba81cf00d08"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_IMU 의 참조 필드",
-                    "pos": {
-                        "x": 54.0,
-                        "y": 15.8
-                    },
-                    "uuid": "8e432cf0-667b-4467-9b38-3eadee503bb1"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_RF 의 참조 필드",
-                    "pos": {
-                        "x": 9.8,
-                        "y": 14.5
-                    },
-                    "uuid": "ef74bf7f-3e62-4042-85b5-82d41a2445c6"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_BAT 의 참조 필드",
-                    "pos": {
-                        "x": 125.6,
-                        "y": 72.7
-                    },
-                    "uuid": "19455f40-c904-444b-89e7-9329b631c5ed"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_MAG 의 참조 필드",
-                    "pos": {
-                        "x": 54.0,
-                        "y": 6.89
-                    },
-                    "uuid": "54c0cd44-077d-4ad6-b2a1-abdd5797d0ba"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_RFLDO 의 참조 필드",
-                    "pos": {
-                        "x": 14.0,
-                        "y": 24.6
-                    },
-                    "uuid": "8d7c5a9e-79e1-4c35-aded-7fe8343c8b1c"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_RS485 의 참조 필드",
-                    "pos": {
-                        "x": 58.0,
-                        "y": 73.1
-                    },
-                    "uuid": "cec6e7a1-8c52-4a1d-875b-3b4a35d3f710"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "TP_STO_A 의 참조 필드",
-                    "pos": {
-                        "x": 95.0,
-                        "y": 53.552
-                    },
-                    "uuid": "8e3415de-05d9-4fb5-aaa7-f640c2675d39"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "TP_V48 의 참조 필드",
-                    "pos": {
-                        "x": 95.0,
-                        "y": 44.552
-                    },
-                    "uuid": "5b9061ad-0c81-45b0-ae95-99d0b1f5ef05"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "FID3 의 참조 필드",
-                    "pos": {
-                        "x": 5.5,
-                        "y": 82.55
-                    },
-                    "uuid": "5715c36a-3a20-4f69-b43a-9fcbab1bce87"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_CAN_R 의 참조 필드",
-                    "pos": {
-                        "x": 72.0,
-                        "y": 18.6
-                    },
-                    "uuid": "a2bfc6a5-c0af-4444-afd4-b0db5d591655"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "FID2 의 참조 필드",
-                    "pos": {
-                        "x": 130.5,
-                        "y": 84.05
-                    },
-                    "uuid": "688d6fe2-eb8f-4fbc-b687-bc1d2d5b5882"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_H7 의 참조 필드",
-                    "pos": {
-                        "x": 54.0,
-                        "y": 34.57
-                    },
-                    "uuid": "e024be6f-4f3a-4ab8-a1ac-1b3313239917"
+                    "uuid": "ad57b1bc-9f43-435b-9d39-6738cc34d467"
                 }
             ],
             "severity": "warning",
@@ -583,7 +58,7 @@
                         "x": 47.0,
                         "y": 6.1
                     },
-                    "uuid": "cdbdf5d5-05b7-4f1a-8d3f-3bbd523c46e0"
+                    "uuid": "a252bb18-4e3f-42eb-8011-a156e1dfb733"
                 }
             ],
             "severity": "warning",
@@ -593,12 +68,87 @@
             "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
             "items": [
                 {
-                    "description": "H4 의 참조 필드",
+                    "description": "U_BRK_CMP 의 참조 필드",
+                    "pos": {
+                        "x": 106.5,
+                        "y": 83.6
+                    },
+                    "uuid": "ff2e6db0-0556-485e-97ee-40d691211052"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "J_BAT 의 참조 필드",
+                    "pos": {
+                        "x": 125.6,
+                        "y": 72.7
+                    },
+                    "uuid": "5c01f968-59e5-4bc3-a548-df3bb97767db"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "U_3V3 의 참조 필드",
+                    "pos": {
+                        "x": 75.0,
+                        "y": 29.6
+                    },
+                    "uuid": "dd9bdd7f-dff6-43dd-a95b-98e4e35865e1"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "H2 의 참조 필드",
                     "pos": {
                         "x": 131.0,
-                        "y": 86.85
+                        "y": 0.85
                     },
-                    "uuid": "be5fd9c2-ce92-46e8-82cc-62f55cdcf399"
+                    "uuid": "d281f4e9-a96f-4971-93eb-841b2aca77bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "SW_PWR 의 참조 필드",
+                    "pos": {
+                        "x": 72.0,
+                        "y": 63.5
+                    },
+                    "uuid": "cfd0cce8-d327-4582-8c2c-ba3b611c589a"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "U_CAN_R 의 참조 필드",
+                    "pos": {
+                        "x": 72.0,
+                        "y": 18.6
+                    },
+                    "uuid": "88b5b5a8-7cb0-4cdd-9e0c-7b43d001e421"
                 }
             ],
             "severity": "warning",
@@ -613,22 +163,7 @@
                         "x": 50.5,
                         "y": 62.1
                     },
-                    "uuid": "e9ced07d-f871-4032-ad2f-4814c576d5f3"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "SW_PWR 의 참조 필드",
-                    "pos": {
-                        "x": 72.0,
-                        "y": 63.5
-                    },
-                    "uuid": "1cf1bb96-4c0d-4383-b577-4d38f4cc9401"
+                    "uuid": "b4f7c906-5900-44de-bb78-db1cb0fd66b0"
                 }
             ],
             "severity": "warning",
@@ -643,7 +178,7 @@
                         "x": 95.0,
                         "y": 50.552
                     },
-                    "uuid": "b1912893-96d6-42d3-864e-8d0a84009cb0"
+                    "uuid": "b39a35e0-7e36-4c5f-9775-1238003c0375"
                 }
             ],
             "severity": "warning",
@@ -653,27 +188,12 @@
             "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
             "items": [
                 {
-                    "description": "H1 의 참조 필드",
+                    "description": "J_USBC 의 참조 필드",
                     "pos": {
-                        "x": 5.0,
-                        "y": 0.85
+                        "x": 9.3,
+                        "y": 35.2
                     },
-                    "uuid": "e51f45e9-3792-4fb9-90ff-aed78187a235"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_CAN_L 의 참조 필드",
-                    "pos": {
-                        "x": 89.1,
-                        "y": 10.0
-                    },
-                    "uuid": "4810e174-7b48-4fcf-a8fc-f9dacafa5a6e"
+                    "uuid": "b1445363-c72a-49e3-a541-56d8373ecaf8"
                 }
             ],
             "severity": "warning",
@@ -688,7 +208,262 @@
                         "x": 68.5,
                         "y": 32.12
                     },
-                    "uuid": "fa451dc0-efa7-46fe-b0c0-88af7855312d"
+                    "uuid": "86fee0f6-84bd-4db1-9b4b-8e4d8d3ad13c"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "J_CAN_R 의 참조 필드",
+                    "pos": {
+                        "x": 89.1,
+                        "y": 22.0
+                    },
+                    "uuid": "743066ca-89cf-4bd9-a03a-12c98af53d76"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "U_RS485 의 참조 필드",
+                    "pos": {
+                        "x": 58.0,
+                        "y": 73.1
+                    },
+                    "uuid": "4879157f-4051-416a-bbc7-7ecc277b5640"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "J_CAN_L 의 참조 필드",
+                    "pos": {
+                        "x": 89.1,
+                        "y": 10.0
+                    },
+                    "uuid": "adfcb602-24d3-423a-aab4-c6f6e540936a"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "J_BRK_DUMP 의 참조 필드",
+                    "pos": {
+                        "x": 117.04,
+                        "y": 2.48
+                    },
+                    "uuid": "fd683d7a-52db-4ae1-a0a3-758c1feb0103"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "U_BRK_REF 의 참조 필드",
+                    "pos": {
+                        "x": 113.5,
+                        "y": 83.6
+                    },
+                    "uuid": "88b35b67-d7ea-4da9-a408-66ada9e95492"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "FID3 의 참조 필드",
+                    "pos": {
+                        "x": 5.5,
+                        "y": 82.55
+                    },
+                    "uuid": "7f8d0def-763d-4180-a716-b1044dc06887"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "J_CHG_DOCK 의 참조 필드",
+                    "pos": {
+                        "x": 124.32,
+                        "y": 25.08
+                    },
+                    "uuid": "39a72a3e-6040-4841-b43d-031b20514ee9"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "J_ESTOP 의 참조 필드",
+                    "pos": {
+                        "x": 42.0,
+                        "y": 93.9
+                    },
+                    "uuid": "8feff129-d99e-493d-b6fe-0523b442565b"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "H4 의 참조 필드",
+                    "pos": {
+                        "x": 131.0,
+                        "y": 86.85
+                    },
+                    "uuid": "7654e290-67b4-4727-a864-a0e087f6df70"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "H3 의 참조 필드",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 86.85
+                    },
+                    "uuid": "08cd9add-ba90-4a0c-b468-c3ccefb75537"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "J_ANT 의 참조 필드",
+                    "pos": {
+                        "x": 5.5,
+                        "y": 22.8
+                    },
+                    "uuid": "c54537d9-b868-4aaa-9ded-37393fddfb4f"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "U_IMU 의 참조 필드",
+                    "pos": {
+                        "x": 54.0,
+                        "y": 15.8
+                    },
+                    "uuid": "cf75ed4f-9232-4884-bfc1-5af8bda33c59"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "J_CRUTCH 의 참조 필드",
+                    "pos": {
+                        "x": 62.0,
+                        "y": 95.4
+                    },
+                    "uuid": "09687977-941a-4cd5-b831-c1171be492aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "TP_V48 의 참조 필드",
+                    "pos": {
+                        "x": 95.0,
+                        "y": 44.552
+                    },
+                    "uuid": "1606fc17-a4ed-472e-a8b3-b2085ad5b75a"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "U_5V 의 참조 필드",
+                    "pos": {
+                        "x": 78.0,
+                        "y": 38.6
+                    },
+                    "uuid": "523b1c4a-4efd-4011-98aa-870769fb73f5"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "U_H7 의 참조 필드",
+                    "pos": {
+                        "x": 54.0,
+                        "y": 34.57
+                    },
+                    "uuid": "98dc3bfe-e9d9-4350-ae0e-82b54d123ab7"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "U_CAN_L 의 참조 필드",
+                    "pos": {
+                        "x": 72.0,
+                        "y": 6.6
+                    },
+                    "uuid": "911d927d-c67e-4fcb-9554-23ad11cd3773"
                 }
             ],
             "severity": "warning",
@@ -703,7 +478,262 @@
                         "x": 19.925,
                         "y": 48.925
                     },
-                    "uuid": "b148dc4c-ef1a-495e-aa9a-eb8108c89d9c"
+                    "uuid": "4482573c-84ee-490e-83db-81c10a34beff"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "FID1 의 참조 필드",
+                    "pos": {
+                        "x": 5.5,
+                        "y": 9.55
+                    },
+                    "uuid": "8eb988de-cb82-4b5d-b1b5-24788407a3f3"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "U_TEMP_HUB 의 참조 필드",
+                    "pos": {
+                        "x": 36.0,
+                        "y": 28.1
+                    },
+                    "uuid": "ad188c9c-ed9d-424a-8746-5a7f879c0713"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "U_ECAT 의 참조 필드",
+                    "pos": {
+                        "x": 34.0,
+                        "y": 50.65
+                    },
+                    "uuid": "621fcb90-eea2-4765-80dc-51f51fca8ed8"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "TP_STO_A 의 참조 필드",
+                    "pos": {
+                        "x": 95.0,
+                        "y": 53.552
+                    },
+                    "uuid": "53d74f14-e4c3-4edc-a5e4-90cd8066bd47"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "TP_GND 의 참조 필드",
+                    "pos": {
+                        "x": 95.0,
+                        "y": 56.552
+                    },
+                    "uuid": "5e1fb71c-c811-484a-8c4e-48f2f4f1f842"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "J_TEMP_SKIN 의 참조 필드",
+                    "pos": {
+                        "x": 36.0,
+                        "y": 1.3
+                    },
+                    "uuid": "00d0512d-e141-476a-a880-19d89ba3c1cb"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "SW_MODE 의 참조 필드",
+                    "pos": {
+                        "x": 81.5,
+                        "y": 63.5
+                    },
+                    "uuid": "2a2929fc-3052-468f-a1c7-78e82c434b04"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "SW_ARM 의 참조 필드",
+                    "pos": {
+                        "x": 91.0,
+                        "y": 63.5
+                    },
+                    "uuid": "03739dc6-a1e9-465a-b639-24c8ec55c2db"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "TP_5V 의 참조 필드",
+                    "pos": {
+                        "x": 95.0,
+                        "y": 47.552
+                    },
+                    "uuid": "3b92270d-3474-419a-8989-a93b7dca3ec2"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "H1 의 참조 필드",
+                    "pos": {
+                        "x": 5.0,
+                        "y": 0.85
+                    },
+                    "uuid": "6b9f7cb6-0f32-41c3-8023-81e6b7b04e38"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "FID2 의 참조 필드",
+                    "pos": {
+                        "x": 130.5,
+                        "y": 84.05
+                    },
+                    "uuid": "f5c38fff-341b-468f-bd77-228cceee7724"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "J_SWD_MCU 의 참조 필드",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 69.715
+                    },
+                    "uuid": "36ae8a89-3fb5-461d-a9ef-1553f07bc8bf"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "U_RF 의 참조 필드",
+                    "pos": {
+                        "x": 9.8,
+                        "y": 14.5
+                    },
+                    "uuid": "47fa4063-d019-4120-9697-19a628529085"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "J_SWD_RF 의 참조 필드",
+                    "pos": {
+                        "x": 26.0,
+                        "y": 17.2
+                    },
+                    "uuid": "4d3dba72-7d4b-411d-8467-2e9768c67d33"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "U_RFLDO 의 참조 필드",
+                    "pos": {
+                        "x": 14.0,
+                        "y": 24.6
+                    },
+                    "uuid": "ccca9134-7752-41f7-93f3-4c0c49f58209"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "U_MAG 의 참조 필드",
+                    "pos": {
+                        "x": 54.0,
+                        "y": 6.89
+                    },
+                    "uuid": "e9670ff2-de24-4c33-b043-913a060ecd30"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "U_TEMP_SKIN 의 참조 필드",
+                    "pos": {
+                        "x": 36.0,
+                        "y": 22.1
+                    },
+                    "uuid": "d62beaee-3fcd-484a-8233-519f909a19a5"
                 }
             ],
             "severity": "warning",
@@ -718,7 +748,7 @@
                         "x": 91.0,
                         "y": 63.5
                     },
-                    "uuid": "08c650e0-feb6-4439-b21e-497336c76402"
+                    "uuid": "03739dc6-a1e9-465a-b639-24c8ec55c2db"
                 },
                 {
                     "description": "세그먼트 of R_SWS3 on F.Silkscreen",
@@ -726,7 +756,7 @@
                         "x": 90.846359,
                         "y": 63.42
                     },
-                    "uuid": "da36a0dc-a348-495b-8bfe-98175a9beb7d"
+                    "uuid": "854765c7-9b9c-40b3-8ea7-bb4103e0c05b"
                 }
             ],
             "severity": "warning",
@@ -735,44 +765,44 @@
         {
             "description": "Silkscreen clearance",
             "items": [
-                {
-                    "description": "세그먼트 of R_SWS2 on F.Silkscreen",
-                    "pos": {
-                        "x": 81.346359,
-                        "y": 63.42
-                    },
-                    "uuid": "093706d2-f1ef-41ce-a623-6fbe34cd0d84"
-                },
-                {
-                    "description": "SW_MODE 의 참조 필드",
-                    "pos": {
-                        "x": 81.5,
-                        "y": 63.5
-                    },
-                    "uuid": "16a22165-6e58-491a-b31d-fd798ef9671c"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "SW_PWR 의 참조 필드",
-                    "pos": {
-                        "x": 72.0,
-                        "y": 63.5
-                    },
-                    "uuid": "1cf1bb96-4c0d-4383-b577-4d38f4cc9401"
-                },
                 {
                     "description": "세그먼트 of R_SWS1 on F.Silkscreen",
                     "pos": {
                         "x": 71.846359,
                         "y": 63.42
                     },
-                    "uuid": "9dfd698f-956f-431e-bfe7-2790ca3f6ceb"
+                    "uuid": "beac2fef-4ca3-4f13-8a2d-600ed6b03a53"
+                },
+                {
+                    "description": "SW_PWR 의 참조 필드",
+                    "pos": {
+                        "x": 72.0,
+                        "y": 63.5
+                    },
+                    "uuid": "cfd0cce8-d327-4582-8c2c-ba3b611c589a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "SW_MODE 의 참조 필드",
+                    "pos": {
+                        "x": 81.5,
+                        "y": 63.5
+                    },
+                    "uuid": "2a2929fc-3052-468f-a1c7-78e82c434b04"
+                },
+                {
+                    "description": "세그먼트 of R_SWS2 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.346359,
+                        "y": 63.42
+                    },
+                    "uuid": "d4a8f1f1-9f0f-46f7-9d2d-c88b73ed0f08"
                 }
             ],
             "severity": "warning",
@@ -787,7 +817,7 @@
                         "x": 53.24,
                         "y": 7.74
                     },
-                    "uuid": "3486e408-6326-42cf-902f-5060766984fa"
+                    "uuid": "b4ed03ad-9e62-46ed-aa8a-e21ab92bd8ba"
                 },
                 {
                     "description": "U_MAG 의 참조 필드",
@@ -795,7 +825,30 @@
                         "x": 54.0,
                         "y": 6.89
                     },
-                    "uuid": "54c0cd44-077d-4ad6-b2a1-abdd5797d0ba"
+                    "uuid": "e9670ff2-de24-4c33-b043-913a060ecd30"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 of R_SER6 on F.Silkscreen",
+                    "pos": {
+                        "x": 33.846359,
+                        "y": 21.92
+                    },
+                    "uuid": "cddffe80-8a34-43b1-9081-2710934fcd32"
+                },
+                {
+                    "description": "U_TEMP_SKIN 의 참조 필드",
+                    "pos": {
+                        "x": 36.0,
+                        "y": 22.1
+                    },
+                    "uuid": "d62beaee-3fcd-484a-8233-519f909a19a5"
                 }
             ],
             "severity": "warning",
@@ -810,7 +863,7 @@
                         "x": 89.1,
                         "y": 22.0
                     },
-                    "uuid": "6a425876-8d40-4a68-8b20-acf4ed4bff49"
+                    "uuid": "743066ca-89cf-4bd9-a03a-12c98af53d76"
                 },
                 {
                     "description": "패드 3 [GND]의 D_CAN_R 위F.Cu",
@@ -818,7 +871,7 @@
                         "x": 88.7375,
                         "y": 22.0
                     },
-                    "uuid": "e4b9866b-e12b-4bdd-b8af-f053914d4035"
+                    "uuid": "73f37aeb-2c67-43ae-aac8-8dba7f934e54"
                 }
             ],
             "severity": "warning",
@@ -833,7 +886,7 @@
                         "x": 89.1,
                         "y": 10.0
                     },
-                    "uuid": "4810e174-7b48-4fcf-a8fc-f9dacafa5a6e"
+                    "uuid": "adfcb602-24d3-423a-aab4-c6f6e540936a"
                 },
                 {
                     "description": "패드 3 [GND]의 D_CAN_L 위F.Cu",
@@ -841,7 +894,7 @@
                         "x": 88.7375,
                         "y": 10.0
                     },
-                    "uuid": "ce9fdc35-8bde-4b47-afe3-93f703f19678"
+                    "uuid": "9f07b76c-e4ba-4741-b9f4-1a5325e8c162"
                 }
             ],
             "severity": "warning",
@@ -856,7 +909,7 @@
                         "x": 91.0,
                         "y": 63.5
                     },
-                    "uuid": "08c650e0-feb6-4439-b21e-497336c76402"
+                    "uuid": "03739dc6-a1e9-465a-b639-24c8ec55c2db"
                 },
                 {
                     "description": "패드 1 [SW_ARM_R]의 R_SWS3 위F.Cu",
@@ -864,7 +917,7 @@
                         "x": 90.49,
                         "y": 63.8
                     },
-                    "uuid": "f987e8f7-9b82-45ff-9244-e3f110a6c12f"
+                    "uuid": "651571e3-4fe0-4008-82fb-64e359aea4c7"
                 }
             ],
             "severity": "warning",
@@ -879,7 +932,7 @@
                         "x": 91.0,
                         "y": 63.5
                     },
-                    "uuid": "08c650e0-feb6-4439-b21e-497336c76402"
+                    "uuid": "03739dc6-a1e9-465a-b639-24c8ec55c2db"
                 },
                 {
                     "description": "패드 2 [SW_ARM_N]의 R_SWS3 위F.Cu",
@@ -887,76 +940,7 @@
                         "x": 91.51,
                         "y": 63.8
                     },
-                    "uuid": "0d571690-b768-4dec-a3b1-940938ae3b75"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_MODE 의 참조 필드",
-                    "pos": {
-                        "x": 81.5,
-                        "y": 63.5
-                    },
-                    "uuid": "16a22165-6e58-491a-b31d-fd798ef9671c"
-                },
-                {
-                    "description": "패드 1 [SW_MODE_R]의 R_SWS2 위F.Cu",
-                    "pos": {
-                        "x": 80.99,
-                        "y": 63.8
-                    },
-                    "uuid": "ad5a1c2c-2027-494a-9e4b-4bac1fcf9a80"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_MODE 의 참조 필드",
-                    "pos": {
-                        "x": 81.5,
-                        "y": 63.5
-                    },
-                    "uuid": "16a22165-6e58-491a-b31d-fd798ef9671c"
-                },
-                {
-                    "description": "패드 2 [SW_MODE_N]의 R_SWS2 위F.Cu",
-                    "pos": {
-                        "x": 82.01,
-                        "y": 63.8
-                    },
-                    "uuid": "1fe609a9-253e-4754-81ae-aeabfcc5c410"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_PWR 의 참조 필드",
-                    "pos": {
-                        "x": 72.0,
-                        "y": 63.5
-                    },
-                    "uuid": "1cf1bb96-4c0d-4383-b577-4d38f4cc9401"
-                },
-                {
-                    "description": "패드 2 [SW_PWR_N]의 R_SWS1 위F.Cu",
-                    "pos": {
-                        "x": 72.51,
-                        "y": 63.8
-                    },
-                    "uuid": "bb38399d-eddc-4573-ab01-aba68847b7ea"
+                    "uuid": "2f72ee59-5e62-427e-84e9-d81b71ad1a87"
                 }
             ],
             "severity": "warning",
@@ -971,7 +955,7 @@
                         "x": 131.0,
                         "y": 86.85
                     },
-                    "uuid": "be5fd9c2-ce92-46e8-82cc-62f55cdcf399"
+                    "uuid": "7654e290-67b4-4727-a864-a0e087f6df70"
                 },
                 {
                     "description": "[<no net>]의 FID2에 대한 패드 (F.Cu 위)",
@@ -979,7 +963,7 @@
                         "x": 130.5,
                         "y": 86.0
                     },
-                    "uuid": "405e1a36-874d-4215-8318-1bc6493c0539"
+                    "uuid": "a6803d95-45a6-45ed-bf35-2221d1352731"
                 }
             ],
             "severity": "warning",
@@ -994,7 +978,7 @@
                         "x": 72.0,
                         "y": 63.5
                     },
-                    "uuid": "1cf1bb96-4c0d-4383-b577-4d38f4cc9401"
+                    "uuid": "cfd0cce8-d327-4582-8c2c-ba3b611c589a"
                 },
                 {
                     "description": "패드 1 [SW_PWR_R]의 R_SWS1 위F.Cu",
@@ -1002,7 +986,145 @@
                         "x": 71.49,
                         "y": 63.8
                     },
-                    "uuid": "08ee2e22-183e-403b-8016-1459ee81e180"
+                    "uuid": "a0e70374-92cb-45fe-9eee-d7fc6a13c0b8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_PWR 의 참조 필드",
+                    "pos": {
+                        "x": 72.0,
+                        "y": 63.5
+                    },
+                    "uuid": "cfd0cce8-d327-4582-8c2c-ba3b611c589a"
+                },
+                {
+                    "description": "패드 2 [SW_PWR_N]의 R_SWS1 위F.Cu",
+                    "pos": {
+                        "x": 72.51,
+                        "y": 63.8
+                    },
+                    "uuid": "d94c13df-5f75-4357-a766-ef5a612e1cf4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_MODE 의 참조 필드",
+                    "pos": {
+                        "x": 81.5,
+                        "y": 63.5
+                    },
+                    "uuid": "2a2929fc-3052-468f-a1c7-78e82c434b04"
+                },
+                {
+                    "description": "패드 1 [SW_MODE_R]의 R_SWS2 위F.Cu",
+                    "pos": {
+                        "x": 80.99,
+                        "y": 63.8
+                    },
+                    "uuid": "c205681b-b5bc-4b1d-9f9a-67d38e82ac07"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_MODE 의 참조 필드",
+                    "pos": {
+                        "x": 81.5,
+                        "y": 63.5
+                    },
+                    "uuid": "2a2929fc-3052-468f-a1c7-78e82c434b04"
+                },
+                {
+                    "description": "패드 2 [SW_MODE_N]의 R_SWS2 위F.Cu",
+                    "pos": {
+                        "x": 82.01,
+                        "y": 63.8
+                    },
+                    "uuid": "318acff9-c45a-44a6-a4bc-e1e4e9e3dab8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "U_TEMP_SKIN 의 참조 필드",
+                    "pos": {
+                        "x": 36.0,
+                        "y": 22.1
+                    },
+                    "uuid": "d62beaee-3fcd-484a-8233-519f909a19a5"
+                },
+                {
+                    "description": "패드 2 [BLE_RX_R]의 R_SER6 위F.Cu",
+                    "pos": {
+                        "x": 34.51,
+                        "y": 22.3
+                    },
+                    "uuid": "423bac8b-0e27-458c-9ff3-8fcb76fd680b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "U_TEMP_SKIN 의 참조 필드",
+                    "pos": {
+                        "x": 36.0,
+                        "y": 22.1
+                    },
+                    "uuid": "d62beaee-3fcd-484a-8233-519f909a19a5"
+                },
+                {
+                    "description": "패드 1 [BLE_RX]의 R_SER6 위F.Cu",
+                    "pos": {
+                        "x": 33.49,
+                        "y": 22.3
+                    },
+                    "uuid": "8d311c57-34fd-40b7-b9f8-b995879e29a1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "다각형 of U_TEMP_SKIN on F.Silkscreen",
+                    "pos": {
+                        "x": 34.55,
+                        "y": 22.99
+                    },
+                    "uuid": "25b8491d-9b14-451f-98ae-4ad5bb3f4914"
+                },
+                {
+                    "description": "패드 2 [BLE_RX_R]의 R_SER6 위F.Cu",
+                    "pos": {
+                        "x": 34.51,
+                        "y": 22.3
+                    },
+                    "uuid": "423bac8b-0e27-458c-9ff3-8fcb76fd680b"
                 }
             ],
             "severity": "warning",

@@ -3,7 +3,7 @@
   "mold_ready_dir": "samples/gaitlite-w1-daily-wearable/cad/mold_ready",
   "print_3dp_dir": "samples/gaitlite-w1-daily-wearable/cad/print_3dp",
   "full_build_plate_3mf": "samples/gaitlite-w1-daily-wearable/cad/print_3dp/GaitLite_W1_Full_BuildPlate.3mf",
-  "full_build_plate_kb": 123.9,
+  "full_build_plate_kb": 124.7,
   "all_mold_ok": true,
   "all_3dp_ok": true,
   "mold_parts": [
@@ -51,11 +51,11 @@
         }
       },
       "step_file": "samples/gaitlite-w1-daily-wearable/cad/mold_ready/LW_104_Clamshell_MoldReady.step",
-      "step_size_kb": 581.1,
+      "step_size_kb": 621.2,
       "occt_is_valid": true,
-      "volume_mm3": 89536.7,
+      "volume_mm3": 94495.8,
       "bbox_mm": [
-        220.0,
+        234.0,
         76.0,
         30.0
       ]
@@ -100,7 +100,7 @@
         }
       },
       "step_file": "samples/gaitlite-w1-daily-wearable/cad/mold_ready/LW_210_DomedCover_MoldReady.step",
-      "step_size_kb": 98.6,
+      "step_size_kb": 105.1,
       "occt_is_valid": true,
       "volume_mm3": 7233.7,
       "bbox_mm": [
@@ -145,7 +145,7 @@
         }
       },
       "step_file": "samples/gaitlite-w1-daily-wearable/cad/mold_ready/LW_308_ThighPaddle_MoldReady.step",
-      "step_size_kb": 209.0,
+      "step_size_kb": 218.3,
       "occt_is_valid": true,
       "volume_mm3": 45221.7,
       "bbox_mm": [
@@ -164,7 +164,7 @@
       "checks": {
         "watertight_manifold": {
           "ok": true,
-          "detail": "watertight=True, triangles=6884"
+          "detail": "watertight=True, triangles=6996"
         },
         "bed_seated_z0": {
           "ok": true,
@@ -172,7 +172,7 @@
         },
         "fits_build_volume": {
           "ok": true,
-          "detail": "220.0x76.0x30.0 mm <= 250x250x250 mm"
+          "detail": "234.0x76.0x30.0 mm <= 250x250x250 mm"
         },
         "min_wall_thickness": {
           "ok": true,
@@ -236,7 +236,7 @@
       "checks": {
         "watertight_manifold": {
           "ok": true,
-          "detail": "watertight=True, triangles=1402"
+          "detail": "watertight=True, triangles=1434"
         },
         "bed_seated_z0": {
           "ok": true,

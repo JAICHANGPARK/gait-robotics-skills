@@ -6,8 +6,8 @@
     250.0,
     250.0
   ],
-  "unique_printable_parts": 117,
-  "exported_stl_files": 122,
+  "unique_printable_parts": 120,
+  "exported_stl_files": 125,
   "oversized_auto_split_count": 5,
   "oversized_parts": [
     "PEL_101_CNC_Al7075_Pelvic_Spine (276×152×11 mm)",
@@ -16,18 +16,18 @@
     "EXO_ID_01_Pelvis_Aero_Cowl (360×168×70 mm)",
     "EXO_ID_04_Shank_Shin_Guard (250×78×36 mm)"
   ],
-  "cots_excluded_instances": 236,
+  "cots_excluded_instances": 241,
   "plates_3mf_count": 22,
-  "watertight_count": 122,
-  "fits_250mm_count": 122,
+  "watertight_count": 125,
+  "fits_250mm_count": 125,
   "tier_counts": {
     "TIER1_METAL_LPBF_OR_PA12CF_PROTO": 68,
-    "TIER2_PA12CF_SLS_OR_FDM_DIRECT": 40,
-    "TIER3_TPU_95A_85A_DIRECT": 14
+    "TIER2_PA12CF_SLS_OR_FDM_DIRECT": 41,
+    "TIER3_TPU_95A_85A_DIRECT": 16
   },
-  "total_stl_mb": 3.09,
-  "total_3mf_mb": 0.56,
-  "total_oversized_mb": 0.43,
+  "total_stl_mb": 3.23,
+  "total_3mf_mb": 0.58,
+  "total_oversized_mb": 0.52,
   "plates": [
     {
       "plate_name": "EXO_Plate_01_T1_LPBF_PA12CF",
@@ -173,7 +173,7 @@
       "plate_name": "EXO_Plate_09_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
       "file_rel": "plates_3mf/EXO_Plate_09_T2_PA12CF_SLS.3mf",
-      "size_kb": 9.0,
+      "size_kb": 9.6,
       "part_count": 1,
       "parts": [
         "EXO_ID_01_Pelvis_Aero_Cowl_SplitA_250mm"
@@ -183,7 +183,7 @@
       "plate_name": "EXO_Plate_10_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
       "file_rel": "plates_3mf/EXO_Plate_10_T2_PA12CF_SLS.3mf",
-      "size_kb": 12.5,
+      "size_kb": 13.3,
       "part_count": 1,
       "parts": [
         "EXO_ID_01_Pelvis_Aero_Cowl_SplitB_250mm"
@@ -193,7 +193,7 @@
       "plate_name": "EXO_Plate_11_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
       "file_rel": "plates_3mf/EXO_Plate_11_T2_PA12CF_SLS.3mf",
-      "size_kb": 28.0,
+      "size_kb": 29.5,
       "part_count": 1,
       "parts": [
         "PEL_108_PCABS_White_Backpack_Shell_SplitA_250mm"
@@ -203,7 +203,7 @@
       "plate_name": "EXO_Plate_12_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
       "file_rel": "plates_3mf/EXO_Plate_12_T2_PA12CF_SLS.3mf",
-      "size_kb": 16.1,
+      "size_kb": 29.2,
       "part_count": 1,
       "parts": [
         "PEL_108_PCABS_White_Backpack_Shell_SplitB_250mm"
@@ -213,7 +213,7 @@
       "plate_name": "EXO_Plate_13_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
       "file_rel": "plates_3mf/EXO_Plate_13_T2_PA12CF_SLS.3mf",
-      "size_kb": 1.8,
+      "size_kb": 2.9,
       "part_count": 1,
       "parts": [
         "PEL_109_Lumbar_Inner_Shell_SplitA_250mm"
@@ -223,7 +223,7 @@
       "plate_name": "EXO_Plate_14_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
       "file_rel": "plates_3mf/EXO_Plate_14_T2_PA12CF_SLS.3mf",
-      "size_kb": 1.8,
+      "size_kb": 3.0,
       "part_count": 1,
       "parts": [
         "PEL_109_Lumbar_Inner_Shell_SplitB_250mm"
@@ -266,8 +266,8 @@
       "plate_name": "EXO_Plate_18_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
       "file_rel": "plates_3mf/EXO_Plate_18_T2_PA12CF_SLS.3mf",
-      "size_kb": 45.3,
-      "part_count": 21,
+      "size_kb": 42.6,
+      "part_count": 12,
       "parts": [
         "EXO_ID_04_Shank_Shin_Guard_SplitB_250mm",
         "QDD_229_Cyan_Anod_Bezel",
@@ -280,6 +280,16 @@
         "PEL_110_BLE6_RF_Window",
         "FT_511B_Forefoot_Strap_Arch",
         "FT_505B_IP67_Service_Cover",
+        "PEL_120_Charge_Dock_58V_Port"
+      ]
+    },
+    {
+      "plate_name": "EXO_Plate_19_T2_PA12CF_SLS",
+      "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
+      "file_rel": "plates_3mf/EXO_Plate_19_T2_PA12CF_SLS.3mf",
+      "size_kb": 9.9,
+      "part_count": 17,
+      "parts": [
         "FT_505_FootGRF_4L_IP67_Pod",
         "THG_312_Boa_Ratchet_Dial",
         "SHK_408_Boa_Ratchet_Dial",
@@ -289,16 +299,7 @@
         "PEL_116B_Power_Button",
         "PEL_116C_Mode_BLE_Button",
         "THG_309_Cam_Lock_Lever",
-        "SHK_406_Cam_Lock_Lever"
-      ]
-    },
-    {
-      "plate_name": "EXO_Plate_19_T2_PA12CF_SLS",
-      "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
-      "file_rel": "plates_3mf/EXO_Plate_19_T2_PA12CF_SLS.3mf",
-      "size_kb": 6.3,
-      "part_count": 7,
-      "parts": [
+        "SHK_406_Cam_Lock_Lever",
         "PEL_107_Width_Cam_Lever_L",
         "PEL_107_Width_Cam_Lever_R",
         "EXO_ID_03_Thigh_Fairing_Shell",
@@ -312,7 +313,7 @@
       "plate_name": "EXO_Plate_20_T3_TPU",
       "tier": "TIER3_TPU_95A_85A_DIRECT",
       "file_rel": "plates_3mf/EXO_Plate_20_T3_TPU.3mf",
-      "size_kb": 7.5,
+      "size_kb": 9.9,
       "part_count": 2,
       "parts": [
         "PEL_113_ISO10993_Lumbar_Pad",
@@ -335,13 +336,15 @@
       "plate_name": "EXO_Plate_22_T3_TPU",
       "tier": "TIER3_TPU_95A_85A_DIRECT",
       "file_rel": "plates_3mf/EXO_Plate_22_T3_TPU.3mf",
-      "size_kb": 17.5,
-      "part_count": 9,
+      "size_kb": 21.1,
+      "part_count": 11,
       "parts": [
         "FT_507A_EPDM_Outsole_Heel",
         "FT_508A_EVA_Poron_Footbed_Heel",
         "FT_509B_EVA_Heel_Pad",
+        "PEL_119_IP54_USBC_microSD_Door",
         "FT_511D_Instep_Pad",
+        "EXO_ID_01B_IP54_IO_Flap",
         "FT_510_TPU_Toe_Bumper",
         "PEL_116B_Power_Button_Guard",
         "PEL_116C_Mode_BLE_Button_Guard",
@@ -680,12 +683,12 @@
         118.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 3132,
-      "volume_cm3": 459.23,
+      "triangles": 3296,
+      "volume_cm3": 456.22,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 153.0
+      "stl_kb": 161.0
     },
     {
       "name": "PEL_108_PCABS_White_Backpack_Shell_SplitB_250mm",
@@ -701,12 +704,12 @@
         118.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 1756,
-      "volume_cm3": 459.14,
+      "triangles": 3152,
+      "volume_cm3": 446.37,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 85.8
+      "stl_kb": 154.0
     },
     {
       "name": "PEL_109_Lumbar_Inner_Shell_SplitA_250mm",
@@ -722,12 +725,12 @@
         9.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 84,
-      "volume_cm3": 176.58,
+      "triangles": 228,
+      "volume_cm3": 175.66,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 4.2
+      "stl_kb": 11.2
     },
     {
       "name": "PEL_109_Lumbar_Inner_Shell_SplitB_250mm",
@@ -743,12 +746,12 @@
         9.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 84,
-      "volume_cm3": 176.58,
+      "triangles": 228,
+      "volume_cm3": 175.66,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 4.2
+      "stl_kb": 11.2
     },
     {
       "name": "PEL_110_BLE6_RF_Window",
@@ -806,12 +809,12 @@
         12.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 624,
-      "volume_cm3": 291.96,
+      "triangles": 920,
+      "volume_cm3": 287.74,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 30.6
+      "stl_kb": 45.0
     },
     {
       "name": "PEL_115_Battery_48V_15S4P_Cassette",
@@ -980,6 +983,48 @@
       "repaired": false,
       "fits_250mm": true,
       "stl_kb": 6.9
+    },
+    {
+      "name": "PEL_119_IP54_USBC_microSD_Door",
+      "source_part": "PEL_119_IP54_USBC_microSD_Door",
+      "module": "ASM100_Pelvis",
+      "tier": "TIER3_TPU_95A_85A_DIRECT",
+      "qty_robot": 1,
+      "is_split": false,
+      "stl_rel": "parts_stl/PEL_119_IP54_USBC_microSD_Door.stl",
+      "bbox_mm": [
+        55.0,
+        33.0,
+        3.4
+      ],
+      "z_min_mm": 0.0,
+      "triangles": 156,
+      "volume_cm3": 6.1,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 7.7
+    },
+    {
+      "name": "PEL_120_Charge_Dock_58V_Port",
+      "source_part": "PEL_120_Charge_Dock_58V_Port",
+      "module": "ASM100_Pelvis",
+      "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
+      "qty_robot": 1,
+      "is_split": false,
+      "stl_rel": "parts_stl/PEL_120_Charge_Dock_58V_Port.stl",
+      "bbox_mm": [
+        35.0,
+        27.0,
+        3.4
+      ],
+      "z_min_mm": 0.0,
+      "triangles": 156,
+      "volume_cm3": 3.14,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 7.7
     },
     {
       "name": "PEL_125B_Internal_TieBar_L",
@@ -2801,12 +2846,12 @@
         66.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 820,
-      "volume_cm3": 146.15,
+      "triangles": 866,
+      "volume_cm3": 144.48,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 40.1
+      "stl_kb": 42.4
     },
     {
       "name": "EXO_ID_01_Pelvis_Aero_Cowl_SplitB_250mm",
@@ -2822,12 +2867,33 @@
         70.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 1224,
-      "volume_cm3": 159.28,
+      "triangles": 1302,
+      "volume_cm3": 156.71,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 59.8
+      "stl_kb": 63.7
+    },
+    {
+      "name": "EXO_ID_01B_IP54_IO_Flap",
+      "source_part": "EXO_ID_01B_IP54_IO_Flap",
+      "module": "ID_Cover_01B",
+      "tier": "TIER3_TPU_95A_85A_DIRECT",
+      "qty_robot": 1,
+      "is_split": false,
+      "stl_rel": "parts_stl/EXO_ID_01B_IP54_IO_Flap.stl",
+      "bbox_mm": [
+        56.0,
+        30.0,
+        4.8
+      ],
+      "z_min_mm": 0.0,
+      "triangles": 316,
+      "volume_cm3": 7.38,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 15.5
     },
     {
       "name": "EXO_ID_02_QDD_Joint_Shroud",

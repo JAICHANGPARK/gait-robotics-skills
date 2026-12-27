@@ -185,9 +185,7 @@ for sx in (-1, 1):
                 Cylinder(4.25, 4.8, rotation=(0, sx * 90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
         add_part(hb.part, f"FST_P01_Hip_M5_{side}_{k+1}", C_BOLT)
 
-# 4. Internal Electronics: PelvicHub-8L PCB (Y=-55..-57.2) + 6x Standoffs + REAL 48V 15S4P LiFePO4 Battery Cassette
-#    Physical envelope for 60x 18650 (Ø18.3x65.2 mm) + holders + busbars + BMS: 126 x 198 x 76 mm (~1,896 cm3, 3.05 kg)
-#    Placed at Y = -54.0..-130.0 to clear HGR15R/PEL_102 (Y=-36.6..-52.6) & PEL_106_Split_Collar (Y=-36.4..-52.8)!
+# 4. Internal Electronics: PelvicHub-8L PCB (136 x 96 mm real KiCad 10 envelope, Y=-55..-57.2) + 6x Standoffs + 48V 15S4P Pack
 with BuildPart() as bat:
     with BuildSketch(Plane.XZ.offset(54.0)):
         with Locations((-68.0, 0.0)):
@@ -206,17 +204,20 @@ add_part(handle.part, "PEL_115_Battery_Grab_Handle", C_TEAL)
 
 with BuildPart() as pcb:
     with BuildSketch(Plane.XZ.offset(55.0)):
-        with Locations((62.0, 0.0)):
-            Rectangle(110.0, 102.0)
+        with Locations((68.0, 0.0)):
+            Rectangle(136.0, 96.0)
     extrude(amount=2.2)
 add_part(pcb.part, "PEL_114_PelvicHub_8L_PCB", C_PCB)
 
-# Major IC / DC-DC / nRF54L15 shield can blocks on PelvicHub-8L (Y=-57.3..-60.3)
+# Major IC / USB-C / microSD / TMP1075 / nRF54L15 blocks on PelvicHub-8L (Y=-57.3..-60.3)
 for nm, ox, oz, sx_b, sz_b, col in [
-    ("STM32H743", 46.0, 18.0, 22.0, 22.0, C_BOLT),
-    ("nRF54L15_Shield", 88.0, 28.0, 14.0, 18.0, C_STEEL),
+    ("STM32H743", 52.0, 16.0, 22.0, 22.0, C_BOLT),
+    ("nRF54L15_Shield", 92.0, 26.0, 14.0, 18.0, C_STEEL),
     ("PMIC_Buck", 44.0, -24.0, 26.0, 20.0, C_BOLT),
     ("EtherCAT_LAN", 86.0, -22.0, 18.0, 18.0, C_BOLT),
+    ("USB_C_USB4105", 130.0, 12.0, 9.0, 9.0, C_STEEL),
+    ("microSD_DM3AT", 128.0, -6.0, 15.0, 16.0, C_STEEL),
+    ("TMP1075_Hub", 68.0, 24.0, 5.0, 5.0, C_CHARCOAL),
 ]:
     with BuildPart() as chip:
         with Locations((ox, -57.3 - 1.5, oz)):
@@ -231,11 +232,16 @@ for ox in (14.0, 42.0, 70.0):
                 Cylinder(2.5, 42.6, rotation=(90, 0, 0), align=(Align.CENTER, Align.CENTER, Align.CENTER))
         add_part(so.part, f"FST_P10_Standoff_{int(ox)}_{int(oz)}", C_BRASS)
 
-# 5. Contoured Lumbar Inner Shell + ISO 10993 Breathable Pad (+Y side facing patient!)
+# 5. Contoured Lumbar Inner Shell + ISO 10993 Pad + Dual TMP117 Skin-Temp Probes (IEC 60601-1 39.5/41.0°C!)
 with BuildPart() as lumbar:
     with BuildSketch(Plane.XZ.offset(-0.5)):
         RectangleRounded(268.0, 148.0, radius=22.0)
     extrude(amount=-9.0)
+    for sx in (-1.0, 1.0):
+        with BuildSketch(Plane.XZ.offset(-9.5)):
+            with Locations((sx * 68.0, 0.0)):
+                Circle(radius=7.0)
+        extrude(amount=6.0, mode=Mode.SUBTRACT)
 add_part(lumbar.part, "PEL_109_Lumbar_Inner_Shell", C_CHARCOAL)
 
 with BuildPart() as pad:
@@ -244,8 +250,17 @@ with BuildPart() as pad:
         for ox in (-54.0, 0.0, 54.0):
             with Locations((ox, 0.0)):
                 SlotCenterToCenter(46.0, 10.0, rotation=90.0, mode=Mode.SUBTRACT)
+        for sx in (-1.0, 1.0):
+            with Locations((sx * 68.0, 0.0)):
+                Circle(radius=7.5, mode=Mode.SUBTRACT)
     extrude(amount=-12.0)
 add_part(pad.part, "PEL_113_ISO10993_Lumbar_Pad", C_TPU)
+
+for side, sx in (("L", -1.0), ("R", 1.0)):
+    with BuildPart() as sp:
+        with Locations((sx * 68.0, 15.6, 0.0)):
+            Cylinder(6.6, 10.0, rotation=(90, 0, 0), align=(Align.CENTER, Align.CENTER, Align.CENTER))
+    add_part(sp.part, f"PEL_121_TMP117_Skin_Probe_{side}", C_CYAN)
 
 # 6. Sculpted Medical-White UL 94 V-0 PC/ABS Rear Backpack Shell (Y = -24 .. -142 mm, encloses HGR15R + 16mm arm + 15S4P pack)
 with BuildPart() as rear_shell:
@@ -259,12 +274,20 @@ with BuildPart() as rear_shell:
             with Locations((-44.6, 0.0)):
                 RectangleRounded(24.0, 136.0, radius=4.0)
         extrude(amount=sx * 8.0, mode=Mode.SUBTRACT)
-    # Sculpted rear dome plate w/ stepped chamfers & passive cooling louvers
+    # Tool-free Quick-Access Side Service Bay for USB-C + microSD (+X side, rear of arm slot -> Y=-94, Z=2)
+    with BuildSketch(Plane.YZ.offset(144.0)):
+        with Locations((-94.0, 2.0)):
+            RectangleRounded(30.0, 52.0, radius=4.0)
+    extrude(amount=9.0, mode=Mode.SUBTRACT)
+    # Dual-zone chimney intake/exhaust cooling louvers over PelvicHub-8L (X=+56) & Battery/Regen (X=-56)
     with BuildSketch(Plane.XZ.offset(134.0)):
         RectangleRounded(300.0, 230.0, radius=28.0)
         for k in range(5):
             with Locations((-56.0, -34.0 + k * 14.0)):
                 SlotCenterToCenter(64.0, 4.2, mode=Mode.SUBTRACT)
+        for k in range(4):
+            with Locations((56.0, -56.0 + k * 12.0)):
+                SlotCenterToCenter(52.0, 3.8, mode=Mode.SUBTRACT)
         with Locations((84.0, 38.0)):
             RectangleRounded(48.0, 30.0, radius=6.0, mode=Mode.SUBTRACT)
     extrude(amount=5.0)
@@ -273,9 +296,17 @@ with BuildPart() as rear_shell:
         for k in range(5):
             with Locations((-56.0, -34.0 + k * 14.0)):
                 SlotCenterToCenter(62.0, 4.2, mode=Mode.SUBTRACT)
+        for k in range(4):
+            with Locations((56.0, -56.0 + k * 12.0)):
+                SlotCenterToCenter(50.0, 3.8, mode=Mode.SUBTRACT)
         with Locations((84.0, 38.0)):
             RectangleRounded(48.0, 30.0, radius=6.0, mode=Mode.SUBTRACT)
     extrude(amount=3.0)
+    # Opposite-side recessed 58.4V 2xMOPP charge dock cutout (-X side, Y=-94, Z=2)
+    with BuildSketch(Plane.YZ.offset(-144.0)):
+        with Locations((-94.0, 2.0)):
+            RectangleRounded(24.0, 32.0, radius=4.0)
+    extrude(amount=-9.0, mode=Mode.SUBTRACT)
     for bx, bz in [(-132, -96), (-44, -96), (44, -96), (132, -96), (-132, 96), (-44, 96), (44, 96), (132, 96)]:
         with BuildSketch(Plane.XZ.offset(133.8)):
             with Locations((bx, bz)):
@@ -286,6 +317,22 @@ with BuildPart() as rear_shell:
                 Circle(radius=1.7)
         extrude(amount=3.5, mode=Mode.SUBTRACT)
 add_part(rear_shell.part, "PEL_108_PCABS_White_Backpack_Shell", C_WHITE)
+
+# PEL_119 TPU 95A Captive IP54 Quick-Access Door (USB-C + microSD service bay, tool-free swap!)
+with BuildPart() as io_door:
+    with BuildSketch(Plane.YZ.offset(147.8)):
+        with Locations((-94.0, 2.0)):
+            RectangleRounded(33.0, 55.0, radius=5.0)
+    extrude(amount=3.4)
+add_part(io_door.part, "PEL_119_IP54_USBC_microSD_Door", C_TPU)
+
+# PEL_120 Recessed 58.4V 2xMOPP Charge Dock Bezel & Dust Cap (-X side)
+with BuildPart() as chg_bz:
+    with BuildSketch(Plane.YZ.offset(-147.8)):
+        with Locations((-94.0, 2.0)):
+            RectangleRounded(27.0, 35.0, radius=5.0)
+    extrude(amount=-3.4)
+add_part(chg_bz.part, "PEL_120_Charge_Dock_58V_Port", C_YELLOW)
 
 # BLE 6.0 RF-Transparent Top Window + Cyan LED Status Light Bar
 with BuildPart() as rf_win:

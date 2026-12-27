@@ -78,16 +78,35 @@ def build_pelvis_aero_cowl():
         with Locations([(112.0, 0.0, 56.0)]):
             Cylinder(radius=28.0, height=14.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
             Cylinder(radius=20.5, height=20.0, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)
-        # Status LED light-pipe window slot (top-center)
+        # Status LED light-pipe window slot (4 indicators: PWR / BLE / microSD / TEMP)
         with Locations([(0.0, -34.0, 62.0)]):
-            Box(58.0, 10.0, 12.0, mode=Mode.SUBTRACT)
-        # USB-C / XT60 recessed service port flap cutout (side)
+            Box(74.0, 10.0, 12.0, mode=Mode.SUBTRACT)
+        # USB-C + microSD tool-free quick-access service bay cutout (side -Y)
         with Locations([(-118.0, -78.0, 22.0)]):
-            Box(46.0, 16.0, 24.0, mode=Mode.SUBTRACT)
-        # 8x rear cooling louver vents
+            Box(54.0, 18.0, 28.0, mode=Mode.SUBTRACT)
+        # 58.4V 2xMOPP Charge Dock recessed port cutout (opposite side -Y/+X)
+        with Locations([(118.0, -78.0, 22.0)]):
+            Box(34.0, 18.0, 24.0, mode=Mode.SUBTRACT)
+        # Dual-zone chimney cooling louver vents (rear battery + central hub)
         for i in range(8):
             with Locations([(-70.0 + i * 20.0, 78.0, 32.0)]):
                 Box(6.0, 16.0, 26.0, mode=Mode.SUBTRACT)
+        for i in range(4):
+            with Locations([(-30.0 + i * 20.0, -78.0, 44.0)]):
+                Box(6.0, 14.0, 12.0, mode=Mode.SUBTRACT)
+    return p.part
+
+
+def build_pelvis_io_flap():
+    """Captive TPU 95A IP54 quick-access service door for USB-C + microSD bay (56 x 30 x 4.5 mm)."""
+    with BuildPart() as p:
+        with BuildSketch(Plane.XY.offset(0)):
+            RectangleRounded(56.0, 30.0, 5.0)
+        from build123d import extrude
+        extrude(amount=3.0)
+        with BuildSketch(Plane.XY.offset(3.0)):
+            RectangleRounded(52.0, 26.0, 4.0)
+        extrude(amount=1.8)
     return p.part
 
 
@@ -197,13 +216,14 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     specs = [
         ("EXO_ID_01_Pelvis_Aero_Cowl", build_pelvis_aero_cowl, 1, "ASM-100 Pelvis Chassis"),
+        ("EXO_ID_01B_IP54_IO_Flap", build_pelvis_io_flap, 1, "ASM-100 USB-C/microSD Quick-Access Door (TPU 95A)"),
         ("EXO_ID_02_QDD_Joint_Shroud", build_qdd_joint_shroud, 12, "ASM-200A QDD Actuator (×12)"),
         ("EXO_ID_03_Thigh_Fairing_Shell", build_thigh_fairing_shell, 2, "ASM-300 Thigh Module (L/R)"),
         ("EXO_ID_04_Shank_Shin_Guard", build_shank_shin_guard, 2, "ASM-400 Shank Module (L/R)"),
     ]
     report_items = []
     plate_parts = []
-    plate_offsets = [(0, 0, 0), (0, 175, 0), (0, 300, 0), (0, 415, 0)]
+    plate_offsets = [(0, 0, 0), (140, 175, 0), (0, 175, 0), (0, 300, 0), (0, 415, 0)]
 
     for (name, builder, qty, target), (ox, oy, oz) in zip(specs, plate_offsets):
         part = builder()

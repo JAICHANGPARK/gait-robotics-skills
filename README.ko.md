@@ -132,17 +132,17 @@
 > 종합 감사 보고서: [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) · 배터리/BMS/충전 설계서: [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · 전장부: [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · 통신 SI: [COMM_BUS_AND_HARNESS_SPEC.ko.md](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md)
 
 <p align="center">
-  <img src="assets/exo_joint_ring_6l_kelvin_studio.png" alt="JointRing-6L 실제 중공 관절 모터드라이버 6L 2oz/1oz 3D PCB (106 FPs, OD94/ID26, min 0.13mm, DRV8353RS, 6× IPT015N10N5, AS5047P, ICM-42688-P)" width="880" />
+  <img src="assets/exo_joint_ring_6l_kelvin_studio.png" alt="JointRing-6L 실제 중공 관절 모터드라이버 6L 2oz/1oz 3D PCB (116 FPs, OD94/ID26, RT_FET, J_STATOR_NTC, TMP1075, 0 DRC / 0 Unc)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>JointRing-6L</code> 실제 각 관절 구동부 모터드라이버 PCB (12관절 공통 · <code>OD 94 / ID 26 mm</code> · 6L 2oz/1oz 하이브리드 · <code>min 0.13 mm</code> + 구리 푸어 · <code>106 FPs</code> · 0 DRC / 0 Unc)</strong>: <code>DRV8353RS</code> + <strong><code>6× IPT015N10N5</code></strong> + 3상 션트 + <strong><code>AS5047P</code></strong> 14-bit 각도 엔코더 + <strong><code>ICM-42688-P</code></strong> IMU + <code>3× RC 스너버</code> + <code>LM5164</code> + <code>5 V Pi-필터</code> + <code>CAN-FD</code> 데이지체인.</sub>
+  <sub><strong><code>JointRing-6L</code> 실제 각 관절 구동부 모터드라이버 PCB (12관절 공통 · <code>OD 94 / ID 26 mm</code> · 6L 2oz/1oz 하이브리드 · <code>116 FPs / 86 nets / 831 tracks / 155 vias</code> · 0 DRC / 0 Unc)</strong>: <code>DRV8353RS</code> + <strong><code>6× IPT015N10N5</code></strong> + <strong><code>AS5047P</code></strong> + <strong><code>ICM-42688-P</code></strong> + <strong><code>RT_FET</code> + <code>J_STATOR_NTC (103AT)</code> + <code>U_TEMP_BRD (TMP1075)</code></strong> + <code>3× RC 스너버</code> + <code>5 V Pi-필터</code>.</sub>
 </p>
 
 <p align="center">
-  <img src="assets/exo_pelvic_hub_8l_kelvin_studio.png" alt="PelvicHub-8L 중앙 허브 8L 3D PCB (187 FPs, USB-C USB4105, microSD, 16GB eMMC, 2Mb FRAM, 58V Dock, XT60)" width="880" />
+  <img src="assets/exo_pelvic_hub_8l_kelvin_studio.png" alt="PelvicHub-8L 중앙 허브 8L 3D PCB (187 FPs, USB-C USB4105, microSD 기본, DNP FRAM, TMP1075, TMP117 피부온도, 0 DRC / 0 Unc)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>PelvicHub-8L</code> 중앙 허브 PCB (<code>136×96 mm</code> · 8L · <code>187 FPs</code> · Matte Black + ENIG · 0 DRC / 0 Unc)</strong>: 3D 실물 <strong><code>USB-C (GCT USB4105)</code></strong> · <strong><code>microSD (Hirose DM3AT · 47µF 정전홀드업)</code></strong> · 보드 실장 <strong><code>16 GB eMMC 5.1 (LFBGA-100)</code></strong> · <strong><code>2 Mbit FRAM</code></strong> · <code>58.4 V 2×MOPP</code> 충전독 + <code>XT60</code> · <code>STM32H743</code> · <code>LAN9252</code> · <code>BLE 6.0</code>.</sub>
+  <sub><strong><code>PelvicHub-8L</code> 중앙 허브 PCB (<code>136×96 mm</code> · 8L · <code>187 FPs / 124 nets / 1,582 tracks / 253 vias</code> · Matte Black + ENIG · 0 DRC / 0 Unc)</strong>: 3D 실물 <strong><code>USB-C (GCT USB4105)</code></strong> · 원가절감 <strong><code>microSD 기본 (Hirose DM3AT · 47µF 홀드업)</code></strong> + <strong><code>DNP</code> 옵션 <code>FRAM</code> 패드</strong>(<code>eMMC</code> 제거로 BOM 절감) · <strong><code>U_TEMP_HUB (TMP1075)</code></strong> + <strong><code>U_TEMP_SKIN (TMP117)</code></strong> + <strong><code>J_TEMP_SKIN</code></strong> · <code>58.4 V 2×MOPP</code> 충전독 + <code>XT60</code> · <code>STM32H743</code> · <code>LAN9252</code> · <code>BLE 6.0</code>.</sub>
 </p>
 
 <p align="center">
@@ -153,10 +153,17 @@
 </p>
 
 <p align="center">
-  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Matte Black + ENIG 3D Studio 렌더 (248 FPs · USB-C PD 65W · microSD · 128MB QSPI SLC NAND · 2Mb FRAM)" width="880" />
+  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Matte Black + ENIG 3D Studio 렌더 (262 FPs, microSD 기본, DNP NAND/FRAM, RT_FET_L/R, J_STATOR_NTC, TMP117 피부온도)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>GaitLite-4L</code> Matte Black + ENIG (<code>134×66 mm</code> · 4L · <code>248 FPs</code> · 0 DRC / 0 Unc)</strong>: 3D 실물 <strong><code>USB-C PD 65W (USB4105)</code></strong> · <strong><code>microSD (DM3AT · 47µF 홀드업)</code></strong> · <strong><code>21.6 V Phoenix 2P (24 A)</code></strong> · 보드 실장 <strong><code>128 MB QSPI SLC NAND (W25N01GV)</code></strong> · <strong><code>2 Mbit FRAM</code></strong>(<code>nRF54L15</code> 전용 SPI) · <code>3× FID</code> · <code>5× ENIG ICT</code> · <code>J_ESTOP</code> NC.</sub>
+  <sub><strong><code>GaitLite-4L</code> Matte Black + ENIG (<code>134×66 mm</code> · 4L · <code>262 FPs / 182 nets / 2,922 tracks / 426 vias</code> · 0 DRC / 0 Unc)</strong>: 3D 실물 <strong><code>USB-C PD 65W (USB4105)</code></strong> · 원가절감 <strong><code>microSD 기본 (DM3AT · 47µF 홀드업)</code></strong> + <strong><code>DNP</code> 옵션 <code>NAND/FRAM</code> 패드</strong>(기본 BOM <code>$0</code>) · <strong><code>RT_FET_L/R</code> + <code>J_STATOR_NTC (L/R 103AT)</code> + <code>U_TEMP_SKIN (TMP117 0x49)</code></strong> · <code>21.6 V Phoenix 2P (24 A)</code> · <code>nRF54L15</code> 오프로드 · <code>J_ESTOP</code> NC.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/EXO_GW1_Backpack_Case_Thermal_IO_Redesign.png" alt="EXO-12DOF 및 GaitLite-W1 백팩/허리 케이스 재설계 (실물 3D B-Rep, IP54 USB-C/microSD 플랩, 냉각 루버, TMP117 피부온도 프로브)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>백팩·허리 하드웨어 케이스 &amp; 커버 재설계 (실물 OpenCASCADE B-Rep)</strong>: <strong>EXO-12DOF(<code>ASM-100 + EXO_ID_01/01B</code>)</strong> 무공구 IP54 <code>USB-C + microSD</code> TPU 도어(<code>PEL_119 / EXO_ID_01B</code>), 반대측 <code>58.4 V 2×MOPP</code> 충전독(<code>PEL_120</code>), 듀얼존 굴뚝형 냉각 루버 &amp; 요추 <code>TMP117</code> 피부온도 프로브(<code>PEL_121 L/R</code>) · <strong>GaitLite-W1(<code>LW_104</code>, <code>234×92×36 mm &lt; 250 mm</code> 단일 출력)</strong> 동측 <code>USB-C PD 65W + microSD</code> TPU 플랩(<code>LW_110B</code>), 마이크로 루버 배기구 &amp; 플러시 요추 <code>TMP117</code> 프로브(<code>LW_101B</code>).</sub>
 </p>
 
 <p align="center">
@@ -305,13 +312,13 @@
   <img src="assets/exo12dof_modular_assembly_diagrams.png" alt="12-DOF 임상 외골격 공장 표준 ISO 128 모듈별 폭발 조립도 (EXO-ASM-STD-001)" width="880" />
 </p>
 <p align="center">
-  <img src="assets/EXO_AllParts_3DP_BuildPlates.png" alt="EXO-12DOF 전 부품 3D 프린팅 빌드 플레이트 (122 STLs, 22 .3MF 플레이트, 250×250×250 mm)" width="880" />
+  <img src="assets/EXO_AllParts_3DP_BuildPlates.png" alt="EXO-12DOF 전 부품 3D 프린팅 빌드 플레이트 (120종 고유 / 125 STLs, 22 .3MF 플레이트, 250×250×250 mm)" width="880" />
 </p>
 <p align="center">
-  <img src="assets/GW1_AllParts_3DP_BuildPlates.png" alt="GaitLite-W1 전 부품 3D 프린팅 빌드 플레이트 (80 STLs, 7 .3MF 플레이트, 250×250×250 mm)" width="880" />
+  <img src="assets/GW1_AllParts_3DP_BuildPlates.png" alt="GaitLite-W1 전 부품 3D 프린팅 빌드 플레이트 (81종 고유 / 81 STLs, 7 .3MF 플레이트, 250×250×250 mm)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>전 부품 3D 프린팅 STL &amp; 멀티 플레이트 <code>.3MF</code> 팩 (<code>export_all_parts_3dp_pack.py</code> · <code>250×250×250 mm</code>)</strong>: 비-COTS 전 기계 부품 100% — <strong>EXO-12DOF <code>122/122</code> 수밀 STL (<code>22</code>장 <code>.3MF</code>, <code>250 mm</code> 초과 <code>5</code>종 자동 분할)</strong> · <strong>GaitLite-W1 <code>80/80</code> 수밀 STL (<code>7</code>장 <code>.3MF</code>)</strong>. Tier 1 하중 프레임 = <strong>실착용 시 금속 LPBF/CNC 필수</strong>(데스크톱 <code>PA12-CF</code>는 핏체크 전용), Tier 2 = <code>PA12-CF/SLS</code> 실사용, Tier 3 = <code>TPU 95A/85A</code> 실사용.</sub>
+  <sub><strong>전 부품 3D 프린팅 STL &amp; 멀티 플레이트 <code>.3MF</code> 팩 (<code>export_all_parts_3dp_pack.py</code> · <code>250×250×250 mm</code>)</strong>: 비-COTS 전 기계 부품 100% — <strong>EXO-12DOF <code>120</code>종 고유 / <code>125</code>개 수밀 STL (<code>22</code>장 <code>.3MF</code>, <code>250 mm</code> 초과 <code>5</code>종 자동 분할, COTS <code>241</code>건 제외)</strong> · <strong>GaitLite-W1 <code>81</code>종 고유 / <code>81</code>개 수밀 STL (<code>7</code>장 <code>.3MF</code>, COTS <code>114</code>건 제외)</strong>. Tier 1 하중 프레임 = <strong>실착용 시 금속 LPBF/CNC 필수</strong>(데스크톱 <code>PA12-CF</code>는 핏체크 전용), Tier 2 = <code>PA12-CF/SLS</code> 실사용, Tier 3 = <code>TPU 95A/85A</code> 실사용(IP54 <code>USB-C/microSD</code> 플랩 포함).</sub>
 </p>
 <p align="center">
   <img src="assets/exo12dof_motor_frame_coupling_assembly.png" alt="12-DOF 임상 외골격 모터-프레임 결합 단면도, 다웰핀 하중 경로 및 록타이트 기준표 (EXO-CPL-202)" width="880" />

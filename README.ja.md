@@ -132,14 +132,14 @@
 > 監査: [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) · バッテリー/BMS/充電: [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · 電装: [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · 通信SI: [COMM_BUS_AND_HARNESS_SPEC.ko.md](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md)
 
 <p align="center">
-  <img src="assets/exo_joint_ring_6l_kelvin_studio.png" alt="JointRing-6L 中空関節モータドライバ 6L 2oz/1oz 3D PCB (106 FPs, OD94/ID26, min 0.13mm)" width="880" />
+  <img src="assets/exo_joint_ring_6l_kelvin_studio.png" alt="JointRing-6L 中空関節モータドライバ 6L 2oz/1oz 3D PCB (116 FPs, OD94/ID26, RT_FET, J_STATOR_NTC, TMP1075, 0 DRC / 0 Unc)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>JointRing-6L</code> 関節駆動部モータドライバ PCB（12関節共通・<code>OD 94 / ID 26 mm</code>・6L 2oz/1oz ハイブリッド・<code>min 0.13 mm</code>・<code>106 FPs</code>・0 DRC / 0 Unc）</strong>：<code>DRV8353RS</code> + <code>6× IPT015N10N5</code> + <strong><code>AS5047P</code></strong> + <strong><code>ICM-42688-P</code></strong> + <code>3× RC スナバ</code> + <code>5 V Pi フィルタ</code>。</sub>
+  <sub><strong><code>JointRing-6L</code> 関節駆動部モータドライバ PCB（12関節共通・<code>OD 94 / ID 26 mm</code>・6L 2oz/1oz ハイブリッド・<code>116 FPs / 86 nets / 831 tracks / 155 vias</code>・0 DRC / 0 Unc）</strong>：<code>DRV8353RS</code> + <code>6× IPT015N10N5</code> + <strong><code>AS5047P</code></strong> + <strong><code>ICM-42688-P</code></strong> + <strong><code>RT_FET</code> + <code>J_STATOR_NTC (103AT)</code> + <code>U_TEMP_BRD (TMP1075)</code></strong> + <code>3× RC スナバ</code> + <code>5 V Pi フィルタ</code>。</sub>
 </p>
 
 <p align="center">
-  <img src="assets/exo_pelvic_hub_8l_kelvin_studio.png" alt="PelvicHub-8L 中央ハブ 8L 3D PCB (187 FPs · USB-C · microSD · 16GB eMMC · 2Mb FRAM)" width="880" />
+  <img src="assets/exo_pelvic_hub_8l_kelvin_studio.png" alt="PelvicHub-8L 中央ハブ 8L 3D PCB (187 FPs · USB-C · microSD 主 · DNP FRAM · TMP1075 · TMP117 皮膚温度)" width="880" />
 </p>
 
 <p align="center">
@@ -147,7 +147,14 @@
 </p>
 
 <p align="center">
-  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Matte Black + ENIG 3D Studio (248 FPs · USB-C PD 65W · microSD · 128MB NAND · FRAM)" width="880" />
+  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Matte Black + ENIG 3D Studio (134×66mm · 262 FPs · microSD 主 · DNP NAND/FRAM · RT_FET_L/R · J_STATOR_NTC · TMP117)" width="880" />
+</p>
+
+<p align="center">
+  <img src="assets/EXO_GW1_Backpack_Case_Thermal_IO_Redesign.png" alt="EXO-12DOF / GaitLite-W1 バックパック・腰部ケース再設計 (実 3D B-Rep · IP54 USB-C/microSD フラップ · 冷却ルーバー · TMP117)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>バックパック・腰部ケース再設計（実 OpenCASCADE B-Rep）</strong>：<strong>EXO-12DOF（<code>ASM-100 + EXO_ID_01/01B</code>）</strong> IP54 <code>USB-C+microSD</code> TPU ドア（<code>PEL_119 / EXO_ID_01B</code>）・<code>58.4 V</code> 充電ドック（<code>PEL_120</code>）・2 系統冷却ルーバー・<code>TMP117</code> 皮膚温度プローブ（<code>PEL_121 L/R</code>） · <strong>GaitLite-W1（<code>LW_104</code>, <code>234×92×36 mm</code> 一体出力）</strong> <code>USB-C PD 65W+microSD</code> TPU フラップ（<code>LW_110B</code>）・マイクロルーバー・<code>TMP117</code>（<code>LW_101B</code>）。</sub>
 </p>
 <p align="center">
   <img src="assets/gaitlite_4l_schematic.png" alt="GaitLite-4L 回路図 Rev 3.3 (235 FPs · ERC 0)" width="880" />
@@ -276,10 +283,10 @@
   <img src="assets/exo12dof_modular_assembly_diagrams.png" alt="12-DOF Exo 工場標準モジュール組立図 (EXO-ASM-STD-001)" width="880" />
 </p>
 <p align="center">
-  <img src="assets/EXO_AllParts_3DP_BuildPlates.png" alt="EXO-12DOF 全部品 3D プリントビルドプレート (122 STLs, 22 .3MF)" width="880" />
+  <img src="assets/EXO_AllParts_3DP_BuildPlates.png" alt="EXO-12DOF 全部品 3D プリントビルドプレート (120種 / 125 STLs, 22 .3MF)" width="880" />
 </p>
 <p align="center">
-  <img src="assets/GW1_AllParts_3DP_BuildPlates.png" alt="GaitLite-W1 全部品 3D プリントビルドプレート (80 STLs, 7 .3MF)" width="880" />
+  <img src="assets/GW1_AllParts_3DP_BuildPlates.png" alt="GaitLite-W1 全部品 3D プリントビルドプレート (81種 / 81 STLs, 7 .3MF)" width="880" />
 </p>
 <p align="center">
   <img src="assets/exo12dof_motor_frame_coupling_assembly.png" alt="12-DOF Exo モーター・フレーム結合断面図およびロックタイト基準 (EXO-CPL-202)" width="880" />

@@ -1,8 +1,8 @@
 {
   "product": "12-DOF Clinical Exoskeleton Outer Product Design Covers (EXO-ID-Rev1)",
   "all_brep_valid": true,
-  "total_cover_mass_g": 1549.4,
-  "total_cover_parts": 17,
+  "total_cover_mass_g": 1552.4,
+  "total_cover_parts": 18,
   "plate_3mf_exported": true,
   "parts": [
     {
@@ -18,12 +18,33 @@
         168.0,
         70.0
       ],
-      "volume_cm3": 312.64,
-      "mass_each_g": 359.5,
-      "mass_total_g": 359.5,
+      "volume_cm3": 307.86,
+      "mass_each_g": 354.0,
+      "mass_total_g": 354.0,
       "is_valid_brep": true,
-      "step_kb": 451.2,
-      "stl_kb": 260.8,
+      "step_kb": 575.5,
+      "stl_kb": 269.8,
+      "exported_3mf": true
+    },
+    {
+      "part_id": "EXO_ID_01B_IP54_IO_Flap",
+      "mating_module": "ASM-100 USB-C/microSD Quick-Access Door (TPU 95A)",
+      "qty_per_robot": 1,
+      "material": "Medical PC-ABS (Makrolon 2458, ISO 10993-5, UL 94 V-0)",
+      "wall_mm": 2.5,
+      "draft_angle_deg": 2.5,
+      "surface_finish": "VDI 27 Fine Matte (Pearl White #F4F6F9 / Slate #1E293B)",
+      "bbox_mm": [
+        56.0,
+        30.0,
+        4.8
+      ],
+      "volume_cm3": 7.38,
+      "mass_each_g": 8.5,
+      "mass_total_g": 8.5,
+      "is_valid_brep": true,
+      "step_kb": 59.0,
+      "stl_kb": 26.4,
       "exported_3mf": true
     },
     {
@@ -44,7 +65,7 @@
       "mass_total_g": 681.3,
       "is_valid_brep": true,
       "step_kb": 365.7,
-      "stl_kb": 203.0,
+      "stl_kb": 204.3,
       "exported_3mf": true
     },
     {
@@ -64,8 +85,8 @@
       "mass_each_g": 144.5,
       "mass_total_g": 289.0,
       "is_valid_brep": true,
-      "step_kb": 229.6,
-      "stl_kb": 230.8,
+      "step_kb": 229.5,
+      "stl_kb": 230.6,
       "exported_3mf": true
     },
     {
@@ -86,7 +107,7 @@
       "mass_total_g": 219.6,
       "is_valid_brep": true,
       "step_kb": 286.3,
-      "stl_kb": 180.8,
+      "stl_kb": 180.5,
       "exported_3mf": true
     }
   ]

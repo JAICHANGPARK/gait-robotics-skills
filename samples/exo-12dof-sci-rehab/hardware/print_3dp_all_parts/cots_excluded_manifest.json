@@ -1,6 +1,6 @@
 {
   "robot": "EXO",
-  "count": 236,
+  "count": 241,
   "items": [
     {
       "module": "ASM100_Pelvis",
@@ -277,6 +277,27 @@
     },
     {
       "module": "ASM100_Pelvis",
+      "part_name": "PEL_114_USB_C_USB4105",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Elastomer O-ring / electrical connector / IC sensor (COTS)"
+    },
+    {
+      "module": "ASM100_Pelvis",
+      "part_name": "PEL_114_microSD_DM3AT",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Elastomer O-ring / electrical connector / IC sensor (COTS)"
+    },
+    {
+      "module": "ASM100_Pelvis",
+      "part_name": "PEL_114_TMP1075_Hub",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Elastomer O-ring / electrical connector / IC sensor (COTS)"
+    },
+    {
+      "module": "ASM100_Pelvis",
       "part_name": "FST_P10_Standoff_14_-32",
       "qty_module": 1,
       "qty_robot": 1,
@@ -319,10 +340,24 @@
     },
     {
       "module": "ASM100_Pelvis",
+      "part_name": "PEL_121_TMP117_Skin_Probe_L",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Elastomer O-ring / electrical connector / IC sensor (COTS)"
+    },
+    {
+      "module": "ASM100_Pelvis",
+      "part_name": "PEL_121_TMP117_Skin_Probe_R",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Elastomer O-ring / electrical connector / IC sensor (COTS)"
+    },
+    {
+      "module": "ASM100_Pelvis",
       "part_name": "PEL_112_Perimeter_EPDM_ORing",
       "qty_module": 1,
       "qty_robot": 1,
-      "reason": "Elastomer O-ring / electrical connector (COTS)"
+      "reason": "Elastomer O-ring / electrical connector / IC sensor (COTS)"
     },
     {
       "module": "ASM100_Pelvis",
@@ -441,28 +476,28 @@
       "part_name": "PEL_117_M12_Bulkhead_1",
       "qty_module": 1,
       "qty_robot": 1,
-      "reason": "Elastomer O-ring / electrical connector (COTS)"
+      "reason": "Elastomer O-ring / electrical connector / IC sensor (COTS)"
     },
     {
       "module": "ASM100_Pelvis",
       "part_name": "PEL_117_M12_Bulkhead_2",
       "qty_module": 1,
       "qty_robot": 1,
-      "reason": "Elastomer O-ring / electrical connector (COTS)"
+      "reason": "Elastomer O-ring / electrical connector / IC sensor (COTS)"
     },
     {
       "module": "ASM100_Pelvis",
       "part_name": "PEL_118_XT60E_M_1",
       "qty_module": 1,
       "qty_robot": 1,
-      "reason": "Elastomer O-ring / electrical connector (COTS)"
+      "reason": "Elastomer O-ring / electrical connector / IC sensor (COTS)"
     },
     {
       "module": "ASM100_Pelvis",
       "part_name": "PEL_118_XT60E_M_2",
       "qty_module": 1,
       "qty_robot": 1,
-      "reason": "Elastomer O-ring / electrical connector (COTS)"
+      "reason": "Elastomer O-ring / electrical connector / IC sensor (COTS)"
     },
     {
       "module": "ASM200_QDD",
@@ -980,7 +1015,7 @@
       "part_name": "QDD_230_EPDM_ORing",
       "qty_module": 1,
       "qty_robot": 6,
-      "reason": "Elastomer O-ring / electrical connector (COTS)"
+      "reason": "Elastomer O-ring / electrical connector / IC sensor (COTS)"
     },
     {
       "module": "ASM200_QDD",

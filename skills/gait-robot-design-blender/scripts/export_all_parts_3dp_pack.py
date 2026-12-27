@@ -76,7 +76,7 @@ COTS_PATTERNS: List[Tuple[str, str]] = [
     (r"Magnet|Stator_Coil|Stator_Core|Brake_Copper|Brake_24V_Stator|Brake_Friction", "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"),
     (r"LoadCell", "Strain-gauge GRF load cell sensor (COTS)"),
     (r"_PCB$|_PCB_|STM32|nRF54|EtherCAT|PMIC|DRV8316|BQ25792|MOSFET|DCLink_Cap|MCU_DRV", "Electronic PCB / IC / capacitor (see KiCad 10 PCB & Gerber packages)"),
-    (r"ORing|Bulkhead|XT60|USBC_PD_Port|Pogo_Power_Dock", "Elastomer O-ring / electrical connector (COTS)"),
+    (r"ORing|Bulkhead|XT60|USBC_PD_Port|Pogo_Power_Dock|USB_C_USB4105|microSD_DM3AT|TMP1075_Hub|TMP117_Skin_Probe", "Elastomer O-ring / electrical connector / IC sensor (COTS)"),
     (r"Belt_Strap", "Woven textile webbing strap (COTS sewing / nylon)"),
 ]
 
@@ -132,7 +132,7 @@ def _is_cots(label: str) -> Optional[str]:
 def _classify_tier(label: str) -> str:
     u = label.upper()
     # Use token-boundary regexes so "OUTPUT" never matches "TPU" and "PADDLE" never matches "PAD"!
-    if re.search(r"(^|_)(TPU|EVA|EPDM|OUTSOLE|FOOTBED|PAD|LINER|BUMPER)(_|$)", u) or "BUTTON_GUARD" in u:
+    if re.search(r"(^|_)(TPU|EVA|EPDM|OUTSOLE|FOOTBED|PAD|LINER|BUMPER|DOOR|FLAP)(_|$)", u) or "BUTTON_GUARD" in u or "IP54_USBC" in u or "IP54_IO" in u:
         return TIER3
     # Explicit Tier 1 load-bearing structural parts BEFORE generic Tier 2 keywords
     if any(k in u for k in ("CNC_", "TI64", "CFRP_", "CLEVIS", "OUTPUT_FLANGE", "OUTPUT_ARM", "BWS_", "GRAB_HANDLE", "GRAB_BRACKET", "TIEBAR", "GUSSET", "WIDTH_ARM", "SLIDER", "SPINE", "STIRRUP", "YOKE", "PLANET", "SUN_GEAR", "RING_GEAR", "ROTOR_BELL", "STATOR_LAM", "FINNED_HOUSING", "QDD_201", "QDD_202", "QDD_203", "QDD_204", "LENGTH_RAIL", "AP_SLIDER", "PIVOT_PIN", "HARDSTOP", "DETENT_PIN", "DETENT_PLUNGER", "INDEX_PIN", "HEIGHT_LOCK", "ABDUCTION")):
@@ -143,7 +143,7 @@ def _classify_tier(label: str) -> str:
         "CUFF", "PADDLE", "POD", "CASSETTE", "DUCT", "COOL", "RF_WINDOW", "LED_",
         "BEZEL", "TRIM", "DIAL", "BUTTON", "BTN_", "COLLAR", "LEVER",
         "BUCKLE", "FIDLOCK", "LADDERLOCK", "PULLTAB", "RACEWAY", "LATCH",
-        "HEEL_COUNTER", "STRAP_ARCH", "ESTOP_MUSHROOM", "ESTOP_YELLOW", "CLAMSHELL", "HMI",
+        "HEEL_COUNTER", "STRAP_ARCH", "ESTOP_MUSHROOM", "ESTOP_YELLOW", "CLAMSHELL", "HMI", "CHARGE_DOCK",
     )):
         return TIER2
     return TIER1
@@ -687,6 +687,7 @@ def run_exo() -> Dict[str, Any]:
         ("ASM500_Foot", 2, load_script_solids(exo_brep / "asm500_afo_shoe_adjuster_module.py", fn_fallback="build_asm500")),
         ("CoolingDuct", 1, load_step_solids(exo_brep / "pelvic_cooling_duct_heatsink.step", "PEL_COOL_DUCT")),
         ("ID_Cover_01", 1, load_step_solids(exo_cov / "EXO_ID_01_Pelvis_Aero_Cowl.step", "EXO_ID_01_Pelvis_Aero_Cowl")),
+        ("ID_Cover_01B", 1, load_step_solids(exo_cov / "EXO_ID_01B_IP54_IO_Flap.step", "EXO_ID_01B_IP54_IO_Flap")),
         ("ID_Cover_02", 6, load_step_solids(exo_cov / "EXO_ID_02_QDD_Joint_Shroud.step", "EXO_ID_02_QDD_Joint_Shroud")),
         ("ID_Cover_03", 2, load_step_solids(exo_cov / "EXO_ID_03_Thigh_Fairing_Shell.step", "EXO_ID_03_Thigh_Fairing_Shell")),
         ("ID_Cover_04", 2, load_step_solids(exo_cov / "EXO_ID_04_Shank_Shin_Guard.step", "EXO_ID_04_Shank_Shin_Guard")),

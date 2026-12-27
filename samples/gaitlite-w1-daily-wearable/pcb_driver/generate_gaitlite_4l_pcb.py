@@ -126,9 +126,10 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
                     "A6": "USB_DP", "B6": "USB_DP", "A7": "USB_DM", "B7": "USB_DM",
                     "A8": "NC", "B8": "NC",
                 })
+    # Cost-Optimized Storage: Populated Primary microSD + DNP Optional WSON-8/SOIC-8 Pads ($0 base BOM!)
     # Removable microSD Push-Push Slot (Hirose DM3AT w/ KiCad 10 STEP 3D model, opening faces East X=134)
     kb.place_fp(board, nm, "Connector_Card.pretty", "microSD_HC_Hirose_DM3AT-SF-PEJM5",
-                "J_MSD", "MICROSD_LOG", 122.4, 31.8, rot_deg=90.0, pad_nets={
+                "J_MSD", "MICROSD_PRIMARY", 122.4, 31.8, rot_deg=90.0, pad_nets={
                     "1": "NC", "2": "SD_CS_N", "3": "MEM_MOSI", "4": "3V3_DIG",
                     "5": "MEM_SCK_R", "6": "GND", "7": "MEM_MISO", "8": "NC",
                     "9": "SD_CD_N", "10": "GND", "SH": "GND",
@@ -149,9 +150,9 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
                     "1": "VBAT_RAW", "2": "GND",
                 })
 
-    # On-Board Soldered 1Gbit (128MB) QSPI/SPI SLC NAND Flash + 2Mbit SPI FRAM (on nRF54L15 bus -> zero FOC jitter!)
+    # Optional Unpopulated (DNP) Pads for future SLC NAND Flash / SPI FRAM ($0 base BOM!)
     kb.place_fp(board, nm, "Package_SON.pretty", "WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm",
-                "U_NAND", "W25N01GV_1Gb", 116.5, 44.5, pad_nets={
+                "U_NAND", "DNP_OPT_W25N01GV", 116.5, 44.5, pad_nets={
                     "1": "NAND_CS_N", "2": "MEM_MISO", "3": "3V3_DIG", "4": "GND",
                     "5": "MEM_MOSI", "6": "MEM_SCK_R", "7": "3V3_DIG", "8": "3V3_DIG", "9": "GND",
                 })
@@ -160,12 +161,35 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_NAND", "100nF", 111.0, 45.0, pad_nets={"1": "3V3_DIG", "2": "GND"})
 
     kb.place_fp(board, nm, "Package_SO.pretty", "SOIC-8_3.9x4.9mm_P1.27mm",
-                "U_FRAM", "MB85RS2MT_FRAM", 116.5, 55.5, pad_nets={
+                "U_FRAM", "DNP_OPT_FRAM", 116.5, 55.5, pad_nets={
                     "1": "FRAM_CS_N", "2": "MEM_MISO", "3": "3V3_DIG", "4": "GND",
                     "5": "MEM_MOSI", "6": "MEM_SCK_R", "7": "3V3_DIG", "8": "3V3_DIG",
                 })
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_FRAM_CS", "10k", 111.0, 54.5, pad_nets={"1": "3V3_DIG", "2": "FRAM_CS_N"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_FRAM", "100nF", 111.0, 56.5, pad_nets={"1": "3V3_DIG", "2": "GND"})
+
+    # Full docs/23 Thermal Monitoring: MOSFET L/R NTC + Motor Stator L/R 103AT NTC Header + Skin TMP117!
+    kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+                "J_STATOR_NTC", "STATOR_NTC_LR", 117.5, 4.2, pad_nets={
+                    "1": "STATOR_L_NTC", "2": "GND", "3": "STATOR_R_NTC", "4": "GND", "MP": "GND",
+                })
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_STNL_PU", "10k", 114.2, 8.8, pad_nets={"1": "3V3_DIG", "2": "STATOR_L_NTC"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_STNL", "100nF", 114.2, 10.6, pad_nets={"1": "STATOR_L_NTC", "2": "GND"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_STNR_PU", "10k", 118.2, 8.8, pad_nets={"1": "3V3_DIG", "2": "STATOR_R_NTC"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_STNR", "100nF", 118.2, 10.6, pad_nets={"1": "STATOR_R_NTC", "2": "GND"})
+
+    for side, net_n, tx, ty in [("L", "FET_L_NTC", 33.4, 24.4), ("R", "FET_R_NTC", 64.0, 27.6)]:
+        kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", f"RT_FET_{side}", "10k_NTC", tx, ty, pad_nets={"1": net_n, "2": "GND"})
+        kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", f"R_FET{side}_PU", "10k", tx, ty + 1.8, pad_nets={"1": "3V3_DIG", "2": net_n})
+        kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", f"C_FET{side}", "100nF", tx, ty + 3.6, pad_nets={"1": net_n, "2": "GND"})
+
+    kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "SOT-23-6",
+                "U_TEMP_SKIN", "TMP117_0x49", 64.5, 9.2, pad_nets={
+                    "1": "I2C_MAG_SCL", "2": "GND", "3": "TEMP_ALERT_N",
+                    "4": "GND", "5": "3V3_DIG", "6": "I2C_MAG_SDA",
+                })
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_TSKIN", "100nF", 64.5, 13.0, pad_nets={"1": "3V3_DIG", "2": "GND"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_TALRT", "10k", 64.5, 5.2, pad_nets={"1": "3V3_DIG", "2": "TEMP_ALERT_N"})
     kb.place_fp(board, nm, "TerminalBlock_Phoenix.pretty", "TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",
                 "J_MOT_L", "HIP_L_UVW", 22.0, 57.5, rot_deg=180.0, pad_nets={
                     "1": "ML_U", "2": "ML_V", "3": "ML_W",
@@ -225,6 +249,7 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
                     "1": "GND", "2": "GND", "15": "GND", "16": "GND", "30": "GND",
                     "3": "MEM_SCK", "4": "MEM_MOSI", "5": "MEM_MISO",
                     "6": "NAND_CS_N", "7": "FRAM_CS_N", "8": "SD_CS_N", "9": "SD_CD_N",
+                    "10": "FET_L_NTC", "11": "FET_R_NTC", "12": "STATOR_L_NTC", "13": "STATOR_R_NTC", "14": "TEMP_ALERT_N",
                     "28": "3V3_RF", "29": "3V3_RF",
                     "18": "BLE_TX_RF", "19": "BLE_RX_RF", "20": "BLE_RTS", "21": "BLE_CTS",
                     "23": "RF_NRST", "24": "RF_SWDIO", "25": "RF_SWCLK", "22": "RF_50",

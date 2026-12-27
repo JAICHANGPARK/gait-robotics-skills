@@ -6,21 +6,21 @@
     250.0,
     250.0
   ],
-  "unique_printable_parts": 80,
-  "exported_stl_files": 80,
+  "unique_printable_parts": 81,
+  "exported_stl_files": 81,
   "oversized_auto_split_count": 0,
   "oversized_parts": [],
-  "cots_excluded_instances": 113,
+  "cots_excluded_instances": 114,
   "plates_3mf_count": 7,
-  "watertight_count": 80,
-  "fits_250mm_count": 80,
+  "watertight_count": 81,
+  "fits_250mm_count": 81,
   "tier_counts": {
     "TIER1_METAL_LPBF_OR_PA12CF_PROTO": 45,
     "TIER2_PA12CF_SLS_OR_FDM_DIRECT": 32,
-    "TIER3_TPU_95A_85A_DIRECT": 3
+    "TIER3_TPU_95A_85A_DIRECT": 4
   },
-  "total_stl_mb": 2.22,
-  "total_3mf_mb": 0.37,
+  "total_stl_mb": 2.28,
+  "total_3mf_mb": 0.38,
   "total_oversized_mb": 0.0,
   "plates": [
     {
@@ -99,7 +99,7 @@
       "plate_name": "GW1_Plate_04_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
       "file_rel": "plates_3mf/GW1_Plate_04_T2_PA12CF_SLS.3mf",
-      "size_kb": 22.1,
+      "size_kb": 31.6,
       "part_count": 2,
       "parts": [
         "LW_104_PCABS_Rear_Clamshell",
@@ -158,12 +158,13 @@
       "plate_name": "GW1_Plate_07_T3_TPU",
       "tier": "TIER3_TPU_95A_85A_DIRECT",
       "file_rel": "plates_3mf/GW1_Plate_07_T3_TPU.3mf",
-      "size_kb": 9.8,
-      "part_count": 3,
+      "size_kb": 12.5,
+      "part_count": 4,
       "parts": [
         "LW_309_ISO10993_Thigh_Pad_L",
         "LW_309_ISO10993_Thigh_Pad_R",
-        "LW_101_ISO10993_Lumbar_Pad"
+        "LW_101_ISO10993_Lumbar_Pad",
+        "LW_110B_IP54_USBC_mSD_Flap"
       ]
     }
   ],
@@ -182,12 +183,12 @@
         9.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 936,
-      "volume_cm3": 92.08,
+      "triangles": 1084,
+      "volume_cm3": 90.89,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 45.8
+      "stl_kb": 53.0
     },
     {
       "name": "LW_102_CNC_Al7075_Spine_Arch",
@@ -219,17 +220,17 @@
       "is_split": false,
       "stl_rel": "parts_stl/LW_104_PCABS_Rear_Clamshell.stl",
       "bbox_mm": [
-        220.0,
+        234.0,
         92.0,
         36.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 2288,
-      "volume_cm3": 298.88,
+      "triangles": 3372,
+      "volume_cm3": 329.42,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 111.8
+      "stl_kb": 164.7
     },
     {
       "name": "LW_105_BLE6_RF_Window",
@@ -419,6 +420,27 @@
       "repaired": false,
       "fits_250mm": true,
       "stl_kb": 0.7
+    },
+    {
+      "name": "LW_110B_IP54_USBC_mSD_Flap",
+      "source_part": "LW_110B_IP54_USBC_mSD_Flap",
+      "module": "GW1_Complete",
+      "tier": "TIER3_TPU_95A_85A_DIRECT",
+      "qty_robot": 1,
+      "is_split": false,
+      "stl_rel": "parts_stl/LW_110B_IP54_USBC_mSD_Flap.stl",
+      "bbox_mm": [
+        46.0,
+        22.0,
+        2.8
+      ],
+      "z_min_mm": 0.0,
+      "triangles": 156,
+      "volume_cm3": 2.78,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 7.7
     },
     {
       "name": "LW_111B_AP_Slider_Block_L",

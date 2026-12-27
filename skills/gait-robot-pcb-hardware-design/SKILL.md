@@ -99,23 +99,32 @@ Never select flat pad-only footprints (e.g. `USB_C_Receptacle_HRO_TYPE-C-31-M-12
 | Role | Approved KiCad 10 Footprint (`3D=True`) | Notes |
 | :--- | :--- | :--- |
 | **`USB-C` Diagnostic / PD 65W** | `Connector_USB.pretty:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal` | Set `min_hole_clearance: 0.15 mm` in `.kicad_pro` for NPTH alignment pegs (`0.194 mm` actual); pair with `USBLC6-2SC6` + `5.1 kΩ` CC or `STUSB4500QTR` PD 3.0 sink |
-| **`microSD` Push-Push Slot** | `Connector_Card.pretty:microSD_HC_Hirose_DM3AT-SF-PEJM5` | Add `USBLC6-2SC6` ESD, `33 Ω` CLK series damping, `10 kΩ` CMD/CD pull-ups, and **`47–100 µF` power-loss holdup cap** |
-| **On-Board `eMMC 5.1` (Clinical)** | `Package_BGA.pretty:LFBGA-100_10x10mm_Layout10x10_P0.8mm` | `0.8 mm` pitch escapes cleanly on 8L without microvias; route outer-ring balls + `33 Ω` CLK + `EMMC_VDDI` `100 nF` |
-| **On-Board `QSPI SLC NAND` (Light)** | `Package_SON.pretty:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm` | `W25N01GV` `1 Gbit (128 MB)` SLC endurance (`100k P/E`), tiny `6×5 mm` footprint |
-| **Crash / E-Stop `FRAM` Black-Box** | `Package_SO.pretty:SOIC-8_3.9x4.9mm_P1.27mm` | `MB85RS2MT` `2 Mbit` SPI FRAM (`10^13` write cycles, instant zero-latency fault ring-buffer) |
+| **`microSD` Push-Push Slot** | `Connector_Card.pretty:microSD_HC_Hirose_DM3AT-SF-PEJM5` | **Default populated primary storage:** add `USBLC6-2SC6` ESD, `33 Ω` CLK series damping, `10 kΩ` CMD/CD pull-ups, and **`47–100 µF` power-loss holdup cap** |
+| **Optional `QSPI SLC NAND` (`DNP`)** | `Package_SON.pretty:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm` | `W25N01GV` `1 Gbit (128 MB)` SLC — keep **`DNP` (`$0` base BOM)** for zero-respin vibration-critical upgrades |
+| **Optional `FRAM` Black-Box (`DNP`)** | `Package_SO.pretty:SOIC-8_3.9x4.9mm_P1.27mm` | `MB85RS2MT` `2 Mbit` SPI FRAM — keep **`DNP` (`$0` base BOM)** for zero-respin clinical fault ring-buffer upgrades |
+| **Optional `eMMC 5.1` (Clinical Only)** | `Package_BGA.pretty:LFBGA-100_10x10mm_Layout10x10_P0.8mm` | **Removed from default `PelvicHub-8L` BOM** (saves `~$5.50` + BGA X-ray cost); add only on dedicated hospital archive SKUs |
 | **Battery / Charge Terminals** | `AMASS_XT60-M_1x02_P7.20mm_Vertical` / `TerminalBlock_Phoenix_MKDS-1,5-2/3-5.08` | Real 3D bodies rated `24–30 A` (`MKDS` / `XT60`) with unmistakable silkscreen voltage ratings |
 
-### 5.2 Hybrid Dual-Tier Patient Training Data Storage Architecture
-Gait telemetry at `500 Hz` (12-DOF IMU + encoders + phase currents + GRF + torque commands) consumes **`~40–60 MB/h` raw** (**`~8–15 MB/h`** delta-compressed). Wearable vibration can unseat spring-loaded cards mid-gait, so production boards pair **soldered non-volatile memory** with a **removable `microSD` slot**:
+### 5.2 Cost-Optimized `microSD`-Primary Patient Training Data Storage Architecture
+Gait telemetry at `500 Hz` (12-DOF IMU + encoders + phase currents + GRF + torque commands) consumes **`~40–60 MB/h` raw** (**`~8–15 MB/h`** delta-compressed). Mandatory soldered `eMMC 5.1` (`LFBGA-100`) increases base BOM cost by **`~$5.50+`** plus BGA X-ray inspection. Both reference robots therefore ship with **removable industrial `microSD` populated as primary storage** while retaining **`DNP` optional soldered pads (`$0` base BOM)** for zero-respin enterprise/clinical upgrades:
 
-| Tier / Device | Capacity & Endurance | Approx. BOM Cost | Best Robot Role |
+| Tier / Device | Default BOM Status | Capacity & Endurance | Approx. BOM Cost | Best Robot Role |
+| :--- | :--- | :--- | :--- | :--- |
+| **Removable `microSD` (`Hirose DM3AT`)** | **POPULATED (Primary)** | `32–64 GB` industrial SLC/pSLC card | **`~$1.20` socket** (`+$5–8` card) | Both robots: lowest BOM cost, tool-free hospital/researcher log export behind IP54 TPU flap |
+| **Optional `2 Mbit SPI FRAM`** (`MB85RS2MT`, `SOIC-8`) | **`DNP` Spare Pad** | `256 KB` / `10^13` cycles | **`$0` base** (`~$2.20` opt) | Both robots: zero-respin upgrade for E-Stop/brownout black-box metadata |
+| **Optional `1 Gbit QSPI SLC NAND`** (`W25N01GV`, `WSON-8`) | **`DNP` Spare Pad** | `128 MB` / `100k P/E` (~30+ h compressed) | **`$0` base** (`~$1.80` opt) | `GaitLite-W1` (`< 2 kg`): zero-respin upgrade when vibration-proof internal backup is required |
+| **`16 GB Industrial eMMC 5.1`** (`LFBGA-100`) | **Removed from base BOM** | `16 GB` / `3k–10k P/E` | Saved **`~$5.50+`** & X-ray | Reserved for custom multi-patient encrypted clinical SKUs only |
+
+- **Per-User Data Safety:** Partition logs by `/patients/<patient_uuid>/<session_ts>.bin`, commit via **`LittleFS` / CRC32 atomic blocks** with **`47–100 µF` power-loss holdup capacitor**, encrypt at rest with **`AES-256-GCM`** (HIPAA / 개인정보보호법), and **offload storage I/O off the `20 kHz` FOC MCU** (dedicated DMA on `STM32H743` or co-processor `nRF54L15` SPI bus on `GaitLite-4L`) so flash erases never inject motor-control jitter.
+
+### 5.3 Per-Board, Motor Stator, MOSFET & Skin Thermal Monitoring (`docs/23`)
+All three core KiCad 10 boards wire real multi-point thermal sensors verified by `pcb_passive_protection_auditor.py` (`has_any_thermal_sensor=True, has_digital_alert_sensor=True`) and aligned with redesigned IP54 backpack/waist cases:
+
+| Board | Real Wired Sensors | Thresholds (`Warn / Trip`) | Enclosure / Hardware Coupling |
 | :--- | :--- | :--- | :--- |
-| **Soldered `2 Mbit SPI FRAM`** (`MB85RS2MT`) | `256 KB` / `10^13` cycles | **`~$2.20`** | Both robots: E-Stop/brownout black-box, session header, atomic metadata |
-| **Soldered `1 Gbit QSPI SLC NAND`** (`W25N01GV`) | `128 MB` / `100k P/E` (~30+ h compressed) | **`~$1.80`** | `GaitLite-W1` (`< 2 kg`): vibration-proof primary log even with `microSD` removed |
-| **Soldered `16 GB Industrial eMMC 5.1`** (`MTFC16G`) | `16 GB` / `3k–10k P/E` (300+ h raw) | **`~$4.50–$6.00`** | `EXO-12DOF` clinical: multi-patient encrypted archive on `SDMMC1` |
-| **Removable `microSD` (`Hirose DM3AT`)** | `32–64 GB` industrial SLC/pSLC card | **`~$8–$12`** | Both robots: instant hospital/researcher drag-and-drop bulk log export |
-
-- **Per-User Data Safety:** Partition logs by `/patients/<patient_uuid>/<session_ts>.bin`, commit via **`LittleFS` / CRC32 atomic blocks** with power-loss holdup capacitor, encrypt at rest with **`AES-256-GCM`** (HIPAA / 개인정보보호법), and **offload storage I/O off the `20 kHz` FOC MCU** (dedicated DMA on `STM32H743` or co-processor `nRF54L15` SPI bus on `GaitLite-4L`) so flash erases never inject motor-control jitter.
+| **`PelvicHub-8L` (`136×96 mm`, `187 FPs`)** | `U_TEMP_HUB` (`TMP1075` `0x48`), `U_TEMP_SKIN` (`TMP117` `0x49`), `J_TEMP_SKIN` (`SM04B`) | PCB `70–75°C / 85–95°C`; Skin **`39.5°C / 41.0°C`** (`IEC 60601-1` `ALERT→STO`) | `ASM-100` dual-zone chimney louvers + `PEL_119`/`EXO_ID_01B` TPU IP54 door + `PEL_120` `58.4 V` dock + dual `PEL_121 L/R` lumbar skin probes |
+| **`JointRing-6L` (`OD94/ID26`, `116 FPs`)** | `RT_FET` (`10 kΩ` NTC), `J_STATOR_NTC` (`SM02B`, `103AT`), `U_TEMP_BRD` (`TMP1075` `0x48`) | FET `85°C / 108°C`; Stator `90°C / 115°C`; PCB `70–75°C / 85–95°C` | Direct ADC/I2C monitoring into `STM32` + `TEMP_ALERT_N` derating & STO cutoff |
+| **`GaitLite-4L` (`134×66 mm`, `262 FPs`)** | `RT_FET_L/R`, `RT_BRD`, `J_STATOR_NTC` (`SM04B` L/R `103AT`), `U_TEMP_SKIN` (`TMP117` `0x49`) | FET `85°C / 108°C`; Stator `90°C / 115°C`; Skin **`39.5°C / 41.0°C`** (`ALERT→STO`) | Single-piece `LW_104` (`234×92×36 mm < 250 mm`) + `LW_110B` East-edge TPU flap + micro-louvers + flush `LW_101B` lumbar skin probe |
 
 ## 6. Hard Hardware & PCB Fabrication Checklist
 

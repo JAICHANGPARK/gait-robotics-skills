@@ -1,7 +1,14 @@
 {
   "robot": "GW1",
-  "count": 113,
+  "count": 114,
   "items": [
+    {
+      "module": "GW1_Complete",
+      "part_name": "LW_101B_TMP117_Skin_Probe",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Elastomer O-ring / electrical connector / IC sensor (COTS)"
+    },
     {
       "module": "GW1_Complete",
       "part_name": "LW_103_GaitLite_4L_Mainboard_PCB",
@@ -77,7 +84,7 @@
       "part_name": "LW_104B_IP54_ORing",
       "qty_module": 1,
       "qty_robot": 1,
-      "reason": "Elastomer O-ring / electrical connector (COTS)"
+      "reason": "Elastomer O-ring / electrical connector / IC sensor (COTS)"
     },
     {
       "module": "GW1_Complete",
@@ -112,14 +119,14 @@
       "part_name": "LW_108B_Pogo_Power_Dock",
       "qty_module": 1,
       "qty_robot": 1,
-      "reason": "Elastomer O-ring / electrical connector (COTS)"
+      "reason": "Elastomer O-ring / electrical connector / IC sensor (COTS)"
     },
     {
       "module": "GW1_Complete",
       "part_name": "LW_110_USBC_PD_Port",
       "qty_module": 1,
       "qty_robot": 1,
-      "reason": "Elastomer O-ring / electrical connector (COTS)"
+      "reason": "Elastomer O-ring / electrical connector / IC sensor (COTS)"
     },
     {
       "module": "GW1_Complete",

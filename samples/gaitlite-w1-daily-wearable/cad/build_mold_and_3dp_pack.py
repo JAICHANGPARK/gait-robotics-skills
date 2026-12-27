@@ -61,17 +61,16 @@ def build_lw104_clamshell_mold_ready():
         # wider at parting plane Z=30? For mold cavity seated face-down on Z=0, widening toward
         # parting line Z=30 is taper=-2.0 deg in Build123d (extrude +Z narrows with +taper!).
         with BuildSketch(Plane.XY):
-            RectangleRounded(217.9, 73.9, radius=19.0)
+            RectangleRounded(231.9, 73.9, radius=19.0)
         extrude(amount=30.0, taper=-2.0)
 
-        # Inner PCB cavity hollowed downward from Z=30 to Z=6.5? Wait: 2.5 mm rear floor!
-        # Let's make rear shell 2.5 mm bottom wall, hollow from Z=30 down by 27.5 mm (floor Z=2.5).
+        # Inner PCB cavity hollowed downward from Z=30 to Z=2.5 mm rear floor!
         with BuildSketch(Plane.XY.offset(30.0)):
-            RectangleRounded(214.0, 70.0, radius=17.0)
+            RectangleRounded(228.0, 70.0, radius=17.0)
         extrude(amount=-27.5, taper=1.5, mode=Mode.SUBTRACT)
 
         # Anti-sink stiffening ribs (1.5 mm thick = 0.60x of 2.5 mm wall, 1.0 deg draft, height 6.0 mm)
-        for rx in (-64.0, -24.0, 24.0, 64.0):
+        for rx in (-68.0, -24.0, 24.0, 68.0):
             with BuildSketch(Plane.XY.offset(2.4)):
                 with Locations((rx, 0.0)):
                     Rectangle(1.5, 62.0)
@@ -79,13 +78,13 @@ def build_lw104_clamshell_mold_ready():
         for ry in (-16.0, 16.0):
             with BuildSketch(Plane.XY.offset(2.4)):
                 with Locations((0.0, ry)):
-                    Rectangle(202.0, 1.5)
+                    Rectangle(216.0, 1.5)
             extrude(amount=5.5, taper=1.0)
 
         # 4x Gusseted M3 corner fastener bosses (OD 6.6 / ID 3.2 -> ratio 2.06 >= 1.80)
         for sx in (-1.0, 1.0):
             for sy in (-1.0, 1.0):
-                bx, by = sx * 96.0, sy * 22.0
+                bx, by = sx * 103.0, sy * 22.0
                 with BuildSketch(Plane.XY.offset(2.4)):
                     with Locations((bx, by)):
                         Circle(radius=3.3)
@@ -101,8 +100,8 @@ def build_lw104_clamshell_mold_ready():
 
         # IP54 O-ring perimeter gland groove on Z=30.0 parting face (1.6 mm W x 1.3 mm D -> ~21% squeeze w/ Ø1.65 cord)
         with BuildSketch(Plane.XY.offset(30.0)):
-            RectangleRounded(217.2, 73.2, radius=18.6)
-            RectangleRounded(214.0, 70.0, radius=17.0, mode=Mode.SUBTRACT)
+            RectangleRounded(231.2, 73.2, radius=18.6)
+            RectangleRounded(228.0, 70.0, radius=17.0, mode=Mode.SUBTRACT)
         extrude(amount=-1.3, mode=Mode.SUBTRACT)
 
     return seat_on_z0(p.part)

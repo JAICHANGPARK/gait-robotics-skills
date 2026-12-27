@@ -205,10 +205,10 @@ def build_pelvic_hub_8l():
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_CC1", "5.1k", 13.5, 31.4, pad_nets={"1": "USB_CC1", "2": "GND"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_CC2", "5.1k", 13.5, 33.2, pad_nets={"1": "USB_CC2", "2": "GND"})
 
-    # Hybrid Dual-Tier Patient Training Data Storage (16GB eMMC 5.1 + Removable microSD + 2Mbit SPI FRAM)
+    # Cost-Optimized Storage: Populated Primary microSD + DNP Optional SOIC-8 Pad ($0 base BOM!)
     # Removable microSD Push-Push Slot (Hirose DM3AT w/ KiCad 10 STEP 3D model, opening faces West X=0)
     kb.place_fp(board, nm, "Connector_Card.pretty", "microSD_HC_Hirose_DM3AT-SF-PEJM5",
-                "J_MSD", "MICROSD_CLINIC", 10.4, 49.0, rot_deg=-90.0, pad_nets={
+                "J_MSD", "MICROSD_PRIMARY", 10.4, 49.0, rot_deg=-90.0, pad_nets={
                     "1": "SD_D2", "2": "SD_D3", "3": "SD_CMD", "4": "3V3_DIG",
                     "5": "SD_CLK_R", "6": "GND", "7": "SD_D0", "8": "SD_D1",
                     "9": "SD_CD_N", "10": "GND", "SH": "GND",
@@ -223,23 +223,30 @@ def build_pelvic_hub_8l():
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_SD_1", "100nF", 22.8, 43.2, pad_nets={"1": "3V3_DIG", "2": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0805_2012Metric", "C_SD_HOLD", "47uF_HOLD", 22.8, 64.2, pad_nets={"1": "3V3_DIG", "2": "GND"})
 
-    # On-Board Soldered 16GB Industrial eMMC 5.1 (LFBGA-100 10x10mm P0.8mm w/ KiCad 10 STEP 3D model, outer-ring balls!)
-    kb.place_fp(board, nm, "Package_BGA.pretty", "LFBGA-100_10x10mm_Layout10x10_P0.8mm",
-                "U_EMMC", "MTFC16G_eMMC16GB", 35.0, 31.5, pad_nets={
-                    "A1": "GND", "A10": "GND", "K1": "GND", "K10": "GND",
-                    "A3": "3V3_DIG", "A4": "EMMC_VDDI", "K4": "3V3_DIG",
-                    "K6": "EMMC_CLK_R", "K7": "EMMC_CMD", "K8": "EMMC_RST_N",
-                    "A5": "EMMC_D0", "A6": "EMMC_D1", "A7": "EMMC_D2", "A8": "EMMC_D3",
-                })
-    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_EMMC_CLK", "33R", 42.2, 29.0, pad_nets={"1": "EMMC_CLK", "2": "EMMC_CLK_R"})
-    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_EMMC_CMD", "10k", 42.2, 30.8, pad_nets={"1": "3V3_DIG", "2": "EMMC_CMD"})
-    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_EMMC_RST", "10k", 42.2, 32.6, pad_nets={"1": "3V3_DIG", "2": "EMMC_RST_N"})
-    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_EMMC_I", "100nF", 26.6, 29.5, pad_nets={"1": "EMMC_VDDI", "2": "GND"})
-    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0603_1608Metric", "C_EMMC_V", "4.7uF", 26.6, 32.5, pad_nets={"1": "3V3_DIG", "2": "GND"})
-
-    # On-Board Soldered 2Mbit SPI FRAM Crash / E-Stop Black-Box (SOIC-8 w/ 3D model)
+    # Per-Board & Lumbar Skin Temperature Monitoring (docs/23: TMP1075 Hub + TMP117 Skin + External L/R Probe Header)
     kb.place_fp(board, nm, "Package_SO.pretty", "SOIC-8_3.9x4.9mm_P1.27mm",
-                "U_FRAM", "MB85RS2MT_FRAM", 50.5, 65.5, pad_nets={
+                "U_TEMP_HUB", "TMP1075_0x48", 36.0, 31.5, pad_nets={
+                    "1": "I2C_MAG_SDA", "2": "I2C_MAG_SCL", "3": "TEMP_ALERT_N", "4": "GND",
+                    "5": "GND", "6": "GND", "7": "GND", "8": "3V3_DIG",
+                })
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_THUB", "100nF", 41.2, 30.6, pad_nets={"1": "3V3_DIG", "2": "GND"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_TALRT", "10k", 41.2, 32.4, pad_nets={"1": "3V3_DIG", "2": "TEMP_ALERT_N"})
+
+    kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "SOT-23-6",
+                "U_TEMP_SKIN", "TMP117_0x49", 36.0, 24.5, pad_nets={
+                    "1": "I2C_MAG_SCL", "2": "GND", "3": "TEMP_ALERT_N",
+                    "4": "GND", "5": "3V3_DIG", "6": "I2C_MAG_SDA",
+                })
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_TSKIN", "100nF", 40.5, 24.5, pad_nets={"1": "3V3_DIG", "2": "GND"})
+
+    kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+                "J_TEMP_SKIN", "TMP117_SKIN_LR", 36.0, 5.2, pad_nets={
+                    "1": "3V3_DIG", "2": "GND", "3": "I2C_MAG_SCL", "4": "I2C_MAG_SDA", "MP": "GND",
+                })
+
+    # Optional Unpopulated (DNP) SOIC-8 Pad for future SPI FRAM / Flash ($0 base BOM!)
+    kb.place_fp(board, nm, "Package_SO.pretty", "SOIC-8_3.9x4.9mm_P1.27mm",
+                "U_FRAM", "DNP_OPT_FRAM", 50.5, 65.5, pad_nets={
                     "1": "FRAM_CS_N", "2": "FRAM_MISO", "3": "3V3_DIG", "4": "GND",
                     "5": "FRAM_MOSI", "6": "FRAM_SCK", "7": "3V3_DIG", "8": "3V3_DIG",
                 })
@@ -277,8 +284,7 @@ def build_pelvic_hub_8l():
                     "60": "STO_A_IN", "61": "STO_B_IN", "62": "STO_CHG_LOCK", "64": "USB_DP", "65": "USB_DM",
                     "68": "V48_ADC", "69": "SW_PWR_N", "70": "SW_MODE_N", "71": "PWR_KILL",
                     "77": "MCU_LED_STAT", "78": "MCU_LED_FLT", "79": "SW_ARM_N", "80": "BRK_STAT",
-                    "85": "EMMC_CLK", "86": "EMMC_CMD", "87": "EMMC_D0", "88": "EMMC_D1",
-                    "90": "EMMC_D2", "91": "EMMC_D3", "92": "EMMC_RST_N",
+                    "85": "TEMP_ALERT_N",
                     "33": "SD_CLK", "34": "SD_CMD", "35": "SD_D0", "36": "SD_D1",
                     "37": "SD_D2", "38": "SD_D3", "39": "SD_CD_N",
                     "51": "FRAM_SCK", "52": "FRAM_MISO", "53": "FRAM_MOSI", "54": "FRAM_CS_N",
@@ -475,7 +481,8 @@ def build_joint_ring_6l():
                     "25": "ENC_CS", "26": "ENC_CLK", "27": "ENC_MISO", "28": "ENC_MOSI",
                     "29": "CAN_TX", "30": "CAN_RX",
                     "34": "SWDIO", "37": "SWCLK", "38": "IMU_SCK", "39": "IMU_MISO", "40": "IMU_MOSI", "41": "IMU_CS",
-                    "42": "V48_ADC", "43": "TEMP_ADC",
+                    "42": "V48_ADC", "43": "TEMP_ADC", "44": "STATOR_NTC_ADC",
+                    "31": "TEMP_SCL", "32": "TEMP_SDA", "33": "TEMP_ALERT_N",
                 })
     kb.add_thermal_via_array(board, nm, CX, CY - 27.0, nx=3, ny=3, pitch_mm=1.0, net_name="GND")
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_M1", "100nF", CX - 5.4, CY - 27.0, rot_deg=90.0, pad_nets={"1": "3V3_DIG", "2": "GND"})
@@ -492,8 +499,28 @@ def build_joint_ring_6l():
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_V48_1", "100k", CX + 18.0, CY - 24.0, pad_nets={"1": "V48_BUS", "2": "V48_ADC"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_V48_2", "4.7k", CX + 18.0, CY - 22.2, pad_nets={"1": "V48_ADC", "2": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_V48", "100nF", CX + 18.0, CY - 20.4, pad_nets={"1": "V48_ADC", "2": "GND"})
+    # Full docs/23 Thermal Monitoring: MOSFET NTC (RT_FET) + Motor Stator 103AT NTC (J_STATOR_NTC) + Digital PCB TMP1075 (U_TEMP_BRD)
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_NTC_PU", "10k", CX - 18.0, CY - 20.0, pad_nets={"1": "3V3_DIG", "2": "TEMP_ADC"})
-    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "RT_MOS", "10k_NTC", CX - 18.0, CY - 18.2, pad_nets={"1": "TEMP_ADC", "2": "GND"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "RT_FET", "10k_NTC", CX - 18.0, CY - 18.2, pad_nets={"1": "TEMP_ADC", "2": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_FET_NTC", "100nF", CX - 18.0, CY - 16.4, pad_nets={"1": "TEMP_ADC", "2": "GND"})
+
+    kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal",
+                "J_STATOR_NTC", "RT_STATOR_103AT", CX - 18.5, CY - 34.0, pad_nets={
+                    "1": "STATOR_NTC_ADC", "2": "GND", "MP": "GND",
+                })
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_STN_PU", "10k", CX - 18.5, CY - 29.0, pad_nets={"1": "3V3_DIG", "2": "STATOR_NTC_ADC"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_STN_NTC", "100nF", CX - 18.5, CY - 27.2, pad_nets={"1": "STATOR_NTC_ADC", "2": "GND"})
+    kb.place_fp(board, nm, "Diode_SMD.pretty", "D_SOD-323", "D_STN_ESD", "TVS_5V", CX - 22.8, CY - 29.0, rot_deg=90.0, pad_nets={"1": "STATOR_NTC_ADC", "2": "GND"})
+
+    kb.place_fp(board, nm, "Package_SO.pretty", "SOIC-8_3.9x4.9mm_P1.27mm",
+                "U_TEMP_BRD", "TMP1075_0x48", CX + 1.0, CY - 36.2, pad_nets={
+                    "1": "TEMP_SDA", "2": "TEMP_SCL", "3": "TEMP_ALERT_N", "4": "GND",
+                    "5": "GND", "6": "GND", "7": "GND", "8": "3V3_DIG",
+                })
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_TBRD", "100nF", CX + 6.8, CY - 36.2, rot_deg=90.0, pad_nets={"1": "3V3_DIG", "2": "GND"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_TSCL", "4.7k", CX - 4.8, CY - 38.0, pad_nets={"1": "3V3_DIG", "2": "TEMP_SCL"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_TSDA", "4.7k", CX - 4.8, CY - 36.2, pad_nets={"1": "3V3_DIG", "2": "TEMP_SDA"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_TALRT", "10k", CX - 4.8, CY - 34.4, pad_nets={"1": "3V3_DIG", "2": "TEMP_ALERT_N"})
 
     # South: DRV8353RS + FULL 6-MOSFET 3-Phase Bridge + 6x Gate 10R + 6x GS 10k + 3x Shunts + Kelvin RC!
     kb.place_fp(board, nm, "Package_DFN_QFN.pretty", "Texas_RGZ0048A_VQFN-48-1EP_7x7mm_P0.5mm_EP5.15x5.15mm",
