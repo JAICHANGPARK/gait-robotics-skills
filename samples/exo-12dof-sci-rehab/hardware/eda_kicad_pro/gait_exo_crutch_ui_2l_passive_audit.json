@@ -16,6 +16,7 @@
   },
   "checks": {
     "no_floating_ctrl_nets": true,
+    "connectors_face_outward": true,
     "no_single_pad_signal_nets": true,
     "no_overvoltage_ldo_on_48v": true,
     "has_dedicated_swd_and_boot0": true,
@@ -30,5 +31,46 @@
     "local_mcu_and_rs485_phy": true
   },
   "failed_checks": [],
+  "thermal_sensor_coverage": {
+    "present_refs": [],
+    "recommended_sensors": [
+      "RT_BRD (<=41C hand contact)"
+    ],
+    "has_any_thermal_sensor": false,
+    "has_digital_alert_sensor": false
+  },
+  "connector_orientation_audit": {
+    "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_crutch_ui_2l.kicad_pcb",
+    "board_shape": "rect",
+    "checked_count": 1,
+    "failed_count": 0,
+    "all_outward_ok": true,
+    "connectors": [
+      {
+        "ref": "J_UI",
+        "value": "CRUTCH_RS485",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          49.0,
+          32.0
+        ],
+        "rot_deg": 0.0,
+        "nearest_edge": "BOT(+Y)",
+        "edge_dist_mm": 0.1,
+        "entry_vec": [
+          0.0,
+          1.0
+        ],
+        "outward_vec": [
+          0.0,
+          1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 0.0
+      }
+    ],
+    "failures": []
+  },
   "details": {}
 }

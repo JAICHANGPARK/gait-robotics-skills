@@ -5,11 +5,11 @@
     "pcb_out": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_crutch_ui_2l.kicad_pcb",
     "footprints": 54,
     "nets": 26,
-    "tracks": 304,
-    "vias": 24,
+    "tracks": 302,
+    "vias": 31,
     "zones": 2,
     "error_count": 0,
-    "warning_count": 19,
+    "warning_count": 18,
     "unconnected_count": 0,
     "passed": true,
     "sample_errors": [],
@@ -21,11 +21,11 @@
     "pcb_out": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_foot_grf_4l.kicad_pcb",
     "footprints": 72,
     "nets": 53,
-    "tracks": 612,
-    "vias": 74,
+    "tracks": 634,
+    "vias": 68,
     "zones": 4,
     "error_count": 0,
-    "warning_count": 24,
+    "warning_count": 22,
     "unconnected_count": 0,
     "passed": true,
     "sample_errors": [],
@@ -37,16 +37,15 @@
     "pcb_out": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_joint_ring_6l.kicad_pcb",
     "footprints": 116,
     "nets": 86,
-    "tracks": 831,
-    "vias": 155,
+    "tracks": 893,
+    "vias": 162,
     "zones": 12,
     "error_count": 0,
     "warning_count": 22,
     "unconnected_count": 0,
     "passed": true,
     "sample_errors": [],
-    "gerber_files": 31,
-    "thermal": "RT_FET (10k NTC) + J_STATOR_NTC (103AT) + TMP1075 (U_TEMP_BRD)"
+    "gerber_files": 31
   },
   {
     "board": "gait_exo_pelvic_hub_8l",
@@ -54,17 +53,36 @@
     "pcb_out": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l.kicad_pcb",
     "footprints": 187,
     "nets": 124,
-    "tracks": 1582,
-    "vias": 253,
+    "tracks": 1636,
+    "vias": 255,
     "zones": 10,
-    "error_count": 0,
+    "error_count": 3,
     "warning_count": 64,
     "unconnected_count": 0,
-    "passed": true,
-    "sample_errors": [],
-    "gerber_files": 33,
-    "storage": "microSD primary (Hirose DM3AT) + DNP optional SOIC-8 FRAM pad",
-    "usbc_3d": "GCT USB4105 16P (KiCad 10 STEP)",
-    "thermal": "TMP1075 (U_TEMP_HUB) + TMP117 (U_TEMP_SKIN) + J_TEMP_SKIN"
+    "passed": false,
+    "sample_errors": [
+      [
+        "courtyards_overlap",
+        [
+          "\ud48b\ud504\ub9b0\ud2b8 H3",
+          "\ud48b\ud504\ub9b0\ud2b8 J_ETH1"
+        ]
+      ],
+      [
+        "pth_inside_courtyard",
+        [
+          "1\uc758 PTH \ud328\ub4dc[GND]H3",
+          "\ud48b\ud504\ub9b0\ud2b8 J_ETH1"
+        ]
+      ],
+      [
+        "courtyards_overlap",
+        [
+          "\ud48b\ud504\ub9b0\ud2b8 FID3",
+          "\ud48b\ud504\ub9b0\ud2b8 J_ETH1"
+        ]
+      ]
+    ],
+    "gerber_files": 33
   }
 ]

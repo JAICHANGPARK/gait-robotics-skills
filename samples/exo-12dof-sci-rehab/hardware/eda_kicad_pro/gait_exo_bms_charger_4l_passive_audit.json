@@ -16,6 +16,7 @@
   },
   "checks": {
     "no_floating_ctrl_nets": true,
+    "connectors_face_outward": true,
     "no_single_pad_signal_nets": true,
     "no_overvoltage_ldo_on_48v": true,
     "has_dedicated_swd_and_boot0": true,
@@ -25,5 +26,117 @@
     "fuel_gauge_mcu_can_and_hv_buck": true
   },
   "failed_checks": [],
+  "thermal_sensor_coverage": {
+    "present_refs": [],
+    "recommended_sensors": [
+      "RT_CELL_1..4",
+      "RT_REGEN",
+      "U_TEMP_BMS (TMP1075)"
+    ],
+    "has_any_thermal_sensor": false,
+    "has_digital_alert_sensor": false
+  },
+  "connector_orientation_audit": {
+    "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_bms_charger_4l.kicad_pcb",
+    "board_shape": "rect",
+    "checked_count": 4,
+    "failed_count": 0,
+    "all_outward_ok": true,
+    "connectors": [
+      {
+        "ref": "J_NTC",
+        "value": "NTC_103AT_3X",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          109.5,
+          4.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 0.3,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
+      {
+        "ref": "J_BAL_B",
+        "value": "BAL_15S_HI",
+        "footprint": "JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal",
+        "xy": [
+          94.0,
+          4.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 0.3,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
+      {
+        "ref": "J_BAL_A",
+        "value": "BAL_15S_LO",
+        "footprint": "JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal",
+        "xy": [
+          70.0,
+          4.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 0.3,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
+      {
+        "ref": "J_CAN_BMS",
+        "value": "CANFD_4P",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          108.0,
+          71.2
+        ],
+        "rot_deg": 0.0,
+        "nearest_edge": "BOT(+Y)",
+        "edge_dist_mm": 0.9,
+        "entry_vec": [
+          0.0,
+          1.0
+        ],
+        "outward_vec": [
+          0.0,
+          1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 0.0
+      }
+    ],
+    "failures": []
+  },
   "details": {}
 }

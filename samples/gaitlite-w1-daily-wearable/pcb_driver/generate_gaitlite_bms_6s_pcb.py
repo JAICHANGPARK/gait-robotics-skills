@@ -81,21 +81,21 @@ def build_board() -> pcbnew.BOARD:
 
     # Board-edge power connectors (left = cell stack in, right = fused/protected pack out)
     kb.place_fp(board, nm, "Connector_AMASS.pretty", "AMASS_XT30PW-M_1x02_P2.50mm_Horizontal",
-                "J_CELL", "XT30_21V6", 5.8, 26.5, rot_deg=-90.0, pad_nets={"1": "CELL_POS", "2": "SHUNT_P"})
+                "J_CELL", "XT30_21V6", 15.5, 22.0, rot_deg=90.0, pad_nets={"1": "CELL_POS", "2": "SHUNT_P"})
     kb.place_fp(board, nm, "Connector_AMASS.pretty", "AMASS_XT30PW-M_1x02_P2.50mm_Horizontal",
-                "J_PACK_OUT", "XT30_21V6", 74.2, 23.0, rot_deg=90.0, pad_nets={"1": "VBAT_OUT", "2": "GND"})
+                "J_PACK_OUT", "XT30_21V6", 64.5, 28.7, rot_deg=-90.0, pad_nets={"1": "VBAT_OUT", "2": "GND"})
 
     # Balance 7P (top-left), NTC 4P (top-mid), Host I2C/NTC 4P (top-right)
     kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM07B-GHS-TB_1x07-1MP_P1.25mm_Horizontal",
-                "J_BAL_7P", "BAL_6S_7P", 20.0, 4.2, pad_nets={
+                "J_BAL_7P", "BAL_6S_7P", 20.0, 4.2, rot_deg=180.0, pad_nets={
                     "1": "B0", "2": "B1", "3": "B2", "4": "B3", "5": "B4", "6": "B5", "7": "B6", "MP": "GND",
                 })
     kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
-                "J_NTC", "NTC_103AT_2X", 45.0, 4.2, pad_nets={
+                "J_NTC", "NTC_103AT_2X", 45.0, 4.2, rot_deg=180.0, pad_nets={
                     "1": "TS1", "2": "GND", "3": "TS2", "4": "BAT_NTC", "MP": "GND",
                 })
     kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
-                "J_BMS_HOST", "BMS_HOST_4P", 62.0, 4.2, pad_nets={
+                "J_BMS_HOST", "BMS_HOST_4P", 62.0, 4.2, rot_deg=180.0, pad_nets={
                     "1": "I2C_SDA", "2": "I2C_SCL", "3": "BAT_NTC", "4": "GND", "MP": "GND",
                 })
 

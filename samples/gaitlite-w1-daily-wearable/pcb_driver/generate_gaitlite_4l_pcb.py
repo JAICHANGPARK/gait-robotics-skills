@@ -170,7 +170,7 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
 
     # Full docs/23 Thermal Monitoring: MOSFET L/R NTC + Motor Stator L/R 103AT NTC Header + Skin TMP117!
     kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
-                "J_STATOR_NTC", "STATOR_NTC_LR", 117.5, 4.2, pad_nets={
+                "J_STATOR_NTC", "STATOR_NTC_LR", 117.5, 4.2, rot_deg=180.0, pad_nets={
                     "1": "STATOR_L_NTC", "2": "GND", "3": "STATOR_R_NTC", "4": "GND", "MP": "GND",
                 })
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_STNL_PU", "10k", 114.2, 8.8, pad_nets={"1": "3V3_DIG", "2": "STATOR_L_NTC"})
@@ -191,16 +191,16 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_TSKIN", "100nF", 64.5, 13.0, pad_nets={"1": "3V3_DIG", "2": "GND"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_TALRT", "10k", 64.5, 5.2, pad_nets={"1": "3V3_DIG", "2": "TEMP_ALERT_N"})
     kb.place_fp(board, nm, "TerminalBlock_Phoenix.pretty", "TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",
-                "J_MOT_L", "HIP_L_UVW", 22.0, 57.5, rot_deg=180.0, pad_nets={
+                "J_MOT_L", "HIP_L_UVW", 11.84, 57.5, rot_deg=0.0, pad_nets={
                     "1": "ML_U", "2": "ML_V", "3": "ML_W",
                 })
     kb.place_fp(board, nm, "TerminalBlock_Phoenix.pretty", "TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",
-                "J_MOT_R", "HIP_R_UVW", 84.0, 57.5, rot_deg=180.0, pad_nets={
+                "J_MOT_R", "HIP_R_UVW", 73.84, 57.5, rot_deg=0.0, pad_nets={
                     "1": "MR_U", "2": "MR_V", "3": "MR_W",
                 })
     # Rev 3.2: Hardware NC E-Stop Connector (clear gap 24.5..37.5 between J_MOT_L and J_CAN!)
     kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
-                "J_ESTOP", "ESTOP_NC_4P", 31.8, 59.8, rot_deg=180.0, pad_nets={
+                "J_ESTOP", "ESTOP_NC_4P", 31.8, 59.8, rot_deg=0.0, pad_nets={
                     "1": "3V3_DIG", "2": "STO_RAW", "3": "GND", "4": "GND", "MP": "GND",
                 })
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric",
@@ -210,12 +210,12 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric",
                 "C_STO", "100nF", 35.0, 55.4, pad_nets={"1": "STO_KILL", "2": "GND"})
     kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",
-                "J_ENC_L", "ENC_L_6P", 32.0, 4.2, pad_nets={
+                "J_ENC_L", "ENC_L_6P", 32.0, 4.2, rot_deg=180.0, pad_nets={
                     "1": "3V3_DIG", "2": "GND", "3": "ENC_L_SCK_P", "4": "ENC_L_MISO_P",
                     "5": "ENC_L_MOSI_P", "6": "ENC_L_CS_P", "MP": "GND",
                 })
     kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",
-                "J_ENC_R", "ENC_R_6P", 74.0, 4.2, pad_nets={
+                "J_ENC_R", "ENC_R_6P", 74.0, 4.2, rot_deg=180.0, pad_nets={
                     "1": "3V3_DIG", "2": "GND", "3": "ENC_R_SCK_P", "4": "ENC_R_MISO_P",
                     "5": "ENC_R_MOSI_P", "6": "ENC_R_CS_P", "MP": "GND",
                 })
@@ -467,7 +467,7 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
                 "C_BATSNS", "100nF", 107.2, 54.6, pad_nets={"1": "VBAT_SNS", "2": "VBAT_21V6"})
     # Dedicated 4-pin BMS host connector (I2C + external pack 103AT NTC + GND)
     kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
-                "J_BMS", "BMS_HOST_4P", 102.5, 59.5, rot_deg=180.0, pad_nets={
+                "J_BMS", "BMS_HOST_4P", 102.5, 59.5, rot_deg=0.0, pad_nets={
                     "1": "I2C_MAG_SDA", "2": "I2C_MAG_SCL", "3": "CHG_TS", "4": "GND", "MP": "GND",
                 })
 
@@ -637,7 +637,7 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
                     "1": "CANH_EXT", "2": "CANL_EXT", "3": "GND",
                 })
     kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
-                "J_CAN", "CANFD_4P", 41.5, 59.8, rot_deg=180.0, pad_nets={
+                "J_CAN", "CANFD_4P", 41.5, 59.8, rot_deg=0.0, pad_nets={
                     "1": "CANH_EXT", "2": "CANL_EXT", "3": "5V", "4": "GND", "MP": "GND",
                 })
 

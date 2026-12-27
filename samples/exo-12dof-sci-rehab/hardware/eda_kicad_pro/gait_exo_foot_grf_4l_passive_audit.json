@@ -16,6 +16,7 @@
   },
   "checks": {
     "no_floating_ctrl_nets": true,
+    "connectors_face_outward": true,
     "no_single_pad_signal_nets": true,
     "no_overvoltage_ldo_on_48v": true,
     "has_dedicated_swd_and_boot0": true,
@@ -30,5 +31,138 @@
     "local_mcu_and_canfd_phy": true
   },
   "failed_checks": [],
+  "thermal_sensor_coverage": {
+    "present_refs": [],
+    "recommended_sensors": [
+      "RT_BRD"
+    ],
+    "has_any_thermal_sensor": false,
+    "has_digital_alert_sensor": false
+  },
+  "connector_orientation_audit": {
+    "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_foot_grf_4l.kicad_pcb",
+    "board_shape": "rect",
+    "checked_count": 5,
+    "failed_count": 0,
+    "all_outward_ok": true,
+    "connectors": [
+      {
+        "ref": "J_LC3",
+        "value": "GRF_CH3",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          49.0,
+          4.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 0.3,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
+      {
+        "ref": "J_LC2",
+        "value": "GRF_CH2",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          32.0,
+          4.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 0.3,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
+      {
+        "ref": "J_LC4",
+        "value": "GRF_CH4",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          66.0,
+          4.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 0.3,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
+      {
+        "ref": "J_LC1",
+        "value": "GRF_CH1",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          15.0,
+          4.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 0.3,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
+      {
+        "ref": "J_BUS",
+        "value": "CANFD_4P",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          32.0,
+          44.0
+        ],
+        "rot_deg": 0.0,
+        "nearest_edge": "BOT(+Y)",
+        "edge_dist_mm": 0.1,
+        "entry_vec": [
+          0.0,
+          1.0
+        ],
+        "outward_vec": [
+          0.0,
+          1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 0.0
+      }
+    ],
+    "failures": []
+  },
   "details": {}
 }

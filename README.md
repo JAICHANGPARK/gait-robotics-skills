@@ -129,20 +129,20 @@
 
 ### Official KiCad 10 Schematics — All 7 Boards (Rev 3.3 · Apple Matte Black + ENIG · `830 FPs` · `ERC 0 Errors`)
 
-> Release Audit: [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) · Battery/BMS/Charger: [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · Harness: [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · Comm SI: [COMM_BUS_AND_HARNESS_SPEC.ko.md](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md)
+> Release Audit: [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) · Battery/BMS/Charger: [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · Harness: [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · Comm SI: [COMM_BUS_AND_HARNESS_SPEC.ko.md](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md) · **Connector Orientation & Mating Cable BOM (`39/39` outward):** [26-pcb-connector-orientation-and-mating-cable-bom.ko.md](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)
 
 <p align="center">
   <img src="assets/exo_joint_ring_6l_kelvin_studio.png" alt="JointRing-6L Actual Annular 6L 2oz/1oz Hybrid Joint Motor-Driver 3D PCB (116 FPs, OD94/ID26, RT_FET, J_STATOR_NTC, TMP1075, 0 DRC / 0 Unc)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>JointRing-6L</code> Actual Joint Motor-Driver PCB (All 12 Joints · <code>OD 94 / ID 26 mm</code> · 6L 2oz/1oz Hybrid · <code>116 FPs / 86 nets / 831 tracks / 155 vias</code> · 0 DRC / 0 Unc)</strong>: <code>DRV8353RS</code> + <strong><code>6× IPT015N10N5</code></strong> + <strong><code>AS5047P</code></strong> + <strong><code>ICM-42688-P</code></strong> + <strong><code>RT_FET</code> + <code>J_STATOR_NTC (103AT)</code> + <code>U_TEMP_BRD (TMP1075)</code></strong> + <code>3× RC Snubbers</code> + <code>5 V Pi-Filter</code>.</sub>
+  <sub><strong><code>JointRing-6L</code> Actual Joint Motor-Driver PCB (All 12 Joints · <code>OD 94 / ID 26 mm</code> · 6L 2oz/1oz Hybrid · <code>116 FPs / 86 nets / 893 tracks / 162 vias</code> · 0 DRC / 0 Unc · <code>3/3</code> outward)</strong>: <code>DRV8353RS</code> + <strong><code>6× IPT015N10N5</code></strong> + <strong><code>AS5047P</code></strong> + <strong><code>ICM-42688-P</code></strong> + <strong><code>RT_FET</code> + <code>J_STATOR_NTC (103AT)</code> + <code>U_TEMP_BRD (TMP1075)</code></strong> + <code>3× RC Snubbers</code> + <code>5 V Pi-Filter</code>.</sub>
 </p>
 
 <p align="center">
   <img src="assets/exo_pelvic_hub_8l_kelvin_studio.png" alt="PelvicHub-8L Central Hub 3D PCB (187 FPs, 8L, USB-C USB4105, microSD primary, DNP FRAM, TMP1075, TMP117 skin, 0 DRC / 0 Unc)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>PelvicHub-8L</code> Central Hub PCB (<code>136×96 mm</code> · 8L · <code>187 FPs / 124 nets / 1,582 tracks / 253 vias</code> · Matte Black + ENIG · 0 DRC / 0 Unc)</strong>: 3D <strong><code>USB-C (GCT USB4105)</code></strong> · cost-optimized <strong><code>microSD Primary (Hirose DM3AT, 47µF holdup)</code></strong> + <strong><code>DNP</code> optional <code>FRAM</code> pad</strong> (<code>eMMC</code> removed to cut BOM) · <strong><code>U_TEMP_HUB (TMP1075)</code></strong> + <strong><code>U_TEMP_SKIN (TMP117)</code></strong> + <strong><code>J_TEMP_SKIN</code></strong> · <code>58.4 V 2×MOPP</code> dock + <code>XT60</code> · <code>STM32H743</code> · <code>LAN9252</code> · <code>BLE 6.0</code>.</sub>
+  <sub><strong><code>PelvicHub-8L</code> Central Hub PCB (<code>136×96 mm</code> · 8L · <code>187 FPs / 124 nets / 1,655 tracks / 248 vias</code> · Matte Black + ENIG · 0 DRC / 0 Unc · <code>10/10</code> outward)</strong>: 3D <strong><code>USB-C (GCT USB4105)</code></strong> · cost-optimized <strong><code>microSD Primary (Hirose DM3AT, 47µF holdup)</code></strong> + <strong><code>DNP</code> optional <code>FRAM</code> pad</strong> (<code>eMMC</code> removed to cut BOM) · <strong><code>U_TEMP_HUB (TMP1075)</code></strong> + <strong><code>U_TEMP_SKIN (TMP117)</code></strong> + <strong><code>J_TEMP_SKIN</code></strong> · <code>58.4 V 2×MOPP</code> dock + <code>XT60</code> · <code>STM32H743</code> · <code>LAN9252</code> · <code>BLE 6.0</code>.</sub>
 </p>
 
 <p align="center">
@@ -156,7 +156,7 @@
   <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L 4-Layer Matte Black + ENIG 3D Studio Render (262 FPs, microSD primary, DNP NAND/FRAM, RT_FET_L/R, J_STATOR_NTC, TMP117 skin)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>GaitLite-4L</code> Matte Black + ENIG (<code>134×66 mm</code> · 4L · <code>262 FPs / 182 nets / 2,922 tracks / 426 vias</code> · 0 DRC / 0 Unc)</strong>: 3D <strong><code>USB-C PD 65W (USB4105)</code></strong> · cost-optimized <strong><code>microSD Primary (DM3AT, 47µF holdup)</code></strong> + <strong><code>DNP</code> optional <code>NAND/FRAM</code> pads</strong> (<code>$0</code> base BOM) · <strong><code>RT_FET_L/R</code> + <code>J_STATOR_NTC (L/R 103AT)</code> + <code>U_TEMP_SKIN (TMP117 0x49)</code></strong> · <code>21.6 V Phoenix 2P (24 A)</code> · <code>nRF54L15</code> offload · <code>J_ESTOP</code> NC.</sub>
+  <sub><strong><code>GaitLite-4L</code> Matte Black + ENIG (<code>134×66 mm</code> · 4L · <code>262 FPs / 182 nets / 2,930 tracks / 429 vias</code> · 0 DRC / 0 Unc · <code>11/11</code> outward)</strong>: 3D <strong><code>USB-C PD 65W (USB4105)</code></strong> · cost-optimized <strong><code>microSD Primary (DM3AT, 47µF holdup)</code></strong> + <strong><code>DNP</code> optional <code>NAND/FRAM</code> pads</strong> (<code>$0</code> base BOM) · <strong><code>RT_FET_L/R</code> + <code>J_STATOR_NTC (L/R 103AT)</code> + <code>U_TEMP_SKIN (TMP117 0x49)</code></strong> · <code>21.6 V Phoenix 2P (24 A)</code> · <code>nRF54L15</code> offload · <code>J_ESTOP</code> NC.</sub>
 </p>
 
 <p align="center">

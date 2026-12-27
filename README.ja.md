@@ -129,13 +129,13 @@
 
 ### 全7種ボード公式 KiCad 10 回路図（Rev 3.3 · Apple Matte Black + ENIG · `830 FPs` · `ERC 0`）
 
-> 監査: [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) · バッテリー/BMS/充電: [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · 電装: [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · 通信SI: [COMM_BUS_AND_HARNESS_SPEC.ko.md](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md)
+> 監査: [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) · バッテリー/BMS/充電: [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · 電装: [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · 通信SI: [COMM_BUS_AND_HARNESS_SPEC.ko.md](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md) · **コネクタ向き・適合ケーブルBOM (`39/39` 外向き):** [26-pcb-connector-orientation-and-mating-cable-bom.ko.md](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)
 
 <p align="center">
   <img src="assets/exo_joint_ring_6l_kelvin_studio.png" alt="JointRing-6L 中空関節モータドライバ 6L 2oz/1oz 3D PCB (116 FPs, OD94/ID26, RT_FET, J_STATOR_NTC, TMP1075, 0 DRC / 0 Unc)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>JointRing-6L</code> 関節駆動部モータドライバ PCB（12関節共通・<code>OD 94 / ID 26 mm</code>・6L 2oz/1oz ハイブリッド・<code>116 FPs / 86 nets / 831 tracks / 155 vias</code>・0 DRC / 0 Unc）</strong>：<code>DRV8353RS</code> + <code>6× IPT015N10N5</code> + <strong><code>AS5047P</code></strong> + <strong><code>ICM-42688-P</code></strong> + <strong><code>RT_FET</code> + <code>J_STATOR_NTC (103AT)</code> + <code>U_TEMP_BRD (TMP1075)</code></strong> + <code>3× RC スナバ</code> + <code>5 V Pi フィルタ</code>。</sub>
+  <sub><strong><code>JointRing-6L</code> 関節駆動部モータドライバ PCB（12関節共通・<code>OD 94 / ID 26 mm</code>・6L 2oz/1oz ハイブリッド・<code>116 FPs / 86 nets / 893 tracks / 162 vias</code>・0 DRC / 0 Unc・<code>3/3</code> 外向き）</strong>：<code>DRV8353RS</code> + <code>6× IPT015N10N5</code> + <strong><code>AS5047P</code></strong> + <strong><code>ICM-42688-P</code></strong> + <strong><code>RT_FET</code> + <code>J_STATOR_NTC (103AT)</code> + <code>U_TEMP_BRD (TMP1075)</code></strong> + <code>3× RC スナバ</code> + <code>5 V Pi フィルタ</code>。</sub>
 </p>
 
 <p align="center">

@@ -129,20 +129,20 @@
 
 ### 전 7종 보드 공식 KiCad 10 회로도 (Rev 3.3 · Apple Matte Black + ENIG · `830 FPs` · `ERC 0 Error`)
 
-> 종합 감사 보고서: [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) · 배터리/BMS/충전 설계서: [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · 전장부: [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · 통신 SI: [COMM_BUS_AND_HARNESS_SPEC.ko.md](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md)
+> 종합 감사 보고서: [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) · 배터리/BMS/충전 설계서: [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · 전장부: [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · 통신 SI: [COMM_BUS_AND_HARNESS_SPEC.ko.md](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md) · **커넥터 방향·매칭 케이블 BOM (`39/39` 외곽):** [26-pcb-connector-orientation-and-mating-cable-bom.ko.md](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)
 
 <p align="center">
   <img src="assets/exo_joint_ring_6l_kelvin_studio.png" alt="JointRing-6L 실제 중공 관절 모터드라이버 6L 2oz/1oz 3D PCB (116 FPs, OD94/ID26, RT_FET, J_STATOR_NTC, TMP1075, 0 DRC / 0 Unc)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>JointRing-6L</code> 실제 각 관절 구동부 모터드라이버 PCB (12관절 공통 · <code>OD 94 / ID 26 mm</code> · 6L 2oz/1oz 하이브리드 · <code>116 FPs / 86 nets / 831 tracks / 155 vias</code> · 0 DRC / 0 Unc)</strong>: <code>DRV8353RS</code> + <strong><code>6× IPT015N10N5</code></strong> + <strong><code>AS5047P</code></strong> + <strong><code>ICM-42688-P</code></strong> + <strong><code>RT_FET</code> + <code>J_STATOR_NTC (103AT)</code> + <code>U_TEMP_BRD (TMP1075)</code></strong> + <code>3× RC 스너버</code> + <code>5 V Pi-필터</code>.</sub>
+  <sub><strong><code>JointRing-6L</code> 실제 각 관절 구동부 모터드라이버 PCB (12관절 공통 · <code>OD 94 / ID 26 mm</code> · 6L 2oz/1oz 하이브리드 · <code>116 FPs / 86 nets / 893 tracks / 162 vias</code> · 0 DRC / 0 Unc · <code>3/3</code> 외곽)</strong>: <code>DRV8353RS</code> + <strong><code>6× IPT015N10N5</code></strong> + <strong><code>AS5047P</code></strong> + <strong><code>ICM-42688-P</code></strong> + <strong><code>RT_FET</code> + <code>J_STATOR_NTC (103AT)</code> + <code>U_TEMP_BRD (TMP1075)</code></strong> + <code>3× RC 스너버</code> + <code>5 V Pi-필터</code>.</sub>
 </p>
 
 <p align="center">
   <img src="assets/exo_pelvic_hub_8l_kelvin_studio.png" alt="PelvicHub-8L 중앙 허브 8L 3D PCB (187 FPs, USB-C USB4105, microSD 기본, DNP FRAM, TMP1075, TMP117 피부온도, 0 DRC / 0 Unc)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>PelvicHub-8L</code> 중앙 허브 PCB (<code>136×96 mm</code> · 8L · <code>187 FPs / 124 nets / 1,582 tracks / 253 vias</code> · Matte Black + ENIG · 0 DRC / 0 Unc)</strong>: 3D 실물 <strong><code>USB-C (GCT USB4105)</code></strong> · 원가절감 <strong><code>microSD 기본 (Hirose DM3AT · 47µF 홀드업)</code></strong> + <strong><code>DNP</code> 옵션 <code>FRAM</code> 패드</strong>(<code>eMMC</code> 제거로 BOM 절감) · <strong><code>U_TEMP_HUB (TMP1075)</code></strong> + <strong><code>U_TEMP_SKIN (TMP117)</code></strong> + <strong><code>J_TEMP_SKIN</code></strong> · <code>58.4 V 2×MOPP</code> 충전독 + <code>XT60</code> · <code>STM32H743</code> · <code>LAN9252</code> · <code>BLE 6.0</code>.</sub>
+  <sub><strong><code>PelvicHub-8L</code> 중앙 허브 PCB (<code>136×96 mm</code> · 8L · <code>187 FPs / 124 nets / 1,655 tracks / 248 vias</code> · Matte Black + ENIG · 0 DRC / 0 Unc · <code>10/10</code> 외곽)</strong>: 3D 실물 <strong><code>USB-C (GCT USB4105)</code></strong> · 원가절감 <strong><code>microSD 기본 (Hirose DM3AT · 47µF 홀드업)</code></strong> + <strong><code>DNP</code> 옵션 <code>FRAM</code> 패드</strong>(<code>eMMC</code> 제거로 BOM 절감) · <strong><code>U_TEMP_HUB (TMP1075)</code></strong> + <strong><code>U_TEMP_SKIN (TMP117)</code></strong> + <strong><code>J_TEMP_SKIN</code></strong> · <code>58.4 V 2×MOPP</code> 충전독 + <code>XT60</code> · <code>STM32H743</code> · <code>LAN9252</code> · <code>BLE 6.0</code>.</sub>
 </p>
 
 <p align="center">
@@ -156,7 +156,7 @@
   <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Matte Black + ENIG 3D Studio 렌더 (262 FPs, microSD 기본, DNP NAND/FRAM, RT_FET_L/R, J_STATOR_NTC, TMP117 피부온도)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>GaitLite-4L</code> Matte Black + ENIG (<code>134×66 mm</code> · 4L · <code>262 FPs / 182 nets / 2,922 tracks / 426 vias</code> · 0 DRC / 0 Unc)</strong>: 3D 실물 <strong><code>USB-C PD 65W (USB4105)</code></strong> · 원가절감 <strong><code>microSD 기본 (DM3AT · 47µF 홀드업)</code></strong> + <strong><code>DNP</code> 옵션 <code>NAND/FRAM</code> 패드</strong>(기본 BOM <code>$0</code>) · <strong><code>RT_FET_L/R</code> + <code>J_STATOR_NTC (L/R 103AT)</code> + <code>U_TEMP_SKIN (TMP117 0x49)</code></strong> · <code>21.6 V Phoenix 2P (24 A)</code> · <code>nRF54L15</code> 오프로드 · <code>J_ESTOP</code> NC.</sub>
+  <sub><strong><code>GaitLite-4L</code> Matte Black + ENIG (<code>134×66 mm</code> · 4L · <code>262 FPs / 182 nets / 2,930 tracks / 429 vias</code> · 0 DRC / 0 Unc · <code>11/11</code> 외곽)</strong>: 3D 실물 <strong><code>USB-C PD 65W (USB4105)</code></strong> · 원가절감 <strong><code>microSD 기본 (DM3AT · 47µF 홀드업)</code></strong> + <strong><code>DNP</code> 옵션 <code>NAND/FRAM</code> 패드</strong>(기본 BOM <code>$0</code>) · <strong><code>RT_FET_L/R</code> + <code>J_STATOR_NTC (L/R 103AT)</code> + <code>U_TEMP_SKIN (TMP117 0x49)</code></strong> · <code>21.6 V Phoenix 2P (24 A)</code> · <code>nRF54L15</code> 오프로드 · <code>J_ESTOP</code> NC.</sub>
 </p>
 
 <p align="center">

@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from collections import defaultdict
@@ -30,8 +31,15 @@ from typing import Any, Dict, List, Optional, Tuple
 _REF_RE = re.compile(r'\(property\s+"Reference"\s+"([^"]+)"')
 _VAL_RE = re.compile(r'\(property\s+"Value"\s+"([^"]+)"')
 _FP_RE = re.compile(r'^\s*"([^"]+)"')
+_AT_RE = re.compile(r'\(at\s+([-\d.]+)\s+([-\d.]+)(?:\s+([-\d.]+))?\)')
 _NET_RE = re.compile(r'\(net\s+(?:\d+\s+)?"([^"]*)"\)')
 _PAD_RE = re.compile(r'\(pad\s+"[^"]*"[^)]*(?:\([^()]*\)(?:[^()]*|\([^()]*\))*)*\)')
+_EDGE_GR_CIRCLE_RE = re.compile(
+    r'\(gr_circle\s+\(center\s+([-\d.]+)\s+([-\d.]+)\)\s+\(end\s+([-\d.]+)\s+([-\d.]+)\)[^)]*(?:\([^()]*\)[^)]*)*\(layer\s+"Edge\.Cuts"\)',
+    re.S,
+)
+_EDGE_GR_BLOCK_RE = re.compile(r'\(gr_(?:line|rect|arc|circle)\b[\s\S]*?\(layer\s+"Edge\.Cuts"\)[\s\S]*?\)')
+_XY_TAG_RE = re.compile(r'\((?:start|end|mid|center)\s+([-\d.]+)\s+([-\d.]+)\)')
 
 _CTRL_NET_PATTERNS = ("FB", "COMP", "SS", "RON", "UVLO", "VCAP", "BIAS")
 
@@ -96,6 +104,15 @@ def parse_kicad_pcb(pcb_path: Path) -> Dict[str, Any]:
         fp_name = fm.group(1) if fm else ""
         rm = _REF_RE.search(fp_body)
         vm = _VAL_RE.search(fp_body)
+        # First (at ...) directly inside footprint header (before any property/pad)
+        header_end = fp_body.find("(property ")
+        if header_end == -1:
+            header_end = fp_body.find("(pad ")
+        header_slice = fp_body[:header_end] if header_end != -1 else fp_body[:200]
+        am = _AT_RE.search(header_slice)
+        x = float(am.group(1)) if am else 0.0
+        y = float(am.group(2)) if am else 0.0
+        rot = float(am.group(3)) if (am and am.group(3) is not None) else 0.0
         ref = rm.group(1).strip() if rm else "?"
         val = vm.group(1).strip() if vm else ""
         pads_nets = []
@@ -109,6 +126,9 @@ def parse_kicad_pcb(pcb_path: Path) -> Dict[str, Any]:
                 "ref": ref,
                 "value": val,
                 "footprint": fp_name,
+                "x": x,
+                "y": y,
+                "rot_deg": rot,
                 "nets": pads_nets,
             }
         )
@@ -117,6 +137,225 @@ def parse_kicad_pcb(pcb_path: Path) -> Dict[str, Any]:
         "footprint_count": len(footprints),
         "footprints": footprints,
         "net_pad_counts": dict(net_pads),
+    }
+
+
+def _matches_sexpr_head(text: str, pos: int, head: str) -> bool:
+    """Match '(head' followed by whitespace or ')' at pos."""
+    token = "(" + head
+    if not text.startswith(token, pos):
+        return False
+    end = pos + len(token)
+    return end < len(text) and text[end] in (" ", "\t", "\n", "\r", ")")
+
+
+def _extract_top_level_gr_edge_cuts(text: str) -> List[str]:
+    """Extract top-level (gr_* ...) blocks lying on Edge.Cuts."""
+    blocks: List[str] = []
+    n = len(text)
+    depth = 0
+    in_str = False
+    i = 0
+    while i < n:
+        ch = text[i]
+        if in_str:
+            if ch == "\\" and i + 1 < n:
+                i += 2
+                continue
+            if ch == '"':
+                in_str = False
+        else:
+            if ch == '"':
+                in_str = True
+            elif ch == "(":
+                if depth == 1 and any(
+                    _matches_sexpr_head(text, i, h)
+                    for h in ("gr_line", "gr_rect", "gr_arc", "gr_circle")
+                ):
+                    start = i
+                    bdepth = 1
+                    j = i + 1
+                    in_s2 = False
+                    while j < n and bdepth > 0:
+                        c2 = text[j]
+                        if in_s2:
+                            if c2 == "\\" and j + 1 < n:
+                                j += 2
+                                continue
+                            if c2 == '"':
+                                in_s2 = False
+                        else:
+                            if c2 == '"':
+                                in_s2 = True
+                            elif c2 == "(":
+                                bdepth += 1
+                            elif c2 == ")":
+                                bdepth -= 1
+                        j += 1
+                    blk = text[start:j]
+                    if '(layer "Edge.Cuts")' in blk:
+                        blocks.append(blk)
+                    i = j
+                    continue
+                depth += 1
+            elif ch == ")":
+                depth = max(0, depth - 1)
+        i += 1
+    return blocks
+
+
+def _connector_local_entry_spec(fp_name: str) -> Optional[Tuple[float, float, float]]:
+    """
+    Verified KiCad 10 rot=0 deg local cable-entry / mating opening vector (ex, ey)
+    and approximate reach_mm from footprint origin to the mating face in KiCad
+    Y-down board coordinates. Returns None for vertical/non-edge parts.
+    """
+    u = fp_name.upper()
+    if "VERTICAL" in u or "U.FL" in u or "TAG-CONNECT" in u or "PINHEADER" in u:
+        return None
+    if "JST_GH_SM" in u and "HORIZONTAL" in u:
+        return (0.0, 1.0, 3.9)
+    if "TERMINALBLOCK_PHOENIX_MKDS" in u and "HORIZONTAL" in u:
+        return (0.0, 1.0, 5.7)
+    if "USB_C_RECEPTACLE_GCT_USB4105" in u and "HORIZONTAL" in u:
+        return (0.0, 1.0, 5.0)
+    if "MICROSD_HC_HIROSE_DM3AT" in u:
+        return (0.0, 1.0, 13.7)
+    if "RJ45_ABRACON_ARJP11A" in u and "HORIZONTAL" in u:
+        return (0.0, 1.0, 21.2)
+    if "AMASS_XT30PW-M" in u and "HORIZONTAL" in u:
+        return (0.0, -1.0, 14.5)
+    return None
+
+
+def _rotate_kicad_vec(ex: float, ey: float, rot_deg: float) -> Tuple[float, float]:
+    """KiCad Y-down CCW rotation by rot_deg."""
+    rad = math.radians(rot_deg)
+    c = math.cos(rad)
+    s = math.sin(rad)
+    return (ex * c + ey * s, -ex * s + ey * c)
+
+
+def _recommended_rot_deg(ex: float, ey: float, ox: float, oy: float) -> float:
+    """Nearest 90-degree multiple maximizing alignment with outward normal (ox, oy)."""
+    best_deg = 0.0
+    best_dot = -2.0
+    for deg in (0.0, 90.0, 180.0, -90.0):
+        wx, wy = _rotate_kicad_vec(ex, ey, deg)
+        d = wx * ox + wy * oy
+        if d > best_dot:
+            best_dot = d
+            best_deg = deg
+    return best_deg
+
+
+def audit_kicad_connector_orientations(pcb_path: Path, min_dot: float = 0.5) -> Dict[str, Any]:
+    """
+    Pure-stdlib automated connector-orientation auditor for KiCad .kicad_pcb files.
+
+    Detects horizontal edge-entry connectors (JST GH, Phoenix MKDS, USB-C USB4105,
+    Hirose DM3AT microSD, Abracon RJ45, AMASS XT30PW-M) whose mating opening points
+    inward toward the board interior instead of outward toward the nearest Edge.Cuts
+    boundary (rectangular or circular).
+    """
+    text = pcb_path.read_text(encoding="utf-8", errors="ignore")
+    parsed = parse_kicad_pcb(pcb_path)
+    edge_blocks = _extract_top_level_gr_edge_cuts(text)
+
+    # Detect outer circular Edge.Cuts (e.g., annular JointRing-6L) vs rectangular bbox
+    circles: List[Tuple[float, float, float]] = []
+    xs: List[float] = []
+    ys: List[float] = []
+    for blk in edge_blocks:
+        if _matches_sexpr_head(blk, 0, "gr_circle"):
+            pts = [(float(m.group(1)), float(m.group(2))) for m in _XY_TAG_RE.finditer(blk)]
+            if len(pts) >= 2:
+                cx, cy = pts[0]
+                ex, ey = pts[1]
+                r = math.hypot(ex - cx, ey - cy)
+                circles.append((cx, cy, r))
+        else:
+            for m in _XY_TAG_RE.finditer(blk):
+                xs.append(float(m.group(1)))
+                ys.append(float(m.group(2)))
+
+    board_shape = "unknown"
+    circle_outer: Optional[Tuple[float, float, float]] = None
+    bbox: Optional[Tuple[float, float, float, float]] = None
+    if circles and not xs:
+        circle_outer = max(circles, key=lambda c: c[2])
+        board_shape = "circle"
+    elif xs and ys:
+        bbox = (min(xs), min(ys), max(xs), max(ys))
+        board_shape = "rect"
+
+    checked: List[Dict[str, Any]] = []
+    failures: List[Dict[str, Any]] = []
+
+    for fp in parsed["footprints"]:
+        spec = _connector_local_entry_spec(fp["footprint"])
+        if spec is None:
+            continue
+        local_vec = (spec[0], spec[1])
+        reach_mm = spec[2]
+        x, y, rot = fp["x"], fp["y"], fp["rot_deg"]
+        wx, wy = _rotate_kicad_vec(local_vec[0], local_vec[1], rot)
+        # Physical mating-opening tip (handles deep bodies like XT30PW-M / RJ45 / microSD)
+        ox_pt = x + wx * reach_mm
+        oy_pt = y + wy * reach_mm
+
+        if board_shape == "circle" and circle_outer is not None:
+            cx, cy, r_out = circle_outer
+            dx, dy = x - cx, y - cy
+            dist_c = math.hypot(dx, dy)
+            if dist_c < 1e-6:
+                ox, oy = 1.0, 0.0
+            else:
+                ox, oy = dx / dist_c, dy / dist_c
+            edge_name = "OUTER_RIM"
+            edge_dist = round(abs(r_out - math.hypot(ox_pt - cx, oy_pt - cy)), 2)
+        elif board_shape == "rect" and bbox is not None:
+            min_x, min_y, max_x, max_y = bbox
+            dists = [
+                ("LEFT(-X)", abs(ox_pt - min_x), (-1.0, 0.0)),
+                ("RIGHT(+X)", abs(max_x - ox_pt), (1.0, 0.0)),
+                ("TOP(-Y)", abs(oy_pt - min_y), (0.0, -1.0)),
+                ("BOT(+Y)", abs(max_y - oy_pt), (0.0, 1.0)),
+            ]
+            edge_name, raw_d, (ox, oy) = min(dists, key=lambda t: t[1])
+            edge_dist = round(raw_d, 2)
+        else:
+            continue
+
+        dot = wx * ox + wy * oy
+        ok = dot >= min_dot
+        rec_rot = _recommended_rot_deg(local_vec[0], local_vec[1], ox, oy)
+        entry = {
+            "ref": fp["ref"],
+            "value": fp["value"],
+            "footprint": fp["footprint"],
+            "xy": [round(x, 2), round(y, 2)],
+            "rot_deg": round(rot, 1),
+            "nearest_edge": edge_name,
+            "edge_dist_mm": edge_dist,
+            "entry_vec": [round(wx, 3), round(wy, 3)],
+            "outward_vec": [round(ox, 3), round(oy, 3)],
+            "dot": round(dot, 3),
+            "ok": ok,
+            "recommended_rot_deg": round(rec_rot, 1),
+        }
+        checked.append(entry)
+        if not ok:
+            failures.append(entry)
+
+    return {
+        "board": str(pcb_path),
+        "board_shape": board_shape,
+        "checked_count": len(checked),
+        "failed_count": len(failures),
+        "all_outward_ok": len(failures) == 0,
+        "connectors": checked,
+        "failures": failures,
     }
 
 
@@ -190,6 +429,17 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
     checks["no_floating_ctrl_nets"] = ctrl_ok
     if not ctrl_ok:
         details["floating_ctrl_nets"] = floating
+
+    # Universal gate: horizontal edge-entry connectors face outward toward Edge.Cuts
+    conn_audit = audit_kicad_connector_orientations(pcb_path)
+    if conn_audit["checked_count"] > 0:
+        checks["connectors_face_outward"] = conn_audit["all_outward_ok"]
+        if not conn_audit["all_outward_ok"]:
+            details["inward_facing_connectors"] = [
+                f"{c['ref']} @({c['xy'][0]},{c['xy'][1]}) rot={c['rot_deg']}° "
+                f"edge={c['nearest_edge']} dot={c['dot']} -> use rot={c['recommended_rot_deg']}°"
+                for c in conn_audit["failures"]
+            ]
 
     # Universal gate: no 1-pad disconnected signal nets
     sp_ok, singles = _check_no_single_pad_signal_nets(net_counts)
@@ -480,6 +730,7 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
         "checks": checks,
         "failed_checks": [k for k, v in checks.items() if not v],
         "thermal_sensor_coverage": thermal_sensor_coverage,
+        "connector_orientation_audit": conn_audit,
         "details": details,
     }
 
@@ -490,18 +741,26 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument(
         "--profile",
         choices=["gaitlite_4l", "gaitlite_bms_6s", "pelvic_hub_8l", "joint_ring_6l", "foot_grf_4l", "crutch_ui_2l", "exo_bms_charger_4l"],
-        required=True,
+        required=False,
     )
+    parser.add_argument("--check-connectors-only", action="store_true")
     parser.add_argument("--out-json", type=Path)
     args = parser.parse_args(argv)
 
-    rep = audit_board(args.pcb, args.profile)
+    if args.check_connectors_only:
+        rep = audit_kicad_connector_orientations(args.pcb)
+        ok = rep["all_outward_ok"]
+    else:
+        if not args.profile:
+            parser.error("--profile is required unless --check-connectors-only is set")
+        rep = audit_board(args.pcb, args.profile)
+        ok = rep["all_checks_ok"]
     txt = json.dumps(rep, indent=2, ensure_ascii=False)
     if args.out_json:
         args.out_json.parent.mkdir(parents=True, exist_ok=True)
         args.out_json.write_text(txt, encoding="utf-8")
     print(txt)
-    return 0 if rep["all_checks_ok"] else 1
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

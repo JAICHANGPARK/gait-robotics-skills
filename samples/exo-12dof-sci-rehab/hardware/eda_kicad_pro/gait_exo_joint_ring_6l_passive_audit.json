@@ -3,19 +3,20 @@
   "profile": "joint_ring_6l",
   "all_checks_ok": true,
   "counts": {
-    "total_footprints": 106,
-    "resistors": 38,
-    "capacitors": 39,
+    "total_footprints": 116,
+    "resistors": 42,
+    "capacitors": 42,
     "mosfets": 6,
     "fuses": 1,
     "ferrites": 2,
-    "tvs_esd": 2,
+    "tvs_esd": 3,
     "bulk_caps": 0,
     "switches": 0,
     "leds": 0
   },
   "checks": {
     "no_floating_ctrl_nets": true,
+    "connectors_face_outward": true,
     "no_single_pad_signal_nets": true,
     "no_overvoltage_ldo_on_48v": true,
     "has_dedicated_swd_and_boot0": true,
@@ -33,5 +34,97 @@
     "phase_rc_snubbers_and_5v_pi_filter": true
   },
   "failed_checks": [],
+  "thermal_sensor_coverage": {
+    "present_refs": [
+      "RT_FET",
+      "U_TEMP_BRD"
+    ],
+    "recommended_sensors": [
+      "RT_FET",
+      "RT_STATOR",
+      "U_TEMP_BRD (TMP1075)"
+    ],
+    "has_any_thermal_sensor": true,
+    "has_digital_alert_sensor": true
+  },
+  "connector_orientation_audit": {
+    "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_joint_ring_6l.kicad_pcb",
+    "board_shape": "circle",
+    "checked_count": 3,
+    "failed_count": 0,
+    "all_outward_ok": true,
+    "connectors": [
+      {
+        "ref": "J_BUS_IN",
+        "value": "CANFD_IN",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          84.5,
+          39.5
+        ],
+        "rot_deg": 90.0,
+        "nearest_edge": "OUTER_RIM",
+        "edge_dist_mm": 4.93,
+        "entry_vec": [
+          1.0,
+          0.0
+        ],
+        "outward_vec": [
+          0.981,
+          -0.196
+        ],
+        "dot": 0.981,
+        "ok": true,
+        "recommended_rot_deg": 90.0
+      },
+      {
+        "ref": "J_BUS_OUT",
+        "value": "CANFD_OUT",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          84.5,
+          51.5
+        ],
+        "rot_deg": 90.0,
+        "nearest_edge": "OUTER_RIM",
+        "edge_dist_mm": 5.36,
+        "entry_vec": [
+          1.0,
+          0.0
+        ],
+        "outward_vec": [
+          0.993,
+          0.119
+        ],
+        "dot": 0.993,
+        "ok": true,
+        "recommended_rot_deg": 90.0
+      },
+      {
+        "ref": "J_STATOR_NTC",
+        "value": "RT_STATOR_103AT",
+        "footprint": "JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal",
+        "xy": [
+          28.5,
+          13.0
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "OUTER_RIM",
+        "edge_dist_mm": 4.83,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          -0.478,
+          -0.878
+        ],
+        "dot": 0.878,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      }
+    ],
+    "failures": []
+  },
   "details": {}
 }

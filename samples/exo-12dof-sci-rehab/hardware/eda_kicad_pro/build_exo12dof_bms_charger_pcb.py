@@ -158,11 +158,11 @@ def build_board() -> pcbnew.BOARD:
     # =========================================================================
     # Balance connectors: J_BAL_A (B0..B7), J_BAL_B (B8..B14, B16)
     kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal",
-                "J_BAL_A", "BAL_15S_LO", 70.0, 4.2, pad_nets={
+                "J_BAL_A", "BAL_15S_LO", 70.0, 4.2, rot_deg=180.0, pad_nets={
                     "1": "B0", "2": "B1", "3": "B2", "4": "B3", "5": "B4", "6": "B5", "7": "B6", "8": "B7", "MP": "GND",
                 })
     kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal",
-                "J_BAL_B", "BAL_15S_HI", 94.0, 4.2, pad_nets={
+                "J_BAL_B", "BAL_15S_HI", 94.0, 4.2, rot_deg=180.0, pad_nets={
                     "1": "B8", "2": "B9", "3": "B10", "4": "B11", "5": "B12", "6": "B13", "7": "B14", "8": "B16", "MP": "GND",
                 })
     # 15x 100R + 15x 100nF_100V cell RC filters (active cells: B0..B14, B16; VC15 shorted to VC14!)
@@ -200,7 +200,7 @@ def build_board() -> pcbnew.BOARD:
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0603_1608Metric", "C_REG1", "1uF", 78.0, 32.5, pad_nets={"1": "3V3_BMS", "2": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0603_1608Metric", "C_REGIN", "1uF", 82.5, 32.5, pad_nets={"1": "REGIN", "2": "GND"})
     kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
-                "J_NTC", "NTC_103AT_3X", 112.5, 6.2, rot_deg=90.0, pad_nets={
+                "J_NTC", "NTC_103AT_3X", 109.5, 4.2, rot_deg=180.0, pad_nets={
                     "1": "TS1", "2": "TS2", "3": "TS3", "4": "CHG_TS", "MP": "GND",
                 })
 
@@ -282,7 +282,7 @@ def build_board() -> pcbnew.BOARD:
     kb.place_fp(board, nm, "Inductor_SMD.pretty", "L_CommonModeChoke_Coilank_ACM2012", "L_CMC", "ACM2012", 97.5, 65.5, pad_nets={"1": "CAN_HX", "2": "CAN_LX", "3": "CAN_L", "4": "CAN_H"})
     kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "SOT-23", "D_CAN", "PESD2CAN", 104.5, 65.5, pad_nets={"1": "CAN_HX", "2": "CAN_LX", "3": "GND"})
     kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
-                "J_CAN_BMS", "CANFD_4P", 108.0, 71.2, rot_deg=180.0, pad_nets={
+                "J_CAN_BMS", "CANFD_4P", 108.0, 71.2, rot_deg=0.0, pad_nets={
                     "1": "CAN_HX", "2": "CAN_LX", "3": "STO_CHG_LOCK", "4": "GND", "MP": "GND",
                 })
 

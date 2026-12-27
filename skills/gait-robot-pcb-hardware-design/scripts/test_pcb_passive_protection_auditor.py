@@ -214,6 +214,96 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
         self.assertFalse(rep["checks"]["led_series_current_limit_no_mcu_short"])
         self.assertFalse(rep["checks"]["status_fault_leds_mcu_driven"])
 
+    def test_11_connector_orientation_rect_and_circle(self) -> None:
+        rect_pcb = (
+            '(kicad_pcb (version 20240108)\n'
+            '\t(gr_rect (start 0 0) (end 100 60) (stroke (width 0.12)) (layer "Edge.Cuts"))\n'
+            '\t(footprint "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal" (layer "F.Cu")\n'
+            '\t\t(at 30 4 0)\n'
+            '\t\t(property "Reference" "J_TOP_BAD")\n'
+            '\t\t(property "Value" "BAD_INWARD")\n'
+            '\t)\n'
+            '\t(footprint "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal" (layer "F.Cu")\n'
+            '\t\t(at 60 4 180)\n'
+            '\t\t(property "Reference" "J_TOP_OK")\n'
+            '\t\t(property "Value" "OK_OUTWARD")\n'
+            '\t)\n'
+            '\t(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal" (layer "F.Cu")\n'
+            '\t\t(at 30 54 180)\n'
+            '\t\t(property "Reference" "J_BOT_BAD")\n'
+            '\t\t(property "Value" "BAD_INWARD")\n'
+            '\t)\n'
+            '\t(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal" (layer "F.Cu")\n'
+            '\t\t(at 60 54 0)\n'
+            '\t\t(property "Reference" "J_BOT_OK")\n'
+            '\t\t(property "Value" "OK_OUTWARD")\n'
+            '\t)\n'
+            '\t(footprint "Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal" (layer "F.Cu")\n'
+            '\t\t(at 10 30 -90)\n'
+            '\t\t(property "Reference" "J_XT_BAD")\n'
+            '\t\t(property "Value" "BAD_INWARD")\n'
+            '\t)\n'
+            '\t(footprint "Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal" (layer "F.Cu")\n'
+            '\t\t(at 90 30 -90)\n'
+            '\t\t(property "Reference" "J_XT_OK")\n'
+            '\t\t(property "Value" "OK_OUTWARD")\n'
+            '\t)\n'
+            ')'
+        )
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "rect.kicad_pcb"
+            p.write_text(rect_pcb, encoding="utf-8")
+            rep = aud.audit_kicad_connector_orientations(p)
+        self.assertFalse(rep["all_outward_ok"])
+        failed_refs = {c["ref"] for c in rep["failures"]}
+        self.assertEqual(failed_refs, {"J_TOP_BAD", "J_BOT_BAD", "J_XT_BAD"})
+        recs = {c["ref"]: c["recommended_rot_deg"] for c in rep["failures"]}
+        self.assertEqual(recs["J_TOP_BAD"], 180.0)
+        self.assertEqual(recs["J_BOT_BAD"], 0.0)
+        self.assertEqual(recs["J_XT_BAD"], 90.0)
+
+        circ_pcb = (
+            '(kicad_pcb (version 20240108)\n'
+            '\t(gr_circle (center 47 47) (end 60 47) (stroke (width 0.12)) (fill no) (layer "Edge.Cuts"))\n'
+            '\t(gr_circle (center 47 47) (end 94 47) (stroke (width 0.12)) (fill no) (layer "Edge.Cuts"))\n'
+            '\t(footprint "Connector_JST:JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal" (layer "F.Cu")\n'
+            '\t\t(at 28.5 13.0 0)\n'
+            '\t\t(property "Reference" "J_STATOR_BAD")\n'
+            '\t\t(property "Value" "NTC")\n'
+            '\t)\n'
+            '\t(footprint "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal" (layer "F.Cu")\n'
+            '\t\t(at 84.5 39.5 90)\n'
+            '\t\t(property "Reference" "J_BUS_OK")\n'
+            '\t\t(property "Value" "CAN")\n'
+            '\t)\n'
+            ')'
+        )
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "circ.kicad_pcb"
+            p.write_text(circ_pcb, encoding="utf-8")
+            rep_c = aud.audit_kicad_connector_orientations(p)
+        self.assertEqual(rep_c["board_shape"], "circle")
+        self.assertEqual([c["ref"] for c in rep_c["failures"]], ["J_STATOR_BAD"])
+        self.assertEqual(rep_c["failures"][0]["recommended_rot_deg"], 180.0)
+
+        # Deep-body XT30PW-M anchored inward on an 80x42 board with mating face flush with RIGHT(+X)
+        deep_pcb = (
+            '(kicad_pcb (version 20240108)\n'
+            '\t(gr_rect (start 0 0) (end 80 42) (stroke (width 0.12)) (layer "Edge.Cuts"))\n'
+            '\t(footprint "Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal" (layer "F.Cu")\n'
+            '\t\t(at 64.5 28.7 -90)\n'
+            '\t\t(property "Reference" "J_PACK_OUT_OK")\n'
+            '\t\t(property "Value" "XT30_21V6")\n'
+            '\t)\n'
+            ')'
+        )
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "deep.kicad_pcb"
+            p.write_text(deep_pcb, encoding="utf-8")
+            rep_d = aud.audit_kicad_connector_orientations(p)
+        self.assertTrue(rep_d["all_outward_ok"])
+        self.assertEqual(rep_d["connectors"][0]["nearest_edge"], "RIGHT(+X)")
+
 
 if __name__ == "__main__":
     unittest.main()
