@@ -249,7 +249,7 @@ flowchart TD
 #### E.4 `gait-robot-medical-certification`
 - **진입 문서:** [`skills/gait-robot-medical-certification/SKILL.md`](../skills/gait-robot-medical-certification/SKILL.md)
 - **핵심 범위:** **한국 식약처(MFDS)** · **미국 FDA 510(k) `PHL`** · **EU MDR `2017/745`** 인허가 경로 수립 및 설계된 로봇 프로젝트 **16게이트 자동 갭 감사·수정 지침** (`IEC 80601-2-78`, `ISO 10993`, `IEC 62304`, `524B` SBOM, AI PCCP).
-- **실행 스크립트 (2종, 7 Py):** [`regulatory_pathway_planner.py`](../skills/gait-robot-medical-certification/scripts/regulatory_pathway_planner.py), [`medical_cert_gap_auditor.py`](../skills/gait-robot-medical-certification/scripts/medical_cert_gap_auditor.py)
+- **실행 스크립트 (3종):** [`regulatory_pathway_planner.py`](../skills/gait-robot-medical-certification/scripts/regulatory_pathway_planner.py) (`ISO 5363:2024`, `ISO 13849-1:2023`, `ISO 13854` 및 `--non-medical-wellness` `ISO 13482`/`ASTM F48` 분기), [`medical_cert_gap_auditor.py`](../skills/gait-robot-medical-certification/scripts/medical_cert_gap_auditor.py) (**20-게이트** 갭 감사), [`safety_standards_compliance_verifier.py`](../skills/gait-robot-medical-certification/scripts/safety_standards_compliance_verifier.py) (**14-체크 원스톱 정량 검증기**, [`docs/30`](./30-safety-standards-compliance-verification.md))
 
 #### E.5 `gait-robot-iec62304-sw-lifecycle-cm`
 - **진입 문서:** [`skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md`](../skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md)

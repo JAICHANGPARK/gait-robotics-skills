@@ -47,6 +47,9 @@ The manufacturer must identify, risk-manage, and test **Essential Performance** 
 > [!IMPORTANT]
 > Always evaluate skin temperature at **worst-case ambient (`35°C`)** and **continuous stair/high-load profiles**, not only at `25°C` level walking!
 
+> [!TIP]
+> For **`ISO 5363:2024`** walking accuracy/durability tests, **`ISO 13482:2014` + `ASTM F48`** non-medical personal-care routing, **`ISO 13849-1:2023`** (`PL d / Cat. 3` dual-channel STO), **`ISO 13854`** finger-crush gap rules (`< 4 mm` or `≥ 25 mm`), capillary-closing cuff pressure (`≤ 4.27 kPa / 32 mmHg`), and **`IEC 60601-1 Cl. 9.6.2`** acoustic noise limits (`≤ 65 dB(A)`), see [`05-iso5363-iso13482-biomechanical-and-functional-safety.md`](./05-iso5363-iso13482-biomechanical-and-functional-safety.md).
+
 ---
 
 ## 3. `IEC 60601-1-2` (Edition 4.1 — EMC)

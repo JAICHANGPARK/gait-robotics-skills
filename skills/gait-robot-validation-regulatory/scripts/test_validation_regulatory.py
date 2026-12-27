@@ -3,7 +3,12 @@
 
 from __future__ import annotations
 
+import json
+import subprocess
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 
 from clinical_outcome_analyzer import (
     analyze_session_pair,
@@ -15,6 +20,8 @@ from vv_fmea_checker import (
     FMEAItem,
     evaluate_fmea,
     evaluate_hil_gate,
+    evaluate_human_interface_biomech_gate,
+    evaluate_iso5363_walking_raca_gate,
     evaluate_structural_prehuman_gate,
 )
 
@@ -94,6 +101,45 @@ class TestValidationRegulatory(unittest.TestCase):
         self.assertIn("fea_3d_completed_ok", bad_pending["failed_checks"])
         self.assertIn("dummy_static_2p5bw_ok", bad_pending["failed_checks"])
         self.assertIn("dummy_fatigue_1m_ok", bad_pending["failed_checks"])
+
+    def test_iso5363_and_human_interface_biomech_gates(self) -> None:
+        iso_ok = evaluate_iso5363_walking_raca_gate(1.2, 1_000_000, 1_000_000)
+        self.assertTrue(iso_ok["gate_passed"])
+        iso_bad = evaluate_iso5363_walking_raca_gate(2.5, 500_000, 800_000)
+        self.assertFalse(iso_bad["gate_passed"])
+        self.assertEqual(len(iso_bad["failed_checks"]), 3)
+
+        bio_ok = evaluate_human_interface_biomech_gate(3.5, 22.0, 2.0, True, 59.0, insensate_user=True)
+        self.assertTrue(bio_ok["gate_passed"])
+        bio_bad = evaluate_human_interface_biomech_gate(5.5, 30.0, 12.0, False, 72.0, insensate_user=True)
+        self.assertFalse(bio_bad["gate_passed"])
+        self.assertEqual(len(bio_bad["failed_checks"]), 5)
+
+    def test_spec_json_cli(self) -> None:
+        script = str(Path(__file__).resolve().parent / "vv_fmea_checker.py")
+        payload = {
+            "iso5363_gate": {
+                "joint_pos_error_deg": 1.1,
+                "actuated_durability_cycles": 1_200_000,
+                "support_durability_cycles": 1_200_000,
+            },
+            "biomech_interface_gate": {
+                "sustained_cuff_pressure_kpa": 3.2,
+                "peak_cuff_pressure_kpa": 18.0,
+                "min_exposed_gap_mm": 2.0,
+                "rotating_joints_guarded": True,
+                "acoustic_noise_dba": 56.0,
+                "insensate_user": True,
+            },
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            sp = Path(tmp) / "spec.json"
+            out = Path(tmp) / "out.json"
+            sp.write_text(json.dumps(payload), encoding="utf-8")
+            subprocess.run([sys.executable, script, "--spec-json", str(sp), "--out", str(out)], check=True)
+            data = json.loads(out.read_text(encoding="utf-8"))
+            self.assertTrue(data["iso5363_gate"]["gate_passed"])
+            self.assertTrue(data["biomech_interface_gate"]["gate_passed"])
 
 
 if __name__ == "__main__":

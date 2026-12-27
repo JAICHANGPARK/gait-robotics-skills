@@ -59,6 +59,22 @@ class TestRegulatoryPathwayPlanner(unittest.TestCase):
         with self.assertRaises(ValueError):
             planner.plan_regulatory_pathway(markets="MARS")
 
+    def test_non_medical_wellness_iso13482_routing(self) -> None:
+        plan = planner.plan_regulatory_pathway(
+            markets="all",
+            use_setting="personal_home",
+            has_wireless=True,
+            non_medical_wellness=True,
+        )
+        self.assertEqual(plan["pathway_type"], "non_medical_personal_care_iso13482")
+        self.assertIn("regulatory_boundary_warning", plan)
+        joined = "\n".join(plan["applicable_standards"])
+        self.assertIn("ISO 13482:2014", joined)
+        self.assertIn("ASTM F48", joined)
+        self.assertIn("ISO 13849-1:2023", joined)
+        self.assertIn("ISO 13854", joined)
+        self.assertIn("EU Machinery Regulation (EU) 2023/1230", joined)
+
 
 class TestMedicalCertGapAuditor(unittest.TestCase):
     def _gate_map(self, audit: dict) -> dict:
@@ -69,7 +85,7 @@ class TestMedicalCertGapAuditor(unittest.TestCase):
         proto = demo["prototype_100kg_sci"]
         gm = self._gate_map(proto)
 
-        self.assertEqual(proto["summary"]["total_gates"], 16)
+        self.assertEqual(proto["summary"]["total_gates"], 20)
         self.assertFalse(proto["summary"]["submission_ready"])
         self.assertEqual(gm["CONFIG_BOM_CONSISTENCY"]["status"], "FAIL")
         self.assertIn("15S2P", gm["CONFIG_BOM_CONSISTENCY"]["observed_evidence"])
@@ -80,6 +96,10 @@ class TestMedicalCertGapAuditor(unittest.TestCase):
         self.assertEqual(gm["THERMAL_SKIN_LIMIT"]["status"], "PASS")
         self.assertEqual(gm["LAYER0_DETERMINISTIC_SAFETY"]["status"], "PASS")
         self.assertEqual(gm["RISK_MGMT_ISO14971"]["status"], "PARTIAL")
+        self.assertEqual(gm["ISO5363_WALKING_RACA_TESTS"]["status"], "FAIL")
+        self.assertEqual(gm["BIOMECH_CUFF_PINCH_ACOUSTIC"]["status"], "FAIL")
+        self.assertEqual(gm["FUNC_SAFETY_ISO13849_STO"]["status"], "FAIL")
+        self.assertEqual(gm["STRUCTURAL_ANTI3DP_PREHUMAN"]["status"], "FAIL")
 
     def test_high_ambient_thermal_threshold_boundaries(self) -> None:
         hot_fail = {

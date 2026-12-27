@@ -47,6 +47,7 @@ def plan_regulatory_pathway(
     has_ai_vision: bool = False,
     has_rl: bool = False,
     has_wireless: bool = False,
+    non_medical_wellness: bool = False,
 ) -> dict[str, Any]:
     """Generate structured multi-jurisdiction regulatory classification and evidence matrix."""
     if use_setting not in VALID_USE_SETTINGS:
@@ -67,10 +68,56 @@ def plan_regulatory_pathway(
     sw_class = "Class C" if impairment == "complete_sci" else "Class B"
     emc_class = "CISPR 11 Group 1 Class B (Home Healthcare)" if is_home else "CISPR 11 Group 1 Class A (Clinical Facility)"
 
+    if non_medical_wellness:
+        personal_standards = [
+            "ISO 13482:2014 (Safety requirements for personal care robots — restraint-type physical assistant robot)",
+            "ASTM F48 Exoskeleton Standards (F3323 terminology, F3427 maintenance, F3517 performance, F3771 digital human modeling)",
+            "ISO 13849-1:2023 (SRP/CS functional safety: PL c/Cat. 2 low-torque, PL d/Cat. 3 >= 40 Nm)",
+            "ISO 13854 (Minimum gaps to avoid crushing of parts of the human body: < 4 mm or >= 25 mm)",
+            "IEC 62133-2 + UN 38.3 (Lithium pack safety & transport) & UL 94 V-0 / IEC 60529 (IP54)",
+            "IEC 62368-1 (Consumer/IT electrical & reinforced charger safety)",
+            "EU Machinery Regulation (EU) 2023/1230 (applicable for EU non-medical wearable exoskeletons)",
+            "KC / FCC / CE RED EMC & Wireless RF/SAR compliance" if has_wireless else "KC / FCC / CE EMC compliance (Class B)",
+        ]
+        return {
+            "schema": "gait_robot_regulatory_pathway_v1",
+            "disclaimer": DISCLAIMER,
+            "pathway_type": "non_medical_personal_care_iso13482",
+            "regulatory_boundary_warning": (
+                "WARNING: Non-medical ISO 13482 / ASTM F48 routing applies ONLY with ZERO therapeutic, "
+                "rehabilitation, or disease-compensation claims. Any medical claim (e.g., SCI/stroke/PD therapy, "
+                "spasticity relief, clinical gait rehabilitation) immediately triggers MFDS / US FDA / EU MDR "
+                "medical device law and IEC 80601-2-78 compliance."
+            ),
+            "device_profile": {
+                "markets": market_list,
+                "use_setting": use_setting,
+                "impairment": "non_medical_wellness",
+                "non_medical_wellness": True,
+                "has_ai_vision": has_ai_vision,
+                "has_rl": has_rl,
+                "has_wireless": has_wireless,
+                "recommended_emc_class": "CISPR 11/32 Class B (Consumer/Home)",
+                "recommended_ip_rating": "IP54",
+            },
+            "applicable_standards": personal_standards,
+            "jurisdictions": {
+                m: {
+                    "authority": {"MFDS": "Korea KATS/KC (Non-medical Personal Care Robot)", "FDA": "US CPSC / FCC (Non-medical Consumer Product)", "EU_MDR": "EU Machinery Regulation (EU) 2023/1230 (CE)"}[m],
+                    "device_class": "Non-medical personal care / restraint-type physical assistant robot",
+                    "pathway": "ISO 13482 + ASTM F48 conformity + regional EMC/RF/battery safety certification",
+                }
+                for m in market_list
+            },
+            "cross_market_shared_evidence": personal_standards,
+        }
+
     shared_standards = [
         "IEC 60601-1 Ed 3.2 (2xMOPP, Type BF if conductive contact, Table 24 <= 41/43 C)",
         f"IEC 60601-1-2 Ed 4.1 ({emc_class}; ESD +/-8/15 kV; RF immunity)",
         "IEC 80601-2-78:2019+AMD1:2024 (Medical rehab robot essential performance & situation awareness)",
+        "ISO 5363:2024 (Test methods for exoskeleton-type walking RACA robot: accuracy & 10^6 durability)",
+        "ISO 13849-1:2023 (PL d / Cat. 3 dual-channel STO) & ISO 13854 (pinch/crush gap safety)",
         "IEC 62133-2 (Li-ion/LiFePO4 pack safety) + UN 38.3 (transport)",
         f"IEC 62304 ({sw_class} software lifecycle, SOUP risk list, traceability)",
         "ISO 14971:2019 (Risk Management File & exoskeleton hazard register)",
@@ -248,6 +295,7 @@ def _parse_args() -> argparse.Namespace:
     p.add_argument("--has-ai-vision", action="store_true", help="Robot uses onboard RGB-D/stereo/ToF vision")
     p.add_argument("--has-rl", action="store_true", help="Robot uses neural RL policy (frozen/locked)")
     p.add_argument("--has-wireless", action="store_true", help="Robot includes BLE/Wi-Fi/LTE/OTA")
+    p.add_argument("--non-medical-wellness", action="store_true", help="Route non-medical daily assist robot to ISO 13482 + ASTM F48")
     p.add_argument("--demo", action="store_true", help="Run built-in complete_sci + soft_exosuit comparison")
     p.add_argument("--out", default="", help="Optional output JSON path")
     return p.parse_args()
@@ -282,6 +330,7 @@ def main() -> None:
             has_ai_vision=args.has_ai_vision,
             has_rl=args.has_rl,
             has_wireless=args.has_wireless,
+            non_medical_wellness=args.non_medical_wellness,
         )
 
     text = json.dumps(result, indent=2, ensure_ascii=False)

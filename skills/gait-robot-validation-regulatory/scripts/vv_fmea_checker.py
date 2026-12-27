@@ -9,7 +9,8 @@ from __future__ import annotations
 import argparse
 import json
 from dataclasses import dataclass
-from typing import Dict, List
+from pathlib import Path
+from typing import Any, Dict, List
 
 
 @dataclass
@@ -95,6 +96,76 @@ def evaluate_structural_prehuman_gate(
     }
 
 
+def evaluate_iso5363_walking_raca_gate(
+    joint_pos_error_deg: float,
+    actuated_durability_cycles: int,
+    support_durability_cycles: int,
+    max_pos_error_deg: float = 2.0,
+    min_cycles: int = 1_000_000,
+) -> Dict:
+    """Validate ISO 5363:2024 exoskeleton walking RACA test-method gates."""
+    checks = {
+        "joint_pos_error_ok": float(joint_pos_error_deg) <= float(max_pos_error_deg),
+        "actuated_durability_ok": int(actuated_durability_cycles) >= int(min_cycles),
+        "support_durability_ok": int(support_durability_cycles) >= int(min_cycles),
+    }
+    return {
+        "standard": "ISO 5363:2024",
+        "checks": checks,
+        "failed_checks": [k for k, v in checks.items() if not v],
+        "gate_passed": all(checks.values()),
+    }
+
+
+def evaluate_human_interface_biomech_gate(
+    sustained_cuff_pressure_kpa: float,
+    peak_cuff_pressure_kpa: float,
+    min_exposed_gap_mm: float,
+    rotating_joints_guarded: bool,
+    acoustic_noise_dba: float,
+    insensate_user: bool = True,
+) -> Dict:
+    """Validate cuff interface pressure, ISO 13854 pinch gaps & acoustic noise limits."""
+    sus_lim_kpa = 4.27 if insensate_user else 10.0
+    peak_lim_kpa = 25.0 if insensate_user else 40.0
+    gap = float(min_exposed_gap_mm)
+    checks = {
+        "sustained_cuff_pressure_ok": float(sustained_cuff_pressure_kpa) <= sus_lim_kpa,
+        "peak_cuff_pressure_ok": float(peak_cuff_pressure_kpa) <= peak_lim_kpa,
+        "iso13854_pinch_gap_ok": (gap < 4.0 or gap >= 25.0),
+        "rotating_joints_guarded_ok": bool(rotating_joints_guarded),
+        "acoustic_noise_ok": float(acoustic_noise_dba) <= 65.0,
+    }
+    return {
+        "standards": "IEC 80601-2-78 / ISO 13854 / IEC 60601-1 Cl. 9.6.2",
+        "limits": {
+            "sustained_cuff_pressure_kpa_max": sus_lim_kpa,
+            "peak_cuff_pressure_kpa_max": peak_lim_kpa,
+            "acoustic_noise_dba_max": 65.0,
+        },
+        "checks": checks,
+        "failed_checks": [k for k, v in checks.items() if not v],
+        "gate_passed": all(checks.values()),
+    }
+
+
+def evaluate_spec_dict(spec: Dict[str, Any]) -> Dict[str, Any]:
+    """Evaluate any subset of FMEA, HIL, structural, ISO 5363, and biomech gates from JSON."""
+    out: Dict[str, Any] = {}
+    if isinstance(spec.get("fmea_items"), list):
+        items = [FMEAItem(**it) for it in spec["fmea_items"]]
+        out["fmea"] = evaluate_fmea(items, max_acceptable_rpn=int(spec.get("max_acceptable_rpn", 6)))
+    if isinstance(spec.get("hil_gate"), dict):
+        out["hil_gate"] = evaluate_hil_gate(**spec["hil_gate"])
+    if isinstance(spec.get("structural_gate"), dict):
+        out["structural_gate"] = evaluate_structural_prehuman_gate(**spec["structural_gate"])
+    if isinstance(spec.get("iso5363_gate"), dict):
+        out["iso5363_gate"] = evaluate_iso5363_walking_raca_gate(**spec["iso5363_gate"])
+    if isinstance(spec.get("biomech_interface_gate"), dict):
+        out["biomech_interface_gate"] = evaluate_human_interface_biomech_gate(**spec["biomech_interface_gate"])
+    return out
+
+
 def _demo() -> Dict:
     items = [
         FMEAItem("H-01", "Runaway motor torque", 5, 3, 5, 1, "SafetySupervisor clamp + hardware STO"),
@@ -123,17 +194,47 @@ def _demo() -> Dict:
             dummy_fatigue_1m_passed=False,
             uses_3dp_thermoplastic_load_bearing=False,
         ),
+        "iso5363_gate": evaluate_iso5363_walking_raca_gate(
+            joint_pos_error_deg=1.2,
+            actuated_durability_cycles=1_000_000,
+            support_durability_cycles=1_000_000,
+        ),
+        "biomech_interface_gate": evaluate_human_interface_biomech_gate(
+            sustained_cuff_pressure_kpa=3.4,
+            peak_cuff_pressure_kpa=21.0,
+            min_exposed_gap_mm=2.0,
+            rotating_joints_guarded=True,
+            acoustic_noise_dba=58.0,
+            insensate_user=True,
+        ),
     }
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="ISO 14971 FMEA and HIL gate validator")
+    parser = argparse.ArgumentParser(description="ISO 14971 FMEA, HIL, ISO 5363, and biomech gate validator")
     parser.add_argument("--demo", action="store_true")
+    parser.add_argument("--spec-json", default="", help="Path to custom designer gate JSON spec")
+    parser.add_argument("--out", default="", help="Optional output JSON report path")
     args = parser.parse_args()
     if args.demo:
-        print(json.dumps(_demo(), indent=2))
+        result = _demo()
+    elif args.spec_json:
+        loaded = json.loads(Path(args.spec_json).read_text(encoding="utf-8"))
+        if not isinstance(loaded, dict):
+            raise SystemExit(f"Expected JSON object in {args.spec_json}")
+        result = evaluate_spec_dict(loaded)
     else:
         parser.print_help()
+        return
+
+    text = json.dumps(result, indent=2, ensure_ascii=False)
+    if args.out:
+        out_path = Path(args.out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(text + "\n", encoding="utf-8")
+        print(f"Wrote validation gate report to {out_path}")
+    else:
+        print(text)
 
 
 if __name__ == "__main__":

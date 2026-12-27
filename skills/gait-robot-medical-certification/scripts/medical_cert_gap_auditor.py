@@ -2,7 +2,7 @@
 """Medical device certification gap auditor for gait-robotics projects.
 
 Inspects an existing robot project directory (outputs from Skills #1-#13 plus
-optional certification artifacts) or a JSON spec dict across 16 gates covering:
+optional certification artifacts) or a JSON spec dict across 20 gates covering:
   - IEC 60601-1 (SELV, 2xMOPP, Table 24 <= 41/43 C skin temperature)
   - IEC 62133-2 battery, UL 94 V-0, IEC 60529 IP rating
   - ISO 13485 configuration/BOM consistency (catches cross-file mismatches!)
@@ -18,6 +18,10 @@ optional certification artifacts) or a JSON spec dict across 16 gates covering:
   - ISO 13485 / KGMP / FDA QMSR & DHF/STED/GSPR
   - IFU patient-selection contraindications (DEXA BMD, MAS) & UDI
   - Clinical protocol (ISO 14155 / MFDS IND / FDA IDE / EU MDR CER)
+  - ISO 5363:2024 exoskeleton walking accuracy & durability test methods
+  - Biomechanical cuff pressure (<= 32 mmHg), ISO 13854 pinch gap & acoustic noise
+  - ISO 13849-1:2023 / IEC 61800-5-2 PL d / Cat. 3 dual-channel STO & watchdog
+  - Structural anti-3DP load-path, 2.5xBW static SF, 10^7 fatigue SF & 3D FEA
 
 Python 3 standard library only.
 """
@@ -62,6 +66,9 @@ ARTIFACT_FILENAMES = {
     "qms": "qms_iso13485.json",
     "ifu": "ifu_labeling.json",
     "clinical_protocol": "clinical_protocol.json",
+    "iso5363_tests": "iso5363_tests.json",
+    "biomech_interface": "biomech_interface.json",
+    "functional_safety_sto": "functional_safety_sto.json",
 }
 
 SEVERITY_RANK = {"CRITICAL": 0, "MAJOR": 1, "MINOR": 2}
@@ -141,7 +148,7 @@ def audit_robot_design(
     use_setting: str = "hospital_rehab",
     impairment: str = "complete_sci",
 ) -> dict[str, Any]:
-    """Run all 16 medical-device certification gates and return a prioritized remediation plan."""
+    """Run all 20 medical-device certification gates and return a prioritized remediation plan."""
     paths = artifact_paths or {}
     elec = artifacts.get("electrical_spec") or {}
     pcb = artifacts.get("pcb_spec") or {}
@@ -167,6 +174,9 @@ def audit_robot_design(
     qms = artifacts.get("qms") or {}
     ifu = artifacts.get("ifu") or {}
     clin_proto = artifacts.get("clinical_protocol") or {}
+    iso5363 = artifacts.get("iso5363_tests") or {}
+    biomech_if = artifacts.get("biomech_interface") or {}
+    sto_spec = artifacts.get("functional_safety_sto") or {}
 
     has_ai_or_rl = bool(vision or rl or llm)
     gates: list[dict[str, Any]] = []
@@ -634,6 +644,134 @@ def audit_robot_design(
             ],
         ))
 
+    # 17. ISO5363_WALKING_RACA_TESTS
+    pos_err = iso5363.get("joint_positional_error_deg")
+    act_cyc = int(iso5363.get("actuated_part_durability_cycles", 0) or 0)
+    sup_cyc = int(iso5363.get("support_system_durability_cycles", 0) or 0)
+    pos_ok = isinstance(pos_err, (int, float)) and float(pos_err) <= 2.0
+    if pos_ok and act_cyc >= 1_000_000 and sup_cyc >= 1_000_000:
+        gates.append(_gate(
+            "ISO5363_WALKING_RACA_TESTS", "Walking RACA Test Methods", "ISO 5363:2024",
+            "PASS", "MAJOR",
+            f"pos_err={pos_err} deg (<= 2.0), actuated={act_cyc:,} cyc, support={sup_cyc:,} cyc.",
+            "None.", [],
+        ))
+    else:
+        gates.append(_gate(
+            "ISO5363_WALKING_RACA_TESTS", "Walking RACA Test Methods", "ISO 5363:2024",
+            "FAIL", "MAJOR",
+            f"joint_positional_error_deg={pos_err}, actuated_cycles={act_cyc}, support_cycles={sup_cyc}.",
+            "Missing ISO 5363:2024 joint positional accuracy (<= 2.0 deg) or 10^6-cycle actuated/support durability evidence.",
+            [
+                "Execute ISO 5363:2024 positional accuracy test verifying joint tracking error <= 2.0 deg.",
+                "Complete >= 1,000,000-cycle durability tests for both actuated applied parts and human support frames/straps.",
+            ],
+        ))
+
+    # 18. BIOMECH_CUFF_PINCH_ACOUSTIC
+    sus_kpa = biomech_if.get("sustained_cuff_pressure_kpa")
+    gap_mm = biomech_if.get("min_exposed_moving_gap_mm")
+    rot_guarded = bool(biomech_if.get("rotating_joints_guarded", False))
+    noise_dba = biomech_if.get("acoustic_noise_dba")
+    cuff_ok = isinstance(sus_kpa, (int, float)) and float(sus_kpa) <= 4.27
+    gap_ok = isinstance(gap_mm, (int, float)) and (float(gap_mm) < 4.0 or float(gap_mm) >= 25.0)
+    noise_pass = isinstance(noise_dba, (int, float)) and float(noise_dba) <= 65.0
+    noise_warn = isinstance(noise_dba, (int, float)) and 65.0 < float(noise_dba) <= 80.0
+    if cuff_ok and gap_ok and rot_guarded and noise_pass:
+        gates.append(_gate(
+            "BIOMECH_CUFF_PINCH_ACOUSTIC", "Biomechanical & Acoustic Safety", "IEC 80601-2-78 / ISO 13854 / IEC 60601-1 Cl. 9.6.2",
+            "PASS", "CRITICAL",
+            f"cuff={sus_kpa} kPa (<= 4.27), gap={gap_mm} mm, guarded={rot_guarded}, noise={noise_dba} dB(A).",
+            "None.", [],
+        ))
+    elif cuff_ok and gap_ok and rot_guarded and noise_warn:
+        gates.append(_gate(
+            "BIOMECH_CUFF_PINCH_ACOUSTIC", "Biomechanical & Acoustic Safety", "IEC 80601-2-78 / ISO 13854 / IEC 60601-1 Cl. 9.6.2",
+            "PARTIAL", "MAJOR",
+            f"cuff={sus_kpa} kPa, gap={gap_mm} mm, guarded={rot_guarded}, noise={noise_dba} dB(A) (65–80 dB(A) warning band).",
+            "Acoustic emission exceeds comfortable 65 dB(A) target.",
+            ["Reduce gearbox/PWM acoustic noise below 65 dB(A) at 1 m (e.g., > 20 kHz PWM, acoustic damping)."],
+        ))
+    else:
+        gates.append(_gate(
+            "BIOMECH_CUFF_PINCH_ACOUSTIC", "Biomechanical & Acoustic Safety", "IEC 80601-2-78 / ISO 13854 / IEC 60601-1 Cl. 9.6.2",
+            "FAIL", "CRITICAL",
+            f"sustained_cuff_kpa={sus_kpa}, min_exposed_gap_mm={gap_mm}, rotating_joints_guarded={rot_guarded}, acoustic_noise_dba={noise_dba}.",
+            "Missing or violated cuff capillary-closing limit (<= 4.27 kPa / 32 mmHg), ISO 13854 finger-crush gap safety, or acoustic limit.",
+            [
+                "Enlarge cuff contact area to keep sustained skin interface pressure <= 4.27 kPa (32 mmHg).",
+                "Eliminate exposed moving gaps in the ISO 13854 [4.0, 25.0) mm crush zone and guard all rotating joints.",
+                "Verify acoustic noise emission <= 65 dB(A) at 1 m (fail above 80 dB(A)).",
+            ],
+        ))
+
+    # 19. FUNC_SAFETY_ISO13849_STO
+    pl_rank = {"none": 0, "a": 1, "b": 2, "c": 3, "d": 4, "e": 5}
+    pl_tok = str(sto_spec.get("performance_level") or "none").strip().lower().replace("pl", "").strip()
+    cat_num = int(sto_spec.get("iso13849_category") or 0)
+    sto_ch = int(sto_spec.get("sto_channels") or 0)
+    wd_ms = sto_spec.get("hardware_watchdog_ms")
+    es_ms = sto_spec.get("estop_latency_ms")
+    sto_ok = (
+        pl_rank.get(pl_tok, 0) >= pl_rank["d"]
+        and cat_num >= 3
+        and sto_ch >= 2
+        and isinstance(wd_ms, (int, float)) and float(wd_ms) <= 10.0
+        and isinstance(es_ms, (int, float)) and float(es_ms) < 50.0
+    )
+    if sto_ok:
+        gates.append(_gate(
+            "FUNC_SAFETY_ISO13849_STO", "Functional Safety (SRP/CS)", "ISO 13849-1:2023 / IEC 61800-5-2",
+            "PASS", "CRITICAL",
+            f"PL {pl_tok} / Cat. {cat_num}, {sto_ch}-ch STO, watchdog={wd_ms} ms, E-Stop={es_ms} ms.",
+            "None.", [],
+        ))
+    else:
+        gates.append(_gate(
+            "FUNC_SAFETY_ISO13849_STO", "Functional Safety (SRP/CS)", "ISO 13849-1:2023 / IEC 61800-5-2",
+            "FAIL", "CRITICAL",
+            f"PL={pl_tok}, Cat={cat_num}, sto_channels={sto_ch}, watchdog_ms={wd_ms}, estop_latency_ms={es_ms}.",
+            "Missing ISO 13849-1 PL d / Cat. 3 dual-channel hardware STO, independent watchdog (<= 10 ms), or E-Stop (< 50 ms) evidence.",
+            [
+                "Implement dual-channel hardware STO meeting ISO 13849-1:2023 PL d / Cat. 3 independent of MCU firmware.",
+                "Add hardware watchdog (<= 10 ms) and verify dual-channel NC E-Stop de-energization < 50 ms.",
+            ],
+        ))
+
+    # 20. STRUCTURAL_ANTI3DP_PREHUMAN
+    sg = vv.get("structural_gate") or {}
+    sg_checks = sg.get("checks") or {}
+    uses_3dp = bool(fatigue.get("uses_3dp_thermoplastic_load_bearing", sg.get("uses_3dp_thermoplastic_load_bearing", False)))
+    sf_static = fatigue.get("static_sf_at_2p5bw", sg.get("min_static_sf"))
+    sf_fat = fatigue.get("fatigue_sf_1e7", sg.get("min_fatigue_1e7_sf"))
+    fea_done = bool(fatigue.get("fea_3d_completed") or sg_checks.get("fea_3d_completed_ok"))
+    dummy_done = bool(fatigue.get("dummy_static_2p5bw_passed") or sg_checks.get("dummy_static_2p5bw_ok"))
+    sg_ok = (
+        not uses_3dp
+        and isinstance(sf_static, (int, float)) and float(sf_static) >= 2.5
+        and isinstance(sf_fat, (int, float)) and float(sf_fat) >= 1.5
+        and fea_done
+        and dummy_done
+    )
+    if sg_ok:
+        gates.append(_gate(
+            "STRUCTURAL_ANTI3DP_PREHUMAN", "Structural Pre-Human Gate", "IEC 80601-2-78 / ISO 5363:2024",
+            "PASS", "CRITICAL",
+            f"no_3dp=True, static_sf={sf_static} (>= 2.5), fatigue_1e7_sf={sf_fat} (>= 1.5), 3D FEA & 2.5xBW dummy PASS.",
+            "None.", [],
+        ))
+    else:
+        gates.append(_gate(
+            "STRUCTURAL_ANTI3DP_PREHUMAN", "Structural Pre-Human Gate", "IEC 80601-2-78 / ISO 5363:2024",
+            "FAIL", "CRITICAL",
+            f"uses_3dp={uses_3dp}, static_sf={sf_static}, fatigue_1e7_sf={sf_fat}, fea_3d={fea_done}, dummy_2p5bw={dummy_done}.",
+            "Primary load-bearing structural gate failed or lacks 3D FEA / 2.5xBW dummy proof-load verification (3DP thermoplastics banned in load paths).",
+            [
+                "Eliminate any 3D-printed thermoplastic (PLA/PETG/ABS/FDM) from primary load-bearing frames and brackets.",
+                "Verify SF_static >= 2.5 at 2.5xBW, notched 10^7-cycle SF_fatigue >= 1.5, native 3D FEA, and physical 2.5xBW dummy test.",
+            ],
+        ))
+
     pass_count = sum(1 for g in gates if g["status"] == "PASS")
     partial_count = sum(1 for g in gates if g["status"] == "PARTIAL")
     fail_count = sum(1 for g in gates if g["status"] == "FAIL")
@@ -703,7 +841,7 @@ def render_markdown_report(audit: dict[str, Any], title: str = "Medical Device C
         f"| **Open Gaps by Severity** | CRITICAL `{s['open_critical_gaps']}` · MAJOR `{s['open_major_gaps']}` · MINOR `{s['open_minor_gaps']}` |",
         f"| **Submission Ready?** | `{'YES' if s['submission_ready'] else 'NO — remediate CRITICAL/MAJOR gaps first'}` |",
         "",
-        "## 16-Gate Compliance Matrix",
+        f"## {s['total_gates']}-Gate Compliance Matrix",
         "",
         "| Gate | Domain | Standard | Status | Severity | Observed Evidence |",
         "| :--- | :--- | :--- | :---: | :---: | :--- |",
@@ -716,7 +854,7 @@ def render_markdown_report(audit: dict[str, Any], title: str = "Medical Device C
 
     lines.extend(["", "## Prioritized Design Modification Plan", ""])
     if not audit["prioritized_remediation_plan"]:
-        lines.append("All 16 gates passed.")
+        lines.append(f"All {s['total_gates']} gates passed.")
     else:
         for item in audit["prioritized_remediation_plan"]:
             lines.append(
@@ -807,6 +945,34 @@ def _demo_profiles() -> dict[str, Any]:
             "supervision_level_labeled": True,
         },
         "clinical_protocol": {"irb_ind_ide_approved": True, "endpoints_defined": True},
+        "iso5363_tests": {
+            "joint_positional_error_deg": 1.2,
+            "actuated_part_durability_cycles": 1_200_000,
+            "support_system_durability_cycles": 1_200_000,
+        },
+        "biomech_interface": {
+            "sustained_cuff_pressure_kpa": 3.4,
+            "min_exposed_moving_gap_mm": 2.0,
+            "rotating_joints_guarded": True,
+            "acoustic_noise_dba": 58.0,
+        },
+        "functional_safety_sto": {
+            "performance_level": "d",
+            "iso13849_category": 3,
+            "sto_channels": 2,
+            "hardware_watchdog_ms": 5.0,
+            "estop_latency_ms": 22.0,
+        },
+        "mech_fatigue": {
+            "cycles_completed": 1_200_000,
+            "mechanical_hard_stops_verified": True,
+            "manual_egress_time_s": 22.0,
+            "uses_3dp_thermoplastic_load_bearing": False,
+            "static_sf_at_2p5bw": 3.15,
+            "fatigue_sf_1e7": 2.02,
+            "fea_3d_completed": True,
+            "dummy_static_2p5bw_passed": True,
+        },
     }
 
     return {
