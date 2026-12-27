@@ -45,6 +45,13 @@ uv run --with mujoco python3 skills/gait-robot-interactive-simulator/scripts/muj
 | 입각기 고관절 신전 (`stance_hip_ext_deg`) | **`≤ -2.0°`** | 후방 신전 없는 제자리 걷기 |
 | 체간 최대 기울기 (`max_tilt_deg`) | **`≤ 12.0°`**, **`fell == False`** | 상체 전/측방 흔들림·낙상 |
 
+### 2.2 실물리 검증에서 학습한 5대 필수 체크 (`Rev 6.1–6.4`, [`docs/15`](../../../docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md))
+1. **`135.30 kg` 풀로드 & 실시간 PMSM FOC 텔레메트리:** Winter (2009) `100 kg` 환자 + `35.30 kg` Rev 6.1 로봇으로 `compute_pmsm_foc_bus_telemetry()` 및 `audit_electromechanical_motor_telemetry()`를 통과해야 합니다(`clinical_24_1`: `520.9 W`, `Iq_pk=47.4 A`, `SVPWM=64.0%`, `V_bus=44.5–48.01 V`, `1.88 h`).
+2. **3단계 측방 흔들림 한계 분리 & 현실적 트레드밀 모델링:** `audit_coronal_perturbation_stress()`로 `EXO` 단독(`≤70 N`), `CrutchUI-2L` 목발 보조(`+260 N @ 4.8°`), `PEL-126` 천장 BWS(`+220 N @ 23.4°` 캐치)를 분리 검증하고, 트레드밀은 투명 `Z=0` 물리 평면 + `Z=-0.15 m` 고정 병원 바닥 + 후방 오프셋 갠트리로 구성해 매몰/슬라이딩을 방지합니다.
+3. **인체치수 자동 연동 & `foot_scale` ZMP 발끝 마진 + 4대 질환 Before/After:** `compute_anthropometric_control_params()`로 `L_thigh`/`L_shank`/`foot_toe`/`ankle_h`/`y_hip`/`ω₀`를 자동 연동하며(EU 41 미보정 발끝 마진 `−0.2 mm` 전도 방지), `audit_before_after_disorder_correction()`으로 미착용(`NO ROBOT`) 대비 착용(`+EXO`) 개선을 정량 입증합니다.
+4. **단위 토크 펄스 부호 실측:** 새 MJCF 모델은 게인 튜닝 전에 `+50 Nm` 펄스로 조인트 부호(`hip_pitch`, `hip_roll`, `knee_pitch`)를 실측 확인합니다.
+5. **고해상도 컨택트 시트 시각 검수:** 모든 차트, 대시보드 테이블, 3D 렌더, GIF는 반드시 컨택트 시트를 열어 잘림·겹침·부유 부품이 없는지 육안 확인한 뒤 커밋합니다.
+
 ---
 
 ## 3. 공식 플러그인 & ROS 2 Gazebo 연계

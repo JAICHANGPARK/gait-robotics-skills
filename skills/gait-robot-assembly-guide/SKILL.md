@@ -16,7 +16,7 @@ Reusable manufacturing runbook that turns structured CAD BOMs (`manufacturing_bo
 ## 1. Five-Step Assembly Guide Workflow
 
 1. **BOM / eBOM Ingestion & Kitting Verification**
-   - Ingest exact part numbers, quantities, materials, processes, and torques from `manufacturing_bom.csv` (`GaitLite-W1`, 51 rows / 146 pcs) or `master_assembly_ebom.json` (`12-DOF Clinical Exoskeleton`, 7 modules / 157 PNs / 1,981 pcs).
+   - Ingest exact part numbers, quantities, materials, processes, and torques from `manufacturing_bom.csv` (`GaitLite-W1`, 51 rows / 146 pcs) or `master_assembly_ebom.json` (`12-DOF Clinical Exoskeleton`, 7 modules / `160 PNs` / `1,993 pcs` / `35.30 kg` Rev 6.1).
    - Never drop fasteners, shims, seals, or isolation sleeves from the kitting table.
 
 2. **Sub-Assembly DAG & Poka-Yoke Ordering**
@@ -54,6 +54,7 @@ Reusable manufacturing runbook that turns structured CAD BOMs (`manufacturing_bo
 - [ ] **PCBA & Battery-in-Hardware Integration Drawings:** Never show mechanical shells alone — explicitly draw (via real OpenCASCADE B-Rep HLR where available) how each PCB AND battery pack (`15S4P LiFePO4` / `6S1P 21700` + BMS + quick-swap rails/pogo dock) mounts inside its housing (brass inserts/standoffs, M2.5/M3 torque + Loctite 243, TIM pad squeeze %, Poka-Yoke alignment pins, Star-GND/EMI gaskets, RF keepout windows, encoder magnet air-gap, heatsink/fan duct & internal mated connectors).
 
 - [ ] **100% BOM Reconciliation:** `bom_coverage_pct == 100.0`, `missing_parts == []`, `unknown_parts == []`, `qty_mismatches == []`.
+- [ ] **Unique Part-Number Collision Check & Spine Load-Path Sign-Off:** Enforce `DUP_PNS == {}` before generating traveler sheets (preventing cross-module clashes such as `PEL-121/122` vs `PEL-125/126`) and explicitly verify `PEL-125/126` handles/D-rings bolt directly into the `PEL-101` aluminum spine via internal tie-bars/gussets (never plastic shells). See [docs/15](../../docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md).
 - [ ] **Acyclic Sub-Assembly DAG:** Kahn's topological sort succeeds with zero missing `depends_on` references.
 - [ ] **Safety Invariants Green:** `galvanic_before_cfrp_bolt`, `battery_last`, `esd_on_pcba`, and `torque_within_iso` all report `true`.
 - [ ] **Traceable Sign-Offs:** Every step includes tools, torque/retention spec, Poka-Yoke check, QC criterion, duration estimate, and operator/QC initials slot.

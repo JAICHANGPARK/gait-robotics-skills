@@ -40,6 +40,7 @@ Mechanical drivetrain engineering runbook completing the **18-skill full-stack s
 - [references/02-custom-motor-fabrication-and-assembly-blueprint.md](./references/02-custom-motor-fabrication-and-assembly-blueprint.md) — Step-by-step hollow-shaft BLDC/QDD fabrication, VPI, magnet bonding, bearing press-fit, non-magnetic shim safety, and EOL Hi-Pot QC.
 - [references/03-cots-motors-drivers-and-compatibility-matrix.md](./references/03-cots-motors-drivers-and-compatibility-matrix.md) — Verified COTS motor/driver datasheets & 8-gate compatibility matrix.
 - Deep physics companion: [docs/06-electric-motor-and-driver-physics-research.md](../../docs/06-electric-motor-and-driver-physics-research.md).
+- Full-load `135.30 kg` sizing catch & lessons: [docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md](../../docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md).
 
 ## 3. Executable Scripts
 
@@ -58,4 +59,5 @@ All scripts use **Python 3 standard library only**.
 - [ ] **Magnet Insertion Safety:** Use **non-magnetic brass/Mylar feeler shims** around `0.5–0.8 mm` airgap during rotor insertion to prevent pinch injuries and magnet chipping.
 - [ ] **Zero Double-Driver Conflict:** Never wire an external FOC controller (`ODrive`/`moteus`/`VESC`) directly onto an integrated-driver actuator (`AK80-9`).
 - [ ] **Clinical STO & Holding Brake:** Complete-SCI/clinical joints mandate hardware STO (`SIL-3`/`PLe` or dual-channel hardwired `EN_GATE` cutoff) plus `24 V` holding brake.
+- [ ] **Full-Load `135.30 kg` Dynamic FOC Winding & Gear-Ratio Gate:** Never size `100 kg` complete-SCI actuators from static torque alone (`qdd_9p75` `9.75:1 / 0.276 Ω` failed dynamic gait at `3,738 W · 102.4 A · 151.5% SVPWM · 37.5 V`). Verify `clinical_24_1` (`24:1 / 20:1, 0.14–0.18 Ω`) class keeps `Iq_pk ≤ 65 A`, `SVPWM < 80%`, `V_bus ≥ 44 V`, and runtime `≥ 1.8 h`.
 - [ ] **Prototyping Disclaimer:** All specs, SOPs, and SVG blueprints are for **education, research, simulation, and prototyping**—confirm final catalog ratings with THK/CubeMars/Maxon/TQ/Kollmorgen/Elmo prior to human trials.

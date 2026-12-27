@@ -93,6 +93,7 @@ Load only the reference file needed for the current task:
 - [references/12-imu-attitude-alignment-and-motion-compensation.md](./references/12-imu-attitude-alignment-and-motion-compensation.md) — PCB/IMU mounting alignment (`R_sb`), shock-gated Madgwick quaternion filter (`2–4 g` heel-strike gating), online gyro bias + stance ZUPT, and trunk-tilt restoring torque.
 - [references/13-gait-odometry-speed-stride-and-cadence-estimation.md](./references/13-gait-odometry-speed-stride-and-cadence-estimation.md) — Stance-foot 2-link FK odometry + Foot-IMU ZUPT linear-detrend INS fusion, false-step rejection, Robinson step-length SI, and automated `10MWT`/`6MWT`.
 - [references/14-clinical-fsm-turning-recovery-and-clonus.md](./references/14-clinical-fsm-turning-recovery-and-clonus.md) — Clinical Master FSM priority arbiter, curved/pivot turning & backward stepping, trip/slip/fall recovery (extending foot-drag clearance), `6.5 Hz` clonus notch + sEMG `MDF` fatigue AAN, online ICP replanning, treadmill/BWS adapter & anthropometry propagation.
+- [../../docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md](../../docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md) — Peer-reviewed SCI complete/incomplete body-weight & BMI research, `135.30 kg` full-load model, FDA exoskeleton caps, and 12 hard-won Rev 1.0–6.4 engineering lessons.
 
 ## 4. Executable Verification Scripts
 
@@ -135,6 +136,9 @@ Before finalizing any generated gait-robotics controller or algorithm, verify:
 - [ ] **Watchdog & Safe Fallback:** Timeout `< 5–10 ms` (at 1 kHz) triggers safe viscous damping (complete SCI) or compliant release (incomplete paralysis/soft exo).
 - [ ] **Overspeed & Spasticity Handling:** Velocity-dependent damping prevents runaway motion; sudden torque spikes trigger compliant release rather than rigid fighting.
 - [ ] **Unit & Sign Verification:** Angles in `rad` inside controllers (convert `deg` only at UI boundary), ISB flexion-positive consistency, verified against `scripts/test_algorithms.py`.
+- [ ] **Foot-Size ZMP Toe-Margin Scaling:** Never hardcode anterior CoM advance across foot sizes (`EU 35–46`). Scale by `foot_scale = foot_toe / 0.213` and `adv_scale` to maintain `≥ 15 mm · foot_scale` anterior toe margin (unscaled EU 41 `265 mm` foot overshoots the toe edge at `−0.2 mm`).
+- [ ] **Empirical Torque-Sign Pulse, `mass_scale ≥ 0.65` & Stoop Compensation:** Verify MJCF actuator torque signs via a `+50 Nm` pulse before tuning gains; allow mass-proportional gain scaling down to `0.65` for bare/light patients (`75 kg` vs `102.2 kg` baseline); apply `stoop_back = 0.14 · max(0, pitch_des - 0.035)` for stooped gaits (Parkinson's/sarcopenia).
+- [ ] **3-Tier Coronal Sway Physical Realism:** Never hide single-stance foot-ZMP limits (`~60–70 N` unassisted). Report separate protection tiers (`EXO` alone, `CrutchUI-2L ≤ 125 N`, `PEL-126` ceiling BWS catch) and deadzone-gate lateral Capture-Step & DOB trim to prevent nominal-gait fighting oscillations.
 - [ ] **Regulatory Scope Note:** Clearly state that code is for research/simulation/prototyping and requires HIL testing and IEC 80601-2-78 conformity prior to human clinical use.
 
 ## 6. Ecosystem Co-Design

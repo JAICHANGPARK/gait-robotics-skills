@@ -93,7 +93,7 @@ flowchart TD
 | 7 | [`gait-robot-electrical-system-harness`](../skills/gait-robot-electrical-system-harness/SKILL.md) | 배터리·AWG 하네스·**100kg+ 코디자이너**·**케이블 화재/`I²t` 검증** | 4종 로봇 + 45–130 kg 전장부 | 5 | 22 |
 | 8 | [`gait-robot-lightweight-daily-wearable`](../skills/gait-robot-lightweight-daily-wearable/SKILL.md) | `< 3 kg` 보우덴/소프트·최소 센서 UX | 일상 보행보조·파킨슨·노인 | 4 | 11 |
 | 9 | [`gait-robot-validation-regulatory`](../skills/gait-robot-validation-regulatory/SKILL.md) | HIL·ISO 14971 FMEA·규제·MCID 임상 | 인허가·임상시험 전 게이트 | 2 | 4 |
-| 10 | [`gait-robot-interactive-simulator`](../skills/gait-robot-interactive-simulator/SKILL.md) | 오프라인 HTML5 웹·MuJoCo 3D 검증 | 6대 보행장애·완전마비 시각화/외란 | 4 | 27 |
+| 10 | [`gait-robot-interactive-simulator`](../skills/gait-robot-interactive-simulator/SKILL.md) | 오프라인 HTML5 웹·MuJoCo 3D·**측방 스트레스/FOC 텔레메트리/신체치수 ZMP·Before/After 게이트(`docs/15`)** | 6대 보행장애·완전마비 시각화/외란 | 4 | 31 |
 | 11 | [`gait-robot-ai-llm-integration`](../skills/gait-robot-ai-llm-integration/SKILL.md) | 3계층 Edge AI/LLM·가드레일·리포트 | 의도/FOG/비전/음성 코파일럿/SOAP | 2 | 5 |
 | 12 | [`gait-robot-vision-perception`](../skills/gait-robot-vision-perception/SKILL.md) | 카메라·깊이 비전·지형/장애물 인식 | RGB-D/스테레오/ToF, 계단/경사/프라이버시 | 2 | 5 |
 | 13 | [`gait-robot-rl-sim2real`](../skills/gait-robot-rl-sim2real/SKILL.md) | Sim-to-Real RL·DR·HOCBF 안전 실드 | 잔차 정책, NaN/워치독, C++20/C99 MLP | 2 | 3 |
@@ -212,12 +212,12 @@ flowchart TD
 
 ### 4.10 Skill 10 — `gait-robot-interactive-simulator`
 - **진입 문서:** [`skills/gait-robot-interactive-simulator/SKILL.md`](../skills/gait-robot-interactive-simulator/SKILL.md)
-- **트리거 및 범위:** 외부 CDN 없는 단일 오프라인 HTML5 Canvas 60 FPS 보행 시뮬레이터 생성 + MuJoCo 3D 강체 접촉/stdlib 1 kHz 폴백 4대 시나리오(`flat_walk`, `push_perturbation`, `estop_fault`, `sensor_dropout`) 검증기.
+- **트리거 및 범위:** 외부 CDN 없는 단일 오프라인 HTML5 Canvas 60 FPS 보행 시뮬레이터 생성 + MuJoCo 3D 강체 접촉/stdlib 1 kHz 폴백 시나리오(`flat_walk`, `push_perturbation`, `asymmetric_weight_shift`, `estop_fault`, `sensor_dropout`) + **6대 순수 stdlib 감사/텔레메트리 게이트**(`audit_clinical_gait_naturalness`, `audit_coronal_perturbation_stress`, `compute_pmsm_foc_bus_telemetry`, `audit_electromechanical_motor_telemetry`, `compute_anthropometric_control_params`, `audit_before_after_disorder_correction`, 상세 교훈: [`docs/15`](../docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md)).
 - **주요 입력:** `--disorder` (6대 보행장애), `--out` (HTML 경로), `--mode`, `--dof-mode`, `--mjcf`, `--scenario`, `--dry-run`.
-- **주요 출력:** 오프라인 인터랙티브 `.html` 시뮬레이터(JSON 설정 내보내기 내장) 및 4대 시나리오/MJCF XML 검증 JSON 리포트.
-- **레퍼런스 (2종):** [`01-interactive-web-and-kinematic-simulation.md`](../skills/gait-robot-interactive-simulator/references/01-interactive-web-and-kinematic-simulation.md), [`02-mujoco-gazebo-3d-contact-simulation.md`](../skills/gait-robot-interactive-simulator/references/02-mujoco-gazebo-3d-contact-simulation.md)
+- **주요 출력:** 오프라인 인터랙티브 `.html` 시뮬레이터(JSON 설정 내보내기 내장) 및 5대 시나리오/MJCF XML·신체치수 ZMP·FOC 텔레메트리·Before/After 검증 JSON 리포트.
+- **레퍼런스 (3종):** [`01-interactive-web-and-kinematic-simulation.md`](../skills/gait-robot-interactive-simulator/references/01-interactive-web-and-kinematic-simulation.md), [`02-mujoco-gazebo-3d-contact-simulation.md`](../skills/gait-robot-interactive-simulator/references/02-mujoco-gazebo-3d-contact-simulation.md), [`03-claude-3d-builds-cad-try-build-workflow.md`](../skills/gait-robot-interactive-simulator/references/03-claude-3d-builds-cad-try-build-workflow.md)
 - **실행 스크립트:** [`generate_web_gait_simulator.py`](../skills/gait-robot-interactive-simulator/scripts/generate_web_gait_simulator.py), [`mujoco_gait_sim.py`](../skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py)
-- **검증 테스트:** [`test_simulator.py`](../skills/gait-robot-interactive-simulator/scripts/test_simulator.py) (3 Py)
+- **검증 테스트:** [`test_simulator.py`](../skills/gait-robot-interactive-simulator/scripts/test_simulator.py) (7 Py)
 
 ### 4.11 Skill 11 — `gait-robot-ai-llm-integration`
 - **진입 문서:** [`skills/gait-robot-ai-llm-integration/SKILL.md`](../skills/gait-robot-ai-llm-integration/SKILL.md)
