@@ -1,9 +1,19 @@
 {
+  "physics_model": "Collared mjEQ_WELD (solref=0.012..0.036, solimp=0.92..0.72) + Yandell (2017) strap-slack torque-transfer attenuation (100%..25%)",
+  "no_robot_baseline": {
+    "key": "NO_ROBOT_BARE_SCI",
+    "distance_m": 1.76,
+    "mean_pelvis_z_m": 0.592,
+    "max_r_foot_clr_cm": 3.2,
+    "toe_drag_swing_pct": 100.0,
+    "mean_grf_pct_bw": 9.5
+  },
   "sweep": [
     {
       "key": "TIGHT_CLINICAL",
       "solref": 0.012,
       "solimp": 0.92,
+      "torque_eff_pct": 100.0,
       "distance_m": 2.07,
       "avg_speed_ms": 0.23,
       "mean_pelvis_z_m": 0.929,
@@ -24,16 +34,17 @@
     },
     {
       "key": "SLIGHT_LOOSE",
-      "solref": 0.035,
-      "solimp": 0.8,
-      "distance_m": 1.21,
-      "avg_speed_ms": 0.135,
-      "mean_pelvis_z_m": 0.906,
-      "max_r_foot_clr_cm": 9.3,
-      "toe_drag_swing_pct": 28.5,
-      "max_foot_cuff_drift_mm": 151.9,
-      "max_shank_cuff_drift_mm": 76.3,
-      "mean_grf_pct_bw": 55.8,
+      "solref": 0.018,
+      "solimp": 0.88,
+      "torque_eff_pct": 78.0,
+      "distance_m": 1.76,
+      "avg_speed_ms": 0.195,
+      "mean_pelvis_z_m": 0.921,
+      "max_r_foot_clr_cm": 7.9,
+      "toe_drag_swing_pct": 20.5,
+      "max_foot_cuff_drift_mm": 29.5,
+      "max_shank_cuff_drift_mm": 28.5,
+      "mean_grf_pct_bw": 63.7,
       "cuff_gate": {
         "passed": false,
         "checks": {
@@ -48,16 +59,69 @@
     },
     {
       "key": "MODERATE_LOOSE",
-      "solref": 0.06,
-      "solimp": 0.65,
-      "distance_m": 1.03,
-      "avg_speed_ms": 0.114,
-      "mean_pelvis_z_m": 0.9,
-      "max_r_foot_clr_cm": 9.0,
-      "toe_drag_swing_pct": 42.4,
-      "max_foot_cuff_drift_mm": 425.7,
-      "max_shank_cuff_drift_mm": 164.5,
-      "mean_grf_pct_bw": 53.3,
+      "solref": 0.024,
+      "solimp": 0.84,
+      "torque_eff_pct": 58.0,
+      "distance_m": 1.35,
+      "avg_speed_ms": 0.149,
+      "mean_pelvis_z_m": 0.913,
+      "max_r_foot_clr_cm": 4.9,
+      "toe_drag_swing_pct": 52.6,
+      "max_foot_cuff_drift_mm": 66.3,
+      "max_shank_cuff_drift_mm": 42.5,
+      "mean_grf_pct_bw": 59.7,
+      "cuff_gate": {
+        "passed": false,
+        "checks": {
+          "clearance_safe_ok": false,
+          "low_toe_drag_ok": true,
+          "cuff_drift_ok": false
+        },
+        "failed_checks": [
+          "clearance_safe_ok",
+          "cuff_drift_ok"
+        ]
+      }
+    },
+    {
+      "key": "LOOSE_DRAG",
+      "solref": 0.03,
+      "solimp": 0.78,
+      "torque_eff_pct": 40.0,
+      "distance_m": 1.2,
+      "avg_speed_ms": 0.134,
+      "mean_pelvis_z_m": 0.897,
+      "max_r_foot_clr_cm": 8.9,
+      "toe_drag_swing_pct": 57.3,
+      "max_foot_cuff_drift_mm": 66.9,
+      "max_shank_cuff_drift_mm": 72.1,
+      "mean_grf_pct_bw": 52.0,
+      "cuff_gate": {
+        "passed": false,
+        "checks": {
+          "clearance_safe_ok": true,
+          "low_toe_drag_ok": false,
+          "cuff_drift_ok": false
+        },
+        "failed_checks": [
+          "low_toe_drag_ok",
+          "cuff_drift_ok"
+        ]
+      }
+    },
+    {
+      "key": "VERY_LOOSE_SLIP",
+      "solref": 0.036,
+      "solimp": 0.72,
+      "torque_eff_pct": 25.0,
+      "distance_m": 1.3,
+      "avg_speed_ms": 0.144,
+      "mean_pelvis_z_m": 0.856,
+      "max_r_foot_clr_cm": 7.7,
+      "toe_drag_swing_pct": 32.1,
+      "max_foot_cuff_drift_mm": 48.9,
+      "max_shank_cuff_drift_mm": 90.9,
+      "mean_grf_pct_bw": 31.4,
       "cuff_gate": {
         "passed": false,
         "checks": {
@@ -69,57 +133,6 @@
           "cuff_drift_ok"
         ]
       }
-    },
-    {
-      "key": "LOOSE_DRAG",
-      "solref": 0.095,
-      "solimp": 0.45,
-      "distance_m": 1.75,
-      "avg_speed_ms": 0.194,
-      "mean_pelvis_z_m": 0.878,
-      "max_r_foot_clr_cm": 3.3,
-      "toe_drag_swing_pct": 80.2,
-      "max_foot_cuff_drift_mm": 604.4,
-      "max_shank_cuff_drift_mm": 295.8,
-      "mean_grf_pct_bw": 42.2,
-      "cuff_gate": {
-        "passed": false,
-        "checks": {
-          "clearance_safe_ok": false,
-          "low_toe_drag_ok": false,
-          "cuff_drift_ok": false
-        },
-        "failed_checks": [
-          "clearance_safe_ok",
-          "low_toe_drag_ok",
-          "cuff_drift_ok"
-        ]
-      }
-    },
-    {
-      "key": "VERY_LOOSE_SLIP",
-      "solref": 0.145,
-      "solimp": 0.28,
-      "distance_m": 1.64,
-      "avg_speed_ms": 0.182,
-      "mean_pelvis_z_m": 0.864,
-      "max_r_foot_clr_cm": 7.7,
-      "toe_drag_swing_pct": 55.4,
-      "max_foot_cuff_drift_mm": 650.6,
-      "max_shank_cuff_drift_mm": 281.0,
-      "mean_grf_pct_bw": 35.2,
-      "cuff_gate": {
-        "passed": false,
-        "checks": {
-          "clearance_safe_ok": true,
-          "low_toe_drag_ok": false,
-          "cuff_drift_ok": false
-        },
-        "failed_checks": [
-          "low_toe_drag_ok",
-          "cuff_drift_ok"
-        ]
-      }
     }
   ],
   "gif": {
@@ -127,6 +140,6 @@
     "sheet_path": "/var/folders/5f/5cdjr19d76sf4j511p_vt90r0000gn/T/check_myosuite_cuff_tightness.png",
     "frames": 58,
     "duration_ms": 120,
-    "size_kb": 3420.2
+    "size_kb": 3854.3
   }
 }

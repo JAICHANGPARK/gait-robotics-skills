@@ -181,16 +181,16 @@
 </details>
 
 <details>
-<summary><strong>신규: <code>100 kg</code> 완전마비 토크 한계(<code>165/130/85</code> vs <code>200/180/110 M6</code>) &amp; 80-근육 커프 밀착도 스윕 (<code>docs/31</code>)</strong></summary>
+<summary><strong>신규: <code>100 kg</code> 완전마비 토크 한계(<code>NO ROBOT | 165 M5 | 200 M6</code>, Real B-Rep CAD) &amp; 80-근육 커프 밀착도 스윕 (<code>docs/31</code>)</strong></summary>
 
 <p align="center">
   <img src="assets/100kg_sci_torque_envelope_dashboard.png" alt="100 kg 완전마비 토크 한계 4패널 대시보드" width="840" /><br/>
-  <img src="assets/demo_100kg_sci_torque_envelope_stress_test.gif" alt="100 kg 완전마비 평지/기립/경사/계단 토크 한계 테스트 GIF" width="840" /><br/>
+  <img src="assets/demo_100kg_sci_torque_envelope_stress_test.gif" alt="100 kg 완전마비 3패널 토크 한계 테스트: NO ROBOT vs 165/130 M5 vs 200/180 M6" width="840" /><br/>
   <img src="assets/myosuite_80m_cuff_tightness_sweep_dashboard.png" alt="80근육 커프 밀착도 5단계 스윕 대시보드" width="840" /><br/>
-  <img src="assets/demo_myosuite_80m_tight_vs_loose_cuff.gif" alt="80근육 헐거운 커프 vs 밀착 커프(Boa) 비교 GIF" width="840" />
+  <img src="assets/demo_myosuite_80m_tight_vs_loose_cuff.gif" alt="80근육 3패널 커프 밀착 테스트: NO ROBOT vs 헐거운 커프 vs 밀착 커프(Boa)" width="840" />
 </p>
 
-<sub><strong>정직한 한계 결과 (<code>docs/31</code>):</strong> <code>100 kg</code> 평지 보행(<code>20% BWS</code>)은 양 체급 모두 <strong>PASS</strong>(<code>165 M5 SF 1.54</code> / <code>200 M6 SF 2.03</code>). 무보조 의자 기립·<code>16 cm</code> 계단은 단독 <strong>FAIL</strong>하며, <code>165/130/85 + 25% 목발 지지</code> 시 깔끔히 기립(<strong><code>0.56→0.954 m, H-sat 0.3%</code></strong>)합니다. 커프가 헐거우면 발 들림이 <strong><code>3.3 cm (스윙 80% 끌림)</code></strong>로 붕괴합니다.</sub>
+<sub><strong>3-패널 재검증 결과 (<code>docs/31</code>):</strong> 두 GIF 모두 <strong>왼쪽(1번)이 <code>NO ROBOT</code>(미착용)</strong>입니다. 실제 Rev 6.1 B-Rep CAD(<code>135.30 kg</code>) 기준 평지 보행·<code>8°</code> 경사로(<code>20% BWS</code>)는 양 체급 모두 <strong>PASS</strong>(<code>165 M5 SF 1.54</code> / <code>200 M6 SF 2.03</code>), 무보조 기립·<code>16 cm</code> 계단은 <code>200/180/110 (M6)</code>만 <strong>PASS</strong>하며 <code>165/130/85 (M5)</code>는 <code>+25%</code> 목발 / <code>+30%</code> 난간 보조 시 <strong>PASS</strong>합니다. 칼라 구속 커프 스윕(<code>14.6–90.9 mm</code> 슬립, 공중 분리 제거): <code>TIGHT_CLINICAL (Boa® 100%)</code>만 <strong>PASS</strong>(<code>9.8 cm, 14.6 mm, pelZ 0.929 m</code>)하며 느슨해지면 골반이 <code>0.856 m</code>로 처지고 GRF가 <code>67.4%→31.4% BW</code>로 급감합니다.</sub>
 
 </details>
 

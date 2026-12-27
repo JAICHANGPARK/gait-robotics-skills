@@ -25,10 +25,16 @@ class TestMyoSuiteCuffTightness(unittest.TestCase):
         for k in ("clearance_safe_ok", "low_toe_drag_ok", "cuff_drift_ok"):
             self.assertIn(k, bad["failed_checks"])
 
-    def test_sweep_levels_monotonic(self) -> None:
+    def test_sweep_levels_monotonic_and_collared(self) -> None:
         self.assertEqual(len(ct.CUFF_LEVELS), 5)
         srs = [lv["solref"] for lv in ct.CUFF_LEVELS]
         self.assertEqual(srs, sorted(srs))
+        # Guard against unrealistic mid-air ghost-detachment regression (was 0.145s / 650 mm)
+        self.assertLessEqual(max(srs), 0.040)
+        effs = [lv["torque_eff"] for lv in ct.CUFF_LEVELS]
+        self.assertEqual(effs, sorted(effs, reverse=True))
+        self.assertAlmostEqual(effs[0], 1.00, places=2)
+        self.assertLessEqual(effs[-1], 0.30)
 
 
 if __name__ == "__main__":

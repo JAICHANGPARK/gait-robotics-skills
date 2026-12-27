@@ -22,7 +22,6 @@ class Test100kgTorqueEnvelope(unittest.TestCase):
         t_m6 = te.compute_flange_bolt_slip_capacity(0.006, 6, 16.8, 58.0)
         self.assertAlmostEqual(t_m5, 254.8, delta=0.5)
         self.assertGreater(t_m6, 400.0)
-        # M6 gives SF >= 2.0 at 200 Nm peak hip load!
         self.assertGreaterEqual(t_m6 / 200.0, 2.0)
 
     def test_mjcf_mass_sum_135p3kg(self) -> None:
@@ -32,6 +31,15 @@ class Test100kgTorqueEnvelope(unittest.TestCase):
             self.assertIn('mass="14.80"', xml)
             self.assertIn('mass="8.05"', xml)
             self.assertIn('mass="3.25"', xml)
+
+    def test_no_robot_has_no_cad_and_robot_mounts_realcad(self) -> None:
+        self.assertIn("NO_ROBOT", te.TIERS)
+        xml_bare = te._build_135kg_mjcf("level_walk_100kg", "NO_ROBOT")
+        self.assertNotIn("realcad_", xml_bare)
+        if (te.DEFAULT_REALCAD_DIR / "realcad_pelvis_white.obj").exists():
+            xml_exo = te._build_135kg_mjcf("level_walk_100kg", "CURRENT_165")
+            self.assertIn("m_realcad_pelvis_white", xml_exo)
+            self.assertIn("m_realcad_right_thigh_carbon", xml_exo)
 
 
 if __name__ == "__main__":

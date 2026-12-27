@@ -181,16 +181,16 @@
 </details>
 
 <details>
-<summary><strong>NEW: <code>100 kg</code> SCI Torque Envelope (<code>165/130/85</code> vs <code>200/180/110 M6</code>) &amp; 80-Muscle Cuff Tightness Sweep (<code>docs/31</code>)</strong></summary>
+<summary><strong>NEW: <code>100 kg</code> SCI Torque Envelope (<code>NO ROBOT | 165 M5 | 200 M6</code>, Real B-Rep CAD) &amp; 80-Muscle Cuff Tightness Sweep (<code>docs/31</code>)</strong></summary>
 
 <p align="center">
   <img src="assets/100kg_sci_torque_envelope_dashboard.png" alt="100 kg Complete SCI Torque Envelope Dashboard" width="840" /><br/>
-  <img src="assets/demo_100kg_sci_torque_envelope_stress_test.gif" alt="100 kg Complete SCI Torque Stress Test: Level Walk, Sit-to-Stand, 8-deg Ramp, 16-cm Stair" width="840" /><br/>
+  <img src="assets/demo_100kg_sci_torque_envelope_stress_test.gif" alt="100 kg Complete SCI 3-Panel Torque Stress Test: NO ROBOT vs 165/130 (M5) vs 200/180 (M6)" width="840" /><br/>
   <img src="assets/myosuite_80m_cuff_tightness_sweep_dashboard.png" alt="MyoLegs 80-Muscle Cuff Tightness Sweep Dashboard" width="840" /><br/>
-  <img src="assets/demo_myosuite_80m_tight_vs_loose_cuff.gif" alt="MyoLegs 80-Muscle Loose/Slipping vs Tight Fitted Cuff GIF" width="840" />
+  <img src="assets/demo_myosuite_80m_tight_vs_loose_cuff.gif" alt="MyoLegs 80-Muscle 3-Panel Cuff Fit Test: NO ROBOT vs Loose Cuff vs Tight Fitted (Boa)" width="840" />
 </p>
 
-<sub><strong>Honest Limits (<code>docs/31</code>):</strong> <code>100 kg</code> Level Walk (<code>20% BWS</code>) <strong>PASS</strong> on both tiers (<code>165 M5 SF 1.54</code> / <code>200 M6 SF 2.03</code>). Unassisted <code>Sit-to-Stand</code> &amp; <code>16 cm Stair</code> <strong>FAIL</strong> without crutches/handrails; <code>165/130/85 + 25% crutch push</code> stands cleanly (<strong><code>0.56→0.954 m, H-sat 0.3%</code></strong>). Loose cuffs immediately lose <code>42%</code> distance and drop clearance to <strong><code>3.3 cm (80% toe-drag)</code></strong>.</sub>
+<sub><strong>3-Panel Verified Limits (<code>docs/31</code>):</strong> Both GIFs show <strong><code>1. NO ROBOT</code></strong> on the left. With real Rev 6.1 B-Rep CAD at <code>135.30 kg</code>: Level Walk (<code>20% BWS</code>) &amp; <code>8°</code> Ramp <strong>PASS</strong> on both tiers (<code>165 M5 SF 1.54</code> / <code>200 M6 SF 2.03</code>); unassisted <code>Sit-to-Stand</code> &amp; <code>16 cm Stair</code> <strong>PASS</strong> on <code>200/180/110 (M6)</code> while <code>165/130/85 (M5)</code> requires <code>+25%</code> crutch / <code>+30%</code> handrail assist. Collared cuff sweep (<code>14.6–90.9 mm</code> slip, zero mid-air detachment): only <code>TIGHT_CLINICAL (Boa® 100%)</code> passes (<code>9.8 cm, 14.6 mm, pelZ 0.929 m</code>); loose cuffs sag to <code>0.856 m</code> &amp; drop GRF <code>67.4%→31.4% BW</code>.</sub>
 
 </details>
 
