@@ -1,7 +1,7 @@
 {
   "anatomical": {
     "gif": {
-      "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_anatomical_musculoskeletal_phri.gif",
+      "path": "assets/demo_anatomical_musculoskeletal_phri.gif",
       "frames": 72,
       "duration_ms": 200,
       "size_kb": 4824.3
@@ -113,7 +113,7 @@
   },
   "gaitlite_w1": {
     "gif": {
-      "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_gaitlite_w1_mujoco_before_after.gif",
+      "path": "assets/demo_gaitlite_w1_mujoco_before_after.gif",
       "frames": 56,
       "duration_ms": 200,
       "size_kb": 3509.5
@@ -191,7 +191,7 @@
   },
   "incomplete_sci_and_cp_crouch": {
     "gif": {
-      "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_incomplete_sci_and_cp_crouch_before_after.gif",
+      "path": "assets/demo_incomplete_sci_and_cp_crouch_before_after.gif",
       "frames": 56,
       "duration_ms": 200,
       "size_kb": 3671.2
@@ -269,7 +269,7 @@
   },
   "four_disorders": {
     "gif": {
-      "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_disorder_before_after_exo.gif",
+      "path": "assets/demo_disorder_before_after_exo.gif",
       "frames": 96,
       "duration_ms": 200,
       "size_kb": 6156.5

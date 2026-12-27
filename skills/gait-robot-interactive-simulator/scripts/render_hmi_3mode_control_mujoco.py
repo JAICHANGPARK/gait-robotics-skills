@@ -671,7 +671,8 @@ def _compose_gif(
         r, c = divmod(i, 2)
         sheet.paste(im, (12 + c * (W_TOT + 12), 12 + r * (H_TOT + 12)))
     sheet.save(out_sheet, format="PNG")
-    return {"path": str(out_gif), "frames": len(flat_imgs), "duration_ms": duration_ms, "size_kb": round(out_gif.stat().st_size / 1024.0, 1)}
+    rel_gif = out_gif.resolve().relative_to(REPO_ROOT.resolve()).as_posix() if out_gif.resolve().is_relative_to(REPO_ROOT.resolve()) else out_gif.name
+    return {"path": rel_gif, "frames": len(flat_imgs), "duration_ms": duration_ms, "size_kb": round(out_gif.stat().st_size / 1024.0, 1)}
 
 
 def main(argv: Optional[List[str]] = None) -> int:

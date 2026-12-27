@@ -48,7 +48,7 @@
     }
   ],
   "gif": {
-    "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_hmi_3mode_operator_control.gif",
+    "path": "assets/demo_hmi_3mode_operator_control.gif",
     "frames": 101,
     "duration_ms": 250,
     "size_kb": 3932.3

@@ -431,7 +431,8 @@ def compose_gif(
     for k, pos in zip(idx4, [(0, 0), (W + 12, 0), (0, H + 12), (W + 12, H + 12)]):
         sheet.paste(out_frames[k], pos)
     sheet.save(out_sheet, format="PNG")
-    return {"path": str(out_gif), "frames": n, "duration_ms": duration_ms, "size_kb": round(out_gif.stat().st_size / 1024.0, 1)}
+    rel_gif = out_gif.resolve().relative_to(REPO_ROOT.resolve()).as_posix() if out_gif.resolve().is_relative_to(REPO_ROOT.resolve()) else out_gif.name
+    return {"path": rel_gif, "frames": n, "duration_ms": duration_ms, "size_kb": round(out_gif.stat().st_size / 1024.0, 1)}
 
 
 def main(argv: List[str] | None = None) -> int:

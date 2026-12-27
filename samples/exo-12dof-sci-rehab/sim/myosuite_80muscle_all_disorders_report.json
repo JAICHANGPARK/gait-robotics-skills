@@ -84,7 +84,7 @@
       }
     },
     "gif": {
-      "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_myosuite_80muscle_cosim.gif",
+      "path": "assets/demo_myosuite_80muscle_cosim.gif",
       "frames": 58,
       "duration_ms": 120,
       "size_kb": 3395.5
@@ -189,7 +189,7 @@
       }
     },
     "gif": {
-      "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_myosuite_80m_stroke_hemiplegia.gif",
+      "path": "assets/demo_myosuite_80m_stroke_hemiplegia.gif",
       "sheet_path": "/var/folders/5f/5cdjr19d76sf4j511p_vt90r0000gn/T/check_myosuite_stroke.png",
       "frames": 58,
       "duration_ms": 120,
@@ -295,7 +295,7 @@
       }
     },
     "gif": {
-      "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_myosuite_80m_cp_crouch.gif",
+      "path": "assets/demo_myosuite_80m_cp_crouch.gif",
       "sheet_path": "/var/folders/5f/5cdjr19d76sf4j511p_vt90r0000gn/T/check_myosuite_cp_crouch.png",
       "frames": 58,
       "duration_ms": 120,
@@ -401,7 +401,7 @@
       }
     },
     "gif": {
-      "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_myosuite_80m_parkinsons_fog.gif",
+      "path": "assets/demo_myosuite_80m_parkinsons_fog.gif",
       "sheet_path": "/var/folders/5f/5cdjr19d76sf4j511p_vt90r0000gn/T/check_myosuite_parkinsons_fog.png",
       "frames": 58,
       "duration_ms": 120,
@@ -607,7 +607,7 @@
     }
   },
   "sarcopenia_footdrop_gif": {
-    "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_myosuite_80m_sarcopenia_footdrop.gif",
+    "path": "assets/demo_myosuite_80m_sarcopenia_footdrop.gif",
     "sheet_path": "/var/folders/5f/5cdjr19d76sf4j511p_vt90r0000gn/T/check_myosuite_sarcopenia_footdrop.png",
     "frames": 56,
     "duration_ms": 160,
