@@ -328,7 +328,10 @@
     "holding_brake_24v_rail": true,
     "type_bf_isolated_emg": false,
     "emi_segregation": "3-zone: Zone1 PWM/Power | Zone2 Digital Bus | Zone3 Analog",
-    "charger_interlock": true
+    "charger_interlock": true,
+    "chassis_48v_pdb": "XT90 60A MIDI main fuse -> W2/W3 AWG12 35A direct to JointRing J_PWR_48V & FootGRF J_PWR_48V + XT60 15A hub branch to PelvicHub J_BAT",
+    "foot_grf_local_power": "48V tap (J_PWR_48V) -> 1A_63V fuse -> LM5164DDAR 5.48V buck -> TPS7A2050 (5.0V AVDD) + TPS7A2033 (3.3V DIG)",
+    "crutch_ui_dual_mode": "PelvicHub J_CRUTCH (5V/GND/RS485_A/B) supports (A) clip-on Smart Crutch pod (CrutchUI-2L), (B) handheld pendant, or (C) unplugged w/ IP54 cap + plain passive crutches (470R fail-safe bias)"
   },
   "all_checks_ok": true,
   "enclosure_ul94_v0": true,

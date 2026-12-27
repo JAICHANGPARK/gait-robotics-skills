@@ -586,6 +586,9 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
 
     elif profile == "joint_ring_6l":
         checks["has_fuse_48v_and_tvs"] = _has_ref(ref_set, "F_48V") and _has_ref(ref_set, "D_TVS48")
+        checks["has_48v_power_input_connector"] = any(
+            f["ref"] == "J_PWR_48V" and "V48_RAW" in f["nets"] and "GND" in f["nets"] for f in fps
+        )
         checks["six_mosfets_3phase"] = n_q >= 6
         checks["six_gate_resistors"] = _count_refs(refs, r"^R_G[HL][ABC]$") >= 6
         checks["six_gs_pulldowns"] = _count_refs(refs, r"^R_GS[HL][ABC]$") >= 6
@@ -608,6 +611,13 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
     elif profile == "foot_grf_4l":
         checks["has_vref_ref5025"] = _has_ref(ref_set, "U_VREF") and _has_ref(ref_set, "C_VREF_NR") and _has_ref(ref_set, "R_VREF_ESR")
         checks["has_5va_analog_ldo"] = _has_ref(ref_set, "U_5VA") and _has_ref(ref_set, "R_DRDY")
+        checks["has_local_48v_to_5v5_buck_and_3v3_ldo"] = (
+            any(f["ref"] == "J_PWR_48V" and "V48_RAW" in f["nets"] and "GND" in f["nets"] for f in fps)
+            and _has_ref(ref_set, "F_48V")
+            and _has_ref(ref_set, "U_5V5")
+            and _has_ref(ref_set, "L_5V5")
+            and _has_ref(ref_set, "U_3V3")
+        )
         checks["has_adc_crystal_and_load"] = _has_ref(ref_set, "Y_ADC") and _has_ref(ref_set, "C_AX1") and _has_ref(ref_set, "C_AX2")
         checks["load_cell_rc_filters"] = _count_refs(refs, r"^R_LC") >= 8 and _count_refs(refs, r"^C_LC") >= 4
         checks["has_esd_diodes_ge_4"] = n_d_tvs >= 4
@@ -732,6 +742,84 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
         "thermal_sensor_coverage": thermal_sensor_coverage,
         "connector_orientation_audit": conn_audit,
         "details": details,
+    }
+
+
+def _parse_fp_pin_nets(pcb_path: Path) -> Dict[str, Dict[str, str]]:
+    """Return {ref: {pad_number: net_name}} for all footprints in a .kicad_pcb."""
+    text = pcb_path.read_text(encoding="utf-8", errors="ignore")
+    out: Dict[str, Dict[str, str]] = {}
+    pad_re = re.compile(r'\(pad\s+"([^"]+)"[\s\S]*?\(net\s+(?:\d+\s+)?"([^"]*)"\)')
+    for fp_body in _extract_top_level_footprints(text):
+        rm = _REF_RE.search(fp_body)
+        if not rm:
+            continue
+        ref = rm.group(1).strip()
+        pmap: Dict[str, str] = {}
+        for pm in pad_re.finditer(fp_body):
+            pmap[pm.group(1)] = pm.group(2).strip()
+        out[ref] = pmap
+    return out
+
+
+def audit_exo_interboard_power_parity(eda_dir: Path) -> Dict[str, Any]:
+    """Verify inter-board power & connector pinout parity across the 4 EXO-12DOF PCBs."""
+    pelvic_p = eda_dir / "gait_exo_pelvic_hub_8l.kicad_pcb"
+    joint_p = eda_dir / "gait_exo_joint_ring_6l.kicad_pcb"
+    foot_p = eda_dir / "gait_exo_foot_grf_4l.kicad_pcb"
+    crutch_p = eda_dir / "gait_exo_crutch_ui_2l.kicad_pcb"
+
+    pelvic = _parse_fp_pin_nets(pelvic_p)
+    joint = _parse_fp_pin_nets(joint_p)
+    foot = _parse_fp_pin_nets(foot_p)
+    crutch = _parse_fp_pin_nets(crutch_p)
+
+    checks = {
+        "pelvic_crutch_5v_matches_crutch_ui_5v_in": (
+            pelvic.get("J_CRUTCH", {}).get("1") == "5V"
+            and crutch.get("J_UI", {}).get("1") == "5V_IN"
+            and pelvic.get("J_CRUTCH", {}).get("2") == "GND"
+            and crutch.get("J_UI", {}).get("2") == "GND"
+        ),
+        "joint_ring_has_48v_input_connector": (
+            joint.get("J_PWR_48V", {}).get("1") == "V48_RAW"
+            and joint.get("J_PWR_48V", {}).get("2") == "GND"
+        ),
+        "foot_grf_has_local_48v_buck_and_matched_can_bus": (
+            foot.get("J_PWR_48V", {}).get("1") == "V48_RAW"
+            and foot.get("J_PWR_48V", {}).get("2") == "GND"
+            and "U_5V5" in foot
+            and "U_3V3" in foot
+            and foot.get("J_BUS", {}).get("1") == joint.get("J_BUS_OUT", {}).get("1") == "CANH_EXT"
+            and foot.get("J_BUS", {}).get("2") == joint.get("J_BUS_OUT", {}).get("2") == "CANL_EXT"
+            and foot.get("J_BUS", {}).get("4") == joint.get("J_BUS_OUT", {}).get("4") == "GND"
+        ),
+        "pelvic_can_lr_matches_joint_bus_in": (
+            pelvic.get("J_CAN_L", {}).get("1") == "CANL_HX"
+            and pelvic.get("J_CAN_L", {}).get("2") == "CANL_LX"
+            and pelvic.get("J_CAN_L", {}).get("4") == "GND"
+            and pelvic.get("J_CAN_R", {}).get("1") == "CANR_HX"
+            and pelvic.get("J_CAN_R", {}).get("2") == "CANR_LX"
+            and pelvic.get("J_CAN_R", {}).get("4") == "GND"
+            and joint.get("J_BUS_IN", {}).get("1") == "CANH_EXT"
+            and joint.get("J_BUS_IN", {}).get("2") == "CANL_EXT"
+            and joint.get("J_BUS_IN", {}).get("4") == "GND"
+        ),
+    }
+    return {
+        "eda_dir": str(eda_dir),
+        "all_parity_ok": all(checks.values()),
+        "checks": checks,
+        "failed_checks": [k for k, v in checks.items() if not v],
+        "pin_summary": {
+            "pelvic_J_CRUTCH": pelvic.get("J_CRUTCH", {}),
+            "crutch_J_UI": crutch.get("J_UI", {}),
+            "joint_J_PWR_48V": joint.get("J_PWR_48V", {}),
+            "joint_J_BUS_IN": joint.get("J_BUS_IN", {}),
+            "joint_J_BUS_OUT": joint.get("J_BUS_OUT", {}),
+            "foot_J_PWR_48V": foot.get("J_PWR_48V", {}),
+            "foot_J_BUS": foot.get("J_BUS", {}),
+        },
     }
 
 

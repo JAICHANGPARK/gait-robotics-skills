@@ -1,88 +1,71 @@
-[
-  {
-    "board": "gait_exo_crutch_ui_2l",
-    "layers": 2,
-    "pcb_out": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_crutch_ui_2l.kicad_pcb",
-    "footprints": 54,
-    "nets": 26,
-    "tracks": 302,
-    "vias": 31,
-    "zones": 2,
-    "error_count": 0,
-    "warning_count": 18,
-    "unconnected_count": 0,
-    "passed": true,
-    "sample_errors": [],
-    "gerber_files": 27
-  },
-  {
-    "board": "gait_exo_foot_grf_4l",
-    "layers": 4,
-    "pcb_out": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_foot_grf_4l.kicad_pcb",
-    "footprints": 72,
-    "nets": 53,
-    "tracks": 634,
-    "vias": 68,
-    "zones": 4,
-    "error_count": 0,
-    "warning_count": 22,
-    "unconnected_count": 0,
-    "passed": true,
-    "sample_errors": [],
-    "gerber_files": 29
-  },
-  {
-    "board": "gait_exo_joint_ring_6l",
-    "layers": 6,
-    "pcb_out": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_joint_ring_6l.kicad_pcb",
-    "footprints": 116,
-    "nets": 86,
-    "tracks": 893,
-    "vias": 162,
-    "zones": 12,
-    "error_count": 0,
-    "warning_count": 22,
-    "unconnected_count": 0,
-    "passed": true,
-    "sample_errors": [],
-    "gerber_files": 31
-  },
-  {
-    "board": "gait_exo_pelvic_hub_8l",
-    "layers": 8,
-    "pcb_out": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l.kicad_pcb",
-    "footprints": 187,
-    "nets": 124,
-    "tracks": 1636,
-    "vias": 255,
-    "zones": 10,
-    "error_count": 3,
-    "warning_count": 64,
-    "unconnected_count": 0,
-    "passed": false,
-    "sample_errors": [
-      [
-        "courtyards_overlap",
-        [
-          "\ud48b\ud504\ub9b0\ud2b8 H3",
-          "\ud48b\ud504\ub9b0\ud2b8 J_ETH1"
-        ]
-      ],
-      [
-        "pth_inside_courtyard",
-        [
-          "1\uc758 PTH \ud328\ub4dc[GND]H3",
-          "\ud48b\ud504\ub9b0\ud2b8 J_ETH1"
-        ]
-      ],
-      [
-        "courtyards_overlap",
-        [
-          "\ud48b\ud504\ub9b0\ud2b8 FID3",
-          "\ud48b\ud504\ub9b0\ud2b8 J_ETH1"
-        ]
-      ]
-    ],
-    "gerber_files": 33
-  }
-]
+{
+  "rev": "4.1",
+  "all_parity_ok": true,
+  "boards": [
+    {
+      "board": "gait_exo_pelvic_hub_8l",
+      "layers": 8,
+      "footprints": 187,
+      "nets": 123,
+      "tracks": 1708,
+      "vias": 260,
+      "error_count": 0,
+      "warning_count": 62,
+      "unconnected_count": 0,
+      "outward_connectors": "10/10",
+      "passed": true
+    },
+    {
+      "board": "gait_exo_joint_ring_6l",
+      "layers": 6,
+      "footprints": 117,
+      "nets": 85,
+      "tracks": 800,
+      "vias": 171,
+      "error_count": 0,
+      "warning_count": 24,
+      "unconnected_count": 0,
+      "outward_connectors": "4/4",
+      "passed": true
+    },
+    {
+      "board": "gait_exo_foot_grf_4l",
+      "layers": 4,
+      "footprints": 90,
+      "nets": 61,
+      "tracks": 705,
+      "vias": 90,
+      "error_count": 0,
+      "warning_count": 25,
+      "unconnected_count": 0,
+      "outward_connectors": "6/6",
+      "passed": true
+    },
+    {
+      "board": "gait_exo_crutch_ui_2l",
+      "layers": 2,
+      "footprints": 54,
+      "nets": 25,
+      "tracks": 302,
+      "vias": 31,
+      "error_count": 0,
+      "warning_count": 18,
+      "unconnected_count": 0,
+      "outward_connectors": "1/1",
+      "passed": true
+    },
+    {
+      "board": "gait_exo_bms_charger_4l",
+      "layers": 4,
+      "footprints": 137,
+      "nets": 108,
+      "tracks": 1335,
+      "vias": 193,
+      "error_count": 0,
+      "warning_count": 209,
+      "unconnected_count": 0,
+      "outward_connectors": "4/4",
+      "passed": true
+    }
+  ]
+}

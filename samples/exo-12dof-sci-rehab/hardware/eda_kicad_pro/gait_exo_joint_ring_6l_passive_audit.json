@@ -3,7 +3,7 @@
   "profile": "joint_ring_6l",
   "all_checks_ok": true,
   "counts": {
-    "total_footprints": 116,
+    "total_footprints": 117,
     "resistors": 42,
     "capacitors": 42,
     "mosfets": 6,
@@ -22,6 +22,7 @@
     "has_dedicated_swd_and_boot0": true,
     "led_series_current_limit_no_mcu_short": true,
     "has_fuse_48v_and_tvs": true,
+    "has_48v_power_input_connector": true,
     "six_mosfets_3phase": true,
     "six_gate_resistors": true,
     "six_gs_pulldowns": true,
@@ -50,32 +51,32 @@
   "connector_orientation_audit": {
     "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_joint_ring_6l.kicad_pcb",
     "board_shape": "circle",
-    "checked_count": 3,
+    "checked_count": 4,
     "failed_count": 0,
     "all_outward_ok": true,
     "connectors": [
       {
-        "ref": "J_BUS_IN",
-        "value": "CANFD_IN",
-        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "ref": "J_STATOR_NTC",
+        "value": "RT_STATOR_103AT",
+        "footprint": "JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal",
         "xy": [
-          84.5,
-          39.5
+          28.5,
+          13.0
         ],
-        "rot_deg": 90.0,
+        "rot_deg": 180.0,
         "nearest_edge": "OUTER_RIM",
-        "edge_dist_mm": 4.93,
+        "edge_dist_mm": 4.83,
         "entry_vec": [
-          1.0,
-          0.0
+          0.0,
+          -1.0
         ],
         "outward_vec": [
-          0.981,
-          -0.196
+          -0.478,
+          -0.878
         ],
-        "dot": 0.981,
+        "dot": 0.878,
         "ok": true,
-        "recommended_rot_deg": 90.0
+        "recommended_rot_deg": 180.0
       },
       {
         "ref": "J_BUS_OUT",
@@ -101,27 +102,50 @@
         "recommended_rot_deg": 90.0
       },
       {
-        "ref": "J_STATOR_NTC",
-        "value": "RT_STATOR_103AT",
-        "footprint": "JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal",
+        "ref": "J_BUS_IN",
+        "value": "CANFD_IN",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
         "xy": [
-          28.5,
-          13.0
+          84.5,
+          39.5
         ],
-        "rot_deg": 180.0,
+        "rot_deg": 90.0,
         "nearest_edge": "OUTER_RIM",
-        "edge_dist_mm": 4.83,
+        "edge_dist_mm": 4.93,
         "entry_vec": [
-          0.0,
-          -1.0
+          1.0,
+          0.0
         ],
         "outward_vec": [
-          -0.478,
-          -0.878
+          0.981,
+          -0.196
         ],
-        "dot": 0.878,
+        "dot": 0.981,
         "ok": true,
-        "recommended_rot_deg": 180.0
+        "recommended_rot_deg": 90.0
+      },
+      {
+        "ref": "J_PWR_48V",
+        "value": "48V_IN_24A",
+        "footprint": "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+        "xy": [
+          7.8,
+          46.5
+        ],
+        "rot_deg": -90.0,
+        "nearest_edge": "OUTER_RIM",
+        "edge_dist_mm": 2.1,
+        "entry_vec": [
+          -1.0,
+          0.0
+        ],
+        "outward_vec": [
+          -1.0,
+          -0.013
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": -90.0
       }
     ],
     "failures": []

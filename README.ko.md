@@ -11,9 +11,9 @@
 <p align="center">
   <img src="https://img.shields.io/badge/version-v1.49.0-06B6D4?style=flat-square" alt="버전 v1.49.0" />
   <img src="https://img.shields.io/badge/skills-28%20Full--Stack-0EA5E9?style=flat-square" alt="28종 풀스택 스킬" />
-  <img src="https://img.shields.io/badge/tests-535%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="535 Python + 6 TS 테스트" />
-  <img src="https://img.shields.io/badge/PCBs-7%20Boards%20%C2%B7%20883%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="7종 PCB 883 FPs 0 DRC" />
-  <img src="https://img.shields.io/badge/connectors-39%2F39%20Outward-14B8A6?style=flat-square" alt="39/39 외곽 커넥터" />
+  <img src="https://img.shields.io/badge/tests-544%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="544 Python + 6 TS 테스트" />
+  <img src="https://img.shields.io/badge/PCBs-7%20Boards%20%C2%B7%20902%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="7종 PCB 902 FPs 0 DRC" />
+  <img src="https://img.shields.io/badge/connectors-41%2F41%20Outward-14B8A6?style=flat-square" alt="41/41 외곽 커넥터" />
   <img src="https://img.shields.io/badge/3D%20Print-201%20Unique%20STLs%20%C2%B7%2029%203MF-F97316?style=flat-square" alt="201 고유 STL / 29 3MF 플레이트" />
   <img src="https://img.shields.io/badge/docs-26%20Guides%20%2B%20arXiv%20PDF-EC4899?style=flat-square" alt="26 딥리서치 + arXiv 논문 PDF" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT 라이선스" />
@@ -39,13 +39,14 @@
 
 ## 한눈에 보는 전체 산출물 — 레퍼런스 로봇 2종 & 실전 검증 패키지
 
-> **설계 → 회로 → 3D 프린트 → 도면 → 배선 → 시뮬레이션 → 논문까지 모두 리포에 들어 있습니다** — [샘플 전체 보기](./samples/README.md) · [arXiv 프리프린트 논문 PDF](./docs/paper/main.pdf) · [딥리서치 26종](./docs/README.md) · [커넥터·케이블 구매 BOM (`docs/26`)](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) · [28종 스킬 매트릭스](#포함-스킬-28종-풀스택--5대-도메인-그룹-정렬) · [설치하기](#설치-방법-claude-code--openai-codex--google-antigravity).
+> **설계 → 회로 → 3D 프린트 → 도면 → 레고식 매뉴얼 → 배선 → 시뮬레이션 → 통합 관제 → 논문까지 모두 리포에 들어 있습니다** — [샘플 전체 보기](./samples/README.md) · [arXiv 프리프린트 논문 PDF](./docs/paper/main.pdf) · [딥리서치 27종](./docs/README.md) · [커넥터·케이블 구매 BOM (`docs/26`)](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) · [실시간 관제·발열 검증 (`docs/27`)](./docs/27-unified-realtime-telemetry-and-control-room.ko.md) · [28종 스킬 매트릭스](#포함-스킬-28종-풀스택--5대-도메인-그룹-정렬) · [설치하기](#설치-방법-claude-code--openai-codex--google-antigravity).
 
 | 산출물 레이어 | **`EXO-12DOF`** ([`samples/exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/))<br/>병원용 완전마비 재활 (`100 kg` 환자 + `35.30 kg`) | **`GaitLite-W1`** ([`samples/gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/))<br/>일상용 초경량 고관절 보조 (`2.44 kg`, 비체중지지) |
 | :--- | :--- | :--- |
 | **기구 CAD & IP54 케이스** | `ASM-100..500` 실물 OpenCASCADE B-Rep `.step`/`.stl`, 듀얼존 루버, IP54 `USB-C/microSD` 도어, `58.4 V` 충전독, 요추 `TMP117` 프로브 ([설계서](./docs/CAD_DESIGN_SPECIFICATION.ko.md)) | `234×92×36 mm` 단일 출력 `LW_104` 케이스, `LW_110B` IP54 TPU 플랩, 마이크로 루버, 플러시 `TMP117` ([설계서](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)) |
 | **전 파츠 3D 프린트 팩 (`.stl`/`.3mf`)** | **고유 `120`종 / `125` STL · `.3MF` `22`판** (COTS `241`개 제외) ([출력 가이드](./samples/exo-12dof-sci-rehab/hardware/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) | **고유 `81`종 / `81` STL · `.3MF` `7`판** (COTS `114`개 제외) ([출력 가이드](./samples/gaitlite-w1-daily-wearable/cad/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) |
-| **KiCad 10 + Kelvin PCB (`883 FPs`)** | **5종 (`566 FPs`)**: `PelvicHub-8L` · `JointRing-6L`(×12) · `Exo-BMS-Charger-4L` · `FootGRF-4L` · `CrutchUI-2L` — **`0 ERR / 0 UNC · 23/23 외곽`** | **2종 (`317 FPs`)**: `GaitLite-4L`(`USB-C PD 65W`, `microSD` 기본 + `DNP` `NAND/FRAM`) · `GaitLite-BMS-6S-4L` — **`0 ERR / 0 UNC · 16/16 외곽`** |
+| **KiCad 10 + Kelvin PCB (`902 FPs`)** | **5종 (`585 FPs`)**: `PelvicHub-8L`(`15A` 허브, `J_CRUTCH 5V`) · `JointRing-6L`(`+J_PWR_48V 24A`) · `Exo-BMS-Charger-4L` · `FootGRF-4L`(`48V→5.48V` 로컬 벅) · `CrutchUI-2L`(듀얼모드) — **`0 ERR / 0 UNC · 25/25 외곽`** | **2종 (`317 FPs`)**: `GaitLite-4L`(`USB-C PD 65W`, `microSD` 기본 + `DNP` `NAND/FRAM`) · `GaitLite-BMS-6S-4L` — **`0 ERR / 0 UNC · 16/16 외곽`** |
+| **레고식 0→완성 매뉴얼 (2종 에디션)** | [**하이브리드 PDF**](./samples/exo-12dof-sci-rehab/hardware/assembly_guide/EXO12DOF_LEGO_Manual_Hybrid.pdf) · [**순수 CAD PDF**](./samples/exo-12dof-sci-rehab/hardware/assembly_guide/EXO12DOF_LEGO_Manual_Engineering.pdf) · [**플립북 HTML**](./samples/exo-12dof-sci-rehab/hardware/assembly_guide/EXO12DOF_LEGO_Manual_Flipbook.html) (`14` 스텝 / `9` 백) | [**하이브리드 PDF**](./samples/gaitlite-w1-daily-wearable/cad/assembly_guide/GaitLite_W1_LEGO_Manual_Hybrid.pdf) · [**순수 CAD PDF**](./samples/gaitlite-w1-daily-wearable/cad/assembly_guide/GaitLite_W1_LEGO_Manual_Engineering.pdf) · [**플립북 HTML**](./samples/gaitlite-w1-daily-wearable/cad/assembly_guide/GaitLite_W1_LEGO_Manual_Flipbook.html) (`12` 스텝 / `8` 백) |
 | **케이블 · 커넥터 · 전압 흐름도** | `48 V 15S4P LiFePO4`, 8-레일 Power Tree, 실물 3D B-Rep 전압/전류 배선도, `JST-GH`/`XT60`/`CAT6A`/`TC2030` BOM ([`docs/26`](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)) | `21.6 V 6S1P 21700`(`97.2 Wh`), 6-레일 Power Tree, 실물 3D B-Rep 전압/전류 배선도, `XT30`/`Phoenix`/`JST-GH` BOM ([`docs/26`](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)) |
 | **JIS/ISO 도면 & 현장 조립 가이드** | ISO 도면 8장 + 개별 부품 제작도 18종 + 모터↔프레임 록타이트 + **`160 PNs / 1,993 pcs`** WI ([조립 가이드](./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md)) | ISO 도면 7장 + 개별 부품 제작도 12종 + 다리 프레임 Rev 4.0 + **`51 PNs / 146 pcs`** WI ([조립 가이드](./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md)) |
 | **온도센서 · 저장장치 · 안전** | `TMP1075` + `TMP117`(`39.5/41.0°C ALERT→STO`) + `RT_FET` + `103AT` 권선 NTC, `microSD` 기본 + `DNP` `FRAM` ([`docs/23`](./docs/23-per-board-temperature-sensing-and-thermal-telemetry.md)) | `RT_FET_L/R` + `J_STATOR_NTC` + `TMP117` 피부(`ALERT→STO`), `microSD` 기본 + `DNP` `NAND/FRAM` ([`docs/23`](./docs/23-per-board-temperature-sensing-and-thermal-telemetry.md)) |
@@ -147,7 +148,7 @@
   <img src="assets/pcb_layer_by_layer_breakdown.png" alt="전 4종 보드 20-레이어 구리 아트워크 상세 분해도 (PelvicHub-8L · JointRing-6L · FootGRF-4L · CrutchUI-2L)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>[KiCad 10.0.9 + Kelvin v0.2.6 Rev 3.3 Apple Matte Black + ENIG 실전 검증 완료 — 7종 보드 / <code>883</code> FPs · <code>39/39</code> 외곽 커넥터]</strong> <code>GaitLite-4L</code>(262 FPs, 2,930 trk) · <code>GaitLite-BMS-6S</code>(55 FPs, 443 trk) · <code>PelvicHub-8L</code>(187 FPs, 1,655 trk) · <code>Exo-BMS-Charger-4L</code>(137 FPs, 1,335 trk) · <code>JointRing-6L</code>(116 FPs, 893 trk) · <code>FootGRF-4L</code>(72 FPs, 634 trk) · <code>CrutchUI-2L</code>(54 FPs, 302 trk) — <strong>전 7종 공식 KiCad 10 DRC: <code>0 Errors · 0 Unconnected · 39/39 외곽 정상 · 7/7 Turnkey ZIPs</code></strong> (<a href="./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md">종합 감사 보고서</a> · <a href="./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md">케이블 BOM</a>).</sub>
+  <sub><strong>[KiCad 10.0.9 + Kelvin v0.2.6 Rev 4.1 Apple Matte Black + ENIG 실전 검증 완료 — 7종 보드 / <code>902</code> FPs · <code>41/41</code> 외곽 커넥터]</strong> <code>GaitLite-4L</code>(262 FPs, 2,930 trk) · <code>GaitLite-BMS-6S</code>(55 FPs, 443 trk) · <code>PelvicHub-8L</code>(187 FPs, 1,708 trk) · <code>Exo-BMS-Charger-4L</code>(137 FPs, 1,335 trk) · <code>JointRing-6L</code>(117 FPs, 800 trk) · <code>FootGRF-4L</code>(90 FPs, 705 trk) · <code>CrutchUI-2L</code>(54 FPs, 302 trk) — <strong>전 7종 공식 KiCad 10 DRC: <code>0 Errors · 0 Unconnected · 41/41 외곽 정상 · Parity PASS</code></strong> (<a href="./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md">종합 감사 보고서</a> · <a href="./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md">케이블 BOM</a>).</sub>
 </p>
 
 <p align="center">
@@ -678,7 +679,21 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 | [23-per-board-temperature-sensing-and-thermal-telemetry.md](./docs/23-per-board-temperature-sensing-and-thermal-telemetry.md) | **보드별 온도센서 (`TMP117`/`TMP1075`/`103AT` NTC), `ALERT→STO` & 8바이트 CAN-FD 열 텔레메트리** |
 | [24-pelvic-driven-gait-and-multi-imu-sensor-fusion.md](./docs/24-pelvic-driven-gait-and-multi-imu-sensor-fusion.md) | **골반 추진 보행 의도 · Hip-Hiking 자동 보상 · 15-IMU 분산 관절 융합** |
 | [25-clinical-gait-speed-credibility-and-realtime-validation.md](./docs/25-clinical-gait-speed-credibility-and-realtime-validation.md) | **임상 보행 속도 신뢰성 기준 (`0.258 m/s`, Louie 2015) & `1.00×` 실시간 GIF 검증** |
-| [26-pcb-connector-orientation-and-mating-cable-bom.ko.md](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) | **PCB 커넥터 방향 전수 감사 (`32/39 → 0/39`) & 전 7종 보드 매칭 케이블/하우징/핀아웃 구매 BOM** |
+| [26-pcb-connector-orientation-and-mating-cable-bom.ko.md](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) | **PCB 커넥터 방향 전수(`41/41`) · 발목 `48V/5.48V` 정합성 수정(`Rev 4.1, 902 FPs`) · 매칭 케이블/핀아웃 BOM** |
+| [27-unified-realtime-telemetry-and-control-room.ko.md](./docs/27-unified-realtime-telemetry-and-control-room.ko.md) | **4계층 무정지 실시간 관제(`RTT`/`EtherCAT`/`microSD`/`BLE 6.0`) · HMI 우선순위 · 모터/피부 열 시뮬레이션 검증** |
+
+### 신규 — 레고식 0→완성 조립 매뉴얼 & 통합 실시간 관제 / 모터 발열 검증
+
+<p align="center">
+  <img src="assets/GaitLite_W1_LEGO_Manual_Preview.png" alt="GaitLite-W1 레고식 조립 매뉴얼 프리뷰" width="49%" />
+  <img src="assets/EXO12DOF_LEGO_Manual_Preview.png" alt="EXO-12DOF 레고식 조립 매뉴얼 프리뷰" width="49%" />
+</p>
+<p align="center">
+  <img src="assets/unified_control_room_and_motor_thermal.png" alt="모터 발열 시뮬레이션 & 4계층 통합 실시간 관제 아키텍처" width="92%" />
+</p>
+<p align="center">
+  <sub><strong>조작 우선순위(Dual-Mode HMI):</strong> ① 1순위 기본: 백팩/본체 물리 버튼(<code>SW_PWR/MODE/ARM</code> + E-Stop) → ② 2순위 확장: 유선 핸드헬드 리모컨 / 착탈식 <code>CrutchUI-2L</code> 스마트 목발 포드(<code>5 V</code> RS-485, 일반 목발 시 IP54 캡) → ③ 3순위 관제: BLE 6.0 UI / <code>1 kHz</code> EtherCAT 관제실(<a href="./samples/exo-12dof-sci-rehab/sim/unified_control_room_monitor.html">오프라인 통합 모니터 HTML</a>).</sub>
+</p>
 | **8대 하드웨어·조립·출하 명세서 (`.ko.md`)** | [EXO CAD](./docs/CAD_DESIGN_SPECIFICATION.ko.md) · [GW1 CAD](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md) · [배터리/BMS](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · [전장/하네스](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · [통신 SI](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md) · [EXO 조립](./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md) · [GW1 조립](./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md) · [출하 감사](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 28종 스킬 + Antigravity 공식 Robotics/CAD/Blender 플러그인 7단계 Co-Design 가이드 |
 

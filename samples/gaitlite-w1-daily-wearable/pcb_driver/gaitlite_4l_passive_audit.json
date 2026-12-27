@@ -3,22 +3,26 @@
   "profile": "gaitlite_4l",
   "all_checks_ok": true,
   "counts": {
-    "total_footprints": 173,
-    "resistors": 58,
-    "capacitors": 64,
-    "mosfets": 4,
-    "fuses": 2,
-    "ferrites": 1,
-    "tvs_esd": 5,
+    "total_footprints": 262,
+    "resistors": 95,
+    "capacitors": 88,
+    "mosfets": 6,
+    "fuses": 5,
+    "ferrites": 2,
+    "tvs_esd": 7,
     "bulk_caps": 3,
-    "switches": 2,
-    "leds": 3
+    "switches": 4,
+    "leds": 5
   },
   "checks": {
     "no_floating_ctrl_nets": true,
+    "connectors_face_outward": true,
     "no_single_pad_signal_nets": true,
     "no_overvoltage_ldo_on_48v": true,
     "has_dedicated_swd_and_boot0": true,
+    "led_series_current_limit_no_mcu_short": true,
+    "status_fault_leds_mcu_driven": true,
+    "buttons_have_series_r_and_esd": true,
     "has_fuses_bat_and_vbus": true,
     "has_tvs_and_usb_esd": true,
     "has_bulk_electrolytics_ge_2": true,
@@ -30,8 +34,291 @@
     "vdda_ferrite_and_boot": true,
     "vbat_adc_and_ntc": true,
     "onboard_hmi_sw_and_leds": true,
-    "diff_canfd_phy_and_damped_spi": true
+    "gaitlite_has_estop_and_pwr_kill": true,
+    "diff_canfd_phy_and_damped_spi": true,
+    "active_regen_chopper_and_emi_filters": true
   },
   "failed_checks": [],
+  "thermal_sensor_coverage": {
+    "present_refs": [
+      "RT_BRD",
+      "RT_FET_L",
+      "RT_FET_R",
+      "U_TEMP_SKIN"
+    ],
+    "recommended_sensors": [
+      "RT_FET_L",
+      "RT_FET_R",
+      "RT_STATOR_L",
+      "RT_STATOR_R",
+      "RT_BRD",
+      "U_TEMP_SKIN (TMP117)"
+    ],
+    "has_any_thermal_sensor": true,
+    "has_digital_alert_sensor": true
+  },
+  "connector_orientation_audit": {
+    "board": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_4l_mainboard.kicad_pcb",
+    "board_shape": "rect",
+    "checked_count": 11,
+    "failed_count": 0,
+    "all_outward_ok": true,
+    "connectors": [
+      {
+        "ref": "J_BAT",
+        "value": "BAT_21V6_24A",
+        "footprint": "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+        "xy": [
+          126.2,
+          49.0
+        ],
+        "rot_deg": 90.0,
+        "nearest_edge": "RIGHT(+X)",
+        "edge_dist_mm": 2.1,
+        "entry_vec": [
+          1.0,
+          0.0
+        ],
+        "outward_vec": [
+          1.0,
+          0.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 90.0
+      },
+      {
+        "ref": "J_ESTOP",
+        "value": "ESTOP_NC_4P",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          31.8,
+          59.8
+        ],
+        "rot_deg": 0.0,
+        "nearest_edge": "BOT(+Y)",
+        "edge_dist_mm": 2.3,
+        "entry_vec": [
+          0.0,
+          1.0
+        ],
+        "outward_vec": [
+          0.0,
+          1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 0.0
+      },
+      {
+        "ref": "J_ENC_R",
+        "value": "ENC_R_6P",
+        "footprint": "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",
+        "xy": [
+          74.0,
+          4.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 0.3,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
+      {
+        "ref": "J_CAN",
+        "value": "CANFD_4P",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          41.5,
+          59.8
+        ],
+        "rot_deg": 0.0,
+        "nearest_edge": "BOT(+Y)",
+        "edge_dist_mm": 2.3,
+        "entry_vec": [
+          0.0,
+          1.0
+        ],
+        "outward_vec": [
+          0.0,
+          1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 0.0
+      },
+      {
+        "ref": "J_USBC",
+        "value": "USB_C_PD65W",
+        "footprint": "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+        "xy": [
+          130.0,
+          13.5
+        ],
+        "rot_deg": 90.0,
+        "nearest_edge": "RIGHT(+X)",
+        "edge_dist_mm": 1.0,
+        "entry_vec": [
+          1.0,
+          0.0
+        ],
+        "outward_vec": [
+          1.0,
+          0.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 90.0
+      },
+      {
+        "ref": "J_MOT_R",
+        "value": "HIP_R_UVW",
+        "footprint": "TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",
+        "xy": [
+          73.84,
+          57.5
+        ],
+        "rot_deg": 0.0,
+        "nearest_edge": "BOT(+Y)",
+        "edge_dist_mm": 2.8,
+        "entry_vec": [
+          0.0,
+          1.0
+        ],
+        "outward_vec": [
+          0.0,
+          1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 0.0
+      },
+      {
+        "ref": "J_BMS",
+        "value": "BMS_HOST_4P",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          102.5,
+          59.5
+        ],
+        "rot_deg": 0.0,
+        "nearest_edge": "BOT(+Y)",
+        "edge_dist_mm": 2.6,
+        "entry_vec": [
+          0.0,
+          1.0
+        ],
+        "outward_vec": [
+          0.0,
+          1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 0.0
+      },
+      {
+        "ref": "J_ENC_L",
+        "value": "ENC_L_6P",
+        "footprint": "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",
+        "xy": [
+          32.0,
+          4.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 0.3,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
+      {
+        "ref": "J_MSD",
+        "value": "MICROSD_PRIMARY",
+        "footprint": "microSD_HC_Hirose_DM3AT-SF-PEJM5",
+        "xy": [
+          122.4,
+          31.8
+        ],
+        "rot_deg": 90.0,
+        "nearest_edge": "RIGHT(+X)",
+        "edge_dist_mm": 2.1,
+        "entry_vec": [
+          1.0,
+          0.0
+        ],
+        "outward_vec": [
+          1.0,
+          0.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 90.0
+      },
+      {
+        "ref": "J_MOT_L",
+        "value": "HIP_L_UVW",
+        "footprint": "TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",
+        "xy": [
+          11.84,
+          57.5
+        ],
+        "rot_deg": 0.0,
+        "nearest_edge": "BOT(+Y)",
+        "edge_dist_mm": 2.8,
+        "entry_vec": [
+          0.0,
+          1.0
+        ],
+        "outward_vec": [
+          0.0,
+          1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 0.0
+      },
+      {
+        "ref": "J_STATOR_NTC",
+        "value": "STATOR_NTC_LR",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          117.5,
+          4.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 0.3,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      }
+    ],
+    "failures": []
+  },
   "details": {}
 }

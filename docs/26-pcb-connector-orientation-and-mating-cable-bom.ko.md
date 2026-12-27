@@ -1,8 +1,8 @@
 # PCB 커넥터 방향 전수 감사 · 수정 내역 및 매칭 케이블 구매/핀아웃 가이드 (`docs/26`)
 
 > **작성 기준:** 2026-12-27 · KiCad `10.0.9` + Kelvin `v0.2.6` + 순수 Python 표준 라이브러리 자동 감사기(`audit_kicad_connector_orientations()`)  
-> **적용 범위:** 양산형 7종 전체 PCB (`EXO-12DOF` 5종 + `GaitLite-W1` 2종, 총 **`883 FPs`**, 수평 엣지 커넥터 **`39`개**, 수직/내부 헤더·안테나 포함 전체 커넥터)  
-> **핵심 결과:** 수평 엣지 커넥터 **`39`개 중 `32`개가 보드 안쪽을 향하고 있던 실물 조립 불량 위험 결함을 전수 검출·수정**하여 **`39/39 (100%)` 외곽 정상 출구**, **7/7 보드 공식 KiCad 10 DRC `0 Errors / 0 Unconnected`**, **Passive/안전 감사 `7/7 ALL_PASS`**를 달성했습니다.
+> **적용 범위:** 양산형 7종 전체 PCB (`EXO-12DOF` 5종 + `GaitLite-W1` 2종, 총 **`902 FPs`**, 수평 엣지 커넥터 **`41`개**, 수직/내부 헤더·안테나 포함 전체 커넥터)  
+> **핵심 결과:** 수평 엣지 커넥터 **`39`개 중 `32`개가 보드 안쪽을 향하고 있던 실물 조립 불량 위험 결함을 전수 검출·수정**하고, 추가로 **발목 전원·핀아웃 정합성 버그 4건**(`PelvicHub` PDB 분리 `XT60_48V_HUB_15A`, `J_CRUTCH 5V` 듀얼모드 호환, `JointRing J_PWR_48V`, `FootGRF J_PWR_48V + 48V→5.48V` 로컬 벅 + `J_BUS` 핀아웃 일치)을 모두 수정하여 **`41/41 (100%)` 외곽 정상 출구**, **7/7 보드 공식 KiCad 10 DRC `0 Errors / 0 Unconnected`**, **Passive/안전/정합성 감사 `7/7 ALL_PASS`**를 달성했습니다.
 
 ---
 
@@ -27,14 +27,14 @@ KiCad 10(화면상 **Y-down 좌표계**, 반시계 회전 CCW)에서 각 공식 
 
 | PCB 보드 | 크기 / 층수 | FPs / Nets / Tracks / Vias | Before 안쪽 불량 | After 외곽 정상 | KiCad 10 DRC | 주요 회전·위치 수정 내역 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`gait_exo_pelvic_hub_8l`** | `136×96 mm` / 8L | `187 / 124 / 1,655 / 248` | **`8 / 10`** | **`10 / 10`** | **`0 ERR / 0 UNC`** (`62 WARN`) | `J_TEMP_SKIN` `0°→180°` · `J_ESTOP`/`J_CRUTCH` `180°→0°` · `J_BRK_DUMP` `x+5.08, 0°→180°` · `J_CHG_DOCK` `(129.0, 30.2), -90°→90°` · `J_CAN_L/R` TOP 엣지 `(80.5/92.0, 4.2), 180°` · `J_ETH1` `(21.2, 65.5), 180°→-90°` |
-| **`gait_exo_joint_ring_6l`** | `OD94/ID26` / 6L | `116 / 86 / 893 / 162` | **`1 / 3`** | **`3 / 3`** | **`0 ERR / 0 UNC`** (`22 WARN`) | `J_STATOR_NTC` `0°→180°` (외주 림 방사형 외곽 `dot=+0.878`) |
+| **`gait_exo_pelvic_hub_8l`** | `136×96 mm` / 8L | `187 / 124 / 1,708 / 260` | **`8 / 10`** | **`10 / 10`** | **`0 ERR / 0 UNC`** (`62 WARN`) | `J_BAT`→`XT60_48V_HUB_15A`/`F_48V 15A` · `J_CRUTCH` Pin1 `3V3→5V` (듀얼모드) · 전 10개 외곽 정상 |
+| **`gait_exo_joint_ring_6l`** | `OD94/ID26` / 6L | `117 / 86 / 800 / 171` | **`1 / 3`** | **`4 / 4`** | **`0 ERR / 0 UNC`** (`24 WARN`) | `J_STATOR_NTC` `180°` + **`J_PWR_48V` (`MKDS 2P`, `-90°` WEST 림 외곽 추가)** |
 | **`gait_exo_bms_charger_4l`** | `124×76 mm` / 4L | `137 / 109 / 1,335 / 193` | **`4 / 4`** | **`4 / 4`** | **`0 ERR / 0 UNC`** (`209 WARN`) | `J_BAL_A`/`J_BAL_B` `0°→180°` · `J_NTC` `(109.5, 4.2), 90°→180°` · `J_CAN_BMS` `180°→0°` |
-| **`gait_exo_foot_grf_4l`** | `88×48 mm` / 4L | `72 / 53 / 634 / 68` | **`5 / 5`** | **`5 / 5`** | **`0 ERR / 0 UNC`** (`22 WARN`) | `J_LC1..J_LC4` `0°→180°` · `J_BUS` `180°→0°` |
-| **`gait_exo_crutch_ui_2l`** | `68×36 mm` / 2L | `54 / 26 / 302 / 31` | **`1 / 1`** | **`1 / 1`** | **`0 ERR / 0 UNC`** (`18 WARN`) | `J_UI` `180°→0°` |
+| **`gait_exo_foot_grf_4l`** | `88×48 mm` / 4L | `90 / 62 / 705 / 90` | **`5 / 5`** | **`6 / 6`** | **`0 ERR / 0 UNC`** (`25 WARN`) | `J_LC1..4` `180°` · **`J_PWR_48V` + 로컬 `LM5164 48V→5.48V` 벅 + `U_3V3`** · `J_BUS` 핀아웃 일치 |
+| **`gait_exo_crutch_ui_2l`** | `68×36 mm` / 2L | `54 / 26 / 302 / 31` | **`1 / 1`** | **`1 / 1`** | **`0 ERR / 0 UNC`** (`18 WARN`) | `J_UI` `180°→0°` (스마트 목발 포드 / 핸드헬드 / 무전원 크러치 양방향 호환) |
 | **`gaitlite_4l_mainboard`** | `134×66 mm` / 4L | `262 / 182 / 2,930 / 429` | **`8 / 11`** | **`11 / 11`** | **`0 ERR / 0 UNC`** (`72 WARN`) | `J_ENC_L`/`J_ENC_R`/`J_STATOR_NTC` `0°→180°` · `J_ESTOP`/`J_CAN`/`J_BMS` `180°→0°` · `J_MOT_L` `x:22.0→11.84, 180°→0°` · `J_MOT_R` `x:84.0→73.84, 180°→0°` |
 | **`gaitlite_bms_6s_4l`** | `80×42 mm` / 4L | `55 / 42 / 443 / 64` | **`5 / 5`** | **`5 / 5`** | **`0 ERR / 0 UNC`** (`68 WARN`) | `J_BAL_7P`/`J_NTC`/`J_BMS_HOST` `0°→180°` · `J_CELL` `(15.5, 22.0), -90°→90°` · `J_PACK_OUT` `(64.5, 28.7), 90°→-90°` *(D_I2C_ESD 0.65 mm 간섭 동시 해소)* |
-| **합계** | **7종 전수** | **`883 FPs`** | **`32 / 39` 불량** | **`39 / 39` 정상** | **7/7 `0 ERR / 0 UNC`** | **CI 자동 게이트 `audit_kicad_connector_orientations()` 영구 등록** |
+| **합계** | **7종 전수** | **`902 FPs`** | **`32 / 39` 불량** | **`41 / 41` 정상** | **7/7 `0 ERR / 0 UNC`** | **CI 게이트 `audit_kicad_connector_orientations()` + `audit_exo_interboard_power_parity()`** |
 
 ### 1.3 재발 방지 자동 게이트 실행 방법
 
@@ -60,14 +60,14 @@ python3 skills/gait-robot-pcb-hardware-design/scripts/pcb_passive_protection_aud
 
 | Ref | 역할 | 출구 방향 (`Rot`) | 보드측 커넥터 (MPN) | **케이블측 매칭 플러그 / 미디어** | **크림프 단자 / 기성 케이블** | 권장 전선 / 규격 | 핀아웃 (`1..N`) |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
-| **`J_BAT`** | 48 V 배터리 전원 입력 | 수직 상면 (`0°`) | `AMASS XT60-M` | **`AMASS XT60H-F`** (암, 보호캡 일체형) | 납땜 후 열수축튜브 마감 | `10–12 AWG` 실리콘 (적/흑) | `1: V48_RAW(+)`, `2: GND(-)` |
+| **`J_BAT`** | 48 V 허브 분기 전원 입력 (`15 A`) | 수직 상면 (`0°`) | `AMASS XT60-M` (`XT60_48V_HUB_15A`) | **`AMASS XT60H-F`** (섀시 PDB 15 A 분기) | 납땜 후 열수축튜브 마감 | `12–14 AWG` 실리콘 (다리 `W2/W3` 35 A는 PDB 직결!) | `1: V48_RAW(+)`, `2: GND(-)` |
 | **`J_CHG_DOCK`** | 58.4 V 의료용 충전 도크 | RIGHT `+X` (`90°`) | `Phoenix MKDS-1,5-3-5.08` | 나사식 3P 직결 (페룰 마감) | **`AI 1,5-8 BK`** (16 AWG 페룰) | `14–16 AWG` 실리콘 3심 | `1: V58_CHG_DOCK`, `2: STO_CHG_LOCK`, `3: GND` |
 | **`J_BRK_DUMP`** | 외장 회생 제동 저항 `4.7 Ω 100 W` | TOP `-Y` (`180°`) | `Phoenix MKDS-1,5-2-5.08` | 나사식 2P 직결 (페룰 마감) | **`AI 1,5-8 BK`** (16 AWG 페룰) | `14–16 AWG` 내열 실리콘(`200°C`) | `1: V48_BUS`, `2: BRK_SW` |
 | **`J_CAN_L`** | 좌측 다리 CAN-FD 5 Mbps 트렁크 | TOP `-Y` (`180°`) | `JST SM04B-GHS-TB` | **`JST GHR-04V-S`** | `SSHL-002T-P0.2` / `AGHGH26K305` | `26 AWG` 트위스트 실드(`120 Ω`) | `1: CANL_HX`, `2: CANL_LX`, `3: STO_A_IN`, `4: GND` |
 | **`J_CAN_R`** | 우측 다리 CAN-FD 5 Mbps 트렁크 | TOP `-Y` (`180°`) | `JST SM04B-GHS-TB` | **`JST GHR-04V-S`** | `SSHL-002T-P0.2` / `AGHGH26K305` | `26 AWG` 트위스트 실드(`120 Ω`) | `1: CANR_HX`, `2: CANR_LX`, `3: STO_A_IN`, `4: GND` |
 | **`J_TEMP_SKIN`** | 요추 피부온도 프로브 (`TMP117`) | TOP `-Y` (`180°`) | `JST SM04B-GHS-TB` | **`JST GHR-04V-S`** | `SSHL-002T-P0.2` / `AGHGH28K305` | `28 AWG` 4심 실드 I2C (`≤ 0.3 m`) | `1: 3V3_DIG`, `2: GND`, `3: I2C_SCL`, `4: I2C_SDA` |
 | **`J_ESTOP`** | 이중화 NC 비상정지 (STO A/B) | BOT `+Y` (`0°`) | `JST SM06B-GHS-TB` | **`JST GHR-06V-S`** | `SSHL-002T-P0.2` / `AGHGH26K305` | `26 AWG` 6심 (`STO` 채널별 리턴 분리) | `1: STO_A_RAW`, `2: GND`, `3: STO_B_RAW`, `4: GND`, `5: 3V3_DIG`, `6: GND` |
-| **`J_CRUTCH`** | 목발 UI RS-485 링크 | BOT `+Y` (`0°`) | `JST SM04B-GHS-TB` | **`JST GHR-04V-S`** | `SSHL-002T-P0.2` / `AGHGH26K305` | `26 AWG` 트위스트 페어 실드 | `1: 3V3_DIG`, `2: GND`, `3: RS485_A`, `4: RS485_B` |
+| **`J_CRUTCH`** | 듀얼모드 목발/핸드헬드 RS-485 | BOT `+Y` (`0°`) | `JST SM04B-GHS-TB` | **`JST GHR-04V-S`** *(또는 IP54 캡 마감)* | `SSHL-002T-P0.2` / `AGHGH26K305` | `26 AWG` 트위스트 페어 실드 | `1: 5V`, `2: GND`, `3: RS485_A`, `4: RS485_B` |
 | **`J_ETH1`** | EtherCAT 입력 (`100BASE-TX`) | LEFT `-X` (`-90°`) | `Abracon ARJP11A-MA` | **표준 RJ45 플러그 (`T568B`)** | **기성품 `CAT6A S/FTP` 패치 케이블** | 이중차폐 STP (`≤ 10 m`) | `1: TX+`, `2: TX-`, `3: RX+`, `6: RX-`, `4/5/7/8/SH: GND` |
 | **`J_USBC`** | USB-C 진단 · 펌웨어 콘솔 (5 V) | LEFT `-X` (`-90°`) | `GCT USB4105-xx-A` | **USB-C 수 플러그** | 기성품 `USB-C data cable` (`5 V/3 A`) | USB 2.0 데이터 지원 정품 케이블 | `A4/B4/A9/B9: 5V`, `A6/B6: D+`, `A7/B7: D-`, `A5/B5: CC1/2` |
 | **`J_MSD`** | 환자 보행 로그 Primary 저장소 | LEFT `-X` (`-90°`) | `Hirose DM3AT-SF-PEJM5` | **산업용 `microSDHC/SDXC`** | `32–64 GB SLC/pSLC` (`-40~+85°C`) | 푸시-푸시 삽입 (IP54 TPU 도어) | `1: D2`, `2: D3`, `3: CMD`, `4: 3V3`, `5: CLK`, `6: GND`, `7: D0`, `8: D1`, `9: CD_N` |
@@ -76,17 +76,18 @@ python3 skills/gait-robot-pcb-hardware-design/scripts/pcb_passive_protection_aud
 | **`J_ANT`** | 2.4 GHz BLE 외장 안테나 | 수직 상면 (`0°`) | `Hirose U.FL-R-SMT-1` | **`U.FL` ↔ `RP-SMA`** 피그테일 | `1.13 mm` / `RG178` 동축 점퍼 | `50 Ω` 저손실 동축 + 2.4 GHz 안테나 | `1: RF_50`, `2: GND` |
 | **`J_BOOT0`** | DFU 부트로더 선택 점퍼 | 수직 상면 (`0°`) | `1×2 2.54 mm` 핀헤더 | **`2.54 mm` 표준 점퍼 션트** | 2핀 숏트캡 (평시 분리) | - | `1: 3V3_DIG`, `2: BOOT0` |
 
-### 2.2 `JointRing-6L` (`gait_exo_joint_ring_6l`, 관절 12개 공용 · 5개 커넥터)
+### 2.2 `JointRing-6L` (`gait_exo_joint_ring_6l`, 관절 12개 공용 · 6개 커넥터)
 
 | Ref | 역할 | 출구 방향 (`Rot`) | 보드측 커넥터 (MPN) | **케이블측 매칭 플러그** | **크림프 / 기성 케이블** | 권장 전선 / 규격 | 핀아웃 (`1..N`) |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
+| **`J_PWR_48V`** | 48 V 주전원 입력 (`24 A`) | LEFT 외주림 (`-90°`) | `Phoenix MKDS-1,5-2-5.08` | 나사식 2P 직결 (페룰 마감) | **`AI 2,5-8 BU`** (14 AWG 페룰) | `12–14 AWG` 실리콘 (섀시 PDB `W2/W3` 직결) | `1: V48_RAW(+)`, `2: GND(-)` |
 | **`J_BUS_IN`** | CAN-FD + Enable 입력 | RIGHT 외주림 (`90°`) | `JST SM04B-GHS-TB` | **`JST GHR-04V-S`** | `SSHL-002T-P0.2` / `AGHGH26K305` | `26 AWG` 트위스트 실드(`120 Ω`) | `1: CANH_EXT`, `2: CANL_EXT`, `3: DRV_EN`, `4: GND` |
 | **`J_BUS_OUT`** | CAN-FD 다음 관절 데이지체인 | RIGHT 외주림 (`90°`) | `JST SM04B-GHS-TB` | **`JST GHR-04V-S`** | `SSHL-002T-P0.2` / `AGHGH26K305` | `26 AWG` 트위스트 실드(`120 Ω`) | `1: CANH_EXT`, `2: CANL_EXT`, `3: DRV_EN`, `4: GND` |
 | **`J_STATOR_NTC`** | 모터 권선 NTC (`103AT`) 입력 | OUTER_RIM 상좌 (`180°`) | `JST SM02B-GHS-TB` | **`JST GHR-02V-S`** | `SSHL-002T-P0.2` / `AGHGH28K305` | `28 AWG` 2심 내열 테플론(`125°C+`) | `1: STATOR_NTC_ADC`, `2: GND` |
 | **`J_SWD_MCU`** | `STM32G474` 펌웨어 플래싱 | 수직 상면 (`0°`) | `2×5 1.27 mm` SMD 헤더 | **`10P 1.27 mm IDC` 소켓** | `ST-LINK V3SET` 10P 리본 | `28 AWG` 10심 플랫 리본 | `1: 3V3`, `2: SWDIO`, `3/5/9: GND`, `4: SWCLK`, `10: NRST` |
 | **`J_BOOT0`** | DFU 부트로더 선택 점퍼 | 수직 상면 (`0°`) | `1×2 2.54 mm` 핀헤더 | **`2.54 mm` 표준 점퍼 션트** | 2핀 숏트캡 (평시 분리) | - | `1: 3V3_DIG`, `2: BOOT0` |
 
-> **참고 (모터 3상 & 48 V 전원):** `JointRing-6L`의 48 V 버스(`V48_RAW/GND`)와 모터 3상(`PH_A/B/C`)은 공간·내진동성을 위해 커넥터가 아닌 **납땜 패드/버스바 직결(`14–16 AWG` 실리콘선)** 구조로 설계되어 있습니다.
+> **참고 (모터 3상):** `JointRing-6L`의 48 V 버스 입력은 외곽 `J_PWR_48V`(`MKDS-1,5-2-5.08`, 24 A) 커넥터로 정규화되었으며, 모터 3상(`PH_A/B/C`)은 공간·내진동성을 위해 스테이터 코일 인출 납땜 패드 직결(`14–16 AWG` 실리콘선) 구조입니다.
 
 ### 2.3 `Exo-BMS-Charger-4L` (`gait_exo_bms_charger_4l`, 15S4P LiFePO4 BMS·충전기 · 8개 커넥터)
 
@@ -101,16 +102,19 @@ python3 skills/gait-robot-pcb-hardware-design/scripts/pcb_passive_protection_aud
 | **`J_CAN_BMS`** | CAN-FD + 충전 인터록 | BOT `+Y` (`0°`) | `JST SM04B-GHS-TB` | **`JST GHR-04V-S`** | `SSHL-002T-P0.2` / `AGHGH26K305` | `26 AWG` 트위스트 실드(`120 Ω`) | `1: CAN_HX`, `2: CAN_LX`, `3: STO_CHG_LOCK`, `4: GND` |
 | **`J_SWD_BMS`** | `STM32G031` BMS 펌웨어 | 수직 상면 (`0°`) | `2×5 1.27 mm` SMD 헤더 | **`10P 1.27 mm IDC` 소켓** | `ST-LINK V3SET` 10P 리본 | `28 AWG` 10심 플랫 리본 | `1: 3V3`, `2: MCU_SWDIO`, `3/5/9: GND`, `4: MCU_SWCLK`, `10: MCU_NRST` |
 
-### 2.4 `FootGRF-4L` (`gait_exo_foot_grf_4l`, 족저 하중/IMU · 7개 커넥터)
+### 2.4 `FootGRF-4L` (`gait_exo_foot_grf_4l`, 족저 하중/IMU · 8개 커넥터)
 
 | Ref | 역할 | 출구 방향 (`Rot`) | 보드측 커넥터 (MPN) | **케이블측 매칭 플러그** | **크림프 / 기성 케이블** | 권장 전선 / 규격 | 핀아웃 (`1..N`) |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
 | **`J_LC1`~`J_LC4`** | 4채널 휘트스톤 로드셀 (`CH1–4`) | TOP `-Y` (`180°`) | `JST SM04B-GHS-TB` | **`JST GHR-04V-S`** (×4) | `SSHL-002T-P0.2` / `AGHGH28K305` | `28 AWG` 트위스트 실드(노이즈 차폐) | `1: AVDD(5V)`, `2: GND`, `3: LCx_P(+)`, `4: LCx_N(-)` |
-| **`J_BUS`** | CAN-FD + 5 V 전원 입력 | BOT `+Y` (`0°`) | `JST SM04B-GHS-TB` | **`JST GHR-04V-S`** | `SSHL-002T-P0.2` / `AGHGH26K305` | `26 AWG` 트위스트 실드(`120 Ω`) | `1: 5V`, `2: GND`, `3: CANH_EXT`, `4: CANL_EXT` |
+| **`J_BUS`** | CAN-FD + STO 상태 입력 | BOT `+Y` (`0°`) | `JST SM04B-GHS-TB` | **`JST GHR-04V-S`** | `SSHL-002T-P0.2` / `AGHGH26K305` | `26 AWG` 트위스트 실드(`120 Ω`) | `1: CANH_EXT`, `2: CANL_EXT`, `3: STO_MON`, `4: GND` |
+| **`J_PWR_48V`** | 48 V 탭 입력 (내장 `5.48 V` 벅) | BOT `+Y` (`0°`) | `Phoenix MKDS-1,5-2-5.08` | 나사식 2P 직결 (페룰 마감) | **`AI 0,75-8 GY`** (18–20 AWG 페룰) | `18–20 AWG` 실리콘 (`1 A` 퓨즈 보호) | `1: V48_RAW(+)`, `2: GND(-)` |
 | **`J_SWD_MCU`** | `STM32G431` 플래싱 | 수직 상면 (`0°`) | `2×5 1.27 mm` SMD 헤더 | **`10P 1.27 mm IDC` 소켓** | `ST-LINK V3SET` 10P 리본 | `28 AWG` 10심 플랫 리본 | `1: 3V3`, `2: SWDIO`, `3/5/9: GND`, `4: SWCLK`, `10: NRST` |
 | **`J_BOOT0`** | DFU 부트로더 선택 점퍼 | 수직 상면 (`0°`) | `1×2 2.54 mm` 핀헤더 | **`2.54 mm` 표준 점퍼 션트** | 2핀 숏트캡 | - | `1: 3V3_DIG`, `2: BOOT0` |
 
-### 2.5 `CrutchUI-2L` (`gait_exo_crutch_ui_2l`, 전완 목발 UI · 2개 커넥터)
+### 2.5 `CrutchUI-2L` (`gait_exo_crutch_ui_2l`, 듀얼모드 스마트 목발 / 핸드헬드 리모컨 · 2개 커넥터)
+
+> **듀얼모드 호환 & 제어 우선순위:** **① 1순위(기본): 백팩/본체 물리 버튼**(`PelvicHub-8L` `SW_PWR / SW_MODE / SW_ARM` + `J_ESTOP`)만으로 기립·보행·착석·비상정지 단독 운용 → **② 2순위(확장): 유선 핸드헬드 리모컨 또는 전완 목발 클립온 포드(`CrutchUI-2L`, `J_CRUTCH 5V`)** 선택 연결 → **③ 3순위(모니터링): BLE 6.0 앱 UI / `EtherCAT` 통합 관제실**. 일반 무전원 목발 사용 시 `J_CRUTCH`에 **IP54 방수 캡**을 씌우면 `PelvicHub`의 `470 Ω` RS-485 페일세이프 바이어스로 오픈 상태 오동작이 발생하지 않습니다.
 
 | Ref | 역할 | 출구 방향 (`Rot`) | 보드측 커넥터 (MPN) | **케이블측 매칭 플러그** | **크림프 / 기성 케이블** | 권장 전선 / 규격 | 핀아웃 (`1..N`) |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- |

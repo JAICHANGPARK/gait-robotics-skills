@@ -139,8 +139,10 @@ def build_pelvic_hub_8l():
         kb.place_fp(board, nm, "MountingHole.pretty", "MountingHole_3.2mm_M3_Pad_TopBottom", ref, "M3", x, y, pad_nets={"1": "GND"}, default_net="GND")
 
     # Board-edge connectors
+    # Chassis 48V PDB (XT90 60A MIDI fuse) feeds W2/W3 AWG12 35A leg trunks directly;
+    # this XT60 branch supplies ONLY the 15A PelvicHub-8L logic/chopper/aux rail.
     kb.place_fp(board, nm, "Connector_AMASS.pretty", "AMASS_XT60-M_1x02_P7.20mm_Vertical",
-                "J_BAT", "XT60_48V", 122.0, 78.0, pad_nets={"1": "V48_RAW", "2": "GND"})
+                "J_BAT", "XT60_48V_HUB_15A", 122.0, 78.0, pad_nets={"1": "V48_RAW", "2": "GND"})
     # External IEC 60601-1 2xMOPP 58V DC charging dock (no bare 220V AC mains inside wearable backpack!)
     kb.place_fp(board, nm, "TerminalBlock_Phoenix.pretty", "TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",
                 "J_CHG_DOCK", "58V_MED_DOCK", 129.0, 30.2, rot_deg=90.0, pad_nets={"1": "V58_CHG_DOCK", "2": "STO_CHG_LOCK", "3": "GND"})
@@ -155,9 +157,11 @@ def build_pelvic_hub_8l():
                 "J_ESTOP", "DUAL_NC_STO", 42.0, 90.0, rot_deg=0.0, pad_nets={
                     "1": "STO_A_RAW", "2": "GND", "3": "STO_B_RAW", "4": "GND", "5": "3V3_DIG", "6": "GND", "MP": "GND",
                 })
+    # Dual-mode CrutchUI-2L RS-485 port (5V/GND/A/B): compatible with BOTH clip-on Smart Crutch pod
+    # AND handheld pendant OR unplugged w/ IP54 cap + plain passive crutches (470R fail-safe bias holds idle-high).
     kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
-                "J_CRUTCH", "CRUTCH_RS485", 62.0, 91.5, rot_deg=0.0, pad_nets={
-                    "1": "3V3_DIG", "2": "GND", "3": "RS485_A", "4": "RS485_B", "MP": "GND",
+                "J_CRUTCH", "CRUTCH_RS485_5V", 62.0, 91.5, rot_deg=0.0, pad_nets={
+                    "1": "5V", "2": "GND", "3": "RS485_A", "4": "RS485_B", "MP": "GND",
                 })
     # RS-485 Transceiver (THVD1450DR) + ESD + 120R end term + TI-verified 470R (3.3V) fail-safe bias + DE pulldown
     kb.place_fp(board, nm, "Package_SO.pretty", "SOIC-8_3.9x4.9mm_P1.27mm",
@@ -383,8 +387,8 @@ def build_pelvic_hub_8l():
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_SDA", "4.7k", 59.5, 7.5, pad_nets={"1": "I2C_MAG_SDA", "2": "3V3_DIG"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_SCL", "4.7k", 59.5, 9.5, pad_nets={"1": "I2C_MAG_SCL", "2": "3V3_DIG"})
 
-    # 48V Fuse + TVS + 2x 100uF/63V bulk electrolytics + ADC divider + LM5164 complete passives
-    kb.place_fp(board, nm, "Fuse.pretty", "Fuse_2512_6332Metric", "F_48V", "30A", 110.0, 74.0, pad_nets={"1": "V48_RAW", "2": "V48_BUS"})
+    # 48V Fuse (15A hub branch; W2/W3 35A leg trunks feed from chassis PDB) + TVS + 2x 100uF/63V bulk electrolytics
+    kb.place_fp(board, nm, "Fuse.pretty", "Fuse_2512_6332Metric", "F_48V", "15A", 110.0, 74.0, pad_nets={"1": "V48_RAW", "2": "V48_BUS"})
     kb.place_fp(board, nm, "Diode_SMD.pretty", "D_SMC", "D_TVS48", "SMDJ58CA", 110.0, 62.0, pad_nets={"1": "V48_BUS", "2": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "CP_Elec_10x10.5", "C_48_BULK1", "100uF_63V", 110.0, 44.0, pad_nets={"1": "V48_BUS", "2": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "CP_Elec_10x10.5", "C_48_BULK2", "100uF_63V", 124.0, 44.0, pad_nets={"1": "V48_BUS", "2": "GND"})
@@ -603,13 +607,15 @@ def build_joint_ring_6l():
         "1": "CANH_EXT", "2": "CANL_EXT", "3": "DRV_EN", "4": "GND", "MP": "GND",
     })
 
-    # West: F_48V + TVS + 4x 10uF/100V + 2x 100nF/100V + LDO + SWD
-    kb.place_fp(board, nm, "Fuse.pretty", "Fuse_2512_6332Metric", "F_48V", "25A", CX - 32.0, CY - 10.0, rot_deg=90.0, pad_nets={"1": "V48_RAW", "2": "V48_BUS"})
-    kb.place_fp(board, nm, "Diode_SMD.pretty", "D_SMC", "D_TVS48", "SMDJ58CA", CX - 32.0, CY + 2.0, rot_deg=90.0, pad_nets={"1": "V48_BUS", "2": "GND"})
+    # West: Outward 48V input terminal (MKDS 2P, 24A) + F_48V + TVS + 4x 10uF/100V + 2x 100nF/100V + LDO + SWD
+    kb.place_fp(board, nm, "TerminalBlock_Phoenix.pretty", "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+                "J_PWR_48V", "48V_IN_24A", CX - 39.2, CY - 0.5, rot_deg=-90.0, pad_nets={"1": "V48_RAW", "2": "GND"})
+    kb.place_fp(board, nm, "Fuse.pretty", "Fuse_2512_6332Metric", "F_48V", "25A", CX - 30.8, CY - 10.8, rot_deg=90.0, pad_nets={"1": "V48_RAW", "2": "V48_BUS"})
+    kb.place_fp(board, nm, "Diode_SMD.pretty", "D_SMC", "D_TVS48", "SMDJ58CA", CX - 29.2, CY - 0.5, rot_deg=90.0, pad_nets={"1": "V48_BUS", "2": "GND"})
     for idx, (cx_, cy_) in enumerate([(CX - 23.0, CY - 10.0), (CX - 23.0, CY - 4.0), (CX - 23.0, CY + 2.0), (CX - 23.0, CY + 8.0)], 1):
         kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_1206_3216Metric", f"C_48_{idx}", "10uF_100V", cx_, cy_, pad_nets={"1": "V48_BUS", "2": "GND"})
-    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0603_1608Metric", "C_48_HF1", "100nF_100V", CX - 26.8, CY - 10.0, rot_deg=90.0, pad_nets={"1": "V48_BUS", "2": "GND"})
-    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0603_1608Metric", "C_48_HF2", "100nF_100V", CX - 26.8, CY + 2.0, rot_deg=90.0, pad_nets={"1": "V48_BUS", "2": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0603_1608Metric", "C_48_HF1", "100nF_100V", CX - 26.8, CY - 12.2, rot_deg=90.0, pad_nets={"1": "V48_BUS", "2": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0603_1608Metric", "C_48_HF2", "100nF_100V", CX - 26.8, CY + 7.5, rot_deg=90.0, pad_nets={"1": "V48_BUS", "2": "GND"})
     # CRITICAL OVERVOLTAGE FIX: LM5164DDAR (100V Buck: V48_BUS -> 5V) feeds TPS7A2033 (6.5V Abs Max) & TCAN1044V VCC!
     kb.place_fp(board, nm, "Package_SO.pretty", "SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm", "U_5V", "LM5164DDAR", CX + 22.8, CY + 7.5, pad_nets={
         "1": "GND", "2": "V48_BUS", "3": "LM_UVLO", "4": "LM_RON", "5": "LM_FB", "6": "LM_VCC", "7": "LM_BST", "8": "LM_SW", "9": "GND",
@@ -635,7 +641,7 @@ def build_joint_ring_6l():
     kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "SOT-23-5", "U_3V3", "TPS7A2033", CX + 14.5, CY - 12.2, pad_nets={"1": "5V", "2": "GND", "3": "5V", "4": "NC", "5": "3V3_DIG"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0603_1608Metric", "C_3V3_I", "1uF", CX + 10.6, CY - 12.2, rot_deg=90.0, pad_nets={"1": "5V", "2": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0603_1608Metric", "C_3V3_O", "4.7uF", CX + 18.2, CY - 12.2, rot_deg=90.0, pad_nets={"1": "3V3_DIG", "2": "GND"})
-    kb.place_fp(board, nm, "Connector_PinHeader_1.27mm.pretty", "PinHeader_2x05_P1.27mm_Vertical_SMD", "J_SWD_MCU", "ARM_SWD_10P", CX - 25.0, CY - 18.0, pad_nets={
+    kb.place_fp(board, nm, "Connector_PinHeader_1.27mm.pretty", "PinHeader_2x05_P1.27mm_Vertical_SMD", "J_SWD_MCU", "ARM_SWD_10P", CX - 25.8, CY - 20.8, pad_nets={
         "1": "3V3_DIG", "2": "SWDIO", "3": "GND", "4": "SWCLK", "5": "GND",
         "6": "NC", "7": "NC", "8": "NC", "9": "GND", "10": "NRST",
     })
@@ -724,7 +730,7 @@ def build_foot_grf_4l():
                 "U_MCU", "STM32G431KBU6", 48.5, 31.5, pad_nets={
                     "1": "3V3_DIG", "4": "NRST", "5": "VDDA", "15": "ADC_DRDY", "16": "GND", "17": "3V3_DIG", "32": "GND", "33": "GND",
                     "6": "SPI_SCK", "7": "SPI_MISO", "8": "SPI_MOSI", "9": "ADC_CS_B", "10": "IMU_CS",
-                    "11": "ADC_RST", "12": "ADC_SYNC", "13": "CAN_TX", "14": "CAN_RX",
+                    "11": "ADC_RST", "12": "ADC_SYNC", "13": "CAN_TX", "14": "CAN_RX", "18": "STO_MON",
                     "23": "SWDIO", "24": "SWCLK", "31": "BOOT0",
                 })
     kb.place_fp(board, nm, "Inductor_SMD.pretty", "L_0603_1608Metric", "FB_VDDA", "600R", 54.0, 34.0, pad_nets={"1": "3V3_DIG", "2": "VDDA"})
@@ -752,12 +758,36 @@ def build_foot_grf_4l():
         "1": "CANH_EXT", "2": "CANL_EXT", "3": "GND",
     })
 
-    kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal", "J_BUS", "CANFD_4P", 32.0, 44.0, rot_deg=0.0, pad_nets={"1": "5V", "2": "GND", "3": "CANH_EXT", "4": "CANL_EXT", "MP": "GND"})
-    kb.place_fp(board, nm, "Connector_PinHeader_1.27mm.pretty", "PinHeader_2x05_P1.27mm_Vertical_SMD", "J_SWD_MCU", "ARM_SWD_10P", 66.0, 40.5, pad_nets={
+    # Matched CAN-FD pinout w/ JointRing-6L J_BUS_OUT (no 1.85m 5V cable IR drop!)
+    kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal", "J_BUS", "CANFD_4P", 32.0, 44.0, rot_deg=0.0, pad_nets={"1": "CANH_EXT", "2": "CANL_EXT", "3": "STO_MON", "4": "GND", "MP": "GND"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_STO_MON", "10k", 38.2, 41.0, pad_nets={"1": "STO_MON", "2": "GND"})
+    kb.place_fp(board, nm, "Connector_PinHeader_1.27mm.pretty", "PinHeader_2x05_P1.27mm_Vertical_SMD", "J_SWD_MCU", "ARM_SWD_10P", 53.5, 42.2, pad_nets={
         "1": "3V3_DIG", "2": "SWDIO", "3": "GND", "4": "SWCLK", "5": "GND",
         "6": "NC", "7": "NC", "8": "NC", "9": "GND", "10": "NRST",
     })
     kb.place_fp(board, nm, "Connector_PinHeader_2.54mm.pretty", "PinHeader_1x02_P2.54mm_Vertical", "J_BOOT0", "BOOT0_DFU", 59.0, 31.5, pad_nets={"1": "3V3_DIG", "2": "BOOT0"})
+
+    # Local 48V Tap -> F_48V -> TVS -> LM5164 (5.48V, R_FB1=178k / R_FB2=49.9k) -> U_5VA (TPS7A2050) + U_3V3 (TPS7A2033)
+    kb.place_fp(board, nm, "TerminalBlock_Phoenix.pretty", "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+                "J_PWR_48V", "48V_TAP", 71.5, 41.8, rot_deg=0.0, pad_nets={"1": "V48_RAW", "2": "GND"})
+    kb.place_fp(board, nm, "Fuse.pretty", "Fuse_1206_3216Metric", "F_48V", "1A_63V", 72.0, 16.5, pad_nets={"1": "V48_RAW", "2": "V48_BUS"})
+    kb.place_fp(board, nm, "Diode_SMD.pretty", "D_SMA", "D_TVS48", "SMAJ58CA", 80.5, 16.5, pad_nets={"1": "V48_BUS", "2": "GND"})
+    kb.place_fp(board, nm, "Package_SO.pretty", "SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm", "U_5V5", "LM5164DDAR", 74.5, 24.5, pad_nets={
+        "1": "GND", "2": "V48_BUS", "3": "LM_UVLO", "4": "LM_RON", "5": "LM_FB", "6": "LM_VCC", "7": "LM_BST", "8": "LM_SW", "9": "GND",
+    })
+    kb.place_fp(board, nm, "Inductor_SMD.pretty", "L_Vishay_IFSC-1515AH_4x4x1.8mm", "L_5V5", "47uH", 82.0, 24.5, pad_nets={"1": "LM_SW", "2": "5V"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0603_1608Metric", "C_5V5_IN", "1uF_100V", 69.0, 24.5, rot_deg=90.0, pad_nets={"1": "V48_BUS", "2": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0805_2012Metric", "C_5V5_O", "22uF_16V", 82.0, 30.2, pad_nets={"1": "5V", "2": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_BST", "2.2nF_50V", 70.0, 29.0, pad_nets={"1": "LM_BST", "2": "LM_SW"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0603_1608Metric", "C_VCC", "1uF", 70.0, 31.0, pad_nets={"1": "LM_VCC", "2": "GND"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_RON", "100k", 75.5, 29.0, pad_nets={"1": "V48_BUS", "2": "LM_RON"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_FB1", "178k", 75.5, 30.8, pad_nets={"1": "5V", "2": "LM_FB"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_FB2", "49.9k", 75.5, 32.6, pad_nets={"1": "LM_FB", "2": "GND"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_UVLO1", "100k", 70.0, 33.0, pad_nets={"1": "V48_BUS", "2": "LM_UVLO"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_UVLO2", "10k", 70.0, 34.8, pad_nets={"1": "LM_UVLO", "2": "GND"})
+    kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "SOT-23-5", "U_3V3", "TPS7A2033", 64.0, 34.2, pad_nets={"1": "5V", "2": "GND", "3": "5V", "4": "NC", "5": "3V3_DIG"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0603_1608Metric", "C_3V3_I", "1uF", 60.2, 38.0, rot_deg=90.0, pad_nets={"1": "5V", "2": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0603_1608Metric", "C_3V3_O", "4.7uF", 64.0, 38.0, pad_nets={"1": "3V3_DIG", "2": "GND"})
 
     for pl in ("F.Cu", "In1.Cu", "B.Cu"):
         kb.add_rect_zone(board, nm, pl, "GND", 0.6, 0.6, W - 0.6, H - 0.6, priority=0)
@@ -766,7 +796,7 @@ def build_foot_grf_4l():
         ls = z.GetLayerSet()
         if ls.Contains(pcbnew.F_Cu) or ls.Contains(pcbnew.B_Cu):
             z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
-    return board, "gait_exo_foot_grf_4l", layers, {}, {}
+    return board, "gait_exo_foot_grf_4l", layers, {"Power": {"clearance": 0.16, "track_width": 0.45, "via_diameter": 0.50, "via_drill": 0.25}}, {"V48_BUS": "Power", "V48_RAW": "Power", "5V": "Power"}
 
 
 def build_crutch_ui_2l():

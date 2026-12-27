@@ -114,6 +114,7 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
 
     def test_06_passes_complete_joint_ring_6l(self) -> None:
         fps = [
+            ("TerminalBlock_Phoenix:MKDS-1,5-2-5.08", "J_PWR_48V", "48V_IN_24A", ["V48_RAW", "GND"]),
             ("Fuse:Fuse_2512", "F_48V", "30A", ["V48_RAW", "V48"]),
             ("Diode_SMD:D_SMC", "D_TVS48", "SMDJ58CA", ["V48", "GND"]),
             ("Package_DFN_QFN:QFN-56", "U_DRV", "DRV8353RS", [
@@ -303,6 +304,41 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
             rep_d = aud.audit_kicad_connector_orientations(p)
         self.assertTrue(rep_d["all_outward_ok"])
         self.assertEqual(rep_d["connectors"][0]["nearest_edge"], "RIGHT(+X)")
+
+    def test_12_exo_interboard_power_parity_catches_and_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            (d / "gait_exo_pelvic_hub_8l.kicad_pcb").write_text(_make_pcb([
+                ("JST", "J_CRUTCH", "5V", ["5V", "GND", "RS485_A", "RS485_B"]),
+                ("JST", "J_CAN_L", "CANL", ["CANL_HX", "CANL_LX", "STO_A_IN", "GND"]),
+                ("JST", "J_CAN_R", "CANR", ["CANR_HX", "CANR_LX", "STO_A_IN", "GND"]),
+            ]), encoding="utf-8")
+            (d / "gait_exo_crutch_ui_2l.kicad_pcb").write_text(_make_pcb([
+                ("JST", "J_UI", "5V", ["5V_IN", "GND", "RS485_A", "RS485_B"]),
+            ]), encoding="utf-8")
+            (d / "gait_exo_joint_ring_6l.kicad_pcb").write_text(_make_pcb([
+                ("MKDS", "J_PWR_48V", "48V", ["V48_RAW", "GND"]),
+                ("JST", "J_BUS_IN", "IN", ["CANH_EXT", "CANL_EXT", "DRV_EN", "GND"]),
+                ("JST", "J_BUS_OUT", "OUT", ["CANH_EXT", "CANL_EXT", "DRV_EN", "GND"]),
+            ]), encoding="utf-8")
+            (d / "gait_exo_foot_grf_4l.kicad_pcb").write_text(_make_pcb([
+                ("MKDS", "J_PWR_48V", "48V", ["V48_RAW", "GND"]),
+                ("SOIC", "U_5V5", "LM5164DDAR", ["V48_BUS", "GND"]),
+                ("SOT23", "U_3V3", "TPS7A2033", ["5V", "GND"]),
+                ("JST", "J_BUS", "CAN", ["CANH_EXT", "CANL_EXT", "STO_MON", "GND"]),
+            ]), encoding="utf-8")
+            rep = aud.audit_exo_interboard_power_parity(d)
+            self.assertTrue(rep["all_parity_ok"], f"Unexpected fail: {rep}")
+
+            # Now inject the old 3.3V Crutch mismatch bug & verify caught
+            (d / "gait_exo_pelvic_hub_8l.kicad_pcb").write_text(_make_pcb([
+                ("JST", "J_CRUTCH", "BAD", ["3V3_DIG", "GND", "RS485_A", "RS485_B"]),
+                ("JST", "J_CAN_L", "CANL", ["CANL_HX", "CANL_LX", "STO_A_IN", "GND"]),
+                ("JST", "J_CAN_R", "CANR", ["CANR_HX", "CANR_LX", "STO_A_IN", "GND"]),
+            ]), encoding="utf-8")
+            rep_bad = aud.audit_exo_interboard_power_parity(d)
+            self.assertFalse(rep_bad["all_parity_ok"])
+            self.assertFalse(rep_bad["checks"]["pelvic_crutch_5v_matches_crutch_ui_5v_in"])
 
 
 if __name__ == "__main__":

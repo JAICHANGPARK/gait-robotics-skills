@@ -11,9 +11,9 @@
 <p align="center">
   <img src="https://img.shields.io/badge/version-v1.49.0-06B6D4?style=flat-square" alt="Version v1.49.0" />
   <img src="https://img.shields.io/badge/skills-28%20Full--Stack-0EA5E9?style=flat-square" alt="28 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-535%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="535 Python + 6 TS Tests" />
-  <img src="https://img.shields.io/badge/PCBs-7%20Boards%20%C2%B7%20883%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="7 PCBs 883 FPs 0 DRC" />
-  <img src="https://img.shields.io/badge/connectors-39%2F39%20Outward-14B8A6?style=flat-square" alt="39/39 Outward Connectors" />
+  <img src="https://img.shields.io/badge/tests-544%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="544 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/PCBs-7%20Boards%20%C2%B7%20902%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="7 PCBs 902 FPs 0 DRC" />
+  <img src="https://img.shields.io/badge/connectors-41%2F41%20Outward-14B8A6?style=flat-square" alt="41/41 Outward Connectors" />
   <img src="https://img.shields.io/badge/3D%20Print-201%20Unique%20STLs%20%C2%B7%2029%203MF-F97316?style=flat-square" alt="201 Unique STLs and 29 3MF Plates" />
   <img src="https://img.shields.io/badge/docs-26%20Guides%20%2B%20arXiv%20PDF-EC4899?style=flat-square" alt="26 Docs + arXiv PDF" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
@@ -39,13 +39,14 @@
 
 ## What's Inside — 2 Complete Reference Robots & Verified Deliverables
 
-> **Everything is generated, cross-verified, and ready to explore** — jump directly to [Samples](./samples/README.md) · [arXiv Paper PDF](./docs/paper/main.pdf) · [26 Research Docs](./docs/README.md) · [Connector & Cable BOM (`docs/26`)](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) · [28 Skills Matrix](#28-skill-suite-matrix-5-engineering-domains) · [Install](#installation-claude-code--openai-codex--google-antigravity).
+> **Everything is generated, cross-verified, and ready to explore** — jump directly to [Samples](./samples/README.md) · [arXiv Paper PDF](./docs/paper/main.pdf) · [27 Research Docs](./docs/README.md) · [Connector & Cable BOM (`docs/26`)](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) · [Real-Time Telemetry & Thermal (`docs/27`)](./docs/27-unified-realtime-telemetry-and-control-room.ko.md) · [28 Skills Matrix](#28-skill-suite-matrix-5-engineering-domains) · [Install](#installation-claude-code--openai-codex--google-antigravity).
 
 | Deliverable Layer | **`EXO-12DOF`** ([`samples/exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/))<br/>Hospital Complete-SCI (`100 kg` patient + `35.30 kg`) | **`GaitLite-W1`** ([`samples/gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/))<br/>Daily Community Hip Assist (`2.44 kg` non-WB) |
 | :--- | :--- | :--- |
 | **Mechanical CAD & IP54 Cases** | `ASM-100..500` real OpenCASCADE B-Rep `.step`/`.stl`, dual-zone chimney louvers, IP54 `USB-C/microSD` door, `58.4 V` dock, dual `TMP117` lumbar probes ([Spec](./docs/CAD_DESIGN_SPECIFICATION.ko.md)) | Single-piece `234×92×36 mm` `LW_104` case (`< 250 mm` bed), `LW_110B` IP54 TPU flap, micro-louvers, flush `LW_101B` `TMP117` probe ([Spec](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)) |
 | **3D-Printable Packs (`.stl`/`.3mf`)** | **`120` unique / `125` watertight STLs** · **`22` `.3MF` build plates** (`241` COTS excluded) ([Guide](./samples/exo-12dof-sci-rehab/hardware/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) | **`81` unique / `81` watertight STLs** · **`7` `.3MF` build plates** (`114` COTS excluded) ([Guide](./samples/gaitlite-w1-daily-wearable/cad/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) |
-| **KiCad 10 + Kelvin PCBs (`883 FPs`)** | **5 boards (`566 FPs`)**: `PelvicHub-8L` · `JointRing-6L` (×12) · `Exo-BMS-Charger-4L` · `FootGRF-4L` · `CrutchUI-2L` — **`0 ERR / 0 UNC · 23/23 outward`** | **2 boards (`317 FPs`)**: `GaitLite-4L` (`USB-C PD 65W`, `microSD` primary + `DNP` `NAND/FRAM`) · `GaitLite-BMS-6S-4L` — **`0 ERR / 0 UNC · 16/16 outward`** |
+| **KiCad 10 + Kelvin PCBs (`902 FPs`)** | **5 boards (`585 FPs`)**: `PelvicHub-8L` (`15A` hub, `J_CRUTCH 5V`) · `JointRing-6L` (`+J_PWR_48V 24A`) · `Exo-BMS-Charger-4L` · `FootGRF-4L` (`48V→5.48V` local buck) · `CrutchUI-2L` (dual-mode) — **`0 ERR / 0 UNC · 25/25 outward`** | **2 boards (`317 FPs`)**: `GaitLite-4L` (`USB-C PD 65W`, `microSD` primary + `DNP` `NAND/FRAM`) · `GaitLite-BMS-6S-4L` — **`0 ERR / 0 UNC · 16/16 outward`** |
+| **LEGO 0→Finish Manuals (Both Editions)** | [**Hybrid PDF**](./samples/exo-12dof-sci-rehab/hardware/assembly_guide/EXO12DOF_LEGO_Manual_Hybrid.pdf) · [**Pure Eng PDF**](./samples/exo-12dof-sci-rehab/hardware/assembly_guide/EXO12DOF_LEGO_Manual_Engineering.pdf) · [**Flipbook**](./samples/exo-12dof-sci-rehab/hardware/assembly_guide/EXO12DOF_LEGO_Manual_Flipbook.html) (`14` steps / `9` bags) | [**Hybrid PDF**](./samples/gaitlite-w1-daily-wearable/cad/assembly_guide/GaitLite_W1_LEGO_Manual_Hybrid.pdf) · [**Pure Eng PDF**](./samples/gaitlite-w1-daily-wearable/cad/assembly_guide/GaitLite_W1_LEGO_Manual_Engineering.pdf) · [**Flipbook**](./samples/gaitlite-w1-daily-wearable/cad/assembly_guide/GaitLite_W1_LEGO_Manual_Flipbook.html) (`12` steps / `8` bags) |
 | **Cable / Connector & Power Tree** | `48 V 15S4P LiFePO4`, 8-rail Power Tree, 3D B-Rep voltage/current map, `JST-GH`/`XT60`/`CAT6A`/`TC2030` BOM ([`docs/26`](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)) | `21.6 V 6S1P 21700` (`97.2 Wh`), 6-rail Power Tree, 3D B-Rep voltage/current map, `XT30`/`Phoenix`/`JST-GH` BOM ([`docs/26`](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)) |
 | **JIS/ISO Drawings & Assembly Guides** | 8-sheet ISO PDF + 18 part fab sheets + motor↔frame Loctite + **160 PNs / 1,993 pcs** WI ([Guide](./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md)) | 7-sheet ISO PDF + 12 part fab sheets + leg frame Rev 4.0 + **51 PNs / 146 pcs** WI ([Guide](./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md)) |
 | **Thermal, Storage & Safety** | `TMP1075` + `TMP117` (`39.5/41.0°C ALERT→STO`) + `RT_FET` + `103AT` stator NTC, `microSD` primary + `DNP` `FRAM` ([`docs/23`](./docs/23-per-board-temperature-sensing-and-thermal-telemetry.md)) | `RT_FET_L/R` + `J_STATOR_NTC` + `TMP117` skin (`ALERT→STO`), `microSD` primary + `DNP` `NAND/FRAM` ([`docs/23`](./docs/23-per-board-temperature-sensing-and-thermal-telemetry.md)) |
@@ -147,7 +148,7 @@
   <img src="assets/pcb_layer_by_layer_breakdown.png" alt="Complete 20-Layer PCB Copper Artwork Breakdown across All 4 Boards" width="880" />
 </p>
 <p align="center">
-  <sub><strong>[Verified Real KiCad 10.0.9 + Kelvin v0.2.6 Rev 3.3 Apple Matte Black + ENIG — 7 Boards / <code>883</code> FPs · <code>39/39</code> Outward Connectors]</strong> <code>GaitLite-4L</code> (262 FPs, 2,930 trk) · <code>GaitLite-BMS-6S</code> (55 FPs, 443 trk) · <code>PelvicHub-8L</code> (187 FPs, 1,655 trk) · <code>Exo-BMS-Charger-4L</code> (137 FPs, 1,335 trk) · <code>JointRing-6L</code> (116 FPs, 893 trk) · <code>FootGRF-4L</code> (72 FPs, 634 trk) · <code>CrutchUI-2L</code> (54 FPs, 302 trk) — <strong>ALL 7 boards official KiCad 10 DRC: <code>0 Errors · 0 Unconnected · 39/39 Outward · 7/7 Turnkey ZIPs</code></strong> (<a href="./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md">Release Audit</a> · <a href="./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md">Cable BOM</a>).</sub>
+  <sub><strong>[Verified Real KiCad 10.0.9 + Kelvin v0.2.6 Rev 4.1 Apple Matte Black + ENIG — 7 Boards / <code>902</code> FPs · <code>41/41</code> Outward Connectors]</strong> <code>GaitLite-4L</code> (262 FPs, 2,930 trk) · <code>GaitLite-BMS-6S</code> (55 FPs, 443 trk) · <code>PelvicHub-8L</code> (187 FPs, 1,708 trk) · <code>Exo-BMS-Charger-4L</code> (137 FPs, 1,335 trk) · <code>JointRing-6L</code> (117 FPs, 800 trk) · <code>FootGRF-4L</code> (90 FPs, 705 trk) · <code>CrutchUI-2L</code> (54 FPs, 302 trk) — <strong>ALL 7 boards official KiCad 10 DRC: <code>0 Errors · 0 Unconnected · 41/41 Outward · Parity PASS</code></strong> (<a href="./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md">Release Audit</a> · <a href="./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md">Cable BOM</a>).</sub>
 </p>
 
 <p align="center">
@@ -678,7 +679,21 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 | [23-per-board-temperature-sensing-and-thermal-telemetry.md](./docs/23-per-board-temperature-sensing-and-thermal-telemetry.md) | **Per-board thermal sensors (`TMP117`/`TMP1075`/`103AT` NTC), `ALERT→STO` & 8-byte CAN-FD telemetry** |
 | [24-pelvic-driven-gait-and-multi-imu-sensor-fusion.md](./docs/24-pelvic-driven-gait-and-multi-imu-sensor-fusion.md) | **Pelvic-driven gait intent, Hip-Hiking compensation & 15-IMU distributed sensor fusion** |
 | [25-clinical-gait-speed-credibility-and-realtime-validation.md](./docs/25-clinical-gait-speed-credibility-and-realtime-validation.md) | **Clinical gait-speed credibility norms (`0.258 m/s`, Louie 2015) & `1.00×` real-time GIF verification** |
-| [26-pcb-connector-orientation-and-mating-cable-bom.ko.md](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) | **PCB connector orientation audit (`32/39 → 0/39`) & complete mating cable/housing/pinout BOM (7 boards)** |
+| [26-pcb-connector-orientation-and-mating-cable-bom.ko.md](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) | **PCB connector orientation (`41/41`), ankle `48V/5.48V` power parity & mating cable/pinout BOM (7 boards, `902 FPs`)** |
+| [27-unified-realtime-telemetry-and-control-room.ko.md](./docs/27-unified-realtime-telemetry-and-control-room.ko.md) | **4-tier zero-halt real-time telemetry (`RTT` / `EtherCAT` / `microSD` / `BLE 6.0`), HMI priority & Cauer RC thermal validation** |
+
+### New — LEGO-Style 0→Finish Assembly Manuals & Mission-Control Telemetry
+
+<p align="center">
+  <img src="assets/GaitLite_W1_LEGO_Manual_Preview.png" alt="GaitLite-W1 LEGO-Style Manual Preview" width="49%" />
+  <img src="assets/EXO12DOF_LEGO_Manual_Preview.png" alt="EXO-12DOF LEGO-Style Manual Preview" width="49%" />
+</p>
+<p align="center">
+  <img src="assets/unified_control_room_and_motor_thermal.png" alt="Motor Thermal Simulation & 4-Tier Zero-Halt Control Room Architecture" width="92%" />
+</p>
+<p align="center">
+  <sub><strong>Dual-Mode HMI Priority:</strong> ① Backpack/mainboard physical buttons (<code>SW_PWR/MODE/ARM</code> + E-Stop) → ② Handheld remote / optional clip-on <code>CrutchUI-2L</code> smart crutch pod (<code>5 V</code> RS-485, IP54 cap when using plain crutches) → ③ BLE 6.0 UI / <code>1 kHz</code> EtherCAT control room (<a href="./samples/exo-12dof-sci-rehab/sim/unified_control_room_monitor.html">Offline Monitor HTML</a>).</sub>
+</p>
 | **8 Engineering Spec Books (`.ko.md`)** | [CAD Spec](./docs/CAD_DESIGN_SPECIFICATION.ko.md) · [GaitLite Spec](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md) · [Battery/BMS](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · [Harness](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · [Comm SI](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md) · [EXO WI](./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md) · [GW1 WI](./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md) · [Release Audit](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 7-stage co-design guide pairing these 28 skills with official Antigravity Robotics / CAD / Blender plugins |
 

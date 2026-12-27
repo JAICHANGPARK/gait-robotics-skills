@@ -11,7 +11,7 @@
 | 항목 | `GaitLite-W1` (일상 경량 힙보조) | `12-DOF Clinical Exo` (100 kg 완전마비) |
 | :--- | :--- | :--- |
 | **배터리 팩 (`S×P`)** | `6S1P` `21700` Li-ion (`21.6 V`, `4.5 Ah`, `97.2 Wh`) | `15S2P` `32700` LiFePO4 (`48.0 V`, `12.0 Ah`, `576 Wh`) |
-| **주 퓨즈 / 분기 협조** | `15 A` 메인 퓨즈 (`F_BAT` + `F_VBUS 5A`) · `W1~W3` **AWG 16** | `15 A` 메인(하네스 기본) / `30 A` 허브(`F_48V`) · `W1` **AWG 10**, `W2/W3` **AWG 12**, `W4/W5` **AWG 16** |
+| **주 퓨즈 / 분기 협조** | `15 A` 메인 퓨즈 (`F_BAT` + `F_VBUS 5A`) · `W1~W3` **AWG 16** | **섀시 `48V PDB` (`XT90 60A MIDI`)** → `W2/W3 AWG 12 (35A)` 직결(`JointRing`/`FootGRF`) + `XT60 15A` 허브 분기(`PelvicHub F_48V 15A`) |
 | **`cable_fire_audit.json`** | **`all_segments_ok_under_main_fuse_only: true`** (`branch_needed: []`) | **`all_segments_ok_under_main_fuse_only: true`** (`branch_needed: []`) |
 | **DC-Link 프리차지** | `20 Ω` → 돌입전류 **`360 A → 1.08 A` (`220 ms`, `0.51 J`)** | `20 Ω` → 돌입전류 **`800 A → 2.40 A` (`220 ms`, `2.53 J`)** |
 | **하네스 외피 / 굴곡** | `UL 3135` 200°C 실리콘 / `PUR STP` (`PVC` 전면 금지) | `UL 3135` 200°C 실리콘 / `PUR Class-6` 연속 굴곡 (`≥ 8× OD`) |
@@ -42,7 +42,7 @@
 | `W2/W3` | `BACKPLANE ↔ L/R_6DOF_TRUNK` | Power `48V` | **`AWG 12`** ×2 `UL 3135` | `1.25 m` | `8 / 24 A` | `MegaFit-2P` / `XT60E-M` | **PASS** (`I²t 736×`) |
 | `W4/W5` | `BACKPLANE ↔ L/R_HOLDING_BRAKES` | Brake `24V` | **`AWG 16`** ×2 `UL 3135` | `1.20 m` | `2 / 4 A` | `MicroFit-BRK-2P` | **PASS** (업그레이드 완료) |
 | `W6/W7` | `BACKPLANE ↔ L/R_LEG_BUS` | `CAN-FD 5M` | `PUR STP 120 Ω` (`2×24 + 2×22`) | `1.85 m` | `0.35 A` | `M12-A / JST-GH-4P` | **PASS** (`Stub≤0.1m`) |
-| `RS485` | `PelvicHub ↔ CrutchUI-2L` | `RS-485 1M` | `PUR STP 120 Ω` (`A,B,3V3,GND`) | `2.20 m` | `0.2 A` | `M8 / JST-GH-4P` | **PASS** (`470 Ω Bias`) |
+| `RS485` | `PelvicHub ↔ CrutchUI-2L` *(선택형 듀얼모드)* | `RS-485 1M` | `PUR STP 120 Ω` (`A,B,5V,GND`) | `2.20 m` | `0.2 A` | `M8 / JST-GH-4P` *(미연결 시 IP54 캡)* | **PASS** (`5V` + `470 Ω Bias`) |
 | `ETH` | `PelvicHub ↔ RT-PREEMPT Host` | `EtherCAT` | `Cat6A Flex 100 Ω PUR STP` | `5.00 m` | — | `M12-X / RJ45 Mag` | **PASS** (`1.5 kVrms Iso`) |
 
 ## 4. 3-Zone EMI 물리 격리 및 `360°` 실드 접지 수칙
