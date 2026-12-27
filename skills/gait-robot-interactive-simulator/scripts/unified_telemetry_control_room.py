@@ -128,6 +128,157 @@ ROBOT_FRAME_SPECS: Dict[str, Dict[str, Any]] = {
     },
 }
 
+TEMP_CHANNEL_NAMES: Dict[str, List[str]] = {
+    "exo_12dof": [
+        "GAIT_TEMP_BACKPACK_HUB_PCB",
+        "GAIT_TEMP_BACKPACK_AMBIENT_INTAKE",
+        "GAIT_TEMP_BACKPACK_SKIN_CONTACT",
+        "GAIT_TEMP_REGEN_RESISTOR",
+        "GAIT_TEMP_BMS_CELL_GRP1",
+        "GAIT_TEMP_BMS_CELL_GRP2",
+        "GAIT_TEMP_BMS_CELL_GRP3",
+        "GAIT_TEMP_BMS_MOSFET",
+        "GAIT_TEMP_L_HIP_STATOR",
+        "GAIT_TEMP_L_KNEE_STATOR",
+        "GAIT_TEMP_L_ANKLE_STATOR",
+        "GAIT_TEMP_R_HIP_STATOR",
+        "GAIT_TEMP_R_KNEE_STATOR",
+        "GAIT_TEMP_R_ANKLE_STATOR",
+        "GAIT_TEMP_L_HIP_MOSFET",
+        "GAIT_TEMP_L_KNEE_MOSFET",
+        "GAIT_TEMP_R_HIP_MOSFET",
+        "GAIT_TEMP_R_KNEE_MOSFET",
+        "GAIT_TEMP_L_ANKLE_FOOT_PCB",
+        "GAIT_TEMP_R_ANKLE_FOOT_PCB",
+    ],
+    "gaitlite_w1": [
+        "GAIT_TEMP_WAIST_MAIN_PCB",
+        "GAIT_TEMP_WAIST_SKIN_TMP117",
+        "GAIT_TEMP_BMS_PACK_NTC",
+        "GAIT_TEMP_L_HIP_STATOR",
+        "GAIT_TEMP_L_HIP_MOSFET",
+        "GAIT_TEMP_R_HIP_STATOR",
+        "GAIT_TEMP_R_HIP_MOSFET",
+    ],
+}
+
+
+def get_sensor_aggregation_pipeline(profile: str = "exo_12dof") -> List[Dict[str, Any]]:
+    """Return end-to-end inbound bus -> MCU DMA/ISR -> double-buffer -> outbound monitoring map."""
+    if profile == "gaitlite_w1":
+        return [
+            {
+                "source": "Waist Mainboard Local IMU",
+                "connector_bus": "SPI1 (On-board, 10 MHz)",
+                "sensors": "ICM-42688-P (ax/ay/az, gx/gy/gz)",
+                "rate_hz": 1000,
+                "mcu_ingest": "DMA1_Stream0 (Circular)",
+                "nvic_prio": 2,
+                "outbound_slot": "imus[0]",
+            },
+            {
+                "source": "Waist Local Temp & Skin Probe",
+                "connector_bus": "I2C1 (400 kHz + J_TEMP)",
+                "sensors": "TMP1075 PCB + TMP117 Skin Contact (41C STO)",
+                "rate_hz": 20,
+                "mcu_ingest": "DMA1_Stream1 (Polled Timer)",
+                "nvic_prio": 6,
+                "outbound_slot": "temps_deci_c[0..1]",
+            },
+            {
+                "source": "L/R Hip Joint Drivers (2-DOF)",
+                "connector_bus": "On-board ADC + SPI/FOC",
+                "sensors": "AS5047P q/dq, Iq/Vd/Vq, Stator/MOSFET NTC",
+                "rate_hz": 1000,
+                "mcu_ingest": "ADC1/2 DMA + FOC ISR (20 kHz decimated)",
+                "nvic_prio": 1,
+                "outbound_slot": "joints[0..1], imus[1..2], temps_deci_c[3..6]",
+            },
+            {
+                "source": "GaitLite-BMS-6S Pack",
+                "connector_bus": "I2C2 / SMBus (J_BMS)",
+                "sensors": "6S cell_mv, pack_mv, pack_ma, SoC, BMS NTC",
+                "rate_hz": 50,
+                "mcu_ingest": "I2C2 DMA Snapshot",
+                "nvic_prio": 7,
+                "outbound_slot": "bms, cell_mv[0..5], temps_deci_c[2]",
+            },
+            {
+                "source": "Waist Physical Buttons & E-Stop",
+                "connector_bus": "J_HMI_PANEL (6P JST-GH) + HW STO",
+                "sensors": "PWR/MODE/ARM/E-STOP switches (ESD+1k+100nF)",
+                "rate_hz": 200,
+                "mcu_ingest": "EXTI + 5 ms Debounce Timer (STO hardwired)",
+                "nvic_prio": 0,
+                "outbound_slot": "mode, sto_flags, fault_mask",
+            },
+        ]
+    return [
+        {
+            "source": "Backpack PelvicHub Local IMU/Mag",
+            "connector_bus": "SPI1 (10 MHz) + I2C1 (400 kHz)",
+            "sensors": "ICM-42688-P (ax/ay/az, gx/gy/gz) + BMM350",
+            "rate_hz": 1000,
+            "mcu_ingest": "DMA1_Stream0 (Circular)",
+            "nvic_prio": 2,
+            "outbound_slot": "imus[0]",
+        },
+        {
+            "source": "Backpack Local Temp / Skin / Intake",
+            "connector_bus": "I2C1 (400 kHz) + ADC3",
+            "sensors": "TMP1075 Hub PCB + Ambient Intake + TMP117 Skin + Regen NTC",
+            "rate_hz": 20,
+            "mcu_ingest": "I2C1 DMA + ADC3 Timer Trigger",
+            "nvic_prio": 6,
+            "outbound_slot": "temps_deci_c[0..3]",
+        },
+        {
+            "source": "12x JointRing-6L Actuators (L/R Legs)",
+            "connector_bus": "FDCAN1 (Left) / FDCAN2 (Right) 5 Mbps",
+            "sensors": "12x AS5047P q/dq, FOC tau/Iq/Vd/Vq, 12x IMU, Stator/MOSFET Temp (muxed 20 Hz)",
+            "rate_hz": 1000,
+            "mcu_ingest": "FDCAN Rx FIFO0/1 HW Filter + DMA Copy",
+            "nvic_prio": 1,
+            "outbound_slot": "joints[0..11], imus[1..12], temps_deci_c[8..17]",
+        },
+        {
+            "source": "2x FootGRF-4L Sole Boards (L/R)",
+            "connector_bus": "FDCAN1 / FDCAN2 (J_BUS 4P, 5 Mbps)",
+            "sensors": "8x Load-Cell GRF (Heel/Mid/Fore/Toe), 2x IMU, 2x Foot PCB Temp",
+            "rate_hz": 1000,
+            "mcu_ingest": "FDCAN Rx FIFO1 (ID 0x310/0x320)",
+            "nvic_prio": 2,
+            "outbound_slot": "grf_deci_n[0..7], imus[13..14], temps_deci_c[18..19]",
+        },
+        {
+            "source": "Exo-BMS-Charger-4L (48 V 15S4P)",
+            "connector_bus": "FDCAN3 (Isolated, 1 Mbps)",
+            "sensors": "15x cell_mv, pack_mv, pack_ma, SoC, 3x cell-grp NTC + BMS MOSFET NTC",
+            "rate_hz": 50,
+            "mcu_ingest": "FDCAN3 Rx FIFO (ID 0x410..0x414)",
+            "nvic_prio": 7,
+            "outbound_slot": "bms, cell_mv[0..14], temps_deci_c[4..7]",
+        },
+        {
+            "source": "Backpack F_PANEL & Ø40 E-Stop",
+            "connector_bus": "J_HMI_PANEL (8P JST-GH) + HW STO",
+            "sensors": "PWR/STAND/WALK/PAUSE/SIT + Dual-Channel STO (<2 ms)",
+            "rate_hz": 200,
+            "mcu_ingest": "GPIO EXTI + 5 ms Debounce (STO bypasses MCU)",
+            "nvic_prio": 0,
+            "outbound_slot": "mode, sto_flags, fault_mask",
+        },
+        {
+            "source": "CrutchUI-2L Smart Pod (Optional)",
+            "connector_bus": "J_CRUTCH (RS-485 1 Mbps, IP54 Cap OK)",
+            "sensors": "GO/STEP, STOP, MODE buttons + 3x LED ACK",
+            "rate_hz": 100,
+            "mcu_ingest": "USART2 DMA + 470R Failsafe Bias",
+            "nvic_prio": 5,
+            "outbound_slot": "mode (Tier-3 priority)",
+        },
+    ]
+
 
 def compute_frame_bytes(profile: str) -> Dict[str, int]:
     spec = ROBOT_FRAME_SPECS[profile]
@@ -191,12 +342,20 @@ def analyze_telemetry_architecture(profile: str, rate_hz: int = 1000, allow_swd_
 def emit_c99_telemetry_header(out_path: Path, profile: str = "exo_12dof") -> Path:
     spec = ROBOT_FRAME_SPECS[profile]
     fb = compute_frame_bytes(profile)
+    temp_names = TEMP_CHANNEL_NAMES[profile]
+    if len(temp_names) != spec["n_temp_channels"]:
+        raise ValueError(f"Temp channel count mismatch for {profile}")
+    enum_lines = "\n".join(f"    {name} = {idx}," for idx, name in enumerate(temp_names))
+    grf_field = "    int16_t grf_deci_n[GAIT_TLM_N_GRF];\n" if spec["n_grf_channels"] > 0 else ""
     code = f"""/* Auto-generated zero-heap C99 Unified Telemetry Hub Header ({profile})
- * Non-blocking multi-transport fan-out:
+ * End-to-end Backpack MCU sensor/temperature aggregation -> lock-free double-buffer
+ * -> non-blocking multi-transport fan-out:
+ *   Inbound Fast   : Local IMU (SPI1 DMA), JointRing-6L & FootGRF-4L (FDCAN 5 Mbps)
+ *   Inbound Slow   : Temp/Skin TMP117/NTC (20 Hz muxed), BMS cells/NTC (50 Hz)
  *   Tier-1 Bench   : SEGGER RTT over SWD (<2 us CPU, ZERO HALT — NO breakpoints!)
  *   Tier-1 Control : EtherCAT / 100BASE-TX UDP (J_ETH1) or USB-C CDC (J_USBC)
  *   Tier-2 Storage : microSD DMA Ring-Buffer (500 Hz lossless)
- *   Tier-3 UI      : BLE 6.0 nRF54L15 (decimated 20-50 Hz)
+ *   Tier-3 UI      : BLE 6.0 nRF54L15 (decimated 20-50 Hz, UI only)
  */
 #ifndef GAIT_TELEMETRY_HUB_H_
 #define GAIT_TELEMETRY_HUB_H_
@@ -215,6 +374,11 @@ def emit_c99_telemetry_header(out_path: Path, profile: str = "exo_12dof") -> Pat
 /* Safety: NEVER halt live motor-control MCU with SWD breakpoints. */
 #define GAIT_TLM_FORBID_SWD_HALT_LIVE (1u)
 
+typedef enum {{
+{enum_lines}
+    GAIT_TEMP_COUNT = {spec['n_temp_channels']}
+}} gait_tlm_temp_ch_t;
+
 typedef struct __attribute__((packed)) {{
     int16_t q_mrad;
     int16_t dq_mrad_s;
@@ -225,6 +389,22 @@ typedef struct __attribute__((packed)) {{
 }} gait_tlm_joint_t;
 
 typedef struct __attribute__((packed)) {{
+    int16_t ax_mg;
+    int16_t ay_mg;
+    int16_t az_mg;
+    int16_t gx_dps_x10;
+    int16_t gy_dps_x10;
+    int16_t gz_dps_x10;
+}} gait_tlm_imu_t;
+
+typedef struct __attribute__((packed)) {{
+    uint16_t pack_mv;
+    int16_t pack_ma_x10;
+    uint16_t soc_deci_pct;
+    uint16_t bms_flags;
+}} gait_tlm_bms_summary_t;
+
+typedef struct __attribute__((packed)) {{
     uint16_t sync;        /* 0xA55A */
     uint32_t seq;
     uint32_t ts_us;
@@ -232,10 +412,23 @@ typedef struct __attribute__((packed)) {{
     uint16_t sto_flags;
     uint16_t fault_mask;
     gait_tlm_joint_t joints[GAIT_TLM_N_JOINTS];
-    int16_t temps_deci_c[GAIT_TLM_N_TEMPS];
+    gait_tlm_imu_t imus[GAIT_TLM_N_IMUS];
+{grf_field}    int16_t temps_deci_c[GAIT_TLM_N_TEMPS];
+    gait_tlm_bms_summary_t bms;
     uint16_t cell_mv[GAIT_TLM_N_CELLS];
     uint16_t crc16_ccitt;
 }} gait_tlm_frame_t;
+
+/* Compile-time wire-format byte-size parity check (portable C99 / C11 / C++20). */
+typedef char gait_tlm_size_assert_[
+    (sizeof(gait_tlm_frame_t) == GAIT_TLM_RAW_BYTES) ? 1 : -1
+];
+
+/* Lock-free single-producer (1 kHz control ISR) / multi-consumer (DMA TX) double buffer. */
+typedef struct {{
+    gait_tlm_frame_t buf[2];
+    volatile uint8_t active_idx;
+}} gait_tlm_dblbuf_t;
 
 static inline uint16_t gait_tlm_crc16_ccitt(const uint8_t *buf, size_t len) {{
     uint16_t crc = 0xFFFFu;

@@ -12,6 +12,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import algorithm_simulation_lab as lab  # noqa: E402
+import render_software_algorithm_gifs as gif_r  # noqa: E402
 
 
 class TestAlgorithmSimulationLab(unittest.TestCase):
@@ -39,6 +40,27 @@ class TestAlgorithmSimulationLab(unittest.TestCase):
         self.assertIn("chkAlgoOn", html)
         self.assertIn("btnInject", html)
         self.assertIsNone(re.search(r"https?://", html))
+
+    def test_gif_renderer_pure_stdlib_specs_and_trajectories(self) -> None:
+        self.assertEqual(len(gif_r.GIF_SPECS), 4)
+        ids = {s["id"] for s in gif_r.GIF_SPECS}
+        self.assertEqual(
+            ids,
+            {
+                "estimation_and_active_control",
+                "rl_hocbf_and_hilo_rma",
+                "vision_llm_and_agentic_gate",
+                "hmi_3tier_6state_control",
+            },
+        )
+        data = gif_r.build_all_trajectories()
+        self.assertTrue(data["lab_data"]["all_8_algorithms_passed"])
+        self.assertEqual(len(data["suites_by_id"]), 8)
+        self.assertTrue(data["agentic"]["sim_debug"]["converged"])
+        self.assertEqual(data["agentic"]["gate_human"]["allowed_stage"], "HUMAN_VERIFIED")
+        self.assertEqual(len(data["hmi_timeline"]), 72)
+        states = {row["state"] for row in data["hmi_timeline"]}
+        self.assertEqual(states, {"OFF", "STAND", "WALK", "PAUSE", "SIT", "E-STOP"})
 
 
 if __name__ == "__main__":

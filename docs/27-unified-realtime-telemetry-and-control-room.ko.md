@@ -1,6 +1,6 @@
 # 통합 실시간 관제 · 모터 열 시뮬레이션 · HMI 제어 우선순위 및 발목 전원 정합성 검증 (`docs/27`)
 
-> **작성 기준:** 2026-12-27 · Pure Python 3 표준 라이브러리 검증 도구(`unified_telemetry_control_room.py`, `thermal_and_stress_simulator.py`, `pcb_passive_protection_auditor.py`) · KiCad `10.0.9` + Kelvin `v0.2.6` (**Rev 4.2, `918 FPs`, `43/43` 외곽 커넥터, `7/7` DRC `0 ERR / 0 UNC`, `4/4` 재생성 `.kicad_sch` `ERC 0`**)
+> **작성 기준:** 2026-12-27 · Pure Python 3 표준 라이브러리 검증 도구(`unified_telemetry_control_room.py`, `thermal_and_stress_simulator.py`, `pcb_passive_protection_auditor.py`) · KiCad `10.0.9` + Kelvin `v0.2.6` (**Rev 4.5, `993 FPs`, `47/47` 외곽 커넥터, `7/7` DRC `0/0`, `7/7` 15-zone `.kicad_sch` `ERC 0`**)
 
 ![모터·드라이버 열 시뮬레이션 & 4계층 통합 실시간 관제 아키텍처](../assets/unified_control_room_and_motor_thermal.png)
 
@@ -32,9 +32,76 @@
 
 ### 2.1 제로-힙 바이너리 프레임 크기 (`gait_telemetry_hub.h`)
 
-- **`EXO-12DOF` (`12`관절, `15` IMU, `8` GRF, `20` 온도, `15S` BMS):** `436 B` 원시 프레임 @ `1 kHz` → **`3.51 Mbps`** (`100BASE-TX` 대역폭의 `3.5%` 여유!).
-- **C99 무동적할당 헤더:** [`samples/exo-12dof-sci-rehab/software/gait_telemetry_hub.h`](../samples/exo-12dof-sci-rehab/software/gait_telemetry_hub.h) (`clang -std=c99 -Wall -Wextra -Werror` 컴파일 검증 완료).
-- **오프라인 통합 관제실 UI:** [`samples/exo-12dof-sci-rehab/sim/unified_control_room_monitor.html`](../samples/exo-12dof-sci-rehab/sim/unified_control_room_monitor.html) (외부 CDN 제로, 단일 파일 오프라인 동작).
+- **`EXO-12DOF` (`12`관절, `15` IMU, `8` GRF, `20` 온도, `15S` BMS):** `436 B` 원시 프레임 (`439 B` COBS) @ `1 kHz` → **`3.51 Mbps`** (`100BASE-TX` 대역폭의 `3.5%` 여유!).
+- **`GaitLite-W1` (`2`관절, `3` IMU, `0` GRF, `7` 온도, `6S` BMS):** `112 B` 원시 프레임 (`114 B` COBS) @ `1 kHz` → **`0.91 Mbps`**.
+- **실제 발견·수정한 구조체 정합성 버그 (Rev 5.2):** 기존 `emit_c99_telemetry_header()`가 `imus[]`, `grf_deci_n[]`, `bms` 요약(`8 B`)을 구조체에서 누락하여 `sizeof(gait_tlm_frame_t)`가 명세(`436 B`)와 불일치했으며 온도 채널 이름 `enum`도 없었습니다. 현재는 **`gait_tlm_imu_t` + `gait_tlm_bms_summary_t` + `grf_deci_n` + `gait_tlm_temp_ch_t` + `gait_tlm_dblbuf_t` + 컴파일 타임 크기 단언(`gait_tlm_size_assert_`)**을 모두 포함해 양쪽 로봇 모두 `clang -std=c99 -Wall -Wextra -Werror`에서 `sizeof(gait_tlm_frame_t) == GAIT_TLM_RAW_BYTES`를 통과합니다.
+- **C99 무동적할당 헤더:** [`EXO-12DOF gait_telemetry_hub.h`](../samples/exo-12dof-sci-rehab/software/gait_telemetry_hub.h) · [`GaitLite-W1 gait_telemetry_hub.h`](../samples/gaitlite-w1-daily-wearable/firmware_control/gait_telemetry_hub.h)
+- **오프라인 통합 관제실 UI:** [`EXO-12DOF monitor.html`](../samples/exo-12dof-sci-rehab/sim/unified_control_room_monitor.html) · [`GaitLite-W1 monitor.html`](../samples/gaitlite-w1-daily-wearable/sim/unified_control_room_monitor.html) (외부 CDN 제로, 단일 파일 오프라인 동작).
+
+### 2.2 백팩 MCU 전 센서·온도 취합 → 모니터링 프로그램 전달 End-to-End 파이프라인
+
+백팩 메인 허브(`PelvicHub-8L`, `STM32H743VIT6`)는 **고속 운동·토크 데이터(`1 kHz`)**와 **저속 온도·BMS 데이터(`20–50 Hz` 다중화)**를 **DMA + 하드웨어 필터링**으로 CPU 개입 없이 취합하고, 제어 ISR이 **락프리 더블버퍼(`gait_tlm_dblbuf_t`)**에 스냅샷을 갱신하면 각 송신 계층이 비차단(Non-Blocking) DMA로 PC 관제 프로그램에 전달합니다.
+
+```mermaid
+flowchart LR
+  subgraph IN["1. 하위 노드 & 백팩 로컬 센서"]
+    L1["백팩 로컬 IMU/Mag<br/>ICM-42688-P + BMM350<br/>(SPI1/I2C1 · 1 kHz)"]
+    L2["백팩 온도/피부/흡기<br/>TMP1075 + TMP117 + Regen NTC<br/>(I2C1/ADC3 · 20 Hz)"]
+    J1["12x JointRing-6L<br/>AS5047P + IMU + Iq/Vd/Vq<br/>권선/MOSFET 온도 (FDCAN1/2 · 5 Mbps)"]
+    F1["2x FootGRF-4L<br/>8-pt LoadCell + IMU + PCB 온도<br/>(FDCAN1/2 · 1 kHz)"]
+    B1["Exo-BMS-Charger-4L<br/>15S 셀전압/전류/SoC + 4 NTC<br/>(절연 FDCAN3 · 50 Hz)"]
+    H1["백팩 F_PANEL + Ø40 E-Stop<br/>+ CrutchUI-2L (RS-485)"]
+  end
+
+  subgraph MCU["2. 백팩 STM32H743 허브"]
+    DMA["DMA Rx FIFO & NVIC 분리<br/>Prio 0: HW STO/E-Stop<br/>Prio 1-2: 1 kHz FOC/CAN/IMU<br/>Prio 6-7: 20-50 Hz Temp/BMS"]
+    BUF["락프리 더블버퍼<br/>gait_tlm_dblbuf_t<br/>436 B Exact Packed + CRC16"]
+  end
+
+  subgraph OUT["3. 비차단 송신 계층"]
+    O0["CAN-FD 패시브 스니퍼 (0% CPU)"]
+    O1["LAN9252 EtherCAT/UDP (1 kHz)"]
+    O2["USB-C CDC COBS+CRC16 (1 kHz)"]
+    O3["SEGGER RTT 무정지 (5 kHz)"]
+    O4["microSD 블랙박스 (500 Hz)"]
+    O5["BLE 6.0 UI 전용 (20-50 Hz)"]
+  end
+
+  PC["4. 모니터링 프로그램<br/>unified_control_room_monitor.html<br/>Python / Foxglove / PlotJuggler"]
+
+  L1 & L2 & J1 & F1 & B1 & H1 --> DMA --> BUF
+  BUF --> O0 & O1 & O2 & O3 & O4 & O5
+  O0 & O1 & O2 & O3 --> PC
+```
+
+#### ① 인바운드 수집 버스 & 주기 설계 (`CAN-FD` 부하 `<35%`, 제어 지터 `<10 µs`)
+
+| 소스 노드 | 커넥터 / 버스 | 수집 센서 및 온도 항목 | 주기 | 백팩 MCU 수집 방식 | NVIC 우선순위 | 프레임 매핑 (`gait_tlm_frame_t`) |
+| :--- | :--- | :--- | :---: | :--- | :---: | :--- |
+| **백팩 로컬 IMU/Mag** | `SPI1 (10 MHz)` + `I2C1` | `ICM-42688-P` 6축 + `BMM350` | `1 kHz` | `DMA1_Stream0` 순환 | `2` | `imus[0]` |
+| **백팩 로컬 온도·피부** | `I2C1 (400 kHz)` + `ADC3` | `TMP1075`(허브), 흡기, **`TMP117`(피부 `41°C` STO)**, 회생저항 NTC | `20 Hz` | 타이머 트리거 DMA | `6` | `temps_deci_c[0..3]` |
+| **12× `JointRing-6L`** | `FDCAN1(L)/2(R)` `5 Mbps` | `AS5047P` 각도/속도, `FOC` 토크·`Iq/Vd/Vq`, 12 IMU, **권선/MOSFET 온도(`20 Hz` 다중화)** | `1 kHz` *(온도 `20 Hz`)* | HW 필터 FIFO0/1 + DMA | `1` | `joints[0..11]`, `imus[1..12]`, `temps_deci_c[8..17]` |
+| **2× `FootGRF-4L`** | `FDCAN1/2` (`J_BUS 4P`) | 8채널 족저 하중(`Heel/Mid/Fore/Toe`), 2 IMU, **발판 PCB 온도** | `1 kHz` | FIFO1 (`0x310/0x320`) | `2` | `grf_deci_n[0..7]`, `imus[13..14]`, `temps_deci_c[18..19]` |
+| **`Exo-BMS-Charger-4L`** | 절연 `FDCAN3 (1 Mbps)` | `15S` 개별 셀전압, 팩 전압·전류·SoC, **셀그룹 3 NTC + MOSFET NTC** | `50 Hz` | FIFO (`0x410..0x414`) | `7` | `bms`, `cell_mv[0..14]`, `temps_deci_c[4..7]` |
+| **백팩 `F_PANEL` / `E-Stop`** | `J_HMI_PANEL (8P)` + `HW STO` | `PWR/STAND/WALK/PAUSE/SIT` + 이중 채널 `STO (<2 ms)` | `200 Hz` | EXTI + `5 ms` 디바운스 *(STO 하드와이어 직결)* | `0` | `mode`, `sto_flags`, `fault_mask` |
+| **`CrutchUI-2L` (선택)** | `J_CRUTCH` (`RS-485 1 Mbps`) | `GO/STEP`, `STOP`, `MODE` 버튼 + LED ACK *(IP54 캡 호환)* | `100 Hz` | `USART2` DMA + `470 Ω` 바이어스 | `5` | `mode` *(Tier-3 우선순위)* |
+
+#### ② `20`채널 온도 센서 인덱스 맵 (`EXO-12DOF` `gait_tlm_temp_ch_t`, 단위 `0.1 °C`)
+
+| 인덱스 | Enum 이름 | 물리 위치 | 주요 임계/보호 기준 |
+| :---: | :--- | :--- | :--- |
+| `0..3` | `BACKPACK_HUB_PCB` / `AMBIENT_INTAKE` / `SKIN_CONTACT` / `REGEN_RESISTOR` | 백팩 허브 보드 · 흡기 · 요추 피부(`TMP117`) · 회생 저항 | 피부 `≤41.0°C` (`IEC 60601-1` ALERT→STO), 허브 `≤85°C` |
+| `4..7` | `BMS_CELL_GRP1..3` / `BMS_MOSFET` | `15S4P` 셀팩 3구역 · BMS 방전/충전 FET | 셀 `≤55°C` 차단, FET `≤105°C` 디레이트 |
+| `8..13` | `L_HIP/KNEE/ANKLE_STATOR` / `R_HIP/KNEE/ANKLE_STATOR` | 좌/우 6개 대표 관절 권선 (`103AT` NTC) | Class-F 디레이트 `105°C`, 컷오프 `120°C` |
+| `14..17` | `L_HIP/KNEE_MOSFET` / `R_HIP/KNEE_MOSFET` | 좌/우 고출력 드라이버 MOSFET (`RT_FET`) | `≤105°C` 디레이트, `≤125°C` 보호 |
+| `18..19` | `L_ANKLE_FOOT_PCB` / `R_ANKLE_FOOT_PCB` | 좌/우 `FootGRF-4L` 로컬 `LM5164` 보드 온도 | `≤85°C` 주의 |
+
+#### ③ PC 모니터링 프로그램 수신·검증 프로토콜
+
+1. **프레임 동기 & 무결성:** `0xA55A` 싱크 + **`COBS`** 바이트 스터핑(USB-C/UART) + **`CRC-16-CCITT`**(`0x1021`, 초기 `0xFFFF`) 검증 실패 시 해당 프레임 폐기.
+2. **패킷 유실·지연 감지:** 단조 증가 `seq` 차분으로 누락 카운트(`Δseq > 1`)를 실시간 표시하고, `ts_us`로 `1 kHz` 지터를 감시.
+3. **고장·비상 래치 표시:** `sto_flags`(하드웨어 E-Stop/피부과열 `STO`) 및 `fault_mask`(CAN 타임아웃, CRC 오류, 센서 단선, 과온 디레이트) 비트맵을 즉시 UI 적색 경보로 래치.
+4. **GaitLite-W1 동일 구조:** 허리 메인보드(`GaitLite-4L`) 기준 `2`관절 · `3` IMU · `0` GRF · `7`채널 온도(`gait_tlm_temp_ch_t`) · `6S` BMS = **`112 B` 원시(`114 B` COBS)**로 동일한 프로토콜을 공유합니다.
 
 ---
 

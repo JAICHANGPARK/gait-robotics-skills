@@ -37,20 +37,32 @@ class TestUnifiedTelemetryControlRoom(unittest.TestCase):
         self.assertFalse(rep["all_safety_ok"])
 
     def test_03_emits_compilable_c99_header_and_offline_html(self) -> None:
-        with tempfile.TemporaryDirectory() as td:
-            hdr = Path(td) / "gait_telemetry_hub.h"
-            htm = Path(td) / "monitor.html"
-            utc.emit_c99_telemetry_header(hdr, profile="exo_12dof")
-            utc.emit_control_room_html(htm, profile="exo_12dof")
-            self.assertIn("GAIT_TLM_FORBID_SWD_HALT_LIVE (1u)", hdr.read_text(encoding="utf-8"))
-            self.assertNotIn("https://", htm.read_text(encoding="utf-8"))
-            self.assertIn("SEGGER RTT", htm.read_text(encoding="utf-8"))
-            cc = shutil.which("clang") or shutil.which("gcc")
-            if cc:
-                cfile = Path(td) / "t.c"
-                cfile.write_text('#include "gait_telemetry_hub.h"\nint main(void){return (int)gait_tlm_should_send(0,50,1000)==1?0:1;}\n', encoding="utf-8")
-                r = subprocess.run([cc, "-std=c99", "-Wall", "-Wextra", "-Werror", str(cfile), "-I", td, "-o", str(Path(td) / "t")], capture_output=True, text=True)
-                self.assertEqual(r.returncode, 0, r.stderr)
+        cc = shutil.which("clang") or shutil.which("gcc")
+        for prof, exp_bytes, exp_temps in (("exo_12dof", 436, 20), ("gaitlite_w1", 112, 7)):
+            with tempfile.TemporaryDirectory() as td:
+                hdr = Path(td) / "gait_telemetry_hub.h"
+                htm = Path(td) / "monitor.html"
+                utc.emit_c99_telemetry_header(hdr, profile=prof)
+                utc.emit_control_room_html(htm, profile=prof)
+                hdr_txt = hdr.read_text(encoding="utf-8")
+                self.assertIn("GAIT_TLM_FORBID_SWD_HALT_LIVE (1u)", hdr_txt)
+                self.assertIn("gait_tlm_size_assert_", hdr_txt)
+                self.assertIn("gait_tlm_dblbuf_t", hdr_txt)
+                self.assertIn(f"GAIT_TEMP_COUNT = {exp_temps}", hdr_txt)
+                self.assertNotIn("https://", htm.read_text(encoding="utf-8"))
+                self.assertIn("SEGGER RTT", htm.read_text(encoding="utf-8"))
+                pipe = utc.get_sensor_aggregation_pipeline(prof)
+                self.assertGreaterEqual(len(pipe), 5)
+                if cc:
+                    cfile = Path(td) / "t.c"
+                    cfile.write_text(
+                        '#include "gait_telemetry_hub.h"\n'
+                        f'int main(void){{return (sizeof(gait_tlm_frame_t)=={exp_bytes}u && '
+                        f'GAIT_TEMP_COUNT=={exp_temps} && gait_tlm_should_send(0,50,1000)==1)?0:1;}}\n',
+                        encoding="utf-8",
+                    )
+                    r = subprocess.run([cc, "-std=c99", "-Wall", "-Wextra", "-Werror", str(cfile), "-I", td, "-o", str(Path(td) / "t")], capture_output=True, text=True)
+                    self.assertEqual(r.returncode, 0, f"{prof}: {r.stderr}")
 
 
 if __name__ == "__main__":
