@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.44.0-06B6D4?style=flat-square" alt="Version v1.44.0" />
+  <img src="https://img.shields.io/badge/version-v1.45.0-06B6D4?style=flat-square" alt="Version v1.45.0" />
   <img src="https://img.shields.io/badge/skills-26%20Full--Stack-0EA5E9?style=flat-square" alt="26 Full-Stack Skills" />
   <img src="https://img.shields.io/badge/tests-470%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="470 Python + 6 TS Tests" />
-  <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
+  <img src="https://img.shields.io/badge/runtime-uv%20(Python%203.12)-6366F1?style=flat-square" alt="uv Python 3.12" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
 
@@ -94,7 +94,7 @@
   <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="Live MyoSuite / MyoLegs 80-Muscle (29-DoF) Skeleton + Rev 6.1 Exoskeleton Co-Simulation GIF (Rigid No-ICR vs Voigt ±15mm ICR)" width="860" />
 </p>
 <p align="center">
-  <sub><strong>Live <code>MyoSuite 3.1 / MyoLegs</code> 80-Muscle Overground Walking (<code>uv</code> · MuJoCo <code>3.17</code> · <code>Fy=0 N · g=-9.81 m/s² · 4.0 s</code>)</strong>: 80 crimson lower-limb Hill-type muscles (<code>1,060</code> wrap sites, <code>93.0 kg</code>, <code>GRF+BWS = 100.5% mg</code>) on an <code>8 m</code> runway. <strong>Rigid 1-Axis Knee (No ICR)</strong> jams at <strong><code>0.7° / −0.11 m / 906.2 N</code> avg cuff</strong> (<strong>FAIL</strong>) → <strong>Rev 6.1 3D Compliant Cuff (Axis-Aligned + ICR + Screw-Home)</strong> walks <strong><code>+1.80 m (0.45 m/s)</code></strong> with <strong><code>62.5°</code> knee flexion, <code>5.5 cm</code> clearance, <code>70.3% BW</code> foot GRF</strong>, and <strong><code>270.1 N (−70.2%)</code> avg cuff load</strong> (<strong>PASS</strong>) (<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4-Panel Walking &amp; GRF PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>).</sub>
+  <sub><strong>Live <code>MyoSuite 3.1 / MyoLegs</code> 80-Muscle Overground Walking (<code>uv</code> · MuJoCo <code>3.17</code> · <code>Fy=0 N · g=-9.81 m/s² · 12-Gate PASS</code>)</strong>: 80 crimson lower-limb Hill-type muscles (<code>93.0 kg</code>, <code>GRF+BWS = 100.1% mg</code>) on an <code>8 m</code> runway. <strong>Rigid 1-Axis Knee (No ICR)</strong> jams at <strong><code>0.9° / +0.16 m / 998.7 N</code> avg cuff</strong> (<strong>FAIL</strong>) → <strong>Rev 6.1 3D Compliant Cuff</strong> (glued footplate <code>14.9 mm</code> local drift, hip <code>−15.5°..+31.9°</code>, <code>pelZ ≥ 0.923 m</code>, <code>pitch ≥ −2.0°</code>) walks <strong><code>+2.83 m (0.71 m/s)</code></strong> with <strong><code>36 cm</code> step, <code>58.5°</code> knee, <code>5.7 cm</code> clearance, <code>74.7% BW</code> GRF</strong>, and <strong><code>246.1 N (−75.4%)</code> avg / <code>494.6 N (−68.0%)</code> peak cuff load</strong> (<strong>PASS</strong>) (<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4-Panel Walking &amp; GRF PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>).</sub>
 </p>
 
 <p align="center">
@@ -485,7 +485,7 @@ flowchart LR
 
 ### 1. Patient-Specific 12-DOF Complete-SCI Normal-Gait Software Bundle
 ```bash
-python3 skills/gait-robotics-algorithms/scripts/generate_gait_software.py \
+uv run python skills/gait-robotics-algorithms/scripts/generate_gait_software.py \
   --disorder complete_sci --height 1.72 --mass 70 \
   --pelvis-width 0.35 --thigh-len 0.43 --shank-len 0.42 \
   --ankle-height 0.07 --foot-len 0.27 --foot-width 0.10 \
@@ -494,7 +494,7 @@ python3 skills/gait-robotics-algorithms/scripts/generate_gait_software.py \
 
 ### 2. Matching 12-DOF URDF (`<ros2_control>`) & MuJoCo MJCF Export
 ```bash
-python3 skills/gait-robot-design-blender/scripts/urdf_mjcf_exporter.py \
+uv run python skills/gait-robot-design-blender/scripts/urdf_mjcf_exporter.py \
   --mode complete_sci --dof-mode 12dof --ros2-control \
   --height 1.72 --mass 70 --pelvis-width 0.35 --thigh-len 0.43 --shank-len 0.42 \
   --foot-len 0.27 --foot-width 0.10 --out-dir ./my_sci_robot/models
@@ -502,24 +502,24 @@ python3 skills/gait-robot-design-blender/scripts/urdf_mjcf_exporter.py \
 
 ### 3. Modular PCB, BLDC Motor-Driver BOM, KiCad DRC & Ngspice `.cir`
 ```bash
-python3 skills/gait-robot-pcb-hardware-design/scripts/pcb_and_driver_designer.py \
+uv run python skills/gait-robot-pcb-hardware-design/scripts/pcb_and_driver_designer.py \
   --profile complete_sci_12dof --out-dir ./my_sci_robot/pcb
 ```
 
 ### 4. Electrical System: Battery Pack, Wire Harness Cut-List, Pinout & Mermaid Diagram
 ```bash
-python3 skills/gait-robot-electrical-system-harness/scripts/electrical_system_harness_designer.py \
+uv run python skills/gait-robot-electrical-system-harness/scripts/electrical_system_harness_designer.py \
   --profile complete_sci_12dof --out-dir ./my_sci_robot/electrical
 ```
 
 ### 5. Interactive Offline HTML5 Web Simulator & MuJoCo 3D Verification
 ```bash
 # Open in any browser with zero installs / zero internet
-python3 skills/gait-robot-interactive-simulator/scripts/generate_web_gait_simulator.py \
+uv run python skills/gait-robot-interactive-simulator/scripts/generate_web_gait_simulator.py \
   --disorder complete_sci --out ./my_sci_robot/gait_simulator.html
 
 # Verify all 4 scenarios (flat_walk, push_perturbation, estop_fault, sensor_dropout)
-python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
+uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
   --mode complete_sci --dof-mode 12dof --mjcf ./my_sci_robot/models/gait_exo_complete_sci.xml --scenario all
 ```
 
@@ -529,7 +529,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | Document | Coverage |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.44.0 specification** for all 26 skills (5 engineering domains), invariants, I/O contracts, and verification gates |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.45.0 specification** for all 26 skills (5 engineering domains, `uv`-managed Python 3.12), invariants, I/O contracts, and verification gates |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI (Miller 2016), Stroke (Mehrholz 2020), Parkinson's FOG (Kim 2024 *Nature Medicine*), CP crouch gait (Lerner 2017), Perera (2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins (2015), Browning (2007), **Mooney (2014) AF**, **Yandell (2017)** interface loss, metabolic economy through Luo (2024) |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | Gap-radius scaling, QDD/SEA physics, **Näf (2019)** misalignment taxonomy, Atalante & WalkON Suit |
@@ -666,10 +666,12 @@ Copy or symlink any single directory under `skills/<skill-name>` into:
 
 ## Running the Full Test Suite
 
+> **Python Runtime (`uv`):** All core scripts use zero external dependencies managed via [`pyproject.toml`](./pyproject.toml) and [`.python-version`](./.python-version) (`3.12`, `[tool.uv] package = false`). Run core tools directly with `uv run python ...`, and optional stacks with `uv run --extra sim|cad|rf python ...`.
+
 ```bash
-# Run all 18 skill unit-test suites (181 tests)
+# Run all 26 skill unit-test suites (470 tests) via uv
 for d in skills/*/scripts; do
-  python3 -m unittest discover -s "$d" -p "test_*.py" -v
+  uv run python -m unittest discover -s "$d" -p "test_*.py" -v
 done
 
 # Run TypeScript bridge tests (6 checks)
@@ -682,17 +684,19 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity native manifest (v1.44.0)
+├── .python-version                    # Pinned Python 3.12 for uv
+├── pyproject.toml                     # uv config (zero core deps + sim/cad/rf extras)
+├── plugin.json                        # Antigravity native manifest (v1.45.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code plugin manifest
 │   └── marketplace.json               # Claude Code marketplace catalog
 ├── .codex-plugin/plugin.json          # OpenAI Codex plugin manifest
 ├── .agents/plugins/marketplace.json   # OpenAI Codex marketplace catalog
-├── .github/workflows/ci.yml           # Automated CI (Python 3.12 + Bun)
+├── .github/workflows/ci.yml           # Automated CI (uv / Python 3.12 + Bun)
 ├── assets/logo.svg                    # Vector plugin logo
-├── rules/AGENTS.md                    # Shared SI, REP-103 & hardware/control safety rules
+├── rules/AGENTS.md                    # Shared SI, REP-103, uv & hardware/control safety rules
 ├── docs/                              # Deep research monographs + SKILLS-SPECIFICATION.md
-├── skills/                            # 18 self-contained full-stack skills
+├── skills/                            # 26 self-contained full-stack skills
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT

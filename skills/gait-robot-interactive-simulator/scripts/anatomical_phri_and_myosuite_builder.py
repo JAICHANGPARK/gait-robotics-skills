@@ -494,8 +494,10 @@ def build_myolegs_rev61_model(
 
     if mode != "bare":
         is_compliant = mode == "compliant"
-        solref = [0.024, 1.0] if is_compliant else [0.008, 1.0]
-        solimp = [0.88, 0.96, 0.003, 0.5, 2.0] if is_compliant else [0.97, 0.995, 0.001, 0.5, 2.0]
+        solref = [0.012, 1.0] if is_compliant else [0.008, 1.0]
+        solimp = [0.92, 0.98, 0.002, 0.5, 2.0] if is_compliant else [0.97, 0.995, 0.001, 0.5, 2.0]
+        foot_solref = [0.006, 1.0] if is_compliant else [0.008, 1.0]
+        foot_solimp = [0.96, 0.995, 0.001, 0.5, 2.0] if is_compliant else [0.97, 0.995, 0.001, 0.5, 2.0]
 
         world = spec.worldbody
         # Exoskeleton materials
@@ -597,30 +599,30 @@ def build_myolegs_rev61_model(
 
             exo_sh = exo_th.add_body(name=f"rev61_exo_shank_{side}", pos=[0.0, float(d_hk[1]), float(d_hk[2])])
             if is_compliant:
-                # 3D polycentric ICR + soft-tissue cuff compliance + tibial screw-home yaw/varus
+                # Clinical 3D polycentric ICR + soft-tissue cuff compliance + tibial screw-home yaw/varus
                 exo_sh.add_joint(
                     name=f"rev61_icr_x_{side}", type=mujoco.mjtJoint.mjJNT_SLIDE,
-                    axis=[1.0, 0.0, 0.0], range=[-0.022, 0.022],
-                    stiffness=65.0, damping=12.0, armature=0.005,
+                    axis=[1.0, 0.0, 0.0], range=[-0.010, 0.010],
+                    stiffness=220.0, damping=32.0, armature=0.005,
                 )
                 exo_sh.add_joint(
                     name=f"rev61_icr_slide_{side}", type=mujoco.mjtJoint.mjJNT_SLIDE,
-                    axis=[0.0, 1.0, 0.0], range=[-0.022, 0.022],
-                    stiffness=65.0, damping=12.0, armature=0.005,
+                    axis=[0.0, 1.0, 0.0], range=[-0.012, 0.012],
+                    stiffness=220.0, damping=32.0, armature=0.005,
                 )
                 exo_sh.add_joint(
                     name=f"rev61_icr_z_{side}", type=mujoco.mjtJoint.mjJNT_SLIDE,
-                    axis=[0.0, 0.0, 1.0], range=[-0.022, 0.022],
-                    stiffness=65.0, damping=12.0, armature=0.005,
+                    axis=[0.0, 0.0, 1.0], range=[-0.010, 0.010],
+                    stiffness=220.0, damping=32.0, armature=0.005,
                 )
                 exo_sh.add_joint(
                     name=f"rev61_knee_abd_{side}", type=mujoco.mjtJoint.mjJNT_HINGE,
-                    axis=[0.0, 1.0, 0.0], range=[-0.28, 0.28],
+                    axis=[0.0, 1.0, 0.0], range=[-0.21, 0.21],
                     stiffness=6.0, damping=1.0, armature=0.005,
                 )
                 exo_sh.add_joint(
                     name=f"rev61_knee_yaw_{side}", type=mujoco.mjtJoint.mjJNT_HINGE,
-                    axis=[0.0, 0.0, 1.0], range=[-0.35, 0.35],
+                    axis=[0.0, 0.0, 1.0], range=[-0.28, 0.28],
                     stiffness=4.0, damping=1.0, armature=0.005,
                 )
             knee_axis = _ax(f"knee_angle_{side}").tolist() if is_compliant else [1.0, 0.0, 0.0]
@@ -679,22 +681,22 @@ def build_myolegs_rev61_model(
             )
             exo_ft.add_geom(
                 type=mujoco.mjtGeom.mjGEOM_BOX,
-                pos=[-xs * 0.088, -0.055, -0.052], size=[0.048, 0.115, 0.008], mass=0.32,
+                pos=[-xs * 0.088, -0.045, -0.056], size=[0.046, 0.115, 0.007], mass=0.32,
                 rgba=c_shell, contype=0, conaffinity=0,
             )
             eq_ft = spec.add_equality(
                 name=f"cuff_weld_foot_{side}", type=mujoco.mjtEq.mjEQ_WELD,
                 objtype=mujoco.mjtObj.mjOBJ_BODY,
                 name1=f"calcn_{side}", name2=f"rev61_exo_foot_{side}",
-                solref=solref, solimp=solimp,
+                solref=foot_solref, solimp=foot_solimp,
             )
             cuff_eq_names.append(eq_ft.name)
 
-            # High-authority Rev 6.1 QDD joint servo actuators
+            # High-torque dual-stage clinical rehab QDD / harmonic servo actuators
             for jkey, jname, kp_gain, kd_gain, ctrl_lo, ctrl_hi in (
-                (f"hip_{side}", f"rev61_hip_pitch_{side}", 420.0, 32.0, -0.55, 1.85),
-                (f"knee_{side}", f"rev61_knee_pitch_{side}", 380.0, 28.0, 0.0, 2.00),
-                (f"ankle_{side}", f"rev61_ankle_pitch_{side}", 220.0, 18.0, -0.60, 0.50),
+                (f"hip_{side}", f"rev61_hip_pitch_{side}", 680.0, 48.0, -0.65, 1.85),
+                (f"knee_{side}", f"rev61_knee_pitch_{side}", 520.0, 36.0, 0.0, 2.00),
+                (f"ankle_{side}", f"rev61_ankle_pitch_{side}", 280.0, 22.0, -0.65, 0.55),
             ):
                 act = spec.add_actuator(
                     name=f"rev61_act_{jkey}",
@@ -706,7 +708,7 @@ def build_myolegs_rev61_model(
                     gainprm=[kp_gain] + [0.0] * 9,
                     biasprm=[0.0, -kp_gain, -kd_gain] + [0.0] * 7,
                     ctrlrange=[ctrl_lo, ctrl_hi],
-                    forcerange=[-220.0, 220.0],
+                    forcerange=[-260.0, 260.0],
                 )
                 act.ctrllimited = True
                 act.forcelimited = True
@@ -740,14 +742,14 @@ def _interp_periodic(phi: float, pts: list[tuple[float, float]]) -> float:
     return pts[0][1]
 
 
-_WINTER_HIP_DEG = [(0.00, 32.0), (0.14, 22.0), (0.35, -2.0), (0.52, -20.0), (0.64, -2.0), (0.80, 38.0), (0.94, 34.0), (1.00, 32.0)]
-_WINTER_KNEE_DEG = [(0.00, 5.0), (0.12, 12.0), (0.38, 4.0), (0.54, 26.0), (0.72, 70.0), (0.88, 22.0), (1.00, 5.0)]
-_WINTER_ANKLE_DEG = [(0.00, 6.0), (0.10, -4.0), (0.42, 8.0), (0.58, -14.0), (0.76, 16.0), (0.92, 10.0), (1.00, 6.0)]
+_WINTER_HIP_DEG = [(0.00, 28.0), (0.14, 18.0), (0.32, 0.0), (0.50, -24.0), (0.64, -6.0), (0.80, 34.0), (0.93, 30.0), (1.00, 28.0)]
+_WINTER_KNEE_DEG = [(0.00, 4.0), (0.12, 12.0), (0.38, 4.0), (0.54, 24.0), (0.72, 64.0), (0.88, 20.0), (1.00, 4.0)]
+_WINTER_ANKLE_DEG = [(0.00, 4.0), (0.10, -4.0), (0.42, 10.0), (0.58, -14.0), (0.76, 12.0), (0.92, 8.0), (1.00, 4.0)]
 
 
 def _gait_targets(t: float, freq_hz: float = 0.68) -> dict[str, float]:
-    """Winter (2009) clinical walking gait trajectory with smooth 0.35 s startup ramp (rad)."""
-    ramp = 0.5 * (1.0 - math.cos(math.pi * min(1.0, t / 0.35)))
+    """Winter (2009) clinical walking gait trajectory with crisp 0.20 s startup ramp (rad)."""
+    ramp = 0.5 * (1.0 - math.cos(math.pi * min(1.0, t / 0.20)))
     out = {}
     for side, p_off in (("r", 0.0), ("l", 0.5)):
         phi = (freq_hz * t + p_off) % 1.0
@@ -844,22 +846,28 @@ def run_cosim(
 
     # Realistic overhead PEL-126 ceiling gait-rail carriage:
     # - 15% constant BWS + one-sided safety catch below z=0.965 m (~70% BW carried by feet!)
-    # - Natural 7 deg forward trunk pitch lean for clinical walking initiation (pure Fy=0!)
-    # - ZERO pinning to y=0! Free forward walking along -Y!
+    # - Upright +3 deg forward trunk lean held firmly against passive hip reaction torque
+    # - ZERO pinning to y=0! Pure free forward walking along -Y!
     total_mass = float(np.sum(model.body_mass))
     body_weight_n = total_mass * 9.81
     bws_base_n = 0.15 * body_weight_n
     z_catch = 0.965 if mode != "bare" else 0.88
     kp_x, kd_x = 420.0, 100.0
-    kp_catch, kd_z = 3200.0, 180.0
-    kp_rot, kd_rot = 600.0, 110.0
-    pitch_rad = math.radians(-7.0) if mode != "bare" else 0.0
+    kp_catch, kd_z = 4500.0, 220.0
+    kp_rot, kd_rot = 2200.0, 240.0
+    pitch_rad = math.radians(-3.5) if mode != "bare" else 0.0
     cp, sp = math.cos(pitch_rad), math.sin(pitch_rad)
     r_des = np.array([[1.0, 0.0, 0.0], [0.0, cp, sp], [0.0, -sp, cp]])
+
+    eft_r_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "rev61_exo_foot_r") if mode != "bare" else -1
+    eft_l_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "rev61_exo_foot_l") if mode != "bare" else -1
+    init_ft_local_r = (data.xmat[cal_r_id].reshape(3, 3).T @ (data.xpos[eft_r_id] - data.xpos[cal_r_id])) if eft_r_id >= 0 else None
+    init_ft_local_l = (data.xmat[cal_l_id].reshape(3, 3).T @ (data.xpos[eft_l_id] - data.xpos[cal_l_id])) if eft_l_id >= 0 else None
 
     group_peak = {g: 0.0 for g in MUSCLE_GROUPS}
     cuff_forces, grf_totals, bws_forces, fy_forces = [], [], [], []
     hip_r_hist, knee_r_hist, knee_l_hist, ank_r_hist = [], [], [], []
+    pitch_hist, pel_z_hist, ft_drift_hist = [], [], []
     clr_hist = []
     step_sep_peaks = []
     prev_sep = 0.0
@@ -920,11 +928,21 @@ def run_cosim(
         bws_forces.append(fz_total)
         fy_forces.append(fy_carriage)
 
-        # Walking kinematics on REAL human anatomical joints & feet
+        # Walking kinematics & anti-defect posture/detachment metrics
         hip_r_hist.append(math.degrees(float(data.qpos[model.jnt_qposadr[hip_r_j]])))
         knee_r_hist.append(math.degrees(float(data.qpos[model.jnt_qposadr[knee_r_j]])))
         knee_l_hist.append(math.degrees(float(data.qpos[model.jnt_qposadr[knee_l_j]])))
         ank_r_hist.append(math.degrees(float(data.qpos[model.jnt_qposadr[ank_r_j]])))
+        up_vec = data.xmat[pelvis_id].reshape(3, 3) @ np.array([0.0, 0.0, 1.0])
+        pitch_hist.append(math.degrees(math.atan2(-float(up_vec[1]), float(up_vec[2]))))
+        pel_z_hist.append(float(data.xpos[pelvis_id, 2]))
+        if init_ft_local_r is not None and init_ft_local_l is not None:
+            loc_r = data.xmat[cal_r_id].reshape(3, 3).T @ (data.xpos[eft_r_id] - data.xpos[cal_r_id])
+            loc_l = data.xmat[cal_l_id].reshape(3, 3).T @ (data.xpos[eft_l_id] - data.xpos[cal_l_id])
+            dr = float(np.linalg.norm(loc_r - init_ft_local_r)) * 1000.0
+            dl = float(np.linalg.norm(loc_l - init_ft_local_l)) * 1000.0
+            ft_drift_hist.append(max(dr, dl))
+
         foot_rz = min(float(data.xpos[cal_r_id, 2]), float(data.xpos[toe_r_id, 2]))
         foot_lz = min(float(data.xpos[cal_l_id, 2]), float(data.xpos[toe_l_id, 2]))
         clr_hist.append(max(foot_rz, foot_lz) - sole_z0)
@@ -967,11 +985,19 @@ def run_cosim(
     mean_speed_mps = forward_dist_m / max(sim_time_s, 1e-6)
     mean_grf_n = float(np.mean(grf_totals)) if grf_totals else 0.0
     mean_bws_n = float(np.mean(bws_forces)) if bws_forces else 0.0
+    grf_pct_bw = 100.0 * mean_grf_n / max(body_weight_n, 1e-6)
+    balance_pct_bw = 100.0 * (mean_grf_n + mean_bws_n) / max(body_weight_n, 1e-6)
     knee_peak = max(max(knee_r_hist, default=0.0), max(knee_l_hist, default=0.0))
-    hip_rom = max(hip_r_hist, default=0.0) - min(hip_r_hist, default=0.0)
+    hip_min = min(hip_r_hist, default=0.0)
+    hip_max = max(hip_r_hist, default=0.0)
+    hip_rom = hip_max - hip_min
     ank_rom = max(ank_r_hist, default=0.0) - min(ank_r_hist, default=0.0)
     clr_cm = max(clr_hist, default=0.0) * 100.0
     step_len_cm = float(np.mean(step_sep_peaks)) * 100.0 if step_sep_peaks else float(max(prev_sep, 0.0) * 100.0)
+    pitch_mean = float(np.mean(pitch_hist)) if pitch_hist else 0.0
+    pitch_min = min(pitch_hist, default=0.0)
+    pel_z_min = min(pel_z_hist, default=0.0)
+    max_ft_drift_mm = max(ft_drift_hist, default=0.0)
 
     cuff_area_m2 = 0.034
     preload_kpa = 3.2
@@ -982,9 +1008,17 @@ def run_cosim(
 
     walking_pass = bool(
         (not unstable)
-        and forward_dist_m >= 1.2
-        and knee_peak >= 45.0
-        and clr_cm >= 4.0
+        and forward_dist_m >= 1.5
+        and step_len_cm >= 32.0
+        and 48.0 <= knee_peak <= 72.0
+        and clr_cm >= 4.5
+        and hip_min <= -6.0
+        and hip_max >= 22.0
+        and pitch_min >= -3.0
+        and pel_z_min >= 0.90
+        and max_ft_drift_mm <= 18.0
+        and grf_pct_bw >= 68.0
+        and 96.0 <= balance_pct_bw <= 104.0
     ) if mode != "bare" else False
 
     return {
@@ -1004,18 +1038,24 @@ def run_cosim(
         "total_mass_kg": round(total_mass, 2),
         "body_weight_n": round(body_weight_n, 1),
         "mean_grf_total_n": round(mean_grf_n, 1),
-        "mean_grf_pct_bw": round(100.0 * mean_grf_n / max(body_weight_n, 1e-6), 1),
+        "mean_grf_pct_bw": round(grf_pct_bw, 1),
         "mean_bws_fz_n": round(mean_bws_n, 1),
         "mean_bws_pct_bw": round(100.0 * mean_bws_n / max(body_weight_n, 1e-6), 1),
-        "force_balance_sum_pct_bw": round(100.0 * (mean_grf_n + mean_bws_n) / max(body_weight_n, 1e-6), 1),
+        "force_balance_sum_pct_bw": round(balance_pct_bw, 1),
         "carriage_mean_fy_n": round(float(np.mean(fy_forces)) if fy_forces else 0.0, 2),
         "forward_distance_m": round(forward_dist_m, 3),
         "mean_speed_mps": round(mean_speed_mps, 3),
         "step_length_cm": round(step_len_cm, 1),
+        "hip_min_deg": round(hip_min, 1),
+        "hip_max_deg": round(hip_max, 1),
         "hip_rom_deg": round(hip_rom, 1),
         "knee_swing_peak_deg": round(knee_peak, 1),
         "ankle_rom_deg": round(ank_rom, 1),
         "foot_clearance_cm": round(clr_cm, 1),
+        "pelvis_pitch_mean_deg": round(pitch_mean, 1),
+        "pelvis_pitch_min_deg": round(pitch_min, 1),
+        "pelvis_z_min_m": round(pel_z_min, 3),
+        "max_footplate_drift_mm": round(max_ft_drift_mm, 2),
         "walking_pass": walking_pass,
         "exo_peak_torque_nm": round(exo_peak_nm, 2),
         "icr_peak_slide_mm": round(icr_peak_mm, 2),

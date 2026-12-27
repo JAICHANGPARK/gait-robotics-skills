@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.44.0-06B6D4?style=flat-square" alt="Version v1.44.0" />
+  <img src="https://img.shields.io/badge/version-v1.45.0-06B6D4?style=flat-square" alt="Version v1.45.0" />
   <img src="https://img.shields.io/badge/skills-26%20Full--Stack-0EA5E9?style=flat-square" alt="26 Full-Stack Skills" />
   <img src="https://img.shields.io/badge/tests-470%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="470 Python + 6 TS Tests" />
-  <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
+  <img src="https://img.shields.io/badge/runtime-uv%20(Python%203.12)-6366F1?style=flat-square" alt="uv Python 3.12" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
 
@@ -94,7 +94,7 @@
   <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="실측 MyoSuite / MyoLegs 80근육(29관절) 골격 + Rev 6.1 외골격 공동 시뮬레이션 GIF (강체 NO-ICR vs Voigt ±15mm ICR)" width="860" />
 </p>
 <p align="center">
-  <sub><strong>실측 <code>MyoSuite 3.1 / MyoLegs</code> 80-근육 전진 보행 (<code>uv</code> · MuJoCo <code>3.17</code> · <code>Fy=0 N · g=−9.81 m/s² · 4.0 s</code>)</strong>: 80개 붉은 하지 Hill형 근육(<code>1,060</code> 랩핑 사이트, <code>93.0 kg</code>, <code>GRF+BWS = 100.5% mg</code>) + <code>8 m</code> 보행로. <strong>강체 1축 무릎(NO ICR)</strong>은 <strong><code>0.7°</code> 잠김 · <code>−0.11 m</code> · 평균 커프 <code>906.2 N</code></strong>(<strong>FAIL</strong>) → <strong>Rev 6.1 3D 순응 커프(축 정렬 + ICR + 스크루홈)</strong>는 <strong><code>+1.80 m (0.45 m/s)</code> 전진 · 무릎 <code>62.5°</code> · 클리어런스 <code>5.5 cm</code> · 발 GRF <code>70.3% BW</code> · 평균 커프 <code>270.1 N (−70.2%)</code></strong> 달성(<strong>PASS</strong>) (<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4패널 보행·GRF 검증 PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>).</sub>
+  <sub><strong>실측 <code>MyoSuite 3.1 / MyoLegs</code> 80-근육 전진 보행 (<code>uv</code> · MuJoCo <code>3.17</code> · <code>Fy=0 N · g=−9.81 m/s² · 12-게이트 PASS</code>)</strong>: 80개 붉은 하지 Hill형 근육(<code>93.0 kg</code>, <code>GRF+BWS = 100.1% mg</code>) + <code>8 m</code> 보행로. <strong>강체 1축 무릎(NO ICR)</strong>은 <strong><code>0.9°</code> 잠김 · <code>+0.16 m</code> · 평균 커프 <code>998.7 N</code></strong>(<strong>FAIL</strong>) → <strong>Rev 6.1 3D 순응 커프</strong>(발판 드리프트 <code>14.9 mm</code>, 고관절 <code>−15.5°..+31.9°</code>, <code>pelZ ≥ 0.923 m</code>, <code>pitch ≥ −2.0°</code>)는 <strong><code>+2.83 m (0.71 m/s)</code> 전진 · 보폭 <code>36 cm</code> · 무릎 <code>58.5°</code> · 클리어런스 <code>5.7 cm</code> · GRF <code>74.7% BW</code> · 커프 <code>avg 246.1 N (−75.4%) / pk 494.6 N (−68.0%)</code></strong> 달성(<strong>PASS</strong>) (<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4패널 보행·GRF 검증 PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>).</sub>
 </p>
 
 <p align="center">
@@ -485,7 +485,7 @@ flowchart LR
 
 ### 1. 환자 맞춤 전신 12-DOF 완전마비(SCI) 정상 보행 소프트웨어 번들 생성
 ```bash
-python3 skills/gait-robotics-algorithms/scripts/generate_gait_software.py \
+uv run python skills/gait-robotics-algorithms/scripts/generate_gait_software.py \
   --disorder complete_sci --height 1.72 --mass 70 \
   --pelvis-width 0.35 --thigh-len 0.43 --shank-len 0.42 \
   --ankle-height 0.07 --foot-len 0.27 --foot-width 0.10 \
@@ -494,7 +494,7 @@ python3 skills/gait-robotics-algorithms/scripts/generate_gait_software.py \
 
 ### 2. 동일 치수 12-DOF URDF(`<ros2_control>`) & MuJoCo MJCF 내보내기
 ```bash
-python3 skills/gait-robot-design-blender/scripts/urdf_mjcf_exporter.py \
+uv run python skills/gait-robot-design-blender/scripts/urdf_mjcf_exporter.py \
   --mode complete_sci --dof-mode 12dof --ros2-control \
   --height 1.72 --mass 70 --pelvis-width 0.35 --thigh-len 0.43 --shank-len 0.42 \
   --foot-len 0.27 --foot-width 0.10 --out-dir ./my_sci_robot/models
@@ -502,24 +502,24 @@ python3 skills/gait-robot-design-blender/scripts/urdf_mjcf_exporter.py \
 
 ### 3. 모듈형 PCB·모터드라이버 BOM·KiCad DRC·Ngspice `.cir` 생성
 ```bash
-python3 skills/gait-robot-pcb-hardware-design/scripts/pcb_and_driver_designer.py \
+uv run python skills/gait-robot-pcb-hardware-design/scripts/pcb_and_driver_designer.py \
   --profile complete_sci_12dof --out-dir ./my_sci_robot/pcb
 ```
 
 ### 4. 시스템 전장부: 배터리 팩·하네스 컷리스트·핀아웃표·Mermaid 단일선도 생성
 ```bash
-python3 skills/gait-robot-electrical-system-harness/scripts/electrical_system_harness_designer.py \
+uv run python skills/gait-robot-electrical-system-harness/scripts/electrical_system_harness_designer.py \
   --profile complete_sci_12dof --out-dir ./my_sci_robot/electrical
 ```
 
 ### 5. 오프라인 인터랙티브 웹 시뮬레이터 & MuJoCo 3D 검증 실행
 ```bash
 # 추가 설치·인터넷 없이 브라우저에서 바로 실행
-python3 skills/gait-robot-interactive-simulator/scripts/generate_web_gait_simulator.py \
+uv run python skills/gait-robot-interactive-simulator/scripts/generate_web_gait_simulator.py \
   --disorder complete_sci --out ./my_sci_robot/gait_simulator.html
 
 # 4대 시나리오 (flat_walk, push_perturbation, estop_fault, sensor_dropout) 자동 검증
-python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
+uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
   --mode complete_sci --dof-mode 12dof --mjcf ./my_sci_robot/models/gait_exo_complete_sci.xml --scenario all
 ```
 
@@ -529,7 +529,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 문서 | 핵심 내용 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **26종 스킬 공식 명세서(`v1.44.0`, 5대 도메인 그룹 정렬)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **26종 스킬 공식 명세서(`v1.45.0`, 5대 도메인 그룹 정렬, `uv` Python 3.12)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI(Miller 2016), 뇌졸중(Mehrholz 2020), 파킨슨 FOG(Kim 2024 *Nature Medicine*), 뇌성마비(Lerner 2017), Perera(2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins(2015), Browning(2007), **Mooney(2014) AF**, **Yandell(2017)** 인터페이스 손실, Luo(2024)까지 대사 절감 계보 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 공극 반경 스케일링, QDD/SEA 물리, **Näf(2019)** 정렬 오차 분류체계, Atalante·WalkON Suit |
@@ -666,10 +666,12 @@ git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPRO
 
 ## 전체 테스트 실행
 
+> **Python 런타임 (`uv`):** 모든 핵심 스크립트는 [`pyproject.toml`](./pyproject.toml)과 [`.python-version`](./.python-version)(`3.12`, `[tool.uv] package = false`)에 고정된 **외부 의존성 0개** 구조입니다. 기본 실행은 `uv run python ...`, 선택 패키지(`mujoco`/`build123d`/`scikit-rf`)는 `uv run --extra sim|cad|rf python ...`으로 실행하세요.
+
 ```bash
-# 18종 스킬 단위 테스트 일괄 실행 (181개 테스트)
+# uv로 26종 스킬 단위 테스트 일괄 실행 (470개 테스트)
 for d in skills/*/scripts; do
-  python3 -m unittest discover -s "$d" -p "test_*.py" -v
+  uv run python -m unittest discover -s "$d" -p "test_*.py" -v
 done
 
 # TypeScript 브리지 테스트 (6개 검증)
@@ -682,17 +684,19 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.44.0)
+├── .python-version                    # uv 고정 Python 3.12
+├── pyproject.toml                     # uv 설정 (코어 무의존성 + sim/cad/rf extra)
+├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.45.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code 플러그인 매니페스트
 │   └── marketplace.json               # Claude Code 마켓플레이스 카탈로그
 ├── .codex-plugin/plugin.json          # OpenAI Codex 플러그인 매니페스트
 ├── .agents/plugins/marketplace.json   # OpenAI Codex 마켓플레이스 카탈로그
-├── .github/workflows/ci.yml           # 자동 CI (Python 3.12 + Bun)
+├── .github/workflows/ci.yml           # 자동 CI (uv / Python 3.12 + Bun)
 ├── assets/logo.svg                    # 벡터 플러그인 로고
-├── rules/AGENTS.md                    # 공통 SI·REP-103·하드웨어/제어 안전 규칙
+├── rules/AGENTS.md                    # 공통 SI·REP-103·uv·하드웨어/제어 안전 규칙
 ├── docs/                              # 딥리서치 논문 정리 + SKILLS-SPECIFICATION.md
-├── skills/                            # 독립형 18종 풀스택 스킬
+├── skills/                            # 독립형 26종 풀스택 스킬
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT
