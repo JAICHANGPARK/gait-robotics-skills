@@ -103,6 +103,25 @@ flowchart LR
 3. **고장·비상 래치 표시:** `sto_flags`(하드웨어 E-Stop/피부과열 `STO`) 및 `fault_mask`(CAN 타임아웃, CRC 오류, 센서 단선, 과온 디레이트) 비트맵을 즉시 UI 적색 경보로 래치.
 4. **GaitLite-W1 동일 구조:** 허리 메인보드(`GaitLite-4L`) 기준 `2`관절 · `3` IMU · `0` GRF · `7`채널 온도(`gait_tlm_temp_ch_t`) · `6S` BMS = **`112 B` 원시(`114 B` COBS)**로 동일한 프로토콜을 공유합니다.
 
+### 2.3 유선 센서 → MCU 수신 검증 & 6대 신호 건전성 게이트 (`Rev 5.3`)
+
+![유선 센서→MCU HIL 수신 검증 & 6대 고장주입 건강 게이트 시뮬레이션 GIF](../assets/demo_sensor_mcu_wired_hil_fault_gate.gif)
+
+무선(BLE/Wi-Fi)은 지연·단절 위험이 커서 센서 검증에서 완전히 배제하고, **실물 로직 애널라이저(20–40 kHz 모터 PWM ON/OFF 비교) + `CAN-FD` 패시브 스니퍼 / `SEGGER RTT` / `USB-C COBS+CRC16` + MCU 입력단 6대 건전성 게이트**로 오염 신호가 EKF/DOB/MPC/HOCBF 제어 알고리즘에 들어가는 것을 차단합니다.
+
+| # | MCU 건전성 게이트 (`gait_sensor_health_gate.h`) | 검출 조건 | 고장 주입 시 동작 (Gate OFF vs Gate ON) |
+| :---: | :--- | :--- | :--- |
+| 1 | **`GAIT_SHG_FAULT_STALE`** | `Δt > 2,000 µs` (`1 kHz` 미갱신) | 불연속 스파이크(`128 Nm`) → 직전 정상각 홀드 + 감쇠 + 정상 복구 시 타임스탬프 자동 갱신 |
+| 2 | **`GAIT_SHG_FAULT_CRC`** | `SPI` 패리티 / `FDCAN` / `CRC-16` 연속 `3`회 실패 | `+118°` 비트플립 폭주(`180.5 Nm`) → 샘플 폐기 & 안전 홀드 |
+| 3 | **`GAIT_SHG_FAULT_RANGE`** | ROM 초과 · NTC 단선(`< -20°C`)/단락(`> 150°C`) · 피부 `> 41°C STO` | 허위 과열/폭주(`142 Nm`) → 직전 유효 온도 유지 & 피부 초과 시 즉시 `STO` |
+| 4 | **`GAIT_SHG_FAULT_STUCK`** | 보행 중 `20 ms` 이상 원시값 비트 고정 | SPI/I2C 락업 오차 누적 → 즉시 `STUCK` 격리 & 감쇠 |
+| 5 | **`GAIT_SHG_FAULT_XCHECK`** | 이중 엔코더 차이 `|q_motor/ratio - q_out| > 80 mrad` (`4.6°`) | 기어 슬립/커플링 파손 → 토크 제한 & 격리 |
+| 6 | **`GAIT_SHG_FAULT_EMI_BURST`** | `20 ms` 창 내 `20–40 kHz` PWM EMI 오류 `> 5`회 | EMI 버스트 폭주 → 감쇠 안전 홀드 |
+
+- **시뮬레이션 실측 (`sensor_mcu_ingestion_hil.py`, `6.0 s @ 1 kHz`):** 6대 고장 **`6/6` 검출 · 제어기 유입 오염 샘플 `0` · Gate OFF 피크 `180.5 Nm` → Gate ON 피크 `50.0 Nm` (`≤ 75 Nm`)**, `COBS+CRC16` 루프백 **`200/200` (`0` CRC 오류, `0` 누락, `p99 지터 0.151 ms`)**.
+- **오프라인 HIL 시뮬레이터 HTML:** [`EXO-12DOF`](../samples/exo-12dof-sci-rehab/sim/sensor_mcu_hil_simulator.html) · [`GaitLite-W1`](../samples/gaitlite-w1-daily-wearable/sim/sensor_mcu_hil_simulator.html)
+- **엄격 C99 건전성 게이트 헤더 (`clang -std=c99 -Wall -Wextra -Werror` 런타임 검증 통과):** [`EXO-12DOF gait_sensor_health_gate.h`](../samples/exo-12dof-sci-rehab/software/gait_sensor_health_gate.h) · [`GaitLite-W1 gait_sensor_health_gate.h`](../samples/gaitlite-w1-daily-wearable/firmware_control/gait_sensor_health_gate.h)
+
 ---
 
 ## 3. 사용자 조작 우선순위 (Dual-Mode HMI Hierarchy)
