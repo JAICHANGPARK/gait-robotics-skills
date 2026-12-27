@@ -1,8 +1,8 @@
 {
   "name": "gait-robotics-skills",
   "displayName": "Gait Robotics Full-Stack Suite",
-  "version": "1.43.0",
-  "description": "Complete 25-skill full-stack plugin suite grouped into 5 domains (Software/Control/AI, Mechanical CAD/Drawings/Assembly, Electronics/PCB/Harness/SI/Thermal, Firmware/BLE-WiFi/RF-EMC, Sim/3D-Twin/V&V/Medical Cert), now with modular radio-approval gates, wearable SAR/MPE, 2.4/5 GHz .kicad_pcb RF linting & open-source EM sim exporter (openEMS/gerber2ems/Palace/scikit-rf).",
+  "version": "1.44.0",
+  "description": "Complete 26-skill full-stack plugin suite grouped into 5 domains (Software/Control/AI, Mechanical CAD/Drawings/Assembly, Electronics/PCB/Harness/SI/Thermal, Firmware/BLE-WiFi/RF-EMC, Sim/3D-Twin/V&V/Medical & IEC 62304 SW CM), now with IEC 62304 Clause 5-9 software configuration management dossier generation, IEEE 828 SCMP, CycloneDX 1.5 SBOM, and 12-gate compliance auditing.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"

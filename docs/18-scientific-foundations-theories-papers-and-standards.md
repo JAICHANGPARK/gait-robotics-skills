@@ -1,8 +1,8 @@
-# 18 — 핵심 이론 · 검증된 동료심사 논문 · 국제 표준 · 오픈소스 생태계 총람 (`v1.43.0`)
+# 18 — 핵심 이론 · 검증된 동료심사 논문 · 국제 표준 · 오픈소스 생태계 총람 (`v1.44.0`)
 
-본 문서는 **`gait-robotics-skills` 25개 풀스택 스킬(5대 도메인 A–E)**이 어떤 **물리·생체역학·제어 이론**, **동료심사 논문(저장소 내 검증된 `51`개 고유 DOI + 핵심 교과서/임상 문헌)**, **국제·국가 안전/전파/의료 규제 표준**, 그리고 **오픈소스 시뮬레이션·EDA·RL 생태계**를 기반으로 설계·구현되었는지 한눈에 추적할 수 있는 **마스터 과학적 근거 총람**입니다.
+본 문서는 **`gait-robotics-skills` 26개 풀스택 스킬(5대 도메인 A–E)**이 어떤 **물리·생체역학·제어 이론**, **동료심사 논문(저장소 내 검증된 `51`개 고유 DOI + 핵심 교과서/임상 문헌)**, **국제·국가 안전/전파/의료 규제 표준**, 그리고 **오픈소스 시뮬레이션·EDA·RL 생태계**를 기반으로 설계·구현되었는지 한눈에 추적할 수 있는 **마스터 과학적 근거 총람**입니다.
 
-> **검증 원칙 (Zero Fabrication):** 본 문서에 수록된 모든 DOI, 표준 번호, 정량 성과, 오픈소스 저장소는 이미 저장소(`docs/01`–`docs/17`, `skills/*/references/*.md`)에 수록·검증된 자료만 취합했습니다.  
+> **검증 원칙 (Zero Fabrication):** 본 문서에 수록된 모든 DOI, 표준 번호, 정량 성과, 오픈소스 저장소는 이미 저장소(`docs/01`–`docs/19`, `skills/*/references/*.md`)에 수록·검증된 자료만 취합했습니다.  
 > **근거 계층 구분:** ① 동료심사 임상·생체역학·제어·물리 논문 → ② 국제·국가 안전/EMC/전파/의료 규제 표준 → ③ 반도체/베어링/엔코더 데이터시트 및 앱노트 → ④ 오픈소스 솔버·생태계.
 
 ---
@@ -11,15 +11,15 @@
 
 | 항목 | 규모 | 비고 |
 | :--- | :---: | :--- |
-| **풀스택 스킬 수** | **25종** (5대 도메인 A–E) | [`SKILLS-SPECIFICATION.md`](./SKILLS-SPECIFICATION.md) |
-| **딥리서치 / 명세 문서** | **18편** (`docs/01`–`docs/18`) | [`docs/README.md`](./README.md) |
+| **풀스택 스킬 수** | **26종** (5대 도메인 A–E) | [`SKILLS-SPECIFICATION.md`](./SKILLS-SPECIFICATION.md) |
+| **딥리서치 / 명세 문서** | **19편** (`docs/01`–`docs/19`) | [`docs/README.md`](./README.md) |
 | **고유 검증 DOI 논문** | **`51`건** + 핵심 교과서/임상 문헌 | 섹션 3 전체 목록 수록 |
-| **적용 국제·국가 표준** | **`40+`종** | IEC · ISO · IPC · KC · FCC · CE RED · TELEC · SRRC · FDA · EU MDR · MFDS |
+| **적용 국제·국가 표준** | **`40+`종** | IEC · ISO · IEEE · IPC · KC · FCC · CE RED · TELEC · SRRC · FDA · EU MDR · MFDS |
 | **통합 오픈소스 생태계** | **`45+` 저장소** | CAD/CAE/Web3D 14 · RL/Sim2Real 16 · AI-PCB · RF/EM 7 · MyoSuite · illustrate |
 
 ---
 
-## 1. 25개 스킬 × 핵심 이론 × 대표 논문 × 표준 마스터 추적표
+## 1. 26개 스킬 × 핵심 이론 × 대표 논문 × 표준 마스터 추적표
 
 ### Group A — 소프트웨어 · 제어 알고리즘 · ROS 2 · 비전 · AI/RL (6종)
 
@@ -62,7 +62,7 @@
 | 20 | [`gait-robot-wireless-ble-mobile-control`](../skills/gait-robot-wireless-ble-mobile-control/SKILL.md) | Hammerstad/Wheeler `50 Ω` CPWG, `λ_g/20` 비아 펜스, Friis 링크버짓(인체 `15 dB`·금속 `28 dB`), 크리스탈 부하커패시터, FDTD/FEM 오픈소스 EM 파이프라인 | `openEMS`/`gerber2ems`/`Palace`/`scikit-rf`/`Ngspice RF`/`Elmer` | `FCC 15.203/15.247` · `KC KS X 3126` · `CE RED` · `docs/16` |
 | 21 | [`gait-robot-emc-kc-certification`](../skills/gait-robot-emc-kc-certification/SKILL.md) | 방사/전도 EMI 스펙트럼, `I=2πfVC_Y` 누설전류, `360°` 실드 본딩 vs 피그테일 인덕턴스, 모듈 재사용 판별, `SAR`/`MPE` 제외식 및 동시 송신 합산 | 5개국 규제 기준 & EM 물리 | `KC KS C 9832/9811/60601-1-2` · `FCC KDB 447498` · `EN 62479/55011` · `ARIB STD-T66` · `YY 9706.102` · `docs/16` |
 
-### Group E — 3D 시뮬레이션 · 디지털 트윈 · 임상 V&V · 의료기기 인허가 (4종)
+### Group E — 3D 시뮬레이션 · 디지털 트윈 · 임상 V&V · 의료기기 인허가 (5종)
 
 | # | 스킬 | 핵심 이론 · 수학 모델 | 대표 논문 / 저자 | 적용 표준 / 문서 |
 | :-: | :--- | :--- | :--- | :--- |
@@ -70,6 +70,7 @@
 | 23 | [`gait-robot-3d-engineering-builds`](../skills/gait-robot-3d-engineering-builds/SKILL.md) | 선언적 `subject.json` 컷어웨이 스키마, 원문 인용 대조 게이트, 4상태 헤드리스 시각 QA 콘택트 시트 | `boraiks/illustrate` (MIT) 패턴 | `WebGL 1.0` 오프라인 · `docs/11` |
 | 24 | [`gait-robot-validation-regulatory`](../skills/gait-robot-validation-regulatory/SKILL.md) | HIL 고장 주입, FMEA 위험우선수위(RPN), Robinson 대칭성 지수, MCID 최소 임상 변화량 | Miller (2016), Mehrholz (2020), Perera (2006), Robinson (1987) | `ISO 14971` · `ISO 14155` · `IEC 62304` · `IEC 80601-2-78` |
 | 25 | [`gait-robot-medical-certification`](../skills/gait-robot-medical-certification/SKILL.md) | 16게이트 설계 갭 감사, 생체적합성, 사이버보안 SBOM, AI/ML 변경관리 계획(PCCP) | Miller (2016), 규제 가이던스 매트릭스 | `MFDS STED/KGMP` · `FDA 21 CFR 890.3480 (PHL) / 524B` · `EU MDR 2017/745` · `ISO 10993` |
+| 26 | [`gait-robot-iec62304-sw-lifecycle-cm`](../skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) | 형상 식별(CI/SHA-256), 변경통제(CCB/CR/ECO), 문제해결·§9.6 경향분석, SOUP 버전 고정, 양방향 추적성, FCA/PCA 감사, CycloneDX 1.5 SBOM | 국제 SW 수명주기·형상관리 표준 체계 | `IEC 62304 Clauses 5–9` · `IEEE 828-2012` · `ISO 13485` · `FDA June 2023` · `MDCG 2019-11` · `docs/19` |
 
 ---
 
@@ -190,7 +191,7 @@
 | :--- | :--- | :--- |
 | **의료 로봇 안전** | **`IEC 80601-2-78:2019 + AMD1:2024`** · `IEC 60601-1` (`2×MOPP`, `41/43°C`, `≤ 100 µA`) · `IEC 60601-1-2 Ed. 4.1` | 재활·보조 로봇 기본안전/필수성능 (Group A, C, D, E) |
 | **개인케어 / 위험관리 / 품질** | `ISO 13482` · `ISO 14971` · `ISO 13485` · `ISO 14155` · `ISO 10993-1/-5/-10/-18/-23` · `ISO 10535` · `ISO 13849-1` · `ISO 13854` | 위험분석, 생체적합성, 리프트/D링, 품질경영 (Group B, E) |
-| **SW · 사용성 · 사이버보안** | `IEC 62304` · `IEC 62366-1` · `IEC 81001-5-1` · `FDA 21 CFR 890.3480 (PHL)` · `Section 524B SBOM` · `AI/ML PCCP` · `EU MDR 2017/745` · `MFDS STED/KGMP` | 인허가 경로 및 16게이트 감사 (Skill #6, #24, #25) |
+| **SW · 형상관리 · 사용성 · 사이버보안** | **`IEC 62304 Clauses 5–9`** · **`IEEE 828-2012`** · `ISO/TR 80002-2` · `IEC 62366-1` · `IEC 81001-5-1` · `FDA 21 CFR 890.3480 (PHL)` · **`FDA June 2023 Device Software Functions Guidance`** · `Section 524B SBOM (CycloneDX 1.5)` · `AI/ML PCCP` · `EU MDR 2017/745` · **`MDCG 2019-11`** · **`MFDS STED/KGMP SW CM & Validation`** | 인허가 경로, 16게이트 감사 & 12게이트 SW CM 감사 (Skill #6, #24, #25, #26, [`docs/19`](./19-iec62304-software-configuration-management-and-lifecycle.md)) |
 | **전장 · 배터리 · PCB** | `IEC 62133-2` · `IEC 60529 (IP42–54)` · `IEC 60947-5-5` · `IEC 60228` · `IEC 60364` · `IEC 60512-5-2` · `UL 94 V-0` · `UL 1977` · **`IPC-2221 / 2152 / 2141 / 2581`** | 배터리/BMS/하네스/PCB 전류·열·절연 (Group C) |
 | **EMC · 글로벌 전파인증** | **한국 KC** (`KS C 9832/9811`, `KS C IEC 60601-1-2`, **`KS X 3126`**) · **미국 FCC** (`Part 15B/15.203/15.247`, **`KDB 447498`**) · **EU CE RED** (`EN 300 328`, `EN 301 489`, `EN 55011`, **`EN 62479`**) · **일본 MIC/TELEC** (`ARIB STD-T66`, `JIS T 0601-1-2`, `VCCI`) · **중국 SRRC** (`YY 9706.102`, `GB 4824`) · `CISPR 11` · `IEC 61000-4-2..-8` · `Bluetooth SIG 6.0/6.1/6.2` | 5개국 EMC/RF·SAR/MPE·모듈 재사용 (Group D, [`docs/16`](./16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md)) |
 | **기구 · 도면 · 베어링** | `ISO 128` · `ISO 5457` · `ISO 7200` · `ISO 281` · `ISO 76` · `ISO 1328` · `ISO 4762` · `ISO 10642` · `EN 10204` · `ANSI/ESD` | 제작도면, 베어링 수명, 기어/체결품 (Group B) |

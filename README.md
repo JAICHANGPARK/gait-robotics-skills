@@ -5,13 +5,13 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>End-to-end 25-skill Agent Plugin Suite for clinical gait-rehabilitation robots and lightweight (&lt; 3 kg) daily walking-assistance wearables</strong>
+  <strong>End-to-end 26-skill Agent Plugin Suite for clinical gait-rehabilitation robots and lightweight (&lt; 3 kg) daily walking-assistance wearables</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.43.0-06B6D4?style=flat-square" alt="Version v1.43.0" />
-  <img src="https://img.shields.io/badge/skills-25%20Full--Stack-0EA5E9?style=flat-square" alt="25 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-452%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="452 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.44.0-06B6D4?style=flat-square" alt="Version v1.44.0" />
+  <img src="https://img.shields.io/badge/skills-26%20Full--Stack-0EA5E9?style=flat-square" alt="26 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-470%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="470 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -94,7 +94,7 @@
   <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="Live MyoSuite / MyoLegs 80-Muscle (29-DoF) Skeleton + Rev 6.1 Exoskeleton Co-Simulation GIF (Rigid No-ICR vs Voigt ±15mm ICR)" width="860" />
 </p>
 <p align="center">
-  <sub><strong>Live <code>MyoSuite 3.1 / MyoLegs</code> 80-Muscle Co-Simulation (<code>uv</code> · MuJoCo <code>3.17</code> · <code>nbody=37, nv=48, nu=80+6, neq=21</code>)</strong>: Full <strong>80-muscle anatomical skeleton</strong> (<code>1,060</code> wrap sites, 14 polycentric knee/patella couplings, <code>93.0 kg</code>) coupled to Rev 6.1 exoskeleton via 7 <code>mjEQ_WELD</code> cuffs. <strong>Rigid 1-Axis Knee (No ICR)</strong> spikes <strong><code>889.3 N / 20.20 kPa / 117.1 Nm</code></strong> → <strong>Rev 6.1 Voigt + <code>±15 mm</code> ICR Slider</strong> (<code>16.5 mm</code> travel) slashes peak cuff force to <strong><code>462.1 N (-48.0%)</code></strong>, skin pressure to <strong><code>12.03 kPa (-40.4%)</code></strong>, and exo peak torque to <strong><code>98.4 Nm (-15.9%)</code></strong> (<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4-Panel MyoLegs PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>uv</code> Setup &amp; Data <code>docs/17</code></strong></a>).</sub>
+  <sub><strong>Live <code>MyoSuite 3.1 / MyoLegs</code> 80-Muscle Overground Walking (<code>uv</code> · MuJoCo <code>3.17</code> · <code>Fy=0 N · g=-9.81 m/s² · 4.0 s</code>)</strong>: 80 crimson lower-limb Hill-type muscles (<code>1,060</code> wrap sites, <code>93.0 kg</code>, <code>GRF+BWS = 100.5% mg</code>) on an <code>8 m</code> runway. <strong>Rigid 1-Axis Knee (No ICR)</strong> jams at <strong><code>0.7° / −0.11 m / 906.2 N</code> avg cuff</strong> (<strong>FAIL</strong>) → <strong>Rev 6.1 3D Compliant Cuff (Axis-Aligned + ICR + Screw-Home)</strong> walks <strong><code>+1.80 m (0.45 m/s)</code></strong> with <strong><code>62.5°</code> knee flexion, <code>5.5 cm</code> clearance, <code>70.3% BW</code> foot GRF</strong>, and <strong><code>270.1 N (−70.2%)</code> avg cuff load</strong> (<strong>PASS</strong>) (<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4-Panel Walking &amp; GRF PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>).</sub>
 </p>
 
 <p align="center">
@@ -470,13 +470,14 @@ flowchart LR
 | 20 | **`gait-robot-wireless-ble-mobile-control`** | BLE 6.0/6.2 & Wi-Fi 6, **`B7_RF_CERT_TEST` (LPF/`SWF`/`DTM`/shield/`RP-SMA`)**, **open-source EM sim (`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`, `docs/16`)** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
 | 21 | **`gait-robot-emc-kc-certification`** | 5-region **KC/FCC/CE RED/TELEC/SRRC**, **modular reuse, wearable `SAR`/`MPE` & collocation, 2.4/5 GHz `.kicad_pcb` RF audit (`docs/16`)** | [SKILL.md](./skills/gait-robot-emc-kc-certification/SKILL.md) |
 
-### Group E — Simulation, 3D Digital Twin, V&V & Medical Certification (4)
+### Group E — Simulation, 3D Digital Twin, V&V, Medical Cert & IEC 62304 SW CM (5)
 | # | Skill | Domain Layer | Entry Point |
 | :-: | :--- | :--- | :--- |
 | 22 | **`gait-robot-interactive-simulator`** | Offline **HTML5 Canvas** + **MuJoCo 3D** 1 kHz verifier, `135.3 kg` full-load & anthropometry (`docs/15`) | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
 | 23 | **`gait-robot-3d-engineering-builds`** | **`@meta_pavy` 13-panel 3D twin** + **6 `subject.json` cutaway explainers, quote gate & 4-state visual QA (`docs/11`)** | [SKILL.md](./skills/gait-robot-3d-engineering-builds/SKILL.md) |
 | 24 | **`gait-robot-validation-regulatory`** | HIL dynamometer & fault injection, ISO 14971 FMEA, IEC 60601/80601/62304 vs ISO 13482, Perera MCID | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
 | 25 | **`gait-robot-medical-certification`** | **MFDS / FDA 510(k) `PHL` / EU MDR** planner + **16-gate design gap auditor** (`ISO 10993`, `524B` SBOM, AI PCCP) | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
+| 26 | **`gait-robot-iec62304-sw-lifecycle-cm`** | **IEC 62304 §5–9 · IEEE 828 SCMP** 10-file dossier, **SOUP**, traceability, **CycloneDX 1.5 SBOM** & **12-gate auditor** (`docs/19`) | [SKILL.md](./skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) |
 
 ---
 
@@ -528,7 +529,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | Document | Coverage |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.43.0 specification** for all 25 skills (5 engineering domains), invariants, I/O contracts, and verification gates |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.44.0 specification** for all 26 skills (5 engineering domains), invariants, I/O contracts, and verification gates |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI (Miller 2016), Stroke (Mehrholz 2020), Parkinson's FOG (Kim 2024 *Nature Medicine*), CP crouch gait (Lerner 2017), Perera (2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins (2015), Browning (2007), **Mooney (2014) AF**, **Yandell (2017)** interface loss, metabolic economy through Luo (2024) |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | Gap-radius scaling, QDD/SEA physics, **Näf (2019)** misalignment taxonomy, Atalante & WalkON Suit |
@@ -544,7 +545,8 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 | [13-gait-odometry-distance-speed-and-cadence.md](./docs/13-gait-odometry-distance-speed-and-cadence.md) | **Real-time gait odometry** (FK + ZUPT linear-detrend fusion, distance, speed, stride, cadence, SI `%`, `10MWT`/`6MWT`, C++20/C99) |
 | [14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md](./docs/14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md) | **Clinical Master FSM, turning/backward, trip/slip/fall recovery, `6.5 Hz` clonus notch & anthropometry propagation** (foot-drag integration, sEMG `MDF` fatigue AAN, online ICP, treadmill/BWS) |
 | [16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md](./docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) | **BLE/Wi-Fi radio-certification hardware, `SAR`/`MPE` & open-source EM simulation stack** (modular `FCC 15.203`, harmonic LPF/`SWF`/`DTM`, collocation SAR, `openEMS`/`gerber2ems`/`Palace`/`scikit-rf`/`Ngspice RF`) |
-| [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **Master scientific foundations, theories, verified `51`-DOI bibliography, `40+` standards & `45+` open-source ecosystems** mapped across all 25 skills |
+| [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **Master scientific foundations, theories, verified `51`-DOI bibliography, `40+` standards & `45+` open-source ecosystems** mapped across all 26 skills |
+| [19-iec62304-software-configuration-management-and-lifecycle.md](./docs/19-iec62304-software-configuration-management-and-lifecycle.md) | **Medical device SW configuration management & lifecycle guide (`v1.44.0`)** — `IEC 62304` §5–9, `IEEE 828` SCMP, `ISO 13485`, **MFDS STED**, **FDA June 2023 Basic/Enhanced & Sec. 524B SBOM**, EU MDR Annex II |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 7-stage co-design guide pairing these 18 skills with official Antigravity Robotics / CAD / Blender plugins |
 
 ---
@@ -680,7 +682,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity native manifest (v1.43.0)
+├── plugin.json                        # Antigravity native manifest (v1.44.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code plugin manifest
 │   └── marketplace.json               # Claude Code marketplace catalog

@@ -5,13 +5,13 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>面向临床步态康复机器人与轻量化（&lt; 3 kg）日常助行外骨骼的 25 项全栈智能体技能插件套件</strong>
+  <strong>面向临床步态康复机器人与轻量化（&lt; 3 kg）日常助行外骨骼的 26 项全栈智能体技能插件套件</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.43.0-06B6D4?style=flat-square" alt="Version v1.43.0" />
-  <img src="https://img.shields.io/badge/skills-25%20Full--Stack-0EA5E9?style=flat-square" alt="25 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-452%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="452 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.44.0-06B6D4?style=flat-square" alt="Version v1.44.0" />
+  <img src="https://img.shields.io/badge/skills-26%20Full--Stack-0EA5E9?style=flat-square" alt="26 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-470%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="470 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -94,7 +94,7 @@
   <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="实测 MyoSuite / MyoLegs 80 肌肉(29 关节)骨骼 + Rev 6.1 外骨骼联合仿真 GIF" width="860" />
 </p>
 <p align="center">
-  <sub><strong>实测 <code>MyoSuite 3.1 / MyoLegs</code> 80 肌肉联合仿真（<code>uv</code> · MuJoCo <code>3.17</code> · <code>nbody=37, nv=48, nu=80+6, neq=21</code>）</strong>：完整 <strong>80 肌肉解剖学骨骼</strong>（<code>1,060</code> 缠绕点、14 项多中心膝/髌骨约束、<code>93.0 kg</code>）通过 7 处 <code>mjEQ_WELD</code> 绑带耦合 Rev 6.1 外骨骼。<strong>刚体单轴膝（NO ICR）</strong>峰值 <strong><code>889.3 N / 20.20 kPa / 117.1 Nm</code></strong> → <strong>Rev 6.1 Voigt + <code>±15 mm</code> ICR 滑块</strong>（<code>16.5 mm</code> 位移）同步降至 <strong><code>462.1 N (-48.0%)</code></strong> 绑带力、<strong><code>12.03 kPa (-40.4%)</code></strong> 皮肤压力及 <strong><code>98.4 Nm (-15.9%)</code></strong> 外骨骼峰值力矩（<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>四面板 MyoLegs PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>）。</sub>
+  <sub><strong>实测 <code>MyoSuite 3.1 / MyoLegs</code> 80 肌肉前进步行（<code>uv</code> · MuJoCo <code>3.17</code> · <code>Fy=0 N · g=−9.81 m/s² · 4.0 s</code>）</strong>：80 块下肢 Hill 型肌肉（<code>1,060</code> 缠绕点、<code>93.0 kg</code>、<code>GRF+BWS = 100.5% mg</code>）+ <code>8 m</code> 步道。<strong>刚体单轴膝（NO ICR）</strong>卡死在 <strong><code>0.7° / −0.11 m / 906.2 N</code></strong>（<strong>FAIL</strong>）→ <strong>Rev 6.1 3D 柔顺绑带</strong>成功前进 <strong><code>+1.80 m (0.45 m/s)</code>、屈膝 <code>62.5°</code>、抬脚 <code>5.5 cm</code>、足底 GRF <code>70.3% BW</code>、平均绑带力 <code>270.1 N (−70.2%)</code></strong>（<strong>PASS</strong>）（<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>四面板步行与 GRF PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>）。</sub>
 </p>
 
 <p align="center">
@@ -426,13 +426,14 @@ flowchart LR
 | 20 | **`gait-robot-wireless-ble-mobile-control`** | BLE 6.0/6.2 & Wi-Fi 6・**`B7_RF_CERT_TEST`(LPF/`SWF`/`DTM`/`RP-SMA`)**・**开源 EM 6 文件(`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`, `docs/16`)** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
 | 21 | **`gait-robot-emc-kc-certification`** | 5 地区 **KC/FCC/CE RED/TELEC/SRRC**・**模块复用・`SAR`/`MPE`・2.4/5 GHz `.kicad_pcb` RF 审计(`docs/16`)** | [SKILL.md](./skills/gait-robot-emc-kc-certification/SKILL.md) |
 
-### Group E — 仿真・数字孪生・V&V・医疗认证（4）
+### Group E — 仿真・数字孪生・V&V・医疗认证・软件配置管理（5）
 | # | 技能 | 领域层 | 入口文档 |
 | :-: | :--- | :--- | :--- |
 | 22 | **`gait-robot-interactive-simulator`** | 离线 **HTML5 Canvas** + **MuJoCo 3D** 验证・`135.3 kg` 满载/尺寸(`docs/15`) | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
 | 23 | **`gait-robot-3d-engineering-builds`** | **`@meta_pavy` 13 面板 3D 孪生** + **6 种剖视讲解・引用核验・4 状态视觉 QA(`docs/11`)** | [SKILL.md](./skills/gait-robot-3d-engineering-builds/SKILL.md) |
 | 24 | **`gait-robot-validation-regulatory`** | HIL 测功台・故障注入・ISO 14971 FMEA・IEC 60601/80601/62304・MCID | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
 | 25 | **`gait-robot-medical-certification`** | **MFDS / FDA 510(k) `PHL` / EU MDR** 路径 + **16 项设计差距审计** | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
+| 26 | **`gait-robot-iec62304-sw-lifecycle-cm`** | **IEC 62304 §5–9・IEEE 828 SCMP** 10 文件套件・**SOUP**・**CycloneDX 1.5 SBOM**・**12 项审计**（`docs/19`） | [SKILL.md](./skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) |
 
 ---
 
@@ -484,7 +485,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文档 | 内容摘要 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 25 项技能官方规范（`v1.43.0`・5 大领域分组）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 26 项技能官方规范（`v1.44.0`・5 大领域分组）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、卒中（Mehrholz 2020）、帕金森冻结步态（Kim 2024 *Nature Medicine*）、脑瘫蹲伏步态（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**人机界面损耗、至 Luo（2024）的代谢节能研究脉络 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 气隙半径标度律、QDD/SEA 物理、**Näf（2019）**对准误差分类、Atalante 与 WalkON Suit |
@@ -500,7 +501,8 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 | [13-gait-odometry-distance-speed-and-cadence.md](./docs/13-gait-odometry-distance-speed-and-cadence.md) | **实时步态里程计**（FK + ZUPT 融合、距离・速度・步幅・步频・`10MWT`/`6MWT`・C++20/C99） |
 | [14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md](./docs/14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md) | **临床主 FSM・转向/后退・绊倒/打滑/跌倒恢复・阵挛抑制・人体尺寸传播**（拖脚集成・`6.5 Hz` 陷波・肌疲劳 AAN・ICP・跑步机/BWS） |
 | [16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md](./docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) | **BLE/Wi-Fi 射频认证硬件・`SAR`/`MPE`・开源 EM 仿真**（模块复用・`FL_RF`/`SWF`/`DTM`・`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`） |
-| [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **核心理论・已验证 `51` DOI 同行评审论文・`40+` 国际标准・`45+` 开源生态总览**（全部 25 项技能溯源表） |
+| [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **核心理论・已验证 `51` DOI 同行评审论文・`40+` 国际标准・`45+` 开源生态总览**（全部 26 项技能溯源表） |
+| [19-iec62304-software-configuration-management-and-lifecycle.md](./docs/19-iec62304-software-configuration-management-and-lifecycle.md) | **医疗器械软件配置管理 (SCM) 与生命周期指南（`v1.44.0`）** — `IEC 62304` §5–9・`IEEE 828`・**MFDS / FDA 2023 / EU MDR**・`CycloneDX 1.5` SBOM |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 18 项技能 + Antigravity 官方 Robotics / CAD / Blender 插件 7 阶段协同设计指南 |
 
 ---
@@ -636,7 +638,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity 原生清单 (v1.43.0)
+├── plugin.json                        # Antigravity 原生清单 (v1.44.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code 插件清单
 │   └── marketplace.json               # Claude Code 市场目录

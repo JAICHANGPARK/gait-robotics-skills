@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.44.0] - 2026-12-27
+
+### Added — 26th Skill `gait-robot-iec62304-sw-lifecycle-cm`: Medical Device Software Configuration Management, SOUP, Traceability & CycloneDX 1.5 SBOM (`docs/19`)
+- **Skill #26 ([`gait-robot-iec62304-sw-lifecycle-cm`](skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md), Group E):** Pure Python 3 stdlib skill implementing **IEC 62304:2006+AMD1:2015 (Clauses 5–9, full Clause 8 & 9 for Class A/B/C)**, **IEEE Std 828-2012 (SCMP, FCA/PCA)**, **ISO 13485:2016 (§4.2.4, §4.2.5, §7.3.9)**, **Korea MFDS STED/KGMP**, **US FDA June 2023 Final Guidance** (*Basic* vs *Enhanced* Documentation Level + **Section 524B SBOM**), and **EU MDR 2017/745 (Annex II / MDCG 2019-11 Rule 11)**.
+- **10-File Dossier Generator ([`iec62304_sw_cm_generator.py`](skills/gait-robot-iec62304-sw-lifecycle-cm/scripts/iec62304_sw_cm_generator.py)):** Outputs `01_SCMP_*.md`, `02_CI_Baseline_Register.csv` (with optional live `--repo-dir` Git/SHA-256 scan), `03_SOUP_Inventory_and_Risk_Eval.csv` & `.md`, `04_Change_Control_Request_and_Log.md`, `05_Problem_Resolution_and_Unresolved_Anomalies.md`, `06_Bidirectional_Traceability_Matrix.csv`, `07_Build_Reproducibility_and_Release_Record.md`, `08_Software_Lifecycle_Submission_Checklist.md`, `09_SBOM_CycloneDX.json` (`CycloneDX 1.5`), and `sw_cm_dossier_manifest.json`.
+- **12-Gate Compliance Auditor ([`iec62304_cm_compliance_auditor.py`](skills/gait-robot-iec62304-sw-lifecycle-cm/scripts/iec62304_cm_compliance_auditor.py)):** Deterministically checks SCMP completeness, SHA-256 integrity, SOUP exact-version pinning, anomaly/risk evaluation, CR/CCB records, Clause 9.6 trend analysis, unresolved `CRITICAL`/`HIGH` anomaly blocking, zero-orphan bidirectional traceability, build reproducibility, CycloneDX 1.5 SBOM parity, Class C Layer-0/Layer-2 segregation, and manifest/Git custodial hygiene (`10/10` unit tests PASS).
+- Added [`docs/19-iec62304-software-configuration-management-and-lifecycle.md`](docs/19-iec62304-software-configuration-management-and-lifecycle.md), cross-linked `gait-robot-medical-certification`, updated `.github/workflows/ci.yml` (`25 → 26`), and synchronized all 4 manifests, `docs/SKILLS-SPECIFICATION.md`, `docs/18`, `docs/README.md`, and 4 READMEs (`102` exec scripts, **`470 Py + 6 TS`**).
+
+---
+
 ## [1.43.0] - 2026-12-27
 
 ### Added — BLE/Wi-Fi Radio-Certification Hardware, `SAR`/`MPE`, Open-Source EM Sim Exporter & 5-Domain 25-Skill Catalog (`docs/16`)

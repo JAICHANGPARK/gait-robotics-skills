@@ -44,9 +44,9 @@
 
 ---
 
-## 4. `MyoSuite / MyoLegs` (80근육 · 29자유도) 공동 시뮬레이션 브리지 — **로컬 `uv` 실측 검증 완료**
+## 4. `MyoSuite / MyoLegs` (80근육 · 29관절) 실측 전진 보행 · 중력/GRF 보존 공동 시뮬레이션 (`uv` + MuJoCo `3.17.0`)
 
-Apple Silicon(`arm64`) Python `3.12` 환경에 `uv`로 격리 가상환경을 구성하여 **`myosuite 3.1.0` + `myo-sim 0.2.5` + `mujoco 3.17.0`** 실측 공동 시뮬레이션을 통과했습니다.
+Apple Silicon(`arm64`) Python `3.12` 환경에 `uv`로 격리 가상환경을 구성하여 **`myosuite 3.1.0` + `myo-sim 0.2.5` + `mujoco 3.17.0`** 실측 **전진 보행(`Fy = 0.00 N`, 순수 지면반발력 추진)** 공동 시뮬레이션을 통과했습니다.
 
 > **실측 설치 주의사항 (`mujoco-core` 휠 충돌 해결):** `myosuite 3.1.0`이 의존하는 `mjviser`가 `mujoco-core 4.2.0`을 함께 설치하여 `mujoco 3.17.0`의 `plugin/libelasticity.dylib` 로드가 실패합니다. 아래와 같이 `mujoco-core`를 제거하고 `mujoco==3.17.0`을 재설치하면 완벽하게 동작합니다.
 
@@ -57,20 +57,25 @@ uv pip install --python ~/.venvs/myosuite/bin/python myosuite mujoco numpy pillo
 uv pip uninstall --python ~/.venvs/myosuite/bin/python mujoco-core
 uv pip install --python ~/.venvs/myosuite/bin/python --reinstall-package mujoco "mujoco==3.17.0"
 
-# 2) 독립 해부학 MJCF + MyoLegs 80-근육 브리지 스크립트 생성 및 실측 실행
+# 2) 독립 해부학 MJCF + MyoLegs 80-근육 브리지 스크립트 생성 및 실측 전진 보행(4.0 s) 실행
 python3 skills/gait-robot-interactive-simulator/scripts/anatomical_phri_and_myosuite_builder.py \
   --height-cm 175 --mass-kg 75 --out-dir ./anat_out
-~/.venvs/myosuite/bin/python ./anat_out/myosuite_myolegs_rev61_cosim.py --mode all --steps 1200
+~/.venvs/myosuite/bin/python ./anat_out/myosuite_myolegs_rev61_cosim.py --mode all --steps 2000
 ```
 
-### 실측 결과 (`500 Hz` MuJoCo `3.17.0`, `1,200` 스텝 / `2.4 s`, `0 warnings · 0 NaNs`)
+### 실측 중 잡아낸 핵심 결함 3건 (사용자 피드백 기반 수정)
+1. **정적 원판(`y = 0`) 고정 버그 제거:** 초기 `-kp_xy * pos[1]`이 환자를 1.05 m 원판 중앙에 묶어 전진 보행을 차단하던 결함을 제거하고, `8 m` 임상 보행로(`0.5 m` 거리 눈금) 위에서 **`Fy = 0.00 N` 순수 지면반발력 추진**으로 전환했습니다.
+2. **강체 1축 무릎(`mjEQ_WELD`) 잠김(`0.7°`) 규명 및 3D 컴플라이언트 해법:** 실제 `MyoLegs` 무릎은 `4°` 기울어진 축 + 병진(`translation1/2`) + 경골 스크루홈 회전(`rotation3`)이 결합되어 있어, 순수 1축 `[1,0,0]` 힌지를 용접하면 공중에서도 **`0.6°`로 잠기며 `220 Nm / 763 N`**을 유발했습니다. **해부학적 축 정렬 + 3D ICR 슬라이더(`X/Y/Z`) + 수동 스크루홈/외반순응 DOF**를 부여해 **`62.5°` 정상 보행 및 평균 커프 하중 `-70.2%`**를 달성했습니다.
+3. **근육 시각 가시성 & 상/하체 해부 범위 투명 안내:** `MyoLegs`는 **골격(두개골·척추·흉곽·골반·하지) + 하지 80개 Hill형 근육-힘줄(`1,060` 랩핑 사이트)** 구성이며(상체 팔/복근은 수동 관성 스캐폴드), 렌더링 시 힘줄 두께를 `5 → 7.5 mm`로 보정해 붉은 80개 근육 경로가 한눈에 구분되도록 개선했습니다(근육 힘·길이 물리는 불변).
 
-- **시각 검증:** [`assets/demo_myosuite_80muscle_cosim.gif`](../assets/demo_myosuite_80muscle_cosim.gif) (`860×440`, `48` 프레임, `3.38 MB`) · [`assets/myosuite_80muscle_cosim_verification.png`](../assets/myosuite_80muscle_cosim_verification.png) (4패널 대시보드).
+### 실측 결과 (`500 Hz` MuJoCo `3.17.0`, `2,000` 스텝 / `4.0 s`, `g = −9.81 m/s²`, `Fy = 0.00 N`, `0 warnings`)
 
-| 조건 (`myo_sim.load_spec('myolegs')`) | `nbody / nv / nu` | 총 질량 | `ICR` 슬라이드 | 외골격 피크 토크 | 커프 구속력 `pk / avg` (`efc_force`) | 추정 피부압 `avg / pk` | `L/R` 발 커프 `pk` | `L/R` 허벅지 커프 `pk` |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Bare Passive (80-Mus, `act=0.02`)** | `30 / 34 / 80` | `74.98 kg` | — | — | — | — | — | — |
-| **Rigid 1-Axis Knee (`NO ICR`, `act=0.12`)** | `37 / 46 / 80+6` | `93.00 kg` | `0.0 mm` (고정) | `117.11 Nm` | `889.25 / 624.85 N` | `15.15 / 20.20 kPa` | `889 / 625 N` | `762 / 726 N` |
-| **Rev 6.1 Voigt + `±15 mm ICR` (`act=0.12`)** | `37 / 48 / 80+6` | `93.00 kg` | **`16.50 mm`** | **`98.44 Nm` (`-15.9%`)** | **`462.10 / 341.19 N` (`-48.0% / -45.4%`)** | **`9.72 / 12.03 kPa` (`-40.4%`)** | **`255 / 235 N`** | **`393 / 407 N`** |
+- **시각 검증:** [`assets/demo_myosuite_80muscle_cosim.gif`](../assets/demo_myosuite_80muscle_cosim.gif) (`860×440`, `48` 프레임, `2.64 MB`, 추적 카메라) · [`assets/myosuite_80muscle_cosim_verification.png`](../assets/myosuite_80muscle_cosim_verification.png) (4패널 검증 대시보드).
 
-- **검증 의의:** MyoLegs의 실제 다중심 무릎(14개 병진·회전·슬개골 구속)과 80개 Hill형 근육-힘줄(`1,060` 랩핑 사이트)이 고정 1축 무릎 외골격과 충돌하면 발/허벅지 커프에 **`625–889 N`** 의 기생 구속력이 폭발하지만, **Rev 6.1 Voigt 컴플라이언트 커프 + `±15 mm` 수동 무릎 ICR 슬라이더**가 **`16.50 mm`** 를 흡수하며 **피크 커프 하중 `-48.0%`, 피부압 `-40.4%`, 외골격 피크 토크 `-15.9%`** 를 동시에 절감함을 실물리 엔진으로 재증명했습니다.
+| 조건 (`myo_sim.load_spec('myolegs')`) | 전진 거리 (`Fy=0`) | 무릎 피크 (`°`) | 발 클리어런스 | 평균 `GRF` (`%BW`) | 힘 보존 `(GRF+BWS)/mg` | 외골격 피크 토크 | 커프 하중 `avg / pk` | 피부압 `avg / pk` | 보행 판정 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Bare Passive (`80-Mus`, `74.98 kg`)** | `+1.16 m` *(전도 미끄러짐)* | `109.7°` *(붕괴)* | `2.2 cm` | `14.5%` *(매달림)* | **`100.0%`** | — | — | — | **FAIL** |
+| **Rigid 1-Axis (`NO ICR`, `93.0 kg`)** | **`−0.11 m`** | **`0.7°` *(잠김)*** | `4.9 cm` | `73.9%` | **`100.0%`** | `220.0 Nm` *(포화)* | `906.2 / 1,260.5 N` | `20.52 / 27.30 kPa` | **FAIL** |
+| **Rev 6.1 3D Compliant (`93.0 kg`)** | **`+1.80 m` (`0.45 m/s`)** | **`62.5°`** | **`5.5 cm`** | **`70.3%` (`641.7 N`)** | **`100.5%`** | **`167.9 Nm` (`-23.7%`)** | **`270.1 / 767.1 N` (`-70.2% / -39.1%`)** | **`8.36 / 17.86 kPa`** | **PASS** |
+
+- **개별 커프 피크 하중 감소 (`Rigid → Rev 6.1`):** 허벅지 `R: 1,156 → 472 N (-59%)`, `L: 1,181 → 477 N (-60%)` · 종아리 `R: 1,174 → 219 N (-81%)`, `L: 1,261 → 578 N (-54%)` · 발 `R: 699 → 216 N (-69%)`, `L: 702 → 274 N (-61%)`.

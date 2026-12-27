@@ -5,15 +5,15 @@
     "url": "https://github.com/JAICHANGPARK"
   },
   "metadata": {
-    "description": "25-skill full-stack gait robotics and wearable exoskeleton plugin suite for clinical rehabilitation and lightweight (< 3 kg) daily walking assistance.",
-    "version": "1.43.0"
+    "description": "26-skill full-stack gait robotics and wearable exoskeleton plugin suite for clinical rehabilitation and lightweight (< 3 kg) daily walking assistance.",
+    "version": "1.44.0"
   },
   "plugins": [
     {
       "name": "gait-robotics-skills",
       "source": "./",
-      "description": "Complete 25-skill full-stack plugin grouped into 5 domains (Software/Control/AI, Mechanical CAD/Drawings/Assembly, Electronics/PCB/Harness/SI/Thermal, Firmware/BLE-WiFi/RF-EMC, Sim/3D-Twin/V&V/Medical Cert), with BLE/Wi-Fi radio-cert hardware/SAR/modular gates & open-source EM simulation (openEMS/gerber2ems/Palace/scikit-rf).",
-      "version": "1.43.0",
+      "description": "Complete 26-skill full-stack plugin grouped into 5 domains (Software/Control/AI, Mechanical CAD/Drawings/Assembly, Electronics/PCB/Harness/SI/Thermal, Firmware/BLE-WiFi/RF-EMC, Sim/3D-Twin/V&V/Medical & IEC 62304 SW CM), with IEC 62304 Clause 5-9 SW CM dossier generation, IEEE 828 SCMP, CycloneDX 1.5 SBOM & 12-gate compliance auditing.",
+      "version": "1.44.0",
       "author": {
         "name": "JAICHANGPARK",
         "url": "https://github.com/JAICHANGPARK"

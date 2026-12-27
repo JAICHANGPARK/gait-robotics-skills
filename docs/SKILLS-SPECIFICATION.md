@@ -1,11 +1,11 @@
 # Gait Robotics Full-Stack Suite — 스킬 명세서 (Skills Specification)
 
-> **버전:** `v1.43.0` | **스킬 수:** 25종 풀스택 모듈 (**5대 도메인 그룹 정렬**) | **런타임:** Python 3 표준 라이브러리 전용 · Bun 내장 전용 (`bpy`/`mujoco`는 선택 사용) | **라이선스:** MIT
+> **버전:** `v1.44.0` | **스킬 수:** 26종 풀스택 모듈 (**5대 도메인 그룹 정렬**) | **런타임:** Python 3 표준 라이브러리 전용 · Bun 내장 전용 (`bpy`/`mujoco`는 선택 사용) | **라이선스:** MIT
 
-본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 개발하기 위한 **25종 에이전트 스킬 공식 명세서**입니다.
+본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 개발하기 위한 **26종 에이전트 스킬 공식 명세서**입니다.
 
 > **디렉토리 호환성 안내:** Antigravity / Claude Code / OpenAI Codex 플러그인 로더와 CI 검증 규칙과의 100% 호환성을 위해 디스크상의 물리 경로는 1단계 플랫 구조(`skills/<skill-id>/SKILL.md`)를 그대로 유지하며, 본 명세서 및 4개 언어 README에서 **5대 공학 도메인 그룹(A~E)**으로 논리 분류·정렬해 관리합니다.  
-> **과학적 근거 · 논문 · 표준 총람:** 25개 스킬 전체의 기반 이론, 검증된 `51`개 고유 DOI 동료심사 논문, `40+` 국제 표준은 [`18-scientific-foundations-theories-papers-and-standards.md`](./18-scientific-foundations-theories-papers-and-standards.md)에서 일괄 확인할 수 있습니다.
+> **과학적 근거 · 논문 · 표준 총람:** 26개 스킬 전체의 기반 이론, 검증된 `51`개 고유 DOI 동료심사 논문, `40+` 국제 표준은 [`18-scientific-foundations-theories-papers-and-standards.md`](./18-scientific-foundations-theories-papers-and-standards.md)에서, 의료기기 소프트웨어 형상관리(IEC 62304 Clause 5–9 / IEEE 828 / FDA 2023 / MFDS) 심층 가이드는 [`19-iec62304-software-configuration-management-and-lifecycle.md`](./19-iec62304-software-configuration-management-and-lifecycle.md)에서 확인할 수 있습니다.
 
 ---
 
@@ -14,10 +14,10 @@
 ### 1.1 크로스 에이전트 매니페스트 및 마켓플레이스 카탈로그
 | 에이전트 | 매니페스트 / 카탈로그 경로 | 버전 |
 | :--- | :--- | :---: |
-| Google Antigravity | [`plugin.json`](../plugin.json) | `1.43.0` |
-| Claude Code (Plugin) | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.43.0` |
-| Claude Code (Marketplace) | [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | `1.43.0` |
-| OpenAI Codex (Plugin) | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.43.0` |
+| Google Antigravity | [`plugin.json`](../plugin.json) | `1.44.0` |
+| Claude Code (Plugin) | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.44.0` |
+| Claude Code (Marketplace) | [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | `1.44.0` |
+| OpenAI Codex (Plugin) | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.44.0` |
 | OpenAI Codex (Marketplace) | [`.agents/plugins/marketplace.json`](../.agents/plugins/marketplace.json) | `local (./)` |
 
 ### 1.2 단위계 및 좌표계 규약 (SI & REP-103)
@@ -45,7 +45,7 @@ flowchart TD
   B["Group B: 기구 하드웨어 · CAD/CAE · 소재 · 도면 · 조립 (7종)"]
   C["Group C: 전자회로 · PCB · 전장 하네스 · 통신 SI · 발열 (4종)"]
   D["Group D: 펌웨어 · 무선 BLE/Wi-Fi · 전파/EMC 인증 (4종)"]
-  E["Group E: 3D 시뮬레이션 · 디지털 트윈 · V&V · 의료기기 인허가 (4종)"]
+  E["Group E: 3D 시뮬레이션 · 디지털 트윈 · V&V · 의료기기 인허가 · SW 형상관리 (5종)"]
 
   A -->|"토크/치수/Zero-Heap C++20·C99"| B
   A -->|"제어 패키지/센서 요구"| E
@@ -58,7 +58,7 @@ flowchart TD
 
 ---
 
-## 3. 25종 스킬 마스터 요약 매트릭스 (5대 도메인 그룹 정렬)
+## 3. 26종 스킬 마스터 요약 매트릭스 (5대 도메인 그룹 정렬)
 
 | 그룹 | # | Skill ID | 담당 레이어 | 실행 스크립트 | 단위 테스트 |
 | :--- | :-: | :--- | :--- | :-: | :-: |
@@ -83,11 +83,12 @@ flowchart TD
 | **D. 펌웨어 · 무선 · 전파/EMC 인증 (4)** | 19 | [`gait-robot-esp32-nrf-firmware`](../skills/gait-robot-esp32-nrf-firmware/SKILL.md) | `nRF54L15/5340/52840`(Zephyr)·`ESP32-C5/C6/S3`(ESP-IDF)·`56` UUID(`docs/09`)·OTA | 2 | 18 |
 | **D. 펌웨어 · 무선 · 전파/EMC 인증 (4)** | 20 | [`gait-robot-wireless-ble-mobile-control`](../skills/gait-robot-wireless-ble-mobile-control/SKILL.md) | BLE 6.0/6.2 & Wi-Fi 6·`B7_RF_CERT_TEST`·SAR/모듈 게이트·**오픈소스 EM 6파일(`docs/16`)** | 2 | 14 |
 | **D. 펌웨어 · 무선 · 전파/EMC 인증 (4)** | 21 | [`gait-robot-emc-kc-certification`](../skills/gait-robot-emc-kc-certification/SKILL.md) | 5개국 KC/FCC/CE RED/TELEC/SRRC·**모듈 재사용·SAR/MPE·`.kicad_pcb` RF 감사(`docs/16`)** | 1 | 11 |
-| **E. 시뮬레이션 · V&V · 의료 인증 (4)** | 22 | [`gait-robot-interactive-simulator`](../skills/gait-robot-interactive-simulator/SKILL.md) | 오프라인 HTML5 Canvas·MuJoCo 3D·`135.3 kg` 풀로드/신체치수(`docs/15`) | 4 | 28 |
-| **E. 시뮬레이션 · V&V · 의료 인증 (4)** | 23 | [`gait-robot-3d-engineering-builds`](../skills/gait-robot-3d-engineering-builds/SKILL.md) | 13-패널 3D 디지털 트윈·6대 서브시스템 컷어웨이·4상태 시각 QA(`docs/11`) | 5 | 22 |
-| **E. 시뮬레이션 · V&V · 의료 인증 (4)** | 24 | [`gait-robot-validation-regulatory`](../skills/gait-robot-validation-regulatory/SKILL.md) | HIL 다이나모·고장 주입·ISO 14971 FMEA·Perera MCID 임상 분석 | 2 | 4 |
-| **E. 시뮬레이션 · V&V · 의료 인증 (4)** | 25 | [`gait-robot-medical-certification`](../skills/gait-robot-medical-certification/SKILL.md) | MFDS / FDA 510(k) `PHL` / EU MDR 경로 & 16게이트 설계 갭 감사 | 2 | 7 |
-| **합계** | **25** | **5대 도메인 그룹 · 25 Full-Stack Skills** | **SW → 기구/제조 → PCB/전장/발열 → FW/무선/전파 → 시뮬/인증** | **99 (Py 98 + TS 1)** | **452 Py + 6 TS** |
+| **E. 시뮬레이션 · V&V · 의료 인증 · SW CM (5)** | 22 | [`gait-robot-interactive-simulator`](../skills/gait-robot-interactive-simulator/SKILL.md) | 오프라인 HTML5 Canvas·MuJoCo 3D·`135.3 kg` 풀로드(`docs/15`)·MyoSuite(`docs/17`) | 5 | 36 |
+| **E. 시뮬레이션 · V&V · 의료 인증 · SW CM (5)** | 23 | [`gait-robot-3d-engineering-builds`](../skills/gait-robot-3d-engineering-builds/SKILL.md) | 13-패널 3D 디지털 트윈·6대 서브시스템 컷어웨이·4상태 시각 QA(`docs/11`) | 5 | 22 |
+| **E. 시뮬레이션 · V&V · 의료 인증 · SW CM (5)** | 24 | [`gait-robot-validation-regulatory`](../skills/gait-robot-validation-regulatory/SKILL.md) | HIL 다이나모·고장 주입·ISO 14971 FMEA·Perera MCID 임상 분석 | 2 | 4 |
+| **E. 시뮬레이션 · V&V · 의료 인증 · SW CM (5)** | 25 | [`gait-robot-medical-certification`](../skills/gait-robot-medical-certification/SKILL.md) | MFDS / FDA 510(k) `PHL` / EU MDR 경로 & 16게이트 설계 갭 감사 | 2 | 7 |
+| **E. 시뮬레이션 · V&V · 의료 인증 · SW CM (5)** | 26 | [`gait-robot-iec62304-sw-lifecycle-cm`](../skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) | **IEC 62304 §5–9·IEEE 828 SCMP·SOUP·추적성·CycloneDX 1.5 SBOM·12게이트 감사(`docs/19`)** | 2 | 10 |
+| **합계** | **26** | **5대 도메인 그룹 · 26 Full-Stack Skills** | **SW → 기구/제조 → PCB/전장/발열 → FW/무선/전파 → 시뮬/인증/SW CM** | **102 (Py 101 + TS 1)** | **470 Py + 6 TS** |
 
 ---
 
@@ -225,7 +226,7 @@ flowchart TD
 
 ---
 
-### Group E — 3D 시뮬레이션 · 디지털 트윈 · 임상 V&V · 의료기기 인허가 (4종)
+### Group E — 3D 시뮬레이션 · 디지털 트윈 · 임상 V&V · 의료기기 인허가 · SW 형상관리 (5종)
 
 #### E.1 `gait-robot-interactive-simulator`
 - **진입 문서:** [`skills/gait-robot-interactive-simulator/SKILL.md`](../skills/gait-robot-interactive-simulator/SKILL.md)
@@ -247,16 +248,23 @@ flowchart TD
 - **핵심 범위:** **한국 식약처(MFDS)** · **미국 FDA 510(k) `PHL`** · **EU MDR `2017/745`** 인허가 경로 수립 및 설계된 로봇 프로젝트 **16게이트 자동 갭 감사·수정 지침** (`IEC 80601-2-78`, `ISO 10993`, `IEC 62304`, `524B` SBOM, AI PCCP).
 - **실행 스크립트 (2종, 7 Py):** [`regulatory_pathway_planner.py`](../skills/gait-robot-medical-certification/scripts/regulatory_pathway_planner.py), [`medical_cert_gap_auditor.py`](../skills/gait-robot-medical-certification/scripts/medical_cert_gap_auditor.py)
 
+#### E.5 `gait-robot-iec62304-sw-lifecycle-cm`
+- **진입 문서:** [`skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md`](../skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md)
+- **핵심 범위:** **IEC 62304 Clauses 5–9 (A/B/C 전면 적용 Clause 8/9)** · **IEEE 828-2012 SCMP** · **ISO 13485** · **식약처 MFDS STED/KGMP** · **FDA 2023년 6월 Basic vs Enhanced & Section 524B CycloneDX 1.5 SBOM** · **EU MDR Annex II / `MDCG 2019-11`** 기반 10파일 형상관리 패키지 생성기 + 12게이트 컴플라이언스 감사기([`docs/19`](./19-iec62304-software-configuration-management-and-lifecycle.md)).
+- **레퍼런스 (2종):** [`01`](../skills/gait-robot-iec62304-sw-lifecycle-cm/references/01-iec62304-clause8-9-ieee828-and-iso13485.md) · [`02`](../skills/gait-robot-iec62304-sw-lifecycle-cm/references/02-mfds-fda2023-eumdr-submission-mapping.md)
+- **실행 스크립트 (2종, 10 Py):** [`iec62304_sw_cm_generator.py`](../skills/gait-robot-iec62304-sw-lifecycle-cm/scripts/iec62304_sw_cm_generator.py), [`iec62304_cm_compliance_auditor.py`](../skills/gait-robot-iec62304-sw-lifecycle-cm/scripts/iec62304_cm_compliance_auditor.py)
+- **검증 테스트:** [`test_iec62304_sw_cm_and_lifecycle.py`](../skills/gait-robot-iec62304-sw-lifecycle-cm/scripts/test_iec62304_sw_cm_and_lifecycle.py) (10 Py)
+
 ---
 
 ## 5. 마스터 검증 합격 기준 (Acceptance Gates)
 
 | 게이트 | 검증 명령 | 합격 기준 |
 | :--- | :--- | :--- |
-| 구문 컴파일 | `python3 -m py_compile <all .py>` | **169개 추적 `.py` 파일**, 오류 `0` |
-| Python 단위 테스트 | `python3 -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **25개 스킬 (5대 그룹) 452/452 PASS** |
+| 구문 컴파일 | `python3 -m py_compile <all .py>` | **174개 추적 `.py` 파일**, 오류 `0` |
+| Python 단위 테스트 | `python3 -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **26개 스킬 (5대 그룹) 470/470 PASS** |
 | TypeScript 브리지 | `bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test` | **6/6 PASS** |
 | C++20/C99 라이브 컴파일 | `test_active_control.py`, `test_ros2_integration.py`, `test_generator.py`, `test_clinical_fsm_turning_and_recovery.py`, `test_gait_odometry.py`, `wireless_safety_bridge.h` (`clang++`/`clang` 존재 시) | `-Wall -Wextra -Werror` 통과 및 런타임 어서션 성공 |
-| 매니페스트 & 링크 | JSON 파싱, `SKILL.md` frontmatter(25종), 상대 링크 검사, 로컬 홈 절대경로 무포함 | 깨진 링크 `0`, 모든 매니페스트 `version: 1.43.0` |
+| 매니페스트 & 링크 | JSON 파싱, `SKILL.md` frontmatter(26종), 상대 링크 검사, 로컬 홈 절대경로 무포함 | 깨진 링크 `0`, 모든 매니페스트 `version: 1.44.0` |
 
 > **의료·규제 안내:** 본 명세서의 모든 산출물은 **교육·연구·시뮬레이션·초기 프로토타이핑 목적**입니다. 실제 인체 착용 및 상용화 전에는 공인 시험소 **IEC 60601-1 / 60601-1-2 / 80601-2-78 / IEC 62133-2 / ISO 13482 / KC·FCC·CE RED·TELEC·SRRC** 검증, IRB 임상시험 및 규제 당국 인허가가 필수입니다.

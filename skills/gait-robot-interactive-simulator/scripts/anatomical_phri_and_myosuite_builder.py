@@ -438,12 +438,55 @@ def build_myolegs_rev61_model(
         bid = mujoco.mj_name2id(tmp_m, mujoco.mjtObj.mjOBJ_BODY, bname)
         return tmp_d.xpos[bid].copy()
 
+    def _ax(jname: str):
+        jid = mujoco.mj_name2id(tmp_m, mujoco.mjtObj.mjOBJ_JOINT, jname)
+        return tmp_d.xaxis[jid].copy()
+
     hip_r, hip_l = _p("femur_r"), _p("femur_l")
     knee_r, knee_l = _p("tibia_r"), _p("tibia_l")
     ank_r, ank_l = _p("talus_r"), _p("talus_l")
     cal_r, cal_l = _p("calcn_r"), _p("calcn_l")
 
-    # Raise floor slightly? Keep clinical rehab platform top at z=0.015 (feet sit at ~0.055 and settle cleanly)
+    # Convert static 1.05 m turntable room into an 8 m overground clinical gait-lab walkway (facing -Y)
+    for g in spec.worldbody.geoms:
+        if g.name == "floor":
+            g.pos = [0.0, 0.0, 0.015]
+            g.size = [14.0, 14.0, 0.1]
+            g.friction = [1.1, 0.005, 0.0001]
+        elif int(g.type) == int(mujoco.mjtGeom.mjGEOM_CYLINDER) and abs(float(g.pos[2]) + 0.19) < 0.05:
+            # Sink static circular turntable out of the walkway so feet walk cleanly along -Y
+            g.pos = [0.0, 0.0, -1.5]
+            g.contype = 0
+            g.conaffinity = 0
+
+    # High-contrast visual overground lane + 0.5 m transverse distance markers (non-colliding)
+    spec.worldbody.add_geom(
+        name="walkway_lane_mat", type=mujoco.mjtGeom.mjGEOM_BOX,
+        pos=[0.0, -2.75, 0.0152], size=[0.62, 3.75, 0.0005],
+        rgba=[0.14, 0.19, 0.27, 0.92], contype=0, conaffinity=0,
+    )
+    for xs in (-0.60, 0.60):
+        spec.worldbody.add_geom(
+            type=mujoco.mjtGeom.mjGEOM_BOX,
+            pos=[xs, -2.75, 0.0156], size=[0.018, 3.75, 0.0006],
+            rgba=[0.20, 0.72, 0.86, 0.95], contype=0, conaffinity=0,
+        )
+    for m_idx in range(-1, 13):  # +0.5 m down to -6.0 m in 0.5 m increments
+        ym = -0.5 * m_idx
+        is_meter = (m_idx % 2 == 0)
+        spec.worldbody.add_geom(
+            name=f"walkway_tick_{m_idx + 1}", type=mujoco.mjtGeom.mjGEOM_BOX,
+            pos=[0.0, ym, 0.0157],
+            size=[0.58 if is_meter else 0.36, 0.022 if is_meter else 0.012, 0.0006],
+            rgba=([0.22, 0.85, 0.95, 0.95] if is_meter else [0.85, 0.88, 0.92, 0.72]),
+            contype=0, conaffinity=0,
+        )
+
+    # Slightly thicken the 80 biological tendon ribbons for full-body visual clarity (zero physics change)
+    for t_el in spec.tendons:
+        t_el.width = 0.0075
+        t_el.rgba = [0.92, 0.18, 0.18, 1.0]
+
     n_bio_muscles = int(tmp_m.nu)
 
     exo_act_indices: dict[str, int] = {}
@@ -451,8 +494,8 @@ def build_myolegs_rev61_model(
 
     if mode != "bare":
         is_compliant = mode == "compliant"
-        solref = [0.032, 1.0] if is_compliant else [0.008, 1.0]
-        solimp = [0.84, 0.94, 0.004, 0.5, 2.0] if is_compliant else [0.97, 0.995, 0.001, 0.5, 2.0]
+        solref = [0.024, 1.0] if is_compliant else [0.008, 1.0]
+        solimp = [0.88, 0.96, 0.003, 0.5, 2.0] if is_compliant else [0.97, 0.995, 0.001, 0.5, 2.0]
 
         world = spec.worldbody
         # Exoskeleton materials
@@ -507,14 +550,22 @@ def build_myolegs_rev61_model(
             ("l", 1.0, hip_l, knee_l, ank_l, cal_l),
         ):
             x_lat = xs * 0.168
-            # Relative to exo_pelvis (at [0, pelvis_p[1], pelvis_p[2]])
             th_rel = [x_lat, float(hp[1] - pelvis_p[1]), float(hp[2] - pelvis_p[2])]
             exo_th = exo_pel.add_body(name=f"rev61_exo_thigh_{side}", pos=th_rel)
+            if is_compliant:
+                exo_th.add_joint(
+                    name=f"rev61_hip_abd_{side}", type=mujoco.mjtJoint.mjJNT_HINGE,
+                    axis=[0.0, 1.0, 0.0], range=[-0.35, 0.35], stiffness=8.0, damping=1.5, armature=0.01,
+                )
+                exo_th.add_joint(
+                    name=f"rev61_hip_yaw_{side}", type=mujoco.mjtJoint.mjJNT_HINGE,
+                    axis=[0.0, 0.0, 1.0], range=[-0.35, 0.35], stiffness=8.0, damping=1.5, armature=0.01,
+                )
+            hip_axis = _ax(f"hip_flexion_{side}").tolist() if is_compliant else [-1.0, 0.0, 0.0]
             exo_th.add_joint(
                 name=f"rev61_hip_pitch_{side}", type=mujoco.mjtJoint.mjJNT_HINGE,
-                axis=[-1.0, 0.0, 0.0], range=[-0.55, 1.85], damping=6.0, armature=0.05,
+                axis=hip_axis, range=[-0.55, 1.85], damping=5.0, armature=0.05,
             )
-            # Hip QDD actuator housing
             exo_th.add_geom(
                 type=mujoco.mjtGeom.mjGEOM_CYLINDER,
                 pos=[xs * 0.018, 0.0, 0.0], quat=[0.7071, 0.0, 0.7071, 0.0],
@@ -526,13 +577,11 @@ def build_myolegs_rev61_model(
                 size=[0.040, 0.008, 0.0], mass=0.15, rgba=c_shell, contype=0, conaffinity=0,
             )
             d_hk = kp - hp
-            # Thigh lateral carbon strut
             exo_th.add_geom(
                 type=mujoco.mjtGeom.mjGEOM_CAPSULE,
                 fromto=[0.0, 0.0, -0.02, 0.0, float(d_hk[1]), float(d_hk[2]) + 0.02],
                 size=[0.017, 0.0, 0.0], mass=0.95, rgba=c_silver, contype=0, conaffinity=0,
             )
-            # Thigh Voigt soft-tissue cuff ring
             exo_th.add_geom(
                 type=mujoco.mjtGeom.mjGEOM_CAPSULE,
                 fromto=[0.0, 0.0, float(0.52 * d_hk[2]), -xs * 0.13, 0.0, float(0.52 * d_hk[2])],
@@ -546,17 +595,38 @@ def build_myolegs_rev61_model(
             )
             cuff_eq_names.append(eq_th.name)
 
-            # Knee body (with optional +/-15 mm passive polycentric ICR slider)
             exo_sh = exo_th.add_body(name=f"rev61_exo_shank_{side}", pos=[0.0, float(d_hk[1]), float(d_hk[2])])
             if is_compliant:
+                # 3D polycentric ICR + soft-tissue cuff compliance + tibial screw-home yaw/varus
+                exo_sh.add_joint(
+                    name=f"rev61_icr_x_{side}", type=mujoco.mjtJoint.mjJNT_SLIDE,
+                    axis=[1.0, 0.0, 0.0], range=[-0.022, 0.022],
+                    stiffness=65.0, damping=12.0, armature=0.005,
+                )
                 exo_sh.add_joint(
                     name=f"rev61_icr_slide_{side}", type=mujoco.mjtJoint.mjJNT_SLIDE,
-                    axis=[0.0, 1.0, 0.0], range=[-0.015, 0.015],
-                    stiffness=180.0, damping=28.0, armature=0.01,
+                    axis=[0.0, 1.0, 0.0], range=[-0.022, 0.022],
+                    stiffness=65.0, damping=12.0, armature=0.005,
                 )
+                exo_sh.add_joint(
+                    name=f"rev61_icr_z_{side}", type=mujoco.mjtJoint.mjJNT_SLIDE,
+                    axis=[0.0, 0.0, 1.0], range=[-0.022, 0.022],
+                    stiffness=65.0, damping=12.0, armature=0.005,
+                )
+                exo_sh.add_joint(
+                    name=f"rev61_knee_abd_{side}", type=mujoco.mjtJoint.mjJNT_HINGE,
+                    axis=[0.0, 1.0, 0.0], range=[-0.28, 0.28],
+                    stiffness=6.0, damping=1.0, armature=0.005,
+                )
+                exo_sh.add_joint(
+                    name=f"rev61_knee_yaw_{side}", type=mujoco.mjtJoint.mjJNT_HINGE,
+                    axis=[0.0, 0.0, 1.0], range=[-0.35, 0.35],
+                    stiffness=4.0, damping=1.0, armature=0.005,
+                )
+            knee_axis = _ax(f"knee_angle_{side}").tolist() if is_compliant else [1.0, 0.0, 0.0]
             exo_sh.add_joint(
                 name=f"rev61_knee_pitch_{side}", type=mujoco.mjtJoint.mjJNT_HINGE,
-                axis=[1.0, 0.0, 0.0], range=[0.0, 2.00], damping=5.0, armature=0.04,
+                axis=knee_axis, range=[0.0, 2.00], damping=4.0, armature=0.04,
             )
             exo_sh.add_geom(
                 type=mujoco.mjtGeom.mjGEOM_CYLINDER,
@@ -574,7 +644,6 @@ def build_myolegs_rev61_model(
                 fromto=[0.0, 0.0, -0.02, 0.0, float(d_ka[1]), float(d_ka[2]) + 0.02],
                 size=[0.015, 0.0, 0.0], mass=0.72, rgba=c_silver, contype=0, conaffinity=0,
             )
-            # Calf Voigt soft-tissue cuff ring
             exo_sh.add_geom(
                 type=mujoco.mjtGeom.mjGEOM_CAPSULE,
                 fromto=[0.0, float(0.45 * d_ka[1]), float(0.45 * d_ka[2]), -xs * 0.12, float(0.45 * d_ka[1]), float(0.45 * d_ka[2])],
@@ -588,11 +657,20 @@ def build_myolegs_rev61_model(
             )
             cuff_eq_names.append(eq_sh.name)
 
-            # Ankle & carbon AFO footplate
             exo_ft = exo_sh.add_body(name=f"rev61_exo_foot_{side}", pos=[0.0, float(d_ka[1]), float(d_ka[2])])
+            if is_compliant:
+                exo_ft.add_joint(
+                    name=f"rev61_subtalar_roll_{side}", type=mujoco.mjtJoint.mjJNT_HINGE,
+                    axis=[0.0, 1.0, 0.0], range=[-0.35, 0.35], stiffness=6.0, damping=1.2, armature=0.005,
+                )
+                exo_ft.add_joint(
+                    name=f"rev61_subtalar_yaw_{side}", type=mujoco.mjtJoint.mjJNT_HINGE,
+                    axis=[0.0, 0.0, 1.0], range=[-0.30, 0.30], stiffness=6.0, damping=1.2, armature=0.005,
+                )
+            ank_axis = _ax(f"ankle_angle_{side}").tolist() if is_compliant else [-1.0, 0.0, 0.0]
             exo_ft.add_joint(
                 name=f"rev61_ankle_pitch_{side}", type=mujoco.mjtJoint.mjJNT_HINGE,
-                axis=[-1.0, 0.0, 0.0], range=[-0.60, 0.50], damping=3.5, armature=0.02,
+                axis=ank_axis, range=[-0.65, 0.52], damping=3.0, armature=0.02,
             )
             exo_ft.add_geom(
                 type=mujoco.mjtGeom.mjGEOM_CYLINDER,
@@ -612,11 +690,11 @@ def build_myolegs_rev61_model(
             )
             cuff_eq_names.append(eq_ft.name)
 
-            # Register 3 exoskeleton position-servo actuators per leg (hip, knee, ankle)
+            # High-authority Rev 6.1 QDD joint servo actuators
             for jkey, jname, kp_gain, kd_gain, ctrl_lo, ctrl_hi in (
-                (f"hip_{side}", f"rev61_hip_pitch_{side}", 180.0, 18.0, -0.55, 1.85),
-                (f"knee_{side}", f"rev61_knee_pitch_{side}", 160.0, 16.0, 0.0, 2.00),
-                (f"ankle_{side}", f"rev61_ankle_pitch_{side}", 95.0, 10.0, -0.60, 0.50),
+                (f"hip_{side}", f"rev61_hip_pitch_{side}", 420.0, 32.0, -0.55, 1.85),
+                (f"knee_{side}", f"rev61_knee_pitch_{side}", 380.0, 28.0, 0.0, 2.00),
+                (f"ankle_{side}", f"rev61_ankle_pitch_{side}", 220.0, 18.0, -0.60, 0.50),
             ):
                 act = spec.add_actuator(
                     name=f"rev61_act_{jkey}",
@@ -628,7 +706,7 @@ def build_myolegs_rev61_model(
                     gainprm=[kp_gain] + [0.0] * 9,
                     biasprm=[0.0, -kp_gain, -kd_gain] + [0.0] * 7,
                     ctrlrange=[ctrl_lo, ctrl_hi],
-                    forcerange=[-160.0, 160.0],
+                    forcerange=[-220.0, 220.0],
                 )
                 act.ctrllimited = True
                 act.forcelimited = True
@@ -649,46 +727,86 @@ def build_myolegs_rev61_model(
     }
 
 
-def _gait_targets(t: float, freq_hz: float = 0.55) -> dict[str, float]:
-    """Smooth clinical exoskeleton gait cycle (hip flexion+, knee flexion+, ankle DF+ in rad)."""
+def _interp_periodic(phi: float, pts: list[tuple[float, float]]) -> float:
+    """Cosine-smoothed periodic interpolation over normalized gait phase phi in [0, 1)."""
+    p = phi % 1.0
+    for i in range(len(pts) - 1):
+        p0, v0 = pts[i]
+        p1, v1 = pts[i + 1]
+        if p0 <= p <= p1:
+            u = (p - p0) / max(p1 - p0, 1e-6)
+            w = 0.5 * (1.0 - math.cos(math.pi * u))
+            return v0 + (v1 - v0) * w
+    return pts[0][1]
+
+
+_WINTER_HIP_DEG = [(0.00, 32.0), (0.14, 22.0), (0.35, -2.0), (0.52, -20.0), (0.64, -2.0), (0.80, 38.0), (0.94, 34.0), (1.00, 32.0)]
+_WINTER_KNEE_DEG = [(0.00, 5.0), (0.12, 12.0), (0.38, 4.0), (0.54, 26.0), (0.72, 70.0), (0.88, 22.0), (1.00, 5.0)]
+_WINTER_ANKLE_DEG = [(0.00, 6.0), (0.10, -4.0), (0.42, 8.0), (0.58, -14.0), (0.76, 16.0), (0.92, 10.0), (1.00, 6.0)]
+
+
+def _gait_targets(t: float, freq_hz: float = 0.68) -> dict[str, float]:
+    """Winter (2009) clinical walking gait trajectory with smooth 0.35 s startup ramp (rad)."""
+    ramp = 0.5 * (1.0 - math.cos(math.pi * min(1.0, t / 0.35)))
     out = {}
-    for side, phase0 in (("r", 0.0), ("l", math.pi)):
-        ph = 2.0 * math.pi * freq_hz * t + phase0
-        hip = 0.22 + 0.32 * math.sin(ph)
-        knee = 0.32 + 0.42 * max(0.0, math.sin(ph + 0.55))
-        ankle = 0.06 * math.sin(ph - 0.6) - 0.08 * max(0.0, math.sin(ph + 0.8))
-        out[f"rev61_act_hip_{side}"] = hip
-        out[f"rev61_act_knee_{side}"] = knee
-        out[f"rev61_act_ankle_{side}"] = ankle
+    for side, p_off in (("r", 0.0), ("l", 0.5)):
+        phi = (freq_hz * t + p_off) % 1.0
+        out[f"rev61_act_hip_{side}"] = ramp * math.radians(_interp_periodic(phi, _WINTER_HIP_DEG))
+        out[f"rev61_act_knee_{side}"] = ramp * math.radians(_interp_periodic(phi, _WINTER_KNEE_DEG))
+        out[f"rev61_act_ankle_{side}"] = ramp * math.radians(_interp_periodic(phi, _WINTER_ANKLE_DEG))
     return out
 
 
-def _muscle_phase_ctrl(act_name: str, t: float, act_scale: float, freq_hz: float = 0.55) -> float:
-    """Physiological muscle-group activation timing aligned to the gait cycle."""
+def _in_phase(phi: float, start: float, end: float) -> float:
+    """Smooth raised-cosine burst inside periodic gait window [start, end] (wraps across 1.0)."""
+    p = phi % 1.0
+    if start <= end:
+        if not (start <= p <= end):
+            return 0.0
+        u = (p - start) / max(end - start, 1e-6)
+    else:
+        span = (1.0 - start) + end
+        if p >= start:
+            u = (p - start) / max(span, 1e-6)
+        elif p <= end:
+            u = ((1.0 - start) + p) / max(span, 1e-6)
+        else:
+            return 0.0
+    return math.sin(math.pi * u)
+
+
+def _muscle_phase_ctrl(act_name: str, t: float, act_scale: float, freq_hz: float = 0.68) -> float:
+    """Physiological EMG timing across all 80 MyoLegs muscles (0.0=heel strike, 0.60=toe-off)."""
     if act_scale <= 0.025:
         return act_scale
-    phase0 = 0.0 if act_name.endswith("_r") else math.pi
-    ph = 2.0 * math.pi * freq_hz * t + phase0
-    base = 0.04
-    if act_name.startswith(("iliacus", "psoas", "recfem", "sart", "tfl")):
-        wave = max(0.0, math.sin(ph))
-    elif act_name.startswith(("glmax", "glmed", "glmin", "piri")):
-        wave = max(0.0, -math.sin(ph + 0.2))
-    elif act_name.startswith(("vaslat", "vasmed", "vasint")):
-        wave = max(0.0, math.sin(ph + 0.6)) * 0.85
+    p_off = 0.0 if act_name.endswith("_r") else 0.5
+    phi = (freq_hz * t + p_off) % 1.0
+    base = 0.02
+    if act_name.startswith(("vaslat", "vasmed", "vasint")):
+        # Quadriceps: loading response ONLY — completely OFF during swing so they never fight knee flexion
+        wave = _in_phase(phi, 0.92, 0.22) * 0.90
+    elif act_name.startswith(("iliacus", "psoas", "recfem", "sart", "tfl")):
+        wave = _in_phase(phi, 0.52, 0.80) * 0.95
     elif act_name.startswith(("bflh", "bfsh", "semimem", "semiten", "grac")):
-        wave = max(0.0, math.sin(ph - 0.9)) * 0.75
+        wave = max(_in_phase(phi, 0.82, 0.06) * 0.85, _in_phase(phi, 0.56, 0.70) * 0.55)
+    elif act_name.startswith(("glmax", "glmed", "glmin", "piri")):
+        wave = _in_phase(phi, 0.00, 0.42) * 0.90
     elif act_name.startswith(("soleus", "gaslat", "gasmed", "tibpost", "fdl", "fhl")):
-        wave = max(0.0, -math.sin(ph - 0.4))
+        wave = _in_phase(phi, 0.25, 0.60) * 1.00
     elif act_name.startswith(("tibant", "edl", "ehl")):
-        wave = max(0.0, math.sin(ph + 0.25)) * 0.70
+        wave = max(_in_phase(phi, 0.60, 0.96) * 0.85, _in_phase(phi, 0.00, 0.12) * 0.55)
     else:
-        wave = 0.25 * (0.5 + 0.5 * math.sin(ph))
+        wave = _in_phase(phi, 0.05, 0.55) * 0.25
     return min(1.0, act_scale * (base + wave))
 
 
-def run_cosim(mode: str = "compliant", steps: int = 1000, muscle_act_scale: float = 0.12) -> dict:
-    """Execute real 80-muscle MyoLegs + Rev 6.1 Exoskeleton co-simulation and return telemetry."""
+def run_cosim(
+    mode: str = "compliant",
+    steps: int = 2000,
+    muscle_act_scale: float = 0.12,
+    freq_hz: float = 0.68,
+) -> dict:
+    """Execute live overground 80-muscle MyoLegs + Rev 6.1 co-simulation with GRF & gravity audit."""
     import mujoco  # type: ignore
     import numpy as np  # type: ignore
 
@@ -699,60 +817,122 @@ def run_cosim(mode: str = "compliant", steps: int = 1000, muscle_act_scale: floa
     n_bio = meta["n_bio_muscles"]
     bio_names = [mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_ACTUATOR, i) for i in range(n_bio)]
     pelvis_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "Full Body")
-    root_z0 = float(data.xpos[pelvis_id, 2])
+    floor_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "floor")
+    r_foot_bodies = {mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, nm) for nm in ("calcn_r", "toes_r", "talus_r")}
+    l_foot_bodies = {mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, nm) for nm in ("calcn_l", "toes_l", "talus_l")}
+    cal_r_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "calcn_r")
+    cal_l_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "calcn_l")
+    toe_r_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "toes_r")
+    toe_l_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "toes_l")
+    hip_r_j = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "hip_flexion_r")
+    knee_r_j = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "knee_angle_r")
+    ank_r_j = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "ankle_angle_r")
+    knee_l_j = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "knee_angle_l")
+
+    y_start = float(data.xpos[pelvis_id, 1])
+    sole_z0 = min(float(data.xpos[cal_r_id, 2]), float(data.xpos[toe_r_id, 2]))
     cuff_eq_ids = {
         mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_EQUALITY, nm): nm
         for nm in meta["cuff_eq_names"]
     }
+    icr_jids = [
+        j for j in (
+            mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "rev61_icr_slide_r"),
+            mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "rev61_icr_slide_l"),
+        ) if j >= 0
+    ]
 
-    # Soft ceiling BWS / parallel-bar stabilization wrench mimicking PEL-126 clinical harness
-    kp_z, kd_z = 2600.0, 260.0
-    kp_xy, kd_xy = 420.0, 110.0
-    kp_rot, kd_rot = 520.0, 95.0
+    # Realistic overhead PEL-126 ceiling gait-rail carriage:
+    # - 15% constant BWS + one-sided safety catch below z=0.965 m (~70% BW carried by feet!)
+    # - Natural 7 deg forward trunk pitch lean for clinical walking initiation (pure Fy=0!)
+    # - ZERO pinning to y=0! Free forward walking along -Y!
+    total_mass = float(np.sum(model.body_mass))
+    body_weight_n = total_mass * 9.81
+    bws_base_n = 0.15 * body_weight_n
+    z_catch = 0.965 if mode != "bare" else 0.88
+    kp_x, kd_x = 420.0, 100.0
+    kp_catch, kd_z = 3200.0, 180.0
+    kp_rot, kd_rot = 600.0, 110.0
+    pitch_rad = math.radians(-7.0) if mode != "bare" else 0.0
+    cp, sp = math.cos(pitch_rad), math.sin(pitch_rad)
+    r_des = np.array([[1.0, 0.0, 0.0], [0.0, cp, sp], [0.0, -sp, cp]])
 
     group_peak = {g: 0.0 for g in MUSCLE_GROUPS}
-    cuff_forces = []
+    cuff_forces, grf_totals, bws_forces, fy_forces = [], [], [], []
+    hip_r_hist, knee_r_hist, knee_l_hist, ank_r_hist = [], [], [], []
+    clr_hist = []
+    step_sep_peaks = []
+    prev_sep = 0.0
     cuff_peak_by_name = {nm: 0.0 for nm in meta["cuff_eq_names"]}
     exo_peak_nm = 0.0
     icr_peak_mm = 0.0
-    icr_jids = [
-        mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, nm)
-        for nm in ("rev61_icr_slide_r", "rev61_icr_slide_l")
-    ]
-    icr_jids = [j for j in icr_jids if j >= 0]
-    total_mass = float(np.sum(model.body_mass))
+    c_force = np.zeros(6, dtype=np.float64)
     unstable = False
 
-    for _ in range(steps):
+    for s in range(steps):
         t = float(data.time)
-        # Apply biological muscle activations across all 80 muscles
         for i, bname in enumerate(bio_names):
-            data.ctrl[i] = _muscle_phase_ctrl(bname, t, muscle_act_scale)
-        # Apply exoskeleton cyclic gait motor commands
+            data.ctrl[i] = _muscle_phase_ctrl(bname, t, muscle_act_scale, freq_hz=freq_hz)
         if mode != "bare":
-            tgts = _gait_targets(t)
+            tgts = _gait_targets(t, freq_hz=freq_hz)
             for aname, idx in meta["exo_act_indices"].items():
                 data.ctrl[idx] = tgts[aname]
 
-        # Clinical overhead BWS + lateral/attitude harness keeping torso upright above floor
         pos = data.xpos[pelvis_id]
         vel = data.cvel[pelvis_id]  # [wx, wy, wz, vx, vy, vz]
         rot = data.xmat[pelvis_id].reshape(3, 3)
-        # Orientation error vector from upright identity
-        err_r = 0.5 * np.array([
-            rot[2, 1] - rot[1, 2],
-            rot[0, 2] - rot[2, 0],
-            rot[1, 0] - rot[0, 1],
-        ])
-        data.xfrc_applied[pelvis_id, 0] = -kp_xy * pos[0] - kd_xy * vel[3]
-        data.xfrc_applied[pelvis_id, 1] = -kp_xy * pos[1] - kd_xy * vel[4]
-        data.xfrc_applied[pelvis_id, 2] = total_mass * 9.81 * 0.25 + kp_z * (root_z0 - pos[2]) - kd_z * vel[5]
+        re = r_des.T @ rot
+        err_r = r_des @ (0.5 * np.array([
+            re[2, 1] - re[1, 2],
+            re[0, 2] - re[2, 0],
+            re[1, 0] - re[0, 1],
+        ]))
+        x_ref = (-0.028 * math.sin(2.0 * math.pi * freq_hz * t)) if mode != "bare" else 0.0
+        fz_catch = kp_catch * max(0.0, z_catch - float(pos[2]))
+        fz_total = max(0.0, bws_base_n + fz_catch - kd_z * float(vel[5]))
+        # Pure free forward -Y propulsion (zero origin pinning, zero forced tow)
+        fy_carriage = 0.0
+
+        data.xfrc_applied[pelvis_id, 0] = kp_x * (x_ref - float(pos[0])) - kd_x * float(vel[3])
+        data.xfrc_applied[pelvis_id, 1] = fy_carriage
+        data.xfrc_applied[pelvis_id, 2] = fz_total
         data.xfrc_applied[pelvis_id, 3:6] = -kp_rot * err_r - kd_rot * vel[0:3]
 
         mujoco.mj_step(model, data)
         if not np.all(np.isfinite(data.qacc)):
             unstable = True
             break
+
+        # Exact vertical Ground Reaction Force (GRF) from MuJoCo contact solver
+        grf_z = 0.0
+        for ci in range(int(data.ncon)):
+            con = data.contact[ci]
+            g1, g2 = int(con.geom1), int(con.geom2)
+            if g1 == floor_id or g2 == floor_id:
+                other_b = int(model.geom_bodyid[g2 if g1 == floor_id else g1])
+                if other_b in r_foot_bodies or other_b in l_foot_bodies:
+                    mujoco.mj_contactForce(model, data, ci, c_force)
+                    # c_force[0] is normal force in contact frame; frame[0:3] is normal axis in world
+                    n_world = con.frame[0:3]
+                    sign = 1.0 if g1 == floor_id else -1.0
+                    grf_z += max(0.0, sign * float(c_force[0]) * float(n_world[2]))
+        grf_totals.append(grf_z)
+        bws_forces.append(fz_total)
+        fy_forces.append(fy_carriage)
+
+        # Walking kinematics on REAL human anatomical joints & feet
+        hip_r_hist.append(math.degrees(float(data.qpos[model.jnt_qposadr[hip_r_j]])))
+        knee_r_hist.append(math.degrees(float(data.qpos[model.jnt_qposadr[knee_r_j]])))
+        knee_l_hist.append(math.degrees(float(data.qpos[model.jnt_qposadr[knee_l_j]])))
+        ank_r_hist.append(math.degrees(float(data.qpos[model.jnt_qposadr[ank_r_j]])))
+        foot_rz = min(float(data.xpos[cal_r_id, 2]), float(data.xpos[toe_r_id, 2]))
+        foot_lz = min(float(data.xpos[cal_l_id, 2]), float(data.xpos[toe_l_id, 2]))
+        clr_hist.append(max(foot_rz, foot_lz) - sole_z0)
+        sep = abs(float(data.xpos[cal_r_id, 1] - data.xpos[cal_l_id, 1]))
+        if sep > 0.12 and s > 200 and sep < prev_sep and prev_sep > max(step_sep_peaks[-1:] or [0.0]) * 0.4:
+            if not step_sep_peaks or abs(sep - step_sep_peaks[-1]) > 0.05:
+                step_sep_peaks.append(prev_sep)
+        prev_sep = sep
 
         mforces = np.abs(data.actuator_force[:n_bio])
         for gname, prefixes in MUSCLE_GROUPS.items():
@@ -768,7 +948,6 @@ def run_cosim(mode: str = "compliant", steps: int = 1000, muscle_act_scale: floa
                 exo_peak_nm = max(exo_peak_nm, float(np.max(exo_f)))
             for jid in icr_jids:
                 icr_peak_mm = max(icr_peak_mm, abs(float(data.qpos[model.jnt_qposadr[jid]])) * 1000.0)
-            # Extract per-equality-weld cuff force magnitude from efc_force
             step_cuff_max = 0.0
             by_eq = {nm: 0.0 for nm in meta["cuff_eq_names"]}
             for ci in range(int(data.nefc)):
@@ -783,6 +962,17 @@ def run_cosim(mode: str = "compliant", steps: int = 1000, muscle_act_scale: floa
                 step_cuff_max = max(step_cuff_max, mag)
             cuff_forces.append(step_cuff_max)
 
+    forward_dist_m = -(float(data.xpos[pelvis_id, 1]) - y_start)
+    sim_time_s = float(data.time)
+    mean_speed_mps = forward_dist_m / max(sim_time_s, 1e-6)
+    mean_grf_n = float(np.mean(grf_totals)) if grf_totals else 0.0
+    mean_bws_n = float(np.mean(bws_forces)) if bws_forces else 0.0
+    knee_peak = max(max(knee_r_hist, default=0.0), max(knee_l_hist, default=0.0))
+    hip_rom = max(hip_r_hist, default=0.0) - min(hip_r_hist, default=0.0)
+    ank_rom = max(ank_r_hist, default=0.0) - min(ank_r_hist, default=0.0)
+    clr_cm = max(clr_hist, default=0.0) * 100.0
+    step_len_cm = float(np.mean(step_sep_peaks)) * 100.0 if step_sep_peaks else float(max(prev_sep, 0.0) * 100.0)
+
     cuff_area_m2 = 0.034
     preload_kpa = 3.2
     peak_cuff_n = float(max(cuff_peak_by_name.values(), default=0.0))
@@ -790,12 +980,20 @@ def run_cosim(mode: str = "compliant", steps: int = 1000, muscle_act_scale: floa
     skin_peak_kpa = (preload_kpa + (0.65 * peak_cuff_n / cuff_area_m2) / 1000.0) if mode != "bare" else 0.0
     skin_avg_kpa = (preload_kpa + (0.65 * mean_cuff_n / cuff_area_m2) / 1000.0) if mode != "bare" else 0.0
 
+    walking_pass = bool(
+        (not unstable)
+        and forward_dist_m >= 1.2
+        and knee_peak >= 45.0
+        and clr_cm >= 4.0
+    ) if mode != "bare" else False
+
     return {
         "source": meta["source"],
         "mode": mode,
         "steps": steps,
-        "sim_time_s": round(float(data.time), 3),
+        "sim_time_s": round(sim_time_s, 3),
         "unstable": unstable,
+        "gravity_mps2": float(model.opt.gravity[2]),
         "n_bodies": int(model.nbody),
         "n_joints": int(model.njnt),
         "n_dofs": int(model.nv),
@@ -804,6 +1002,21 @@ def run_cosim(mode: str = "compliant", steps: int = 1000, muscle_act_scale: floa
         "n_exo_actuators": meta["n_exo_actuators"],
         "n_equalities": int(model.neq),
         "total_mass_kg": round(total_mass, 2),
+        "body_weight_n": round(body_weight_n, 1),
+        "mean_grf_total_n": round(mean_grf_n, 1),
+        "mean_grf_pct_bw": round(100.0 * mean_grf_n / max(body_weight_n, 1e-6), 1),
+        "mean_bws_fz_n": round(mean_bws_n, 1),
+        "mean_bws_pct_bw": round(100.0 * mean_bws_n / max(body_weight_n, 1e-6), 1),
+        "force_balance_sum_pct_bw": round(100.0 * (mean_grf_n + mean_bws_n) / max(body_weight_n, 1e-6), 1),
+        "carriage_mean_fy_n": round(float(np.mean(fy_forces)) if fy_forces else 0.0, 2),
+        "forward_distance_m": round(forward_dist_m, 3),
+        "mean_speed_mps": round(mean_speed_mps, 3),
+        "step_length_cm": round(step_len_cm, 1),
+        "hip_rom_deg": round(hip_rom, 1),
+        "knee_swing_peak_deg": round(knee_peak, 1),
+        "ankle_rom_deg": round(ank_rom, 1),
+        "foot_clearance_cm": round(clr_cm, 1),
+        "walking_pass": walking_pass,
         "exo_peak_torque_nm": round(exo_peak_nm, 2),
         "icr_peak_slide_mm": round(icr_peak_mm, 2),
         "peak_cuff_constraint_n": round(peak_cuff_n, 2),
@@ -816,9 +1029,9 @@ def run_cosim(mode: str = "compliant", steps: int = 1000, muscle_act_scale: floa
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="MyoSuite / MyoLegs (80-Muscle) + Rev 6.1 Exo Co-Simulation")
+    parser = argparse.ArgumentParser(description="MyoSuite / MyoLegs (80-Muscle) + Rev 6.1 Exo Overground Walking Co-Sim")
     parser.add_argument("--mode", choices=["bare", "rigid", "compliant", "all"], default="compliant")
-    parser.add_argument("--steps", type=int, default=1000)
+    parser.add_argument("--steps", type=int, default=2000)
     parser.add_argument("--muscle-act", type=float, default=0.12)
     parser.add_argument("--json-out", type=str, default=None)
     args = parser.parse_args()

@@ -5,13 +5,13 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>병원용 재활치료 로봇 및 일상 보행보조용 초경량 로봇(&lt; 3 kg)을 위한 25종 풀스택 에이전트 스킬 플러그인 스위트</strong>
+  <strong>병원용 재활치료 로봇 및 일상 보행보조용 초경량 로봇(&lt; 3 kg)을 위한 26종 풀스택 에이전트 스킬 플러그인 스위트</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.43.0-06B6D4?style=flat-square" alt="Version v1.43.0" />
-  <img src="https://img.shields.io/badge/skills-25%20Full--Stack-0EA5E9?style=flat-square" alt="25 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-452%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="452 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.44.0-06B6D4?style=flat-square" alt="Version v1.44.0" />
+  <img src="https://img.shields.io/badge/skills-26%20Full--Stack-0EA5E9?style=flat-square" alt="26 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-470%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="470 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -94,7 +94,7 @@
   <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="실측 MyoSuite / MyoLegs 80근육(29관절) 골격 + Rev 6.1 외골격 공동 시뮬레이션 GIF (강체 NO-ICR vs Voigt ±15mm ICR)" width="860" />
 </p>
 <p align="center">
-  <sub><strong>실측 <code>MyoSuite 3.1 / MyoLegs</code> 80-근육 공동 시뮬레이션 (<code>uv</code> · MuJoCo <code>3.17</code> · <code>nbody=37, nv=48, nu=80+6, neq=21</code>)</strong>: 실제 <strong>80개 근육 해부학 골격</strong>(<code>1,060</code> 랩핑 사이트, 14개 다중심 무릎/슬개골 구속, <code>93.0 kg</code>)과 Rev 6.1 외골격을 7개 <code>mjEQ_WELD</code> 커프로 결합. <strong>강체 1축 무릎(NO ICR)</strong> <strong><code>889.3 N / 20.20 kPa / 117.1 Nm</code></strong> → <strong>Rev 6.1 Voigt + <code>±15 mm</code> ICR 슬라이더</strong>(<code>16.5 mm</code> 이동) 적용 시 피크 커프 하중 <strong><code>462.1 N (-48.0%)</code></strong>, 피부압 <strong><code>12.03 kPa (-40.4%)</code></strong>, 외골격 피크 토크 <strong><code>98.4 Nm (-15.9%)</code></strong>로 동시 절감 (<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4패널 MyoLegs 검증 PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>uv</code> 설치·실측 <code>docs/17</code></strong></a>).</sub>
+  <sub><strong>실측 <code>MyoSuite 3.1 / MyoLegs</code> 80-근육 전진 보행 (<code>uv</code> · MuJoCo <code>3.17</code> · <code>Fy=0 N · g=−9.81 m/s² · 4.0 s</code>)</strong>: 80개 붉은 하지 Hill형 근육(<code>1,060</code> 랩핑 사이트, <code>93.0 kg</code>, <code>GRF+BWS = 100.5% mg</code>) + <code>8 m</code> 보행로. <strong>강체 1축 무릎(NO ICR)</strong>은 <strong><code>0.7°</code> 잠김 · <code>−0.11 m</code> · 평균 커프 <code>906.2 N</code></strong>(<strong>FAIL</strong>) → <strong>Rev 6.1 3D 순응 커프(축 정렬 + ICR + 스크루홈)</strong>는 <strong><code>+1.80 m (0.45 m/s)</code> 전진 · 무릎 <code>62.5°</code> · 클리어런스 <code>5.5 cm</code> · 발 GRF <code>70.3% BW</code> · 평균 커프 <code>270.1 N (−70.2%)</code></strong> 달성(<strong>PASS</strong>) (<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4패널 보행·GRF 검증 PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>).</sub>
 </p>
 
 <p align="center">
@@ -470,13 +470,14 @@ flowchart LR
 | 20 | **`gait-robot-wireless-ble-mobile-control`** | BLE 6.0/6.2 & Wi-Fi 6·**`B7_RF_CERT_TEST`(LPF/`SWF`/`DTM`/실드캔/`RP-SMA`)**·**오픈소스 EM 6파일(`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`, `docs/16`)** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
 | 21 | **`gait-robot-emc-kc-certification`** | 5개국 **KC/FCC/CE RED/TELEC/SRRC**·**모듈 재사용·`SAR`/`MPE` 동시 송신·2.4/5 GHz `.kicad_pcb` RF 감사(`docs/16`)** | [SKILL.md](./skills/gait-robot-emc-kc-certification/SKILL.md) |
 
-### Group E — 3D 시뮬레이션 · 디지털 트윈 · 임상 V&V · 의료기기 인허가 (4종)
+### Group E — 3D 시뮬레이션 · 디지털 트윈 · 임상 V&V · 의료기기 인허가 · SW 형상관리 (5종)
 | # | 스킬 | 담당 레이어 | 진입 문서 |
 | :-: | :--- | :--- | :--- |
 | 22 | **`gait-robot-interactive-simulator`** | 오프라인 **HTML5 Canvas** + **MuJoCo 3D** 검증기·`135.3 kg` 풀로드/신체치수(`docs/15`) | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
 | 23 | **`gait-robot-3d-engineering-builds`** | **`@meta_pavy` 13-패널 3D 디지털 트윈** + **6대 `subject.json` 컷어웨이·원문 인용·4상태 시각 QA(`docs/11`)** | [SKILL.md](./skills/gait-robot-3d-engineering-builds/SKILL.md) |
 | 24 | **`gait-robot-validation-regulatory`** | HIL 다이나모미터·고장 주입·ISO 14971 FMEA·IEC 60601/80601/62304 vs ISO 13482·MCID | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
 | 25 | **`gait-robot-medical-certification`** | **식약처 MFDS / FDA 510(k) `PHL` / EU MDR** 경로 + **16게이트 설계 갭 감사기**(`ISO 10993`·`524B` SBOM·AI PCCP) | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
+| 26 | **`gait-robot-iec62304-sw-lifecycle-cm`** | **IEC 62304 §5–9 · IEEE 828 SCMP** 10파일 패키지·**SOUP**·추적성·**CycloneDX 1.5 SBOM**·**12게이트 감사**(`docs/19`) | [SKILL.md](./skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) |
 
 ---
 
@@ -528,7 +529,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 문서 | 핵심 내용 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **25종 스킬 공식 명세서(`v1.43.0`, 5대 도메인 그룹 정렬)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **26종 스킬 공식 명세서(`v1.44.0`, 5대 도메인 그룹 정렬)** — 전역 불변 규칙, 입출력 규약, CLI, 검증 게이트 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI(Miller 2016), 뇌졸중(Mehrholz 2020), 파킨슨 FOG(Kim 2024 *Nature Medicine*), 뇌성마비(Lerner 2017), Perera(2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins(2015), Browning(2007), **Mooney(2014) AF**, **Yandell(2017)** 인터페이스 손실, Luo(2024)까지 대사 절감 계보 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 공극 반경 스케일링, QDD/SEA 물리, **Näf(2019)** 정렬 오차 분류체계, Atalante·WalkON Suit |
@@ -544,7 +545,8 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 | [13-gait-odometry-distance-speed-and-cadence.md](./docs/13-gait-odometry-distance-speed-and-cadence.md) | **실시간 보행 오도메트리** (지지발 FK + 발 IMU ZUPT 융합, 이동거리·속도·보폭·케이던스·`10MWT`/`6MWT`·C++20/C99) |
 | [14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md](./docs/14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md) | **임상 마스터 FSM · 회전/후진 · 걸림/미끄러짐/낙상 회복 · 클로누스 억제 · 인체 치수 전파** (발 끌림 통합·`6.5 Hz` 노치·근피로 AAN·ICP·트레드밀/BWS) |
 | [16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md](./docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) | **BLE/Wi-Fi 전파인증 하드웨어·회로 · `SAR`/`MPE` · 오픈소스 EM 시뮬레이션 스택** (모듈 재사용·`FL_RF`/`SWF`/`DTM`·`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`/`Ngspice RF`) |
-| [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **핵심 이론 · 검증된 `51` 고유 DOI 동료심사 논문 · `40+` 국제 표준 · `45+` 오픈소스 생태계 총람** (25개 스킬 전체 근거 추적표) |
+| [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **핵심 이론 · 검증된 `51` 고유 DOI 동료심사 논문 · `40+` 국제 표준 · `45+` 오픈소스 생태계 총람** (26개 스킬 전체 근거 추적표) |
+| [19-iec62304-software-configuration-management-and-lifecycle.md](./docs/19-iec62304-software-configuration-management-and-lifecycle.md) | **의료기기 소프트웨어 형상관리(SCM) & 수명주기 규격 심층 가이드 (`v1.44.0`)** — `IEC 62304` §5–9, `IEEE 828` SCMP, `ISO 13485`, **MFDS STED**, **FDA 2023 Basic/Enhanced & 524B SBOM**, EU MDR Annex II |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 18종 스킬 + Antigravity 공식 Robotics/CAD/Blender 플러그인 7단계 Co-Design 가이드 |
 
 ---
@@ -680,7 +682,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.43.0)
+├── plugin.json                        # Antigravity 네이티브 매니페스트 (v1.44.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code 플러그인 매니페스트
 │   └── marketplace.json               # Claude Code 마켓플레이스 카탈로그
