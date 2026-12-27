@@ -18,3 +18,11 @@ npx skills add JAICHANGPARK/gait-robotics-skills
 # Claude Code Plugin Marketplace
 /plugin install gait-robotics-skills@gait-robotics-skills
 ```
+
+## Disclaimer
+
+> [!NOTE]
+> **For research and engineering prototyping only.** Clinical or medical use requires formal regulatory certification (`MFDS` / `FDA` / `CE MDR`).
+>
+> **연구·엔지니어링 프로토타이핑 전용이며, 의료용 적용 시 정식 의료기기 인허가·인증 절차를 거쳐야 합니다.**
+
