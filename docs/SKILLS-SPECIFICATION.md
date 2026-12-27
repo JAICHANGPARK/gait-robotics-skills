@@ -1,6 +1,6 @@
 # Gait Robotics Full-Stack Suite — 스킬 명세서 (Skills Specification)
 
-> **버전:** `v1.48.0` | **스킬 수:** 28종 풀스택 모듈 (**5대 도메인 그룹 정렬**) | **런타임:** **`uv` 기반 Python 3.12** (`.python-version` / `pyproject.toml`, 표준 라이브러리 전용 · 선택 extra `sim`/`cad`/`rf`) · Bun 내장 전용 | **라이선스:** MIT
+> **버전:** `v1.49.0` | **스킬 수:** 28종 풀스택 모듈 (**5대 도메인 그룹 정렬**) | **런타임:** **`uv` 기반 Python 3.12** (`.python-version` / `pyproject.toml`, 표준 라이브러리 전용 · 선택 extra `sim`/`cad`/`rf`) · Bun 내장 전용 | **라이선스:** MIT
 
 본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 개발하기 위한 **28종 에이전트 스킬 공식 명세서**입니다.
 
@@ -14,11 +14,11 @@
 ### 1.1 크로스 에이전트 매니페스트 및 마켓플레이스 카탈로그
 | 에이전트 | 매니페스트 / 카탈로그 경로 | 버전 |
 | :--- | :--- | :---: |
-| Python (`uv`) | [`pyproject.toml`](../pyproject.toml) · [`.python-version`](../.python-version) | `1.48.0` (`3.12`) |
-| Google Antigravity | [`plugin.json`](../plugin.json) | `1.48.0` |
-| Claude Code (Plugin) | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.48.0` |
-| Claude Code (Marketplace) | [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | `1.48.0` |
-| OpenAI Codex (Plugin) | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.48.0` |
+| Python (`uv`) | [`pyproject.toml`](../pyproject.toml) · [`.python-version`](../.python-version) | `1.49.0` (`3.12`) |
+| Google Antigravity | [`plugin.json`](../plugin.json) | `1.49.0` |
+| Claude Code (Plugin) | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.49.0` |
+| Claude Code (Marketplace) | [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | `1.49.0` |
+| OpenAI Codex (Plugin) | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.49.0` |
 | OpenAI Codex (Marketplace) | [`.agents/plugins/marketplace.json`](../.agents/plugins/marketplace.json) | `local (./)` |
 
 ### 1.2 단위계 및 좌표계 규약 (SI & REP-103)
@@ -63,7 +63,7 @@ flowchart TD
 
 | 그룹 | # | Skill ID | 담당 레이어 | 실행 스크립트 | 단위 테스트 |
 | :--- | :-: | :--- | :--- | :-: | :-: |
-| **A. 소프트웨어 · 제어 · AI/RL · 개인화 (7)** | 1 | [`gait-robotics-algorithms`](../skills/gait-robotics-algorithms/SKILL.md) | 인식·IMU/ZUPT·오도메트리(`docs/13`)·발끌림·FSM/회전/클로누스(`docs/14`)·**VHIP·EKF/LQR(`docs/21`)** | 14 (Py 13 + TS 1) | 76 Py + 6 TS |
+| **A. 소프트웨어 · 제어 · AI/RL · 개인화 (7)** | 1 | [`gait-robotics-algorithms`](../skills/gait-robotics-algorithms/SKILL.md) | 인식·IMU/ZUPT·오도메트리(`docs/13`)·FSM/클로누스(`docs/14`)·**VHIP·EKF/LQR(`docs/21`)**·**골반 추진/15-IMU(`docs/24`)** | 15 (Py 14 + TS 1) | 84 Py + 6 TS |
 | **A. 소프트웨어 · 제어 · AI/RL · 개인화 (7)** | 2 | [`gait-robot-active-control-software`](../skills/gait-robot-active-control-software/SKILL.md) | REP-103 2/3-DOF CTC·`SE(3)` PoE·충격 맵(`docs/21`)·Tustin DOB/RK4 ESO·HZD·HOCBF | 5 | 15 |
 | **A. 소프트웨어 · 제어 · AI/RL · 개인화 (7)** | 3 | [`gait-robot-ros2-integration`](../skills/gait-robot-ros2-integration/SKILL.md) | ROS 2 Jazzy/Humble `ros2_control`·`crc16_ccitt` 코덱·`anthropometry:` YAML | 2 | 3 |
 | **A. 소프트웨어 · 제어 · AI/RL · 개인화 (7)** | 4 | [`gait-robot-vision-perception`](../skills/gait-robot-vision-perception/SKILL.md) | RGB-D/스테레오/ToF 카메라·계단/경사/장애물 인식·프라이버시·IMU/FSR 폴백 | 2 | 5 |
@@ -91,7 +91,7 @@ flowchart TD
 | **E. 시뮬레이션 · V&V · 의료 인증 · SW CM · 오케스트레이션 (6)** | 25 | [`gait-robot-medical-certification`](../skills/gait-robot-medical-certification/SKILL.md) | MFDS / FDA 510(k) `PHL` / EU MDR 경로 & 16게이트 설계 갭 감사 | 2 | 7 |
 | **E. 시뮬레이션 · V&V · 의료 인증 · SW CM · 오케스트레이션 (6)** | 26 | [`gait-robot-iec62304-sw-lifecycle-cm`](../skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) | **IEC 62304 §5–9·IEEE 828 SCMP·SOUP·추적성·CycloneDX 1.5 SBOM·12게이트 감사(`docs/19`)** | 2 | 10 |
 | **E. 시뮬레이션 · V&V · 의료 인증 · SW CM · 오케스트레이션 (6)** | 27 | [`gait-robot-master-orchestrator`](../skills/gait-robot-master-orchestrator/SKILL.md) | **원샷 SSOT 오케스트레이터·ASME V&V 40 16-코너 스윕·HIL 잔차·27-스킬 CI 인증(`docs/20`)** | 3 | 10 |
-| **합계** | **28** | **5대 도메인 그룹 · 28 Full-Stack Skills** | **SW/HiLO → 기구/제조 → PCB/전장/발열 → FW/무선/전파 → 시뮬/인증/SW CM/오케스트레이션** | **113 (Py 112 + TS 1)** | **525 Py + 6 TS** |
+| **합계** | **28** | **5대 도메인 그룹 · 28 Full-Stack Skills** | **SW/HiLO → 기구/제조 → PCB/전장/발열 → FW/무선/전파 → 시뮬/인증/SW CM/오케스트레이션** | **114 (Py 113 + TS 1)** | **533 Py + 6 TS** |
 
 ---
 

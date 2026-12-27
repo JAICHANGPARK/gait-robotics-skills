@@ -1,6 +1,6 @@
 [project]
 name = "gait-robotics-skills"
-version = "1.48.0"
+version = "1.49.0"
 description = "28-skill full-stack gait robotics & wearable exoskeleton engineering suite (uv-managed, zero core external dependencies)"
 readme = "README.md"
 license = { text = "MIT" }

@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.49.0] - 2026-12-27
+
+### Added — Pelvic-Driven Gait Intent, Hip-Hiking Clearance Compensation & 15-IMU Distributed Joint Fusion (`docs/24`)
+- **Controller ([`pelvic_and_multi_imu_gait_controller.py`](skills/gait-robotics-algorithms/scripts/pelvic_and_multi_imu_gait_controller.py)):** Pure Python 3 stdlib module implementing (1) trunk (`T8` backpack) vs. pelvis (`S1` sacrum) quaternion separation with `0.85×` single-IMU fallback, (2) pelvic-driven step intent trigger (`80 ms` dwell / `450 ms` refractory / `0.25×` anti-fight compliance release), (3) swing-phase hip-hiking (`6.5°–12°`), yaw (`10°–18°`), and thigh circumduction (`8°–15°`) clearance boost (`≤ 22 / 18 / 12 Nm`, slew `≤ 350 Nm/s`), (4) distributed segment-IMU encoder cross-check (`> 6°` for `≥ 50 ms` → IMU fallback & `0.40×` torque cap) plus world-frame gravity feedforward correcting pelvic-tilt error (`17.14` vs `8.95 Nm` at `15°` tilt), and (5) zero-heap C99/C++20 codegen (`8/8` unit tests PASS incl. live `clang`/`clang++ -Werror` parity).
+- **Docs & Sync:** Added [`references/15-pelvic-driven-gait-and-multi-imu-fusion.md`](skills/gait-robotics-algorithms/references/15-pelvic-driven-gait-and-multi-imu-fusion.md) and [`docs/24-pelvic-driven-gait-and-multi-imu-sensor-fusion.md`](docs/24-pelvic-driven-gait-and-multi-imu-sensor-fusion.md); synced `v1.49.0` (`114` exec scripts, **`533 Py + 6 TS`**) across all 5 manifests, `docs/README.md`, `docs/SKILLS-SPECIFICATION.md`, `docs/18`, 4 READMEs, and the GitHub Pages showcase (`site/`).
+
+---
+
 ## [1.48.0] - 2026-12-27
 
 ### Added — Per-Board Temperature Sensing, NTC Diagnostics, `TMP117`/`TMP1075` `ALERT` Interlocks & GitHub Pages Showcase (`docs/23`)

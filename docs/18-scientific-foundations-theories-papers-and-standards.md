@@ -1,4 +1,4 @@
-# 18 — 핵심 이론 · 검증된 동료심사 논문 · 국제 표준 · 오픈소스 생태계 총람 (`v1.48.0`)
+# 18 — 핵심 이론 · 검증된 동료심사 논문 · 국제 표준 · 오픈소스 생태계 총람 (`v1.49.0`)
 
 본 문서는 **`gait-robotics-skills` 28개 풀스택 스킬(5대 도메인 A–E)**이 어떤 **물리·생체역학·제어 이론**, **동료심사 논문(저장소 내 검증된 `51`개 고유 DOI + 핵심 교과서/임상 문헌)**, **국제·국가 안전/전파/의료 규제 표준**, 그리고 **오픈소스 시뮬레이션·EDA·RL 생태계**를 기반으로 설계·구현되었는지 한눈에 추적할 수 있는 **마스터 과학적 근거 총람**입니다.
 
@@ -12,7 +12,7 @@
 | 항목 | 규모 | 비고 |
 | :--- | :---: | :--- |
 | **풀스택 스킬 수** | **28종** (5대 도메인 A–E) | [`SKILLS-SPECIFICATION.md`](./SKILLS-SPECIFICATION.md) |
-| **딥리서치 / 명세 문서** | **23편** (`docs/01`–`docs/23`) | [`docs/README.md`](./README.md) |
+| **딥리서치 / 명세 문서** | **24편** (`docs/01`–`docs/24`) | [`docs/README.md`](./README.md) |
 | **고유 검증 DOI 논문** | **`51`건** + 핵심 교과서/임상 문헌 | 섹션 3 전체 목록 수록 |
 | **적용 국제·국가 표준** | **`40+`종** | IEC · ISO · IEEE · IPC · KC · FCC · CE RED · TELEC · SRRC · FDA · EU MDR · MFDS |
 | **통합 오픈소스 생태계** | **`45+` 저장소** | CAD/CAE/Web3D 14 · RL/Sim2Real 16 · AI-PCB · RF/EM 7 · MyoSuite · illustrate |
@@ -25,7 +25,7 @@
 
 | # | 스킬 | 핵심 이론 · 수학 모델 | 대표 논문 / 저자 | 적용 표준 / 문서 |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | [`gait-robotics-algorithms`](../skills/gait-robotics-algorithms/SKILL.md) | Rancho 8위상, Madgwick MARG, AFO, 홀로노믹 위상변수, 3D-LIPM/VHIP/Flywheel-LIPM/ZMP/ICP/MPC, **Joseph-form EKF, DARE LQR**, AAN, HOCBF, FK+ZUPT 오도메트리, 15상태 FSM, `6.5 Hz` 클로누스 노치, sEMG `MDF` 피로 | Tucker (2015), Perry (2010), Winter (2009), Madgwick (2011), Ronsse (2011), Villarreal & Gregg (2016/2017), Kajita (2003), Pratt (2006), Wieber (2006), Hof (2005), Eng (1994), Emken (2007), Foxlin (2005), Skog (2010), Robinson (1987), De Luca (1984), Hidler (1999), **Thrun et al. (2005), Åström & Murray (2021), Corke (2023)** | `IEC 80601-2-78` · `docs/01, 04, 13, 14, 21` |
+| 1 | [`gait-robotics-algorithms`](../skills/gait-robotics-algorithms/SKILL.md) | Rancho 8위상, Madgwick MARG, AFO, 홀로노믹 위상변수, 3D-LIPM/VHIP/Flywheel-LIPM/ZMP/ICP/MPC, **Joseph-form EKF, DARE LQR**, AAN, HOCBF, FK+ZUPT 오도메트리, 15상태 FSM, `6.5 Hz` 클로누스 노치, sEMG `MDF` 피로, **골반 추진 의도/Hip-Hiking 보상/15-IMU 융합** | Tucker (2015), Perry (2010), Winter (2009), Madgwick (2011), Ronsse (2011), Villarreal & Gregg (2016/2017), Kajita (2003), Pratt (2006), Wieber (2006), Hof (2005), Eng (1994), Emken (2007), Foxlin (2005), Skog (2010), Robinson (1987), De Luca (1984), Hidler (1999), **Thrun et al. (2005), Åström & Murray (2021), Corke (2023)** | `IEC 80601-2-78` · `docs/01, 04, 13, 14, 21, 24` |
 | 2 | [`gait-robot-active-control-software`](../skills/gait-robot-active-control-software/SKILL.md) | REP-103 2-DOF/3-DOF 라그랑지안 동역학/CTC($N^2 J_m$, $J_c^T F_{\text{GRF}}$, RK4), **`SO(3)`/`SE(3)` PoE & Spatial Jacobian**, **HZD 발뒤꿈치 충격 맵 $\Delta_{\dot{q}}$**, 속도형/Tustin DOB, RK4 3차 ESO(ADRC), HZD 베지어 가상 제약, 2차 Ames HOCBF, Winter 인체 치수 스케일링 | Hogan (1985), Ohnishi (1996), Westervelt (2003), Kong & Tomizuka (2009/2012), Han (2009), Harib (2018), Ames (2019), Winter (2009), **Lynch & Park (2017)** | `IEC 80601-2-78` · `docs/04, 14, 21` |
 | 3 | [`gait-robot-ros2-integration`](../skills/gait-robot-ros2-integration/SKILL.md) | `PREEMPT_RT` `1 kHz` 결정론적 제어, REP-103 좌표/TF2, `CRC-16-CCITT` 프레이밍, QoS 분리 | Tucker (2015), Kong (WalkON Suit 2021) | `ROS 2 Jazzy/Humble` · `docs/10, 14` |
 | 4 | [`gait-robot-vision-perception`](../skills/gait-robot-vision-perception/SKILL.md) | 핀홀 깊이 역투영, 계단/경사/장애물 선행 인식, 히스테리시스 + 드롭아웃 IMU/FSR 폴백, 하향 프라이버시 틸트 | Perera (2006), Kim (2024 FOG 지형 보조 맥락) | `IEC 80601-2-78` · `ISO 14971` |

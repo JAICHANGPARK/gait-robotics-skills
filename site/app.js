@@ -63,7 +63,7 @@
       "qs.copied": "Copied",
       "docs.title": "Research and certification archive",
       "docs.sub": "Every engineering formula and regulatory gate traces back to verified peer-reviewed literature and international standards.",
-      "footer.credit": "Gait Robotics Full-Stack Suite v1.48.0. MIT License. Frontend craft guided by google-gemini/demolab.",
+      "footer.credit": "Gait Robotics Full-Stack Suite v1.49.0. MIT License. Frontend craft guided by google-gemini/demolab.",
       "footer.spec": "Specification",
       "footer.changelog": "Changelog",
       "footer.disclaimer": "Disclaimer: All code, CAD, PCB designs, thermal models, and personalization headers are provided for research, simulation, education, and engineering prototyping only. Accredited IEC 80601-2-78, IEC 60601-1, IEC 62133-2, IEC 62304, ISO 14971 verification and formal MFDS, FDA, or EU MDR clearance are required prior to human clinical use."
@@ -127,7 +127,7 @@
       "qs.copied": "복사됨",
       "docs.title": "딥리서치 및 인증 문서 아카이브",
       "docs.sub": "모든 수식과 규제 게이트는 검증된 동료 심사 논문 및 국제 표준에 직접 추적됩니다.",
-      "footer.credit": "Gait Robotics Full-Stack Suite v1.48.0. MIT License. 프론트엔드 설계 기준: google-gemini/demolab.",
+      "footer.credit": "Gait Robotics Full-Stack Suite v1.49.0. MIT License. 프론트엔드 설계 기준: google-gemini/demolab.",
       "footer.spec": "스킬 명세서",
       "footer.changelog": "변경 이력",
       "footer.disclaimer": "면책 고지: 모든 코드, CAD, PCB 설계, 열 모델 및 개인화 헤더는 연구, 시뮬레이션, 교육 및 프로토타이핑 전용입니다. 실제 임상 적용 전 공인 IEC 80601-2-78, IEC 60601-1, IEC 62133-2, IEC 62304, ISO 14971 검증 및 식약처, FDA, EU MDR 인허가가 필수입니다."
@@ -358,7 +358,7 @@
   ];
 
   const SKILLS = [
-    ["A", "gait-robotics-algorithms", "Perception, IMU/ZUPT, odometry, FSM, turning, clonus notch, VHIP, EKF, and LQR"],
+    ["A", "gait-robotics-algorithms", "Perception, pelvic-driven multi-IMU fusion, odometry, FSM, clonus notch, VHIP, EKF, and LQR"],
     ["A", "gait-robot-active-control-software", "REP-103 2/3-DOF CTC, SE(3) PoE, impact map, Tustin DOB, ESO, HZD, and HOCBF"],
     ["A", "gait-robot-ros2-integration", "ROS 2 Jazzy/Humble ros2_control packages, CRC-16 codecs, and anthropometry YAML"],
     ["A", "gait-robot-vision-perception", "RGB-D, stereo, and ToF stair/slope perception with privacy tilt and IMU fallback"],
@@ -404,14 +404,14 @@
   };
 
   const DOC_LINKS = [
+    ["docs/24-pelvic-driven-gait-and-multi-imu-sensor-fusion.md", "Pelvic-driven intent and 15-IMU joint fusion", "docs/24"],
     ["docs/23-per-board-temperature-sensing-and-thermal-telemetry.md", "Per-board NTC, TMP117 and CAN-FD telemetry", "docs/23"],
     ["docs/22-user-personalization-hilo-bo-cmaes-and-rma.md", "HiLO (GP-BO/CMA-ES) and Locked-Weight RMA", "docs/22"],
     ["docs/21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md", "SE(3) dynamics, hybrid impact, EKF and LQR", "docs/21"],
     ["docs/20-master-orchestration-asme-vv40-hil-and-reliability.md", "Master SSOT orchestrator and ASME V&V 40", "docs/20"],
     ["docs/19-iec62304-software-configuration-management-and-lifecycle.md", "IEC 62304 SCMP and CycloneDX 1.5 SBOM", "docs/19"],
     ["docs/18-scientific-foundations-theories-papers-and-standards.md", "51 verified DOIs and 40+ standards index", "docs/18"],
-    ["docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md", "Musculoskeletal pHRI and MyoSuite twin", "docs/17"],
-    ["docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md", "BLE/Wi-Fi RF cert, SAR and open-source EM", "docs/16"]
+    ["docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md", "Musculoskeletal pHRI and MyoSuite twin", "docs/17"]
   ];
 
   let state = {
