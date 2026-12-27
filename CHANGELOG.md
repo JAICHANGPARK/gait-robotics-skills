@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.42.0] - 2026-12-27
+
+### Added — Clinical Master FSM, Turning/Backward, Trip/Slip/Fall Recovery, Clonus Notch, Anthropometry Propagation & 25-Skill Spec Sync (`docs/14`)
+- Added [`clinical_fsm_turning_and_recovery_controller.py`](skills/gait-robotics-algorithms/scripts/clinical_fsm_turning_and_recovery_controller.py), [`references/14-clinical-fsm-turning-recovery-and-clonus.md`](skills/gait-robotics-algorithms/references/14-clinical-fsm-turning-recovery-and-clonus.md), and [`docs/14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md`](docs/14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md):
+  - **Clinical Master FSM** (15 states, `HW_ESTOP > THERAPIST_PENDANT > CRUTCH_UI > BLE_APP`, uncalibrated STS block, no direct locomotion→`SEATED`/`OFF`, double-stance/low-speed mode switches).
+  - **Curved/Pivot Turning & Backward Stepping** (outer > inner stride + centripetal ZMP shift, pivot yaw clamped `<= 20°`, backward stride `<= 0.30 m` & extra DF clearance).
+  - **Trip/Slip/Fall Recovery** extending existing foot-drag prevention ([`swing_clearance_and_sts_controller.py`](skills/gait-robotics-algorithms/scripts/swing_clearance_and_sts_controller.py)): `FALL_MITIGATION` viscous squat-arrest > `SLIP_BRAKE` > Eng et al. (1994) `TRIP_ELEVATING` (`< 0.45`) / `TRIP_LOWERING` (`>= 0.45`).
+  - **`6.5 Hz` RBJ Biquad Clonus Notch (`Q=2.0, fs=200 Hz`, `>= 12 dB` attenuation)** + RMS damping & **sEMG `MDF` fatigue-adaptive AAN (`1.0 → 1.35×`)**.
+  - **Online ICP Footstep Replanner** (C2 quintic spline clamped to anthropometric reach) + **Treadmill/Overground & BWS Adapter** (`stance_scale ∈ [0.40, 1.00]`).
+  - **Zero-heap ISO C99 (`.h`) / C++20 (`.hpp`) header export** verified live with `-Wall -Wextra -Werror`.
+- Propagated explicit patient anthropometry (`thigh_len`, `shank_len`, `foot_len`, `foot_width`, `ankle_height`, `pelvis_width`, `mass`) across [`balance_and_mpc.py`](skills/gait-robotics-algorithms/scripts/balance_and_mpc.py) (`zmp_bounds_from_foot`), [`active_leg_dynamics_ctc.py`](skills/gait-robot-active-control-software/scripts/active_leg_dynamics_ctc.py) (`PlanarLeg2DOF.from_anthropometry`), [`active_controller_codegen.py`](skills/gait-robot-active-control-software/scripts/active_controller_codegen.py) (`scale_spec_for_anthropometry`), and [`ros2_package_generator.py`](skills/gait-robot-ros2-integration/scripts/ros2_package_generator.py) (`anthropometry:` block in `config/controllers.yaml`).
+- Added [`test_clinical_fsm_turning_and_recovery.py`](skills/gait-robotics-algorithms/scripts/test_clinical_fsm_turning_and_recovery.py) (`12/12` PASS) plus anthropometry tests in `test_algorithms.py`, `test_active_control.py`, and `test_ros2_integration.py` (Skill #1 `70/70`, Skill #2 `8/8`, Skill #3 `3/3`, total **`436 Py + 6 TS`** across **`25` skills / `98` exec scripts**).
+- Synced [`docs/SKILLS-SPECIFICATION.md`](docs/SKILLS-SPECIFICATION.md) to all **25 skills**, updated all plugin/marketplace manifests to **`1.42.0` (`25-skill`)**, and updated all 4 READMEs (`436 Py + 6 TS` badge & `docs/14`).
+
+---
+
 ## [1.41.0] - 2026-12-27
 
 ### Added — Real-Time Gait Odometry, Walking Speed, Stride Length, Cadence & `10MWT`/`6MWT` Estimator (`docs/13`)

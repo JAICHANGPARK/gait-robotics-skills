@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.41.0-06B6D4?style=flat-square" alt="Version v1.41.0" />
+  <img src="https://img.shields.io/badge/version-v1.42.0-06B6D4?style=flat-square" alt="Version v1.42.0" />
   <img src="https://img.shields.io/badge/skills-25%20Full--Stack-0EA5E9?style=flat-square" alt="25 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-253%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="253 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-436%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="436 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -437,7 +437,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文書 | 内容 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 20 スキル公式仕様書（`v1.41.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 25 スキル公式仕様書（`v1.42.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、脳卒中（Mehrholz 2020）、パーキンソン病 FOG（Kim 2024 *Nature Medicine*）、CP 尖足/クラウチ歩行（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**インターフェース損失、Luo（2024）までの代謝効率系譜 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | ギャップ半径スケーリング、QDD/SEA 物理、**Näf（2019）**アライメント誤差分類、Atalante・WalkON Suit |
@@ -451,6 +451,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 | [11-interactive-cutaway-explainers-and-visual-qa.md](./docs/11-interactive-cutaway-explainers-and-visual-qa.md) | **サブシステム断面解説・4 状態視覚 QA・引用検証**（`boraiks/illustrate` MIT パターン・6 種サブシステム・連携ガイド） |
 | [12-motor-angle-encoders-magnetic-offaxis-inductive.md](./docs/12-motor-angle-encoders-magnetic-offaxis-inductive.md) | **モータ角度エンコーダ設計・リンタ**（`AS5600`/`AS5047P`/`MT6835`/`TLE5012B`/`RM44` vs `RJ45`、`AksIM-2`/`iC-MU`/`IncOder`、8 規則・C99） |
 | [13-gait-odometry-distance-speed-and-cadence.md](./docs/13-gait-odometry-distance-speed-and-cadence.md) | **リアルタイム歩行オドメトリ**（FK + ZUPT 融合、距離・速度・歩幅・ケイデンス・`10MWT`/`6MWT`・C++20/C99） |
+| [14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md](./docs/14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md) | **臨床マスター FSM・旋回/後退・つまずき/滑り/転倒回復・クローヌス抑制・人体寸法伝播**（足引きずり統合・`6.5 Hz` ノッチ・筋疲労 AAN・ICP・トレッドミル/BWS） |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 18 スキル + Antigravity 公式 Robotics / CAD / Blender プラグイン 7 段階 Co-Design ガイド |
 
 ---
@@ -586,7 +587,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.41.0)
+├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.42.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code プラグインマニフェスト
 │   └── marketplace.json               # Claude Code マーケットプレイスカタログ

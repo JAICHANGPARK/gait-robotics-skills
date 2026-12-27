@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.41.0-06B6D4?style=flat-square" alt="Version v1.41.0" />
+  <img src="https://img.shields.io/badge/version-v1.42.0-06B6D4?style=flat-square" alt="Version v1.42.0" />
   <img src="https://img.shields.io/badge/skills-25%20Full--Stack-0EA5E9?style=flat-square" alt="25 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-253%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="253 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-436%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="436 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -481,7 +481,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | Document | Coverage |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.41.0 specification** for all 20 skills, invariants, I/O contracts, and verification gates |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.42.0 specification** for all 25 skills, invariants, I/O contracts, and verification gates |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI (Miller 2016), Stroke (Mehrholz 2020), Parkinson's FOG (Kim 2024 *Nature Medicine*), CP crouch gait (Lerner 2017), Perera (2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins (2015), Browning (2007), **Mooney (2014) AF**, **Yandell (2017)** interface loss, metabolic economy through Luo (2024) |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | Gap-radius scaling, QDD/SEA physics, **Näf (2019)** misalignment taxonomy, Atalante & WalkON Suit |
@@ -495,6 +495,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 | [11-interactive-cutaway-explainers-and-visual-qa.md](./docs/11-interactive-cutaway-explainers-and-visual-qa.md) | **Subsystem cutaway explainers, 4-state visual QA & quote verifier** (`boraiks/illustrate` MIT patterns, 6 gait-robot subsystems, companion-skill guide) |
 | [12-motor-angle-encoders-magnetic-offaxis-inductive.md](./docs/12-motor-angle-encoders-magnetic-offaxis-inductive.md) | **Motor angle encoders** (`AS5600`/`AS5047P`/`MT6835`/`TLE5012B`/`RM44` vs `RJ45`, `AksIM-2`/`iC-MU`/`IncOder`, 8-rule linter & C99 dual-encoder guard) |
 | [13-gait-odometry-distance-speed-and-cadence.md](./docs/13-gait-odometry-distance-speed-and-cadence.md) | **Real-time gait odometry** (FK + ZUPT linear-detrend fusion, distance, speed, stride, cadence, SI `%`, `10MWT`/`6MWT`, C++20/C99) |
+| [14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md](./docs/14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md) | **Clinical Master FSM, turning/backward, trip/slip/fall recovery, `6.5 Hz` clonus notch & anthropometry propagation** (foot-drag integration, sEMG `MDF` fatigue AAN, online ICP, treadmill/BWS) |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 7-stage co-design guide pairing these 18 skills with official Antigravity Robotics / CAD / Blender plugins |
 
 ---
@@ -630,7 +631,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity native manifest (v1.41.0)
+├── plugin.json                        # Antigravity native manifest (v1.42.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code plugin manifest
 │   └── marketplace.json               # Claude Code marketplace catalog

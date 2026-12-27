@@ -39,6 +39,32 @@ class TestROS2Integration(unittest.TestCase):
             gz_launch = (pkg / "launch/gazebo_sim.launch.py").read_text(encoding="utf-8")
             self.assertIn("/camera/depth_image", gz_launch)
 
+    def test_controllers_yaml_contains_patient_anthropometry(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            pkg = pathlib.Path(tmp) / "gait_exo_ros2_control"
+            generate_ros2_package(
+                pkg,
+                mode="complete_sci",
+                patient_mass_kg=92.5,
+                thigh_len_m=0.460,
+                shank_len_m=0.445,
+                foot_len_m=0.280,
+                foot_width_m=0.105,
+                ankle_height_m=0.075,
+                pelvis_width_m=0.290,
+            )
+            yaml_text = (pkg / "config/controllers.yaml").read_text(encoding="utf-8")
+            self.assertIn("anthropometry:", yaml_text)
+            self.assertIn("patient_mass_kg: 92.500", yaml_text)
+            self.assertIn("thigh_len_m: 0.4600", yaml_text)
+            self.assertIn("shank_len_m: 0.4450", yaml_text)
+            self.assertIn("foot_len_m: 0.2800", yaml_text)
+            self.assertIn("foot_width_m: 0.1050", yaml_text)
+            self.assertIn("ankle_height_m: 0.0750", yaml_text)
+            self.assertIn("pelvis_width_m: 0.2900", yaml_text)
+            val = validate_ros2_package(pkg)
+            self.assertTrue(val["all_ok"], f"Anthropometry package validation failed: {val}")
+
 
 if __name__ == "__main__":
     unittest.main()

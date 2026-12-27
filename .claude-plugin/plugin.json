@@ -1,7 +1,7 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.41.0",
-  "description": "Complete 20-skill full-stack plugin adding gait-robot-esp32-nrf-firmware (Zephyr/NCS nRF54L15 & ESP-IDF/NimBLE ESP32-C5 firmware, MCUboot/OTA A/B rollback, C99 protocol/safety header, Flutter BLE SDK), plus 3D digital-twin builds, PCB A*/DRC/KiCad 9/10, MISUMI/Mouser BOM, THK bearings, open-source CAD/CAE/Web3D, BLE/Wi-Fi RF, medical cert, 12-DOF SCI, Blender CAD, FOC, harness, sim, AI/LLM, vision, RL & V&V.",
+  "version": "1.42.0",
+  "description": "Complete 25-skill full-stack plugin spanning clinical gait-control algorithms (FSM/turning/trip-slip-fall recovery/clonus notch/foot-drag/FK+ZUPT odometry/12-DOF SCI), anthropometry propagation, ROS 2, Blender/ISO-128 CAD, 3D digital-twin builds, PCB A*/DRC/KiCad 9/10, harness, thermal/CFD, comm-bus SI, EMC/KC cert, ESP32/nRF BLE firmware, MISUMI/Mouser BOM, assembly guides, sim, AI/LLM, vision, RL, V&V & medical cert.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"

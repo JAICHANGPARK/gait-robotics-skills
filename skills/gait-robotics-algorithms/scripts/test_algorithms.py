@@ -14,7 +14,7 @@ from aan_impedance_controller import (
     SafetySupervisor,
     cbf_rom_safety_filter,
 )
-from balance_and_mpc import LIPMBalanceController, quintic_swing_trajectory
+from balance_and_mpc import LIPMBalanceController, quintic_swing_trajectory, zmp_bounds_from_foot
 from gait_phase_estimator import (
     TWO_PI,
     AdaptiveFrequencyOscillator,
@@ -125,6 +125,13 @@ class TestBalanceAndMPC(unittest.TestCase):
         self.assertAlmostEqual(zm, 0.06)
         self.assertAlmostEqual(x1, 0.4)
         self.assertAlmostEqual(z1, 0.0)
+
+    def test_zmp_bounds_from_foot_scales_with_foot_size(self) -> None:
+        small = zmp_bounds_from_foot(foot_len_m=0.220, foot_width_m=0.080, pelvis_width_m=0.200)
+        large = zmp_bounds_from_foot(foot_len_m=0.295, foot_width_m=0.110, pelvis_width_m=0.320)
+        self.assertGreater(large["sagittal_half_m"], small["sagittal_half_m"])
+        self.assertGreater(large["coronal_single_half_m"], small["coronal_single_half_m"])
+        self.assertGreater(large["coronal_double_half_m"], small["coronal_double_half_m"])
 
 
 class TestAANAndSafety(unittest.TestCase):

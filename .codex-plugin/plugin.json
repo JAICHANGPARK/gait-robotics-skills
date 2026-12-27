@@ -1,7 +1,7 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.41.0",
-  "description": "Complete 20-skill full-stack plugin adding gait-robot-esp32-nrf-firmware (Zephyr/NCS nRF54L15 & ESP-IDF/NimBLE ESP32-C5 firmware, MCUboot/OTA rollback, C99 protocol header, Flutter BLE SDK), plus 3D digital-twin builds, PCB A*/DRC/KiCad 9/10, MISUMI/Mouser BOM, THK bearings, open-source CAD/CAE/Web3D, BLE/Wi-Fi RF, medical cert, 12-DOF SCI, harness, sim, AI/LLM, vision & RL.",
+  "version": "1.42.0",
+  "description": "Complete 25-skill full-stack plugin spanning clinical gait-control algorithms (FSM/turning/trip-slip-fall recovery/clonus notch/foot-drag/FK+ZUPT odometry/12-DOF SCI), anthropometry propagation, ROS 2, Blender/ISO-128 CAD, 3D digital-twin builds, PCB A*/DRC/KiCad 9/10, harness, thermal/CFD, comm-bus SI, EMC/KC cert, ESP32/nRF BLE firmware, MISUMI/Mouser BOM, assembly guides, sim, AI/LLM, vision, RL & medical cert.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"
@@ -72,8 +72,8 @@
   "onboardingSkill": "./skills/gait-robotics-algorithms/SKILL.md",
   "interface": {
     "displayName": "Gait Robotics Full-Stack Suite",
-    "shortDescription": "20-skill suite: ESP32/nRF FW, 3D twin, PCB, SCI & RL.",
-    "longDescription": "End-to-end 18-skill engineering suite covering structural materials/10^7-cycle fatigue/galvanic safety & eGaN/MISUMI KR/Mouser/DeviceMart/Eleparts BOM sourcing, THK bearings/COTS motors/drivers, open-source CAD/CAE/Web3D, explicit patient anthropometry, multi-terrain Python/C++20/C99/ROS 2 codegen, 12-DOF complete-SCI URDF/MJCF, onboard RGB-D/stereo/ToF vision, HOCBF-shielded Sim-to-Real RL (16-repo ecosystem docs/07), real per-pin A*-routed 17-PCB KiCad 9/10 & 14-point pre-order DFM auditor, offline 3D Builds-style CAD/2D GA/multi-physics studio, electrical harness/E-Stop, BLE/Wi-Fi mobile control, safe 3-layer Edge AI/LLM guardrails, and MFDS/FDA 510(k) PHL/EU MDR medical device certification gap auditing.",
+    "shortDescription": "25-skill suite: FSM, SCI, CAD, PCB, FW, EMC & RL.",
+    "longDescription": "End-to-end 25-skill engineering suite covering clinical gait-control algorithms (Master FSM, curved/pivot turning, backward stepping, trip/slip/fall recovery, foot-drag clearance, 6.5 Hz clonus notch, sEMG MDF fatigue AAN, FK+ZUPT odometry, 12-DOF SCI), explicit patient anthropometry propagation across Python/C++20/C99/ROS 2, Blender/OpenSCAD/ISO-128 technical drawings, 3D digital-twin builds, ISO 13485 assembly guides, THK bearings/motors, materials/fatigue/BOM sourcing, FOC/ESP32/nRF BLE firmware, 2-tier comm-bus SI, 17-PCB KiCad 9/10 EDA, electrical harness, thermal/CFD stress testing, global EMC/KC certification, MuJoCo 3D sim, Edge AI/LLM guardrails, vision, HOCBF-shielded RL, and MFDS/FDA/EU MDR medical certification auditing.",
     "developerName": "JAICHANGPARK",
     "category": "Engineering",
     "capabilities": ["Read", "Write"],

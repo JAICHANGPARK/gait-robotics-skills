@@ -62,6 +62,27 @@ def quintic_swing_trajectory(
     return x, z
 
 
+def zmp_bounds_from_foot(
+    foot_len_m: float = 0.255,
+    foot_width_m: float = 0.095,
+    pelvis_width_m: float = 0.24,
+    safety_margin_m: float = 0.02,
+) -> dict:
+    """Compute safe sagittal/coronal ZMP support half-bounds from patient foot & pelvis geometry."""
+    sag_half = max(0.03, 0.5 * foot_len_m - safety_margin_m)
+    cor_single_half = max(0.015, 0.5 * foot_width_m - 0.5 * safety_margin_m)
+    cor_double_half = max(0.05, 0.5 * pelvis_width_m + 0.5 * foot_width_m - safety_margin_m)
+    return {
+        "sagittal_half_m": round(sag_half, 4),
+        "coronal_single_half_m": round(cor_single_half, 4),
+        "coronal_double_half_m": round(cor_double_half, 4),
+        "foot_len_m": foot_len_m,
+        "foot_width_m": foot_width_m,
+        "pelvis_width_m": pelvis_width_m,
+        "safety_margin_m": safety_margin_m,
+    }
+
+
 @dataclass
 class LIPMBalanceController:
     """Discrete 3D-LIPM controller with ICP recovery and ZMP-constrained Linear MPC."""
@@ -221,13 +242,24 @@ class LIPMBalanceController:
         return [ax[i] + self.B[i] * jerk for i in range(3)]
 
 
-def _run_demo() -> dict:
-    ctrl = LIPMBalanceController(com_height_m=0.9, dt=0.04, horizon=30, jerk_weight=1e-6)
+def _run_demo(
+    foot_len_m: float | None = None,
+    foot_width_m: float | None = None,
+    pelvis_width_m: float | None = None,
+    com_height_m: float = 0.9,
+) -> dict:
+    ctrl = LIPMBalanceController(com_height_m=com_height_m, dt=0.04, horizon=30, jerk_weight=1e-6)
 
     # 4-step reference footstep sequence (sagittal x in meters)
     step_duration_s = 0.8
     step_length_m = 0.25
-    foot_half_len_m = 0.08
+    use_anthro = any(v is not None for v in (foot_len_m, foot_width_m, pelvis_width_m))
+    bounds = zmp_bounds_from_foot(
+        foot_len_m=foot_len_m if foot_len_m is not None else 0.255,
+        foot_width_m=foot_width_m if foot_width_m is not None else 0.095,
+        pelvis_width_m=pelvis_width_m if pelvis_width_m is not None else 0.24,
+    )
+    foot_half_len_m = bounds["sagittal_half_m"] if use_anthro else 0.08
     total_s = 4.4  # extra settling time after final step
     total_steps = int(round(total_s / ctrl.dt))
 
@@ -263,7 +295,7 @@ def _run_demo() -> dict:
     capture_step = ctrl.compute_capture_step(x=0.25, x_dot=0.35, current_zmp=0.25, remaining_time_s=0.3)
     swing_mid = quintic_swing_trajectory(0.5, 0.0, 0.25, clearance_m=0.06)
 
-    return {
+    out = {
         "omega_n_rad_s": round(ctrl.omega_n, 4),
         "total_mpc_steps": total_steps,
         "zmp_bound_violations": violations,
@@ -274,14 +306,31 @@ def _run_demo() -> dict:
         "sample_capture_step_m": round(capture_step, 4),
         "swing_mid_x_z_m": [round(swing_mid[0], 4), round(swing_mid[1], 4)],
     }
+    if use_anthro:
+        out["zmp_bounds_from_foot"] = bounds
+    return out
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="LIPM / ICP / ZMP-MPC demo")
     parser.add_argument("--demo", action="store_true", help="Run 4-step walk + push demo and print JSON")
+    parser.add_argument("--foot-len", type=float, default=None, help="Patient foot length in meters")
+    parser.add_argument("--foot-width", type=float, default=None, help="Patient foot width in meters")
+    parser.add_argument("--pelvis-width", type=float, default=None, help="Patient pelvis width in meters")
+    parser.add_argument("--com-height", type=float, default=0.9, help="CoM height in meters")
     args = parser.parse_args()
     if args.demo:
-        print(json.dumps(_run_demo(), indent=2))
+        print(
+            json.dumps(
+                _run_demo(
+                    foot_len_m=args.foot_len,
+                    foot_width_m=args.foot_width,
+                    pelvis_width_m=args.pelvis_width,
+                    com_height_m=args.com_height,
+                ),
+                indent=2,
+            )
+        )
     else:
         parser.print_help()
 

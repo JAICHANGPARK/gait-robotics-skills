@@ -76,6 +76,13 @@ def generate_ros2_package(
     mode: str = "incomplete_qdd",
     package_name: str = "gait_exo_ros2_control",
     include_vision: bool = False,
+    patient_mass_kg: float = 75.0,
+    thigh_len_m: float = 0.429,
+    shank_len_m: float = 0.431,
+    foot_len_m: float = 0.255,
+    foot_width_m: float = 0.095,
+    ankle_height_m: float = 0.070,
+    pelvis_width_m: float = 0.240,
 ) -> Dict:
     """Emit all ROS 2 package files into out_dir and return summary metadata."""
     if mode not in ("incomplete_qdd", "complete_sci"):
@@ -661,6 +668,14 @@ gait_active_controller:
 {yaml_rom_min}
     rom_max_rad:
 {yaml_rom_max}
+    anthropometry:
+      patient_mass_kg: {patient_mass_kg:.3f}
+      thigh_len_m: {thigh_len_m:.4f}
+      shank_len_m: {shank_len_m:.4f}
+      foot_len_m: {foot_len_m:.4f}
+      foot_width_m: {foot_width_m:.4f}
+      ankle_height_m: {ankle_height_m:.4f}
+      pelvis_width_m: {pelvis_width_m:.4f}
 """
 
     launch_py = f"""from launch import LaunchDescription
@@ -850,16 +865,32 @@ def main() -> None:
     parser.add_argument("--mode", choices=["incomplete_qdd", "complete_sci"], default="incomplete_qdd")
     parser.add_argument("--package-name", type=str, default="gait_exo_ros2_control")
     parser.add_argument("--include-vision", action="store_true", help="Include RGB-D vision config, deps & ros_gz_bridge topics")
+    parser.add_argument("--mass", type=float, default=75.0, help="Patient mass in kg")
+    parser.add_argument("--thigh-len", type=float, default=0.429, help="Thigh length in meters")
+    parser.add_argument("--shank-len", type=float, default=0.431, help="Shank length in meters")
+    parser.add_argument("--foot-len", type=float, default=0.255, help="Foot length in meters")
+    parser.add_argument("--foot-width", type=float, default=0.095, help="Foot width in meters")
+    parser.add_argument("--ankle-height", type=float, default=0.070, help="Ankle height in meters")
+    parser.add_argument("--pelvis-width", type=float, default=0.240, help="Pelvis width in meters")
     parser.add_argument("--out-dir", type=str, default=None)
     parser.add_argument("--demo", action="store_true")
     args = parser.parse_args()
 
+    anthro = dict(
+        patient_mass_kg=args.mass,
+        thigh_len_m=args.thigh_len,
+        shank_len_m=args.shank_len,
+        foot_len_m=args.foot_len,
+        foot_width_m=args.foot_width,
+        ankle_height_m=args.ankle_height,
+        pelvis_width_m=args.pelvis_width,
+    )
     if args.out_dir:
-        res = generate_ros2_package(args.out_dir, args.mode, args.package_name, include_vision=args.include_vision)
+        res = generate_ros2_package(args.out_dir, args.mode, args.package_name, include_vision=args.include_vision, **anthro)
         print(json.dumps(res, indent=2))
     elif args.demo:
         with tempfile.TemporaryDirectory() as tmp:
-            res = generate_ros2_package(pathlib.Path(tmp) / args.package_name, args.mode, args.package_name, include_vision=args.include_vision)
+            res = generate_ros2_package(pathlib.Path(tmp) / args.package_name, args.mode, args.package_name, include_vision=args.include_vision, **anthro)
             res["out_dir"] = "<tempdir>"
             print(json.dumps(res, indent=2))
     else:

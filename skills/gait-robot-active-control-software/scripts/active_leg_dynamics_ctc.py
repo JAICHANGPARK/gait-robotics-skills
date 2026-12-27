@@ -36,6 +36,39 @@ class PlanarLeg2DOF:
     v_smooth: float = 0.05
     gravity: float = 9.81
 
+    @classmethod
+    def from_anthropometry(
+        cls,
+        mass_kg: float = 75.0,
+        thigh_len_m: float = 0.429,
+        shank_len_m: float = 0.431,
+        foot_len_m: float = 0.255,
+        exo_thigh_mass_kg: float = 1.6,
+        exo_shank_mass_kg: float = 0.9,
+        include_human_limb_mass: bool = True,
+    ) -> "PlanarLeg2DOF":
+        """Build segment mass, CoM, and inertia from Winter (2009) anthropometry."""
+        m_th_h = 0.100 * mass_kg if include_human_limb_mass else 0.0
+        m_sh_h = (0.0465 + 0.0145) * mass_kg if include_human_limb_mass else 0.0
+        m1 = exo_thigh_mass_kg + m_th_h
+        m2 = exo_shank_mass_kg + m_sh_h
+        l1 = thigh_len_m
+        lc1 = 0.433 * thigh_len_m
+        lc2 = 0.433 * shank_len_m + 0.05 * foot_len_m
+        r_g1 = 0.323 * thigh_len_m
+        r_g2 = 0.302 * shank_len_m
+        i1 = m1 * (r_g1 ** 2)
+        i2 = m2 * (r_g2 ** 2)
+        return cls(
+            m1=m1,
+            m2=m2,
+            l1=l1,
+            lc1=lc1,
+            lc2=lc2,
+            i1=i1,
+            i2=i2,
+        )
+
     def _inertia_constants(self) -> Tuple[float, float, float]:
         alpha = self.i1 + self.i2 + self.m1 * self.lc1**2 + self.m2 * (self.l1**2 + self.lc2**2)
         beta = self.m2 * self.l1 * self.lc2
@@ -128,8 +161,22 @@ class PlanarLeg2DOF:
         )
 
 
-def _run_demo() -> Dict:
-    leg = PlanarLeg2DOF()
+def _run_demo(
+    mass_kg: float | None = None,
+    thigh_len_m: float | None = None,
+    shank_len_m: float | None = None,
+    foot_len_m: float | None = None,
+) -> Dict:
+    use_anthro = any(v is not None for v in (mass_kg, thigh_len_m, shank_len_m, foot_len_m))
+    if use_anthro:
+        leg = PlanarLeg2DOF.from_anthropometry(
+            mass_kg=mass_kg if mass_kg is not None else 75.0,
+            thigh_len_m=thigh_len_m if thigh_len_m is not None else 0.429,
+            shank_len_m=shank_len_m if shank_len_m is not None else 0.431,
+            foot_len_m=foot_len_m if foot_len_m is not None else 0.255,
+        )
+    else:
+        leg = PlanarLeg2DOF()
     dt = 0.002
     steps = 1500  # 3.0 s
     q = (0.0, 0.2)
@@ -159,21 +206,47 @@ def _run_demo() -> Dict:
     g_static = leg.gravity_vector((0.35, 0.5))
     tau_trans = leg.zero_torque_transparency((0.35, 0.5), (0.0, 0.0), gravity_scale=1.0, friction_scale=0.8)
 
-    return {
+    out = {
         "mass_matrix_det_sample": round(det_m, 6),
         "ctc_hip_rmse_rad": round(math.sqrt(err1_sq / n_eval), 5),
         "ctc_knee_rmse_rad": round(math.sqrt(err2_sq / n_eval), 5),
         "static_gravity_nm": [round(g_static[0], 4), round(g_static[1], 4)],
         "transparency_comp_nm": [round(tau_trans[0], 4), round(tau_trans[1], 4)],
     }
+    if use_anthro:
+        out["anthropometry"] = {
+            "mass_kg": mass_kg if mass_kg is not None else 75.0,
+            "thigh_len_m": leg.l1,
+            "shank_len_m": shank_len_m if shank_len_m is not None else 0.431,
+            "foot_len_m": foot_len_m if foot_len_m is not None else 0.255,
+            "m1_kg": round(leg.m1, 3),
+            "m2_kg": round(leg.m2, 3),
+            "i1_kg_m2": round(leg.i1, 4),
+            "i2_kg_m2": round(leg.i2, 4),
+        }
+    return out
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="2-DOF leg dynamics & CTC demo")
     parser.add_argument("--demo", action="store_true")
+    parser.add_argument("--mass", type=float, default=None, help="Patient mass in kg")
+    parser.add_argument("--thigh-len", type=float, default=None, help="Thigh length in meters")
+    parser.add_argument("--shank-len", type=float, default=None, help="Shank length in meters")
+    parser.add_argument("--foot-len", type=float, default=None, help="Foot length in meters")
     args = parser.parse_args()
     if args.demo:
-        print(json.dumps(_run_demo(), indent=2))
+        print(
+            json.dumps(
+                _run_demo(
+                    mass_kg=args.mass,
+                    thigh_len_m=args.thigh_len,
+                    shank_len_m=args.shank_len,
+                    foot_len_m=args.foot_len,
+                ),
+                indent=2,
+            )
+        )
     else:
         parser.print_help()
 

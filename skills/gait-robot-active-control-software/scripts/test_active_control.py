@@ -14,6 +14,7 @@ from active_controller_codegen import (
     PRESETS,
     generate_c99_header,
     generate_cpp20_header,
+    scale_spec_for_anthropometry,
 )
 from active_leg_dynamics_ctc import PlanarLeg2DOF
 from dob_and_eso_observer import DisturbanceObserver1DOF, LinearESO1DOF
@@ -57,6 +58,24 @@ class TestActiveLegDynamicsCTC(unittest.TestCase):
         qdd = leg.forward_dynamics(q, (0.0, 0.0), tau_t)
         self.assertAlmostEqual(qdd[0], 0.0, places=6)
         self.assertAlmostEqual(qdd[1], 0.0, places=6)
+
+    def test_anthropometry_scaling_dynamics_and_codegen(self) -> None:
+        small_leg = PlanarLeg2DOF.from_anthropometry(mass_kg=50.0, thigh_len_m=0.37, shank_len_m=0.37, foot_len_m=0.22)
+        large_leg = PlanarLeg2DOF.from_anthropometry(mass_kg=105.0, thigh_len_m=0.47, shank_len_m=0.47, foot_len_m=0.29)
+        m_s = small_leg.mass_matrix((0.2, 0.5))
+        m_l = large_leg.mass_matrix((0.2, 0.5))
+        det_s = m_s[0][0] * m_s[1][1] - m_s[0][1] * m_s[1][0]
+        det_l = m_l[0][0] * m_l[1][1] - m_l[0][1] * m_l[1][0]
+        self.assertGreater(det_s, 0.0)
+        self.assertGreater(det_l, det_s)
+        self.assertGreater(large_leg.i1, small_leg.i1)
+
+        base = PRESETS["incomplete_qdd_hip"]
+        s_spec = scale_spec_for_anthropometry(base, mass_kg=50.0, thigh_len_m=0.37, shank_len_m=0.37, foot_len_m=0.22)
+        l_spec = scale_spec_for_anthropometry(base, mass_kg=105.0, thigh_len_m=0.47, shank_len_m=0.47, foot_len_m=0.29)
+        self.assertGreater(l_spec.j_nom, s_spec.j_nom)
+        self.assertGreater(l_spec.m_l_g, s_spec.m_l_g)
+        self.assertGreater(l_spec.max_torque_nm, s_spec.max_torque_nm)
 
 
 class TestDOBandESO(unittest.TestCase):

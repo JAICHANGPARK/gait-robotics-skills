@@ -51,7 +51,7 @@ All scripts use **Python 3 standard library only** (no ROS 2 installation requir
 
 | Script | Purpose | Command |
 | :--- | :--- | :--- |
-| [scripts/ros2_package_generator.py](./scripts/ros2_package_generator.py) | Generates full `colcon`-ready `ament_cmake` C++20 `ros2_control` package with `crc16_ccitt` `16B/24B` `read()`/`write()` codecs | `python3 scripts/ros2_package_generator.py --demo` |
+| [scripts/ros2_package_generator.py](./scripts/ros2_package_generator.py) | Generates full `colcon`-ready `ament_cmake` C++20 `ros2_control` package with `crc16_ccitt` `16B/24B` `read()`/`write()` codecs & `anthropometry:` YAML block (`--mass/--thigh-len/--shank-len/--foot-len/--foot-width/--ankle-height/--pelvis-width`) | `python3 scripts/ros2_package_generator.py --demo` |
 | [scripts/ros2_qos_and_urdf_validator.py](./scripts/ros2_qos_and_urdf_validator.py) | Validates XML/Xacro/YAML joint parity, launch AST, and live `clang++` C++20 core | `python3 scripts/ros2_qos_and_urdf_validator.py --demo` |
 | [scripts/test_ros2_integration.py](./scripts/test_ros2_integration.py) | Unit tests across both `incomplete_qdd` and `complete_sci` generated packages | `python3 -m unittest -v scripts/test_ros2_integration.py` |
 

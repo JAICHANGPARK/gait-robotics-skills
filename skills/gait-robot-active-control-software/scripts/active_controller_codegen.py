@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import pathlib
 from dataclasses import dataclass
 from typing import Dict
@@ -65,6 +66,40 @@ PRESETS: Dict[str, ControllerSpec] = {
         safe_damping=1.8, watchdog_s=0.010,
     ),
 }
+
+
+def scale_spec_for_anthropometry(
+    base_spec: ControllerSpec,
+    mass_kg: float = 75.0,
+    thigh_len_m: float = 0.429,
+    shank_len_m: float = 0.431,
+    foot_len_m: float = 0.255,
+) -> ControllerSpec:
+    """Scale nominal inertia, gravity torque, gains, and torque limit to patient dimensions."""
+    len_ratio = (thigh_len_m + shank_len_m) / 0.860
+    mass_ratio = mass_kg / 75.0
+    j_scale = mass_ratio * (len_ratio ** 2)
+    grav_ratio = mass_ratio * ((thigh_len_m + 0.5 * shank_len_m + 0.15 * foot_len_m) / 0.683)
+    gain_scale = max(0.65, min(2.00, j_scale))
+    tq_scale = max(0.75, min(1.85, mass_ratio * len_ratio))
+    return ControllerSpec(
+        name=base_spec.name,
+        j_nom=round(base_spec.j_nom * j_scale, 5),
+        b_nom=round(base_spec.b_nom * gain_scale, 5),
+        m_l_g=round(base_spec.m_l_g * grav_ratio, 4),
+        coulomb_nm=base_spec.coulomb_nm,
+        dob_cutoff_hz=base_spec.dob_cutoff_hz,
+        kp_base=round(base_spec.kp_base * gain_scale, 3),
+        kd_base=round(base_spec.kd_base * math.sqrt(gain_scale), 3),
+        rom_min_rad=base_spec.rom_min_rad,
+        rom_max_rad=base_spec.rom_max_rad,
+        max_torque_nm=round(base_spec.max_torque_nm * tq_scale, 2),
+        max_rate_nm_s=round(base_spec.max_rate_nm_s * tq_scale, 2),
+        safe_damping=round(base_spec.safe_damping * gain_scale, 3),
+        watchdog_s=base_spec.watchdog_s,
+        cbf_alpha1=base_spec.cbf_alpha1,
+        cbf_alpha2=base_spec.cbf_alpha2,
+    )
 
 
 def generate_cpp20_header(spec: ControllerSpec) -> str:
@@ -381,10 +416,23 @@ def main() -> None:
     parser.add_argument("--preset", choices=list(PRESETS.keys()), default="incomplete_qdd_hip")
     parser.add_argument("--lang", choices=["cpp20", "c99", "both"], default="both")
     parser.add_argument("--out-dir", type=str, default=None)
+    parser.add_argument("--mass", type=float, default=None, help="Patient mass in kg")
+    parser.add_argument("--thigh-len", type=float, default=None, help="Thigh length in meters")
+    parser.add_argument("--shank-len", type=float, default=None, help="Shank length in meters")
+    parser.add_argument("--foot-len", type=float, default=None, help="Foot length in meters")
     parser.add_argument("--demo", action="store_true")
     args = parser.parse_args()
 
     spec = PRESETS[args.preset]
+    use_anthro = any(v is not None for v in (args.mass, args.thigh_len, args.shank_len, args.foot_len))
+    if use_anthro:
+        spec = scale_spec_for_anthropometry(
+            spec,
+            mass_kg=args.mass if args.mass is not None else 75.0,
+            thigh_len_m=args.thigh_len if args.thigh_len is not None else 0.429,
+            shank_len_m=args.shank_len if args.shank_len is not None else 0.431,
+            foot_len_m=args.foot_len if args.foot_len is not None else 0.255,
+        )
     cpp = generate_cpp20_header(spec)
     c99 = generate_c99_header(spec)
 
@@ -397,13 +445,18 @@ def main() -> None:
             (out / f"{spec.name.lower()}_controller.h").write_text(c99, encoding="utf-8")
 
     if args.demo or args.out_dir:
-        print(json.dumps({
+        summary = {
             "preset": args.preset,
             "class_name": f"{spec.name}Controller",
             "cpp20_lines": len(cpp.splitlines()),
             "c99_lines": len(c99.splitlines()),
             "wrote_files": bool(args.out_dir),
-        }, indent=2))
+        }
+        if use_anthro:
+            summary["scaled_j_nom"] = spec.j_nom
+            summary["scaled_m_l_g"] = spec.m_l_g
+            summary["scaled_max_torque_nm"] = spec.max_torque_nm
+        print(json.dumps(summary, indent=2))
     else:
         parser.print_help()
 
