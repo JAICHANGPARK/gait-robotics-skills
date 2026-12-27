@@ -1,0 +1,163 @@
+1
+00:00:00,745 --> 00:00:03,081
+Building a clinical exoskeleton takes
+
+2
+00:00:03,081 --> 00:00:05,733
+years across five engineering disciplines.
+
+3
+00:00:05,733 --> 00:00:08,405
+Introducing the Gait Robotics Full-Stack Suite
+
+4
+00:00:08,405 --> 00:00:10,786
+twenty-seven autonomous agent skills that
+
+5
+00:00:10,786 --> 00:00:13,341
+take you from biomechanics to manufacturing.
+
+6
+00:00:14,312 --> 00:00:18,286
+Across control algorithms, mechanical CAD, production PCBs,
+
+7
+00:00:18,286 --> 00:00:21,318
+real-time firmware, and medical certification
+
+8
+00:00:21,318 --> 00:00:23,945
+every domain shares one verified single
+
+9
+00:00:23,945 --> 00:00:26,303
+source of truth across Antigravity,
+
+10
+00:00:26,303 --> 00:00:27,853
+Claude Code, and Codex.
+
+11
+00:00:28,845 --> 00:00:33,011
+Watch the twelve-DOF clinical exoskeleton in real five-hundred-hertz MuJoCo
+
+12
+00:00:33,011 --> 00:00:37,455
+physics — from sit-to-stand and squat training to overhead body-weight-supported
+
+13
+00:00:37,455 --> 00:00:41,065
+treadmill rehabilitation, modeled one-to-one from production CAD.
+
+14
+00:00:42,045 --> 00:00:44,639
+One command generates patient-specific gait
+
+15
+00:00:44,639 --> 00:00:47,415
+correction across complete spinal cord injury,
+
+16
+00:00:47,415 --> 00:00:51,277
+stroke hemiparesis, Parkinson's freezing of gait, and sarcopenia
+
+17
+00:00:51,277 --> 00:00:53,571
+automatically adapting to body heights
+
+18
+00:00:53,571 --> 00:00:56,648
+from one-fifty-five to one-ninety-five centimeters.
+
+19
+00:00:57,645 --> 00:01:00,885
+Go deeper with an eighty-muscle X-ray musculoskeletal twin that
+
+20
+00:01:00,885 --> 00:01:03,971
+cuts skin pressure by thirty-six percent — then torture-test
+
+21
+00:01:03,971 --> 00:01:07,262
+the controller under one-hundred-thirty-five kilograms full load
+
+22
+00:01:07,262 --> 00:01:10,348
+and two-hundred-sixty-newton lateral shoves with zero falls.
+
+23
+00:01:11,312 --> 00:01:14,957
+Every mechanical part is generated as zero-collision OpenCASCADE
+
+24
+00:01:14,957 --> 00:01:18,375
+B-Rep geometry — from a hundred-eight-solid hollow-shaft QDD
+
+25
+00:01:18,375 --> 00:01:22,191
+actuator to a nineteen-hundred-ninety-three-part bill of materials,
+
+26
+00:01:22,191 --> 00:01:25,153
+ISO technical drawings, and factory assembly guides.
+
+27
+00:01:26,145 --> 00:01:29,959
+In electronics, the suite designs and verifies seven production
+
+28
+00:01:29,959 --> 00:01:33,530
+circuit boards — from annular six-layer joint motor drivers
+
+29
+00:01:33,530 --> 00:01:37,223
+to an eight-layer pelvic hub — passing official KiCad ten DRC
+
+30
+00:01:37,223 --> 00:01:40,855
+and ERC with zero errors and turnkey manufacturing packages.
+
+31
+00:01:41,845 --> 00:01:44,492
+Built-in thermal CFD validates forced-air
+
+32
+00:01:44,492 --> 00:01:47,268
+cooling to medical skin-temperature limits,
+
+33
+00:01:47,268 --> 00:01:52,046
+onboard RGB-D vision anticipates stairs at ninety-four percent confidence,
+
+34
+00:01:52,046 --> 00:01:56,566
+and automated audits verify global EMC compliance across five regions.
+
+35
+00:01:57,545 --> 00:02:01,303
+From a hospital-grade twelve-DOF rehabilitation exoskeleton
+
+36
+00:02:01,303 --> 00:02:04,552
+to GaitLite-W1, a two-point-four-kilogram daily hip
+
+37
+00:02:04,552 --> 00:02:07,993
+wearable — complete with IEC sixty-two-three-zero-four
+
+38
+00:02:07,993 --> 00:02:11,815
+lifecycle dossiers and ASME V-and-V forty reliability gates.
+
+39
+00:02:12,812 --> 00:02:17,961
+Install in seconds on Google Antigravity, Claude Code, or OpenAI Codex.
+
+40
+00:02:17,961 --> 00:02:19,635
+Open-source under MIT.
+
+41
+00:02:19,635 --> 00:02:22,489
+Start building the future of gait robotics today.
