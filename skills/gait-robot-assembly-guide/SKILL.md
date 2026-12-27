@@ -52,6 +52,7 @@ Reusable manufacturing runbook that turns structured CAD BOMs (`manufacturing_bo
 
 ## 4. Assembly Guide QA Checklist
 
+- [ ] **NO-CARTOON / REAL B-REP MANDATE (JIS B 0001 / ISO 128):** Always prefer `../gait-robot-technical-drawings/scripts/occt_jis_assembly_and_fab_drawings.py` (real OpenCASCADE 3D B-Rep exploded projections + real `build123d.section()` hatched cuts + exact HLR-centered JIS leader balloons) for production assembly, leg-frame, and motor-to-frame coupling drawings — NEVER hand-coded colored SVG boxes!
 - [ ] **Industrial Factory Assembly Format:** Always generate white-paper ISO 128/5457/7200 shop-floor sheets (real B-Rep exploded views, dashed axes, circular ISO balloons, per-module sensor comm connectors, torque/Loctite/Nord-Lock & QC table) — never dark flowchart boxes!
 - [ ] **PCBA & Battery-in-Hardware Integration Drawings:** Never show mechanical shells alone — explicitly draw (via real OpenCASCADE B-Rep HLR where available) how each PCB AND battery pack (`15S4P LiFePO4` / `6S1P 21700` + BMS + quick-swap rails/pogo dock) mounts inside its housing (brass inserts/standoffs, M2.5/M3 torque + Loctite 243, TIM pad squeeze %, Poka-Yoke alignment pins, Star-GND/EMI gaskets, RF keepout windows, encoder magnet air-gap, heatsink/fan duct & internal mated connectors).
 
