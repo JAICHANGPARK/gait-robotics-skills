@@ -366,6 +366,34 @@ def _has_ref(refs: set, prefix_or_exact: str) -> bool:
     return any(r.upper() == u or r.upper().startswith(u) for r in refs)
 
 
+def _parse_resistor_ohm(val: str) -> Optional[float]:
+    """Parse SMD resistor value strings such as '205k', '1.0M', '4.7R', '442k_1%'."""
+    s = val.strip().split("_")[0].replace("Ω", "").replace("OHM", "").replace("ohm", "").strip()
+    m = re.match(r"^(\d+(?:\.\d+)?)\s*([kKmMrR]?)$", s)
+    if not m:
+        return None
+    num = float(m.group(1))
+    suf = m.group(2).upper()
+    if suf == "K":
+        return num * 1e3
+    if suf == "M":
+        return num * 1e6
+    return num
+
+
+def _chopper_thresholds_v(fps: List[Dict[str, Any]], v_ref: float = 1.24, v_drv_hi: float = 5.0) -> Optional[tuple]:
+    by_ref = {f["ref"]: f["value"] for f in fps}
+    if not all(k in by_ref for k in ("R_BRK_OV1", "R_BRK_OV2", "R_BRK_HYST")):
+        return None
+    r1 = _parse_resistor_ohm(by_ref["R_BRK_OV1"])
+    r2 = _parse_resistor_ohm(by_ref["R_BRK_OV2"])
+    rh = _parse_resistor_ohm(by_ref["R_BRK_HYST"])
+    if not r1 or not r2 or not rh or r2 <= 0 or rh <= 0:
+        return None
+    base = v_ref * (1.0 + r1 / r2 + r1 / rh)
+    return base, base - v_drv_hi * (r1 / rh)
+
+
 def _count_refs(refs: List[str], regex: str) -> int:
     pat = re.compile(regex, re.IGNORECASE)
     return sum(1 for r in refs if pat.match(r))
@@ -448,6 +476,67 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
     checks["no_single_pad_signal_nets"] = sp_ok
     if not sp_ok:
         details["single_pad_signal_nets"] = singles
+
+    # Universal gate: no USBLC6-2SC6 4-channel misuse or >5.5V VBUS on USBLC6-2SC6
+    pmap_all = _parse_fp_pin_nets(pcb_path)
+    esd_violations: List[str] = []
+    tlv_violations: List[str] = []
+    pkg_violations: List[str] = []
+    for f in fps:
+        ref = f["ref"]
+        val_u = f["value"].upper()
+        fp_u = f["footprint"].upper()
+        pins = pmap_all.get(ref, {})
+        if "USBLC6-2" in val_u:
+            p1, p3, p4, p5, p6 = pins.get("1", ""), pins.get("3", ""), pins.get("4", ""), pins.get("5", ""), pins.get("6", "")
+            if (p1 and p6 and p1 != p6) or (p3 and p4 and p3 != p4):
+                esd_violations.append(f"{ref}: USBLC6-2SC6 shorts {p1}<->{p6} / {p3}<->{p4} (use USBLC6-4SC6)")
+            if p5 and any(hv in p5.upper() for hv in ("VBUS_USBC", "V48", "V58", "VBAT")):
+                esd_violations.append(f"{ref}: USBLC6-2SC6 pin 5 VBUS (5.25V max) on HV rail {p5}")
+        if "TLV431" in val_u:
+            # TI TLV431DBZ SOT-23-3: 1=REF, 2=CATHODE, 3=ANODE
+            if pins.get("2", "").upper() == "GND":
+                tlv_violations.append(f"{ref}: TLV431DBZ pin 2 (CATHODE) shorted to GND (pin 3 is ANODE)")
+        if "IPT015N10N5" in val_u and "TDSON-8" in fp_u:
+            pkg_violations.append(f"{ref}: IPT015N10N5 is TOLL (PG-HSOF-8), NOT TDSON-8 (use ISC036N10NM6)")
+        if "NORA-B206" in val_u and "MDBT50Q" in fp_u:
+            pkg_violations.append(f"{ref}: NORA-B206-10B incompatible with Raytac_MDBT50Q footprint")
+        if "ADS1256" in val_u and "HTSSOP-28" in fp_u:
+            pkg_violations.append(f"{ref}: ADS1256IDBR is SSOP-28 5.3mm, NOT HTSSOP-28 4.4mm")
+        if "LM5164DDAR" in val_u and "SOIC-8_" in fp_u and "1EP" not in fp_u:
+            pkg_violations.append(f"{ref}: LM5164DDAR requires SOIC-8-1EP thermal pad footprint")
+        if val_u == "40V_NMOS":
+            pkg_violations.append(f"{ref}: Generic placeholder value '40V_NMOS' — specify real MPN (e.g. BSC016N06NS)")
+        if val_u == "SS34" and "SOD-123" in fp_u:
+            pkg_violations.append(f"{ref}: SS34 (3A) requires D_SMA/D_SMB, NOT SOD-123")
+        if ref == "L_CHG" and "IFSC-1515" in fp_u:
+            pkg_violations.append(f"{ref}: 4x4mm IFSC-1515AH saturates on charger inductor (use SRP1038C/SRP1245A)")
+    if esd_violations or any("USBLC6" in f["value"].upper() for f in fps):
+        checks["no_usblc6_2sc6_misuse_or_hv_vbus"] = len(esd_violations) == 0
+        if esd_violations:
+            details["esd_violations"] = esd_violations
+    if tlv_violations or any("TLV431" in f["value"].upper() for f in fps):
+        checks["no_tlv431_cathode_to_gnd"] = len(tlv_violations) == 0
+        if tlv_violations:
+            details["tlv431_violations"] = tlv_violations
+    checks["no_package_mismatch_or_generic_mpn"] = len(pkg_violations) == 0
+    if pkg_violations:
+        details["pkg_violations"] = pkg_violations
+
+    # Universal DFM gate (enforced on real KiCad PCBs containing (via or (setup blocks)
+    raw_pcb_txt = pcb_path.read_text(encoding="utf-8", errors="ignore")
+    if "(via " in raw_pcb_txt or "(setup" in raw_pcb_txt:
+        drills = [float(d) for d in re.findall(r'\(via\b[^)]*?\(drill\s+([0-9.]+)\)', raw_pcb_txt)]
+        if drills:
+            min_dr = min(drills)
+            checks["dfm_via_drill_ge_020mm"] = min_dr >= 0.199
+            if min_dr < 0.199:
+                details["min_via_drill_mm"] = min_dr
+        if "(setup" in raw_pcb_txt:
+            has_cu_stackup = bool(re.search(r'\(stackup\b[\s\S]*?\(type\s+"copper"\)', raw_pcb_txt))
+            checks["pcb_stackup_defined"] = has_cu_stackup
+            if not has_cu_stackup:
+                details["stackup_error"] = "Missing copper/dielectric layers inside (stackup ...)"
 
     # Universal gate: no low-voltage LDO (e.g. TPS7A20xx, 6.5V abs max) directly on high-voltage bus (48V / 21.6V)
     hv_ldo_violations: List[str] = []
@@ -537,9 +626,15 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
         checks["has_bulk_electrolytics_ge_2"] = _count_refs(refs, r"^C_ELEC_") >= 2
         checks["resistor_count_ge_30"] = n_r >= 30
         checks["capacitor_count_ge_50"] = n_c >= 50
-        checks["tps54331_fb_comp_ss"] = all(
-            _has_ref(ref_set, k) for k in ("R_FB1", "R_FB2", "R_COMP", "C_COMP1", "C_COMP2", "C_SS")
-        )
+        u5v_is_lm5164 = any(f["ref"] == "U_5V" and "LM5164" in f["value"].upper() for f in fps)
+        if u5v_is_lm5164:
+            checks["tps54331_fb_comp_ss"] = all(
+                _has_ref(ref_set, k) for k in ("R_FB1", "R_FB2", "R_RON", "R_EN1", "R_EN2", "C_BUCK_BT")
+            )
+        else:
+            checks["tps54331_fb_comp_ss"] = all(
+                _has_ref(ref_set, k) for k in ("R_FB1", "R_FB2", "R_COMP", "C_COMP1", "C_COMP2", "C_SS")
+            )
         checks["bq25756_4sw_and_shunts"] = (
             _count_refs(refs, r"^Q_CHG_") >= 4
             and _has_ref(ref_set, "R_AC_SHUNT")
@@ -573,6 +668,24 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
         checks["gaitlite_has_estop_and_pwr_kill"] = (
             _has_ref(ref_set, "J_ESTOP") and _has_ref(ref_set, "R_STO_PD") and _has_ref(ref_set, "Q_PWR_KILL")
         )
+        # Fail-Safe E-Stop Polarity: DRV8316 DRVOFF is Active-HIGH, so NC E-Stop must ground DRVOFF when closed
+        estop_pins = _parse_fp_pin_nets(pcb_path).get("J_ESTOP", {})
+        if estop_pins:
+            drv_l_pins = _parse_fp_pin_nets(pcb_path).get("U_DRV_L", {})
+            if drv_l_pins.get("21") in ("STO_KILL", "DRVOFF_SAFE", "DRVOFF_ALL"):
+                checks["gaitlite_estop_failsafe_polarity"] = (
+                    estop_pins.get("1") == "GND" and _has_ref(ref_set, "R_STO_PU")
+                )
+        d_sto_fps = [f for f in fps if f["ref"] == "D_STO_OR"]
+        if d_sto_fps:
+            checks["gaitlite_estop_or_diode_bat54c"] = all(
+                "BAT54C" in f["value"].upper() and "BAT54A" not in f["value"].upper()
+                for f in d_sto_fps
+            )
+        gw_chop = _chopper_thresholds_v(fps)
+        if gw_chop is not None:
+            v_on_gw, v_off_gw = gw_chop
+            checks["gaitlite_chopper_voff_above_vbat_max"] = (v_off_gw > 25.2) and (v_on_gw < 28.0)
         checks["diff_canfd_phy_and_damped_spi"] = (
             _has_ref(ref_set, "U_CAN") and _has_ref(ref_set, "L_CAN_CMC") and _has_ref(ref_set, "D_CAN_ESD")
             and _has_ref(ref_set, "R_CT1") and _has_ref(ref_set, "R_CT2") and _has_ref(ref_set, "C_CT")
@@ -621,10 +734,12 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
         h7_pwr_ok = (
             h7_pins.get("6") == "3V3_DIG"
             and h7_pins.get("10") == "GND"
-            and h7_pins.get("15") == "3V3_DIG"
+            and h7_pins.get("11") == "3V3_DIG"
             and h7_pins.get("19") == "GND"
             and h7_pins.get("20") == "VDDA"
             and h7_pins.get("21") == "VDDA"
+            and h7_pins.get("48") == "VCAP1"
+            and h7_pins.get("73") == "VCAP2"
         )
         checks["stm32h7_vcap_vref_vbat_and_lan9252_rbias_12k1"] = rbias_ok and vcap1_ok and vcap2_ok and h7_pwr_ok
         ec_pins = pin_nets_map.get("U_ECAT", {})
@@ -671,6 +786,10 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
             _has_ref(ref_set, "Q_BRK") and _has_ref(ref_set, "J_BRK_DUMP") and _has_ref(ref_set, "D_BRK_FW")
             and _has_ref(ref_set, "U_BRK_CMP") and _has_ref(ref_set, "U_BRK_REF") and _has_ref(ref_set, "FB_5V_PI")
         )
+        ph_chop = _chopper_thresholds_v(fps)
+        if ph_chop is not None:
+            v_on_ph, v_off_ph = ph_chop
+            checks["pelvic_chopper_voff_above_vbat_max"] = (v_off_ph > 54.75) and (v_on_ph < 58.0)
 
     elif profile == "joint_ring_6l":
         checks["has_fuse_48v_and_tvs"] = _has_ref(ref_set, "F_48V") and _has_ref(ref_set, "D_TVS48")
@@ -735,6 +854,14 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
         checks["hv_buck_5v_and_enc_3v3"] = _has_ref(ref_set, "U_5V") and _has_ref(ref_set, "L_5V") and _has_ref(ref_set, "C_ENC_3V3")
         checks["resistor_count_ge_18"] = n_r >= 18
         checks["bulk_bus_caps_ge_4"] = _count_refs(refs, r"^C_48") >= 4
+        checks["bulk_caps_ge_2"] = _count_refs(refs, r"^C_48_BULK") >= 2
+        jr_pin_nets = _parse_fp_pin_nets(pcb_path)
+        hs_expected = {"R_GSHA": "PH_A", "R_GSHB": "PH_B", "R_GSHC": "PH_C"}
+        if any(k in jr_pin_nets for k in hs_expected):
+            checks["highside_rgs_tied_to_phase_not_gnd"] = all(
+                jr_pin_nets.get(k, {}).get("2") == ph and "GND" not in set(jr_pin_nets.get(k, {}).values())
+                for k, ph in hs_expected.items()
+            )
         checks["diff_canfd_phy_daisy_chain"] = (
             _has_ref(ref_set, "U_CAN") and _has_ref(ref_set, "L_CAN_CMC")
             and _has_ref(ref_set, "C_CAN_VIO") and _has_ref(ref_set, "R_CAN_STB")
@@ -763,11 +890,16 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
             and _has_ref(ref_set, "R_AX_EXT")
             and _has_ref(ref_set, "R_MX_EXT")
         )
-        # TI SBAS288 SSOP-28 official clock pins: XTAL1/CLKIN=19, XTAL2=20
+        # TI SBAS288 SSOP-28 official pins: XTAL2=18, XTAL1/CLKIN=19, CS=20, DRDY=21, DOUT=22, DIN=23, SCLK=24
         adc_pins = _parse_fp_pin_nets(pcb_path).get("U_ADC", {})
-        checks["ads1256_xtal_official_pins_19_20"] = (
-            adc_pins.get("19") == "ADC_XIN"
-            and adc_pins.get("20", "").startswith("ADC_XOUT")
+        checks["ads1256_xtal_official_pins_18_19"] = (
+            adc_pins.get("18", "").startswith("ADC_XOUT")
+            and adc_pins.get("19") == "ADC_XIN"
+            and "CS" in adc_pins.get("20", "").upper()
+            and "DRDY" in adc_pins.get("21", "").upper()
+            and "MISO" in adc_pins.get("22", "").upper()
+            and "MOSI" in adc_pins.get("23", "").upper()
+            and "SCK" in adc_pins.get("24", "").upper()
         )
         checks["load_cell_rc_filters"] = _count_refs(refs, r"^R_LC") >= 8 and _count_refs(refs, r"^C_LC") >= 4
         checks["has_esd_diodes_ge_4"] = n_d_tvs >= 4
@@ -810,6 +942,34 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
             and _has_ref(ref_set, "D_Z_CHG") and _has_ref(ref_set, "D_Z_DSG")
             and _has_ref(ref_set, "D_TVS_BMS") and _has_ref(ref_set, "R_SHUNT")
         )
+        # TI SLUSBZ1 BQ76942PFB 48-TQFP official pinout (VC0=16, VSS=17, SRP=18, SRN=20, REG18=24, SCL=26, SDA=27, REG1=35, REGIN=36, BREG=37, DSG=43, CHG=45, CP1=46, BAT=47, VC10=48)
+        bms6_pins = _parse_fp_pin_nets(pcb_path).get("U_BMS", {})
+        if len(bms6_pins) >= 20:
+            checks["bq76942_official_tqfp48_pins"] = (
+                bms6_pins.get("16") == "VC0"
+                and bms6_pins.get("17") == "GND"
+                and "SRP" in bms6_pins.get("18", "").upper()
+                and "SRN" in bms6_pins.get("20", "").upper()
+                and bms6_pins.get("24") == "REG18"
+                and "SCL" in bms6_pins.get("26", "").upper()
+                and "SDA" in bms6_pins.get("27", "").upper()
+                and ("3V3" in bms6_pins.get("35", "").upper() or "REG1" in bms6_pins.get("35", "").upper())
+                and bms6_pins.get("36") == "REGIN"
+                and bms6_pins.get("37") == "BREG"
+                and "DSG" in bms6_pins.get("43", "").upper()
+                and "CHG" in bms6_pins.get("45", "").upper()
+                and "CP1" in bms6_pins.get("46", "").upper()
+                and bms6_pins.get("48") == "VC6_TOP"
+            )
+        gauge_pins = _parse_fp_pin_nets(pcb_path).get("U_GAUGE", {})
+        if len(gauge_pins) >= 10:
+            checks["bq34z100_official_tssop14_pins"] = (
+                gauge_pins.get("8") == "GND"
+                and "SRP" in gauge_pins.get("9", "").upper()
+                and "SRN" in gauge_pins.get("10", "").upper()
+                and "SCL" in gauge_pins.get("13", "").upper()
+                and "SDA" in gauge_pins.get("14", "").upper()
+            )
         checks["bq34z100_fuel_gauge_and_divider"] = (
             any(f["ref"] == "U_GAUGE" and "BQ34Z100" in f["value"].upper() for f in fps)
             and _has_ref(ref_set, "R_VDIV_TOP") and _has_ref(ref_set, "R_VDIV_BOT")
@@ -856,6 +1016,27 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
             and "CP1" in bms_pins.get("46", "").upper()
             and ("PACK" in bms_pins.get("47", "").upper() or "BAT" in bms_pins.get("47", "").upper())
         )
+        chg_pins = _parse_fp_pin_nets(pcb_path).get("U_CHG", {})
+        if len(chg_pins) >= 20:
+            checks["bq25756_official_qfn36_pins"] = (
+                "SCL" in chg_pins.get("1", "").upper()
+                and "SDA" in chg_pins.get("2", "").upper()
+                and "STAT1" in chg_pins.get("4", "").upper()
+                and "STAT2" in chg_pins.get("5", "").upper()
+                and "TS" in chg_pins.get("8", "").upper()
+                and "SW2" in chg_pins.get("18", "").upper()
+                and "REGN" in chg_pins.get("24", "").upper()
+                and "SW1" in chg_pins.get("28", "").upper()
+            )
+        gauge_exo_pins = _parse_fp_pin_nets(pcb_path).get("U_GAUGE", {})
+        if len(gauge_exo_pins) >= 10:
+            checks["bq34z100_official_tssop14_pins"] = (
+                gauge_exo_pins.get("8") == "GND"
+                and "SRP" in gauge_exo_pins.get("9", "").upper()
+                and "SRN" in gauge_exo_pins.get("10", "").upper()
+                and "SCL" in gauge_exo_pins.get("13", "").upper()
+                and "SDA" in gauge_exo_pins.get("14", "").upper()
+            )
         checks["fuel_gauge_mcu_can_and_hv_buck"] = (
             any(f["ref"] == "U_GAUGE" and "BQ34Z100" in f["value"].upper() for f in fps)
             and _has_ref(ref_set, "R_VDIV_TOP") and _has_ref(ref_set, "R_VDIV_BOT")

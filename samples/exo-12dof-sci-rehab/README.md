@@ -40,11 +40,11 @@ uv run --with mujoco --with pillow --with matplotlib python3 sim/render_showcase
 | **전력 반도체 (`40 kHz`)** | 일반 Si MOSFET | **`EPC2302` 100 V eGaN (`3.00 W/6-FET`, `Q_rr=0 W`) / `OptiMOS 6 100 V` 백업** |
 | **의료기기 인증 준비도** | `31.2%` (`PASS 2 / FAIL 8`) | **`37.5%` (`PASS 3 / FAIL 7` — 잔여 항목은 실물 시험·QMS·임상)** |
 
-## Rev 3.3 Hardware & Clinical Control Upgrades
-- **5-Board KiCad 10 + Kelvin Suite (`540 FPs · 0 DRC / 0 ERC / 0 Unconnected / 0 Unmapped BOM`):**
-  - `gait_exo_pelvic_hub_8l` (`171 FPs`): 48 V autonomous active regen brake chopper (`56.5 V ON / 54.5 V OFF`, `J_BRK_DUMP 4.7 Ω 100 W`, `BRK_STAT` telemetry) + `FB_5V_PI` LC Pi-filter.
-  - `gait_exo_joint_ring_6l` (`106 FPs`): 3× phase RC snubbers (`4.7 Ω + 1 nF_100V`, `~71.5 MHz` ringing damped) + `FB_5V_PI` LC Pi-filter.
-  - `gait_exo_bms_charger_4l` (`137 FPs`), `gait_exo_foot_grf_4l` (`72 FPs`), `gait_exo_crutch_ui_2l` (`54 FPs`).
+## Rev 5.0 Hardware & Clinical Control Upgrades
+- **5-Board KiCad 10 + Kelvin Suite (`695 FPs · 0 DRC / 0 ERC / 0 MNN / 0 Unconnected / 0 Unmapped BOM · Min Via 0.20 mm`):**
+  - `gait_exo_pelvic_hub_8l` (`235 FPs`): `STM32H743VIT6` exact DS12110 pins + `LAN9252 TQFP-64-1EP` (3×3 thermal vias) + `TPS563201DDCR` 3A buck + `LM5164DDAR` (`SOIC-8-1EP`) + `SS34` USB backfeed OR + `MDBT50Q-1MV2` + `BSC070N10LS5`/`TLV431DBZ` active regen chopper + dual NC fail-safe STO.
+  - `gait_exo_joint_ring_6l` (`145 FPs`): `DRV8353RS` + `6× ISC036N10NM6` + `MKDS-3 45A` terminals + `BAT54A` HW STO diode-AND isolation + `STM32G474CEU6` exact pins + 3× phase RC snubbers + `FB_5V_PI` LC Pi-filter.
+  - `gait_exo_bms_charger_4l` (`155 FPs`, `BQ76952 TQFP-48` + `BQ25756` + `SRP1245A` + `JST-XH` 250V + `STM32G431`), `gait_exo_foot_grf_4l` (`101 FPs`, `ADS1256 SSOP-28`), `gait_exo_crutch_ui_2l` (`59 FPs`, `STM32G031G8U6`).
 - **Clinical Anti-Foot-Drag & 100 kg STS Firmware (`software/{c,cpp}/swing_clearance_sts.{h,hpp}`, `-Wall -Wextra -Werror` PASS):**
   - Pre-swing unloading gate (`GRF_swing < 10% BW`), DOB spasticity boost (`-33.5 → +54.4 mm` clearance), MAS 4 safe spasm yield (`> 65 Nm, 120 ms`).
   - Verified `100 kg` STS seat-off margin: **`1.42×`** (25° lean + 15% crutch) / **`1.39×`** (30° lean unassisted) against `120 Nm` QDD peak.

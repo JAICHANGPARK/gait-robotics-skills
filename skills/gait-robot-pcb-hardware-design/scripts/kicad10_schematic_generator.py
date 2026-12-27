@@ -189,8 +189,103 @@ def _symbol_id(ref: str, n_pins: int) -> str:
     return f"auto:{re.sub(r'[^A-Za-z0-9_]', '_', ref)}"
 
 
-def _build_lib_symbol(comp: Dict[str, Any]) -> Tuple[str, Dict[str, Tuple[float, float, str]]]:
-    """Build a crisp rectangular KiCad 10 lib_symbol and return local pin offsets (x, y, side)."""
+def _infer_pin_elec_type(ref: str, val: str, pnum: str, nname: str) -> str:
+    """Infer genuine KiCad electrical pin type (power_in/power_out/input/output/open_collector/bidirectional/passive)."""
+    ru = ref.upper()
+    vu = val.upper()
+    nu = nname.upper()
+    if not nu or nu == "NC":
+        return "no_connect"
+    # Passives, discretes, connectors, crystals, mounting holes, test points
+    if not ru.startswith("U_"):
+        return "passive"
+    if nu in ("GND", "PGND", "AGND", "DGND", "VSS", "VSSA"):
+        return "power_in"
+    # Voltage regulators / LDOs / VREF
+    is_reg = any(k in vu for k in ("LM5164", "TPS54331", "TPS563201", "TPS562201", "TPS7A20", "REF5025"))
+    if is_reg:
+        if any(k in nu for k in ("FB", "EN", "UVLO", "COMP")):
+            return "input"
+        if "PGOOD" in nu:
+            return "open_collector"
+        if "LM5164" in vu:
+            if pnum == "2":
+                return "power_in"
+            if pnum in ("8",):
+                return "power_out"
+            return "passive" if pnum in ("4", "7") else "power_in"
+        if "TPS563201" in vu or "TPS562201" in vu:
+            if pnum == "3":
+                return "power_in"
+            if pnum == "2":
+                return "power_out"
+            if pnum == "4":
+                return "input"
+            if pnum == "5":
+                return "input"
+            return "passive"
+        if "TPS7A20" in vu:
+            if pnum in ("1", "3"):
+                return "power_in"
+            if pnum == "5":
+                return "power_out"
+            return "passive"
+        if "REF5025" in vu:
+            if pnum == "2":
+                return "power_in"
+            if pnum == "6":
+                return "power_out"
+            return "passive"
+    # Internal regulator outputs on MCUs / BMS / DRV / Charger / PD / LAN9252
+    if ru in ("U_H7", "U_MCU"):
+        if nu in ("NRST", "MCU_NRST", "BOOT0", "MCU_BOOT0", "SWCLK", "SWCLK_M", "MCU_SWCLK"):
+            return "input"
+        if nu in ("VCAP1", "VCAP2"):
+            return "power_out"
+        if nu in ("3V3_DIG", "VDDA", "VBAT", "3V3_RF", "3V3_BMS"):
+            return "power_in"
+        return "bidirectional"
+    if any(k in vu for k in ("BQ76952", "BQ76942")):
+        if nu in ("REG18", "3V3_BMS", "BMS_CP1"):
+            return "power_out"
+        if nu in ("REGIN", "PACK_FUSED", "VBAT_OUT", "CELL_POS"):
+            return "power_in"
+        if nu.startswith("VC") or nu in ("BMS_SRP", "BMS_SRN", "TS1", "TS2", "TS3"):
+            return "input"
+        return "bidirectional"
+    if "BQ25756" in vu:
+        if nu in ("CHG_REGN",):
+            return "power_in" if pnum == "23" else "power_out"
+        if nu in ("CHG_STAT1", "CHG_STAT2", "CHG_INT", "CHG_PG"):
+            return "open_collector"
+        if nu in ("V58_IN", "VBUS_USBC", "V58_SNS", "VBUS_SNS", "V48_SNS", "VBAT_SNS"):
+            return "power_in"
+        if nu in ("I2C_SCL", "I2C_MAG_SCL", "CHG_CE_N", "CHG_TS", "CHG_FB", "CHG_ACUV"):
+            return "input"
+        return "bidirectional"
+    if "DRV83" in vu:
+        if "DRV8316" in vu and pnum == "36":
+            return "power_in"
+        if nu in ("VCP", "VCP_L", "VCP_R", "AVDD", "AVDD_L", "AVDD_R", "DVDD", "VGLS"):
+            return "power_out"
+        if nu in ("V48_BUS", "VBAT_21V6", "3V3_DIG"):
+            return "power_in"
+        if "FAULT" in nu or "NFLT" in nu:
+            return "open_collector"
+        if nu.startswith("PWM_") or "DRVOFF" in nu or "NSLEEP" in nu or nu.endswith("_EN"):
+            return "input"
+        return "bidirectional"
+    if nu in ("3V3_DIG", "3V3_RF", "3V3_BMS", "5V", "5V_IN", "5V_RAW", "1V8_MAG", "AVDD", "AVDD_RAW", "VDDA", "V48_BUS", "VBAT_21V6"):
+        return "power_in"
+    if "ALERT" in nu:
+        return "open_collector"
+    if nu.endswith("_SCL") or nu.endswith("_NRST") or nu.endswith("_SWCLK"):
+        return "input"
+    return "bidirectional"
+
+
+def _build_lib_symbol(comp: Dict[str, Any]) -> Tuple[str, Dict[str, Tuple[float, float, str]], Dict[str, str]]:
+    """Build a crisp rectangular KiCad 10 lib_symbol with real electrical pin types."""
     sym_name = _symbol_id(comp["ref"], len(comp["pins"]))
     pin_items = list(comp["pins"].items())
     # Split pins left/right cleanly
@@ -218,7 +313,6 @@ def _build_lib_symbol(comp: Dict[str, Any]) -> Tuple[str, Dict[str, Tuple[float,
     pin_len = 2.54
     is_crystal = comp["ref"].upper().startswith("Y")
     if is_crystal:
-        # True IEEE/IEC quartz crystal graphic (|[]|) so crystals are unmistakably visible
         body_gfx = [
             f'      (symbol "{sym_name.split(":")[1]}_0_1"',
             f'        (rectangle (start -1.40 2.00) (end 1.40 -2.00) (stroke (width 0.30) (type default)) (fill (type background)))',
@@ -245,12 +339,15 @@ def _build_lib_symbol(comp: Dict[str, Any]) -> Tuple[str, Dict[str, Tuple[float,
     ]
 
     pin_coords: Dict[str, Tuple[float, float, str]] = {}
+    pin_types: Dict[str, str] = {}
     for i, (pnum, nname) in enumerate(left_pins):
         py = half_h - 2.54 - i * 2.54 if len(left_pins) > 1 else 0.0
         px = -half_w - pin_len
         label = nname if nname else pnum
+        etype = _infer_pin_elec_type(comp["ref"], comp["value"], pnum, nname)
+        pin_types[pnum] = etype
         lines.append(
-            f'        (pin passive line (at {px:.2f} {py:.2f} 0) (length {pin_len:.2f})'
+            f'        (pin {etype} line (at {px:.2f} {py:.2f} 0) (length {pin_len:.2f})'
             f' (name "{_esc(label[:14])}" (effects (font (size 0.72 0.72))))'
             f' (number "{_esc(pnum)}" (effects (font (size 0.72 0.72)))))'
         )
@@ -260,8 +357,10 @@ def _build_lib_symbol(comp: Dict[str, Any]) -> Tuple[str, Dict[str, Tuple[float,
         py = half_h - 2.54 - i * 2.54 if len(right_pins) > 1 else 0.0
         px = half_w + pin_len
         label = nname if nname else pnum
+        etype = _infer_pin_elec_type(comp["ref"], comp["value"], pnum, nname)
+        pin_types[pnum] = etype
         lines.append(
-            f'        (pin passive line (at {px:.2f} {py:.2f} 180) (length {pin_len:.2f})'
+            f'        (pin {etype} line (at {px:.2f} {py:.2f} 180) (length {pin_len:.2f})'
             f' (name "{_esc(label[:14])}" (effects (font (size 0.72 0.72))))'
             f' (number "{_esc(pnum)}" (effects (font (size 0.72 0.72)))))'
         )
@@ -270,7 +369,24 @@ def _build_lib_symbol(comp: Dict[str, Any]) -> Tuple[str, Dict[str, Tuple[float,
     lines.append("      )")
     lines.append("    )")
     meta = {"sym_name": sym_name, "half_w": half_w, "half_h": half_h, "pins": pin_coords}
-    return "\n".join(lines), meta
+    return "\n".join(lines), meta, pin_types
+
+
+def _pwr_flag_lib_symbol() -> str:
+    return (
+        '    (symbol "power:PWR_FLAG" (power) (pin_numbers hide) (pin_names (offset 0) hide)'
+        ' (exclude_from_sim no) (in_bom yes) (on_board yes)\n'
+        '      (property "Reference" "#FLG" (at 0 1.905 0) (effects (font (size 1.0 1.0)) (hide yes)))\n'
+        '      (property "Value" "PWR_FLAG" (at 0 3.81 0) (effects (font (size 0.8 0.8))))\n'
+        '      (symbol "PWR_FLAG_0_1"\n'
+        '        (polyline (pts (xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27))'
+        ' (stroke (width 0.15) (type default)) (fill (type none)))\n'
+        '      )\n'
+        '      (symbol "PWR_FLAG_1_1"\n'
+        '        (pin power_out line (at 0 0 90) (length 0) (name "pwr" (effects (font (size 0.6 0.6)))) (number "1" (effects (font (size 0.6 0.6)))))\n'
+        '      )\n'
+        '    )'
+    )
 
 
 _POWER_RAILS = {
@@ -332,10 +448,23 @@ def generate_kicad_sch(pcb_path: Path, out_sch: Path, title: str = "") -> Dict[s
 
     lib_defs: List[str] = []
     sym_meta: Dict[str, Dict[str, Any]] = {}
+    rail_has_pin: set = set()
+    rail_has_pwr_out: set = set()
     for c in comps:
-        txt, meta = _build_lib_symbol(c)
+        txt, meta, ptypes = _build_lib_symbol(c)
         lib_defs.append(txt)
         sym_meta[c["ref"]] = meta
+        for pnum, etype in ptypes.items():
+            nn = c["pins"].get(pnum, "").strip()
+            if not nn or nn.upper() == "NC":
+                continue
+            if etype == "power_in":
+                rail_has_pin.add(nn)
+            elif etype == "power_out":
+                rail_has_pwr_out.add(nn)
+    pwr_flags_needed = sorted(rail_has_pin - rail_has_pwr_out)
+    if pwr_flags_needed:
+        lib_defs.append(_pwr_flag_lib_symbol())
 
     # Use A0 landscape (1189 x 841 mm) for >=220 FP boards, A1 for dense, A2 for small
     if len(comps) >= 220:
@@ -475,13 +604,67 @@ def generate_kicad_sch(pcb_path: Path, out_sch: Path, title: str = "") -> Dict[s
                 block_net_pins[nname].append((wx1, wx2, wy1, side, ridx))
 
         # Draw true orthogonal Manhattan wires for local non-power nets (2..4 pins in same block)
+        # Strict collision tracking prevents ANY label_multiple_wires / multiple_net_names short!
         local_wired_nets = {
             nn for nn, pts in block_net_pins.items()
             if nn not in _POWER_RAILS and 2 <= len(pts) <= 4
         }
         row_lane_idx: Dict[int, int] = defaultdict(int)
         side_gutter_idx = 0
-        # Reserve every cross-block/power label endpoint X to prevent vertical wire collisions
+        # Track every committed wire segment (net, x1, y1, x2, y2) and anchor point (net, x, y)
+        committed_segs: List[Tuple[str, float, float, float, float]] = []
+        committed_pts: List[Tuple[str, float, float]] = []
+        # Reserve every pin tip AND cross-block/power stub segment upfront
+        for _nn, _pts in block_net_pins.items():
+            for _wx1, _wx2, _wy1, _side, _ridx in _pts:
+                committed_pts.append((_nn, _wx1, _wy1))
+                if _nn not in local_wired_nets:
+                    committed_segs.append((_nn, min(_wx1, _wx2), _wy1, max(_wx1, _wx2), _wy1))
+                    committed_pts.append((_nn, _wx2, _wy1))
+
+        def _pt_collides(net: str, px: float, py: float, eps: float = 0.15) -> bool:
+            for onet, ox, oy in committed_pts:
+                if onet != net and abs(ox - px) <= eps and abs(oy - py) <= eps:
+                    return True
+            for onet, bx1, by1, bx2, by2 in committed_segs:
+                if onet != net and bx1 - eps <= px <= bx2 + eps and by1 - eps <= py <= by2 + eps:
+                    return True
+            return False
+
+        def _seg_collides(net: str, x1: float, y1: float, x2: float, y2: float) -> bool:
+            eps = 0.15
+            ax1, ax2 = min(x1, x2), max(x1, x2)
+            ay1, ay2 = min(y1, y2), max(y1, y2)
+            is_h = abs(ay1 - ay2) < 0.05
+            is_v = abs(ax1 - ax2) < 0.05
+            for onet, px, py in committed_pts:
+                if onet == net:
+                    continue
+                if ax1 - eps <= px <= ax2 + eps and ay1 - eps <= py <= ay2 + eps:
+                    return True
+            for onet, bx1, by1, bx2, by2 in committed_segs:
+                if onet == net:
+                    continue
+                oh = abs(by1 - by2) < 0.05
+                ov = abs(bx1 - bx2) < 0.05
+                # Collinear overlap
+                if is_h and oh and abs(ay1 - by1) < eps and not (ax2 < bx1 - eps or ax1 > bx2 + eps):
+                    return True
+                if is_v and ov and abs(ax1 - bx1) < eps and not (ay2 < by1 - eps or ay1 > by2 + eps):
+                    return True
+                # T-touch (either segment's endpoint lies on the other segment)
+                if is_h and ov:
+                    if (bx1 - eps <= ax1 <= bx1 + eps or bx1 - eps <= ax2 <= bx1 + eps) and (by1 - eps <= ay1 <= by2 + eps):
+                        return True
+                    if (ay1 - eps <= by1 <= ay1 + eps or ay1 - eps <= by2 <= ay1 + eps) and (ax1 - eps <= bx1 <= ax2 + eps):
+                        return True
+                if is_v and oh:
+                    if (by1 - eps <= ay1 <= by1 + eps or by1 - eps <= ay2 <= by1 + eps) and (bx1 - eps <= ax1 <= bx2 + eps):
+                        return True
+                    if (ax1 - eps <= bx1 <= ax1 + eps or ax1 - eps <= bx2 <= ax1 + eps) and (ay1 - eps <= by1 <= ay2 + eps):
+                        return True
+            return False
+
         reserved_pts: List[Tuple[float, float]] = [
             (wx2, wy1)
             for nn, pts in block_net_pins.items()
@@ -497,7 +680,6 @@ def generate_kicad_sch(pcb_path: Path, out_sch: Path, title: str = "") -> Dict[s
                 cand = round((base_x + sgn * k * 1.27) / 1.27) * 1.27
                 if cand in used_drop_xs[ridx]:
                     continue
-                # Also skip if it touches any other pin's stub endpoint vertically
                 if any(abs(rx - cand) < 0.2 and ymin <= ry <= ymax for rx, ry in reserved_pts):
                     continue
                 used_drop_xs[ridx].add(cand)
@@ -512,55 +694,87 @@ def generate_kicad_sch(pcb_path: Path, out_sch: Path, title: str = "") -> Dict[s
                 f' (stroke (width 0.18) (type default)) (uuid "{_uid()}"))'
             )
 
+        fallback_label_nets: set = set()
         for nn in sorted(local_wired_nets):
             pts = block_net_pins[nn]
-            wired_local_nets += 1
             rows_used = sorted({p[4] for p in pts})
+            cand_segs: List[Tuple[float, float, float, float]] = []
+            cand_juncs: List[Tuple[float, float]] = []
+            cand_lbl: Optional[Tuple[float, float, int]] = None
             if len(rows_used) == 1:
                 ridx = rows_used[0]
                 lane = row_lane_idx[ridx]
-                row_lane_idx[ridx] += 1
                 y_lane = round((row_bottoms[ridx] + 2.54 + lane * 1.27) / 1.27) * 1.27
                 xs = []
                 for wx1, wx2, wy1, side, _r in pts:
                     xd = _pick_x_drop(wx2, side, ridx, wy1, y_lane)
-                    _wire(wx1, wy1, xd, wy1)
-                    _wire(xd, wy1, xd, y_lane)
+                    cand_segs.append((wx1, wy1, xd, wy1))
+                    cand_segs.append((xd, wy1, xd, y_lane))
                     xs.append(xd)
-                xs.sort()
-                _wire(xs[0], y_lane, xs[-1], y_lane)
-                for xm in xs[1:-1]:
-                    body_elems.append(f'  (junction (at {xm:.2f} {y_lane:.2f}) (diameter 0.7) (color 0 0 0 0) (uuid "{_uid()}"))')
-                body_elems.append(
-                    f'  (label "{_esc(nn)}" (at {(xs[0] + xs[-1]) / 2.0:.2f} {y_lane:.2f} 0)'
-                    f' (effects (font (size 0.65 0.65)) (justify left bottom)) (uuid "{_uid()}"))'
-                )
+                xs_u = sorted(set(xs))
+                if len(xs_u) >= 2:
+                    cand_segs.append((xs_u[0], y_lane, xs_u[-1], y_lane))
+                    cand_juncs = [(xm, y_lane) for xm in xs_u[1:-1]]
+                    cand_lbl = ((xs_u[0] + xs_u[-1]) / 2.0, y_lane, 0)
+                else:
+                    cand_lbl = (xs_u[0], y_lane, 0)
+                # Collision check before committing (also avoid placing label on any crossing wire!)
+                if any(_seg_collides(nn, *s) for s in cand_segs) or (cand_lbl and _pt_collides(nn, cand_lbl[0], cand_lbl[1], eps=0.35)):
+                    fallback_label_nets.add(nn)
+                    for wx1, wx2, wy1, _side, _r in pts:
+                        committed_segs.append((nn, min(wx1, wx2), wy1, max(wx1, wx2), wy1))
+                        committed_pts.append((nn, wx2, wy1))
+                    continue
+                row_lane_idx[ridx] += 1
             else:
-                # Cross-row local net: unique vertical gutter column (NO modulo wrapping!)
                 gx = round((bx0 + col_w - 3.81 - side_gutter_idx * 1.9) / 1.27) * 1.27
-                side_gutter_idx += 1
                 row_y_pts: List[float] = []
+                temp_lane_delta: Dict[int, int] = defaultdict(int)
                 for wx1, wx2, wy1, side, ridx in pts:
-                    lane = row_lane_idx[ridx]
-                    row_lane_idx[ridx] += 1
+                    lane = row_lane_idx[ridx] + temp_lane_delta[ridx]
+                    temp_lane_delta[ridx] += 1
                     yl = round((row_bottoms[ridx] + 2.54 + lane * 1.27) / 1.27) * 1.27
                     xd = _pick_x_drop(wx2, side, ridx, wy1, yl)
-                    _wire(wx1, wy1, xd, wy1)
-                    _wire(xd, wy1, xd, yl)
-                    _wire(xd, yl, gx, yl)
+                    cand_segs.append((wx1, wy1, xd, wy1))
+                    cand_segs.append((xd, wy1, xd, yl))
+                    cand_segs.append((xd, yl, gx, yl))
                     row_y_pts.append(yl)
                 ys = sorted(set(row_y_pts))
-                _wire(gx, ys[0], gx, ys[-1])
-                for ym in ys[1:-1]:
-                    body_elems.append(f'  (junction (at {gx:.2f} {ym:.2f}) (diameter 0.7) (color 0 0 0 0) (uuid "{_uid()}"))')
+                if len(ys) >= 2:
+                    cand_segs.append((gx, ys[0], gx, ys[-1]))
+                    cand_juncs = [(gx, ym) for ym in ys[1:-1]]
+                    cand_lbl = (gx, (ys[0] + ys[-1]) / 2.0, 90)
+                else:
+                    cand_lbl = (gx, ys[0], 0)
+                if any(_seg_collides(nn, *s) for s in cand_segs) or (cand_lbl and _pt_collides(nn, cand_lbl[0], cand_lbl[1], eps=0.35)):
+                    fallback_label_nets.add(nn)
+                    for wx1, wx2, wy1, _side, _r in pts:
+                        committed_segs.append((nn, min(wx1, wx2), wy1, max(wx1, wx2), wy1))
+                        committed_pts.append((nn, wx2, wy1))
+                    continue
+                side_gutter_idx += 1
+                for r_k, d_v in temp_lane_delta.items():
+                    row_lane_idx[r_k] += d_v
+
+            # Commit collision-free local net
+            wired_local_nets += 1
+            for sx1, sy1, sx2, sy2 in cand_segs:
+                _wire(sx1, sy1, sx2, sy2)
+                committed_segs.append((nn, min(sx1, sx2), min(sy1, sy2), max(sx1, sx2), max(sy1, sy2)))
+                committed_pts.append((nn, sx1, sy1))
+                committed_pts.append((nn, sx2, sy2))
+            for jx, jy in cand_juncs:
+                body_elems.append(f'  (junction (at {jx:.2f} {jy:.2f}) (diameter 0.7) (color 0 0 0 0) (uuid "{_uid()}"))')
+            if cand_lbl:
                 body_elems.append(
-                    f'  (label "{_esc(nn)}" (at {gx:.2f} {(ys[0] + ys[-1]) / 2.0:.2f} 90)'
+                    f'  (label "{_esc(nn)}" (at {cand_lbl[0]:.2f} {cand_lbl[1]:.2f} {cand_lbl[2]})'
                     f' (effects (font (size 0.65 0.65)) (justify left bottom)) (uuid "{_uid()}"))'
                 )
+                committed_pts.append((nn, cand_lbl[0], cand_lbl[1]))
 
-        # Render power rails as global_label flags; cross-block signals as stub + label
+        # Render power rails as global_label flags; cross-block & collision-avoided signals as stub + label
         for nn, pts in block_net_pins.items():
-            if nn in local_wired_nets:
+            if nn in local_wired_nets and nn not in fallback_label_nets:
                 continue
             for wx1, wx2, wy1, side, _ridx in pts:
                 just = "left" if side == "R" else "right"
@@ -578,6 +792,46 @@ def generate_kicad_sch(pcb_path: Path, out_sch: Path, title: str = "") -> Dict[s
                         f' (effects (font (size 0.76 0.76)) (justify {just} bottom)) (uuid "{_uid()}"))'
                     )
 
+        col_y[ci] = by0 + block_h + 10.0
+
+    # Emit PWR_FLAG strip for every power rail without an explicit power_out source
+    if pwr_flags_needed:
+        ci = min(range(len(col_y)), key=lambda i: col_y[i])
+        bx0 = cols_x[ci]
+        by0 = col_y[ci]
+        f_cols = max(1, min(6, len(pwr_flags_needed)))
+        f_rows = math.ceil(len(pwr_flags_needed) / f_cols)
+        block_h = 14.0 + f_rows * 10.16
+        body_elems.append(
+            f'  (rectangle (start {bx0:.2f} {by0:.2f}) (end {bx0 + col_w:.2f} {by0 + block_h:.2f})'
+            f' (stroke (width 0.30) (type dash)) (fill (type none)) (uuid "{_uid()}"))'
+        )
+        body_elems.append(
+            f'  (text "16. POWER FLAGS (ERC-DRIVEN RAILS)"'
+            f' (at {bx0 + 3.0:.2f} {by0 + 5.0:.2f} 0)'
+            f' (effects (font (size 2.0 2.0) bold) (justify left)) (uuid "{_uid()}"))'
+        )
+        step_x = (col_w - 20.0) / max(1, f_cols)
+        for idx, rname in enumerate(pwr_flags_needed):
+            r_i = idx // f_cols
+            c_i = idx % f_cols
+            fx = round((bx0 + 18.0 + c_i * step_x) / 1.27) * 1.27
+            fy = round((by0 + 12.7 + r_i * 10.16) / 1.27) * 1.27
+            fref = f"#FLG{idx + 1:02d}"
+            body_elems.append(
+                f'  (symbol (lib_id "power:PWR_FLAG") (at {fx:.2f} {fy:.2f} 0) (unit 1)'
+                f' (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)'
+                f' (uuid "{_uid()}")'
+                f' (property "Reference" "{fref}" (at {fx:.2f} {fy - 2.0:.2f} 0) (effects (font (size 0.8 0.8)) (hide yes)))'
+                f' (property "Value" "PWR_FLAG" (at {fx:.2f} {fy - 3.6:.2f} 0) (effects (font (size 0.7 0.7))))'
+                f' (instances (project "{_esc(out_sch.stem)}" (path "/{out_sch.stem}" (reference "{fref}") (unit 1))))'
+                f' )'
+            )
+            shape = "input" if rname in ("GND", "PGND", "AGND", "PE_GND") else "bidirectional"
+            body_elems.append(
+                f'  (global_label "{_esc(rname)}" (shape {shape}) (at {fx:.2f} {fy:.2f} 180)'
+                f' (effects (font (size 0.72 0.72)) (justify right)) (uuid "{_uid()}"))'
+            )
         col_y[ci] = by0 + block_h + 10.0
 
     sch_title = title or pcb_path.stem

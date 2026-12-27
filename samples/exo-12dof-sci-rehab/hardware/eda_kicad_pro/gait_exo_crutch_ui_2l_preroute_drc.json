@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-27T18:59:31",
+    "date": "2026-12-27T21:18:25",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -37,840 +37,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "패드 1 [3V3_DIG]의 R_PU1 위F.Cu",
-                    "pos": {
-                        "x": 9.49,
-                        "y": 11.4
-                    },
-                    "uuid": "0298283d-0bd5-4ffa-b9af-dfbef489cbf6"
-                },
-                {
-                    "description": "패드 1 [3V3_DIG]의 R_LED1 위F.Cu",
-                    "pos": {
-                        "x": 9.49,
-                        "y": 25.0
-                    },
-                    "uuid": "19d85180-1c71-4387-a36e-50a61e74d726"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [3V3_DIG]의 R_LED2 위F.Cu",
-                    "pos": {
-                        "x": 17.49,
-                        "y": 25.0
-                    },
-                    "uuid": "c3679c41-9448-47a1-82d0-e1b15cbf8888"
-                },
-                {
-                    "description": "패드 5 [3V3_DIG]의 U_3V3 위F.Cu",
-                    "pos": {
-                        "x": 17.6375,
-                        "y": 28.55
-                    },
-                    "uuid": "f5b2cc56-da70-4fc2-adee-1bc25b47026e"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [3V3_DIG]의 R_LED2 위F.Cu",
-                    "pos": {
-                        "x": 17.49,
-                        "y": 25.0
-                    },
-                    "uuid": "c3679c41-9448-47a1-82d0-e1b15cbf8888"
-                },
-                {
-                    "description": "패드 1 [3V3_DIG]의 R_LED1 위F.Cu",
-                    "pos": {
-                        "x": 9.49,
-                        "y": 25.0
-                    },
-                    "uuid": "19d85180-1c71-4387-a36e-50a61e74d726"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 5 [3V3_DIG]의 U_3V3 위F.Cu",
-                    "pos": {
-                        "x": 17.6375,
-                        "y": 28.55
-                    },
-                    "uuid": "f5b2cc56-da70-4fc2-adee-1bc25b47026e"
-                },
-                {
-                    "description": "패드 1 [3V3_DIG]의 C_3V3_1 위F.Cu",
-                    "pos": {
-                        "x": 20.55,
-                        "y": 29.5
-                    },
-                    "uuid": "745e7f45-d8d7-4117-b92c-358b646dbfbf"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [3V3_DIG]의 C_3V3_1 위F.Cu",
-                    "pos": {
-                        "x": 20.55,
-                        "y": 29.5
-                    },
-                    "uuid": "745e7f45-d8d7-4117-b92c-358b646dbfbf"
-                },
-                {
-                    "description": "패드 1 [3V3_DIG]의 C_3V3_2 위F.Cu",
-                    "pos": {
-                        "x": 25.72,
-                        "y": 29.5
-                    },
-                    "uuid": "e31d3c06-c975-4a10-bdd2-91674be29fec"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [3V3_DIG]의 R_PU2 위F.Cu",
-                    "pos": {
-                        "x": 23.49,
-                        "y": 11.4
-                    },
-                    "uuid": "b39d3be7-d5c5-4e37-8932-26c70616b0b8"
-                },
-                {
-                    "description": "패드 1 [3V3_DIG]의 C_MCU1 위F.Cu",
-                    "pos": {
-                        "x": 30.72,
-                        "y": 22.0
-                    },
-                    "uuid": "2763f807-a24b-42a8-9654-0cda599ef1ac"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [3V3_DIG]의 C_3V3_2 위F.Cu",
-                    "pos": {
-                        "x": 25.72,
-                        "y": 29.5
-                    },
-                    "uuid": "e31d3c06-c975-4a10-bdd2-91674be29fec"
-                },
-                {
-                    "description": "패드 1 [3V3_DIG]의 C_MCU_BULK 위F.Cu",
-                    "pos": {
-                        "x": 25.425,
-                        "y": 31.8
-                    },
-                    "uuid": "e39573cc-c246-400d-b19f-ebd784998393"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [3V3_DIG]의 C_3V3_2 위F.Cu",
-                    "pos": {
-                        "x": 25.72,
-                        "y": 29.5
-                    },
-                    "uuid": "e31d3c06-c975-4a10-bdd2-91674be29fec"
-                },
-                {
-                    "description": "패드 1 [3V3_DIG]의 R_LED3 위F.Cu",
-                    "pos": {
-                        "x": 25.49,
-                        "y": 25.0
-                    },
-                    "uuid": "49d72277-fa32-445d-9da5-c738bcc2b803"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [3V3_DIG]의 C_3V3_2 위F.Cu",
-                    "pos": {
-                        "x": 25.72,
-                        "y": 29.5
-                    },
-                    "uuid": "e31d3c06-c975-4a10-bdd2-91674be29fec"
-                },
-                {
-                    "description": "패드 1 [3V3_DIG]의 C_VDDA 위F.Cu",
-                    "pos": {
-                        "x": 30.72,
-                        "y": 29.6
-                    },
-                    "uuid": "139114f7-7d60-43fc-917d-1020784a62d6"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [3V3_DIG]의 R_NRST 위F.Cu",
-                    "pos": {
-                        "x": 30.69,
-                        "y": 24.0
-                    },
-                    "uuid": "d70f94e7-8ccb-4b86-9686-5501ce58d541"
-                },
-                {
-                    "description": "패드 1 [3V3_DIG]의 R_LED3 위F.Cu",
-                    "pos": {
-                        "x": 25.49,
-                        "y": 25.0
-                    },
-                    "uuid": "49d72277-fa32-445d-9da5-c738bcc2b803"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [3V3_DIG]의 C_MCU1 위F.Cu",
-                    "pos": {
-                        "x": 30.72,
-                        "y": 22.0
-                    },
-                    "uuid": "2763f807-a24b-42a8-9654-0cda599ef1ac"
-                },
-                {
-                    "description": "패드 1 [3V3_DIG]의 R_NRST 위F.Cu",
-                    "pos": {
-                        "x": 30.69,
-                        "y": 24.0
-                    },
-                    "uuid": "d70f94e7-8ccb-4b86-9686-5501ce58d541"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [3V3_DIG]의 C_MCU1 위F.Cu",
-                    "pos": {
-                        "x": 30.72,
-                        "y": 22.0
-                    },
-                    "uuid": "2763f807-a24b-42a8-9654-0cda599ef1ac"
-                },
-                {
-                    "description": "패드 1 [3V3_DIG]의 U_MCU 위F.Cu",
-                    "pos": {
-                        "x": 34.05,
-                        "y": 21.65
-                    },
-                    "uuid": "c98893b9-9ec8-4d7f-9866-71949a7baca5"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [3V3_DIG]의 C_VDDA2 위F.Cu",
-                    "pos": {
-                        "x": 30.72,
-                        "y": 31.4
-                    },
-                    "uuid": "fc0e18fc-26ea-4809-b073-84831c458fcd"
-                },
-                {
-                    "description": "패드 1 [3V3_DIG]의 C_VDDA 위F.Cu",
-                    "pos": {
-                        "x": 30.72,
-                        "y": 29.6
-                    },
-                    "uuid": "139114f7-7d60-43fc-917d-1020784a62d6"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [3V3_DIG]의 J_SWD_MCU 위F.Cu",
-                    "pos": {
-                        "x": 33.46,
-                        "y": 33.35
-                    },
-                    "uuid": "6cbf57b6-6304-42a9-ac40-9646f595a2b7"
-                },
-                {
-                    "description": "패드 1 [3V3_DIG]의 C_VDDA2 위F.Cu",
-                    "pos": {
-                        "x": 30.72,
-                        "y": 31.4
-                    },
-                    "uuid": "fc0e18fc-26ea-4809-b073-84831c458fcd"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [3V3_DIG]의 U_MCU 위F.Cu",
-                    "pos": {
-                        "x": 34.05,
-                        "y": 21.65
-                    },
-                    "uuid": "c98893b9-9ec8-4d7f-9866-71949a7baca5"
-                },
-                {
-                    "description": "패드 1 [3V3_DIG]의 R_PU3 위F.Cu",
-                    "pos": {
-                        "x": 37.49,
-                        "y": 11.4
-                    },
-                    "uuid": "3efec3ac-8cf4-4e54-8227-d68948d225a3"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [3V3_DIG]의 R_SWD_PU 위F.Cu",
-                    "pos": {
-                        "x": 41.49,
-                        "y": 30.8
-                    },
-                    "uuid": "59dd4bb9-0e8c-4ac5-a1a2-4c0fe5440ba1"
-                },
-                {
-                    "description": "패드 5 [3V3_DIG]의 D_SWD_ESD 위F.Cu",
-                    "pos": {
-                        "x": 43.1375,
-                        "y": 33.4
-                    },
-                    "uuid": "ebcfff2c-f995-4829-92a8-8437f885bb7b"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [3V3_DIG]의 R_SWD_PU 위F.Cu",
-                    "pos": {
-                        "x": 41.49,
-                        "y": 30.8
-                    },
-                    "uuid": "59dd4bb9-0e8c-4ac5-a1a2-4c0fe5440ba1"
-                },
-                {
-                    "description": "패드 1 [3V3_DIG]의 J_SWD_MCU 위F.Cu",
-                    "pos": {
-                        "x": 33.46,
-                        "y": 33.35
-                    },
-                    "uuid": "6cbf57b6-6304-42a9-ac40-9646f595a2b7"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [3V3_DIG]의 C_485 위F.Cu",
-                    "pos": {
-                        "x": 42.72,
-                        "y": 22.5
-                    },
-                    "uuid": "603e55d3-dbe2-48f4-a24c-9b0b6a2b9488"
-                },
-                {
-                    "description": "패드 1 [3V3_DIG]의 R_SWD_PU 위F.Cu",
-                    "pos": {
-                        "x": 41.49,
-                        "y": 30.8
-                    },
-                    "uuid": "59dd4bb9-0e8c-4ac5-a1a2-4c0fe5440ba1"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 8 [3V3_DIG]의 U_RS485 위F.Cu",
-                    "pos": {
-                        "x": 51.475,
-                        "y": 21.595
-                    },
-                    "uuid": "8776b9ff-cb41-42b6-9df8-a747a8a7b6e1"
-                },
-                {
-                    "description": "패드 1 [3V3_DIG]의 C_485 위F.Cu",
-                    "pos": {
-                        "x": 42.72,
-                        "y": 22.5
-                    },
-                    "uuid": "603e55d3-dbe2-48f4-a24c-9b0b6a2b9488"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [3V3_DIG]의 R_PU4 위F.Cu",
-                    "pos": {
-                        "x": 51.49,
-                        "y": 11.4
-                    },
-                    "uuid": "75ec671f-ea2f-47b5-bf82-2a37b19a055b"
-                },
-                {
-                    "description": "패드 8 [3V3_DIG]의 U_RS485 위F.Cu",
-                    "pos": {
-                        "x": 51.475,
-                        "y": 21.595
-                    },
-                    "uuid": "8776b9ff-cb41-42b6-9df8-a747a8a7b6e1"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [3V3_DIG]의 R_485_PU 위F.Cu",
-                    "pos": {
-                        "x": 54.69,
-                        "y": 22.8
-                    },
-                    "uuid": "71e4e5f0-43dc-4daf-aa96-3960d958ef2b"
-                },
-                {
-                    "description": "패드 8 [3V3_DIG]의 U_RS485 위F.Cu",
-                    "pos": {
-                        "x": 51.475,
-                        "y": 21.595
-                    },
-                    "uuid": "8776b9ff-cb41-42b6-9df8-a747a8a7b6e1"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 2 [LED_A_1]의 R_LED1 위F.Cu",
-                    "pos": {
-                        "x": 10.51,
-                        "y": 25.0
-                    },
-                    "uuid": "fe6914f8-13d2-484d-92c0-87a4ee0b2dfc"
-                },
-                {
-                    "description": "패드 2 [LED_A_1]의 D_LED_PWR 위F.Cu",
-                    "pos": {
-                        "x": 10.7875,
-                        "y": 22.8
-                    },
-                    "uuid": "1ed4c990-f11a-46b6-832a-ddf7c7a12e3f"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 2 [BTN_WALK_R]의 R_PU2 위F.Cu",
-                    "pos": {
-                        "x": 24.51,
-                        "y": 11.4
-                    },
-                    "uuid": "b925848d-a1d6-4c45-b029-cc9caedf4150"
-                },
-                {
-                    "description": "패드 1 [BTN_WALK_R]의 C_DB2 위F.Cu",
-                    "pos": {
-                        "x": 23.52,
-                        "y": 13.2
-                    },
-                    "uuid": "f07344db-494d-4354-9e55-e208ff38e819"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 2 [BTN_WALK_R]의 R_PU2 위F.Cu",
-                    "pos": {
-                        "x": 24.51,
-                        "y": 11.4
-                    },
-                    "uuid": "b925848d-a1d6-4c45-b029-cc9caedf4150"
-                },
-                {
-                    "description": "패드 1 [BTN_WALK_R]의 SW_WALK 위F.Cu",
-                    "pos": {
-                        "x": 24.3,
-                        "y": 6.8
-                    },
-                    "uuid": "508ad0fb-ce21-45e1-99de-35a23674948b"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [BTN_WALK_R]의 R_SR2 위F.Cu",
-                    "pos": {
-                        "x": 27.49,
-                        "y": 11.4
-                    },
-                    "uuid": "2046ccec-3b10-44b6-8f1c-e4a94a6c0051"
-                },
-                {
-                    "description": "패드 2 [BTN_WALK_R]의 R_PU2 위F.Cu",
-                    "pos": {
-                        "x": 24.51,
-                        "y": 11.4
-                    },
-                    "uuid": "b925848d-a1d6-4c45-b029-cc9caedf4150"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [BTN_WALK_R]의 D_ESD2 위F.Cu",
-                    "pos": {
-                        "x": 28.0,
-                        "y": 16.85
-                    },
-                    "uuid": "32a4a559-4856-4cdc-991a-f57104aca7a2"
-                },
-                {
-                    "description": "패드 1 [BTN_WALK_R]의 R_SR2 위F.Cu",
-                    "pos": {
-                        "x": 27.49,
-                        "y": 11.4
-                    },
-                    "uuid": "2046ccec-3b10-44b6-8f1c-e4a94a6c0051"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 2 [LED_A_3]의 R_LED3 위F.Cu",
-                    "pos": {
-                        "x": 26.51,
-                        "y": 25.0
-                    },
-                    "uuid": "e221fe30-7d2d-43b7-a8f2-462a62a80513"
-                },
-                {
-                    "description": "패드 2 [LED_A_3]의 D_LED_WARN 위F.Cu",
-                    "pos": {
-                        "x": 26.7875,
-                        "y": 22.8
-                    },
-                    "uuid": "24b669b1-3c20-4fcd-af75-024a6c6f97ae"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 2 [LED_A_2]의 R_LED2 위F.Cu",
-                    "pos": {
-                        "x": 18.51,
-                        "y": 25.0
-                    },
-                    "uuid": "427229ea-1514-47bb-904b-4d6caed9ad11"
-                },
-                {
-                    "description": "패드 2 [LED_A_2]의 D_LED_MODE 위F.Cu",
-                    "pos": {
-                        "x": 18.7875,
-                        "y": 22.8
-                    },
-                    "uuid": "3c4fa6b7-8de7-4082-ac03-e0a38744ab1c"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 2 [BTN_SIT_R]의 R_PU3 위F.Cu",
-                    "pos": {
-                        "x": 38.51,
-                        "y": 11.4
-                    },
-                    "uuid": "7178247e-8f77-4a74-b260-ebd07b5f1ddb"
-                },
-                {
-                    "description": "패드 1 [BTN_SIT_R]의 C_DB3 위F.Cu",
-                    "pos": {
-                        "x": 37.52,
-                        "y": 13.2
-                    },
-                    "uuid": "55c1d4b6-a95f-4961-8a04-ccb2eeaa1aef"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 2 [BTN_SIT_R]의 R_PU3 위F.Cu",
-                    "pos": {
-                        "x": 38.51,
-                        "y": 11.4
-                    },
-                    "uuid": "7178247e-8f77-4a74-b260-ebd07b5f1ddb"
-                },
-                {
-                    "description": "패드 1 [BTN_SIT_R]의 SW_SIT 위F.Cu",
-                    "pos": {
-                        "x": 38.3,
-                        "y": 6.8
-                    },
-                    "uuid": "99e82657-6daf-49d0-8270-8ff64597d550"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [BTN_SIT_R]의 R_SR3 위F.Cu",
-                    "pos": {
-                        "x": 41.49,
-                        "y": 11.4
-                    },
-                    "uuid": "41dd3a9d-c9fa-4b5d-b2c8-c42ce43aa11c"
-                },
-                {
-                    "description": "패드 2 [BTN_SIT_R]의 R_PU3 위F.Cu",
-                    "pos": {
-                        "x": 38.51,
-                        "y": 11.4
-                    },
-                    "uuid": "7178247e-8f77-4a74-b260-ebd07b5f1ddb"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [BTN_SIT_R]의 D_ESD3 위F.Cu",
-                    "pos": {
-                        "x": 42.0,
-                        "y": 16.85
-                    },
-                    "uuid": "8cc85d14-866f-45ef-bdd1-a4ea8375486a"
-                },
-                {
-                    "description": "패드 1 [BTN_SIT_R]의 R_SR3 위F.Cu",
-                    "pos": {
-                        "x": 41.49,
-                        "y": 11.4
-                    },
-                    "uuid": "41dd3a9d-c9fa-4b5d-b2c8-c42ce43aa11c"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [5V_IN]의 D_PWR_TVS 위F.Cu",
-                    "pos": {
-                        "x": 5.8,
-                        "y": 27.0
-                    },
-                    "uuid": "ed479d06-f511-490d-97c2-13a3d409d05e"
-                },
-                {
-                    "description": "패드 1 [5V_IN]의 C_5V_IN 위F.Cu",
-                    "pos": {
-                        "x": 12.2,
-                        "y": 30.275
-                    },
-                    "uuid": "30131b52-6f89-49b4-bac0-301af88193bf"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [5V_IN]의 C_5V_IN 위F.Cu",
-                    "pos": {
-                        "x": 12.2,
-                        "y": 30.275
-                    },
-                    "uuid": "30131b52-6f89-49b4-bac0-301af88193bf"
-                },
-                {
-                    "description": "패드 3 [5V_IN]의 U_3V3 위F.Cu",
-                    "pos": {
-                        "x": 15.3625,
-                        "y": 30.45
-                    },
-                    "uuid": "53d5a953-cc02-4953-a77d-2f4afa5ee547"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 3 [5V_IN]의 U_3V3 위F.Cu",
-                    "pos": {
-                        "x": 15.3625,
-                        "y": 30.45
-                    },
-                    "uuid": "53d5a953-cc02-4953-a77d-2f4afa5ee547"
-                },
-                {
-                    "description": "패드 1 [5V_IN]의 U_3V3 위F.Cu",
-                    "pos": {
-                        "x": 15.3625,
-                        "y": 28.55
-                    },
-                    "uuid": "4079df83-679b-4210-aeef-ba4e21d28724"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 3 [5V_IN]의 U_3V3 위F.Cu",
-                    "pos": {
-                        "x": 15.3625,
-                        "y": 30.45
-                    },
-                    "uuid": "53d5a953-cc02-4953-a77d-2f4afa5ee547"
-                },
-                {
-                    "description": "패드 1 [5V_IN]의 J_UI 위F.Cu",
-                    "pos": {
-                        "x": 47.125,
-                        "y": 30.15
-                    },
-                    "uuid": "abeebe18-d1de-44dc-95bf-4f5751b62d10"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
                     "description": "패드 6 [RS485_A]의 U_RS485 위F.Cu",
                     "pos": {
                         "x": 51.475,
                         "y": 24.135
                     },
-                    "uuid": "4f41de1d-a452-4f05-af65-56bc3c66c498"
+                    "uuid": "b6192596-37c6-4d7b-ad45-8997e92f823d"
                 },
                 {
                     "description": "패드 2 [RS485_A]의 R_485_PU 위F.Cu",
@@ -878,7 +50,7 @@
                         "x": 55.71,
                         "y": 22.8
                     },
-                    "uuid": "e7f0e5a8-7fbf-4996-b5b8-bef94ca82381"
+                    "uuid": "2802633b-6897-46d1-b5f0-c8712d64a04a"
                 }
             ],
             "severity": "error",
@@ -893,7 +65,7 @@
                         "x": 51.475,
                         "y": 24.135
                     },
-                    "uuid": "4f41de1d-a452-4f05-af65-56bc3c66c498"
+                    "uuid": "b6192596-37c6-4d7b-ad45-8997e92f823d"
                 },
                 {
                     "description": "패드 3 [RS485_A]의 J_UI 위F.Cu",
@@ -901,7 +73,7 @@
                         "x": 49.625,
                         "y": 30.15
                     },
-                    "uuid": "a6dd8c8c-d0f3-480e-a387-35e841852297"
+                    "uuid": "bf8bc07c-11fc-4ea8-8b39-9ff995fce3c6"
                 }
             ],
             "severity": "error",
@@ -916,7 +88,7 @@
                         "x": 55.71,
                         "y": 22.8
                     },
-                    "uuid": "e7f0e5a8-7fbf-4996-b5b8-bef94ca82381"
+                    "uuid": "2802633b-6897-46d1-b5f0-c8712d64a04a"
                 },
                 {
                     "description": "패드 1 [RS485_A]의 R_485_T 위F.Cu",
@@ -924,7 +96,7 @@
                         "x": 54.69,
                         "y": 21.0
                     },
-                    "uuid": "a6e1e44d-2ebe-41f9-8870-0af4798e73e6"
+                    "uuid": "595a2121-5528-4327-b1cb-9630c9f464a3"
                 }
             ],
             "severity": "error",
@@ -939,7 +111,7 @@
                         "x": 55.71,
                         "y": 22.8
                     },
-                    "uuid": "e7f0e5a8-7fbf-4996-b5b8-bef94ca82381"
+                    "uuid": "2802633b-6897-46d1-b5f0-c8712d64a04a"
                 },
                 {
                     "description": "패드 1 [RS485_A]의 D_485_ESD 위F.Cu",
@@ -947,7 +119,7 @@
                         "x": 58.8625,
                         "y": 27.55
                     },
-                    "uuid": "f4e99c28-fae4-4901-aad5-576a76660e1b"
+                    "uuid": "095f807c-15d3-4d8a-abb1-f032e9f2c8ef"
                 }
             ],
             "severity": "error",
@@ -962,7 +134,7 @@
                         "x": 50.875,
                         "y": 30.15
                     },
-                    "uuid": "d1b22fd2-e7c4-4361-b7c1-134bc37d2d6e"
+                    "uuid": "b34d2a0d-4a54-4e86-b6b8-bb4a0945cc91"
                 },
                 {
                     "description": "패드 1 [RS485_B]의 R_485_PD 위F.Cu",
@@ -970,7 +142,7 @@
                         "x": 54.69,
                         "y": 24.6
                     },
-                    "uuid": "0815df68-83cd-4e5d-ab7e-c9b3caa1ed5e"
+                    "uuid": "9add4cdc-0cda-4720-a50f-43f3ea678231"
                 }
             ],
             "severity": "error",
@@ -985,7 +157,7 @@
                         "x": 51.475,
                         "y": 22.865
                     },
-                    "uuid": "6dbb2b15-a12f-4010-bd29-72b17ce28e23"
+                    "uuid": "f231040f-adb4-4e0e-8e23-0cf6cc6f6e9e"
                 },
                 {
                     "description": "패드 1 [RS485_B]의 R_485_PD 위F.Cu",
@@ -993,7 +165,7 @@
                         "x": 54.69,
                         "y": 24.6
                     },
-                    "uuid": "0815df68-83cd-4e5d-ab7e-c9b3caa1ed5e"
+                    "uuid": "9add4cdc-0cda-4720-a50f-43f3ea678231"
                 }
             ],
             "severity": "error",
@@ -1008,7 +180,7 @@
                         "x": 54.69,
                         "y": 24.6
                     },
-                    "uuid": "0815df68-83cd-4e5d-ab7e-c9b3caa1ed5e"
+                    "uuid": "9add4cdc-0cda-4720-a50f-43f3ea678231"
                 },
                 {
                     "description": "패드 2 [RS485_B]의 R_485_T 위F.Cu",
@@ -1016,7 +188,7 @@
                         "x": 55.71,
                         "y": 21.0
                     },
-                    "uuid": "7e95a67f-c85a-48e0-9e9e-1bae9f46c0cd"
+                    "uuid": "8afa5c94-4b85-4529-91e2-99dec0ff0c83"
                 }
             ],
             "severity": "error",
@@ -1031,7 +203,7 @@
                         "x": 54.69,
                         "y": 24.6
                     },
-                    "uuid": "0815df68-83cd-4e5d-ab7e-c9b3caa1ed5e"
+                    "uuid": "9add4cdc-0cda-4720-a50f-43f3ea678231"
                 },
                 {
                     "description": "패드 2 [RS485_B]의 D_485_ESD 위F.Cu",
@@ -1039,7 +211,7 @@
                         "x": 58.8625,
                         "y": 29.45
                     },
-                    "uuid": "7876abc5-d305-4c15-9b5e-239b74b25a5c"
+                    "uuid": "7ba50f8c-9c9f-46d1-a58d-f1be9177e502"
                 }
             ],
             "severity": "error",
@@ -1049,20 +221,319 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "패드 2 [SWDIO_HDR]의 J_SWD_MCU 위F.Cu",
+                    "description": "패드 1 [3V3_DIG]의 R_PU1 위F.Cu",
+                    "pos": {
+                        "x": 9.49,
+                        "y": 11.4
+                    },
+                    "uuid": "42a66884-afff-41ff-b93f-23fa98686c6e"
+                },
+                {
+                    "description": "패드 1 [3V3_DIG]의 R_LED1 위F.Cu",
+                    "pos": {
+                        "x": 9.49,
+                        "y": 25.0
+                    },
+                    "uuid": "e9291860-dd24-4d62-953d-780c087266e5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [3V3_DIG]의 R_LED2 위F.Cu",
+                    "pos": {
+                        "x": 17.49,
+                        "y": 25.0
+                    },
+                    "uuid": "24bccdef-57c3-4fd1-92ae-3953f877d1a3"
+                },
+                {
+                    "description": "패드 5 [3V3_DIG]의 U_3V3 위F.Cu",
+                    "pos": {
+                        "x": 17.6375,
+                        "y": 28.55
+                    },
+                    "uuid": "5745cd02-d460-456b-ae99-ca44ddb2639d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [3V3_DIG]의 R_LED2 위F.Cu",
+                    "pos": {
+                        "x": 17.49,
+                        "y": 25.0
+                    },
+                    "uuid": "24bccdef-57c3-4fd1-92ae-3953f877d1a3"
+                },
+                {
+                    "description": "패드 1 [3V3_DIG]의 R_LED1 위F.Cu",
+                    "pos": {
+                        "x": 9.49,
+                        "y": 25.0
+                    },
+                    "uuid": "e9291860-dd24-4d62-953d-780c087266e5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 5 [3V3_DIG]의 U_3V3 위F.Cu",
+                    "pos": {
+                        "x": 17.6375,
+                        "y": 28.55
+                    },
+                    "uuid": "5745cd02-d460-456b-ae99-ca44ddb2639d"
+                },
+                {
+                    "description": "패드 1 [3V3_DIG]의 C_3V3_1 위F.Cu",
+                    "pos": {
+                        "x": 20.55,
+                        "y": 29.5
+                    },
+                    "uuid": "b13722b4-ceeb-49b5-88b9-e6000b918cc6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [3V3_DIG]의 C_3V3_1 위F.Cu",
+                    "pos": {
+                        "x": 20.55,
+                        "y": 29.5
+                    },
+                    "uuid": "b13722b4-ceeb-49b5-88b9-e6000b918cc6"
+                },
+                {
+                    "description": "패드 1 [3V3_DIG]의 C_3V3_2 위F.Cu",
+                    "pos": {
+                        "x": 25.72,
+                        "y": 29.5
+                    },
+                    "uuid": "5271eedf-0879-4477-98f1-ffa19792ab55"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [3V3_DIG]의 R_PU2 위F.Cu",
+                    "pos": {
+                        "x": 23.49,
+                        "y": 11.4
+                    },
+                    "uuid": "d094b03f-3340-4f99-a087-99a9ed7d465e"
+                },
+                {
+                    "description": "패드 1 [3V3_DIG]의 C_MCU1 위F.Cu",
+                    "pos": {
+                        "x": 30.72,
+                        "y": 22.0
+                    },
+                    "uuid": "f17ef799-439e-477a-8df0-2ef371b1b116"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [3V3_DIG]의 C_MCU_BULK 위F.Cu",
+                    "pos": {
+                        "x": 25.425,
+                        "y": 31.8
+                    },
+                    "uuid": "2fc26e93-9287-4deb-8797-40373d482fe3"
+                },
+                {
+                    "description": "패드 1 [3V3_DIG]의 C_3V3_2 위F.Cu",
+                    "pos": {
+                        "x": 25.72,
+                        "y": 29.5
+                    },
+                    "uuid": "5271eedf-0879-4477-98f1-ffa19792ab55"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [3V3_DIG]의 R_LED3 위F.Cu",
+                    "pos": {
+                        "x": 25.49,
+                        "y": 25.0
+                    },
+                    "uuid": "1d582454-f89c-48ee-a17c-b8ed15294b8e"
+                },
+                {
+                    "description": "패드 1 [3V3_DIG]의 R_NRST 위F.Cu",
+                    "pos": {
+                        "x": 30.69,
+                        "y": 24.0
+                    },
+                    "uuid": "49caecd7-6b48-4bbb-9a86-564b594af1d2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [3V3_DIG]의 C_3V3_2 위F.Cu",
+                    "pos": {
+                        "x": 25.72,
+                        "y": 29.5
+                    },
+                    "uuid": "5271eedf-0879-4477-98f1-ffa19792ab55"
+                },
+                {
+                    "description": "패드 1 [3V3_DIG]의 R_LED3 위F.Cu",
+                    "pos": {
+                        "x": 25.49,
+                        "y": 25.0
+                    },
+                    "uuid": "1d582454-f89c-48ee-a17c-b8ed15294b8e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [3V3_DIG]의 C_3V3_2 위F.Cu",
+                    "pos": {
+                        "x": 25.72,
+                        "y": 29.5
+                    },
+                    "uuid": "5271eedf-0879-4477-98f1-ffa19792ab55"
+                },
+                {
+                    "description": "패드 1 [3V3_DIG]의 C_VDDA 위F.Cu",
+                    "pos": {
+                        "x": 30.72,
+                        "y": 29.6
+                    },
+                    "uuid": "fa048679-9f9f-4228-8ee7-d4aad6847691"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [3V3_DIG]의 C_MCU1 위F.Cu",
+                    "pos": {
+                        "x": 30.72,
+                        "y": 22.0
+                    },
+                    "uuid": "f17ef799-439e-477a-8df0-2ef371b1b116"
+                },
+                {
+                    "description": "패드 1 [3V3_DIG]의 R_NRST 위F.Cu",
+                    "pos": {
+                        "x": 30.69,
+                        "y": 24.0
+                    },
+                    "uuid": "49caecd7-6b48-4bbb-9a86-564b594af1d2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [3V3_DIG]의 C_MCU1 위F.Cu",
+                    "pos": {
+                        "x": 30.72,
+                        "y": 22.0
+                    },
+                    "uuid": "f17ef799-439e-477a-8df0-2ef371b1b116"
+                },
+                {
+                    "description": "패드 3 [3V3_DIG]의 U_MCU 위F.Cu",
+                    "pos": {
+                        "x": 34.05,
+                        "y": 22.55
+                    },
+                    "uuid": "d7baf70d-f0fd-4b3d-b305-90ffe5390937"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [3V3_DIG]의 C_VDDA2 위F.Cu",
+                    "pos": {
+                        "x": 30.72,
+                        "y": 31.4
+                    },
+                    "uuid": "97b7b06d-2687-40ae-94bf-34c15b377f20"
+                },
+                {
+                    "description": "패드 1 [3V3_DIG]의 C_VDDA 위F.Cu",
+                    "pos": {
+                        "x": 30.72,
+                        "y": 29.6
+                    },
+                    "uuid": "fa048679-9f9f-4228-8ee7-d4aad6847691"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [3V3_DIG]의 C_VDDA2 위F.Cu",
+                    "pos": {
+                        "x": 30.72,
+                        "y": 31.4
+                    },
+                    "uuid": "97b7b06d-2687-40ae-94bf-34c15b377f20"
+                },
+                {
+                    "description": "패드 1 [3V3_DIG]의 J_SWD_MCU 위F.Cu",
                     "pos": {
                         "x": 33.46,
-                        "y": 29.45
+                        "y": 33.35
                     },
-                    "uuid": "6d610077-67c1-4e69-8d3b-5c47e26259d8"
-                },
-                {
-                    "description": "패드 1 [SWDIO_HDR]의 D_SWD_ESD 위F.Cu",
-                    "pos": {
-                        "x": 40.8625,
-                        "y": 32.45
-                    },
-                    "uuid": "0fd87db0-c955-4f8e-a10e-fea390345657"
+                    "uuid": "34692238-5715-440f-a501-ff98039bb148"
                 }
             ],
             "severity": "error",
@@ -1072,20 +543,181 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "패드 1 [SWDIO_HDR]의 D_SWD_ESD 위F.Cu",
+                    "description": "패드 3 [3V3_DIG]의 U_MCU 위F.Cu",
                     "pos": {
-                        "x": 40.8625,
-                        "y": 32.45
+                        "x": 34.05,
+                        "y": 22.55
                     },
-                    "uuid": "0fd87db0-c955-4f8e-a10e-fea390345657"
+                    "uuid": "d7baf70d-f0fd-4b3d-b305-90ffe5390937"
                 },
                 {
-                    "description": "패드 1 [SWDIO_HDR]의 R_SWDIO 위F.Cu",
+                    "description": "패드 1 [3V3_DIG]의 R_PU3 위F.Cu",
+                    "pos": {
+                        "x": 37.49,
+                        "y": 11.4
+                    },
+                    "uuid": "46041178-c6f4-4f70-b32c-a06d36bef44b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [3V3_DIG]의 R_SWD_PU 위F.Cu",
                     "pos": {
                         "x": 41.49,
-                        "y": 27.2
+                        "y": 30.8
                     },
-                    "uuid": "6930573f-7e93-432c-a3dd-d1e5a92ffda0"
+                    "uuid": "719713ad-a7d1-4c75-9cd0-edd4e80fe7aa"
+                },
+                {
+                    "description": "패드 1 [3V3_DIG]의 J_SWD_MCU 위F.Cu",
+                    "pos": {
+                        "x": 33.46,
+                        "y": 33.35
+                    },
+                    "uuid": "34692238-5715-440f-a501-ff98039bb148"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [3V3_DIG]의 C_485 위F.Cu",
+                    "pos": {
+                        "x": 42.72,
+                        "y": 22.5
+                    },
+                    "uuid": "ffdb5cd8-ced9-4431-9fc6-74f42e7af4c0"
+                },
+                {
+                    "description": "패드 1 [3V3_DIG]의 R_SWD_PU 위F.Cu",
+                    "pos": {
+                        "x": 41.49,
+                        "y": 30.8
+                    },
+                    "uuid": "719713ad-a7d1-4c75-9cd0-edd4e80fe7aa"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 5 [3V3_DIG]의 D_SWD_ESD 위F.Cu",
+                    "pos": {
+                        "x": 43.1375,
+                        "y": 33.4
+                    },
+                    "uuid": "99a69c4a-6a67-469f-8018-80d7525d88bf"
+                },
+                {
+                    "description": "패드 1 [3V3_DIG]의 R_SWD_PU 위F.Cu",
+                    "pos": {
+                        "x": 41.49,
+                        "y": 30.8
+                    },
+                    "uuid": "719713ad-a7d1-4c75-9cd0-edd4e80fe7aa"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 8 [3V3_DIG]의 U_RS485 위F.Cu",
+                    "pos": {
+                        "x": 51.475,
+                        "y": 21.595
+                    },
+                    "uuid": "d9d37074-5d65-42fd-8cc5-9f704e26fd11"
+                },
+                {
+                    "description": "패드 1 [3V3_DIG]의 C_485 위F.Cu",
+                    "pos": {
+                        "x": 42.72,
+                        "y": 22.5
+                    },
+                    "uuid": "ffdb5cd8-ced9-4431-9fc6-74f42e7af4c0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 8 [3V3_DIG]의 U_RS485 위F.Cu",
+                    "pos": {
+                        "x": 51.475,
+                        "y": 21.595
+                    },
+                    "uuid": "d9d37074-5d65-42fd-8cc5-9f704e26fd11"
+                },
+                {
+                    "description": "패드 1 [3V3_DIG]의 R_PU4 위F.Cu",
+                    "pos": {
+                        "x": 51.49,
+                        "y": 11.4
+                    },
+                    "uuid": "5f68527a-b2c5-4906-baa5-18cddb792846"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [3V3_DIG]의 R_485_PU 위F.Cu",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 22.8
+                    },
+                    "uuid": "fd0c159b-8771-4e28-80da-e37c9d9eb336"
+                },
+                {
+                    "description": "패드 8 [3V3_DIG]의 U_RS485 위F.Cu",
+                    "pos": {
+                        "x": 51.475,
+                        "y": 21.595
+                    },
+                    "uuid": "d9d37074-5d65-42fd-8cc5-9f704e26fd11"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 2 [LED_A_1]의 R_LED1 위F.Cu",
+                    "pos": {
+                        "x": 10.51,
+                        "y": 25.0
+                    },
+                    "uuid": "71687ad5-d15d-409a-a036-492ef06d9314"
+                },
+                {
+                    "description": "패드 2 [LED_A_1]의 D_LED_PWR 위F.Cu",
+                    "pos": {
+                        "x": 10.7875,
+                        "y": 22.8
+                    },
+                    "uuid": "f2a5a745-0745-4721-96ca-753c8bc98d2d"
                 }
             ],
             "severity": "error",
@@ -1100,7 +732,7 @@
                         "x": 40.8625,
                         "y": 34.35
                     },
-                    "uuid": "97e1e12a-04d6-4a12-bf9f-6b026a651b4f"
+                    "uuid": "4f350899-12f1-4fe3-ad77-89c01f9d4c1d"
                 },
                 {
                     "description": "패드 1 [SWCLK_HDR]의 R_SWCLK 위F.Cu",
@@ -1108,7 +740,7 @@
                         "x": 41.49,
                         "y": 29.0
                     },
-                    "uuid": "c016dbc3-e77e-4ff2-b938-31f9fb7767ab"
+                    "uuid": "7daedec6-397d-49b7-baa3-0bedbb73475b"
                 }
             ],
             "severity": "error",
@@ -1123,7 +755,7 @@
                         "x": 41.49,
                         "y": 29.0
                     },
-                    "uuid": "c016dbc3-e77e-4ff2-b938-31f9fb7767ab"
+                    "uuid": "7daedec6-397d-49b7-baa3-0bedbb73475b"
                 },
                 {
                     "description": "패드 4 [SWCLK_HDR]의 J_SWD_MCU 위F.Cu",
@@ -1131,122 +763,7 @@
                         "x": 34.73,
                         "y": 29.45
                     },
-                    "uuid": "5b8afd45-b85a-4d78-8499-f37e550e6fa9"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 2 [NRST]의 R_NRST 위F.Cu",
-                    "pos": {
-                        "x": 31.71,
-                        "y": 24.0
-                    },
-                    "uuid": "b75731e3-2528-42b0-92ee-ff05fcc7dd79"
-                },
-                {
-                    "description": "패드 1 [NRST]의 C_NRST 위F.Cu",
-                    "pos": {
-                        "x": 30.72,
-                        "y": 25.8
-                    },
-                    "uuid": "8fadceed-e281-4928-98da-3bf2af43e499"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 5 [NRST]의 U_MCU 위F.Cu",
-                    "pos": {
-                        "x": 34.05,
-                        "y": 23.45
-                    },
-                    "uuid": "467f488d-ec50-4696-b048-4f0f300b3f35"
-                },
-                {
-                    "description": "패드 2 [NRST]의 R_NRST 위F.Cu",
-                    "pos": {
-                        "x": 31.71,
-                        "y": 24.0
-                    },
-                    "uuid": "b75731e3-2528-42b0-92ee-ff05fcc7dd79"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 5 [NRST]의 U_MCU 위F.Cu",
-                    "pos": {
-                        "x": 34.05,
-                        "y": 23.45
-                    },
-                    "uuid": "467f488d-ec50-4696-b048-4f0f300b3f35"
-                },
-                {
-                    "description": "패드 10 [NRST]의 J_SWD_MCU 위F.Cu",
-                    "pos": {
-                        "x": 38.54,
-                        "y": 29.45
-                    },
-                    "uuid": "1e5d74b0-4996-4bb8-8f4a-37df67e7bb4f"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 10 [NRST]의 J_SWD_MCU 위F.Cu",
-                    "pos": {
-                        "x": 38.54,
-                        "y": 29.45
-                    },
-                    "uuid": "1e5d74b0-4996-4bb8-8f4a-37df67e7bb4f"
-                },
-                {
-                    "description": "패드 6 [NRST]의 D_SWD_ESD 위F.Cu",
-                    "pos": {
-                        "x": 43.1375,
-                        "y": 32.45
-                    },
-                    "uuid": "61361819-06db-445b-9e68-5fb3f03296f1"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 4 [NRST]의 D_SWD_ESD 위F.Cu",
-                    "pos": {
-                        "x": 43.1375,
-                        "y": 34.35
-                    },
-                    "uuid": "a2e45c93-ab5f-48c6-bab4-3e466adc2cda"
-                },
-                {
-                    "description": "패드 6 [NRST]의 D_SWD_ESD 위F.Cu",
-                    "pos": {
-                        "x": 43.1375,
-                        "y": 32.45
-                    },
-                    "uuid": "61361819-06db-445b-9e68-5fb3f03296f1"
+                    "uuid": "df3fb53f-9844-4007-9738-23e2769b68ca"
                 }
             ],
             "severity": "error",
@@ -1261,7 +778,7 @@
                         "x": 37.95,
                         "y": 21.65
                     },
-                    "uuid": "802f9e1b-8aa7-4483-b403-ac717aa3aa4e"
+                    "uuid": "bcb2052f-5085-41ec-8fd3-326b3d860199"
                 },
                 {
                     "description": "패드 1 [SWCLK_BOOT0]의 R_BOOT0 위F.Cu",
@@ -1269,7 +786,7 @@
                         "x": 30.69,
                         "y": 27.6
                     },
-                    "uuid": "8d2b344e-ccc7-4afa-b43a-209d7de45413"
+                    "uuid": "83f12823-636b-4083-92ab-9bf62d93949d"
                 }
             ],
             "severity": "error",
@@ -1284,7 +801,7 @@
                         "x": 42.51,
                         "y": 29.0
                     },
-                    "uuid": "bd2ded76-bab8-4211-a147-ce806ff9ada6"
+                    "uuid": "5477962d-2f23-4d8f-b543-15faf69d1346"
                 },
                 {
                     "description": "패드 21 [SWCLK_BOOT0]의 U_MCU 위F.Cu",
@@ -1292,7 +809,7 @@
                         "x": 37.95,
                         "y": 21.65
                     },
-                    "uuid": "802f9e1b-8aa7-4483-b403-ac717aa3aa4e"
+                    "uuid": "bcb2052f-5085-41ec-8fd3-326b3d860199"
                 }
             ],
             "severity": "error",
@@ -1302,43 +819,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "패드 2 [BTN_WALK]의 R_SR2 위F.Cu",
+                    "description": "패드 2 [BTN_SIT_R]의 R_PU3 위F.Cu",
                     "pos": {
-                        "x": 28.51,
+                        "x": 38.51,
                         "y": 11.4
                     },
-                    "uuid": "9c238e74-1286-4349-8c2e-c6274e3d6416"
+                    "uuid": "1e736248-26e1-4ee6-ad60-65c1886ecf88"
                 },
                 {
-                    "description": "패드 7 [BTN_WALK]의 U_MCU 위F.Cu",
+                    "description": "패드 1 [BTN_SIT_R]의 C_DB3 위F.Cu",
                     "pos": {
-                        "x": 34.05,
-                        "y": 24.35
-                    },
-                    "uuid": "7ab43458-23ea-4fa4-823a-b571222b4b77"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 2 [BTN_PAUSE_R]의 R_PU4 위F.Cu",
-                    "pos": {
-                        "x": 52.51,
-                        "y": 11.4
-                    },
-                    "uuid": "195806d8-ce64-42fc-ba57-15fbdda61bd5"
-                },
-                {
-                    "description": "패드 1 [BTN_PAUSE_R]의 C_DB4 위F.Cu",
-                    "pos": {
-                        "x": 51.52,
+                        "x": 37.52,
                         "y": 13.2
                     },
-                    "uuid": "9a6dfbdc-afea-4f26-97e8-21c13c3bbb0d"
+                    "uuid": "1814f442-7061-46e3-b0df-3ed2f6447e9b"
                 }
             ],
             "severity": "error",
@@ -1348,20 +842,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "패드 2 [BTN_PAUSE_R]의 R_PU4 위F.Cu",
+                    "description": "패드 2 [BTN_SIT_R]의 R_PU3 위F.Cu",
                     "pos": {
-                        "x": 52.51,
+                        "x": 38.51,
                         "y": 11.4
                     },
-                    "uuid": "195806d8-ce64-42fc-ba57-15fbdda61bd5"
+                    "uuid": "1e736248-26e1-4ee6-ad60-65c1886ecf88"
                 },
                 {
-                    "description": "패드 1 [BTN_PAUSE_R]의 SW_PAUSE 위F.Cu",
+                    "description": "패드 1 [BTN_SIT_R]의 SW_SIT 위F.Cu",
                     "pos": {
-                        "x": 52.3,
+                        "x": 38.3,
                         "y": 6.8
                     },
-                    "uuid": "439e5188-154d-4d54-870c-45d0cd3536d3"
+                    "uuid": "e375aa04-78d4-4d1a-bc8e-8995320c3d88"
                 }
             ],
             "severity": "error",
@@ -1371,20 +865,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "패드 1 [BTN_PAUSE_R]의 R_SR4 위F.Cu",
+                    "description": "패드 1 [BTN_SIT_R]의 R_SR3 위F.Cu",
                     "pos": {
-                        "x": 55.49,
+                        "x": 41.49,
                         "y": 11.4
                     },
-                    "uuid": "889091da-ceec-42f0-b01c-467fefb64277"
+                    "uuid": "4b72d1ab-43fe-491c-8293-e4c960e1094d"
                 },
                 {
-                    "description": "패드 2 [BTN_PAUSE_R]의 R_PU4 위F.Cu",
+                    "description": "패드 2 [BTN_SIT_R]의 R_PU3 위F.Cu",
                     "pos": {
-                        "x": 52.51,
+                        "x": 38.51,
                         "y": 11.4
                     },
-                    "uuid": "195806d8-ce64-42fc-ba57-15fbdda61bd5"
+                    "uuid": "1e736248-26e1-4ee6-ad60-65c1886ecf88"
                 }
             ],
             "severity": "error",
@@ -1394,66 +888,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "패드 1 [BTN_PAUSE_R]의 D_ESD4 위F.Cu",
+                    "description": "패드 1 [BTN_SIT_R]의 D_ESD3 위F.Cu",
                     "pos": {
-                        "x": 56.0,
+                        "x": 42.0,
                         "y": 16.85
                     },
-                    "uuid": "45caa0cc-485a-43c3-8e18-7bb365918488"
+                    "uuid": "518042fe-aba5-452a-be2f-54851fc2e046"
                 },
                 {
-                    "description": "패드 1 [BTN_PAUSE_R]의 R_SR4 위F.Cu",
+                    "description": "패드 1 [BTN_SIT_R]의 R_SR3 위F.Cu",
                     "pos": {
-                        "x": 55.49,
+                        "x": 41.49,
                         "y": 11.4
                     },
-                    "uuid": "889091da-ceec-42f0-b01c-467fefb64277"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 1 [LK_2]의 D_LED_MODE 위F.Cu",
-                    "pos": {
-                        "x": 17.2125,
-                        "y": 22.8
-                    },
-                    "uuid": "daa13876-29e4-42f0-902b-4a61cdbc553c"
-                },
-                {
-                    "description": "패드 16 [LK_2]의 U_MCU 위F.Cu",
-                    "pos": {
-                        "x": 37.95,
-                        "y": 23.9
-                    },
-                    "uuid": "cc13bac6-447b-498c-a5aa-6f8917aeee84"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "패드 9 [BTN_PAUSE]의 U_MCU 위F.Cu",
-                    "pos": {
-                        "x": 35.1,
-                        "y": 24.95
-                    },
-                    "uuid": "e6c1010c-fe38-43e2-b66e-ae7488e56a30"
-                },
-                {
-                    "description": "패드 2 [BTN_PAUSE]의 R_SR4 위F.Cu",
-                    "pos": {
-                        "x": 56.51,
-                        "y": 11.4
-                    },
-                    "uuid": "49450470-73a1-4193-bc7e-e660fdd0c833"
+                    "uuid": "4b72d1ab-43fe-491c-8293-e4c960e1094d"
                 }
             ],
             "severity": "error",
@@ -1468,7 +916,7 @@
                         "x": 10.51,
                         "y": 11.4
                     },
-                    "uuid": "e5140aed-3680-47ca-88f9-99b0c4eab2f9"
+                    "uuid": "34fd5dd7-b650-42fa-812e-a9f3efbc5c8b"
                 },
                 {
                     "description": "패드 1 [BTN_STAND_R]의 C_DB1 위F.Cu",
@@ -1476,7 +924,7 @@
                         "x": 9.52,
                         "y": 13.2
                     },
-                    "uuid": "b00aa373-4cb4-4a5a-99b2-5400fdf5aa81"
+                    "uuid": "c5d967c4-0064-4feb-b215-dc2fc700f39d"
                 }
             ],
             "severity": "error",
@@ -1491,7 +939,7 @@
                         "x": 10.51,
                         "y": 11.4
                     },
-                    "uuid": "e5140aed-3680-47ca-88f9-99b0c4eab2f9"
+                    "uuid": "34fd5dd7-b650-42fa-812e-a9f3efbc5c8b"
                 },
                 {
                     "description": "패드 1 [BTN_STAND_R]의 SW_STAND 위F.Cu",
@@ -1499,7 +947,7 @@
                         "x": 10.3,
                         "y": 6.8
                     },
-                    "uuid": "aae976a1-c101-4323-b6bf-7095db85ff21"
+                    "uuid": "f9d120f9-76ed-4ae7-a6fd-a141366b45f8"
                 }
             ],
             "severity": "error",
@@ -1514,7 +962,7 @@
                         "x": 13.49,
                         "y": 11.4
                     },
-                    "uuid": "46337e53-34a5-4ab8-8ee8-40c5a956c8f3"
+                    "uuid": "a8ac4cad-641a-4b02-bf25-f11a83fc5995"
                 },
                 {
                     "description": "패드 2 [BTN_STAND_R]의 R_PU1 위F.Cu",
@@ -1522,7 +970,7 @@
                         "x": 10.51,
                         "y": 11.4
                     },
-                    "uuid": "e5140aed-3680-47ca-88f9-99b0c4eab2f9"
+                    "uuid": "34fd5dd7-b650-42fa-812e-a9f3efbc5c8b"
                 }
             ],
             "severity": "error",
@@ -1537,7 +985,7 @@
                         "x": 14.0,
                         "y": 16.85
                     },
-                    "uuid": "25390558-0d57-4968-849e-ac2960813d75"
+                    "uuid": "92be3371-cd75-4790-a26a-2894e5e4a291"
                 },
                 {
                     "description": "패드 1 [BTN_STAND_R]의 R_SR1 위F.Cu",
@@ -1545,7 +993,214 @@
                         "x": 13.49,
                         "y": 11.4
                     },
-                    "uuid": "46337e53-34a5-4ab8-8ee8-40c5a956c8f3"
+                    "uuid": "a8ac4cad-641a-4b02-bf25-f11a83fc5995"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [5V_IN]의 D_PWR_TVS 위F.Cu",
+                    "pos": {
+                        "x": 5.8,
+                        "y": 27.0
+                    },
+                    "uuid": "03575053-2686-4052-b86d-5c668cd2a282"
+                },
+                {
+                    "description": "패드 1 [5V_IN]의 C_5V_IN 위F.Cu",
+                    "pos": {
+                        "x": 12.2,
+                        "y": 30.275
+                    },
+                    "uuid": "b50610e6-c81f-4c21-b312-5f254be845f3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [5V_IN]의 C_5V_IN 위F.Cu",
+                    "pos": {
+                        "x": 12.2,
+                        "y": 30.275
+                    },
+                    "uuid": "b50610e6-c81f-4c21-b312-5f254be845f3"
+                },
+                {
+                    "description": "패드 3 [5V_IN]의 U_3V3 위F.Cu",
+                    "pos": {
+                        "x": 15.3625,
+                        "y": 30.45
+                    },
+                    "uuid": "0fbcab2a-41f2-4b60-8d82-3fc54e5f1181"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 3 [5V_IN]의 U_3V3 위F.Cu",
+                    "pos": {
+                        "x": 15.3625,
+                        "y": 30.45
+                    },
+                    "uuid": "0fbcab2a-41f2-4b60-8d82-3fc54e5f1181"
+                },
+                {
+                    "description": "패드 1 [5V_IN]의 U_3V3 위F.Cu",
+                    "pos": {
+                        "x": 15.3625,
+                        "y": 28.55
+                    },
+                    "uuid": "a189510f-9f01-47cd-b19b-b3b4c0a179b8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 3 [5V_IN]의 U_3V3 위F.Cu",
+                    "pos": {
+                        "x": 15.3625,
+                        "y": 30.45
+                    },
+                    "uuid": "0fbcab2a-41f2-4b60-8d82-3fc54e5f1181"
+                },
+                {
+                    "description": "패드 1 [5V_IN]의 J_UI 위F.Cu",
+                    "pos": {
+                        "x": 47.125,
+                        "y": 30.15
+                    },
+                    "uuid": "798e19db-8f29-44d4-8645-2340cf519199"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 2 [NRST]의 R_NRST 위F.Cu",
+                    "pos": {
+                        "x": 31.71,
+                        "y": 24.0
+                    },
+                    "uuid": "7b8daddb-3262-47c6-bf38-65ace2a08698"
+                },
+                {
+                    "description": "패드 1 [NRST]의 C_NRST 위F.Cu",
+                    "pos": {
+                        "x": 30.72,
+                        "y": 25.8
+                    },
+                    "uuid": "47486dd4-7255-4d1e-96ea-99bea70f5f8d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 5 [NRST]의 U_MCU 위F.Cu",
+                    "pos": {
+                        "x": 34.05,
+                        "y": 23.45
+                    },
+                    "uuid": "3943b4c0-cd45-4b80-ab67-0cf196f37cb9"
+                },
+                {
+                    "description": "패드 2 [NRST]의 R_NRST 위F.Cu",
+                    "pos": {
+                        "x": 31.71,
+                        "y": 24.0
+                    },
+                    "uuid": "7b8daddb-3262-47c6-bf38-65ace2a08698"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 5 [NRST]의 U_MCU 위F.Cu",
+                    "pos": {
+                        "x": 34.05,
+                        "y": 23.45
+                    },
+                    "uuid": "3943b4c0-cd45-4b80-ab67-0cf196f37cb9"
+                },
+                {
+                    "description": "패드 10 [NRST]의 J_SWD_MCU 위F.Cu",
+                    "pos": {
+                        "x": 38.54,
+                        "y": 29.45
+                    },
+                    "uuid": "12b77e1c-9e83-4b87-b24b-0fd1b3aab24c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 10 [NRST]의 J_SWD_MCU 위F.Cu",
+                    "pos": {
+                        "x": 38.54,
+                        "y": 29.45
+                    },
+                    "uuid": "12b77e1c-9e83-4b87-b24b-0fd1b3aab24c"
+                },
+                {
+                    "description": "패드 6 [NRST]의 D_SWD_ESD 위F.Cu",
+                    "pos": {
+                        "x": 43.1375,
+                        "y": 32.45
+                    },
+                    "uuid": "eb71f009-d8fe-4f6e-927e-f91ff28387cf"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 4 [NRST]의 D_SWD_ESD 위F.Cu",
+                    "pos": {
+                        "x": 43.1375,
+                        "y": 34.35
+                    },
+                    "uuid": "aa12047b-45aa-4660-b5e5-21aeef59e64c"
+                },
+                {
+                    "description": "패드 6 [NRST]의 D_SWD_ESD 위F.Cu",
+                    "pos": {
+                        "x": 43.1375,
+                        "y": 32.45
+                    },
+                    "uuid": "eb71f009-d8fe-4f6e-927e-f91ff28387cf"
                 }
             ],
             "severity": "error",
@@ -1560,7 +1215,7 @@
                         "x": 14.51,
                         "y": 11.4
                     },
-                    "uuid": "5b6e1c8a-cc0b-4511-a9fe-2e1b896b5d8d"
+                    "uuid": "317a3031-acd9-4ccf-a6c9-eab3a4735bea"
                 },
                 {
                     "description": "패드 6 [BTN_STAND]의 U_MCU 위F.Cu",
@@ -1568,7 +1223,7 @@
                         "x": 34.05,
                         "y": 23.9
                     },
-                    "uuid": "4433dbac-39d8-4228-bb18-b337c78d8a30"
+                    "uuid": "74bf1f7d-eb8d-4f59-8005-11b589a472cc"
                 }
             ],
             "severity": "error",
@@ -1578,20 +1233,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "패드 1 [LK_3]의 D_LED_WARN 위F.Cu",
+                    "description": "패드 2 [BTN_WALK]의 R_SR2 위F.Cu",
                     "pos": {
-                        "x": 25.2125,
-                        "y": 22.8
+                        "x": 28.51,
+                        "y": 11.4
                     },
-                    "uuid": "26e48d27-b675-4fc9-aa2f-3c87c8ec646e"
+                    "uuid": "95144395-7f4b-44a1-88a6-551a0fabec31"
                 },
                 {
-                    "description": "패드 17 [LK_3]의 U_MCU 위F.Cu",
+                    "description": "패드 7 [BTN_WALK]의 U_MCU 위F.Cu",
                     "pos": {
-                        "x": 37.95,
-                        "y": 23.45
+                        "x": 34.05,
+                        "y": 24.35
                     },
-                    "uuid": "dc1ddb66-b57f-46fd-ab28-ed3ece209a6f"
+                    "uuid": "87a68522-8c67-425e-91d6-34f84f293ab7"
                 }
             ],
             "severity": "error",
@@ -1606,7 +1261,7 @@
                         "x": 34.65,
                         "y": 24.95
                     },
-                    "uuid": "cb6369c5-bb31-45e0-b401-82a93e15ab23"
+                    "uuid": "5475b618-570b-4c02-8381-7004d8c0433b"
                 },
                 {
                     "description": "패드 2 [BTN_SIT]의 R_SR3 위F.Cu",
@@ -1614,7 +1269,7 @@
                         "x": 42.51,
                         "y": 11.4
                     },
-                    "uuid": "1a8f668e-8e30-4568-b936-ff26d54ef74b"
+                    "uuid": "1340e72d-21b1-4b0e-ae8a-1b017b70fcf2"
                 }
             ],
             "severity": "error",
@@ -1624,20 +1279,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "패드 1 [LK_1]의 D_LED_PWR 위F.Cu",
+                    "description": "패드 9 [BTN_PAUSE]의 U_MCU 위F.Cu",
                     "pos": {
-                        "x": 9.2125,
-                        "y": 22.8
+                        "x": 35.1,
+                        "y": 24.95
                     },
-                    "uuid": "e5002946-d374-477a-ac4a-30b95cd841ca"
+                    "uuid": "8a8bff29-83c9-4770-bfac-ac15ae40245f"
                 },
                 {
-                    "description": "패드 15 [LK_1]의 U_MCU 위F.Cu",
+                    "description": "패드 2 [BTN_PAUSE]의 R_SR4 위F.Cu",
                     "pos": {
-                        "x": 37.95,
-                        "y": 24.35
+                        "x": 56.51,
+                        "y": 11.4
                     },
-                    "uuid": "b67e93a1-971e-489a-8b2c-ce703ff79728"
+                    "uuid": "04b5cd8c-74e4-4f4f-9898-588fc66c4e1a"
                 }
             ],
             "severity": "error",
@@ -1652,7 +1307,7 @@
                         "x": 35.55,
                         "y": 24.95
                     },
-                    "uuid": "85aebeff-e059-4367-a739-de105f65e3ad"
+                    "uuid": "00a34268-9e45-4372-b925-f8a73cfaea89"
                 },
                 {
                     "description": "패드 4 [TX_485]의 U_RS485 위F.Cu",
@@ -1660,7 +1315,7 @@
                         "x": 46.525,
                         "y": 25.405
                     },
-                    "uuid": "8f4b3190-1f34-4362-ab1e-b24e8c98e22d"
+                    "uuid": "d2bbf8ac-042a-4833-bf9f-8f2d9a442771"
                 }
             ],
             "severity": "error",
@@ -1675,7 +1330,7 @@
                         "x": 36.0,
                         "y": 24.95
                     },
-                    "uuid": "4056a927-9ae2-4fa1-ac68-448d53e8393d"
+                    "uuid": "e95711fb-8adb-43a6-953c-c2229417e9de"
                 },
                 {
                     "description": "패드 1 [RX_485]의 U_RS485 위F.Cu",
@@ -1683,7 +1338,7 @@
                         "x": 46.525,
                         "y": 21.595
                     },
-                    "uuid": "8cde1ded-43ce-4790-8c91-1d73155386ab"
+                    "uuid": "a5720681-938f-4886-9782-7b3de93bce6a"
                 }
             ],
             "severity": "error",
@@ -1698,7 +1353,7 @@
                         "x": 36.45,
                         "y": 24.95
                     },
-                    "uuid": "a19107be-7fb1-4195-88d5-fbc1e4e14516"
+                    "uuid": "1b2a961b-739d-438e-a3a0-796f51934a25"
                 },
                 {
                     "description": "패드 1 [DE_485]의 R_485_DE 위F.Cu",
@@ -1706,7 +1361,7 @@
                         "x": 42.69,
                         "y": 24.5
                     },
-                    "uuid": "f73a870d-501e-42ee-8e08-f1361de6b118"
+                    "uuid": "6d927213-12d9-467c-96e6-06f0a5a46549"
                 }
             ],
             "severity": "error",
@@ -1721,7 +1376,7 @@
                         "x": 42.69,
                         "y": 24.5
                     },
-                    "uuid": "f73a870d-501e-42ee-8e08-f1361de6b118"
+                    "uuid": "6d927213-12d9-467c-96e6-06f0a5a46549"
                 },
                 {
                     "description": "패드 3 [DE_485]의 U_RS485 위F.Cu",
@@ -1729,7 +1384,7 @@
                         "x": 46.525,
                         "y": 24.135
                     },
-                    "uuid": "6b55b9cf-3ab6-4893-8cef-f50735093835"
+                    "uuid": "2d87fa28-c188-4662-849b-846c07626d7d"
                 }
             ],
             "severity": "error",
@@ -1744,7 +1399,7 @@
                         "x": 46.525,
                         "y": 24.135
                     },
-                    "uuid": "6b55b9cf-3ab6-4893-8cef-f50735093835"
+                    "uuid": "2d87fa28-c188-4662-849b-846c07626d7d"
                 },
                 {
                     "description": "패드 2 [DE_485]의 U_RS485 위F.Cu",
@@ -1752,7 +1407,76 @@
                         "x": 46.525,
                         "y": 22.865
                     },
-                    "uuid": "1a141412-5a08-45ad-9159-48c9efe1b361"
+                    "uuid": "c25d1f97-e3cb-4716-aae3-efd3f12fbf5b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [LK_1]의 D_LED_PWR 위F.Cu",
+                    "pos": {
+                        "x": 9.2125,
+                        "y": 22.8
+                    },
+                    "uuid": "448ed9fc-26e2-4018-9ee7-af9d1ad82ee3"
+                },
+                {
+                    "description": "패드 15 [LK_1]의 U_MCU 위F.Cu",
+                    "pos": {
+                        "x": 37.95,
+                        "y": 24.35
+                    },
+                    "uuid": "86aeda4b-4461-4cd8-ad39-a946888bf8c4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [LK_2]의 D_LED_MODE 위F.Cu",
+                    "pos": {
+                        "x": 17.2125,
+                        "y": 22.8
+                    },
+                    "uuid": "f726138a-f34c-4a18-8979-66a1af2de156"
+                },
+                {
+                    "description": "패드 16 [LK_2]의 U_MCU 위F.Cu",
+                    "pos": {
+                        "x": 37.95,
+                        "y": 23.9
+                    },
+                    "uuid": "8cd50103-e80b-4dd1-a98c-eea498ddeff9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [LK_3]의 D_LED_WARN 위F.Cu",
+                    "pos": {
+                        "x": 25.2125,
+                        "y": 22.8
+                    },
+                    "uuid": "4ecc3840-a0ea-4b20-985d-19e07a9d382d"
+                },
+                {
+                    "description": "패드 17 [LK_3]의 U_MCU 위F.Cu",
+                    "pos": {
+                        "x": 37.95,
+                        "y": 23.45
+                    },
+                    "uuid": "d5d2f91f-bda7-4834-a954-ebdb7317014f"
                 }
             ],
             "severity": "error",
@@ -1767,7 +1491,7 @@
                         "x": 42.51,
                         "y": 27.2
                     },
-                    "uuid": "0bcd4b86-121e-4b47-b23e-5de26fe1a926"
+                    "uuid": "5967d976-dae3-4297-aa12-beee67db5e01"
                 },
                 {
                     "description": "패드 20 [SWDIO]의 U_MCU 위F.Cu",
@@ -1775,7 +1499,7 @@
                         "x": 37.95,
                         "y": 22.1
                     },
-                    "uuid": "e979847d-e0c4-4681-8ead-f437a57771f1"
+                    "uuid": "b26fc7e0-1f75-419b-b391-8dbd04f6d61b"
                 }
             ],
             "severity": "error",
@@ -1790,7 +1514,7 @@
                         "x": 42.51,
                         "y": 30.8
                     },
-                    "uuid": "3d87295c-e08e-41ca-a14d-9d833f6bd01a"
+                    "uuid": "7ce881fd-1151-4d00-8304-d68fe30c9b9b"
                 },
                 {
                     "description": "패드 2 [SWDIO]의 R_SWDIO 위F.Cu",
@@ -1798,7 +1522,283 @@
                         "x": 42.51,
                         "y": 27.2
                     },
-                    "uuid": "0bcd4b86-121e-4b47-b23e-5de26fe1a926"
+                    "uuid": "5967d976-dae3-4297-aa12-beee67db5e01"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 2 [BTN_PAUSE_R]의 R_PU4 위F.Cu",
+                    "pos": {
+                        "x": 52.51,
+                        "y": 11.4
+                    },
+                    "uuid": "d8aa50ec-800e-4012-8439-fff883f43660"
+                },
+                {
+                    "description": "패드 1 [BTN_PAUSE_R]의 C_DB4 위F.Cu",
+                    "pos": {
+                        "x": 51.52,
+                        "y": 13.2
+                    },
+                    "uuid": "4e946786-c0cd-4c72-9bb9-c602feefb930"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 2 [BTN_PAUSE_R]의 R_PU4 위F.Cu",
+                    "pos": {
+                        "x": 52.51,
+                        "y": 11.4
+                    },
+                    "uuid": "d8aa50ec-800e-4012-8439-fff883f43660"
+                },
+                {
+                    "description": "패드 1 [BTN_PAUSE_R]의 SW_PAUSE 위F.Cu",
+                    "pos": {
+                        "x": 52.3,
+                        "y": 6.8
+                    },
+                    "uuid": "1ad61f3a-df38-43de-b008-0f22fd7cfe7d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [BTN_PAUSE_R]의 R_SR4 위F.Cu",
+                    "pos": {
+                        "x": 55.49,
+                        "y": 11.4
+                    },
+                    "uuid": "3788884d-9fe6-4f8f-9d3b-0e52b7b2d26e"
+                },
+                {
+                    "description": "패드 2 [BTN_PAUSE_R]의 R_PU4 위F.Cu",
+                    "pos": {
+                        "x": 52.51,
+                        "y": 11.4
+                    },
+                    "uuid": "d8aa50ec-800e-4012-8439-fff883f43660"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [BTN_PAUSE_R]의 D_ESD4 위F.Cu",
+                    "pos": {
+                        "x": 56.0,
+                        "y": 16.85
+                    },
+                    "uuid": "d6bcb569-8e0a-49e2-bf44-e78e01bebf40"
+                },
+                {
+                    "description": "패드 1 [BTN_PAUSE_R]의 R_SR4 위F.Cu",
+                    "pos": {
+                        "x": 55.49,
+                        "y": 11.4
+                    },
+                    "uuid": "3788884d-9fe6-4f8f-9d3b-0e52b7b2d26e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 2 [BTN_WALK_R]의 R_PU2 위F.Cu",
+                    "pos": {
+                        "x": 24.51,
+                        "y": 11.4
+                    },
+                    "uuid": "68ae3558-8a9f-4acb-95eb-267ad748441c"
+                },
+                {
+                    "description": "패드 1 [BTN_WALK_R]의 C_DB2 위F.Cu",
+                    "pos": {
+                        "x": 23.52,
+                        "y": 13.2
+                    },
+                    "uuid": "45e094e8-d5ae-4b2f-9d3f-8a74dffc3219"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 2 [BTN_WALK_R]의 R_PU2 위F.Cu",
+                    "pos": {
+                        "x": 24.51,
+                        "y": 11.4
+                    },
+                    "uuid": "68ae3558-8a9f-4acb-95eb-267ad748441c"
+                },
+                {
+                    "description": "패드 1 [BTN_WALK_R]의 SW_WALK 위F.Cu",
+                    "pos": {
+                        "x": 24.3,
+                        "y": 6.8
+                    },
+                    "uuid": "ab5a688b-de7f-423d-b069-ad06c2f9307b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [BTN_WALK_R]의 R_SR2 위F.Cu",
+                    "pos": {
+                        "x": 27.49,
+                        "y": 11.4
+                    },
+                    "uuid": "d5155cb6-91b2-42d8-8a64-9a3f4263ce69"
+                },
+                {
+                    "description": "패드 2 [BTN_WALK_R]의 R_PU2 위F.Cu",
+                    "pos": {
+                        "x": 24.51,
+                        "y": 11.4
+                    },
+                    "uuid": "68ae3558-8a9f-4acb-95eb-267ad748441c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [BTN_WALK_R]의 D_ESD2 위F.Cu",
+                    "pos": {
+                        "x": 28.0,
+                        "y": 16.85
+                    },
+                    "uuid": "01f377c8-7aa9-41e3-a333-50fc802abebc"
+                },
+                {
+                    "description": "패드 1 [BTN_WALK_R]의 R_SR2 위F.Cu",
+                    "pos": {
+                        "x": 27.49,
+                        "y": 11.4
+                    },
+                    "uuid": "d5155cb6-91b2-42d8-8a64-9a3f4263ce69"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 2 [LED_A_3]의 R_LED3 위F.Cu",
+                    "pos": {
+                        "x": 26.51,
+                        "y": 25.0
+                    },
+                    "uuid": "150f6953-319d-4319-ba44-ce627cf0d683"
+                },
+                {
+                    "description": "패드 2 [LED_A_3]의 D_LED_WARN 위F.Cu",
+                    "pos": {
+                        "x": 26.7875,
+                        "y": 22.8
+                    },
+                    "uuid": "8f6af1fe-08ef-4892-ac18-b68685198576"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 2 [SWDIO_HDR]의 J_SWD_MCU 위F.Cu",
+                    "pos": {
+                        "x": 33.46,
+                        "y": 29.45
+                    },
+                    "uuid": "fded80c2-1521-4c94-88bc-923aaf324fbb"
+                },
+                {
+                    "description": "패드 1 [SWDIO_HDR]의 D_SWD_ESD 위F.Cu",
+                    "pos": {
+                        "x": 40.8625,
+                        "y": 32.45
+                    },
+                    "uuid": "ba167f2a-863f-4b92-bb78-ad34d9234b70"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 1 [SWDIO_HDR]의 D_SWD_ESD 위F.Cu",
+                    "pos": {
+                        "x": 40.8625,
+                        "y": 32.45
+                    },
+                    "uuid": "ba167f2a-863f-4b92-bb78-ad34d9234b70"
+                },
+                {
+                    "description": "패드 1 [SWDIO_HDR]의 R_SWDIO 위F.Cu",
+                    "pos": {
+                        "x": 41.49,
+                        "y": 27.2
+                    },
+                    "uuid": "31ac79a8-c0ea-47f7-99d3-ea42334a374a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "패드 2 [LED_A_2]의 R_LED2 위F.Cu",
+                    "pos": {
+                        "x": 18.51,
+                        "y": 25.0
+                    },
+                    "uuid": "145ab4e2-82cb-4d1f-96d0-b0c6d9ce779e"
+                },
+                {
+                    "description": "패드 2 [LED_A_2]의 D_LED_MODE 위F.Cu",
+                    "pos": {
+                        "x": 18.7875,
+                        "y": 22.8
+                    },
+                    "uuid": "b0b98ab0-ddbf-41dd-b692-3f617e44ae46"
                 }
             ],
             "severity": "error",
@@ -1810,192 +1810,12 @@
             "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
             "items": [
                 {
-                    "description": "FID1 의 참조 필드",
-                    "pos": {
-                        "x": 7.2,
-                        "y": 1.25
-                    },
-                    "uuid": "6a372d84-c308-48bc-8817-352b822d94b2"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "H2 의 참조 필드",
-                    "pos": {
-                        "x": 65.0,
-                        "y": -0.65
-                    },
-                    "uuid": "a3d0d6cc-8f7d-444e-be90-fa805b80aa46"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "H3 의 참조 필드",
-                    "pos": {
-                        "x": 3.0,
-                        "y": 29.35
-                    },
-                    "uuid": "a6049ac5-69ac-4798-807a-43b7d4389267"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "SW_SIT 의 참조 필드",
-                    "pos": {
-                        "x": 40.0,
-                        "y": 4.3
-                    },
-                    "uuid": "13e28a11-f9a0-458a-8d37-dbacec42c88e"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_UI 의 참조 필드",
-                    "pos": {
-                        "x": 49.0,
-                        "y": 28.1
-                    },
-                    "uuid": "2b247589-baaf-48ef-ac51-5d06667c9e5b"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_SWD_MCU 의 참조 필드",
-                    "pos": {
-                        "x": 31.715,
-                        "y": 31.4
-                    },
-                    "uuid": "a223a56c-a2d9-4e84-b646-fe4fab47b6f9"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "FID3 의 참조 필드",
-                    "pos": {
-                        "x": 7.2,
-                        "y": 30.849999
-                    },
-                    "uuid": "8e03aff3-e240-4344-93e8-d7b40b55da51"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "SW_PAUSE 의 참조 필드",
-                    "pos": {
-                        "x": 54.0,
-                        "y": 4.3
-                    },
-                    "uuid": "4db6755b-df3f-462c-843c-3bf58a5de557"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "FID2 의 참조 필드",
-                    "pos": {
-                        "x": 60.8,
-                        "y": 30.849999
-                    },
-                    "uuid": "59cbde5b-ce77-4f81-ac09-ba13ed2ed05d"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
                     "description": "U_3V3 의 참조 필드",
                     "pos": {
                         "x": 16.5,
                         "y": 27.1
                     },
-                    "uuid": "022a717a-7e1f-47d9-a5ae-296f66cb3b86"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "H1 의 참조 필드",
-                    "pos": {
-                        "x": 3.0,
-                        "y": -0.65
-                    },
-                    "uuid": "b1a96807-e8c3-4e2f-8ed2-614096cce090"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "SW_STAND 의 참조 필드",
-                    "pos": {
-                        "x": 12.0,
-                        "y": 4.3
-                    },
-                    "uuid": "1eb4ed1c-85f5-49b5-be9e-3efb6cda9f59"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_MCU 의 참조 필드",
-                    "pos": {
-                        "x": 36.0,
-                        "y": 19.7
-                    },
-                    "uuid": "c50ee0ab-b325-4e54-8710-8559ae0c931d"
+                    "uuid": "748ce9cb-0d5a-4f2d-b0bc-88c423e49d00"
                 }
             ],
             "severity": "warning",
@@ -2010,7 +1830,7 @@
                         "x": 65.0,
                         "y": 29.35
                     },
-                    "uuid": "42fc56d0-adad-43d3-a177-3b5d23bc6130"
+                    "uuid": "11473dc2-3404-4551-b4a3-8ff6e0f3ea74"
                 }
             ],
             "severity": "warning",
@@ -2020,12 +1840,102 @@
             "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
             "items": [
                 {
-                    "description": "SW_WALK 의 참조 필드",
+                    "description": "U_MCU 의 참조 필드",
                     "pos": {
-                        "x": 26.0,
+                        "x": 36.0,
+                        "y": 19.7
+                    },
+                    "uuid": "5955e032-1884-40fa-be6e-564dd24e3e24"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "SW_PAUSE 의 참조 필드",
+                    "pos": {
+                        "x": 54.0,
                         "y": 4.3
                     },
-                    "uuid": "7fda4a43-7a07-45d5-8086-f0e7a12cade8"
+                    "uuid": "f02120b5-f52e-41cd-b99c-11558b26d1e9"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "H3 의 참조 필드",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 29.35
+                    },
+                    "uuid": "e3b50c01-0e34-468c-a533-7672638f7cff"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "FID1 의 참조 필드",
+                    "pos": {
+                        "x": 7.2,
+                        "y": 1.25
+                    },
+                    "uuid": "39e83726-cc45-4bf8-a6e1-3977a2be62fa"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "H1 의 참조 필드",
+                    "pos": {
+                        "x": 3.0,
+                        "y": -0.65
+                    },
+                    "uuid": "7395ef1e-6c20-4490-b47a-ec880093a6b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "J_SWD_MCU 의 참조 필드",
+                    "pos": {
+                        "x": 31.715,
+                        "y": 31.4
+                    },
+                    "uuid": "6d2ad355-d287-4430-90d9-aec150e0ef15"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "SW_SIT 의 참조 필드",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 4.3
+                    },
+                    "uuid": "ca6a456c-8b3e-42c6-9f66-98210ee87b9b"
                 }
             ],
             "severity": "warning",
@@ -2040,34 +1950,101 @@
                         "x": 49.0,
                         "y": 20.1
                     },
-                    "uuid": "76f22f60-aac2-4ca5-95cd-6a1d44b49d6f"
+                    "uuid": "d9e6076b-d6e5-4471-988e-84934f6235e3"
                 }
             ],
             "severity": "warning",
             "type": "text_height"
         },
         {
-            "description": "Silkscreen clearance",
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
             "items": [
                 {
-                    "description": "J_SWD_MCU 의 참조 필드",
+                    "description": "J_UI 의 참조 필드",
                     "pos": {
-                        "x": 31.715,
-                        "y": 31.4
+                        "x": 49.0,
+                        "y": 28.1
                     },
-                    "uuid": "a223a56c-a2d9-4e84-b646-fe4fab47b6f9"
-                },
-                {
-                    "description": "세그먼트 of C_VDDA on F.Silkscreen",
-                    "pos": {
-                        "x": 31.092164,
-                        "y": 29.24
-                    },
-                    "uuid": "d30adaee-be14-480a-bda9-3a07d3493b90"
+                    "uuid": "42740de3-f6d5-49b3-b0de-4a553dc5ae9a"
                 }
             ],
             "severity": "warning",
-            "type": "silk_overlap"
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "SW_STAND 의 참조 필드",
+                    "pos": {
+                        "x": 12.0,
+                        "y": 4.3
+                    },
+                    "uuid": "b526d806-4e38-449c-973a-1e91c23dd126"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "FID2 의 참조 필드",
+                    "pos": {
+                        "x": 60.8,
+                        "y": 30.849999
+                    },
+                    "uuid": "18a790a5-3955-45be-aa77-41cf669250b0"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "SW_WALK 의 참조 필드",
+                    "pos": {
+                        "x": 26.0,
+                        "y": 4.3
+                    },
+                    "uuid": "8a04b366-d325-44eb-89d3-eb4fa37ed835"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "H2 의 참조 필드",
+                    "pos": {
+                        "x": 65.0,
+                        "y": -0.65
+                    },
+                    "uuid": "f0b09906-9c8d-4652-b2c6-e44a5b3fe3e6"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "FID3 의 참조 필드",
+                    "pos": {
+                        "x": 7.2,
+                        "y": 30.849999
+                    },
+                    "uuid": "4abe3ccb-7ce0-4205-abc5-0784308109aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
         },
         {
             "description": "Silkscreen clearance",
@@ -2078,7 +2055,7 @@
                         "x": 31.092164,
                         "y": 31.76
                     },
-                    "uuid": "579af6d1-8875-448a-b87c-e80799de0b45"
+                    "uuid": "23b3c86d-15b9-45a3-9521-b7e56333f7f7"
                 },
                 {
                     "description": "J_SWD_MCU 의 참조 필드",
@@ -2086,7 +2063,30 @@
                         "x": 31.715,
                         "y": 31.4
                     },
-                    "uuid": "a223a56c-a2d9-4e84-b646-fe4fab47b6f9"
+                    "uuid": "6d2ad355-d287-4430-90d9-aec150e0ef15"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "J_SWD_MCU 의 참조 필드",
+                    "pos": {
+                        "x": 31.715,
+                        "y": 31.4
+                    },
+                    "uuid": "6d2ad355-d287-4430-90d9-aec150e0ef15"
+                },
+                {
+                    "description": "세그먼트 of C_VDDA on F.Silkscreen",
+                    "pos": {
+                        "x": 31.092164,
+                        "y": 29.24
+                    },
+                    "uuid": "851226cd-bfeb-4ec2-9fad-e4d5250de292"
                 }
             ],
             "severity": "warning",
@@ -2101,7 +2101,7 @@
                         "x": 31.715,
                         "y": 31.4
                     },
-                    "uuid": "a223a56c-a2d9-4e84-b646-fe4fab47b6f9"
+                    "uuid": "6d2ad355-d287-4430-90d9-aec150e0ef15"
                 },
                 {
                     "description": "패드 2 [GND]의 C_VDDA 위F.Cu",
@@ -2109,7 +2109,7 @@
                         "x": 31.68,
                         "y": 29.6
                     },
-                    "uuid": "450cc0b0-5eb2-4cd0-b36f-0e056fef3c33"
+                    "uuid": "5822264f-7004-4022-8efa-93a1d69b0267"
                 }
             ],
             "severity": "warning",
@@ -2124,7 +2124,7 @@
                         "x": 31.715,
                         "y": 31.4
                     },
-                    "uuid": "a223a56c-a2d9-4e84-b646-fe4fab47b6f9"
+                    "uuid": "6d2ad355-d287-4430-90d9-aec150e0ef15"
                 },
                 {
                     "description": "패드 2 [GND]의 C_VDDA2 위F.Cu",
@@ -2132,7 +2132,7 @@
                         "x": 31.68,
                         "y": 31.4
                     },
-                    "uuid": "9308e2a9-8176-4191-98e3-19a9085b0841"
+                    "uuid": "fe2e4e77-fcf9-4a62-acac-8b404ba08ba7"
                 }
             ],
             "severity": "warning",

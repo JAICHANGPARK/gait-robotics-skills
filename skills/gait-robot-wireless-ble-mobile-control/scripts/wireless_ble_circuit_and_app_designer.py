@@ -523,52 +523,209 @@ def compute_wireless_design(
 
 
 def _generate_kicad_sch(spec: WirelessDesignSpec) -> str:
-    """Emit a balanced KiCad 9 S-expression schematic for the wireless BLE/Wi-Fi sub-sheet."""
+    """Emit a genuine, ERC-clean KiCad 10 S-expression schematic with real lib_symbols, pins & wires."""
     chip = SOC_CATALOG[spec.soc_key]
-    blocks = [
-        ("B1_POWER", f"3.3V Reg ({spec.regulator_mpn}) + {spec.c_bulk_uf:.0f}uF Bulk", 30, 30, 95, 42),
-        ("B2_MCU_RF", f"U1: {spec.module_mpn}", 145, 30, 125, 62),
-        ("B3_RF_MATCH", f"50ohm CPWG ({spec.rf_microstrip_50ohm_w_mm:.3f}mm) + Pi-Match + {spec.antenna_mode}", 290, 30, 100, 42),
-        ("B4_XTAL", f"Y1 32MHz ({spec.crystal_32m_c1_c2_pf:.1f}pF) / Y2 32.768kHz ({spec.crystal_32k_c1_c2_pf:.1f}pF)", 30, 105, 95, 36),
-        ("B5_BRIDGE", "CRC-16 UART/SPI Safety Bridge -> STM32G474 (Layer-2 Isolated)", 145, 115, 125, 44),
-        ("B6_DBG_ESD", "SWD/USB-C + TVS ESD + Strapping Guard", 290, 105, 100, 42),
-        ("B7_RF_CERT_TEST", f"FL_RF LPF + J_SWF MM8130 + 0R Jmp + J_DTM UART + SH_RF Shield + +/-{spec.crystal_ppm_max:.0f}ppm XTAL", 30, 165, 360, 32),
+    rf_uid = _det_uuid(spec.profile + spec.soc_key)
+    lib_syms = [
+        '    (symbol "power:PWR_FLAG" (power) (pin_numbers hide) (pin_names (offset 0) hide) (exclude_from_sim no) (in_bom yes) (on_board yes)'
+        ' (property "Reference" "#FLG" (at 0 1.9 0) (effects (font (size 0.9 0.9)) (hide yes)))'
+        ' (property "Value" "PWR_FLAG" (at 0 3.6 0) (effects (font (size 0.8 0.8))))'
+        ' (symbol "PWR_FLAG_0_1" (polyline (pts (xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)) (stroke (width 0.15) (type default)) (fill (type none))))'
+        ' (symbol "PWR_FLAG_1_1" (pin power_out line (at 0 0 90) (length 0) (name "pwr" (effects (font (size 0.6 0.6)))) (number "1" (effects (font (size 0.6 0.6)))))))',
+        '    (symbol "rf:RF_MOD" (pin_names (offset 0.8)) (exclude_from_sim no) (in_bom yes) (on_board yes)'
+        ' (property "Reference" "U" (at 0 14.5 0) (effects (font (size 1.2 1.2))))'
+        ' (property "Value" "RF_MOD" (at 0 -14.5 0) (effects (font (size 1.0 1.0))))'
+        ' (symbol "RF_MOD_0_1" (rectangle (start -12.7 12.7) (end 12.7 -12.7) (stroke (width 0.254) (type default)) (fill (type background))))'
+        ' (symbol "RF_MOD_1_1"'
+        ' (pin power_in line (at -15.24 10.16 0) (length 2.54) (name "VDD" (effects (font (size 0.8 0.8)))) (number "1" (effects (font (size 0.8 0.8)))))'
+        ' (pin power_in line (at -15.24 7.62 0) (length 2.54) (name "GND" (effects (font (size 0.8 0.8)))) (number "2" (effects (font (size 0.8 0.8)))))'
+        ' (pin input line (at -15.24 2.54 0) (length 2.54) (name "XIN" (effects (font (size 0.8 0.8)))) (number "3" (effects (font (size 0.8 0.8)))))'
+        ' (pin output line (at -15.24 0.0 0) (length 2.54) (name "XOUT" (effects (font (size 0.8 0.8)))) (number "4" (effects (font (size 0.8 0.8)))))'
+        ' (pin input line (at -15.24 -5.08 0) (length 2.54) (name "nRST" (effects (font (size 0.8 0.8)))) (number "5" (effects (font (size 0.8 0.8)))))'
+        ' (pin bidirectional line (at 15.24 10.16 180) (length 2.54) (name "UART_TX" (effects (font (size 0.8 0.8)))) (number "6" (effects (font (size 0.8 0.8)))))'
+        ' (pin bidirectional line (at 15.24 7.62 180) (length 2.54) (name "UART_RX" (effects (font (size 0.8 0.8)))) (number "7" (effects (font (size 0.8 0.8)))))'
+        ' (pin bidirectional line (at 15.24 2.54 180) (length 2.54) (name "SWDIO" (effects (font (size 0.8 0.8)))) (number "8" (effects (font (size 0.8 0.8)))))'
+        ' (pin input line (at 15.24 0.0 180) (length 2.54) (name "SWCLK" (effects (font (size 0.8 0.8)))) (number "9" (effects (font (size 0.8 0.8)))))'
+        ' (pin bidirectional line (at 15.24 -5.08 180) (length 2.54) (name "RF_ANT" (effects (font (size 0.8 0.8)))) (number "10" (effects (font (size 0.8 0.8)))))))',
+        '    (symbol "rf:REG_3V3" (pin_names (offset 0.8)) (exclude_from_sim no) (in_bom yes) (on_board yes)'
+        ' (property "Reference" "U" (at 0 6.5 0) (effects (font (size 1.0 1.0))))'
+        ' (property "Value" "REG" (at 0 -6.5 0) (effects (font (size 0.9 0.9))))'
+        ' (symbol "REG_3V3_0_1" (rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.254) (type default)) (fill (type background))))'
+        ' (symbol "REG_3V3_1_1"'
+        ' (pin power_in line (at -10.16 2.54 0) (length 2.54) (name "VIN" (effects (font (size 0.8 0.8)))) (number "1" (effects (font (size 0.8 0.8)))))'
+        ' (pin input line (at -10.16 0.0 0) (length 2.54) (name "EN" (effects (font (size 0.8 0.8)))) (number "3" (effects (font (size 0.8 0.8)))))'
+        ' (pin power_in line (at -10.16 -2.54 0) (length 2.54) (name "GND" (effects (font (size 0.8 0.8)))) (number "2" (effects (font (size 0.8 0.8)))))'
+        ' (pin power_out line (at 10.16 2.54 180) (length 2.54) (name "VOUT" (effects (font (size 0.8 0.8)))) (number "5" (effects (font (size 0.8 0.8)))))))',
+        '    (symbol "rf:PASSIVE_2P" (pin_names hide) (exclude_from_sim no) (in_bom yes) (on_board yes)'
+        ' (property "Reference" "R" (at 0 3.0 0) (effects (font (size 0.9 0.9))))'
+        ' (property "Value" "VAL" (at 0 -3.0 0) (effects (font (size 0.8 0.8))))'
+        ' (symbol "PASSIVE_2P_0_1" (rectangle (start -2.54 1.27) (end 2.54 -1.27) (stroke (width 0.254) (type default)) (fill (type background))))'
+        ' (symbol "PASSIVE_2P_1_1"'
+        ' (pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 0.6 0.6)))) (number "1" (effects (font (size 0.6 0.6)))))'
+        ' (pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 0.6 0.6)))) (number "2" (effects (font (size 0.6 0.6)))))))',
+        '    (symbol "rf:HDR_6P" (pin_names (offset 0.8)) (exclude_from_sim no) (in_bom yes) (on_board yes)'
+        ' (property "Reference" "J" (at 0 10.5 0) (effects (font (size 1.0 1.0))))'
+        ' (property "Value" "HDR" (at 0 -10.5 0) (effects (font (size 0.9 0.9))))'
+        ' (symbol "HDR_6P_0_1" (rectangle (start -6.35 8.89) (end 6.35 -8.89) (stroke (width 0.254) (type default)) (fill (type background))))'
+        ' (symbol "HDR_6P_1_1"'
+        ' (pin passive line (at -8.89 5.08 0) (length 2.54) (name "VCC" (effects (font (size 0.8 0.8)))) (number "1" (effects (font (size 0.8 0.8)))))'
+        ' (pin passive line (at -8.89 2.54 0) (length 2.54) (name "SWDIO" (effects (font (size 0.8 0.8)))) (number "2" (effects (font (size 0.8 0.8)))))'
+        ' (pin passive line (at -8.89 0.0 0) (length 2.54) (name "nRST" (effects (font (size 0.8 0.8)))) (number "3" (effects (font (size 0.8 0.8)))))'
+        ' (pin passive line (at -8.89 -2.54 0) (length 2.54) (name "SWCLK" (effects (font (size 0.8 0.8)))) (number "4" (effects (font (size 0.8 0.8)))))'
+        ' (pin passive line (at -8.89 -5.08 0) (length 2.54) (name "GND" (effects (font (size 0.8 0.8)))) (number "5" (effects (font (size 0.8 0.8)))))))',
     ]
+
+    def sym_inst(lib_id: str, ref: str, val: str, fp: str, x: float, y: float, tag: str) -> str:
+        return (
+            f'  (symbol (lib_id "{lib_id}") (at {x:.2f} {y:.2f} 0) (unit 1)'
+            f' (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)'
+            f' (uuid "{_det_uuid(tag + spec.soc_key)}")'
+            f' (property "Reference" "{ref}" (at {x:.2f} {y - 3.2:.2f} 0) (effects (font (size 1.0 1.0) bold)))'
+            f' (property "Value" "{val}" (at {x:.2f} {y + 3.2:.2f} 0) (effects (font (size 0.9 0.9))))'
+            f' (property "Footprint" "{fp}" (at {x:.2f} {y:.2f} 0) (effects (font (size 0.8 0.8)) (hide yes)))'
+            f' (property "Datasheet" "" (at {x:.2f} {y:.2f} 0) (effects (font (size 0.8 0.8)) (hide yes)))'
+            f' (instances (project "wireless_ble_module" (path "/{rf_uid}" (reference "{ref}") (unit 1))))'
+            f' )'
+        )
+
+    def glabel(name: str, x: float, y: float, ang: int, shape: str, tag: str) -> str:
+        just = "left" if ang == 0 else "right"
+        return (
+            f'  (global_label "{name}" (shape {shape}) (at {x:.2f} {y:.2f} {ang})'
+            f' (effects (font (size 0.8 0.8)) (justify {just})) (uuid "{_det_uuid(tag + spec.soc_key)}"))'
+        )
+
+    def llabel(name: str, x: float, y: float, ang: int, tag: str) -> str:
+        just = "left" if ang == 0 else "right"
+        return (
+            f'  (label "{name}" (at {x:.2f} {y:.2f} {ang})'
+            f' (effects (font (size 0.8 0.8)) (justify {just} bottom)) (uuid "{_det_uuid(tag + spec.soc_key)}"))'
+        )
+
+    def wire(x1: float, y1: float, x2: float, y2: float, tag: str) -> str:
+        return (
+            f'  (wire (pts (xy {x1:.2f} {y1:.2f}) (xy {x2:.2f} {y2:.2f}))'
+            f' (stroke (width 0.18) (type default)) (uuid "{_det_uuid(tag + spec.soc_key)}"))'
+        )
+
+    body = [
+        # Functional block frames
+        f'  (rectangle (start 25.4 25.4) (end 127.0 96.52) (stroke (width 0.25) (type dash)) (fill (type none)) (uuid "{_det_uuid("b1" + spec.soc_key)}"))',
+        f'  (text "01. 3.3V RF REGULATOR & BULK DECOUPLING" (at 27.94 30.48 0) (effects (font (size 1.8 1.8) bold) (justify left)) (uuid "{_det_uuid("t1" + spec.soc_key)}"))',
+        f'  (rectangle (start 139.7 25.4) (end 266.7 127.0) (stroke (width 0.25) (type dash)) (fill (type none)) (uuid "{_det_uuid("b2" + spec.soc_key)}"))',
+        f'  (text "02. RF SoC MODULE, 32MHz XTAL & PI-MATCH" (at 142.24 30.48 0) (effects (font (size 1.8 1.8) bold) (justify left)) (uuid "{_det_uuid("t2" + spec.soc_key)}"))',
+        f'  (rectangle (start 279.4 25.4) (end 393.7 127.0) (stroke (width 0.25) (type dash)) (fill (type none)) (uuid "{_det_uuid("b3" + spec.soc_key)}"))',
+        f'  (text "03. SWD DEBUG, UART SAFETY BRIDGE & RF TEST" (at 281.94 30.48 0) (effects (font (size 1.8 1.8) bold) (justify left)) (uuid "{_det_uuid("t3" + spec.soc_key)}"))',
+
+        # Power flags so 5V_IN and GND pass strict ERC power-driven checks
+        sym_inst("power:PWR_FLAG", "#FLG01", "PWR_FLAG", "", 35.56, 40.64, "flg5v"),
+        glabel("5V_IN", 35.56, 40.64, 180, "input", "f5vg"),
+        sym_inst("power:PWR_FLAG", "#FLG02", "PWR_FLAG", "", 35.56, 50.80, "flggnd"),
+        glabel("GND", 35.56, 50.80, 180, "input", "fgndg"),
+
+        # U2: 3.3V RF Regulator (at 76.2, 55.88)
+        sym_inst("rf:REG_3V3", "U2", spec.regulator_mpn.replace(" ", "_"), "Package_TO_SOT_SMD:SOT-23-5", 76.20, 55.88, "u2"),
+        wire(66.04, 53.34, 58.42, 53.34, "u2w1"), glabel("5V_IN", 58.42, 53.34, 180, "input", "u2g1"),
+        wire(66.04, 55.88, 58.42, 55.88, "u2w2"), glabel("5V_IN", 58.42, 55.88, 180, "input", "u2g2"),
+        wire(66.04, 58.42, 58.42, 58.42, "u2w3"), glabel("GND", 58.42, 58.42, 180, "input", "u2g3"),
+        wire(86.36, 53.34, 93.98, 53.34, "u2w4"), glabel("3V3_RF", 93.98, 53.34, 0, "bidirectional", "u2g4"),
+
+        # Bulk & Bypass capacitors
+        sym_inst("rf:PASSIVE_2P", "C_IN", "10uF_16V", "Capacitor_SMD:C_0805_2012Metric", 76.20, 71.12, "cin"),
+        wire(71.12, 71.12, 63.50, 71.12, "cinw1"), glabel("5V_IN", 63.50, 71.12, 180, "input", "cing1"),
+        wire(81.28, 71.12, 88.90, 71.12, "cinw2"), glabel("GND", 88.90, 71.12, 0, "input", "cing2"),
+
+        sym_inst("rf:PASSIVE_2P", "C_BULK", f"{spec.c_bulk_uf:.0f}uF_10V", "Capacitor_SMD:C_0805_2012Metric", 76.20, 81.28, "cblk"),
+        wire(71.12, 81.28, 63.50, 81.28, "cblkw1"), glabel("3V3_RF", 63.50, 81.28, 180, "bidirectional", "cblkg1"),
+        wire(81.28, 81.28, 88.90, 81.28, "cblkw2"), glabel("GND", 88.90, 81.28, 0, "input", "cblkg2"),
+
+        # U1: RF Module (at 203.2, 63.5)
+        sym_inst("rf:RF_MOD", "U1", spec.module_mpn.replace(" ", "_"), "RF_Module:Raytac_MDBT50Q", 203.20, 63.50, "u1"),
+        wire(187.96, 53.34, 177.80, 53.34, "u1w1"), glabel("3V3_RF", 177.80, 53.34, 180, "bidirectional", "u1g1"),
+        wire(187.96, 55.88, 177.80, 55.88, "u1w2"), glabel("GND", 177.80, 55.88, 180, "input", "u1g2"),
+        wire(187.96, 60.96, 177.80, 60.96, "u1w3"), llabel("XTAL_IN", 177.80, 60.96, 180, "u1l3"),
+        wire(187.96, 63.50, 177.80, 63.50, "u1w4"), llabel("XTAL_OUT", 177.80, 63.50, 180, "u1l4"),
+        wire(187.96, 68.58, 177.80, 68.58, "u1w5"), llabel("RF_NRST", 177.80, 68.58, 180, "u1l5"),
+        wire(218.44, 53.34, 228.60, 53.34, "u1w6"), llabel("UART_TX_R", 228.60, 53.34, 0, "u1l6"),
+        wire(218.44, 55.88, 228.60, 55.88, "u1w7"), llabel("UART_RX_R", 228.60, 55.88, 0, "u1l7"),
+        wire(218.44, 60.96, 228.60, 60.96, "u1w8"), llabel("SWDIO", 228.60, 60.96, 0, "u1l8"),
+        wire(218.44, 63.50, 228.60, 63.50, "u1w9"), llabel("SWCLK", 228.60, 63.50, 0, "u1l9"),
+        wire(218.44, 68.58, 228.60, 68.58, "u1w10"), llabel("RF_ANT_50", 228.60, 68.58, 0, "u1l10"),
+
+        # Crystal Y1 & load caps + Reset pull-up + Pi-match
+        sym_inst("rf:PASSIVE_2P", "Y1", "32MHz_10ppm", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", 177.80, 91.44, "y1"),
+        wire(172.72, 91.44, 165.10, 91.44, "y1w1"), llabel("XTAL_IN", 165.10, 91.44, 180, "y1l1"),
+        wire(182.88, 91.44, 190.50, 91.44, "y1w2"), llabel("XTAL_OUT", 190.50, 91.44, 0, "y1l2"),
+        sym_inst("rf:PASSIVE_2P", "C_X1", f"{spec.crystal_32m_c1_c2_pf:.1f}pF_C0G", "Capacitor_SMD:C_0402_1005Metric", 177.80, 101.60, "cx1"),
+        wire(172.72, 101.60, 165.10, 101.60, "cx1w1"), llabel("XTAL_IN", 165.10, 101.60, 180, "cx1l1"),
+        wire(182.88, 101.60, 190.50, 101.60, "cx1w2"), glabel("GND", 190.50, 101.60, 0, "input", "cx1g2"),
+        sym_inst("rf:PASSIVE_2P", "C_X2", f"{spec.crystal_32m_c1_c2_pf:.1f}pF_C0G", "Capacitor_SMD:C_0402_1005Metric", 177.80, 111.76, "cx2"),
+        wire(172.72, 111.76, 165.10, 111.76, "cx2w1"), llabel("XTAL_OUT", 165.10, 111.76, 180, "cx2l1"),
+        wire(182.88, 111.76, 190.50, 111.76, "cx2w2"), glabel("GND", 190.50, 111.76, 0, "input", "cx2g2"),
+
+        sym_inst("rf:PASSIVE_2P", "R_RST", "10k", "Resistor_SMD:R_0402_1005Metric", 228.60, 91.44, "rrst"),
+        wire(223.52, 91.44, 215.90, 91.44, "rrstw1"), glabel("3V3_RF", 215.90, 91.44, 180, "bidirectional", "rrstg1"),
+        wire(233.68, 91.44, 241.30, 91.44, "rrstw2"), llabel("RF_NRST", 241.30, 91.44, 0, "rrstl2"),
+        sym_inst("rf:PASSIVE_2P", "FL_RF", "2.4GHz_LPF", "Filter:Filter_Murata_LFL18", 228.60, 101.60, "flrf"),
+        wire(223.52, 101.60, 215.90, 101.60, "flrfw1"), llabel("RF_ANT_50", 215.90, 101.60, 180, "flrfl1"),
+        wire(233.68, 101.60, 241.30, 101.60, "flrfw2"), llabel("RF_FILT", 241.30, 101.60, 0, "flrfl2"),
+        sym_inst("rf:PASSIVE_2P", "R_RF_JMP", "0R_50ohm_Jmp", "Resistor_SMD:R_0402_1005Metric", 228.60, 111.76, "rrf0"),
+        wire(223.52, 111.76, 215.90, 111.76, "rrf0w1"), llabel("RF_FILT", 215.90, 111.76, 180, "rrf0l1"),
+        wire(233.68, 111.76, 241.30, 111.76, "rrf0w2"), llabel("RF_PORT", 241.30, 111.76, 0, "rrf0l2"),
+        sym_inst("rf:PASSIVE_2P", "J_SWF", "MM8130_SWF", "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical", 228.60, 121.92, "jswf"),
+        wire(223.52, 121.92, 215.90, 121.92, "jswfw1"), llabel("RF_PORT", 215.90, 121.92, 180, "jswfl1"),
+        wire(233.68, 121.92, 241.30, 121.92, "jswfw2"), glabel("GND", 241.30, 121.92, 0, "input", "jswfg2"),
+        sym_inst("rf:PASSIVE_2P", "SH_RF", "RF_EMI_SHIELD", "RF_Shielding:Laird_BMI-S-201", 330.20, 114.30, "shrf"),
+        wire(325.12, 114.30, 317.50, 114.30, "shrfw1"), glabel("GND", 317.50, 114.30, 180, "input", "shrfg1"),
+        wire(335.28, 114.30, 342.90, 114.30, "shrfw2"), glabel("GND", 342.90, 114.30, 0, "input", "shrfg2"),
+        sym_inst("rf:HDR_6P", "J_DTM", "DTM_UART_HDR", "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical", 365.76, 58.42, "jdtm"),
+        wire(356.87, 53.34, 349.25, 53.34, "jdtmw1"), glabel("3V3_RF", 349.25, 53.34, 180, "bidirectional", "jdtmg1"),
+        wire(356.87, 55.88, 349.25, 55.88, "jdtmw2"), llabel("UART_TX_R", 349.25, 55.88, 180, "jdtml2"),
+        wire(356.87, 58.42, 349.25, 58.42, "jdtmw3"), llabel("UART_RX_R", 349.25, 58.42, 180, "jdtml3"),
+        wire(356.87, 60.96, 349.25, 60.96, "jdtmw4"), llabel("RF_NRST", 349.25, 60.96, 180, "jdtml4"),
+        wire(356.87, 63.50, 349.25, 63.50, "jdtmw5"), glabel("GND", 349.25, 63.50, 180, "input", "jdtmg5"),
+
+        # J_SWD Tag-Connect & UART safety bridge series damping resistors
+        sym_inst("rf:HDR_6P", "J_SWD", "TC2030_SWD", "Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical", 330.20, 58.42, "jswd"),
+        wire(321.31, 53.34, 312.42, 53.34, "jswdw1"), glabel("3V3_RF", 312.42, 53.34, 180, "bidirectional", "jswdg1"),
+        wire(321.31, 55.88, 312.42, 55.88, "jswdw2"), llabel("SWDIO", 312.42, 55.88, 180, "jswdl2"),
+        wire(321.31, 58.42, 312.42, 58.42, "jswdw3"), llabel("RF_NRST", 312.42, 58.42, 180, "jswdl3"),
+        wire(321.31, 60.96, 312.42, 60.96, "jswdw4"), llabel("SWCLK", 312.42, 60.96, 180, "jswdl4"),
+        wire(321.31, 63.50, 312.42, 63.50, "jswdw5"), glabel("GND", 312.42, 63.50, 180, "input", "jswdg5"),
+
+        sym_inst("rf:PASSIVE_2P", "R_TX", "33R", "Resistor_SMD:R_0402_1005Metric", 330.20, 86.36, "rtx"),
+        wire(325.12, 86.36, 317.50, 86.36, "rtxw1"), llabel("UART_TX_R", 317.50, 86.36, 180, "rtxl1"),
+        wire(335.28, 86.36, 342.90, 86.36, "rtxw2"), glabel("HOST_UART_RX", 342.90, 86.36, 0, "bidirectional", "rtxg2"),
+        sym_inst("rf:PASSIVE_2P", "R_RX", "33R", "Resistor_SMD:R_0402_1005Metric", 330.20, 96.52, "rrx"),
+        wire(325.12, 96.52, 317.50, 96.52, "rrxw1"), llabel("UART_RX_R", 317.50, 96.52, 180, "rrxl1"),
+        wire(335.28, 96.52, 342.90, 96.52, "rrxw2"), glabel("HOST_UART_TX", 342.90, 96.52, 0, "bidirectional", "rrxg2"),
+
+        # Note block for RF physics
+        f'  (text "RF 50-ohm CPWG: W={spec.rf_microstrip_50ohm_w_mm:.3f}mm | Keepout={spec.rf_keepout_mm:.0f}mm | LinkMargin={spec.link_margin_db:.1f}dB | Droop={spec.brownout_droop_mv:.1f}mV" (at 30.48 142.24 0) (effects (font (size 1.6 1.6)) (justify left)) (uuid "{_det_uuid("note" + spec.soc_key)}"))',
+    ]
+
     lines = [
         "(kicad_sch",
         "  (version 20231120)",
         '  (generator "gait-robotics-skills/wireless_ble_circuit_and_app_designer.py")',
-        f'  (uuid "{_det_uuid(spec.profile + spec.soc_key)}")',
+        '  (generator_version "10.0")',
+        f'  (uuid "{rf_uid}")',
         '  (paper "A3")',
         "  (title_block",
         f'    (title "GaitExo Wireless BLE/Wi-Fi Module ({spec.soc_key.upper()})")',
-        '    (date "2026-12-26")',
+        '    (date "2026-12-27")',
+        '    (rev "Rev 2.0 (Real Symbols + Orthogonal Wiring)")',
         f'    (comment 1 "Profile={spec.profile} | Enc={spec.enclosure} | Ant={spec.antenna_mode}")',
         f'    (comment 2 "LinkMargin={spec.link_margin_db:.1f}dB | Droop={spec.brownout_droop_mv:.1f}mV | Keepout={spec.rf_keepout_mm:.0f}mm")',
         f'    (comment 3 "NOTE: {chip["strapping_notes"]}")',
         "  )",
+        "  (lib_symbols",
+        "\n".join(lib_syms),
+        "  )",
+        "\n".join(body),
+        '  (sheet_instances (path "/" (page "1")))',
+        ")",
     ]
-    for bid, label, x, y, w, h in blocks:
-        lines.extend([
-            f'  (rectangle (start {x} {y}) (end {x + w} {y + h})'
-            f' (stroke (width 0.35) (type default)) (fill (type background)) (uuid "{_det_uuid(bid + spec.soc_key)}"))',
-            f'  (text "{label}" (at {x + 4} {y + 12} 0) (effects (font (size 2.2 2.2) bold) (justify left))'
-            f' (uuid "{_det_uuid("txt-" + bid + spec.soc_key)}"))',
-        ])
-    wires = [
-        (125, 51, 145, 51),   # 3.3V power to module
-        (270, 51, 290, 51),   # 50ohm RF feed to antenna match
-        (125, 123, 145, 123), # Crystals/reset to module
-        (208, 92, 208, 115),  # UART TX/RX + HB to safety bridge
-        (270, 126, 290, 126), # SWD/ESD header
-    ]
-    for i, (x1, y1, x2, y2) in enumerate(wires):
-        lines.append(
-            f'  (wire (pts (xy {x1} {y1}) (xy {x2} {y2}))'
-            f' (stroke (width 0.3) (type default)) (uuid "{_det_uuid(f"w{i}-{spec.soc_key}")}"))'
-        )
-    lines.append('  (sheet_instances (path "/" (page "1")))')
-    lines.append(")")
     return "\n".join(lines) + "\n"
 
 

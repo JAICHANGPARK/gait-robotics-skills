@@ -1,4 +1,22 @@
-# 보행보조 로봇 발주 준비(Ready-to-Order) 종합 감사 보고서 — Rev 3.1
+# 보행보조 로봇 발주 준비(Ready-to-Order) 종합 감사 보고서 — Rev 5.0
+
+> **Rev 5.0 최신 최종 집계 (전수 데이터시트/핀맵/DFM 결함 해소):** **7종 생산 PCB = `1,026 FPs` · 전 보드 `DRC 0/0` · `8/8 ERC 0` (`0 MNN/LMW`) · 최소 비아 `0.20 mm` · 실제 다층 구리/FR-4 스택업 · `0` Unmapped BOM · `7/7` Turnkey ZIPs (`all_boards_ready_to_order: true`)**
+>
+> | 보드 | 층수 | FPs | Tracks / Vias | DRC (`err/unc`) | ERC (`err/mnn`) | Unmapped | Turnkey ZIP |
+> | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+> | `gaitlite_4l_mainboard` | 4L | `275` | `3,293 / 486` | `0 / 0` | `0 / 0` | `0` | `643.8 KB` |
+> | `gaitlite_bms_6s_4l` | 4L | `56` | `545 / 75` | `0 / 0` | `0 / 0` | `0` | `161.3 KB` |
+> | `gait_exo_pelvic_hub_8l` | 8L | `235` | `1,785 / 328` | `0 / 0` | `0 / 0` | `0` | `642.7 KB` |
+> | `gait_exo_bms_charger_4l` | 4L | `155` | `1,436 / 278` | `0 / 0` | `0 / 0` | `0` | `412.9 KB` |
+> | `gait_exo_joint_ring_6l` | 6L | `145` | `1,260 / 213` | `0 / 0` | `0 / 0` | `0` | `435.2 KB` |
+> | `gait_exo_foot_grf_4l` | 4L | `101` | `725 / 92` | `0 / 0` | `0 / 0` | `0` | `199.7 KB` |
+> | `gait_exo_crutch_ui_2l` | 2L | `59` | `337 / 32` | `0 / 0` | `0 / 0` | `0` | `94.0 KB` |
+>
+> *(아래 Rev 3.1~4.0 이력은 이전 변경 기록으로 보존됩니다.)*
+
+---
+
+## (이력) Rev 3.1 종합 감사 보고서
 
 > **대상 제품:** `GaitLite-W1` (일상 경량 힙보조, `< 3 kg`, `ISO 13482`) & `12-DOF Clinical Exoskeleton` (`100 kg` 완전마비 재활, `IEC 80601-2-78`)
 >

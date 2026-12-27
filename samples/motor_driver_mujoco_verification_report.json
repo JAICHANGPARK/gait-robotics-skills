@@ -1,0 +1,334 @@
+{
+  "mujoco_version": "4.2.0",
+  "dt_mech_ms": 1.0,
+  "dt_elec_us": 50.0,
+  "compiled_c99_header": "samples/exo-12dof-sci-rehab/hardware/motor_driver_v2/foc_motor_driver.h",
+  "all_before_have_defects": true,
+  "all_fixed_pass": true,
+  "live_pcb_audit_pass": true,
+  "live_pcb_audit": {
+    "gaitlite": {
+      "d_sto_or": "BAT54C",
+      "r_ov1_ohm": 205000.0,
+      "r_ov2_ohm": 10000.0,
+      "r_hyst_ohm": 1000000.0,
+      "chopper_v_on_v": 26.91,
+      "chopper_v_off_v": 25.89,
+      "ssot_peak_torque_nm": 9.5,
+      "ssot_gear_ratio": 9.0,
+      "ssot_kt_nm_a": 0.155,
+      "ssot_r_ph_ohm": 0.19
+    },
+    "exo": {
+      "pelvic_r_ov1_ohm": 442000.0,
+      "pelvic_r_ov2_ohm": 10000.0,
+      "pelvic_r_hyst_ohm": 1500000.0,
+      "pelvic_chopper_v_on_v": 56.41,
+      "pelvic_chopper_v_off_v": 54.94,
+      "joint_hs_rgs_returns": {
+        "R_GSHA": "PH_A",
+        "R_GSHB": "PH_B",
+        "R_GSHC": "PH_C"
+      },
+      "joint_bulk_cap_count": 2,
+      "joint_f48v_a": 45.0
+    },
+    "checks": {
+      "gw_d_sto_or_is_bat54c": true,
+      "gw_chopper_voff_gt_25p2": true,
+      "gw_ssot_option_a_9p5nm": true,
+      "exo_pelvic_chopper_voff_gt_54p75": true,
+      "exo_joint_rgs_tied_to_phase": true,
+      "exo_joint_bulk_caps_ge_2": true,
+      "exo_joint_fuse_ge_45a": true
+    },
+    "all_ok": true
+  },
+  "variants": {
+    "gaitlite_before": {
+      "robot": "GaitLite-W1",
+      "variant": "before_fix_drv8316_bat54a",
+      "all_pass": false,
+      "exp1": {
+        "unpowered_period_s": 1.387,
+        "unpowered_final_amp_deg": 6.92,
+        "grav_comp_drift_deg": 0.0,
+        "perturbation_yield_deg": 117.46,
+        "passive_backdrive_nm": 0.35,
+        "pass": true
+      },
+      "exp2": {
+        "peak_ref_nm": 18.0,
+        "peak_act_nm": 6.99,
+        "peak_iq_a": 8.0,
+        "gait_iq_rms_a": 4.57,
+        "id_rms_a": 0.04,
+        "rmse_nm": 4.6,
+        "rmse_pct": 25.54,
+        "step_rise_ms": 7.0,
+        "any_fault": false,
+        "pass": false
+      },
+      "exp3": {
+        "v_bat_full_v": 25.2,
+        "v_on_v": 26.79,
+        "v_off_v": 23.76,
+        "v_peak_v": 26.82,
+        "latched_on_at_end": true,
+        "dump_power_final_w": 267.6,
+        "dump_rated_w": 5.0,
+        "energy_dumped_1p2s_j": 281.77,
+        "pass": false
+      },
+      "exp4": {
+        "sto_diode_or_type": "BAT54A",
+        "sto_cutoff_ms": null,
+        "tau_after_estop_nm": 6.0,
+        "sto_cut_ok": false,
+        "r_gs_return": "N/A",
+        "r_gs_power_w": 0.0,
+        "r_gs_rated_w": 0.063,
+        "vcp_drain_ma": 0.0,
+        "rgs_ok": true,
+        "pass": false
+      },
+      "exp5": {
+        "gait_iq_rms_a": 4.57,
+        "t_mosfet_30m_c": 323.31,
+        "t_winding_30m_c": 55.28,
+        "t_skin_30m_c": 82.8,
+        "skin_limit_c": 41.0,
+        "chopper_latched_heat_fault": true,
+        "pass": false
+      }
+    },
+    "gaitlite_fixed_opt_a": {
+      "robot": "GaitLite-W1",
+      "variant": "after_fix_option_a_derated_9p5nm",
+      "all_pass": true,
+      "exp1": {
+        "unpowered_period_s": 1.383,
+        "unpowered_final_amp_deg": 6.76,
+        "grav_comp_drift_deg": 0.0,
+        "perturbation_yield_deg": 117.58,
+        "passive_backdrive_nm": 0.35,
+        "pass": true
+      },
+      "exp2": {
+        "peak_ref_nm": 9.5,
+        "peak_act_nm": 9.51,
+        "peak_iq_a": 7.41,
+        "gait_iq_rms_a": 3.5,
+        "id_rms_a": 0.03,
+        "rmse_nm": 0.05,
+        "rmse_pct": 0.53,
+        "step_rise_ms": 2.0,
+        "any_fault": false,
+        "pass": true
+      },
+      "exp3": {
+        "v_bat_full_v": 25.2,
+        "v_on_v": 26.91,
+        "v_off_v": 25.89,
+        "v_peak_v": 27.54,
+        "latched_on_at_end": false,
+        "dump_power_final_w": 0.0,
+        "dump_rated_w": 5.0,
+        "energy_dumped_1p2s_j": 30.3,
+        "pass": true
+      },
+      "exp4": {
+        "sto_diode_or_type": "BAT54C",
+        "sto_cutoff_ms": 1.0,
+        "tau_after_estop_nm": 0.0,
+        "sto_cut_ok": true,
+        "r_gs_return": "N/A",
+        "r_gs_power_w": 0.0,
+        "r_gs_rated_w": 0.063,
+        "vcp_drain_ma": 0.0,
+        "rgs_ok": true,
+        "pass": true
+      },
+      "exp5": {
+        "gait_iq_rms_a": 3.5,
+        "t_mosfet_30m_c": 48.31,
+        "t_winding_30m_c": 44.26,
+        "t_skin_30m_c": 32.93,
+        "skin_limit_c": 41.0,
+        "chopper_latched_heat_fault": false,
+        "pass": true
+      }
+    },
+    "gaitlite_fixed_opt_b": {
+      "robot": "GaitLite-W1",
+      "variant": "after_fix_option_b_6fet_22a_18nm",
+      "all_pass": true,
+      "exp1": {
+        "unpowered_period_s": 1.387,
+        "unpowered_final_amp_deg": 6.92,
+        "grav_comp_drift_deg": 0.0,
+        "perturbation_yield_deg": 117.54,
+        "passive_backdrive_nm": 0.35,
+        "pass": true
+      },
+      "exp2": {
+        "peak_ref_nm": 18.0,
+        "peak_act_nm": 18.0,
+        "peak_iq_a": 20.6,
+        "gait_iq_rms_a": 6.26,
+        "id_rms_a": 0.03,
+        "rmse_nm": 0.1,
+        "rmse_pct": 0.56,
+        "step_rise_ms": 1.0,
+        "any_fault": false,
+        "pass": true
+      },
+      "exp3": {
+        "v_bat_full_v": 25.2,
+        "v_on_v": 26.91,
+        "v_off_v": 25.89,
+        "v_peak_v": 27.54,
+        "latched_on_at_end": false,
+        "dump_power_final_w": 0.0,
+        "dump_rated_w": 5.0,
+        "energy_dumped_1p2s_j": 30.3,
+        "pass": true
+      },
+      "exp4": {
+        "sto_diode_or_type": "BAT54C",
+        "sto_cutoff_ms": 1.0,
+        "tau_after_estop_nm": 0.0,
+        "sto_cut_ok": true,
+        "r_gs_return": "PH",
+        "r_gs_power_w": 0.011,
+        "r_gs_rated_w": 0.063,
+        "vcp_drain_ma": 0.0,
+        "rgs_ok": true,
+        "pass": true
+      },
+      "exp5": {
+        "gait_iq_rms_a": 6.26,
+        "t_mosfet_30m_c": 37.8,
+        "t_winding_30m_c": 81.82,
+        "t_skin_30m_c": 38.29,
+        "skin_limit_c": 41.0,
+        "chopper_latched_heat_fault": false,
+        "pass": true
+      }
+    },
+    "exo_before": {
+      "robot": "EXO-12DOF",
+      "variant": "before_fix_legacy_foc_rgs_gnd",
+      "all_pass": false,
+      "exp1": {
+        "unpowered_period_s": 1.657,
+        "unpowered_final_amp_deg": 5.45,
+        "grav_comp_drift_deg": 0.01,
+        "perturbation_yield_deg": 116.95,
+        "passive_backdrive_nm": 1.6,
+        "pass": true
+      },
+      "exp2": {
+        "peak_ref_nm": 120.0,
+        "peak_act_nm": 120.42,
+        "peak_iq_a": 20.24,
+        "gait_iq_rms_a": 9.16,
+        "id_rms_a": 0.21,
+        "rmse_nm": 2.6,
+        "rmse_pct": 2.17,
+        "step_rise_ms": 6.0,
+        "any_fault": false,
+        "pass": true
+      },
+      "exp3": {
+        "v_bat_full_v": 54.75,
+        "v_on_v": 56.85,
+        "v_off_v": 53.6,
+        "v_peak_v": 56.86,
+        "latched_on_at_end": true,
+        "dump_power_final_w": 619.7,
+        "dump_rated_w": 100.0,
+        "energy_dumped_1p2s_j": 646.27,
+        "pass": false
+      },
+      "exp4": {
+        "sto_diode_or_type": "DRV8353_HW",
+        "sto_cutoff_ms": 1.0,
+        "tau_after_estop_nm": 0.0,
+        "sto_cut_ok": true,
+        "r_gs_return": "GND",
+        "r_gs_power_w": 0.3422,
+        "r_gs_rated_w": 0.063,
+        "vcp_drain_ma": 17.55,
+        "rgs_ok": false,
+        "pass": false
+      },
+      "exp5": {
+        "gait_iq_rms_a": 9.16,
+        "t_mosfet_30m_c": 115.83,
+        "t_winding_30m_c": 89.56,
+        "t_skin_30m_c": 40.3,
+        "skin_limit_c": 41.0,
+        "chopper_latched_heat_fault": true,
+        "pass": false
+      }
+    },
+    "exo_fixed": {
+      "robot": "EXO-12DOF",
+      "variant": "after_fix_decoupled_foc_rgs_ph",
+      "all_pass": true,
+      "exp1": {
+        "unpowered_period_s": 1.657,
+        "unpowered_final_amp_deg": 5.45,
+        "grav_comp_drift_deg": 0.0,
+        "perturbation_yield_deg": 116.84,
+        "passive_backdrive_nm": 1.6,
+        "pass": true
+      },
+      "exp2": {
+        "peak_ref_nm": 120.0,
+        "peak_act_nm": 120.29,
+        "peak_iq_a": 20.25,
+        "gait_iq_rms_a": 9.15,
+        "id_rms_a": 0.07,
+        "rmse_nm": 0.48,
+        "rmse_pct": 0.4,
+        "step_rise_ms": 1.0,
+        "any_fault": false,
+        "pass": true
+      },
+      "exp3": {
+        "v_bat_full_v": 54.75,
+        "v_on_v": 56.41,
+        "v_off_v": 54.94,
+        "v_peak_v": 56.59,
+        "latched_on_at_end": false,
+        "dump_power_final_w": 0.0,
+        "dump_rated_w": 100.0,
+        "energy_dumped_1p2s_j": 80.06,
+        "pass": true
+      },
+      "exp4": {
+        "sto_diode_or_type": "DRV8353_HW",
+        "sto_cutoff_ms": 1.0,
+        "tau_after_estop_nm": 0.0,
+        "sto_cut_ok": true,
+        "r_gs_return": "PH",
+        "r_gs_power_w": 0.011,
+        "r_gs_rated_w": 0.063,
+        "vcp_drain_ma": 0.0,
+        "rgs_ok": true,
+        "pass": true
+      },
+      "exp5": {
+        "gait_iq_rms_a": 9.15,
+        "t_mosfet_30m_c": 42.13,
+        "t_winding_30m_c": 89.4,
+        "t_skin_30m_c": 37.13,
+        "skin_limit_c": 41.0,
+        "chopper_latched_heat_fault": false,
+        "pass": true
+      }
+    }
+  }
+}

@@ -186,11 +186,14 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
         ]
         for i in range(1, 5):
             fps.append(("Capacitor_SMD:C_1210", f"C_48_{i}", "10uF_100V", ["V48", "GND"]))
+        for i in (1, 2):
+            fps.append(("Capacitor_SMD:CP_Elec_6.3x9.9", f"C_48_BULK{i}", "100uF_80V", ["V48", "GND"]))
         for ph in ("A", "B", "C"):
             for side in ("H", "L"):
+                gs_ret = f"PH_{ph}" if side == "H" else f"SH_{ph}"
                 fps.append(("MOSFET", f"Q_{side}{ph}", "IPT015", ["V48", f"G_{side}{ph}", f"PH_{ph}"]))
                 fps.append(("Res", f"R_G{side}{ph}", "10R", [f"G{side}{ph}_D", f"G_{side}{ph}"]))
-                fps.append(("Res", f"R_GS{side}{ph}", "10k", [f"G_{side}{ph}", "GND"]))
+                fps.append(("Res", f"R_GS{side}{ph}", "10k", [f"G_{side}{ph}", gs_ret]))
             fps.append(("Res", f"R_SH_{ph}", "1mOhm", [f"SH_{ph}", "GND"]))
             fps.append(("Res", f"R_CS_{ph}P", "100R", [f"PH_{ph}", f"SP_{ph}"]))
             fps.append(("Res", f"R_CS_{ph}N", "100R", ["GND", f"SN_{ph}"]))
@@ -462,13 +465,15 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
         self.assertFalse(rep_h7_bad["checks"]["stm32h7_vcap_vref_vbat_and_lan9252_rbias_12k1"])
 
         # Exact DS12110/AN4938 + DS00001909 values must pass
-        h7_nets = ["NC"] * 21
+        h7_nets = ["NC"] * 75
         h7_nets[5] = "3V3_DIG"   # pin 6 VBAT
         h7_nets[9] = "GND"       # pin 10 VSS
-        h7_nets[14] = "3V3_DIG"  # pin 15 VDD
+        h7_nets[10] = "3V3_DIG"  # pin 11 VDD
         h7_nets[18] = "GND"      # pin 19 VSSA
         h7_nets[19] = "VDDA"     # pin 20 VREF+
         h7_nets[20] = "VDDA"     # pin 21 VDDA
+        h7_nets[47] = "VCAP1"    # pin 48 VCAP1
+        h7_nets[72] = "VCAP2"    # pin 73 VCAP2
         pcb_h7_ok = _make_pcb([
             ("LQFP-100", "U_H7", "STM32H743VIT6", h7_nets),
             ("Resistor_SMD:R_0402", "R_BIAS", "12.1k_1%", ["ECAT_BIAS", "GND"]),
@@ -541,6 +546,107 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
         )
         rep_drv_bad = self._audit_tmp(drv_bad, "joint_ring_6l")
         self.assertFalse(rep_drv_bad["checks"]["drv8353_official_rgz48_pins_and_sdo_pullup"])
+
+    def test_18_catches_usblc6_tlv431_package_mismatch_and_estop_polarity(self) -> None:
+        bad = (
+            '(kicad_pcb (version 20240108)\n'
+            '\t(footprint "SOT-23-6" (layer "F.Cu")\n'
+            '\t\t(property "Reference" "D_ESD")\n'
+            '\t\t(property "Value" "USBLC6-2SC6")\n'
+            '\t\t(pad "1" smd rect (net 1 "A"))\n'
+            '\t\t(pad "3" smd rect (net 2 "B"))\n'
+            '\t\t(pad "4" smd rect (net 3 "C"))\n'
+            '\t\t(pad "5" smd rect (net 4 "VBUS_USBC"))\n'
+            '\t\t(pad "6" smd rect (net 5 "D"))\n'
+            '\t)\n'
+            '\t(footprint "SOT-23" (layer "F.Cu")\n'
+            '\t\t(property "Reference" "U_BRK_REF")\n'
+            '\t\t(property "Value" "TLV431")\n'
+            '\t\t(pad "1" smd rect (net 6 "BRK_REF"))\n'
+            '\t\t(pad "2" smd rect (net 7 "GND"))\n'
+            '\t\t(pad "3" smd rect (net 6 "BRK_REF"))\n'
+            '\t)\n'
+            '\t(footprint "TDSON-8-1" (layer "F.Cu")\n'
+            '\t\t(property "Reference" "Q_CHG")\n'
+            '\t\t(property "Value" "IPT015N10N5")\n'
+            '\t)\n'
+            '\t(footprint "Raytac_MDBT50Q" (layer "F.Cu")\n'
+            '\t\t(property "Reference" "U_RF")\n'
+            '\t\t(property "Value" "NORA-B206-10B")\n'
+            '\t)\n'
+            '\t(footprint "JST_GH" (layer "F.Cu")\n'
+            '\t\t(property "Reference" "J_ESTOP")\n'
+            '\t\t(property "Value" "ESTOP_NC_4P")\n'
+            '\t\t(pad "1" smd rect (net 8 "3V3_DIG"))\n'
+            '\t\t(pad "2" smd rect (net 9 "STO_RAW"))\n'
+            '\t)\n'
+            '\t(footprint "QFN-40" (layer "F.Cu")\n'
+            '\t\t(property "Reference" "U_DRV_L")\n'
+            '\t\t(property "Value" "DRV8316CR_L")\n'
+            '\t\t(pad "21" smd rect (net 10 "STO_KILL"))\n'
+            '\t)\n'
+            ')'
+        )
+        rep = self._audit_tmp(bad, "gaitlite_4l")
+        self.assertFalse(rep["checks"]["no_usblc6_2sc6_misuse_or_hv_vbus"])
+        self.assertFalse(rep["checks"]["no_tlv431_cathode_to_gnd"])
+        self.assertFalse(rep["checks"]["no_package_mismatch_or_generic_mpn"])
+        self.assertFalse(rep["checks"]["gaitlite_estop_failsafe_polarity"])
+
+    def test_19_catches_bat54a_chopper_latch_and_highside_rgs_to_gnd(self) -> None:
+        gw_bad = _make_pcb([
+            ("SOT-23", "D_STO_OR", "BAT54A", ["STO_KILL", "DRVOFF_MCU", "DRVOFF_SAFE"]),
+            ("R_0402", "R_BRK_OV1", "200k", ["VBAT_21V6", "BRK_SNS"]),
+            ("R_0402", "R_BRK_OV2", "10k", ["BRK_SNS", "GND"]),
+            ("R_0402", "R_BRK_HYST", "330k", ["BRK_DRV", "BRK_SNS"]),
+        ])
+        rep_gw_bad = self._audit_tmp(gw_bad, "gaitlite_4l")
+        self.assertFalse(rep_gw_bad["checks"]["gaitlite_estop_or_diode_bat54c"])
+        self.assertFalse(rep_gw_bad["checks"]["gaitlite_chopper_voff_above_vbat_max"])
+
+        gw_ok = _make_pcb([
+            ("SOT-23", "D_STO_OR", "BAT54C", ["STO_KILL", "DRVOFF_MCU", "DRVOFF_SAFE"]),
+            ("R_0402", "R_BRK_OV1", "205k", ["VBAT_21V6", "BRK_SNS"]),
+            ("R_0402", "R_BRK_OV2", "10k", ["BRK_SNS", "GND"]),
+            ("R_0402", "R_BRK_HYST", "1.0M", ["BRK_DRV", "BRK_SNS"]),
+        ])
+        rep_gw_ok = self._audit_tmp(gw_ok, "gaitlite_4l")
+        self.assertTrue(rep_gw_ok["checks"]["gaitlite_estop_or_diode_bat54c"])
+        self.assertTrue(rep_gw_ok["checks"]["gaitlite_chopper_voff_above_vbat_max"])
+
+        ph_bad = _make_pcb([
+            ("R_0402", "R_BRK_OV1", "442k", ["V48_BUS", "BRK_SNS"]),
+            ("R_0402", "R_BRK_OV2", "10k", ["BRK_SNS", "GND"]),
+            ("R_0402", "R_BRK_HYST", "680k", ["BRK_DRV", "BRK_SNS"]),
+        ])
+        self.assertFalse(self._audit_tmp(ph_bad, "pelvic_hub_8l")["checks"]["pelvic_chopper_voff_above_vbat_max"])
+
+        ph_ok = _make_pcb([
+            ("R_0402", "R_BRK_OV1", "442k", ["V48_BUS", "BRK_SNS"]),
+            ("R_0402", "R_BRK_OV2", "10k", ["BRK_SNS", "GND"]),
+            ("R_0402", "R_BRK_HYST", "1.5M", ["BRK_DRV", "BRK_SNS"]),
+        ])
+        self.assertTrue(self._audit_tmp(ph_ok, "pelvic_hub_8l")["checks"]["pelvic_chopper_voff_above_vbat_max"])
+
+        jr_bad = _make_pcb([
+            ("R_0402", "R_GSHA", "10k", ["G_HA", "GND"]),
+            ("R_0402", "R_GSHB", "10k", ["G_HB", "GND"]),
+            ("R_0402", "R_GSHC", "10k", ["G_HC", "GND"]),
+        ])
+        rep_jr_bad = self._audit_tmp(jr_bad, "joint_ring_6l")
+        self.assertFalse(rep_jr_bad["checks"]["highside_rgs_tied_to_phase_not_gnd"])
+        self.assertFalse(rep_jr_bad["checks"]["bulk_caps_ge_2"])
+
+        jr_ok = _make_pcb([
+            ("R_0402", "R_GSHA", "10k", ["G_HA", "PH_A"]),
+            ("R_0402", "R_GSHB", "10k", ["G_HB", "PH_B"]),
+            ("R_0402", "R_GSHC", "10k", ["G_HC", "PH_C"]),
+            ("CP_Elec", "C_48_BULK1", "100uF_80V", ["V48_BUS", "GND"]),
+            ("CP_Elec", "C_48_BULK2", "100uF_80V", ["V48_BUS", "GND"]),
+        ])
+        rep_jr_ok = self._audit_tmp(jr_ok, "joint_ring_6l")
+        self.assertTrue(rep_jr_ok["checks"]["highside_rgs_tied_to_phase_not_gnd"])
+        self.assertTrue(rep_jr_ok["checks"]["bulk_caps_ge_2"])
 
 
 if __name__ == "__main__":

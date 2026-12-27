@@ -49,7 +49,7 @@
 - **셀 밸런싱 & RC 필터:** 셀당 `100 Ω` + `100 nF` 차동 필터(`50 V` / `100 V` 정격).
   - `GaitLite-BMS-6S-4L` (`BQ76942PFBR`, 3~10S): `VC0..VC6` 사용, 미사용 `VC7..VC10`은 데이터시트 규정에 따라 **`VC6`에 직접 타이**.
   - `Exo12DOF-BMS-Charger-4L` (`BQ76952PFBR`, 3~16S): **TI Table 16-3 (15S 모드)** 에 따라 `VC0..VC14` + `VC16` 사용, **미사용 `VC15`를 `VC14`에 단락**, 소프트웨어 `Vcell Mode` Bit 14 = `0`, Bit 15 = `1`.
-- **High-Side Back-to-Back NFET 스위치:** `IPT015N10N5 (100 V, 1.5 mΩ)` — `GaitLite` `2개(1CHG+1DSG)`, `12-DOF Exo` `4개(2CHG∥+2DSG∥)` + `10 Ω` 게이트 저항 + `BZT52C15 (15 V)` 제너 클램프 + **`Q_PCHG (BSS123) + R_PCHG (20 Ω 5W)` 프리차지 패스**.
+- **High-Side Back-to-Back NFET 스위치 (Rev 5.0):** `ISC036N10NM6 (100 V, 3.6 mΩ, PG-TDSON-8-1)` — `GaitLite` `2개(1CHG+1DSG)`, `12-DOF Exo` `4개(2CHG∥+2DSG∥)` + `10 Ω` 게이트 저항 + `BZT52C15 (15 V)` 제너 클램프 + **`Q_PCHG (BSS123) + R_PCHG (20 Ω 5W)` 프리차지 패스**. (기존 `IPT015N10N5` TOLL 패키지 불일치 해소)
 - **REG0 프리레귤레이터:** 고전압 직렬 스택에서 내부 LDO 발열 억제를 위해 **`MMBT5551 (160 V NPN)`** + `100 Ω` 장착.
 
 ### 2.4 `BQ34Z100PW-R2` Impedance-Track 연료계 (SoC / SoH 정밀 추정)
@@ -62,8 +62,8 @@
 
 ![신규 Smart BMS 및 충전기 회로도](../assets/bms_charger_schematics.png)
 
-- **`gaitlite_bms_6s_4l`** (`80×42 mm`, 4L `2 oz`, `55 FPs · 42 nets · 458 tr · 53 via · 0 DRC / 0 ERC`): `gaitlite_bms_6s_4l_ORDERING_PACKAGE.zip` (`$SCRATCH/lightweight-daily-hip-robot/fab_release/gaitlite_bms_6s_4l/gaitlite_bms_6s_4l_ORDERING_PACKAGE.zip`) (`138.4 KB`)
-- **`gait_exo_bms_charger_4l`** (`124×76 mm`, 4L `2 oz`, `137 FPs · 109 nets · 1,466 tr · 179 via · 0 DRC / 0 ERC`): `gait_exo_bms_charger_4l_ORDERING_PACKAGE.zip` (`$SCRATCH/heavy-sci-100kg-robot/hardware/fab_release/gait_exo_bms_charger_4l/gait_exo_bms_charger_4l_ORDERING_PACKAGE.zip`) (`339.2 KB`)
+- **`gaitlite_bms_6s_4l`** (`80×42 mm`, 4L `2 oz`, `56 FPs · 43 nets · 545 tr · 75 via · min Ø0.20 mm · 0 DRC / 0 ERC / 0 MNN`): `gaitlite_bms_6s_4l_ORDERING_PACKAGE.zip` (`161.3 KB`)
+- **`gait_exo_bms_charger_4l`** (`124×76 mm`, 4L `2 oz`, `155 FPs · 120 nets · 1,436 tr · 278 via · min Ø0.20 mm · 0 DRC / 0 ERC / 0 MNN`): `gait_exo_bms_charger_4l_ORDERING_PACKAGE.zip` (`412.9 KB`)
 - **안전 개선:** `gait_exo_pelvic_hub_8l`에서 맨몸 백팩에 노출되던 `J_AC_IN (220V AC)`를 제거하고 **외장 IEC 60601-1 `2×MOPP` `58V/6A` 의료용 어댑터 도크(`J_CHG_DOCK`) + 모션 인터록(`STO_CHG_LOCK`)** 으로 대체했습니다.
 
 ## 4. 물리 패키징 & 인증 고지

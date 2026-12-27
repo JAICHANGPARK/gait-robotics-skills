@@ -38,7 +38,7 @@ static inline double geriatricfrailty_finalize(geriatricfrailty_state_t* st, dou
     tau = st->prev_tau + copysign(max_step, delta);
   }
   {
-    const double clamped = geriatricfrailty_clamp(tau, -18.0, 18.0);
+    const double clamped = geriatricfrailty_clamp(tau, -9.5, 9.5);
     if (clamped != tau) {
       *flags |= GERIATRICFRAILTY_FLAG_CLAMP;
     }

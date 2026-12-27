@@ -3,8 +3,8 @@
   "profile": "gaitlite_bms_6s",
   "all_checks_ok": true,
   "counts": {
-    "total_footprints": 55,
-    "resistors": 20,
+    "total_footprints": 56,
+    "resistors": 21,
     "capacitors": 15,
     "mosfets": 4,
     "fuses": 1,
@@ -18,12 +18,17 @@
     "no_floating_ctrl_nets": true,
     "connectors_face_outward": true,
     "no_single_pad_signal_nets": true,
+    "no_usblc6_2sc6_misuse_or_hv_vbus": true,
+    "no_package_mismatch_or_generic_mpn": true,
+    "pcb_stackup_defined": true,
     "no_overvoltage_ldo_on_48v": true,
     "has_dedicated_swd_and_boot0": true,
     "led_series_current_limit_no_mcu_short": true,
     "bq76942_and_cell_filters": true,
     "bq76942_6s_top_cell_on_vc10": true,
     "back_to_back_nfets_and_fuse": true,
+    "bq76942_official_tqfp48_pins": true,
+    "bq34z100_official_tssop14_pins": true,
     "bq34z100_fuel_gauge_and_divider": true
   },
   "failed_checks": [],
@@ -44,6 +49,29 @@
     "failed_count": 0,
     "all_outward_ok": true,
     "connectors": [
+      {
+        "ref": "J_BAL_7P",
+        "value": "BAL_6S_7P",
+        "footprint": "JST_GH_SM07B-GHS-TB_1x07-1MP_P1.25mm_Horizontal",
+        "xy": [
+          20.0,
+          4.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 0.3,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
       {
         "ref": "J_CELL",
         "value": "XT30_21V6",
@@ -96,29 +124,6 @@
         "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
         "xy": [
           45.0,
-          4.2
-        ],
-        "rot_deg": 180.0,
-        "nearest_edge": "TOP(-Y)",
-        "edge_dist_mm": 0.3,
-        "entry_vec": [
-          0.0,
-          -1.0
-        ],
-        "outward_vec": [
-          0.0,
-          -1.0
-        ],
-        "dot": 1.0,
-        "ok": true,
-        "recommended_rot_deg": 180.0
-      },
-      {
-        "ref": "J_BAL_7P",
-        "value": "BAL_6S_7P",
-        "footprint": "JST_GH_SM07B-GHS-TB_1x07-1MP_P1.25mm_Horizontal",
-        "xy": [
-          20.0,
           4.2
         ],
         "rot_deg": 180.0,

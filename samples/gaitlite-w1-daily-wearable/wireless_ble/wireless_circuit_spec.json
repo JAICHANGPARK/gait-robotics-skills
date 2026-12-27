@@ -29,5 +29,19 @@
   "link_margin_db": 35.8,
   "link_ok": true,
   "all_checks_ok": true,
-  "warnings": []
+  "warnings": [],
+  "max_rf_freq_ghz": 2.45,
+  "rf_harmonic_2nd_ghz": 4.9,
+  "rf_harmonic_3rd_ghz": 7.35,
+  "harmonic_filter_mpn": "Johanson 2450LP14A100 (2.4GHz LPF, >30dB 2nd/3rd harm)",
+  "rf_via_fence_max_band_mm": 2.5,
+  "crystal_ppm_max": 10.0,
+  "rf_connector_type": "integrated_pcb",
+  "modular_approval_ok": true,
+  "sar_body_separation_mm": 15.0,
+  "sar_fcc_exclusion_metric": 0.208,
+  "sar_exempt_all_regions": true,
+  "sar_recommended_tx_backoff_db": 0.0,
+  "rf_test_port_included": true,
+  "dtm_test_header_included": true
 }

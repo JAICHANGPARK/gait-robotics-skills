@@ -23,7 +23,12 @@ import subprocess
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "<workspace-root>/.gemini/antigravity/scratch/tools")
+import os
+_TOOLS_DIR = os.environ.get(
+    "KICAD_TOOLS_DIR",
+    str(Path(__file__).resolve().parents[2] / "_archive/tools"),
+)
+sys.path.insert(0, _TOOLS_DIR)
 import kicad10_board_builder as kb
 import pcbnew
 
@@ -38,11 +43,11 @@ def _save_with_pro(board: pcbnew.BOARD, stem: str) -> Path:
     pcb_path = OUT_DIR / f"{stem}.kicad_pcb"
     pro_path = OUT_DIR / f"{stem}.kicad_pro"
     pro_data = {
-        "board": {"design_settings": {"rules": {"min_clearance": 0.10, "min_track_width": 0.13, "min_via_diameter": 0.35, "min_via_annular_width": 0.08, "min_through_hole_diameter": 0.15}}},
+        "board": {"design_settings": {"rules": {"min_clearance": 0.12, "min_hole_clearance": 0.20, "min_hole_to_hole": 0.20, "min_track_width": 0.12, "min_via_diameter": 0.40, "min_via_annular_width": 0.08, "min_through_hole_diameter": 0.20}}},
         "net_settings": {
             "classes": [
-                {"bus_width": 12, "clearance": 0.10, "diff_pair_gap": 0.15, "diff_pair_via_gap": 0.25, "diff_pair_width": 0.15, "line_style": 0, "microvia_diameter": 0.25, "microvia_drill": 0.10, "name": "Default", "pcb_color": "rgba(0,0,0,0.000)", "schematic_color": "rgba(0,0,0,0.000)", "track_width": 0.15, "via_diameter": 0.35, "via_drill": 0.15, "wire_width": 6},
-                {"bus_width": 12, "clearance": 0.16, "diff_pair_gap": 0.15, "diff_pair_via_gap": 0.25, "diff_pair_width": 0.15, "line_style": 0, "microvia_diameter": 0.25, "microvia_drill": 0.10, "name": "Power", "pcb_color": "rgba(0,0,0,0.000)", "schematic_color": "rgba(0,0,0,0.000)", "track_width": 0.45, "via_diameter": 0.50, "via_drill": 0.25, "wire_width": 6},
+                {"bus_width": 12, "clearance": 0.12, "diff_pair_gap": 0.15, "diff_pair_via_gap": 0.25, "diff_pair_width": 0.15, "line_style": 0, "microvia_diameter": 0.25, "microvia_drill": 0.10, "name": "Default", "pcb_color": "rgba(0,0,0,0.000)", "schematic_color": "rgba(0,0,0,0.000)", "track_width": 0.15, "via_diameter": 0.40, "via_drill": 0.20, "wire_width": 6},
+                {"bus_width": 12, "clearance": 0.18, "diff_pair_gap": 0.15, "diff_pair_via_gap": 0.25, "diff_pair_width": 0.15, "line_style": 0, "microvia_diameter": 0.25, "microvia_drill": 0.10, "name": "Power", "pcb_color": "rgba(0,0,0,0.000)", "schematic_color": "rgba(0,0,0,0.000)", "track_width": 0.45, "via_diameter": 0.55, "via_drill": 0.28, "wire_width": 6},
             ],
             "meta": {"version": 3},
             "netclass_assignments": {
@@ -99,15 +104,15 @@ def build_board() -> pcbnew.BOARD:
                     "1": "I2C_SDA", "2": "I2C_SCL", "3": "BAT_NTC", "4": "GND", "MP": "GND",
                 })
 
-    # High-side protection: F_BMS 20A + Back-to-Back NFETs (Q_CHG + Q_DSG) + TVS + Low-side 1mOhm Shunt
+    # High-side protection: F_BMS 20A + Back-to-Back NFETs (Q_CHG + Q_DSG, genuine PG-TDSON-8 ISC036N10NM6) + TVS + Low-side 1mOhm Shunt
     kb.place_fp(board, nm, "Fuse.pretty", "Fuse_2512_6332Metric",
                 "F_BMS", "20A", 24.0, 35.0, pad_nets={"1": "CELL_POS", "2": "PACK_FUSED"})
     kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "TDSON-8-1",
-                "Q_CHG", "IPT015N10N5", 35.0, 34.0, pad_nets={
+                "Q_CHG", "ISC036N10NM6", 35.0, 34.0, pad_nets={
                     "1": "FET_MID", "2": "FET_MID", "3": "FET_MID", "4": "CHG_G", "5": "PACK_FUSED",
                 })
     kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "TDSON-8-1",
-                "Q_DSG", "IPT015N10N5", 45.0, 34.0, pad_nets={
+                "Q_DSG", "ISC036N10NM6", 45.0, 34.0, pad_nets={
                     "1": "FET_MID", "2": "FET_MID", "3": "FET_MID", "4": "DSG_G", "5": "VBAT_OUT",
                 })
     kb.place_fp(board, nm, "Diode_SMD.pretty", "D_SMC",
@@ -130,19 +135,20 @@ def build_board() -> pcbnew.BOARD:
         kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", f"R_VC{i}", "100R", x, 9.6, rot_deg=90.0, pad_nets={"1": f"B{i}", "2": net_v})
         kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", f"C_VC{i}", "100nF_50V", x, 13.0, rot_deg=90.0, pad_nets={"1": net_v, "2": f"VC{i-1}" if i > 0 else "GND"})
 
-    # TI BQ76942PFBR (3-10S Smart BMS, SLUUBY1 6S rule: Top Cell across VC10-VC9; unused VC6..VC9 tied to VC5!)
-    kb.place_fp(board, nm, "Package_QFP.pretty", "TQFP-48-1EP_7x7mm_P0.5mm_EP5x5mm",
+    # TI BQ76942PFBR (3-10S Smart BMS, SLUSBZ1 official 48-TQFP pinout — NO EPAD! 6S: top cell on VC10, unused VC6..VC9 tied to VC5)
+    kb.place_fp(board, nm, "Package_QFP.pretty", "TQFP-48_7x7mm_P0.5mm",
                 "U_BMS", "BQ76942PFBR", 37.5, 14.8, pad_nets={
-                    "1": "VC6_TOP", "2": "VC5", "3": "VC5", "4": "VC5",
-                    "5": "VC5", "6": "VC5", "7": "VC4", "8": "VC3",
-                    "9": "VC2", "10": "VC1", "11": "VC0", "12": "GND",
-                    "13": "BMS_SRP", "14": "BMS_SRN", "15": "TS1", "16": "TS2",
-                    "17": "BMS_ALERT", "18": "I2C_SDA", "19": "I2C_SCL",
-                    "20": "GND", "24": "REG18", "25": "3V3_BMS", "26": "REGIN",
-                    "27": "BREG", "43": "BMS_CP1", "45": "BMS_DSG", "46": "BMS_CHG",
-                    "47": "PACK_FUSED", "48": "VC6_TOP", "49": "GND",
+                    "2": "VC5", "4": "VC5", "6": "VC5", "8": "VC5", "10": "VC5",
+                    "12": "VC4", "13": "VC3", "14": "VC2", "15": "VC1", "16": "VC0",
+                    "17": "GND", "18": "BMS_SRP", "20": "BMS_SRN",
+                    "21": "TS1", "22": "TS2", "24": "REG18", "25": "BMS_ALERT",
+                    "26": "I2C_SCL", "27": "I2C_SDA",
+                    "35": "3V3_BMS", "36": "REGIN", "37": "BREG",
+                    "41": "PACK_LD", "42": "VBAT_OUT", "43": "BMS_DSG",
+                    "45": "BMS_CHG", "46": "BMS_CP1", "47": "PACK_FUSED", "48": "VC6_TOP",
                 })
-    kb.add_thermal_via_array(board, nm, 37.5, 14.8, nx=3, ny=3, pitch_mm=1.1, net_name="GND")
+    kb.add_thermal_via_array(board, nm, 37.5, 14.8, nx=3, ny=3, pitch_mm=1.2, net_name="GND", size_mm=0.45, drill_mm=0.22)
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_LD", "10k", 46.2, 8.2, pad_nets={"1": "PACK_LD", "2": "VBAT_OUT"})
 
     # BQ76942 external passives (clear outside TQFP-48 10x10mm lead envelope [32.5..42.5, 9.8..19.8])
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0603_1608Metric", "C_CP1", "1uF_50V", 45.8, 12.2, pad_nets={"1": "BMS_CP1", "2": "PACK_FUSED"})
@@ -156,13 +162,13 @@ def build_board() -> pcbnew.BOARD:
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_SR", "100nF", 28.0, 22.8, pad_nets={"1": "BMS_SRP", "2": "BMS_SRN"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_ALERT", "10k", 37.5, 8.2, pad_nets={"1": "3V3_BMS", "2": "BMS_ALERT"})
 
-    # TI BQ34Z100PW-R2 Fuel Gauge (TSSOP-14) + 442k/16.5k 0.1% divider + BSS138 VEN switch + I2C ESD
+    # TI BQ34Z100PW-R2 Fuel Gauge (TSSOP-14 official SLUSBJ1 pinout: 2=VEN, 4=BAT, 5=CE, 6=REGIN, 7=REG25, 8=VSS, 9=SRP, 10=SRN, 11=TS, 13=SCL, 14=SDA)
     kb.place_fp(board, nm, "Package_SO.pretty", "TSSOP-14_4.4x5mm_P0.65mm",
                 "U_GAUGE", "BQ34Z100PW-R2", 56.5, 16.5, pad_nets={
-                    "1": "GAUGE_VEN", "2": "3V3_BMS", "3": "GND", "4": "GAUGE_REG25",
-                    "5": "BMS_SRP", "6": "BMS_SRN", "7": "GAUGE_BAT",
-                    "8": "I2C_SDA", "9": "I2C_SCL", "10": "3V3_BMS",
-                    "11": "GND", "12": "BAT_NTC", "13": "GND", "14": "3V3_BMS",
+                    "1": "GND", "2": "GAUGE_VEN", "3": "GND", "4": "GAUGE_BAT",
+                    "5": "3V3_BMS", "6": "3V3_BMS", "7": "GAUGE_REG25", "8": "GND",
+                    "9": "BMS_SRP", "10": "BMS_SRN", "11": "BAT_NTC",
+                    "13": "I2C_SCL", "14": "I2C_SDA",
                 })
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0603_1608Metric", "R_VDIV_TOP", "442k_0.1%", 52.5, 10.5, pad_nets={"1": "PACK_FUSED", "2": "GAUGE_BAT"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0603_1608Metric", "R_VDIV_BOT", "16.5k_0.1%", 57.5, 10.5, pad_nets={"1": "GAUGE_BAT", "2": "GAUGE_BOT"})
@@ -178,18 +184,27 @@ def build_board() -> pcbnew.BOARD:
         "1": "I2C_SDA", "2": "GND", "3": "I2C_SCL", "4": "I2C_SCL", "5": "3V3_BMS", "6": "I2C_SDA",
     })
 
-    # 4-layer planes
-    kb.add_rect_zone(board, nm, "In1.Cu", "GND", 0.5, 0.5, W - 0.5, H - 0.5, priority=0, clearance_mm=0.18)
-    kb.add_rect_zone(board, nm, "In2.Cu", "PACK_FUSED", 6.0, 20.0, 46.0, 34.5, priority=1, clearance_mm=0.22)
-    kb.add_rect_zone(board, nm, "In2.Cu", "3V3_BMS", 26.0, 6.0, 64.0, 19.0, priority=2, clearance_mm=0.18)
-    # High-current local copper pours on B.Cu for shunt return & protected battery output
-    kb.add_rect_zone(board, nm, "B.Cu", "SHUNT_P", 4.0, 24.0, 27.0, 31.0, priority=2, clearance_mm=0.22)
-    kb.add_rect_zone(board, nm, "B.Cu", "VBAT_OUT", 42.0, 20.0, 77.0, 38.0, priority=2, clearance_mm=0.22)
-    kb.add_rect_zone(board, nm, "F.Cu", "GND", 0.6, 0.6, W - 0.6, H - 0.6, priority=0, clearance_mm=0.18)
-    kb.add_rect_zone(board, nm, "B.Cu", "GND", 0.6, 0.6, W - 0.6, H - 0.6, priority=0, clearance_mm=0.18)
+    # 4-layer 2oz/1oz planes + dedicated high-current 20A pours (CELL_POS, FET_MID, PACK_FUSED, VBAT_OUT, SHUNT_P)
+    kb.add_rect_zone(board, nm, "In1.Cu", "GND", 0.5, 0.5, W - 0.5, H - 0.5, priority=0, clearance_mm=0.20)
+    kb.add_rect_zone(board, nm, "In2.Cu", "PACK_FUSED", 6.0, 20.0, 46.0, 34.5, priority=1, clearance_mm=0.25)
+    kb.add_rect_zone(board, nm, "In2.Cu", "3V3_BMS", 26.0, 6.0, 64.0, 19.0, priority=2, clearance_mm=0.20)
+    # High-current local copper pours on B.Cu for 20A cell input, FET bridge, shunt return & protected battery output
+    kb.add_rect_zone(board, nm, "B.Cu", "CELL_POS", 8.0, 20.0, 22.0, 38.5, priority=3, clearance_mm=0.25)
+    kb.add_rect_zone(board, nm, "B.Cu", "FET_MID", 31.0, 30.0, 48.0, 39.5, priority=3, clearance_mm=0.25)
+    kb.add_rect_zone(board, nm, "B.Cu", "SHUNT_P", 4.0, 24.0, 27.0, 31.0, priority=2, clearance_mm=0.25)
+    kb.add_rect_zone(board, nm, "B.Cu", "VBAT_OUT", 42.0, 20.0, 77.0, 38.0, priority=2, clearance_mm=0.25)
+    kb.add_rect_zone(board, nm, "F.Cu", "GND", 0.6, 0.6, W - 0.6, H - 0.6, priority=0, clearance_mm=0.20)
+    kb.add_rect_zone(board, nm, "B.Cu", "GND", 0.6, 0.6, W - 0.6, H - 0.6, priority=0, clearance_mm=0.20)
     for z in board.Zones():
         if z.GetLayerName() in ("F.Cu", "B.Cu"):
             z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+    # Power stitching vias (0.55 / 0.28 mm) for 20A current sharing
+    for px, py in [(20.5, 34.5), (21.5, 35.5)]:
+        kb.add_via(board, nm, px, py, "CELL_POS", 0.55, 0.28)
+    for px, py in [(34.0, 37.5), (36.0, 37.5), (44.0, 37.5), (46.0, 37.5)]:
+        kb.add_via(board, nm, px, py, "FET_MID", 0.55, 0.28)
+    for px, py in [(49.0, 35.0), (50.5, 35.0), (52.0, 35.0)]:
+        kb.add_via(board, nm, px, py, "VBAT_OUT", 0.55, 0.28)
     for vx in range(8, int(W) - 6, 8):
         if not (10 <= vx <= 70):
             kb.add_via(board, nm, vx, 1.2, "GND", 0.45, 0.25)
@@ -216,6 +231,7 @@ def main() -> int:
     rb = pcbnew.LoadBoard(str(pcb))
     pcbnew.ZONE_FILLER(rb).Fill(rb.Zones())
     pcbnew.SaveBoard(str(pcb), rb)
+    kb.patch_apple_stackup_file(pcb, n_copper=4, copper_oz_outer=2.0, copper_oz_inner=1.0)
     post = _run_drc(pcb, OUT_DIR / f"{STEM}_drc.json")
     gdir = OUT_DIR / "fab_gerbers" / STEM
     gdir.mkdir(parents=True, exist_ok=True)
@@ -231,12 +247,7 @@ def main() -> int:
         "drc": post, "passed": post["errors"] == 0 and post["unconnected"] == 0,
     }
     (OUT_DIR / f"{STEM}_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    with (OUT_DIR / f"{STEM}_bom.csv").open("w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
-        w.writerow(["Ref", "Value", "Footprint", "X_mm", "Y_mm"])
-        for fp in rb.GetFootprints():
-            pos = fp.GetPosition()
-            w.writerow([fp.GetReference(), fp.GetValue(), fp.GetFPID().GetLibItemName(), round(pos.x / 1e6, 2), round(pos.y / 1e6, 2)])
+    kb.write_production_bom(rb, OUT_DIR / f"{STEM}_bom.csv")
     print(json.dumps(summary, indent=2))
     return 0 if summary["passed"] else 1
 

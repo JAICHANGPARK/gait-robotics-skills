@@ -32,6 +32,14 @@ typedef struct {
 } GaitFocState;
 
 typedef struct {
+    float r_ph_ohm;
+    float l_d_h;
+    float l_q_h;
+    float lambda_m_wb;
+    uint32_t pole_pairs;
+} GaitFocMotorParams;
+
+typedef struct {
     float duty_a;
     float duty_b;
     float duty_c;
@@ -53,6 +61,16 @@ static inline void gait_foc_init(GaitFocState *st) {
     st->int_d = 0.0f;
     st->int_q = 0.0f;
     st->fault_flags = GAIT_FAULT_NONE;
+}
+
+/* Pole-zero cancellation current-loop PI tuning: kp = wc*L, ki = wc*R. */
+static inline void gait_foc_tune_pi(GaitFocState *st, float r_ph, float l_ph, float bw_hz) {
+    const float two_pi = 6.283185307f;
+    const float wc = two_pi * fmaxf(bw_hz, 1.0f);
+    st->kp_i = wc * fmaxf(l_ph, 1e-7f);
+    st->ki_i = wc * fmaxf(r_ph, 1e-4f);
+    st->int_d = 0.0f;
+    st->int_q = 0.0f;
 }
 
 static inline void gait_foc_clarke_park(
@@ -127,6 +145,84 @@ static inline GaitFocOut gait_foc_step(
     float int_q_cand = fmaxf(-v_max, fminf(v_max, st->int_q + st->ki_i * eq * dt));
     float vd = st->kp_i * ed + int_d_cand;
     float vq = st->kp_i * eq + int_q_cand;
+    const float v_mag = sqrtf(vd * vd + vq * vq);
+    if (v_mag > v_max && v_mag > 1e-6f) {
+        const float sc = v_max / v_mag;
+        vd *= sc;
+        vq *= sc;
+    } else {
+        st->int_d = int_d_cand;
+        st->int_q = int_q_cand;
+    }
+
+    const float c = cosf(theta_e);
+    const float s = sinf(theta_e);
+    const float v_alpha = c * vd - s * vq;
+    const float v_beta  = s * vd + c * vq;
+    gait_foc_svpwm(v_alpha, v_beta, v_bus, &out.duty_a, &out.duty_b, &out.duty_c);
+    out.pwm_enabled = true;
+    return out;
+}
+
+/* Decoupled FOC step with d-q cross-coupling cancellation + Back-EMF feedforward:
+ *   vd_ff = -omega_e * L_q * i_q
+ *   vq_ff = +omega_e * (L_d * i_d + lambda_m)
+ * Preserves identical hardware STO/OCP/OVP/UVP/OTEMP/NaN safety gates and
+ * applies conditional anti-windup under linear SVPWM voltage-circle clamping.
+ */
+static inline GaitFocOut gait_foc_step_decoupled(
+    GaitFocState *st,
+    const GaitFocMotorParams *mp,
+    float ia, float ib, float theta_e, float omega_e,
+    float v_bus, float temp_c, bool sto_ok,
+    float iq_ref, float dt) {
+    GaitFocOut out = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, false, false, GAIT_FAULT_NONE};
+    uint32_t faults = GAIT_FAULT_NONE;
+
+    if (!st || !mp || !isfinite(ia) || !isfinite(ib) || !isfinite(theta_e) ||
+        !isfinite(omega_e) || !isfinite(v_bus) || !isfinite(temp_c) ||
+        !isfinite(iq_ref) || !isfinite(dt) || dt <= 0.0f ||
+        !isfinite(mp->r_ph_ohm) || !isfinite(mp->l_d_h) ||
+        !isfinite(mp->l_q_h) || !isfinite(mp->lambda_m_wb)) {
+        faults |= GAIT_FAULT_NAN;
+    } else {
+        if (!sto_ok) { faults |= GAIT_FAULT_STO_OPEN; }
+        const float ic = -(ia + ib);
+        if (fabsf(ia) > st->i_max_a || fabsf(ib) > st->i_max_a || fabsf(ic) > st->i_max_a) {
+            faults |= GAIT_FAULT_OCP;
+        }
+        if (v_bus > st->v_ovp_v) { faults |= GAIT_FAULT_OVP; }
+        if (v_bus < st->v_uvp_v) { faults |= GAIT_FAULT_UVP; }
+        if (temp_c > st->t_max_c) { faults |= GAIT_FAULT_OTEMP; }
+        if (v_bus >= st->v_clamp_v) { out.brake_chopper_on = true; }
+    }
+
+    if (st) { st->fault_flags = faults; }
+    out.fault_flags = faults;
+    if (faults != GAIT_FAULT_NONE) {
+        if (st) {
+            st->int_d = 0.0f;
+            st->int_q = 0.0f;
+        }
+        return out;
+    }
+
+    float id = 0.0f, iq = 0.0f;
+    gait_foc_clarke_park(ia, ib, theta_e, &id, &iq);
+    out.id_a = id;
+    out.iq_a = iq;
+
+    const float ed = -id;
+    const float eq = iq_ref - iq;
+    const float v_max = v_bus * 0.577350269f; /* v_bus / sqrt(3) linear SVPWM circle */
+
+    const float vd_ff = -omega_e * mp->l_q_h * iq;
+    const float vq_ff =  omega_e * (mp->l_d_h * id + mp->lambda_m_wb);
+
+    float int_d_cand = fmaxf(-v_max, fminf(v_max, st->int_d + st->ki_i * ed * dt));
+    float int_q_cand = fmaxf(-v_max, fminf(v_max, st->int_q + st->ki_i * eq * dt));
+    float vd = st->kp_i * ed + int_d_cand + vd_ff;
+    float vq = st->kp_i * eq + int_q_cand + vq_ff;
     const float v_mag = sqrtf(vd * vd + vq * vq);
     if (v_mag > v_max && v_mag > 1e-6f) {
         const float sc = v_max / v_mag;

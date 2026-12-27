@@ -6,3 +6,8 @@ C_BULK,1,22uF 10V X5R/Polymer (low ESR),TX Burst Brownout Decoupling
 "C3,C4",2,13.0pF C0G 5%,32.768 kHz RTC Load Caps
 MATCH,3,C-L-C 0402 RF Pi-Match (DNP/Tune),50 ohm Antenna Tuning
 D_ESD,2,USBLC6-2SC6 / PESD5V0,USB/SWD/Button ESD Protection
+FL_RF,1,"Johanson 2450LP14A100 (2.4GHz LPF, >30dB 2nd/3rd harm)",Suppress 4.9/7.3 GHz Harmonics
+J_SWF,1,Murata MM8130-2600 (SWF),Conducted RF Lab Test Port (KC/FCC/RED)
+R_RF_JMP,1,0 ohm 0402 Jumper,Select Antenna vs J_SWF Conducted Test
+J_DTM,1,4-pin 1.27mm UART Header,Bluetooth DTM / ESP32 RF Test Mode
+SH_RF,1,Grounded Tin-Nickel RF Shield Can,EMI Containment Around RF Front-End

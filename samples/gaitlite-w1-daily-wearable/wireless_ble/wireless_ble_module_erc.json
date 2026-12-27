@@ -1,0 +1,578 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-27T21:19:38",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.9",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/04e380dc-5021-51ce-a9d2-3a6a8b823cec",
+            "violations": [
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'power'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 #FLG01 [PWR_FLAG]",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 40.64
+                            },
+                            "uuid": "09a01b88-9847-5a40-9f24-ef4a029a67a3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'power'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 #FLG02 [PWR_FLAG]",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 50.8
+                            },
+                            "uuid": "fea459db-78f6-59ac-b213-7f5933f1639b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 'Package_TO_SOT_SMD'이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 U2 [REG_3V3]",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 55.88
+                            },
+                            "uuid": "4c094fe4-921b-5f5f-b2b9-68197aeab8c5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'rf'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 U2 [REG_3V3]",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 55.88
+                            },
+                            "uuid": "4c094fe4-921b-5f5f-b2b9-68197aeab8c5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 'Capacitor_SMD'이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_IN [PASSIVE_2P]",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 71.12
+                            },
+                            "uuid": "2073b4f6-f9ef-50a6-912a-b52691f524e7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'rf'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_IN [PASSIVE_2P]",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 71.12
+                            },
+                            "uuid": "2073b4f6-f9ef-50a6-912a-b52691f524e7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 'Capacitor_SMD'이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_BULK [PASSIVE_2P]",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 81.28
+                            },
+                            "uuid": "908d92ac-f0ea-57aa-b01c-4105f174dd08"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'rf'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_BULK [PASSIVE_2P]",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 81.28
+                            },
+                            "uuid": "908d92ac-f0ea-57aa-b01c-4105f174dd08"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 'Crystal'이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 Y1 [PASSIVE_2P]",
+                            "pos": {
+                                "x": 177.8,
+                                "y": 91.44
+                            },
+                            "uuid": "00ec1ba3-316c-56e4-a611-9fac23281dbd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'rf'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 Y1 [PASSIVE_2P]",
+                            "pos": {
+                                "x": 177.8,
+                                "y": 91.44
+                            },
+                            "uuid": "00ec1ba3-316c-56e4-a611-9fac23281dbd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 'Capacitor_SMD'이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_X1 [PASSIVE_2P]",
+                            "pos": {
+                                "x": 177.8,
+                                "y": 101.6
+                            },
+                            "uuid": "38b7c297-9025-575a-8d5c-4bdc33e7cf83"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'rf'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_X1 [PASSIVE_2P]",
+                            "pos": {
+                                "x": 177.8,
+                                "y": 101.6
+                            },
+                            "uuid": "38b7c297-9025-575a-8d5c-4bdc33e7cf83"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 'Capacitor_SMD'이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_X2 [PASSIVE_2P]",
+                            "pos": {
+                                "x": 177.8,
+                                "y": 111.76
+                            },
+                            "uuid": "120d7498-5fe0-5c04-b043-6d3b51e0c2b1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'rf'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_X2 [PASSIVE_2P]",
+                            "pos": {
+                                "x": 177.8,
+                                "y": 111.76
+                            },
+                            "uuid": "120d7498-5fe0-5c04-b043-6d3b51e0c2b1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 'RF_Module'이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 U1 [RF_MOD]",
+                            "pos": {
+                                "x": 203.2,
+                                "y": 63.5
+                            },
+                            "uuid": "9c566a10-6cfd-5463-acf0-a93e20ee4365"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'rf'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 U1 [RF_MOD]",
+                            "pos": {
+                                "x": 203.2,
+                                "y": 63.5
+                            },
+                            "uuid": "9c566a10-6cfd-5463-acf0-a93e20ee4365"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 'Resistor_SMD'이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_RST [PASSIVE_2P]",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 91.44
+                            },
+                            "uuid": "8e531c45-67d5-576d-9921-653b2fc89cee"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'rf'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_RST [PASSIVE_2P]",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 91.44
+                            },
+                            "uuid": "8e531c45-67d5-576d-9921-653b2fc89cee"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 'Filter'이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 FL_RF [PASSIVE_2P]",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 101.6
+                            },
+                            "uuid": "e47a15ce-efa1-5056-9fb0-755c689b3e6f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'rf'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 FL_RF [PASSIVE_2P]",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 101.6
+                            },
+                            "uuid": "e47a15ce-efa1-5056-9fb0-755c689b3e6f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 'Resistor_SMD'이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_RF_JMP [PASSIVE_2P]",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 111.76
+                            },
+                            "uuid": "92f55e1e-4a40-5374-96a9-b5b63becf33b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'rf'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_RF_JMP [PASSIVE_2P]",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 111.76
+                            },
+                            "uuid": "92f55e1e-4a40-5374-96a9-b5b63becf33b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 'Connector_Coaxial'이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 J_SWF [PASSIVE_2P]",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 121.92
+                            },
+                            "uuid": "f37f5cc2-2cb2-5c66-98eb-127d42ffc96c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'rf'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 J_SWF [PASSIVE_2P]",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 121.92
+                            },
+                            "uuid": "f37f5cc2-2cb2-5c66-98eb-127d42ffc96c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 'Connector'이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 J_SWD [HDR_6P]",
+                            "pos": {
+                                "x": 330.2,
+                                "y": 58.42
+                            },
+                            "uuid": "e1c000cc-f475-57d9-823b-1f6e565300f0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'rf'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 J_SWD [HDR_6P]",
+                            "pos": {
+                                "x": 330.2,
+                                "y": 58.42
+                            },
+                            "uuid": "e1c000cc-f475-57d9-823b-1f6e565300f0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 'Resistor_SMD'이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_TX [PASSIVE_2P]",
+                            "pos": {
+                                "x": 330.2,
+                                "y": 86.36
+                            },
+                            "uuid": "35013946-e3b3-5d87-b390-a844c3bc4515"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'rf'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_TX [PASSIVE_2P]",
+                            "pos": {
+                                "x": 330.2,
+                                "y": 86.36
+                            },
+                            "uuid": "35013946-e3b3-5d87-b390-a844c3bc4515"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 'Resistor_SMD'이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_RX [PASSIVE_2P]",
+                            "pos": {
+                                "x": 330.2,
+                                "y": 96.52
+                            },
+                            "uuid": "112a97f3-16bf-52fe-85bf-ff0c99ff10d7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'rf'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_RX [PASSIVE_2P]",
+                            "pos": {
+                                "x": 330.2,
+                                "y": 96.52
+                            },
+                            "uuid": "112a97f3-16bf-52fe-85bf-ff0c99ff10d7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 'RF_Shielding'이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 SH_RF [PASSIVE_2P]",
+                            "pos": {
+                                "x": 330.2,
+                                "y": 114.3
+                            },
+                            "uuid": "50850648-7715-5f33-8ccb-7ce53607b404"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'rf'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 SH_RF [PASSIVE_2P]",
+                            "pos": {
+                                "x": 330.2,
+                                "y": 114.3
+                            },
+                            "uuid": "50850648-7715-5f33-8ccb-7ce53607b404"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "전역 라벨 'HOST_UART_RX'",
+                            "pos": {
+                                "x": 342.9,
+                                "y": 86.36
+                            },
+                            "uuid": "1142d45e-f978-52e9-9cfb-0b145a21867f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "전역 라벨 'HOST_UART_TX'",
+                            "pos": {
+                                "x": 342.9,
+                                "y": 96.52
+                            },
+                            "uuid": "9dcc995f-ca91-5c7e-be08-b73ec3e92034"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 'Connector_PinHeader_2.54mm'이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 J_DTM [HDR_6P]",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 58.42
+                            },
+                            "uuid": "d965b574-29d7-5f5b-8dd0-b24190ae7eca"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'rf'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 J_DTM [HDR_6P]",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 58.42
+                            },
+                            "uuid": "d965b574-29d7-5f5b-8dd0-b24190ae7eca"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                }
+            ]
+        }
+    ],
+    "source": "wireless_ble_module.kicad_sch"
+}

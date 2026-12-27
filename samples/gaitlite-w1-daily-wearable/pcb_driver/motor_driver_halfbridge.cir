@@ -1,30 +1,42 @@
-.title Gait Robot Half-Bridge Motor Driver (lightweight_hip_qdd)
-* Generated for prototyping/education; verify with official Ngspice & lab tests.
-V_BUS vbus_src 0 DC 24.00
-L_PAR vbus_src vbus 50n
-C_BUS vbus vbus_esr 222.4u
-R_ESR vbus_esr 0 0.03
-C_MLCC vbus 0 22u
-* Gate PWM sources with non-overlapping dead-time
-V_HS gh 0 PULSE(0 12 0 15n 15n 16.467u 33.333u)
-V_LS gl 0 PULSE(0 12 16.667u 15n 15n 16.467u 33.333u)
-* Voltage-controlled switch models representing hot MOSFET legs
-.model SW_FET SW(Ron=0.00580 Roff=1e6 Vt=6 Vh=0.5)
-S_HS vbus sw gh 0 SW_FET
-S_LS sw sh gl 0 SW_FET
-* RC snubber across switch node
+.title GaitLite-W1 Half-Bridge Motor Driver (DRV8316CR Integrated FET, 6S 21.6V nom / 25.2V max)
+* Real GaitLite-W1 parameters: 6S1P Molicel P45B (21.6V nom), TI DRV8316CR (Ron_hs+ls=95mOhm typ per leg),
+*   RC phase snubber (4.7 Ohm + 1 nF), active regen brake chopper (2.2 Ohm dump @ 26.91V ON / 25.89V OFF).
+* Verify with official Ngspice: `ngspice -b motor_driver_halfbridge.cir`
+V_BUS vbus_src 0 DC 21.60
+L_PAR vbus_src vbus 35n
+C_BUS vbus vbus_esr 220u
+R_ESR vbus_esr 0 0.045
+C_MLCC vbus 0 20u
+
+* Gate PWM sources (30 kHz, 200 ns dead-time)
+V_HS gh 0 PULSE(0 5 0 10n 10n 16.467u 33.333u)
+V_LS gl 0 PULSE(0 5 16.667u 10n 10n 16.467u 33.333u)
+
+* Integrated MOSFET legs in TI DRV8316CR (Ron_HS=50mOhm, Ron_LS=45mOhm typ at 25C)
+.model DRV_HS SW(Ron=0.050 Roff=1e6 Vt=2.5 Vh=0.2)
+.model DRV_LS SW(Ron=0.045 Roff=1e6 Vt=2.5 Vh=0.2)
+S_HS vbus sw gh 0 DRV_HS
+S_LS sw 0 gl 0 DRV_LS
+
+* Phase switching-node RC snubber (R_SNUB_LU=4.7R, C_SNUB_LU=1nF)
 R_SNUB sw snub_mid 4.7
-C_SNUB snub_mid 0 2.2n
-* 4-wire Kelvin low-side current sense shunt
-R_SHUNT sh 0 0.00500
-* Representative RL motor phase winding load
+C_SNUB snub_mid 0 1.0n
+
+* Representative hip QDD motor phase RL winding (21.6V, R_ph=0.19 Ohm per SSOT, <= 7.5A pk)
 L_PHASE sw ph_mid 180u
-R_PHASE ph_mid 0 0.35
+R_PHASE ph_mid 0 0.19
+
+* Active regen brake clamp (Q_BRK BSC016N06NS + R_BRK_DUMP=2.2R, R_BRK_OV1=205k/OV2=10k/HYST=1.0M -> 26.91V ON / 25.89V OFF)
+.model BRK_SW SW(Ron=0.0016 Roff=1e6 Vt=26.40 Vh=0.51)
+S_BRK vbus brk_n vbus 0 BRK_SW
+R_BRK_DUMP brk_n 0 2.2
+
 .tran 100n 200.0u uic
 .control
   run
   meas tran vsw_max MAX v(sw)
-  meas tran ishunt_pk MAX i(V_BUS)
+  meas tran vbus_max MAX v(vbus)
+  meas tran ibus_pk MAX i(V_BUS)
   quit
 .endc
 .end

@@ -104,7 +104,10 @@ static inline int gait_ble_apply_frame(
     st->link_alive = 1U;
 
     /* Standing-only interlock before transitioning between gait modes. */
-    if (fr->mode_req <= (uint8_t)GAIT_MODE_EXERCISE) {
+    if (fr->mode_req == (uint8_t)GAIT_MODE_SAFE_HOLD) {
+        /* Safe-hold may ALWAYS be commanded immediately, even mid-walk. */
+        st->active_mode = GAIT_MODE_SAFE_HOLD;
+    } else if (fr->mode_req <= (uint8_t)GAIT_MODE_EXERCISE) {
         if (is_standing != 0U || fr->mode_req == (uint8_t)st->active_mode) {
             st->active_mode = (gait_ble_mode_t)fr->mode_req;
         }

@@ -39,19 +39,19 @@
     "bus_length_m": 0.45,
     "bus_bitrate_bps": 5000000,
     "drivetrain": {
-      "peak_torque_nm": 18.0,
-      "hip_gear_ratio": 10.0,
-      "knee_gear_ratio": 10.0,
-      "ankle_gear_ratio": 10.0,
+      "peak_torque_nm": 9.5,
+      "hip_gear_ratio": 9.0,
+      "knee_gear_ratio": 9.0,
+      "ankle_gear_ratio": 9.0,
       "gear_eff_nom": 0.92,
-      "motor_kt_nm_a": 0.095,
+      "motor_kt_nm_a": 0.155,
       "phase_r_25c_ohm": 0.19,
       "peak_joint_speed_rad_s": 4.2
     },
     "electrical": {
       "nominal_bus_v": 21.6,
       "min_bus_cutoff_v": 18.0,
-      "regen_clamp_v": 26.0,
+      "regen_clamp_v": 26.91,
       "pack_esr_ohm": 0.085,
       "pack_energy_wh": 97.2,
       "pack_config": "6S2P Li-ion"
