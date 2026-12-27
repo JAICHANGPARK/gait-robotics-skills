@@ -462,6 +462,17 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
 
     # Universal gate: dedicated SWD firmware flashing header + NRST filter + BOOT0 pull-down (on boards with an MCU)
     has_mcu = any(f["ref"].upper() in ("U_MCU", "U_H7") or "STM32" in f["value"].upper() for f in fps)
+    # Universal gate: CAN-FD boards must use an FDCAN-capable MCU (NOT STM32G031!) + external HSE crystal (ISO 11898-1)
+    has_can_phy = any(f["ref"].upper().startswith("U_CAN") for f in fps)
+    if has_can_phy and has_mcu:
+        mcu_vals = [f["value"].upper() for f in fps if f["ref"].upper() in ("U_MCU", "U_H7") or "STM32" in f["value"].upper()]
+        no_g031_on_can = not any("STM32G031" in v for v in mcu_vals)
+        has_hse_xtal = any(f["ref"].upper().startswith("Y") and "ADC" not in f["ref"].upper() and "ECAT" not in f["ref"].upper() for f in fps)
+        checks["canfd_board_has_hse_crystal_and_fdcan_mcu"] = no_g031_on_can and has_hse_xtal
+        if not no_g031_on_can:
+            details["canfd_mcu_error"] = "STM32G031 has NO FDCAN peripheral — upgrade to STM32G431/G474/G0B1/H7"
+        if not has_hse_xtal:
+            details["canfd_clock_error"] = "Missing external HSE crystal (±20–50 ppm) for ISO 11898-1 CAN-FD 5 Mbps"
     if has_mcu:
         swd_ok = (
             (_has_ref(ref_set, "J_SWD_MCU") or _has_ref(ref_set, "J_SWD_BMS"))
@@ -562,6 +573,13 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
             and _count_refs(refs, r"^R_SNUB_[LR][UVW]$") >= 6
             and _count_refs(refs, r"^C_SNUB_[LR][UVW]$") >= 6
         )
+        checks["drv8316_has_2ch_foc_csa_vref_and_bkfb"] = (
+            _count_refs(refs, r"^R_CS_[LR]B$") >= 2
+            and _count_refs(refs, r"^C_CS_[LR]B$") >= 2
+            and _count_refs(refs, r"^C_VREF_[LR]$") >= 2
+            and any(f["ref"] == "U_DRV_L" and "BK_L" in f["nets"] and "DRV_CS_LB" in f["nets"] for f in fps)
+            and any(f["ref"] == "U_DRV_R" and "BK_R" in f["nets"] and "DRV_CS_RB" in f["nets"] for f in fps)
+        )
 
     elif profile == "pelvic_hub_8l":
         checks["has_fuse_48v"] = _has_ref(ref_set, "F_48V")
@@ -577,6 +595,11 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
         checks["lan9252_bias_and_term"] = (
             _has_ref(ref_set, "R_BIAS") and _count_refs(refs, r"^R_ETH[1-4]$") >= 4
             and _has_ref(ref_set, "C_VDDCR2") and _has_ref(ref_set, "C_ETH_CT")
+        )
+        checks["lan9252_has_sii_eeprom_and_rst"] = (
+            _has_ref(ref_set, "U_EE") and _has_ref(ref_set, "R_EESDA") and _has_ref(ref_set, "R_EESCL")
+            and _has_ref(ref_set, "R_ECAT_RST") and _has_ref(ref_set, "C_ECAT_RST") and _has_ref(ref_set, "R_E2PSIZE")
+            and _has_ref(ref_set, "J_CHG_OUT") and _has_ref(ref_set, "F_CHG")
         )
         checks["onboard_hmi_sw_and_leds"] = _has_ref(ref_set, "SW_PWR") and _has_ref(ref_set, "SW_MODE") and _has_ref(ref_set, "SW_ARM") and n_led >= 3
         checks["has_external_hmi_panel_breakout"] = (
@@ -618,6 +641,16 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
         checks["six_gate_resistors"] = _count_refs(refs, r"^R_G[HL][ABC]$") >= 6
         checks["six_gs_pulldowns"] = _count_refs(refs, r"^R_GS[HL][ABC]$") >= 6
         checks["three_shunts_and_kelvin"] = _count_refs(refs, r"^R_SH_[ABC]$") >= 3 and _count_refs(refs, r"^R_CS_") >= 6
+        checks["drv8353_has_phase_feedback_vref_and_3ch_csa"] = (
+            any(
+                f["ref"] == "U_DRV"
+                and {"PH_A", "PH_B", "PH_C", "SH_A", "SH_B", "SH_C", "SOA_R", "SOB_R", "SOC_R"}.issubset(set(f["nets"]))
+                for f in fps
+            )
+            and _count_refs(refs, r"^R_SO_[ABC]$") >= 3
+            and _count_refs(refs, r"^C_SO_[ABC]$") >= 3
+            and _has_ref(ref_set, "C_DRV_VREF")
+        )
         checks["drv_cp_vcp_vgls_caps"] = _has_ref(ref_set, "C_CP") and _has_ref(ref_set, "C_VCP") and _has_ref(ref_set, "C_VGLS") and _has_ref(ref_set, "C_VM_DRV")
         checks["hv_buck_5v_and_enc_3v3"] = _has_ref(ref_set, "U_5V") and _has_ref(ref_set, "L_5V") and _has_ref(ref_set, "C_ENC_3V3")
         checks["resistor_count_ge_18"] = n_r >= 18
@@ -674,6 +707,10 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
             and _count_refs(refs, r"^C_VC\d+$") >= 7
             and _has_ref(ref_set, "C_CP1") and _has_ref(ref_set, "Q_REG0")
             and _has_ref(ref_set, "C_REG18") and _has_ref(ref_set, "C_REG1")
+        )
+        checks["bq76942_6s_top_cell_on_vc10"] = (
+            "VC6_TOP" in net_counts
+            and any(f["ref"] == "U_BMS" and "VC6_TOP" in f["nets"] and "VC5" in f["nets"] for f in fps)
         )
         checks["back_to_back_nfets_and_fuse"] = (
             _has_ref(ref_set, "F_BMS") and _has_ref(ref_set, "Q_CHG") and _has_ref(ref_set, "Q_DSG")

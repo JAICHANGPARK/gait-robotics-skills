@@ -123,23 +123,24 @@ def build_board() -> pcbnew.BOARD:
     kb.place_fp(board, nm, "Diode_SMD.pretty", "D_SOD-123", "D_Z_CHG", "BZT52C15", 35.0, 25.5, pad_nets={"1": "CHG_G", "2": "FET_MID"})
     kb.place_fp(board, nm, "Diode_SMD.pretty", "D_SOD-123", "D_Z_DSG", "BZT52C15", 47.0, 25.5, pad_nets={"1": "DSG_G", "2": "FET_MID"})
 
-    # 7x 100R + 7x 100nF_50V Cell Balance RC Filters (B0..B6 -> VC0..VC6)
+    # 7x 100R + 7x 100nF_50V Cell Balance RC Filters (B0..B5 -> VC0..VC5; Top Cell B6 -> VC6_TOP on VC10!)
     for i in range(7):
         x = 11.5 + i * 2.8
-        kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", f"R_VC{i}", "100R", x, 9.6, rot_deg=90.0, pad_nets={"1": f"B{i}", "2": f"VC{i}"})
-        kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", f"C_VC{i}", "100nF_50V", x, 13.0, rot_deg=90.0, pad_nets={"1": f"VC{i}", "2": f"VC{i-1}" if i > 0 else "GND"})
+        net_v = "VC6_TOP" if i == 6 else f"VC{i}"
+        kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", f"R_VC{i}", "100R", x, 9.6, rot_deg=90.0, pad_nets={"1": f"B{i}", "2": net_v})
+        kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", f"C_VC{i}", "100nF_50V", x, 13.0, rot_deg=90.0, pad_nets={"1": net_v, "2": f"VC{i-1}" if i > 0 else "GND"})
 
-    # TI BQ76942PFBR (3-10S Smart BMS, TQFP-48-1EP 7x7mm, unused VC7..VC10 tied to VC6 per TI datasheet)
+    # TI BQ76942PFBR (3-10S Smart BMS, SLUUBY1 6S rule: Top Cell across VC10-VC9; unused VC6..VC9 tied to VC5!)
     kb.place_fp(board, nm, "Package_QFP.pretty", "TQFP-48-1EP_7x7mm_P0.5mm_EP5x5mm",
                 "U_BMS", "BQ76942PFBR", 37.5, 14.8, pad_nets={
-                    "1": "VC6", "2": "VC6", "3": "VC6", "4": "VC6",
-                    "5": "VC6", "6": "VC5", "7": "VC4", "8": "VC3",
+                    "1": "VC6_TOP", "2": "VC5", "3": "VC5", "4": "VC5",
+                    "5": "VC5", "6": "VC5", "7": "VC4", "8": "VC3",
                     "9": "VC2", "10": "VC1", "11": "VC0", "12": "GND",
                     "13": "BMS_SRP", "14": "BMS_SRN", "15": "TS1", "16": "TS2",
                     "17": "BMS_ALERT", "18": "I2C_SDA", "19": "I2C_SCL",
                     "20": "GND", "24": "REG18", "25": "3V3_BMS", "26": "REGIN",
                     "27": "BREG", "43": "BMS_CP1", "45": "BMS_DSG", "46": "BMS_CHG",
-                    "47": "PACK_FUSED", "48": "VC6", "49": "GND",
+                    "47": "PACK_FUSED", "48": "VC6_TOP", "49": "GND",
                 })
     kb.add_thermal_via_array(board, nm, 37.5, 14.8, nx=3, ny=3, pitch_mm=1.1, net_name="GND")
 

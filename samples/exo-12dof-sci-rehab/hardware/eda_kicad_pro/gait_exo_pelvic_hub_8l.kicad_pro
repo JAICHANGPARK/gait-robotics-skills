@@ -54,6 +54,8 @@
     "netclass_assignments": {
       "V48_BUS": "Power",
       "V48_RAW": "Power",
+      "V58_CHG_DOCK": "Power",
+      "V58_CHG_FUSED": "Power",
       "BRK_SW": "Power",
       "5V": "Power",
       "5V_RAW": "Power"

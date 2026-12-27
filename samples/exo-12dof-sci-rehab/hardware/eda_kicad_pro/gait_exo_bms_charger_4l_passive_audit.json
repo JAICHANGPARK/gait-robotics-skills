@@ -3,12 +3,12 @@
   "profile": "exo_bms_charger_4l",
   "all_checks_ok": true,
   "counts": {
-    "total_footprints": 137,
-    "resistors": 53,
-    "capacitors": 40,
+    "total_footprints": 144,
+    "resistors": 54,
+    "capacitors": 43,
     "mosfets": 11,
     "fuses": 2,
-    "ferrites": 0,
+    "ferrites": 1,
     "tvs_esd": 3,
     "bulk_caps": 1,
     "switches": 0,
@@ -19,6 +19,7 @@
     "connectors_face_outward": true,
     "no_single_pad_signal_nets": true,
     "no_overvoltage_ldo_on_48v": true,
+    "canfd_board_has_hse_crystal_and_fdcan_mcu": true,
     "has_dedicated_swd_and_boot0": true,
     "led_series_current_limit_no_mcu_short": true,
     "bq25756_15s_charger_stage": true,
@@ -44,27 +45,27 @@
     "all_outward_ok": true,
     "connectors": [
       {
-        "ref": "J_NTC",
-        "value": "NTC_103AT_3X",
+        "ref": "J_CAN_BMS",
+        "value": "CANFD_4P",
         "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
         "xy": [
-          109.5,
-          4.2
+          108.0,
+          71.2
         ],
-        "rot_deg": 180.0,
-        "nearest_edge": "TOP(-Y)",
-        "edge_dist_mm": 0.3,
+        "rot_deg": 0.0,
+        "nearest_edge": "BOT(+Y)",
+        "edge_dist_mm": 0.9,
         "entry_vec": [
           0.0,
-          -1.0
+          1.0
         ],
         "outward_vec": [
           0.0,
-          -1.0
+          1.0
         ],
         "dot": 1.0,
         "ok": true,
-        "recommended_rot_deg": 180.0
+        "recommended_rot_deg": 0.0
       },
       {
         "ref": "J_BAL_B",
@@ -113,27 +114,27 @@
         "recommended_rot_deg": 180.0
       },
       {
-        "ref": "J_CAN_BMS",
-        "value": "CANFD_4P",
+        "ref": "J_NTC",
+        "value": "NTC_103AT_3X",
         "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
         "xy": [
-          108.0,
-          71.2
+          109.5,
+          4.2
         ],
-        "rot_deg": 0.0,
-        "nearest_edge": "BOT(+Y)",
-        "edge_dist_mm": 0.9,
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 0.3,
         "entry_vec": [
           0.0,
-          1.0
+          -1.0
         ],
         "outward_vec": [
           0.0,
-          1.0
+          -1.0
         ],
         "dot": 1.0,
         "ok": true,
-        "recommended_rot_deg": 0.0
+        "recommended_rot_deg": 180.0
       }
     ],
     "failures": []

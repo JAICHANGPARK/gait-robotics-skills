@@ -121,8 +121,18 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
                 "V48", "GND", "CPH", "CPL", "VCP", "VGLS",
                 "DRV_HA", "DRV_LA", "DRV_HB", "DRV_LB", "DRV_HC", "DRV_LC",
                 "SP_A", "SN_A", "SP_B", "SN_B", "SP_C", "SN_C",
+                "PH_A", "PH_B", "PH_C", "SH_A", "SH_B", "SH_C",
+                "SOA_R", "SOB_R", "SOC_R", "3V3",
             ]),
-            ("Package_DFN_QFN:UFQFPN-48", "U_MCU", "STM32G474CEU6", ["3V3", "GND", "NRST", "SWDIO", "SWCLK", "BOOT0"]),
+            ("Capacitor_SMD:C_0402", "C_DRV_VREF", "100nF", ["3V3", "GND"]),
+            ("Res", "R_SO_A", "100R", ["SOA_R", "SOA_ADC"]),
+            ("Cap", "C_SO_A", "1nF", ["SOA_ADC", "GND"]),
+            ("Res", "R_SO_B", "100R", ["SOB_R", "SOB_ADC"]),
+            ("Cap", "C_SO_B", "1nF", ["SOB_ADC", "GND"]),
+            ("Res", "R_SO_C", "100R", ["SOC_R", "SOC_ADC"]),
+            ("Cap", "C_SO_C", "1nF", ["SOC_ADC", "GND"]),
+            ("Crystal:Crystal_SMD_3225", "Y_8MHz", "8MHz", ["OSC_IN", "OSC_OUT", "GND"]),
+            ("Package_DFN_QFN:UFQFPN-48", "U_MCU", "STM32G474CEU6", ["3V3", "GND", "NRST", "SWDIO", "SWCLK", "BOOT0", "ENC_CLK", "ENC_MISO", "ENC_MOSI", "ENC_EXT_CS", "SOA_ADC", "SOB_ADC", "SOC_ADC", "OSC_IN", "OSC_OUT"]),
             ("Package_SO:SOIC-8", "U_CAN", "TCAN1044V", ["5V", "3V3", "GND", "CAN_H", "CAN_L", "CAN_STB"]),
             ("Capacitor_SMD:C_0402", "C_CAN_VIO", "100nF", ["3V3", "GND"]),
             ("Resistor_SMD:R_0402", "R_CAN_STB", "10k", ["CAN_STB", "GND"]),
@@ -140,7 +150,6 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
             ("Res", "R_BRK_G", "100R", ["BRK_G", "GND"]),
             ("D_SMA", "D_BRK_FW", "SS310", ["V48_BUS", "BRK_SW"]),
             ("Connector_JST:JST_GH_6P", "J_ENC_EXT", "ENC_OUT_6P", ["3V3", "GND", "ENC_CLK", "ENC_MISO", "ENC_MOSI", "ENC_EXT_CS"]),
-            ("QFN-48", "U_MCU", "STM32G474CEU6", ["3V3", "GND", "ENC_CLK", "ENC_MISO", "ENC_MOSI", "ENC_EXT_CS"]),
             ("Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical_SMD", "J_SWD_MCU", "ARM_SWD_10P", ["3V3", "SWDIO", "GND", "SWCLK", "NRST"]),
             ("Resistor_SMD:R_0402", "R_NRST", "10k", ["3V3", "NRST"]),
             ("Capacitor_SMD:C_0402", "C_NRST", "100nF", ["NRST", "GND"]),
@@ -156,7 +165,7 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
                 fps.append(("MOSFET", f"Q_{side}{ph}", "IPT015", ["V48", f"G_{side}{ph}", f"PH_{ph}"]))
                 fps.append(("Res", f"R_G{side}{ph}", "10R", [f"DRV_{side}{ph}", f"G_{side}{ph}"]))
                 fps.append(("Res", f"R_GS{side}{ph}", "10k", [f"G_{side}{ph}", "GND"]))
-            fps.append(("Res", f"R_SH_{ph}", "1mOhm", [f"PH_{ph}", "GND"]))
+            fps.append(("Res", f"R_SH_{ph}", "1mOhm", [f"SH_{ph}", "GND"]))
             fps.append(("Res", f"R_CS_{ph}P", "100R", [f"PH_{ph}", f"SP_{ph}"]))
             fps.append(("Res", f"R_CS_{ph}N", "100R", ["GND", f"SN_{ph}"]))
             fps.append(("Res", f"R_SNUB_{ph}", "4.7R", [f"PH_{ph}", f"SNUB_{ph}"]))
@@ -379,6 +388,32 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
         self.assertTrue(rep_ok["checks"]["has_3phase_motor_output_port"])
         self.assertTrue(rep_ok["checks"]["has_failsafe_brake_driver_and_port"])
         self.assertTrue(rep_ok["checks"]["has_external_output_encoder_port"])
+
+    def test_15_datasheet_completeness_gates(self) -> None:
+        pcb_g031_can = _make_pcb([
+            ("QFN-28", "U_MCU", "STM32G031G8U6", ["3V3_DIG", "GND"]),
+            ("SOIC-8", "U_CAN", "TCAN1044VDRQ1", ["3V3_DIG", "GND"]),
+        ])
+        rep_can = self._audit_tmp(pcb_g031_can, "exo_bms_charger_4l")
+        self.assertFalse(rep_can["checks"]["canfd_board_has_hse_crystal_and_fdcan_mcu"])
+
+        pcb_ecat = _make_pcb([
+            ("TQFP-64", "U_ECAT", "LAN9252", ["3V3_DIG", "GND"]),
+        ])
+        rep_ecat = self._audit_tmp(pcb_ecat, "pelvic_hub_8l")
+        self.assertFalse(rep_ecat["checks"]["lan9252_has_sii_eeprom_and_rst"])
+
+        pcb_bms = _make_pcb([
+            ("TQFP-48", "U_BMS", "BQ76942PFBR", ["VC0", "VC1", "VC2", "VC3", "VC4", "VC5", "VC6"]),
+        ])
+        rep_bms = self._audit_tmp(pcb_bms, "gaitlite_bms_6s")
+        self.assertFalse(rep_bms["checks"]["bq76942_6s_top_cell_on_vc10"])
+
+        pcb_drv = _make_pcb([
+            ("VQFN-48", "U_DRV", "DRV8353RS", ["V48_BUS", "GND"]),
+        ])
+        rep_drv = self._audit_tmp(pcb_drv, "joint_ring_6l")
+        self.assertFalse(rep_drv["checks"]["drv8353_has_phase_feedback_vref_and_3ch_csa"])
 
 
 if __name__ == "__main__":

@@ -251,7 +251,7 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
                     "6": "NAND_CS_N", "7": "FRAM_CS_N", "8": "SD_CS_N", "9": "SD_CD_N",
                     "10": "FET_L_NTC", "11": "FET_R_NTC", "12": "STATOR_L_NTC", "13": "STATOR_R_NTC", "14": "TEMP_ALERT_N",
                     "28": "3V3_RF", "29": "3V3_RF",
-                    "18": "BLE_TX_RF", "19": "BLE_RX_RF", "20": "BLE_RTS", "21": "BLE_CTS",
+                    "18": "BLE_TX_RF", "19": "BLE_RX_RF",
                     "23": "RF_NRST", "24": "RF_SWDIO", "25": "RF_SWCLK", "22": "RF_50",
                 })
     kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "SOT-23-5",
@@ -495,7 +495,7 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
             "29": f"{pwm_pref}_HB", "30": f"{pwm_pref}_LB",
             "31": f"{pwm_pref}_HC", "32": f"{pwm_pref}_LC",
             "33": "DRV_SPI_MISO", "34": "DRV_SPI_MOSI", "35": "DRV_SPI_SCK", "36": cs_net,
-            "37": f"DRV_CS_{side}",
+            "37": f"DRV_CS_{side}", "38": f"DRV_CS_{side}B", "39": f"BK_{side}", "40": "3V3_DIG",
         }
         kb.place_fp(board, nm, "Package_DFN_QFN.pretty", "QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm",
                     f"U_DRV_{side}", f"DRV8316CR_{side}", cx, cy, pad_nets=drv_nets)
@@ -532,6 +532,13 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
                     f"R_CS_{side}", "100R", cx - sx * 6.8, cy + 1.8, pad_nets={"1": f"DRV_CS_{side}", "2": f"ADC_CS_{side}"})
         kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric",
                     f"C_CS_{side}", "1nF", cx - sx * 6.8, cy + 3.8, pad_nets={"1": f"ADC_CS_{side}", "2": "GND"})
+        # Rev 4.4: 2nd FOC current-sense channel (SOB) + VREF decoupling
+        kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric",
+                    f"R_CS_{side}B", "100R", cx - sx * 3.0, cy + 6.8, pad_nets={"1": f"DRV_CS_{side}B", "2": f"ADC_CS_{side}B"})
+        kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric",
+                    f"C_CS_{side}B", "1nF", cx - sx * 3.0, cy + 5.0, pad_nets={"1": f"ADC_CS_{side}B", "2": "GND"})
+        kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric",
+                    f"C_VREF_{side}", "100nF", cx, cy + 4.8, pad_nets={"1": "3V3_DIG", "2": "GND"})
 
     place_drv("L", 37.5, 36.0, 24.5, "ML", "PWM_L", "DRV_L_CS")
     place_drv("R", 71.0, 36.0, 86.2, "MR", "PWM_R", "DRV_R_CS")
@@ -551,7 +558,7 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
                     "25": "DRV_L_CS", "26": "DRV_R_CS", "27": "DRV_FAULT_N", "28": "SW_DN_N",
                     "29": "STO_KILL", "30": "ADC_CS_L", "39": "ADC_CS_R",
                     "33": "PWM_R_HA", "34": "PWM_R_LA", "35": "PWM_R_HB", "36": "PWM_R_LB", "37": "PWM_R_HC", "38": "PWM_R_LC",
-                    "40": "BLE_TX_MCU", "41": "BLE_RX_MCU", "42": "BLE_RTS", "43": "BLE_CTS",
+                    "40": "BLE_TX_MCU", "41": "BLE_RX_MCU", "42": "ADC_CS_LB", "43": "ADC_CS_RB",
                     "45": "VBAT_ADC", "46": "SWDIO_M", "49": "SWCLK_M", "50": "TEMP_ADC",
                     "51": "IMU_SCK", "52": "IMU_MISO", "53": "IMU_MOSI", "54": "IMU_CS_N", "55": "SWO",
                     "56": "I2C_MAG_SCL", "57": "I2C_MAG_SDA", "58": "SW_UP_N", "59": "SW_PWR_N",
