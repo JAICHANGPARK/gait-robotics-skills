@@ -272,3 +272,37 @@
 | 12관절 제어 추종 RMS 오차 (`q_ref − q_act`) | `2.87°` (기계적 PD) | **`2.87°`** (Hip `4.52°`, Knee `4.51/4.76°`, Ankle `3.52°`) | `≤ 4.0°` | **PASS** |
 
 - **신규 순수 표준라이브러리 스킬 게이트:** `compute_pmsm_foc_bus_telemetry()`, `audit_electromechanical_motor_telemetry()` (`skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py`).
+
+---
+
+## 부록 · Rev 6.4 업데이트 (2026-12-27): 4대 보행장애 Before/After, 신체치수(155–195 cm) 제어 적응 & SCI 환자 체중 문헌 검증
+
+- **시각 검증 자료:** [`assets/demo_disorder_before_after_exo.gif`](../assets/demo_disorder_before_after_exo.gif) (`880×420`, `96` 프레임, `3.27 MB`, 좌: 로봇 미착용 맨몸 환자 / 우: Rev 6.1 12-DOF 외골격 착용) · [`assets/disorder_and_anthropometry_verification.png`](../assets/disorder_and_anthropometry_verification.png) (4패널 실측 대시보드).
+- **발 길이 ZMP 발끝 마진 결함 발견 및 해결:** 기준 발(`290 mm`, `foot_toe=0.213 m`)에서 `EU 41 (265 mm, foot_toe=0.195 m)`로 줄였을 때 고정 전진 오프셋(`0.17·leg_scale − 0.03 + 0.055 = 0.195 m`)이 **발끝 경계에 정확히 닿아** `Stroke +EXO`와 맨몸 환자가 앞으로 넘어지는 현상을 실물리 MuJoCo `500 Hz`에서 검출 → `foot_scale = foot_toe / 0.213`, `adv_scale`, 상체 숙임 보정(`stoop_back`), `mass_scale` 하한 완화(`0.85 → 0.65`)로 전수 해결.
+- **Part A · 4대 보행장애 Before(미착용) vs After(Rev 6.1 착용) 실측 (`175 cm / 75 kg / EU 41`, `500 Hz`):**
+
+| 질환 프로필 | 상태 | 질량 (`kg`) | 보폭 (`cm`) | 우측 발 들림 (`cm`) | 최대 피치/롤 (`°`) | `FOG` (`ms`) | Knee RMS (`Nm`) | 판정 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Complete SCI (AIS A/B)** | `NO ROBOT` | `75.0` | `0.0` | `0.0` | `89.7 / 0.0` | `0` | `0.0` | **COLLAPSE (`0.29 s`)** |
+| **Complete SCI (AIS A/B)** | `+12-DOF EXO` | `110.3` | **`39.1`** | **`5.2`** | **`6.1 / 6.7`** | `0` | `82.4` | **PASS** |
+| **Stroke (R-Hemiplegia)** | `NO ROBOT` | `75.0` | `17.0` | `2.1` | `5.9 / 8.3` | `0` | `52.5` | **DEFICIT (족하수)** |
+| **Stroke (R-Hemiplegia)** | `+12-DOF EXO` | `110.3` | **`37.8`** | **`5.8`** | **`6.3 / 6.7`** | `0` | `79.8` | **PASS** |
+| **Parkinson's (FOG)** | `NO ROBOT` | `75.0` | `3.3` | `3.3` | `12.9 / 4.8` | **`1,500`** | `52.4` | **FOG (동결/구부정)** |
+| **Parkinson's (FOG)** | `+12-DOF EXO` | `110.3` | **`40.4`** | **`5.6`** | **`6.1 / 7.1`** | **`0`** | `83.3` | **PASS** |
+| **Sarcopenia (근감소증)** | `NO ROBOT` | `75.0` | `9.0` | `1.8` | `9.4 / 5.2` | `0` | `59.8` | **DEFICIT (웅크림)** |
+| **Sarcopenia (근감소증)** | `+12-DOF EXO` | `110.3` | **`36.6`** | **`5.0`** | **`6.2 / 6.5`** | `0` | `79.5` | **PASS** |
+
+- **Part B · 3단계 신체치수 자동 적응 (`WITH EXO`, `complete_sci`):**
+
+| 신체 프로필 | 총 질량 (`kg`) | 대퇴/하퇴 (`m`) | `pz_ds` (`m`) | `ω₀` (`rad/s`) | 보폭 (`cm`) | 발 들림 L/R (`cm`) | 피치/롤 (`°`) | Knee RMS (`Nm`) | 판정 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `155 cm / 55 kg (EU 35)` | `90.30` | `0.380 / 0.360` | `0.759` | **`3.60`** | `27.7` | `3.8 / 4.5` | `6.7 / 8.1` | `54.0` | **PASS** |
+| `175 cm / 75 kg (EU 41)` | `110.30` | `0.440 / 0.440` | `0.901` | **`3.30`** | `39.1` | `4.8 / 5.2` | `6.1 / 6.7` | `82.3` | **PASS** |
+| `195 cm / 100 kg (EU 46)` | `135.30` | `0.480 / 0.460` | `0.963` | **`3.19`** | `42.8` | `5.0 / 5.4` | `5.9 / 6.4` | `107.8` | **PASS** |
+
+- **문헌 기반 완전마비(AIS A/B) vs 불완전마비(AIS C/D) SCI 환자 실제 체중·BMI 리서치:**
+  - **완전 vs 불완전 마비 BMI 차이:** 체계적 문헌고찰(Spungen et al., Gorgey et al., NSCISC 기반 연구)에서 급성·초기 재활 시 **AIS A/B(완전) vs AIS C/D(불완전) 간 단순 평균 BMI 자체는 통계적으로 유의한 차이가 크지 않으나**, 체성분에서는 **완전마비·고위 손상일수록 체지방률 증가 및 하지 제지방량(근육량) 위축이 훨씬 뚜렷함**(사지마비는 하지마비 대비 총 제지방량 약 `−3.0 kg` 더 낮음).
+  - **만성 하반신마비 남성 코호트 평균:** 체중 **`70–82 kg`**, 평균 BMI **`22–26 kg/m²`**, DXA 총 제지방량 **`42–48 kg`** (급성 입원 전체 평균 BMI `~24.0–25.0 ± 4.0–5.0 kg/m²`, `< 17.5` 또는 `> 30.5 kg/m²` 극단군에서 사망률 상승).
+  - **SCI 전용 비만 기준:** 일반 BMI는 근육 소실로 인한 체지방을 과소평가하므로 **과체중 `≥ 22 kg/m²` · 비만 `≥ 25 kg/m²`** 적용.
+  - **상용/FDA 외골격 허용 한계 대비 당사 Rev 6.1 설계(`100 kg` 환자 + `35.30 kg` 로봇 = `135.30 kg`):** `ReWalk` **`100 kg` (`160–190 cm`)** · `EksoNR` **`100 kg` (`155–191 cm`)** · `Indego` **`113 kg` (`155–191 cm`, 골반 폭 `≤ 42.2 cm`)** → 당사 `100 kg / 155–195 cm` 설계 범위는 글로벌 상용 FDA 표준에 정합.
+- **신규 순수 표준라이브러리 스킬 게이트:** `compute_anthropometric_control_params()`, `audit_before_after_disorder_correction()` (`skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py`).

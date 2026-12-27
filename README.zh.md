@@ -70,6 +70,13 @@
 </p>
 
 <p align="center">
+  <img src="assets/demo_disorder_before_after_exo.gif" alt="4种步态障碍 Before（未穿戴）vs After（穿戴 Rev 6.1 12-DOF 外骨骼）MuJoCo 500 Hz 对比 GIF" width="860" />
+</p>
+<p align="center">
+  <sub><strong>4 种步态障碍 Before/After 对比 &amp; 3 档体型自适应（<code>500 Hz</code> MuJoCo · <code>175 cm / 75 kg / EU 41</code>）</strong>：左 = 未穿戴，右 = <strong>Rev 6.1 12-DOF 外骨骼</strong>。<strong>完全性 SCI</strong> <code>0 Nm 塌陷 (0.29 s)</code> → <strong><code>39.1 cm · 6.1°</code></strong> · <strong>脑卒中</strong> <code>17.0 cm / R-Clr 2.1 cm</code> → <strong><code>37.8 cm / 5.8 cm</code></strong> · <strong>帕金森 FOG</strong> <code>1.5 s 冻结 / 3.3 cm</code> → <strong><code>40.4 cm / 0 ms</code></strong> · <strong>肌少症</strong> <code>9.0 cm / 9.4°</code> → <strong><code>36.6 cm / 6.2°</code></strong>。<code>155/175/195 cm</code> 全部 <strong>3/3 PASS</strong>（<a href="assets/disorder_and_anthropometry_verification.png"><strong>四面板验证图 PNG</strong></a>）。</sub>
+</p>
+
+<p align="center">
   <img src="assets/demo_motor_actuator_driver.gif" alt="真实 OpenCASCADE B-Rep ASM-200A 中空轴 QDD 执行器（102 实体）· 交叉滚子轴承 · 行星齿轮 · FOC 驱动板" width="840" />
 </p>
 <p align="center">

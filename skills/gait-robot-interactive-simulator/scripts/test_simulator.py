@@ -170,6 +170,46 @@ class TestGaitInteractiveSimulator(unittest.TestCase):
         self.assertLess(el_reg["i_bus_a"], 0.0)
         self.assertGreater(el_reg["v_bus_v"], 48.0)
 
+    def test_anthropometric_params_and_before_after_gate(self) -> None:
+        # 1. Monotonically decreasing LIPM omega0 across 155 / 175 / 195 cm + ZMP toe safety
+        p155 = mj_sim.compute_anthropometric_control_params(155.0, 55.0, 0.380, 0.360, 0.225, 0.075, 0.100)
+        p175 = mj_sim.compute_anthropometric_control_params(175.0, 75.0, 0.440, 0.440, 0.265, 0.088, 0.115)
+        p195 = mj_sim.compute_anthropometric_control_params(195.0, 100.0, 0.480, 0.460, 0.295, 0.095, 0.128)
+        self.assertGreater(p155["omega0_rad_s"], p175["omega0_rad_s"])
+        self.assertGreater(p175["omega0_rad_s"], p195["omega0_rad_s"])
+        for p in (p155, p175, p195):
+            self.assertTrue(p["zmp_toe_safe"], f"Unsafe ZMP toe margin: {p}")
+            self.assertGreaterEqual(p["zmp_toe_margin_m"], 0.015 * p["foot_scale"])
+        # Unscaled EU 41 (265 mm) foot reveals the exact toe-edge overshoot we caught in MuJoCo
+        self.assertLess(p175["unscaled_zmp_toe_margin_m"], 0.015)
+        # Bare 75 kg patient gets mass_gain_scale < 0.85 (no clipped 0.85 floor)
+        p_bare = mj_sim.compute_anthropometric_control_params(175.0, 75.0, 0.440, 0.440, 0.265, 0.088, 0.115, exo_mass_kg=0.0)
+        self.assertLess(p_bare["mass_gain_scale"], 0.80)
+
+        # 2. Before/After gate passes for all 4 real measured disorder pairs
+        cases = [
+            ("complete_sci", {"fell": True, "step_length_m": 0.0, "r_clear_cm": 0.0, "max_pitch_deg": 89.7, "fog_ms": 0},
+             {"fell": False, "step_length_m": 0.391, "r_clear_cm": 5.2, "max_pitch_deg": 6.1, "max_roll_deg": 6.7, "fog_ms": 0}),
+            ("stroke_hemiplegia", {"fell": False, "step_length_m": 0.170, "r_clear_cm": 2.1, "max_pitch_deg": 5.9, "fog_ms": 0},
+             {"fell": False, "step_length_m": 0.378, "r_clear_cm": 5.8, "max_pitch_deg": 6.3, "max_roll_deg": 6.7, "fog_ms": 0}),
+            ("parkinsons_fog", {"fell": False, "step_length_m": 0.033, "r_clear_cm": 3.3, "max_pitch_deg": 12.9, "fog_ms": 1500},
+             {"fell": False, "step_length_m": 0.404, "r_clear_cm": 5.6, "max_pitch_deg": 6.1, "max_roll_deg": 7.1, "fog_ms": 0}),
+            ("sarcopenia_strength", {"fell": False, "step_length_m": 0.090, "r_clear_cm": 1.8, "max_pitch_deg": 9.4, "fog_ms": 0},
+             {"fell": False, "step_length_m": 0.366, "r_clear_cm": 5.0, "max_pitch_deg": 6.2, "max_roll_deg": 6.5, "fog_ms": 0}),
+        ]
+        for dis, bef, aft in cases:
+            res = mj_sim.audit_before_after_disorder_correction(dis, bef, aft)
+            self.assertTrue(res["passed"], f"{dis} unexpectedly failed: {res['failed_checks']}")
+
+        # 3. Failing case: FOG still active or foot-drop not improved
+        bad_pd = mj_sim.audit_before_after_disorder_correction(
+            "parkinsons_fog",
+            {"fell": False, "step_length_m": 0.033, "r_clear_cm": 3.3, "max_pitch_deg": 12.9, "fog_ms": 1500},
+            {"fell": False, "step_length_m": 0.320, "r_clear_cm": 5.0, "max_pitch_deg": 6.5, "max_roll_deg": 7.0, "fog_ms": 400},
+        )
+        self.assertFalse(bad_pd["passed"])
+        self.assertIn("parkinsons_fog_eliminated", bad_pd["failed_checks"])
+
 
 if __name__ == "__main__":
     unittest.main()

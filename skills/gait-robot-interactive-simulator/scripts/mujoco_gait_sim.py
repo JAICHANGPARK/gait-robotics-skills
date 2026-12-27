@@ -677,6 +677,100 @@ def run_simulation(
     }
 
 
+def compute_anthropometric_control_params(
+    height_cm: float,
+    mass_kg: float,
+    l_thigh_m: float,
+    l_shank_m: float,
+    foot_len_m: float,
+    ankle_h_m: float,
+    pelvis_half_w_m: float,
+    exo_mass_kg: float = 35.30,
+) -> Dict[str, Any]:
+    """Compute coupled anthropometric IK, LIPM ω₀, mass-scaled PD & foot-proportional ZMP parameters.
+
+    Pure stdlib gate preventing foot-size ZMP toe-edge overshoot (e.g. unscaled EU 41 265 mm foot).
+    """
+    leg_len_m = float(l_thigh_m) + float(l_shank_m)
+    leg_scale = leg_len_m / 0.880
+    foot_heel_m = 0.265 * float(foot_len_m)
+    foot_toe_m = 0.735 * float(foot_len_m)
+    foot_scale = foot_toe_m / 0.213
+    pz_ds_m = 0.931 * leg_len_m + 0.93 * float(ankle_h_m)
+    omega0_rad_s = math.sqrt(9.81 / max(0.55, pz_ds_m))
+    total_mass_kg = float(mass_kg) + float(exo_mass_kg)
+    mass_gain_scale = max(0.65, min(1.50, total_mass_kg / 102.2))
+    nominal_step_len_m = 0.36 * leg_scale
+    ss_com_advance_m = 0.17 * min(leg_scale, foot_scale)
+    com_x_offset_m = 0.055 * foot_scale
+    y_shift_m = 0.074 * (float(pelvis_half_w_m) / 0.115)
+    zmp_toe_margin_m = foot_toe_m - (ss_com_advance_m - 0.03 * foot_scale + com_x_offset_m)
+    unscaled_zmp_toe_margin_m = foot_toe_m - (0.17 * leg_scale - 0.03 + 0.055)
+    return {
+        "height_cm": round(float(height_cm), 1),
+        "patient_mass_kg": round(float(mass_kg), 2),
+        "exo_mass_kg": round(float(exo_mass_kg), 2),
+        "total_mass_kg": round(total_mass_kg, 2),
+        "leg_len_m": round(leg_len_m, 4),
+        "leg_scale": round(leg_scale, 4),
+        "foot_heel_m": round(foot_heel_m, 4),
+        "foot_toe_m": round(foot_toe_m, 4),
+        "foot_scale": round(foot_scale, 4),
+        "pz_ds_m": round(pz_ds_m, 4),
+        "omega0_rad_s": round(omega0_rad_s, 4),
+        "mass_gain_scale": round(mass_gain_scale, 4),
+        "nominal_step_len_m": round(nominal_step_len_m, 4),
+        "ss_com_advance_m": round(ss_com_advance_m, 4),
+        "com_x_offset_m": round(com_x_offset_m, 4),
+        "y_shift_m": round(y_shift_m, 4),
+        "zmp_toe_margin_m": round(zmp_toe_margin_m, 4),
+        "zmp_toe_safe": zmp_toe_margin_m >= 0.015 * foot_scale,
+        "unscaled_zmp_toe_margin_m": round(unscaled_zmp_toe_margin_m, 4),
+    }
+
+
+def audit_before_after_disorder_correction(
+    disorder: str,
+    before: Dict[str, Any],
+    after: Dict[str, Any],
+) -> Dict[str, Any]:
+    """Pure-stdlib pass/fail audit verifying exoskeleton restores gait vs unassisted pathology."""
+    checks: Dict[str, bool] = {
+        "after_no_fall": not bool(after.get("fell", True)),
+        "after_step_restored": (
+            float(after.get("step_length_m", 0.0)) >= 0.28
+            and float(after.get("step_length_m", 0.0)) > float(before.get("step_length_m", 0.0)) + 0.10
+        ),
+        "after_clearance_safe": float(after.get("r_clear_cm", 0.0)) >= 4.5,
+        "after_posture_upright": (
+            float(after.get("max_pitch_deg", 99.0)) <= 10.0
+            and float(after.get("max_roll_deg", 99.0)) <= 12.0
+        ),
+    }
+    if disorder == "complete_sci":
+        checks["sci_collapse_prevented"] = bool(before.get("fell", False)) and not bool(after.get("fell", True))
+    elif disorder == "stroke_hemiplegia":
+        checks["stroke_clearance_improved"] = (
+            float(after.get("r_clear_cm", 0.0)) > float(before.get("r_clear_cm", 0.0)) + 2.0
+        )
+    elif disorder == "parkinsons_fog":
+        checks["parkinsons_fog_eliminated"] = (
+            int(before.get("fog_ms", 0)) >= 500 and int(after.get("fog_ms", 999)) == 0
+        )
+    elif disorder == "sarcopenia_strength":
+        checks["sarcopenia_posture_improved"] = (
+            float(after.get("max_pitch_deg", 99.0)) < float(before.get("max_pitch_deg", 0.0))
+        )
+
+    failed = [k for k, ok in checks.items() if not ok]
+    return {
+        "disorder": disorder,
+        "passed": len(failed) == 0,
+        "checks": checks,
+        "failed_checks": failed,
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="MuJoCo 3D physics & stdlib fallback gait verifier")
     parser.add_argument("--mode", choices=["complete_sci", "incomplete_qdd"], default="complete_sci")

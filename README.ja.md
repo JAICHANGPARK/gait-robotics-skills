@@ -70,6 +70,13 @@
 </p>
 
 <p align="center">
+  <img src="assets/demo_disorder_before_after_exo.gif" alt="4大歩行障害 Before（非装着）vs After（Rev 6.1 12-DOF 外骨格装着）MuJoCo 500 Hz 比較 GIF" width="860" />
+</p>
+<p align="center">
+  <sub><strong>4大歩行障害 Before/After 外骨格補正 &amp; 3段階体格適応（<code>500 Hz</code> MuJoCo・<code>175 cm / 75 kg / EU 41</code>）</strong>：左 = 非装着、右 = <strong>Rev 6.1 12-DOF 外骨格装着</strong>。<strong>完全麻痺 SCI</strong> <code>0 Nm 崩壊 (0.29 s)</code> → <strong><code>39.1 cm・6.1°</code></strong>・<strong>脳卒中</strong> <code>17.0 cm / R-Clr 2.1 cm</code> → <strong><code>37.8 cm / 5.8 cm</code></strong>・<strong>パーキンソン FOG</strong> <code>1.5 s すくみ / 3.3 cm</code> → <strong><code>40.4 cm / 0 ms</code></strong>・<strong>サルコペニア</strong> <code>9.0 cm / 9.4°</code> → <strong><code>36.6 cm / 6.2°</code></strong>。<code>155/175/195 cm</code> 全 <strong>3/3 PASS</strong>（<a href="assets/disorder_and_anthropometry_verification.png"><strong>検証ダッシュボード PNG</strong></a>）。</sub>
+</p>
+
+<p align="center">
   <img src="assets/demo_motor_actuator_driver.gif" alt="OpenCASCADE B-Rep ASM-200A 中空軸 QDD アクチュエータ（102 ソリッド）・クロスローラ軸受・遊星ギア・FOC ドライバ" width="840" />
 </p>
 <p align="center">

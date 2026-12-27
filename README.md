@@ -70,6 +70,13 @@
 </p>
 
 <p align="center">
+  <img src="assets/demo_disorder_before_after_exo.gif" alt="4-Disorder Before (No Robot) vs After (With 12-DOF Rev 6.1 Exo) Split-Screen MuJoCo 500 Hz Simulation GIF" width="860" />
+</p>
+<p align="center">
+  <sub><strong>4-Disorder Before/After Exoskeleton &amp; 3-Height Anthropometry Adaptation (<code>500 Hz</code> MuJoCo · <code>175 cm / 75 kg / EU 41</code>)</strong>: Left = bare patient (<strong>No Robot</strong>), Right = same patient in <strong>Rev 6.1 12-DOF Exo</strong>. <strong>Complete SCI</strong> <code>0 Nm Collapse (0.29 s)</code> → <strong><code>39.1 cm · 6.1°</code></strong> · <strong>Stroke (R-Hemi)</strong> <code>17.0 cm / R-Clr 2.1 cm</code> → <strong><code>37.8 cm / 5.8 cm</code></strong> · <strong>Parkinson's FOG</strong> <code>1.5 s Freeze / 3.3 cm / 12.9°</code> → <strong><code>40.4 cm / 0 ms FOG</code></strong> · <strong>Sarcopenia</strong> <code>9.0 cm / 9.4°</code> → <strong><code>36.6 cm / 6.2°</code></strong>. Caught &amp; fixed EU 41 foot-size ZMP toe-edge tip via <code>foot_scale</code>; all <strong>3/3 heights</strong> (<code>155/175/195 cm</code>) PASS (<a href="assets/disorder_and_anthropometry_verification.png"><strong>4-Panel Verification Dashboard PNG</strong></a>).</sub>
+</p>
+
+<p align="center">
   <img src="assets/demo_motor_actuator_driver.gif" alt="Real OpenCASCADE B-Rep ASM-200A Hollow-Shaft QDD Actuator (108 Solids), Crossed Roller Bearing, Planetary Gears & FOC Driver" width="840" />
 </p>
 <p align="center">

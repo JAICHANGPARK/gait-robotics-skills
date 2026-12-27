@@ -70,6 +70,13 @@
 </p>
 
 <p align="center">
+  <img src="assets/demo_disorder_before_after_exo.gif" alt="4대 보행장애 Before(로봇 미착용) vs After(Rev 6.1 12-DOF 외골격 착용) MuJoCo 500 Hz 분할 시뮬레이션 GIF" width="860" />
+</p>
+<p align="center">
+  <sub><strong>4대 보행장애 Before/After 외골격 교정 &amp; 3단계 신체치수 자동 적응 (<code>500 Hz</code> MuJoCo · <code>175 cm / 75 kg / EU 41</code>)</strong>: 좌측 = 맨몸 환자(<strong>미착용</strong>), 우측 = 동일 환자 <strong>Rev 6.1 12-DOF 외골격 착용</strong>. <strong>완전마비(SCI)</strong> <code>0 Nm 주저앉음 (0.29 s)</code> → <strong><code>39.1 cm · 6.1°</code></strong> · <strong>뇌졸중(우측 편마비)</strong> <code>17.0 cm / R-Clr 2.1 cm</code> → <strong><code>37.8 cm / 5.8 cm</code></strong> · <strong>파킨슨 FOG</strong> <code>1.5 s 동결 / 3.3 cm / 12.9°</code> → <strong><code>40.4 cm / FOG 0 ms</code></strong> · <strong>근감소증</strong> <code>9.0 cm / 9.4°</code> → <strong><code>36.6 cm / 6.2°</code></strong>. EU 41 발 길이 ZMP 발끝 전도를 실측 적발해 <code>foot_scale</code>로 해결했으며 <strong>3종 신장(<code>155/175/195 cm</code>) 전원 PASS</strong> (<a href="assets/disorder_and_anthropometry_verification.png"><strong>4패널 실측 대시보드 PNG</strong></a>).</sub>
+</p>
+
+<p align="center">
   <img src="assets/demo_motor_actuator_driver.gif" alt="실제 OpenCASCADE B-Rep ASM-200A 중공축 QDD 액추에이터(108 솔리드), 크로스롤러 베어링, 2단 9.75:1 유성기어 & FOC 드라이버" width="840" />
 </p>
 <p align="center">
