@@ -146,6 +146,12 @@
   <img src="assets/demo_mujoco_c99_real_hil_closed_loop.gif" alt="Real MuJoCo 4.2.0 3D Physics x Native clang-Compiled C99 Closed-Loop HIL Verification GIF" width="860" />
 </p>
 <p align="center">
+  <img src="assets/demo_hmi_3mode_operator_control.gif" alt="Real 500 Hz MuJoCo 3D Simulation of All 3 HMI Operator Control Modes: Rear PT Backpack F_PANEL, Side PT BLE 6.0 Remote & Patient CrutchUI-2L" width="860" />
+</p>
+<p align="center">
+  <sub><strong>All 3 HMI Operator Control Modes in Real <code>500 Hz</code> MuJoCo (<code>1.00× REAL-TIME</code> · Real B-Rep <code>Rev 6.1</code> · <code>3/3</code> Acts Upright, <code>fell=False</code>)</strong>: (1) <strong>Rear PT — Backpack <code>F_PANEL</code> (<code>J_HMI_PANEL 8P GPIO &lt;0.1 ms</code>)</strong> gripping <code>PEL-125</code> behind patient (<code>[WALK] → [ASSIST+ 110%] → [120%]</code>, <strong><code>2.04 m</code></strong>); (2) <strong>Side PT — Wireless Remote (<code>EXO-HMI-701B BLE 6.0</code>)</strong> (<code>LOCK</code> blocks accidental <code>[WALK]</code> → <code>[UNLOCK] → [WALK] → [ASSIST+ 115%]</code>, <strong><code>1.21 m</code></strong>); (3) <strong>Self-Controlled Patient — <code>CrutchUI-2L</code> Thumb Pod (<code>RS-485 &lt;0.8 ms</code>)</strong> (independent <code>[SIT]</code> bench <code>0.585 m</code> → <code>[STAND] 0.959 m</code> → <code>[WALK]</code>, <strong><code>0.33 m</code></strong>).</sub>
+</p>
+<p align="center">
   <sub><strong>Real MuJoCo 4.2.0 × Native <code>clang -std=c99 -Werror</code> Closed-Loop HIL (<code>mujoco_c99_closed_loop_hil.py</code> · <code>1.00× REAL-TIME · 4,800 mj_step @ 1 kHz</code>)</strong>: Compiles real <a href="./samples/exo-12dof-sci-rehab/software/gait_sensor_health_gate.h"><code>gait_sensor_health_gate.h</code></a> + <a href="./samples/exo-12dof-sci-rehab/software/gait_telemetry_hub.h"><code>gait_telemetry_hub.h</code></a> (<code>436 B</code> exact) into a native shared library called via <code>ctypes</code> on every <code>1 ms</code> physics tick. Under identical fault injection (<strong>ALL <code>6/6</code> gates <code>0x3F</code>:</strong> <code>CRC +1.4 rad · STALE 10 ms · RANGE +2.6 rad · STUCK 400 ms · XCHECK 0.22 rad · 20 kHz PWM EMI</code>): <strong>Gate OFF collapses (<code>91.18° · z=0.066 m · 70.0 Nm rail</code>)</strong> vs <strong>C99 Gate ON stays rock-solid upright (<code>2.97° · z=0.938 m · 6.6 Nm · 3,211 blocked · 4,800/4,800 CRC-16 verified</code>)</strong>.</sub>
 </p>
 

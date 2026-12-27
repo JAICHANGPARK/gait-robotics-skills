@@ -146,6 +146,12 @@
   <img src="assets/demo_mujoco_c99_real_hil_closed_loop.gif" alt="실물 MuJoCo 4.2.0 3D 물리 × clang 컴파일 C99 바이너리 폐루프 HIL 검증 GIF" width="860" />
 </p>
 <p align="center">
+  <img src="assets/demo_hmi_3mode_operator_control.gif" alt="3대 HMI 조작 주체 실물 500 Hz MuJoCo 3D 시뮬레이션: 후방 치료사 백팩 F_PANEL · 측면 무선 리모콘 BLE 6.0 · 환자 크러치 CrutchUI-2L" width="860" />
+</p>
+<p align="center">
+  <sub><strong>3대 HMI 조작 주체 실물 <code>500 Hz</code> MuJoCo 시뮬레이션 (<code>1.00× 실시간</code> · 실물 B-Rep <code>Rev 6.1</code> · <code>3/3</code> 전 Act 무전도 <code>fell=False</code>)</strong>: (1) <strong>후방 물리치료사 — 백팩 손잡이 <code>PEL-125</code> &amp; <code>F_PANEL</code> (<code>J_HMI_PANEL 8P GPIO &lt;0.1 ms</code>)</strong> (<code>[WALK] → [ASSIST+ 110%] → [120%]</code>, <strong><code>2.04 m</code></strong>); (2) <strong>측면 물리치료사 — 무선 리모콘 (<code>EXO-HMI-701B BLE 6.0</code>)</strong> (<code>LOCK</code> 오동작 차단 확인 → <code>[UNLOCK] → [WALK] → [ASSIST+ 115%]</code>, <strong><code>1.21 m</code></strong>); (3) <strong>보행자 자가 조작 — <code>CrutchUI-2L</code> 엄지 버튼 (<code>RS-485 &lt;0.8 ms</code>)</strong> (독립 <code>[SIT]</code> 벤치 착석 <code>0.585 m</code> → <code>[STAND] 0.959 m</code> → <code>[WALK]</code>, <strong><code>0.33 m</code></strong>).</sub>
+</p>
+<p align="center">
   <sub><strong>실물 MuJoCo 4.2.0 × 네이티브 <code>clang -std=c99 -Werror</code> 폐루프 HIL (<code>mujoco_c99_closed_loop_hil.py</code> · <code>1.00× REAL-TIME · 4,800 mj_step @ 1 kHz</code>)</strong>: 실제 <a href="./samples/exo-12dof-sci-rehab/software/gait_sensor_health_gate.h"><code>gait_sensor_health_gate.h</code></a> + <a href="./samples/exo-12dof-sci-rehab/software/gait_telemetry_hub.h"><code>gait_telemetry_hub.h</code></a>(<code>436 B</code> exact)를 공유 라이브러리로 컴파일해 매 <code>1 ms</code> 물리 스텝마다 <code>ctypes</code>로 호출했습니다. 동일 고장 주입(<strong>전체 <code>6/6</code> 게이트 <code>0x3F</code>:</strong> <code>CRC +1.4 rad · STALE 10 ms · RANGE +2.6 rad · STUCK 400 ms · XCHECK 0.22 rad · 20 kHz PWM EMI</code>) 시 <strong>Gate OFF는 실제 전도(<code>91.18° · z=0.066 m · 70.0 Nm 포화</code>)</strong>, <strong>C99 Gate ON은 안정 직립 유지(<code>2.97° · z=0.938 m · 6.6 Nm · 3,211건 차단 · 4,800/4,800 CRC-16 검증</code>)</strong>.</sub>
 </p>
 

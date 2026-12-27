@@ -132,6 +132,10 @@ flowchart LR
 
 ## 3. 사용자 조작 우선순위 (Dual-Mode HMI Hierarchy)
 
+![3대 HMI 조작 주체 실물 500 Hz MuJoCo 3D 시뮬레이션](../assets/demo_hmi_3mode_operator_control.gif)
+
+- **실측 3대 조작 시뮬레이션 (`render_hmi_3mode_control_mujoco.py`, `1.00× 실시간 · 500 Hz MuJoCo · 3/3 무전도`):** (1) 후방 물리치료사 `PEL-125` 파지 + `F_PANEL` 조작(`2.04 m`), (2) 측면 물리치료사 `EXO-HMI-701B` 무선 리모콘(`LOCK` 오동작 차단 확인 → `UNLOCK` → `WALK`, `1.21 m`), (3) 보행자 독립 `CrutchUI-2L` 엄지 조작(`[SIT] 0.585 m` → `[STAND] 0.959 m` → `[WALK]`, `0.33 m`).
+
 | 우선순위 | 조작 수단 | 하드웨어 / 포트 | 특징 및 호환성 |
 | :---: | :--- | :--- | :--- |
 | **1순위 (기본)** | **백팩/본체 물리 버튼 (`F_PANEL` 외장 GPIO)** | `PelvicHub-8L` **`J_HMI_PANEL` (`8P JST-GH`, `PD5/6/7/PB4/5`)** · `GaitLite-4L` **`J_HMI_PANEL` (`6P JST-GH`)** + `J_ESTOP` | PC 메인보드처럼 커넥터로 외장 패널 버튼을 바로 연결 (온보드 `USBLC6` ESD + `10k` 풀업 + `100nF` + `1k` 직렬 보호) |
