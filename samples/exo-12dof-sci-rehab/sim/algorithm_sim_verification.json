@@ -1,0 +1,96 @@
+{
+  "profile": "complete_sci_12dof",
+  "suites_total": 8,
+  "suites_passed": 8,
+  "all_8_algorithms_passed": true,
+  "suites": [
+    {
+      "id": "ekf_multi_imu",
+      "title": "1. EKF + Multi-IMU & AS5047P Fusion",
+      "passed": true,
+      "kpis": {
+        "raw_gyro_rmse_deg": 7.56,
+        "ekf_rmse_deg": 0.27,
+        "reduction_pct": 96.5,
+        "bias_converged_dps": 2.22
+      }
+    },
+    {
+      "id": "dob_eso_ctc",
+      "title": "2. DOB / ESO + Computed Torque (+35 Nm Pulse)",
+      "passed": true,
+      "kpis": {
+        "pd_peak_err_deg": 16.78,
+        "dob_peak_err_deg": 4.72,
+        "rejection_pct": 71.9,
+        "disturbance_nm": 35.0
+      }
+    },
+    {
+      "id": "lipm_mpc_asym",
+      "title": "3. 3D-LIPM ZMP Preview MPC + Anti-Buckle",
+      "passed": true,
+      "kpis": {
+        "unassisted_zmp_ratio": 1.51,
+        "mpc_zmp_ratio": 0.43,
+        "polygon_half_mm": 140.0,
+        "tip_over_prevented": true
+      }
+    },
+    {
+      "id": "hzd_bezier_aan",
+      "title": "4. HZD Bezier Phase + AAN Impedance Fade",
+      "passed": true,
+      "kpis": {
+        "assist_at_0pct_nm": 58.0,
+        "assist_at_70pct_nm": 15.4,
+        "effort_fade_ratio": 0.27,
+        "monotonic_bezier_ok": true
+      }
+    },
+    {
+      "id": "rl_hocbf_shield",
+      "title": "5. Locked-Weight RL + Ames HOCBF Safety Shield",
+      "passed": true,
+      "kpis": {
+        "raw_spike_nm": 160.0,
+        "max_shielded_nm": 75.0,
+        "nan_blocked_count": 2,
+        "rom_violations": 0
+      }
+    },
+    {
+      "id": "hilo_gpbo_rma",
+      "title": "6. HiLO Personalization (GP-BO / CMA-ES) + RMA",
+      "passed": true,
+      "kpis": {
+        "baseline_cost_idx": 100.0,
+        "best_cost_idx": 60.0,
+        "cost_reduction_pct": 40.0,
+        "safety_bound_violations": 0
+      }
+    },
+    {
+      "id": "vision_terrain_fallback",
+      "title": "7. RGB-D Vision Terrain + Glare/Timeout Fallback",
+      "passed": true,
+      "kpis": {
+        "conf_threshold": 0.8,
+        "hysteresis_frames": 3,
+        "spurious_stair_glare": 0,
+        "timeout_fallback_ok": true
+      }
+    },
+    {
+      "id": "llm_guardrail_fsm",
+      "title": "8. Layer-2 LLM Guardrail & Fail-Independent FSM",
+      "passed": true,
+      "kpis": {
+        "valid_cmds_passed": 1,
+        "unsafe_or_inj_blocked": 2,
+        "layer0_timeout_alive": true,
+        "trials_total": 4
+      }
+    }
+  ]
+}

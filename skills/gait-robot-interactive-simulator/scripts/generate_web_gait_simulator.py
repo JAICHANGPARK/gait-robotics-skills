@@ -287,6 +287,34 @@ def build_simulator_html(initial_disorder: str = "complete_sci", initial_terrain
   .sensor-table td.left-lbl {{ color: var(--green); }}
   .sensor-table td.right-lbl {{ color: var(--amber); }}
   .table-wrap {{ overflow-x: auto; }}
+  .hmi-deck {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }}
+  @media (max-width: 1020px) {{ .hmi-deck {{ grid-template-columns: 1fr; }} }}
+  .hmi-unit {{
+    background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 8px;
+  }}
+  .hmi-unit.primary {{ border-color: #0e7490; box-shadow: inset 0 0 0 1px rgba(34,211,238,0.16); }}
+  .hmi-unit.remote {{ border-color: #4f46e5; }}
+  .hmi-unit.crutch {{ border-color: #059669; }}
+  .hmi-hdr {{ display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; }}
+  .hmi-tag {{ font-size: 10px; color: var(--muted); font-family: ui-monospace, monospace; background: #1e293b; padding: 2px 6px; border-radius: 999px; }}
+  .led-strip {{ display: flex; align-items: center; gap: 12px; font-size: 10px; font-family: ui-monospace, monospace; color: var(--muted); }}
+  .led-item {{ display: flex; align-items: center; gap: 4px; }}
+  .led {{ width: 9px; height: 9px; border-radius: 50%; background: #1e293b; border: 1px solid #475569; display: inline-block; }}
+  .led.on-green {{ background: #10b981; box-shadow: 0 0 8px #10b981; }}
+  .led.on-cyan {{ background: #22d3ee; box-shadow: 0 0 8px #22d3ee; }}
+  .led.on-red {{ background: #ef4444; box-shadow: 0 0 8px #ef4444; }}
+  .led.on-amber {{ background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }}
+  .hmi-btns {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }}
+  .hmi-btns.two {{ grid-template-columns: repeat(2, 1fr); }}
+  .hmi-btns button {{ font-size: 11px; padding: 6px 4px; }}
+  .hmi-btns button.active-mode {{ background: #0e7490; border-color: var(--cyan); color: #fff; }}
+  .hmi-btns button.estop-mini {{ background: #7f1d1d; border-color: var(--red); color: #fecaca; }}
+  .hmi-btns button.estop-mini.active {{ background: var(--red); color: #fff; }}
+  .hmi-btns button:disabled {{ opacity: 0.35; cursor: not-allowed; }}
+  .hmi-lock-row {{ display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--muted); background: #0b1120; padding: 5px 8px; border-radius: 6px; border: 1px solid #1e293b; }}
+  .hmi-lock-row label {{ display: flex; align-items: center; gap: 6px; cursor: pointer; margin: 0; color: var(--text); }}
+  .hmi-log {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; background: #070d19; border: 1px solid #1e293b; border-radius: 8px; padding: 7px 10px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
   footer {{ margin-top: 10px; font-size: 11px; color: var(--muted); text-align: center; }}
 </style>
 </head>
@@ -365,6 +393,61 @@ def build_simulator_html(initial_disorder: str = "complete_sci", initial_terrain
     </div>
 
     <div class="card" style="margin-bottom: 12px;">
+      <h2>Interactive 3-Tier Hardware HMI Deck — 6-State Machine (OFF / STAND / WALK / PAUSE / SIT / E-STOP)</h2>
+      <div class="hmi-deck">
+        <div class="hmi-unit primary" id="hmiBackpackPanel">
+          <div class="hmi-hdr"><span>Tier 1 · 백팩/허리 물리 패널</span><span class="hmi-tag">J_HMI_PANEL · 0.1ms</span></div>
+          <div class="led-strip">
+            <span class="led-item"><i class="led on-green" id="ledPwr"></i>PWR</span>
+            <span class="led-item"><i class="led on-cyan" id="ledStat"></i>STAT</span>
+            <span class="led-item"><i class="led" id="ledFlt"></i>FLT</span>
+            <span class="hmi-tag" id="hmiModePill">MODE: WALK</span>
+          </div>
+          <div class="hmi-btns">
+            <button id="btnBpPwr">PWR ON/OFF</button>
+            <button id="btnBpStand">STAND</button>
+            <button id="btnBpWalk" class="active-mode">WALK</button>
+            <button id="btnBpSit">SIT</button>
+            <button id="btnBpPause">PAUSE</button>
+            <button id="btnBpEstop" class="estop-mini">E-STOP</button>
+            <button id="btnBpAssistDn">ASSIST -5%</button>
+            <button id="btnBpAssistUp" style="grid-column: span 2;">ASSIST +5%</button>
+          </div>
+        </div>
+        <div class="hmi-unit remote" id="hmiRemotePanel">
+          <div class="hmi-hdr"><span>Tier 2A · 핸드헬드 리모콘</span><span class="hmi-tag">BLE UI · 18ms</span></div>
+          <div class="hmi-lock-row">
+            <label><input type="checkbox" id="chkRemoteLock" /> 물리 LOCK 스위치</label>
+            <span class="hmi-tag">BAT 94% · ZERO-LOOP</span>
+          </div>
+          <div class="hmi-btns two">
+            <button id="btnRmStand">STAND</button>
+            <button id="btnRmWalk">WALK</button>
+            <button id="btnRmSit">SIT</button>
+            <button id="btnRmPause">PAUSE</button>
+            <button id="btnRmAssistDn">ASSIST -5%</button>
+            <button id="btnRmAssistUp">ASSIST +5%</button>
+          </div>
+        </div>
+        <div class="hmi-unit crutch" id="hmiCrutchPanel">
+          <div class="hmi-hdr"><span>Tier 2B · 스마트 목발 포드</span><span class="hmi-tag">CrutchUI-2L · RS-485</span></div>
+          <div class="hmi-lock-row">
+            <label><input type="checkbox" id="chkCrutchSmart" checked /> CrutchUI-2L 장착</label>
+            <span class="hmi-tag" id="crutchModeTag">5V · 1.2ms</span>
+          </div>
+          <div class="hmi-btns two">
+            <button id="btnCrStand">STAND</button>
+            <button id="btnCrWalk">WALK</button>
+            <button id="btnCrSit">SIT</button>
+            <button id="btnCrPause">PAUSE</button>
+          </div>
+          <div style="font-size:10px;color:var(--muted);">해제 시 일반 목발(무전원) 모드 — Tier 1/2A로 동일 제어</div>
+        </div>
+      </div>
+      <div class="hmi-log" id="hmiBusLog">[HMI BUS READY] SRC: BACKPACK F_PANEL (0.1ms) · MODE: WALK · Zero-BLE closed-loop policy active</div>
+    </div>
+
+    <div class="card" style="margin-bottom: 12px;">
       <h2>Per-Joint Sensor Telemetry (Left &amp; Right — AS5047P · ICM-42688-P · BMM350 · ADS1256 GRF)</h2>
       <div class="table-wrap">
         <table class="sensor-table" id="jointSensorTable">
@@ -439,6 +522,9 @@ tSel.value = INITIAL_TERRAIN;
 
 let state = {{
   t: 0, phase: 0, paused: false, estop: false, frame: 0,
+  robotMode: "WALK", prevActiveMode: "WALK", modeBlend: 0,
+  lastCmdSource: "BACKPACK F_PANEL (0.1ms)", hmiLogText: "[HMI READY] SRC: BACKPACK F_PANEL · MODE: WALK",
+  curH: 0, curK: 4, curA: 0, curHR: 0, curKR: 4, curAR: 0,
   pushTimer: 0, pushForce: 0, spasmTimer: 0, buckleTimer: 0,
   comX: 0, comY: 0, zmpX: 0, zmpY: 0,
   errSq: 0, errN: 0, peakTau: 0, tempC: 31.0,
@@ -474,8 +560,96 @@ function applyPreset(key) {{
   el("slCadence").value = p.cadence_hz;
   el("slTorqueLim").value = p.torque_limit_nm;
   state.estop = false;
+  state.robotMode = "WALK";
   state.lockedAngles = null;
+  if (el("chkCrutchSmart")) el("chkCrutchSmart").checked = (PRESETS[key].mode === "complete_sci");
   updateLabels();
+  syncHmiDeck();
+}}
+
+function logHmi(msg) {{
+  state.hmiLogText = `[t=${{state.t.toFixed(1)}}s] ${{msg}}`;
+  const lg = el("hmiBusLog");
+  if (lg) lg.textContent = state.hmiLogText;
+}}
+
+function syncHmiDeck() {{
+  const m = state.estop ? "ESTOP" : state.robotMode;
+  const pill = el("hmiModePill");
+  if (pill) pill.textContent = `MODE: ${{m}}`;
+  const pwrOn = m !== "OFF";
+  const lp = el("ledPwr"), ls = el("ledStat"), lf = el("ledFlt");
+  if (lp) lp.className = "led" + (pwrOn ? " on-green" : "");
+  if (ls) ls.className = "led" + (m === "WALK" ? " on-cyan" : (m === "STAND" || m === "SIT" || m === "PAUSE" ? " on-amber" : ""));
+  if (lf) lf.className = "led" + (m === "ESTOP" ? " on-red" : "");
+
+  const modeMap = {{
+    STAND: ["btnBpStand", "btnRmStand", "btnCrStand"],
+    WALK: ["btnBpWalk", "btnRmWalk", "btnCrWalk"],
+    SIT: ["btnBpSit", "btnRmSit", "btnCrSit"],
+    PAUSE: ["btnBpPause", "btnRmPause", "btnCrPause"],
+  }};
+  Object.values(modeMap).flat().forEach(id => {{ if (el(id)) el(id).classList.remove("active-mode"); }});
+  if (modeMap[m]) modeMap[m].forEach(id => {{ if (el(id)) el(id).classList.add("active-mode"); }});
+  const bpE = el("btnBpEstop");
+  if (bpE) {{
+    bpE.classList.toggle("active", state.estop);
+    bpE.textContent = state.estop ? "RESET STO" : "E-STOP";
+  }}
+  const crOn = el("chkCrutchSmart") ? el("chkCrutchSmart").checked : false;
+  ["btnCrStand", "btnCrWalk", "btnCrSit", "btnCrPause"].forEach(id => {{ if (el(id)) el(id).disabled = !crOn; }});
+  const ct = el("crutchModeTag");
+  if (ct) ct.textContent = crOn ? "5V · 1.2ms" : "PLAIN CRUTCH";
+}}
+
+function sendHmiCmd(source, busLabel, cmd) {{
+  if (source === "REMOTE" && el("chkRemoteLock") && el("chkRemoteLock").checked) {{
+    logHmi(`BLOCKED: Remote LOCKED (${{cmd}}) — slide LOCK off first`);
+    return;
+  }}
+  if (source === "CRUTCH" && el("chkCrutchSmart") && !el("chkCrutchSmart").checked) {{
+    logHmi(`IGNORED: CrutchUI-2L unmounted (Plain Crutch mode)`);
+    return;
+  }}
+  if (cmd === "ESTOP") {{
+    state.estop = !state.estop;
+    state.robotMode = state.estop ? "ESTOP" : "PAUSE";
+    state.paused = false;
+    if (!state.estop) state.lockedAngles = null;
+    state.lastCmdSource = `HW_STO (<2ms)`;
+    logHmi(`HW_STO (<2ms) · ${{state.estop ? "ENGAGED E-STOP" : "RESET -> PAUSE"}}`);
+    updateLabels(); syncHmiDeck(); return;
+  }}
+  if (state.estop && cmd !== "PWR_TOGGLE") {{
+    logHmi(`BLOCKED: ${{busLabel}} ${{cmd}} while E-STOP active — reset STO first`);
+    return;
+  }}
+  if (cmd === "PWR_TOGGLE") {{
+    state.estop = false;
+    state.robotMode = (state.robotMode === "OFF") ? "STAND" : "OFF";
+    state.paused = false;
+    state.lastCmdSource = busLabel;
+    logHmi(`${{busLabel}} · PWR -> MODE: ${{state.robotMode}}`);
+    updateLabels(); syncHmiDeck(); return;
+  }}
+  if (cmd === "ASSIST_UP" || cmd === "ASSIST_DN") {{
+    const delta = cmd === "ASSIST_UP" ? 5 : -5;
+    const nv = Math.max(0, Math.min(100, (+el("slGain").value) + delta));
+    el("slGain").value = nv;
+    state.lastCmdSource = busLabel;
+    logHmi(`${{busLabel}} · ASSIST -> ${{nv}}%`);
+    updateLabels(); syncHmiDeck(); return;
+  }}
+  if (state.robotMode === "OFF") {{
+    logHmi(`BLOCKED: Power is OFF — press PWR ON first`);
+    return;
+  }}
+  state.robotMode = cmd;
+  state.paused = (cmd === "PAUSE");
+  if (el("btnPause")) el("btnPause").textContent = state.paused ? "Resume" : "Pause";
+  state.lastCmdSource = busLabel;
+  logHmi(`${{busLabel}} · CMD ${{cmd}} -> MODE: ${{cmd}}`);
+  syncHmiDeck();
 }}
 
 function updateLabels() {{
@@ -503,19 +677,53 @@ sel.addEventListener("change", () => applyPreset(sel.value));
 el("btnPush").addEventListener("click", () => {{ state.pushTimer = 0.45; state.pushForce = 120; }});
 el("btnSpasm").addEventListener("click", () => {{ state.spasmTimer = 0.70; }});
 el("btnBuckle").addEventListener("click", () => {{ state.buckleTimer = 0.90; el("slWeightBias").value = 75; updateLabels(); }});
-el("btnPause").addEventListener("click", () => {{ state.paused = !state.paused; el("btnPause").textContent = state.paused ? "Resume" : "Pause"; }});
+el("btnPause").addEventListener("click", () => {{
+  state.paused = !state.paused;
+  state.robotMode = state.paused ? "PAUSE" : "WALK";
+  el("btnPause").textContent = state.paused ? "Resume" : "Pause";
+  syncHmiDeck();
+}});
 el("btnReset").addEventListener("click", () => {{
-  state = {{ t:0, phase:0, paused:false, estop:false, frame:0, pushTimer:0, pushForce:0, spasmTimer:0, buckleTimer:0,
+  state = {{ t:0, phase:0, paused:false, estop:false, frame:0,
+    robotMode:"WALK", prevActiveMode:"WALK", modeBlend:0,
+    lastCmdSource:"BACKPACK F_PANEL (0.1ms)", hmiLogText:"[HMI READY] SRC: BACKPACK F_PANEL · MODE: WALK",
+    curH:0, curK:4, curA:0, curHR:0, curKR:4, curAR:0,
+    pushTimer:0, pushForce:0, spasmTimer:0, buckleTimer:0,
     comX:0, comY:0, zmpX:0, zmpY:0, errSq:0, errN:0, peakTau:0, tempC:31.0, hist:[], lockedAngles:null, prevAngles:null }};
   el("slWeightBias").value = 50;
   el("btnPause").textContent = "Pause";
   updateLabels();
+  syncHmiDeck();
 }});
-el("btnEstop").addEventListener("click", () => {{
-  state.estop = !state.estop;
-  if (!state.estop) state.lockedAngles = null;
-  updateLabels();
+el("btnEstop").addEventListener("click", () => sendHmiCmd("BACKPACK", "HW_STO (<2ms)", "ESTOP"));
+// Tier 1 Backpack F_PANEL bindings
+el("btnBpPwr").addEventListener("click", () => sendHmiCmd("BACKPACK", "BACKPACK F_PANEL (0.1ms)", "PWR_TOGGLE"));
+el("btnBpStand").addEventListener("click", () => sendHmiCmd("BACKPACK", "BACKPACK F_PANEL (0.1ms)", "STAND"));
+el("btnBpWalk").addEventListener("click", () => sendHmiCmd("BACKPACK", "BACKPACK F_PANEL (0.1ms)", "WALK"));
+el("btnBpSit").addEventListener("click", () => sendHmiCmd("BACKPACK", "BACKPACK F_PANEL (0.1ms)", "SIT"));
+el("btnBpPause").addEventListener("click", () => sendHmiCmd("BACKPACK", "BACKPACK F_PANEL (0.1ms)", "PAUSE"));
+el("btnBpEstop").addEventListener("click", () => sendHmiCmd("BACKPACK", "HW_STO (<2ms)", "ESTOP"));
+el("btnBpAssistUp").addEventListener("click", () => sendHmiCmd("BACKPACK", "BACKPACK F_PANEL (0.1ms)", "ASSIST_UP"));
+el("btnBpAssistDn").addEventListener("click", () => sendHmiCmd("BACKPACK", "BACKPACK F_PANEL (0.1ms)", "ASSIST_DN"));
+// Tier 2A Handheld Remote Fob bindings
+el("btnRmStand").addEventListener("click", () => sendHmiCmd("REMOTE", "REMOTE BLE-UI (18ms)", "STAND"));
+el("btnRmWalk").addEventListener("click", () => sendHmiCmd("REMOTE", "REMOTE BLE-UI (18ms)", "WALK"));
+el("btnRmSit").addEventListener("click", () => sendHmiCmd("REMOTE", "REMOTE BLE-UI (18ms)", "SIT"));
+el("btnRmPause").addEventListener("click", () => sendHmiCmd("REMOTE", "REMOTE BLE-UI (18ms)", "PAUSE"));
+el("btnRmAssistUp").addEventListener("click", () => sendHmiCmd("REMOTE", "REMOTE BLE-UI (18ms)", "ASSIST_UP"));
+el("btnRmAssistDn").addEventListener("click", () => sendHmiCmd("REMOTE", "REMOTE BLE-UI (18ms)", "ASSIST_DN"));
+el("chkRemoteLock").addEventListener("change", () => {{
+  logHmi(el("chkRemoteLock").checked ? "REMOTE LOCK ENGAGED (Pocket-Safe)" : "REMOTE UNLOCKED");
 }});
+// Tier 2B Smart Crutch Pod (CrutchUI-2L) bindings
+el("chkCrutchSmart").addEventListener("change", () => {{
+  syncHmiDeck();
+  logHmi(el("chkCrutchSmart").checked ? "CrutchUI-2L MOUNTED (5V RS-485, 1.2ms)" : "PLAIN CRUTCH MODE (Unpowered — Tier 1/2A Active)");
+}});
+el("btnCrStand").addEventListener("click", () => sendHmiCmd("CRUTCH", "CRUTCHUI-2L RS-485 (1.2ms)", "STAND"));
+el("btnCrWalk").addEventListener("click", () => sendHmiCmd("CRUTCH", "CRUTCHUI-2L RS-485 (1.2ms)", "WALK"));
+el("btnCrSit").addEventListener("click", () => sendHmiCmd("CRUTCH", "CRUTCHUI-2L RS-485 (1.2ms)", "SIT"));
+el("btnCrPause").addEventListener("click", () => sendHmiCmd("CRUTCH", "CRUTCHUI-2L RS-485 (1.2ms)", "PAUSE"));
 el("btnExport").addEventListener("click", () => {{
   const p = getParams();
   const payload = {{
@@ -583,7 +791,7 @@ function stepAndRender() {{
     if (state.pushTimer > 0) state.pushTimer = Math.max(0, state.pushTimer - dt);
     if (state.spasmTimer > 0) state.spasmTimer = Math.max(0, state.spasmTimer - dt);
     if (state.buckleTimer > 0) state.buckleTimer = Math.max(0, state.buckleTimer - dt);
-    if (!state.estop) {{
+    if (!state.estop && state.robotMode === "WALK") {{
       const fogFreeze = (p.disorder === "parkinsons_fog" && state.spasmTimer > 0 && !p.assist) ? 0.08 : 1.0;
       state.t += dt;
       state.phase = (state.phase + dt * p.cadence * fogFreeze) % 1.0;
@@ -625,6 +833,15 @@ function stepAndRender() {{
       actH_R = refH_R * 0.85; actK_R = refK_R * 0.85; actA_R = refA_R * 0.85;
     }}
     tauCmd = 0;
+  }} else if (state.robotMode === "OFF") {{
+    actH = 12; actK = 22; actA = -4; actH_R = 12; actK_R = 22; actA_R = -4;
+    tauCmd = 0;
+  }} else if (state.robotMode === "STAND") {{
+    actH = 0; actK = 4; actA = 0; actH_R = 0; actK_R = 4; actA_R = 0;
+    tauCmd = Math.min(p.torqueLim, 14 * (p.mass / 70.0) * (p.assist ? p.gain : 0.0));
+  }} else if (state.robotMode === "SIT") {{
+    actH = 82; actK = 88; actA = 5; actH_R = 82; actK_R = 88; actA_R = 5;
+    tauCmd = Math.min(p.torqueLim, 32 * (p.mass / 70.0) * (p.assist ? p.gain : 0.0));
   }} else {{
     const effGain = p.assist ? p.gain : 0.0;
     const resid = 1.0 - Math.min(0.96, effGain * 0.95);
@@ -641,6 +858,18 @@ function stepAndRender() {{
     const leverScale = (p.thigh + p.shank) / 0.85;
     const rawTau = p.assist ? (Math.abs(refH - actH) * 2.2 + 18 * p.gain * massScale * leverScale * p.terrainSpec.torque_scale + (state.pushTimer > 0 ? 22 : 0) + Math.abs(spasmDeg) * 0.9) * (0.4 + 0.6 * Math.abs(Math.sin(state.phase * Math.PI * 2))) : 0;
     tauCmd = Math.min(p.torqueLim, rawTau);
+  }}
+
+  // Smooth posture blend for STAND / SIT / OFF transitions
+  if (state.robotMode !== "WALK" || state.estop) {{
+    const alpha = state.estop ? 0.25 : 0.14;
+    state.curH += (actH - state.curH) * alpha; state.curK += (actK - state.curK) * alpha; state.curA += (actA - state.curA) * alpha;
+    state.curHR += (actH_R - state.curHR) * alpha; state.curKR += (actK_R - state.curKR) * alpha; state.curAR += (actA_R - state.curAR) * alpha;
+    actH = state.curH; actK = state.curK; actA = state.curA;
+    actH_R = state.curHR; actK_R = state.curKR; actA_R = state.curAR;
+  }} else {{
+    state.curH = actH; state.curK = actK; state.curA = actA;
+    state.curHR = actH_R; state.curKR = actK_R; state.curAR = actA_R;
   }}
 
   const errH = Math.abs(refH - actH);
@@ -793,8 +1022,9 @@ function stepAndRender() {{
   const hipX = 330 + state.comX * 140, hipY = groundY - (thighPx + shankPx) * 0.96;
 
   // Terrain-matched moving ground (level / ramp ±8° / stairs) proportional to live speed (m/s)
+  const effectiveSpeed = (state.robotMode === "WALK" && !state.estop && !state.paused) ? liveSpeedMps : 0.0;
   ctx.strokeStyle = "#334155"; ctx.lineWidth = 2.5;
-  const offset = (state.t * liveSpeedMps * scale * 0.92) % 60;
+  const offset = (state.t * effectiveSpeed * scale * 0.92) % 60;
   if (p.terrain === "stair_ascent" || p.terrain === "stair_descent") {{
     const dir = p.terrain === "stair_ascent" ? -1 : 1;
     ctx.beginPath();
@@ -848,6 +1078,47 @@ function stepAndRender() {{
   ctx.fillStyle = "#1e293b"; ctx.fill(); ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 2; ctx.stroke();
   // Left (front active) leg
   drawStickLeg(ctx, hipX, hipY, thighPx, shankPx, footPx, actH, actK, actA, "#e2e8f0", 8, tauRatio, false);
+
+  // Hardware Backpack / Waist Control Panel Pod + Live LEDs
+  const bpW = 22, bpH = Math.min(54, trunkPx * 0.56);
+  const bpX = hipX - bpW - 8, bpY = hipY - bpH - 6;
+  ctx.fillStyle = "#1e293b"; ctx.strokeStyle = state.estop ? "#ef4444" : "#22d3ee"; ctx.lineWidth = 1.6;
+  ctx.fillRect(bpX, bpY, bpW, bpH); ctx.strokeRect(bpX, bpY, bpW, bpH);
+  // 3 Live LED dots on backpack pod (PWR / STAT / FLT)
+  const ledColors = [
+    state.robotMode === "OFF" ? "#334155" : "#10b981",
+    state.robotMode === "WALK" ? "#22d3ee" : (state.robotMode === "STAND" || state.robotMode === "SIT" || state.robotMode === "PAUSE" ? "#f59e0b" : "#334155"),
+    state.estop ? "#ef4444" : "#334155",
+  ];
+  ledColors.forEach((lc, idx) => {{
+    ctx.beginPath(); ctx.arc(bpX + 6, bpY + 10 + idx * 10, 2.8, 0, Math.PI * 2);
+    ctx.fillStyle = lc; ctx.fill();
+  }});
+  // Red E-Stop mushroom cap at top of backpack pod
+  ctx.fillStyle = state.estop ? "#ff2222" : "#991b1b";
+  ctx.fillRect(bpX + 10, bpY - 5, 10, 5);
+
+  // Stylized Forearm Crutch (Smart CrutchUI-2L Pod vs Plain Crutch)
+  const crSmart = el("chkCrutchSmart") ? el("chkCrutchSmart").checked : false;
+  if (crSmart || p.preset.mode === "complete_sci") {{
+    const cxTop = hipX + 26, cyTop = hipY - trunkPx * 0.42;
+    const cxBot = hipX + 66, cyBot = groundY;
+    ctx.strokeStyle = crSmart ? "#34d399" : "#94a3b8"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(cxTop, cyTop); ctx.lineTo(cxBot, cyBot); ctx.stroke();
+    ctx.fillStyle = crSmart ? "#0d9488" : "#475569";
+    ctx.fillRect(cxTop + 6, cyTop + 26, 13, 18);
+    ctx.fillStyle = "#e2e8f0"; ctx.font = "9px ui-monospace, monospace";
+    ctx.fillText(crSmart ? "CrutchUI-2L" : "Plain Crutch", cxTop + 18, cyTop + 38);
+  }}
+
+  // Top-right Live Mode & Source Pill
+  const modeStr = state.estop ? "E-STOP" : state.robotMode;
+  ctx.fillStyle = "rgba(15,23,42,0.88)"; ctx.strokeStyle = state.estop ? "#ef4444" : "#334155"; ctx.lineWidth = 1.2;
+  ctx.fillRect(cs.width - 236, 10, 224, 34); ctx.strokeRect(cs.width - 236, 10, 224, 34);
+  ctx.fillStyle = state.estop ? "#fca5a5" : "#22d3ee"; ctx.font = "bold 11px ui-monospace, monospace";
+  ctx.fillText(`MODE: ${{modeStr}}`, cs.width - 226, 24);
+  ctx.fillStyle = "#94a3b8"; ctx.font = "10px ui-monospace, monospace";
+  ctx.fillText(`SRC: ${{state.lastCmdSource.slice(0, 28)}}`, cs.width - 226, 38);
 
   // CoM & ZMP markers
   const zmpPx = hipX + state.zmpX * 220;
@@ -953,27 +1224,27 @@ function stepAndRender() {{
   // 4) Oscilloscope Canvas: L/R Peak Torque & L/R Foot GRF
   const co = el("cvScope"), octx = co.getContext("2d");
   octx.clearRect(0, 0, co.width, co.height);
-  const wL = co.width * 0.48, wR = co.width * 0.48;
+  const scopeWL = co.width * 0.48, scopeWR = co.width * 0.48;
   // Left plot: L vs R Peak Torque & HOCBF Limit
-  octx.strokeStyle = "#1e293b"; octx.strokeRect(10, 18, wL, 184);
+  octx.strokeStyle = "#1e293b"; octx.strokeRect(10, 18, scopeWL, 184);
   octx.fillStyle = "#94a3b8"; octx.font = "11px sans-serif";
   octx.fillText("L (Emerald) vs R (Amber) Peak Torque (Nm) & Red HOCBF Clamp", 18, 14);
   if (state.hist.length > 1) {{
     const mapT = v => 196 - (v / 105) * 168;
     const limY = mapT(p.torqueLim);
     octx.strokeStyle = "#ef4444"; octx.setLineDash([6,4]); octx.lineWidth = 1.5;
-    octx.beginPath(); octx.moveTo(10, limY); octx.lineTo(10 + wL, limY); octx.stroke();
+    octx.beginPath(); octx.moveTo(10, limY); octx.lineTo(10 + scopeWL, limY); octx.stroke();
     octx.setLineDash([]);
     [["tauPkL", "#10b981"], ["tauPkR", "#f59e0b"]].forEach(([k, col]) => {{
       octx.strokeStyle = col; octx.lineWidth = 2.2;
       octx.beginPath();
-      state.hist.forEach((h, i) => {{ const x = 10 + (i / 220) * wL; i ? octx.lineTo(x, mapT(h[k])) : octx.moveTo(x, mapT(h[k])); }});
+      state.hist.forEach((h, i) => {{ const x = 10 + (i / 220) * scopeWL; i ? octx.lineTo(x, mapT(h[k])) : octx.moveTo(x, mapT(h[k])); }});
       octx.stroke();
     }});
   }}
   // Right plot: L vs R ADS1256 Foot GRF (N)
-  const rx0 = wL + 30;
-  octx.strokeStyle = "#1e293b"; octx.strokeRect(rx0, 18, wR, 184);
+  const rx0 = scopeWL + 30;
+  octx.strokeStyle = "#1e293b"; octx.strokeRect(rx0, 18, scopeWR, 184);
   octx.fillStyle = "#94a3b8";
   octx.fillText("ADS1256 Foot GRF (N): Left (Emerald) vs Right (Amber)", rx0 + 8, 14);
   if (state.hist.length > 1) {{
@@ -982,7 +1253,7 @@ function stepAndRender() {{
     [["grfL", "#10b981"], ["grfR", "#f59e0b"]].forEach(([k, col]) => {{
       octx.strokeStyle = col; octx.lineWidth = 2.2;
       octx.beginPath();
-      state.hist.forEach((h, i) => {{ const x = rx0 + (i / 220) * wR; i ? octx.lineTo(x, mapF(h[k])) : octx.moveTo(x, mapF(h[k])); }});
+      state.hist.forEach((h, i) => {{ const x = rx0 + (i / 220) * scopeWR; i ? octx.lineTo(x, mapF(h[k])) : octx.moveTo(x, mapF(h[k])); }});
       octx.stroke();
     }});
   }}

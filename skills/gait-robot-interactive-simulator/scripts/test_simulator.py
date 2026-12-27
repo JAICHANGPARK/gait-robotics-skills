@@ -30,6 +30,8 @@ class TestGaitInteractiveSimulator(unittest.TestCase):
             self.assertIn(tk, html)
         for slider_id in ("terrainSelect", "slHeight", "slMass", "slPelvis", "slThigh", "slShank", "slFoot", "slWeightBias", "btnBuckle", "btnEstop", "cvJointTraj", "jointSensorTable", "kinematicChainStatus"):
             self.assertIn(slider_id, html)
+        for hmi_id in ("hmiBackpackPanel", "hmiRemotePanel", "hmiCrutchPanel", "chkRemoteLock", "chkCrutchSmart", "hmiBusLog", "btnBpStand", "btnBpSit", "btnRmWalk", "btnCrPause", "J_HMI_PANEL", "CrutchUI-2L"):
+            self.assertIn(hmi_id, html)
         for sensor in ("AS5047P", "ICM-42688-P", "BMM350", "ADS1256"):
             self.assertIn(sensor, html)
         self.assertIn("HOCBF", html)
