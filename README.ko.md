@@ -46,7 +46,7 @@
 | **기구 CAD & IP54 케이스** | `ASM-100..500` 실물 OpenCASCADE B-Rep `.step`/`.stl`, 듀얼존 루버, IP54 `USB-C/microSD` 도어, `58.4 V` 충전독, 요추 `TMP117` 프로브 ([설계서](./docs/CAD_DESIGN_SPECIFICATION.ko.md)) | `234×92×36 mm` 단일 출력 `LW_104` 케이스, `LW_110B` IP54 TPU 플랩, 마이크로 루버, 플러시 `TMP117` ([설계서](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)) |
 | **전 파츠 3D 프린트 팩 (`.stl`/`.3mf`)** | **고유 `120`종 / `125` STL · `.3MF` `22`판** (COTS `241`개 제외) ([출력 가이드](./samples/exo-12dof-sci-rehab/hardware/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) | **고유 `81`종 / `81` STL · `.3MF` `7`판** (COTS `114`개 제외) ([출력 가이드](./samples/gaitlite-w1-daily-wearable/cad/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) |
 | **KiCad 10 + Kelvin PCB (`993 FPs`)** | **5종 (`666 FPs`)**: `PelvicHub-8L`(`DS12110` `U_H7`/`2×2.2µF VCAP`/`12.1kΩ R_BIAS`/SWD ESD) · `JointRing-6L`(`+UVW/BRAKE/ENC_EXT/3-CSA`/SWD) · `Exo-BMS-Charger-4L`(`STM32G431 FDCAN+HSE`/SWD) · `FootGRF-4L`(`+HSE`/SWD) · `CrutchUI-2L`(SWD) — **`0/0 DRC · 30/30 외곽 · 15구역 회로도`** | **2종 (`327 FPs`)**: `GaitLite-4L`(`+2ch FOC CSA/FB_BK/VREF/J_HMI_PANEL`/SWD ESD) · `GaitLite-BMS-6S-4L`(`BQ76942 VC10-VC9`) — **`0/0 DRC · 17/17 외곽 · 15구역 회로도`** |
-| **버튼·리모콘 CAD & SW 알고리즘 GIF (`Rev 5.3`)** | **`EXO-HMI-701`** 실물 B-Rep `.STEP`/`.STL`/JIS A1 ([도면](./assets/exo_hmi_remote_buttons_sheet.png)) · **신규 실연 GIF 5종** ([추정/제어](./assets/demo_algo_estimation_and_active_control.gif) · [RL+HiLO](./assets/demo_algo_rl_hocbf_and_hilo_rma.gif) · [비전/LLM/에이전트](./assets/demo_algo_vision_llm_and_agentic_gate.gif) · [3단 HMI](./assets/demo_hmi_3tier_6state_control.gif) · [유선 센서 HIL](./assets/demo_sensor_mcu_wired_hil_fault_gate.gif)) · [8패널 PNG](./assets/software_algorithms_8panel_sim_overview.png) · [`docs/27` 436B 취합+6게이트](./docs/27-unified-realtime-telemetry-and-control-room.ko.md) | **`GW1-HMI-701`** 실물 B-Rep `.STEP`/`.STL`/JIS A1 ([도면](./assets/gw1_hmi_remote_buttons_sheet.png)) · **신규 실연 GIF 5종** + [`112B` 허브](./samples/gaitlite-w1-daily-wearable/firmware_control/gait_telemetry_hub.h) + [`6게이트 C99`](./samples/gaitlite-w1-daily-wearable/firmware_control/gait_sensor_health_gate.h) |
+| **버튼·리모콘 CAD & 실물 MuJoCo×C99 HIL (`Rev 5.4`)** | **`EXO-HMI-701`** 실물 B-Rep `.STEP`/`.STL`/JIS A1 ([도면](./assets/exo_hmi_remote_buttons_sheet.png)) · **[실물 MuJoCo 4.2.0 × C99 HIL GIF](./assets/demo_mujoco_c99_real_hil_closed_loop.gif)** (`92.0° 전도 → 2.97° 직립`, `2,550건` 차단) · [`docs/27` 436B 취합+6게이트](./docs/27-unified-realtime-telemetry-and-control-room.ko.md) · *단위테스트 보조 UI:* [`algorithm_simulation_lab.html`](./samples/exo-12dof-sci-rehab/sim/algorithm_simulation_lab.html) | **`GW1-HMI-701`** 실물 B-Rep `.STEP`/`.STL`/JIS A1 ([도면](./assets/gw1_hmi_remote_buttons_sheet.png)) · [`112B` 허브](./samples/gaitlite-w1-daily-wearable/firmware_control/gait_telemetry_hub.h) + [`6게이트 C99`](./samples/gaitlite-w1-daily-wearable/firmware_control/gait_sensor_health_gate.h) |
 | **레고식 0→완성 매뉴얼 (2종 에디션)** | [**하이브리드 PDF**](./samples/exo-12dof-sci-rehab/hardware/assembly_guide/EXO12DOF_LEGO_Manual_Hybrid.pdf) · [**순수 CAD PDF**](./samples/exo-12dof-sci-rehab/hardware/assembly_guide/EXO12DOF_LEGO_Manual_Engineering.pdf) · [**플립북 HTML**](./samples/exo-12dof-sci-rehab/hardware/assembly_guide/EXO12DOF_LEGO_Manual_Flipbook.html) (`14` 스텝 / `9` 백) | [**하이브리드 PDF**](./samples/gaitlite-w1-daily-wearable/cad/assembly_guide/GaitLite_W1_LEGO_Manual_Hybrid.pdf) · [**순수 CAD PDF**](./samples/gaitlite-w1-daily-wearable/cad/assembly_guide/GaitLite_W1_LEGO_Manual_Engineering.pdf) · [**플립북 HTML**](./samples/gaitlite-w1-daily-wearable/cad/assembly_guide/GaitLite_W1_LEGO_Manual_Flipbook.html) (`12` 스텝 / `8` 백) |
 | **케이블 · 커넥터 · 전압 흐름도** | `48 V 15S4P LiFePO4`, 8-레일 Power Tree, 실물 3D B-Rep 전압/전류 배선도, `JST-GH`/`XT60`/`CAT6A`/`TC2030` BOM ([`docs/26`](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)) | `21.6 V 6S1P 21700`(`97.2 Wh`), 6-레일 Power Tree, 실물 3D B-Rep 전압/전류 배선도, `XT30`/`Phoenix`/`JST-GH` BOM ([`docs/26`](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)) |
 | **JIS/ISO 도면 & 현장 조립 가이드** | ISO 도면 8장 + 개별 부품 제작도 18종 + 모터↔프레임 록타이트 + **`160 PNs / 1,993 pcs`** WI ([조립 가이드](./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md)) | ISO 도면 7장 + 개별 부품 제작도 12종 + 다리 프레임 실 B-Rep Rev 5.0 + **`51 PNs / 146 pcs`** WI ([조립 가이드](./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md)) |
@@ -131,43 +131,15 @@
   <sub><strong>착의 인체 + 80-근육 X-Ray 컷어웨이 × 당사 Rev 6.1 트윈 (<code>uv</code> · MuJoCo <code>3.17</code> · <code>1.00× 실시간 · 9.0 s · Fy=0 N</code>)</strong>: 좌측은 실제 착용 상태(운동복 저지·압박 타이츠·EVA 쿠션 운동화·팔 스윙·감싸는 카본/네오프렌 커프·BWS 테더), 중앙은 반투명 의복 내부의 <strong>80개 하지 근육</strong>(<code>인체 74.98 kg</code> 보존·총 <code>93.36 kg</code>·<code>GRF+BWS = 99.9% mg</code>·EVA 피크 <code>1.10 BW</code>). <strong>전문의 피드백 반영 임상 속도 교정: <code>0.258 m/s (+2.32 m · 40.8 spm)</code> (Louie et al. 2015 SCI 평균 <code>0.26 m/s</code> 정합)</strong> · 무릎 <code>70.0°</code> · 들림 <code>10.9 / 26.0 cm</code> · <code>pitch +4.9° / +2.2°</code> · 피부압 <code>10.3 / 16.8 kPa</code> · FOC <code>267.9 Nm · 55.2 A · SVPWM 65.6% · 45.77 V · 2.36 h</code> <em>(저속 체류 지표: 슬립 <code>13.9 mm</code>·발판 드리프트 <code>28.8 mm</code>)</em> (<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4패널 감사 PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a> · <a href="docs/25-clinical-gait-speed-credibility-and-realtime-validation.md"><strong><code>docs/25</code> 임상 속도 검증</strong></a>).</sub>
 </p>
 
-### 소프트웨어 알고리즘 · AI 안전 · 3단 물리 HMI 실시간 시뮬레이션 GIF 4종 (`Rev 5.2`)
+### 실물 MuJoCo 4.2.0 × 네이티브 컴파일 C99 바이너리 폐루프 HIL (`Rev 5.4`)
 
-> 아래 4개 GIF의 모든 파형·KPI·고장 배너·상태 전이는 `algorithm_simulation_lab.py`와 `agentic_closed_loop_debug_harness.py`의 **실제 연산 결과**를 `render_software_algorithm_gifs.py`로 렌더링한 것입니다. 오프라인 HTML 랩: [`algorithm_simulation_lab.html`](./samples/exo-12dof-sci-rehab/sim/algorithm_simulation_lab.html) · [`gait_simulator.html`](./samples/exo-12dof-sci-rehab/sim/gait_simulator.html) · [`unified_control_room_monitor.html`](./samples/exo-12dof-sci-rehab/sim/unified_control_room_monitor.html).
-
-<p align="center">
-  <img src="assets/demo_algo_estimation_and_active_control.gif" alt="소프트웨어 알고리즘 (1/4): EKF·다중IMU, DOB/ESO+CTC, 3D-LIPM ZMP Preview MPC, HZD 베지어+AAN 실시간 GIF" width="860" />
-</p>
-<p align="center">
-  <sub><strong>(1/4) 추정 &amp; 비선형 능동 제어 (<code>gait-robotics-algorithms</code> + <code>gait-robot-active-control-software</code> · <code>1.0x REAL-TIME · 0.26 m/s SCI</code>)</strong>: 동기화 12-DOF 외골격 기구학 + 실시간 ZMP 폴리곤 + 4개 스크롤 스코프 — <strong>EKF + 다중 IMU/AS5047P</strong>(<code>0.27° RMSE, -96.5%</code>) · <strong>DOB/ESO + CTC</strong>(<code>+35 Nm 경직 외란 71.9% 억제</code>) · <strong>3D-LIPM ZMP MPC</strong>(<code>0.43× vs 미보조 1.51× 전복</code>) · <strong>HZD 베지어 + AAN</strong>(<code>58.0 → 15.4 Nm</code>).</sub>
-</p>
+> **정직한 정정 안내:** 기존에 단순 수식(`sin()`/`exp()`)으로 그렸던 합성 2D GIF 5종은 모두 삭제했습니다. 앞으로는 **실제 MuJoCo 3D 물리엔진(`mj_step`) + 실제 `clang` 컴파일 바이너리**가 연동된 검증 결과만 라이브 GIF로 게시합니다. ([`algorithm_simulation_lab.html`](./samples/exo-12dof-sci-rehab/sim/algorithm_simulation_lab.html), [`sensor_mcu_hil_simulator.html`](./samples/exo-12dof-sci-rehab/sim/sensor_mcu_hil_simulator.html)는 교육·단위테스트용 경량 도구로만 구분 표기합니다.)
 
 <p align="center">
-  <img src="assets/demo_algo_rl_hocbf_and_hilo_rma.gif" alt="소프트웨어 알고리즘 (2/4): 가중치 고정 RL + Ames HOCBF 안전 쉴드 & HiLO GP-BO/RMA 개인화 실시간 GIF" width="860" />
+  <img src="assets/demo_mujoco_c99_real_hil_closed_loop.gif" alt="실물 MuJoCo 4.2.0 3D 물리 × clang 컴파일 C99 바이너리 폐루프 HIL 검증 GIF" width="860" />
 </p>
 <p align="center">
-  <sub><strong>(2/4) 가중치 고정 RL + Ames HOCBF 안전 쉴드 &amp; 안전경계 HiLO GP-BO/RMA (<code>gait-robot-rl-sim2real</code> + <code>gait-robot-user-personalization-hilo</code>)</strong>: <code>+160 Nm 스파이크 ≤ 75 Nm 클램프</code> · <code>NaN 2/2 차단</code> · <code>20 ms 워치독 드롭아웃 감쇠</code>(<code>ROM 위반 0</code>) + 20회 <strong>GP-BO/CMA-ES</strong> 탐색으로 안전 박스 내부에서 <strong>비용 <code>-40.0%</code> 수렴</strong>.</sub>
-</p>
-
-<p align="center">
-  <img src="assets/demo_algo_vision_llm_and_agentic_gate.gif" alt="소프트웨어 알고리즘 (3/4): Layer-1 RGB-D 비전 폴백, Layer-2 LLM 가드레일 & 설계 시점 에이전틱 3단계 보호 게이트 GIF" width="860" />
-</p>
-<p align="center">
-  <sub><strong>(3/4) 비전 폴백 · 상위 LLM 가드레일 &amp; 설계 시점 에이전틱 3단계 게이트 (<code>gait-robot-vision-perception</code> + <code>gait-robot-ai-llm-integration</code> + <code>gait-robot-master-orchestrator</code>)</strong>: <strong>Layer-1 RGB-D</strong>(<code>평지→경사→계단 3프레임 히스테리시스</code>, <code>눈부심 0.42 차단</code>, <code>타임아웃 IMU 폴백</code>) · <strong>Layer-2 LLM 가드레일</strong>(<code>+5% 통과 / +80% 차단 / 인젝션 거부 / L0 생존</code>) · <strong>에이전틱 폐루프(<code>wet_tile_slip, μ=0.22</code>)</strong> &amp; 3단계 게이트(<code>SIM_ONLY → BENCH_25PCT → HUMAN_VERIFIED · SHA-256 동결</code>).</sub>
-</p>
-
-<p align="center">
-  <img src="assets/demo_hmi_3tier_6state_control.gif" alt="3단 물리 HMI 버튼, 리모콘 LOCK & 6상태 임상 FSM 실시간 시뮬레이션 GIF (EXO-HMI-701 / GW1-HMI-701)" width="860" />
-</p>
-<p align="center">
-  <sub><strong>(4/4) 3단 물리 HMI 버튼 · 리모콘 <code>LOCK</code> &amp; 6상태 임상 FSM (<code>EXO-HMI-701 / GW1-HMI-701</code> · <code>1.0x REAL-TIME</code>)</strong>: 실제 버튼 점등·활성 통신 버스·동기화 토크/GRF 스코프로 <code>OFF → STAND(백팩 F_PANEL) → WALK(CrutchUI-2L RS-485) → PAUSE(BLE 리모콘 LOCK=ON → WALK 차단!) → SIT → E-STOP(하드웨어 STO &lt;2 ms)</code> 전 과정 시연.</sub>
-</p>
-
-<p align="center">
-  <img src="assets/demo_sensor_mcu_wired_hil_fault_gate.gif" alt="유선 센서→MCU 수신 HIL & 6대 신호 건전성 게이트 시뮬레이션 GIF (무선 BLE 완전 배제)" width="860" />
-</p>
-<p align="center">
-  <sub><strong>(5/5) 유선 센서 → MCU HIL 수신 검증 &amp; 6대 신호 건전성 게이트 (<code>sensor_mcu_ingestion_hil.py</code> + <a href="./samples/exo-12dof-sci-rehab/software/gait_sensor_health_gate.h"><code>gait_sensor_health_gate.h</code></a> · BLE 완전 배제)</strong>: <code>1 kHz</code> 6대 현장 고장(<code>CAN 드롭 · SPI CRC 비트플립 · 25 ms 멈춤 · NTC 단선/단락 · 이중 엔코더 슬립 · 20 kHz PWM EMI</code>) 주입 — <strong><code>6/6</code> 검출 · 오염 유입 <code>0</code> · Gate OFF <code>180.5 Nm</code> → Gate ON <code>50.0 Nm</code> (≤75 Nm)</strong> 및 정상 구간 자동 복구. 오프라인 벤치 UI: <a href="./samples/exo-12dof-sci-rehab/sim/sensor_mcu_hil_simulator.html"><code>sensor_mcu_hil_simulator.html</code></a>.</sub>
+  <sub><strong>실물 MuJoCo 4.2.0 × 네이티브 <code>clang -std=c99 -Werror</code> 폐루프 HIL (<code>mujoco_c99_closed_loop_hil.py</code> · <code>1.00× REAL-TIME · 4,000 mj_step @ 1 kHz</code>)</strong>: 실제 <a href="./samples/exo-12dof-sci-rehab/software/gait_sensor_health_gate.h"><code>gait_sensor_health_gate.h</code></a> + <a href="./samples/exo-12dof-sci-rehab/software/gait_telemetry_hub.h"><code>gait_telemetry_hub.h</code></a>(<code>436 B</code> exact)를 공유 라이브러리로 컴파일해 매 <code>1 ms</code> 물리 스텝마다 <code>ctypes</code>로 호출했습니다. 동일 고장 주입(<code>SPI +1.4 rad 비트플립 · CAN 6 ms 드롭 · 30 ms 멈춤 · 20 kHz PWM EMI</code>) 시 <strong>Gate OFF는 실제 전도(<code>92.02° · z=0.07 m · 70.0 Nm 포화</code>)</strong>, <strong>C99 Gate ON은 안정 직립 유지(<code>2.97° · z=0.938 m · 6.6 Nm · 2,550건 차단 · 3,999/4,000 CRC-16 검증</code>)</strong>.</sub>
 </p>
 
 <p align="center">
@@ -241,7 +213,7 @@
 <summary><strong>펼치기: PCB 구리 레이어 분해도 · 전 7종 회로도 · 열/CFD · EMC/KC · KiCad vs Kelvin 비교</strong></summary>
 
 <p align="center">
-  <img src="assets/gaitlite_4l_schematic.png" alt="GaitLite-4L 메인보드 공식 KiCad 10 회로도 (Rev 3.3 · 262 FPs · ERC 0 Error)" width="880" />
+  <img src="assets/gaitlite_4l_schematic.png" alt="GaitLite-4L 메인보드 공식 KiCad 10 회로도 (Rev 4.6 · 273 FPs · +R_OSC_EXT · ERC 0 Error)" width="880" />
 </p>
 <p align="center">
   <sub><strong><code>GaitLite-4L</code> 메인보드 회로도 (Rev 3.3 · A1 · <code>262 FPs</code> · <code>ERC Errors = 0</code>)</strong>: Apple 스타일 <code>01..12</code> 기능 존 · <code>STUSB4500QTR</code> PD 3.0 + <code>BQ25756RRVR</code> (<code>BAT46W</code>, <code>CHG_FBG</code>, JEITA <code>5.23k/30.1k</code>) + <code>2× DRV8316CR</code> + <code>STM32G474RET6</code> + <code>J_ESTOP</code> + 4버튼 + <code>J_BMS</code>.</sub>
@@ -255,7 +227,13 @@
 </p>
 
 <p align="center">
-  <img src="assets/exo12dof_4board_schematics.png" alt="12-DOF 임상 외골격 4종 보드 공식 KiCad 10 회로도 (Rev 3.3 · ERC 0 Error)" width="880" />
+  <img src="assets/exo12dof_4board_schematics.png" alt="12-DOF 임상 외골격 4종 보드 공식 KiCad 10 회로도 (Rev 4.6 · IEEE 크리스탈 심볼 · ERC 0 Error)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/mcu_clock_crystal_circuits_rev46.png" alt="Rev 4.6 MCU 및 IC 크리스탈·클럭 회로 확대도 (공식 데이터시트 핀 & IEEE |[]| 심볼)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>Rev 4.6 공식 데이터시트 크리스탈·클럭 전면 수정 (KiCad 10 <code>.kicad_sch</code> · IEEE <code>|[]|</code> 심볼 · <code>7/7 DRC 0/0 · 7/7 ERC 0</code>)</strong>: <strong><code>LAN9252</code> <code>Y_ECAT 25 MHz</code></strong>(<code>DS00001909</code>: 오류 핀 58/59 → 공식 <strong>핀 1/2</strong>) &amp; <strong><code>ADS1256</code> <code>Y_ADC 7.68 MHz</code></strong>(<code>SBAS288</code>: 오류 핀 13/14 → 공식 <strong>핀 19/20</strong>) 교정, <strong><code>STM32H743</code> <code>Y_LSE 32.768 kHz</code>(핀 8/9)</strong> + 전 MCU/ECAT/ADC 보드 <code>AN2867</code> 직렬 댐핑 저항(<code>R_OSC_EXT / R_MX_EXT / R_EX_EXT / R_AX_EXT</code>) 추가.</sub>
 </p>
 <p align="center">
   <sub><strong><code>12-DOF Exo</code> 4종 보드 회로도 (Rev 3.3 · <code>ERC Errors = 0</code>)</strong>: <code>PelvicHub-8L</code>(<code>171 FPs</code>, <code>58V_MED_DOCK</code>+<code>BLE_WAKE</code>+<code>SW_ARM</code>+<code>STO_CHG_LOCK</code>+<code>5×ICT</code>) · <code>JointRing-6L</code>(<code>106 FPs</code>, <code>LM5164 48→5V</code>) · <code>FootGRF-4L</code>(<code>72 FPs</code>, <code>5VA+REF5025</code>) · <code>CrutchUI-2L</code>(<code>54 FPs</code>, 직렬 <code>330R</code> LED 수정).</sub>

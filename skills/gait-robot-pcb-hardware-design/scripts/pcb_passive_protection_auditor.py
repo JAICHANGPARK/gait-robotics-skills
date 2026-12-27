@@ -627,6 +627,20 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
             and h7_pins.get("21") == "VDDA"
         )
         checks["stm32h7_vcap_vref_vbat_and_lan9252_rbias_12k1"] = rbias_ok and vcap1_ok and vcap2_ok and h7_pwr_ok
+        ec_pins = pin_nets_map.get("U_ECAT", {})
+        checks["h7_hse_lse_and_lan9252_official_clock_pins"] = (
+            h7_pins.get("8") == "OSC32_IN"
+            and h7_pins.get("9") == "OSC32_OUT"
+            and h7_pins.get("12") == "OSC_IN"
+            and h7_pins.get("13", "").startswith("OSC_OUT")
+            and _has_ref(ref_set, "Y_LSE")
+            and _has_ref(ref_set, "C_LSE1")
+            and _has_ref(ref_set, "C_LSE2")
+            and _has_ref(ref_set, "R_OSC_EXT")
+            and ec_pins.get("1") == "EXI"
+            and ec_pins.get("2", "").startswith("EXO")
+            and _has_ref(ref_set, "R_EX_EXT")
+        )
         checks["onboard_hmi_sw_and_leds"] = _has_ref(ref_set, "SW_PWR") and _has_ref(ref_set, "SW_MODE") and _has_ref(ref_set, "SW_ARM") and n_led >= 3
         checks["has_external_hmi_panel_breakout"] = (
             _has_ref(ref_set, "J_HMI_PANEL")
@@ -702,7 +716,19 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
             and _has_ref(ref_set, "L_5V5")
             and _has_ref(ref_set, "U_3V3")
         )
-        checks["has_adc_crystal_and_load"] = _has_ref(ref_set, "Y_ADC") and _has_ref(ref_set, "C_AX1") and _has_ref(ref_set, "C_AX2")
+        checks["has_adc_crystal_and_load"] = (
+            _has_ref(ref_set, "Y_ADC")
+            and _has_ref(ref_set, "C_AX1")
+            and _has_ref(ref_set, "C_AX2")
+            and _has_ref(ref_set, "R_AX_EXT")
+            and _has_ref(ref_set, "R_MX_EXT")
+        )
+        # TI SBAS288 SSOP-28 official clock pins: XTAL1/CLKIN=19, XTAL2=20
+        adc_pins = _parse_fp_pin_nets(pcb_path).get("U_ADC", {})
+        checks["ads1256_xtal_official_pins_19_20"] = (
+            adc_pins.get("19") == "ADC_XIN"
+            and adc_pins.get("20", "").startswith("ADC_XOUT")
+        )
         checks["load_cell_rc_filters"] = _count_refs(refs, r"^R_LC") >= 8 and _count_refs(refs, r"^C_LC") >= 4
         checks["has_esd_diodes_ge_4"] = n_d_tvs >= 4
         checks["resistor_count_ge_12"] = n_r >= 12

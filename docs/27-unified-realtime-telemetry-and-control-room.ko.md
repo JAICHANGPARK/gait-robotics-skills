@@ -103,9 +103,15 @@ flowchart LR
 3. **고장·비상 래치 표시:** `sto_flags`(하드웨어 E-Stop/피부과열 `STO`) 및 `fault_mask`(CAN 타임아웃, CRC 오류, 센서 단선, 과온 디레이트) 비트맵을 즉시 UI 적색 경보로 래치.
 4. **GaitLite-W1 동일 구조:** 허리 메인보드(`GaitLite-4L`) 기준 `2`관절 · `3` IMU · `0` GRF · `7`채널 온도(`gait_tlm_temp_ch_t`) · `6S` BMS = **`112 B` 원시(`114 B` COBS)**로 동일한 프로토콜을 공유합니다.
 
-### 2.3 유선 센서 → MCU 수신 검증 & 6대 신호 건전성 게이트 (`Rev 5.3`)
+### 2.3 유선 센서 → MCU 수신 검증 & 실물 MuJoCo 4.2.0 × C99 폐루프 HIL (`Rev 5.4`)
 
-![유선 센서→MCU HIL 수신 검증 & 6대 고장주입 건강 게이트 시뮬레이션 GIF](../assets/demo_sensor_mcu_wired_hil_fault_gate.gif)
+![실물 MuJoCo 4.2.0 × clang 컴파일 C99 바이너리 폐루프 HIL 검증 GIF](../assets/demo_mujoco_c99_real_hil_closed_loop.gif)
+
+기존 단순 수식(`sin()`/`exp()`) 기반 합성 GIF 5종을 삭제하고, **실제 `clang -std=c99 -Wall -Wextra -Werror`로 컴파일된 공유 라이브러리(`gait_sensor_health_gate.h` + `gait_telemetry_hub.h` `436 B` exact)를 실제 MuJoCo 4.2.0 3D 물리엔진(`mj_step` @ `1 kHz`, `4,000` 스텝)에 `ctypes`로 직접 연결한 폐루프 HIL**로 교체했습니다.
+
+- **실측 비교 (`mujoco_c99_closed_loop_hil.py`, 동일 고장 주입):**
+  - **Gate OFF:** `max_tilt = 92.02°` · `min_pelvis_z = 0.070 m` (**실제 전도**) · `pk |tau| = 70.0 Nm`
+  - **C99 Gate ON:** `max_tilt = 2.97°` · `min_pelvis_z = 0.938 m` (**안정 직립**) · `pk |tau| = 6.6 Nm` · **`2,550`건 오염 샘플 차단** · **`3,999/4,000` CRC-16 프레임 검증**
 
 무선(BLE/Wi-Fi)은 지연·단절 위험이 커서 센서 검증에서 완전히 배제하고, **실물 로직 애널라이저(20–40 kHz 모터 PWM ON/OFF 비교) + `CAN-FD` 패시브 스니퍼 / `SEGGER RTT` / `USB-C COBS+CRC16` + MCU 입력단 6대 건전성 게이트**로 오염 신호가 EKF/DOB/MPC/HOCBF 제어 알고리즘에 들어가는 것을 차단합니다.
 

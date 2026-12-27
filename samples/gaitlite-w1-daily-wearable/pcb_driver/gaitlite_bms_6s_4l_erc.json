@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-27T16:48:44",
+    "date": "2026-12-27T18:04:20",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -28,7 +28,7 @@
     "sheets": [
         {
             "path": "/",
-            "uuid_path": "/57956165-7b8b-406e-a391-62d0d9b1ba43",
+            "uuid_path": "/47f64589-1aa5-4e9d-9011-43064ab241c6",
             "violations": [
                 {
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
@@ -39,7 +39,7 @@
                                 "x": 58.42,
                                 "y": 45.72
                             },
-                            "uuid": "2e87bca4-1aaa-4210-9915-69ebaf3864e3"
+                            "uuid": "018de869-bc4b-4296-8f2e-7a3b8eec3593"
                         }
                     ],
                     "severity": "warning",
@@ -54,7 +54,7 @@
                                 "x": 58.42,
                                 "y": 45.72
                             },
-                            "uuid": "2e87bca4-1aaa-4210-9915-69ebaf3864e3"
+                            "uuid": "018de869-bc4b-4296-8f2e-7a3b8eec3593"
                         }
                     ],
                     "severity": "warning",
@@ -69,7 +69,7 @@
                                 "x": 58.42,
                                 "y": 91.44
                             },
-                            "uuid": "fa035502-094b-466a-9994-5c8bec7a09cd"
+                            "uuid": "1c8719cc-c2b2-4c8a-b4a5-654b4e28c187"
                         }
                     ],
                     "severity": "warning",
@@ -84,7 +84,7 @@
                                 "x": 58.42,
                                 "y": 91.44
                             },
-                            "uuid": "fa035502-094b-466a-9994-5c8bec7a09cd"
+                            "uuid": "1c8719cc-c2b2-4c8a-b4a5-654b4e28c187"
                         }
                     ],
                     "severity": "warning",
@@ -94,12 +94,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 H4 [H4]",
+                            "description": "심볼 R_SHUNT [R_SHUNT]",
                             "pos": {
                                 "x": 58.42,
                                 "y": 135.89
                             },
-                            "uuid": "fc278735-2d36-46b1-bf46-3fcc25c8ebdb"
+                            "uuid": "039918a5-7a6b-41dd-b346-d87d1bd87a03"
                         }
                     ],
                     "severity": "warning",
@@ -109,12 +109,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 H4 [H4]",
+                            "description": "심볼 R_SHUNT [R_SHUNT]",
                             "pos": {
                                 "x": 58.42,
                                 "y": 135.89
                             },
-                            "uuid": "fc278735-2d36-46b1-bf46-3fcc25c8ebdb"
+                            "uuid": "039918a5-7a6b-41dd-b346-d87d1bd87a03"
                         }
                     ],
                     "severity": "warning",
@@ -129,7 +129,7 @@
                                 "x": 97.79,
                                 "y": 45.72
                             },
-                            "uuid": "07feb2a1-47f2-4b0b-8cf6-d5e0f63d41b3"
+                            "uuid": "daf43235-c6d8-4b24-9f11-363bbcbd6630"
                         }
                     ],
                     "severity": "warning",
@@ -144,7 +144,7 @@
                                 "x": 97.79,
                                 "y": 45.72
                             },
-                            "uuid": "07feb2a1-47f2-4b0b-8cf6-d5e0f63d41b3"
+                            "uuid": "daf43235-c6d8-4b24-9f11-363bbcbd6630"
                         }
                     ],
                     "severity": "warning",
@@ -154,12 +154,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 R_SDA [R_SDA]",
+                            "description": "심볼 R_G_DSG [R_G_DSG]",
                             "pos": {
                                 "x": 97.79,
-                                "y": 91.44
+                                "y": 135.89
                             },
-                            "uuid": "7c17ed00-0b33-4f62-b55e-d69d19c9b57c"
+                            "uuid": "a38c1539-c688-458e-a1f6-6c596e63f329"
                         }
                     ],
                     "severity": "warning",
@@ -169,42 +169,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 R_SDA [R_SDA]",
-                            "pos": {
-                                "x": 97.79,
-                                "y": 91.44
-                            },
-                            "uuid": "7c17ed00-0b33-4f62-b55e-d69d19c9b57c"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "lib_symbol_issues"
-                },
-                {
-                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
-                    "items": [
-                        {
-                            "description": "심볼 H3 [H3]",
+                            "description": "심볼 R_G_DSG [R_G_DSG]",
                             "pos": {
                                 "x": 97.79,
                                 "y": 135.89
                             },
-                            "uuid": "96e271a2-9a1b-4f34-8f88-a8855fe08ae2"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
-                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
-                    "items": [
-                        {
-                            "description": "심볼 H3 [H3]",
-                            "pos": {
-                                "x": 97.79,
-                                "y": 135.89
-                            },
-                            "uuid": "96e271a2-9a1b-4f34-8f88-a8855fe08ae2"
+                            "uuid": "a38c1539-c688-458e-a1f6-6c596e63f329"
                         }
                     ],
                     "severity": "warning",
@@ -219,7 +189,7 @@
                                 "x": 135.89,
                                 "y": 45.72
                             },
-                            "uuid": "4ee356f0-5ca7-45f6-a236-57c1ba2186be"
+                            "uuid": "cbc2ff21-4834-4464-bbf1-71822ffb69e0"
                         }
                     ],
                     "severity": "warning",
@@ -234,7 +204,7 @@
                                 "x": 135.89,
                                 "y": 45.72
                             },
-                            "uuid": "4ee356f0-5ca7-45f6-a236-57c1ba2186be"
+                            "uuid": "cbc2ff21-4834-4464-bbf1-71822ffb69e0"
                         }
                     ],
                     "severity": "warning",
@@ -244,12 +214,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 H2 [H2]",
+                            "description": "심볼 R_GS_DSG [R_GS_DSG]",
                             "pos": {
                                 "x": 135.89,
                                 "y": 135.89
                             },
-                            "uuid": "566433a2-6851-4dbd-9b26-ccd7a0d60732"
+                            "uuid": "44d9249b-a14e-41e9-bfc2-7db188071750"
                         }
                     ],
                     "severity": "warning",
@@ -259,12 +229,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 H2 [H2]",
+                            "description": "심볼 R_GS_DSG [R_GS_DSG]",
                             "pos": {
                                 "x": 135.89,
                                 "y": 135.89
                             },
-                            "uuid": "566433a2-6851-4dbd-9b26-ccd7a0d60732"
+                            "uuid": "44d9249b-a14e-41e9-bfc2-7db188071750"
                         }
                     ],
                     "severity": "warning",
@@ -279,7 +249,7 @@
                                 "x": 175.26,
                                 "y": 45.72
                             },
-                            "uuid": "668faf83-081e-44a7-a055-18e7bc1e3f5f"
+                            "uuid": "e8c98d9a-9e7e-4001-b59b-05b2c47fac5e"
                         }
                     ],
                     "severity": "warning",
@@ -294,7 +264,7 @@
                                 "x": 175.26,
                                 "y": 45.72
                             },
-                            "uuid": "668faf83-081e-44a7-a055-18e7bc1e3f5f"
+                            "uuid": "e8c98d9a-9e7e-4001-b59b-05b2c47fac5e"
                         }
                     ],
                     "severity": "warning",
@@ -304,12 +274,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 H1 [H1]",
+                            "description": "심볼 R_GS_CHG [R_GS_CHG]",
                             "pos": {
                                 "x": 175.26,
                                 "y": 135.89
                             },
-                            "uuid": "3485cf00-272e-4b7c-bb49-f1b9b4fa6e36"
+                            "uuid": "bda0d393-3b86-477f-a336-bbfcfc7600fb"
                         }
                     ],
                     "severity": "warning",
@@ -319,12 +289,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 H1 [H1]",
+                            "description": "심볼 R_GS_CHG [R_GS_CHG]",
                             "pos": {
                                 "x": 175.26,
                                 "y": 135.89
                             },
-                            "uuid": "3485cf00-272e-4b7c-bb49-f1b9b4fa6e36"
+                            "uuid": "bda0d393-3b86-477f-a336-bbfcfc7600fb"
                         }
                     ],
                     "severity": "warning",
@@ -334,12 +304,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 R_SHUNT [R_SHUNT]",
+                            "description": "심볼 R_G_CHG [R_G_CHG]",
                             "pos": {
-                                "x": 328.93,
-                                "y": 97.79
+                                "x": 213.36,
+                                "y": 135.89
                             },
-                            "uuid": "c84f7bd7-cf54-4b47-8f0d-9b52fe02911f"
+                            "uuid": "145c3666-40b3-4f6c-998e-60073ad6fdbf"
                         }
                     ],
                     "severity": "warning",
@@ -349,12 +319,72 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 R_SHUNT [R_SHUNT]",
+                            "description": "심볼 R_G_CHG [R_G_CHG]",
+                            "pos": {
+                                "x": 213.36,
+                                "y": 135.89
+                            },
+                            "uuid": "145c3666-40b3-4f6c-998e-60073ad6fdbf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_SDA [R_SDA]",
                             "pos": {
                                 "x": 328.93,
                                 "y": 97.79
                             },
-                            "uuid": "c84f7bd7-cf54-4b47-8f0d-9b52fe02911f"
+                            "uuid": "aade2701-3e75-41c7-a9cb-f6a4001e607d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_SDA [R_SDA]",
+                            "pos": {
+                                "x": 328.93,
+                                "y": 97.79
+                            },
+                            "uuid": "aade2701-3e75-41c7-a9cb-f6a4001e607d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 H4 [H4]",
+                            "pos": {
+                                "x": 328.93,
+                                "y": 142.24
+                            },
+                            "uuid": "5c18d87d-6904-4de8-883c-e685b6dc55c8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 H4 [H4]",
+                            "pos": {
+                                "x": 328.93,
+                                "y": 142.24
+                            },
+                            "uuid": "5c18d87d-6904-4de8-883c-e685b6dc55c8"
                         }
                     ],
                     "severity": "warning",
@@ -369,7 +399,7 @@
                                 "x": 330.2,
                                 "y": 49.53
                             },
-                            "uuid": "5c18a8dc-ff0e-4fe3-bdf3-a459e0172cc7"
+                            "uuid": "a4ec5bee-1d9f-4dc7-9231-6074685b2aaf"
                         }
                     ],
                     "severity": "warning",
@@ -384,7 +414,7 @@
                                 "x": 330.2,
                                 "y": 49.53
                             },
-                            "uuid": "5c18a8dc-ff0e-4fe3-bdf3-a459e0172cc7"
+                            "uuid": "a4ec5bee-1d9f-4dc7-9231-6074685b2aaf"
                         }
                     ],
                     "severity": "warning",
@@ -394,12 +424,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 R_G_DSG [R_G_DSG]",
+                            "description": "심볼 H3 [H3]",
                             "pos": {
                                 "x": 367.03,
-                                "y": 97.79
+                                "y": 142.24
                             },
-                            "uuid": "16060c60-4182-4383-953b-afa18dcbbb73"
+                            "uuid": "78d89ee0-395f-4077-91c4-dfa0cb127962"
                         }
                     ],
                     "severity": "warning",
@@ -409,12 +439,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 R_G_DSG [R_G_DSG]",
+                            "description": "심볼 H3 [H3]",
                             "pos": {
                                 "x": 367.03,
-                                "y": 97.79
+                                "y": 142.24
                             },
-                            "uuid": "16060c60-4182-4383-953b-afa18dcbbb73"
+                            "uuid": "78d89ee0-395f-4077-91c4-dfa0cb127962"
                         }
                     ],
                     "severity": "warning",
@@ -424,12 +454,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 R_GS_DSG [R_GS_DSG]",
+                            "description": "심볼 H2 [H2]",
                             "pos": {
                                 "x": 406.4,
-                                "y": 97.79
+                                "y": 142.24
                             },
-                            "uuid": "822c9409-7acc-436d-b0bd-5866caaf8823"
+                            "uuid": "c3988013-ccf8-474f-9106-fde65a7ea658"
                         }
                     ],
                     "severity": "warning",
@@ -439,12 +469,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 R_GS_DSG [R_GS_DSG]",
+                            "description": "심볼 H2 [H2]",
                             "pos": {
                                 "x": 406.4,
-                                "y": 97.79
+                                "y": 142.24
                             },
-                            "uuid": "822c9409-7acc-436d-b0bd-5866caaf8823"
+                            "uuid": "c3988013-ccf8-474f-9106-fde65a7ea658"
                         }
                     ],
                     "severity": "warning",
@@ -454,12 +484,12 @@
                     "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
                     "items": [
                         {
-                            "description": "심볼 R_GS_CHG [R_GS_CHG]",
+                            "description": "심볼 H1 [H1]",
                             "pos": {
                                 "x": 444.5,
-                                "y": 97.79
+                                "y": 142.24
                             },
-                            "uuid": "d416abde-5312-42ae-a9dd-a8448b681d12"
+                            "uuid": "c2cf4912-447a-4f6e-86e2-d3dba14b67c0"
                         }
                     ],
                     "severity": "warning",
@@ -469,42 +499,12 @@
                     "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
                     "items": [
                         {
-                            "description": "심볼 R_GS_CHG [R_GS_CHG]",
+                            "description": "심볼 H1 [H1]",
                             "pos": {
                                 "x": 444.5,
-                                "y": 97.79
+                                "y": 142.24
                             },
-                            "uuid": "d416abde-5312-42ae-a9dd-a8448b681d12"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "lib_symbol_issues"
-                },
-                {
-                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
-                    "items": [
-                        {
-                            "description": "심볼 R_G_CHG [R_G_CHG]",
-                            "pos": {
-                                "x": 483.87,
-                                "y": 97.79
-                            },
-                            "uuid": "488faa9c-729e-4bf1-bb18-1fb697cc5354"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
-                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
-                    "items": [
-                        {
-                            "description": "심볼 R_G_CHG [R_G_CHG]",
-                            "pos": {
-                                "x": 483.87,
-                                "y": 97.79
-                            },
-                            "uuid": "488faa9c-729e-4bf1-bb18-1fb697cc5354"
+                            "uuid": "c2cf4912-447a-4f6e-86e2-d3dba14b67c0"
                         }
                     ],
                     "severity": "warning",
@@ -519,7 +519,7 @@
                                 "x": 599.44,
                                 "y": 143.51
                             },
-                            "uuid": "17d203c6-104a-4e83-8118-30fcac42daf4"
+                            "uuid": "858c6000-b666-4572-be4c-9de515788895"
                         }
                     ],
                     "severity": "warning",
@@ -534,7 +534,7 @@
                                 "x": 599.44,
                                 "y": 143.51
                             },
-                            "uuid": "17d203c6-104a-4e83-8118-30fcac42daf4"
+                            "uuid": "858c6000-b666-4572-be4c-9de515788895"
                         }
                     ],
                     "severity": "warning",
@@ -549,7 +549,7 @@
                                 "x": 599.44,
                                 "y": 172.72
                             },
-                            "uuid": "ff530da2-702e-431c-87bd-f22f87e61457"
+                            "uuid": "7261e592-5e03-4c92-a440-294e88263842"
                         }
                     ],
                     "severity": "warning",
@@ -564,7 +564,7 @@
                                 "x": 599.44,
                                 "y": 172.72
                             },
-                            "uuid": "ff530da2-702e-431c-87bd-f22f87e61457"
+                            "uuid": "7261e592-5e03-4c92-a440-294e88263842"
                         }
                     ],
                     "severity": "warning",
@@ -579,7 +579,7 @@
                                 "x": 599.44,
                                 "y": 231.14
                             },
-                            "uuid": "05337fd0-5d3c-4c20-847b-6df7ce873dcb"
+                            "uuid": "fc024ad0-ece5-4809-a18b-518fbe6e14da"
                         }
                     ],
                     "severity": "warning",
@@ -594,7 +594,7 @@
                                 "x": 599.44,
                                 "y": 231.14
                             },
-                            "uuid": "05337fd0-5d3c-4c20-847b-6df7ce873dcb"
+                            "uuid": "fc024ad0-ece5-4809-a18b-518fbe6e14da"
                         }
                     ],
                     "severity": "warning",
@@ -609,7 +609,7 @@
                                 "x": 599.44,
                                 "y": 257.81
                             },
-                            "uuid": "a3aef16b-621d-48bd-8341-d162bb2719d1"
+                            "uuid": "7ff0f1d9-7840-4c18-92e3-45f3877cf69d"
                         }
                     ],
                     "severity": "warning",
@@ -624,7 +624,7 @@
                                 "x": 599.44,
                                 "y": 257.81
                             },
-                            "uuid": "a3aef16b-621d-48bd-8341-d162bb2719d1"
+                            "uuid": "7ff0f1d9-7840-4c18-92e3-45f3877cf69d"
                         }
                     ],
                     "severity": "warning",
@@ -639,7 +639,7 @@
                                 "x": 599.44,
                                 "y": 339.09
                             },
-                            "uuid": "bc8b3392-5346-41f0-a363-9df1e1c0111d"
+                            "uuid": "e404e5e3-3f3b-46ba-8829-42f301380c60"
                         }
                     ],
                     "severity": "warning",
@@ -654,7 +654,7 @@
                                 "x": 599.44,
                                 "y": 339.09
                             },
-                            "uuid": "bc8b3392-5346-41f0-a363-9df1e1c0111d"
+                            "uuid": "e404e5e3-3f3b-46ba-8829-42f301380c60"
                         }
                     ],
                     "severity": "warning",
@@ -669,7 +669,7 @@
                                 "x": 600.71,
                                 "y": 203.2
                             },
-                            "uuid": "e9ec8712-f12a-46d6-adf9-3d12dd33b7af"
+                            "uuid": "53bc783d-ecb2-414b-b64a-63f22a24a006"
                         }
                     ],
                     "severity": "warning",
@@ -684,7 +684,7 @@
                                 "x": 600.71,
                                 "y": 203.2
                             },
-                            "uuid": "e9ec8712-f12a-46d6-adf9-3d12dd33b7af"
+                            "uuid": "53bc783d-ecb2-414b-b64a-63f22a24a006"
                         }
                     ],
                     "severity": "warning",
@@ -699,7 +699,7 @@
                                 "x": 604.52,
                                 "y": 77.47
                             },
-                            "uuid": "3638697c-ed89-4982-90e6-73655fcb8216"
+                            "uuid": "10bc5955-4d1a-46df-a574-a7f8cf563abc"
                         }
                     ],
                     "severity": "warning",
@@ -714,7 +714,7 @@
                                 "x": 604.52,
                                 "y": 77.47
                             },
-                            "uuid": "3638697c-ed89-4982-90e6-73655fcb8216"
+                            "uuid": "10bc5955-4d1a-46df-a574-a7f8cf563abc"
                         }
                     ],
                     "severity": "warning",
@@ -729,7 +729,7 @@
                                 "x": 604.52,
                                 "y": 290.83
                             },
-                            "uuid": "c61932cd-01df-4e64-af30-7ef9168e199c"
+                            "uuid": "caf8d954-3af8-4495-80fa-4152dd74ce17"
                         }
                     ],
                     "severity": "warning",
@@ -744,7 +744,7 @@
                                 "x": 604.52,
                                 "y": 290.83
                             },
-                            "uuid": "c61932cd-01df-4e64-af30-7ef9168e199c"
+                            "uuid": "caf8d954-3af8-4495-80fa-4152dd74ce17"
                         }
                     ],
                     "severity": "warning",
@@ -759,7 +759,7 @@
                                 "x": 637.54,
                                 "y": 143.51
                             },
-                            "uuid": "246b485b-6e7c-40cb-94a4-2798408f346e"
+                            "uuid": "8b72348d-d867-4653-968c-e6db2611b7cd"
                         }
                     ],
                     "severity": "warning",
@@ -774,7 +774,7 @@
                                 "x": 637.54,
                                 "y": 143.51
                             },
-                            "uuid": "246b485b-6e7c-40cb-94a4-2798408f346e"
+                            "uuid": "8b72348d-d867-4653-968c-e6db2611b7cd"
                         }
                     ],
                     "severity": "warning",
@@ -789,7 +789,7 @@
                                 "x": 637.54,
                                 "y": 172.72
                             },
-                            "uuid": "cb3fb4f5-0267-4534-9ed9-31bbda43a958"
+                            "uuid": "e0f57962-c973-4c35-8125-3f6a3b32d107"
                         }
                     ],
                     "severity": "warning",
@@ -804,7 +804,7 @@
                                 "x": 637.54,
                                 "y": 172.72
                             },
-                            "uuid": "cb3fb4f5-0267-4534-9ed9-31bbda43a958"
+                            "uuid": "e0f57962-c973-4c35-8125-3f6a3b32d107"
                         }
                     ],
                     "severity": "warning",
@@ -819,7 +819,7 @@
                                 "x": 637.54,
                                 "y": 231.14
                             },
-                            "uuid": "c1541e6c-03b9-4de6-bcb2-21ce50cb1e70"
+                            "uuid": "437b5a07-ee19-43a7-8ff3-87b1283b5679"
                         }
                     ],
                     "severity": "warning",
@@ -834,7 +834,7 @@
                                 "x": 637.54,
                                 "y": 231.14
                             },
-                            "uuid": "c1541e6c-03b9-4de6-bcb2-21ce50cb1e70"
+                            "uuid": "437b5a07-ee19-43a7-8ff3-87b1283b5679"
                         }
                     ],
                     "severity": "warning",
@@ -849,7 +849,7 @@
                                 "x": 637.54,
                                 "y": 257.81
                             },
-                            "uuid": "6549e5ac-8f61-4b2f-8f39-eaf1345671ce"
+                            "uuid": "3fb989f6-1664-4145-a19e-c703a0ccb30d"
                         }
                     ],
                     "severity": "warning",
@@ -864,7 +864,7 @@
                                 "x": 637.54,
                                 "y": 257.81
                             },
-                            "uuid": "6549e5ac-8f61-4b2f-8f39-eaf1345671ce"
+                            "uuid": "3fb989f6-1664-4145-a19e-c703a0ccb30d"
                         }
                     ],
                     "severity": "warning",
@@ -879,7 +879,7 @@
                                 "x": 638.81,
                                 "y": 339.09
                             },
-                            "uuid": "bbbb5277-bba1-4883-8178-19c5f8087dcd"
+                            "uuid": "1b8cfeaf-d6e1-41b6-9ffe-a574d870345a"
                         }
                     ],
                     "severity": "warning",
@@ -894,7 +894,7 @@
                                 "x": 638.81,
                                 "y": 339.09
                             },
-                            "uuid": "bbbb5277-bba1-4883-8178-19c5f8087dcd"
+                            "uuid": "1b8cfeaf-d6e1-41b6-9ffe-a574d870345a"
                         }
                     ],
                     "severity": "warning",
@@ -909,7 +909,7 @@
                                 "x": 641.35,
                                 "y": 203.2
                             },
-                            "uuid": "f519579f-0c1c-4925-be83-4600d2516de9"
+                            "uuid": "35e83a27-8b0d-4c7e-9f44-040f2726cc2b"
                         }
                     ],
                     "severity": "warning",
@@ -924,7 +924,7 @@
                                 "x": 641.35,
                                 "y": 203.2
                             },
-                            "uuid": "f519579f-0c1c-4925-be83-4600d2516de9"
+                            "uuid": "35e83a27-8b0d-4c7e-9f44-040f2726cc2b"
                         }
                     ],
                     "severity": "warning",
@@ -939,7 +939,7 @@
                                 "x": 647.7,
                                 "y": 77.47
                             },
-                            "uuid": "7ac911f7-46ab-4207-8ec5-dda5ca0b9713"
+                            "uuid": "a6c99739-5fb4-4ee7-9fe5-e6811670cd36"
                         }
                     ],
                     "severity": "warning",
@@ -954,7 +954,7 @@
                                 "x": 647.7,
                                 "y": 77.47
                             },
-                            "uuid": "7ac911f7-46ab-4207-8ec5-dda5ca0b9713"
+                            "uuid": "a6c99739-5fb4-4ee7-9fe5-e6811670cd36"
                         }
                     ],
                     "severity": "warning",
@@ -969,7 +969,7 @@
                                 "x": 652.78,
                                 "y": 290.83
                             },
-                            "uuid": "ff4d0fb8-1259-42f6-8717-ed8b25eb04bd"
+                            "uuid": "74b00bf1-6ccc-42de-9ede-4a77e45a1597"
                         }
                     ],
                     "severity": "warning",
@@ -984,7 +984,7 @@
                                 "x": 652.78,
                                 "y": 290.83
                             },
-                            "uuid": "ff4d0fb8-1259-42f6-8717-ed8b25eb04bd"
+                            "uuid": "74b00bf1-6ccc-42de-9ede-4a77e45a1597"
                         }
                     ],
                     "severity": "warning",
@@ -999,7 +999,7 @@
                                 "x": 675.64,
                                 "y": 143.51
                             },
-                            "uuid": "5f99c9ab-5984-45be-b118-453545e417b0"
+                            "uuid": "3eb3d0ab-1245-460c-b154-6acb034bbb2d"
                         }
                     ],
                     "severity": "warning",
@@ -1014,7 +1014,7 @@
                                 "x": 675.64,
                                 "y": 143.51
                             },
-                            "uuid": "5f99c9ab-5984-45be-b118-453545e417b0"
+                            "uuid": "3eb3d0ab-1245-460c-b154-6acb034bbb2d"
                         }
                     ],
                     "severity": "warning",
@@ -1029,7 +1029,7 @@
                                 "x": 675.64,
                                 "y": 172.72
                             },
-                            "uuid": "b56cd6ea-79fc-404b-9179-4f26fd9ad4e0"
+                            "uuid": "66e2a835-5151-4f75-9b50-3d0b0278b06a"
                         }
                     ],
                     "severity": "warning",
@@ -1044,7 +1044,7 @@
                                 "x": 675.64,
                                 "y": 172.72
                             },
-                            "uuid": "b56cd6ea-79fc-404b-9179-4f26fd9ad4e0"
+                            "uuid": "66e2a835-5151-4f75-9b50-3d0b0278b06a"
                         }
                     ],
                     "severity": "warning",
@@ -1059,7 +1059,7 @@
                                 "x": 675.64,
                                 "y": 231.14
                             },
-                            "uuid": "fa1641fe-7d81-4eb1-a5b0-aef12c0d8dfe"
+                            "uuid": "6afdc6f2-2527-4d38-ba0e-8300b5d5e7f8"
                         }
                     ],
                     "severity": "warning",
@@ -1074,7 +1074,7 @@
                                 "x": 675.64,
                                 "y": 231.14
                             },
-                            "uuid": "fa1641fe-7d81-4eb1-a5b0-aef12c0d8dfe"
+                            "uuid": "6afdc6f2-2527-4d38-ba0e-8300b5d5e7f8"
                         }
                     ],
                     "severity": "warning",
@@ -1089,7 +1089,7 @@
                                 "x": 675.64,
                                 "y": 257.81
                             },
-                            "uuid": "181979b9-6373-4b69-8fee-85eefd026aab"
+                            "uuid": "e3ff4168-cf5e-44e1-aebf-6be866dc941e"
                         }
                     ],
                     "severity": "warning",
@@ -1104,7 +1104,7 @@
                                 "x": 675.64,
                                 "y": 257.81
                             },
-                            "uuid": "181979b9-6373-4b69-8fee-85eefd026aab"
+                            "uuid": "e3ff4168-cf5e-44e1-aebf-6be866dc941e"
                         }
                     ],
                     "severity": "warning",
@@ -1119,7 +1119,7 @@
                                 "x": 679.45,
                                 "y": 339.09
                             },
-                            "uuid": "683d5041-b86c-42df-9fdb-37c9f16a1b2b"
+                            "uuid": "b6951c1c-fc87-4af0-b6c0-8bcfdbab20bc"
                         }
                     ],
                     "severity": "warning",
@@ -1134,7 +1134,7 @@
                                 "x": 679.45,
                                 "y": 339.09
                             },
-                            "uuid": "683d5041-b86c-42df-9fdb-37c9f16a1b2b"
+                            "uuid": "b6951c1c-fc87-4af0-b6c0-8bcfdbab20bc"
                         }
                     ],
                     "severity": "warning",
@@ -1149,7 +1149,7 @@
                                 "x": 681.99,
                                 "y": 203.2
                             },
-                            "uuid": "6a71555b-95b9-4fdb-bd43-0eeaab839f2d"
+                            "uuid": "4e7647d0-880a-4053-98f4-3fd87f9cc439"
                         }
                     ],
                     "severity": "warning",
@@ -1164,7 +1164,7 @@
                                 "x": 681.99,
                                 "y": 203.2
                             },
-                            "uuid": "6a71555b-95b9-4fdb-bd43-0eeaab839f2d"
+                            "uuid": "4e7647d0-880a-4053-98f4-3fd87f9cc439"
                         }
                     ],
                     "severity": "warning",
@@ -1179,7 +1179,7 @@
                                 "x": 685.8,
                                 "y": 77.47
                             },
-                            "uuid": "a76f5020-e4d1-4e42-9c58-7e9ce7f6d609"
+                            "uuid": "4733f82c-d601-4c84-a779-185c197cfd70"
                         }
                     ],
                     "severity": "warning",
@@ -1194,7 +1194,7 @@
                                 "x": 685.8,
                                 "y": 77.47
                             },
-                            "uuid": "a76f5020-e4d1-4e42-9c58-7e9ce7f6d609"
+                            "uuid": "4733f82c-d601-4c84-a779-185c197cfd70"
                         }
                     ],
                     "severity": "warning",
@@ -1209,7 +1209,7 @@
                                 "x": 695.96,
                                 "y": 290.83
                             },
-                            "uuid": "2a95f031-1322-4c3b-a200-2c5f4cf6329c"
+                            "uuid": "d7e92cbf-92ff-4b01-b348-b16b8a730010"
                         }
                     ],
                     "severity": "warning",
@@ -1224,7 +1224,7 @@
                                 "x": 695.96,
                                 "y": 290.83
                             },
-                            "uuid": "2a95f031-1322-4c3b-a200-2c5f4cf6329c"
+                            "uuid": "d7e92cbf-92ff-4b01-b348-b16b8a730010"
                         }
                     ],
                     "severity": "warning",
@@ -1239,7 +1239,7 @@
                                 "x": 715.01,
                                 "y": 143.51
                             },
-                            "uuid": "52222af7-3bf3-470d-93aa-eb54c1182e6d"
+                            "uuid": "b28ec0f4-93a8-4b4b-8263-e986de825e82"
                         }
                     ],
                     "severity": "warning",
@@ -1254,7 +1254,7 @@
                                 "x": 715.01,
                                 "y": 143.51
                             },
-                            "uuid": "52222af7-3bf3-470d-93aa-eb54c1182e6d"
+                            "uuid": "b28ec0f4-93a8-4b4b-8263-e986de825e82"
                         }
                     ],
                     "severity": "warning",
@@ -1269,7 +1269,7 @@
                                 "x": 715.01,
                                 "y": 172.72
                             },
-                            "uuid": "bbecffcf-e2f4-4e36-a6a8-7943acd203b3"
+                            "uuid": "9c41934b-083e-4834-b94c-d54267b671f1"
                         }
                     ],
                     "severity": "warning",
@@ -1284,7 +1284,7 @@
                                 "x": 715.01,
                                 "y": 172.72
                             },
-                            "uuid": "bbecffcf-e2f4-4e36-a6a8-7943acd203b3"
+                            "uuid": "9c41934b-083e-4834-b94c-d54267b671f1"
                         }
                     ],
                     "severity": "warning",
@@ -1299,7 +1299,7 @@
                                 "x": 715.01,
                                 "y": 231.14
                             },
-                            "uuid": "e6093e1d-785e-4ba4-a79d-4f66af37053b"
+                            "uuid": "72423834-e39c-45ca-88e1-73730a84a7a5"
                         }
                     ],
                     "severity": "warning",
@@ -1314,7 +1314,7 @@
                                 "x": 715.01,
                                 "y": 231.14
                             },
-                            "uuid": "e6093e1d-785e-4ba4-a79d-4f66af37053b"
+                            "uuid": "72423834-e39c-45ca-88e1-73730a84a7a5"
                         }
                     ],
                     "severity": "warning",
@@ -1329,7 +1329,7 @@
                                 "x": 715.01,
                                 "y": 257.81
                             },
-                            "uuid": "b19a5bf0-7362-473e-80ed-85a4c65797b8"
+                            "uuid": "c04e7340-aa77-43c3-9424-00cd38966e1b"
                         }
                     ],
                     "severity": "warning",
@@ -1344,7 +1344,7 @@
                                 "x": 715.01,
                                 "y": 257.81
                             },
-                            "uuid": "b19a5bf0-7362-473e-80ed-85a4c65797b8"
+                            "uuid": "c04e7340-aa77-43c3-9424-00cd38966e1b"
                         }
                     ],
                     "severity": "warning",
@@ -1359,7 +1359,7 @@
                                 "x": 720.09,
                                 "y": 339.09
                             },
-                            "uuid": "be246c60-cdc2-4847-9ab0-c0c4c3e2ee7d"
+                            "uuid": "ab209ca4-da11-49d0-aaf1-119ffaf2fc46"
                         }
                     ],
                     "severity": "warning",
@@ -1374,7 +1374,7 @@
                                 "x": 720.09,
                                 "y": 339.09
                             },
-                            "uuid": "be246c60-cdc2-4847-9ab0-c0c4c3e2ee7d"
+                            "uuid": "ab209ca4-da11-49d0-aaf1-119ffaf2fc46"
                         }
                     ],
                     "severity": "warning",
@@ -1389,7 +1389,7 @@
                                 "x": 722.63,
                                 "y": 203.2
                             },
-                            "uuid": "50be4ca0-d416-403f-a393-056d37cdcb0d"
+                            "uuid": "f3de4ed5-fa12-4f69-9a94-b29e6d7d0b9e"
                         }
                     ],
                     "severity": "warning",
@@ -1404,7 +1404,7 @@
                                 "x": 722.63,
                                 "y": 203.2
                             },
-                            "uuid": "50be4ca0-d416-403f-a393-056d37cdcb0d"
+                            "uuid": "f3de4ed5-fa12-4f69-9a94-b29e6d7d0b9e"
                         }
                     ],
                     "severity": "warning",
@@ -1419,7 +1419,7 @@
                                 "x": 725.17,
                                 "y": 77.47
                             },
-                            "uuid": "5d544755-4399-4312-9f78-f43c6bd82cc6"
+                            "uuid": "987c11b9-fc85-4370-afc3-2302482e0b7b"
                         }
                     ],
                     "severity": "warning",
@@ -1434,7 +1434,7 @@
                                 "x": 725.17,
                                 "y": 77.47
                             },
-                            "uuid": "5d544755-4399-4312-9f78-f43c6bd82cc6"
+                            "uuid": "987c11b9-fc85-4370-afc3-2302482e0b7b"
                         }
                     ],
                     "severity": "warning",
@@ -1449,7 +1449,7 @@
                                 "x": 735.33,
                                 "y": 290.83
                             },
-                            "uuid": "b4710023-730f-4e08-a30e-683b94bef8a3"
+                            "uuid": "e2630f9a-cb7d-43e8-8133-e7813757ea3c"
                         }
                     ],
                     "severity": "warning",
@@ -1464,7 +1464,7 @@
                                 "x": 735.33,
                                 "y": 290.83
                             },
-                            "uuid": "b4710023-730f-4e08-a30e-683b94bef8a3"
+                            "uuid": "e2630f9a-cb7d-43e8-8133-e7813757ea3c"
                         }
                     ],
                     "severity": "warning",
@@ -1479,7 +1479,7 @@
                                 "x": 753.11,
                                 "y": 143.51
                             },
-                            "uuid": "524cc52c-9810-49a3-8b49-846b53f2c158"
+                            "uuid": "7fd1e95e-83bb-442f-8ce6-f9833b4518bb"
                         }
                     ],
                     "severity": "warning",
@@ -1494,7 +1494,7 @@
                                 "x": 753.11,
                                 "y": 143.51
                             },
-                            "uuid": "524cc52c-9810-49a3-8b49-846b53f2c158"
+                            "uuid": "7fd1e95e-83bb-442f-8ce6-f9833b4518bb"
                         }
                     ],
                     "severity": "warning",
@@ -1509,7 +1509,7 @@
                                 "x": 753.11,
                                 "y": 231.14
                             },
-                            "uuid": "7098d006-7ef0-4941-9e5a-88e0678b13c7"
+                            "uuid": "b4a89524-c7f8-45e9-a18e-e7ecd302f539"
                         }
                     ],
                     "severity": "warning",
@@ -1524,7 +1524,7 @@
                                 "x": 753.11,
                                 "y": 231.14
                             },
-                            "uuid": "7098d006-7ef0-4941-9e5a-88e0678b13c7"
+                            "uuid": "b4a89524-c7f8-45e9-a18e-e7ecd302f539"
                         }
                     ],
                     "severity": "warning",
@@ -1539,7 +1539,7 @@
                                 "x": 753.11,
                                 "y": 257.81
                             },
-                            "uuid": "3164de11-b070-4bc6-b48c-a2ac56644be2"
+                            "uuid": "2d602173-cd22-40f5-83f1-f4af8c18afde"
                         }
                     ],
                     "severity": "warning",
@@ -1554,7 +1554,7 @@
                                 "x": 753.11,
                                 "y": 257.81
                             },
-                            "uuid": "3164de11-b070-4bc6-b48c-a2ac56644be2"
+                            "uuid": "2d602173-cd22-40f5-83f1-f4af8c18afde"
                         }
                     ],
                     "severity": "warning",
@@ -1569,7 +1569,7 @@
                                 "x": 754.38,
                                 "y": 172.72
                             },
-                            "uuid": "1da5fe55-7557-40a1-b732-cb8ea0eed6a5"
+                            "uuid": "ac1332ac-6690-4140-8f0a-2be2d7983a3d"
                         }
                     ],
                     "severity": "warning",
@@ -1584,7 +1584,7 @@
                                 "x": 754.38,
                                 "y": 172.72
                             },
-                            "uuid": "1da5fe55-7557-40a1-b732-cb8ea0eed6a5"
+                            "uuid": "ac1332ac-6690-4140-8f0a-2be2d7983a3d"
                         }
                     ],
                     "severity": "warning",
@@ -1599,7 +1599,7 @@
                                 "x": 758.19,
                                 "y": 339.09
                             },
-                            "uuid": "74214bca-43b7-48ef-b5fa-e9846fe22e40"
+                            "uuid": "105fffa7-e0a7-4fea-bd2d-b77599a201bc"
                         }
                     ],
                     "severity": "warning",
@@ -1614,7 +1614,7 @@
                                 "x": 758.19,
                                 "y": 339.09
                             },
-                            "uuid": "74214bca-43b7-48ef-b5fa-e9846fe22e40"
+                            "uuid": "105fffa7-e0a7-4fea-bd2d-b77599a201bc"
                         }
                     ],
                     "severity": "warning",
@@ -1629,7 +1629,7 @@
                                 "x": 760.73,
                                 "y": 203.2
                             },
-                            "uuid": "17b74cc1-fa57-4752-af83-5dd5e47dc470"
+                            "uuid": "bc7d2419-3c5e-4cf3-8890-fe8c07cb83ac"
                         }
                     ],
                     "severity": "warning",
@@ -1644,7 +1644,7 @@
                                 "x": 760.73,
                                 "y": 203.2
                             },
-                            "uuid": "17b74cc1-fa57-4752-af83-5dd5e47dc470"
+                            "uuid": "bc7d2419-3c5e-4cf3-8890-fe8c07cb83ac"
                         }
                     ],
                     "severity": "warning",
@@ -1659,7 +1659,7 @@
                                 "x": 763.27,
                                 "y": 77.47
                             },
-                            "uuid": "c3a4f650-0871-4d45-a211-f1028b80cb02"
+                            "uuid": "6babd29b-949c-4d70-8c56-ec7912e54ee6"
                         }
                     ],
                     "severity": "warning",
@@ -1674,7 +1674,7 @@
                                 "x": 763.27,
                                 "y": 77.47
                             },
-                            "uuid": "c3a4f650-0871-4d45-a211-f1028b80cb02"
+                            "uuid": "6babd29b-949c-4d70-8c56-ec7912e54ee6"
                         }
                     ],
                     "severity": "warning",
@@ -1689,7 +1689,7 @@
                                 "x": 772.16,
                                 "y": 204.47
                             },
-                            "uuid": "75fcaf19-7420-4e17-8c68-378e9a4f27ce"
+                            "uuid": "8e7c9f4c-7810-419c-a40d-90eed136bc17"
                         },
                         {
                             "description": "수직선, 길이 17.78 mm",
@@ -1697,7 +1697,7 @@
                                 "x": 772.16,
                                 "y": 203.2
                             },
-                            "uuid": "22890d41-4dfc-4fab-96a6-59f874e4572e"
+                            "uuid": "a68d35a4-48b4-4fa1-97f0-976caad3a5e8"
                         }
                     ],
                     "severity": "warning",
@@ -1712,7 +1712,7 @@
                                 "x": 787.4,
                                 "y": 172.72
                             },
-                            "uuid": "5a9fedc8-bf5a-4ca3-8f70-c775a7d5143f"
+                            "uuid": "dcd8a37b-2626-4acc-ac55-0b7f94e0c0da"
                         },
                         {
                             "description": "라벨 'VC6_TOP'",
@@ -1720,7 +1720,7 @@
                                 "x": 772.16,
                                 "y": 204.47
                             },
-                            "uuid": "75fcaf19-7420-4e17-8c68-378e9a4f27ce"
+                            "uuid": "8e7c9f4c-7810-419c-a40d-90eed136bc17"
                         }
                     ],
                     "severity": "warning",

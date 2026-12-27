@@ -256,7 +256,7 @@ def build_board() -> pcbnew.BOARD:
     # Local STM32G431KBU6 (upgraded from G031 — genuine FDCAN peripheral + 8 MHz HSE crystal!) + ARM 10-Pin SWD
     kb.place_fp(board, nm, "Package_DFN_QFN.pretty", "HVQFN-32-1EP_5x5mm_P0.5mm_EP3.1x3.1mm",
                 "U_MCU", "STM32G431KBU6", 62.0, 62.0, pad_nets={
-                    "1": "3V3_DIG", "2": "MCU_OSC_IN", "3": "MCU_OSC_OUT", "4": "MCU_NRST", "5": "VDDA",
+                    "1": "3V3_DIG", "2": "MCU_OSC_IN", "3": "MCU_OSC_OUT_IC", "4": "MCU_NRST", "5": "VDDA",
                     "8": "I2C_SCL", "9": "I2C_SDA", "13": "CAN_TX", "14": "CAN_RX",
                     "16": "GND", "17": "3V3_DIG", "18": "STO_CHG_LOCK",
                     "23": "MCU_SWDIO", "24": "MCU_SWCLK", "31": "MCU_BOOT0", "32": "GND", "33": "GND",
@@ -264,6 +264,7 @@ def build_board() -> pcbnew.BOARD:
     kb.place_fp(board, nm, "Crystal.pretty", "Crystal_SMD_3225-4Pin_3.2x2.5mm", "Y_MCU", "8MHz", 62.0, 54.0, pad_nets={"1": "MCU_OSC_IN", "2": "GND", "3": "MCU_OSC_OUT", "4": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_MX1", "18pF", 57.8, 53.0, pad_nets={"1": "MCU_OSC_IN", "2": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_MX2", "18pF", 57.8, 55.0, pad_nets={"1": "MCU_OSC_OUT", "2": "GND"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_MX_EXT", "220R", 62.0, 56.6, pad_nets={"1": "MCU_OSC_OUT_IC", "2": "MCU_OSC_OUT"})
     kb.place_fp(board, nm, "Inductor_SMD.pretty", "L_0603_1608Metric", "FB_VDDA", "600R", 68.2, 56.0, pad_nets={"1": "3V3_DIG", "2": "VDDA"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_VDDA", "1uF", 68.2, 58.0, pad_nets={"1": "VDDA", "2": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_VDDA2", "100nF", 68.2, 60.0, pad_nets={"1": "VDDA", "2": "GND"})

@@ -151,13 +151,13 @@ def classify_block(comp: Dict[str, Any]) -> str:
         return "REG_CHARGER"
     if any(k in r for k in ("U_RF", "U_RFLDO", "C_RF", "R_RF", "J_ANT")):
         return "BLE_RF"
-    if any(k in r for k in ("U_IMU", "U_MAG", "U_1V8", "C_IMU", "C_IM", "C_1V8", "C_BMM", "C_MVDD", "C_CRST", "R_SDA", "R_SCL", "U_ENC", "C_ENC", "U_ADC", "U_VREF", "C_VR", "C_VREF_NR", "R_VREF_ESR", "R_DRDY", "Y_ADC", "C_AX", "R_ADC", "FB_AVDD", "C_AV", "C_DV", "R_LC", "C_LC", "J_LC")):
+    if any(k in r for k in ("U_IMU", "U_MAG", "U_1V8", "C_IMU", "C_IM", "C_1V8", "C_BMM", "C_MVDD", "C_CRST", "R_SDA", "R_SCL", "U_ENC", "C_ENC", "U_ADC", "U_VREF", "C_VR", "C_VREF_NR", "R_VREF_ESR", "R_DRDY", "Y_ADC", "C_AX", "R_AX_EXT", "R_ADC", "FB_AVDD", "C_AV", "C_DV", "R_LC", "C_LC", "J_LC")):
         return "SENSORS"
     if any(k in r for k in ("U_DRV", "C_DRV_VREF", "Q_HA", "Q_LA", "Q_HB", "Q_LB", "Q_HC", "Q_LC", "R_G", "R_GS", "R_SH", "R_CS", "C_CS", "R_SO_", "C_SO_", "C_VM", "C_CP", "C_VCP", "C_VGLS", "C_DVDD", "C_AVDD", "C_BK", "R_BK_", "R_NFLT", "R_DRVOFF", "J_MOT", "J_PHASE", "J_BRAKE", "J_ENC_EXT")):
         return "MOTOR_DRV"
     if r.startswith(("SW_", "TP_", "Q_PWR")) or any(k in r for k in ("LED", "R_LED", "R_SW", "R_PU", "R_SR", "R_PWR", "D_SW", "D_HMI", "R_HPU", "R_HSR", "R_HLED", "C_HDB", "C_DB", "C_SW", "R_STO", "C_STO", "J_HMI", "J_ESTOP")):
         return "HMI_UI"
-    if any(k in r for k in ("U_MCU", "U_H7", "U_ECAT", "U_EE", "C_EE", "R_EE", "R_E2PSIZE", "R_ECAT_RST", "C_ECAT_RST", "C_MCU", "C_M1", "C_M2", "C_H", "C_EC", "C_VCAP", "C_VDDCR", "R_BIAS", "R_ETH", "C_ETH", "Y1", "Y_8", "Y_MCU", "Y_ECAT", "C_X", "C_MX", "C_EX", "FB_VDDA", "C_VDDA", "R_SPI", "R_SER", "R_BLE")):
+    if any(k in r for k in ("U_MCU", "U_H7", "U_ECAT", "U_EE", "C_EE", "R_EE", "R_E2PSIZE", "R_ECAT_RST", "C_ECAT_RST", "C_MCU", "C_M1", "C_M2", "C_H", "C_EC", "C_VCAP", "C_VDDCR", "R_BIAS", "R_ETH", "C_ETH", "Y1", "Y_8", "Y_LSE", "Y_MCU", "Y_ECAT", "C_X", "C_LSE", "C_MX", "C_EX", "R_OSC_EXT", "R_MX_EXT", "R_EX_EXT", "FB_VDDA", "C_VDDA", "R_SPI", "R_SER", "R_BLE")):
         return "MCU_CORE"
     if any(k in r for k in ("U_CAN", "U_RS485", "L_CAN_CMC", "L_CMC", "D_CAN", "D_485", "R_CT", "C_CT", "R_CAN", "R_485", "C_CAN", "C_485", "R_EL", "R_ER", "D_ENC", "J_CAN", "J_BUS", "J_CRUTCH", "J_UI", "J_ENC")):
         return "COMM_PHY"
@@ -216,13 +216,31 @@ def _build_lib_symbol(comp: Dict[str, Any]) -> Tuple[str, Dict[str, Tuple[float,
     half_w = w / 2.0
     half_h = h / 2.0
     pin_len = 2.54
+    is_crystal = comp["ref"].upper().startswith("Y")
+    if is_crystal:
+        # True IEEE/IEC quartz crystal graphic (|[]|) so crystals are unmistakably visible
+        body_gfx = [
+            f'      (symbol "{sym_name.split(":")[1]}_0_1"',
+            f'        (rectangle (start -1.40 2.00) (end 1.40 -2.00) (stroke (width 0.30) (type default)) (fill (type background)))',
+            f'        (polyline (pts (xy -2.30 2.20) (xy -2.30 -2.20)) (stroke (width 0.35) (type default)) (fill (type none)))',
+            f'        (polyline (pts (xy 2.30 2.20) (xy 2.30 -2.20)) (stroke (width 0.35) (type default)) (fill (type none)))',
+            f'        (polyline (pts (xy {-half_w:.2f} 0.00) (xy -2.30 0.00)) (stroke (width 0.20) (type default)) (fill (type none)))',
+            f'        (polyline (pts (xy 2.30 0.00) (xy {half_w:.2f} 0.00)) (stroke (width 0.20) (type default)) (fill (type none)))',
+            f'        (rectangle (start {-half_w:.2f} {half_h:.2f}) (end {half_w:.2f} {-half_h:.2f}) (stroke (width 0.14) (type dash)) (fill (type none)))',
+            f'      )',
+        ]
+    else:
+        body_gfx = [
+            f'      (symbol "{sym_name.split(":")[1]}_0_1"',
+            f'        (rectangle (start {-half_w:.2f} {half_h:.2f}) (end {half_w:.2f} {-half_h:.2f}) (stroke (width 0.254) (type default)) (fill (type background)))',
+            f'      )',
+        ]
+    pin_names_clause = "(pin_names hide)" if is_crystal else "(pin_names (offset 0.8))"
     lines = [
-        f'    (symbol "{sym_name}" (pin_names (offset 0.8)) (exclude_from_sim no) (in_bom yes) (on_board yes)',
+        f'    (symbol "{sym_name}" {pin_names_clause} (exclude_from_sim no) (in_bom yes) (on_board yes)',
         f'      (property "Reference" "{_esc(comp["ref"][0])}" (at 0 {half_h + 1.5:.2f} 0) (effects (font (size 1.0 1.0))))',
         f'      (property "Value" "{_esc(comp["value"])}" (at 0 {-half_h - 1.5:.2f} 0) (effects (font (size 0.9 0.9))))',
-        f'      (symbol "{sym_name.split(":")[1]}_0_1"',
-        f'        (rectangle (start {-half_w:.2f} {half_h:.2f}) (end {half_w:.2f} {-half_h:.2f}) (stroke (width 0.254) (type default)) (fill (type background)))',
-        f'      )',
+        *body_gfx,
         f'      (symbol "{sym_name.split(":")[1]}_1_1"',
     ]
 

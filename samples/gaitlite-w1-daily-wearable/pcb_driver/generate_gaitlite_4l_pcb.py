@@ -550,7 +550,7 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
                 "U_MCU", "STM32G474RET6", 53.5, 25.5, pad_nets={
                     "1": "3V3_DIG", "19": "3V3_DIG", "32": "3V3_DIG", "48": "3V3_DIG", "64": "3V3_DIG", "13": "VDDA",
                     "12": "GND", "18": "GND", "31": "GND", "47": "GND", "63": "GND",
-                    "5": "OSC_IN", "6": "OSC_OUT", "7": "NRST", "61": "BOOT0",
+                    "5": "OSC_IN", "6": "OSC_OUT_MCU", "7": "NRST", "61": "BOOT0",
                     "2": "MCU_LED_STAT", "3": "MCU_LED_FLT", "4": "PWR_KILL", "8": "ENC_L_CS", "44": "ENC_R_CS",
                     "9": "SW_MODE_N", "10": "DRVOFF_ALL", "11": "IMU_INT1",
                     "14": "PWM_L_HA", "15": "PWM_L_LA", "16": "PWM_L_HB", "17": "PWM_L_LB", "20": "PWM_L_HC", "21": "PWM_L_LC",
@@ -586,6 +586,9 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
                 "C_X1", "18pF", 37.0, 19.5, pad_nets={"1": "OSC_IN", "2": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric",
                 "C_X2", "18pF", 37.0, 21.5, pad_nets={"1": "OSC_OUT", "2": "GND"})
+    # ST AN2867 HSE drive-limiting damping resistor (all 64 pins used -> RTC uses HSE/32 prescaler from Y1 8 MHz ±20 ppm)
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric",
+                "R_OSC_EXT", "220R", 41.2, 23.0, pad_nets={"1": "OSC_OUT_MCU", "2": "OSC_OUT"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric",
                 "R_NRST", "10k", 44.6, 28.0, pad_nets={"1": "3V3_DIG", "2": "NRST"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric",
