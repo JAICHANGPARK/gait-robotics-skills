@@ -51,16 +51,18 @@
     "board": "gait_exo_pelvic_hub_8l",
     "layers": 8,
     "pcb_out": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l.kicad_pcb",
-    "footprints": 171,
-    "nets": 111,
-    "tracks": 1435,
-    "vias": 212,
+    "footprints": 187,
+    "nets": 132,
+    "tracks": 1717,
+    "vias": 268,
     "zones": 10,
     "error_count": 0,
     "warning_count": 58,
     "unconnected_count": 0,
     "passed": true,
     "sample_errors": [],
-    "gerber_files": 33
+    "gerber_files": 33,
+    "storage": "16GB eMMC 5.1 (LFBGA-100) + 2Mbit SPI FRAM + Hirose microSD",
+    "usbc_3d": "GCT USB4105 16P (KiCad 10 STEP)"
   }
 ]

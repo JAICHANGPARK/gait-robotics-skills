@@ -139,10 +139,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/exo_pelvic_hub_8l_kelvin_studio.png" alt="PelvicHub-8L 중앙 허브 8L 3D PCB (171 FPs, 48V 능동 회생 초퍼, STM32H743, LAN9252, BLE 6.0)" width="880" />
+  <img src="assets/exo_pelvic_hub_8l_kelvin_studio.png" alt="PelvicHub-8L 중앙 허브 8L 3D PCB (187 FPs, USB-C USB4105, microSD, 16GB eMMC, 2Mb FRAM, 58V Dock, XT60)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>PelvicHub-8L</code> 중앙 허브 PCB (<code>136×96 mm</code> · 8L · <code>171 FPs</code> · 0 DRC / 0 ERC)</strong>: <code>2×MOPP</code> 절연 슬롯 · <code>48 V</code> 능동 회생 제동 초퍼(<code>J_BRK_DUMP 4.7 Ω 100 W</code>) · <code>STM32H743</code> · <code>LAN9252</code> · <code>NORA-B206-10B</code> · 9축 IMU.</sub>
+  <sub><strong><code>PelvicHub-8L</code> 중앙 허브 PCB (<code>136×96 mm</code> · 8L · <code>187 FPs</code> · Matte Black + ENIG · 0 DRC / 0 Unc)</strong>: 3D 실물 <strong><code>USB-C (GCT USB4105)</code></strong> · <strong><code>microSD (Hirose DM3AT · 47µF 정전홀드업)</code></strong> · 보드 실장 <strong><code>16 GB eMMC 5.1 (LFBGA-100)</code></strong> · <strong><code>2 Mbit FRAM</code></strong> · <code>58.4 V 2×MOPP</code> 충전독 + <code>XT60</code> · <code>STM32H743</code> · <code>LAN9252</code> · <code>BLE 6.0</code>.</sub>
 </p>
 
 <p align="center">
@@ -153,10 +153,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Rev 3.3 Apple Matte Black + ENIG 3D Studio 렌더 (235 FPs · 3× FID · 5× ICT TP · J_ESTOP · 4-Btn)" width="880" />
+  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Matte Black + ENIG 3D Studio 렌더 (248 FPs · USB-C PD 65W · microSD · 128MB QSPI SLC NAND · 2Mb FRAM)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>GaitLite-4L</code> Rev 3.3 Apple Matte Black + ENIG (<code>118×64 mm</code> · 64-sample GPU Studio)</strong>: 클린 실크스크린 · <code>3× FID</code> 광학 피듀셜 · <code>5× ENIG ICT</code> 테스트포인트 · <code>J_ESTOP</code> 하드웨어 NC · 2×2 4버튼+<code>USBLC6</code> ESD · <code>MCU_LED_STAT/FLT</code> · <code>Q_PWR_KILL</code>.</sub>
+  <sub><strong><code>GaitLite-4L</code> Matte Black + ENIG (<code>134×66 mm</code> · 4L · <code>248 FPs</code> · 0 DRC / 0 Unc)</strong>: 3D 실물 <strong><code>USB-C PD 65W (USB4105)</code></strong> · <strong><code>microSD (DM3AT · 47µF 홀드업)</code></strong> · <strong><code>21.6 V Phoenix 2P (24 A)</code></strong> · 보드 실장 <strong><code>128 MB QSPI SLC NAND (W25N01GV)</code></strong> · <strong><code>2 Mbit FRAM</code></strong>(<code>nRF54L15</code> 전용 SPI) · <code>3× FID</code> · <code>5× ENIG ICT</code> · <code>J_ESTOP</code> NC.</sub>
 </p>
 
 <p align="center">
@@ -288,6 +288,15 @@
 </p>
 <p align="center">
   <sub><strong>로봇 전체 전압 흐름도 &amp; 파워 트리 (<code>EXO-PWR-TREE-001</code> · <code>GW1-PWR-TREE-001</code> · <code>system_power_tree_diagram.py</code>)</strong>: AC <code>2×MOPP</code>/USB-C PD 충전 → BMS/퓨즈/프리차지/회생클램프 → <strong><code>_UNSW</code>(상시 유지) vs <code>_MOTOR_SW</code>(이중화 NC STO/E-Stop 차단)</strong> 분리 → 전 <code>Buck/Iso/ULN LDO</code> 레일(<code>48V/24V/12V/5V/3.3V/1.8V</code> · <code>21.6V→1.8V</code>) → <code>t0..E-STOP</code> 시퀀싱 &amp; 전류/전력/리플 예산표.</sub>
+</p>
+<p align="center">
+  <img src="assets/EXO_Robot_3D_Voltage_Current_Cable_Map.png" alt="12-DOF 임상 외골격 실물 3D B-Rep 오버레이 전압·전류·케이블 배선도 (EXO-PWR-ROUTE-002)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/GW1_Robot_3D_Voltage_Current_Cable_Map.png" alt="GaitLite-W1 실물 3D B-Rep 오버레이 전압·전류·케이블 배선도 (GW1-PWR-ROUTE-002)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>실물 3D 로봇 오버레이 전압·전류·케이블 배선 설계도 (<code>EXO-PWR-ROUTE-002</code> · <code>GW1-PWR-ROUTE-002</code> · <code>occt_robot_power_cable_overlay.py</code>)</strong>: 실제 OpenCASCADE <code>.step</code> 정면 + 후면 3/4 등각투영 형상 위에 PCB 베이(<code>USB-C</code> · <code>microSD</code> · <code>eMMC/QSPI NAND</code> · <code>FRAM</code> · BMS 팩), 전압·전류 방향 화살표 색상별 하네스 경로, 3-Zone EMI 이격, <code>140 mm</code> 여유 루프, SSOT <code>wire_harness_cutlist.csv</code> 배선표를 직접 오버레이.</sub>
 </p>
 <p align="center">
   <img src="assets/gaitlite_modular_assembly_diagrams.png" alt="GaitLite-W1 공장 표준 ISO 128 모듈별 폭발 조립도 (GW1-ASM-STD-001)" width="880" />

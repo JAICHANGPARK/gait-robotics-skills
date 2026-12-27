@@ -139,7 +139,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/exo_pelvic_hub_8l_kelvin_studio.png" alt="PelvicHub-8L 中央主控 8L 3D PCB (171 FPs)" width="880" />
+  <img src="assets/exo_pelvic_hub_8l_kelvin_studio.png" alt="PelvicHub-8L 中央主控 8L 3D PCB (187 FPs · USB-C · microSD · 16GB eMMC · 2Mb FRAM)" width="880" />
 </p>
 
 <p align="center">
@@ -147,7 +147,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Rev 3.3 Apple Matte Black + ENIG 3D Studio" width="880" />
+  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Matte Black + ENIG 3D Studio (248 FPs · USB-C PD 65W · microSD · 128MB NAND · FRAM)" width="880" />
 </p>
 <p align="center">
   <img src="assets/gaitlite_4l_schematic.png" alt="GaitLite-4L 原理图 Rev 3.3 (235 FPs · ERC 0)" width="880" />
@@ -256,6 +256,12 @@
 </p>
 <p align="center">
   <img src="assets/gaitlite_system_power_tree_voltage_flow.png" alt="GaitLite-W1 整机电压与电源树流程图 (GW1-PWR-TREE-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/EXO_Robot_3D_Voltage_Current_Cable_Map.png" alt="12-DOF Exo 真实 3D B-Rep 电压/电流/线束叠加总图 (EXO-PWR-ROUTE-002)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/GW1_Robot_3D_Voltage_Current_Cable_Map.png" alt="GaitLite-W1 真实 3D B-Rep 电压/电流/线束叠加总图 (GW1-PWR-ROUTE-002)" width="880" />
 </p>
 <p align="center">
   <img src="assets/gaitlite_modular_assembly_diagrams.png" alt="GaitLite-W1 工厂标准模块装配图 (GW1-ASM-STD-001)" width="880" />

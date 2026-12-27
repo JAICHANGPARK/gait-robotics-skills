@@ -139,7 +139,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/exo_pelvic_hub_8l_kelvin_studio.png" alt="PelvicHub-8L 中央ハブ 8L 3D PCB (171 FPs)" width="880" />
+  <img src="assets/exo_pelvic_hub_8l_kelvin_studio.png" alt="PelvicHub-8L 中央ハブ 8L 3D PCB (187 FPs · USB-C · microSD · 16GB eMMC · 2Mb FRAM)" width="880" />
 </p>
 
 <p align="center">
@@ -147,7 +147,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Rev 3.3 Apple Matte Black + ENIG 3D Studio" width="880" />
+  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Matte Black + ENIG 3D Studio (248 FPs · USB-C PD 65W · microSD · 128MB NAND · FRAM)" width="880" />
 </p>
 <p align="center">
   <img src="assets/gaitlite_4l_schematic.png" alt="GaitLite-4L 回路図 Rev 3.3 (235 FPs · ERC 0)" width="880" />
@@ -256,6 +256,12 @@
 </p>
 <p align="center">
   <img src="assets/gaitlite_system_power_tree_voltage_flow.png" alt="GaitLite-W1 システム全体電圧・電源ツリー図 (GW1-PWR-TREE-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/EXO_Robot_3D_Voltage_Current_Cable_Map.png" alt="12-DOF Exo 実 3D B-Rep 電圧・電流・ケーブル配線オーバーレイ図 (EXO-PWR-ROUTE-002)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/GW1_Robot_3D_Voltage_Current_Cable_Map.png" alt="GaitLite-W1 実 3D B-Rep 電圧・電流・ケーブル配線オーバーレイ図 (GW1-PWR-ROUTE-002)" width="880" />
 </p>
 <p align="center">
   <img src="assets/gaitlite_modular_assembly_diagrams.png" alt="GaitLite-W1 工場標準モジュール組立図 (GW1-ASM-STD-001)" width="880" />

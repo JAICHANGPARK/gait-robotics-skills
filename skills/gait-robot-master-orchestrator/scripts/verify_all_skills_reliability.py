@@ -29,6 +29,7 @@ OPTIONAL_CAD_SCRIPTS = {
     "generate_motor_gear_bearing_fastener_drawings.py",
     "occt_step_to_iso_drawings.py",
     "occt_jis_assembly_and_fab_drawings.py",
+    "occt_robot_power_cable_overlay.py",
 }
 
 

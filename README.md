@@ -139,10 +139,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/exo_pelvic_hub_8l_kelvin_studio.png" alt="PelvicHub-8L Central Hub 3D PCB (171 FPs, 8L, STM32H743, LAN9252, BLE 6.0, 48V Active Regen Chopper)" width="880" />
+  <img src="assets/exo_pelvic_hub_8l_kelvin_studio.png" alt="PelvicHub-8L Central Hub 3D PCB (187 FPs, 8L, USB-C USB4105, microSD, 16 GB eMMC, 2 Mbit FRAM, 58V Dock, XT60)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>PelvicHub-8L</code> Central Hub PCB (<code>136×96 mm</code> · 8L · <code>171 FPs</code> · 0 DRC / 0 ERC)</strong>: <code>2×MOPP</code> slot · <code>48 V</code> active regen brake chopper (<code>J_BRK_DUMP 4.7 Ω 100 W</code>) · <code>STM32H743</code> · <code>LAN9252</code> · <code>NORA-B206-10B</code> · 9-axis IMU.</sub>
+  <sub><strong><code>PelvicHub-8L</code> Central Hub PCB (<code>136×96 mm</code> · 8L · <code>187 FPs</code> · Matte Black + ENIG · 0 DRC / 0 Unc)</strong>: Visible 3D <strong><code>USB-C (GCT USB4105)</code></strong> · <strong><code>microSD (Hirose DM3AT, 47µF holdup)</code></strong> · soldered <strong><code>16 GB eMMC 5.1 (LFBGA-100)</code></strong> · <strong><code>2 Mbit FRAM</code></strong> · <code>58.4 V 2×MOPP</code> dock + <code>XT60</code> · <code>STM32H743</code> · <code>LAN9252</code> · <code>BLE 6.0</code>.</sub>
 </p>
 
 <p align="center">
@@ -153,10 +153,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Rev 3.3 Apple Matte Black + ENIG 3D Studio Render" width="880" />
+  <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L 4-Layer Matte Black + ENIG 3D Studio Render (248 FPs, USB-C PD 65W, microSD, 128 MB QSPI SLC NAND, 2 Mbit FRAM)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>GaitLite-4L</code> Rev 3.3 Apple Matte Black + ENIG (<code>118×64 mm</code> · 64-sample GPU Studio)</strong>: Zero-clutter silkscreen · <code>3× FID</code> · <code>5× ENIG ICT</code> · <code>J_ESTOP</code> NC · 2×2 4-button + <code>USBLC6</code> · <code>MCU_LED_STAT/FLT</code> · <code>Q_PWR_KILL</code>.</sub>
+  <sub><strong><code>GaitLite-4L</code> Matte Black + ENIG (<code>134×66 mm</code> · 4L · <code>248 FPs</code> · 0 DRC / 0 Unc)</strong>: Visible 3D <strong><code>USB-C PD 65W (USB4105)</code></strong> · <strong><code>microSD (DM3AT, 47µF holdup)</code></strong> · <strong><code>21.6 V Phoenix 2P (24 A)</code></strong> · soldered <strong><code>128 MB QSPI SLC NAND (W25N01GV)</code></strong> · <strong><code>2 Mbit FRAM</code></strong> (offloaded to <code>nRF54L15</code>) · <code>3× FID</code> · <code>5× ENIG ICT</code> · <code>J_ESTOP</code> NC.</sub>
 </p>
 
 <p align="center">
@@ -288,6 +288,15 @@
 </p>
 <p align="center">
   <sub><strong>System-Wide Voltage &amp; Power Tree Flow Diagrams (<code>EXO-PWR-TREE-001</code> · <code>GW1-PWR-TREE-001</code> · <code>system_power_tree_diagram.py</code>)</strong>: AC <code>2×MOPP</code>/USB-C PD charger → BMS/fuse/pre-charge/regen clamp → <strong><code>_UNSW</code> (always-on) vs <code>_MOTOR_SW</code> (dual-NC STO/E-Stop cutoff)</strong> split → all Buck/Iso/ULN LDO rails → <code>t0..E-STOP</code> sequencing &amp; current/power/ripple budget.</sub>
+</p>
+<p align="center">
+  <img src="assets/EXO_Robot_3D_Voltage_Current_Cable_Map.png" alt="12-DOF Exo Real 3D B-Rep Overlay Voltage, Current & Cable Routing Blueprint (EXO-PWR-ROUTE-002)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/GW1_Robot_3D_Voltage_Current_Cable_Map.png" alt="GaitLite-W1 Real 3D B-Rep Overlay Voltage, Current & Cable Routing Blueprint (GW1-PWR-ROUTE-002)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>Real 3D Robot Overlay Voltage, Current &amp; Cable Routing Blueprints (<code>EXO-PWR-ROUTE-002</code> · <code>GW1-PWR-ROUTE-002</code> · <code>occt_robot_power_cable_overlay.py</code>)</strong>: Real OpenCASCADE <code>.step</code> Front + Rear 3/4 Iso projections overlaid with actual PCB bays (<code>USB-C</code>, <code>microSD</code>, <code>eMMC/QSPI NAND</code>, <code>FRAM</code>, BMS pack), color-coded directional voltage/current harness paths, 3-Zone EMI gap, <code>140 mm</code> flex loops, and live SSOT <code>wire_harness_cutlist.csv</code> table.</sub>
 </p>
 <p align="center">
   <img src="assets/gaitlite_modular_assembly_diagrams.png" alt="GaitLite-W1 Production Shop-Floor Modular Assembly Drawing (GW1-ASM-STD-001)" width="880" />

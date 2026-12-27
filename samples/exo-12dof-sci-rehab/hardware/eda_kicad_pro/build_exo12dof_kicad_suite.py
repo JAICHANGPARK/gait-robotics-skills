@@ -26,7 +26,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "<workspace-root>/.gemini/antigravity/scratch/tools")
+import os
+_TOOLS_DIR = os.environ.get("KICAD_TOOLS_DIR", str(Path.home() / ".gemini/antigravity/scratch/tools"))
+sys.path.insert(0, _TOOLS_DIR)
 import kicad10_board_builder as kb
 import pcbnew
 
@@ -52,7 +54,7 @@ def _save_with_pro(board: pcbnew.BOARD, stem: str, net_classes: dict, net_assign
             "track_width": cfg["track_width"], "via_diameter": cfg["via_diameter"], "via_drill": cfg["via_drill"], "wire_width": 6,
         })
     pro_path.write_text(json.dumps({
-        "board": {"design_settings": {"rules": {"min_clearance": 0.10, "min_track_width": 0.13, "min_via_diameter": 0.35, "min_via_annular_width": 0.08, "min_through_hole_diameter": 0.15}}},
+        "board": {"design_settings": {"rules": {"min_clearance": 0.10, "min_hole_clearance": 0.15, "min_track_width": 0.13, "min_via_diameter": 0.35, "min_via_annular_width": 0.08, "min_through_hole_diameter": 0.15}}},
         "net_settings": {"classes": classes, "meta": {"version": 3}, "netclass_assignments": net_assign},
         "meta": {"filename": f"{stem}.kicad_pro", "version": 1},
     }, indent=2), encoding="utf-8")
@@ -190,16 +192,59 @@ def build_pelvic_hub_8l():
         kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal", f"J_CAN_{side}", f"CANFD_{side}", 93.0, cy_can, rot_deg=90.0, pad_nets={
             "1": f"CAN{side}_HX", "2": f"CAN{side}_LX", "3": "STO_A_IN", "4": "GND", "MP": "GND",
         })
-    kb.place_fp(board, nm, "Connector_USB.pretty", "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
-                "J_USBC", "USB_C_DIAG", 5.8, 42.0, rot_deg=-90.0, pad_nets={
+    # Visible 3D USB-C Receptacle (GCT USB4105 w/ KiCad 10 STEP 3D model, opening flush with West X=0)
+    kb.place_fp(board, nm, "Connector_USB.pretty", "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+                "J_USBC", "USB_C_DIAG", 3.8, 35.2, rot_deg=-90.0, pad_nets={
                     "A1": "GND", "B1": "GND", "A12": "GND", "B12": "GND", "SH": "GND",
                     "A4": "5V", "B4": "5V", "A9": "5V", "B9": "5V",
                     "A5": "USB_CC1", "B5": "USB_CC2", "A6": "USB_DP", "B6": "USB_DP", "A7": "USB_DM", "B7": "USB_DM",
+                    "A8": "NC", "B8": "NC",
                 })
     kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "SOT-23-6",
-                "D_USB_ESD", "USBLC6-2SC6", 13.5, 42.0, pad_nets={"1": "USB_DP", "2": "GND", "3": "USB_DM", "4": "USB_DM", "5": "5V", "6": "USB_DP"})
-    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_CC1", "5.1k", 13.5, 36.2, pad_nets={"1": "USB_CC1", "2": "GND"})
-    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_CC2", "5.1k", 13.5, 38.0, pad_nets={"1": "USB_CC2", "2": "GND"})
+                "D_USB_ESD", "USBLC6-2SC6", 13.5, 35.8, pad_nets={"1": "USB_DP", "2": "GND", "3": "USB_DM", "4": "USB_DM", "5": "5V", "6": "USB_DP"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_CC1", "5.1k", 13.5, 31.4, pad_nets={"1": "USB_CC1", "2": "GND"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_CC2", "5.1k", 13.5, 33.2, pad_nets={"1": "USB_CC2", "2": "GND"})
+
+    # Hybrid Dual-Tier Patient Training Data Storage (16GB eMMC 5.1 + Removable microSD + 2Mbit SPI FRAM)
+    # Removable microSD Push-Push Slot (Hirose DM3AT w/ KiCad 10 STEP 3D model, opening faces West X=0)
+    kb.place_fp(board, nm, "Connector_Card.pretty", "microSD_HC_Hirose_DM3AT-SF-PEJM5",
+                "J_MSD", "MICROSD_CLINIC", 10.4, 49.0, rot_deg=-90.0, pad_nets={
+                    "1": "SD_D2", "2": "SD_D3", "3": "SD_CMD", "4": "3V3_DIG",
+                    "5": "SD_CLK_R", "6": "GND", "7": "SD_D0", "8": "SD_D1",
+                    "9": "SD_CD_N", "10": "GND", "SH": "GND",
+                })
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_SD_CLK", "33R", 22.8, 52.0, pad_nets={"1": "SD_CLK", "2": "SD_CLK_R"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_SD_CMD", "10k", 22.8, 53.8, pad_nets={"1": "3V3_DIG", "2": "SD_CMD"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_SD_CD", "10k", 22.8, 55.6, pad_nets={"1": "3V3_DIG", "2": "SD_CD_N"})
+    kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "SOT-23-6",
+                "D_SD_ESD", "USBLC6-2SC6", 22.2, 39.2, pad_nets={
+                    "1": "SD_D0", "2": "GND", "3": "SD_D1", "4": "SD_D2", "5": "3V3_DIG", "6": "SD_D3",
+                })
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_SD_1", "100nF", 22.8, 43.2, pad_nets={"1": "3V3_DIG", "2": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0805_2012Metric", "C_SD_HOLD", "47uF_HOLD", 22.8, 64.2, pad_nets={"1": "3V3_DIG", "2": "GND"})
+
+    # On-Board Soldered 16GB Industrial eMMC 5.1 (LFBGA-100 10x10mm P0.8mm w/ KiCad 10 STEP 3D model, outer-ring balls!)
+    kb.place_fp(board, nm, "Package_BGA.pretty", "LFBGA-100_10x10mm_Layout10x10_P0.8mm",
+                "U_EMMC", "MTFC16G_eMMC16GB", 35.0, 31.5, pad_nets={
+                    "A1": "GND", "A10": "GND", "K1": "GND", "K10": "GND",
+                    "A3": "3V3_DIG", "A4": "EMMC_VDDI", "K4": "3V3_DIG",
+                    "K6": "EMMC_CLK_R", "K7": "EMMC_CMD", "K8": "EMMC_RST_N",
+                    "A5": "EMMC_D0", "A6": "EMMC_D1", "A7": "EMMC_D2", "A8": "EMMC_D3",
+                })
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_EMMC_CLK", "33R", 42.2, 29.0, pad_nets={"1": "EMMC_CLK", "2": "EMMC_CLK_R"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_EMMC_CMD", "10k", 42.2, 30.8, pad_nets={"1": "3V3_DIG", "2": "EMMC_CMD"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_EMMC_RST", "10k", 42.2, 32.6, pad_nets={"1": "3V3_DIG", "2": "EMMC_RST_N"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_EMMC_I", "100nF", 26.6, 29.5, pad_nets={"1": "EMMC_VDDI", "2": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0603_1608Metric", "C_EMMC_V", "4.7uF", 26.6, 32.5, pad_nets={"1": "3V3_DIG", "2": "GND"})
+
+    # On-Board Soldered 2Mbit SPI FRAM Crash / E-Stop Black-Box (SOIC-8 w/ 3D model)
+    kb.place_fp(board, nm, "Package_SO.pretty", "SOIC-8_3.9x4.9mm_P1.27mm",
+                "U_FRAM", "MB85RS2MT_FRAM", 50.5, 65.5, pad_nets={
+                    "1": "FRAM_CS_N", "2": "FRAM_MISO", "3": "3V3_DIG", "4": "GND",
+                    "5": "FRAM_MOSI", "6": "FRAM_SCK", "7": "3V3_DIG", "8": "3V3_DIG",
+                })
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_FRAM_CS", "10k", 45.2, 65.5, pad_nets={"1": "3V3_DIG", "2": "FRAM_CS_N"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_FRAM", "100nF", 55.8, 65.5, pad_nets={"1": "3V3_DIG", "2": "GND"})
 
     # NW BLE 6.0 module + ISOLATED J_SWD_RF + LDO + U.FL
     kb.place_fp(board, nm, "RF_Module.pretty", "Raytac_MDBT50Q",
@@ -232,6 +277,11 @@ def build_pelvic_hub_8l():
                     "60": "STO_A_IN", "61": "STO_B_IN", "62": "STO_CHG_LOCK", "64": "USB_DP", "65": "USB_DM",
                     "68": "V48_ADC", "69": "SW_PWR_N", "70": "SW_MODE_N", "71": "PWR_KILL",
                     "77": "MCU_LED_STAT", "78": "MCU_LED_FLT", "79": "SW_ARM_N", "80": "BRK_STAT",
+                    "85": "EMMC_CLK", "86": "EMMC_CMD", "87": "EMMC_D0", "88": "EMMC_D1",
+                    "90": "EMMC_D2", "91": "EMMC_D3", "92": "EMMC_RST_N",
+                    "33": "SD_CLK", "34": "SD_CMD", "35": "SD_D0", "36": "SD_D1",
+                    "37": "SD_D2", "38": "SD_D3", "39": "SD_CD_N",
+                    "51": "FRAM_SCK", "52": "FRAM_MISO", "53": "FRAM_MOSI", "54": "FRAM_CS_N",
                 })
     for ref, dx, dy in [("C_H1", -9.8, -5.0), ("C_H2", 9.8, -5.0), ("C_H3", -9.8, 5.0), ("C_H4", 9.8, 5.0)]:
         kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", ref, "100nF", 54.0 + dx, 44.0 + dy, rot_deg=90.0, pad_nets={"1": "3V3_DIG", "2": "GND"})

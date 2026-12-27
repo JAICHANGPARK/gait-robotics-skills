@@ -1,12 +1,12 @@
 {
   "board": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_4l_mainboard.kicad_pcb",
-  "width_mm": 118.0,
-  "height_mm": 64.0,
+  "width_mm": 134.0,
+  "height_mm": 66.0,
   "copper_layers": 4,
-  "footprints": 235,
-  "nets": 169,
-  "tracks": 2470,
-  "vias": 389,
+  "footprints": 248,
+  "nets": 177,
+  "tracks": 2714,
+  "vias": 419,
   "zones": 10,
   "drc": {
     "errors": 0,

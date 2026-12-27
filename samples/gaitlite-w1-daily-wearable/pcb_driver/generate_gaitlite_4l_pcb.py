@@ -26,13 +26,15 @@ import subprocess
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "<workspace-root>/.gemini/antigravity/scratch/tools")
+import os
+_TOOLS_DIR = os.environ.get("KICAD_TOOLS_DIR", str(Path.home() / ".gemini/antigravity/scratch/tools"))
+sys.path.insert(0, _TOOLS_DIR)
 import kicad10_board_builder as kb
 import pcbnew
 
 OUT_DIR = Path("samples/gaitlite-w1-daily-wearable/pcb_driver")
 STEM = "gaitlite_4l_mainboard"
-W, H = 118.0, 64.0
+W, H = 134.0, 66.0
 KELVIN = str(Path.home() / "Applications/Kelvin.app/Contents/MacOS/kelvin")
 
 
@@ -81,7 +83,7 @@ def _write_pro_and_save(board: pcbnew.BOARD, out_dir: Path, stem: str, net_class
             }
         )
     pro_data = {
-        "board": {"design_settings": {"rules": {"min_clearance": 0.10, "min_track_width": 0.13, "min_via_diameter": 0.35, "min_via_annular_width": 0.08, "min_through_hole_diameter": 0.15}}},
+        "board": {"design_settings": {"rules": {"min_clearance": 0.10, "min_hole_clearance": 0.15, "min_track_width": 0.13, "min_via_diameter": 0.35, "min_via_annular_width": 0.08, "min_through_hole_diameter": 0.15}}},
         "net_settings": {
             "classes": classes,
             "meta": {"version": 3},
@@ -115,18 +117,55 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
     # =========================================================================
     # 1. BOARD-EDGE PLUGGABLE CONNECTORS
     # =========================================================================
-    kb.place_fp(board, nm, "Connector_USB.pretty", "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
-                "J_USBC", "USB_C_PD65W", 112.6, 13.5, rot_deg=90.0, pad_nets={
+    # Visible 3D USB-C PD 3.0 65W Receptacle (GCT USB4105 w/ KiCad 10 STEP 3D model, opening flush with East X=134)
+    kb.place_fp(board, nm, "Connector_USB.pretty", "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+                "J_USBC", "USB_C_PD65W", 130.0, 13.5, rot_deg=90.0, pad_nets={
                     "A1": "GND", "B1": "GND", "A12": "GND", "B12": "GND", "SH": "GND",
                     "A4": "VBUS_RAW", "B4": "VBUS_RAW", "A9": "VBUS_RAW", "B9": "VBUS_RAW",
                     "A5": "USB_CC1", "B5": "USB_CC2",
                     "A6": "USB_DP", "B6": "USB_DP", "A7": "USB_DM", "B7": "USB_DM",
                     "A8": "NC", "B8": "NC",
                 })
-    kb.place_fp(board, nm, "Connector_AMASS.pretty", "AMASS_XT30PW-M_1x02_P2.50mm_Horizontal",
-                "J_BAT", "XT30_21V6", 115.2, 39.0, rot_deg=90.0, pad_nets={
+    # Removable microSD Push-Push Slot (Hirose DM3AT w/ KiCad 10 STEP 3D model, opening faces East X=134)
+    kb.place_fp(board, nm, "Connector_Card.pretty", "microSD_HC_Hirose_DM3AT-SF-PEJM5",
+                "J_MSD", "MICROSD_LOG", 122.4, 31.8, rot_deg=90.0, pad_nets={
+                    "1": "NC", "2": "SD_CS_N", "3": "MEM_MOSI", "4": "3V3_DIG",
+                    "5": "MEM_SCK_R", "6": "GND", "7": "MEM_MISO", "8": "NC",
+                    "9": "SD_CD_N", "10": "GND", "SH": "GND",
+                })
+    kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "SOT-23-6",
+                "D_SD_ESD", "USBLC6-2SC6", 118.2, 19.5, pad_nets={
+                    "1": "MEM_SCK_R", "2": "GND", "3": "MEM_MOSI",
+                    "4": "MEM_MISO", "5": "3V3_DIG", "6": "SD_CS_N",
+                })
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_SD_CS", "10k", 113.0, 22.0, pad_nets={"1": "3V3_DIG", "2": "SD_CS_N"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_SD_CD", "10k", 117.0, 22.0, pad_nets={"1": "3V3_DIG", "2": "SD_CD_N"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_SD_1", "100nF", 121.0, 22.0, pad_nets={"1": "3V3_DIG", "2": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0805_2012Metric", "C_SD_HOLD", "47uF_HOLD", 126.0, 21.8, pad_nets={"1": "3V3_DIG", "2": "GND"})
+
+    # Visible 3D 21.6V Battery Input Terminal (Phoenix 2P 5.08mm 24A rated, wired to XT30 pack pigtail)
+    kb.place_fp(board, nm, "TerminalBlock_Phoenix.pretty", "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+                "J_BAT", "BAT_21V6_24A", 126.2, 49.0, rot_deg=90.0, pad_nets={
                     "1": "VBAT_RAW", "2": "GND",
                 })
+
+    # On-Board Soldered 1Gbit (128MB) QSPI/SPI SLC NAND Flash + 2Mbit SPI FRAM (on nRF54L15 bus -> zero FOC jitter!)
+    kb.place_fp(board, nm, "Package_SON.pretty", "WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm",
+                "U_NAND", "W25N01GV_1Gb", 116.5, 44.5, pad_nets={
+                    "1": "NAND_CS_N", "2": "MEM_MISO", "3": "3V3_DIG", "4": "GND",
+                    "5": "MEM_MOSI", "6": "MEM_SCK_R", "7": "3V3_DIG", "8": "3V3_DIG", "9": "GND",
+                })
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_MEM_SCK", "33R", 111.0, 41.0, pad_nets={"1": "MEM_SCK", "2": "MEM_SCK_R"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_NAND_CS", "10k", 111.0, 43.0, pad_nets={"1": "3V3_DIG", "2": "NAND_CS_N"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_NAND", "100nF", 111.0, 45.0, pad_nets={"1": "3V3_DIG", "2": "GND"})
+
+    kb.place_fp(board, nm, "Package_SO.pretty", "SOIC-8_3.9x4.9mm_P1.27mm",
+                "U_FRAM", "MB85RS2MT_FRAM", 116.5, 55.5, pad_nets={
+                    "1": "FRAM_CS_N", "2": "MEM_MISO", "3": "3V3_DIG", "4": "GND",
+                    "5": "MEM_MOSI", "6": "MEM_SCK_R", "7": "3V3_DIG", "8": "3V3_DIG",
+                })
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_FRAM_CS", "10k", 111.0, 54.5, pad_nets={"1": "3V3_DIG", "2": "FRAM_CS_N"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_FRAM", "100nF", 111.0, 56.5, pad_nets={"1": "3V3_DIG", "2": "GND"})
     kb.place_fp(board, nm, "TerminalBlock_Phoenix.pretty", "TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",
                 "J_MOT_L", "HIP_L_UVW", 22.0, 57.5, rot_deg=180.0, pad_nets={
                     "1": "ML_U", "2": "ML_V", "3": "ML_W",
@@ -179,11 +218,13 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
                 "J_ANT", "U.FL_ANT", 4.6, 20.0, pad_nets={"1": "RF_50", "2": "GND"})
 
     # =========================================================================
-    # 2. BLE 6.0 MODULE (NORA-B206-10B / nRF54L15) — NW Corner + ISOLATED J_SWD_RF
+    # 2. BLE 6.0 MODULE (NORA-B206-10B / nRF54L15) — NW Corner + ISOLATED J_SWD_RF + DEDICATED STORAGE SPI BUS
     # =========================================================================
     kb.place_fp(board, nm, "RF_Module.pretty", "Raytac_MDBT50Q",
                 "U_RF", "NORA-B206-10B", 15.0, 12.6, pad_nets={
                     "1": "GND", "2": "GND", "15": "GND", "16": "GND", "30": "GND",
+                    "3": "MEM_SCK", "4": "MEM_MOSI", "5": "MEM_MISO",
+                    "6": "NAND_CS_N", "7": "FRAM_CS_N", "8": "SD_CS_N", "9": "SD_CD_N",
                     "28": "3V3_RF", "29": "3V3_RF",
                     "18": "BLE_TX_RF", "19": "BLE_RX_RF", "20": "BLE_RTS", "21": "BLE_CTS",
                     "23": "RF_NRST", "24": "RF_SWDIO", "25": "RF_SWCLK", "22": "RF_50",
@@ -655,15 +696,15 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
     # =========================================================================
     # Rev 3.3: Hardware-Autonomous 21.6 V Active Regen Brake Chopper (26.5 V ON / 25.5 V OFF)
     kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "TDSON-8-1",
-                "Q_BRK", "40V_NMOS", 112.4, 30.2, pad_nets={"1": "GND", "2": "GND", "3": "GND", "4": "BRK_G", "5": "BRK_SW"})
+                "Q_BRK", "40V_NMOS", 104.5, 36.2, pad_nets={"1": "GND", "2": "GND", "3": "GND", "4": "BRK_G", "5": "BRK_SW"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_2512_6332Metric",
                 "R_BRK_DUMP", "2.2R_5W", 90.0, 58.8, rot_deg=90.0, pad_nets={"1": "VBAT_21V6", "2": "BRK_SW"})
     kb.place_fp(board, nm, "Diode_SMD.pretty", "D_SOD-123",
                 "D_BRK_FW", "SS34", 94.8, 58.8, rot_deg=90.0, pad_nets={"1": "VBAT_21V6", "2": "BRK_SW"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric",
-                "R_BRK_G", "10R", 110.2, 26.2, pad_nets={"1": "BRK_DRV", "2": "BRK_G"})
+                "R_BRK_G", "10R", 102.5, 32.8, pad_nets={"1": "BRK_DRV", "2": "BRK_G"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric",
-                "R_BRK_GS", "10k", 114.2, 26.2, pad_nets={"1": "BRK_G", "2": "GND"})
+                "R_BRK_GS", "10k", 106.5, 32.8, pad_nets={"1": "BRK_G", "2": "GND"})
     kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "SOT-23-5",
                 "U_BRK_CMP", "TLV3201", 73.6, 48.0, pad_nets={"1": "BRK_DRV", "2": "GND", "3": "BRK_SNS", "4": "BRK_REF", "5": "5V"})
     kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "SOT-23",
@@ -692,7 +733,7 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
                     f"C_SNUB_{ph}", "1nF_50V", x, y + 2.0, pad_nets={"1": f"SNUB_{ph}", "2": "GND"})
 
     # 3 Asymmetric Global Optical SMT Fiducials (1.0mm ENIG Cu / 2.0mm mask opening)
-    for fref, fx, fy in [("FID1", 6.2, 8.2), ("FID2", 112.6, 56.6), ("FID3", 6.2, 55.4)]:
+    for fref, fx, fy in [("FID1", 6.2, 8.2), ("FID2", W - 7.4, H - 7.4), ("FID3", 6.2, 55.4)]:
         kb.place_fp(board, nm, "Fiducial.pretty", "Fiducial_1mm_Mask2mm",
                     fref, "FID_1MM", fx, fy, pad_nets={})
 
@@ -729,7 +770,7 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
             kb.add_via(board, nm, vx, H - 1.1, "GND", 0.42, 0.22)
     for vy in range(8, int(H) - 6, 4):
         kb.add_via(board, nm, 1.1, vy, "GND", 0.42, 0.22)
-        if not (9.0 <= vy <= 20.0) and not (34.0 <= vy <= 44.0):
+        if not (8.5 <= vy <= 20.5) and not (23.5 <= vy <= 40.5) and not (44.0 <= vy <= 58.0):
             kb.add_via(board, nm, W - 1.1, vy, "GND", 0.42, 0.22)
 
     kb.apply_apple_finish_and_hygiene(board)
