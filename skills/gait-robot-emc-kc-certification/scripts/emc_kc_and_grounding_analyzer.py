@@ -203,6 +203,316 @@ def audit_pcb_emc(pcb_path: Path) -> Dict[str, Any]:
     }
 
 
+def evaluate_modular_approval(
+    module_certified: bool = True,
+    antenna_type: str = "pcb_trace",
+    certified_antenna_type: str = "pcb_trace",
+    antenna_gain_dbi: float = 2.0,
+    certified_max_gain_dbi: float = 2.5,
+    connector_type: str = "integrated_pcb",
+    co_located_tx: bool = False,
+    host_has_motor_pwm: bool = True,
+) -> Dict[str, Any]:
+    """Evaluate KC/FCC/CE RED/TELEC/SRRC modular radio approval reuse rules."""
+    violations: List[str] = []
+    required_host_tests: List[str] = []
+    connector_ok = connector_type != "sma_standard"
+
+    if not module_certified:
+        violations.append("UNREGISTERED_MODULE: Full intentional radiator certification required in all 5 regions.")
+        required_host_tests.extend(["Full RF conducted/radiated spurious & TX power test (KC/FCC/RED/TELEC/SRRC)"])
+
+    if not connector_ok:
+        violations.append(
+            "FCC_15_203_CONNECTOR_VIOLATION: Standard SMA allows arbitrary user antennas; use RP-SMA or internal U.FL/PCB."
+        )
+
+    if antenna_type != certified_antenna_type:
+        violations.append(
+            f"ANTENNA_TYPE_MISMATCH: '{antenna_type}' != certified '{certified_antenna_type}' (invalidates modular reuse)."
+        )
+        required_host_tests.append("Antenna-change C2PC / KC KS X 3126 / TELEC re-evaluation")
+
+    if antenna_gain_dbi > certified_max_gain_dbi:
+        violations.append(
+            f"ANTENNA_GAIN_EXCEEDED: {antenna_gain_dbi:.2f} dBi > certified max {certified_max_gain_dbi:.2f} dBi."
+        )
+        required_host_tests.append("Spurious/EIRP re-test and C2PC / Giteki re-filing")
+
+    if co_located_tx:
+        required_host_tests.append("Simultaneous TX intermodulation (IMD) & multi-transmitter SAR summation")
+
+    if host_has_motor_pwm:
+        required_host_tests.append("Host EMC Class B (KS C 9832 / CISPR 11) + IEC 60601-1-2 with active radio streaming")
+
+    modular_reuse_valid = module_certified and connector_ok and (antenna_type == certified_antenna_type) and (antenna_gain_dbi <= certified_max_gain_dbi)
+
+    return {
+        "modular_reuse_valid": modular_reuse_valid,
+        "fcc_15_203_connector_ok": connector_ok,
+        "antenna_type": antenna_type,
+        "certified_antenna_type": certified_antenna_type,
+        "antenna_gain_dbi": antenna_gain_dbi,
+        "certified_max_gain_dbi": certified_max_gain_dbi,
+        "connector_type": connector_type,
+        "co_located_tx": co_located_tx,
+        "violations": violations,
+        "required_host_tests": required_host_tests,
+        "per_region_actions": {
+            "KC_Korea": "Host KS C 9832/60601-1-2 active-radio EMC + KC label reference" if modular_reuse_valid else "Full KC KS X 3126 RF re-test required",
+            "FCC_USA": "Host Part 15B sDoC + 'Contains FCC ID' label" if modular_reuse_valid else "FCC C2PC or new Grant (Part 15.247) required",
+            "CE_EU": "RED Art 3.1b EMC + Art 3.2 spot-check assessment on final host" if modular_reuse_valid else "Full EN 300 328 / EN 301 489-17 NB test required",
+            "TELEC_Japan": "Host Giteki mark reference & antenna gain record" if modular_reuse_valid else "Full ARIB STD-T66 re-test required",
+            "SRRC_China": "Final host YY 9706.102 lab test + CMIIT ID ref" if modular_reuse_valid else "Full SRRC RF re-certification required",
+        },
+    }
+
+
+def evaluate_wearable_sar_mpe(
+    band_ghz: float = 2.45,
+    tx_power_dbm: float = 8.0,
+    antenna_gain_dbi: float = 2.0,
+    duty_cycle_0_1: float = 1.0,
+    separation_mm: float = 10.0,
+    co_tx_band_ghz: Optional[float] = None,
+    co_tx_power_dbm: Optional[float] = None,
+    co_tx_gain_dbi: float = 2.0,
+    co_tx_duty_cycle: float = 1.0,
+) -> Dict[str, Any]:
+    """Analytical wearable SAR/MPE exclusion check (FCC KDB 447498, EU EN 62479, KC RRA).
+
+    NOTE: Analytical exclusion pre-check only — does NOT replace accredited phantom SAR testing.
+    """
+    duty = max(1e-4, min(1.0, float(duty_cycle_0_1)))
+    d_eff = max(float(separation_mm), 5.0)
+    p_cond_avg_mw = (10.0 ** (tx_power_dbm / 10.0)) * duty
+    p_eirp_avg_mw = (10.0 ** ((tx_power_dbm + antenna_gain_dbi) / 10.0)) * duty
+
+    # FCC KDB 447498 D01 1-g body-worn SAR exclusion (<= 50 mm): (P_mw / d_mm) * sqrt(f_ghz) <= 3.0
+    fcc_metric = (p_cond_avg_mw / d_eff) * math.sqrt(band_ghz)
+    fcc_sar_exempt = fcc_metric <= 3.0
+    fcc_max_exempt_power_mw = (3.0 * d_eff) / math.sqrt(band_ghz)
+    fcc_max_exempt_tx_dbm = 10.0 * math.log10(max(1e-9, fcc_max_exempt_power_mw / duty))
+    min_exempt_sep_mm = max(5.0, (p_cond_avg_mw * math.sqrt(band_ghz)) / 3.0)
+
+    # EU EN 62479 / ICNIRP low-power exclusion: average EIRP <= 20 mW (13 dBm)
+    ce_sar_exempt = p_eirp_avg_mw <= 20.0
+    ce_max_exempt_tx_dbm = 10.0 * math.log10(max(1e-9, 20.0 / duty)) - antenna_gain_dbi
+
+    # Korea KC RRA low-power SAR exclusion (body <= 20 mm): average conducted <= 20 mW
+    kc_sar_exempt = p_cond_avg_mw <= 20.0
+    kc_max_exempt_tx_dbm = 10.0 * math.log10(max(1e-9, 20.0 / duty))
+
+    # Simultaneous TX collocation check (e.g. BLE + Wi-Fi)
+    co_metric = 0.0
+    combined_sar_ratio = fcc_metric / 3.0
+    simultaneous_sar_exempt = True
+    co_info: Optional[Dict[str, Any]] = None
+    if co_tx_band_ghz is not None and co_tx_power_dbm is not None:
+        co_duty = max(1e-4, min(1.0, float(co_tx_duty_cycle)))
+        co_p_mw = (10.0 ** (co_tx_power_dbm / 10.0)) * co_duty
+        co_eirp_mw = (10.0 ** ((co_tx_power_dbm + co_tx_gain_dbi) / 10.0)) * co_duty
+        co_metric = (co_p_mw / d_eff) * math.sqrt(co_tx_band_ghz)
+        combined_sar_ratio = (fcc_metric / 3.0) + (co_metric / 3.0)
+        simultaneous_sar_exempt = combined_sar_ratio <= 1.0
+        co_info = {
+            "co_tx_band_ghz": co_tx_band_ghz,
+            "co_tx_power_dbm": co_tx_power_dbm,
+            "co_tx_p_cond_avg_mw": round(co_p_mw, 2),
+            "co_tx_eirp_avg_mw": round(co_eirp_mw, 2),
+            "co_tx_fcc_metric": round(co_metric, 3),
+        }
+
+    # MPE at 20 cm [mW/cm^2] (FCC 1.0 mW/cm^2 limit for 1.5-100 GHz)
+    mpe_20cm_mw_cm2 = p_eirp_avg_mw / (4.0 * math.pi * (20.0 ** 2))
+
+    strictest_tx_dbm = min(fcc_max_exempt_tx_dbm, ce_max_exempt_tx_dbm, kc_max_exempt_tx_dbm)
+    recommended_backoff_db = max(0.0, round(tx_power_dbm - strictest_tx_dbm, 2))
+    all_exempt = fcc_sar_exempt and ce_sar_exempt and kc_sar_exempt and simultaneous_sar_exempt
+
+    return {
+        "analysis_type": "analytical_precheck_not_fullwave_sar",
+        "band_ghz": band_ghz,
+        "tx_power_dbm": tx_power_dbm,
+        "antenna_gain_dbi": antenna_gain_dbi,
+        "duty_cycle_0_1": duty,
+        "separation_mm": separation_mm,
+        "d_eff_mm": d_eff,
+        "p_cond_avg_mw": round(p_cond_avg_mw, 2),
+        "p_eirp_avg_mw": round(p_eirp_avg_mw, 2),
+        "fcc_kdb447498_metric": round(fcc_metric, 3),
+        "fcc_kdb447498_limit": 3.0,
+        "fcc_sar_exempt": fcc_sar_exempt,
+        "fcc_max_exempt_tx_dbm": round(fcc_max_exempt_tx_dbm, 2),
+        "min_exempt_separation_mm": round(min_exempt_sep_mm, 1),
+        "ce_en62479_sar_exempt": ce_sar_exempt,
+        "kc_rra_sar_exempt": kc_sar_exempt,
+        "combined_sar_ratio": round(combined_sar_ratio, 3),
+        "simultaneous_sar_exempt": simultaneous_sar_exempt,
+        "co_located_tx": co_info,
+        "mpe_20cm_mw_cm2": round(mpe_20cm_mw_cm2, 5),
+        "mpe_20cm_ok": mpe_20cm_mw_cm2 <= 1.0,
+        "recommended_tx_backoff_db": recommended_backoff_db,
+        "all_regions_sar_exempt": all_exempt,
+    }
+
+
+def _extract_keepout_bboxes(txt: str) -> List[tuple[float, float, float, float]]:
+    bboxes: List[tuple[float, float, float, float]] = []
+    idx = 0
+    while True:
+        pos = txt.find("(keepout", idx)
+        if pos < 0:
+            break
+        # Find enclosing (zone ...) block or scan forward for (pts ...)
+        pts_pos = txt.find("(pts", pos)
+        if pts_pos > 0 and pts_pos - pos < 1500:
+            end_pos = txt.find(")", pts_pos)
+            # Match balanced parens for pts
+            depth = 0
+            p_end = pts_pos
+            for j in range(pts_pos, min(len(txt), pts_pos + 2000)):
+                if txt[j] == "(":
+                    depth += 1
+                elif txt[j] == ")":
+                    depth -= 1
+                    if depth == 0:
+                        p_end = j + 1
+                        break
+            seg = txt[pts_pos:max(p_end, end_pos + 1)]
+            coords = [(float(x), float(y)) for x, y in re.findall(r"\(xy\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\)", seg)]
+            if len(coords) >= 3:
+                xs = [c[0] for c in coords]
+                ys = [c[1] for c in coords]
+                bboxes.append((min(xs), min(ys), max(xs), max(ys)))
+        idx = pos + 8
+    return bboxes
+
+
+def audit_pcb_rf_certification(pcb_path: Path, max_freq_ghz: float = 2.45) -> Dict[str, Any]:
+    """Audit a real `.kicad_pcb` file specifically for BLE/Wi-Fi radio-certification readiness."""
+    txt = pcb_path.read_text(encoding="utf-8", errors="ignore")
+    refs = set(re.findall(r'\(property\s+"Reference"\s+"([^"]+)"', txt))
+    vals = set(re.findall(r'\(property\s+"Value"\s+"([^"]+)"', txt))
+    net_map = {
+        int(nid): name
+        for nid, name in re.findall(r'\(net\s+(\d+)\s+"([^"]*)"\)', txt)
+    }
+
+    # 1. RF keepout presence & zero non-GND copper intrusion
+    bboxes = _extract_keepout_bboxes(txt)
+    has_keepout = "(keepout" in txt
+    intruding_traces = 0
+    rf_segments_by_net: Dict[str, List[tuple[float, float, float, float]]] = {}
+    seg_pat = re.compile(
+        r'\(segment\s+\(start\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\)\s+'
+        r'\(end\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\)'
+        r'.*?\(net\s+(\d+)\)',
+        re.S,
+    )
+    for m in seg_pat.finditer(txt):
+        x1, y1, x2, y2, nid_s = m.groups()
+        fx1, fy1, fx2, fy2 = float(x1), float(y1), float(x2), float(y2)
+        nname = net_map.get(int(nid_s), "")
+        nu = nname.upper()
+        if any(k in nu for k in ("RF", "ANT", "WIFI", "BLE_RF")):
+            rf_segments_by_net.setdefault(nname, []).append((fx1, fy1, fx2, fy2))
+        if nu != "GND":
+            mx, my = 0.5 * (fx1 + fx2), 0.5 * (fy1 + fy2)
+            for bx0, by0, bx1, by1 in bboxes:
+                if (bx0 < fx1 < bx1 and by0 < fy1 < by1) or (bx0 < fx2 < bx1 and by0 < fy2 < by1) or (bx0 < mx < bx1 and by0 < my < by1):
+                    intruding_traces += 1
+                    break
+
+    # 2. Frequency-aware lambda/20 GND via fence pitch
+    lambda_g_mm = (299.8 / (max_freq_ghz * math.sqrt(4.3)))
+    lambda_20_mm = lambda_g_mm / 20.0
+    via_coords = [
+        (float(x), float(y))
+        for x, y in re.findall(r'\(via\b.*?\(at\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\)', txt, re.S)
+    ]
+    n_vias = max(len(via_coords), txt.count("(via\n") + txt.count("(via "))
+    median_pitch_mm: Optional[float] = None
+    max_allowed_pitch = 1.6 if max_freq_ghz >= 4.9 else 4.0
+    if len(via_coords) >= 8:
+        nn_dists: List[float] = []
+        for i, (vx, vy) in enumerate(via_coords):
+            best = 1e9
+            for j, (ux, uy) in enumerate(via_coords):
+                if i == j:
+                    continue
+                d = math.hypot(vx - ux, vy - uy)
+                if d > 0.05 and d < best:
+                    best = d
+            if best < 1e8:
+                nn_dists.append(best)
+        if nn_dists:
+            nn_dists.sort()
+            median_pitch_mm = nn_dists[len(nn_dists) // 2]
+    via_fence_ok = n_vias >= 20 and (median_pitch_mm is None or median_pitch_mm <= max_allowed_pitch)
+
+    # 3. RF harmonic filter / pi-match, test port, and shield can / certified module
+    has_harmonic_or_match = any(
+        any(r.upper().startswith(p) for p in ("FL_RF", "LPF", "BPF", "L_RF", "C_RF", "MATCH", "PI_RF"))
+        for r in refs
+    )
+    has_test_port = any(
+        any(r.upper().startswith(p) for p in ("J_SWF", "J_RF_TEST", "J_UFL", "J_ANT", "TP_RF", "J_DTM"))
+        for r in refs
+    )
+    all_tokens = " ".join(sorted(refs | vals)).upper()
+    has_shield_or_mod = any(k in all_tokens for k in ("NORA", "ESP32", "WROOM", "MDBT", "BL54", "SH_RF", "SHIELD", "CAN_RF"))
+
+    # 4. 90-degree bend check on explicit RF nets
+    sharp_90_bends = 0
+    for segs in rf_segments_by_net.values():
+        for i in range(len(segs)):
+            ax1, ay1, ax2, ay2 = segs[i]
+            v1x, v1y = ax2 - ax1, ay2 - ay1
+            l1 = math.hypot(v1x, v1y)
+            if l1 < 0.3:
+                continue
+            for j in range(i + 1, len(segs)):
+                bx1, by1, bx2, by2 = segs[j]
+                v2x, v2y = bx2 - bx1, by2 - by1
+                l2 = math.hypot(v2x, v2y)
+                if l2 < 0.3:
+                    continue
+                shared = (
+                    math.hypot(ax2 - bx1, ay2 - by1) < 0.02
+                    or math.hypot(ax2 - bx2, ay2 - by2) < 0.02
+                    or math.hypot(ax1 - bx1, ay1 - by1) < 0.02
+                    or math.hypot(ax1 - bx2, ay1 - by2) < 0.02
+                )
+                if shared:
+                    cos_t = abs((v1x * v2x + v1y * v2y) / (l1 * l2))
+                    if cos_t < 0.15:
+                        sharp_90_bends += 1
+
+    checks: Dict[str, bool] = {
+        "rf_keepout_present": has_keepout,
+        "rf_keepout_no_trace_intrusion": intruding_traces == 0,
+        "rf_via_fence_pitch_ok": via_fence_ok,
+        "rf_harmonic_or_pi_match_present": has_harmonic_or_match,
+        "rf_test_port_present": has_test_port,
+        "rf_shield_or_certified_module_present": has_shield_or_mod,
+        "rf_90deg_bend_free": sharp_90_bends == 0,
+    }
+    return {
+        "board": str(pcb_path),
+        "max_freq_ghz": max_freq_ghz,
+        "lambda_20_mm": round(lambda_20_mm, 2),
+        "max_allowed_via_pitch_mm": max_allowed_pitch,
+        "via_count": n_vias,
+        "median_via_pitch_mm": round(median_pitch_mm, 2) if median_pitch_mm is not None else None,
+        "intruding_traces_in_keepout": intruding_traces,
+        "sharp_90deg_rf_bends": sharp_90_bends,
+        "checks": checks,
+        "failed_checks": [k for k, v in checks.items() if not v],
+        "rf_cert_ready": all(checks.values()),
+    }
+
+
 def run_demo() -> Dict[str, Any]:
     return {
         "global_standards_count": len(GLOBAL_STANDARDS),
@@ -213,6 +523,28 @@ def run_demo() -> Dict[str, Any]:
             "industrial_4n7_240V_60Hz": analyze_y_cap_leakage(4.7, 240.0, 60.0),
         },
         "grounding_and_shield": analyze_grounding_and_shield(),
+        "modular_approval_compare": {
+            "compliant_integrated_pcb": evaluate_modular_approval(),
+            "noncompliant_sma_high_gain": evaluate_modular_approval(
+                antenna_type="external_whip",
+                certified_antenna_type="pcb_trace",
+                antenna_gain_dbi=5.0,
+                certified_max_gain_dbi=2.5,
+                connector_type="sma_standard",
+            ),
+        },
+        "wearable_sar_compare": {
+            "ble_8dbm_10mm": evaluate_wearable_sar_mpe(band_ghz=2.45, tx_power_dbm=8.0, antenna_gain_dbi=2.0, separation_mm=10.0),
+            "wifi_20dbm_10mm": evaluate_wearable_sar_mpe(band_ghz=2.45, tx_power_dbm=20.0, antenna_gain_dbi=2.0, separation_mm=10.0),
+            "wifi_ble_collocated": evaluate_wearable_sar_mpe(
+                band_ghz=5.5,
+                tx_power_dbm=14.0,
+                antenna_gain_dbi=2.0,
+                separation_mm=12.0,
+                co_tx_band_ghz=2.45,
+                co_tx_power_dbm=8.0,
+            ),
+        },
         "immunity_matrix": IMMUNITY_MATRIX,
     }
 
@@ -221,9 +553,15 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="Global EMC / Korea KC & Medical Grounding Analyzer")
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--pcb", type=Path, help="Audit a real .kicad_pcb file directly")
+    ap.add_argument("--rf-cert", action="store_true", help="Run BLE/Wi-Fi RF certification .kicad_pcb audit (requires --pcb)")
+    ap.add_argument("--max-freq-ghz", type=float, default=2.45, help="Max RF operating frequency in GHz (e.g. 2.45 or 5.8)")
     args = ap.parse_args(argv)
 
     if args.pcb:
+        if args.rf_cert:
+            rep = audit_pcb_rf_certification(args.pcb, max_freq_ghz=args.max_freq_ghz)
+            print(json.dumps(rep, indent=2, ensure_ascii=False))
+            return 0 if rep["rf_cert_ready"] else 1
         rep = audit_pcb_emc(args.pcb)
         print(json.dumps(rep, indent=2, ensure_ascii=False))
         return 0 if rep["emc_ready"] else 1

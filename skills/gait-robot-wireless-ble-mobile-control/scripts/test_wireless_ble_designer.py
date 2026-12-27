@@ -106,6 +106,40 @@ class TestWirelessBleDesigner(unittest.TestCase):
             self.assertIn("GAIT_MODE_SAFE_HOLD", hdr)
             self.assertIn("#define GAIT_BLE_SCI_SAFE_HOLD    1U", hdr)
 
+    def test_rf_cert_modular_connector_and_sar_backoff_gates(self) -> None:
+        bad_sma = wb.compute_wireless_design("complete_sci_12dof", soc="nrf54l15", connector_type="sma_standard")
+        self.assertFalse(bad_sma.modular_approval_ok)
+        self.assertFalse(bad_sma.all_checks_ok)
+        self.assertTrue(any("15.203" in w for w in bad_sma.warnings))
+
+        bad_gain = wb.compute_wireless_design("complete_sci_12dof", soc="nrf54l15", antenna_gain_dbi=6.0)
+        self.assertFalse(bad_gain.modular_approval_ok)
+        self.assertFalse(bad_gain.all_checks_ok)
+
+        wifi_high = wb.compute_wireless_design(
+            "complete_sci_12dof", soc="esp32_c5", wifi=True, body_separation_mm=10.0, tx_power_override_dbm=20.0
+        )
+        self.assertFalse(wifi_high.sar_exempt_all_regions)
+        self.assertGreater(wifi_high.sar_recommended_tx_backoff_db, 6.0)
+        self.assertEqual(wifi_high.max_rf_freq_ghz, 5.8)
+        self.assertLessEqual(wifi_high.rf_via_fence_max_band_mm, 1.3)
+
+    def test_exported_schematic_and_bom_include_harmonic_filter_swf_and_dtm(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sp = wb.compute_wireless_design("complete_sci_12dof", soc="esp32_c5", wifi=True)
+            wb.export_wireless_package(sp, tmp)
+            root = Path(tmp)
+            sch = (root / "wireless_ble_module.kicad_sch").read_text(encoding="utf-8")
+            self.assertEqual(sch.count("("), sch.count(")"))
+            self.assertIn("FL_RF", sch)
+            self.assertIn("J_SWF", sch)
+            self.assertIn("J_DTM", sch)
+            self.assertIn("SH_RF", sch)
+            with (root / "wireless_bom.csv").open(encoding="utf-8") as fh:
+                refs = {r["Ref"] for r in csv.DictReader(fh)}
+            for req in ("FL_RF", "J_SWF", "R_RF_JMP", "J_DTM", "SH_RF"):
+                self.assertIn(req, refs)
+
 
 if __name__ == "__main__":
     unittest.main()

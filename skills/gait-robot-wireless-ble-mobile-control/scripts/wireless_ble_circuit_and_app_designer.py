@@ -312,6 +312,20 @@ class WirelessDesignSpec:
     link_ok: bool
     all_checks_ok: bool
     warnings: list[str]
+    max_rf_freq_ghz: float = 2.45
+    rf_harmonic_2nd_ghz: float = 4.9
+    rf_harmonic_3rd_ghz: float = 7.35
+    harmonic_filter_mpn: str = "Johanson 2450LP14A100 (2.4GHz LPF, >30dB 2nd/3rd harm)"
+    rf_via_fence_max_band_mm: float = 2.5
+    crystal_ppm_max: float = 10.0
+    rf_connector_type: str = "integrated_pcb"
+    modular_approval_ok: bool = True
+    sar_body_separation_mm: float = 15.0
+    sar_fcc_exclusion_metric: float = 0.0
+    sar_exempt_all_regions: bool = True
+    sar_recommended_tx_backoff_db: float = 0.0
+    rf_test_port_included: bool = True
+    dtm_test_header_included: bool = True
 
 
 def compute_wireless_design(
@@ -323,6 +337,10 @@ def compute_wireless_design(
     regulator_ma: float | None = None,
     er: float = 4.2,
     h_mm: float = 0.21,
+    body_separation_mm: float = 15.0,
+    antenna_gain_dbi: float | None = None,
+    connector_type: str = "auto",
+    tx_power_override_dbm: float | None = None,
 ) -> WirelessDesignSpec:
     if profile not in ROBOT_PROFILES:
         raise ValueError(f"Unknown profile: {profile}")
@@ -387,10 +405,44 @@ def compute_wireless_design(
         g_tx_dbi = 1.0
 
     g_rx_dbi = 0.0  # typical smartphone antenna
-    pt_dbm = min(chip["tx_max_dbm"], 3.0 if not wifi_eff else 10.0)
+    if antenna_gain_dbi is not None:
+        g_tx_dbi = float(antenna_gain_dbi)
+    pt_dbm = (
+        float(tx_power_override_dbm)
+        if tx_power_override_dbm is not None
+        else min(chip["tx_max_dbm"], 3.0 if not wifi_eff else 10.0)
+    )
     pr_dbm = pt_dbm + g_tx_dbi + g_rx_dbi - fspl_db - body_loss_db - enc_loss_db
     link_margin_db = pr_dbm - chip["rx_sens_dbm"]
     link_ok = link_margin_db >= 15.0
+
+    # Radio-certification fields (v1.43.0)
+    max_rf_freq_ghz = 5.8 if (soc_key == "esp32_c5" and wifi_eff) else 2.45
+    harm_2nd = round(max_rf_freq_ghz * 2.0, 2)
+    harm_3rd = round(max_rf_freq_ghz * 3.0, 2)
+    harmonic_filter_mpn = (
+        "TDK DEA165950LT-5040A1 (2.4/5GHz Dual-Band LPF)"
+        if max_rf_freq_ghz > 3.0
+        else "Johanson 2450LP14A100 (2.4GHz LPF, >30dB 2nd/3rd harm)"
+    )
+    rf_via_fence_max_band_mm = 1.25 if max_rf_freq_ghz > 3.0 else pitch_enforced_mm
+    rf_conn = (
+        ("rp_sma" if ant_mode == "ufl_external" else "integrated_pcb")
+        if connector_type == "auto"
+        else connector_type
+    )
+    modular_ok = (rf_conn != "sma_standard") and (g_tx_dbi <= 2.5)
+
+    # Analytical body-worn SAR exclusion pre-check (FCC KDB 447498, EU EN 62479, KC RRA)
+    d_eff = max(float(body_separation_mm), 5.0)
+    p_cond_mw = 10.0 ** (pt_dbm / 10.0)
+    p_eirp_mw = 10.0 ** ((pt_dbm + g_tx_dbi) / 10.0)
+    fcc_metric = (p_cond_mw / d_eff) * math.sqrt(max_rf_freq_ghz)
+    fcc_max_dbm = 10.0 * math.log10(max(1e-9, (3.0 * d_eff) / math.sqrt(max_rf_freq_ghz)))
+    ce_max_dbm = 10.0 * math.log10(20.0) - g_tx_dbi
+    kc_max_dbm = 10.0 * math.log10(20.0)
+    sar_exempt = (fcc_metric <= 3.0) and (p_eirp_mw <= 20.0) and (p_cond_mw <= 20.0)
+    sar_backoff_db = max(0.0, round(pt_dbm - min(fcc_max_dbm, ce_max_dbm, kc_max_dbm), 2))
 
     warnings: list[str] = []
     if not reg_ok:
@@ -406,6 +458,19 @@ def compute_wireless_design(
         warnings.append(
             f"RF link margin {link_margin_db:.1f} dB < 15 dB inside '{enc}' with '{ant_mode}'; "
             "switch to ufl_external antenna or add a PC/ABS RF radome."
+        )
+    if rf_conn == "sma_standard":
+        warnings.append(
+            "FCC 15.203 violation: standard SMA connector invalidates modular approval; use RP-SMA or internal U.FL/PCB."
+        )
+    if g_tx_dbi > 2.5:
+        warnings.append(
+            f"Antenna gain {g_tx_dbi:.1f} dBi exceeds 2.5 dBi modular grant limit; C2PC / KC KS X 3126 re-test required."
+        )
+    if not sar_exempt:
+        warnings.append(
+            f"Body-worn SAR exclusion exceeded (metric={fcc_metric:.2f}, EIRP={p_eirp_mw:.1f} mW @ {d_eff:.0f} mm); "
+            f"back off TX power by {sar_backoff_db:.2f} dB or perform accredited SAR phantom testing."
         )
 
     return WirelessDesignSpec(
@@ -438,8 +503,22 @@ def compute_wireless_design(
         enclosure_loss_db=enc_loss_db,
         link_margin_db=round(link_margin_db, 1),
         link_ok=link_ok,
-        all_checks_ok=(reg_ok and brownout_ok and link_ok),
+        all_checks_ok=(reg_ok and brownout_ok and link_ok and modular_ok and sar_exempt),
         warnings=warnings,
+        max_rf_freq_ghz=max_rf_freq_ghz,
+        rf_harmonic_2nd_ghz=harm_2nd,
+        rf_harmonic_3rd_ghz=harm_3rd,
+        harmonic_filter_mpn=harmonic_filter_mpn,
+        rf_via_fence_max_band_mm=rf_via_fence_max_band_mm,
+        crystal_ppm_max=10.0,
+        rf_connector_type=rf_conn,
+        modular_approval_ok=modular_ok,
+        sar_body_separation_mm=d_eff,
+        sar_fcc_exclusion_metric=round(fcc_metric, 3),
+        sar_exempt_all_regions=sar_exempt,
+        sar_recommended_tx_backoff_db=sar_backoff_db,
+        rf_test_port_included=True,
+        dtm_test_header_included=True,
     )
 
 
@@ -453,6 +532,7 @@ def _generate_kicad_sch(spec: WirelessDesignSpec) -> str:
         ("B4_XTAL", f"Y1 32MHz ({spec.crystal_32m_c1_c2_pf:.1f}pF) / Y2 32.768kHz ({spec.crystal_32k_c1_c2_pf:.1f}pF)", 30, 105, 95, 36),
         ("B5_BRIDGE", "CRC-16 UART/SPI Safety Bridge -> STM32G474 (Layer-2 Isolated)", 145, 115, 125, 44),
         ("B6_DBG_ESD", "SWD/USB-C + TVS ESD + Strapping Guard", 290, 105, 100, 42),
+        ("B7_RF_CERT_TEST", f"FL_RF LPF + J_SWF MM8130 + 0R Jmp + J_DTM UART + SH_RF Shield + +/-{spec.crystal_ppm_max:.0f}ppm XTAL", 30, 165, 360, 32),
     ]
     lines = [
         "(kicad_sch",
@@ -698,9 +778,14 @@ def _generate_bom_rows(spec: WirelessDesignSpec) -> list[dict[str, str]]:
         {"Ref": "C3,C4", "Qty": "2", "Part": f"{spec.crystal_32k_c1_c2_pf:.1f}pF C0G 5%", "Role": "32.768 kHz RTC Load Caps"},
         {"Ref": "MATCH", "Qty": "3", "Part": "C-L-C 0402 RF Pi-Match (DNP/Tune)", "Role": "50 ohm Antenna Tuning"},
         {"Ref": "D_ESD", "Qty": "2", "Part": "USBLC6-2SC6 / PESD5V0", "Role": "USB/SWD/Button ESD Protection"},
+        {"Ref": "FL_RF", "Qty": "1", "Part": spec.harmonic_filter_mpn, "Role": f"Suppress {spec.rf_harmonic_2nd_ghz:.1f}/{spec.rf_harmonic_3rd_ghz:.1f} GHz Harmonics"},
+        {"Ref": "J_SWF", "Qty": "1", "Part": "Murata MM8130-2600 (SWF)", "Role": "Conducted RF Lab Test Port (KC/FCC/RED)"},
+        {"Ref": "R_RF_JMP", "Qty": "1", "Part": "0 ohm 0402 Jumper", "Role": "Select Antenna vs J_SWF Conducted Test"},
+        {"Ref": "J_DTM", "Qty": "1", "Part": "4-pin 1.27mm UART Header", "Role": "Bluetooth DTM / ESP32 RF Test Mode"},
+        {"Ref": "SH_RF", "Qty": "1", "Part": "Grounded Tin-Nickel RF Shield Can", "Role": "EMI Containment Around RF Front-End"},
     ]
     if spec.antenna_mode == "ufl_external":
-        rows.append({"Ref": "J_ANT", "Qty": "1", "Part": "U.FL/IPEX + 2.4GHz External Whip (2 dBi)", "Role": "Metal/CFRP Enclosure Bypass"})
+        rows.append({"Ref": "J_ANT", "Qty": "1", "Part": "U.FL/IPEX + RP-SMA (FCC 15.203, 2 dBi)", "Role": "Metal/CFRP Enclosure Bypass"})
     return rows
 
 
@@ -744,6 +829,10 @@ def main() -> None:
     ap.add_argument("--enclosure", choices=["pc_abs", "aluminum", "cfrp"], default=None)
     ap.add_argument("--antenna", choices=["auto", "pcb_module", "ufl_external"], default="auto")
     ap.add_argument("--regulator-ma", type=float, default=None, help="Override 3.3V regulator rated current (mA)")
+    ap.add_argument("--body-sep-mm", type=float, default=15.0, help="Antenna-to-skin separation in mm for SAR check")
+    ap.add_argument("--antenna-gain-dbi", type=float, default=None, help="Override antenna gain in dBi")
+    ap.add_argument("--connector-type", choices=["auto", "integrated_pcb", "ufl_internal", "rp_sma", "sma_standard"], default="auto")
+    ap.add_argument("--tx-dbm", type=float, default=None, help="Override TX power in dBm for SAR check")
     ap.add_argument("--out-dir", type=str, default=None, help="Export 5 artifacts to directory")
     args = ap.parse_args()
 
@@ -768,6 +857,10 @@ def main() -> None:
         enclosure=args.enclosure,
         antenna=args.antenna,
         regulator_ma=args.regulator_ma,
+        body_separation_mm=args.body_sep_mm,
+        antenna_gain_dbi=args.antenna_gain_dbi,
+        connector_type=args.connector_type,
+        tx_power_override_dbm=args.tx_dbm,
     )
     print(json.dumps(asdict(spec), indent=2))
     if args.out_dir:

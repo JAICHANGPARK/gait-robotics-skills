@@ -1,8 +1,8 @@
 {
   "name": "gait-robotics-skills",
   "displayName": "Gait Robotics Full-Stack Suite",
-  "version": "1.42.0",
-  "description": "Complete 25-skill full-stack plugin suite spanning clinical gait-control algorithms (FSM/turning/trip-slip-fall recovery/clonus notch/foot-drag/FK+ZUPT odometry/12-DOF SCI), anthropometry propagation, ROS 2, Blender/OpenSCAD/ISO-128 CAD, 3D digital-twin builds, PCB A*/DRC/KiCad 9/10, electrical harness, thermal/CFD, comm-bus SI, EMC/KC cert, ESP32/nRF BLE firmware, MISUMI/Mouser BOM, assembly guides, sim, AI/LLM, vision, RL & medical cert.",
+  "version": "1.43.0",
+  "description": "Complete 25-skill full-stack plugin suite grouped into 5 domains (Software/Control/AI, Mechanical CAD/Drawings/Assembly, Electronics/PCB/Harness/SI/Thermal, Firmware/BLE-WiFi/RF-EMC, Sim/3D-Twin/V&V/Medical Cert), now with modular radio-approval gates, wearable SAR/MPE, 2.4/5 GHz .kicad_pcb RF linting & open-source EM sim exporter (openEMS/gerber2ems/Palace/scikit-rf).",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"

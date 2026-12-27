@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.42.0-06B6D4?style=flat-square" alt="Version v1.42.0" />
+  <img src="https://img.shields.io/badge/version-v1.43.0-06B6D4?style=flat-square" alt="Version v1.43.0" />
   <img src="https://img.shields.io/badge/skills-25%20Full--Stack-0EA5E9?style=flat-square" alt="25 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-436%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="436 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-452%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="452 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -408,35 +408,54 @@ flowchart LR
 
 ---
 
-## 22-Skill Suite Matrix
+## 25-Skill Suite Matrix (5 Engineering Domains)
 
-> Full input/output contracts, CLI flags, safety invariants, and inter-skill dataflows are documented in **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**.
+> All 25 skills keep flat `skills/<skill-id>/` paths for plugin-loader compatibility while being logically grouped into **5 domains (A–E)**. Full I/O contracts, CLI flags, safety invariants, and inter-skill dataflows are documented in **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**.
 
-| # | Skill | Full-Stack Layer | Entry Point |
+### Group A — Software, Control Algorithms, ROS 2, Vision & AI/RL (6)
+| # | Skill | Domain Layer | Entry Point |
 | :-: | :--- | :--- | :--- |
-| 1 | **`gait-robotics-algorithms`** | Perception (**IMU `R_sb`/shock-gated Madgwick/ZUPT** C++20/C99), **ankle/foot triple fusion**, 3D-LIPM/ICP/ZMP-MPC, AAN+HOCBF, 12-DOF SCI | [SKILL.md](./skills/gait-robotics-algorithms/SKILL.md) |
-| 2 | **`gait-robot-active-control-software`** | 2-DOF Lagrangian CTC, transparency, velocity-form **DOB** & **ADRC/ESO**, **HZD Bézier**, zero-heap **C++20 / C99 codegen** | [SKILL.md](./skills/gait-robot-active-control-software/SKILL.md) |
-| 3 | **`gait-robot-ros2-integration`** | **ROS 2 Jazzy/Humble `ros2_control`** (`SystemInterface`, `ControllerInterface`), `pluginlib`, Xacro, TF2, validator | [SKILL.md](./skills/gait-robot-ros2-integration/SKILL.md) |
-| 4 | **`gait-robot-design-blender`** | BLDC/QDD/harmonic sizing, **PCB-matched enclosure CAD & factory DFM/DFA** (`.STEP`/`.scad`/`bpy`/SOP), Blender CAD, URDF/MJCF | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
-| 5 | **`gait-robot-electronics-firmware`** | 20–40 kHz FOC, **C99 SVPWM/STO**, **IC/MCU/CPU selector (`DRV8353/LMG1210/TMC4671/STSPIN32G4`, `STM32G474/C2000/Jetson`) & flashing guide** | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
-| 6 | **`gait-robot-pcb-hardware-design`** | **17-PCB (`8L/6L/4L/2L`)**, **real per-pin netlist & multi-layer A\* router (`2,372 segs / 1,088 vias`, `0` DRC / `0` shorts / `0` airwires)**, real KiCad 9/10 `.kicad_pcb`/`.kicad_sch` + **Specctra `.dsn`**, **Kelvin (`trykelvin.app`) / OpenPE / Backplane Works**, Cauer thermal | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
-| 7 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4**, **100 kg+ co-designer**, **cable `I²t` fire/pre-charge/crimp validator**, AWG (`≤ 2.5%`), keyed connectors, E-Stop/STO | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
-| 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` daily hip/soft-exosuit, `< 50 dBA` UX, Bowden Capstan/tissue compliance, minimal-sensor 5-mode classifier, BLE/OTA | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
-| 9 | **`gait-robot-validation-regulatory`** | HIL dynamometer bench & fault injection, ISO 14971 FMEA, IEC 60601-1/80601-2-78/62304 vs ISO 13482, Perera MCID clinical analysis | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
-| 10 | **`gait-robot-interactive-simulator`** | Offline **HTML5 Canvas** 60 FPS gait/ZMP/HOCBF/E-Stop simulator + **MuJoCo 3D** & stdlib 1 kHz 4-scenario verifier | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
-| 11 | **`gait-robot-ai-llm-integration`** | Safe 3-layer **Edge AI/RL** budgets + bounded **LLM/VLM** voice JSON tool guardrails + grounded SOAP clinical reports | [SKILL.md](./skills/gait-robot-ai-llm-integration/SKILL.md) |
-| 12 | **`gait-robot-vision-perception`** | Onboard **RGB-D/stereo/ToF camera** mount & privacy design, depth-to-3D **stair/ramp/obstacle** look-ahead, hysteresis & IMU/FSR dropout fallback | [SKILL.md](./skills/gait-robot-vision-perception/SKILL.md) |
-| 13 | **`gait-robot-rl-sim2real`** | Experiment-free **Sim-to-Real RL**, pHRI/actuator/terrain **Domain Randomization**, Layer-0 **HOCBF + NaN/watchdog shield**, zero-heap **C++20/C99 MLP** export | [SKILL.md](./skills/gait-robot-rl-sim2real/SKILL.md) |
-| 14 | **`gait-robot-medical-certification`** | **MFDS / FDA 510(k) `PHL` / EU MDR** pathway planner + **16-gate design gap auditor** (`IEC 80601-2-78`, `ISO 10993`, `IEC 62304`, `524B` SBOM, AI PCCP) | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
-| 15 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** fatigue & galvanic checker + **eGaN vs Si**, hollow-shaft packaging, **MISUMI KR / Mouser KR / DeviceMart / Eleparts search & 6-file PCB/HW BOM CSV export** | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
-| 16 | **`gait-robot-wireless-ble-mobile-control`** | **BLE 6.0/6.2 & Wi-Fi 6 (`nRF54L15` / `ESP32-C5` + `nRF5340/52840/ESP32-S3/C6`)**, `2.44 GHz` `50 Ω` RF layout & metal/CFRP U.FL link budget, KiCad schematic, GATT & **zero-heap C99 safety bridge** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
-| 17 | **`gait-robot-opensource-cad-cae-web3d`** | **12-repo Open-Source CAD/CAE/Web3D** (`SolidCraft`, `FreeCAD`, `CadQuery`, `build123d`, `OpenSCAD`, `Pyleecan`, `Elmer`, `CalculiX`, `Three.js`, `glTF Transform`, `meshoptimizer`, `Model Viewer`) + shaft-diameter interference test | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
-| 18 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` crossed-roller bearings (`ISO 281/76` `2M/dp`)**, custom motor fabrication & **exploded SVG/SOP blueprint**, COTS motors (`AK80-9`, `RI70/80`, `Maxon`, `TQ ILM`, `Kollmorgen`) & **8-gate driver compatibility** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
-| 19 | **`gait-robot-3d-engineering-builds`** | **`@meta_pavy` 13-panel offline WebGL 3D digital-twin + subsystem cutaway explainers** (`36` watertight parts, `GA-01`/`GA-02` SVGs, `12` physics modes, `.3MF/.STL/.STEP/.GLB` 12-file bundle, **6 `subject.json` cutaway explainers, verbatim quote gate & 4-state visual QA**) | [SKILL.md](./skills/gait-robot-3d-engineering-builds/SKILL.md) |
-| 20 | **`gait-robot-esp32-nrf-firmware`** | **ESP32 & Nordic nRF firmware development** (`nRF54L15/5340/52840` Zephyr/NCS + MCUboot A/B · `ESP32-C5/C6/S3` ESP-IDF v5.x + NimBLE · dual-bank OTA/RAM/BLE budget · zero-heap ISO C99 `CRC-16`/OTA gate · **Flutter BLE SDK**) | [SKILL.md](./skills/gait-robot-esp32-nrf-firmware/SKILL.md) |
-| 21 | **`gait-robot-technical-drawings`** | **ISO 128 / 5457 / 7200 monochrome engineering drawing engine** (`OCP.HLRBRep_Algo` hidden-line removal, hatched cross-sections, exploded BOM, `1–16 × A–M` zone border, `.SVG/.PDF/.PNG`) | [SKILL.md](./skills/gait-robot-technical-drawings/SKILL.md) |
-| 22 | **`gait-robot-assembly-guide`** | **ISO 13485 part-by-part assembly guide (Work Instructions) generator** (100% BOM/eBOM reconciliation, Mermaid `flowchart TD` DAG, torque/Loctite schedule, Poka-Yoke, `ESD`/`G10 galvanic`/`Battery-Last` invariants, `.md/.json/.csv`) | [SKILL.md](./skills/gait-robot-assembly-guide/SKILL.md) |
-| 23 | **`gait-robot-comm-bus-signal-integrity`** | **Robot comm-bus signal integrity (SI) & harness designer** (`I2C/UART` 2 m limit physics, `CAN-FD 5 Mbps` split `60.4+60.4 Ω+4.7 nF` / `stub ≤ 0.10 m`, `RS-485 3.3 V` `470 Ω` bias, `EtherCAT` harnesses) | [SKILL.md](./skills/gait-robot-comm-bus-signal-integrity/SKILL.md) |
+| 1 | **`gait-robotics-algorithms`** | Perception (`R_sb` IMU/ZUPT), FK+ZUPT odometry (`docs/13`), triple foot fusion, foot-drag guard, **Master FSM/turning/backward/trip-slip-fall/clonus notch (`docs/14`)**, 12-DOF SCI | [SKILL.md](./skills/gait-robotics-algorithms/SKILL.md) |
+| 2 | **`gait-robot-active-control-software`** | 2-DOF Lagrangian CTC (`from_anthropometry`), transparency, **DOB/ADRC/ESO**, **HZD Bézier**, anthropometry-scaled zero-heap **C++20/C99 codegen** | [SKILL.md](./skills/gait-robot-active-control-software/SKILL.md) |
+| 3 | **`gait-robot-ros2-integration`** | **ROS 2 Jazzy/Humble `ros2_control`**, `crc16_ccitt` codecs, `anthropometry:` YAML, Xacro, TF2 & validator | [SKILL.md](./skills/gait-robot-ros2-integration/SKILL.md) |
+| 4 | **`gait-robot-vision-perception`** | Onboard **RGB-D/stereo/ToF camera**, **stair/ramp/obstacle** look-ahead, privacy tilt & IMU/FSR fallback | [SKILL.md](./skills/gait-robot-vision-perception/SKILL.md) |
+| 5 | **`gait-robot-rl-sim2real`** | **Sim-to-Real RL**, Domain Randomization, Layer-0 **HOCBF + NaN/watchdog shield**, zero-heap **C++20/C99 MLP** | [SKILL.md](./skills/gait-robot-rl-sim2real/SKILL.md) |
+| 6 | **`gait-robot-ai-llm-integration`** | Safe 3-layer **Edge AI/LLM** budgets, bounded voice JSON tool guardrails & grounded SOAP clinical reports | [SKILL.md](./skills/gait-robot-ai-llm-integration/SKILL.md) |
+
+### Group B — Mechanical Hardware, CAD/CAE, Materials, Drawings & Assembly (7)
+| # | Skill | Domain Layer | Entry Point |
+| :-: | :--- | :--- | :--- |
+| 7 | **`gait-robot-design-blender`** | BLDC/QDD/harmonic sizing, **PCB-matched enclosure CAD & DFM/DFA**, Blender CAD, URDF/MJCF | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
+| 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` daily hip/soft-exosuit, `< 50 dBA` UX, Bowden Capstan & minimal-sensor 5-mode classifier | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
+| 9 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** fatigue & galvanic, eGaN vs Si, **MISUMI KR / Mouser KR / DeviceMart / Eleparts** BOM CSV | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
+| 10 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` bearings (`ISO 281/76`)**, custom motor exploded SVG/SOP, COTS motors & **8-gate driver compat** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
+| 11 | **`gait-robot-opensource-cad-cae-web3d`** | **12-repo Open-Source CAD/CAE/Web3D** (`FreeCAD`, `CadQuery`, `build123d`, `Pyleecan`, `Elmer`, `CalculiX`, `Three.js`) | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
+| 12 | **`gait-robot-technical-drawings`** | **ISO 128 / 5457 / 7200** monochrome drawings (`OCP.HLRBRep_Algo`, sections, exploded BOM, `.SVG/.PDF/.PNG`) | [SKILL.md](./skills/gait-robot-technical-drawings/SKILL.md) |
+| 13 | **`gait-robot-assembly-guide`** | **ISO 13485 Work Instructions** (BOM reconciliation, Mermaid DAG, torque/Loctite, Poka-Yoke, EOL QC) | [SKILL.md](./skills/gait-robot-assembly-guide/SKILL.md) |
+
+### Group C — Electronics, PCB, Harness, Comm-Bus SI & Thermal Stress (4)
+| # | Skill | Domain Layer | Entry Point |
+| :-: | :--- | :--- | :--- |
+| 14 | **`gait-robot-pcb-hardware-design`** | **17-PCB (`8L/6L/4L/2L`)**, A\* router, KiCad 9/10, Specctra `.dsn`, Cauer thermal, **PrimePCB 20-gate + RF cert audit** | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
+| 15 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4**, 100 kg+ co-designer, cable `I²t` fire/crimp validator, AWG (`≤ 2.5%`), E-Stop/STO | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
+| 16 | **`gait-robot-comm-bus-signal-integrity`** | **Comm-bus SI** (`I2C/UART` 2 m physics, `CAN-FD 5 Mbps` split term, `RS-485`, `EtherCAT` harnesses) | [SKILL.md](./skills/gait-robot-comm-bus-signal-integrity/SKILL.md) |
+| 17 | **`gait-robot-thermal-stress-testing`** | 6 extreme thermal/stall/regen stress scenarios, heatsink/CFD, **`IEC 60601-1` `41/43°C`**, C99/C++20 foldback | [SKILL.md](./skills/gait-robot-thermal-stress-testing/SKILL.md) |
+
+### Group D — Firmware, Wireless BLE/Wi-Fi & RF/EMC Certification (4)
+| # | Skill | Domain Layer | Entry Point |
+| :-: | :--- | :--- | :--- |
+| 18 | **`gait-robot-electronics-firmware`** | 20–40 kHz FOC, **C99 SVPWM/STO**, 2-tier bus (`docs/10`), **12-encoder guard (`docs/12`)**, IC/MCU flashing | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
+| 19 | **`gait-robot-esp32-nrf-firmware`** | **Nordic nRF (`Zephyr`/MCUboot A/B)** & **ESP32 (`ESP-IDF`/NimBLE)**, `56` UUIDs (`docs/09`), Flutter BLE SDK | [SKILL.md](./skills/gait-robot-esp32-nrf-firmware/SKILL.md) |
+| 20 | **`gait-robot-wireless-ble-mobile-control`** | BLE 6.0/6.2 & Wi-Fi 6, **`B7_RF_CERT_TEST` (LPF/`SWF`/`DTM`/shield/`RP-SMA`)**, **open-source EM sim (`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`, `docs/16`)** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
+| 21 | **`gait-robot-emc-kc-certification`** | 5-region **KC/FCC/CE RED/TELEC/SRRC**, **modular reuse, wearable `SAR`/`MPE` & collocation, 2.4/5 GHz `.kicad_pcb` RF audit (`docs/16`)** | [SKILL.md](./skills/gait-robot-emc-kc-certification/SKILL.md) |
+
+### Group E — Simulation, 3D Digital Twin, V&V & Medical Certification (4)
+| # | Skill | Domain Layer | Entry Point |
+| :-: | :--- | :--- | :--- |
+| 22 | **`gait-robot-interactive-simulator`** | Offline **HTML5 Canvas** + **MuJoCo 3D** 1 kHz verifier, `135.3 kg` full-load & anthropometry (`docs/15`) | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
+| 23 | **`gait-robot-3d-engineering-builds`** | **`@meta_pavy` 13-panel 3D twin** + **6 `subject.json` cutaway explainers, quote gate & 4-state visual QA (`docs/11`)** | [SKILL.md](./skills/gait-robot-3d-engineering-builds/SKILL.md) |
+| 24 | **`gait-robot-validation-regulatory`** | HIL dynamometer & fault injection, ISO 14971 FMEA, IEC 60601/80601/62304 vs ISO 13482, Perera MCID | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
+| 25 | **`gait-robot-medical-certification`** | **MFDS / FDA 510(k) `PHL` / EU MDR** planner + **16-gate design gap auditor** (`ISO 10993`, `524B` SBOM, AI PCCP) | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
 
 ---
 
@@ -488,7 +507,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | Document | Coverage |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.42.0 specification** for all 25 skills, invariants, I/O contracts, and verification gates |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.43.0 specification** for all 25 skills (5 engineering domains), invariants, I/O contracts, and verification gates |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI (Miller 2016), Stroke (Mehrholz 2020), Parkinson's FOG (Kim 2024 *Nature Medicine*), CP crouch gait (Lerner 2017), Perera (2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins (2015), Browning (2007), **Mooney (2014) AF**, **Yandell (2017)** interface loss, metabolic economy through Luo (2024) |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | Gap-radius scaling, QDD/SEA physics, **Näf (2019)** misalignment taxonomy, Atalante & WalkON Suit |
@@ -503,6 +522,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 | [12-motor-angle-encoders-magnetic-offaxis-inductive.md](./docs/12-motor-angle-encoders-magnetic-offaxis-inductive.md) | **Motor angle encoders** (`AS5600`/`AS5047P`/`MT6835`/`TLE5012B`/`RM44` vs `RJ45`, `AksIM-2`/`iC-MU`/`IncOder`, 8-rule linter & C99 dual-encoder guard) |
 | [13-gait-odometry-distance-speed-and-cadence.md](./docs/13-gait-odometry-distance-speed-and-cadence.md) | **Real-time gait odometry** (FK + ZUPT linear-detrend fusion, distance, speed, stride, cadence, SI `%`, `10MWT`/`6MWT`, C++20/C99) |
 | [14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md](./docs/14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md) | **Clinical Master FSM, turning/backward, trip/slip/fall recovery, `6.5 Hz` clonus notch & anthropometry propagation** (foot-drag integration, sEMG `MDF` fatigue AAN, online ICP, treadmill/BWS) |
+| [16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md](./docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) | **BLE/Wi-Fi radio-certification hardware, `SAR`/`MPE` & open-source EM simulation stack** (modular `FCC 15.203`, harmonic LPF/`SWF`/`DTM`, collocation SAR, `openEMS`/`gerber2ems`/`Palace`/`scikit-rf`/`Ngspice RF`) |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 7-stage co-design guide pairing these 18 skills with official Antigravity Robotics / CAD / Blender plugins |
 
 ---
@@ -638,7 +658,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity native manifest (v1.42.0)
+├── plugin.json                        # Antigravity native manifest (v1.43.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code plugin manifest
 │   └── marketplace.json               # Claude Code marketplace catalog

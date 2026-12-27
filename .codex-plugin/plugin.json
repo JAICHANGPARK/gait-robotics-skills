@@ -1,7 +1,7 @@
 {
   "name": "gait-robotics-skills",
-  "version": "1.42.0",
-  "description": "Complete 25-skill full-stack plugin spanning clinical gait-control algorithms (FSM/turning/trip-slip-fall recovery/clonus notch/foot-drag/FK+ZUPT odometry/12-DOF SCI), anthropometry propagation, ROS 2, Blender/ISO-128 CAD, 3D digital-twin builds, PCB A*/DRC/KiCad 9/10, harness, thermal/CFD, comm-bus SI, EMC/KC cert, ESP32/nRF BLE firmware, MISUMI/Mouser BOM, assembly guides, sim, AI/LLM, vision, RL & medical cert.",
+  "version": "1.43.0",
+  "description": "Complete 25-skill full-stack plugin grouped into 5 domains (Software/Control/AI, Mechanical CAD/Drawings/Assembly, Electronics/PCB/Harness/SI/Thermal, Firmware/BLE-WiFi/RF-EMC, Sim/3D-Twin/V&V/Medical Cert), with BLE/Wi-Fi radio-cert hardware/SAR/modular gates & open-source EM sim exporter (openEMS/gerber2ems/Palace/scikit-rf).",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"
@@ -72,7 +72,7 @@
   "onboardingSkill": "./skills/gait-robotics-algorithms/SKILL.md",
   "interface": {
     "displayName": "Gait Robotics Full-Stack Suite",
-    "shortDescription": "25-skill suite: FSM, SCI, CAD, PCB, FW, EMC & RL.",
+    "shortDescription": "25-skill 5-domain suite: SW, CAD, PCB, RF/EM & RL.",
     "longDescription": "End-to-end 25-skill engineering suite covering clinical gait-control algorithms (Master FSM, curved/pivot turning, backward stepping, trip/slip/fall recovery, foot-drag clearance, 6.5 Hz clonus notch, sEMG MDF fatigue AAN, FK+ZUPT odometry, 12-DOF SCI), explicit patient anthropometry propagation across Python/C++20/C99/ROS 2, Blender/OpenSCAD/ISO-128 technical drawings, 3D digital-twin builds, ISO 13485 assembly guides, THK bearings/motors, materials/fatigue/BOM sourcing, FOC/ESP32/nRF BLE firmware, 2-tier comm-bus SI, 17-PCB KiCad 9/10 EDA, electrical harness, thermal/CFD stress testing, global EMC/KC certification, MuJoCo 3D sim, Edge AI/LLM guardrails, vision, HOCBF-shielded RL, and MFDS/FDA/EU MDR medical certification auditing.",
     "developerName": "JAICHANGPARK",
     "category": "Engineering",

@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.42.0-06B6D4?style=flat-square" alt="Version v1.42.0" />
+  <img src="https://img.shields.io/badge/version-v1.43.0-06B6D4?style=flat-square" alt="Version v1.43.0" />
   <img src="https://img.shields.io/badge/skills-25%20Full--Stack-0EA5E9?style=flat-square" alt="25 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-436%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="436 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-452%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="452 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/dependencies-zero%20external-6366F1?style=flat-square" alt="Zero External Dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -364,35 +364,54 @@ flowchart LR
 
 ---
 
-## 22 種スキル一覧
+## 25 種スキル一覧（5 つのエンジニアリング領域グループ）
 
-> 各スキルの入出力仕様、CLI フラグ、安全不変条件、スキル間データフローの詳細は **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**（韓国語/英語技術識別子）をご参照ください。
+> プラグインローダー互換性のため物理パスは `skills/<skill-id>/` を維持しつつ、本表および **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)** では **5 領域（A〜E）** に論理分類しています。
 
-| # | スキル | フルスタック層 | エントリー文書 |
+### Group A — ソフトウェア・制御・ROS 2・ビジョン・AI/RL（6）
+| # | スキル | 領域層 | エントリー |
 | :-: | :--- | :--- | :--- |
-| 1 | **`gait-robotics-algorithms`** | 知覚（**IMU `R_sb`/衝撃 Madgwick/ZUPT** C++20/C99）、**足首・接地 3 重融合**、3D-LIPM/ICP/ZMP-MPC、AAN + HOCBF、12-DOF SCI | [SKILL.md](./skills/gait-robotics-algorithms/SKILL.md) |
-| 2 | **`gait-robot-active-control-software`** | 2 自由度ラグランジュ CTC、透明モード、速度型 **DOB**・**ADRC/ESO**、**HZD ベジェ**、ゼロヒープ **C++20/C99 コード生成** | [SKILL.md](./skills/gait-robot-active-control-software/SKILL.md) |
-| 3 | **`gait-robot-ros2-integration`** | **ROS 2 Jazzy/Humble `ros2_control`**（`SystemInterface`, `ControllerInterface`）、`pluginlib`、Xacro、TF2、検証ツール | [SKILL.md](./skills/gait-robot-ros2-integration/SKILL.md) |
-| 4 | **`gait-robot-design-blender`** | BLDC/QDD/波動歯車サイジング、**PCB 整合筐体 CAD & 工場 DFM/DFA**（`.STEP`/`.scad`/`bpy`/SOP）、Blender CAD、URDF/MJCF | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
-| 5 | **`gait-robot-electronics-firmware`** | 20–40 kHz FOC、**C99 SVPWM/STO**、**専用 IC/MCU/CPU 選定（`DRV8353/LMG1210/TMC4671/STSPIN32G4`, `STM32G474/C2000/Jetson`）& 書込みガイド** | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
-| 6 | **`gait-robot-pcb-hardware-design`** | **17-PCB（`8L/6L/4L/2L`）**、**実ピン別ネットリスト & 多層 A\* ルータ（`2,372 segs / 1,088 vias`、7項目DRC `0`／短絡 `0`／未配線 `0`）**、KiCad 9/10 パッド・ネット・`lib_symbols`＋ **Specctra `.dsn`**、**Kelvin(`trykelvin.app`) / OpenPE / Backplane Works**、Cauer 熱解析 | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
-| 7 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4**, **100 kg+ 統合設計**, **ケーブル `I²t` 発火/プリチャージ/圧着検証**, AWG（`≤ 2.5%`）、キー付きコネクタ、E-Stop/STO | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
-| 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` 日常股関節/ソフトエクソスーツ、`< 50 dBA` UX、ボーデン Capstan、最小センサ 5 モード分類器、BLE/OTA | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
-| 9 | **`gait-robot-validation-regulatory`** | HIL ダイナモベンチ・故障注入、ISO 14971 FMEA、IEC 60601-1/80601-2-78/62304 vs ISO 13482、Perera MCID 分析 | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
-| 10 | **`gait-robot-interactive-simulator`** | オフライン **HTML5 Canvas** 60 FPS 歩行・ZMP・HOCBF・E-Stop シミュレータ＋ **MuJoCo 3D**/stdlib 4 シナリオ検証 | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
-| 11 | **`gait-robot-ai-llm-integration`** | 安全な 3 層 **Edge AI/RL** 予算＋制限付き **LLM/VLM** 音声 JSON ガードレール＋根拠ベース SOAP 臨床レポート | [SKILL.md](./skills/gait-robot-ai-llm-integration/SKILL.md) |
-| 12 | **`gait-robot-vision-perception`** | 車載 **RGB-D/ステレオ/ToF カメラ** の FOV・プライバシー設計、深度ベースの **階段/坂道/障害物** 認識、ヒステリシス・IMU/FSR フォールバック | [SKILL.md](./skills/gait-robot-vision-perception/SKILL.md) |
-| 13 | **`gait-robot-rl-sim2real`** | **Sim-to-Real 強化学習**、pHRI/地形 **Domain Randomization**、Layer-0 **HOCBF・NaN/ウォッチドッグ**、ゼロヒープ **C++20/C99 MLP** | [SKILL.md](./skills/gait-robot-rl-sim2real/SKILL.md) |
-| 14 | **`gait-robot-medical-certification`** | **MFDS / FDA 510(k) `PHL` / EU MDR** 認証経路＋ **16 ゲート設計ギャップ監査**（`IEC 80601-2-78`, `ISO 10993`, `IEC 62304`, `524B` SBOM, AI PCCP） | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
-| 15 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** 疲労・ガルバニック腐食解析＋ **eGaN vs Si**・中空軸配線＋ **MISUMI KR / Mouser KR / DeviceMart / Eleparts 部品検索 & 6 ファイル PCB/機構 BOM CSV 出力** | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
-| 16 | **`gait-robot-wireless-ble-mobile-control`** | **BLE 6.0/6.2 & Wi-Fi 6（`nRF54L15` / `ESP32-C5` + `nRF5340/52840/ESP32-S3/C6`）**、`2.44 GHz` `50 Ω` RF 配線・金属/CFRP U.FL リンクバジェット、KiCad 回路図・GATT・**ゼロヒープ C99 安全ブリッジ** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
-| 17 | **`gait-robot-opensource-cad-cae-web3d`** | **12 リポジトリ OSS CAD/CAE/Web3D**（`SolidCraft`・`FreeCAD`・`CadQuery`・`build123d`・`OpenSCAD`・`Pyleecan`・`Elmer`・`CalculiX`・`Three.js`・`glTF Transform`・`meshoptimizer`・`Model Viewer`）＋軸径変更干渉テスト | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
-| 18 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` クロスローラベアリング（`ISO 281/76` `2M/dp`）**、カスタムモータ製作・**分解 SVG/SOP 図面**、市販モータ（`AK80-9`・`RI70/80`・`Maxon`・`TQ ILM`・`Kollmorgen`）& **8 ゲートドライバ互換性** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
-| 19 | **`gait-robot-3d-engineering-builds`** | **`@meta_pavy` 13 パネル 3D デジタルツイン + サブシステム断面解説**（`36` 水密部品・`GA-01`/`GA-02` SVG・12 物理・`.3MF/.STL/.STEP/.GLB` 12 ファイル・**6 種 `subject.json` 断面解説・引用検証・4 状態視覚 QA**） | [SKILL.md](./skills/gait-robot-3d-engineering-builds/SKILL.md) |
-| 20 | **`gait-robot-esp32-nrf-firmware`** | **ESP32 & Nordic nRF ファームウェア開発**（`nRF54L15/5340/52840` Zephyr/NCS + MCUboot A/B・`ESP32-C5/C6/S3` ESP-IDF v5.x + NimBLE・OTA/RAM/BLE 予算・C99 `CRC-16`/OTA ゲート・**Flutter BLE SDK**） | [SKILL.md](./skills/gait-robot-esp32-nrf-firmware/SKILL.md) |
-| 21 | **`gait-robot-technical-drawings`** | **ISO 128 / 5457 / 7200 モノクロ製図エンジン**（`OCP.HLRBRep_Algo` 隠線除去・断面ハッチング・分解図 BOM・`1–16 × A–M` 枠・`.SVG/.PDF/.PNG` 自動出力） | [SKILL.md](./skills/gait-robot-technical-drawings/SKILL.md) |
-| 22 | **`gait-robot-assembly-guide`** | **ISO 13485 部品別組立ガイド（Work Instructions）生成器**（100% BOM/eBOM 突合・Mermaid DAG・トルク/Loctite 表・ポカヨケ・`ESD`/`G10 ガルバニック`/`Battery-Last` 検証・`.md/.json/.csv` 出力） | [SKILL.md](./skills/gait-robot-assembly-guide/SKILL.md) |
-| 23 | **`gait-robot-comm-bus-signal-integrity`** | **歩行ロボット通信バス SI & ケーブル設計器**（`I2C/UART` 2 m 限界検証・`CAN-FD 5 Mbps` split `60.4+60.4 Ω+4.7 nF` / `stub ≤ 0.10 m`・`RS-485 3.3 V` `470 Ω` バイアス・`EtherCAT` ハーネス） | [SKILL.md](./skills/gait-robot-comm-bus-signal-integrity/SKILL.md) |
+| 1 | **`gait-robotics-algorithms`** | 知覚(`R_sb` IMU/ZUPT)・オドメトリ(`docs/13`)・足部3重融合・足引きずり防止・**臨床FSM/旋回/後退/転倒回復/クローヌス(`docs/14`)** | [SKILL.md](./skills/gait-robotics-algorithms/SKILL.md) |
+| 2 | **`gait-robot-active-control-software`** | 2自由度CTC(`from_anthropometry`)・透明モード・DOB/ADRC/ESO・HZDベジェ・ゼロヒープ **C++20/C99** | [SKILL.md](./skills/gait-robot-active-control-software/SKILL.md) |
+| 3 | **`gait-robot-ros2-integration`** | **ROS 2 Jazzy/Humble `ros2_control`**・`crc16_ccitt`・`anthropometry:` YAML・Xacro・TF2 | [SKILL.md](./skills/gait-robot-ros2-integration/SKILL.md) |
+| 4 | **`gait-robot-vision-perception`** | 車載 **RGB-D/ステレオ/ToF**・階段/坂道/障害物認識・プライバシー・IMU/FSR フォールバック | [SKILL.md](./skills/gait-robot-vision-perception/SKILL.md) |
+| 5 | **`gait-robot-rl-sim2real`** | **Sim-to-Real RL**・Domain Randomization・Layer-0 **HOCBF/NaN/WD**・ゼロヒープ **MLP** | [SKILL.md](./skills/gait-robot-rl-sim2real/SKILL.md) |
+| 6 | **`gait-robot-ai-llm-integration`** | 3層 **Edge AI/LLM** 予算・音声 JSON ガードレール・根拠ベース SOAP 臨床レポート | [SKILL.md](./skills/gait-robot-ai-llm-integration/SKILL.md) |
+
+### Group B — 機構ハードウェア・CAD/CAE・材料・製図・組立（7）
+| # | スキル | 領域層 | エントリー |
+| :-: | :--- | :--- | :--- |
+| 7 | **`gait-robot-design-blender`** | BLDC/QDD/波動歯車・**PCB 整合筐体 DFM/DFA**・Blender CAD・URDF/MJCF | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
+| 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` 日常エクソスーツ・`< 50 dBA` UX・ボーデン Capstan・最小センサ分類 | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
+| 9 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** 疲労・ガルバニック・eGaN/Si・**MISUMI/Mouser/DeviceMart/Eleparts** BOM CSV | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
+| 10 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` ベアリング**・モータ分解 SVG/SOP・市販モータ **8ゲート互換性** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
+| 11 | **`gait-robot-opensource-cad-cae-web3d`** | **12リポジトリ OSS CAD/CAE/Web3D**（`FreeCAD`/`CadQuery`/`build123d`/`Pyleecan`/`Elmer`/`CalculiX`/`Three.js`） | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
+| 12 | **`gait-robot-technical-drawings`** | **ISO 128 / 5457 / 7200** モノクロ図面エンジン（HLR・断面・BOM・`.SVG/.PDF/.PNG`） | [SKILL.md](./skills/gait-robot-technical-drawings/SKILL.md) |
+| 13 | **`gait-robot-assembly-guide`** | **ISO 13485** 部品別組立作業標準書(WI)・Mermaid DAG・トルク・ポカヨケ・EOL QC | [SKILL.md](./skills/gait-robot-assembly-guide/SKILL.md) |
+
+### Group C — 電子回路・PCB・ハーネス・通信 SI・熱ストレス（4）
+| # | スキル | 領域層 | エントリー |
+| :-: | :--- | :--- | :--- |
+| 14 | **`gait-robot-pcb-hardware-design`** | **17-PCB(`8L/6L/4L/2L`)**・A\*ルータ・KiCad 9/10・Specctra `.dsn`・Cauer 熱・**PrimePCB 20ゲート + RF監査** | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
+| 15 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4**・100 kg+ 設計・`I²t` 発火/圧着・AWG(`≤ 2.5%`)・E-Stop/STO | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
+| 16 | **`gait-robot-comm-bus-signal-integrity`** | **通信バス SI**（`I2C/UART` 2 m 限界・`CAN-FD 5 Mbps` split 終端・`RS-485`・`EtherCAT`） | [SKILL.md](./skills/gait-robot-comm-bus-signal-integrity/SKILL.md) |
+| 17 | **`gait-robot-thermal-stress-testing`** | 6大極限熱/拘束/回生ストレス・ヒートシンク/CFD・**`IEC 60601-1` `41/43°C`**・C99/C++20 | [SKILL.md](./skills/gait-robot-thermal-stress-testing/SKILL.md) |
+
+### Group D — ファームウェア・無線 BLE/Wi-Fi・電波/EMC 認証（4）
+| # | スキル | 領域層 | エントリー |
+| :-: | :--- | :--- | :--- |
+| 18 | **`gait-robot-electronics-firmware`** | 20–40 kHz FOC・C99 SVPWM/STO・2階層バス(`docs/10`)・**12種エンコーダ(`docs/12`)**・書込み | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
+| 19 | **`gait-robot-esp32-nrf-firmware`** | **Nordic nRF(Zephyr/MCUboot)**・**ESP32(ESP-IDF/NimBLE)**・`56` UUID(`docs/09`)・Flutter SDK | [SKILL.md](./skills/gait-robot-esp32-nrf-firmware/SKILL.md) |
+| 20 | **`gait-robot-wireless-ble-mobile-control`** | BLE 6.0/6.2 & Wi-Fi 6・**`B7_RF_CERT_TEST`(LPF/`SWF`/`DTM`/`RP-SMA`)**・**OSS EM 6ファイル(`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`, `docs/16`)** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
+| 21 | **`gait-robot-emc-kc-certification`** | 5地域 **KC/FCC/CE RED/TELEC/SRRC**・**モジュール再利用・`SAR`/`MPE`・2.4/5 GHz `.kicad_pcb` RF監査(`docs/16`)** | [SKILL.md](./skills/gait-robot-emc-kc-certification/SKILL.md) |
+
+### Group E — シミュレーション・デジタルツイン・V&V・医療認証（4）
+| # | スキル | 領域層 | エントリー |
+| :-: | :--- | :--- | :--- |
+| 22 | **`gait-robot-interactive-simulator`** | オフライン **HTML5 Canvas** + **MuJoCo 3D** 検証・`135.3 kg` フルロード/寸法(`docs/15`) | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
+| 23 | **`gait-robot-3d-engineering-builds`** | **`@meta_pavy` 13パネル 3D ツイン** + **6種断面解説・引用検証・4状態視覚 QA(`docs/11`)** | [SKILL.md](./skills/gait-robot-3d-engineering-builds/SKILL.md) |
+| 24 | **`gait-robot-validation-regulatory`** | HIL ダイナモ・故障注入・ISO 14971 FMEA・IEC 60601/80601/62304・MCID | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
+| 25 | **`gait-robot-medical-certification`** | **MFDS / FDA 510(k) `PHL` / EU MDR** 経路＋ **16ゲート設計ギャップ監査** | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
 
 ---
 
@@ -444,7 +463,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 
 | 文書 | 内容 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 25 スキル公式仕様書（`v1.42.0`）** — 共通不変条件、入出力契約、CLI、検証ゲート |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 25 スキル公式仕様書（`v1.43.0`・5 領域グループ）** — 共通不変条件、入出力契約、CLI、検証ゲート |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、脳卒中（Mehrholz 2020）、パーキンソン病 FOG（Kim 2024 *Nature Medicine*）、CP 尖足/クラウチ歩行（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**インターフェース損失、Luo（2024）までの代謝効率系譜 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | ギャップ半径スケーリング、QDD/SEA 物理、**Näf（2019）**アライメント誤差分類、Atalante・WalkON Suit |
@@ -459,6 +478,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 | [12-motor-angle-encoders-magnetic-offaxis-inductive.md](./docs/12-motor-angle-encoders-magnetic-offaxis-inductive.md) | **モータ角度エンコーダ設計・リンタ**（`AS5600`/`AS5047P`/`MT6835`/`TLE5012B`/`RM44` vs `RJ45`、`AksIM-2`/`iC-MU`/`IncOder`、8 規則・C99） |
 | [13-gait-odometry-distance-speed-and-cadence.md](./docs/13-gait-odometry-distance-speed-and-cadence.md) | **リアルタイム歩行オドメトリ**（FK + ZUPT 融合、距離・速度・歩幅・ケイデンス・`10MWT`/`6MWT`・C++20/C99） |
 | [14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md](./docs/14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md) | **臨床マスター FSM・旋回/後退・つまずき/滑り/転倒回復・クローヌス抑制・人体寸法伝播**（足引きずり統合・`6.5 Hz` ノッチ・筋疲労 AAN・ICP・トレッドミル/BWS） |
+| [16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md](./docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) | **BLE/Wi-Fi 電波認証ハードウェア・`SAR`/`MPE`・OSS EM シミュレーション**（モジュール再利用・`FL_RF`/`SWF`/`DTM`・`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`） |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 18 スキル + Antigravity 公式 Robotics / CAD / Blender プラグイン 7 段階 Co-Design ガイド |
 
 ---
@@ -594,7 +614,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ```text
 gait-robotics-skills/
-├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.42.0)
+├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.43.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code プラグインマニフェスト
 │   └── marketplace.json               # Claude Code マーケットプレイスカタログ

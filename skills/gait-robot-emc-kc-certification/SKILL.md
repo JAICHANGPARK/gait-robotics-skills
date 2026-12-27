@@ -42,13 +42,14 @@ Comprehensive pre-compliance EMC/RF design and real-`.kicad_pcb` auditing skill 
 ## 3. Reference Index
 
 - [references/01-global-emc-kc-fcc-ce-grounding-guide.md](./references/01-global-emc-kc-fcc-ce-grounding-guide.md) — Exact KC/FCC/CE/TELEC/SRRC limits, modular BLE coexistence rules, hybrid grounding, Y-cap leakage math & `360°` shield bonding.
+- [references/02-rf-radio-certification-hardware-sar-and-modular.md](./references/02-rf-radio-certification-hardware-sar-and-modular.md) — Modular approval reuse rules (`FCC 15.203` `RP-SMA`), body-worn `SAR`/`MPE` exclusion math & collocation, RF front-end filters/`SWF`/`DTM`, and open-source EM simulation toolchain.
 
 ## 4. Executable Scripts (Pure Python 3 Stdlib)
 
 | Script | Purpose | Command |
 | :--- | :--- | :--- |
-| [scripts/emc_kc_and_grounding_analyzer.py](./scripts/emc_kc_and_grounding_analyzer.py) | 5-region certification matrix, KC/CISPR Class B emission spectrum model, Y-cap leakage check, `λ/20` via-fence & real `.kicad_pcb` EMC auditor | `python3 scripts/emc_kc_and_grounding_analyzer.py --demo` |
-| [scripts/test_emc_kc_and_grounding_analyzer.py](./scripts/test_emc_kc_and_grounding_analyzer.py) | 7 unit tests: KC Class B fail→pass margin, Y-cap `100 µA` safety, `λ/20` via pitch, 360° shield vs pigtail, 5-region matrix & live `.kicad_pcb` audits | `python3 -m unittest -v scripts/test_emc_kc_and_grounding_analyzer.py` |
+| [scripts/emc_kc_and_grounding_analyzer.py](./scripts/emc_kc_and_grounding_analyzer.py) | 5-region certification matrix, KC/CISPR Class B spectrum model, Y-cap leakage check, `λ/20` via-fence, **modular approval reuse (`evaluate_modular_approval`), wearable `SAR`/`MPE` (`evaluate_wearable_sar_mpe`), & `.kicad_pcb` EMC + RF certification auditor (`--rf-cert --max-freq-ghz`)** | `python3 scripts/emc_kc_and_grounding_analyzer.py --demo` |
+| [scripts/test_emc_kc_and_grounding_analyzer.py](./scripts/test_emc_kc_and_grounding_analyzer.py) | 11 unit tests: KC Class B margin, Y-cap `100 µA`, `λ/20` via pitch, 360° shield, **modular `SMA`/gain gates, BLE vs Wi-Fi `SAR` backoff, simultaneous TX summation, & 2.4/5 GHz `.kicad_pcb` RF audits** | `python3 -m unittest -v scripts/test_emc_kc_and_grounding_analyzer.py` |
 
 ## 5. Hard Global EMC / KC Sign-Off Checklist
 

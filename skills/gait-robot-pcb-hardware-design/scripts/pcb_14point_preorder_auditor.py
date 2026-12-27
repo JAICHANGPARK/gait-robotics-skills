@@ -1204,7 +1204,143 @@ def audit_board_primepcb_20_gates(
         "ready_for_cam_review": (fails == 0),
         "primepcb_pillars": pillars,
         "protected_geometry_digest": cur_digest,
+        "rf_certification_audit": audit_board_rf_cert_hardware(board),
         "gates": gates,
+    }
+
+
+def _norm_keepout_bbox(ko: Any) -> tuple[float, float, float, float] | None:
+    if isinstance(ko, (list, tuple)) and len(ko) == 4 and all(isinstance(v, (int, float)) for v in ko):
+        return (float(ko[0]), float(ko[1]), float(ko[2]), float(ko[3]))
+    if isinstance(ko, dict):
+        if all(k in ko for k in ("x0", "y0", "x1", "y1")):
+            return (float(ko["x0"]), float(ko["y0"]), float(ko["x1"]), float(ko["y1"]))
+        if all(k in ko for k in ("x", "y", "w", "h")):
+            return (float(ko["x"]), float(ko["y"]), float(ko["x"]) + float(ko["w"]), float(ko["y"]) + float(ko["h"]))
+    return None
+
+
+def audit_board_rf_cert_hardware(board: dict[str, Any], max_freq_ghz: float = 2.45) -> dict[str, Any]:
+    """Audit wireless RF radio-certification PCB hardware readiness without altering the 20-gate list."""
+    fps = board.get("footprints", [])
+    tokens = " ".join(f"{fp.get('ref', '')} {fp.get('value', '')}" for fp in fps).upper()
+    has_rf = bool(board.get("rf_keepout")) or any(
+        k in tokens for k in ("NORA", "NRF5", "ESP32", "WROOM", "MDBT", "BLE", "WIFI")
+    )
+    if not has_rf:
+        return {
+            "applicable": False,
+            "status": "PASS",
+            "summary": "No wireless radio on this board; RF radio-certification checks N/A.",
+            "checks": {},
+            "violations": [],
+        }
+
+    ko_bbox = _norm_keepout_bbox(board.get("rf_keepout"))
+    segs = board.get("segments", [])
+    vias = board.get("vias", [])
+    violations: list[str] = []
+
+    intruding = 0
+    if ko_bbox is not None:
+        x0, y0, x1, y1 = ko_bbox
+        for s in segs:
+            if str(s.get("net", "")).upper() == "GND":
+                continue
+            sx1, sy1, sx2, sy2 = float(s.get("x1", 0)), float(s.get("y1", 0)), float(s.get("x2", 0)), float(s.get("y2", 0))
+            mx, my = 0.5 * (sx1 + sx2), 0.5 * (sy1 + sy2)
+            if (x0 < sx1 < x1 and y0 < sy1 < y1) or (x0 < sx2 < x1 and y0 < sy2 < y1) or (x0 < mx < x1 and y0 < my < y1):
+                intruding += 1
+        if intruding > 0:
+            violations.append(f"{intruding} non-GND signal segment(s) intrude into rf_keepout.")
+    else:
+        violations.append("Missing rf_keepout boundary for wireless RF module.")
+
+    # Frequency-aware lambda/20 via fence check
+    lambda_g_mm = 299.8 / (max_freq_ghz * math.sqrt(4.3))
+    lambda_20_mm = lambda_g_mm / 20.0
+    max_gap_limit = 1.6 if max_freq_ghz >= 4.9 else 4.0
+    gnd_vias = [(float(v.get("x", 0)), float(v.get("y", 0))) for v in vias if str(v.get("net", "")).upper() == "GND"]
+    via_ok = len(gnd_vias) >= 12
+    median_nn = None
+    if len(gnd_vias) >= 4:
+        dists = []
+        for i, (vx, vy) in enumerate(gnd_vias):
+            best = 1e9
+            for j, (ux, uy) in enumerate(gnd_vias):
+                if i == j:
+                    continue
+                d = math.hypot(vx - ux, vy - uy)
+                if d > 0.05 and d < best:
+                    best = d
+            if best < 1e8:
+                dists.append(best)
+        if dists:
+            dists.sort()
+            median_nn = dists[len(dists) // 2]
+            if median_nn > max_gap_limit:
+                via_ok = False
+    if not via_ok:
+        violations.append(f"GND via fence insufficient for {max_freq_ghz:.2f} GHz (limit <= {max_gap_limit:.1f} mm).")
+
+    # Sharp 90-degree bends on RF nets
+    rf_segs: dict[str, list[tuple[float, float, float, float]]] = {}
+    for s in segs:
+        nname = str(s.get("net", ""))
+        if any(k in nname.upper() for k in ("RF", "ANT", "WIFI", "BLE_RF")):
+            rf_segs.setdefault(nname, []).append(
+                (float(s.get("x1", 0)), float(s.get("y1", 0)), float(s.get("x2", 0)), float(s.get("y2", 0)))
+            )
+    sharp_90 = 0
+    for grp in rf_segs.values():
+        for i in range(len(grp)):
+            ax1, ay1, ax2, ay2 = grp[i]
+            v1x, v1y = ax2 - ax1, ay2 - ay1
+            l1 = math.hypot(v1x, v1y)
+            if l1 < 0.3:
+                continue
+            for j in range(i + 1, len(grp)):
+                bx1, by1, bx2, by2 = grp[j]
+                v2x, v2y = bx2 - bx1, by2 - by1
+                l2 = math.hypot(v2x, v2y)
+                if l2 < 0.3:
+                    continue
+                if (
+                    math.hypot(ax2 - bx1, ay2 - by1) < 0.02
+                    or math.hypot(ax2 - bx2, ay2 - by2) < 0.02
+                    or math.hypot(ax1 - bx1, ay1 - by1) < 0.02
+                    or math.hypot(ax1 - bx2, ay1 - by2) < 0.02
+                ):
+                    if abs((v1x * v2x + v1y * v2y) / (l1 * l2)) < 0.15:
+                        sharp_90 += 1
+    if sharp_90 > 0:
+        violations.append(f"{sharp_90} sharp 90-degree bend(s) detected on RF net(s).")
+
+    refs_u = {str(fp.get("ref", "")).upper() for fp in fps}
+    has_filter = any(any(r.startswith(p) for p in ("FL_RF", "LPF", "MATCH", "PI_RF")) for r in refs_u)
+    has_test_port = any(any(r.startswith(p) for p in ("J_SWF", "J_RF_TEST", "J_ANT", "J_UFL")) for r in refs_u)
+    frontend_ok = has_filter and has_test_port
+
+    checks = {
+        "rf_keepout_defined": ko_bbox is not None,
+        "rf_keepout_clear_of_signal_traces": intruding == 0,
+        "rf_via_fence_lambda20": via_ok,
+        "rf_90deg_bends_on_rf_nets": sharp_90 == 0,
+        "rf_cert_frontend_advisory": frontend_ok,
+    }
+    hard_fail = (ko_bbox is None) or (intruding > 0) or (sharp_90 > 0) or (not via_ok)
+    status = "FAIL" if hard_fail else ("ADVISORY" if not frontend_ok else "PASS")
+    return {
+        "applicable": True,
+        "status": status,
+        "max_freq_ghz": max_freq_ghz,
+        "lambda_20_mm": round(lambda_20_mm, 2),
+        "median_gnd_via_pitch_mm": round(median_nn, 2) if median_nn is not None else None,
+        "summary": "All RF radio-certification checks passed." if status == "PASS" else (
+            "RF frontend advisory (add FL_RF harmonic LPF and J_SWF test port)." if status == "ADVISORY" else "; ".join(violations)
+        ),
+        "checks": checks,
+        "violations": violations,
     }
 
 

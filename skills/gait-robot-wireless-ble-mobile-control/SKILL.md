@@ -17,7 +17,7 @@ description: >-
 
 # Gait Robot Wireless BLE/Wi-Fi Hardware & Mobile App Control
 
-Hardware, RF layout, and cybersecurity/safety bridge runbook completing the **18-skill full-stack suite** alongside [gait-robot-pcb-hardware-design](../gait-robot-pcb-hardware-design/SKILL.md), [gait-robot-electronics-firmware](../gait-robot-electronics-firmware/SKILL.md), [gait-robot-lightweight-daily-wearable](../gait-robot-lightweight-daily-wearable/SKILL.md), and [gait-robot-medical-certification](../gait-robot-medical-certification/SKILL.md).
+Hardware, RF layout, and cybersecurity/safety bridge runbook within the **25-skill full-stack suite** alongside [gait-robot-pcb-hardware-design](../gait-robot-pcb-hardware-design/SKILL.md), [gait-robot-electronics-firmware](../gait-robot-electronics-firmware/SKILL.md), [gait-robot-lightweight-daily-wearable](../gait-robot-lightweight-daily-wearable/SKILL.md), [gait-robot-emc-kc-certification](../gait-robot-emc-kc-certification/SKILL.md), and [gait-robot-medical-certification](../gait-robot-medical-certification/SKILL.md).
 
 > **Core Safety Principle (Layer Isolation):** The wireless SoC (`nRF` / `ESP32`) and smartphone app operate strictly at **Layer 2 (UX / Telemetry / Bounded Commands)**. The real-time `STM32G474` / `C2000` MCU and hardware E-Stop/STO loop **never depend on BLE/Wi-Fi uptime** to keep a patient balanced or safe.
 
@@ -56,6 +56,7 @@ Hardware, RF layout, and cybersecurity/safety bridge runbook completing the **18
 - [references/01-wireless-soc-datasheets-nrf-vs-esp32.md](./references/01-wireless-soc-datasheets-nrf-vs-esp32.md) — `nRF5340`/`nRF52840`/`nRF54L15` vs `ESP32-S3`/`ESP32-C6` datasheet power/RF specs, pre-certified modules, crystal math, and strapping pins.
 - [references/02-rf-pcb-layout-matching-and-coexistence.md](./references/02-rf-pcb-layout-matching-and-coexistence.md) — `2.44 GHz` EM physics, `50 Ω` CPWG, `π`-match, keepout rules, aluminum/CFRP enclosure shielding, Friis link budget, and BLDC EMI coexistence.
 - [references/03-ble-gatt-mobile-app-protocol-and-safety-bridge.md](./references/03-ble-gatt-mobile-app-protocol-and-safety-bridge.md) — Layer-2 isolation, BLE GATT UUIDs, CRC-16 bridge protocol, standing-only interlock, SCI disconnect hold, security/OTA, and mobile app UX.
+- [references/04-rf-certification-circuit-and-opensource-em-sim.md](./references/04-rf-certification-circuit-and-opensource-em-sim.md) — `B7_RF_CERT_TEST` (`FL_RF`, `J_SWF`, `J_DTM`, `SH_RF`, `±10 ppm` XTAL, `RP-SMA`), wearable SAR/MPE checks, and open-source EM simulation decks (`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`/`Ngspice RF`).
 - Canonical BLE GATT UUID Registry & multi-platform codegen (`C99` / `Dart` / `Swift` / `Kotlin`): [docs/09-wearable-gait-robot-ble-gatt-specification.md](../../docs/09-wearable-gait-robot-ble-gatt-specification.md) & [gait-robot-esp32-nrf-firmware](../gait-robot-esp32-nrf-firmware/SKILL.md).
 
 ## 4. Executable Scripts
@@ -64,9 +65,10 @@ All scripts use **Python 3 standard library only**.
 
 | Script | Purpose | Command |
 | :--- | :--- | :--- |
-| [scripts/wireless_ble_circuit_and_app_designer.py](./scripts/wireless_ble_circuit_and_app_designer.py) | SoC selector, RF EM physics (`50 Ω`, `λ_g/20`, Friis), crystal/brownout calculator, and 5-file exporter (`.json`, `.kicad_sch`, `.csv`, `ble_gatt_profile.json`, `wireless_safety_bridge.h`) | `python3 scripts/wireless_ble_circuit_and_app_designer.py --demo` |
-| [scripts/wireless_ble_circuit_and_app_designer.py](./scripts/wireless_ble_circuit_and_app_designer.py) | Export full wireless schematic & mobile-bridge package | `python3 scripts/wireless_ble_circuit_and_app_designer.py --profile complete_sci_12dof --wifi --enclosure aluminum --out-dir ./wireless_out` |
-| [scripts/test_wireless_ble_designer.py](./scripts/test_wireless_ble_designer.py) | Unit tests for auto SoC selection, ESP32 burst buck sizing, aluminum/CFRP U.FL switching, RF EM math, KiCad balance & C99 safety invariants | `python3 -m unittest -v scripts/test_wireless_ble_designer.py` |
+| [scripts/wireless_ble_circuit_and_app_designer.py](./scripts/wireless_ble_circuit_and_app_designer.py) | SoC selector, RF EM physics (`50 Ω`, `λ_g/20`, Friis), crystal/brownout, **modular `RP-SMA` / `SAR` backoff gates**, and 5-file exporter (incl. `FL_RF`/`J_SWF`/`J_DTM`/`SH_RF` in KiCad sch & BOM) | `python3 scripts/wireless_ble_circuit_and_app_designer.py --demo` |
+| [scripts/rf_opensource_em_sim_exporter.py](./scripts/rf_opensource_em_sim_exporter.py) | Exports 6 ready-to-run **open-source RF/EM solver decks** (`openEMS`/CSXCAD FDTD + phantom, `gerber2ems`, `AWS Palace` FEM, `Ngspice` RF LPF, `scikit-rf` `.s1p`, manifest) | `python3 scripts/rf_opensource_em_sim_exporter.py --demo` |
+| [scripts/test_wireless_ble_designer.py](./scripts/test_wireless_ble_designer.py) | 8 unit tests for auto SoC selection, ESP32 burst buck sizing, aluminum/CFRP U.FL switching, RF EM math, modular/SAR backoff gates, `B7_RF_CERT_TEST` sch/BOM & C99 safety invariants | `python3 -m unittest -v scripts/test_wireless_ble_designer.py` |
+| [scripts/test_rf_opensource_em_sim_exporter.py](./scripts/test_rf_opensource_em_sim_exporter.py) | 6 unit tests validating 7-tool catalog, `2.45/5.5 GHz` scaling, Python AST, JSON configs & Ngspice RF LPF deck | `python3 -m unittest -v scripts/test_rf_opensource_em_sim_exporter.py` |
 
 ## 5. Wireless Hardware & Mobile Control Safety Checklist
 

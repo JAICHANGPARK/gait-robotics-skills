@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.43.0] - 2026-12-27
+
+### Added — BLE/Wi-Fi Radio-Certification Hardware, `SAR`/`MPE`, Open-Source EM Sim Exporter & 5-Domain 25-Skill Catalog (`docs/16`)
+- **Skill #25 (`gait-robot-emc-kc-certification`):** Added `evaluate_modular_approval()` (`FCC 15.203` `RP-SMA` vs `sma_standard`, antenna type/gain ceiling, co-located TX & active-radio host PWM), `evaluate_wearable_sar_mpe()` (FCC KDB 447498, EU EN 62479, KC RRA, BLE vs Wi-Fi `+20 dBm` backoff & simultaneous TX summation), `audit_pcb_rf_certification()` (keepout trace intrusion, `2.45/5.8 GHz` `λ_g/20` via fence, `90°` RF bends, LPF/test port/shield check), `--rf-cert --max-freq-ghz`, and `references/02` (`11/11` tests PASS).
+- **Skill #16 (`gait-robot-wireless-ble-mobile-control`):** Added [`rf_opensource_em_sim_exporter.py`](skills/gait-robot-wireless-ble-mobile-control/scripts/rf_opensource_em_sim_exporter.py) (7-tool open-source catalog: `openEMS`/`CSXCAD`, `gerber2ems`, `AWS Palace`, `scikit-rf`, `Ngspice RF`, `Elmer FEM`, `ParaView`/`Fairbeam`; 6-file executable solver deck exporter), `references/04`, `B7_RF_CERT_TEST` KiCad schematic/BOM block (`FL_RF`, `J_SWF`, `R_RF_JMP`, `J_DTM`, `SH_RF`, `±10 ppm` XTAL, `RP-SMA`), and SAR/modular CLI flags (`14/14` tests PASS).
+- **Skill #6 (`gait-robot-pcb-hardware-design`):** Added `audit_board_rf_cert_hardware()` metadata check inside `pcb_14point_preorder_auditor.py` (preserving the 20-gate contract, `72/72` tests PASS).
+- Added [`docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md`](docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) and **grouped/sorted all 25 skills into 5 canonical engineering domains (A–E)** in [`docs/SKILLS-SPECIFICATION.md`](docs/SKILLS-SPECIFICATION.md) and all 4 READMEs while keeping flat `skills/<id>/` paths intact (`99` exec scripts, **`452 Py + 6 TS`**).
+
+---
+
 ## [1.42.0] - 2026-12-27
 
 ### Added — Clinical Master FSM, Turning/Backward, Trip/Slip/Fall Recovery, Clonus Notch, Anthropometry Propagation & 25-Skill Spec Sync (`docs/14`)

@@ -156,6 +156,38 @@ class TestPrimePcb20GateAuditor(unittest.TestCase):
             self.assertIn(key, eco)
         self.assertEqual(eco["primepcb_acceptance_gates"], ["Builds", "Works", "Fits", "Craft"])
 
+    def test_rf_cert_hardware_audit_catches_trace_in_rf_keepout_and_90deg_rf_bend(self) -> None:
+        b = _clean_4l_board()
+        b["rf_keepout"] = (10.0, 10.0, 25.0, 20.0)
+        b["footprints"].append({"ref": "U_RF", "value": "NORA-B206-10B", "x": 15.0, "y": 15.0, "pads": []})
+        b["segments"].append({"layer": "F.Cu", "x1": 5.0, "y1": 15.0, "x2": 15.0, "y2": 15.0, "width": 0.35, "net": "RF_ANT"})
+        b["segments"].append({"layer": "F.Cu", "x1": 15.0, "y1": 15.0, "x2": 15.0, "y2": 19.0, "width": 0.35, "net": "RF_ANT"})
+        rf = aud.audit_board_rf_cert_hardware(b, max_freq_ghz=2.45)
+        self.assertTrue(rf["applicable"])
+        self.assertEqual(rf["status"], "FAIL")
+        self.assertFalse(rf["checks"]["rf_keepout_clear_of_signal_traces"])
+        self.assertFalse(rf["checks"]["rf_90deg_bends_on_rf_nets"])
+
+    def test_rf_cert_hardware_audit_passes_clean_rf_board_and_skips_non_rf_board(self) -> None:
+        non_rf = _clean_4l_board()
+        na = aud.audit_board_rf_cert_hardware(non_rf)
+        self.assertFalse(na["applicable"])
+        self.assertEqual(na["status"], "PASS")
+
+        rf_b = _clean_4l_board()
+        rf_b["rf_keepout"] = (40.0, 30.0, 55.0, 38.0)
+        rf_b["vias"] = [{"x": i * 2.5, "y": 5.0, "size": 0.44, "drill": 0.22, "net": "GND"} for i in range(16)]
+        rf_b["footprints"].extend([
+            {"ref": "U_RF", "value": "NORA-B206-10B", "x": 20.0, "y": 20.0, "pads": []},
+            {"ref": "FL_RF1", "value": "2450LP14A100", "x": 30.0, "y": 20.0, "pads": []},
+            {"ref": "J_SWF1", "value": "MM8130-2600", "x": 35.0, "y": 20.0, "pads": []},
+        ])
+        rf_b["segments"].append({"layer": "F.Cu", "x1": 20.0, "y1": 10.0, "x2": 28.0, "y2": 10.0, "width": 0.35, "net": "RF_ANT"})
+        rf_b["segments"].append({"layer": "F.Cu", "x1": 28.0, "y1": 10.0, "x2": 32.0, "y2": 14.0, "width": 0.35, "net": "RF_ANT"})
+        rf = aud.audit_board_rf_cert_hardware(rf_b, max_freq_ghz=2.45)
+        self.assertTrue(rf["applicable"])
+        self.assertEqual(rf["status"], "PASS", f"Unexpected RF audit failure: {rf}")
+
 
 if __name__ == "__main__":
     unittest.main()
