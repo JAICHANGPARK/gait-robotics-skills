@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.48.0] - 2026-12-27
+
+### Added — Per-Board Temperature Sensing, NTC Diagnostics, `TMP117`/`TMP1075` `ALERT` Interlocks & GitHub Pages Showcase (`docs/23`)
+- **Thermal Telemetry Suite ([`board_temp_sensor_and_telemetry.py`](skills/gait-robot-thermal-stress-testing/scripts/board_temp_sensor_and_telemetry.py)):** Covers all **7 production PCBs + skin cuffs** (`JointRing-6L`, `PelvicHub-8L`, `Exo-BMS-Charger-4L`, `FootGRF-4L`, `CrutchUI-2L`, `GaitLite-4L`, `GaitLite-BMS-6S`), Beta-equation NTC conversion with `0.08–3.15 V` open/short diagnostics, `TMP117` (`0.0078125°C/LSB`) & `TMP1075` (`0.0625°C/LSB`) big-endian `ALERT` register encoding, single-fault `0.25` fail-safe cap, `IEC 60601-1` `41.0°C` skin / BMS `60°C` / multi-fault `STO_TRIP`, `8-byte CAN-FD` (`<BBBBBBH`) frame packing, and zero-heap C99/C++20 codegen (`8/8` unit tests PASS incl. live `clang`/`clang++ -Werror` parity).
+- **Non-Breaking PCB Auditor Field:** Added informational `thermal_sensor_coverage` to [`pcb_passive_protection_auditor.py`](skills/gait-robot-pcb-hardware-design/scripts/pcb_passive_protection_auditor.py) reporting present/recommended `NTC`/`TMP117`/`TMP1075` references without altering existing `passed` gates.
+- **Documentation & GitHub Pages Showcase:** Added [`docs/23-per-board-temperature-sensing-and-thermal-telemetry.md`](docs/23-per-board-temperature-sensing-and-thermal-telemetry.md), bilingual interactive **GitHub Pages** showcase (`site/`, `scripts/build_pages.py`, `.github/workflows/pages.yml`) built with `google-gemini/demolab` `gemini-frontend-design` standards, hosting live robot GIFs, 7-board thermal inspector, 28-skill explorer, and all 3 standalone offline HTML demos. Synced all 5 manifests and 4 READMEs (`v1.48.0`, **`525 Py + 6 TS`**).
+
+---
+
 ## [1.47.0] - 2026-12-27
 
 ### Added — 28th Skill `gait-robot-user-personalization-hilo`: Safe-Bounded HiLO (GP-BO / CMA-ES), Locked-Weight RMA & Multi-Session Weaning (`docs/22`)

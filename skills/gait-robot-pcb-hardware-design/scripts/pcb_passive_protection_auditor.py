@@ -434,6 +434,32 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
     else:
         raise ValueError(f"Unknown audit profile: {profile}")
 
+    # Informational per-board temperature sensor coverage (non-breaking; docs/23)
+    recommended_thermal_map = {
+        "joint_ring_6l": ["RT_FET", "RT_STATOR", "U_TEMP_BRD (TMP1075)"],
+        "pelvic_hub_8l": ["U_TEMP_HUB (TMP1075)", "U_TEMP_SKIN_L (TMP117)", "U_TEMP_SKIN_R (TMP117)"],
+        "exo_bms_charger_4l": ["RT_CELL_1..4", "RT_REGEN", "U_TEMP_BMS (TMP1075)"],
+        "foot_grf_4l": ["RT_BRD"],
+        "crutch_ui_2l": ["RT_BRD (<=41C hand contact)"],
+        "gaitlite_4l": ["RT_FET_L", "RT_FET_R", "RT_STATOR_L", "RT_STATOR_R", "RT_BRD", "U_TEMP_SKIN (TMP117)"],
+        "gaitlite_bms_6s": ["RT_CELL_1", "RT_CELL_2", "U_TEMP_CHG (TMP1075)"],
+    }
+    present_thermal_refs = sorted(
+        f["ref"]
+        for f in fps
+        if any(tok in f["ref"].upper() for tok in ("RT_FET", "RT_STATOR", "RT_BRD", "RT_CELL", "RT_REGEN", "U_TEMP"))
+        or any(tok in f["value"].upper() for tok in ("TMP117", "TMP1075"))
+    )
+    thermal_sensor_coverage = {
+        "present_refs": present_thermal_refs,
+        "recommended_sensors": recommended_thermal_map.get(profile, []),
+        "has_any_thermal_sensor": len(present_thermal_refs) > 0,
+        "has_digital_alert_sensor": any(
+            "U_TEMP" in f["ref"].upper() or "TMP117" in f["value"].upper() or "TMP1075" in f["value"].upper()
+            for f in fps
+        ),
+    }
+
     all_ok = all(checks.values())
     return {
         "board": str(pcb_path),
@@ -453,6 +479,7 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
         },
         "checks": checks,
         "failed_checks": [k for k, v in checks.items() if not v],
+        "thermal_sensor_coverage": thermal_sensor_coverage,
         "details": details,
     }
 

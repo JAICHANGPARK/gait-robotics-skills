@@ -9,14 +9,15 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.47.0-06B6D4?style=flat-square" alt="Version v1.47.0" />
+  <img src="https://img.shields.io/badge/version-v1.48.0-06B6D4?style=flat-square" alt="Version v1.48.0" />
   <img src="https://img.shields.io/badge/skills-28%20Full--Stack-0EA5E9?style=flat-square" alt="28 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-517%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="517 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-525%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="525 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/runtime-uv%20(Python%203.12)-6366F1?style=flat-square" alt="uv Python 3.12" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
 
 <p align="center">
+  <a href="https://jaichangpark.github.io/gait-robotics-skills/">소개 페이지</a> ·
   <a href="./README.md">English</a> ·
   <a href="./README.ja.md">日本語</a> ·
   <a href="./README.zh.md">简体中文</a> ·

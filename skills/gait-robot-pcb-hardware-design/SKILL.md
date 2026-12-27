@@ -83,7 +83,7 @@ All scripts use **Python 3 standard library only**.
 | [scripts/test_imu_9axis_selector.py](./scripts/test_imu_9axis_selector.py) | 6 unit tests covering `BMM350` `3.3 V` damage detection, missing `CRST` cap/LDO, 8-pin rejection & recommendations | `uv run python -m unittest -v scripts/test_imu_9axis_selector.py` |
 | [scripts/kicad_freerouting_pipeline.py](./scripts/kicad_freerouting_pipeline.py) | **Production KiCad 10 + Kelvin v0.2.6 / FreeRouting v2.1.0 pipeline** (tool discovery, `.dsn→.ses` / Rust autoroute, `ZONE_FILLER`, official `kicad-cli pcb drc`, Gerbers/Drill/POS, SVG & 3D render) | `uv run python scripts/kicad_freerouting_pipeline.py --check-tools` |
 | [scripts/test_kicad_freerouting_pipeline.py](./scripts/test_kicad_freerouting_pipeline.py) | 3 unit tests for tool discovery & official `kicad-cli` JSON DRC summarization | `uv run python -m unittest -v scripts/test_kicad_freerouting_pipeline.py` |
-| [scripts/pcb_passive_protection_auditor.py](./scripts/pcb_passive_protection_auditor.py) | **Fire-safety & datasheet passive completeness auditor** (parses `.kicad_pcb` for floating `FB/COMP/SS/RON/UVLO/VCAP/BIAS` nets, fuses, TVS/ESD, bulk electrolytics, 6-MOSFET gate/bleed resistors, `REF5025`/RC filters, debounce caps) | `uv run python scripts/pcb_passive_protection_auditor.py --pcb <board.kicad_pcb> --profile <profile>` |
+| [scripts/pcb_passive_protection_auditor.py](./scripts/pcb_passive_protection_auditor.py) | **Fire-safety, datasheet passive completeness & informational `thermal_sensor_coverage` auditor** (parses `.kicad_pcb` for floating `FB/COMP/SS/RON/UVLO/VCAP/BIAS` nets, fuses, TVS/ESD, bulk electrolytics, 6-MOSFET gate/bleed resistors, `REF5025`/RC filters, debounce caps, and `NTC`/`TMP117`/`TMP1075` coverage per [docs/23](../../docs/23-per-board-temperature-sensing-and-thermal-telemetry.md)) | `uv run python scripts/pcb_passive_protection_auditor.py --pcb <board.kicad_pcb> --profile <profile>` |
 | [scripts/test_pcb_passive_protection_auditor.py](./scripts/test_pcb_passive_protection_auditor.py) | 6 unit tests covering floating `FB`, sparse 3-MOSFET bridge, missing `VCAP`/`R_BIAS`/`REF5025`, and complete board passes | `uv run python -m unittest -v scripts/test_pcb_passive_protection_auditor.py` |
 | [scripts/kicad10_schematic_generator.py](./scripts/kicad10_schematic_generator.py) | **Synchronized KiCad 10 `.kicad_sch` generator** (100% 1:1 `sch_refs == pcb_refs` parity from `.kicad_pcb`, real `lib_symbols`, Apple-style `01..12` functional zones, orthogonal Manhattan wires) | `uv run python scripts/kicad10_schematic_generator.py --pcb <board.kicad_pcb> --out-sch <board.kicad_sch>` |
 | [scripts/apple_pcb_layout_hygiene.py](./scripts/apple_pcb_layout_hygiene.py) | **Apple-grade PCB Matte-Black + ENIG & DFM hygiene auditor/patcher** (checks/patches `Black` soldermask, `ENIG`, `≥3` global SMT fiducials `FID*`, `TP_*` ICT test points, clean passive silkscreen, RF keepout & GND via count) | `uv run python scripts/apple_pcb_layout_hygiene.py --pcb <board.kicad_pcb> --apply-finish` |
@@ -91,7 +91,33 @@ All scripts use **Python 3 standard library only**.
 | [scripts/motor_emf_regen_and_emi_analyzer.py](./scripts/motor_emf_regen_and_emi_analyzer.py) | **Faraday Back-EMF, BMS CHG-FET open regen surge, active brake chopper sizing, 3-phase RC snubber (`f0`, `Rs`, `Cs`) & `dV/dt`/`dI/dt` EMI Pi-filter attenuation analyzer** | `uv run python scripts/motor_emf_regen_and_emi_analyzer.py --demo` |
 | [scripts/test_motor_emf_regen_and_emi_analyzer.py](./scripts/test_motor_emf_regen_and_emi_analyzer.py) | 6 unit tests covering GaitLite `21.6 V` & Exo `48 V` chopper clamping, exact energy balance, `0603` snubber loss & `-60 dB` Pi-filter attenuation | `uv run python -m unittest -v scripts/test_motor_emf_regen_and_emi_analyzer.py` |
 
-## 5. Hard Hardware & PCB Fabrication Checklist
+## 5. USB-C / Charge Port 3D Footprint Hygiene & Per-User Patient Training Data Storage
+
+### 5.1 Mandatory KiCad 10 3D-Modeled Edge Connectors
+Never select flat pad-only footprints (e.g. `USB_C_Receptacle_HRO_TYPE-C-31-M-12`, `AMASS_XT30PW-M_1x02_P2.50mm_Horizontal`) whose `.kicad_mod` lacks a built-in KiCad 10 `.step` 3D model — they render as invisible empty outlines in 3D inspection and cause enclosure-cutout misses.
+
+| Role | Approved KiCad 10 Footprint (`3D=True`) | Notes |
+| :--- | :--- | :--- |
+| **`USB-C` Diagnostic / PD 65W** | `Connector_USB.pretty:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal` | Set `min_hole_clearance: 0.15 mm` in `.kicad_pro` for NPTH alignment pegs (`0.194 mm` actual); pair with `USBLC6-2SC6` + `5.1 kΩ` CC or `STUSB4500QTR` PD 3.0 sink |
+| **`microSD` Push-Push Slot** | `Connector_Card.pretty:microSD_HC_Hirose_DM3AT-SF-PEJM5` | Add `USBLC6-2SC6` ESD, `33 Ω` CLK series damping, `10 kΩ` CMD/CD pull-ups, and **`47–100 µF` power-loss holdup cap** |
+| **On-Board `eMMC 5.1` (Clinical)** | `Package_BGA.pretty:LFBGA-100_10x10mm_Layout10x10_P0.8mm` | `0.8 mm` pitch escapes cleanly on 8L without microvias; route outer-ring balls + `33 Ω` CLK + `EMMC_VDDI` `100 nF` |
+| **On-Board `QSPI SLC NAND` (Light)** | `Package_SON.pretty:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm` | `W25N01GV` `1 Gbit (128 MB)` SLC endurance (`100k P/E`), tiny `6×5 mm` footprint |
+| **Crash / E-Stop `FRAM` Black-Box** | `Package_SO.pretty:SOIC-8_3.9x4.9mm_P1.27mm` | `MB85RS2MT` `2 Mbit` SPI FRAM (`10^13` write cycles, instant zero-latency fault ring-buffer) |
+| **Battery / Charge Terminals** | `AMASS_XT60-M_1x02_P7.20mm_Vertical` / `TerminalBlock_Phoenix_MKDS-1,5-2/3-5.08` | Real 3D bodies rated `24–30 A` (`MKDS` / `XT60`) with unmistakable silkscreen voltage ratings |
+
+### 5.2 Hybrid Dual-Tier Patient Training Data Storage Architecture
+Gait telemetry at `500 Hz` (12-DOF IMU + encoders + phase currents + GRF + torque commands) consumes **`~40–60 MB/h` raw** (**`~8–15 MB/h`** delta-compressed). Wearable vibration can unseat spring-loaded cards mid-gait, so production boards pair **soldered non-volatile memory** with a **removable `microSD` slot**:
+
+| Tier / Device | Capacity & Endurance | Approx. BOM Cost | Best Robot Role |
+| :--- | :--- | :--- | :--- |
+| **Soldered `2 Mbit SPI FRAM`** (`MB85RS2MT`) | `256 KB` / `10^13` cycles | **`~$2.20`** | Both robots: E-Stop/brownout black-box, session header, atomic metadata |
+| **Soldered `1 Gbit QSPI SLC NAND`** (`W25N01GV`) | `128 MB` / `100k P/E` (~30+ h compressed) | **`~$1.80`** | `GaitLite-W1` (`< 2 kg`): vibration-proof primary log even with `microSD` removed |
+| **Soldered `16 GB Industrial eMMC 5.1`** (`MTFC16G`) | `16 GB` / `3k–10k P/E` (300+ h raw) | **`~$4.50–$6.00`** | `EXO-12DOF` clinical: multi-patient encrypted archive on `SDMMC1` |
+| **Removable `microSD` (`Hirose DM3AT`)** | `32–64 GB` industrial SLC/pSLC card | **`~$8–$12`** | Both robots: instant hospital/researcher drag-and-drop bulk log export |
+
+- **Per-User Data Safety:** Partition logs by `/patients/<patient_uuid>/<session_ts>.bin`, commit via **`LittleFS` / CRC32 atomic blocks** with power-loss holdup capacitor, encrypt at rest with **`AES-256-GCM`** (HIPAA / 개인정보보호법), and **offload storage I/O off the `20 kHz` FOC MCU** (dedicated DMA on `STM32H743` or co-processor `nRF54L15` SPI bus on `GaitLite-4L`) so flash erases never inject motor-control jitter.
+
+## 6. Hard Hardware & PCB Fabrication Checklist
 
 - [ ] **Apple-Grade Matte Black + ENIG & Silkscreen Hygiene:** Use `apple_pcb_layout_hygiene.py` (`Black` soldermask, `ENIG`, `≥ 3` asymmetric `FID*`, aligned `TP_*` ICT row/column, passive references moved off `F.SilkS` onto `F.Fab`).
 - [ ] **LED / Button / E-Stop Safety Gates (`pcb_passive_protection_auditor.py`):** Every MCU-driven LED MUST have a series current-limiting resistor (no `3V3→LED→GPIO` short!); `D_LED_STAT`/`D_LED_FLT` MCU-driven active-low; all `SW_*` buttons have `1k` series R + ESD diode; mainboards include hardware NC `J_ESTOP` (`10k` pull-down) + `Q_PWR_KILL`.

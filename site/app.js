@@ -1,0 +1,696 @@
+(function () {
+  "use strict";
+
+  const REPO_BASE = "https://github.com/JAICHANGPARK/gait-robotics-skills/blob/main/";
+
+  const I18N = {
+    en: {
+      "nav.robots": "Robots",
+      "nav.hardware": "Hardware",
+      "nav.skills": "Skills",
+      "nav.docs": "Docs",
+      "hero.title": "Build clinical gait robots from control law to silicon.",
+      "hero.sub": "Twenty-eight verified engineering skills uniting dynamics, HiLO personalization, CAD, 17-board KiCad PCBs, thermal protection, and medical compliance.",
+      "hero.cta": "Explore flagship robots",
+      "stage.clinical": "Clinical rehab",
+      "stage.myosuite": "80-muscle twin",
+      "stage.lightweight": "GaitLite-W1",
+      "stage.actuator": "QDD actuator",
+      "stage.cap.clinical": "Rev 6.1 OpenCASCADE CAD mounted 1:1 in MuJoCo with spotter therapists, parallel bars, and overhead BWS D-rings.",
+      "stage.cap.myosuite": "Clothed patient and translucent 80-muscle MyoSuite cutaway paired with the Rev 6.1 exoskeleton.",
+      "stage.cap.lightweight": "Lightweight 2.44 kg daily walking hip exoskeleton designed for comfort, low noise, and BLE mobile control.",
+      "stage.cap.actuator": "Hollow-shaft QDD actuator B-Rep assembly with crossed roller bearing, planetary gears, and 40 kHz FOC driver.",
+      "robots.title": "Two reference robots ready to inspect",
+      "robots.sub": "Switch between the heavy-duty 12-DOF clinical rehabilitation exoskeleton and the 2.44 kg daily walking hip wearable, then launch standalone offline 3D and gait demos.",
+      "view.cutaway": "Cutaway",
+      "view.pcb": "Studio PCB",
+      "view.power": "Power tree",
+      "view.drawing": "ISO drawing",
+      "sim.title": "Verified biomechanics and field stress tests",
+      "sim.sub": "Every control rule is stressed in 500 Hz physics simulations covering gait disorders, coronal perturbations, full-load motor telemetry, and forced-air cooling.",
+      "sim.disorders": "Before vs after",
+      "sim.fullload": "135 kg telemetry",
+      "sim.coronal": "Lateral sway",
+      "sim.treadmill": "Treadmill BWS",
+      "sim.phri": "Soft-tissue pHRI",
+      "sim.airflow": "Thermal CFD",
+      "hw.title": "Production PCBs with per-board thermal interlocks",
+      "hw.sub": "All seven KiCad 10 and Kelvin boards pass zero-error DRC and ERC, paired with board-level NTC, TMP117, and TMP1075 temperature monitoring added in v1.48.0.",
+      "hw.cap.hub": "PelvicHub-8L central power, STO latch, STM32H7, BLE 6.0, and dual TMP117 skin interlocks.",
+      "hw.cap.ring": "JointRing-6L annular 6-layer FOC ring with MOSFET and stator winding NTC channels.",
+      "hw.cap.lite": "GaitLite-4L compact daily-wearable controller with dual motor drivers and skin protection.",
+      "thermal.title": "Per-board temperature sensor inspector",
+      "thermal.sub": "Select any production PCB to inspect sensor placement, warning and trip thresholds, and hardware STO interlock wiring. NTC open or short faults trigger a safe 0.25 torque cap; dual faults or skin readings above 41.0 C trip STO.",
+      "th.ref": "Ref",
+      "th.sensor": "Sensor",
+      "th.target": "Placement",
+      "th.warn": "Warn",
+      "th.trip": "Trip",
+      "skills.title": "Explore all twenty-eight engineering skills",
+      "skills.sub": "Organized across five domain groups using pure Python 3.12 standard-library modules executed via uv. Filter by domain or search by keyword.",
+      "grp.all": "All 28",
+      "grp.a": "Control and HiLO",
+      "grp.b": "Mechanics and CAD",
+      "grp.c": "PCB and thermal",
+      "grp.d": "Firmware and RF",
+      "grp.e": "Sim and medical",
+      "skills.searchLabel": "Search skills",
+      "skills.searchPlaceholder": "Search skills (HiLO, KiCad, BLE, IEC 62304...)",
+      "skills.empty": "No matching skills found.",
+      "qs.title": "Install across agents in seconds",
+      "qs.sub": "Works directly as a plugin in Google Antigravity, Claude Code, and OpenAI Codex, or run standalone pure-stdlib scripts with uv.",
+      "qs.copy": "Copy",
+      "qs.copied": "Copied",
+      "docs.title": "Research and certification archive",
+      "docs.sub": "Every engineering formula and regulatory gate traces back to verified peer-reviewed literature and international standards.",
+      "footer.credit": "Gait Robotics Full-Stack Suite v1.48.0. MIT License. Frontend craft guided by google-gemini/demolab.",
+      "footer.spec": "Specification",
+      "footer.changelog": "Changelog",
+      "footer.disclaimer": "Disclaimer: All code, CAD, PCB designs, thermal models, and personalization headers are provided for research, simulation, education, and engineering prototyping only. Accredited IEC 80601-2-78, IEC 60601-1, IEC 62133-2, IEC 62304, ISO 14971 verification and formal MFDS, FDA, or EU MDR clearance are required prior to human clinical use."
+    },
+    ko: {
+      "nav.robots": "로봇",
+      "nav.hardware": "하드웨어",
+      "nav.skills": "스킬",
+      "nav.docs": "문서",
+      "hero.title": "제어 법칙부터 반도체 기판까지, 보행 로봇 풀스택 설계.",
+      "hero.sub": "동역학, HiLO 개인화, CAD, 17-PCB KiCad 설계, 보드별 온도 보호, 의료기기 인허가를 하나로 묶은 28종 검증 스킬 스위트입니다.",
+      "hero.cta": "대표 로봇 살펴보기",
+      "stage.clinical": "임상 재활",
+      "stage.myosuite": "80-근육 트윈",
+      "stage.lightweight": "GaitLite-W1",
+      "stage.actuator": "QDD 구동기",
+      "stage.cap.clinical": "Rev 6.1 OpenCASCADE CAD를 MuJoCo에 1:1 장착하고 보조 치료사, 평행봉, 천장 BWS D-링을 연동했습니다.",
+      "stage.cap.myosuite": "착의 환자 모델과 80개 근육 MyoSuite 투시 트윈을 Rev 6.1 외골격과 결합해 검증했습니다.",
+      "stage.cap.lightweight": "편안한 착용감, 저소음, BLE 모바일 제어를 목표로 설계된 2.44 kg 일상 보행보조 고관절 로봇입니다.",
+      "stage.cap.actuator": "크로스롤러 베어링, 유성감속기, 40 kHz FOC 드라이버를 통합한 중공축 QDD 구동기 B-Rep 조립체입니다.",
+      "robots.title": "바로 검증할 수 있는 두 종의 레퍼런스 로봇",
+      "robots.sub": "12-DOF 임상 재활 외골격과 2.44 kg 일상 보행보조 고관절 로봇을 전환해 확인하고 오프라인 HTML 데모를 실행해 보세요.",
+      "view.cutaway": "컷어웨이",
+      "view.pcb": "스튜디오 PCB",
+      "view.power": "전원 트리",
+      "view.drawing": "ISO 도면",
+      "sim.title": "검증된 생체역학 및 극한 현장 스트레스 테스트",
+      "sim.sub": "모든 제어 규칙은 보행 장애, 측방 외란, 풀로드 모터 텔레메트리, 강제 공랭 CFD를 포함한 500 Hz 시뮬레이션으로 검증됩니다.",
+      "sim.disorders": "착용 전후 비교",
+      "sim.fullload": "135 kg 텔레메트리",
+      "sim.coronal": "측방 흔들림",
+      "sim.treadmill": "트레드밀 BWS",
+      "sim.phri": "연조직 pHRI",
+      "sim.airflow": "방열 CFD",
+      "hw.title": "보드별 온도 인터록을 갖춘 양산급 PCB",
+      "hw.sub": "7종 모든 KiCad 10 및 Kelvin 보드가 DRC/ERC 오류 0건을 통과했으며, v1.48.0에서 NTC, TMP117, TMP1075 보드별 온도 감시 체계를 추가했습니다.",
+      "hw.cap.hub": "PelvicHub-8L 중앙 전원, STO 래치, STM32H7, BLE 6.0 및 듀얼 TMP117 피부 온도 인터록.",
+      "hw.cap.ring": "JointRing-6L 6층 중공축 FOC 드라이버 링과 MOSFET 및 고정자 권선 NTC 채널.",
+      "hw.cap.lite": "GaitLite-4L 일상 보행보조용 듀얼 모터드라이버 및 피부 보호 통합 메인보드.",
+      "thermal.title": "보드별 온도센서 인터록 인스펙터",
+      "thermal.sub": "양산 PCB를 선택해 센서 배치, 경고 및 차단 임계치, 하드웨어 STO 인터록을 확인하세요. NTC 단선 또는 쇼트 단일 고장 시 0.25 안전 캡을 적용하며, 다중 고장 또는 피부 41.0 C 초과 시 STO를 차단합니다.",
+      "th.ref": "레퍼런스",
+      "th.sensor": "센서",
+      "th.target": "배치 위치",
+      "th.warn": "감량 시작",
+      "th.trip": "차단",
+      "skills.title": "28종 풀스택 엔지니어링 스킬 탐색",
+      "skills.sub": "uv 기반 순수 Python 3.12 표준 라이브러리 모듈을 5대 도메인으로 정렬했습니다. 그룹 필터 또는 키워드 검색을 사용해 보세요.",
+      "grp.all": "전체 28",
+      "grp.a": "제어 및 HiLO",
+      "grp.b": "기구 및 CAD",
+      "grp.c": "PCB 및 발열",
+      "grp.d": "펌웨어 및 RF",
+      "grp.e": "시뮬 및 의료",
+      "skills.searchLabel": "스킬 검색",
+      "skills.searchPlaceholder": "스킬 검색 (HiLO, KiCad, BLE, IEC 62304...)",
+      "skills.empty": "일치하는 스킬이 없습니다.",
+      "qs.title": "모든 에이전트에 빠르게 설치",
+      "qs.sub": "Google Antigravity, Claude Code, OpenAI Codex 플러그인으로 설치하거나 uv로 순수 표준 라이브러리 스크립트를 직접 실행하세요.",
+      "qs.copy": "복사",
+      "qs.copied": "복사됨",
+      "docs.title": "딥리서치 및 인증 문서 아카이브",
+      "docs.sub": "모든 수식과 규제 게이트는 검증된 동료 심사 논문 및 국제 표준에 직접 추적됩니다.",
+      "footer.credit": "Gait Robotics Full-Stack Suite v1.48.0. MIT License. 프론트엔드 설계 기준: google-gemini/demolab.",
+      "footer.spec": "스킬 명세서",
+      "footer.changelog": "변경 이력",
+      "footer.disclaimer": "면책 고지: 모든 코드, CAD, PCB 설계, 열 모델 및 개인화 헤더는 연구, 시뮬레이션, 교육 및 프로토타이핑 전용입니다. 실제 임상 적용 전 공인 IEC 80601-2-78, IEC 60601-1, IEC 62133-2, IEC 62304, ISO 14971 검증 및 식약처, FDA, EU MDR 인허가가 필수입니다."
+    }
+  };
+
+  const HERO_STAGES = {
+    clinical: { src: "./assets/demo_wearable_clinical_rehab.gif", capKey: "stage.cap.clinical" },
+    myosuite: { src: "./assets/demo_myosuite_80muscle_cosim.gif", capKey: "stage.cap.myosuite" },
+    lightweight: { src: "./assets/demo_lightweight_daily_hip_robot.gif", capKey: "stage.cap.lightweight" },
+    actuator: { src: "./assets/demo_motor_actuator_driver.gif", capKey: "stage.cap.actuator" }
+  };
+
+  const ROBOTS = {
+    exo: {
+      title: { en: "EXO-12DOF Complete-SCI Rehabilitation", ko: "EXO-12DOF 완전마비 임상 재활 외골격" },
+      desc: {
+        en: "Full-load 100 kg patient platform built around 12 hollow-shaft QDD joints, dual-source 48 V LiFePO4 power, 17 synchronized PCBs, and ASME V&V 40 verification.",
+        ko: "12개 중공축 QDD 관절, 48 V LiFePO4 이중 전원, 17개 동기화 PCB 및 ASME V&V 40 검증으로 설계된 100 kg 환자용 임상 재활 플랫폼입니다."
+      },
+      specs: {
+        en: [
+          ["Actuation", "12-DOF hollow-shaft QDD"],
+          ["Power bus", "48 V 15S4P LiFePO4"],
+          ["Electronics", "17 PCBs, 15x IMU"],
+          ["V&V gate", "21/21 stages, 16/16 VV40"]
+        ],
+        ko: [
+          ["구동기", "12-DOF 중공축 QDD"],
+          ["전원 버스", "48 V 15S4P LiFePO4"],
+          ["전장 구성", "17 PCB, 15x IMU"],
+          ["검증 게이트", "21/21 단계, 16/16 VV40"]
+        ]
+      },
+      views: {
+        cutaway: "./assets/illustrate_exo12dof_qdd_cutaway.png",
+        pcb: "./assets/exo_pelvic_hub_8l_kelvin_studio-hero.png",
+        power: "./assets/exo12dof_system_power_tree_voltage_flow.png",
+        drawing: "./assets/exo12dof_iso_sheet1_pelvis.png"
+      },
+      demos: [
+        { href: "./demos/gait_simulator.html", en: "Open offline HTML5 gait simulator", ko: "오프라인 HTML5 보행 시뮬레이터 열기" },
+        { href: "./demos/exo12dof_qdd_cutaway.html", en: "Open interactive QDD cutaway viewer", ko: "인터랙티브 QDD 컷어웨이 뷰어 열기" }
+      ]
+    },
+    gaitlite: {
+      title: { en: "GaitLite-W1 Daily Wearable Hip Robot", ko: "GaitLite-W1 일상 보행보조 고관절 로봇" },
+      desc: {
+        en: "Non-weight-bearing 2.44 kg daily walking assistant featuring bilateral hip QDD actuators, 6S smart BMS, BLE 6.0 mobile control, and injection-mold DFM.",
+        ko: "양측 고관절 QDD 구동기, 6S 스마트 BMS, BLE 6.0 모바일 제어 및 사출 금형 DFM을 반영한 2.44 kg 비체중지지 일상 보행보조 로봇입니다."
+      },
+      specs: {
+        en: [
+          ["System mass", "2.44 kg total"],
+          ["Power bus", "21.6 V 6S smart BMS"],
+          ["Acoustic target", "Under 50 dBA"],
+          ["V&V gate", "23/23 stages, 16/16 VV40"]
+        ],
+        ko: [
+          ["시스템 질량", "총 2.44 kg"],
+          ["전원 버스", "21.6 V 6S 스마트 BMS"],
+          ["소음 목표", "50 dBA 이하"],
+          ["검증 게이트", "23/23 단계, 16/16 VV40"]
+        ]
+      },
+      views: {
+        cutaway: "./assets/illustrate_gaitlite_w1_cutaway.png",
+        pcb: "./assets/gaitlite_pcb_kelvin_studio-hero.png",
+        power: "./assets/gaitlite_system_power_tree_voltage_flow.png",
+        drawing: "./assets/gaitlite_iso_sheet1_ga.png"
+      },
+      demos: [
+        { href: "./demos/gaitlite_w1_cutaway.html", en: "Open interactive GaitLite-W1 cutaway", ko: "인터랙티브 GaitLite-W1 컷어웨이 열기" },
+        { href: "./demos/gait_simulator.html", en: "Open offline HTML5 gait simulator", ko: "오프라인 HTML5 보행 시뮬레이터 열기" }
+      ]
+    }
+  };
+
+  const SIM_SCENARIOS = {
+    disorders: {
+      src: "./assets/demo_disorder_before_after_exo.gif",
+      title: { en: "Four-disorder before and after recovery", ko: "4대 보행 장애 착용 전후 회복 비교" },
+      desc: {
+        en: "Compares bare patient motion against assisted walking across complete SCI, stroke hemiparesis, Parkinson's FOG, and geriatric sarcopenia at 155, 175, and 195 cm heights.",
+        ko: "완전마비(SCI), 뇌졸중 편마비, 파킨슨 동결보행(FOG), 노인 근감소증 환자를 155, 175, 195 cm 신장별로 착용 전후 비교 검증했습니다."
+      },
+      metrics: {
+        en: "SCI step: collapse to 39.1 cm | FOG freeze: 1.5 s to 0 ms | 3/3 heights PASS",
+        ko: "SCI 보폭: 붕괴에서 39.1 cm | FOG 동결: 1.5 s에서 0 ms | 3/3 신장 통과"
+      }
+    },
+    fullload: {
+      src: "./assets/demo_full_load_135kg_motor_telemetry.gif",
+      title: { en: "Full-load 135.3 kg FOC motor telemetry", ko: "135.3 kg 풀로드 FOC 모터 텔레메트리" },
+      desc: {
+        en: "Live 4-channel oscilloscope tracking joint angle error, torque, dq current, and 48 V bus ripple for a 100 kg patient inside the 35.3 kg clinical robot.",
+        ko: "100 kg 환자와 35.3 kg 임상 로봇의 합산 하중에서 관절 오차, 토크, dq 전류, 48 V 버스 리플을 실시간 검증했습니다."
+      },
+      metrics: {
+        en: "RMS error: 2.87 deg | SVPWM: 64.0% | Mean power: 521 W (1.88 h)",
+        ko: "RMS 오차: 2.87 deg | SVPWM: 64.0% | 평균 전력: 521 W (1.88 h)"
+      }
+    },
+    coronal: {
+      src: "./assets/demo_coronal_sway_stress_test.gif",
+      title: { en: "Coronal sway and lateral perturbation test", ko: "측방 흔들림 및 외란 스트레스 테스트" },
+      desc: {
+        en: "Three-act walk combining hemiplegic lean, alternating lateral waves, and a 180 N shove with reactive hip-roll torque, Capture-Point foot widening, and crutch bracing.",
+        ko: "편마비 기울임, 교차 측방 파형, 180 N 밀침 외란을 캡처 포인트 발 보폭 확대 및 목발 지지로 방어하는 3단계 테스트입니다."
+      },
+      metrics: {
+        en: "Max roll: 12.0 deg | Crutch bracing pass: up to 260 N | 0 falls",
+        ko: "최대 롤: 12.0 deg | 목발 지지 통과: 최대 260 N | 낙상 0회"
+      }
+    },
+    treadmill: {
+      src: "./assets/demo_treadmill_bws_rehab.gif",
+      title: { en: "Rehab treadmill with overhead BWS gantry", ko: "재활 트레드밀 및 천장 BWS 체중 지지" },
+      desc: {
+        en: "Zero-slip belt cleats paired with forged ISO 10535 D-rings and rear therapist grab handles verified across 0%, 20%, and 30% body-weight unloading.",
+        ko: "ISO 10535 D-링과 치료사 손잡이를 연동해 0%, 20%, 30% 체중 지지 조건에서 무슬립 보행 안정성을 검증했습니다."
+      },
+      metrics: {
+        en: "20% BWS: 201 N offload | GRF: 802 N | 46 to 50 spm | 0 arrests",
+        ko: "20% BWS: 201 N 감하 | GRF: 802 N | 46~50 spm | 정지 0회"
+      }
+    },
+    phri: {
+      src: "./assets/demo_anatomical_musculoskeletal_phri.gif",
+      title: { en: "18-muscle anatomy and soft-tissue cuff pHRI", ko: "18-근육 해부학 및 연조직 커프 pHRI" },
+      desc: {
+        en: "Hill-type musculoskeletal simulation comparing rigid single-axis knee hinges against the Rev 6.1 polycentric ICR slider to prevent skin shear and ulceration.",
+        ko: "강체 단축 무릎과 Rev 6.1 다중심 ICR 슬라이더를 비교해 피부 전단력과 욕창 위험 압력 저감 효과를 입증했습니다."
+      },
+      metrics: {
+        en: "Peak cuff pressure: 38.3 to 24.5 kPa (-36%) | Transmission: +3.9%",
+        ko: "최대 커프 압력: 38.3에서 24.5 kPa (-36%) | 전달 효율: +3.9%"
+      }
+    },
+    airflow: {
+      src: "./assets/demo_airflow_thermal_cfd.gif",
+      title: { en: "Forced-air heatsink duct and thermal CFD", ko: "강제 공랭 방열 덕트 및 열유동 CFD" },
+      desc: {
+        en: "Couples radial micro-blower P-Q curves with Al6061 fin channels and aerogel barriers to keep skin contact surfaces under the IEC 60601-1 41 C limit.",
+        ko: "마이크로 블로워 P-Q 곡선과 Al6061 방열 핀, 에어로겔 단열층을 연동해 피부 접촉 온도를 41 C 이하로 유지합니다."
+      },
+      metrics: {
+        en: "IEC 60601-1 skin limit: <= 41.0 C | OpenFOAM case export ready",
+        ko: "IEC 60601-1 피부 한계: 41.0 C 이하 | OpenFOAM 내보내기 지원"
+      }
+    }
+  };
+
+  const THERMAL_BOARDS = [
+    {
+      id: "JointRing-6L",
+      name: "GaitExo-JointRing-6L",
+      meta: { en: "EXO-12DOF | Qty 12 | 6-layer hollow-shaft FOC ring", ko: "EXO-12DOF | 12개 | 6층 중공축 FOC 드라이버 링" },
+      interlock: { en: "Interlock: MCU ADC + TMP1075 ALERT to gate driver enable and STO", ko: "인터록: MCU ADC + TMP1075 ALERT -> 게이트 비활성화 및 STO" },
+      sensors: [
+        ["RT_FET", "NTC 10k 0402 (B=3950)", "MOSFET drain copper pad", "85.0 C", "108.0 C"],
+        ["RT_STATOR", "NTC 10k 103AT leaded", "Stator winding end-turn", "90.0 C", "115.0 C"],
+        ["U_TEMP_BRD", "TMP1075 (I2C 0x48)", "PCB ambient hotspot", "75.0 C", "95.0 C"]
+      ]
+    },
+    {
+      id: "PelvicHub-8L",
+      name: "GaitExo-PelvicHub-8L",
+      meta: { en: "EXO-12DOF | Qty 1 | Central power, MCU, and BLE hub", ko: "EXO-12DOF | 1개 | 중앙 전원, MCU 및 BLE 허브" },
+      interlock: { en: "Interlock: TMP1075 and dual TMP117 ALERT to hardware STO latch", ko: "인터록: TMP1075 및 듀얼 TMP117 ALERT -> 하드웨어 STO 래치" },
+      sensors: [
+        ["U_TEMP_HUB", "TMP1075 (I2C 0x48)", "PMIC and DC-DC hotspot", "70.0 C", "85.0 C"],
+        ["U_TEMP_SKIN_L", "TMP117 (+/-0.1 C, 0x49)", "Left pelvic skin wall", "39.5 C", "41.0 C"],
+        ["U_TEMP_SKIN_R", "TMP117 (+/-0.1 C, 0x4A)", "Right pelvic skin wall", "39.5 C", "41.0 C"]
+      ]
+    },
+    {
+      id: "Exo-BMS-4L",
+      name: "Exo-BMS-Charger-4L",
+      meta: { en: "EXO-12DOF | Qty 1 | 15S4P LiFePO4 BMS and charger", ko: "EXO-12DOF | 1개 | 15S4P LiFePO4 BMS 및 충전기" },
+      interlock: { en: "Interlock: TMP1075 ALERT + BQ76952 TS to CHG_DIS / DSG_DIS", ko: "인터록: TMP1075 ALERT + BQ76952 TS -> 충방전 차단" },
+      sensors: [
+        ["RT_CELL_1..4", "4x NTC 10k 103AT", "LiFePO4 pack surface", "52.0 C", "60.0 C"],
+        ["RT_REGEN", "NTC 10k high-temp lead", "Regen brake dump resistor", "110.0 C", "145.0 C"],
+        ["U_TEMP_BMS", "TMP1075 (I2C 0x4B)", "BQ25756 FET bank", "70.0 C", "85.0 C"]
+      ]
+    },
+    {
+      id: "FootGRF-4L",
+      name: "GaitExo-FootGRF-4L",
+      meta: { en: "EXO-12DOF | Qty 2 | Bilateral 4-point load-cell front-end", ko: "EXO-12DOF | 2개 | 양측 4점 로드셀 아날로그 보드" },
+      interlock: { en: "Interlock: Thermal drift compensation and CAN-FD warning flag", ko: "인터록: 온도 드리프트 보정 및 CAN-FD 경고 플래그" },
+      sensors: [
+        ["RT_BRD", "NTC 10k 0402 (B=3950)", "Near INA333 amplifier", "60.0 C", "75.0 C"]
+      ]
+    },
+    {
+      id: "CrutchUI-2L",
+      name: "GaitExo-CrutchUI-2L",
+      meta: { en: "EXO-12DOF | Qty 2 | Forearm crutch handle UI", ko: "EXO-12DOF | 2개 | 목발 손잡이 UI 보드" },
+      interlock: { en: "Interlock: IEC 60601-1 hand contact warning and LED alert", ko: "인터록: IEC 60601-1 손 접촉 온도 경고 및 LED 표시" },
+      sensors: [
+        ["RT_BRD", "NTC 10k 0402 (B=3950)", "Handle grip inner wall", "39.5 C", "41.0 C"]
+      ]
+    },
+    {
+      id: "GaitLite-4L",
+      name: "GaitLite-4L",
+      meta: { en: "GaitLite-W1 | Qty 1 | Dual-hip daily wearable mainboard", ko: "GaitLite-W1 | 1개 | 양측 고관절 일상 보행 메인보드" },
+      interlock: { en: "Interlock: TMP117 ALERT to Q_PWR_KILL and STO", ko: "인터록: TMP117 ALERT -> Q_PWR_KILL 및 STO 차단" },
+      sensors: [
+        ["RT_FET_L/R", "2x NTC 10k 0402", "Left/right DRV8316 stage", "85.0 C", "108.0 C"],
+        ["RT_STATOR_L/R", "2x NTC 10k 103AT", "Left/right hip winding", "90.0 C", "115.0 C"],
+        ["RT_BRD", "NTC 10k 0402", "Mainboard PCB hotspot", "75.0 C", "95.0 C"],
+        ["U_TEMP_SKIN", "TMP117 (+/-0.1 C, 0x49)", "Inner cuff skin wall", "39.5 C", "41.0 C"]
+      ]
+    },
+    {
+      id: "GaitLite-BMS-6S",
+      name: "GaitLite-BMS-6S",
+      meta: { en: "GaitLite-W1 | Qty 1 | 6S Li-ion smart BMS", ko: "GaitLite-W1 | 1개 | 6S 리튬이온 스마트 BMS" },
+      interlock: { en: "Interlock: TMP1075 ALERT + BQ76942 TS to CHG_DIS / DSG_DIS", ko: "인터록: TMP1075 ALERT + BQ76942 TS -> 충방전 차단" },
+      sensors: [
+        ["RT_CELL_1/2", "2x NTC 10k 103AT", "6S pack thermal zones", "52.0 C", "60.0 C"],
+        ["U_TEMP_CHG", "TMP1075 (I2C 0x4B)", "BQ25756 charger hotspot", "75.0 C", "90.0 C"]
+      ]
+    }
+  ];
+
+  const SKILLS = [
+    ["A", "gait-robotics-algorithms", "Perception, IMU/ZUPT, odometry, FSM, turning, clonus notch, VHIP, EKF, and LQR"],
+    ["A", "gait-robot-active-control-software", "REP-103 2/3-DOF CTC, SE(3) PoE, impact map, Tustin DOB, ESO, HZD, and HOCBF"],
+    ["A", "gait-robot-ros2-integration", "ROS 2 Jazzy/Humble ros2_control packages, CRC-16 codecs, and anthropometry YAML"],
+    ["A", "gait-robot-vision-perception", "RGB-D, stereo, and ToF stair/slope perception with privacy tilt and IMU fallback"],
+    ["A", "gait-robot-rl-sim2real", "Offline Sim-to-Real RL, domain randomization, and HOCBF-shielded locked MLP export"],
+    ["A", "gait-robot-ai-llm-integration", "Three-layer Edge AI/LLM guardrails, voice delta bounds, and grounded SOAP reports"],
+    ["A", "gait-robot-user-personalization-hilo", "3-min calibration, GP-BO/CMA-ES Safe HiLO, SHA-256 locked RMA, and weaning profiles"],
+    ["B", "gait-robot-design-blender", "Actuator sizing, Blender CAD, PCB enclosure DFM/DFA, and URDF/MJCF exporters"],
+    ["B", "gait-robot-lightweight-daily-wearable", "Sub-3 kg Bowden/soft exosuits, low-noise UX, and minimal-sensor mode classification"],
+    ["B", "gait-robot-materials-and-components", "CFRP/Ti/Al7075 fatigue, galvanic checks, and MISUMI/Mouser/Korea parts BOMs"],
+    ["B", "gait-robot-bearings-motors-and-drivetrain", "THK crossed-roller bearing L10 sizing, motor SOPs, and 8-gate COTS matching"],
+    ["B", "gait-robot-opensource-cad-cae-web3d", "Twelve open-source CAD/CAE/Web3D toolchains and shaft-diameter interference audits"],
+    ["B", "gait-robot-technical-drawings", "ISO 128/5457/7200 STEP to OpenCASCADE HLR fabrication drawings and sections"],
+    ["B", "gait-robot-assembly-guide", "ISO 13485 modular assembly instructions, torque/Loctite charts, and EOL QC"],
+    ["C", "gait-robot-pcb-hardware-design", "17-PCB KiCad 9/10 and Kelvin EDA, A* routing, PrimePCB 20-gate, and passive audits"],
+    ["C", "gait-robot-electrical-system-harness", "Battery SxP, smart BMS, AWG harness I2t fire safety, connectors, and E-Stop/STO"],
+    ["C", "gait-robot-comm-bus-signal-integrity", "I2C/UART/SPI length physics and RS-422/BiSS-C/CAN-FD/EtherCAT signal integrity"],
+    ["C", "gait-robot-thermal-stress-testing", "6-node Cauer RC stress, CFD cooling, and 7-PCB NTC/TMP117/TMP1075 telemetry"],
+    ["D", "gait-robot-electronics-firmware", "FOC/SVPWM, 2-tier sensor bus aggregation, 12 encoder profiles, and SWD flashing"],
+    ["D", "gait-robot-esp32-nrf-firmware", "Zephyr nRF54L15/5340 and ESP-IDF ESP32-C5/S3 firmware with 56 BLE UUIDs and OTA"],
+    ["D", "gait-robot-wireless-ble-mobile-control", "BLE 6.0/6.2 and Wi-Fi 6 GATT specs, SAR gating, and open-source EM sim exports"],
+    ["D", "gait-robot-emc-kc-certification", "KC, FCC, CE RED, TELEC, and SRRC compliance, Y-cap leakage, and RF PCB audits"],
+    ["E", "gait-robot-interactive-simulator", "Offline HTML5 Canvas, 500 Hz MuJoCo 3D, full-load telemetry, and MyoSuite twins"],
+    ["E", "gait-robot-3d-engineering-builds", "13-panel 3D digital twins, 6 subsystem cutaway explainers, and 4-state visual QA"],
+    ["E", "gait-robot-validation-regulatory", "HIL dynamometer tests, fault injection, ISO 14971 FMEA, and Perera MCID analysis"],
+    ["E", "gait-robot-medical-certification", "MFDS, FDA 510(k) PHL, and EU MDR pathways plus 16-gate design remediation audits"],
+    ["E", "gait-robot-iec62304-sw-lifecycle-cm", "IEC 62304 Clause 5 to 9 SCMP dossier, CycloneDX 1.5 SBOM, and 12-gate auditor"],
+    ["E", "gait-robot-master-orchestrator", "Single-SSOT SHA-256 orchestrator, ASME V&V 40 16-corner sweep, and 28-skill CI gate"]
+  ];
+
+  const GROUP_LABELS = {
+    A: { en: "Control and HiLO", ko: "제어 및 HiLO" },
+    B: { en: "Mechanics and CAD", ko: "기구 및 CAD" },
+    C: { en: "PCB and thermal", ko: "PCB 및 발열" },
+    D: { en: "Firmware and RF", ko: "펌웨어 및 RF" },
+    E: { en: "Sim and medical", ko: "시뮬 및 의료" }
+  };
+
+  const INSTALL_CMDS = {
+    claude: "/plugin marketplace add JAICHANGPARK/gait-robotics-skills\n/plugin install gait-robotics-skills@gait-robotics-skills",
+    codex: "git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git\ncp -r gait-robotics-skills/skills/* ~/.codex/skills/",
+    antigravity: "git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git\n# Add repository folder as an Antigravity plugin source",
+    uv: "git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git\ncd gait-robotics-skills\nuv run python skills/gait-robot-thermal-stress-testing/scripts/board_temp_sensor_and_telemetry.py --demo"
+  };
+
+  const DOC_LINKS = [
+    ["docs/23-per-board-temperature-sensing-and-thermal-telemetry.md", "Per-board NTC, TMP117 and CAN-FD telemetry", "docs/23"],
+    ["docs/22-user-personalization-hilo-bo-cmaes-and-rma.md", "HiLO (GP-BO/CMA-ES) and Locked-Weight RMA", "docs/22"],
+    ["docs/21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md", "SE(3) dynamics, hybrid impact, EKF and LQR", "docs/21"],
+    ["docs/20-master-orchestration-asme-vv40-hil-and-reliability.md", "Master SSOT orchestrator and ASME V&V 40", "docs/20"],
+    ["docs/19-iec62304-software-configuration-management-and-lifecycle.md", "IEC 62304 SCMP and CycloneDX 1.5 SBOM", "docs/19"],
+    ["docs/18-scientific-foundations-theories-papers-and-standards.md", "51 verified DOIs and 40+ standards index", "docs/18"],
+    ["docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md", "Musculoskeletal pHRI and MyoSuite twin", "docs/17"],
+    ["docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md", "BLE/Wi-Fi RF cert, SAR and open-source EM", "docs/16"]
+  ];
+
+  let state = {
+    lang: (navigator.language || "").toLowerCase().startsWith("ko") ? "ko" : "en",
+    stage: "clinical",
+    robot: "exo",
+    view: "cutaway",
+    sim: "disorders",
+    thermalIdx: 0,
+    skillGroup: "ALL",
+    skillQuery: "",
+    platform: "claude"
+  };
+
+  function setActive(container, attr, value) {
+    container.querySelectorAll(".seg-btn").forEach((btn) => {
+      const match = btn.getAttribute(attr) === String(value);
+      btn.classList.toggle("is-active", match);
+      if (btn.getAttribute("role") === "tab") {
+        btn.setAttribute("aria-selected", match ? "true" : "false");
+      }
+    });
+  }
+
+  function renderI18n() {
+    document.documentElement.lang = state.lang;
+    const dict = I18N[state.lang];
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) el.textContent = dict[key];
+    });
+    const search = document.getElementById("skillSearchInput");
+    if (search) search.placeholder = dict["skills.searchPlaceholder"];
+    setActive(document.querySelector(".lang-switch"), "data-lang", state.lang);
+  }
+
+  function renderStage() {
+    const item = HERO_STAGES[state.stage];
+    const img = document.getElementById("heroStageImg");
+    const cap = document.getElementById("heroStageCaption");
+    img.src = item.src;
+    cap.textContent = I18N[state.lang][item.capKey];
+    setActive(document.getElementById("heroStageTabs"), "data-stage", state.stage);
+  }
+
+  function renderRobot() {
+    const r = ROBOTS[state.robot];
+    document.getElementById("robotMainImg").src = r.views[state.view];
+    document.getElementById("robotMainImg").alt = r.title[state.lang];
+    document.getElementById("robotTitle").textContent = r.title[state.lang];
+    document.getElementById("robotDesc").textContent = r.desc[state.lang];
+
+    const dl = document.getElementById("robotSpecs");
+    dl.innerHTML = "";
+    r.specs[state.lang].forEach(([k, v]) => {
+      const wrap = document.createElement("div");
+      const dt = document.createElement("dt");
+      dt.textContent = k;
+      const dd = document.createElement("dd");
+      dd.textContent = v;
+      wrap.append(dt, dd);
+      dl.appendChild(wrap);
+    });
+
+    const links = document.getElementById("robotDemoLinks");
+    links.innerHTML = "";
+    r.demos.forEach((d) => {
+      const a = document.createElement("a");
+      a.href = d.href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = d[state.lang];
+      links.appendChild(a);
+    });
+
+    setActive(document.getElementById("robotSelectTabs"), "data-robot", state.robot);
+    setActive(document.getElementById("robotViewTabs"), "data-view", state.view);
+  }
+
+  function renderSim() {
+    const s = SIM_SCENARIOS[state.sim];
+    const img = document.getElementById("simImg");
+    img.src = s.src;
+    img.alt = s.title[state.lang];
+    document.getElementById("simHeading").textContent = s.title[state.lang];
+    document.getElementById("simDetail").textContent = s.desc[state.lang];
+    document.getElementById("simMetrics").textContent = s.metrics[state.lang];
+    setActive(document.getElementById("simScenarioTabs"), "data-sim", state.sim);
+  }
+
+  function renderThermal() {
+    const tabs = document.getElementById("thermalBoardTabs");
+    if (!tabs.children.length) {
+      THERMAL_BOARDS.forEach((b, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "seg-btn";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("data-tidx", String(idx));
+        btn.textContent = b.id;
+        btn.addEventListener("click", () => {
+          state.thermalIdx = idx;
+          renderThermal();
+        });
+        tabs.appendChild(btn);
+      });
+    }
+    const board = THERMAL_BOARDS[state.thermalIdx];
+    document.getElementById("thermalBoardName").textContent = board.name;
+    document.getElementById("thermalBoardMeta").textContent = board.meta[state.lang];
+    document.getElementById("thermalInterlock").textContent = board.interlock[state.lang];
+    const tbody = document.getElementById("thermalTableBody");
+    tbody.innerHTML = "";
+    const labels = [
+      I18N[state.lang]["th.ref"],
+      I18N[state.lang]["th.sensor"],
+      I18N[state.lang]["th.target"],
+      I18N[state.lang]["th.warn"],
+      I18N[state.lang]["th.trip"]
+    ];
+    board.sensors.forEach((row) => {
+      const tr = document.createElement("tr");
+      row.forEach((cell, i) => {
+        const td = document.createElement("td");
+        td.textContent = cell;
+        td.setAttribute("data-label", labels[i]);
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    setActive(tabs, "data-tidx", state.thermalIdx);
+  }
+
+  function renderSkills() {
+    const list = document.getElementById("skillList");
+    const q = state.skillQuery.trim().toLowerCase();
+    const filtered = SKILLS.filter(([grp, id, desc]) => {
+      if (state.skillGroup !== "ALL" && grp !== state.skillGroup) return false;
+      if (!q) return true;
+      return id.toLowerCase().includes(q) || desc.toLowerCase().includes(q) || grp.toLowerCase() === q;
+    });
+    list.innerHTML = "";
+    if (!filtered.length) {
+      const empty = document.createElement("p");
+      empty.className = "skill-empty";
+      empty.textContent = I18N[state.lang]["skills.empty"];
+      list.appendChild(empty);
+    } else {
+      filtered.forEach(([grp, id, desc]) => {
+        const a = document.createElement("a");
+        a.className = "skill-row";
+        a.href = REPO_BASE + "skills/" + id + "/SKILL.md";
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        const sId = document.createElement("span");
+        sId.className = "skill-id";
+        sId.textContent = id;
+        const sGrp = document.createElement("span");
+        sGrp.className = "skill-grp";
+        sGrp.textContent = GROUP_LABELS[grp][state.lang];
+        const sDesc = document.createElement("span");
+        sDesc.className = "skill-desc";
+        sDesc.textContent = desc;
+        const sLink = document.createElement("span");
+        sLink.className = "skill-link-text";
+        sLink.textContent = "SKILL.md";
+        a.append(sId, sGrp, sDesc, sLink);
+        list.appendChild(a);
+      });
+    }
+    setActive(document.getElementById("skillGroupTabs"), "data-group", state.skillGroup);
+  }
+
+  function renderInstallAndDocs() {
+    document.getElementById("installCmd").textContent = INSTALL_CMDS[state.platform];
+    setActive(document.getElementById("platformTabs"), "data-platform", state.platform);
+
+    const ul = document.getElementById("docLinksList");
+    if (!ul.children.length) {
+      DOC_LINKS.forEach(([path, label, shortTag]) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = REPO_BASE + path;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        const title = document.createTextNode(label);
+        const tag = document.createElement("span");
+        tag.textContent = shortTag;
+        a.append(title, tag);
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+    }
+  }
+
+  function renderAll() {
+    renderI18n();
+    renderStage();
+    renderRobot();
+    renderSim();
+    renderThermal();
+    renderSkills();
+    renderInstallAndDocs();
+  }
+
+  // Event bindings
+  document.querySelectorAll(".lang-switch .seg-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.lang = btn.getAttribute("data-lang");
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll("#heroStageTabs .seg-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.stage = btn.getAttribute("data-stage");
+      renderStage();
+    });
+  });
+
+  document.querySelectorAll("#robotSelectTabs .seg-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.robot = btn.getAttribute("data-robot");
+      renderRobot();
+    });
+  });
+
+  document.querySelectorAll("#robotViewTabs .seg-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.view = btn.getAttribute("data-view");
+      renderRobot();
+    });
+  });
+
+  document.querySelectorAll("#simScenarioTabs .seg-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.sim = btn.getAttribute("data-sim");
+      renderSim();
+    });
+  });
+
+  document.querySelectorAll("#skillGroupTabs .seg-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.skillGroup = btn.getAttribute("data-group");
+      renderSkills();
+    });
+  });
+
+  document.getElementById("skillSearchInput").addEventListener("input", (e) => {
+    state.skillQuery = e.target.value;
+    renderSkills();
+  });
+
+  document.querySelectorAll("#platformTabs .seg-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.platform = btn.getAttribute("data-platform");
+      renderInstallAndDocs();
+    });
+  });
+
+  document.getElementById("copyCmdBtn").addEventListener("click", async () => {
+    const btn = document.getElementById("copyCmdBtn");
+    try {
+      await navigator.clipboard.writeText(INSTALL_CMDS[state.platform]);
+      btn.textContent = I18N[state.lang]["qs.copied"];
+      setTimeout(() => {
+        btn.textContent = I18N[state.lang]["qs.copy"];
+      }, 1500);
+    } catch (_err) {
+      btn.textContent = I18N[state.lang]["qs.copy"];
+    }
+  });
+
+  const header = document.getElementById("siteHeader");
+  function syncHeader() {
+    header.classList.toggle("is-scrolled", window.scrollY > 24);
+  }
+  window.addEventListener("scroll", syncHeader, { passive: true });
+  syncHeader();
+
+  renderAll();
+})();

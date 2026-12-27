@@ -1,6 +1,6 @@
 # Gait Robotics Full-Stack Suite — 스킬 명세서 (Skills Specification)
 
-> **버전:** `v1.47.0` | **스킬 수:** 28종 풀스택 모듈 (**5대 도메인 그룹 정렬**) | **런타임:** **`uv` 기반 Python 3.12** (`.python-version` / `pyproject.toml`, 표준 라이브러리 전용 · 선택 extra `sim`/`cad`/`rf`) · Bun 내장 전용 | **라이선스:** MIT
+> **버전:** `v1.48.0` | **스킬 수:** 28종 풀스택 모듈 (**5대 도메인 그룹 정렬**) | **런타임:** **`uv` 기반 Python 3.12** (`.python-version` / `pyproject.toml`, 표준 라이브러리 전용 · 선택 extra `sim`/`cad`/`rf`) · Bun 내장 전용 | **라이선스:** MIT
 
 본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 개발하기 위한 **28종 에이전트 스킬 공식 명세서**입니다.
 
@@ -14,11 +14,11 @@
 ### 1.1 크로스 에이전트 매니페스트 및 마켓플레이스 카탈로그
 | 에이전트 | 매니페스트 / 카탈로그 경로 | 버전 |
 | :--- | :--- | :---: |
-| Python (`uv`) | [`pyproject.toml`](../pyproject.toml) · [`.python-version`](../.python-version) | `1.47.0` (`3.12`) |
-| Google Antigravity | [`plugin.json`](../plugin.json) | `1.47.0` |
-| Claude Code (Plugin) | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.47.0` |
-| Claude Code (Marketplace) | [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | `1.47.0` |
-| OpenAI Codex (Plugin) | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.47.0` |
+| Python (`uv`) | [`pyproject.toml`](../pyproject.toml) · [`.python-version`](../.python-version) | `1.48.0` (`3.12`) |
+| Google Antigravity | [`plugin.json`](../plugin.json) | `1.48.0` |
+| Claude Code (Plugin) | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.48.0` |
+| Claude Code (Marketplace) | [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | `1.48.0` |
+| OpenAI Codex (Plugin) | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.48.0` |
 | OpenAI Codex (Marketplace) | [`.agents/plugins/marketplace.json`](../.agents/plugins/marketplace.json) | `local (./)` |
 
 ### 1.2 단위계 및 좌표계 규약 (SI & REP-103)
@@ -80,7 +80,7 @@ flowchart TD
 | **C. 전자회로 · PCB · 전장 · SI · 발열 (4)** | 14 | [`gait-robot-pcb-hardware-design`](../skills/gait-robot-pcb-hardware-design/SKILL.md) | 17-PCB(`8L/6L/4L/2L`)·A\* 라우팅·KiCad 9/10·PrimePCB 20게이트 + **RF 인증 감사** | 15 | 72 |
 | **C. 전자회로 · PCB · 전장 · SI · 발열 (4)** | 15 | [`gait-robot-electrical-system-harness`](../skills/gait-robot-electrical-system-harness/SKILL.md) | 배터리 `S×P`·Smart BMS·AWG 하네스/`I²t` 화재·커넥터·E-Stop/STO | 5 | 22 |
 | **C. 전자회로 · PCB · 전장 · SI · 발열 (4)** | 16 | [`gait-robot-comm-bus-signal-integrity`](../skills/gait-robot-comm-bus-signal-integrity/SKILL.md) | `I2C/UART/SPI` 2 m 한계 물리·`RS-422/BiSS-C/CAN-FD/EtherCAT` SI | 1 | 8 |
-| **C. 전자회로 · PCB · 전장 · SI · 발열 (4)** | 17 | [`gait-robot-thermal-stress-testing`](../skills/gait-robot-thermal-stress-testing/SKILL.md) | 6대 극한 발열·전기 스트레스·방열판/CFD·`41/43°C` 폴드백·스톨 워치독 | 2 | 13 |
+| **C. 전자회로 · PCB · 전장 · SI · 발열 (4)** | 17 | [`gait-robot-thermal-stress-testing`](../skills/gait-robot-thermal-stress-testing/SKILL.md) | 6대 극한 발열·CFD·**7-PCB `NTC`/`TMP117`/`TMP1075` 텔레메트리(`docs/23`)**·`41/43°C` 폴드백 | 3 | 21 |
 | **D. 펌웨어 · 무선 · 전파/EMC 인증 (4)** | 18 | [`gait-robot-electronics-firmware`](../skills/gait-robot-electronics-firmware/SKILL.md) | FOC·C99 SVPWM/STO·2계층 버스(`docs/10`)·12종 엔코더(`docs/12`)·IC/MCU 플래싱 | 7 | 32 |
 | **D. 펌웨어 · 무선 · 전파/EMC 인증 (4)** | 19 | [`gait-robot-esp32-nrf-firmware`](../skills/gait-robot-esp32-nrf-firmware/SKILL.md) | `nRF54L15/5340/52840`(Zephyr)·`ESP32-C5/C6/S3`(ESP-IDF)·`56` UUID(`docs/09`)·OTA | 2 | 18 |
 | **D. 펌웨어 · 무선 · 전파/EMC 인증 (4)** | 20 | [`gait-robot-wireless-ble-mobile-control`](../skills/gait-robot-wireless-ble-mobile-control/SKILL.md) | BLE 6.0/6.2 & Wi-Fi 6·`B7_RF_CERT_TEST`·SAR/모듈 게이트·**오픈소스 EM 6파일(`docs/16`)** | 2 | 14 |
@@ -91,7 +91,7 @@ flowchart TD
 | **E. 시뮬레이션 · V&V · 의료 인증 · SW CM · 오케스트레이션 (6)** | 25 | [`gait-robot-medical-certification`](../skills/gait-robot-medical-certification/SKILL.md) | MFDS / FDA 510(k) `PHL` / EU MDR 경로 & 16게이트 설계 갭 감사 | 2 | 7 |
 | **E. 시뮬레이션 · V&V · 의료 인증 · SW CM · 오케스트레이션 (6)** | 26 | [`gait-robot-iec62304-sw-lifecycle-cm`](../skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) | **IEC 62304 §5–9·IEEE 828 SCMP·SOUP·추적성·CycloneDX 1.5 SBOM·12게이트 감사(`docs/19`)** | 2 | 10 |
 | **E. 시뮬레이션 · V&V · 의료 인증 · SW CM · 오케스트레이션 (6)** | 27 | [`gait-robot-master-orchestrator`](../skills/gait-robot-master-orchestrator/SKILL.md) | **원샷 SSOT 오케스트레이터·ASME V&V 40 16-코너 스윕·HIL 잔차·27-스킬 CI 인증(`docs/20`)** | 3 | 10 |
-| **합계** | **28** | **5대 도메인 그룹 · 28 Full-Stack Skills** | **SW/HiLO → 기구/제조 → PCB/전장/발열 → FW/무선/전파 → 시뮬/인증/SW CM/오케스트레이션** | **112 (Py 111 + TS 1)** | **517 Py + 6 TS** |
+| **합계** | **28** | **5대 도메인 그룹 · 28 Full-Stack Skills** | **SW/HiLO → 기구/제조 → PCB/전장/발열 → FW/무선/전파 → 시뮬/인증/SW CM/오케스트레이션** | **113 (Py 112 + TS 1)** | **525 Py + 6 TS** |
 
 ---
 

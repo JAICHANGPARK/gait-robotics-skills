@@ -1,4 +1,4 @@
-# 18 — 핵심 이론 · 검증된 동료심사 논문 · 국제 표준 · 오픈소스 생태계 총람 (`v1.47.0`)
+# 18 — 핵심 이론 · 검증된 동료심사 논문 · 국제 표준 · 오픈소스 생태계 총람 (`v1.48.0`)
 
 본 문서는 **`gait-robotics-skills` 28개 풀스택 스킬(5대 도메인 A–E)**이 어떤 **물리·생체역학·제어 이론**, **동료심사 논문(저장소 내 검증된 `51`개 고유 DOI + 핵심 교과서/임상 문헌)**, **국제·국가 안전/전파/의료 규제 표준**, 그리고 **오픈소스 시뮬레이션·EDA·RL 생태계**를 기반으로 설계·구현되었는지 한눈에 추적할 수 있는 **마스터 과학적 근거 총람**입니다.
 
@@ -12,7 +12,7 @@
 | 항목 | 규모 | 비고 |
 | :--- | :---: | :--- |
 | **풀스택 스킬 수** | **28종** (5대 도메인 A–E) | [`SKILLS-SPECIFICATION.md`](./SKILLS-SPECIFICATION.md) |
-| **딥리서치 / 명세 문서** | **22편** (`docs/01`–`docs/22`) | [`docs/README.md`](./README.md) |
+| **딥리서치 / 명세 문서** | **23편** (`docs/01`–`docs/23`) | [`docs/README.md`](./README.md) |
 | **고유 검증 DOI 논문** | **`51`건** + 핵심 교과서/임상 문헌 | 섹션 3 전체 목록 수록 |
 | **적용 국제·국가 표준** | **`40+`종** | IEC · ISO · IEEE · IPC · KC · FCC · CE RED · TELEC · SRRC · FDA · EU MDR · MFDS |
 | **통합 오픈소스 생태계** | **`45+` 저장소** | CAD/CAE/Web3D 14 · RL/Sim2Real 16 · AI-PCB · RF/EM 7 · MyoSuite · illustrate |
@@ -130,6 +130,7 @@
 | Browning et al. (2007) | *MSSE* | 체중·비만 하중의 보행 생체역학 영향 | `10.1249/mss.0b013e318076b54b` |
 | Mooney et al. (2014) | *JNER* | Augmentation Factor (AF) 대사 이득 예측 | `10.1186/1743-0003-11-80` |
 | Mooney et al. (2014) | *JNER* | 능동 발목 외골격 보행 에너지 평가 | `10.1186/1743-0003-11-151` |
+| Asbeck et al. (2013) | *IEEE ICORR* | 생체모사 소프트 엑소슈트 원천 연구 (`1–8`) | `10.1109/ICORR.2013.6650455` |
 | Asbeck et al. (2015) | *IJRR* | 생체모사 소프트 엑소슈트 보행 보조 | `10.1177/0278364914562476` |
 | Yandell et al. (2017) | *JNER* | 물리 인터페이스(연조직) 동역학 에너지 손실 | `10.1186/s12984-017-0247-9` |
 | Näf et al. (2019) | *Appl. Mech. Rev.* | 인간-외골격 정렬 오차 보상 분류체계 | `10.1115/1.4042523` |
@@ -156,20 +157,19 @@
 | Kong et al. (2009) | *IEEE/ASME TMECH* | 회전형 SEA 힘모드 제어 | `10.1109/TMECH.2008.2004561` |
 | Kong & Tomizuka (2009) | *IEEE/ASME TMECH* | 가상 게인 기반 외골격 제어 | `10.1109/TMECH.2009.2032685` |
 | Kong et al. (2012) | *IEEE/ASME TMECH* | 소형 회전형 SEA 인간 보조 시스템 | `10.1109/TMECH.2010.2100046` |
-| Ronsse et al. (2011) | *IEEE TBME* | 적응 진동자(AFO) 인간-로봇 동기 보조 | `10.1109/TBME.2010.2095875` |
+| Ronsse et al. (2011) | *IEEE TBME* | 적응 진동자(AFO) 인간-로봇 동기 보조 | `10.1109/TBME.2010.2089629` |
 | Madgwick et al. (2011) | *IEEE ICORR* | 경사하강 IMU/MARG 자세 추정 필터 | `10.1109/ICORR.2011.5975346` |
-| Sartori et al. (2012) | *PLoS ONE* | 다자유도 sEMG 구동 근력/관절 모멘트 추정 | `10.1371/journal.pone.052618` |
-| Villarreal et al. (2016) | *IEEE TNSRE* | 위상 교란 강건 보행 위상변수 | `10.1109/TNSRE.2016.2580575` |
-| Villarreal et al. (2017) | *IEEE TNSRE* | 구분/통합 위상변수 동력 의족 제어 | `10.1109/TNSRE.2016.2625257` |
-| Kong et al. (2017) | *IEEE RAM* | WalkON Suit (Cybathlon 2016) 구조 | `10.1109/MRA.2017.2752285` |
-| Harib et al. (2018) | *IEEE CSM* | 하지마비 외골격 HZD 피드백 제어 | `10.48550/arXiv.1802.08322` |
+| Sartori et al. (2012) | *PLoS ONE* | 다자유도 sEMG 구동 근력/관절 모멘트 추정 | `10.1371/journal.pone.0052618` |
+| Villarreal et al. (2017) | *IEEE TNSRE* | 위상 교란 강건 보행 위상변수 (`25(3):265–278`) | `10.1109/TNSRE.2016.2569019` |
+| Villarreal et al. (2017) | *IEEE ICORR* | 구분/통합 위상변수 동력 의족 제어 (`1425–1430`) | `10.1109/ICORR.2017.8009448` |
+| Choi et al. / Kong (2017) | *IEEE RAM* | WalkON Suit (Cybathlon 2016, `24(4):75–86`) | `10.1109/MRA.2017.2752285` |
+| Harib et al. (2018) | *IEEE CSM* | 하지마비 외골격 HZD 피드백 제어 (`38(6):61–87`) | `10.1109/MCS.2018.2866604` |
 | Wagner et al. (2018) | *Nature* | 시공간 경막외 척수자극(EES) 보행 회복 | `10.1038/s41586-018-0649-2` |
 | Ames et al. (2019) | *ECC* | Control Barrier Functions (CBF/HOCBF) 이론과 응용 | `10.23919/ECC.2019.8796030` |
 | Durandau et al. (2019) | *JNER* | 신경근골격 모델 기반 마비 환자 자발 외골격 제어 | `10.1186/s12984-019-0559-z` |
-| Kong et al. (2021) | *IEEE IEM* | WalkON Suit 진화 및 미래 방향 | `10.1109/MIE.2021.3113267` |
-| Kong et al. (2021) | *IEEE ICRA* | 강건 보행 보조 하이브리드 모델 제어 | `10.1109/ICRA48506.2021.9561619` |
+| Choi et al. / Kong (2022) | *IEEE IEM* | WalkON Suit 역사 및 미래 방향 (`16(4):16–28`) | `10.1109/MIE.2021.3113267` |
 | Peng et al. (2021) | *ACM TOG (SIGGRAPH)* | AMP 적대적 모션 사전분포 | `10.1145/3450626.3459670` |
-| Qian et al. (2022) | *IEEE TNSRE* | 적응 진동자 보행 보조 응용 | `10.1109/TNSRE.2022.3213810` |
+| Qian et al. (2022) | *IEEE TNSRE* | nSEA 고관절 외골격 적응 진동자 비대칭 보정 (`30:2906–2915`) | `10.1109/TNSRE.2022.3213810` |
 | Lorach et al. (2023) | *Nature* | 무선 뇌-척수 인터페이스(BSI) 자연 보행 | `10.1038/s41586-023-06094-5` |
 
 ### 3.3 구동기 · 전동기 · QDD · SEA 물리

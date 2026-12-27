@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "28-skill full-stack gait robotics and wearable exoskeleton plugin suite for clinical rehabilitation and lightweight (< 3 kg) daily walking assistance.",
-    "version": "1.47.0"
+    "version": "1.48.0"
   },
   "plugins": [
     {
       "name": "gait-robotics-skills",
       "source": "./",
-      "description": "Complete 28-skill full-stack plugin grouped into 5 domains (uv-managed Python 3.12, zero core external deps), with Safe-Bounded HiLO (GP-BO/CMA-ES) & Locked-Weight RMA personalization, IEC 62304 SW CM, CycloneDX 1.5 SBOM, Master SSOT Orchestrator & ASME V&V 40 reliability gate.",
-      "version": "1.47.0",
+      "description": "Complete 28-skill full-stack plugin grouped into 5 domains (uv-managed Python 3.12, zero core external deps), with per-board NTC/TMP117/TMP1075 thermal monitoring, Safe-Bounded HiLO (GP-BO/CMA-ES) & Locked-Weight RMA personalization, IEC 62304 SW CM, CycloneDX 1.5 SBOM, Master SSOT Orchestrator & ASME V&V 40 reliability gate.",
+      "version": "1.48.0",
       "author": {
         "name": "JAICHANGPARK",
         "url": "https://github.com/JAICHANGPARK"
