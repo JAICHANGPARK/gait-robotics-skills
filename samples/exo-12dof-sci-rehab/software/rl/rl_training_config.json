@@ -1,0 +1,209 @@
+{
+  "config": {
+    "title": "12-DOF Complete-SCI Bilateral Exoskeleton (Residual Policy)",
+    "impairment": "complete_sci",
+    "dof_mode": "12dof",
+    "obs_dim": 12,
+    "act_dim": 3,
+    "act_joints": [
+      "hip_pitch",
+      "knee_pitch",
+      "ankle_pitch"
+    ],
+    "policy_rate_hz": 100,
+    "control_rate_hz": 1000,
+    "max_residual_nm": 18.0,
+    "max_torque_nm": 70.0,
+    "max_slew_nm_s": 350.0,
+    "safe_damping_nm_s_rad": 18.0,
+    "rom_rad": [
+      -0.45,
+      1.2
+    ],
+    "j_nom": 0.25,
+    "b_nom": 0.85,
+    "fallback_policy": "holding_brake_damped",
+    "reward_weights": {
+      "tracking_healthy_kinematics": 2.0,
+      "upright_pelvis_balance": 1.8,
+      "foot_clearance_mtc": 1.2,
+      "torque_effort_l2": -0.02,
+      "torque_smoothness_dt": -0.08,
+      "rom_wall_proximity": -1.5,
+      "phri_cuff_shear": -0.4
+    },
+    "domain_randomization": {
+      "patient_mass_kg": [
+        52.0,
+        92.0
+      ],
+      "thigh_len_scale": [
+        0.9,
+        1.1
+      ],
+      "shank_len_scale": [
+        0.9,
+        1.1
+      ],
+      "cuff_stiffness_n_m": [
+        1800.0,
+        4800.0
+      ],
+      "cuff_damping_ns_m": [
+        25.0,
+        80.0
+      ],
+      "actuator_torque_scale": [
+        0.85,
+        1.15
+      ],
+      "joint_friction_scale": [
+        0.65,
+        1.55
+      ],
+      "comm_delay_ms": [
+        1.0,
+        8.0
+      ],
+      "ground_friction_mu": [
+        0.55,
+        1.25
+      ],
+      "slope_deg": [
+        -8.0,
+        8.0
+      ],
+      "stair_riser_m": [
+        0.12,
+        0.2
+      ],
+      "external_push_n": [
+        0.0,
+        75.0
+      ],
+      "spasm_torque_nm": [
+        0.0,
+        15.0
+      ]
+    },
+    "profile": "complete_sci_12dof",
+    "obs_schema": [
+      "gait_phase_sin",
+      "gait_phase_cos",
+      "pelvis_pitch_rad",
+      "pelvis_pitch_vel",
+      "hip_q_rad",
+      "hip_qd_rad_s",
+      "knee_q_rad",
+      "knee_qd_rad_s",
+      "ankle_q_rad",
+      "ankle_qd_rad_s",
+      "grf_norm",
+      "terrain_code_norm"
+    ],
+    "action_mode": "residual_over_nominal_with_hocbf_shield",
+    "clinical_weight_policy": "locked_frozen_weights_only",
+    "curriculum_stages": [
+      {
+        "stage": 1,
+        "name": "flat_nominal",
+        "dr_scale": 0.3,
+        "push_enabled": false
+      },
+      {
+        "stage": 2,
+        "name": "multi_terrain_ramp_stair",
+        "dr_scale": 0.6,
+        "push_enabled": false
+      },
+      {
+        "stage": 3,
+        "name": "full_dr_phri_perturbations",
+        "dr_scale": 1.0,
+        "push_enabled": true
+      }
+    ]
+  },
+  "sample_episodes": [
+    {
+      "episode": 0.0,
+      "patient_mass_kg": 77.5771,
+      "thigh_len_scale": 0.905,
+      "shank_len_scale": 0.955,
+      "cuff_stiffness_n_m": 2469.6322,
+      "cuff_damping_ns_m": 65.5059,
+      "actuator_torque_scale": 1.053,
+      "joint_friction_scale": 1.453,
+      "comm_delay_ms": 1.6086,
+      "ground_friction_mu": 0.8453,
+      "slope_deg": -7.5232,
+      "stair_riser_m": 0.1375,
+      "external_push_n": 37.9016,
+      "spasm_torque_nm": 0.398
+    },
+    {
+      "episode": 1.0,
+      "patient_mass_kg": 59.9535,
+      "thigh_len_scale": 1.03,
+      "shank_len_scale": 1.009,
+      "cuff_stiffness_n_m": 2461.3219,
+      "cuff_damping_ns_m": 57.4096,
+      "actuator_torque_scale": 1.0928,
+      "joint_friction_scale": 0.6558,
+      "comm_delay_ms": 6.6407,
+      "ground_friction_mu": 1.0387,
+      "slope_deg": -2.556,
+      "stair_riser_m": 0.1324,
+      "external_push_n": 71.791,
+      "spasm_torque_nm": 5.0489
+    },
+    {
+      "episode": 2.0,
+      "patient_mass_kg": 55.7098,
+      "thigh_len_scale": 0.9193,
+      "shank_len_scale": 1.0695,
+      "cuff_stiffness_n_m": 3611.1781,
+      "cuff_damping_ns_m": 69.3921,
+      "actuator_torque_scale": 1.0689,
+      "joint_friction_scale": 1.1326,
+      "comm_delay_ms": 7.8118,
+      "ground_friction_mu": 0.815,
+      "slope_deg": 0.8327,
+      "stair_riser_m": 0.1864,
+      "external_push_n": 46.389,
+      "spasm_torque_nm": 12.9256
+    },
+    {
+      "episode": 3.0,
+      "patient_mass_kg": 75.0941,
+      "thigh_len_scale": 1.0409,
+      "shank_len_scale": 0.9092,
+      "cuff_stiffness_n_m": 2483.6948,
+      "cuff_damping_ns_m": 40.9163,
+      "actuator_torque_scale": 0.8739,
+      "joint_friction_scale": 0.8595,
+      "comm_delay_ms": 1.707,
+      "ground_friction_mu": 0.7446,
+      "slope_deg": 2.171,
+      "stair_riser_m": 0.1492,
+      "external_push_n": 27.7636,
+      "spasm_torque_nm": 3.1426
+    },
+    {
+      "episode": 4.0,
+      "patient_mass_kg": 62.6791,
+      "thigh_len_scale": 1.0873,
+      "shank_len_scale": 1.0296,
+      "cuff_stiffness_n_m": 3627.393,
+      "cuff_damping_ns_m": 34.4126,
+      "actuator_torque_scale": 1.0687,
+      "joint_friction_scale": 0.7971,
+      "comm_delay_ms": 3.6562,
+      "ground_friction_mu": 1.2427,
+      "slope_deg": 2.24,
+      "stair_riser_m": 0.1646,
+      "external_push_n": 51.3461,
+      "spasm_torque_nm": 12.6428
+    }
+  ]
+}

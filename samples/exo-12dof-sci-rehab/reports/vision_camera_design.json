@@ -1,0 +1,28 @@
+{
+  "preset": "realsense_d435i",
+  "label": "Intel RealSense D435i (Active IR Stereo + IMU)",
+  "technology": "active_ir_stereo",
+  "mount": "pelvis_front",
+  "mount_height_m": 0.963,
+  "pitch_deg": -35.0,
+  "hfov_deg": 87.0,
+  "vfov_deg": 58.0,
+  "resolution": "640x480@30Hz",
+  "near_blind_zone_m": 0.47,
+  "far_ground_lookahead_m": 3.277,
+  "visible_strides_ahead": 4.32,
+  "spatial_res_mm_at_1m": 2.97,
+  "max_exposure_ms_for_1px_blur": 2.47,
+  "top_ray_z_at_2m_m": 0.753,
+  "bystander_face_privacy_ok": true,
+  "power_w": 2.5,
+  "mass_g": 72.0,
+  "outdoor_rating": "fair",
+  "checks": {
+    "blind_zone_lt_0_70m": true,
+    "lookahead_ge_2_strides": true,
+    "privacy_ok": true
+  },
+  "urdf_snippet": "<joint name=\"ego_rgbd_cam_joint\" type=\"fixed\">\n  <parent link=\"pelvis\"/><child link=\"ego_rgbd_cam_link\"/>\n  <origin xyz=\"0.0850 0.0000 0.0200\" rpy=\"0 0.6109 0\"/>\n</joint>\n<link name=\"ego_rgbd_cam_link\">\n  <inertial><origin xyz=\"0 0 0\"/><mass value=\"0.0720\"/>\n    <inertia ixx=\"1e-5\" ixy=\"0\" ixz=\"0\" iyy=\"1e-5\" iyz=\"0\" izz=\"1e-5\"/></inertial>\n  <visual><geometry><box size=\"0.0250 0.0900 0.0250\"/></geometry></visual>\n</link>\n<joint name=\"ego_rgbd_cam_optical_joint\" type=\"fixed\">\n  <parent link=\"ego_rgbd_cam_link\"/><child link=\"ego_rgbd_cam_optical_frame\"/>\n  <origin xyz=\"0 0 0\" rpy=\"-1.5708 0 -1.5708\"/>\n</joint>\n<link name=\"ego_rgbd_cam_optical_frame\"/>",
+  "mjcf_snippet": "<geom name=\"ego_rgbd_cam_geom\" type=\"box\" pos=\"0.0850 0.0000 0.0200\" size=\"0.0125 0.0450 0.0125\" rgba=\"0.12 0.14 0.18 1.0\"/>\n<camera name=\"ego_rgbd_cam\" pos=\"0.1000 0.0000 0.0200\" xyaxes=\"0 -1 0 0.5736 0 0.8192\" fovy=\"58.0\"/>"
+}

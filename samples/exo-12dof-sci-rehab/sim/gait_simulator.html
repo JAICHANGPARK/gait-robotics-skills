@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gait Robotics Interactive Simulator — Offline Lab</title>
+<style>
+  :root {
+    --bg: #0b1120; --panel: #111827; --border: #1e293b;
+    --text: #e2e8f0; --muted: #94a3b8; --cyan: #22d3ee;
+    --green: #10b981; --amber: #f59e0b; --red: #ef4444; --indigo: #818cf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh; padding: 14px;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 10px 16px; background: var(--panel);
+    border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px;
+  }
+  header h1 { font-size: 16px; font-weight: 700; color: var(--cyan); }
+  header span { font-size: 12px; color: var(--muted); }
+  .badge {
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: rgba(16,185,129,0.16); color: var(--green); border: 1px solid var(--green);
+  }
+  .badge.fault { background: rgba(239,68,68,0.18); color: var(--red); border-color: var(--red); }
+  .badge.warn { background: rgba(245,158,11,0.18); color: var(--amber); border-color: var(--amber); }
+  .layout {
+    display: grid; grid-template-columns: 310px 1fr; gap: 12px;
+  }
+  @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px;
+  }
+  .card h2 {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); margin-bottom: 10px;
+  }
+  .ctrl-group { margin-bottom: 10px; }
+  .ctrl-group label {
+    display: flex; justify-content: space-between; font-size: 12px;
+    color: var(--text); margin-bottom: 4px;
+  }
+  select, input[type="range"] { width: 100%; accent-color: var(--cyan); }
+  select {
+    background: #0f172a; color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 8px; font-size: 12px;
+  }
+  .toggle-row { display: flex; gap: 10px; margin: 8px 0; font-size: 12px; }
+  .toggle-row label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  button {
+    border: 1px solid var(--border); background: #1e293b; color: var(--text);
+    padding: 7px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  button:hover { border-color: var(--cyan); }
+  button.estop { background: #7f1d1d; border-color: var(--red); color: #fecaca; grid-column: span 2; }
+  button.estop.active { background: var(--red); color: #fff; }
+  button.push { background: #78350f; border-color: var(--amber); color: #fde68a; }
+  button.spasm { background: #312e81; border-color: var(--indigo); color: #e0e7ff; }
+  .views { display: grid; grid-template-columns: 1.55fr 1fr; gap: 12px; margin-bottom: 12px; }
+  @media (max-width: 1180px) { .views { grid-template-columns: 1fr; } }
+  canvas {
+    width: 100%; display: block; background: #070d19;
+    border-radius: 8px; border: 1px solid var(--border);
+  }
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 12px; }
+  @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: #0f172a; border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px;
+  }
+  .kpi .k-label { font-size: 11px; color: var(--muted); }
+  .kpi .k-val { font-size: 16px; font-weight: 700; color: var(--cyan); margin-top: 2px; }
+  .chain-strip {
+    margin-bottom: 10px; padding: 7px 12px; border-radius: 8px;
+    background: #0f172a; border: 1px solid var(--border);
+    font-size: 12px; color: var(--cyan); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+  }
+  .chain-strip span.sub { color: var(--muted); font-size: 11px; }
+  .sensor-table { width: 100%; border-collapse: collapse; font-size: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .sensor-table th, .sensor-table td { padding: 4px 7px; border-bottom: 1px solid #1e293b; text-align: right; white-space: nowrap; }
+  .sensor-table th { color: var(--muted); font-weight: 600; background: #0f172a; }
+  .sensor-table th:first-child, .sensor-table td:first-child { text-align: left; font-weight: 700; }
+  .sensor-table tr.pelvis-row td { color: #c4b5fd; background: rgba(129,140,248,0.08); }
+  .sensor-table td.left-lbl { color: var(--green); }
+  .sensor-table td.right-lbl { color: var(--amber); }
+  .table-wrap { overflow-x: auto; }
+  footer { margin-top: 10px; font-size: 11px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Gait Robotics Interactive Simulator (Offline Lab)</h1>
+    <span>gait-robotics-skills v1.11.0 · 5-Terrain (Level/Ramp/Stair) · DOB + Impedance + Ames HOCBF + IEC 80601-2-78</span>
+  </div>
+  <div id="safetyBadge" class="badge">SAFETY: NORMAL</div>
+</header>
+
+<div class="layout">
+  <aside class="card">
+    <h2>Disorder &amp; Terrain Mode</h2>
+    <div class="ctrl-group">
+      <select id="disorderSelect"></select>
+    </div>
+    <div class="ctrl-group">
+      <select id="terrainSelect"></select>
+    </div>
+    <div class="toggle-row">
+      <label><input type="checkbox" id="assistToggle" checked /> Robot Assist ON</label>
+      <label><input type="checkbox" id="ghostToggle" checked /> Normal Ghost</label>
+    </div>
+
+    <h2>Patient Anthropometry</h2>
+    <div class="ctrl-group"><label>Height <span id="valHeight">1.72 m</span></label><input id="slHeight" type="range" min="1.45" max="1.95" step="0.01" value="1.72" /></div>
+    <div class="ctrl-group"><label>Mass <span id="valMass">70 kg</span></label><input id="slMass" type="range" min="45" max="105" step="1" value="70" /></div>
+    <div class="ctrl-group"><label>Pelvis Width <span id="valPelvis">0.34 m</span></label><input id="slPelvis" type="range" min="0.26" max="0.44" step="0.01" value="0.34" /></div>
+    <div class="ctrl-group"><label>Thigh Length <span id="valThigh">0.43 m</span></label><input id="slThigh" type="range" min="0.34" max="0.52" step="0.01" value="0.43" /></div>
+    <div class="ctrl-group"><label>Shank Length <span id="valShank">0.42 m</span></label><input id="slShank" type="range" min="0.34" max="0.50" step="0.01" value="0.42" /></div>
+    <div class="ctrl-group"><label>Foot Length <span id="valFoot">0.26 m</span></label><input id="slFoot" type="range" min="0.21" max="0.31" step="0.01" value="0.26" /></div>
+
+    <h2>Active Controller &amp; Unilateral Support</h2>
+    <div class="ctrl-group"><label>Assist Gain <span id="valGain">95%</span></label><input id="slGain" type="range" min="0" max="100" step="1" value="95" /></div>
+    <div class="ctrl-group"><label>Weight-Shift Bias <span id="valWeightBias">50/50</span></label><input id="slWeightBias" type="range" min="20" max="80" step="1" value="50" /></div>
+    <div class="ctrl-group"><label>Stride Freq <span id="valCadence">0.72 Hz</span></label><input id="slCadence" type="range" min="0.50" max="1.25" step="0.01" value="0.72" /></div>
+    <div class="ctrl-group"><label>Torque Limit (HOCBF) <span id="valTorqueLim">75 Nm</span></label><input id="slTorqueLim" type="range" min="15" max="100" step="1" value="75" /></div>
+
+    <h2>Stress Tests &amp; Fault Injection</h2>
+    <div class="btn-grid">
+      <button id="btnPush" class="push">Push +120 N</button>
+      <button id="btnSpasm" class="spasm">Spasm / FOG</button>
+      <button id="btnBuckle" class="spasm" style="grid-column: span 2;">Knee Buckle / Weight Dump (R 75%)</button>
+      <button id="btnPause">Pause</button>
+      <button id="btnReset">Reset</button>
+      <button id="btnEstop" class="estop">E-STOP / HARDWARE STO</button>
+      <button id="btnExport" style="grid-column: span 2;">Download Patient Config JSON</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="kpis">
+      <div class="kpi"><div class="k-label">Tracking RMSE</div><div class="k-val" id="kpiRmse">0.0°</div></div>
+      <div class="kpi"><div class="k-label">L / R GRF Share</div><div class="k-val" id="kpiGrf">50 / 50%</div></div>
+      <div class="kpi"><div class="k-label">Peak Joint Torque</div><div class="k-val" id="kpiTorque">0.0 Nm</div></div>
+      <div class="kpi"><div class="k-label">Asym Support (L/R)</div><div class="k-val" id="kpiAsym">0 / 0 Nm</div></div>
+      <div class="kpi"><div class="k-label">Enclosure Skin Temp</div><div class="k-val" id="kpiTemp">34.0°C</div></div>
+    </div>
+
+    <div class="chain-strip">
+      <div id="kinematicChainStatus">INVERTED MANIPULATOR: Ground → Foot_L [BASE] → Pelvis [CoM] → Foot_R [Swing EE]</div>
+      <span class="sub">Closed-loop stance base alternates L/R · Pelvis = moving End-Effector</span>
+    </div>
+
+    <div class="views">
+      <div class="card">
+        <h2>Sagittal View (Side) — Inverted Manipulator (Stance Base / Swing EE) &amp; Healthy Ghost</h2>
+        <canvas id="cvSagittal" width="700" height="360"></canvas>
+      </div>
+      <div class="card">
+        <h2>Coronal Sway &amp; Top-Down ZMP Support Polygon</h2>
+        <canvas id="cvBalance" width="440" height="360"></canvas>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 12px;">
+      <h2>Per-Joint Sensor Telemetry (Left &amp; Right — AS5047P · ICM-42688-P · BMM350 · ADS1256 GRF)</h2>
+      <div class="table-wrap">
+        <table class="sensor-table" id="jointSensorTable">
+          <thead>
+            <tr>
+              <th>Joint / Node</th>
+              <th>AS5047P θ (°)</th>
+              <th>14-bit Tick</th>
+              <th>ω (°/s)</th>
+              <th>ICM-42688 Pitch (°)</th>
+              <th>Gyro (°/s)</th>
+              <th>τ (Nm)</th>
+              <th>FOC I_q (A)</th>
+              <th>GRF / h_toe</th>
+            </tr>
+          </thead>
+          <tbody id="jointSensorBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 12px;">
+      <h2>All 6-Joint Trajectory Graphs (Left = Emerald · Right = Amber · Dashed Cyan = Ref · Violet = IMU Pitch)</h2>
+      <canvas id="cvJointTraj" width="1140" height="360"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>Live Oscilloscope — Left vs Right Peak Motor Torque (Nm) &amp; HOCBF Clamp · Foot GRF (N)</h2>
+      <canvas id="cvScope" width="1140" height="220"></canvas>
+    </div>
+  </main>
+</div>
+
+<footer>Education, research, simulation &amp; prototyping only — not a certified medical device. Verify with MuJoCo 3D, HIL bench, and IEC 60601-1 / 80601-2-78 / ISO 13482 testing before human use.</footer>
+
+<script>
+const PRESETS = {"complete_sci": {"label": "Complete SCI (AIS A/B, 12-DOF)", "mode": "complete_sci", "voluntary_gain": 0.0, "deficit_hip_deg": 0.0, "deficit_knee_deg": 0.0, "deficit_ankle_deg": -12.0, "assist_gain_pct": 95, "torque_limit_nm": 75, "cadence_hz": 0.72, "fallback": "HOLDING_BRAKE_LOCK", "power_base_w": 195}, "stroke_hemiparesis": {"label": "Stroke Hemiparesis (Unilateral AAN)", "mode": "incomplete_qdd", "voluntary_gain": 0.45, "deficit_hip_deg": -8.0, "deficit_knee_deg": -18.0, "deficit_ankle_deg": -14.0, "assist_gain_pct": 65, "torque_limit_nm": 38, "cadence_hz": 0.85, "fallback": "COMPLIANT_RELEASE", "power_base_w": 68}, "foot_drop": {"label": "Foot Drop (Ankle Dorsiflexion Assist)", "mode": "incomplete_qdd", "voluntary_gain": 0.75, "deficit_hip_deg": 0.0, "deficit_knee_deg": -4.0, "deficit_ankle_deg": -20.0, "assist_gain_pct": 70, "torque_limit_nm": 28, "cadence_hz": 0.92, "fallback": "COMPLIANT_RELEASE", "power_base_w": 38}, "parkinsons_fog": {"label": "Parkinson's FOG (Hip Flexion Cue/Assist)", "mode": "incomplete_qdd", "voluntary_gain": 0.62, "deficit_hip_deg": -12.0, "deficit_knee_deg": -8.0, "deficit_ankle_deg": -4.0, "assist_gain_pct": 72, "torque_limit_nm": 30, "cadence_hz": 0.9, "fallback": "COMPLIANT_RELEASE", "power_base_w": 42}, "cp_crouch": {"label": "CP Crouch Gait (Knee Extension Assist)", "mode": "incomplete_qdd", "voluntary_gain": 0.55, "deficit_hip_deg": 10.0, "deficit_knee_deg": 22.0, "deficit_ankle_deg": 8.0, "assist_gain_pct": 75, "torque_limit_nm": 35, "cadence_hz": 0.82, "fallback": "COMPLIANT_RELEASE", "power_base_w": 56}, "geriatric_frailty": {"label": "Geriatric Frailty (<3 kg Daily Hip QDD)", "mode": "incomplete_qdd", "voluntary_gain": 0.68, "deficit_hip_deg": -6.0, "deficit_knee_deg": -5.0, "deficit_ankle_deg": -3.0, "assist_gain_pct": 48, "torque_limit_nm": 18, "cadence_hz": 0.88, "fallback": "COMPLIANT_RELEASE", "power_base_w": 34}};
+const TERRAIN_NORM = {"level_walk": {"label": "Level Walk (\ud3c9\uc9c0\uac77\uae30)", "torque_scale": 1.0, "regen": false, "slope_deg": 0.0, "norm": {"hip": [[0.0, 25], [0.1, 22], [0.25, 5], [0.42, -10], [0.55, -5], [0.68, 15], [0.8, 28], [0.95, 27], [1.0, 25]], "knee": [[0.0, 5], [0.1, 15], [0.25, 5], [0.42, 5], [0.55, 35], [0.68, 60], [0.8, 50], [0.95, 8], [1.0, 5]], "ankle": [[0.0, 0], [0.1, -8], [0.25, 5], [0.42, 10], [0.55, -15], [0.68, -5], [0.8, 2], [0.95, 0], [1.0, 0]]}}, "ramp_ascent": {"label": "Ramp Ascent +8\u00b0 (\uacbd\uc0ac \uc624\ub974\uae30)", "torque_scale": 1.28, "regen": false, "slope_deg": 8.0, "norm": {"hip": [[0.0, 36], [0.1, 32], [0.25, 16], [0.42, -4], [0.55, 4], [0.68, 24], [0.8, 40], [0.95, 38], [1.0, 36]], "knee": [[0.0, 18], [0.1, 26], [0.25, 12], [0.42, 8], [0.55, 34], [0.68, 62], [0.8, 52], [0.95, 22], [1.0, 18]], "ankle": [[0.0, 8], [0.1, 2], [0.25, 12], [0.42, 16], [0.55, -12], [0.68, 2], [0.8, 10], [0.95, 9], [1.0, 8]]}}, "ramp_descent": {"label": "Ramp Descent -8\u00b0 (\uacbd\uc0ac \ub0b4\ub824\uac00\uae30)", "torque_scale": 1.22, "regen": true, "slope_deg": -8.0, "norm": {"hip": [[0.0, 20], [0.1, 16], [0.25, 2], [0.42, -10], [0.55, -2], [0.68, 12], [0.8, 25], [0.95, 22], [1.0, 20]], "knee": [[0.0, 12], [0.1, 24], [0.25, 22], [0.42, 28], [0.55, 48], [0.68, 66], [0.8, 50], [0.95, 18], [1.0, 12]], "ankle": [[0.0, -4], [0.1, -10], [0.25, 6], [0.42, 14], [0.55, -16], [0.68, -6], [0.8, 0], [0.95, -2], [1.0, -4]]}}, "stair_ascent": {"label": "Stair Ascent (\uacc4\ub2e8 \uc624\ub974\uae30)", "torque_scale": 1.65, "regen": false, "slope_deg": 28.0, "norm": {"hip": [[0.0, 58], [0.1, 48], [0.25, 28], [0.42, 12], [0.55, 14], [0.68, 42], [0.8, 66], [0.95, 62], [1.0, 58]], "knee": [[0.0, 56], [0.1, 42], [0.25, 22], [0.42, 10], [0.55, 26], [0.68, 80], [0.8, 94], [0.95, 68], [1.0, 56]], "ankle": [[0.0, 10], [0.1, 8], [0.25, 12], [0.42, 16], [0.55, -14], [0.68, 0], [0.8, 14], [0.95, 12], [1.0, 10]]}}, "stair_descent": {"label": "Stair Descent (\uacc4\ub2e8 \ub0b4\ub824\uac00\uae30)", "torque_scale": 1.45, "regen": true, "slope_deg": -28.0, "norm": {"hip": [[0.0, 18], [0.1, 14], [0.25, 10], [0.42, 14], [0.55, 26], [0.68, 38], [0.8, 32], [0.95, 22], [1.0, 18]], "knee": [[0.0, 12], [0.1, 26], [0.25, 44], [0.42, 68], [0.55, 88], [0.68, 94], [0.8, 62], [0.95, 24], [1.0, 12]], "ankle": [[0.0, -18], [0.1, -4], [0.25, 8], [0.42, 16], [0.55, 14], [0.68, -10], [0.8, -16], [0.95, -18], [1.0, -18]]}}};
+const INITIAL_DISORDER = "complete_sci";
+const INITIAL_TERRAIN = "level_walk";
+
+function interpNorm(joint, p, terrainKey) {
+  const ph = ((p % 1) + 1) % 1;
+  const pts = TERRAIN_NORM[terrainKey].norm[joint];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [p0, v0] = pts[i], [p1, v1] = pts[i + 1];
+    if (ph >= p0 && ph <= p1) {
+      const u = (ph - p0) / Math.max(p1 - p0, 1e-6);
+      const w = 0.5 * (1 - Math.cos(Math.PI * u));
+      return v0 + w * (v1 - v0);
+    }
+  }
+  return pts[0][1];
+}
+
+const el = id => document.getElementById(id);
+const sel = el("disorderSelect");
+Object.entries(PRESETS).forEach(([k, v]) => {
+  const opt = document.createElement("option");
+  opt.value = k; opt.textContent = v.label;
+  sel.appendChild(opt);
+});
+sel.value = INITIAL_DISORDER;
+
+const tSel = el("terrainSelect");
+Object.entries(TERRAIN_NORM).forEach(([k, v]) => {
+  const opt = document.createElement("option");
+  opt.value = k; opt.textContent = v.label;
+  tSel.appendChild(opt);
+});
+tSel.value = INITIAL_TERRAIN;
+
+let state = {
+  t: 0, phase: 0, paused: false, estop: false, frame: 0,
+  pushTimer: 0, pushForce: 0, spasmTimer: 0, buckleTimer: 0,
+  comX: 0, comY: 0, zmpX: 0, zmpY: 0,
+  errSq: 0, errN: 0, peakTau: 0, tempC: 31.0,
+  hist: [],
+  lockedAngles: null,
+  prevAngles: null,
+};
+
+function getParams() {
+  return {
+    disorder: sel.value,
+    terrain: tSel.value,
+    terrainSpec: TERRAIN_NORM[tSel.value],
+    preset: PRESETS[sel.value],
+    assist: el("assistToggle").checked,
+    ghost: el("ghostToggle").checked,
+    height: +el("slHeight").value,
+    mass: +el("slMass").value,
+    pelvis: +el("slPelvis").value,
+    thigh: +el("slThigh").value,
+    shank: +el("slShank").value,
+    foot: +el("slFoot").value,
+    gain: +el("slGain").value / 100,
+    weightBiasR: +el("slWeightBias").value / 100,
+    cadence: +el("slCadence").value,
+    torqueLim: +el("slTorqueLim").value,
+  };
+}
+
+function applyPreset(key) {
+  const p = PRESETS[key];
+  el("slGain").value = p.assist_gain_pct;
+  el("slCadence").value = p.cadence_hz;
+  el("slTorqueLim").value = p.torque_limit_nm;
+  state.estop = false;
+  state.lockedAngles = null;
+  updateLabels();
+}
+
+function updateLabels() {
+  el("valHeight").textContent = (+el("slHeight").value).toFixed(2) + " m";
+  el("valMass").textContent = (+el("slMass").value) + " kg";
+  el("valPelvis").textContent = (+el("slPelvis").value).toFixed(2) + " m";
+  el("valThigh").textContent = (+el("slThigh").value).toFixed(2) + " m";
+  el("valShank").textContent = (+el("slShank").value).toFixed(2) + " m";
+  el("valFoot").textContent = (+el("slFoot").value).toFixed(2) + " m";
+  el("valGain").textContent = (+el("slGain").value) + "%";
+  const wbR = +el("slWeightBias").value;
+  el("valWeightBias").textContent = `L${100 - wbR}% / R${wbR}%`;
+  el("valCadence").textContent = (+el("slCadence").value).toFixed(2) + " Hz";
+  el("valTorqueLim").textContent = (+el("slTorqueLim").value) + " Nm";
+  const b = el("btnEstop");
+  b.classList.toggle("active", state.estop);
+  b.textContent = state.estop ? "RELEASE E-STOP (RESET STO)" : "E-STOP / HARDWARE STO";
+}
+
+sel.addEventListener("change", () => applyPreset(sel.value));
+["slHeight","slMass","slPelvis","slThigh","slShank","slFoot","slGain","slWeightBias","slCadence","slTorqueLim"].forEach(id =>
+  el(id).addEventListener("input", updateLabels)
+);
+el("btnPush").addEventListener("click", () => { state.pushTimer = 0.45; state.pushForce = 120; });
+el("btnSpasm").addEventListener("click", () => { state.spasmTimer = 0.70; });
+el("btnBuckle").addEventListener("click", () => { state.buckleTimer = 0.90; el("slWeightBias").value = 75; updateLabels(); });
+el("btnPause").addEventListener("click", () => { state.paused = !state.paused; el("btnPause").textContent = state.paused ? "Resume" : "Pause"; });
+el("btnReset").addEventListener("click", () => {
+  state = { t:0, phase:0, paused:false, estop:false, frame:0, pushTimer:0, pushForce:0, spasmTimer:0, buckleTimer:0,
+    comX:0, comY:0, zmpX:0, zmpY:0, errSq:0, errN:0, peakTau:0, tempC:31.0, hist:[], lockedAngles:null, prevAngles:null };
+  el("slWeightBias").value = 50;
+  el("btnPause").textContent = "Pause";
+  updateLabels();
+});
+el("btnEstop").addEventListener("click", () => {
+  state.estop = !state.estop;
+  if (!state.estop) state.lockedAngles = null;
+  updateLabels();
+});
+el("btnExport").addEventListener("click", () => {
+  const p = getParams();
+  const payload = {
+    exported_by: "gait-robotics-skills v1.11.0 interactive simulator",
+    disorder: p.disorder,
+    terrain: p.terrain,
+    assist_enabled: p.assist,
+    anthropometry: { height_m: p.height, mass_kg: p.mass, pelvis_width_m: p.pelvis, thigh_len_m: p.thigh, shank_len_m: p.shank, foot_len_m: p.foot },
+    control: { assist_gain: p.gain, cadence_hz: p.cadence, torque_limit_nm: p.torqueLim, fallback: p.preset.fallback },
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `gait_config_${p.disorder}.json`;
+  a.click();
+});
+
+function drawStickLeg(ctx, hx, hy, thighPx, shankPx, footPx, qhDeg, qkDeg, qaDeg, color, width, glowTauRatio, dashed) {
+  const qh = qhDeg * Math.PI / 180;
+  const qk = qkDeg * Math.PI / 180;
+  const qa = qaDeg * Math.PI / 180;
+  const kx = hx + thighPx * Math.sin(qh);
+  const ky = hy + thighPx * Math.cos(qh);
+  const ax = kx + shankPx * Math.sin(qh - qk);
+  const ay = ky + shankPx * Math.cos(qh - qk);
+  const fang = qh - qk + qa;
+  const tx = ax + footPx * Math.cos(fang);
+  const ty = ay - footPx * Math.sin(fang);
+  const heelX = ax - footPx * 0.3 * Math.cos(fang);
+  const heelY = ay + footPx * 0.3 * Math.sin(fang);
+
+  ctx.save();
+  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = "round";
+  if (dashed) ctx.setLineDash([6, 5]);
+  ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(kx, ky); ctx.lineTo(ax, ay); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(heelX, heelY); ctx.lineTo(tx, ty); ctx.stroke();
+  if (!dashed) {
+    [[hx, hy, glowTauRatio], [kx, ky, glowTauRatio * 0.85], [ax, ay, glowTauRatio * 0.7]].forEach(([x, y, r]) => {
+      const clamped = Math.min(1, Math.max(0, r));
+      ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2);
+      ctx.fillStyle = clamped > 0.85 ? "#ef4444" : clamped > 0.5 ? "#f59e0b" : "#22d3ee";
+      ctx.fill();
+      ctx.strokeStyle = "#0b1120"; ctx.lineWidth = 2; ctx.stroke();
+    });
+  }
+  ctx.restore();
+}
+
+function stepAndRender() {
+  const dt = 1 / 60;
+  const p = getParams();
+
+  if (!state.paused) {
+    if (state.pushTimer > 0) state.pushTimer = Math.max(0, state.pushTimer - dt);
+    if (state.spasmTimer > 0) state.spasmTimer = Math.max(0, state.spasmTimer - dt);
+    if (state.buckleTimer > 0) state.buckleTimer = Math.max(0, state.buckleTimer - dt);
+    if (!state.estop) {
+      const fogFreeze = (p.disorder === "parkinsons_fog" && state.spasmTimer > 0 && !p.assist) ? 0.08 : 1.0;
+      state.t += dt;
+      state.phase = (state.phase + dt * p.cadence * fogFreeze) % 1.0;
+    }
+  }
+
+  const refH = interpNorm("hip", state.phase, p.terrain);
+  const refK = interpNorm("knee", state.phase, p.terrain);
+  const refA = interpNorm("ankle", state.phase, p.terrain);
+  const refH_R = interpNorm("hip", state.phase + 0.5, p.terrain);
+  const refK_R = interpNorm("knee", state.phase + 0.5, p.terrain);
+  const refA_R = interpNorm("ankle", state.phase + 0.5, p.terrain);
+
+  const spasmDeg = (state.spasmTimer > 0) ? 14 * Math.sin(state.t * 28) : 0;
+  const pushDeg = (state.pushTimer > 0) ? 12 * (state.pushForce / 120) : 0;
+
+  let actH, actK, actA, actH_R, actK_R, actA_R, tauCmd = 0;
+  if (state.estop) {
+    if (!state.lockedAngles) {
+      state.lockedAngles = state.hist.length ? state.hist[state.hist.length - 1] : { actH: refH, actK: refK, actA: refA };
+    }
+    if (p.preset.mode === "complete_sci") {
+      actH = state.lockedAngles.actH; actK = state.lockedAngles.actK; actA = state.lockedAngles.actA;
+      actH_R = refH_R; actK_R = refK_R; actA_R = refA_R;
+    } else {
+      // Compliant release gently relaxes toward neutral
+      actH = state.lockedAngles.actH * 0.9 + 5 * 0.1;
+      actK = state.lockedAngles.actK * 0.9 + 12 * 0.1;
+      actA = state.lockedAngles.actA * 0.9;
+      actH_R = refH_R * 0.85; actK_R = refK_R * 0.85; actA_R = refA_R * 0.85;
+    }
+    tauCmd = 0;
+  } else {
+    const effGain = p.assist ? p.gain : 0.0;
+    const resid = 1.0 - Math.min(0.96, effGain * 0.95);
+    const scaleDef = (p.preset.voluntary_gain === 0 ? 1.0 : 1.0);
+    actH = refH + (p.preset.deficit_hip_deg * scaleDef + spasmDeg * 0.4 + pushDeg * 0.6) * resid;
+    actK = refK + (p.preset.deficit_knee_deg * scaleDef + spasmDeg * 0.8) * resid;
+    actA = refA + (p.preset.deficit_ankle_deg * scaleDef - spasmDeg * 0.3) * resid;
+    actH_R = refH_R + p.preset.deficit_hip_deg * resid * 0.6;
+    actK_R = refK_R + p.preset.deficit_knee_deg * resid * 0.6;
+    actA_R = refA_R + p.preset.deficit_ankle_deg * resid * 0.6;
+
+    // Torque scales with mass, height lever arm, and assist gain + perturbation
+    const massScale = p.mass / 70.0;
+    const leverScale = (p.thigh + p.shank) / 0.85;
+    const rawTau = p.assist ? (Math.abs(refH - actH) * 2.2 + 18 * p.gain * massScale * leverScale * p.terrainSpec.torque_scale + (state.pushTimer > 0 ? 22 : 0) + Math.abs(spasmDeg) * 0.9) * (0.4 + 0.6 * Math.abs(Math.sin(state.phase * Math.PI * 2))) : 0;
+    tauCmd = Math.min(p.torqueLim, rawTau);
+  }
+
+  const errH = Math.abs(refH - actH);
+  const errK = Math.abs(refK - actK);
+  const errA = Math.abs(refA - actA);
+  const instErr = Math.sqrt((errH*errH + errK*errK + errA*errA) / 3);
+  if (!state.paused && !state.estop) {
+    state.errSq += instErr * instErr; state.errN += 1;
+    state.peakTau = Math.max(state.peakTau, tauCmd);
+  }
+  const rmse = state.errN ? Math.sqrt(state.errSq / state.errN) : 0;
+
+  // Balance CoM & ZMP approximation inside bilateral foot support polygon
+  const wbR = p.weightBiasR;
+  const wbL = 1.0 - wbR;
+  const biasOffsetY = (wbL - wbR) * p.pelvis * 0.65;
+  const swayAmp = p.preset.mode === "complete_sci" ? p.pelvis * 0.28 : p.pelvis * 0.16;
+  state.comY = swayAmp * Math.sin(state.phase * Math.PI * 2) - biasOffsetY * 0.7;
+  state.zmpY = state.comY * (p.assist ? 0.85 : 1.15);
+  state.comX = 0.03 * Math.sin(state.phase * Math.PI * 4) + (state.pushTimer > 0 ? 0.055 : 0);
+  state.zmpX = state.comX + (state.pushTimer > 0 ? 0.065 : 0);
+
+  // Asymmetric unilateral anti-buckle / anti-Trendelenburg support torque
+  const asymL = state.estop ? 0 : Math.min(p.torqueLim, (0.115 * p.mass) * (0.35 + 2.2 * wbL * (wbL > 0.62 ? 0.92 : 0.35)));
+  const asymR = state.estop ? 0 : Math.min(p.torqueLim, (0.115 * p.mass) * (0.35 + 2.2 * wbR * (wbR > 0.62 ? 0.92 : 0.35)) + (state.buckleTimer > 0 ? 34 : 0));
+
+  const basePower = p.preset.power_base_w * p.terrainSpec.torque_scale;
+  const instPower = state.estop ? 8 : Math.round(basePower * (p.mass / 70) * (p.assist ? (0.4 + 0.6 * p.gain) : 0.12) + tauCmd * 1.1);
+  state.tempC = state.tempC * 0.992 + (30.5 + instPower * 0.032) * 0.008;
+
+  if (!state.paused) {
+    state.frame += 1;
+  }
+
+  // Compute per-joint angular velocities, link IMU pitches, torques, FOC currents, GRF & toe clearance
+  const kt = 1.65; // Nm/A (12-DOF QDD motor constant)
+  const prevA = state.prevAngles || { actH, actK, actA, actH_R, actK_R, actA_R };
+  const dHL = (actH - prevA.actH) / dt, dKL = (actK - prevA.actK) / dt, dAL = (actA - prevA.actA) / dt;
+  const dHR = (actH_R - prevA.actH_R) / dt, dKR = (actK_R - prevA.actK_R) / dt, dAR = (actA_R - prevA.actA_R) / dt;
+  if (!state.paused) state.prevAngles = { actH, actK, actA, actH_R, actK_R, actA_R };
+
+  const imuPitchHL = actH, imuPitchKL = actH - actK, imuPitchAL = actH - actK + actA;
+  const imuPitchHR = actH_R, imuPitchKR = actH_R - actK_R, imuPitchAR = actH_R - actK_R + actA_R;
+  const pelvisPitch = 4.0 * Math.sin(state.phase * Math.PI * 2) + (state.pushTimer > 0 ? 6.5 : 0);
+  const pelvisRoll = (state.comY / Math.max(p.pelvis, 0.1)) * 18.0;
+  const pelvisYaw = 5.0 * Math.cos(state.phase * Math.PI * 2);
+
+  // Smooth L/R GRF split reflecting stance/swing alternation + user weight-shift bias
+  const bwN = p.mass * 9.81;
+  const stWave = 0.5 + 0.45 * Math.cos(state.phase * Math.PI * 2);
+  const grfL = Math.max(0, bwN * Math.min(1, stWave * 1.45 * (2 * wbL) * 0.5 + (wbL - 0.5) * 0.5));
+  const grfR = Math.max(0, bwN * Math.min(1, (1 - stWave) * 1.45 * (2 * wbR) * 0.5 + (wbR - 0.5) * 0.5));
+
+  // Geometric toe clearance [mm] (ISB flexion positive, neutral standing = 0 mm)
+  const zPelv = p.thigh + p.shank + 0.07;
+  const toeMm = (qhD, qkD, qaD) => {
+    const qh = qhD * Math.PI / 180, qk = qkD * Math.PI / 180, qa = qaD * Math.PI / 180;
+    const sh = qh - qk, ft = sh + qa;
+    const zAnk = zPelv - p.thigh * Math.cos(qh) - p.shank * Math.cos(sh);
+    return (zAnk - 0.07 * Math.cos(ft) + 0.20 * Math.sin(ft)) * 1000.0;
+  };
+  const toeL = toeMm(actH, actK, actA), toeR = toeMm(actH_R, actK_R, actA_R);
+
+  // Per-joint motor torque estimates [Nm]
+  const tauHL = state.estop ? 0 : Math.min(p.torqueLim, tauCmd * 0.85 + Math.abs(refH - actH) * 0.9);
+  const tauKL = state.estop ? 0 : Math.min(p.torqueLim, tauCmd * 1.00 + asymL * 0.12);
+  const tauAL = state.estop ? 0 : Math.min(p.torqueLim, tauCmd * 0.42 + Math.abs(refA - actA) * 0.6);
+  const tauHR = state.estop ? 0 : Math.min(p.torqueLim, tauCmd * 0.78 + Math.abs(refH_R - actH_R) * 0.8);
+  const tauKR = state.estop ? 0 : Math.min(p.torqueLim, tauCmd * 0.95 + asymR * 0.15);
+  const tauAR = state.estop ? 0 : Math.min(p.torqueLim, tauCmd * 0.40 + Math.abs(refA_R - actA_R) * 0.6);
+  const tauPkL = Math.max(tauHL, tauKL, tauAL), tauPkR = Math.max(tauHR, tauKR, tauAR);
+
+  // Inverted-manipulator kinematic chain classification
+  const lStance = grfL > 0.18 * bwN, rStance = grfR > 0.18 * bwN;
+  const chainEl = el("kinematicChainStatus");
+  if (lStance && rStance) {
+    chainEl.textContent = "INVERTED MANIPULATOR · DOUBLE SUPPORT (CLOSED LOOP): Foot_L ── Pelvis [CoM] ── Foot_R";
+  } else if (lStance) {
+    chainEl.textContent = `INVERTED MANIPULATOR · SINGLE SUPPORT (L-BASE): Ground → Foot_L [BASE] → Pelvis [CoM] → Foot_R [EE, h=${toeR.toFixed(0)}mm]`;
+  } else {
+    chainEl.textContent = `INVERTED MANIPULATOR · SINGLE SUPPORT (R-BASE): Ground → Foot_R [BASE] → Pelvis [CoM] → Foot_L [EE, h=${toeL.toFixed(0)}mm]`;
+  }
+
+  if (!state.paused) {
+    state.hist.push({
+      refH, actH, refK, actK, refA, actA,
+      refHR: refH_R, actHR: actH_R, refKR: refK_R, actKR: actK_R, refAR: refA_R, actAR: actA_R,
+      imuPitchHL, imuPitchKL, imuPitchAL, imuPitchHR, imuPitchKR, imuPitchAR,
+      tauCmd, tauPkL, tauPkR, grfL, grfR, lim: p.torqueLim, bwN,
+    });
+    if (state.hist.length > 220) state.hist.shift();
+  }
+
+  // Update per-joint L/R sensor telemetry table every 3 frames for crisp readability
+  if (state.frame % 3 === 0 || state.frame <= 1) {
+    const tick14 = deg => Math.round((((deg % 360) + 360) % 360) / 360 * 16384) & 16383;
+    const rows = [
+      ["L-Hip (J1)", "left-lbl", actH, dHL, imuPitchHL, dHL, tauHL, `${grfL.toFixed(0)} N`],
+      ["L-Knee (J2)", "left-lbl", actK, dKL, imuPitchKL, dHL - dKL, tauKL, `—`],
+      ["L-Ankle (J3)", "left-lbl", actA, dAL, imuPitchAL, dHL - dKL + dAL, tauAL, `h=${toeL.toFixed(0)} mm`],
+      ["R-Hip (J4)", "right-lbl", actH_R, dHR, imuPitchHR, dHR, tauHR, `${grfR.toFixed(0)} N`],
+      ["R-Knee (J5)", "right-lbl", actK_R, dKR, imuPitchKR, dHR - dKR, tauKR, `—`],
+      ["R-Ankle (J6)", "right-lbl", actA_R, dAR, imuPitchAR, dHR - dKR + dAR, tauAR, `h=${toeR.toFixed(0)} mm`],
+    ];
+    let tbodyHtml = rows.map(([nm, cls, th, om, ip, gy, tq, ex]) =>
+      `<tr><td class="${cls}">${nm}</td><td>${th.toFixed(1)}</td><td>${tick14(th)}</td><td>${om.toFixed(0)}</td>` +
+      `<td>${ip.toFixed(1)}</td><td>${gy.toFixed(0)}</td><td>${tq.toFixed(1)}</td><td>${(tq / kt).toFixed(1)}</td><td>${ex}</td></tr>`
+    ).join("");
+    tbodyHtml += `<tr class="pelvis-row"><td>Pelvis 9-Axis (BMM350)</td><td>yaw ${pelvisYaw.toFixed(1)}°</td><td>—</td><td>—</td>` +
+      `<td>${pelvisPitch.toFixed(1)}</td><td>roll ${pelvisRoll.toFixed(1)}°</td><td>—</td><td>—</td><td>CoM</td></tr>`;
+    el("jointSensorBody").innerHTML = tbodyHtml;
+  }
+
+  // Update KPIs & Safety badge
+  el("kpiRmse").textContent = rmse.toFixed(1) + "°";
+  el("kpiGrf").textContent = `${Math.round(wbL * 100)} / ${Math.round(wbR * 100)}%`;
+  el("kpiTorque").textContent = tauCmd.toFixed(1) + " Nm";
+  el("kpiAsym").textContent = `${asymL.toFixed(0)} / ${asymR.toFixed(0)} Nm`;
+  el("kpiTemp").textContent = state.tempC.toFixed(1) + "°C";
+  const badge = el("safetyBadge");
+  if (state.estop) {
+    badge.className = "badge fault";
+    badge.textContent = "E-STOP: " + p.preset.fallback;
+  } else if (state.buckleTimer > 0 || Math.abs(wbR - 0.5) > 0.12) {
+    badge.className = "badge warn";
+    badge.textContent = state.buckleTimer > 0 ? "ANTI-BUCKLE SUPPORT ACTIVE" : "ASYMMETRIC LOAD SUPPORT";
+  } else if (tauCmd >= p.torqueLim * 0.98 || state.pushTimer > 0 || state.spasmTimer > 0) {
+    badge.className = "badge warn";
+    badge.textContent = tauCmd >= p.torqueLim * 0.98 ? "HOCBF / TORQUE CLAMP" : "DISTURBANCE COMPENSATION";
+  } else {
+    badge.className = "badge";
+    badge.textContent = p.assist ? "SAFETY: ACTIVE ASSIST" : "SAFETY: UNASSISTED BASELINE";
+  }
+
+  // 1) Sagittal Canvas
+  const cs = el("cvSagittal"), ctx = cs.getContext("2d");
+  ctx.clearRect(0, 0, cs.width, cs.height);
+  const groundY = 306, scale = 195 / (p.thigh + p.shank + 0.08);
+  const thighPx = p.thigh * scale, shankPx = p.shank * scale, footPx = p.foot * scale * 0.85;
+  const trunkPx = Math.max(85, (p.height - p.thigh - p.shank - 0.08) * scale * 0.65);
+  const hipX = 330 + state.comX * 140, hipY = groundY - (thighPx + shankPx) * 0.96;
+
+  // Terrain-matched moving ground (level / ramp ±8° / stairs)
+  ctx.strokeStyle = "#334155"; ctx.lineWidth = 2.5;
+  const offset = (state.t * p.cadence * 120) % 60;
+  if (p.terrain === "stair_ascent" || p.terrain === "stair_descent") {
+    const dir = p.terrain === "stair_ascent" ? -1 : 1;
+    ctx.beginPath();
+    const tread = 56, riser = 20;
+    for (let i = -3; i < 16; i++) {
+      const sx = i * tread - offset + 20;
+      const sy = groundY + dir * (i - 5) * riser;
+      if (i === -3) ctx.moveTo(sx, sy);
+      ctx.lineTo(sx + tread, sy);
+      ctx.lineTo(sx + tread, sy + dir * riser);
+    }
+    ctx.stroke();
+  } else if (p.terrain === "ramp_ascent" || p.terrain === "ramp_descent") {
+    const dir = p.terrain === "ramp_ascent" ? -1 : 1;
+    const slopeTan = Math.tan(8 * Math.PI / 180) * dir;
+    ctx.beginPath();
+    ctx.moveTo(20, groundY - slopeTan * (hipX - 20));
+    ctx.lineTo(cs.width - 20, groundY + slopeTan * (cs.width - 20 - hipX));
+    ctx.stroke();
+    ctx.strokeStyle = "#1e293b";
+    for (let x = 20 - (offset % 40); x < cs.width - 20; x += 40) {
+      const gy = groundY + slopeTan * (x - hipX);
+      ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x - 10, gy + 14); ctx.stroke();
+    }
+  } else {
+    ctx.beginPath(); ctx.moveTo(20, groundY); ctx.lineTo(cs.width - 20, groundY); ctx.stroke();
+    ctx.strokeStyle = "#1e293b";
+    for (let x = 20 - (offset % 40); x < cs.width - 20; x += 40) {
+      ctx.beginPath(); ctx.moveTo(x, groundY); ctx.lineTo(x - 10, groundY + 14); ctx.stroke();
+    }
+  }
+
+  // Push force arrow
+  if (state.pushTimer > 0) {
+    ctx.strokeStyle = "#f59e0b"; ctx.fillStyle = "#f59e0b"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(hipX - 110, hipY - trunkPx * 0.5); ctx.lineTo(hipX - 24, hipY - trunkPx * 0.5); ctx.stroke();
+    ctx.fillText("+120 N PUSH", hipX - 110, hipY - trunkPx * 0.5 - 10);
+  }
+
+  // Healthy Ghost
+  if (p.ghost) {
+    drawStickLeg(ctx, hipX, hipY, thighPx, shankPx, footPx, refH, refK, refA, "rgba(34,211,238,0.45)", 3, 0, true);
+  }
+  // Right (back) leg
+  const tauRatio = tauCmd / Math.max(p.torqueLim, 1);
+  drawStickLeg(ctx, hipX, hipY, thighPx, shankPx, footPx, actH_R, actK_R, actA_R, "#475569", 7, tauRatio * 0.5, false);
+  // Trunk + Head
+  ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 10; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(hipX + state.comX * 90, hipY - trunkPx); ctx.stroke();
+  ctx.beginPath(); ctx.arc(hipX + state.comX * 90, hipY - trunkPx - 18, 16, 0, Math.PI * 2);
+  ctx.fillStyle = "#1e293b"; ctx.fill(); ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 2; ctx.stroke();
+  // Left (front active) leg
+  drawStickLeg(ctx, hipX, hipY, thighPx, shankPx, footPx, actH, actK, actA, "#e2e8f0", 8, tauRatio, false);
+
+  // CoM & ZMP markers
+  const zmpPx = hipX + state.zmpX * 220;
+  ctx.beginPath(); ctx.arc(hipX, hipY - trunkPx * 0.25, 6, 0, Math.PI * 2);
+  ctx.fillStyle = "#10b981"; ctx.fill();
+  ctx.beginPath(); ctx.arc(zmpPx, groundY, 6, 0, Math.PI * 2);
+  ctx.fillStyle = Math.abs(state.zmpX) > p.foot * 0.4 ? "#ef4444" : "#22d3ee"; ctx.fill();
+  ctx.fillStyle = "#94a3b8"; ctx.font = "11px sans-serif";
+  ctx.fillText("Cyan dashed = Healthy Ref | Emerald = Left (BASE/EE) | Slate = Right | Ring glow = Torque %", 18, 22);
+  // Inverted-manipulator BASE / EE ground foot labels
+  ctx.font = "bold 10px ui-monospace, monospace";
+  ctx.fillStyle = lStance ? "#10b981" : "#22d3ee";
+  ctx.fillText(lStance ? "L:BASE" : `L:EE(${toeL.toFixed(0)}mm)`, hipX - 58, groundY + 26);
+  ctx.fillStyle = rStance ? "#10b981" : "#f59e0b";
+  ctx.fillText(rStance ? "R:BASE" : `R:EE(${toeR.toFixed(0)}mm)`, hipX + 12, groundY + 26);
+
+  // 2) Balance Canvas (Coronal + Top-Down Support Polygon)
+  const cb = el("cvBalance"), bctx = cb.getContext("2d");
+  bctx.clearRect(0, 0, cb.width, cb.height);
+  const cx = cb.width / 2;
+  // Upper half: Coronal Pelvis Sway
+  bctx.fillStyle = "#94a3b8"; bctx.font = "11px sans-serif";
+  bctx.fillText("Coronal Pelvis Shift (12-DOF Weight Transfer)", 16, 20);
+  const pHalf = p.pelvis * 210;
+  const swayPx = state.comY * 260;
+  bctx.strokeStyle = "#e2e8f0"; bctx.lineWidth = 6;
+  bctx.beginPath(); bctx.moveTo(cx + swayPx - pHalf * 0.5, 72); bctx.lineTo(cx + swayPx + pHalf * 0.5, 72); bctx.stroke();
+  bctx.strokeStyle = "#64748b"; bctx.lineWidth = 5;
+  bctx.beginPath(); bctx.moveTo(cx + swayPx - pHalf * 0.5, 72); bctx.lineTo(cx - pHalf * 0.5, 148); bctx.stroke();
+  bctx.beginPath(); bctx.moveTo(cx + swayPx + pHalf * 0.5, 72); bctx.lineTo(cx + pHalf * 0.5, 148); bctx.stroke();
+  bctx.beginPath(); bctx.arc(cx + swayPx, 72, 7, 0, Math.PI * 2); bctx.fillStyle = "#10b981"; bctx.fill();
+
+  // Lower half: Top-Down Bilateral Support Polygon
+  bctx.fillStyle = "#94a3b8";
+  bctx.fillText("Top-Down Foot Support Polygon & Live ZMP", 16, 182);
+  const polyY = 272;
+  const fw = p.foot * 300, fh = 34;
+  const stanceHalfY = p.pelvis * 180;
+  bctx.fillStyle = "rgba(16,185,129,0.12)"; bctx.strokeStyle = "#10b981"; bctx.lineWidth = 1.5;
+  bctx.fillRect(cx - fw * 0.55, polyY - stanceHalfY - fh * 0.5, fw * 1.1, stanceHalfY * 2 + fh);
+  bctx.strokeRect(cx - fw * 0.55, polyY - stanceHalfY - fh * 0.5, fw * 1.1, stanceHalfY * 2 + fh);
+  // Left & Right feet
+  bctx.fillStyle = "#1e293b"; bctx.strokeStyle = "#22d3ee";
+  bctx.fillRect(cx - fw * 0.5, polyY - stanceHalfY - fh * 0.5, fw, fh);
+  bctx.strokeRect(cx - fw * 0.5, polyY - stanceHalfY - fh * 0.5, fw, fh);
+  bctx.fillRect(cx - fw * 0.5, polyY + stanceHalfY - fh * 0.5, fw, fh);
+  bctx.strokeRect(cx - fw * 0.5, polyY + stanceHalfY - fh * 0.5, fw, fh);
+  // Live ZMP dot
+  const zx = cx + state.zmpX * 360, zy = polyY - state.zmpY * 360;
+  const zmpSafe = Math.abs(state.zmpX) <= p.foot * 0.45 && Math.abs(state.zmpY) <= p.pelvis * 0.48;
+  bctx.beginPath(); bctx.arc(zx, zy, 8, 0, Math.PI * 2);
+  bctx.fillStyle = zmpSafe ? "#10b981" : "#ef4444"; bctx.fill();
+  bctx.fillStyle = "#e2e8f0"; bctx.fillText(zmpSafe ? "ZMP INSIDE" : "ZMP EDGE!", zx + 12, zy + 4);
+
+  // 3) 6-Joint Left & Right Trajectory Grid Canvas (3x2)
+  const cj = el("cvJointTraj"), jctx = cj.getContext("2d");
+  jctx.clearRect(0, 0, cj.width, cj.height);
+  const specs = [
+    ["L-Hip (deg)",   "refH",  "actH",  "imuPitchHL", "#10b981", -25, 75, 0, 0],
+    ["R-Hip (deg)",   "refHR", "actHR", "imuPitchHR", "#f59e0b", -25, 75, 0, 1],
+    ["L-Knee (deg)",  "refK",  "actK",  "imuPitchKL", "#10b981", -15, 105, 1, 0],
+    ["R-Knee (deg)",  "refKR", "actKR", "imuPitchKR", "#f59e0b", -15, 105, 1, 1],
+    ["L-Ankle (deg)", "refA",  "actA",  "imuPitchAL", "#10b981", -35, 30, 2, 0],
+    ["R-Ankle (deg)", "refAR", "actAR", "imuPitchAR", "#f59e0b", -35, 30, 2, 1],
+  ];
+  const cw = (cj.width - 36) / 2, ch = (cj.height - 28) / 3;
+  specs.forEach(([title, rk, ak, ik, col, ymin, ymax, row, colIdx]) => {
+    const x0 = 12 + colIdx * (cw + 12);
+    const y0 = 10 + row * (ch + 6);
+    const pt = y0 + 20, ph = ch - 26;
+    jctx.fillStyle = "#0b1220"; jctx.fillRect(x0, y0, cw, ch);
+    jctx.strokeStyle = "#1e293b"; jctx.lineWidth = 1; jctx.strokeRect(x0, y0, cw, ch);
+    const mapY = v => pt + ph - ((v - ymin) / (ymax - ymin)) * ph;
+    // Zero line
+    const zy = mapY(0);
+    if (zy >= pt && zy <= pt + ph) {
+      jctx.strokeStyle = "#334155"; jctx.setLineDash([2, 3]);
+      jctx.beginPath(); jctx.moveTo(x0 + 4, zy); jctx.lineTo(x0 + cw - 4, zy); jctx.stroke();
+      jctx.setLineDash([]);
+    }
+    jctx.fillStyle = "#e2e8f0"; jctx.font = "bold 11px sans-serif";
+    jctx.fillText(title, x0 + 8, y0 + 14);
+    if (state.hist.length > 1) {
+      const last = state.hist[state.hist.length - 1];
+      jctx.fillStyle = col; jctx.font = "11px ui-monospace, monospace";
+      jctx.fillText(`Enc:${last[ak].toFixed(1)}°  Ref:${last[rk].toFixed(1)}°  IMU:${last[ik].toFixed(1)}°`, x0 + cw - 235, y0 + 14);
+      const drawSeries = (key, stroke, lw, dash) => {
+        jctx.strokeStyle = stroke; jctx.lineWidth = lw; jctx.setLineDash(dash);
+        jctx.beginPath();
+        state.hist.forEach((h, i) => {
+          const px = x0 + 4 + (i / 220) * (cw - 8);
+          const py = Math.max(pt, Math.min(pt + ph, mapY(h[key])));
+          i ? jctx.lineTo(px, py) : jctx.moveTo(px, py);
+        });
+        jctx.stroke(); jctx.setLineDash([]);
+      };
+      drawSeries(rk, "#22d3ee", 1.5, [4, 4]);
+      drawSeries(ik, "rgba(167,139,250,0.65)", 1.3, []);
+      drawSeries(ak, col, 2.2, []);
+    }
+  });
+
+  // 4) Oscilloscope Canvas: L/R Peak Torque & L/R Foot GRF
+  const co = el("cvScope"), octx = co.getContext("2d");
+  octx.clearRect(0, 0, co.width, co.height);
+  const wL = co.width * 0.48, wR = co.width * 0.48;
+  // Left plot: L vs R Peak Torque & HOCBF Limit
+  octx.strokeStyle = "#1e293b"; octx.strokeRect(10, 18, wL, 184);
+  octx.fillStyle = "#94a3b8"; octx.font = "11px sans-serif";
+  octx.fillText("L (Emerald) vs R (Amber) Peak Torque (Nm) & Red HOCBF Clamp", 18, 14);
+  if (state.hist.length > 1) {
+    const mapT = v => 196 - (v / 105) * 168;
+    const limY = mapT(p.torqueLim);
+    octx.strokeStyle = "#ef4444"; octx.setLineDash([6,4]); octx.lineWidth = 1.5;
+    octx.beginPath(); octx.moveTo(10, limY); octx.lineTo(10 + wL, limY); octx.stroke();
+    octx.setLineDash([]);
+    [["tauPkL", "#10b981"], ["tauPkR", "#f59e0b"]].forEach(([k, col]) => {
+      octx.strokeStyle = col; octx.lineWidth = 2.2;
+      octx.beginPath();
+      state.hist.forEach((h, i) => { const x = 10 + (i / 220) * wL; i ? octx.lineTo(x, mapT(h[k])) : octx.moveTo(x, mapT(h[k])); });
+      octx.stroke();
+    });
+  }
+  // Right plot: L vs R ADS1256 Foot GRF (N)
+  const rx0 = wL + 30;
+  octx.strokeStyle = "#1e293b"; octx.strokeRect(rx0, 18, wR, 184);
+  octx.fillStyle = "#94a3b8";
+  octx.fillText("ADS1256 Foot GRF (N): Left (Emerald) vs Right (Amber)", rx0 + 8, 14);
+  if (state.hist.length > 1) {
+    const fMax = Math.max(800, p.mass * 9.81 * 1.1);
+    const mapF = v => 196 - (v / fMax) * 168;
+    [["grfL", "#10b981"], ["grfR", "#f59e0b"]].forEach(([k, col]) => {
+      octx.strokeStyle = col; octx.lineWidth = 2.2;
+      octx.beginPath();
+      state.hist.forEach((h, i) => { const x = rx0 + (i / 220) * wR; i ? octx.lineTo(x, mapF(h[k])) : octx.moveTo(x, mapF(h[k])); });
+      octx.stroke();
+    });
+  }
+
+  requestAnimationFrame(stepAndRender);
+}
+
+applyPreset(INITIAL_DISORDER);
+requestAnimationFrame(stepAndRender);
+</script>
+</body>
+</html>

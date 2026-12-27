@@ -1,0 +1,19 @@
+{
+  "profile": "complete_sci_12dof",
+  "audit": {
+    "ok": true,
+    "uuid_count": 56,
+    "adv_bytes": 31,
+    "scan_rsp_bytes": 22,
+    "errors": []
+  },
+  "file_count": 6,
+  "files": [
+    "./samples/exo-12dof-sci-rehab/release_dossier/stages/D_ble_gatt_spec/wearable_ble_gatt_spec.md",
+    "./samples/exo-12dof-sci-rehab/release_dossier/stages/D_ble_gatt_spec/wearable_ble_gatt_spec.json",
+    "./samples/exo-12dof-sci-rehab/release_dossier/stages/D_ble_gatt_spec/gait_ble_uuids.h",
+    "./samples/exo-12dof-sci-rehab/release_dossier/stages/D_ble_gatt_spec/gait_ble_uuids.dart",
+    "./samples/exo-12dof-sci-rehab/release_dossier/stages/D_ble_gatt_spec/GaitBleUuids.swift",
+    "./samples/exo-12dof-sci-rehab/release_dossier/stages/D_ble_gatt_spec/GaitBleUuids.kt"
+  ]
+}

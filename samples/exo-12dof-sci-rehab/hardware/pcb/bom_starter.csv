@@ -1,0 +1,10 @@
+Designator,Category,Value_Or_Spec,Qty_Per_Driver,Notes
+Q1-Q6,N-MOSFET,100V <= 2.5mOhm,6,Hot 1.45x derated
+U_DRV,3-Ph Gate Driver,"Vbus>=56.0V, HW STO EN_GATE",1,Dead-time 200 ns
+R_G1-6,Gate Resistor,10.0 ohm 0603,6,Tune for EMI vs P_sw
+C_B1-3,Bootstrap Cap,>=1300.0 nF X7R 25V,3,Low-ESR ceramic
+R_S1-3,Kelvin Shunt,1.0 mOhm 1.0W,3,4-wire Kelvin 2512
+U_INA,Current Sense Amp,Gain 30 V/V,3,Inline high-CMRR
+C_BUS,DC-Link Bulk Cap,>=93.7 uF >= 9.9Arms,2,Low-ESR electrolytic + MLCC
+R_CHOP,Brake Chopper Res,<=5.7 ohm power res,1,Central backplane / regen clamp
+D_TVS,Bus TVS Clamp,Standoff 48.0V / Clamp 56.0V,1,Surge protection

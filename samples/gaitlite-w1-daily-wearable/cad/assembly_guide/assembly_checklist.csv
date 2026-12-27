@@ -1,0 +1,10 @@
+step_id,module,title,depends_on,duration_min,part_lines,part_instances,esd_required,galvanic_step,battery_step,qc_check,operator_initials,qc_initials,pass_fail,date
+GL-01,SPINE-BELT,"작업대 준비, BOM 키팅 및 3D프린트/사출 황동 인서트 압입",,12,6,6,False,False,False,"황동 인서트 단면 -0.1 mm 이하 매립, USB-C 개스킷(LW-110) 밀착 확인.",,,,
+GL-02,SPINE-BELT,CNC 등뼈 아치·허리 윙 조립 및 허리 벨트 고정,GL-01,15,11,23,False,False,False,"Fidlock 마그네틱 버클(LW-114) 350 N 전단 걸림·원터치 해제 확인, 요추 패드(LW-101) 중앙 정렬.",,,,
+GL-03,SPINE-BELT,GaitLite-4L 메인보드 PCBA 장착 및 Pogo 전원 독 연결 (ESD 필수),GL-02,14,3,6,True,False,False,배터리 미연결 상태에서 DMM으로 VBAT+ ↔ GND 단락 없음(> 10 kΩ) 확인.,,,,
+GL-04,QDD-HIP,QDD 좌/우 스테이터 하우징·권선·6802ZZ 베어링·자석 로터 조립,,28,7,14,False,False,False,"상저항 U-V / V-W / W-U 모두 0.14 Ω ±5% 대칭, 엔코더 자석(LW-204E) 런아웃 < 0.05 mm.",,,,
+GL-05,QDD-HIP,유성감속기(Z=42/18/12)·RU42 교차롤러 베어링·AS5047P 엔코더 조립,GL-04,25,8,42,True,False,False,"출력 플랜지를 손으로 3회전 이상 돌렸을 때 걸림·이음 없이 부드럽고, RU42 런아웃 < 0.005 mm.",,,,
+GL-06,THIGH-CUFF,G10/GFRP 갈바닉 절연 슬리브 장착 (CFRP 체결 전 필수),,8,1,2,False,True,False,DMM으로 절연 구간 전도 없음(> 1 MΩ) 및 슬리브 균열·들뜸 없음 확인.,,,,
+GL-07,THIGH-CUFF,CFRP 허벅지 블레이드·길이조절 슬라이더·요크·패들/스트랩 조립,GL-05;GL-06,20,14,46,False,False,False,"6개 볼트 PCD 35 대각선 체결 + 페인트 마킹 완료, 허벅지 쿠션(LW-309) 피부 접촉면 이물 없음.",,,,
+GL-08,HARNESS,고굴곡 실리콘 상/엔코더 하네스 배선 및 IP54 O-링 클램셸 밀봉,GL-03;GL-07,16,3,6,True,False,False,DMM으로 섀시↔상선 절연(> 1 MΩ) 및 VBAT↔GND 무단락 확인.,,,,
+GL-09,SPINE-BELT,배터리 팩 최종 도킹(Battery-Last)·펌웨어 플래싱 및 EOL 출하 QC,GL-08,18,1,1,False,False,True,"펌웨어 부팅, 9축 IMU 자체진단 PASS, BLE 6.0 RSSI > -65 dBm, AS5047P 영점 < 0.10°, 총질량 ≤ 2,000 g.",,,,

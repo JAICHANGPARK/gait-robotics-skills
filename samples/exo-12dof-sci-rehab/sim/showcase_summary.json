@@ -1,0 +1,43 @@
+{
+  "mujoco_3d_sim": {
+    "gif": "samples/exo-12dof-sci-rehab/sim/demo_mujoco_3d_sim.gif",
+    "gif_bytes": 405201,
+    "frames": 50,
+    "expected_weight_n": 697.49,
+    "mean_grf_n": 697.59,
+    "max_tilt_deg": 6.01,
+    "min_pelvis_z_m": 0.9357,
+    "fell": false,
+    "ok": true
+  },
+  "vision_rgbd_stairs": {
+    "gif": "samples/exo-12dof-sci-rehab/sim/demo_vision_rgbd_stairs.gif",
+    "gif_bytes": 421523,
+    "frames": 34,
+    "analysis": {
+      "terrain": "stair_ascent",
+      "confidence": 0.94,
+      "fault": null,
+      "valid_pixel_frac": 0.844,
+      "slope_deg": 25.94,
+      "est_riser_m": 0.17,
+      "est_tread_m": 0.28,
+      "distance_to_first_step_m": 0.89,
+      "step_count": 3,
+      "obstacle_detected": false,
+      "obstacle_distance_m": null,
+      "obstacle_height_m": null
+    },
+    "supervisor": {
+      "recommended_terrain": "stair_ascent",
+      "switched": false,
+      "requires_confirm": true,
+      "obstacle_alert": false,
+      "fallback_active": false,
+      "source": "vision_layer1",
+      "reason": "awaiting_confirm_for_stairs"
+    },
+    "ok": true
+  },
+  "all_ok": true
+}

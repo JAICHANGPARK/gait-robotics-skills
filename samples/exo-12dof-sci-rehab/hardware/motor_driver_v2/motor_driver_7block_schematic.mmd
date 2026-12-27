@@ -1,0 +1,21 @@
+flowchart LR
+  B1["1. Input/Pre-Charge/Chopper\n48.0V -> Clamp 56.0V + TVS"]
+  B2["2. Gate Driver + 6-FET\nDRV8353RS + 6x OptiMOS6_100V"]
+  B3["3. Hardware STO\nDual-NC E-Stop (MCU-Independent)"]
+  B4["4. 3-Phase Kelvin Sense\n1-3 mOhm + 3x INA240"]
+  B5["5. FOC MCU\nSTM32G474 (HRTIM/CORDIC)"]
+  B6["6. Dual Encoders + Bus\nSPI/BiSS-C + LAN9252_EtherCAT"]
+  B7["7. 24V Holding Brake\nPWM Peak-and-Hold + TVS"]
+  M["Motor: Complete-SCI 12-DOF Hollow-Shaft Frameless (80:1 Harmonic)"]
+
+  B1 -->|"DC_BUS_HV / PGND"| B2
+  B3 -->|"EN_GATE_HW"| B2
+  B2 -->|"PHASE_U/V/W"| B4
+  B4 -->|"MOTOR_U/V/W"| M
+  B4 -->|"ISENSE_U/V/W (ADC)"| B5
+  B5 -->|"6x PWM + DT"| B2
+  B5 -->|"CHOPPER_PWM"| B1
+  B5 -->|"BRK_PWM"| B7
+  B7 -->|"BRK_24V"| M
+  B6 -->|"THETA_E / CMD"| B5
+  M -->|"ENC_ROTOR/OUT"| B6

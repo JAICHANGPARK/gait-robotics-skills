@@ -1,0 +1,54 @@
+# Reference Robot Samples (`samples/`)
+
+Complete, CI-verified reference outputs generated with the **Gait Robotics Full-Stack Suite (`v1.46.0`)** — covering mechanical B-Rep CAD (`.step`/`.stl`/`.3mf`/`.dxf`), ISO 2D drawing packs, KiCad 10 PCBs & turnkey fabrication Gerbers, electrical harness nailboards & BOMs, ISO 13485 modular assembly guides, firmware/ROS 2 control software, interactive HTML cutaways & simulators, and fresh `v1.46.0` **Master Orchestrator / ASME V&V 40** release dossiers.
+
+이 디렉터리는 본 **27종 풀스택 스킬 스위트(`v1.46.0`)** 로 실제 생성·검증한 두 가지 보행로봇의 실물 엔지니어링 패키지 전체를 담고 있습니다. (기존 `assets/`의 렌더링 GIF/PNG 및 `docs/` 명세서 외에 실제 발주·시뮬레이션·개발에 쓰이는 CAD/PCB/Gerber/펌웨어/하네스/조립가이드/릴리스 도시에가 모두 포함됩니다.)
+
+---
+
+## 1. [`exo-12dof-sci-rehab/`](./exo-12dof-sci-rehab/) — `EXO-12DOF` Complete SCI Hospital Rehab Exoskeleton
+
+- **Target Patient / Load:** Complete SCI (`ASIA A/B`), up to `100 kg` patient + `35.3 kg` Rev 6.1 exoskeleton (`12-DOF`, `48 V 15S4P LiFePO4`, `17 PCBs` across `5` unique board designs)
+- **Fresh `v1.46.0` Orchestrator Gate:** `17/17` stages PASS · `10/10` consistency gates · `16/16` ASME V&V 40 corners · `84` hashed artifacts
+
+| Category | Path | Highlights |
+| :--- | :--- | :--- |
+| Overview & Reports | [`README.md`](./exo-12dof-sci-rehab/README.md) · [`reports/`](./exo-12dof-sci-rehab/reports/) | Biomechanics, structural fatigue, FOC/MuJoCo & medical cert gap audits |
+| Release Dossier (`v1.46.0`) | [`ORCHESTRATION_SUMMARY.md`](./exo-12dof-sci-rehab/release_dossier/ORCHESTRATION_SUMMARY.md) · [`PRE_ORDER_HUMAN_SIGNOFF_CHECKLIST.md`](./exo-12dof-sci-rehab/release_dossier/PRE_ORDER_HUMAN_SIGNOFF_CHECKLIST.md) | `robot_ssot_manifest.json`, `asme_vv40_16corner_report.json`, HIL bench & stage outputs |
+| Mechanical CAD (B-Rep) | [`CAD_DESIGN_SPECIFICATION.ko.md`](./exo-12dof-sci-rehab/hardware/master_assembly_cad/CAD_DESIGN_SPECIFICATION.ko.md) · [`brep_assemblies/`](./exo-12dof-sci-rehab/hardware/brep_assemblies/) | `ASM-100..500` `.step`/`.stl`, `exo12dof_cable_harness.step`, PCBA/battery enclosure, cooling duct |
+| ISO Drawings & Covers | [`Exo12DOF_ISO_Drawing_Pack.pdf`](./exo-12dof-sci-rehab/hardware/drawings/Exo12DOF_ISO_Drawing_Pack.pdf) · [`drawings/`](./exo-12dof-sci-rehab/hardware/drawings/) · [`product_design_covers/`](./exo-12dof-sci-rehab/hardware/product_design_covers/) | Sheets 1–8, `EXO_Factory_Modular_Assembly.svg`, `EXO_Harness_Nailboard.svg`, PCBA integration |
+| Assembly Guide | [`ASSEMBLY_GUIDE.ko.md`](./exo-12dof-sci-rehab/hardware/assembly_guide/ASSEMBLY_GUIDE.ko.md) | Torque/Loctite, checklist CSV & JSON plan |
+| KiCad 10 PCBs & Gerbers | [`eda_kicad_pro/`](./exo-12dof-sci-rehab/hardware/eda_kicad_pro/) · [`fab_release/`](./exo-12dof-sci-rehab/hardware/fab_release/) | `PelvicHub-8L`, `Exo-BMS-Charger-4L`, `JointRing-6L`, `FootGRF-4L`, `CrutchUI-2L` (`.kicad_pcb`, `.kicad_sch`, Gerbers, BOM, DRC/ERC) |
+| Electrical & Harness | [`electrical/`](./exo-12dof-sci-rehab/hardware/electrical/) · [`electrical_harness/`](./exo-12dof-sci-rehab/hardware/electrical_harness/) · [`mechanical_ordering_bom.csv`](./exo-12dof-sci-rehab/hardware/mechanical_ordering_bom.csv) | `48 V 15S4P` BMS, AWG cutlists, connectors & E-Stop/STO |
+| Interactive Cutaway | [`exo12dof_qdd_cutaway.html`](./exo-12dof-sci-rehab/hardware/illustrate/exo12dof_qdd_cutaway.html) | Standalone offline HTML exploded/cutaway viewer |
+| Control Software & ROS 2 | [`software/README.md`](./exo-12dof-sci-rehab/software/README.md) · [`models/`](./exo-12dof-sci-rehab/models/) | Zero-heap C++20/C99, ROS 2 `ros2_control`, URDF/MJCF, slope/stairs models |
+| Simulation & Thermal | [`sim/gait_simulator.html`](./exo-12dof-sci-rehab/sim/gait_simulator.html) · [`thermal/`](./exo-12dof-sci-rehab/thermal/) | Offline HTML5 sim, GIF render script & OpenFOAM pelvic CHT config |
+
+---
+
+## 2. [`gaitlite-w1-daily-wearable/`](./gaitlite-w1-daily-wearable/) — `GaitLite-W1` Lightweight Daily Wearable Hip Robot (`< 3 kg`)
+
+- **Target User / Form Factor:** Daily community walking assistance, `2.44 kg` non-weight-bearing hip exoskeleton (`2-DOF` QDD, `6S` Li-ion Smart BMS, BLE 6.0, injection-mold & 3D-print ready)
+- **Fresh `v1.46.0` Orchestrator Gate:** `19/19` stages PASS · `10/10` consistency gates · `16/16` ASME V&V 40 corners · `87` hashed artifacts
+
+| Category | Path | Highlights |
+| :--- | :--- | :--- |
+| Design Spec | [`GAITLITE_W1_DESIGN_SPEC.ko.md`](./gaitlite-w1-daily-wearable/GAITLITE_W1_DESIGN_SPEC.ko.md) | Full mechanical, belt-sizing, drivetrain, thermal & UX design spec |
+| Release Dossier (`v1.46.0`) | [`ORCHESTRATION_SUMMARY.md`](./gaitlite-w1-daily-wearable/release_dossier/ORCHESTRATION_SUMMARY.md) · [`PRE_ORDER_HUMAN_SIGNOFF_CHECKLIST.md`](./gaitlite-w1-daily-wearable/release_dossier/PRE_ORDER_HUMAN_SIGNOFF_CHECKLIST.md) | `robot_ssot_manifest.json`, `asme_vv40_16corner_report.json`, HIL bench & stage outputs |
+| Mechanical CAD, Mold & 3DP | [`gaitlite_w1_complete.step`](./gaitlite-w1-daily-wearable/cad/gaitlite_w1_complete.step) · [`MOLD_AND_3DP_MANUFACTURING_GUIDE.ko.md`](./gaitlite-w1-daily-wearable/cad/MOLD_AND_3DP_MANUFACTURING_GUIDE.ko.md) · [`cad/`](./gaitlite-w1-daily-wearable/cad/) | Complete `.step`/`.stl`, `gaitlite_w1_cable_harness.step`, `mold_ready/` `.step`, `print_3dp/` `.3mf`/`.stl`, `dxf/` |
+| ISO Drawings | [`GaitLite_W1_ISO_Drawing_Pack.pdf`](./gaitlite-w1-daily-wearable/cad/drawings/GaitLite_W1_ISO_Drawing_Pack.pdf) · [`cad/drawings/`](./gaitlite-w1-daily-wearable/cad/drawings/) | Sheets 1–7, `GW1_Factory_Modular_Assembly.svg`, `GW1_Harness_Nailboard.svg` |
+| Assembly Guide | [`ASSEMBLY_GUIDE.ko.md`](./gaitlite-w1-daily-wearable/cad/assembly_guide/ASSEMBLY_GUIDE.ko.md) | Modular assembly guide, torque/checklist CSV & JSON plan |
+| KiCad 10 PCBs & Gerbers | [`pcb_driver/`](./gaitlite-w1-daily-wearable/pcb_driver/) · [`fab_release/`](./gaitlite-w1-daily-wearable/fab_release/) | `gaitlite_4l_mainboard` (`KiCad` & `Kelvin`), `gaitlite_bms_6s_4l`, Gerbers, SPICE `.cir`, BOM, DRC/ERC |
+| Electrical, Harness & BLE | [`electrical/`](./gaitlite-w1-daily-wearable/electrical/) · [`electrical_harness/`](./gaitlite-w1-daily-wearable/electrical_harness/) · [`wireless_ble/`](./gaitlite-w1-daily-wearable/wireless_ble/) | `6S` BMS spec, harness cutlists, block diagram, BLE GATT profile & safety bridge |
+| Interactive Cutaway | [`gaitlite_w1_cutaway.html`](./gaitlite-w1-daily-wearable/illustrate/gaitlite_w1_cutaway.html) | Standalone offline HTML exploded/cutaway viewer |
+| Firmware & Control | [`firmware_control/README.md`](./gaitlite-w1-daily-wearable/firmware_control/README.md) · [`control/`](./gaitlite-w1-daily-wearable/control/) · [`drivetrain/`](./gaitlite-w1-daily-wearable/drivetrain/) | C++20/C99 verification sources, Python controller, actuator sizing & fatigue reports |
+
+---
+
+## Curation Policy / 정리 기준
+
+To keep the Git repository fast, clean, and well under GitHub file-size limits (largest single file in `samples/` is `gaitlite_w1_complete.step` at `~13.8 MB`; **zero** files ≥ `20 MB`):
+
+- **Included:** Exact OpenCASCADE B-Rep `.step` assemblies & cable harnesses, complete module `.stl`/`.3mf`/`.dxf`, ISO PDF/SVG drawing packs, final KiCad 10 `.kicad_pcb`/`.kicad_sch` + Gerbers + BOM + DRC/ERC, firmware/ROS 2 source code, HTML cutaways/simulators, assembly guides, and fresh `v1.46.0` orchestrator release dossiers.
+- **Excluded (regenerable or superseded):** Un-decimated harness tessellations (`exo12dof_cable_harness.stl` `85.8 MB`, `gaitlite_w1_cable_harness.stl` `11.0 MB`), 300+ un-merged `*_solid_*.stl` shard files, superseded `eda_pro_v3/` & `eda_gait_v4/` directories, `*_unrouted.kicad_*` pre-route intermediates, duplicate `renders/` & `sch_svgs/` already showcased in [`../assets/`](../assets/), nested `.history/`/`.git/`, `__pycache__/`, and compiled local macOS binaries.
+- **Path & Hash Hygiene:** All hardcoded local machine paths were replaced with repository-relative paths, and `artifacts_sha256` inside both `release_dossier/robot_ssot_manifest.json` files were updated to match the sanitized files.

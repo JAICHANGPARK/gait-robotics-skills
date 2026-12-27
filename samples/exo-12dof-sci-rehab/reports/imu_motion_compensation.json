@@ -1,0 +1,54 @@
+{
+  "schema": "imu_attitude_motion_compensation_demo_v1",
+  "calibration": {
+    "detected_mount_roll_deg": -8.0,
+    "detected_mount_pitch_deg": 12.0,
+    "det_r_sb": 1.0,
+    "used_functional_flexion_axis": true,
+    "residual_tilt_deg": 0.0,
+    "r_sb": [
+      [
+        0.9781476007338058,
+        -0.02893571473695793,
+        0.20588830853489704
+      ],
+      [
+        0.0,
+        0.9902680687415704,
+        0.13917310096006544
+      ],
+      [
+        -0.20791169081775934,
+        -0.13613183479077173,
+        0.9686283355228664
+      ]
+    ]
+  },
+  "shock_gating": {
+    "shock_events_gated": 20,
+    "rmse_shock_gated_deg": 0.018,
+    "rmse_ungated_deg": 0.034,
+    "improvement_ratio": 1.87
+  },
+  "gyro_bias_zupt": {
+    "injected_bias_rad_s": 0.04,
+    "estimated_bias_y_rad_s": 0.03998,
+    "remaining_bias_error_pct": 0.05,
+    "velocity_after_zupt_m_s": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "trunk_tilt_compensation": {
+    "stumble_pitch_deg": 10.0,
+    "tau_hip_pitch_nm": -22.302,
+    "tau_hip_roll_nm": 0.0,
+    "within_safety_clamp": true
+  },
+  "all_checks_ok": true,
+  "exported_headers": [
+    "samples/exo-12dof-sci-rehab/software/imu_compensation/imu_motion_compensator.hpp",
+    "samples/exo-12dof-sci-rehab/software/imu_compensation/imu_motion_compensator.h"
+  ]
+}

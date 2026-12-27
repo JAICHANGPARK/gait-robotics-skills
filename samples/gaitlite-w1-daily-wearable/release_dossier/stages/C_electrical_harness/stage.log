@@ -1,0 +1,10 @@
+{
+  "profile": "lightweight_hip_qdd",
+  "all_checks_ok": true,
+  "exported_files": [
+    "./samples/gaitlite-w1-daily-wearable/release_dossier/stages/C_electrical_harness/electrical_system_spec.json",
+    "./samples/gaitlite-w1-daily-wearable/release_dossier/stages/C_electrical_harness/wire_harness_cutlist.csv",
+    "./samples/gaitlite-w1-daily-wearable/release_dossier/stages/C_electrical_harness/connector_pinout_table.csv",
+    "./samples/gaitlite-w1-daily-wearable/release_dossier/stages/C_electrical_harness/electrical_block_diagram.mmd"
+  ]
+}

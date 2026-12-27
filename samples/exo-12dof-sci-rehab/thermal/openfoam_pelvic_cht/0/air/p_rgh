@@ -1,0 +1,49 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      p_rgh;
+}
+
+dimensions      [1 -1 -2 0 0 0 0];
+internalField   uniform 0;
+
+boundaryField
+{
+    // Matched fan: Sunon 40x40x10 mm 12V Radial Blower (MF40101V2-B) (op: 3.58 CFM @ 10.6 Pa)
+    fan_intake
+    {
+        type            fan;
+        patchType       cyclic;
+        jump            uniform 10.59;
+        jumpTable       table
+        (
+                (0.000000 148.00)
+                (0.000283 134.00)
+                (0.000566 114.00)
+                (0.000850 91.00)
+                (0.001133 65.00)
+                (0.001416 38.00)
+                (0.001605 19.00)
+                (0.001793 0.00)
+        );
+        value           uniform 0;
+    }
+    exhaust_louver_35deg
+    {
+        type            prghTotalPressure;
+        p0              uniform 0;
+        value           uniform 0;
+    }
+    air_to_heatsink
+    {
+        type            fixedFluxPressure;
+        value           uniform 0;
+    }
+    shroud_walls
+    {
+        type            fixedFluxPressure;
+        value           uniform 0;
+    }
+}

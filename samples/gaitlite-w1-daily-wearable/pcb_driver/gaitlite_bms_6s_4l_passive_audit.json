@@ -1,0 +1,29 @@
+{
+  "board": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_bms_6s_4l.kicad_pcb",
+  "profile": "gaitlite_bms_6s",
+  "all_checks_ok": true,
+  "counts": {
+    "total_footprints": 55,
+    "resistors": 20,
+    "capacitors": 15,
+    "mosfets": 4,
+    "fuses": 1,
+    "ferrites": 0,
+    "tvs_esd": 2,
+    "bulk_caps": 0,
+    "switches": 0,
+    "leds": 0
+  },
+  "checks": {
+    "no_floating_ctrl_nets": true,
+    "no_single_pad_signal_nets": true,
+    "no_overvoltage_ldo_on_48v": true,
+    "has_dedicated_swd_and_boot0": true,
+    "led_series_current_limit_no_mcu_short": true,
+    "bq76942_and_cell_filters": true,
+    "back_to_back_nfets_and_fuse": true,
+    "bq34z100_fuel_gauge_and_divider": true
+  },
+  "failed_checks": [],
+  "details": {}
+}

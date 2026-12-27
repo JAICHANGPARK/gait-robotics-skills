@@ -1,0 +1,148 @@
+{
+  "profile": "exo_12dof",
+  "title": "12-DOF Complete-SCI Clinical Exoskeleton (100 kg Class)",
+  "regulatory_track": "IEC 80601-2-78 / IEC 60601-1 (2xMOPP) / IEC 62133-2 / UN38.3",
+  "bms_pcb_name": "gait_exo_bms_charger_4l",
+  "cell": {
+    "manufacturer": "Generic Tier-1 LFP",
+    "mpn": "IFR32700-6000mAh",
+    "chemistry": "LiFePO4 (LFP)",
+    "v_nom_v": 3.2,
+    "v_max_v": 3.65,
+    "v_min_v": 2.5,
+    "cap_typ_ah": 6.0,
+    "cap_min_ah": 5.8,
+    "cdr_a": 18.0,
+    "pulse_a": 30.0,
+    "dcir_mohm": 10.0,
+    "mass_g": 142.0,
+    "diameter_mm": 32.2,
+    "height_mm": 70.5,
+    "cycles_80pct": 2000,
+    "charge_temp_c": [
+      0,
+      45
+    ],
+    "discharge_temp_c": [
+      -20,
+      60
+    ]
+  },
+  "pack": {
+    "config": "15S2P",
+    "series_s": 15,
+    "parallel_p": 2,
+    "total_cells": 30,
+    "v_nom_v": 48.0,
+    "v_chg_reg_v": 54.0,
+    "v_max_abs_v": 54.75,
+    "v_min_cutoff_v": 37.5,
+    "cap_typ_ah": 12.0,
+    "cap_min_ah": 11.6,
+    "energy_wh": 576.0,
+    "usable_energy_wh": 489.6,
+    "dod_usable": 0.85,
+    "avg_power_w": 195.0,
+    "avg_power_worst_w": 220.0,
+    "peak_power_w": 1600.0,
+    "target_runtime_h": 2.5,
+    "runtime_nom_h": 2.51,
+    "runtime_worst_h": 2.23,
+    "i_cont_a": 4.06,
+    "i_peak_nom_a": 33.33,
+    "i_peak_vmin_a": 42.67,
+    "pack_cdr_a": 36.0,
+    "pack_pulse_a": 60.0,
+    "c_rate_cont": 0.34,
+    "c_rate_peak_nom": 2.78,
+    "cdr_safety_margin_x": 1.08,
+    "pulse_safety_margin_vmin_x": 1.41,
+    "pack_dcir_mohm": 83.0,
+    "v_sag_peak_nom_v": 2.766,
+    "v_under_peak_from_nom_v": 45.23,
+    "cells_mass_g": 4260.0,
+    "bms_overhead_mass_g": 766.8,
+    "total_pack_mass_g": 5026.8,
+    "envelope_mm": [
+      230.0,
+      148.0,
+      78.0
+    ],
+    "main_fuse_a": 30
+  },
+  "charger_and_bms": {
+    "bms_ic": "TI BQ76952PFBR (3-16S Smart BMS, TQFP-48, VC15->VC14 for 15S)",
+    "fuel_gauge_ic": "TI BQ34Z100PW-R2 (TSSOP-14)",
+    "charger_ic": "TI BQ25756RRVR (70V 4-Switch Buck-Boost, QFN-36)",
+    "pd_controller_ic": "N/A (External IEC 60601-1 2xMOPP 58V/6A Medical Brick)",
+    "input_source": "External IEC 60601-1 2xMOPP 58V/6A (348W) DC brick -> Onboard BQ25756",
+    "charge_current_a": 5.0,
+    "input_current_limit_a": 6.0,
+    "charge_power_out_w": 270.0,
+    "charge_power_in_w": 284.2,
+    "charger_loss_w": 14.2,
+    "charger_eff": 0.95,
+    "est_charge_time_0_100_h": 2.59,
+    "bq25756_fb_divider": {
+      "r_top_ohm": 249000.0,
+      "r_bot_exact_ohm": 7257.0,
+      "r_bot_e96_ohm": 7320.0,
+      "r_fbg_internal_ohm": 33.0,
+      "v_hw_default_v": 53.551,
+      "vfb_default_v": 1.536,
+      "vfb_i2c_trim_v": 1.5489,
+      "tolerance_spec": "0.1% metal film"
+    },
+    "bq25756_jeita_ntc": {
+      "ntc_mpn": "Semitec 103AT-2 (10 kOhm @ 25C)",
+      "r_th_0c_ohm": 27280,
+      "r_th_25c_ohm": 10000,
+      "r_th_60c_ohm": 3020,
+      "rt1_pullup_to_regn_ohm": 5230,
+      "rt2_pulldown_to_pgnd_ohm": 30100,
+      "charge_temp_window_c": [
+        0,
+        60
+      ],
+      "recommended_sw_derate_window_c": [
+        0,
+        45
+      ]
+    },
+    "bq25756_btst_diode": {
+      "mpn": "BAT46W (100V Schottky, SOD-123)",
+      "vrrm_v": 100.0,
+      "min_required_vrrm_v": 82.1
+    },
+    "bq34z100_voltage_divider": {
+      "r_series_exact_ohm": 987250.0,
+      "r_series_std_ohm": 1000000.0,
+      "r_dwn_ohm": 16500.0,
+      "v_bat_pin_at_vmax_mv": 888.7,
+      "pin_under_1v_ok": true,
+      "data_flash_voltage_divider_mv": 61606.0,
+      "divider_ratio": 61.606,
+      "tolerance_spec": "0.1% metal film"
+    },
+    "precharge_network": {
+      "r_pchg_ohm": 20.0,
+      "dc_link_uf": 440.0,
+      "inrush_without_pchg_a": 782.1,
+      "inrush_with_pchg_a": 2.74,
+      "energy_per_charge_j": 0.659,
+      "settle_5tau_ms": 44.0
+    }
+  },
+  "checks": {
+    "runtime_nom_ok": true,
+    "runtime_worst_ok": true,
+    "c_rate_cont_ok": true,
+    "c_rate_peak_nom_under_cdr": true,
+    "c_rate_peak_vmin_under_pulse": true,
+    "voltage_sag_above_cutoff": true,
+    "fuel_gauge_pin_under_1v": true,
+    "btst_diode_rating_ok": true,
+    "un38_3_carryon_ok": true
+  },
+  "all_checks_ok": true
+}

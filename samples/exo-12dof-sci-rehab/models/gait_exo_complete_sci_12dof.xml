@@ -1,0 +1,140 @@
+<mujoco model="gait_exo_complete_sci_12dof">
+  <compiler angle="radian" coordinate="local" autolimits="true"/>
+  <option integrator="implicitfast" timestep="0.001" gravity="0 0 -9.81" cone="elliptic"/>
+  <default>
+    <geom condim="3" friction="1.0 0.01 0.0001" solref="0.015 1" solimp="0.9 0.95 0.001"/>
+    <joint armature="0.02"/>
+  </default>
+  <worldbody>
+    <geom name="ground" type="plane" size="8 8 0.1" condim="3" friction="1.0 0.01 0.0001"/>
+    <body name="pelvis" pos="0 0 0.9420">
+      <freejoint name="root"/>
+      <site name="pelvis_imu" pos="0 0 0" size="0.015"/>
+      <inertial pos="0 0 0" mass="5.500" diaginertia="0.099413 0.015583 0.101796"/>
+      <geom name="pelvis_geom" type="box" size="0.07 0.2250 0.06"/>
+      <geom name="ego_rgbd_cam_geom" type="box" pos="0.0850 0 0.0200" size="0.013 0.045 0.013" rgba="0.12 0.14 0.18 1.0"/>
+      <camera name="ego_rgbd_cam" pos="0.1000 0 0.0200" xyaxes="0 -1 0 0.5736 0 0.8192" fovy="58"/>
+      <body name="human_torso" pos="0 0 0.3192">
+        <joint name="human_waist_pitch" type="hinge" axis="0 -1 0" range="-0.25 0.25" stiffness="900" damping="60"/>
+        <joint name="human_waist_roll" type="hinge" axis="1 0 0" range="-0.20 0.20" stiffness="900" damping="60"/>
+        <inertial pos="0 0 0" mass="52.000" diaginertia="1.757767 1.337867 0.766567"/>
+        <geom name="human_torso_geom" type="box" size="0.09 0.1702 0.2488" rgba="0.3 0.65 0.85 0.35"/>
+      </body>
+      <body name="left_thigh" pos="0 0.2250 0">
+        <joint name="left_hip_roll" type="hinge" axis="1 0 0" range="-0.3 0.35" damping="1.2"/>
+        <joint name="left_hip_yaw" type="hinge" axis="0 0 1" range="-0.35 0.35" damping="1.2"/>
+        <joint name="left_hip_pitch" type="hinge" axis="0 -1 0" range="-0.45 1.2" damping="1.2"/>
+        <inertial pos="0 0 -0.2200" mass="3.200" diaginertia="0.052347 0.052347 0.001440"/>
+        <geom name="left_thigh_geom" type="capsule" fromto="0 0 0 0 0 -0.4400" size="0.028"/>
+        <body name="left_thigh_cuff" pos="0 0 -0.2420">
+          <joint name="left_thigh_cuff_phri" type="slide" axis="1 0 0" range="-0.018 0.018" stiffness="3000" damping="45" limited="true"/>
+          <inertial pos="0 0 0" mass="0.350" diaginertia="0.000341 0.000292 0.000423"/>
+          <geom name="left_thigh_cuff_geom" type="box" size="0.04 0.045 0.03" rgba="0.1 0.8 0.6 0.45"/>
+        </body>
+        <body name="left_shank" pos="0 0 -0.4400">
+          <joint name="left_knee_pitch" type="hinge" axis="0 1 0" range="-0.05 1.65" damping="1.0"/>
+          <inertial pos="0 0 -0.2200" mass="2.000" diaginertia="0.032579 0.032579 0.000625"/>
+          <geom name="left_shank_geom" type="capsule" fromto="0 0 0 0 0 -0.4400" size="0.022"/>
+          <body name="left_shank_cuff" pos="0 0 -0.2200">
+            <joint name="left_shank_cuff_phri" type="slide" axis="1 0 0" range="-0.018 0.018" stiffness="3000" damping="45" limited="true"/>
+            <inertial pos="0 0 0" mass="0.350" diaginertia="0.000260 0.000216 0.000330"/>
+            <geom name="left_shank_cuff_geom" type="box" size="0.035 0.04 0.025" rgba="0.1 0.8 0.6 0.45"/>
+          </body>
+          <body name="left_foot" pos="0 0 -0.4400">
+            <joint name="left_ankle_roll" type="hinge" axis="1 0 0" range="-0.25 0.25" damping="1.0"/>
+            <joint name="left_ankle_pitch" type="hinge" axis="0 -1 0" range="-0.5 0.4" damping="1.0"/>
+            <inertial pos="0.0700 0 -0.0375" mass="0.900" diaginertia="0.000979 0.006032 0.006707"/>
+            <geom name="left_foot_geom" type="box" pos="0.0700 0 -0.0375" size="0.1400 0.0525 0.0225" condim="3" friction="1.0 0.01 0.0001"/>
+            <site name="left_heel_med" pos="-0.0700 -0.0473 -0.0585" size="0.012"/>
+            <site name="left_heel_lat" pos="-0.0700 0.0473 -0.0585" size="0.012"/>
+            <site name="left_toe_med" pos="0.2100 -0.0473 -0.0585" size="0.012"/>
+            <site name="left_toe_lat" pos="0.2100 0.0473 -0.0585" size="0.012"/>
+          </body>
+        </body>
+      </body>
+      <body name="right_thigh" pos="0 -0.2250 0">
+        <joint name="right_hip_roll" type="hinge" axis="1 0 0" range="-0.3 0.35" damping="1.2"/>
+        <joint name="right_hip_yaw" type="hinge" axis="0 0 1" range="-0.35 0.35" damping="1.2"/>
+        <joint name="right_hip_pitch" type="hinge" axis="0 -1 0" range="-0.45 1.2" damping="1.2"/>
+        <inertial pos="0 0 -0.2200" mass="3.200" diaginertia="0.052347 0.052347 0.001440"/>
+        <geom name="right_thigh_geom" type="capsule" fromto="0 0 0 0 0 -0.4400" size="0.028"/>
+        <body name="right_thigh_cuff" pos="0 0 -0.2420">
+          <joint name="right_thigh_cuff_phri" type="slide" axis="1 0 0" range="-0.018 0.018" stiffness="3000" damping="45" limited="true"/>
+          <inertial pos="0 0 0" mass="0.350" diaginertia="0.000341 0.000292 0.000423"/>
+          <geom name="right_thigh_cuff_geom" type="box" size="0.04 0.045 0.03" rgba="0.1 0.8 0.6 0.45"/>
+        </body>
+        <body name="right_shank" pos="0 0 -0.4400">
+          <joint name="right_knee_pitch" type="hinge" axis="0 1 0" range="-0.05 1.65" damping="1.0"/>
+          <inertial pos="0 0 -0.2200" mass="2.000" diaginertia="0.032579 0.032579 0.000625"/>
+          <geom name="right_shank_geom" type="capsule" fromto="0 0 0 0 0 -0.4400" size="0.022"/>
+          <body name="right_shank_cuff" pos="0 0 -0.2200">
+            <joint name="right_shank_cuff_phri" type="slide" axis="1 0 0" range="-0.018 0.018" stiffness="3000" damping="45" limited="true"/>
+            <inertial pos="0 0 0" mass="0.350" diaginertia="0.000260 0.000216 0.000330"/>
+            <geom name="right_shank_cuff_geom" type="box" size="0.035 0.04 0.025" rgba="0.1 0.8 0.6 0.45"/>
+          </body>
+          <body name="right_foot" pos="0 0 -0.4400">
+            <joint name="right_ankle_roll" type="hinge" axis="1 0 0" range="-0.25 0.25" damping="1.0"/>
+            <joint name="right_ankle_pitch" type="hinge" axis="0 -1 0" range="-0.5 0.4" damping="1.0"/>
+            <inertial pos="0.0700 0 -0.0375" mass="0.900" diaginertia="0.000979 0.006032 0.006707"/>
+            <geom name="right_foot_geom" type="box" pos="0.0700 0 -0.0375" size="0.1400 0.0525 0.0225" condim="3" friction="1.0 0.01 0.0001"/>
+            <site name="right_heel_med" pos="-0.0700 0.0473 -0.0585" size="0.012"/>
+            <site name="right_heel_lat" pos="-0.0700 -0.0473 -0.0585" size="0.012"/>
+            <site name="right_toe_med" pos="0.2100 0.0473 -0.0585" size="0.012"/>
+            <site name="right_toe_lat" pos="0.2100 -0.0473 -0.0585" size="0.012"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="left_hip_roll_motor" joint="left_hip_roll" gear="1" ctrlrange="-65.0 65.0"/>
+    <motor name="left_hip_yaw_motor" joint="left_hip_yaw" gear="1" ctrlrange="-25.0 25.0"/>
+    <motor name="left_ankle_roll_motor" joint="left_ankle_roll" gear="1" ctrlrange="-35.0 35.0"/>
+    <motor name="left_hip_pitch_motor" joint="left_hip_pitch" gear="1" ctrlrange="-70.0 70.0"/>
+    <motor name="left_knee_pitch_motor" joint="left_knee_pitch" gear="1" ctrlrange="-55.0 55.0"/>
+    <motor name="left_ankle_pitch_motor" joint="left_ankle_pitch" gear="1" ctrlrange="-60.0 60.0"/>
+    <motor name="right_hip_roll_motor" joint="right_hip_roll" gear="1" ctrlrange="-65.0 65.0"/>
+    <motor name="right_hip_yaw_motor" joint="right_hip_yaw" gear="1" ctrlrange="-25.0 25.0"/>
+    <motor name="right_ankle_roll_motor" joint="right_ankle_roll" gear="1" ctrlrange="-35.0 35.0"/>
+    <motor name="right_hip_pitch_motor" joint="right_hip_pitch" gear="1" ctrlrange="-70.0 70.0"/>
+    <motor name="right_knee_pitch_motor" joint="right_knee_pitch" gear="1" ctrlrange="-55.0 55.0"/>
+    <motor name="right_ankle_pitch_motor" joint="right_ankle_pitch" gear="1" ctrlrange="-60.0 60.0"/>
+  </actuator>
+  <sensor>
+    <accelerometer name="pelvis_accel" site="pelvis_imu"/>
+    <gyro name="pelvis_gyro" site="pelvis_imu"/>
+    <framequat name="pelvis_quat" objtype="site" objname="pelvis_imu"/>
+    <jointpos name="left_hip_roll_pos" joint="left_hip_roll"/>
+    <jointvel name="left_hip_roll_vel" joint="left_hip_roll"/>
+    <jointpos name="left_hip_yaw_pos" joint="left_hip_yaw"/>
+    <jointvel name="left_hip_yaw_vel" joint="left_hip_yaw"/>
+    <jointpos name="left_ankle_roll_pos" joint="left_ankle_roll"/>
+    <jointvel name="left_ankle_roll_vel" joint="left_ankle_roll"/>
+    <touch name="left_heel_med_touch" site="left_heel_med"/>
+    <touch name="left_heel_lat_touch" site="left_heel_lat"/>
+    <touch name="left_toe_med_touch" site="left_toe_med"/>
+    <touch name="left_toe_lat_touch" site="left_toe_lat"/>
+    <jointpos name="left_hip_pitch_pos" joint="left_hip_pitch"/>
+    <jointvel name="left_hip_pitch_vel" joint="left_hip_pitch"/>
+    <jointpos name="left_knee_pitch_pos" joint="left_knee_pitch"/>
+    <jointvel name="left_knee_pitch_vel" joint="left_knee_pitch"/>
+    <jointpos name="left_ankle_pitch_pos" joint="left_ankle_pitch"/>
+    <jointvel name="left_ankle_pitch_vel" joint="left_ankle_pitch"/>
+    <jointpos name="right_hip_roll_pos" joint="right_hip_roll"/>
+    <jointvel name="right_hip_roll_vel" joint="right_hip_roll"/>
+    <jointpos name="right_hip_yaw_pos" joint="right_hip_yaw"/>
+    <jointvel name="right_hip_yaw_vel" joint="right_hip_yaw"/>
+    <jointpos name="right_ankle_roll_pos" joint="right_ankle_roll"/>
+    <jointvel name="right_ankle_roll_vel" joint="right_ankle_roll"/>
+    <touch name="right_heel_med_touch" site="right_heel_med"/>
+    <touch name="right_heel_lat_touch" site="right_heel_lat"/>
+    <touch name="right_toe_med_touch" site="right_toe_med"/>
+    <touch name="right_toe_lat_touch" site="right_toe_lat"/>
+    <jointpos name="right_hip_pitch_pos" joint="right_hip_pitch"/>
+    <jointvel name="right_hip_pitch_vel" joint="right_hip_pitch"/>
+    <jointpos name="right_knee_pitch_pos" joint="right_knee_pitch"/>
+    <jointvel name="right_knee_pitch_vel" joint="right_knee_pitch"/>
+    <jointpos name="right_ankle_pitch_pos" joint="right_ankle_pitch"/>
+    <jointvel name="right_ankle_pitch_vel" joint="right_ankle_pitch"/>
+  </sensor>
+</mujoco>

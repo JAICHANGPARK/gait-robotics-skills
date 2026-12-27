@@ -1,0 +1,10 @@
+{
+  "profile": "complete_sci_12dof",
+  "all_checks_ok": true,
+  "exported_files": [
+    "./samples/exo-12dof-sci-rehab/release_dossier/stages/C_electrical_harness/electrical_system_spec.json",
+    "./samples/exo-12dof-sci-rehab/release_dossier/stages/C_electrical_harness/wire_harness_cutlist.csv",
+    "./samples/exo-12dof-sci-rehab/release_dossier/stages/C_electrical_harness/connector_pinout_table.csv",
+    "./samples/exo-12dof-sci-rehab/release_dossier/stages/C_electrical_harness/electrical_block_diagram.mmd"
+  ]
+}

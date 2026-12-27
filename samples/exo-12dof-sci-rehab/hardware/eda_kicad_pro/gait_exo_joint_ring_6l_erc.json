@@ -1,0 +1,3233 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-27T00:55:12",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.9",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/ca1943c5-e00e-4252-8b2d-33ecf7b489e1",
+            "violations": [
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_V48_2 [R_V48_2]",
+                            "pos": {
+                                "x": 58.42,
+                                "y": 45.72
+                            },
+                            "uuid": "8ad84ee0-765f-47e4-82ba-962ccff4900e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_V48_2 [R_V48_2]",
+                            "pos": {
+                                "x": 58.42,
+                                "y": 45.72
+                            },
+                            "uuid": "8ad84ee0-765f-47e4-82ba-962ccff4900e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_48_HF1 [C_48_HF1]",
+                            "pos": {
+                                "x": 58.42,
+                                "y": 63.5
+                            },
+                            "uuid": "f6a01e78-a466-45be-ae83-ce0454ce8e63"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_48_HF1 [C_48_HF1]",
+                            "pos": {
+                                "x": 58.42,
+                                "y": 63.5
+                            },
+                            "uuid": "f6a01e78-a466-45be-ae83-ce0454ce8e63"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_ENC [C_ENC]",
+                            "pos": {
+                                "x": 58.42,
+                                "y": 143.51
+                            },
+                            "uuid": "46d5cccd-79f1-49a1-845f-4431fc3ace7e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_ENC [C_ENC]",
+                            "pos": {
+                                "x": 58.42,
+                                "y": 143.51
+                            },
+                            "uuid": "46d5cccd-79f1-49a1-845f-4431fc3ace7e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_SNUB_C [R_SNUB_C]",
+                            "pos": {
+                                "x": 58.42,
+                                "y": 279.4
+                            },
+                            "uuid": "25a4cb76-50b9-4097-95fb-ff9dbbed05ba"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_SNUB_C [R_SNUB_C]",
+                            "pos": {
+                                "x": 58.42,
+                                "y": 279.4
+                            },
+                            "uuid": "25a4cb76-50b9-4097-95fb-ff9dbbed05ba"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 FB_5V_PI [FB_5V_PI]",
+                            "pos": {
+                                "x": 58.42,
+                                "y": 298.45
+                            },
+                            "uuid": "7c29c143-496e-4b19-8734-e7c14ed053da"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 FB_5V_PI [FB_5V_PI]",
+                            "pos": {
+                                "x": 58.42,
+                                "y": 298.45
+                            },
+                            "uuid": "7c29c143-496e-4b19-8734-e7c14ed053da"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 J_BUS_OUT [J_BUS_OUT]",
+                            "pos": {
+                                "x": 59.69,
+                                "y": 229.87
+                            },
+                            "uuid": "416882c1-cea0-416d-9721-90ef3fcecb48"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 J_BUS_OUT [J_BUS_OUT]",
+                            "pos": {
+                                "x": 59.69,
+                                "y": 229.87
+                            },
+                            "uuid": "416882c1-cea0-416d-9721-90ef3fcecb48"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 U_IMU [U_IMU]",
+                            "pos": {
+                                "x": 63.5,
+                                "y": 118.11
+                            },
+                            "uuid": "fb093dc7-4183-41be-98c1-faca2e3d4962"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 U_IMU [U_IMU]",
+                            "pos": {
+                                "x": 63.5,
+                                "y": 118.11
+                            },
+                            "uuid": "fb093dc7-4183-41be-98c1-faca2e3d4962"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 U_CAN [U_CAN]",
+                            "pos": {
+                                "x": 63.5,
+                                "y": 193.04
+                            },
+                            "uuid": "357af189-a51d-4035-a617-cb210dbaa832"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 U_CAN [U_CAN]",
+                            "pos": {
+                                "x": 63.5,
+                                "y": 193.04
+                            },
+                            "uuid": "357af189-a51d-4035-a617-cb210dbaa832"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_V48 [C_V48]",
+                            "pos": {
+                                "x": 97.79,
+                                "y": 45.72
+                            },
+                            "uuid": "7d1b27c9-80d4-4a51-94b7-293d787ba1da"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_V48 [C_V48]",
+                            "pos": {
+                                "x": 97.79,
+                                "y": 45.72
+                            },
+                            "uuid": "7d1b27c9-80d4-4a51-94b7-293d787ba1da"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_48_4 [C_48_4]",
+                            "pos": {
+                                "x": 97.79,
+                                "y": 63.5
+                            },
+                            "uuid": "a1fd9e84-f76b-4c64-964c-07799f309cf3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_48_4 [C_48_4]",
+                            "pos": {
+                                "x": 97.79,
+                                "y": 63.5
+                            },
+                            "uuid": "a1fd9e84-f76b-4c64-964c-07799f309cf3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_DVDD [C_DVDD]",
+                            "pos": {
+                                "x": 97.79,
+                                "y": 143.51
+                            },
+                            "uuid": "ee300103-0e99-4809-a112-7f1c65f1073b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_DVDD [C_DVDD]",
+                            "pos": {
+                                "x": 97.79,
+                                "y": 143.51
+                            },
+                            "uuid": "ee300103-0e99-4809-a112-7f1c65f1073b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_SNUB_C [C_SNUB_C]",
+                            "pos": {
+                                "x": 97.79,
+                                "y": 279.4
+                            },
+                            "uuid": "c21ea1d7-cd84-492e-85c7-6e0945715f09"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_SNUB_C [C_SNUB_C]",
+                            "pos": {
+                                "x": 97.79,
+                                "y": 279.4
+                            },
+                            "uuid": "c21ea1d7-cd84-492e-85c7-6e0945715f09"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_M2 [C_M2]",
+                            "pos": {
+                                "x": 97.79,
+                                "y": 298.45
+                            },
+                            "uuid": "e4bb3571-f250-48cc-9ff9-35c25cf5875a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_M2 [C_M2]",
+                            "pos": {
+                                "x": 97.79,
+                                "y": 298.45
+                            },
+                            "uuid": "e4bb3571-f250-48cc-9ff9-35c25cf5875a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_CAN_VIO [C_CAN_VIO]",
+                            "pos": {
+                                "x": 100.33,
+                                "y": 229.87
+                            },
+                            "uuid": "db959425-bc1a-467a-9d71-5cfc12b84cb7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_CAN_VIO [C_CAN_VIO]",
+                            "pos": {
+                                "x": 100.33,
+                                "y": 229.87
+                            },
+                            "uuid": "db959425-bc1a-467a-9d71-5cfc12b84cb7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 L_CAN_CMC [L_CAN_CMC]",
+                            "pos": {
+                                "x": 109.22,
+                                "y": 193.04
+                            },
+                            "uuid": "c50ec297-d2e1-4359-8960-efcf3f778571"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 L_CAN_CMC [L_CAN_CMC]",
+                            "pos": {
+                                "x": 109.22,
+                                "y": 193.04
+                            },
+                            "uuid": "c50ec297-d2e1-4359-8960-efcf3f778571"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 U_ENC [U_ENC]",
+                            "pos": {
+                                "x": 113.03,
+                                "y": 118.11
+                            },
+                            "uuid": "cc3b4abd-a960-485f-ba28-70ff41c79f8c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 U_ENC [U_ENC]",
+                            "pos": {
+                                "x": 113.03,
+                                "y": 118.11
+                            },
+                            "uuid": "cc3b4abd-a960-485f-ba28-70ff41c79f8c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_V48_1 [R_V48_1]",
+                            "pos": {
+                                "x": 135.89,
+                                "y": 45.72
+                            },
+                            "uuid": "c3c26920-4fbf-4052-95a2-40601e0878a1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_V48_1 [R_V48_1]",
+                            "pos": {
+                                "x": 135.89,
+                                "y": 45.72
+                            },
+                            "uuid": "c3c26920-4fbf-4052-95a2-40601e0878a1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_48_3 [C_48_3]",
+                            "pos": {
+                                "x": 135.89,
+                                "y": 63.5
+                            },
+                            "uuid": "94253391-87e9-42c0-a07a-5173982e3768"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_48_3 [C_48_3]",
+                            "pos": {
+                                "x": 135.89,
+                                "y": 63.5
+                            },
+                            "uuid": "94253391-87e9-42c0-a07a-5173982e3768"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_SNUB_B [R_SNUB_B]",
+                            "pos": {
+                                "x": 135.89,
+                                "y": 279.4
+                            },
+                            "uuid": "5c824f0d-3919-479d-98b5-cb52609d226a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_SNUB_B [R_SNUB_B]",
+                            "pos": {
+                                "x": 135.89,
+                                "y": 279.4
+                            },
+                            "uuid": "5c824f0d-3919-479d-98b5-cb52609d226a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_M1 [C_M1]",
+                            "pos": {
+                                "x": 135.89,
+                                "y": 298.45
+                            },
+                            "uuid": "0b5e94a8-8ce2-42e8-9f97-d6f275103d92"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_M1 [C_M1]",
+                            "pos": {
+                                "x": 135.89,
+                                "y": 298.45
+                            },
+                            "uuid": "0b5e94a8-8ce2-42e8-9f97-d6f275103d92"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_CAN [C_CAN]",
+                            "pos": {
+                                "x": 138.43,
+                                "y": 229.87
+                            },
+                            "uuid": "76d17337-3f6f-4741-9450-a3bc17383b61"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_CAN [C_CAN]",
+                            "pos": {
+                                "x": 138.43,
+                                "y": 229.87
+                            },
+                            "uuid": "76d17337-3f6f-4741-9450-a3bc17383b61"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_CAN_STB [R_CAN_STB]",
+                            "pos": {
+                                "x": 148.59,
+                                "y": 193.04
+                            },
+                            "uuid": "beebbbf3-444a-44a0-ab50-72dcf163378a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_CAN_STB [R_CAN_STB]",
+                            "pos": {
+                                "x": 148.59,
+                                "y": 193.04
+                            },
+                            "uuid": "beebbbf3-444a-44a0-ab50-72dcf163378a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_IMU3 [C_IMU3]",
+                            "pos": {
+                                "x": 156.21,
+                                "y": 118.11
+                            },
+                            "uuid": "4bbc4111-b6b6-4704-a016-9ac311efe026"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_IMU3 [C_IMU3]",
+                            "pos": {
+                                "x": 156.21,
+                                "y": 118.11
+                            },
+                            "uuid": "4bbc4111-b6b6-4704-a016-9ac311efe026"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "전역 라벨 'V48_RAW'",
+                            "pos": {
+                                "x": 165.1,
+                                "y": 45.72
+                            },
+                            "uuid": "3d0c334d-7d7a-4673-8a5e-1a37d07af00f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 F_48V [F_48V]",
+                            "pos": {
+                                "x": 175.26,
+                                "y": 45.72
+                            },
+                            "uuid": "86fe7c02-7c3b-4f78-b0ad-adaa5d2c63ae"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 F_48V [F_48V]",
+                            "pos": {
+                                "x": 175.26,
+                                "y": 45.72
+                            },
+                            "uuid": "86fe7c02-7c3b-4f78-b0ad-adaa5d2c63ae"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_48_2 [C_48_2]",
+                            "pos": {
+                                "x": 175.26,
+                                "y": 63.5
+                            },
+                            "uuid": "ed173194-1bdd-4338-a789-e7b0d53188b2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_48_2 [C_48_2]",
+                            "pos": {
+                                "x": 175.26,
+                                "y": 63.5
+                            },
+                            "uuid": "ed173194-1bdd-4338-a789-e7b0d53188b2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_SNUB_B [C_SNUB_B]",
+                            "pos": {
+                                "x": 175.26,
+                                "y": 279.4
+                            },
+                            "uuid": "079d49e0-0f65-40bb-a646-0a5cad7554f8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_SNUB_B [C_SNUB_B]",
+                            "pos": {
+                                "x": 175.26,
+                                "y": 279.4
+                            },
+                            "uuid": "079d49e0-0f65-40bb-a646-0a5cad7554f8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 D_CAN_ESD [D_CAN_ESD]",
+                            "pos": {
+                                "x": 189.23,
+                                "y": 193.04
+                            },
+                            "uuid": "f20f100b-f6d0-470e-bf80-d48a0753911c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 D_CAN_ESD [D_CAN_ESD]",
+                            "pos": {
+                                "x": 189.23,
+                                "y": 193.04
+                            },
+                            "uuid": "f20f100b-f6d0-470e-bf80-d48a0753911c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_IMU2 [C_IMU2]",
+                            "pos": {
+                                "x": 195.58,
+                                "y": 118.11
+                            },
+                            "uuid": "3c3baeec-bdd6-4b78-8c50-5b07c2fa7baf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_IMU2 [C_IMU2]",
+                            "pos": {
+                                "x": 195.58,
+                                "y": 118.11
+                            },
+                            "uuid": "3c3baeec-bdd6-4b78-8c50-5b07c2fa7baf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 D_TVS48 [D_TVS48]",
+                            "pos": {
+                                "x": 213.36,
+                                "y": 45.72
+                            },
+                            "uuid": "c4b01f3b-b6ca-4e95-aa95-941e42fdbbf8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 D_TVS48 [D_TVS48]",
+                            "pos": {
+                                "x": 213.36,
+                                "y": 45.72
+                            },
+                            "uuid": "c4b01f3b-b6ca-4e95-aa95-941e42fdbbf8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_48_1 [C_48_1]",
+                            "pos": {
+                                "x": 213.36,
+                                "y": 63.5
+                            },
+                            "uuid": "270351ac-3aac-4f9b-adf1-d5779fb1bda5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_48_1 [C_48_1]",
+                            "pos": {
+                                "x": 213.36,
+                                "y": 63.5
+                            },
+                            "uuid": "270351ac-3aac-4f9b-adf1-d5779fb1bda5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_SNUB_A [R_SNUB_A]",
+                            "pos": {
+                                "x": 213.36,
+                                "y": 279.4
+                            },
+                            "uuid": "2eb7c13c-c5e1-4f33-a8a7-f0cd490e8e99"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_SNUB_A [R_SNUB_A]",
+                            "pos": {
+                                "x": 213.36,
+                                "y": 279.4
+                            },
+                            "uuid": "2eb7c13c-c5e1-4f33-a8a7-f0cd490e8e99"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 J_BUS_IN [J_BUS_IN]",
+                            "pos": {
+                                "x": 229.87,
+                                "y": 193.04
+                            },
+                            "uuid": "11db1c16-7f4f-4e22-bf43-c59885453ca6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 J_BUS_IN [J_BUS_IN]",
+                            "pos": {
+                                "x": 229.87,
+                                "y": 193.04
+                            },
+                            "uuid": "11db1c16-7f4f-4e22-bf43-c59885453ca6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_IMU1 [C_IMU1]",
+                            "pos": {
+                                "x": 233.68,
+                                "y": 118.11
+                            },
+                            "uuid": "23f94a31-9d7c-417b-a18d-db14b9df9a8a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_IMU1 [C_IMU1]",
+                            "pos": {
+                                "x": 233.68,
+                                "y": 118.11
+                            },
+                            "uuid": "23f94a31-9d7c-417b-a18d-db14b9df9a8a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_48_HF2 [C_48_HF2]",
+                            "pos": {
+                                "x": 251.46,
+                                "y": 45.72
+                            },
+                            "uuid": "e4413e68-1448-4fb8-8ee5-48c79232b607"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_48_HF2 [C_48_HF2]",
+                            "pos": {
+                                "x": 251.46,
+                                "y": 45.72
+                            },
+                            "uuid": "e4413e68-1448-4fb8-8ee5-48c79232b607"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_SNUB_A [C_SNUB_A]",
+                            "pos": {
+                                "x": 251.46,
+                                "y": 279.4
+                            },
+                            "uuid": "22e865c5-5a5e-4826-b647-5e80d33a9fa9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_SNUB_A [C_SNUB_A]",
+                            "pos": {
+                                "x": 251.46,
+                                "y": 279.4
+                            },
+                            "uuid": "22e865c5-5a5e-4826-b647-5e80d33a9fa9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_RON [R_RON]",
+                            "pos": {
+                                "x": 328.93,
+                                "y": 85.09
+                            },
+                            "uuid": "7ae2a3b0-230f-416f-af47-19c432b87686"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_RON [R_RON]",
+                            "pos": {
+                                "x": 328.93,
+                                "y": 85.09
+                            },
+                            "uuid": "7ae2a3b0-230f-416f-af47-19c432b87686"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_EN [R_EN]",
+                            "pos": {
+                                "x": 328.93,
+                                "y": 109.22
+                            },
+                            "uuid": "77792eaf-a432-423b-b46c-77bcdffb7adf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_EN [R_EN]",
+                            "pos": {
+                                "x": 328.93,
+                                "y": 109.22
+                            },
+                            "uuid": "77792eaf-a432-423b-b46c-77bcdffb7adf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_3V3_I [C_3V3_I]",
+                            "pos": {
+                                "x": 328.93,
+                                "y": 127.0
+                            },
+                            "uuid": "e9d630cc-d792-41aa-b1f1-ede04aa4eba5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_3V3_I [C_3V3_I]",
+                            "pos": {
+                                "x": 328.93,
+                                "y": 127.0
+                            },
+                            "uuid": "e9d630cc-d792-41aa-b1f1-ede04aa4eba5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_VGLS [C_VGLS]",
+                            "pos": {
+                                "x": 328.93,
+                                "y": 278.13
+                            },
+                            "uuid": "77a887dc-ef40-4a89-be91-f9b25ef1a4b4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_VGLS [C_VGLS]",
+                            "pos": {
+                                "x": 328.93,
+                                "y": 278.13
+                            },
+                            "uuid": "77a887dc-ef40-4a89-be91-f9b25ef1a4b4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_CS_CN [R_CS_CN]",
+                            "pos": {
+                                "x": 328.93,
+                                "y": 299.72
+                            },
+                            "uuid": "025aac90-d864-48a4-b39d-8cdc8c212112"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_CS_CN [R_CS_CN]",
+                            "pos": {
+                                "x": 328.93,
+                                "y": 299.72
+                            },
+                            "uuid": "025aac90-d864-48a4-b39d-8cdc8c212112"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_GLA [R_GLA]",
+                            "pos": {
+                                "x": 328.93,
+                                "y": 328.93
+                            },
+                            "uuid": "ca40d7c2-6b31-4249-8068-f5129eba8194"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_GLA [R_GLA]",
+                            "pos": {
+                                "x": 328.93,
+                                "y": 328.93
+                            },
+                            "uuid": "ca40d7c2-6b31-4249-8068-f5129eba8194"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_SH_A [R_SH_A]",
+                            "pos": {
+                                "x": 328.93,
+                                "y": 361.95
+                            },
+                            "uuid": "6a1ae0b9-e797-4822-99f9-f866fcc45017"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_SH_A [R_SH_A]",
+                            "pos": {
+                                "x": 328.93,
+                                "y": 361.95
+                            },
+                            "uuid": "6a1ae0b9-e797-4822-99f9-f866fcc45017"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_GSHC [R_GSHC]",
+                            "pos": {
+                                "x": 328.93,
+                                "y": 425.45
+                            },
+                            "uuid": "3ad077f7-b46a-47ce-9a55-c77840b4f70a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_GSHC [R_GSHC]",
+                            "pos": {
+                                "x": 328.93,
+                                "y": 425.45
+                            },
+                            "uuid": "3ad077f7-b46a-47ce-9a55-c77840b4f70a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 Q_HA [Q_HA]",
+                            "pos": {
+                                "x": 330.2,
+                                "y": 389.89
+                            },
+                            "uuid": "609b302a-ab9b-480a-8f05-4da45864ee83"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 Q_HA [Q_HA]",
+                            "pos": {
+                                "x": 330.2,
+                                "y": 389.89
+                            },
+                            "uuid": "609b302a-ab9b-480a-8f05-4da45864ee83"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 U_5V [U_5V]",
+                            "pos": {
+                                "x": 334.01,
+                                "y": 52.07
+                            },
+                            "uuid": "a261d97e-67da-4c9a-9422-1083a39d672f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 U_5V [U_5V]",
+                            "pos": {
+                                "x": 334.01,
+                                "y": 52.07
+                            },
+                            "uuid": "a261d97e-67da-4c9a-9422-1083a39d672f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 U_DRV [U_DRV]",
+                            "pos": {
+                                "x": 334.01,
+                                "y": 203.2
+                            },
+                            "uuid": "09f740f1-e084-407a-a403-900267e5da1b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 U_DRV [U_DRV]",
+                            "pos": {
+                                "x": 334.01,
+                                "y": 203.2
+                            },
+                            "uuid": "09f740f1-e084-407a-a403-900267e5da1b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_UVLO1 [R_UVLO1]",
+                            "pos": {
+                                "x": 367.03,
+                                "y": 85.09
+                            },
+                            "uuid": "b87766ba-2732-4c43-a8fb-a24433591d1c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_UVLO1 [R_UVLO1]",
+                            "pos": {
+                                "x": 367.03,
+                                "y": 85.09
+                            },
+                            "uuid": "b87766ba-2732-4c43-a8fb-a24433591d1c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_ENC_3V3 [C_ENC_3V3]",
+                            "pos": {
+                                "x": 367.03,
+                                "y": 109.22
+                            },
+                            "uuid": "2fe24157-23f9-4073-a5e4-06887c181bc2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_ENC_3V3 [C_ENC_3V3]",
+                            "pos": {
+                                "x": 367.03,
+                                "y": 109.22
+                            },
+                            "uuid": "2fe24157-23f9-4073-a5e4-06887c181bc2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_CS_AN [R_CS_AN]",
+                            "pos": {
+                                "x": 367.03,
+                                "y": 278.13
+                            },
+                            "uuid": "542ed095-c32e-46bd-914c-c6a04559df41"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_CS_AN [R_CS_AN]",
+                            "pos": {
+                                "x": 367.03,
+                                "y": 278.13
+                            },
+                            "uuid": "542ed095-c32e-46bd-914c-c6a04559df41"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_CS_CP [R_CS_CP]",
+                            "pos": {
+                                "x": 367.03,
+                                "y": 299.72
+                            },
+                            "uuid": "9161c219-8d81-4a4f-8aad-a976fefd784e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_CS_CP [R_CS_CP]",
+                            "pos": {
+                                "x": 367.03,
+                                "y": 299.72
+                            },
+                            "uuid": "9161c219-8d81-4a4f-8aad-a976fefd784e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_GLB [R_GLB]",
+                            "pos": {
+                                "x": 367.03,
+                                "y": 328.93
+                            },
+                            "uuid": "af652be0-ae10-427d-9660-f5e1f2cf7ad5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_GLB [R_GLB]",
+                            "pos": {
+                                "x": 367.03,
+                                "y": 328.93
+                            },
+                            "uuid": "af652be0-ae10-427d-9660-f5e1f2cf7ad5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_GSLA [R_GSLA]",
+                            "pos": {
+                                "x": 367.03,
+                                "y": 425.45
+                            },
+                            "uuid": "03641fe9-6894-4cfd-9b27-f832bd5c9e60"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_GSLA [R_GSLA]",
+                            "pos": {
+                                "x": 367.03,
+                                "y": 425.45
+                            },
+                            "uuid": "03641fe9-6894-4cfd-9b27-f832bd5c9e60"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 Q_LB [Q_LB]",
+                            "pos": {
+                                "x": 368.3,
+                                "y": 361.95
+                            },
+                            "uuid": "00be818b-4a5d-4897-a21b-15d3236fe92e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 Q_LB [Q_LB]",
+                            "pos": {
+                                "x": 368.3,
+                                "y": 361.95
+                            },
+                            "uuid": "00be818b-4a5d-4897-a21b-15d3236fe92e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_GSHA [R_GSHA]",
+                            "pos": {
+                                "x": 369.57,
+                                "y": 389.89
+                            },
+                            "uuid": "5350ec1e-c290-4f5e-bf8b-c68288f869cf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_GSHA [R_GSHA]",
+                            "pos": {
+                                "x": 369.57,
+                                "y": 389.89
+                            },
+                            "uuid": "5350ec1e-c290-4f5e-bf8b-c68288f869cf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_BST [C_BST]",
+                            "pos": {
+                                "x": 377.19,
+                                "y": 52.07
+                            },
+                            "uuid": "688bd516-49c6-44e3-9cb1-578a72b10fcb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_BST [C_BST]",
+                            "pos": {
+                                "x": 377.19,
+                                "y": 52.07
+                            },
+                            "uuid": "688bd516-49c6-44e3-9cb1-578a72b10fcb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_CP [C_CP]",
+                            "pos": {
+                                "x": 377.19,
+                                "y": 203.2
+                            },
+                            "uuid": "48551a41-c811-4192-91be-6d65dd9a8d7c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_CP [C_CP]",
+                            "pos": {
+                                "x": 377.19,
+                                "y": 203.2
+                            },
+                            "uuid": "48551a41-c811-4192-91be-6d65dd9a8d7c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_UVLO2 [R_UVLO2]",
+                            "pos": {
+                                "x": 406.4,
+                                "y": 85.09
+                            },
+                            "uuid": "e953e118-0fd0-4546-a02b-f5758e3962cb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_UVLO2 [R_UVLO2]",
+                            "pos": {
+                                "x": 406.4,
+                                "y": 85.09
+                            },
+                            "uuid": "e953e118-0fd0-4546-a02b-f5758e3962cb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_5V_PI [C_5V_PI]",
+                            "pos": {
+                                "x": 406.4,
+                                "y": 109.22
+                            },
+                            "uuid": "b0f40891-ccfa-48ec-a389-c801597f21f9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_5V_PI [C_5V_PI]",
+                            "pos": {
+                                "x": 406.4,
+                                "y": 109.22
+                            },
+                            "uuid": "b0f40891-ccfa-48ec-a389-c801597f21f9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_CS_AP [R_CS_AP]",
+                            "pos": {
+                                "x": 406.4,
+                                "y": 278.13
+                            },
+                            "uuid": "98ba92f9-b80c-4f62-8b95-5252bba79fb6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_CS_AP [R_CS_AP]",
+                            "pos": {
+                                "x": 406.4,
+                                "y": 278.13
+                            },
+                            "uuid": "98ba92f9-b80c-4f62-8b95-5252bba79fb6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_GHA [R_GHA]",
+                            "pos": {
+                                "x": 406.4,
+                                "y": 299.72
+                            },
+                            "uuid": "85b37fa1-ad07-4b0f-9f1e-4985ad81e093"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_GHA [R_GHA]",
+                            "pos": {
+                                "x": 406.4,
+                                "y": 299.72
+                            },
+                            "uuid": "85b37fa1-ad07-4b0f-9f1e-4985ad81e093"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_GLC [R_GLC]",
+                            "pos": {
+                                "x": 406.4,
+                                "y": 328.93
+                            },
+                            "uuid": "91243cb5-107a-43ee-9f15-f930683c4fde"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_GLC [R_GLC]",
+                            "pos": {
+                                "x": 406.4,
+                                "y": 328.93
+                            },
+                            "uuid": "91243cb5-107a-43ee-9f15-f930683c4fde"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_GSLB [R_GSLB]",
+                            "pos": {
+                                "x": 406.4,
+                                "y": 425.45
+                            },
+                            "uuid": "8a9161a0-c19a-4787-a72f-acc6d42d435b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_GSLB [R_GSLB]",
+                            "pos": {
+                                "x": 406.4,
+                                "y": 425.45
+                            },
+                            "uuid": "8a9161a0-c19a-4787-a72f-acc6d42d435b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_SH_B [R_SH_B]",
+                            "pos": {
+                                "x": 408.94,
+                                "y": 361.95
+                            },
+                            "uuid": "b86cb3cd-29c8-4fb8-8bdb-7fccf5706c79"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_SH_B [R_SH_B]",
+                            "pos": {
+                                "x": 408.94,
+                                "y": 361.95
+                            },
+                            "uuid": "b86cb3cd-29c8-4fb8-8bdb-7fccf5706c79"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 Q_HB [Q_HB]",
+                            "pos": {
+                                "x": 410.21,
+                                "y": 389.89
+                            },
+                            "uuid": "389d41c8-dddf-4474-b457-ecf970eed975"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 Q_HB [Q_HB]",
+                            "pos": {
+                                "x": 410.21,
+                                "y": 389.89
+                            },
+                            "uuid": "389d41c8-dddf-4474-b457-ecf970eed975"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 L_5V [L_5V]",
+                            "pos": {
+                                "x": 416.56,
+                                "y": 52.07
+                            },
+                            "uuid": "3f4308c8-62d2-4940-b79d-4aa75e16393b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 L_5V [L_5V]",
+                            "pos": {
+                                "x": 416.56,
+                                "y": 52.07
+                            },
+                            "uuid": "3f4308c8-62d2-4940-b79d-4aa75e16393b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_CS_A [C_CS_A]",
+                            "pos": {
+                                "x": 416.56,
+                                "y": 203.2
+                            },
+                            "uuid": "3a0e8c5e-6891-44ab-9156-d301b05ab476"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_CS_A [C_CS_A]",
+                            "pos": {
+                                "x": 416.56,
+                                "y": 203.2
+                            },
+                            "uuid": "3a0e8c5e-6891-44ab-9156-d301b05ab476"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_5V_O [C_5V_O]",
+                            "pos": {
+                                "x": 444.5,
+                                "y": 85.09
+                            },
+                            "uuid": "f6cbdcd5-177c-4640-b84d-94cc08f42df2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_5V_O [C_5V_O]",
+                            "pos": {
+                                "x": 444.5,
+                                "y": 85.09
+                            },
+                            "uuid": "f6cbdcd5-177c-4640-b84d-94cc08f42df2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_5V_IN [C_5V_IN]",
+                            "pos": {
+                                "x": 444.5,
+                                "y": 109.22
+                            },
+                            "uuid": "533bf9e1-d248-4495-a24e-4e2dfe54b61e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_5V_IN [C_5V_IN]",
+                            "pos": {
+                                "x": 444.5,
+                                "y": 109.22
+                            },
+                            "uuid": "533bf9e1-d248-4495-a24e-4e2dfe54b61e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_CS_BN [R_CS_BN]",
+                            "pos": {
+                                "x": 444.5,
+                                "y": 278.13
+                            },
+                            "uuid": "aefc7e14-4e2a-4a2c-b003-d4fbf1ae142e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_CS_BN [R_CS_BN]",
+                            "pos": {
+                                "x": 444.5,
+                                "y": 278.13
+                            },
+                            "uuid": "aefc7e14-4e2a-4a2c-b003-d4fbf1ae142e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_GHB [R_GHB]",
+                            "pos": {
+                                "x": 444.5,
+                                "y": 299.72
+                            },
+                            "uuid": "b83096a3-fb61-4137-9a72-0010d1975cea"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_GHB [R_GHB]",
+                            "pos": {
+                                "x": 444.5,
+                                "y": 299.72
+                            },
+                            "uuid": "b83096a3-fb61-4137-9a72-0010d1975cea"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_NFLT [R_NFLT]",
+                            "pos": {
+                                "x": 444.5,
+                                "y": 328.93
+                            },
+                            "uuid": "0ce86094-13eb-4ec6-99b9-9bb9825a9cea"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_NFLT [R_NFLT]",
+                            "pos": {
+                                "x": 444.5,
+                                "y": 328.93
+                            },
+                            "uuid": "0ce86094-13eb-4ec6-99b9-9bb9825a9cea"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_GSLC [R_GSLC]",
+                            "pos": {
+                                "x": 444.5,
+                                "y": 425.45
+                            },
+                            "uuid": "1c435cd5-8fda-4d03-86c5-0ce28a786f7b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_GSLC [R_GSLC]",
+                            "pos": {
+                                "x": 444.5,
+                                "y": 425.45
+                            },
+                            "uuid": "1c435cd5-8fda-4d03-86c5-0ce28a786f7b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 Q_LC [Q_LC]",
+                            "pos": {
+                                "x": 448.31,
+                                "y": 361.95
+                            },
+                            "uuid": "f3ae9ed4-8412-480e-853e-cf9f10be601d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 Q_LC [Q_LC]",
+                            "pos": {
+                                "x": 448.31,
+                                "y": 361.95
+                            },
+                            "uuid": "f3ae9ed4-8412-480e-853e-cf9f10be601d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_GSHB [R_GSHB]",
+                            "pos": {
+                                "x": 449.58,
+                                "y": 389.89
+                            },
+                            "uuid": "0c464055-2376-483f-9945-ec69dddcebcc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_GSHB [R_GSHB]",
+                            "pos": {
+                                "x": 449.58,
+                                "y": 389.89
+                            },
+                            "uuid": "0c464055-2376-483f-9945-ec69dddcebcc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_FB1 [R_FB1]",
+                            "pos": {
+                                "x": 454.66,
+                                "y": 52.07
+                            },
+                            "uuid": "1a3acf7b-f2ee-46bd-b8b1-562ba1d4859c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_FB1 [R_FB1]",
+                            "pos": {
+                                "x": 454.66,
+                                "y": 52.07
+                            },
+                            "uuid": "1a3acf7b-f2ee-46bd-b8b1-562ba1d4859c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_CS_B [C_CS_B]",
+                            "pos": {
+                                "x": 454.66,
+                                "y": 203.2
+                            },
+                            "uuid": "581bbd44-317c-4db9-9ec5-ad8fa72959c8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_CS_B [C_CS_B]",
+                            "pos": {
+                                "x": 454.66,
+                                "y": 203.2
+                            },
+                            "uuid": "581bbd44-317c-4db9-9ec5-ad8fa72959c8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_3V3_O [C_3V3_O]",
+                            "pos": {
+                                "x": 483.87,
+                                "y": 109.22
+                            },
+                            "uuid": "89761a17-48f8-40a0-95b7-9336705f9b15"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_3V3_O [C_3V3_O]",
+                            "pos": {
+                                "x": 483.87,
+                                "y": 109.22
+                            },
+                            "uuid": "89761a17-48f8-40a0-95b7-9336705f9b15"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_CS_BP [R_CS_BP]",
+                            "pos": {
+                                "x": 483.87,
+                                "y": 278.13
+                            },
+                            "uuid": "9813666b-0ebb-4140-8537-ac3791f47dfe"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_CS_BP [R_CS_BP]",
+                            "pos": {
+                                "x": 483.87,
+                                "y": 278.13
+                            },
+                            "uuid": "9813666b-0ebb-4140-8537-ac3791f47dfe"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_GHC [R_GHC]",
+                            "pos": {
+                                "x": 483.87,
+                                "y": 299.72
+                            },
+                            "uuid": "e6c38645-a1a3-443e-8db6-dbd1c15856ce"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_GHC [R_GHC]",
+                            "pos": {
+                                "x": 483.87,
+                                "y": 299.72
+                            },
+                            "uuid": "e6c38645-a1a3-443e-8db6-dbd1c15856ce"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_VM_DRV [C_VM_DRV]",
+                            "pos": {
+                                "x": 483.87,
+                                "y": 425.45
+                            },
+                            "uuid": "8cb98710-cab7-4e5d-89ae-255dd533f0fe"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_VM_DRV [C_VM_DRV]",
+                            "pos": {
+                                "x": 483.87,
+                                "y": 425.45
+                            },
+                            "uuid": "8cb98710-cab7-4e5d-89ae-255dd533f0fe"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 U_3V3 [U_3V3]",
+                            "pos": {
+                                "x": 485.14,
+                                "y": 85.09
+                            },
+                            "uuid": "385e1fda-2992-45db-8d8e-6c3beeb2d361"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 U_3V3 [U_3V3]",
+                            "pos": {
+                                "x": 485.14,
+                                "y": 85.09
+                            },
+                            "uuid": "385e1fda-2992-45db-8d8e-6c3beeb2d361"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 Q_LA [Q_LA]",
+                            "pos": {
+                                "x": 485.14,
+                                "y": 328.93
+                            },
+                            "uuid": "74ec51eb-1664-47f8-97f2-c96f4d096d81"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 Q_LA [Q_LA]",
+                            "pos": {
+                                "x": 485.14,
+                                "y": 328.93
+                            },
+                            "uuid": "74ec51eb-1664-47f8-97f2-c96f4d096d81"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_SH_C [R_SH_C]",
+                            "pos": {
+                                "x": 488.95,
+                                "y": 361.95
+                            },
+                            "uuid": "cd177250-a053-4944-8c88-f0fff3447dfb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_SH_C [R_SH_C]",
+                            "pos": {
+                                "x": 488.95,
+                                "y": 361.95
+                            },
+                            "uuid": "cd177250-a053-4944-8c88-f0fff3447dfb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 Q_HC [Q_HC]",
+                            "pos": {
+                                "x": 490.22,
+                                "y": 389.89
+                            },
+                            "uuid": "ef66574a-ca5d-4817-a3ea-ba47ecef6ccd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 Q_HC [Q_HC]",
+                            "pos": {
+                                "x": 490.22,
+                                "y": 389.89
+                            },
+                            "uuid": "ef66574a-ca5d-4817-a3ea-ba47ecef6ccd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_FB2 [R_FB2]",
+                            "pos": {
+                                "x": 494.03,
+                                "y": 52.07
+                            },
+                            "uuid": "89b6535b-350b-47f0-8efc-b4533d7f15d2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_FB2 [R_FB2]",
+                            "pos": {
+                                "x": 494.03,
+                                "y": 52.07
+                            },
+                            "uuid": "89b6535b-350b-47f0-8efc-b4533d7f15d2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_CS_C [C_CS_C]",
+                            "pos": {
+                                "x": 494.03,
+                                "y": 203.2
+                            },
+                            "uuid": "60f2949d-bc7d-4230-8cb2-91b8e7429b37"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_CS_C [C_CS_C]",
+                            "pos": {
+                                "x": 494.03,
+                                "y": 203.2
+                            },
+                            "uuid": "60f2949d-bc7d-4230-8cb2-91b8e7429b37"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_VCC [C_VCC]",
+                            "pos": {
+                                "x": 599.44,
+                                "y": 45.72
+                            },
+                            "uuid": "25fb0492-4547-4425-b0b2-6973826f5a80"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_VCC [C_VCC]",
+                            "pos": {
+                                "x": 599.44,
+                                "y": 45.72
+                            },
+                            "uuid": "25fb0492-4547-4425-b0b2-6973826f5a80"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 H4 [H4]",
+                            "pos": {
+                                "x": 599.44,
+                                "y": 280.67
+                            },
+                            "uuid": "ea270ae4-ce2e-4cd9-a3df-d3ade3a4d6f0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 H4 [H4]",
+                            "pos": {
+                                "x": 599.44,
+                                "y": 280.67
+                            },
+                            "uuid": "ea270ae4-ce2e-4cd9-a3df-d3ade3a4d6f0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 Y_8MHz [Y_8MHz]",
+                            "pos": {
+                                "x": 600.71,
+                                "y": 177.8
+                            },
+                            "uuid": "34532666-5ce8-4f87-874b-3a12ce28fa0f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 Y_8MHz [Y_8MHz]",
+                            "pos": {
+                                "x": 600.71,
+                                "y": 177.8
+                            },
+                            "uuid": "34532666-5ce8-4f87-874b-3a12ce28fa0f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 U_MCU [U_MCU]",
+                            "pos": {
+                                "x": 604.52,
+                                "y": 121.92
+                            },
+                            "uuid": "854a0308-d687-4b8a-bc14-6c5a5ffca3c6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 U_MCU [U_MCU]",
+                            "pos": {
+                                "x": 604.52,
+                                "y": 121.92
+                            },
+                            "uuid": "854a0308-d687-4b8a-bc14-6c5a5ffca3c6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 J_SWD_MCU [J_SWD_MCU]",
+                            "pos": {
+                                "x": 604.52,
+                                "y": 229.87
+                            },
+                            "uuid": "e4e2a176-af40-42cb-af6b-fd95a91551a1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 J_SWD_MCU [J_SWD_MCU]",
+                            "pos": {
+                                "x": 604.52,
+                                "y": 229.87
+                            },
+                            "uuid": "e4e2a176-af40-42cb-af6b-fd95a91551a1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_VCP [C_VCP]",
+                            "pos": {
+                                "x": 637.54,
+                                "y": 45.72
+                            },
+                            "uuid": "d8b1716f-e6e4-4bad-b1e5-d3d781bbe46b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_VCP [C_VCP]",
+                            "pos": {
+                                "x": 637.54,
+                                "y": 45.72
+                            },
+                            "uuid": "d8b1716f-e6e4-4bad-b1e5-d3d781bbe46b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 H3 [H3]",
+                            "pos": {
+                                "x": 637.54,
+                                "y": 280.67
+                            },
+                            "uuid": "10b6d803-a92d-4364-87df-1926395853d0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 H3 [H3]",
+                            "pos": {
+                                "x": 637.54,
+                                "y": 280.67
+                            },
+                            "uuid": "10b6d803-a92d-4364-87df-1926395853d0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 FB_VDDA [FB_VDDA]",
+                            "pos": {
+                                "x": 640.08,
+                                "y": 177.8
+                            },
+                            "uuid": "65b5f9ee-bf10-4b03-815f-4bdb8d22dd1a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 FB_VDDA [FB_VDDA]",
+                            "pos": {
+                                "x": 640.08,
+                                "y": 177.8
+                            },
+                            "uuid": "65b5f9ee-bf10-4b03-815f-4bdb8d22dd1a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_X1 [C_X1]",
+                            "pos": {
+                                "x": 647.7,
+                                "y": 121.92
+                            },
+                            "uuid": "7663ce8c-68d7-4ba9-a597-a80585cf3550"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_X1 [C_X1]",
+                            "pos": {
+                                "x": 647.7,
+                                "y": 121.92
+                            },
+                            "uuid": "7663ce8c-68d7-4ba9-a597-a80585cf3550"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_NRST [C_NRST]",
+                            "pos": {
+                                "x": 647.7,
+                                "y": 229.87
+                            },
+                            "uuid": "af2abe77-bb71-4387-91a2-1c7f4fed0afb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_NRST [C_NRST]",
+                            "pos": {
+                                "x": 647.7,
+                                "y": 229.87
+                            },
+                            "uuid": "af2abe77-bb71-4387-91a2-1c7f4fed0afb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 H2 [H2]",
+                            "pos": {
+                                "x": 675.64,
+                                "y": 280.67
+                            },
+                            "uuid": "2bf86e71-8fb8-4a9e-8c38-80bc1e3c7845"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 H2 [H2]",
+                            "pos": {
+                                "x": 675.64,
+                                "y": 280.67
+                            },
+                            "uuid": "2bf86e71-8fb8-4a9e-8c38-80bc1e3c7845"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_VDDA2 [C_VDDA2]",
+                            "pos": {
+                                "x": 678.18,
+                                "y": 177.8
+                            },
+                            "uuid": "60f56020-a057-453f-ae2e-3de609c76739"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_VDDA2 [C_VDDA2]",
+                            "pos": {
+                                "x": 678.18,
+                                "y": 177.8
+                            },
+                            "uuid": "60f56020-a057-453f-ae2e-3de609c76739"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_X2 [C_X2]",
+                            "pos": {
+                                "x": 685.8,
+                                "y": 121.92
+                            },
+                            "uuid": "ee48674d-2168-4852-8bfe-c2eb3b8e45d6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_X2 [C_X2]",
+                            "pos": {
+                                "x": 685.8,
+                                "y": 121.92
+                            },
+                            "uuid": "ee48674d-2168-4852-8bfe-c2eb3b8e45d6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_NRST [R_NRST]",
+                            "pos": {
+                                "x": 685.8,
+                                "y": 229.87
+                            },
+                            "uuid": "8277d1da-f003-47b4-910b-2dbbc6822eff"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_NRST [R_NRST]",
+                            "pos": {
+                                "x": 685.8,
+                                "y": 229.87
+                            },
+                            "uuid": "8277d1da-f003-47b4-910b-2dbbc6822eff"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 H1 [H1]",
+                            "pos": {
+                                "x": 715.01,
+                                "y": 280.67
+                            },
+                            "uuid": "6a06ef74-8336-47ba-b6d5-d4016ebe3b56"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 H1 [H1]",
+                            "pos": {
+                                "x": 715.01,
+                                "y": 280.67
+                            },
+                            "uuid": "6a06ef74-8336-47ba-b6d5-d4016ebe3b56"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 C_VDDA1 [C_VDDA1]",
+                            "pos": {
+                                "x": 717.55,
+                                "y": 177.8
+                            },
+                            "uuid": "c3fbc648-48c5-4cbe-9189-7d11174f5777"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 C_VDDA1 [C_VDDA1]",
+                            "pos": {
+                                "x": 717.55,
+                                "y": 177.8
+                            },
+                            "uuid": "c3fbc648-48c5-4cbe-9189-7d11174f5777"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 RT_MOS [RT_MOS]",
+                            "pos": {
+                                "x": 725.17,
+                                "y": 121.92
+                            },
+                            "uuid": "e69afaf3-6b89-44b7-944a-9a7e67e11e17"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 RT_MOS [RT_MOS]",
+                            "pos": {
+                                "x": 725.17,
+                                "y": 121.92
+                            },
+                            "uuid": "e69afaf3-6b89-44b7-944a-9a7e67e11e17"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_BOOT0 [R_BOOT0]",
+                            "pos": {
+                                "x": 725.17,
+                                "y": 229.87
+                            },
+                            "uuid": "6938d54d-df3f-491e-acaf-6c8575c4438a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_BOOT0 [R_BOOT0]",
+                            "pos": {
+                                "x": 725.17,
+                                "y": 229.87
+                            },
+                            "uuid": "6938d54d-df3f-491e-acaf-6c8575c4438a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 R_NTC_PU [R_NTC_PU]",
+                            "pos": {
+                                "x": 763.27,
+                                "y": 121.92
+                            },
+                            "uuid": "9fed53e7-fdc0-4ce8-80da-101b69ab7138"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 R_NTC_PU [R_NTC_PU]",
+                            "pos": {
+                                "x": 763.27,
+                                "y": 121.92
+                            },
+                            "uuid": "9fed53e7-fdc0-4ce8-80da-101b69ab7138"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "현재 구성에 풋프린트 라이브러리 ''이(가) 포함되어 있지 않습니다",
+                    "items": [
+                        {
+                            "description": "심볼 J_BOOT0 [J_BOOT0]",
+                            "pos": {
+                                "x": 763.27,
+                                "y": 229.87
+                            },
+                            "uuid": "9e34dcdb-233d-4806-a621-2faf0fed2707"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "현재 설정에 심볼 라이브러리 'auto'가 포함되어 있지 않음",
+                    "items": [
+                        {
+                            "description": "심볼 J_BOOT0 [J_BOOT0]",
+                            "pos": {
+                                "x": 763.27,
+                                "y": 229.87
+                            },
+                            "uuid": "9e34dcdb-233d-4806-a621-2faf0fed2707"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                }
+            ]
+        }
+    ],
+    "source": "gait_exo_joint_ring_6l.kicad_sch"
+}

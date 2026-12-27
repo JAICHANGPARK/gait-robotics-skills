@@ -1,0 +1,98 @@
+{
+  "toolchain": {
+    "kicad_cli": "10.0.9 (zero-sudo ~/Applications/KiCad)",
+    "freerouting": "v2.1.0 (OpenJDK 22 headless)",
+    "kelvin": "v0.2.6 (Rust + wgpu + libngspice + native MCP, ~/Applications/Kelvin.app)"
+  },
+  "gaitlite_4l_freerouting_vs_kelvin": {
+    "freerouting_v2_1_0_mp8": {
+      "status": "timed_out_gt_180s",
+      "note": "Stalled on 0.4 mm pitch QFN-40 / WLCSP-9 escape"
+    },
+    "kelvin_v0_2_6_rust": {
+      "elapsed_s": 62.05,
+      "initial_routed": "160/162",
+      "final_kicad_drc": "0 errors, 1 warning, 0 unconnected",
+      "kicad_drc_s": 1.09,
+      "kicad_3d_render_s": 3.77,
+      "kelvin_studio_render_s": 10.8
+    }
+  },
+  "boards": [
+    {
+      "board": "gaitlite_4l_mainboard",
+      "layers": 4,
+      "kicad_version": "10.0.9",
+      "router": "Kelvin v0.2.6 Rust autoroute + MR_U 0.20mm neck-down fanout",
+      "size_mm": [
+        102.0,
+        52.0
+      ],
+      "footprints": 70,
+      "nets": 82,
+      "tracks": 750,
+      "vias": 239,
+      "zones": 6,
+      "error_count": 0,
+      "warning_count": 1,
+      "unconnected_count": 0,
+      "passed": true,
+      "gerber_files": 29,
+      "mag_motor_dist_mm": 40.66,
+      "charger_ic": "TI BQ25756RRVR (1-14S / 6S buck-boost USB-C PD)",
+      "imu_9axis": "TDK ICM-42688-P (LGA-14) + Bosch BMM350 (WLCSP-9) + TPS7A2018 1.8V LDO"
+    },
+    {
+      "board": "gait_exo_crutch_ui_2l",
+      "layers": 2,
+      "router": "FreeRouting v2.1.0",
+      "footprints": 11,
+      "nets": 5,
+      "tracks": 29,
+      "vias": 2,
+      "error_count": 0,
+      "warning_count": 0,
+      "unconnected_count": 0,
+      "passed": true
+    },
+    {
+      "board": "gait_exo_foot_grf_4l",
+      "layers": 4,
+      "router": "Kelvin v0.2.6 Rust",
+      "footprints": 14,
+      "nets": 16,
+      "tracks": 192,
+      "vias": 33,
+      "error_count": 0,
+      "warning_count": 0,
+      "unconnected_count": 0,
+      "passed": true
+    },
+    {
+      "board": "gait_exo_joint_ring_6l",
+      "layers": 6,
+      "router": "Kelvin v0.2.6 Rust",
+      "footprints": 20,
+      "nets": 31,
+      "tracks": 213,
+      "vias": 70,
+      "error_count": 0,
+      "warning_count": 0,
+      "unconnected_count": 0,
+      "passed": true
+    },
+    {
+      "board": "gait_exo_pelvic_hub_8l",
+      "layers": 8,
+      "router": "Kelvin v0.2.6 Rust",
+      "footprints": 43,
+      "nets": 47,
+      "tracks": 480,
+      "vias": 89,
+      "error_count": 0,
+      "warning_count": 0,
+      "unconnected_count": 0,
+      "passed": true
+    }
+  ]
+}

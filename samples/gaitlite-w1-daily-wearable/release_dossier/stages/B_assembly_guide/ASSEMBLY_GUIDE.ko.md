@@ -1,0 +1,217 @@
+# GaitLite-W1 Rev 2.0 경량 일상 보행보조 로봇 — 부품별 조립 가이드 (Work Instructions)
+
+> **문서번호:** `WI-GLW1-ASM-001` | **개정:** `Rev 2.0` | **발행일:** `2026-12-27`  
+> **적용 규격:** ISO 13485:2016 Work Instruction / IEC 80601-2-78 / ANSI/ESD S20.20  
+> **목표 총질량:** `1,922.2 g (<= 2.0 kg)` | **예상 조립 공수:** `156 min` (`2.6 h`, 9 단계)
+
+## 1. 검증 요약 및 KPI
+
+| 항목 | 수치 / 판정 |
+| :--- | :--- |
+| **Overall Validation** | **PASS ✅** |
+| **BOM Unique PNs / Total Instances** | `16` PNs / `61` pcs |
+| **BOM Reconciliation Coverage** | **`100.0%`** (`missing: 0`, `unknown: 0`, `qty_mismatch: 0`) |
+| **Sub-Assembly DAG Acyclic** | `PASS` |
+| **Galvanic Barrier Before CFRP** | `PASS` |
+| **Battery-Last Ordering** | `PASS` |
+| **ESD Controls on PCBA Steps** | `PASS` |
+| **Torque Within ISO Limits** | `PASS` |
+
+## 2. 필수 공구·소모품·PPE 및 작업대 준비
+
+- **ESD 보호구:** ANSI/ESD S20.20 접지 매트(`1 MΩ`), 일일 점검 손목 스트랩(`0.75–35 MΩ`), 이오나이저 송풍기
+- **기계·토크 공구:** 교정 완료 토크 드라이버/렌치 (`M2.5 / M3 / M4 / M5`), 디지털 캘리퍼스, DTI 다이얼 게이지, 베어링 압입 슬리브
+- **소모품:** `Loctite 243`(중강도 블루), `Nord-Lock` 쐐기 와셔, `MoS2` 기어 구리스, `Dow Corning 111` 실리콘 O-링 구리스, `99% IPA`, 토크 증표 페인트
+- **안전 보호구(PPE):** 보안경, 내절단 니트릴 장갑(`N52SH` 자석 협착 방지), 열압입 화상 주의 장갑
+
+## 3. 서브어셈블리 의존관계 DAG (공정 흐름도)
+
+```mermaid
+flowchart TD
+    GL_01["GL-01: 작업대 준비, BOM 키팅 및 3D프린트/사출 황동 인서트 압입"]
+    GL_02["GL-02: CNC 등뼈 아치·허리 윙 조립 및 허리 벨트 고정"]
+    GL_03["GL-03: GaitLite-4L 메인보드 PCBA 장착 및 Pogo 전원 … [ESD]"]
+    GL_04["GL-04: QDD 좌/우 스테이터 하우징·권선·6802ZZ 베어링·자석 로…"]
+    GL_05["GL-05: 유성감속기(Z=42/18/12)·RU42 교차롤러 베어링·AS5… [ESD]"]
+    GL_06["GL-06: G10/GFRP 갈바닉 절연 슬리브 장착 (CFRP 체결 전 필… [G10-ISO]"]
+    GL_07["GL-07: CFRP 허벅지 블레이드·길이조절 슬라이더·요크·패들/스트랩 조립"]
+    GL_08["GL-08: 고굴곡 실리콘 상/엔코더 하네스 배선 및 IP54 O-링 클램셸… [ESD]"]
+    GL_09["GL-09: 배터리 팩 최종 도킹(Battery-Last)·펌웨어 플래싱 및… [BATTERY-LAST]"]
+    GL_01 --> GL_02
+    GL_02 --> GL_03
+    GL_04 --> GL_05
+    GL_05 --> GL_07
+    GL_06 --> GL_07
+    GL_03 --> GL_08
+    GL_07 --> GL_08
+    GL_08 --> GL_09
+```
+
+## 4. 100% BOM 키팅 검증표
+
+| # | Part No | Qty | Module | Description | Material / Std | Process | Check |
+| :-: | :--- | :-: | :--- | :--- | :--- | :--- | :-: |
+| 1 | `LW-101` | 1 | `SPINE-BELT` | Contoured Breathable Lumbar Pad | DEMO | DEMO | ☐ |
+| 2 | `LW-102` | 1 | `SPINE-BELT` | CNC Rear Spine Arch | DEMO | DEMO | ☐ |
+| 3 | `LW-103` | 1 | `SPINE-BELT` | GaitLite-4L Mainboard PCBA | DEMO | DEMO | ☐ |
+| 4 | `LW-104` | 1 | `SPINE-BELT` | Thin-Wall Rear Clamshell | DEMO | DEMO | ☐ |
+| 5 | `LW-104B` | 1 | `SPINE-BELT` | IP54 Perimeter EPDM O-Ring | DEMO | DEMO | ☐ |
+| 6 | `LW-108` | 1 | `SPINE-BELT` | 21.6V 5.0Ah Swap Battery Pack | DEMO | DEMO | ☐ |
+| 7 | `LW-201` | 2 | `QDD-HIP` | Finned QDD Stator Housing | DEMO | DEMO | ☐ |
+| 8 | `LW-204B` | 2 | `QDD-HIP` | 14-Pole N52SH Arc Magnets | DEMO | DEMO | ☐ |
+| 9 | `LW-204C` | 2 | `QDD-HIP` | 6802ZZ Rotor Bearing | DEMO | DEMO | ☐ |
+| 10 | `LW-204D` | 2 | `QDD-HIP` | AS5047P Encoder PCB | DEMO | DEMO | ☐ |
+| 11 | `LW-209` | 2 | `QDD-HIP` | RU42 Crossed-Roller Bearing | DEMO | DEMO | ☐ |
+| 12 | `LW-302` | 2 | `THIGH-CUFF` | G10/GFRP Galvanic Isolation Sleeve | DEMO | DEMO | ☐ |
+| 13 | `LW-303` | 2 | `THIGH-CUFF` | Aero-Oval CFRP T700 Thigh Blade | DEMO | DEMO | ☐ |
+| 14 | `FST-M25` | 4 | `FASTENERS` | ISO 4762 M2.5x6 SHCS | DEMO | DEMO | ☐ |
+| 15 | `FST-M3B` | 36 | `FASTENERS` | ISO 4762 M3x8/10 SHCS | DEMO | DEMO | ☐ |
+| 16 | `HAR-01` | 1 | `HARNESS` | Silicone Phase/Encoder Harness | DEMO | DEMO | ☐ |
+
+## 5. 단계별 조립 작업지시서 (Step-by-Step Work Instructions)
+
+### GL-01 — 작업대 준비, BOM 키팅 및 3D프린트/사출 황동 인서트 압입 
+- **모듈:** `SPINE-BELT` | **선행 단계:** 없음 (시작) | **예상 시간:** `12 min`
+- **사용 부품 (1 PNs, 1 pcs):**
+  - `LW-104` × **1** — Thin-Wall Rear Clamshell
+- **공구/치구:** ESD 접지 매트 & 손목 스트랩 (1 MΩ); 디지털 캘리퍼스 (0.01 mm); 인서트 압입기 (230 °C PC/ABS용); 99% IPA 무진 와이퍼
+- **Poka-Yoke (오조립 방지):** BLE 6.0 RF 투명창(LW-105)과 라이트파이프(LW-106)는 비대칭 키홈 방향을 확인하고 클릭음이 날 때까지 수직 장착.
+- **⚠ 안전 주의:** 열압입 팁 화상 주의(230–240 °C). PC/ABS 보스 균열 방지를 위해 압입 후 60초 자연 냉각.
+- **QC 합격 기준:** 황동 인서트 단면 -0.1 mm 이하 매립, USB-C 개스킷(LW-110) 밀착 확인.
+- **작업자 / QC 서명:** `________` / `________` | **일시:** `____-__-__`
+
+### GL-02 — CNC 등뼈 아치·허리 윙 조립 및 허리 벨트 고정 
+- **모듈:** `SPINE-BELT` | **선행 단계:** `GL-01` | **예상 시간:** `15 min`
+- **사용 부품 (2 PNs, 2 pcs):**
+  - `LW-101` × **1** — Contoured Breathable Lumbar Pad
+  - `LW-102` × **1** — CNC Rear Spine Arch
+- **공구/치구:** 토크 드라이버 M3 (1.2 N·m) / M4 (3.0 N·m); Loctite 243 (중강도 블루); 토크 마킹 펜 (노란색)
+- **토크 / 풀림방지:**
+  - Waist Wing → Spine Arch: `M4` × 4 → **`3.00 N·m`** (Loctite 243)
+  - Belt Anchor Plate (LW-113B): `M3` × 4 → **`1.20 N·m`** (A4-80 / Passivated)
+- **Poka-Yoke (오조립 방지):** 좌/우 CNC 허리 윙(LW-111)의 Ø66 mm 고관절 플랜지가 앞쪽으로 향하도록 L/R 각인 확인 후 체결.
+- **⚠ 안전 주의:** M4 나사는 대각선 순서(30%→70%→100%)로 체결해 아치 뒤틀림을 방지.
+- **QC 합격 기준:** Fidlock 마그네틱 버클(LW-114) 350 N 전단 걸림·원터치 해제 확인, 요추 패드(LW-101) 중앙 정렬.
+- **작업자 / QC 서명:** `________` / `________` | **일시:** `____-__-__`
+
+### GL-03 — GaitLite-4L 메인보드 PCBA 장착 및 Pogo 전원 독 연결 (ESD 필수) `ESD`
+- **모듈:** `SPINE-BELT` | **선행 단계:** `GL-02` | **예상 시간:** `14 min`
+- **사용 부품 (2 PNs, 5 pcs):**
+  - `LW-103` × **1** — GaitLite-4L Mainboard PCBA
+  - `FST-M25` × **4** — ISO 4762 M2.5x6 SHCS
+- **공구/치구:** ESD 접지 손목 스트랩 (매일 저항 테스트 0.75–35 MΩ); 이오나이저 송풍기; 프리시전 토크 드라이버 M2.5 (0.5 N·m); 디지털 멀티미터(DMM)
+- **토크 / 풀림방지:**
+  - Mainboard PCBA → Spine Standoffs: `M2.5` × 4 → **`0.50 N·m`** (A4-80 / Dry or Loctite 222)
+- **Poka-Yoke (오조립 방지):** nRF54L15 BLE 6.0 안테나 킵아웃(4층 무동박 구역)이 RF 투명창(LW-105) 바로 아래에 위치하도록 방향 확인.
+- **⚠ 안전 주의:** ANSI/ESD S20.20 필수: ESD 매트 접지 + 손목 스트랩 착용, 기판 모서리만 파지.
+- **⚠ 안전 주의:** ICM-42688-P + BMM350 9축 IMU가 모터 커넥터에서 40.66 mm 이상 이격된 위치 유지 확인.
+- **QC 합격 기준:** 배터리 미연결 상태에서 DMM으로 VBAT+ ↔ GND 단락 없음(> 10 kΩ) 확인.
+- **작업자 / QC 서명:** `________` / `________` | **일시:** `____-__-__`
+
+### GL-04 — QDD 좌/우 스테이터 하우징·권선·6802ZZ 베어링·자석 로터 조립 
+- **모듈:** `QDD-HIP` | **선행 단계:** 없음 (시작) | **예상 시간:** `28 min`
+- **사용 부품 (3 PNs, 6 pcs):**
+  - `LW-201` × **2** — Finned QDD Stator Housing
+  - `LW-204B` × **2** — 14-Pole N52SH Arc Magnets
+  - `LW-204C` × **2** — 6802ZZ Rotor Bearing
+- **공구/치구:** 베어링 압입 지그 (내륜/외륜 전용 슬리브); 비자성 황동/POM 자석 정렬 지그; 케블라/니트릴 내절단 장갑 & 보안경; LCR 미터 (상저항 0.14 Ω ±5% 확인)
+- **Poka-Yoke (오조립 방지):** N52SH 아크 자석 14극은 N-S 교대 극성 표시 펜으로 검수 후 1개씩 황동 스페이서 지그로 접착(에어갭 0.6 mm).
+- **⚠ 안전 주의:** N52SH 네오디뮴 자석 협착(Pinch) 위험! 강자성 공구 30 cm 밖 이격, 내절단 장갑 및 보안경 필수.
+- **⚠ 안전 주의:** 6802ZZ 베어링 압입 시 절대 볼을 통해 하중 전달 금지(내/외륜 면만 가압).
+- **QC 합격 기준:** 상저항 U-V / V-W / W-U 모두 0.14 Ω ±5% 대칭, 엔코더 자석(LW-204E) 런아웃 < 0.05 mm.
+- **작업자 / QC 서명:** `________` / `________` | **일시:** `____-__-__`
+
+### GL-05 — 유성감속기(Z=42/18/12)·RU42 교차롤러 베어링·AS5047P 엔코더 조립 `ESD`
+- **모듈:** `QDD-HIP` | **선행 단계:** `GL-04` | **예상 시간:** `25 min`
+- **사용 부품 (3 PNs, 28 pcs):**
+  - `LW-204D` × **2** — AS5047P Encoder PCB
+  - `LW-209` × **2** — RU42 Crossed-Roller Bearing
+  - `FST-M3B` × **24** — ISO 4762 M3x8/10 SHCS
+- **공구/치구:** ESD 접지 손목 스트랩 (AS5047P 취급); MoS2 합성 구리스 (치면 도포 0.3 g/조); 토크 드라이버 M3 (1.5 N·m) + Loctite 243; 다이얼 게이지 (런아웃 < 0.005 mm)
+- **토크 / 풀림방지:**
+  - QDD Stator Mount / Cap / CRB Retainer: `M3` × 24 → **`1.50 N·m`** (Loctite 243 (12.9))
+- **Poka-Yoke (오조립 방지):** AS5047P 14비트 엔코더 PCB(LW-204D)는 Ø6×2.5 mm 자석과 동심도 ±0.10 mm 이내로 정렬 후 고정.
+- **⚠ 안전 주의:** ANSI/ESD S20.20 필수: AS5047P 엔코더 PCB 장착 시 ESD 스트랩 착용.
+- **⚠ 안전 주의:** 구리스 과도포 금지(엔코더 PCB 오염 및 브레이크 슬립 방지).
+- **QC 합격 기준:** 출력 플랜지를 손으로 3회전 이상 돌렸을 때 걸림·이음 없이 부드럽고, RU42 런아웃 < 0.005 mm.
+- **작업자 / QC 서명:** `________` / `________` | **일시:** `____-__-__`
+
+### GL-06 — G10/GFRP 갈바닉 절연 슬리브 장착 (CFRP 체결 전 필수) `G10-ISOLATION`
+- **모듈:** `THIGH-CUFF` | **선행 단계:** 없음 (시작) | **예상 시간:** `8 min`
+- **사용 부품 (1 PNs, 2 pcs):**
+  - `LW-302` × **2** — G10/GFRP Galvanic Isolation Sleeve
+- **공구/치구:** 99% IPA 무진 와이퍼; 디지털 멀티미터 (절연저항 확인)
+- **Poka-Yoke (오조립 방지):** CFRP 허벅지 블레이드(LW-303)와 Al 7075 암/클램프 사이에 0.5 mm G10/GFRP 녹색 슬리브가 완전히 개재되도록 삽입.
+- **⚠ 안전 주의:** 카본(CFRP)↔알루미늄 직접 접촉 금지(땀/습기 환경 갈바닉 부식 방지).
+- **QC 합격 기준:** DMM으로 절연 구간 전도 없음(> 1 MΩ) 및 슬리브 균열·들뜸 없음 확인.
+- **작업자 / QC 서명:** `________` / `________` | **일시:** `____-__-__`
+
+### GL-07 — CFRP 허벅지 블레이드·길이조절 슬라이더·요크·패들/스트랩 조립 `CFRP-CHECK`
+- **모듈:** `THIGH-CUFF` | **선행 단계:** `GL-05`, `GL-06` | **예상 시간:** `20 min`
+- **사용 부품 (2 PNs, 14 pcs):**
+  - `LW-303` × **2** — Aero-Oval CFRP T700 Thigh Blade
+  - `FST-M3B` × **12** — ISO 4762 M3x8/10 SHCS
+- **공구/치구:** 토크 드라이버 M3 (1.5 N·m) / M4 (3.0 N·m); Loctite 243 + 토크 마킹 펜
+- **토크 / 풀림방지:**
+  - Hip Output Arm (6-Bolt Flange, PCD 35): `M3` × 12 → **`1.50 N·m`** (Loctite 243 (star pattern))
+  - Split Collar / Yoke / Thigh Paddle: `M4` × 10 → **`3.00 N·m`** (Loctite 243 (12.9))
+- **Poka-Yoke (오조립 방지):** 키형 길이조절 슬라이더(LW-306) 6단 Ø5.1 디텐트 홀이 스프링 플런저(LW-305)와 정직선 정렬되는지 딸깍음으로 검수.
+- **⚠ 안전 주의:** GL-06의 G10/GFRP 갈바닉 절연 슬리브 장착 확인 후 스플릿 클램프(LW-304) 체결.
+- **QC 합격 기준:** 6개 볼트 PCD 35 대각선 체결 + 페인트 마킹 완료, 허벅지 쿠션(LW-309) 피부 접촉면 이물 없음.
+- **작업자 / QC 서명:** `________` / `________` | **일시:** `____-__-__`
+
+### GL-08 — 고굴곡 실리콘 상/엔코더 하네스 배선 및 IP54 O-링 클램셸 밀봉 `ESD`
+- **모듈:** `HARNESS` | **선행 단계:** `GL-03`, `GL-07` | **예상 시간:** `16 min`
+- **사용 부품 (2 PNs, 2 pcs):**
+  - `HAR-01` × **1** — Silicone Phase/Encoder Harness
+  - `LW-104B` × **1** — IP54 Perimeter EPDM O-Ring
+- **공구/치구:** Dow Corning 111 실리콘 구리스 (극박막); ESD 손목 스트랩 (하네스 커넥터 삽입); 토크 드라이버 M3 (1.2 N·m); 디지털 멀티미터 (DMM)
+- **토크 / 풀림방지:**
+  - IP54 Rear Clamshell Perimeter: `M3` × 4 → **`1.20 N·m`** (A4-80 / EPDM O-ring preload)
+- **Poka-Yoke (오조립 방지):** EPDM O-링(LW-104B)에 Dow Corning 111을 광택 수준으로 얇게 도포하고 꼬임 없이 홈에 안착(20% 압축).
+- **⚠ 안전 주의:** ANSI/ESD S20.20 필수: 상선(U/V/W) 및 엔코더 SPI 하네스(HAR-01) 커넥터 삽입 시 클릭음 확인.
+- **⚠ 안전 주의:** 힌지/벨트 회전 반경에 배선 끼임·장력이 없는지 전체 ROM 확인.
+- **QC 합격 기준:** DMM으로 섀시↔상선 절연(> 1 MΩ) 및 VBAT↔GND 무단락 확인.
+- **작업자 / QC 서명:** `________` / `________` | **일시:** `____-__-__`
+
+### GL-09 — 배터리 팩 최종 도킹(Battery-Last)·펌웨어 플래싱 및 EOL 출하 QC `BATTERY-LAST`
+- **모듈:** `SPINE-BELT` | **선행 단계:** `GL-08` | **예상 시간:** `18 min`
+- **사용 부품 (1 PNs, 1 pcs):**
+  - `LW-108` × **1** — 21.6V 5.0Ah Swap Battery Pack
+- **공구/치구:** SWD / 포고핀 플래셔 (STM32G474 + nRF54L15); BLE 6.0 테스트 스마트폰 앱; 정밀 전자저울 (0.1 g, ≤ 2.0 kg 검증); 적외선 열화상/온도계
+- **Poka-Yoke (오조립 방지):** 21.6 V 5.0 Ah 배터리(LW-108)를 블라인드메이트 Pogo 독에 수직 슬라이드하여 주황색 래치(LW-109) 이중 잠금 클릭 확인.
+- **⚠ 안전 주의:** BATTERY-LAST 원칙: GL-08 무단락 DMM 판정 서명 전 절대 배터리 장착 금지.
+- **⚠ 안전 주의:** 30분 열부하 시 피부 접촉면 온도 < 45 °C 초과 시 즉시 차단.
+- **QC 합격 기준:** 펌웨어 부팅, 9축 IMU 자체진단 PASS, BLE 6.0 RSSI > -65 dBm, AS5047P 영점 < 0.10°, 총질량 ≤ 2,000 g.
+- **작업자 / QC 서명:** `________` / `________` | **일시:** `____-__-__`
+
+## 6. 통합 토크 및 Loctite / 체결 사양표
+
+| Step | Joint | Thread | Qty | Torque (N·m) | ISO Limit (N·m) | Retention |
+| :--- | :--- | :-: | :-: | :-: | :-: | :--- |
+| `GL-02` | Waist Wing → Spine Arch | `M4` | 4 | **3.00** | `5.0` | Loctite 243 |
+| `GL-02` | Belt Anchor Plate (LW-113B) | `M3` | 4 | **1.20** | `2.2` | A4-80 / Passivated |
+| `GL-03` | Mainboard PCBA → Spine Standoffs | `M2.5` | 4 | **0.50** | `0.8` | A4-80 / Dry or Loctite 222 |
+| `GL-05` | QDD Stator Mount / Cap / CRB Retainer | `M3` | 24 | **1.50** | `2.2` | Loctite 243 (12.9) |
+| `GL-07` | Hip Output Arm (6-Bolt Flange, PCD 35) | `M3` | 12 | **1.50** | `2.2` | Loctite 243 (star pattern) |
+| `GL-07` | Split Collar / Yoke / Thigh Paddle | `M4` | 10 | **3.00** | `5.0` | Loctite 243 (12.9) |
+| `GL-08` | IP54 Rear Clamshell Perimeter | `M3` | 4 | **1.20** | `2.2` | A4-80 / EPDM O-ring preload |
+
+## 7. 전원 인가 전 점검 및 EOL 출하 성적서
+
+| Gate | Check Item | Pass Criterion | Measured / Result | Sign |
+| :-: | :--- | :--- | :--- | :-: |
+| `QC-01` | 외관 & 토크 마킹 | 전 체결부 Witness Paint 정상, 배선 끼임 0건 | Pass / Fail | ☐ |
+| `QC-02` | ROM & 하드스톱 | 대칭 각도 기계적 스톱 접촉, 걸림 0건 | Pass / Fail | ☐ |
+| `QC-03` | 절연 / 무단락(DMM) | `VBAT↔GND > 10 kΩ`, `G10 > 1 MΩ`, 상저항 ±5% | `______ Ω` | ☐ |
+| `QC-04` | 펌웨어 / IMU / 무선 | 부팅 PASS, 9축 IMU OK, BLE 6.0 `> -65 dBm` | Pass / Fail | ☐ |
+| `QC-05` | 엔코더 영점 & FOC | 오차 `< 0.10°`, 코깅/이음 이상 없음 | `______ deg` | ☐ |
+| `QC-06` | E-Stop / 전자브레이크 | 차단 `< 50 ms`, 복귀 시 안전 림프 모드 | `______ ms` | ☐ |
+| `QC-07` | 30분 열부하 시험 | 환자 접촉 하우징 표면 `< 45 °C` | `______ °C` | ☐ |
+| `QC-08` | 최종 질량 & 위생 | 목표 `1,922.2 g (<= 2.0 kg)`, ISO 10993 패드 | `______ g/kg` | ☐ |
+
+## 8. 참고 문헌
+- ISO 13485:2016 — Medical devices Quality Management Systems (Work Instructions & DHR)
+- IEC 80601-2-78:2019 — Rehabilitation / Robotic Assistive Devices Safety
+- ISO 4762 / DIN 912 & Nord-Lock Torque Guidelines
+- ANSI/ESD S20.20-2021 — Electrostatic Discharge Control Program

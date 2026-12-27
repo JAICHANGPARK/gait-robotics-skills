@@ -1,0 +1,161 @@
+part_no,module_id,sub_assembly,name,category,material_or_std,qty_per_module,module_qty,total_qty,unit_mass_g,total_mass_g,process,supplier_ref,notes
+PEL-101,ASM-100,Chassis Frame,CNC Pelvic Spine Main Frame (Truss Pocketed),cnc_structural,Al 7075-T651 Hard Anodized,1,1,1,615.0,615.0,5-Axis CNC,Custom,Core pelvic load bearer
+PEL-102,ASM-100,Width Adjuster,"Telescoping Pelvic Width Arm (L/R, 16 mm)",cnc_structural,Al 7075-T651,2,1,2,268.0,536.0,5-Axis CNC,Custom,"56×16 mm at hip, SF_stat=9.46 SF_fat=2.61"
+PEL-103,ASM-100,Width Adjuster,Hip Actuator Mounting Flange Adapter (PCD 68),cnc_structural,Al 7075-T651,2,1,2,118.0,236.0,5-Axis CNC,Custom,Mates directly to ASM-200 hip housing
+PEL-104,ASM-100,Width Adjuster,Linear Guide Rail HIWIN HGR15R (L=244 mm),powertrain_bearing,Hardened Bearing Steel,2,1,2,340.0,680.0,Precision Ground,HIWIN / MISUMI,"C0=25.3 kN, 15×15 mm, M4 bolts"
+PEL-105,ASM-100,Width Adjuster,Linear Guide Carriage Block HGW15CC,powertrain_bearing,Alloy Steel + Seals,4,1,4,180.0,720.0,COTS,HIWIN / MISUMI,"Stumble SF=9.72, pitch SF=20.2"
+PEL-106,ASM-100,Width Adjuster,Anodized Split-Clamp Width Locking Collar,cnc_structural,Al 6061-T6 Teal Anod.,2,1,2,44.0,88.0,CNC Mill,Custom,Clamps arm w/ M5 pinch bolts
+PEL-107,ASM-100,Width Adjuster,Indexed Spring Detent Plunger Ø6×28,safety_compliance,17-4PH H900 SS,2,1,2,22.0,44.0,COTS,JW Winco / McMaster,10 mm detent pitch backup
+PEL-108,ASM-100,IP54 Shell,Sculpted Rear Backpack Outer Shell (300×230×118),molded_shell,UL 94 V-0 PC/ABS Med-White,1,1,1,330.0,330.0,Injection Mold,Custom,Encloses HGR15R + 16mm arm + 15S4P
+PEL-109,ASM-100,IP54 Shell,Contoured Lumbar Inner Chassis Shell,molded_shell,UL 94 V-0 PC/ABS Charcoal,1,1,1,190.0,190.0,Injection Mold,Custom,Mates rear shell via EPDM groove
+PEL-110,ASM-100,IP54 Shell,BLE 6.0 RF-Transparent Top Window Bezel,molded_shell,PC/ABS Unfilled Natural,1,1,1,16.0,16.0,Injection Mold,Custom,2.44 GHz U.FL antenna low-loss zone
+PEL-111,ASM-100,IP54 Shell,Cyan Status LED Light-Pipe Diffuser Bar,molded_shell,PMMA Frosted Optical,1,1,1,11.0,11.0,Injection Mold,Custom,State-of-charge / fault visibility
+PEL-112,ASM-100,IP54 Shell,Perimeter EPDM O-Ring Cord Ø2.15 mm,seal_elastomer,Shore 50A EPDM,1,1,1,14.0,14.0,Extruded Vulcanized,Parker / McMaster,25.6% squeeze in 1.60 mm groove
+PEL-113,ASM-100,IP54 Shell,Breathable Lumbar Ergonomic Pad,seal_elastomer,USP Class VI TPU + Silicone,1,1,1,165.0,165.0,Compression Mold,ISO 10993 Certified,Skin-contact rated
+PEL-114,ASM-100,Power & Electronics,PelvicHub-8L Main Control PCB (Populated),electronics_em,8L FR-4 TG170 2oz ENIG,1,1,1,148.0,148.0,SMT + THT,Custom EDA,"72 PDN caps, nRF54L15, 2× TC2030"
+PEL-115,ASM-100,Power & Electronics,Quick-Swap 48 V 15S4P LiFePO4 Battery Cassette,electronics_em,UL 94 V-0 Shell (126×198×76) + 60× Cells,1,1,1,3050.0,3050.0,Pack Assembly,IEC 62133-2,"Incl. BMS, fuse, grab handle"
+PEL-116,ASM-100,Power & Electronics,IP67 E-Stop Mushroom Button Dual-NC,safety_compliance,IEC 60947-5-5,1,1,1,68.0,68.0,COTS,IDEC / EAO,Hardwired STO cutoff
+PEL-117,ASM-100,Power & Electronics,M12 A/X-Coded Bulkhead Connector,electronics_em,IP67 Brass Nickel,2,1,2,24.0,48.0,COTS,TE / Amphenol,Left/Right EtherCAT trunk
+PEL-118,ASM-100,Power & Electronics,Panel-Mount Power Connector XT60E-M,electronics_em,Amass PA66 Gold 30A/60A,2,1,2,8.5,17.0,COTS,Amass (gemcad-cots),Charge / auxiliary rail
+PEL-119,ASM-100,Power & Electronics,Thermal Gap Pad 3.0 W/mK (2.0 mm),seal_elastomer,Silicone Elastomer,2,1,2,9.0,18.0,Die-Cut,Laird / Bergquist,25% compression to spine
+PEL-120,ASM-100,Power & Electronics,U.FL Internal Flex Patch Antenna 2.44 GHz,electronics_em,FPC + Coax 1.13 mm,1,1,1,3.2,3.2,COTS,Taoglas / Molex,Seated under RF window
+PEL-125,ASM-100,Therapist Safety,Spotter Grab Handle + Internal Ti-6Al-4V Tie-Bar (L/R),safety_compliance,Ti-6Al-4V + TPU Grip Ø22,2,1,2,145.0,290.0,CNC + Overmold,Custom,44mm knuckle clr; direct load into PEL-101
+PEL-126,ASM-100,Overhead BWS Harness,Forged Overhead BWS Harness D-Ring Eye-Lug (L/R),safety_compliance,Ti-6Al-4V Grade 5 Forged,2,1,2,62.0,124.0,Forged + CNC,ISO 10535,"≥2,500 N/lug ceiling harness anchor (excl. GaitLite-W1)"
+FST-P15,ASM-100,Fasteners,ISO 4762 M6×20 Gr 12.9 SHCS + Nord-Lock X6 (Handles/BWS),iso_fastener,ISO 4762 Gr 12.9 + DIN 25201,8,1,8,6.2,49.6,Cold Forged,McMaster / Nord-Lock,Direct metal-to-metal tie into PEL-101
+FST-P01,ASM-100,Fasteners,ISO 4762 M5×16 Grade 12.9 SHCS (Hip Flange),iso_fastener,ISO 4762 Gr 12.9 Black Ox,12,1,12,3.8,45.6,Cold Forged,McMaster / MISUMI,6× per hip mount flange
+FST-P02,ASM-100,Fasteners,Nord-Lock X5 Wedge Washer Pair (M5),iso_fastener,DIN 25201 Delta Protekt,12,1,12,0.9,10.8,Stamped,Nord-Lock,Cyclic gait anti-loosening
+FST-P03,ASM-100,Fasteners,ISO 2338 Dowel Pin Ø4×12 m6 (Hip Locate),iso_fastener,100Cr6 Hardened Steel,4,1,4,1.2,4.8,Ground,MISUMI,2× per hip interface
+FST-P04,ASM-100,Fasteners,ISO 4762 M3×10 Gr 12.9 SHCS (MGN12 Rail),iso_fastener,ISO 4762 Gr 12.9,16,1,16,0.92,14.72,Cold Forged,McMaster,8× per rail
+FST-P05,ASM-100,Fasteners,ISO 4762 M3×8 A4-80 SHCS (Carriage Blocks),iso_fastener,ISO 4762 A4-80 SS,16,1,16,0.78,12.48,Cold Forged,McMaster,4× per carriage ×4
+FST-P06,ASM-100,Fasteners,ISO 4762 M5×18 Gr 12.9 Pinch Bolt (Width Collar),iso_fastener,ISO 4762 Gr 12.9,4,1,4,4.1,16.4,Cold Forged,McMaster,2× per split collar
+FST-P07,ASM-100,Fasteners,Tapered Brass Heat-Set Insert M3×5.7,iso_fastener,C36000 Knurled Brass,12,1,12,0.53,6.36,Turned,McMaster (gemcad-cots),Ø4.0 hole / Ø8.0 boss
+FST-P08,ASM-100,Fasteners,ISO 4762 M3×12 A4-80 SHCS (Shell Perimeter),iso_fastener,ISO 4762 A4-80 SS,12,1,12,0.98,11.76,Cold Forged,McMaster,Compresses EPDM O-ring
+FST-P09,ASM-100,Fasteners,DIN 125 M3 Flat Washer SS,iso_fastener,A4 Stainless,12,1,12,0.14,1.68,Stamped,MISUMI,Distributes PC/ABS clamp load
+FST-P10,ASM-100,Fasteners,M2.5×6 Brass Hex Standoff F-F (PelvicHub),iso_fastener,Brass Nickel,6,1,6,1.4,8.4,Turned,Würth / Keystone,Bottom clearance for PCB
+FST-P11,ASM-100,Fasteners,ISO 7380 M2.5×6 Button Head (PelvicHub),iso_fastener,A4 Stainless,12,1,12,0.42,5.04,Cold Forged,McMaster,Top+bottom standoff stack
+FST-P12,ASM-100,Fasteners,ISO 7380 M2.5×8 SHCS (XT60E-M Flange),iso_fastener,A4 Stainless,4,1,4,0.5,2.0,Cold Forged,McMaster,2× per XT60E-M
+FST-P13,ASM-100,Fasteners,Nord-Lock X3 Wedge Washer (M3),iso_fastener,DIN 25201,16,1,16,0.42,6.72,Stamped,Nord-Lock,MGN12 rail retention
+FST-P14,ASM-100,Fasteners,ISO 2338 Dowel Pin Ø3×10 (Poka-Yoke PCB),iso_fastener,100Cr6 Hardened,2,1,2,0.55,1.1,Ground,MISUMI,Prevents 180° PCB reversal
+QDD-201,ASM-200A,Housing,"Finned Main Stator Housing (Ø116/Ø26, 24 Fins)",cnc_structural,Al 7075-T651 Hard Anod.,1,6,6,310.0,1860.0,5-Axis CNC,Custom,Scaled Hip/Knee variant for RB8016
+QDD-202,ASM-200A,Housing,"Sculpted Output Flange (PCD 52, 6 Pockets)",cnc_structural,Al 7075-T651,1,6,6,94.0,564.0,5-Axis CNC,Custom,Mates ASM-300/400 clevis
+QDD-203,ASM-200A,Housing,CRB Outer Bearing Retainer Ring,cnc_structural,Al 7075-T651,1,6,6,42.0,252.0,CNC Turn,Custom,Axial preload clamp for RB8016
+QDD-204,ASM-200A,Safety,ROM Mechanical Hard-Stop Pin Ø6×14,safety_compliance,Ti-6Al-4V Grade 5,2,6,12,3.6,43.2,CNC Turn,Custom,IEC 80601-2-78 end-stop
+QDD-205,ASM-200A,Crossed Roller Bearing,RB8016 Outer Race Ring (ID80/OD110/W16),powertrain_bearing,SUJ2 / 52100 Steel,1,6,6,395.0,2370.0,Precision Ground,THK / IKO,C0=42.1 kN · 400 Nm collapse SF=3.89 (700g set)
+QDD-206,ASM-200A,Crossed Roller Bearing,RB8016 Inner Race Ring,powertrain_bearing,SUJ2 / 52100 Steel,1,6,6,305.0,1830.0,Precision Ground,THK / IKO,Bolted to output flange
+QDD-207,ASM-200A,Crossed Roller Bearing,Orthogonal Cylindrical Rollers Ø4.5×4.5,powertrain_bearing,SUJ2 Hardened HRC62,16,6,96,0.56,53.76,Ground,THK / IKO,Alternating ±45° orientation
+QDD-208,ASM-200A,Crossed Roller Bearing,Spacer Separator Blocks (PTFE/PEEK),powertrain_bearing,PEEK,16,6,96,0.08,7.68,Injection Mold,THK / IKO,Eliminates roller skew
+QDD-209,ASM-200A,Crossed Roller Bearing,Rotary Lip Seal NBR (Ø78×Ø90×5),seal_elastomer,NBR 70A,1,6,6,6.2,37.2,Molded,NOK / SKF,Output dust/splash barrier
+QDD-210,ASM-200A,Planetary 2-Stage 9.75:1,Internal Ring Gear S1 Z=60 m=1.0 / S2 Z=54 m=1.15,powertrain_bearing,42CrMo4 Nitride HRC58,1,6,6,112.0,672.0,Wire EDM / Shaping,Custom,S1 3.00:1 × S2 3.25:1 = 9.75:1
+QDD-211,ASM-200A,Planetary 2-Stage 9.75:1,Sun Gear S1 Z=30 m=1.0 / S2 Z=24 m=1.15 (Hollow Bore),powertrain_bearing,20MnCr5 Case-Hardened,1,6,6,46.0,276.0,CNC Hob + Grind,Custom,Keyed to rotor bell
+QDD-212,ASM-200A,Planetary 2-Stage 9.75:1,Planet Gear S1 Z=15 m=1.0 / S2 Z=15 m=1.15,powertrain_bearing,20MnCr5 Case-Hardened,3,6,18,24.5,441.0,CNC Hob + Grind,Custom,Equal 120° load share
+QDD-213,ASM-200A,Planetary 2-Stage 9.75:1,Hardened Planet Carrier Pin Ø6×12,powertrain_bearing,100Cr6 HRC60,3,6,18,2.7,48.6,Centerless Grind,MISUMI,Press-fit in carrier
+QDD-214,ASM-200A,Planetary 2-Stage 9.75:1,Needle Roller Cage K6×9×8,powertrain_bearing,52100 + PA66 Cage,3,6,18,1.9,34.2,COTS,INA / SKF,Low friction planet journal
+QDD-215,ASM-200A,Planetary 2-Stage 9.75:1,Machined 3-Arm Planet Carrier Plate,cnc_structural,Al 7075-T651,1,6,6,62.0,372.0,5-Axis CNC,Custom,Drives output flange
+QDD-216,ASM-200A,Planetary 2-Stage 9.75:1,Bronze Thrust Washer Ø6×Ø12×0.5,powertrain_bearing,CuSn8 Phosphor Bronze,6,6,36,0.35,12.6,Stamped,MISUMI,2× per planet gear
+QDD-217,ASM-200A,EM Motor & Rotor,Laminated 18-Slot Stator Core,electronics_em,M235-35A Si-Steel 0.35mm,1,6,6,185.0,1110.0,Stamped Stack,Custom,Low core loss @ 40 kHz
+QDD-218,ASM-200A,EM Motor & Rotor,Copper Concentrated Stator Bobbin/Coil,electronics_em,MW35-C Enam. Cu Class H,18,6,108,9.2,993.6,CNC Wind,Custom,180°C rated insulation
+QDD-219,ASM-200A,EM Motor & Rotor,Halbach NdFeB Arc Magnet Segment (N52SH),electronics_em,NdFeB N52SH NiCuNi,20,6,120,4.3,516.0,Sintered,Arnold / TDK,High air-gap flux density
+QDD-220,ASM-200A,EM Motor & Rotor,Hollow Rotor Bell Shell (Ø82/Ø26),cnc_structural,4140 Steel Black Ox.,1,6,6,108.0,648.0,CNC Turn,Custom,Flux return back-iron
+QDD-221,ASM-200A,EM Motor & Rotor,Thin-Section Ball Bearing 6806-2RS (30×42×7),powertrain_bearing,ISO 15 / 52100,2,6,12,26.0,312.0,COTS,SKF (gemcad-cots),Rotor hollow-shaft support
+QDD-222,ASM-200A,EM Motor & Rotor,DIN 471 External Snap Ring 30 mm,iso_fastener,65Mn Spring Steel,2,6,12,1.8,21.6,Stamped,DIN 471 / MISUMI,Axial rotor bearing lock
+QDD-223,ASM-200A,Holding Brake,24 V Electromagnetic Brake Stator + Coil,electronics_em,Steel + Class H Cu,1,6,6,128.0,768.0,Assembly,Kendrion / Miki,Fail-safe spring-applied
+QDD-224,ASM-200A,Holding Brake,Slotted Sintered Friction Disc,powertrain_bearing,Bronze-Matrix Composite,1,6,6,31.0,186.0,Sintered,Kendrion / Miki,Zero-backlash holding
+QDD-225,ASM-200A,Holding Brake,Brake Compression Springs Ø4×8,iso_fastener,SWP-B Music Wire,6,6,36,0.55,19.8,Coiled,MISUMI,Fail-safe clamping force
+QDD-226,ASM-200A,Driver & Cover,JointRing-6L Annular FOC PCB (Populated),electronics_em,6L FR-4 TG170 2oz ENIG,1,6,6,38.0,228.0,SMT,Custom EDA,"56 PDN caps, TC2030, ICM-42688-P"
+QDD-227,ASM-200A,Driver & Cover,Dual Off-Axis Magnetic Encoder Ring,electronics_em,Bonded Ferrite + 304,2,6,12,7.5,90.0,COTS,RLS / iC-Haus,19-bit motor + output pos
+QDD-228,ASM-200A,Driver & Cover,Slim Sculpted Outer Shroud (≤48 mm stack),molded_shell,UL 94 V-0 PC/ABS Med-White,1,6,6,48.0,288.0,Injection Mold,Custom,Angel/WalkON flush profile
+QDD-229,ASM-200A,Driver & Cover,Anodized Cyan Status Bezel Ring,cnc_structural,Al 6061-T6 Cyan Anod.,1,6,6,12.0,72.0,CNC Turn,Custom,Signature industrial accent
+QDD-230,ASM-200A,Driver & Cover,Rear Shroud EPDM O-Ring Ø1.5 mm,seal_elastomer,Shore 50A EPDM,1,6,6,3.2,19.2,Molded,Parker,21.3% squeeze in 1.18 mm groove
+QDD-231,ASM-200A,Driver & Cover,Thermal Interface Gap Pad (Ø84 Annular),seal_elastomer,3.5 W/mK Silicone,1,6,6,5.4,32.4,Die-Cut,Laird,MOSFET cooling path to housing
+FST-Q01,ASM-200A,Fasteners,ISO 4762 M5×16 Gr 12.9 SHCS (Output PCD 52),iso_fastener,ISO 4762 Gr 12.9,6,6,36,3.8,136.8,Cold Forged,McMaster (gemcad-cots),Output flange to clevis
+FST-Q02,ASM-200A,Fasteners,Nord-Lock X5 Wedge Washer Pair (M5),iso_fastener,DIN 25201,6,6,36,0.9,32.4,Stamped,Nord-Lock,Torque-peak retention
+FST-Q03,ASM-200A,Fasteners,ISO 2338 Dowel Pin Ø4×10 (Output Locate),iso_fastener,100Cr6 Hardened,2,6,12,1.0,12.0,Ground,MISUMI,Zero shear slip at PCD 52
+FST-Q04,ASM-200A,Fasteners,ISO 4762 M4×12 Gr 12.9 SHCS (CRB Retainer),iso_fastener,ISO 4762 Gr 12.9,8,6,48,1.9,91.2,Cold Forged,McMaster,Bearing axial clamping
+FST-Q05,ASM-200A,Fasteners,ISO 10642 M3×10 CSK A4-80 (Outer Shroud),iso_fastener,ISO 10642 A4-80,6,6,36,0.65,23.4,Cold Forged,McMaster,Flush cover profile
+FST-Q06,ASM-200A,Fasteners,Tapered Brass Heat-Set Insert M3×5.7,iso_fastener,C36000 Brass,6,6,36,0.53,19.08,Turned,McMaster (gemcad-cots),Boss retention in shroud
+FST-Q07,ASM-200A,Fasteners,M2.5×4 Brass Standoff (JointRing PCB),iso_fastener,Brass Nickel,4,6,24,0.95,22.8,Turned,Keystone,Bottom clearance 4.0 mm
+FST-Q08,ASM-200A,Fasteners,ISO 7380 M2.5×6 Button Head (PCB Mount),iso_fastener,A4 Stainless,4,6,24,0.42,10.08,Cold Forged,McMaster,Fastens PCB to standoffs
+FST-Q09,ASM-200A,Fasteners,ISO 4762 M4×14 Gr 12.9 (Rear Brake Mount),iso_fastener,ISO 4762 Gr 12.9,4,6,24,2.1,50.4,Cold Forged,McMaster,Secures brake stator
+QDC-251,ASM-200B,Housing,Compact Finned Housing (Ø96/Ø26),cnc_structural,Al 7075-T651,1,6,6,238.0,1428.0,5-Axis CNC,Custom,Sized for RB6013 coronal load
+QDC-252,ASM-200B,Housing,Compact Output Flange (PCD 42),cnc_structural,Al 7075-T651,1,6,6,58.0,348.0,5-Axis CNC,Custom,Mates stirrup / hip yaw
+QDC-253,ASM-200B,Bearing,Crossed Roller Bearing RB6013 (ID60/OD90/W13),powertrain_bearing,SUJ2 Steel,1,6,6,300.0,1800.0,COTS,THK / IKO,C0=24.3 kN · 212.5 Nm collapse SF=2.98
+QDC-254,ASM-200B,Gear Train,Compact 2-Stage 8:1 Planetary Sub-Kit,powertrain_bearing,20MnCr5 / 42CrMo4,1,6,6,118.0,708.0,CNC Hob + Grind,Custom,Matched QDD backdrivability
+QDC-255,ASM-200B,EM Motor,Frameless Outrunner Stator+Rotor Pair,electronics_em,Si-Steel + Cu + N52SH,1,6,6,195.0,1170.0,Assembly,Custom,12-slot concentrated
+QDC-256,ASM-200B,Driver & Cover,JointRing-6L Compact FOC PCB,electronics_em,6L FR-4 TG170 ENIG,1,6,6,32.0,192.0,SMT,Custom EDA,"56 PDN caps, TC2030, IMU"
+QDC-257,ASM-200B,Driver & Cover,Slim Compact PC/ABS Shroud + O-Ring,molded_shell,UL 94 V-0 PC/ABS + EPDM,1,6,6,34.0,204.0,Injection Mold,Custom,IP54 splash sealed
+QDC-258,ASM-200B,Safety,Compact ROM Hard-Stop Pin Ø5×10,safety_compliance,Ti-6Al-4V Grade 5,2,6,12,2.0,24.0,CNC Turn,Custom,IEC 80601-2-78 end-stop
+FST-C01,ASM-200B,Fasteners,ISO 4762 M4×12 Gr 12.9 SHCS (Flange),iso_fastener,ISO 4762 Gr 12.9,6,6,36,1.9,68.4,Cold Forged,McMaster,Output PCD 42
+FST-C02,ASM-200B,Fasteners,ISO 2338 Dowel Pin Ø3×8 (Locate),iso_fastener,100Cr6 Hardened,2,6,12,0.44,5.28,Ground,MISUMI,Zero backlash shear pin
+FST-C03,ASM-200B,Fasteners,ISO 10642 M3×8 CSK A4-80 (Cover),iso_fastener,ISO 10642 A4-80,6,6,36,0.56,20.16,Cold Forged,McMaster,Flush shroud retention
+FST-C04,ASM-200B,Fasteners,Nord-Lock X4 Wedge Washer (M4),iso_fastener,DIN 25201,6,6,36,0.62,22.32,Stamped,Nord-Lock,Vibration lock
+THG-301,ASM-300,Upper Clevis,CNC Hip-Mating Clevis Yoke (PCD 52),cnc_structural,Al 7075-T651,1,2,2,132.0,264.0,5-Axis CNC,Custom,Truss-pocketed lightweight arm
+THG-302,ASM-300,Lower Clevis,CNC Knee-Mating Clevis Yoke (PCD 68),cnc_structural,Al 7075-T651,1,2,2,124.0,248.0,5-Axis CNC,Custom,Mates ASM-200A knee
+THG-303,ASM-300,Galvanic Isolation,G10/GFRP Galvanic Barrier Sleeve (0.5 mm),composite_link,FR-4 / G10 Epoxy-Glass,2,2,4,8.5,34.0,CNC Turn,Custom,Breaks CFRP↔Al SCE corrosion!
+THG-304,ASM-300,Telescope Strut,"Aero-Oval Outer Tube (36×28, w=3.2)",composite_link,CFRP T700/Epoxy QI,1,2,2,148.0,296.0,Autoclave Wrap,Custom,SF_fatigue > 3.0 @ 10^7 cyc
+THG-305,ASM-300,Telescope Strut,"Keyed Inner Slider (3.5 mm wall, Y-axis Holes)",cnc_structural,Ti-6Al-4V Grade 5,1,2,2,246.0,492.0,CNC Mill + Turn,Custom,Sag 10^7 SF=2.36 / Cor 10^7 SF=3.61
+THG-306,ASM-300,Telescope Strut,Flush Side Cable Raceway Cover Plate,molded_shell,UL 94 V-0 PC/ABS,1,2,2,22.0,44.0,Injection Mold,Custom,Hides EtherCAT/48V trunk
+THG-307,ASM-300,Clamp Mechanism,Teal Anodized Split-Clamp Locking Collar,cnc_structural,Al 7075-T651 Teal Anod.,1,2,2,56.0,112.0,5-Axis CNC,Custom,Uniform friction clamp
+THG-308,ASM-300,Clamp Mechanism,Quick-Release Spring Detent Pin Ø6,safety_compliance,17-4PH H900 SS,1,2,2,24.0,48.0,COTS,JW Winco,Double-shear SF 27.4×
+THG-309,ASM-300,Clamp Mechanism,Ergonomic Cam-Lock Lever + Bushing,cnc_structural,Al 6061-T6 + Brass Bush,1,2,2,34.0,68.0,CNC Mill,Custom,Secondary tool-less lock
+THG-310,ASM-300,Ergonomic Cuff,"Contoured Thigh Cuff Shell (H=120, 200°) + ±15mm ICR Slider",molded_shell,PA12-CF30 (UL 94 V-0),1,2,2,225.0,450.0,Injection Mold,Custom,"p_cyc=17.1 kPa, p_pk=25.7 kPa"
+THG-311,ASM-300,Ergonomic Cuff,Breathable Skin-Contact Liner Pad,seal_elastomer,USP Class VI TPU + Silicone,1,2,2,74.0,148.0,Compression Mold,ISO 10993 Certified,Washable hygienic liner
+THG-312,ASM-300,Ergonomic Cuff,Boa-Style Ratchet Dial + Coated Lace,safety_compliance,PA + SS Wire,1,2,2,26.0,52.0,COTS,BOA / Li2,Uniform circumferential tension
+FST-T01,ASM-300,Fasteners,ISO 4762 M5×18 Gr 12.9 Pinch Bolt (Collar),iso_fastener,ISO 4762 Gr 12.9,2,2,4,4.1,16.4,Cold Forged,McMaster,Split collar clamping
+FST-T02,ASM-300,Fasteners,DIN 985 M5 Nylock Nut (Collar),iso_fastener,A4-80 + PA Insert,2,2,4,1.3,5.2,Cold Forged,MISUMI,Captive collar nut
+FST-T03,ASM-300,Fasteners,ISO 4762 M4×14 Gr 12.9 (Knee Clevis),iso_fastener,ISO 4762 Gr 12.9,6,2,12,2.1,25.2,Cold Forged,McMaster,PCD 68 interface
+FST-T04,ASM-300,Fasteners,ISO 2338 Dowel Pin Ø3×10 (Knee Locate),iso_fastener,100Cr6 Hardened,2,2,4,0.55,2.2,Ground,MISUMI,2× per lower clevis
+FST-T05,ASM-300,Fasteners,ISO 4762 M4×12 A4-80 (Thigh Cuff Boss),iso_fastener,ISO 4762 A4-80,4,2,8,1.9,15.2,Cold Forged,McMaster,4-bolt cuff bracket
+FST-T06,ASM-300,Fasteners,ISO 7380 M3×6 Button Head (Cable Cover),iso_fastener,A4 Stainless,6,2,12,0.48,5.76,Cold Forged,McMaster,Flush raceway cover
+FST-T07,ASM-300,Fasteners,Nord-Lock X4 Wedge Washer (M4),iso_fastener,DIN 25201,10,2,20,0.62,12.4,Stamped,Nord-Lock,Anti-vibration clevis/cuff
+FST-T08,ASM-300,Fasteners,DIN 125 M5 Washer Hardened,iso_fastener,300HV Steel,4,2,8,0.46,3.68,Stamped,MISUMI,Under collar bolt head
+SHK-401,ASM-400,Upper Clevis,CNC Knee-Mating Shank Clevis (PCD 52),cnc_structural,Al 7075-T651,1,2,2,108.0,216.0,5-Axis CNC,Custom,Low distal mass
+SHK-402,ASM-400,Lower Clevis,CNC Ankle Stirrup Clevis (PCD 42),cnc_structural,Al 7075-T651,1,2,2,82.0,164.0,5-Axis CNC,Custom,Mates ASM-200B ankle
+SHK-403,ASM-400,Galvanic Isolation,G10/GFRP Galvanic Barrier Sleeve (0.5 mm),composite_link,FR-4 / G10 Epoxy-Glass,2,2,4,6.8,27.2,CNC Turn,Custom,Zero CFRP↔Al direct contact
+SHK-404,ASM-400,Telescope Strut,"Oval Shank Outer Tube (32×25, w=3.0)",composite_link,CFRP T700/Epoxy QI,1,2,2,118.0,236.0,Autoclave Wrap,Custom,Minimal swing-leg inertia
+SHK-405,ASM-400,Telescope Strut,"Keyed Shank Inner Slider (3.5 mm wall, Y-axis Holes)",cnc_structural,Ti-6Al-4V Grade 5,1,2,2,217.0,434.0,CNC Mill + Turn,Custom,Sag 10^7 SF=1.97 / Cor 10^7 SF=3.22
+SHK-406,ASM-400,Clamp Mechanism,Teal Anodized Split-Clamp Collar + Cam,cnc_structural,Al 7075-T651 Teal Anod.,1,2,2,48.0,96.0,5-Axis CNC,Custom,Secondary friction clamp
+SHK-407,ASM-400,Clamp Mechanism,Quick-Release Spring Detent Pin Ø6,safety_compliance,17-4PH H900 SS,1,2,2,24.0,48.0,COTS,JW Winco,10 mm index pitch
+SHK-408,ASM-400,Tibia Cuff,"Contoured Tibia Cuff (H=115, 200°, 35mm CPN clr) + ±15mm ICR",molded_shell,PA12-CF30 (UL 94 V-0),1,2,2,185.0,370.0,Injection Mold,Custom,"p_cyc=19.5 kPa, p_pk=30.1 kPa"
+SHK-409,ASM-400,Tibia Cuff,Breathable Tibia Skin-Contact Pad,seal_elastomer,USP Class VI TPU + Silicone,1,2,2,56.0,112.0,Compression Mold,ISO 10993 Certified,Skin-contact compliant
+SHK-410,ASM-400,Cable Mgmt,Snap-In Internal Cable Clip (PA66),molded_shell,UL 94 V-0 PA66,4,2,8,1.8,14.4,Injection Mold,HellermannTyton,Zero external snagging
+FST-S01,ASM-400,Fasteners,ISO 4762 M5×16 Gr 12.9 (Knee Output),iso_fastener,ISO 4762 Gr 12.9,6,2,12,3.8,45.6,Cold Forged,McMaster,PCD 52 knee joint
+FST-S02,ASM-400,Fasteners,ISO 4762 M5×18 Gr 12.9 (Split Collar),iso_fastener,ISO 4762 Gr 12.9,2,2,4,4.1,16.4,Cold Forged,McMaster,Collar pinch clamp
+FST-S03,ASM-400,Fasteners,ISO 4762 M4×12 A4-80 (Tibia Cuff),iso_fastener,ISO 4762 A4-80,4,2,8,1.9,15.2,Cold Forged,McMaster,Cuff mounting
+FST-S04,ASM-400,Fasteners,ISO 2338 Dowel Pin Ø4×10 (Upper Locate),iso_fastener,100Cr6 Hardened,2,2,4,1.0,4.0,Ground,MISUMI,Zero slip locating pins
+FST-S05,ASM-400,Fasteners,Nord-Lock X5 Wedge Washer (M5),iso_fastener,DIN 25201,8,2,16,0.9,14.4,Stamped,Nord-Lock,Retains knee/collar bolts
+FST-S06,ASM-400,Fasteners,ISO 7380 M3×6 Button Head (Cable Clips),iso_fastener,A4 Stainless,4,2,8,0.48,3.84,Cold Forged,McMaster,Cable channel clips
+FT-501,ASM-500,Structure,CFRP T700 Leaf-Spring AFO Sole (275×100),composite_link,CFRP T700/Epoxy,1,2,2,138.0,276.0,Autoclave Cure,Custom,Energy return push-off
+FT-502,ASM-500,Structure,"Ti-6Al-4V Coronal-Safe L-Yoke & Clevis (11/12/12.5 mm, 2×M6 @28)",cnc_structural,Ti-6Al-4V Grade 5,1,2,2,295.0,590.0,5-Axis CNC,Custom,20° inv/ev 212.5 Nm SF ≥ 3.34
+FT-503,ASM-500,Structure,G10/GFRP Galvanic Shim Plate,composite_link,FR-4 / G10,2,2,4,4.2,16.8,Waterjet,Custom,Isolates sole from Ti/Al
+FT-504,ASM-500,GRF Sensing,Compact Shear-Beam Load-Cell Puck,electronics_em,17-4PH + Strain Gauge,4,2,8,18.0,144.0,COTS,TE / Futek Class,4-pt CoP & GRF sensing
+FT-505,ASM-500,GRF Sensing,Sealed FootGRF-4L Aluminum Pod + PCB,electronics_em,4L FR-4 + Al 6061 Pod,1,2,2,54.0,108.0,SMT + CNC,Custom EDA,"20 PDN caps, TC2030, IMU"
+FT-506,ASM-500,GRF Sensing,Rigid-Flex Sensor Strip to 4 Load Cells,electronics_em,Polyimide 2L Flex,1,2,2,6.4,12.8,Flex PCB,Custom,Eliminates wire fatigue
+FT-507,ASM-500,Outsole,Anti-Slip Molded Rubber Sole Tread,seal_elastomer,NBR/EPDM 65A,1,2,2,62.0,124.0,Compression Mold,Custom,Wet-floor hospital traction
+FT-508,ASM-500,Fasteners,ISO 10642 M4×10 CSK Gr 10.9 (Load Cells),iso_fastener,ISO 10642 Gr 10.9,8,2,16,1.3,20.8,Cold Forged,McMaster,Flush sole mounting
+FT-509,ASM-500,Fasteners,ISO 4762 M4×12 Gr 12.9 (Stirrup PCD 42),iso_fastener,ISO 4762 Gr 12.9,6,2,12,1.9,22.8,Cold Forged,McMaster,Mates ASM-200B ankle
+FT-510,ASM-500,Fasteners,ISO 2338 Dowel Pin Ø3×8 (Stirrup Locate),iso_fastener,100Cr6 Hardened,2,2,4,0.44,1.76,Ground,MISUMI,2× per ankle flange
+CRU-601,ASM-600,Smart Crutch,Carbon Crutch Telescoping Shaft,composite_link,CFRP T700,1,2,2,265.0,530.0,Pultruded,Custom,Instrumented user balance
+CRU-602,ASM-600,Smart Crutch,Ergonomic Molded Handle + CrutchUI-2L PCB,electronics_em,UL 94 V-0 PC/ABS + 2L PCB,1,2,2,92.0,184.0,Injection Mold,Custom,"5 PDN caps, ESD, OLED/buttons"
+CRU-603,ASM-600,Smart Crutch,Rubber Anti-Slip Crutch Tip Ø22,seal_elastomer,EPDM 70A,1,2,2,48.0,96.0,Molded,COTS,High-friction floor contact
+HRN-604,ASM-600,Internal Harness,High-Flex Silicone 48V + EtherCAT Trunk,electronics_em,Silicone Shielded 200°C,12,1,12,34.0,408.0,Harness Cut/Crimp,Igus Chainflex,Through-bore ≥8× OD bend
+HRN-605,ASM-600,Internal Harness,IP67 Braided Cable Gland PG7/M12,seal_elastomer,PA66 + EPDM,12,1,12,6.2,74.4,COTS,Lapp Skintop,Strain relief at joint entry
+HRN-606,ASM-600,Internal Harness,Shielded Ferrule / Heat-Shrink Boot Kit,electronics_em,Sn-Cu + Dual-Wall PO,48,1,48,0.6,28.8,COTS,TE / Panduit,EMI 360° shield termination
+HRN-607,ASM-600,Internal Harness,Captive Tie-Mount & Spiral Wrap Clips,molded_shell,UL 94 V-0 PA66,32,1,32,0.85,27.2,Injection Mold,Panduit,Internal harness dressing
+FST-M01,ASM-600,Maintenance Kit,Spare ISO 4762 M3/M4/M5 Captive Fastener Pack,iso_fastener,Gr 12.9 & A4-80 Assort.,24,1,24,2.2,52.8,Kitted,McMaster,Field clinical service pack
+FST-M02,ASM-600,Maintenance Kit,Spare Nord-Lock X3/X4/X5 Washer Assort.,iso_fastener,DIN 25201,24,1,24,0.65,15.6,Kitted,Nord-Lock,Single-use/critical swap
+QDD-232,ASM-200A,Shims & Seals,Bearing Preload Shim Ø78×Ø84×0.1,iso_fastener,304 Stainless Foil,4,6,24,0.45,10.8,Laser Cut,MISUMI,Axial stack-up tuning
+QDD-233,ASM-200A,Fasteners,ISO 4762 M3×8 Gr 12.9 (Stator Clamp),iso_fastener,ISO 4762 Gr 12.9,6,6,36,0.78,28.08,Cold Forged,McMaster,Clamps stator core
+QDD-234,ASM-200A,Fasteners,Nord-Lock X3 Wedge Washer (M3),iso_fastener,DIN 25201,6,6,36,0.42,15.12,Stamped,Nord-Lock,Stator vibration lock
+QDD-235,ASM-200A,Shims & Seals,Encoder Dust Shield Seal Ø30×Ø42×1.0,seal_elastomer,PTFE / FKM,2,6,12,0.9,10.8,Stamped,Trelleborg,Protects optical/mag disc
+QDD-236,ASM-200A,Cable Mgmt,Through-Bore Silicone Grommet Ø26,seal_elastomer,Silicone 50A,2,6,12,1.8,21.6,Molded,Heyco,Chafe-free hollow shaft wire
+QDC-259,ASM-200B,Fasteners,M2.5×4 Brass Standoff (Compact PCB),iso_fastener,Brass Nickel,4,6,24,0.95,22.8,Turned,Keystone,Compact driver standoffs
+QDC-260,ASM-200B,Fasteners,ISO 7380 M2.5×6 Button Head (Compact PCB),iso_fastener,A4 Stainless,4,6,24,0.42,10.08,Cold Forged,McMaster,Secures compact PCB
+QDC-261,ASM-200B,Fasteners,DIN 471 External Snap Ring 24 mm,iso_fastener,65Mn Spring Steel,2,6,12,1.3,15.6,Stamped,MISUMI,Compact rotor lock
+QDC-262,ASM-200B,Shims & Seals,Through-Bore Silicone Grommet Ø22,seal_elastomer,Silicone 50A,2,6,12,1.4,16.8,Molded,Heyco,Wire chafe guard
+PEL-121,ASM-100,Fasteners,ISO 4762 M4×10 Gr 12.9 (Battery Latch),iso_fastener,ISO 4762 Gr 12.9,8,1,8,1.7,13.6,Cold Forged,McMaster,Quick-swap latch rails
+PEL-122,ASM-100,Fasteners,Nord-Lock X4 Wedge Washer (M4),iso_fastener,DIN 25201,8,1,8,0.62,4.96,Stamped,Nord-Lock,Latch retention
+PEL-123,ASM-100,Fasteners,Captive Quarter-Turn Cam Fastener,iso_fastener,316 SS / Spring,4,1,4,4.8,19.2,COTS,Southco,Tool-less service lid
+PEL-124,ASM-100,Cable Mgmt,Adhesive Cable Anchor Tie Base,molded_shell,UL 94 V-0 PA66,16,1,16,0.7,11.2,COTS,Panduit,Internal harness dress
+FST-T09,ASM-300,Fasteners,DIN 985 M4 Nylock Nut (Cuff Clamp),iso_fastener,A4-80 + PA,4,2,8,0.9,7.2,Cold Forged,MISUMI,Vibration proof cuff
+FST-S07,ASM-400,Fasteners,DIN 985 M5 Nylock Nut (Collar),iso_fastener,A4-80 + PA,2,2,4,1.3,5.2,Cold Forged,MISUMI,Collar pinch lock
+FT-511,ASM-500,Fasteners,Nord-Lock X4 Wedge Washer (M4),iso_fastener,DIN 25201,14,2,28,0.62,17.36,Stamped,Nord-Lock,Load-cell + stirrup lock

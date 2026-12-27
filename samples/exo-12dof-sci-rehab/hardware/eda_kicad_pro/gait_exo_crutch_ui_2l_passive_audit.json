@@ -1,0 +1,34 @@
+{
+  "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_crutch_ui_2l.kicad_pcb",
+  "profile": "crutch_ui_2l",
+  "all_checks_ok": true,
+  "counts": {
+    "total_footprints": 54,
+    "resistors": 17,
+    "capacitors": 12,
+    "mosfets": 0,
+    "fuses": 3,
+    "ferrites": 0,
+    "tvs_esd": 6,
+    "bulk_caps": 1,
+    "switches": 4,
+    "leds": 3
+  },
+  "checks": {
+    "no_floating_ctrl_nets": true,
+    "no_single_pad_signal_nets": true,
+    "no_overvoltage_ldo_on_48v": true,
+    "has_dedicated_swd_and_boot0": true,
+    "led_series_current_limit_no_mcu_short": true,
+    "buttons_have_series_r_and_esd": true,
+    "switches_ge_4": true,
+    "debounce_caps_ge_4": true,
+    "resistors_ge_8": true,
+    "leds_ge_3": true,
+    "esd_tvs_ge_4": true,
+    "local_3v3_ldo_and_tvs": true,
+    "local_mcu_and_rs485_phy": true
+  },
+  "failed_checks": [],
+  "details": {}
+}

@@ -1,0 +1,17 @@
+{
+  "package_name": "gait_exo_ros2_control",
+  "missing_files": [],
+  "checks": {
+    "files_present": true,
+    "xml_package.xml": true,
+    "xml_gait_exo_plugins.xml": true,
+    "xml_urdf/gait_exo.ros2_control.xacro": true,
+    "joint_parity_ok": true,
+    "update_rate_1000_ok": true,
+    "launch_ast_ok": true,
+    "gazebo_launch_ast_ok": true,
+    "sdf_1khz_ok": true,
+    "cpp20_core_compile_and_run_ok": true
+  },
+  "all_ok": true
+}

@@ -1,0 +1,65 @@
+{
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.1,
+        "min_track_width": 0.13,
+        "min_via_diameter": 0.35,
+        "min_via_annular_width": 0.08,
+        "min_through_hole_diameter": 0.15
+      }
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "bus_width": 12,
+        "clearance": 0.1,
+        "diff_pair_gap": 0.15,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.15,
+        "line_style": 0,
+        "microvia_diameter": 0.25,
+        "microvia_drill": 0.1,
+        "name": "Default",
+        "pcb_color": "rgba(0,0,0,0.000)",
+        "schematic_color": "rgba(0,0,0,0.000)",
+        "track_width": 0.15,
+        "via_diameter": 0.35,
+        "via_drill": 0.15,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.16,
+        "diff_pair_gap": 0.15,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.15,
+        "line_style": 0,
+        "microvia_diameter": 0.25,
+        "microvia_drill": 0.1,
+        "name": "Power",
+        "pcb_color": "rgba(0,0,0,0.000)",
+        "schematic_color": "rgba(0,0,0,0.000)",
+        "track_width": 0.45,
+        "via_diameter": 0.5,
+        "via_drill": 0.25,
+        "wire_width": 6
+      }
+    ],
+    "meta": {
+      "version": 3
+    },
+    "netclass_assignments": {
+      "CELL_POS": "Power",
+      "PACK_FUSED": "Power",
+      "FET_MID": "Power",
+      "VBAT_OUT": "Power",
+      "SHUNT_P": "Power"
+    }
+  },
+  "meta": {
+    "filename": "gaitlite_bms_6s_4l.kicad_pro",
+    "version": 1
+  }
+}

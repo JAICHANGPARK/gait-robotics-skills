@@ -1,0 +1,61 @@
+{
+  "protocol_id": "HIL-COMPLETE_SCI_12DOF-V1",
+  "standard_basis": [
+    "IEC 80601-2-78:2019+AMD1:2024",
+    "IEC 60601-1 Table 24",
+    "ASME V&V 40-2018"
+  ],
+  "nominal_bus_v": 48.0,
+  "regen_clamp_v": 54.0,
+  "tests": [
+    {
+      "id": "HIL-01",
+      "name": "torque_tracking_rmse",
+      "metric": "torque_rmse_pct",
+      "limit": "<= 5.0%"
+    },
+    {
+      "id": "HIL-02",
+      "name": "phase_current_rmse",
+      "metric": "current_rmse_pct",
+      "limit": "<= 5.0%"
+    },
+    {
+      "id": "HIL-03",
+      "name": "bus_voltage_sag_err",
+      "metric": "vbus_max_err_pct",
+      "limit": "<= 3.0%"
+    },
+    {
+      "id": "HIL-04",
+      "name": "estop_sto_cut_latency_ms",
+      "metric": "estop_latency_ms",
+      "limit": "<= 5.0 ms"
+    },
+    {
+      "id": "HIL-05",
+      "name": "thermal_soak_60min_skin_c",
+      "metric": "skin_temp_c",
+      "limit": "<= 41.0 C"
+    },
+    {
+      "id": "HIL-06",
+      "name": "regen_clamp_bus_v",
+      "metric": "regen_peak_v",
+      "limit": "<= 54.0 V"
+    },
+    {
+      "id": "HIL-07",
+      "name": "comm_bus_ber",
+      "metric": "packet_loss_count",
+      "limit": "== 0"
+    },
+    {
+      "id": "HIL-08",
+      "name": "fatigue_coupon_cycles",
+      "metric": "cycles_survived",
+      "limit": ">= 1,000,000"
+    }
+  ],
+  "disclaimer": "Physical bench testing must be executed on calibrated dynamometer hardware before any human trial."
+}

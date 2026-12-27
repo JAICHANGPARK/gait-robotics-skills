@@ -1,0 +1,61 @@
+{
+  "schema": "heavy_sci_100kg_master_bom_v2",
+  "revision": "v2.0-reconciled-lightweight",
+  "patient_target": {
+    "mass_kg": 100.0,
+    "height_m": 1.8,
+    "impairment": "complete_sci",
+    "dof": 12
+  },
+  "canonical_battery_pack": {
+    "chemistry": "lifepo4_32700",
+    "config": "15S4P",
+    "v_nom_v": 48.0,
+    "v_max_v": 54.8,
+    "capacity_ah": 24.0,
+    "main_fuse_a": 15,
+    "precharge_ohm": 20.0,
+    "branch_efuse_brake_a": 5,
+    "cert_required": [
+      "IEC 62133-2",
+      "UN 38.3"
+    ]
+  },
+  "structural_materials": {
+    "thigh_link": {
+      "material": "CFRP T700/Epoxy (QI)",
+      "mass_g_per_link": 167.0,
+      "sf_static": 4.23,
+      "sf_fatigue_1e7": 3.07
+    },
+    "shank_link": {
+      "material": "CFRP T700/Epoxy (QI)",
+      "mass_g_per_link": 126.7,
+      "sf_static": 3.6,
+      "sf_fatigue_1e7": 2.61
+    },
+    "joint_housing_and_hard_stops": {
+      "material": "Ti-6Al-4V (Grade 5)",
+      "mass_g_per_joint": 248.9,
+      "sf_static": 7.85,
+      "sf_fatigue_1e7": 5.12
+    },
+    "galvanic_barrier": "0.3 mm GFRP barrier ply + epoxy primer + wet-installed Ti-6Al-4V inserts (no bare CFRP-Al contact)",
+    "fasteners": "ISO 4762 Grade 12.9 alloy steel / Ti-6Al-4V + Nord-Lock washers + Loctite 243",
+    "outer_enclosure": "UL 94 V-0 PC/ABS + IP54 silicone perimeter gaskets",
+    "patient_cuffs": "Medical platinum-cured silicone / USP Class VI TPU / breathable liner (ISO 10993-5/-10/-23 pending)"
+  },
+  "power_electronics_and_packaging": {
+    "primary_fet_weight_priority": "EPC2302 100 V eGaN (3x5 mm QFN, 3.00 W/6-FET, Qrr=0 W, 19.5 g est. heatsink)",
+    "backup_fet_emc_priority": "Infineon OptiMOS 6 100 V Si (SuperSO8/TOLT, 6.61 W/6-FET, low EMC risk)",
+    "motor_architecture": "Hollow-shaft frameless BLDC + hollow-bore harmonic drive (100% internal silicone cable routing)",
+    "distal_sensor_pcb": "Rigid-Flex foot/ankle IMU + FSR strip",
+    "passives_grade": "AEC-Q100 MCU/gate drivers, AEC-Q200 X7R/C0G MLCCs (>= 2x V_rated), <= 50 ppm/C Kelvin shunts"
+  },
+  "harness_and_cables": {
+    "trunk_W1": "AWG 10 UL 3135 200 C silicone + UL 94 V-0 PET sleeve + XT90 keyed",
+    "leg_power_W2_W3": "AWG 14 UL 3135 200 C silicone + UL 94 V-0 PET sleeve",
+    "brake_W4_W5": "AWG 18 UL 3135 200 C silicone + 5 A local eFuse + UL 94 V-0 PET sleeve",
+    "bus_and_sensors_W6_W9": "PUR drag-chain shielded twisted pair (igus chainflex / VW-1)"
+  }
+}

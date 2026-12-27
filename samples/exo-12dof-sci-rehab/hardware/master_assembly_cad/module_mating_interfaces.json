@@ -1,0 +1,89 @@
+{
+  "interfaces": [
+    {
+      "interface_id": "MAT-01",
+      "module_a": "ASM-100 (Pelvis Arm)",
+      "module_b": "ASM-200A (Hip QDD)",
+      "bolt_circle_pcd_mm": 68.0,
+      "bolt_size": "M5",
+      "bolt_count": 6,
+      "dowel_pin_spec": "ISO 2338 Ø4×12",
+      "dowel_count": 2,
+      "fit_class": "ISO 286 H7/p6",
+      "galvanic_barrier": "Al-to-Al anodized + wet film",
+      "seal_spec": "EPDM gasket face",
+      "pass_a_matches_b": true
+    },
+    {
+      "interface_id": "MAT-02",
+      "module_a": "ASM-200A (Hip Output)",
+      "module_b": "ASM-300 (Thigh Upper Clevis)",
+      "bolt_circle_pcd_mm": 52.0,
+      "bolt_size": "M5",
+      "bolt_count": 6,
+      "dowel_pin_spec": "ISO 2338 Ø4×10",
+      "dowel_count": 2,
+      "fit_class": "ISO 286 H7/g6",
+      "galvanic_barrier": "Al-to-Al (GFRP @ CFRP tube)",
+      "seal_spec": "NBR lip seal Ø78",
+      "pass_a_matches_b": true
+    },
+    {
+      "interface_id": "MAT-03",
+      "module_a": "ASM-300 (Thigh Lower Clevis)",
+      "module_b": "ASM-200A (Knee Housing)",
+      "bolt_circle_pcd_mm": 68.0,
+      "bolt_size": "M4",
+      "bolt_count": 6,
+      "dowel_pin_spec": "ISO 2338 Ø3×10",
+      "dowel_count": 2,
+      "fit_class": "ISO 286 H7/g6",
+      "galvanic_barrier": "G10/GFRP 0.5 mm sleeve",
+      "seal_spec": "Through-bore grommet Ø26",
+      "pass_a_matches_b": true
+    },
+    {
+      "interface_id": "MAT-04",
+      "module_a": "ASM-200A (Knee Output)",
+      "module_b": "ASM-400 (Shank Upper Clevis)",
+      "bolt_circle_pcd_mm": 52.0,
+      "bolt_size": "M5",
+      "bolt_count": 6,
+      "dowel_pin_spec": "ISO 2338 Ø4×10",
+      "dowel_count": 2,
+      "fit_class": "ISO 286 H7/g6",
+      "galvanic_barrier": "Al-to-Al (GFRP @ CFRP tube)",
+      "seal_spec": "NBR lip seal Ø78",
+      "pass_a_matches_b": true
+    },
+    {
+      "interface_id": "MAT-05",
+      "module_a": "ASM-400 (Shank Lower Clevis)",
+      "module_b": "ASM-200B (Ankle Housing)",
+      "bolt_circle_pcd_mm": 42.0,
+      "bolt_size": "M4",
+      "bolt_count": 6,
+      "dowel_pin_spec": "ISO 2338 Ø3×8",
+      "dowel_count": 2,
+      "fit_class": "ISO 286 H7/g6",
+      "galvanic_barrier": "G10/GFRP 0.5 mm sleeve",
+      "seal_spec": "Through-bore grommet Ø22",
+      "pass_a_matches_b": true
+    },
+    {
+      "interface_id": "MAT-06",
+      "module_a": "ASM-200B (Ankle Output)",
+      "module_b": "ASM-500 (Foot Stirrup)",
+      "bolt_circle_pcd_mm": 42.0,
+      "bolt_size": "M4",
+      "bolt_count": 6,
+      "dowel_pin_spec": "ISO 2338 Ø3×8",
+      "dowel_count": 2,
+      "fit_class": "ISO 286 H7/g6",
+      "galvanic_barrier": "Ti-6Al-4V / GFRP shim",
+      "seal_spec": "IP54 Foot pod seal",
+      "pass_a_matches_b": true
+    }
+  ],
+  "all_ok": true
+}

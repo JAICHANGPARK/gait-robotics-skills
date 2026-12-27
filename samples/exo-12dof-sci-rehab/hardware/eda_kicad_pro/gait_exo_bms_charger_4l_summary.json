@@ -1,0 +1,19 @@
+{
+  "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_bms_charger_4l.kicad_pcb",
+  "width_mm": 124.0,
+  "height_mm": 76.0,
+  "copper_layers": 4,
+  "footprints": 137,
+  "nets": 109,
+  "tracks": 1283,
+  "vias": 181,
+  "zones": 9,
+  "drc": {
+    "errors": 0,
+    "warnings": 207,
+    "unconnected": 0,
+    "sample_errors": [],
+    "sample_unc": []
+  },
+  "passed": true
+}

@@ -1,0 +1,70 @@
+{
+  "inputs": {
+    "waist_circumference_cm": 84.0,
+    "thigh_circumference_cm": 52.0,
+    "thigh_length_cm": 41.0,
+    "robot_mass_kg": 1.88,
+    "peak_hip_torque_nm": 20.0,
+    "thigh_lever_arm_m": 0.28,
+    "waist_belt_width_mm": 38.0,
+    "thigh_strap_width_mm": 32.0
+  },
+  "fit_ranges_cm": {
+    "waist_cm": [
+      68.0,
+      118.0
+    ],
+    "thigh_cm": [
+      38.0,
+      66.0
+    ],
+    "thigh_length_cm": [
+      35.0,
+      47.0
+    ]
+  },
+  "waist_fit_ok": true,
+  "thigh_fit_ok": true,
+  "thigh_length_fit_ok": true,
+  "waist_wing_width_mm": 300.0,
+  "waist_webbing_tail_per_side_mm": 235.0,
+  "waist_vertical_load_n": 46.11,
+  "waist_hoop_tension_n": 16.31,
+  "waist_contact_pressure_kpa": 3.21,
+  "waist_webbing_sf": 122.65,
+  "waist_buckle_sf": 21.46,
+  "thigh_slider_offset_mm": 30.0,
+  "thigh_strap_tail_mm": 230.0,
+  "thigh_tangential_force_n": 71.43,
+  "thigh_paddle_pressure_kpa": 10.5,
+  "thigh_wrap_strap_tension_n": 35.71,
+  "thigh_webbing_sf": 56.0,
+  "thigh_buckle_sf": 9.8,
+  "donning_time_est_s": 20.0,
+  "donning_breakdown_s": {
+    "waist_fidlock_s": 4.0,
+    "waist_dual_ladderlock_s": 4.0,
+    "thigh_lr_mag_buckles_s": 6.0,
+    "thigh_lr_velcro_cinch_s": 6.0
+  },
+  "limits": {
+    "waist_continuous_pressure_limit_kpa": 8.0,
+    "thigh_burst_pressure_limit_kpa": 35.0,
+    "webbing_min_sf": 10.0,
+    "mag_buckle_min_sf": 4.0,
+    "donning_time_limit_s": 25.0,
+    "waist_tail_min_mm": 110.0
+  },
+  "checks": {
+    "waist_fit_ok": true,
+    "thigh_fit_ok": true,
+    "thigh_length_fit_ok": true,
+    "waist_tail_ok": true,
+    "waist_pressure_ok": true,
+    "thigh_pressure_ok": true,
+    "webbing_sf_ok": true,
+    "buckle_sf_ok": true,
+    "donning_ok": true
+  },
+  "all_checks_ok": true
+}

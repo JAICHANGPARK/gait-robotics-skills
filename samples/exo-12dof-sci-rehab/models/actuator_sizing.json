@@ -1,0 +1,80 @@
+{
+  "incomplete_qdd": {
+    "actuator": {
+      "joint_name": "hip_pitch_incomplete",
+      "motor_name": "QDD-Outrunner-90mm",
+      "topology": "qdd",
+      "gear_ratio": 9.0,
+      "motor_constant_nm_sqrt_w": 0.2985,
+      "actuator_mass_kg": 0.8,
+      "required_motor_peak_torque_nm": 3.704,
+      "required_motor_rms_torque_nm": 1.235,
+      "required_i_peak_a": 26.455,
+      "required_i_rms_a": 8.818,
+      "peak_motor_rpm": 300.8,
+      "required_v_peak_v": 10.23,
+      "reflected_inertia_kg_m2": 0.00486,
+      "copper_loss_cont_w": 17.11,
+      "copper_loss_peak_w": 153.97,
+      "torque_safety_factor": 1.21,
+      "speed_margin_ratio": 11.64,
+      "torque_ok": true,
+      "continuous_thermal_ok": true,
+      "voltage_ok": true,
+      "speed_ok": true,
+      "all_ok": true
+    },
+    "battery_2h": {
+      "v_bus_v": 48.0,
+      "duration_hours": 2.0,
+      "required_energy_wh": 387.33,
+      "required_capacity_ah": 8.07,
+      "estimated_pack_mass_kg": 2.15
+    },
+    "augmentation_factor_rigid": {
+      "delivered_pos_power_w": 15.2,
+      "metabolic_benefit_w": 37.07,
+      "mass_penalty_w": 9.56,
+      "augmentation_factor_w": 27.51
+    },
+    "augmentation_factor_soft_exosuit": {
+      "delivered_pos_power_w": 12.0,
+      "metabolic_benefit_w": 29.27,
+      "mass_penalty_w": 10.38,
+      "augmentation_factor_w": 18.89
+    }
+  },
+  "complete_sci_harmonic": {
+    "actuator": {
+      "joint_name": "hip_pitch_complete_sci",
+      "motor_name": "Frameless-BLDC-68mm",
+      "topology": "harmonic",
+      "gear_ratio": 60.0,
+      "motor_constant_nm_sqrt_w": 0.2593,
+      "actuator_mass_kg": 1.13,
+      "required_motor_peak_torque_nm": 1.458,
+      "required_motor_rms_torque_nm": 0.521,
+      "required_i_peak_a": 13.258,
+      "required_i_rms_a": 4.735,
+      "peak_motor_rpm": 1718.9,
+      "required_v_peak_v": 22.19,
+      "reflected_inertia_kg_m2": 0.162,
+      "copper_loss_cont_w": 4.04,
+      "copper_loss_peak_w": 31.64,
+      "torque_safety_factor": 1.66,
+      "speed_margin_ratio": 2.91,
+      "torque_ok": true,
+      "continuous_thermal_ok": true,
+      "voltage_ok": true,
+      "speed_ok": true,
+      "all_ok": true
+    },
+    "battery_2h": {
+      "v_bus_v": 48.0,
+      "duration_hours": 2.0,
+      "required_energy_wh": 447.67,
+      "required_capacity_ah": 9.33,
+      "estimated_pack_mass_kg": 2.49
+    }
+  }
+}

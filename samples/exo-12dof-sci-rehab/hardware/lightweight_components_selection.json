@@ -1,0 +1,177 @@
+{
+  "schema": "gait_robot_lightweight_components_v1",
+  "profile": "complete_sci_12dof",
+  "power_stage": {
+    "inputs": {
+      "v_bus_v": 48.0,
+      "v_clamp_v": 56.0,
+      "v_ds_min_required_v": 84.0,
+      "i_rms_a": 18.0,
+      "f_sw_khz": 40.0,
+      "prioritize_weight": true
+    },
+    "recommended_fet": {
+      "fet_key": "epc2302_gan_qfn",
+      "name": "EPC2302 (100 V eGaN, 3x5 mm QFN)",
+      "tech": "eGaN",
+      "v_ds_v": 100.0,
+      "vds_derating_ok": true,
+      "p_cond_w": 2.414,
+      "p_sw_w": 0.56,
+      "p_gate_w": 0.022,
+      "p_qrr_w": 0.0,
+      "p_total_6fet_w": 2.996,
+      "dead_time_ns": 20,
+      "area_6fet_mm2": 90.0,
+      "est_heatsink_mass_g": 19.5,
+      "emc_difficulty": "medium-high (strict Kelvin gate loop required)",
+      "sourcing": "DigiKey / Mouser / EPC"
+    },
+    "comparison": [
+      {
+        "fet_key": "epc2302_gan_qfn",
+        "name": "EPC2302 (100 V eGaN, 3x5 mm QFN)",
+        "tech": "eGaN",
+        "v_ds_v": 100.0,
+        "vds_derating_ok": true,
+        "p_cond_w": 2.414,
+        "p_sw_w": 0.56,
+        "p_gate_w": 0.022,
+        "p_qrr_w": 0.0,
+        "p_total_6fet_w": 2.996,
+        "dead_time_ns": 20,
+        "area_6fet_mm2": 90.0,
+        "est_heatsink_mass_g": 19.5,
+        "emc_difficulty": "medium-high (strict Kelvin gate loop required)",
+        "sourcing": "DigiKey / Mouser / EPC"
+      },
+      {
+        "fet_key": "epc2218_gan_lga",
+        "name": "EPC2218 (100 V eGaN, Chip-Scale LGA)",
+        "tech": "eGaN",
+        "v_ds_v": 100.0,
+        "vds_derating_ok": true,
+        "p_cond_w": 4.292,
+        "p_sw_w": 0.513,
+        "p_gate_w": 0.014,
+        "p_qrr_w": 0.0,
+        "p_total_6fet_w": 4.82,
+        "dead_time_ns": 20,
+        "area_6fet_mm2": 40.8,
+        "est_heatsink_mass_g": 31.3,
+        "emc_difficulty": "high (fine-pitch LGA SMT + strict layout)",
+        "sourcing": "DigiKey / Mouser / EPC"
+      },
+      {
+        "fet_key": "infineon_optimos6_100v",
+        "name": "Infineon OptiMOS 6 100 V (SuperSO8/TOLT Si)",
+        "tech": "Si_MOSFET",
+        "v_ds_v": 100.0,
+        "vds_derating_ok": true,
+        "p_cond_w": 4.068,
+        "p_sw_w": 2.053,
+        "p_gate_w": 0.115,
+        "p_qrr_w": 0.374,
+        "p_total_6fet_w": 6.61,
+        "dead_time_ns": 180,
+        "area_6fet_mm2": 180.0,
+        "est_heatsink_mass_g": 52.9,
+        "emc_difficulty": "low (rugged, easy 4/6-layer EMC pass)",
+        "sourcing": "DigiKey / Mouser / Infineon"
+      },
+      {
+        "fet_key": "ti_nexfet_100v",
+        "name": "TI NexFET 100 V (SON 5x6 Si)",
+        "tech": "Si_MOSFET",
+        "v_ds_v": 100.0,
+        "vds_derating_ok": true,
+        "p_cond_w": 4.761,
+        "p_sw_w": 2.239,
+        "p_gate_w": 0.108,
+        "p_qrr_w": 0.346,
+        "p_total_6fet_w": 7.454,
+        "dead_time_ns": 180,
+        "area_6fet_mm2": 180.0,
+        "est_heatsink_mass_g": 59.6,
+        "emc_difficulty": "low (good second-source equivalent)",
+        "sourcing": "DigiKey / Mouser / TI"
+      },
+      {
+        "fet_key": "legacy_to220_si",
+        "name": "Legacy TO-220 100 V Si MOSFET (Anti-pattern)",
+        "tech": "Si_TO220",
+        "v_ds_v": 100.0,
+        "vds_derating_ok": true,
+        "p_cond_w": 13.219,
+        "p_sw_w": 4.199,
+        "p_gate_w": 0.228,
+        "p_qrr_w": 0.806,
+        "p_total_6fet_w": 18.453,
+        "dead_time_ns": 300,
+        "area_6fet_mm2": 900.0,
+        "est_heatsink_mass_g": 221.4,
+        "emc_difficulty": "low (but bulky & heavy heatsink)",
+        "sourcing": "Legacy distributors"
+      }
+    ]
+  },
+  "clean_packaging_architecture": {
+    "motor_and_gearbox": "Hollow-shaft frameless BLDC + hollow-bore harmonic drive (through-bore silicone cable routing)",
+    "joint_driver_pcb": "6-layer annular ring PCB tucked behind motor stator (3 oz Cu or GaN ultra-compact)",
+    "distal_sensor_pcb": "Rigid-Flex ankle/foot IMU + FSR strip (eliminates bulky wire-to-board headers)",
+    "wiring_aesthetic": "100% internal joint-bore high-flex silicone harness (>= 8x OD bend radius, 3-zone EMI)",
+    "outer_enclosure": "UL 94 V-0 PC/ABS or CF-PEEK snap/gasket shrouds with IP54 perimeter silicone seal",
+    "patient_interface": "Medical platinum silicone / USP Class VI TPU / breathable liner (ISO 10993-5/-10/-23)",
+    "battery_chemistry_choice": "LiFePO4 32700 (IEC 62133-2) — superior thermal stability for clinical SCI (or 21700 NMC if ultra-light priority)",
+    "passives_and_mcus": "AEC-Q100 MCU/gate drivers, AEC-Q200 X7R/C0G MLCCs (>= 2x V_rated), <= 50 ppm/C Kelvin shunts"
+  },
+  "sourcing_hubs": {
+    "electronics": [
+      {
+        "name": "DigiKey",
+        "url": "https://www.digikey.com/",
+        "use": "Active stock, PDF datasheets, AEC-Q100 filters"
+      },
+      {
+        "name": "Mouser",
+        "url": "https://www.mouser.com/",
+        "use": "Second-source verification & automotive/medical ICs"
+      },
+      {
+        "name": "Octopart",
+        "url": "https://octopart.com/",
+        "use": "Cross-distributor pricing, lifecycle & ECAD symbols"
+      },
+      {
+        "name": "LCSC",
+        "url": "https://www.lcsc.com/",
+        "use": "Cost-optimized prototyping & PCBA stocking"
+      }
+    ],
+    "mechanical_and_materials": [
+      {
+        "name": "MISUMI",
+        "url": "https://www.misumi-ec.com/",
+        "use": "Al 7075, Ti-6Al-4V, bearings, precision shafts & STEP CAD"
+      },
+      {
+        "name": "McMaster-Carr",
+        "url": "https://www.mcmaster.com/",
+        "use": "ISO 4762 Grade 12.9 bolts, Nord-Lock, IP54 O-rings, GFRP barrier sheets"
+      },
+      {
+        "name": "igus",
+        "url": "https://www.igus.com/",
+        "use": "Lubrication-free silent drylin bushings & chainflex cables"
+      }
+    ]
+  },
+  "datasheet_verification_checklist": [
+    "Confirm lifecycle status is ACTIVE (avoid NRND / Last-Time-Buy / Obsolete parts).",
+    "Verify V_DS >= 1.5 x V_clamp and use hot R_DS(on) at T_j = 100–125 C (not 25 C headline).",
+    "Verify MLCC DC-bias curve with >= 2x voltage derating (X7R/C0G AEC-Q200).",
+    "Confirm Kelvin shunt continuous power <= 50% of rated wattage and TCR <= 50 ppm/C.",
+    "Archive supplier certificates: UL 94 V-0 yellow card, EN 10204 3.1 mill cert, ISO 10993 cuffs, RoHS/REACH.",
+    "Record MPN, lot code, and pin-compatible second source for ISO 13485 / DHF traceability."
+  ]
+}

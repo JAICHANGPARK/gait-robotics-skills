@@ -1,0 +1,1032 @@
+{
+  "gaitlite": {
+    "solid_count": 205,
+    "stls": [
+      {
+        "index": 0,
+        "label": "LW_101_ISO10993_Lumbar_Pad",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_0.stl"
+      },
+      {
+        "index": 1,
+        "label": "LW_102_CNC_Al7075_Spine_Arch",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_1.stl"
+      },
+      {
+        "index": 2,
+        "label": "LW_103_GaitLite_4L_Mainboard_PCB",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_2.stl"
+      },
+      {
+        "index": 3,
+        "label": "FST_LW_PCB_M25_LB",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_3.stl"
+      },
+      {
+        "index": 4,
+        "label": "FST_LW_PCB_M25_LT",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_4.stl"
+      },
+      {
+        "index": 5,
+        "label": "FST_LW_PCB_M25_RB",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_5.stl"
+      },
+      {
+        "index": 6,
+        "label": "FST_LW_PCB_M25_RT",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_6.stl"
+      },
+      {
+        "index": 7,
+        "label": "LW_103_STM32G474_FOC",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_7.stl"
+      },
+      {
+        "index": 8,
+        "label": "LW_103_DRV8316_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_8.stl"
+      },
+      {
+        "index": 9,
+        "label": "LW_103_DRV8316_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_9.stl"
+      },
+      {
+        "index": 10,
+        "label": "LW_103_nRF54L15_BLE6",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_10.stl"
+      },
+      {
+        "index": 11,
+        "label": "LW_103_BQ25792_USBC",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_11.stl"
+      },
+      {
+        "index": 12,
+        "label": "LW_104_PCABS_Rear_Clamshell",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_12.stl"
+      },
+      {
+        "index": 13,
+        "label": "LW_104B_IP54_ORing",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_13.stl"
+      },
+      {
+        "index": 14,
+        "label": "FST_LW_Shell_M3_LB",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_14.stl"
+      },
+      {
+        "index": 15,
+        "label": "FST_LW_Shell_M3_LT",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_15.stl"
+      },
+      {
+        "index": 16,
+        "label": "FST_LW_Shell_M3_RB",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_16.stl"
+      },
+      {
+        "index": 17,
+        "label": "FST_LW_Shell_M3_RT",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_17.stl"
+      },
+      {
+        "index": 18,
+        "label": "LW_105_BLE6_RF_Window",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_18.stl"
+      },
+      {
+        "index": 19,
+        "label": "LW_106_Cyan_LED_Ring",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_19.stl"
+      },
+      {
+        "index": 20,
+        "label": "LW_107_Knurled_Mode_Dial",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_20.stl"
+      },
+      {
+        "index": 21,
+        "label": "LW_108_Battery_21V6_Cassette",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_21.stl"
+      },
+      {
+        "index": 22,
+        "label": "LW_108B_Pogo_Power_Dock",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_22.stl"
+      },
+      {
+        "index": 23,
+        "label": "LW_109_Spring_Latch",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_23.stl"
+      },
+      {
+        "index": 24,
+        "label": "LW_110_USBC_PD_Port",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_24.stl"
+      },
+      {
+        "index": 25,
+        "label": "LW_111_Waist_Width_Wing_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_25.stl"
+      },
+      {
+        "index": 26,
+        "label": "LW_112_Waist_Clamp_Block_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_26.stl"
+      },
+      {
+        "index": 27,
+        "label": "FST_LW_Wing_M4_L_1",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_27.stl"
+      },
+      {
+        "index": 28,
+        "label": "FST_LW_Wing_M4_L_2",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_28.stl"
+      },
+      {
+        "index": 29,
+        "label": "LW_113_Waist_Belt_Strap_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_29.stl"
+      },
+      {
+        "index": 30,
+        "label": "LW_113B_Belt_Anchor_Plate_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_30.stl"
+      },
+      {
+        "index": 31,
+        "label": "FST_LW_Belt_M3_L_1",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_31.stl"
+      },
+      {
+        "index": 32,
+        "label": "FST_LW_Belt_M3_L_2",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_32.stl"
+      },
+      {
+        "index": 33,
+        "label": "LW_115_Waist_3Bar_LadderLock_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_33.stl"
+      },
+      {
+        "index": 34,
+        "label": "LW_116_Waist_PullTab_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_34.stl"
+      },
+      {
+        "index": 35,
+        "label": "LW_111_Waist_Width_Wing_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_35.stl"
+      },
+      {
+        "index": 36,
+        "label": "LW_112_Waist_Clamp_Block_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_36.stl"
+      },
+      {
+        "index": 37,
+        "label": "FST_LW_Wing_M4_R_1",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_37.stl"
+      },
+      {
+        "index": 38,
+        "label": "FST_LW_Wing_M4_R_2",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_38.stl"
+      },
+      {
+        "index": 39,
+        "label": "LW_113_Waist_Belt_Strap_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_39.stl"
+      },
+      {
+        "index": 40,
+        "label": "LW_113B_Belt_Anchor_Plate_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_40.stl"
+      },
+      {
+        "index": 41,
+        "label": "FST_LW_Belt_M3_R_1",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_41.stl"
+      },
+      {
+        "index": 42,
+        "label": "FST_LW_Belt_M3_R_2",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_42.stl"
+      },
+      {
+        "index": 43,
+        "label": "LW_115_Waist_3Bar_LadderLock_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_43.stl"
+      },
+      {
+        "index": 44,
+        "label": "LW_116_Waist_PullTab_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_44.stl"
+      },
+      {
+        "index": 45,
+        "label": "LW_114A_Fidlock_Male",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_45.stl"
+      },
+      {
+        "index": 46,
+        "label": "LW_114B_Fidlock_Female",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_46.stl"
+      },
+      {
+        "index": 47,
+        "label": "LW_201_QDD_Finned_Housing_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_47.stl"
+      },
+      {
+        "index": 48,
+        "label": "FST_LW_QDD_Mount_M3_L_1",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_48.stl"
+      },
+      {
+        "index": 49,
+        "label": "FST_LW_QDD_Mount_M3_L_2",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_49.stl"
+      },
+      {
+        "index": 50,
+        "label": "FST_LW_QDD_Mount_M3_L_3",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_50.stl"
+      },
+      {
+        "index": 51,
+        "label": "FST_LW_QDD_Mount_M3_L_4",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_51.stl"
+      },
+      {
+        "index": 52,
+        "label": "FST_LW_QDD_Mount_M3_L_5",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_52.stl"
+      },
+      {
+        "index": 53,
+        "label": "FST_LW_QDD_Mount_M3_L_6",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_53.stl"
+      },
+      {
+        "index": 54,
+        "label": "LW_202_Stator_Laminations_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_54.stl"
+      },
+      {
+        "index": 55,
+        "label": "LW_203_Copper_Coil_L_01",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_55.stl"
+      },
+      {
+        "index": 56,
+        "label": "LW_203_Copper_Coil_L_02",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_56.stl"
+      },
+      {
+        "index": 57,
+        "label": "LW_203_Copper_Coil_L_03",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_57.stl"
+      },
+      {
+        "index": 58,
+        "label": "LW_203_Copper_Coil_L_04",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_58.stl"
+      },
+      {
+        "index": 59,
+        "label": "LW_203_Copper_Coil_L_05",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_59.stl"
+      },
+      {
+        "index": 60,
+        "label": "LW_203_Copper_Coil_L_06",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_60.stl"
+      },
+      {
+        "index": 61,
+        "label": "LW_203_Copper_Coil_L_07",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_61.stl"
+      },
+      {
+        "index": 62,
+        "label": "LW_203_Copper_Coil_L_08",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_62.stl"
+      },
+      {
+        "index": 63,
+        "label": "LW_203_Copper_Coil_L_09",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_63.stl"
+      },
+      {
+        "index": 64,
+        "label": "LW_203_Copper_Coil_L_10",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_64.stl"
+      },
+      {
+        "index": 65,
+        "label": "LW_203_Copper_Coil_L_11",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_65.stl"
+      },
+      {
+        "index": 66,
+        "label": "LW_203_Copper_Coil_L_12",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_66.stl"
+      },
+      {
+        "index": 67,
+        "label": "LW_204C_6802ZZ_Bearing_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_67.stl"
+      },
+      {
+        "index": 68,
+        "label": "LW_204_Rotor_Bell_Shaft_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_68.stl"
+      },
+      {
+        "index": 69,
+        "label": "LW_204B_N52SH_Magnet_L_01",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_69.stl"
+      },
+      {
+        "index": 70,
+        "label": "LW_204B_N52SH_Magnet_L_02",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_70.stl"
+      },
+      {
+        "index": 71,
+        "label": "LW_204B_N52SH_Magnet_L_03",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_71.stl"
+      },
+      {
+        "index": 72,
+        "label": "LW_204B_N52SH_Magnet_L_04",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_72.stl"
+      },
+      {
+        "index": 73,
+        "label": "LW_204B_N52SH_Magnet_L_05",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_73.stl"
+      },
+      {
+        "index": 74,
+        "label": "LW_204B_N52SH_Magnet_L_06",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_74.stl"
+      },
+      {
+        "index": 75,
+        "label": "LW_204B_N52SH_Magnet_L_07",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_75.stl"
+      },
+      {
+        "index": 76,
+        "label": "LW_204B_N52SH_Magnet_L_08",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_76.stl"
+      },
+      {
+        "index": 77,
+        "label": "LW_204B_N52SH_Magnet_L_09",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_77.stl"
+      },
+      {
+        "index": 78,
+        "label": "LW_204B_N52SH_Magnet_L_10",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_78.stl"
+      },
+      {
+        "index": 79,
+        "label": "LW_204B_N52SH_Magnet_L_11",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_79.stl"
+      },
+      {
+        "index": 80,
+        "label": "LW_204B_N52SH_Magnet_L_12",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_80.stl"
+      },
+      {
+        "index": 81,
+        "label": "LW_204B_N52SH_Magnet_L_13",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_81.stl"
+      },
+      {
+        "index": 82,
+        "label": "LW_204B_N52SH_Magnet_L_14",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_82.stl"
+      },
+      {
+        "index": 83,
+        "label": "LW_204D_AS5047P_Encoder_PCB_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_83.stl"
+      },
+      {
+        "index": 84,
+        "label": "LW_204E_Encoder_Magnet_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_84.stl"
+      },
+      {
+        "index": 85,
+        "label": "LW_205_Ring_Gear_Z42_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_85.stl"
+      },
+      {
+        "index": 86,
+        "label": "LW_206_Sun_Gear_Z18_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_86.stl"
+      },
+      {
+        "index": 87,
+        "label": "LW_207_Planet_Z12_L_1",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_87.stl"
+      },
+      {
+        "index": 88,
+        "label": "LW_207_Planet_Z12_L_2",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_88.stl"
+      },
+      {
+        "index": 89,
+        "label": "LW_207_Planet_Z12_L_3",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_89.stl"
+      },
+      {
+        "index": 90,
+        "label": "LW_208_CNC_Planet_Carrier_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_90.stl"
+      },
+      {
+        "index": 91,
+        "label": "LW_209_RU42_Outer_Race_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_91.stl"
+      },
+      {
+        "index": 92,
+        "label": "LW_209B_RU42_Inner_Race_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_92.stl"
+      },
+      {
+        "index": 93,
+        "label": "LW_210_Domed_Cover_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_93.stl"
+      },
+      {
+        "index": 94,
+        "label": "LW_210B_Cyan_Trim_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_94.stl"
+      },
+      {
+        "index": 95,
+        "label": "FST_LW_Cap_M3_L_1",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_95.stl"
+      },
+      {
+        "index": 96,
+        "label": "FST_LW_Cap_M3_L_2",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_96.stl"
+      },
+      {
+        "index": 97,
+        "label": "FST_LW_Cap_M3_L_3",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_97.stl"
+      },
+      {
+        "index": 98,
+        "label": "FST_LW_Cap_M3_L_4",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_98.stl"
+      },
+      {
+        "index": 99,
+        "label": "FST_LW_Cap_M3_L_5",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_99.stl"
+      },
+      {
+        "index": 100,
+        "label": "FST_LW_Cap_M3_L_6",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_100.stl"
+      },
+      {
+        "index": 101,
+        "label": "LW_201_QDD_Finned_Housing_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_101.stl"
+      },
+      {
+        "index": 102,
+        "label": "FST_LW_QDD_Mount_M3_R_1",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_102.stl"
+      },
+      {
+        "index": 103,
+        "label": "FST_LW_QDD_Mount_M3_R_2",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_103.stl"
+      },
+      {
+        "index": 104,
+        "label": "FST_LW_QDD_Mount_M3_R_3",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_104.stl"
+      },
+      {
+        "index": 105,
+        "label": "FST_LW_QDD_Mount_M3_R_4",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_105.stl"
+      },
+      {
+        "index": 106,
+        "label": "FST_LW_QDD_Mount_M3_R_5",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_106.stl"
+      },
+      {
+        "index": 107,
+        "label": "FST_LW_QDD_Mount_M3_R_6",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_107.stl"
+      },
+      {
+        "index": 108,
+        "label": "LW_202_Stator_Laminations_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_108.stl"
+      },
+      {
+        "index": 109,
+        "label": "LW_203_Copper_Coil_R_01",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_109.stl"
+      },
+      {
+        "index": 110,
+        "label": "LW_203_Copper_Coil_R_02",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_110.stl"
+      },
+      {
+        "index": 111,
+        "label": "LW_203_Copper_Coil_R_03",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_111.stl"
+      },
+      {
+        "index": 112,
+        "label": "LW_203_Copper_Coil_R_04",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_112.stl"
+      },
+      {
+        "index": 113,
+        "label": "LW_203_Copper_Coil_R_05",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_113.stl"
+      },
+      {
+        "index": 114,
+        "label": "LW_203_Copper_Coil_R_06",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_114.stl"
+      },
+      {
+        "index": 115,
+        "label": "LW_203_Copper_Coil_R_07",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_115.stl"
+      },
+      {
+        "index": 116,
+        "label": "LW_203_Copper_Coil_R_08",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_116.stl"
+      },
+      {
+        "index": 117,
+        "label": "LW_203_Copper_Coil_R_09",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_117.stl"
+      },
+      {
+        "index": 118,
+        "label": "LW_203_Copper_Coil_R_10",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_118.stl"
+      },
+      {
+        "index": 119,
+        "label": "LW_203_Copper_Coil_R_11",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_119.stl"
+      },
+      {
+        "index": 120,
+        "label": "LW_203_Copper_Coil_R_12",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_120.stl"
+      },
+      {
+        "index": 121,
+        "label": "LW_204C_6802ZZ_Bearing_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_121.stl"
+      },
+      {
+        "index": 122,
+        "label": "LW_204_Rotor_Bell_Shaft_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_122.stl"
+      },
+      {
+        "index": 123,
+        "label": "LW_204B_N52SH_Magnet_R_01",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_123.stl"
+      },
+      {
+        "index": 124,
+        "label": "LW_204B_N52SH_Magnet_R_02",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_124.stl"
+      },
+      {
+        "index": 125,
+        "label": "LW_204B_N52SH_Magnet_R_03",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_125.stl"
+      },
+      {
+        "index": 126,
+        "label": "LW_204B_N52SH_Magnet_R_04",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_126.stl"
+      },
+      {
+        "index": 127,
+        "label": "LW_204B_N52SH_Magnet_R_05",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_127.stl"
+      },
+      {
+        "index": 128,
+        "label": "LW_204B_N52SH_Magnet_R_06",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_128.stl"
+      },
+      {
+        "index": 129,
+        "label": "LW_204B_N52SH_Magnet_R_07",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_129.stl"
+      },
+      {
+        "index": 130,
+        "label": "LW_204B_N52SH_Magnet_R_08",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_130.stl"
+      },
+      {
+        "index": 131,
+        "label": "LW_204B_N52SH_Magnet_R_09",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_131.stl"
+      },
+      {
+        "index": 132,
+        "label": "LW_204B_N52SH_Magnet_R_10",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_132.stl"
+      },
+      {
+        "index": 133,
+        "label": "LW_204B_N52SH_Magnet_R_11",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_133.stl"
+      },
+      {
+        "index": 134,
+        "label": "LW_204B_N52SH_Magnet_R_12",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_134.stl"
+      },
+      {
+        "index": 135,
+        "label": "LW_204B_N52SH_Magnet_R_13",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_135.stl"
+      },
+      {
+        "index": 136,
+        "label": "LW_204B_N52SH_Magnet_R_14",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_136.stl"
+      },
+      {
+        "index": 137,
+        "label": "LW_204D_AS5047P_Encoder_PCB_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_137.stl"
+      },
+      {
+        "index": 138,
+        "label": "LW_204E_Encoder_Magnet_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_138.stl"
+      },
+      {
+        "index": 139,
+        "label": "LW_205_Ring_Gear_Z42_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_139.stl"
+      },
+      {
+        "index": 140,
+        "label": "LW_206_Sun_Gear_Z18_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_140.stl"
+      },
+      {
+        "index": 141,
+        "label": "LW_207_Planet_Z12_R_1",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_141.stl"
+      },
+      {
+        "index": 142,
+        "label": "LW_207_Planet_Z12_R_2",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_142.stl"
+      },
+      {
+        "index": 143,
+        "label": "LW_207_Planet_Z12_R_3",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_143.stl"
+      },
+      {
+        "index": 144,
+        "label": "LW_208_CNC_Planet_Carrier_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_144.stl"
+      },
+      {
+        "index": 145,
+        "label": "LW_209_RU42_Outer_Race_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_145.stl"
+      },
+      {
+        "index": 146,
+        "label": "LW_209B_RU42_Inner_Race_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_146.stl"
+      },
+      {
+        "index": 147,
+        "label": "LW_210_Domed_Cover_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_147.stl"
+      },
+      {
+        "index": 148,
+        "label": "LW_210B_Cyan_Trim_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_148.stl"
+      },
+      {
+        "index": 149,
+        "label": "FST_LW_Cap_M3_R_1",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_149.stl"
+      },
+      {
+        "index": 150,
+        "label": "FST_LW_Cap_M3_R_2",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_150.stl"
+      },
+      {
+        "index": 151,
+        "label": "FST_LW_Cap_M3_R_3",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_151.stl"
+      },
+      {
+        "index": 152,
+        "label": "FST_LW_Cap_M3_R_4",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_152.stl"
+      },
+      {
+        "index": 153,
+        "label": "FST_LW_Cap_M3_R_5",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_153.stl"
+      },
+      {
+        "index": 154,
+        "label": "FST_LW_Cap_M3_R_6",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_154.stl"
+      },
+      {
+        "index": 155,
+        "label": "LW_301_CNC_Hip_Output_Arm_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_155.stl"
+      },
+      {
+        "index": 156,
+        "label": "FST_LW_Arm_M3_L_1",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_156.stl"
+      },
+      {
+        "index": 157,
+        "label": "FST_LW_Arm_M3_L_2",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_157.stl"
+      },
+      {
+        "index": 158,
+        "label": "FST_LW_Arm_M3_L_3",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_158.stl"
+      },
+      {
+        "index": 159,
+        "label": "FST_LW_Arm_M3_L_4",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_159.stl"
+      },
+      {
+        "index": 160,
+        "label": "FST_LW_Arm_M3_L_5",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_160.stl"
+      },
+      {
+        "index": 161,
+        "label": "FST_LW_Arm_M3_L_6",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_161.stl"
+      },
+      {
+        "index": 162,
+        "label": "LW_302_GFRP_Galvanic_Sleeve_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_162.stl"
+      },
+      {
+        "index": 163,
+        "label": "LW_303_CFRP_Aero_Thigh_Blade_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_163.stl"
+      },
+      {
+        "index": 164,
+        "label": "LW_304_Split_Clamp_Collar_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_164.stl"
+      },
+      {
+        "index": 165,
+        "label": "FST_LW_Collar_M4_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_165.stl"
+      },
+      {
+        "index": 166,
+        "label": "LW_305_Spring_Detent_Plunger_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_166.stl"
+      },
+      {
+        "index": 167,
+        "label": "LW_306_Al7075_Length_Slider_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_167.stl"
+      },
+      {
+        "index": 168,
+        "label": "LW_307_Clevis_Paddle_Yoke_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_168.stl"
+      },
+      {
+        "index": 169,
+        "label": "FST_LW_Yoke_M4_L_1",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_169.stl"
+      },
+      {
+        "index": 170,
+        "label": "FST_LW_Yoke_M4_L_2",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_170.stl"
+      },
+      {
+        "index": 171,
+        "label": "LW_308_PA12CF_Thigh_Paddle_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_171.stl"
+      },
+      {
+        "index": 172,
+        "label": "FST_LW_Paddle_M4_L_1",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_172.stl"
+      },
+      {
+        "index": 173,
+        "label": "FST_LW_Paddle_M4_L_2",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_173.stl"
+      },
+      {
+        "index": 174,
+        "label": "LW_309_ISO10993_Thigh_Pad_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_174.stl"
+      },
+      {
+        "index": 175,
+        "label": "LW_310_Thigh_Wrap_Belt_Strap_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_175.stl"
+      },
+      {
+        "index": 176,
+        "label": "LW_311A_Male_Thigh_MagBuckle_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_176.stl"
+      },
+      {
+        "index": 177,
+        "label": "LW_311B_Female_Thigh_MagBuckle_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_177.stl"
+      },
+      {
+        "index": 178,
+        "label": "LW_312_Thigh_3Bar_LadderLock_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_178.stl"
+      },
+      {
+        "index": 179,
+        "label": "LW_313_Thigh_Velcro_PullTab_L",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_179.stl"
+      },
+      {
+        "index": 180,
+        "label": "LW_301_CNC_Hip_Output_Arm_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_180.stl"
+      },
+      {
+        "index": 181,
+        "label": "FST_LW_Arm_M3_R_1",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_181.stl"
+      },
+      {
+        "index": 182,
+        "label": "FST_LW_Arm_M3_R_2",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_182.stl"
+      },
+      {
+        "index": 183,
+        "label": "FST_LW_Arm_M3_R_3",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_183.stl"
+      },
+      {
+        "index": 184,
+        "label": "FST_LW_Arm_M3_R_4",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_184.stl"
+      },
+      {
+        "index": 185,
+        "label": "FST_LW_Arm_M3_R_5",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_185.stl"
+      },
+      {
+        "index": 186,
+        "label": "FST_LW_Arm_M3_R_6",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_186.stl"
+      },
+      {
+        "index": 187,
+        "label": "LW_302_GFRP_Galvanic_Sleeve_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_187.stl"
+      },
+      {
+        "index": 188,
+        "label": "LW_303_CFRP_Aero_Thigh_Blade_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_188.stl"
+      },
+      {
+        "index": 189,
+        "label": "LW_304_Split_Clamp_Collar_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_189.stl"
+      },
+      {
+        "index": 190,
+        "label": "FST_LW_Collar_M4_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_190.stl"
+      },
+      {
+        "index": 191,
+        "label": "LW_305_Spring_Detent_Plunger_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_191.stl"
+      },
+      {
+        "index": 192,
+        "label": "LW_306_Al7075_Length_Slider_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_192.stl"
+      },
+      {
+        "index": 193,
+        "label": "LW_307_Clevis_Paddle_Yoke_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_193.stl"
+      },
+      {
+        "index": 194,
+        "label": "FST_LW_Yoke_M4_R_1",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_194.stl"
+      },
+      {
+        "index": 195,
+        "label": "FST_LW_Yoke_M4_R_2",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_195.stl"
+      },
+      {
+        "index": 196,
+        "label": "LW_308_PA12CF_Thigh_Paddle_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_196.stl"
+      },
+      {
+        "index": 197,
+        "label": "FST_LW_Paddle_M4_R_1",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_197.stl"
+      },
+      {
+        "index": 198,
+        "label": "FST_LW_Paddle_M4_R_2",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_198.stl"
+      },
+      {
+        "index": 199,
+        "label": "LW_309_ISO10993_Thigh_Pad_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_199.stl"
+      },
+      {
+        "index": 200,
+        "label": "LW_310_Thigh_Wrap_Belt_Strap_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_200.stl"
+      },
+      {
+        "index": 201,
+        "label": "LW_311A_Male_Thigh_MagBuckle_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_201.stl"
+      },
+      {
+        "index": 202,
+        "label": "LW_311B_Female_Thigh_MagBuckle_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_202.stl"
+      },
+      {
+        "index": 203,
+        "label": "LW_312_Thigh_3Bar_LadderLock_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_203.stl"
+      },
+      {
+        "index": 204,
+        "label": "LW_313_Thigh_Velcro_PullTab_R",
+        "stl_path": "samples/gaitlite-w1-daily-wearable/cad/stls/gaitlite_w1_complete_solid_204.stl"
+      }
+    ]
+  }
+}

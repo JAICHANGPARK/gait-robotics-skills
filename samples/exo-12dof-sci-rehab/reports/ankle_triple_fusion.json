@@ -1,0 +1,76 @@
+{
+  "nominal_gait": {
+    "body_mass_kg": 100.0,
+    "inject_fsr_fault": false,
+    "inject_foot_drop": false,
+    "contact_accuracy_pct": 100.0,
+    "phases_visited": [
+      "HEEL_STRIKE",
+      "FLAT_FOOT",
+      "HEEL_OFF",
+      "PRE_SWING_TOE_OFF",
+      "SWING"
+    ],
+    "peak_grf_n": 1059.48,
+    "peak_ankle_moment_nm": 207.66,
+    "peak_ankle_power_w": 456.85,
+    "cop_excursion_0_1": [
+      0.1,
+      0.95
+    ],
+    "min_swing_mtc_mm": 16.0,
+    "foot_drop_trip_alerts": 0,
+    "faulted_sensors": [],
+    "degraded_2of3": false
+  },
+  "fsr_open_circuit_2of3": {
+    "body_mass_kg": 100.0,
+    "inject_fsr_fault": true,
+    "inject_foot_drop": false,
+    "contact_accuracy_pct": 100.0,
+    "phases_visited": [
+      "HEEL_STRIKE",
+      "FLAT_FOOT",
+      "HEEL_OFF",
+      "PRE_SWING_TOE_OFF",
+      "SWING"
+    ],
+    "peak_grf_n": 1030.05,
+    "peak_ankle_moment_nm": 66.34,
+    "peak_ankle_power_w": 92.4,
+    "cop_excursion_0_1": [
+      0.1,
+      0.95
+    ],
+    "min_swing_mtc_mm": 16.0,
+    "foot_drop_trip_alerts": 0,
+    "faulted_sensors": [
+      "fsr"
+    ],
+    "degraded_2of3": true
+  },
+  "foot_drop_low_mtc": {
+    "body_mass_kg": 100.0,
+    "inject_fsr_fault": false,
+    "inject_foot_drop": true,
+    "contact_accuracy_pct": 100.0,
+    "phases_visited": [
+      "HEEL_STRIKE",
+      "FLAT_FOOT",
+      "HEEL_OFF",
+      "PRE_SWING_TOE_OFF",
+      "SWING"
+    ],
+    "peak_grf_n": 1059.48,
+    "peak_ankle_moment_nm": 207.66,
+    "peak_ankle_power_w": 456.85,
+    "cop_excursion_0_1": [
+      0.1,
+      0.95
+    ],
+    "min_swing_mtc_mm": 3.0,
+    "foot_drop_trip_alerts": 456,
+    "faulted_sensors": [],
+    "degraded_2of3": false
+  }
+}

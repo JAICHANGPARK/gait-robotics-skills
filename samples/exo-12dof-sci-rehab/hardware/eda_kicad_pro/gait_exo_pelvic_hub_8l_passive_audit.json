@@ -1,0 +1,38 @@
+{
+  "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l.kicad_pcb",
+  "profile": "pelvic_hub_8l",
+  "all_checks_ok": true,
+  "counts": {
+    "total_footprints": 171,
+    "resistors": 55,
+    "capacitors": 54,
+    "mosfets": 2,
+    "fuses": 4,
+    "ferrites": 2,
+    "tvs_esd": 6,
+    "bulk_caps": 2,
+    "switches": 3,
+    "leds": 3
+  },
+  "checks": {
+    "no_floating_ctrl_nets": true,
+    "no_single_pad_signal_nets": true,
+    "no_overvoltage_ldo_on_48v": true,
+    "has_dedicated_swd_and_boot0": true,
+    "led_series_current_limit_no_mcu_short": true,
+    "status_fault_leds_mcu_driven": true,
+    "buttons_have_series_r_and_esd": true,
+    "has_fuse_48v": true,
+    "has_tvs_and_bulk_ge_2": true,
+    "resistor_count_ge_30": true,
+    "capacitor_count_ge_32": true,
+    "lm5164_ctrl_passives": true,
+    "stm32h7_vcap_and_boot": true,
+    "lan9252_bias_and_term": true,
+    "onboard_hmi_sw_and_leds": true,
+    "dual_canfd_and_rs485_phys": true,
+    "active_regen_chopper_and_5v_pi_filter": true
+  },
+  "failed_checks": [],
+  "details": {}
+}

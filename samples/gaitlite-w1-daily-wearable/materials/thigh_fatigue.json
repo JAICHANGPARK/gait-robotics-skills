@@ -1,0 +1,294 @@
+{
+  "schema": "gait_robot_material_fatigue_optimization_v1",
+  "disclaimer": "Analytical pre-FEA material screening only. Confirm final wall thicknesses, bolted joints, composite layups, and 10^6–10^7 cycle durability with B-Rep FEA and coupon tests.",
+  "inputs": {
+    "patient_mass_kg": 70.0,
+    "part_role": "thigh_link",
+    "k_f_notch": 1.8,
+    "sf_static_req": 2.5,
+    "sf_fatigue_req": 1.5
+  },
+  "recommended_lightest_passing": {
+    "material_key": "ss_17_4ph_h900",
+    "name": "17-4PH Stainless Steel (H900)",
+    "part_role": "thigh_link",
+    "geometry": {
+      "od_mm": 20.0,
+      "wall_mm": 2.2,
+      "length_m": 0.43
+    },
+    "m_peak_nm": 108.5,
+    "sigma_max_mpa": 394.8,
+    "sf_static": 2.96,
+    "sf_fatigue_1e7": 2.1,
+    "tip_deflection_mm": 10.293,
+    "link_mass_kg": 0.4126,
+    "link_mass_g": 412.6,
+    "distal_metabolic_penalty_pct": 1.073,
+    "relative_cost": 5.0,
+    "ul94_v0": true,
+    "static_ok": true,
+    "fatigue_ok": true,
+    "passes_all": true,
+    "note": "Extreme fatigue/shear strength for compact output shafts, spline hubs & pins."
+  },
+  "recommended_best_cost_passing": {
+    "material_key": "ss_17_4ph_h900",
+    "name": "17-4PH Stainless Steel (H900)",
+    "part_role": "thigh_link",
+    "geometry": {
+      "od_mm": 20.0,
+      "wall_mm": 2.2,
+      "length_m": 0.43
+    },
+    "m_peak_nm": 108.5,
+    "sigma_max_mpa": 394.8,
+    "sf_static": 2.96,
+    "sf_fatigue_1e7": 2.1,
+    "tip_deflection_mm": 10.293,
+    "link_mass_kg": 0.4126,
+    "link_mass_g": 412.6,
+    "distal_metabolic_penalty_pct": 1.073,
+    "relative_cost": 5.0,
+    "ul94_v0": true,
+    "static_ok": true,
+    "fatigue_ok": true,
+    "passes_all": true,
+    "note": "Extreme fatigue/shear strength for compact output shafts, spline hubs & pins."
+  },
+  "galvanic_checks": [
+    {
+      "pair": [
+        "cfrp_t700_qi",
+        "al_7075_t651"
+      ],
+      "potentials_v_sce": {
+        "cfrp_t700_qi": 0.25,
+        "al_7075_t651": -0.75
+      },
+      "delta_v_sce": 1.0,
+      "risk": "HIGH_RISK_INSULATION_MANDATORY",
+      "mitigation": "MANDATORY barrier: insert 0.2–0.5 mm fiberglass (GFRP) ply, structural adhesive film, or Ti-6Al-4V insert + non-conductive bolt sleeves/washers to prevent rapid anodic pitting."
+    },
+    {
+      "pair": [
+        "cfrp_t700_qi",
+        "ti_6al_4v"
+      ],
+      "potentials_v_sce": {
+        "cfrp_t700_qi": 0.25,
+        "ti_6al_4v": -0.05
+      },
+      "delta_v_sce": 0.3,
+      "risk": "MODERATE_SEALANT_REQUIRED",
+      "mitigation": "Apply structural epoxy primer, anodizing/passivation, or wet-installed fasteners."
+    },
+    {
+      "pair": [
+        "ti_6al_4v",
+        "ss_17_4ph_h900"
+      ],
+      "potentials_v_sce": {
+        "ti_6al_4v": -0.05,
+        "ss_17_4ph_h900": -0.08
+      },
+      "delta_v_sce": 0.03,
+      "risk": "SAFE",
+      "mitigation": "Direct contact acceptable under standard coating/sealing."
+    }
+  ],
+  "comparison": [
+    {
+      "material_key": "ss_17_4ph_h900",
+      "name": "17-4PH Stainless Steel (H900)",
+      "part_role": "thigh_link",
+      "geometry": {
+        "od_mm": 20.0,
+        "wall_mm": 2.2,
+        "length_m": 0.43
+      },
+      "m_peak_nm": 108.5,
+      "sigma_max_mpa": 394.8,
+      "sf_static": 2.96,
+      "sf_fatigue_1e7": 2.1,
+      "tip_deflection_mm": 10.293,
+      "link_mass_kg": 0.4126,
+      "link_mass_g": 412.6,
+      "distal_metabolic_penalty_pct": 1.073,
+      "relative_cost": 5.0,
+      "ul94_v0": true,
+      "static_ok": true,
+      "fatigue_ok": true,
+      "passes_all": true,
+      "note": "Extreme fatigue/shear strength for compact output shafts, spline hubs & pins."
+    },
+    {
+      "material_key": "pc_abs_ul94v0",
+      "name": "PC/ABS (UL 94 V-0 Flame Retardant)",
+      "part_role": "thigh_link",
+      "geometry": {
+        "od_mm": 20.0,
+        "wall_mm": 2.2,
+        "length_m": 0.43
+      },
+      "m_peak_nm": 108.5,
+      "sigma_max_mpa": 394.8,
+      "sf_static": 0.14,
+      "sf_fatigue_1e7": 0.06,
+      "tip_deflection_mm": 881.622,
+      "link_mass_kg": 0.0624,
+      "link_mass_g": 62.4,
+      "distal_metabolic_penalty_pct": 0.162,
+      "relative_cost": 1.6,
+      "ul94_v0": true,
+      "static_ok": false,
+      "fatigue_ok": false,
+      "passes_all": false,
+      "note": "Ideal for clean molded outer shrouds, guards, and IP54 battery covers."
+    },
+    {
+      "material_key": "pla_3dprint",
+      "name": "PLA (FDM 3D Print — Anti-pattern)",
+      "part_role": "thigh_link",
+      "geometry": {
+        "od_mm": 20.0,
+        "wall_mm": 2.2,
+        "length_m": 0.43
+      },
+      "m_peak_nm": 108.5,
+      "sigma_max_mpa": 394.8,
+      "sf_static": 0.11,
+      "sf_fatigue_1e7": 0.04,
+      "tip_deflection_mm": 633.665,
+      "link_mass_kg": 0.0656,
+      "link_mass_g": 65.6,
+      "distal_metabolic_penalty_pct": 0.171,
+      "relative_cost": 1.0,
+      "ul94_v0": false,
+      "static_ok": false,
+      "fatigue_ok": false,
+      "passes_all": false,
+      "note": "Z-layer delamination & creep; mockups only, never load-bearing gait links."
+    },
+    {
+      "material_key": "cf_peek_30",
+      "name": "CF-PEEK (30% Carbon Fiber)",
+      "part_role": "thigh_link",
+      "geometry": {
+        "od_mm": 20.0,
+        "wall_mm": 2.2,
+        "length_m": 0.43
+      },
+      "m_peak_nm": 108.5,
+      "sigma_max_mpa": 394.8,
+      "sf_static": 0.53,
+      "sf_fatigue_1e7": 0.38,
+      "tip_deflection_mm": 101.386,
+      "link_mass_kg": 0.0741,
+      "link_mass_g": 74.1,
+      "distal_metabolic_penalty_pct": 0.193,
+      "relative_cost": 8.0,
+      "ul94_v0": true,
+      "static_ok": false,
+      "fatigue_ok": false,
+      "passes_all": false,
+      "note": "High-heat, clean slim molded structural covers and light brackets."
+    },
+    {
+      "material_key": "cfrp_t700_qi",
+      "name": "CFRP T700/Epoxy (Quasi-Isotropic Layup)",
+      "part_role": "thigh_link",
+      "geometry": {
+        "od_mm": 20.0,
+        "wall_mm": 2.2,
+        "length_m": 0.43
+      },
+      "m_peak_nm": 108.5,
+      "sigma_max_mpa": 394.8,
+      "sf_static": 1.65,
+      "sf_fatigue_1e7": 1.2,
+      "tip_deflection_mm": 36.868,
+      "link_mass_kg": 0.0831,
+      "link_mass_g": 83.1,
+      "distal_metabolic_penalty_pct": 0.216,
+      "relative_cost": 6.5,
+      "ul94_v0": false,
+      "static_ok": false,
+      "fatigue_ok": false,
+      "passes_all": false,
+      "note": "Top specific strength/stiffness for thigh/shank tubes; add GFRP barrier vs Al."
+    },
+    {
+      "material_key": "al_6061_t6",
+      "name": "Al 6061-T6",
+      "part_role": "thigh_link",
+      "geometry": {
+        "od_mm": 20.0,
+        "wall_mm": 2.2,
+        "length_m": 0.43
+      },
+      "m_peak_nm": 108.5,
+      "sigma_max_mpa": 394.8,
+      "sf_static": 0.7,
+      "sf_fatigue_1e7": 0.31,
+      "tip_deflection_mm": 29.387,
+      "link_mass_kg": 0.1428,
+      "link_mass_g": 142.8,
+      "distal_metabolic_penalty_pct": 0.371,
+      "relative_cost": 2.0,
+      "ul94_v0": true,
+      "static_ok": false,
+      "fatigue_ok": false,
+      "passes_all": false,
+      "note": "Good for lightly loaded spacers/jigs; weak for slim high-load SCI frames."
+    },
+    {
+      "material_key": "al_7075_t651",
+      "name": "Al 7075-T651",
+      "part_role": "thigh_link",
+      "geometry": {
+        "od_mm": 20.0,
+        "wall_mm": 2.2,
+        "length_m": 0.43
+      },
+      "m_peak_nm": 108.5,
+      "sigma_max_mpa": 394.8,
+      "sf_static": 1.27,
+      "sf_fatigue_1e7": 0.52,
+      "tip_deflection_mm": 28.281,
+      "link_mass_kg": 0.1487,
+      "link_mass_g": 148.7,
+      "distal_metabolic_penalty_pct": 0.386,
+      "relative_cost": 3.0,
+      "ul94_v0": true,
+      "static_ok": false,
+      "fatigue_ok": false,
+      "passes_all": false,
+      "note": "Strong CNC aluminum; isolate electrically if paired with CFRP!"
+    },
+    {
+      "material_key": "ti_6al_4v",
+      "name": "Ti-6Al-4V (Grade 5, Annealed)",
+      "part_role": "thigh_link",
+      "geometry": {
+        "od_mm": 20.0,
+        "wall_mm": 2.2,
+        "length_m": 0.43
+      },
+      "m_peak_nm": 108.5,
+      "sigma_max_mpa": 394.8,
+      "sf_static": 2.23,
+      "sf_fatigue_1e7": 1.45,
+      "tip_deflection_mm": 17.787,
+      "link_mass_kg": 0.2343,
+      "link_mass_g": 234.3,
+      "distal_metabolic_penalty_pct": 0.609,
+      "relative_cost": 10.0,
+      "ul94_v0": true,
+      "static_ok": false,
+      "fatigue_ok": false,
+      "passes_all": false,
+      "note": "Best for slim joint housings, mechanical hard stops, CFRP inserts & bolts."
+    }
+  ]
+}

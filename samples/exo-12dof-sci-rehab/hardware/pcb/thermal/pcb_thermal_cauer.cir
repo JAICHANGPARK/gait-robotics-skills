@@ -1,0 +1,26 @@
+* 4-Node Cauer RC Electro-Thermal PCB Network (complete_sci_12dof)
+* Electrical-Thermal Analogy: 1 A = 1 W, 1 V = 1 degC, Ohm = K/W, F = J/K
+.title complete_sci_12dof_pcb_cauer_thermal
+
+* Pulsed heat input: nominal walk -> stair-climb burst (10s-40s) -> cooldown
+I_LOSS 0 tj PULSE(1.0 2.6 10 0.2 0.2 30 90)
+
+* Physical Cauer Ladder: Die (tj) -> Pad/Case (tc) -> PCB Plane (tpcb) -> Skin/Enclosure (tskin) -> Ambient
+R_JC   tj   tc    1.20
+C_J    tj   0     0.14
+R_CB   tc   tpcb  11.076
+C_C    tc   0     0.85
+R_BS   tpcb tskin 1.10
+C_B    tpcb 0     33.0
+R_SKIN tskin tamb 1.80
+C_S    tskin 0    48.0
+V_AMB  tamb 0     DC 25.0
+
+.ic V(tj)=25.0 V(tc)=25.0 V(tpcb)=25.0 V(tskin)=25.0
+.tran 0.2 120
+.control
+  run
+  meas tran tj_max MAX V(tj)
+  meas tran tskin_max MAX V(tskin)
+.endc
+.end

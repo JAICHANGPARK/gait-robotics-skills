@@ -1,0 +1,90 @@
+{
+  "schema": "motor_driver_match_report_v1",
+  "motor": {
+    "name": "Complete-SCI 12-DOF Hollow-Shaft Frameless (80:1 Harmonic)",
+    "v_bus_v": 48.0,
+    "kt_nm_a": 0.14,
+    "r_ph_ohm": 0.18,
+    "l_ph_uh": 180.0,
+    "i_cont_a": 12.0,
+    "i_peak_a": 38.0,
+    "rpm_max": 1800.0,
+    "pole_pairs": 14,
+    "bus": "ethercat",
+    "has_holding_brake": true,
+    "requires_hw_sto": true
+  },
+  "analysis": {
+    "f_sw_khz": 40.0,
+    "v_clamp_v": 56.0,
+    "v_ds_min_required_v": 84.0,
+    "v_bemf_ll_v": 26.39,
+    "v_ir_drop_ll_v": 11.85,
+    "v_req_with_25pct_margin_v": 47.8,
+    "voltage_margin_ok": true,
+    "delta_i_pp_a": 1.67,
+    "ripple_pct_of_cont": 13.9,
+    "ripple_ok": true,
+    "recommended_min_f_sw_khz_for_20pct": 27.8,
+    "recommended_custom_topology": "Si MOSFET (Infineon OptiMOS 6 100 V + DRV8353RS + STM32G474 + INA240)",
+    "recommend_gan": false
+  },
+  "cots_driver_matches": [
+    {
+      "driver_key": "synapticon_somanet_circulo_9",
+      "name": "Synapticon SOMANET Circulo 9",
+      "compatible": true,
+      "checks": {
+        "voltage_ok": true,
+        "current_ok": true,
+        "bus_ok": true,
+        "sto_ok": true,
+        "brake_ok": true
+      },
+      "form_factor": "Hollow-shaft annular ring"
+    },
+    {
+      "driver_key": "elmo_platinum_twitter_50a",
+      "name": "Elmo Platinum Twitter 50A/80V",
+      "compatible": true,
+      "checks": {
+        "voltage_ok": true,
+        "current_ok": true,
+        "bus_ok": true,
+        "sto_ok": true,
+        "brake_ok": true
+      },
+      "form_factor": "Ultra-compact brick"
+    },
+    {
+      "driver_key": "odrive_pro",
+      "name": "ODrive Pro",
+      "compatible": false,
+      "checks": {
+        "voltage_ok": true,
+        "current_ok": true,
+        "bus_ok": false,
+        "sto_ok": false,
+        "brake_ok": false
+      },
+      "form_factor": "Open PCB (R&D/bench)"
+    },
+    {
+      "driver_key": "moteus_r4_11",
+      "name": "moteus r4.11",
+      "compatible": false,
+      "checks": {
+        "voltage_ok": false,
+        "current_ok": true,
+        "bus_ok": false,
+        "sto_ok": false,
+        "brake_ok": false
+      },
+      "form_factor": "Compact QDD PCB"
+    }
+  ],
+  "compatible_cots_keys": [
+    "synapticon_somanet_circulo_9",
+    "elmo_platinum_twitter_50a"
+  ]
+}

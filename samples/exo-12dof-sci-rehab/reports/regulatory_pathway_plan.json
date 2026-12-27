@@ -1,0 +1,113 @@
+{
+  "schema": "gait_robot_regulatory_pathway_v1",
+  "disclaimer": "Engineering preparation and educational aid only. Does NOT constitute legal or regulatory advice, does NOT certify any device, and does NOT replace licensed Regulatory Affairs (RA) specialists, accredited test labs (e.g., KTC/KTL/KTR, UL, TUV, SGS), IRB/ethics committees, or formal review by MFDS, US FDA, or EU Notified Bodies.",
+  "device_profile": {
+    "markets": [
+      "MFDS",
+      "FDA",
+      "EU_MDR"
+    ],
+    "use_setting": "hospital_rehab",
+    "impairment": "complete_sci",
+    "high_risk_tier": true,
+    "has_ai_vision": true,
+    "has_rl": true,
+    "has_wireless": true,
+    "recommended_sw_safety_class": "Class C",
+    "recommended_emc_class": "CISPR 11 Group 1 Class A (Clinical Facility)",
+    "recommended_ip_rating": "IP42"
+  },
+  "jurisdictions": {
+    "MFDS": {
+      "authority": "Korea MFDS (식품의약품안전처)",
+      "category": "로봇보조정형용운동장치 (3등급) / 고위험 의료용 착용형 로봇 (3등급)",
+      "device_class": "Class 3 (3등급)",
+      "pathway": "STED 기술문서 심사 + KGMP + 공인시험성적서 + 제조허가",
+      "qms": "KGMP (ISO 13485:2016 + ISO 14971:2019)",
+      "clinical_trial_trigger": "required",
+      "clinical_note": "식약처 임상시험계획 승인(IND) 후 FAC/10MWT/6MWT 및 낙상·골절·피부 AE 입증 필수",
+      "key_guidance": "재활로봇 허가·심사 가이드라인(민원인안내서)",
+      "deliverables": [
+        "STED 기술문서 (구조·원리, 원재료, 전기·기계 사양, 시험규격, 사용방법/금기사항)",
+        "KGMP 적합인정서 (ISO 13485 + ISO 14971 기반 품질시스템)",
+        "공인시험기관 성적서 (KTC/KTL/KTR: IEC 60601-1, 60601-1-2, 의료로봇 안전, IEC 62133-2)",
+        "생물학적 안전성 평가 자료 (ISO 10993-1/-5/-10/-23)",
+        "소프트웨어 검증 문서 (IEC 62304 Class C + 사이버보안 자료)",
+        "한글 사용설명서(IFU) 및 DEXA/경직(MAS)/신체치수 적용 기준",
+        "식약처 IND 임상시험계획 승인서 및 임상시험결과보고서(CSR)",
+        "AI/ML 모델 검증 자료 (동결 가중치 해시, 학습/평가 데이터셋 구성 및 예외상황 방어)"
+      ]
+    },
+    "FDA": {
+      "authority": "US FDA (CDRH — Physical Medicine / Neurology Panel)",
+      "regulation": "21 CFR 890.3480 (Powered Lower Extremity Exoskeleton, Rx)",
+      "product_code": "PHL",
+      "device_class": "Class II (non-cGMP-exempt)",
+      "pathway": "510(k) Substantial Equivalence (De Novo precedent DEN130034; De Novo if novel claim/no predicate)",
+      "qms": "21 CFR Part 820 / QMSR (ISO 13485:2016 aligned)",
+      "special_controls": [
+        "SC1: ISO 10993 biocompatibility (intact-skin cuffs, straps, pads, adhesives)",
+        "SC2: Electrical/thermal/battery/EMC/wireless (CISPR 11 Group 1 Class A (Clinical Facility), IEC 60601-1 <= 41/43 C, IEC 80601-2-78, IEC 62133-2)",
+        "SC3: Software V&V and hazard analysis (IEC 62304 Class C, ISO 14971 RMF)",
+        "SC4: Non-clinical performance (10^6 cyclic fatigue, manual override/egress, IP rating, UL 94 V-0)",
+        "SC5: Clinical testing for intended population & supervision level (clinic vs personal home)"
+      ],
+      "clinical_trial_trigger": "required",
+      "clinical_note": "IDE (21 CFR 812) clinical study expected for complete-SCI, personal-home, or novel autonomous claims.",
+      "cyber_device_524b": true,
+      "ai_pccp_applicable": true,
+      "deliverables": [
+        "510(k) Premarket Notification (eSTAR format, predicate comparison: ReWalk/Ekso/Indego/Atalante/Trexo)",
+        "21 CFR 820 / QMSR Design History File (DHF) aligned with ISO 13485",
+        "Accredited lab test reports (IEC 60601-1, 60601-1-2, 80601-2-78, 62133-2, UL 94 V-0, IP)",
+        "Biocompatibility Biological Evaluation Report (ISO 10993-1/-5/-10/-23)",
+        "IEC 62304 Class C Software Documentation Package (SRS/SDS/Traceability/SOUP)",
+        "Summative Human Factors / Usability Engineering Report (IEC 62366-1, n >= 15 per user group)",
+        "Cybersecurity Submission Package (FDORA Section 524B: SBOM, SPDF, IEC 81001-5-1, STRIDE, pen-test)",
+        "Prescription Labeling / IFU (DEXA BMD exclusion, MAS spasticity, supervision, UDI)",
+        "AI/ML Validation Summary + optional Predetermined Change Control Plan (PCCP)",
+        "FCC / Wireless Coexistence & RF Proximity Immunity Test Report"
+      ]
+    },
+    "EU_MDR": {
+      "authority": "EU MDR 2017/745 (Notified Body CE Marking)",
+      "regulation": "Regulation (EU) 2017/745 + EU Machinery Regulation Art 1(6)",
+      "classification_rule": "Annex VIII Rule 9 (potentially hazardous therapeutic energy / fall & fracture risk) + Rule 11 (software); Implementing Rule 3.5 strictest wins",
+      "device_class": "Class IIb",
+      "pathway": "Notified Body Conformity Assessment (Annex IX QMS + Technical File Review)",
+      "qms": "ISO 13485:2016 + PRRC",
+      "clinical_trial_trigger": "required",
+      "clinical_note": "ISO 14155 clinical investigation generally expected for Class IIb complete-SCI / home exoskeletons.",
+      "deliverables": [
+        "Annex II & III Technical Documentation + GSPR Checklist (Annex I)",
+        "EU Machinery Regulation Art 1(6) EHSR Integration Matrix (pinch, crush, E-Stop, fatigue)",
+        "ISO 13485:2016 Certificate + PRRC Appointment + Notified Body Conformity Assessment",
+        "Harmonized EN 60601-1 / EN 60601-1-2 / EN 80601-2-78 / EN 62304 / EN ISO 14971 Reports",
+        "Biological Evaluation Report (EN ISO 10993-1/-5/-10/-23)",
+        "Clinical Evaluation Plan & Report (CEP / CER per Annex XIV)",
+        "PMS Plan, PMCF Plan, and PSUR (annual for Class IIb)",
+        "EUDAMED Registration, Basic UDI-DI, and Multilingual IFU",
+        "ISO 14155 Clinical Investigation Plan & Report",
+        "MDCG 2019-16 Cybersecurity Evidence & SBOM (aligned with IEC 81001-5-1)"
+      ]
+    }
+  },
+  "cross_market_shared_evidence": [
+    "IEC 60601-1 Ed 3.2 (2xMOPP, Type BF if conductive contact, Table 24 <= 41/43 C)",
+    "IEC 60601-1-2 Ed 4.1 (CISPR 11 Group 1 Class A (Clinical Facility); ESD +/-8/15 kV; RF immunity)",
+    "IEC 80601-2-78:2019+AMD1:2024 (Medical rehab robot essential performance & situation awareness)",
+    "IEC 62133-2 (Li-ion/LiFePO4 pack safety) + UN 38.3 (transport)",
+    "IEC 62304 (Class C software lifecycle, SOUP risk list, traceability)",
+    "ISO 14971:2019 (Risk Management File & exoskeleton hazard register)",
+    "ISO 10993-1 / -5 / -10 / -23 (Intact-skin biocompatibility: cytotoxicity, sensitization, RhE irritation)",
+    "IEC 62366-1 (Formative & summative usability / human factors)",
+    "UL 94 V-0 (Enclosure flame retardancy) & IEC 60529 (IP42 clinic / IP54 home-outdoor)",
+    "IEC 81001-5-1 (Secure Product Development Framework / cybersecurity lifecycle)",
+    "AI/ML locked-weights governance (SHA-256 checksums, OOD stress tests, optional PCCP)"
+  ],
+  "cost_saving_sequencing": [
+    "1. Design once to strictest envelope: IEC 80601-2-78 AMD1:2024 + <= 41 C skin temp + IEC 62304 Class C + ISO 10993-5/-10/-23.",
+    "2. Request IECEE CB Scheme accredited lab reports (60601-1, 60601-1-2, 62133-2) to reuse across MFDS, FDA, and EU MDR.",
+    "3. Harmonize clinical endpoints (10MWT, 6MWT, FAC, TUG, WISCI II, falls, skin AEs) under ISO 14155 GCP for multi-region reuse."
+  ]
+}

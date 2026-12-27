@@ -1,0 +1,77 @@
+{
+  "schema": "pcb_enclosure_dfm_dfa_spec_v1",
+  "name": "Annular Hollow-Shaft Joint BLDC Driver Enclosure",
+  "shape": "annular",
+  "material": "Al 7075-T651 base (heatsink) + UL 94 V-0 PC/ABS outer cap",
+  "process": "cnc_and_molded_cap",
+  "ip_rating": "IP54",
+  "inner_dims": {
+    "inner_od_mm": 85.0,
+    "inner_id_mm": 27.0,
+    "inner_z_mm": 18.6
+  },
+  "outer_dims": {
+    "outer_od_mm": 90.0,
+    "outer_id_mm": 22.0,
+    "outer_z_mm": 23.6
+  },
+  "z_stack_mm": {
+    "bottom_wall": 2.5,
+    "standoff": 4.0,
+    "pcb_thickness": 1.6,
+    "top_components": 11.0,
+    "top_headroom": 2.0,
+    "top_wall": 2.5,
+    "total_outer_z": 23.6
+  },
+  "sealing_and_thermal": {
+    "o_ring_cord_mm": 1.5,
+    "o_ring_groove_depth_mm": 1.18,
+    "o_ring_groove_width_mm": 1.95,
+    "o_ring_squeeze_pct": 21.3,
+    "thermal_gap_pad_free_mm": 2.0,
+    "thermal_gap_pad_compressed_mm": 1.5,
+    "thermal_pad_squeeze_pct": 25.0
+  },
+  "factory_dfa": {
+    "screw_size": "M3",
+    "screw_count": 6,
+    "torque_spec_nm": 0.7,
+    "boss_od_mm": 6.5,
+    "poka_yoke_pins": [
+      {
+        "id": "PY1",
+        "x_mm": 28.0,
+        "y_mm": 0.0,
+        "d_mm": 3.0
+      },
+      {
+        "id": "PY2",
+        "x_mm": -25.96,
+        "y_mm": 10.49,
+        "d_mm": 3.0
+      }
+    ],
+    "cutouts": [
+      "HOLLOW_BORE_24MM",
+      "BUS_ETHERCAT_IN_OUT",
+      "ENC_SPI_LOCKING"
+    ],
+    "est_shell_mass_g": 85.6,
+    "est_factory_assembly_time_s": 73.0
+  },
+  "checks": {
+    "pcb_xy_clearance_ok": true,
+    "bottom_standoff_ok": true,
+    "top_headroom_ok": true,
+    "wall_thickness_ok": true,
+    "draft_angle_ok": true,
+    "internal_fillet_ok": true,
+    "o_ring_squeeze_15_25_pct_ok": true,
+    "thermal_pad_squeeze_15_35_pct_ok": true,
+    "driver_tool_clearance_ok": true,
+    "single_fastener_family_ok": true,
+    "unidirectional_z_dfa_ok": true
+  },
+  "all_dfm_dfa_ok": true
+}

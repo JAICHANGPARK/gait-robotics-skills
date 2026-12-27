@@ -1,0 +1,11 @@
+std_msgs/Header header
+float32 gait_phase_0_1
+uint8 rancho_phase
+float64[6] joint_pos_rad
+float64[6] joint_vel_rad_s
+float64[6] joint_torque_cmd_nm
+float64[6] joint_torque_meas_nm
+float64[6] est_human_torque_nm
+float32 mtc_cm
+float32 freeze_index
+uint32 safety_flags

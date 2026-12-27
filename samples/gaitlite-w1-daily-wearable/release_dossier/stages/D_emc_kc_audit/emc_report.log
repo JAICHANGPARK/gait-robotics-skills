@@ -1,0 +1,319 @@
+{
+  "global_standards_count": 5,
+  "radiated_emissions_unmitigated": {
+    "mitigated": false,
+    "freqs_mhz": [
+      30,
+      45,
+      60,
+      72,
+      96,
+      120,
+      150,
+      180,
+      210,
+      230,
+      280,
+      360,
+      480,
+      620,
+      800,
+      960
+    ],
+    "levels_dbuvm": [
+      31.09,
+      32.91,
+      43.3,
+      50.95,
+      40.53,
+      43.74,
+      38.09,
+      30.6,
+      29.86,
+      31.42,
+      37.25,
+      27.75,
+      26.05,
+      24.51,
+      22.53,
+      20.77
+    ],
+    "limits_dbuvm": [
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      47.0,
+      47.0,
+      47.0,
+      47.0,
+      47.0,
+      47.0,
+      47.0
+    ],
+    "worst_margin_db": -10.95,
+    "peak_level_dbuvm": 50.95,
+    "passes_kc_class_b": false,
+    "passes_6db_precompliance_margin": false
+  },
+  "radiated_emissions_rev33_mitigated": {
+    "mitigated": true,
+    "freqs_mhz": [
+      30,
+      45,
+      60,
+      72,
+      96,
+      120,
+      150,
+      180,
+      210,
+      230,
+      280,
+      360,
+      480,
+      620,
+      800,
+      960
+    ],
+    "levels_dbuvm": [
+      14.0,
+      14.0,
+      14.0,
+      14.0,
+      14.0,
+      22.41,
+      17.28,
+      14.0,
+      14.0,
+      14.0,
+      15.37,
+      14.0,
+      14.0,
+      14.0,
+      14.0,
+      14.0
+    ],
+    "limits_dbuvm": [
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      47.0,
+      47.0,
+      47.0,
+      47.0,
+      47.0,
+      47.0,
+      47.0
+    ],
+    "worst_margin_db": 17.59,
+    "peak_level_dbuvm": 22.41,
+    "passes_kc_class_b": true,
+    "passes_6db_precompliance_margin": true
+  },
+  "y_cap_leakage_compare": {
+    "medical_1nF_240V_60Hz": {
+      "c_y_nf": 1.0,
+      "v_ac_v": 240.0,
+      "freq_hz": 60.0,
+      "i_leak_ua": 90.48,
+      "iec_60601_1_nc_limit_ua": 100.0,
+      "passes_100ua_nc": true
+    },
+    "industrial_4n7_240V_60Hz": {
+      "c_y_nf": 4.7,
+      "v_ac_v": 240.0,
+      "freq_hz": 60.0,
+      "i_leak_ua": 425.25,
+      "iec_60601_1_nc_limit_ua": 100.0,
+      "passes_100ua_nc": false
+    }
+  },
+  "grounding_and_shield": {
+    "lambda_g_fr4_mm": 59.01,
+    "lambda_20_mm": 2.95,
+    "via_pitch_mm": 4.0,
+    "via_fence_ok_at_2g4": true,
+    "pigtail_inductance_nh": 50.0,
+    "shield_360_inductance_nh": 0.8,
+    "z_pigtail_500mhz_ohm": 157.1,
+    "z_360_500mhz_ohm": 2.51,
+    "shield_improvement_db": 35.9
+  },
+  "modular_approval_compare": {
+    "compliant_integrated_pcb": {
+      "modular_reuse_valid": true,
+      "fcc_15_203_connector_ok": true,
+      "antenna_type": "pcb_trace",
+      "certified_antenna_type": "pcb_trace",
+      "antenna_gain_dbi": 2.0,
+      "certified_max_gain_dbi": 2.5,
+      "connector_type": "integrated_pcb",
+      "co_located_tx": false,
+      "violations": [],
+      "required_host_tests": [
+        "Host EMC Class B (KS C 9832 / CISPR 11) + IEC 60601-1-2 with active radio streaming"
+      ],
+      "per_region_actions": {
+        "KC_Korea": "Host KS C 9832/60601-1-2 active-radio EMC + KC label reference",
+        "FCC_USA": "Host Part 15B sDoC + 'Contains FCC ID' label",
+        "CE_EU": "RED Art 3.1b EMC + Art 3.2 spot-check assessment on final host",
+        "TELEC_Japan": "Host Giteki mark reference & antenna gain record",
+        "SRRC_China": "Final host YY 9706.102 lab test + CMIIT ID ref"
+      }
+    },
+    "noncompliant_sma_high_gain": {
+      "modular_reuse_valid": false,
+      "fcc_15_203_connector_ok": false,
+      "antenna_type": "external_whip",
+      "certified_antenna_type": "pcb_trace",
+      "antenna_gain_dbi": 5.0,
+      "certified_max_gain_dbi": 2.5,
+      "connector_type": "sma_standard",
+      "co_located_tx": false,
+      "violations": [
+        "FCC_15_203_CONNECTOR_VIOLATION: Standard SMA allows arbitrary user antennas; use RP-SMA or internal U.FL/PCB.",
+        "ANTENNA_TYPE_MISMATCH: 'external_whip' != certified 'pcb_trace' (invalidates modular reuse).",
+        "ANTENNA_GAIN_EXCEEDED: 5.00 dBi > certified max 2.50 dBi."
+      ],
+      "required_host_tests": [
+        "Antenna-change C2PC / KC KS X 3126 / TELEC re-evaluation",
+        "Spurious/EIRP re-test and C2PC / Giteki re-filing",
+        "Host EMC Class B (KS C 9832 / CISPR 11) + IEC 60601-1-2 with active radio streaming"
+      ],
+      "per_region_actions": {
+        "KC_Korea": "Full KC KS X 3126 RF re-test required",
+        "FCC_USA": "FCC C2PC or new Grant (Part 15.247) required",
+        "CE_EU": "Full EN 300 328 / EN 301 489-17 NB test required",
+        "TELEC_Japan": "Full ARIB STD-T66 re-test required",
+        "SRRC_China": "Full SRRC RF re-certification required"
+      }
+    }
+  },
+  "wearable_sar_compare": {
+    "ble_8dbm_10mm": {
+      "analysis_type": "analytical_precheck_not_fullwave_sar",
+      "band_ghz": 2.45,
+      "tx_power_dbm": 8.0,
+      "antenna_gain_dbi": 2.0,
+      "duty_cycle_0_1": 1.0,
+      "separation_mm": 10.0,
+      "d_eff_mm": 10.0,
+      "p_cond_avg_mw": 6.31,
+      "p_eirp_avg_mw": 10.0,
+      "fcc_kdb447498_metric": 0.988,
+      "fcc_kdb447498_limit": 3.0,
+      "fcc_sar_exempt": true,
+      "fcc_max_exempt_tx_dbm": 12.83,
+      "min_exempt_separation_mm": 5.0,
+      "ce_en62479_sar_exempt": true,
+      "kc_rra_sar_exempt": true,
+      "combined_sar_ratio": 0.329,
+      "simultaneous_sar_exempt": true,
+      "co_located_tx": null,
+      "mpe_20cm_mw_cm2": 0.00199,
+      "mpe_20cm_ok": true,
+      "recommended_tx_backoff_db": 0.0,
+      "all_regions_sar_exempt": true
+    },
+    "wifi_20dbm_10mm": {
+      "analysis_type": "analytical_precheck_not_fullwave_sar",
+      "band_ghz": 2.45,
+      "tx_power_dbm": 20.0,
+      "antenna_gain_dbi": 2.0,
+      "duty_cycle_0_1": 1.0,
+      "separation_mm": 10.0,
+      "d_eff_mm": 10.0,
+      "p_cond_avg_mw": 100.0,
+      "p_eirp_avg_mw": 158.49,
+      "fcc_kdb447498_metric": 15.652,
+      "fcc_kdb447498_limit": 3.0,
+      "fcc_sar_exempt": false,
+      "fcc_max_exempt_tx_dbm": 12.83,
+      "min_exempt_separation_mm": 52.2,
+      "ce_en62479_sar_exempt": false,
+      "kc_rra_sar_exempt": false,
+      "combined_sar_ratio": 5.217,
+      "simultaneous_sar_exempt": true,
+      "co_located_tx": null,
+      "mpe_20cm_mw_cm2": 0.03153,
+      "mpe_20cm_ok": true,
+      "recommended_tx_backoff_db": 8.99,
+      "all_regions_sar_exempt": false
+    },
+    "wifi_ble_collocated": {
+      "analysis_type": "analytical_precheck_not_fullwave_sar",
+      "band_ghz": 5.5,
+      "tx_power_dbm": 14.0,
+      "antenna_gain_dbi": 2.0,
+      "duty_cycle_0_1": 1.0,
+      "separation_mm": 12.0,
+      "d_eff_mm": 12.0,
+      "p_cond_avg_mw": 25.12,
+      "p_eirp_avg_mw": 39.81,
+      "fcc_kdb447498_metric": 4.909,
+      "fcc_kdb447498_limit": 3.0,
+      "fcc_sar_exempt": false,
+      "fcc_max_exempt_tx_dbm": 11.86,
+      "min_exempt_separation_mm": 19.6,
+      "ce_en62479_sar_exempt": false,
+      "kc_rra_sar_exempt": false,
+      "combined_sar_ratio": 1.911,
+      "simultaneous_sar_exempt": false,
+      "co_located_tx": {
+        "co_tx_band_ghz": 2.45,
+        "co_tx_power_dbm": 8.0,
+        "co_tx_p_cond_avg_mw": 6.31,
+        "co_tx_eirp_avg_mw": 10.0,
+        "co_tx_fcc_metric": 0.823
+      },
+      "mpe_20cm_mw_cm2": 0.00792,
+      "mpe_20cm_ok": true,
+      "recommended_tx_backoff_db": 2.99,
+      "all_regions_sar_exempt": false
+    }
+  },
+  "immunity_matrix": [
+    {
+      "test": "ESD (IEC 61000-4-2)",
+      "level": "+/-8 kV Contact, +/-15 kV Air",
+      "defense": "USBLC6-2SC6, PESD2CAN, SM712, D_SW_ESD + 1k series R"
+    },
+    {
+      "test": "Radiated RF (IEC 61000-4-3)",
+      "level": "10 V/m (80 MHz - 2.7 GHz)",
+      "defense": "Solid In1.Cu GND plane, <=4 mm via fence, 360-deg shield, FB_5V_PI"
+    },
+    {
+      "test": "EFT / Burst (IEC 61000-4-4)",
+      "level": "+/-2 kV Power, +/-1 kV I/O",
+      "defense": "ACM2012 CMC, split 60.4+60.4R + 4.7nF CAN termination, FB_5V_PI"
+    },
+    {
+      "test": "Surge (IEC 61000-4-5)",
+      "level": "+/-1 kV DM, +/-2 kV CM",
+      "defense": "SMDJ58CA / SMDJ28CA TVS, F_48V/F_BAT fuse, 58V_MED_DOCK"
+    },
+    {
+      "test": "Conducted RF (IEC 61000-4-6)",
+      "level": "6 Vrms (0.15 - 80 MHz)",
+      "defense": "ACM2012 CMC + 47R SPI damping + 4.7R+1nF RC snubbers"
+    },
+    {
+      "test": "Power-Freq Mag (IEC 61000-4-8)",
+      "level": "30 A/m (50/60 Hz)",
+      "defense": "Twisted differential pairs + BMM350 placed 54.45 mm from motors"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "profile": "complete_sci_12dof",
+  "v_bus_v": 48.0,
+  "i_cont_a": 18.0,
+  "i_peak_a": 50.0,
+  "cu_oz": 3.0,
+  "layers": 6,
+  "full_ai_eligible": false,
+  "layout_mode": "hybrid_power_locked_required",
+  "manual_locked_zones": [
+    {
+      "zone": "high_didt_halfbridge_loop",
+      "rule": "Keep DC-link MLCC -> HS/LS MOSFET -> PGND loop <= 6.0 mm; place manually before AI routing.",
+      "max_loop_mm": 6.0
+    },
+    {
+      "zone": "kelvin_shunt_4wire_sense",
+      "rule": "Symmetric differential pair from inner shunt pads directly to INA; avoid switching-node crossing.",
+      "length_match_mm": 0.5
+    },
+    {
+      "zone": "mosfet_thermal_via_matrix",
+      "rule": "VIPPO / plugged plated-Cu thermal vias directly under exposed pads stitched to inner 2-3 oz planes.",
+      "n_vias_per_fet": 16,
+      "rth_via_array_kw": 10.176,
+      "pitch_mm": 1.0
+    },
+    {
+      "zone": "hardware_sto_gate_pulldown",
+      "rule": "Hardwired dual-channel E-Stop pulls EN_GATE low independent of MCU firmware."
+    }
+  ],
+  "ai_routable_nets": [
+    "MCU_SPI_Encoder",
+    "MCU_I2C_IMU_Temp",
+    "Gate_PWM_Logic_3v3",
+    "EtherCAT_100ohm_diff",
+    "SWD_Debug_Status_LED"
+  ],
+  "recommended_toolchain": {
+    "primary_hac": "atopile + KiCad 9 IPC API (protobuf/pynng)",
+    "ai_layout_candidate": "DeepPCB (pre-placed power stage) + KiCad 9",
+    "open_source_autorouter": "Specctra DSN -> FreeRouting -> .ses",
+    "final_signoff": "KiCad 9 DRC + Cauer Thermal Sim + Ngspice Half-Bridge"
+  },
+  "freerouting_cli_args": [
+    "-de",
+    "complete_sci_12dof.dsn",
+    "-do",
+    "complete_sci_12dof.ses",
+    "--router.autorouter.ignore_net_classes=Power_Bus_Phase,PGND,Kelvin_Shunt_Sense",
+    "--router.max_passes=30"
+  ],
+  "ignored_net_classes": [
+    "Power_Bus_Phase",
+    "PGND",
+    "Kelvin_Shunt_Sense"
+  ],
+  "kicad9_ipc_plan": {
+    "api_transport": "protobuf_pynng",
+    "board_form_factor": "annular_joint_ring",
+    "copper_pour_layers": [
+      "In1.Cu_PGND",
+      "In2.Cu_VBUS",
+      "B.Cu_Thermal_Spread"
+    ],
+    "phase_thermal_via_template_mm": [
+      {
+        "x_mm": -1.5,
+        "y_mm": -1.5,
+        "drill_mm": 0.35,
+        "vippo": true
+      },
+      {
+        "x_mm": -1.5,
+        "y_mm": -0.5,
+        "drill_mm": 0.35,
+        "vippo": true
+      },
+      {
+        "x_mm": -1.5,
+        "y_mm": 0.5,
+        "drill_mm": 0.35,
+        "vippo": true
+      },
+      {
+        "x_mm": -1.5,
+        "y_mm": 1.5,
+        "drill_mm": 0.35,
+        "vippo": true
+      },
+      {
+        "x_mm": -0.5,
+        "y_mm": -1.5,
+        "drill_mm": 0.35,
+        "vippo": true
+      },
+      {
+        "x_mm": -0.5,
+        "y_mm": -0.5,
+        "drill_mm": 0.35,
+        "vippo": true
+      },
+      {
+        "x_mm": -0.5,
+        "y_mm": 0.5,
+        "drill_mm": 0.35,
+        "vippo": true
+      },
+      {
+        "x_mm": -0.5,
+        "y_mm": 1.5,
+        "drill_mm": 0.35,
+        "vippo": true
+      },
+      {
+        "x_mm": 0.5,
+        "y_mm": -1.5,
+        "drill_mm": 0.35,
+        "vippo": true
+      },
+      {
+        "x_mm": 0.5,
+        "y_mm": -0.5,
+        "drill_mm": 0.35,
+        "vippo": true
+      },
+      {
+        "x_mm": 0.5,
+        "y_mm": 0.5,
+        "drill_mm": 0.35,
+        "vippo": true
+      },
+      {
+        "x_mm": 0.5,
+        "y_mm": 1.5,
+        "drill_mm": 0.35,
+        "vippo": true
+      },
+      {
+        "x_mm": 1.5,
+        "y_mm": -1.5,
+        "drill_mm": 0.35,
+        "vippo": true
+      },
+      {
+        "x_mm": 1.5,
+        "y_mm": -0.5,
+        "drill_mm": 0.35,
+        "vippo": true
+      },
+      {
+        "x_mm": 1.5,
+        "y_mm": 0.5,
+        "drill_mm": 0.35,
+        "vippo": true
+      },
+      {
+        "x_mm": 1.5,
+        "y_mm": 1.5,
+        "drill_mm": 0.35,
+        "vippo": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,3231 @@
+{
+  "busiest_via": {
+    "amps": 0.05000000092248447,
+    "at": [
+      81065000,
+      20940000
+    ],
+    "net": "VBAT_21V6",
+    "watts": 2.9869125597429077e-6
+  },
+  "densest": {
+    "amps_per_mm2": 10.174893551783656,
+    "at": [
+      85666666,
+      34600000
+    ],
+    "layer": "In2.Cu",
+    "net": "VBAT_21V6"
+  },
+  "guesses": [
+    {
+      "moves_mv": 0.15808962120318348,
+      "reason": "no current is stated; a chip with 37 pads is taken as 50 mA on each supply",
+      "what": "U_CHG.10 draws 0.0250 A"
+    },
+    {
+      "moves_mv": 0.15808962119336914,
+      "reason": "no current is stated; a chip with 37 pads is taken as 50 mA on each supply",
+      "what": "U_CHG.11 draws 0.0250 A"
+    },
+    {
+      "moves_mv": 0.09643696377739985,
+      "reason": "no current is stated; a chip with 41 pads is taken as 50 mA on each supply",
+      "what": "U_DRV_L.1 draws 0.0100 A"
+    },
+    {
+      "moves_mv": 0.09637813418654773,
+      "reason": "no current is stated; a chip with 41 pads is taken as 50 mA on each supply",
+      "what": "U_DRV_L.5 draws 0.0100 A"
+    },
+    {
+      "moves_mv": 0.09406534945958,
+      "reason": "no current is stated; a chip with 41 pads is taken as 50 mA on each supply",
+      "what": "U_DRV_L.11 draws 0.0100 A"
+    },
+    {
+      "moves_mv": 0.09406534945833657,
+      "reason": "no current is stated; a chip with 41 pads is taken as 50 mA on each supply",
+      "what": "U_DRV_L.10 draws 0.0100 A"
+    },
+    {
+      "moves_mv": 0.09406534945808787,
+      "reason": "no current is stated; a chip with 41 pads is taken as 50 mA on each supply",
+      "what": "U_DRV_L.9 draws 0.0100 A"
+    },
+    {
+      "moves_mv": 0.07966795175633479,
+      "reason": "no current is stated; a chip with 41 pads is taken as 50 mA on each supply",
+      "what": "U_DRV_R.5 draws 0.0100 A"
+    },
+    {
+      "moves_mv": 0.07966795174246145,
+      "reason": "no current is stated; a chip with 41 pads is taken as 50 mA on each supply",
+      "what": "U_DRV_R.1 draws 0.0100 A"
+    },
+    {
+      "moves_mv": 0.07526228180152472,
+      "reason": "no current is stated; a chip with 41 pads is taken as 50 mA on each supply",
+      "what": "U_DRV_R.11 draws 0.0100 A"
+    },
+    {
+      "moves_mv": 0.07526228180132932,
+      "reason": "no current is stated; a chip with 41 pads is taken as 50 mA on each supply",
+      "what": "U_DRV_R.10 draws 0.0100 A"
+    },
+    {
+      "moves_mv": 0.07526228180100958,
+      "reason": "no current is stated; a chip with 41 pads is taken as 50 mA on each supply",
+      "what": "U_DRV_R.9 draws 0.0100 A"
+    },
+    {
+      "moves_mv": 0.0695913201956877,
+      "reason": "no current is stated; a chip with 8 pads is taken as 10 mA on each supply",
+      "what": "U_5V.3 draws 0.0050 A"
+    },
+    {
+      "moves_mv": 0.06865567786081606,
+      "reason": "no current is stated; a chip with 8 pads is taken as 10 mA on each supply",
+      "what": "U_5V.2 draws 0.0050 A"
+    },
+    {
+      "moves_mv": 0.0,
+      "reason": "no current is stated; a chip with 37 pads is taken as 50 mA on each supply",
+      "what": "U_CHG.1 draws 0.0167 A"
+    },
+    {
+      "moves_mv": 0.0,
+      "reason": "no current is stated; a chip with 37 pads is taken as 50 mA on each supply",
+      "what": "U_CHG.2 draws 0.0167 A"
+    },
+    {
+      "moves_mv": 0.0,
+      "reason": "no current is stated; a chip with 37 pads is taken as 50 mA on each supply",
+      "what": "U_CHG.3 draws 0.0167 A"
+    }
+  ],
+  "heat_basis": "Chip heat is not included: the temperature is from copper and series parts only. Left out, because their current is not stated or cannot be worked out: U_5V, U_CHG, U_DRV_L, U_DRV_R. The hottest spot is an estimate, not a measurement.",
+  "heat_left_out": [
+    "U_5V",
+    "U_CHG",
+    "U_DRV_L",
+    "U_DRV_R"
+  ],
+  "heat_overstated": [],
+  "heat_watts": 0.00045898547337285255,
+  "hot_part": null,
+  "hottest": {
+    "at": [
+      91280021,
+      34742583
+    ],
+    "celsius": 25.02189391818312,
+    "layer": "In2.Cu"
+  },
+  "hottest_high_c": 25.024083310001433,
+  "limit_percent": 5.0,
+  "measured": false,
+  "missing": [
+    "Where does power come into 3V3_DIG? 8 chips draw from it. J_ENC_R, J_SWD, J_ENC_L, U_DRV_R, U_1V8 and U_MAG touch it.",
+    "Where does power come into 3V3_RF? 2 chips draw from it. U_RFLDO touches it.",
+    "Where does power come into 5V? 2 chips draw from it. U_5V, U_RFLDO and U_3V3 touch it.",
+    "Where does power come into 1V8_MAG? 2 chips draw from it. U_1V8 and U_MAG touch it.",
+    "How much current does U_CHG draw from VBUS_USBC? Not in the design.",
+    "How much current does U_5V draw from VBAT_21V6? Not in the design.",
+    "How much current does U_CHG draw from VBAT_21V6? Not in the design.",
+    "How much current does U_DRV_L draw from VBAT_21V6? Not in the design.",
+    "How much current does U_DRV_R draw from VBAT_21V6? Not in the design."
+  ],
+  "notes": [
+    "The board file has no layer stack, so 35 µm copper and even spacing are assumed.",
+    "There is no schematic beside the board, so only what the board file says is used."
+  ],
+  "nothing": null,
+  "part_watts": -0.0,
+  "paths": [
+    {
+      "amps": 0.05,
+      "copper_limit_amps": 13.175325291732513,
+      "copper_ohms": 0.018974863577514434,
+      "limit_amps": 13.175325291732513,
+      "narrowest": {
+        "at": [
+          79525000,
+          14477500
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.44999999999999996
+      },
+      "net": "VBUS_USBC",
+      "ohms": 0.018974863577514434,
+      "part": "U_CHG",
+      "pieces": [
+        {
+          "from": [
+            87559886,
+            17314886
+          ],
+          "kind": "track",
+          "layer": "F.Cu",
+          "length_mm": 5.431231593201243,
+          "millivolts": 0.3126012159754499,
+          "ohms": 0.0062520243195089975,
+          "part": null,
+          "share": 0.3294898165654146,
+          "to": [
+            91900000,
+            15935000
+          ],
+          "tracks": [
+            "516b8051-cffb-5494-b1dc-ea4ba59be53e",
+            "6e7c54c4-dfae-56c3-afbf-222ecedebdb9",
+            "a471c09a-6ff5-5769-bd2b-e17e396329f6"
+          ],
+          "vias": 0,
+          "width_mm": 0.44999999999999996
+        },
+        {
+          "from": [
+            85503290,
+            15584116
+          ],
+          "kind": "pad",
+          "layer": "F.Cu",
+          "length_mm": 2.6780749824838583,
+          "millivolts": 0.14694650286490862,
+          "ohms": 0.0029389300572981725,
+          "part": null,
+          "share": 0.15488543805821398,
+          "to": [
+            87399157,
+            17475616
+          ],
+          "vias": 0,
+          "width_mm": null
+        },
+        {
+          "from": [
+            80285670,
+            13615214
+          ],
+          "kind": "pad",
+          "layer": "In2.Cu",
+          "length_mm": 1.6741180913202984,
+          "millivolts": 0.09200458804379252,
+          "ohms": 0.0018400917608758505,
+          "part": null,
+          "share": 0.09697523006470483,
+          "to": [
+            81959783,
+            13619176
+          ],
+          "vias": 0,
+          "width_mm": null
+        },
+        {
+          "from": [
+            79690000,
+            13845000
+          ],
+          "kind": "vias",
+          "layer": null,
+          "length_mm": 0.0,
+          "millivolts": 0.059736316917602394,
+          "ohms": 0.0011947263383520479,
+          "part": null,
+          "share": 0.06296363256955485,
+          "to": [
+            79690000,
+            13845000
+          ],
+          "vias": 1,
+          "width_mm": null
+        },
+        {
+          "from": [
+            85245000,
+            15000000
+          ],
+          "kind": "vias",
+          "layer": null,
+          "length_mm": 0.0,
+          "millivolts": 0.05973631691524872,
+          "ohms": 0.0011947263383049744,
+          "part": null,
+          "share": 0.06296363256707402,
+          "to": [
+            85245000,
+            15000000
+          ],
+          "vias": 1,
+          "width_mm": null
+        },
+        {
+          "from": [
+            81959783,
+            13845000
+          ],
+          "kind": "track",
+          "layer": "In2.Cu",
+          "length_mm": 1.0370200048945992,
+          "millivolts": 0.05767925955213471,
+          "ohms": 0.0011535851910426942,
+          "part": null,
+          "share": 0.06079544057485157,
+          "to": [
+            82996803,
+            13845000
+          ],
+          "tracks": [
+            "0ee387d7-8f75-54b9-a70d-5f365c539b11"
+          ],
+          "vias": 0,
+          "width_mm": 0.44999999999999996
+        },
+        {
+          "from": [
+            83996802,
+            14070000
+          ],
+          "kind": "pad",
+          "layer": "In2.Cu",
+          "length_mm": 0.9445600729028232,
+          "millivolts": 0.055165942393609065,
+          "ohms": 0.0011033188478721812,
+          "part": null,
+          "share": 0.058146338884862106,
+          "to": [
+            84661941,
+            14740659
+          ],
+          "vias": 0,
+          "width_mm": null
+        },
+        {
+          "from": [
+            83496803,
+            13845000
+          ],
+          "kind": "track",
+          "layer": "In2.Cu",
+          "length_mm": 0.49999949755270784,
+          "millivolts": 0.030729531928130886,
+          "ohms": 0.0006145906385626176,
+          "part": null,
+          "share": 0.03238972633726437,
+          "to": [
+            83996802,
+            13845000
+          ],
+          "tracks": [
+            "0ee387d7-8f75-54b9-a70d-5f365c539b11"
+          ],
+          "vias": 0,
+          "width_mm": 0.44999999999999996
+        },
+        {
+          "from": [
+            82996803,
+            14071418
+          ],
+          "kind": "pad",
+          "layer": "In2.Cu",
+          "length_mm": 0.5000000000000033,
+          "millivolts": 0.02822438907039704,
+          "ohms": 0.0005644877814079408,
+          "part": null,
+          "share": 0.029749240573032066,
+          "to": [
+            83496803,
+            14070709
+          ],
+          "vias": 0,
+          "width_mm": null
+        },
+        {
+          "from": [
+            84823800,
+            14578800
+          ],
+          "kind": "track",
+          "layer": "In2.Cu",
+          "length_mm": 0.4801818908218645,
+          "millivolts": 0.027413159831102266,
+          "ohms": 0.0005482631966220453,
+          "part": null,
+          "share": 0.028894183843922196,
+          "to": [
+            85163340,
+            14918340
+          ],
+          "tracks": [
+            "5a4f55e2-45ea-5e8e-89ca-646717277b23"
+          ],
+          "vias": 0,
+          "width_mm": 0.44999999999999996
+        },
+        {
+          "from": [
+            79805485,
+            13845000
+          ],
+          "kind": "track",
+          "layer": "In2.Cu",
+          "length_mm": 0.48018459912845485,
+          "millivolts": 0.02733233999401286,
+          "ohms": 0.0005466467998802571,
+          "part": null,
+          "share": 0.028808997632427974,
+          "to": [
+            80285670,
+            13845000
+          ],
+          "tracks": [
+            "0ee387d7-8f75-54b9-a70d-5f365c539b11"
+          ],
+          "vias": 0,
+          "width_mm": 0.44999999999999996
+        },
+        {
+          "from": [
+            85326660,
+            15081660
+          ],
+          "kind": "track",
+          "layer": "F.Cu",
+          "length_mm": 0.4801858285562615,
+          "millivolts": 0.02731842711853894,
+          "ohms": 0.0005463685423707787,
+          "part": null,
+          "share": 0.028794333099618992,
+          "to": [
+            85666203,
+            15421203
+          ],
+          "tracks": [
+            "6e7c54c4-dfae-56c3-afbf-222ecedebdb9"
+          ],
+          "vias": 0,
+          "width_mm": 0.44999999999999996
+        },
+        {
+          "from": [
+            79525000,
+            15125284
+          ],
+          "kind": "track",
+          "layer": "F.Cu",
+          "length_mm": 0.5148863984669536,
+          "millivolts": 0.023855188270793807,
+          "ohms": 0.00047710376541587607,
+          "part": null,
+          "share": 0.02514398922905843,
+          "to": [
+            79690000,
+            14065000
+          ],
+          "tracks": [
+            "4d5ce77b-8627-54b9-8f91-7ef1e2d13da6",
+            "e2c66b3d-6d1e-5409-a739-f5a10bc48f06",
+            "e37d1db6-7f66-58ea-afd3-762912056adb"
+          ],
+          "vias": 0,
+          "width_mm": 0.44999999999999996
+        }
+      ],
+      "pins": [
+        "U_CHG.1",
+        "U_CHG.2",
+        "U_CHG.3"
+      ],
+      "supply_volts": 5.0,
+      "through": []
+    },
+    {
+      "amps": 0.01,
+      "copper_limit_amps": 38.79794193309913,
+      "copper_ohms": 0.02783652807827508,
+      "limit_amps": 38.79794193309913,
+      "narrowest": {
+        "at": [
+          9455000,
+          31170000
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.44999999999999996
+      },
+      "net": "VBAT_21V6",
+      "ohms": 0.02783652807827508,
+      "part": "U_5V",
+      "pieces": [
+        {
+          "from": [
+            85000000,
+            34525000
+          ],
+          "kind": "track",
+          "layer": "In2.Cu",
+          "length_mm": 10.75,
+          "millivolts": 0.11995949842333431,
+          "ohms": 0.011995949842333431,
+          "part": null,
+          "share": 0.43094274575483527,
+          "to": [
+            95750000,
+            34525000
+          ],
+          "tracks": [
+            "aef60b6c-b6e2-5001-b648-dd3d27d7e404"
+          ],
+          "vias": 0,
+          "width_mm": 0.44999999999999996
+        },
+        {
+          "from": [
+            15000000,
+            30945000
+          ],
+          "kind": "zone",
+          "layer": "In2.Cu",
+          "length_mm": 70.08035405875172,
+          "millivolts": 0.07865312877203934,
+          "ohms": 0.007865312877203934,
+          "part": null,
+          "share": 0.2825536595327917,
+          "to": [
+            85000000,
+            34300000
+          ],
+          "vias": 0,
+          "width_mm": null
+        },
+        {
+          "from": [
+            11480670,
+            30939773
+          ],
+          "kind": "zone",
+          "layer": "In2.Cu",
+          "length_mm": 2.519333433685365,
+          "millivolts": 0.02770352727285541,
+          "ohms": 0.002770352727285541,
+          "part": null,
+          "share": 0.0995222076365067,
+          "to": [
+            14000001,
+            30943515
+          ],
+          "vias": 0,
+          "width_mm": null
+        },
+        {
+          "from": [
+            10885000,
+            31170000
+          ],
+          "kind": "vias",
+          "layer": null,
+          "length_mm": 0.0,
+          "millivolts": 0.011947263568572454,
+          "ohms": 0.0011947263568572453,
+          "part": null,
+          "share": 0.042919373906750435,
+          "to": [
+            10885000,
+            31170000
+          ],
+          "vias": 1,
+          "width_mm": null
+        },
+        {
+          "from": [
+            9223482,
+            31395822
+          ],
+          "kind": "pad",
+          "layer": "F.Cu",
+          "length_mm": 1.065855813828841,
+          "millivolts": 0.011756984708064522,
+          "ohms": 0.0011756984708064522,
+          "part": null,
+          "share": 0.042235815741835346,
+          "to": [
+            10289332,
+            31399326
+          ],
+          "vias": 0,
+          "width_mm": null
+        },
+        {
+          "from": [
+            14000001,
+            31170000
+          ],
+          "kind": "track",
+          "layer": "In2.Cu",
+          "length_mm": 0.9999988969102873,
+          "millivolts": 0.01114385497643866,
+          "ohms": 0.001114385497643866,
+          "part": null,
+          "share": 0.04003320724877268,
+          "to": [
+            15000000,
+            31170000
+          ],
+          "tracks": [
+            "439ce8a8-17ec-58aa-bee4-91ef33637564"
+          ],
+          "vias": 0,
+          "width_mm": 0.44999999999999996
+        },
+        {
+          "from": [
+            8025000,
+            32135485
+          ],
+          "kind": "track",
+          "layer": "F.Cu",
+          "length_mm": 0.8949456488700287,
+          "millivolts": 0.006260035251521856,
+          "ohms": 0.0006260035251521856,
+          "part": null,
+          "share": 0.02248856335071283,
+          "to": [
+            9223482,
+            31170000
+          ],
+          "tracks": [
+            "01eb3e0c-757c-5d24-b353-2054726bbe97",
+            "ba26ad9d-9608-5617-8a53-daf5d83e457e"
+          ],
+          "vias": 0,
+          "width_mm": 0.44999999999999996
+        },
+        {
+          "from": [
+            10289332,
+            31170000
+          ],
+          "kind": "track",
+          "layer": "F.Cu",
+          "length_mm": 0.4801832977400589,
+          "millivolts": 0.005475590821042431,
+          "ohms": 0.0005475590821042431,
+          "part": null,
+          "share": 0.019670523585575445,
+          "to": [
+            10769515,
+            31170000
+          ],
+          "tracks": [
+            "ba26ad9d-9608-5617-8a53-daf5d83e457e"
+          ],
+          "vias": 0,
+          "width_mm": 0.44999999999999996
+        },
+        {
+          "from": [
+            11000485,
+            31170000
+          ],
+          "kind": "track",
+          "layer": "In2.Cu",
+          "length_mm": 0.4801854484551437,
+          "millivolts": 0.005465396988881821,
+          "ohms": 0.0005465396988881821,
+          "part": null,
+          "share": 0.019633903242219603,
+          "to": [
+            11480670,
+            31170000
+          ],
+          "tracks": [
+            "439ce8a8-17ec-58aa-bee4-91ef33637564"
+          ],
+          "vias": 0,
+          "width_mm": 0.44999999999999996
+        }
+      ],
+      "pins": [
+        "U_5V.2",
+        "U_5V.3"
+      ],
+      "supply_volts": 21.6,
+      "through": []
+    },
+    {
+      "amps": 0.05,
+      "copper_limit_amps": 44.63133232633455,
+      "copper_ohms": 0.024198246919972632,
+      "limit_amps": 44.63133232633455,
+      "narrowest": {
+        "at": [
+          71110000,
+          26715000
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.44999999999999996
+      },
+      "net": "VBAT_21V6",
+      "ohms": 0.024198246919972632,
+      "part": "U_CHG",
+      "pieces": [
+        {
+          "from": [
+            85000000,
+            34525000
+          ],
+          "kind": "track",
+          "layer": "In2.Cu",
+          "length_mm": 10.75,
+          "millivolts": 0.5999606167703675,
+          "ohms": 0.01199921233540735,
+          "part": null,
+          "share": 0.4958711420331651,
+          "to": [
+            95750000,
+            34525000
+          ],
+          "tracks": [
+            "aef60b6c-b6e2-5001-b648-dd3d27d7e404"
+          ],
+          "vias": 0,
+          "width_mm": 0.44999999999999996
+        },
+        {
+          "from": [
+            80835578,
+            21285666
+          ],
+          "kind": "zone",
+          "layer": "In2.Cu",
+          "length_mm": 10.811426384238194,
+          "millivolts": 0.1870263949221851,
+          "ohms": 0.003740527898443702,
+          "part": null,
+          "share": 0.15457846639941356,
+          "to": [
+            70884515,
+            25512165
+          ],
+          "vias": 0,
+          "width_mm": null
+        },
+        {
+          "from": [
+            71621316,
+            26838931
+          ],
+          "kind": "zone",
+          "layer": "In2.Cu",
+          "length_mm": 15.54265737557825,
+          "millivolts": 0.07651841529199288,
+          "ohms": 0.0015303683058398576,
+          "part": null,
+          "share": 0.06324294114780396,
+          "to": [
+            85000000,
+            34750000
+          ],
+          "vias": 0,
+          "width_mm": null
+        },
+        {
+          "from": [
+            71000000,
+            25560000
+          ],
+          "kind": "vias",
+          "layer": null,
+          "length_mm": 0.0,
+          "millivolts": 0.059736316966407806,
+          "ohms": 0.001194726339328156,
+          "part": null,
+          "share": 0.049372433601463026,
+          "to": [
+            71000000,
+            25560000
+          ],
+          "vias": 3,
+          "width_mm": null
+        },
+        {
+          "from": [
+            71605000,
+            26715000
+          ],
+          "kind": "vias",
+          "layer": null,
+          "length_mm": 0.0,
+          "millivolts": 0.059736316963388,
+          "ohms": 0.0011947263392677598,
+          "part": null,
+          "share": 0.04937243359896714,
+          "to": [
+            71605000,
+            26715000
+          ],
+          "vias": 3,
+          "width_mm": null
+        },
+        {
+          "from": [
+            81065000,
+            20940000
+          ],
+          "kind": "vias",
+          "layer": null,
+          "length_mm": 0.0,
+          "millivolts": 0.05973631695930238,
+          "ohms": 0.0011947263391860474,
+          "part": null,
+          "share": 0.04937243359559035,
+          "to": [
+            81065000,
+            20940000
+          ],
+          "vias": 1,
+          "width_mm": null
+        },
+        {
+          "from": [
+            70770819,
+            25905665
+          ],
+          "kind": "pad",
+          "layer": "F.Cu",
+          "length_mm": 0.5843503587468529,
+          "millivolts": 0.029647320297776503,
+          "ohms": 0.00059294640595553,
+          "part": null,
+          "share": 0.024503692681395312,
+          "to": [
+            70775000,
+            26490000
+          ],
+          "vias": 0,
+          "width_mm": null
+        },
+        {
+          "from": [
+            80465000,
+            20021802
+          ],
+          "kind": "pad",
+          "layer": "F.Cu",
+          "length_mm": 0.4889377425156068,
+          "millivolts": 0.028803389573361926,
+          "ohms": 0.0005760677914672385,
+          "part": null,
+          "share": 0.023806178743955474,
+          "to": [
+            80812836,
+            20365416
+          ],
+          "vias": 0,
+          "width_mm": null
+        },
+        {
+          "from": [
+            80651626,
+            20526626
+          ],
+          "kind": "track",
+          "layer": "F.Cu",
+          "length_mm": 0.4691147911824116,
+          "millivolts": 0.027187203998657594,
+          "ohms": 0.0005437440799731519,
+          "part": null,
+          "share": 0.02247039142014701,
+          "to": [
+            80983340,
+            20858340
+          ],
+          "tracks": [
+            "f5b17d59-f7a5-5da2-ac72-251215cc013c"
+          ],
+          "vias": 0,
+          "width_mm": 0.44999999999999996
+        },
+        {
+          "from": [
+            79785932,
+            19000932
+          ],
+          "kind": "track",
+          "layer": "F.Cu",
+          "length_mm": 0.5175704657580749,
+          "millivolts": 0.02705203645696486,
+          "ohms": 0.0005410407291392971,
+          "part": null,
+          "share": 0.022358674615091043,
+          "to": [
+            80240000,
+            20021802
+          ],
+          "tracks": [
+            "4412451d-8a0d-5227-b068-021570433b01",
+            "c368c071-c831-5a3e-b9ec-a1ddc09abab4"
+          ],
+          "vias": 0,
+          "width_mm": 0.44999999999999996
+        },
+        {
+          "from": [
+            71110000,
+            26945970
+          ],
+          "kind": "pad",
+          "layer": "F.Cu",
+          "length_mm": 0.39932900000001487,
+          "millivolts": 0.01438276284488893,
+          "ohms": 0.0002876552568977786,
+          "part": null,
+          "share": 0.01188744200557583,
+          "to": [
+            71509329,
+            26945970
+          ],
+          "vias": 0,
+          "width_mm": null
+        },
+        {
+          "from": [
+            81065000,
+            21063931
+          ],
+          "kind": "track",
+          "layer": "In2.Cu",
+          "length_mm": 0.22173520933572577,
+          "millivolts": 0.013774464513538476,
+          "ohms": 0.0002754892902707695,
+          "part": null,
+          "share": 0.011384679691130332,
+          "to": [
+            81065000,
+            21285666
+          ],
+          "tracks": [
+            "96b671f0-9fd1-531d-a7a4-a06a94b57574"
+          ],
+          "vias": 0,
+          "width_mm": 0.44999999999999996
+        },
+        {
+          "from": [
+            71000000,
+            25683931
+          ],
+          "kind": "track",
+          "layer": "F.Cu",
+          "length_mm": 0.22173360018647092,
+          "millivolts": 0.013312460732528564,
+          "ohms": 0.0002662492146505713,
+          "part": null,
+          "share": 0.011002830722865953,
+          "to": [
+            71000000,
+            25905665
+          ],
+          "tracks": [
+            "6d1c76be-5245-593c-9028-4f4c2097ab9f"
+          ],
+          "vias": 0,
+          "width_mm": 0.44999999999999996
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "kind": "other",
+          "layer": null,
+          "length_mm": 0.0,
+          "millivolts": 0.013038329707271147,
+          "ohms": 0.0002607665941454229,
+          "part": null,
+          "share": 0.010776259743435903,
+          "to": [
+            0,
+            0
+          ],
+          "vias": 0,
+          "width_mm": null
+        }
+      ],
+      "pins": [
+        "U_CHG.10",
+        "U_CHG.11"
+      ],
+      "supply_volts": 21.6,
+      "through": []
+    },
+    {
+      "amps": 0.05,
+      "copper_limit_amps": 54.593014983518316,
+      "copper_ohms": 0.019782750601446963,
+      "limit_amps": 54.593014983518316,
+      "narrowest": {
+        "at": [
+          91240000,
+          34525000
+        ],
+        "layer": "In2.Cu",
+        "width_mm": 0.44999999999999996
+      },
+      "net": "VBAT_21V6",
+      "ohms": 0.019782750601446963,
+      "part": "U_DRV_L",
+      "pieces": [
+        {
+          "from": [
+            85000000,
+            34525000
+          ],
+          "kind": "track",
+          "layer": "In2.Cu",
+          "length_mm": 10.75,
+          "millivolts": 0.5997974921202244,
+          "ohms": 0.011995949842404485,
+          "part": null,
+          "share": 0.606384323599928,
+          "to": [
+            95750000,
+            34525000
+          ],
+          "tracks": [
+            "aef60b6c-b6e2-5001-b648-dd3d27d7e404"
+          ],
+          "vias": 0,
+          "width_mm": 0.44999999999999996
+        },
+        {
+          "from": [
+            25195831,
+            29926095
+          ],
+          "kind": "zone",
+          "layer": "In2.Cu",
+          "length_mm": 59.963903097860346,
+          "millivolts": 0.3569363521364721,
+          "ohms": 0.0071387270427294425,
+          "part": null,
+          "share": 0.3608561411175702,
+          "to": [
+            85000000,
+            34300000
+          ],
+          "vias": 0,
+          "width_mm": null
+        },
+        {
+          "from": [
+            25240000,
+            30950000
+          ],
+          "kind": "track",
+          "layer": "F.Cu",
+          "length_mm": 0.976069,
+          "millivolts": 0.012937189281814199,
+          "ohms": 0.000258743785636284,
+          "part": null,
+          "share": 0.01307926237604991,
+          "to": [
+            25240000,
+            29973931
+          ],
+          "tracks": [
+            "0e67071f-0c50-5576-8701-133e588ff081"
+          ],
+          "vias": 0,
+          "width_mm": 0.44999999999999996
+        },
+        {
+          "from": [
+            25295000,
+            29850000
+          ],
+          "kind": "vias",
+          "layer": null,
+          "length_mm": 0.0,
+          "millivolts": 0.011947263296718804,
+          "ohms": 0.00023894526593437604,
+          "part": null,
+          "share": 0.01207846526240385,
+          "to": [
+            25295000,
+            29850000
+          ],
+          "vias": 2,
+          "width_mm": null
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "kind": "other",
+          "layer": null,
+          "length_mm": 0.0,
+          "millivolts": 0.007519233237118784,
+          "ohms": 0.00015038466474237566,
+          "part": null,
+          "share": 0.007601807644048049,
+          "to": [
+            0,
+            0
+          ],
+          "vias": 0,
+          "width_mm": null
+        }
+      ],
+      "pins": [
+        "U_DRV_L.1",
+        "U_DRV_L.10",
+        "U_DRV_L.11",
+        "U_DRV_L.5",
+        "U_DRV_L.9"
+      ],
+      "supply_volts": 21.6,
+      "through": []
+    },
+    {
+      "amps": 0.05,
+      "copper_limit_amps": 61.43361568846749,
+      "copper_ohms": 0.017579951756001577,
+      "limit_amps": 61.43361568846749,
+      "narrowest": {
+        "at": [
+          91240000,
+          34525000
+        ],
+        "layer": "In2.Cu",
+        "width_mm": 0.44999999999999996
+      },
+      "net": "VBAT_21V6",
+      "ohms": 0.017579951756001577,
+      "part": "U_DRV_R",
+      "pieces": [
+        {
+          "from": [
+            85000000,
+            34525000
+          ],
+          "kind": "track",
+          "layer": "In2.Cu",
+          "length_mm": 10.75,
+          "millivolts": 0.5997974921870153,
+          "ohms": 0.011995949843740306,
+          "part": null,
+          "share": 0.6823653449245125,
+          "to": [
+            95750000,
+            34525000
+          ],
+          "tracks": [
+            "aef60b6c-b6e2-5001-b648-dd3d27d7e404"
+          ],
+          "vias": 0,
+          "width_mm": 0.44999999999999996
+        },
+        {
+          "from": [
+            64135831,
+            31026095
+          ],
+          "kind": "zone",
+          "layer": "In2.Cu",
+          "length_mm": 21.119469737888448,
+          "millivolts": 0.23380245140689482,
+          "ohms": 0.004676049028137896,
+          "part": null,
+          "share": 0.2659875916065328,
+          "to": [
+            85000000,
+            34300000
+          ],
+          "vias": 0,
+          "width_mm": null
+        },
+        {
+          "from": [
+            0,
+            0
+          ],
+          "kind": "other",
+          "layer": null,
+          "length_mm": 0.0,
+          "millivolts": 0.018330738128824468,
+          "ohms": 0.0003666147625764893,
+          "part": null,
+          "share": 0.020854139286891477,
+          "to": [
+            0,
+            0
+          ],
+          "vias": 0,
+          "width_mm": null
+        },
+        {
+          "from": [
+            65170000,
+            29300000
+          ],
+          "kind": "vias",
+          "layer": null,
+          "length_mm": 0.0,
+          "millivolts": 0.01792089506125194,
+          "ohms": 0.0003584179012250388,
+          "part": null,
+          "share": 0.020387877407153827,
+          "to": [
+            65170000,
+            29300000
+          ],
+          "vias": 1,
+          "width_mm": null
+        },
+        {
+          "from": [
+            65170000,
+            29423931
+          ],
+          "kind": "track",
+          "layer": "B.Cu",
+          "length_mm": 0.5533490389440144,
+          "millivolts": 0.009146011016092359,
+          "ohms": 0.00018292022032184718,
+          "part": null,
+          "share": 0.010405046774909407,
+          "to": [
+            64993225,
+            30191775
+          ],
+          "tracks": [
+            "498d9c77-9495-58f7-8791-db414f7dd77a",
+            "4d18d8ce-dff2-5c84-a643-92f04270defe"
+          ],
+          "vias": 0,
+          "width_mm": 0.44999999999999996
+        }
+      ],
+      "pins": [
+        "U_DRV_R.1",
+        "U_DRV_R.10",
+        "U_DRV_R.11",
+        "U_DRV_R.5",
+        "U_DRV_R.9"
+      ],
+      "supply_volts": 21.6,
+      "through": []
+    }
+  ],
+  "pins": [
+    {
+      "amps": 0.01,
+      "at": [
+        65062500,
+        29700000
+      ],
+      "drop": 0.0024675333342685235,
+      "net": "VBAT_21V6",
+      "pin": "U_DRV_R.1",
+      "role": "load",
+      "volts": 21.597532466665733
+    },
+    {
+      "amps": 0.01,
+      "at": [
+        65062500,
+        33300000
+      ],
+      "drop": 0.0023324374964026617,
+      "net": "VBAT_21V6",
+      "pin": "U_DRV_R.10",
+      "role": "load",
+      "volts": 21.5976675625036
+    },
+    {
+      "amps": 0.01,
+      "at": [
+        65700000,
+        33937500
+      ],
+      "drop": 0.0023313596825467187,
+      "net": "VBAT_21V6",
+      "pin": "U_DRV_R.11",
+      "role": "load",
+      "volts": 21.597668640317455
+    },
+    {
+      "amps": 0.01,
+      "at": [
+        65062500,
+        31300000
+      ],
+      "drop": 0.002442124101850851,
+      "net": "VBAT_21V6",
+      "pin": "U_DRV_R.5",
+      "role": "load",
+      "volts": 21.59755787589815
+    },
+    {
+      "amps": 0.01,
+      "at": [
+        65062500,
+        32900000
+      ],
+      "drop": 0.002334103102089813,
+      "net": "VBAT_21V6",
+      "pin": "U_DRV_R.9",
+      "role": "load",
+      "volts": 21.59766589689791
+    },
+    {
+      "amps": 0.005,
+      "at": [
+        8025000,
+        31165000
+      ],
+      "drop": 0.0026274129856602713,
+      "net": "VBAT_21V6",
+      "pin": "U_5V.2",
+      "role": "load",
+      "volts": 21.59737258701434
+    },
+    {
+      "amps": 0.005,
+      "at": [
+        8025000,
+        32435000
+      ],
+      "drop": 0.0026311556129918756,
+      "net": "VBAT_21V6",
+      "pin": "U_5V.3",
+      "role": "load",
+      "volts": 21.59736884438701
+    },
+    {
+      "amps": 0.01,
+      "at": [
+        26062500,
+        29700000
+      ],
+      "drop": 0.0025673076177561427,
+      "net": "VBAT_21V6",
+      "pin": "U_DRV_L.1",
+      "role": "load",
+      "volts": 21.597432692382245
+    },
+    {
+      "amps": 0.01,
+      "at": [
+        26062500,
+        33300000
+      ],
+      "drop": 0.0025745774816066103,
+      "net": "VBAT_21V6",
+      "pin": "U_DRV_L.10",
+      "role": "load",
+      "volts": 21.597425422518395
+    },
+    {
+      "amps": 0.01,
+      "at": [
+        26700000,
+        33937500
+      ],
+      "drop": 0.0025725040215363038,
+      "net": "VBAT_21V6",
+      "pin": "U_DRV_L.11",
+      "role": "load",
+      "volts": 21.597427495978465
+    },
+    {
+      "amps": 0.01,
+      "at": [
+        26062500,
+        31300000
+      ],
+      "drop": 0.0025846610932305225,
+      "net": "VBAT_21V6",
+      "pin": "U_DRV_L.5",
+      "role": "load",
+      "volts": 21.59741533890677
+    },
+    {
+      "amps": 0.01,
+      "at": [
+        26062500,
+        32900000
+      ],
+      "drop": 0.00257625773231851,
+      "net": "VBAT_21V6",
+      "pin": "U_DRV_L.9",
+      "role": "load",
+      "volts": 21.597423742267683
+    },
+    {
+      "amps": 0.016666666666666666,
+      "at": [
+        79550000,
+        14250000
+      ],
+      "drop": 0.0009347841284768066,
+      "net": "VBUS_USBC",
+      "pin": "U_CHG.1",
+      "role": "load",
+      "volts": 4.999065215871523
+    },
+    {
+      "amps": 0.016666666666666666,
+      "at": [
+        79550000,
+        14750000
+      ],
+      "drop": 0.0009441111933234936,
+      "net": "VBUS_USBC",
+      "pin": "U_CHG.2",
+      "role": "load",
+      "volts": 4.9990558888066765
+    },
+    {
+      "amps": 0.016666666666666666,
+      "at": [
+        79550000,
+        15250000
+      ],
+      "drop": 0.0009487747260363832,
+      "net": "VBUS_USBC",
+      "pin": "U_CHG.3",
+      "role": "load",
+      "volts": 4.999051225273964
+    },
+    {
+      "amps": 0.025,
+      "at": [
+        79550000,
+        18750000
+      ],
+      "drop": 0.002601268195245865,
+      "net": "VBAT_21V6",
+      "pin": "U_CHG.10",
+      "role": "load",
+      "volts": 21.597398731804756
+    },
+    {
+      "amps": 0.025,
+      "at": [
+        80250000,
+        19450000
+      ],
+      "drop": 0.0025886590162826906,
+      "net": "VBAT_21V6",
+      "pin": "U_CHG.11",
+      "role": "load",
+      "volts": 21.59741134098372
+    },
+    {
+      "amps": -0.01,
+      "at": [
+        12975000,
+        31165000
+      ],
+      "drop": -0.0000810776899081719,
+      "net": "GND",
+      "pin": "U_5V.7",
+      "role": "load",
+      "volts": 0.0000810776899081719
+    },
+    {
+      "amps": -0.016666666666666666,
+      "at": [
+        84450000,
+        18250000
+      ],
+      "drop": -0.000029067480498783294,
+      "net": "GND",
+      "pin": "U_CHG.20",
+      "role": "load",
+      "volts": 0.000029067480498783294
+    },
+    {
+      "amps": -0.016666666666666666,
+      "at": [
+        84450000,
+        15750000
+      ],
+      "drop": -0.00003100946239912368,
+      "net": "GND",
+      "pin": "U_CHG.25",
+      "role": "load",
+      "volts": 0.00003100946239912368
+    },
+    {
+      "amps": -0.016666666666666666,
+      "at": [
+        83250000,
+        13550000
+      ],
+      "drop": -0.000027532885941545474,
+      "net": "GND",
+      "pin": "U_CHG.30",
+      "role": "load",
+      "volts": 0.000027532885941545474
+    },
+    {
+      "amps": -0.016666666666666666,
+      "at": [
+        82000000,
+        16500000
+      ],
+      "drop": -0.000025455684320177784,
+      "net": "GND",
+      "pin": "U_CHG.37",
+      "role": "load",
+      "volts": 0.000025455684320177784
+    },
+    {
+      "amps": -0.016666666666666666,
+      "at": [
+        79550000,
+        16750000
+      ],
+      "drop": -0.00003263708444579899,
+      "net": "GND",
+      "pin": "U_CHG.6",
+      "role": "load",
+      "volts": 0.00003263708444579899
+    },
+    {
+      "amps": -0.016666666666666666,
+      "at": [
+        79550000,
+        17250000
+      ],
+      "drop": -0.00003151109968883816,
+      "net": "GND",
+      "pin": "U_CHG.7",
+      "role": "load",
+      "volts": 0.00003151109968883816
+    },
+    {
+      "amps": -0.00625,
+      "at": [
+        27100000,
+        33937500
+      ],
+      "drop": -0.000048273967567795894,
+      "net": "GND",
+      "pin": "U_DRV_L.12",
+      "role": "load",
+      "volts": 0.000048273967567795894
+    },
+    {
+      "amps": -0.00625,
+      "at": [
+        28300000,
+        33937500
+      ],
+      "drop": -0.00005021526982376917,
+      "net": "GND",
+      "pin": "U_DRV_L.15",
+      "role": "load",
+      "volts": 0.00005021526982376917
+    },
+    {
+      "amps": -0.00625,
+      "at": [
+        29500000,
+        33937500
+      ],
+      "drop": -0.000050340916493271414,
+      "net": "GND",
+      "pin": "U_DRV_L.18",
+      "role": "load",
+      "volts": 0.000050340916493271414
+    },
+    {
+      "amps": -0.00625,
+      "at": [
+        26062500,
+        30100000
+      ],
+      "drop": -0.00005021526907901164,
+      "net": "GND",
+      "pin": "U_DRV_L.2",
+      "role": "load",
+      "volts": 0.00005021526907901164
+    },
+    {
+      "amps": -0.00625,
+      "at": [
+        30937500,
+        32900000
+      ],
+      "drop": -0.000050420426825499974,
+      "net": "GND",
+      "pin": "U_DRV_L.22",
+      "role": "load",
+      "volts": 0.000050420426825499974
+    },
+    {
+      "amps": -0.00625,
+      "at": [
+        30937500,
+        31300000
+      ],
+      "drop": -0.00005042514756017811,
+      "net": "GND",
+      "pin": "U_DRV_L.26",
+      "role": "load",
+      "volts": 0.00005042514756017811
+    },
+    {
+      "amps": -0.00625,
+      "at": [
+        26062500,
+        30900000
+      ],
+      "drop": -0.00005021526918007326,
+      "net": "GND",
+      "pin": "U_DRV_L.4",
+      "role": "load",
+      "volts": 0.00005021526918007326
+    },
+    {
+      "amps": -0.00625,
+      "at": [
+        28500000,
+        31500000
+      ],
+      "drop": -0.000047023354036710423,
+      "net": "GND",
+      "pin": "U_DRV_L.41",
+      "role": "load",
+      "volts": 0.000047023354036710423
+    },
+    {
+      "amps": -0.00625,
+      "at": [
+        66100000,
+        33937500
+      ],
+      "drop": -0.00003468315377334529,
+      "net": "GND",
+      "pin": "U_DRV_R.12",
+      "role": "load",
+      "volts": 0.00003468315377334529
+    },
+    {
+      "amps": -0.00625,
+      "at": [
+        67300000,
+        33937500
+      ],
+      "drop": -0.000035393061052354515,
+      "net": "GND",
+      "pin": "U_DRV_R.15",
+      "role": "load",
+      "volts": 0.000035393061052354515
+    },
+    {
+      "amps": -0.00625,
+      "at": [
+        68500000,
+        33937500
+      ],
+      "drop": -0.0000360986357959429,
+      "net": "GND",
+      "pin": "U_DRV_R.18",
+      "role": "load",
+      "volts": 0.0000360986357959429
+    },
+    {
+      "amps": -0.00625,
+      "at": [
+        65062500,
+        30100000
+      ],
+      "drop": -0.00003597661418695396,
+      "net": "GND",
+      "pin": "U_DRV_R.2",
+      "role": "load",
+      "volts": 0.00003597661418695396
+    },
+    {
+      "amps": -0.00625,
+      "at": [
+        69937500,
+        32900000
+      ],
+      "drop": -0.00003154517646314199,
+      "net": "GND",
+      "pin": "U_DRV_R.22",
+      "role": "load",
+      "volts": 0.00003154517646314199
+    },
+    {
+      "amps": -0.00625,
+      "at": [
+        69937500,
+        31300000
+      ],
+      "drop": -0.000036186498564437844,
+      "net": "GND",
+      "pin": "U_DRV_R.26",
+      "role": "load",
+      "volts": 0.000036186498564437844
+    },
+    {
+      "amps": -0.00625,
+      "at": [
+        65062500,
+        30900000
+      ],
+      "drop": -0.000035976614470548075,
+      "net": "GND",
+      "pin": "U_DRV_R.4",
+      "role": "load",
+      "volts": 0.000035976614470548075
+    },
+    {
+      "amps": -0.00625,
+      "at": [
+        67500000,
+        31500000
+      ],
+      "drop": -0.00003278466626724327,
+      "net": "GND",
+      "pin": "U_DRV_R.41",
+      "role": "load",
+      "volts": 0.00003278466626724327
+    },
+    {
+      "amps": -0.04999999972505975,
+      "at": [
+        92555000,
+        15950000
+      ],
+      "drop": 0.0,
+      "net": "VBUS_USBC",
+      "pin": "J_USBC.A4",
+      "role": "supply",
+      "volts": 5.0
+    },
+    {
+      "amps": -6.984919309616089e-10,
+      "at": [
+        92555000,
+        11050000
+      ],
+      "drop": 0.0,
+      "net": "VBUS_USBC",
+      "pin": "J_USBC.A9",
+      "role": "supply",
+      "volts": 5.0
+    },
+    {
+      "amps": -6.984919309616089e-10,
+      "at": [
+        92555000,
+        11050000
+      ],
+      "drop": 0.0,
+      "net": "VBUS_USBC",
+      "pin": "J_USBC.B4",
+      "role": "supply",
+      "volts": 5.0
+    },
+    {
+      "amps": -0.04999999972505975,
+      "at": [
+        92555000,
+        15950000
+      ],
+      "drop": 0.0,
+      "net": "VBUS_USBC",
+      "pin": "J_USBC.B9",
+      "role": "supply",
+      "volts": 5.0
+    },
+    {
+      "amps": -0.16000000842177542,
+      "at": [
+        97500000,
+        34500000
+      ],
+      "drop": 0.0,
+      "net": "VBAT_21V6",
+      "pin": "J_BAT.1",
+      "role": "supply",
+      "volts": 21.6
+    },
+    {
+      "amps": 0.06414837251942812,
+      "at": [
+        97500000,
+        39500000
+      ],
+      "drop": 0.0,
+      "net": "GND",
+      "pin": "J_BAT.2",
+      "role": "supply",
+      "volts": 0.0
+    },
+    {
+      "amps": 0.00029017979452040737,
+      "at": [
+        92555000,
+        16750000
+      ],
+      "drop": 0.0,
+      "net": "GND",
+      "pin": "J_USBC.A1",
+      "role": "supply",
+      "volts": 0.0
+    },
+    {
+      "amps": 0.006224667042300325,
+      "at": [
+        92555000,
+        10250000
+      ],
+      "drop": 0.0,
+      "net": "GND",
+      "pin": "J_USBC.A12",
+      "role": "supply",
+      "volts": 0.0
+    },
+    {
+      "amps": 0.006224667042300325,
+      "at": [
+        92555000,
+        10250000
+      ],
+      "drop": 0.0,
+      "net": "GND",
+      "pin": "J_USBC.B1",
+      "role": "supply",
+      "volts": 0.0
+    },
+    {
+      "amps": 0.00029017979452040737,
+      "at": [
+        92555000,
+        16750000
+      ],
+      "drop": 0.0,
+      "net": "GND",
+      "pin": "J_USBC.B12",
+      "role": "supply",
+      "volts": 0.0
+    },
+    {
+      "amps": 0.13933678064383492,
+      "at": [
+        93470000,
+        17820000
+      ],
+      "drop": 0.0,
+      "net": "GND",
+      "pin": "J_USBC.SH",
+      "role": "supply",
+      "volts": 0.0
+    }
+  ],
+  "questions": [
+    {
+      "candidates": [
+        "J_ENC_R",
+        "J_SWD",
+        "J_ENC_L",
+        "U_DRV_R",
+        "U_1V8",
+        "U_MAG"
+      ],
+      "net": "3V3_DIG",
+      "text": "Where does power come into 3V3_DIG? 8 chips draw from it. J_ENC_R, J_SWD, J_ENC_L, U_DRV_R, U_1V8 and U_MAG touch it."
+    },
+    {
+      "candidates": [
+        "U_RFLDO"
+      ],
+      "net": "3V3_RF",
+      "text": "Where does power come into 3V3_RF? 2 chips draw from it. U_RFLDO touches it."
+    },
+    {
+      "candidates": [
+        "U_5V",
+        "U_RFLDO",
+        "U_3V3"
+      ],
+      "net": "5V",
+      "text": "Where does power come into 5V? 2 chips draw from it. U_5V, U_RFLDO and U_3V3 touch it."
+    },
+    {
+      "candidates": [
+        "U_1V8",
+        "U_MAG"
+      ],
+      "net": "1V8_MAG",
+      "text": "Where does power come into 1V8_MAG? 2 chips draw from it. U_1V8 and U_MAG touch it."
+    }
+  ],
+  "seconds": {
+    "heat": 1.664060833,
+    "join": 0.004889291,
+    "mesh": 0.040000542,
+    "solve": 0.081629916
+  },
+  "setup": {
+    "copper": {
+      "per_kelvin": 0.00393,
+      "resistivity_20c": 1.724e-8,
+      "temperature_c": 25.0,
+      "via_plating_mm": 0.018
+    },
+    "limit_percent": 5.0,
+    "links": [],
+    "loads": [
+      {
+        "amps": 0.01,
+        "guessed": true,
+        "pin": "U_DRV_R.1",
+        "reason": "no current is stated; a chip with 41 pads is taken as 50 mA on each supply"
+      },
+      {
+        "amps": 0.01,
+        "guessed": true,
+        "pin": "U_DRV_R.10",
+        "reason": "no current is stated; a chip with 41 pads is taken as 50 mA on each supply"
+      },
+      {
+        "amps": 0.01,
+        "guessed": true,
+        "pin": "U_DRV_R.11",
+        "reason": "no current is stated; a chip with 41 pads is taken as 50 mA on each supply"
+      },
+      {
+        "amps": 0.01,
+        "guessed": true,
+        "pin": "U_DRV_R.5",
+        "reason": "no current is stated; a chip with 41 pads is taken as 50 mA on each supply"
+      },
+      {
+        "amps": 0.01,
+        "guessed": true,
+        "pin": "U_DRV_R.9",
+        "reason": "no current is stated; a chip with 41 pads is taken as 50 mA on each supply"
+      },
+      {
+        "amps": 0.005,
+        "guessed": true,
+        "pin": "U_5V.2",
+        "reason": "no current is stated; a chip with 8 pads is taken as 10 mA on each supply"
+      },
+      {
+        "amps": 0.005,
+        "guessed": true,
+        "pin": "U_5V.3",
+        "reason": "no current is stated; a chip with 8 pads is taken as 10 mA on each supply"
+      },
+      {
+        "amps": 0.01,
+        "guessed": true,
+        "pin": "U_DRV_L.1",
+        "reason": "no current is stated; a chip with 41 pads is taken as 50 mA on each supply"
+      },
+      {
+        "amps": 0.01,
+        "guessed": true,
+        "pin": "U_DRV_L.10",
+        "reason": "no current is stated; a chip with 41 pads is taken as 50 mA on each supply"
+      },
+      {
+        "amps": 0.01,
+        "guessed": true,
+        "pin": "U_DRV_L.11",
+        "reason": "no current is stated; a chip with 41 pads is taken as 50 mA on each supply"
+      },
+      {
+        "amps": 0.01,
+        "guessed": true,
+        "pin": "U_DRV_L.5",
+        "reason": "no current is stated; a chip with 41 pads is taken as 50 mA on each supply"
+      },
+      {
+        "amps": 0.01,
+        "guessed": true,
+        "pin": "U_DRV_L.9",
+        "reason": "no current is stated; a chip with 41 pads is taken as 50 mA on each supply"
+      },
+      {
+        "amps": 0.016666666666666666,
+        "guessed": true,
+        "pin": "U_CHG.1",
+        "reason": "no current is stated; a chip with 37 pads is taken as 50 mA on each supply"
+      },
+      {
+        "amps": 0.016666666666666666,
+        "guessed": true,
+        "pin": "U_CHG.2",
+        "reason": "no current is stated; a chip with 37 pads is taken as 50 mA on each supply"
+      },
+      {
+        "amps": 0.016666666666666666,
+        "guessed": true,
+        "pin": "U_CHG.3",
+        "reason": "no current is stated; a chip with 37 pads is taken as 50 mA on each supply"
+      },
+      {
+        "amps": 0.025,
+        "guessed": true,
+        "pin": "U_CHG.10",
+        "reason": "no current is stated; a chip with 37 pads is taken as 50 mA on each supply"
+      },
+      {
+        "amps": 0.025,
+        "guessed": true,
+        "pin": "U_CHG.11",
+        "reason": "no current is stated; a chip with 37 pads is taken as 50 mA on each supply"
+      },
+      {
+        "amps": -0.01,
+        "guessed": true,
+        "pin": "U_5V.7",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.016666666666666666,
+        "guessed": true,
+        "pin": "U_CHG.20",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.016666666666666666,
+        "guessed": true,
+        "pin": "U_CHG.25",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.016666666666666666,
+        "guessed": true,
+        "pin": "U_CHG.30",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.016666666666666666,
+        "guessed": true,
+        "pin": "U_CHG.37",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.016666666666666666,
+        "guessed": true,
+        "pin": "U_CHG.6",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.016666666666666666,
+        "guessed": true,
+        "pin": "U_CHG.7",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.00625,
+        "guessed": true,
+        "pin": "U_DRV_L.12",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.00625,
+        "guessed": true,
+        "pin": "U_DRV_L.15",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.00625,
+        "guessed": true,
+        "pin": "U_DRV_L.18",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.00625,
+        "guessed": true,
+        "pin": "U_DRV_L.2",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.00625,
+        "guessed": true,
+        "pin": "U_DRV_L.22",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.00625,
+        "guessed": true,
+        "pin": "U_DRV_L.26",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.00625,
+        "guessed": true,
+        "pin": "U_DRV_L.4",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.00625,
+        "guessed": true,
+        "pin": "U_DRV_L.41",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.00625,
+        "guessed": true,
+        "pin": "U_DRV_R.12",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.00625,
+        "guessed": true,
+        "pin": "U_DRV_R.15",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.00625,
+        "guessed": true,
+        "pin": "U_DRV_R.18",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.00625,
+        "guessed": true,
+        "pin": "U_DRV_R.2",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.00625,
+        "guessed": true,
+        "pin": "U_DRV_R.22",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.00625,
+        "guessed": true,
+        "pin": "U_DRV_R.26",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.00625,
+        "guessed": true,
+        "pin": "U_DRV_R.4",
+        "reason": "the current that came in goes back out through ground"
+      },
+      {
+        "amps": -0.00625,
+        "guessed": true,
+        "pin": "U_DRV_R.41",
+        "reason": "the current that came in goes back out through ground"
+      }
+    ],
+    "mesh": {
+      "arc_error_mm": 0.005,
+      "max_edge_mm": 1.0,
+      "min_angle_deg": 20.0
+    },
+    "questions": [
+      {
+        "candidates": [
+          "J_ENC_R",
+          "J_SWD",
+          "J_ENC_L",
+          "U_DRV_R",
+          "U_1V8",
+          "U_MAG"
+        ],
+        "net": "3V3_DIG",
+        "text": "Where does power come into 3V3_DIG? 8 chips draw from it. J_ENC_R, J_SWD, J_ENC_L, U_DRV_R, U_1V8 and U_MAG touch it."
+      },
+      {
+        "candidates": [
+          "U_RFLDO"
+        ],
+        "net": "3V3_RF",
+        "text": "Where does power come into 3V3_RF? 2 chips draw from it. U_RFLDO touches it."
+      },
+      {
+        "candidates": [
+          "U_5V",
+          "U_RFLDO",
+          "U_3V3"
+        ],
+        "net": "5V",
+        "text": "Where does power come into 5V? 2 chips draw from it. U_5V, U_RFLDO and U_3V3 touch it."
+      },
+      {
+        "candidates": [
+          "U_1V8",
+          "U_MAG"
+        ],
+        "net": "1V8_MAG",
+        "text": "Where does power come into 1V8_MAG? 2 chips draw from it. U_1V8 and U_MAG touch it."
+      }
+    ],
+    "supplies": [
+      {
+        "guessed": true,
+        "pins": [
+          "J_USBC.A4",
+          "J_USBC.A9",
+          "J_USBC.B4",
+          "J_USBC.B9"
+        ],
+        "reason": "a connector is taken to feed this supply",
+        "volts": 5.0
+      },
+      {
+        "pins": [
+          "J_BAT.1"
+        ],
+        "volts": 21.6
+      },
+      {
+        "pins": [
+          "J_BAT.2",
+          "J_USBC.A1",
+          "J_USBC.A12",
+          "J_USBC.B1",
+          "J_USBC.B12",
+          "J_USBC.SH"
+        ],
+        "volts": 0.0
+      }
+    ]
+  },
+  "total_amps": 0.20999999999999996,
+  "triangles": 95749,
+  "unknowns": 47043,
+  "vias": [
+    {
+      "amps": 0.0006433043159121332,
+      "at": [
+        29000000,
+        1200000
+      ],
+      "net": "GND",
+      "watts": 2.6860787688331925e-10
+    },
+    {
+      "amps": 0.0009998931011825178,
+      "at": [
+        50000000,
+        1200000
+      ],
+      "net": "GND",
+      "watts": 7.061030294145086e-10
+    },
+    {
+      "amps": 0.0003276415599336774,
+      "at": [
+        92000000,
+        1200000
+      ],
+      "net": "GND",
+      "watts": 1.2873726364006837e-10
+    },
+    {
+      "amps": 0.004102619342086877,
+      "at": [
+        67500000,
+        32500000
+      ],
+      "net": "GND",
+      "watts": 1.0730486163670532e-8
+    },
+    {
+      "amps": 0.0010378800665699732,
+      "at": [
+        48010000,
+        12965000
+      ],
+      "net": "GND",
+      "watts": 1.5821585956640336e-9
+    },
+    {
+      "amps": 0.0008274539632879861,
+      "at": [
+        46360000,
+        30400000
+      ],
+      "net": "GND",
+      "watts": 1.005642360925477e-9
+    },
+    {
+      "amps": 0.0057209127882887935,
+      "at": [
+        29500000,
+        30500000
+      ],
+      "net": "GND",
+      "watts": 2.0805728865658785e-8
+    },
+    {
+      "amps": 0.0006294380799533972,
+      "at": [
+        51805000,
+        5595000
+      ],
+      "net": "GND",
+      "watts": 5.819182486994285e-10
+    },
+    {
+      "amps": 0.0005551640621963522,
+      "at": [
+        100800000,
+        29000000
+      ],
+      "net": "GND",
+      "watts": 3.923821732004105e-10
+    },
+    {
+      "amps": 0.0006285632759563891,
+      "at": [
+        22000000,
+        50800000
+      ],
+      "net": "GND",
+      "watts": 4.741308251292767e-10
+    },
+    {
+      "amps": 0.0008676917258539184,
+      "at": [
+        78000000,
+        50800000
+      ],
+      "net": "GND",
+      "watts": 1.2219243796701559e-9
+    },
+    {
+      "amps": 0.0011536054998930927,
+      "at": [
+        57000000,
+        1200000
+      ],
+      "net": "GND",
+      "watts": 1.0409795835016541e-9
+    },
+    {
+      "amps": 0.004985212581562948,
+      "at": [
+        68500000,
+        32500000
+      ],
+      "net": "GND",
+      "watts": 1.5398460171742115e-8
+    },
+    {
+      "amps": 0.000049817845793752426,
+      "at": [
+        8000000,
+        50800000
+      ],
+      "net": "GND",
+      "watts": 1.687501786167243e-12
+    },
+    {
+      "amps": 0.0049230414407016,
+      "at": [
+        28500000,
+        30500000
+      ],
+      "net": "GND",
+      "watts": 1.6075642601442017e-8
+    },
+    {
+      "amps": 0.0002680617992975292,
+      "at": [
+        100800000,
+        36000000
+      ],
+      "net": "GND",
+      "watts": 8.893915712631007e-11
+    },
+    {
+      "amps": 0.000996003636649261,
+      "at": [
+        78000000,
+        1200000
+      ],
+      "net": "GND",
+      "watts": 1.1852894510508492e-9
+    },
+    {
+      "amps": 0.006767062797047119,
+      "at": [
+        81000000,
+        17500000
+      ],
+      "net": "GND",
+      "watts": 3.7227530514408955e-8
+    },
+    {
+      "amps": 0.00046939915826827724,
+      "at": [
+        1200000,
+        8000000
+      ],
+      "net": "GND",
+      "watts": 2.2161893615422455e-10
+    },
+    {
+      "amps": 0.00008937052609443728,
+      "at": [
+        48000000,
+        25500000
+      ],
+      "net": "GND",
+      "watts": 5.556294049144642e-12
+    },
+    {
+      "amps": 0.00015204671321610437,
+      "at": [
+        100800000,
+        43000000
+      ],
+      "net": "GND",
+      "watts": 2.8135726803539597e-11
+    },
+    {
+      "amps": 0.0051153294384322185,
+      "at": [
+        27500000,
+        30500000
+      ],
+      "net": "GND",
+      "watts": 1.6759573593813045e-8
+    },
+    {
+      "amps": 0.008683491186533387,
+      "at": [
+        83000000,
+        17500000
+      ],
+      "net": "GND",
+      "watts": 5.948394181978594e-8
+    },
+    {
+      "amps": 0.00047475031132259966,
+      "at": [
+        92000000,
+        50800000
+      ],
+      "net": "GND",
+      "watts": 2.8422287839036374e-10
+    },
+    {
+      "amps": 0.008943944102502835,
+      "at": [
+        83000000,
+        15500000
+      ],
+      "net": "GND",
+      "watts": 6.196991173598417e-8
+    },
+    {
+      "amps": 0.000866986143844054,
+      "at": [
+        29000000,
+        50800000
+      ],
+      "net": "GND",
+      "watts": 7.525432078663891e-10
+    },
+    {
+      "amps": 0.0007600220472395855,
+      "at": [
+        85000000,
+        1200000
+      ],
+      "net": "GND",
+      "watts": 7.182130688668639e-10
+    },
+    {
+      "amps": 0.0002441892437191852,
+      "at": [
+        49000000,
+        23500000
+      ],
+      "net": "GND",
+      "watts": 1.008008525926742e-10
+    },
+    {
+      "amps": 0.0005776037700565206,
+      "at": [
+        36000000,
+        50800000
+      ],
+      "net": "GND",
+      "watts": 4.1281373870961707e-10
+    },
+    {
+      "amps": 0.004429282397384388,
+      "at": [
+        28500000,
+        31500000
+      ],
+      "net": "GND",
+      "watts": 1.4222141157686213e-8
+    },
+    {
+      "amps": 0.00013840762419486708,
+      "at": [
+        49000000,
+        25500000
+      ],
+      "net": "GND",
+      "watts": 3.120074555624544e-11
+    },
+    {
+      "amps": 0.0007171241886761269,
+      "at": [
+        49055000,
+        6090000
+      ],
+      "net": "GND",
+      "watts": 7.553434148185873e-10
+    },
+    {
+      "amps": 0.004070775920586148,
+      "at": [
+        66500000,
+        30500000
+      ],
+      "net": "GND",
+      "watts": 1.084554174772212e-8
+    },
+    {
+      "amps": 0.001228337777504748,
+      "at": [
+        71000000,
+        50800000
+      ],
+      "net": "GND",
+      "watts": 9.051010231112407e-10
+    },
+    {
+      "amps": 0.000340071773153309,
+      "at": [
+        100800000,
+        22000000
+      ],
+      "net": "GND",
+      "watts": 1.9839839456395271e-10
+    },
+    {
+      "amps": 0.006457194516838288,
+      "at": [
+        81000000,
+        16500000
+      ],
+      "net": "GND",
+      "watts": 3.6342662557091394e-8
+    },
+    {
+      "amps": 0.007177540704386983,
+      "at": [
+        81000000,
+        15500000
+      ],
+      "net": "GND",
+      "watts": 4.338788912676676e-8
+    },
+    {
+      "amps": 0.0003995351181313889,
+      "at": [
+        47000000,
+        25500000
+      ],
+      "net": "GND",
+      "watts": 1.1617248956240407e-10
+    },
+    {
+      "amps": 0.00012375014727541677,
+      "at": [
+        48000000,
+        23500000
+      ],
+      "net": "GND",
+      "watts": 1.9499612538704223e-11
+    },
+    {
+      "amps": 0.004409653416009891,
+      "at": [
+        68500000,
+        31500000
+      ],
+      "net": "GND",
+      "watts": 1.3256358814755633e-8
+    },
+    {
+      "amps": 0.00016045288492627497,
+      "at": [
+        100800000,
+        8000000
+      ],
+      "net": "GND",
+      "watts": 1.6107569944798896e-11
+    },
+    {
+      "amps": 0.005245212333011465,
+      "at": [
+        29500000,
+        31500000
+      ],
+      "net": "GND",
+      "watts": 1.8676806856619987e-8
+    },
+    {
+      "amps": 1.1441617065284538e-15,
+      "at": [
+        32390000,
+        29355000
+      ],
+      "net": "GND",
+      "watts": 1.5759510137808975e-33
+    },
+    {
+      "amps": 0.0014423639386588647,
+      "at": [
+        36000000,
+        1200000
+      ],
+      "net": "GND",
+      "watts": 1.512599002679766e-9
+    },
+    {
+      "amps": 0.0007471164146877916,
+      "at": [
+        64000000,
+        1200000
+      ],
+      "net": "GND",
+      "watts": 9.225851771036381e-10
+    },
+    {
+      "amps": 0.00036142481373496017,
+      "at": [
+        47000000,
+        23500000
+      ],
+      "net": "GND",
+      "watts": 7.809430050617246e-11
+    },
+    {
+      "amps": 0.0001555524393017553,
+      "at": [
+        49000000,
+        24500000
+      ],
+      "net": "GND",
+      "watts": 3.678251676815078e-11
+    },
+    {
+      "amps": 0.0003606665194280799,
+      "at": [
+        43000000,
+        50800000
+      ],
+      "net": "GND",
+      "watts": 1.6736807015827847e-10
+    },
+    {
+      "amps": 0.004887452637640577,
+      "at": [
+        68500000,
+        30500000
+      ],
+      "net": "GND",
+      "watts": 1.6354587246336627e-8
+    },
+    {
+      "amps": 0.0008800408571255862,
+      "at": [
+        85000000,
+        50800000
+      ],
+      "net": "GND",
+      "watts": 1.0209588853730744e-9
+    },
+    {
+      "amps": 0.004688688612524592,
+      "at": [
+        27500000,
+        31500000
+      ],
+      "net": "GND",
+      "watts": 1.508031666631248e-8
+    },
+    {
+      "amps": 0.00046260955566325315,
+      "at": [
+        22000000,
+        1200000
+      ],
+      "net": "GND",
+      "watts": 1.3386799602577038e-10
+    },
+    {
+      "amps": 0.0015119809306155748,
+      "at": [
+        43830000,
+        25615000
+      ],
+      "net": "GND",
+      "watts": 3.3577474110462327e-9
+    },
+    {
+      "amps": 0.0003400090938581827,
+      "at": [
+        47000000,
+        24500000
+      ],
+      "net": "GND",
+      "watts": 7.374555504641477e-11
+    },
+    {
+      "amps": 0.005030485072513765,
+      "at": [
+        28500000,
+        32500000
+      ],
+      "net": "GND",
+      "watts": 1.7639804524198547e-8
+    },
+    {
+      "amps": 0.006701803156461372,
+      "at": [
+        82000000,
+        16500000
+      ],
+      "net": "GND",
+      "watts": 3.970192429029879e-8
+    },
+    {
+      "amps": 0.00021803350536256047,
+      "at": [
+        1200000,
+        43000000
+      ],
+      "net": "GND",
+      "watts": 2.8608919630238064e-11
+    },
+    {
+      "amps": 0.004057366137445092,
+      "at": [
+        66500000,
+        32500000
+      ],
+      "net": "GND",
+      "watts": 1.027643944952899e-8
+    },
+    {
+      "amps": 0.0010397433412858226,
+      "at": [
+        1200000,
+        36000000
+      ],
+      "net": "GND",
+      "watts": 6.635921940998178e-10
+    },
+    {
+      "amps": 0.00038325760077486965,
+      "at": [
+        64000000,
+        50800000
+      ],
+      "net": "GND",
+      "watts": 8.892670531456411e-11
+    },
+    {
+      "amps": 0.007497950131234683,
+      "at": [
+        82000000,
+        15500000
+      ],
+      "net": "GND",
+      "watts": 4.698561378984217e-8
+    },
+    {
+      "amps": 0.007152614276471752,
+      "at": [
+        82000000,
+        17500000
+      ],
+      "net": "GND",
+      "watts": 4.3042010109508634e-8
+    },
+    {
+      "amps": 0.0020238022447224627,
+      "at": [
+        1200000,
+        29000000
+      ],
+      "net": "GND",
+      "watts": 2.5707696247473452e-9
+    },
+    {
+      "amps": 0.005821714152778674,
+      "at": [
+        29500000,
+        32500000
+      ],
+      "net": "GND",
+      "watts": 2.2905716123941622e-8
+    },
+    {
+      "amps": 0.00007350836618706446,
+      "at": [
+        48000000,
+        24500000
+      ],
+      "net": "GND",
+      "watts": 7.106058914603387e-12
+    },
+    {
+      "amps": 0.0036080339796431427,
+      "at": [
+        67500000,
+        31500000
+      ],
+      "net": "GND",
+      "watts": 9.235438479511933e-9
+    },
+    {
+      "amps": 0.00034619728951904016,
+      "at": [
+        50000000,
+        50800000
+      ],
+      "net": "GND",
+      "watts": 1.670732807315569e-10
+    },
+    {
+      "amps": 0.00046062155247647546,
+      "at": [
+        57000000,
+        50800000
+      ],
+      "net": "GND",
+      "watts": 2.5538704271016125e-10
+    },
+    {
+      "amps": 0.0003184723114373179,
+      "at": [
+        38385000,
+        19675000
+      ],
+      "net": "GND",
+      "watts": 1.4896981069680132e-10
+    },
+    {
+      "amps": 0.0012241838450871437,
+      "at": [
+        43000000,
+        1200000
+      ],
+      "net": "GND",
+      "watts": 1.0121713129726829e-9
+    },
+    {
+      "amps": 0.00025762509604452714,
+      "at": [
+        15000000,
+        50800000
+      ],
+      "net": "GND",
+      "watts": 8.023500485312742e-11
+    },
+    {
+      "amps": 0.0036324302384889984,
+      "at": [
+        66500000,
+        31500000
+      ],
+      "net": "GND",
+      "watts": 8.813158226435797e-9
+    },
+    {
+      "amps": 0.0009958543850218295,
+      "at": [
+        1200000,
+        15000000
+      ],
+      "net": "GND",
+      "watts": 9.066403754409695e-10
+    },
+    {
+      "amps": 0.004067158179281188,
+      "at": [
+        67500000,
+        30500000
+      ],
+      "net": "GND",
+      "watts": 1.1428476960304272e-8
+    },
+    {
+      "amps": 0.0017164618408090284,
+      "at": [
+        1200000,
+        22000000
+      ],
+      "net": "GND",
+      "watts": 1.976609082244133e-9
+    },
+    {
+      "amps": 0.00047931089339864157,
+      "at": [
+        100800000,
+        15000000
+      ],
+      "net": "GND",
+      "watts": 1.3960379766463694e-10
+    },
+    {
+      "amps": 0.0052241250866227225,
+      "at": [
+        27500000,
+        32500000
+      ],
+      "net": "GND",
+      "watts": 1.8270738470381587e-8
+    },
+    {
+      "amps": 0.008206729550347475,
+      "at": [
+        83000000,
+        16500000
+      ],
+      "net": "GND",
+      "watts": 5.4582523901436745e-8
+    },
+    {
+      "amps": 0.0009010774483015552,
+      "at": [
+        71000000,
+        1200000
+      ],
+      "net": "GND",
+      "watts": 1.234819838108239e-9
+    },
+    {
+      "amps": 0.0,
+      "at": [
+        97500000,
+        39500000
+      ],
+      "net": "GND",
+      "watts": 0.0
+    },
+    {
+      "amps": 0.00025508070619686,
+      "at": [
+        3500000,
+        48500000
+      ],
+      "net": "GND",
+      "watts": 4.2844092491146755e-12
+    },
+    {
+      "amps": 0.0004418241062896477,
+      "at": [
+        98500000,
+        3500000
+      ],
+      "net": "GND",
+      "watts": 2.3946687696101908e-11
+    },
+    {
+      "amps": 0.0015803953332084403,
+      "at": [
+        3500000,
+        3500000
+      ],
+      "net": "GND",
+      "watts": 3.309729602193982e-10
+    },
+    {
+      "amps": 0.0011651226554205186,
+      "at": [
+        98500000,
+        48500000
+      ],
+      "net": "GND",
+      "watts": 1.601287436918474e-10
+    },
+    {
+      "amps": 0.0,
+      "at": [
+        93470000,
+        17820000
+      ],
+      "net": "GND",
+      "watts": 0.0
+    },
+    {
+      "amps": 0.0,
+      "at": [
+        97650000,
+        17820000
+      ],
+      "net": "GND",
+      "watts": 0.0
+    },
+    {
+      "amps": 0.0,
+      "at": [
+        93470000,
+        9180000
+      ],
+      "net": "GND",
+      "watts": 0.0
+    },
+    {
+      "amps": 0.0,
+      "at": [
+        97650000,
+        9180000
+      ],
+      "net": "GND",
+      "watts": 0.0
+    },
+    {
+      "amps": 0.04999999996051354,
+      "at": [
+        85245000,
+        15000000
+      ],
+      "net": "VBUS_USBC",
+      "watts": 2.9869123445008345e-6
+    },
+    {
+      "amps": 0.04999999994058651,
+      "at": [
+        79690000,
+        13845000
+      ],
+      "net": "VBUS_USBC",
+      "watts": 2.9869070083162526e-6
+    },
+    {
+      "amps": 0.010000000539221749,
+      "at": [
+        64235000,
+        30950000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 1.7921376627509029e-7
+    },
+    {
+      "amps": 0.05000000044841352,
+      "at": [
+        71605000,
+        26715000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 2.98690580641203e-6
+    },
+    {
+      "amps": 4.1630498802292466e-11,
+      "at": [
+        35855000,
+        36175000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 1.4156261847346492e-24
+    },
+    {
+      "amps": 1.54625454108928e-10,
+      "at": [
+        77105000,
+        34525000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 1.8191604760498272e-23
+    },
+    {
+      "amps": 1.7841678598114518e-10,
+      "at": [
+        23810000,
+        24680000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 3.982777247374471e-23
+    },
+    {
+      "amps": 1.3083891958460854e-10,
+      "at": [
+        27660000,
+        25945000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 2.2607797611142717e-23
+    },
+    {
+      "amps": 1.2489175053658789e-10,
+      "at": [
+        22875000,
+        36615000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 1.1958896184523639e-23
+    },
+    {
+      "amps": 0.029999999989082198,
+      "at": [
+        26285000,
+        33755000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 1.0752724053998066e-6
+    },
+    {
+      "amps": 1.7246717435222745e-10,
+      "at": [
+        73090000,
+        36615000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 2.064254365571469e-23
+    },
+    {
+      "amps": 0.010000001146209532,
+      "at": [
+        25295000,
+        29850000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 1.1947469740123868e-7
+    },
+    {
+      "amps": 1.3678462077806004e-10,
+      "at": [
+        69185000,
+        24680000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 1.4071612389865195e-23
+    },
+    {
+      "amps": 0.010000000412845248,
+      "at": [
+        26175000,
+        29300000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 1.1947469487428478e-7
+    },
+    {
+      "amps": 6.541899109956222e-11,
+      "at": [
+        57195000,
+        36175000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 4.1200830460318624e-24
+    },
+    {
+      "amps": 0.02999999943536926,
+      "at": [
+        65280000,
+        33700000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 1.0752835523758346e-6
+    },
+    {
+      "amps": 0.05000000092248447,
+      "at": [
+        81065000,
+        20940000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 2.9869125597429077e-6
+    },
+    {
+      "amps": 2.022057046914574e-10,
+      "at": [
+        22875000,
+        30620000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 4.016583584904132e-23
+    },
+    {
+      "amps": 2.73568589269098e-10,
+      "at": [
+        73090000,
+        30620000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 6.401934768238154e-23
+    },
+    {
+      "amps": 3.687234029803296e-10,
+      "at": [
+        70615000,
+        26715000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 1.136926031984146e-22
+    },
+    {
+      "amps": 0.010000000419832317,
+      "at": [
+        65170000,
+        29300000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 1.7921384006526064e-7
+    },
+    {
+      "amps": 0.05000000027570857,
+      "at": [
+        71000000,
+        25560000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 2.986903917717617e-6
+    },
+    {
+      "amps": 0.010000007134313866,
+      "at": [
+        10885000,
+        31170000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 1.1947467716945338e-7
+    },
+    {
+      "amps": 0.0,
+      "at": [
+        97500000,
+        34500000
+      ],
+      "net": "VBAT_21V6",
+      "watts": 0.0
+    }
+  ],
+  "worst": {
+    "amps": 0.005,
+    "at": [
+      8025000,
+      32435000
+    ],
+    "drop": 0.0026311556129918756,
+    "net": "VBAT_21V6",
+    "pin": "U_5V.3",
+    "role": "load",
+    "volts": 21.59736884438701
+  }
+}

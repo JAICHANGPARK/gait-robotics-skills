@@ -1,0 +1,80 @@
+{
+  "engine": "stdlib_kinematic_dynamics_fallback",
+  "mode": "incomplete_qdd",
+  "dof_mode": "6dof",
+  "terrain": "flat",
+  "mjcf_info": null,
+  "scenarios": [
+    {
+      "scenario": "flat_walk",
+      "mode": "incomplete_qdd",
+      "dof_mode": "6dof",
+      "steps_1khz": 2000,
+      "tracking_rmse_deg": 1.98,
+      "peak_torque_nm": 1.86,
+      "rom_violations": 0,
+      "zmp_violations": 0,
+      "estop_triggered": false,
+      "estop_latency_ms": 0.0,
+      "fallback_policy": "compliant_release",
+      "ok": true
+    },
+    {
+      "scenario": "push_perturbation",
+      "mode": "incomplete_qdd",
+      "dof_mode": "6dof",
+      "steps_1khz": 2000,
+      "tracking_rmse_deg": 5.43,
+      "peak_torque_nm": 21.08,
+      "rom_violations": 0,
+      "zmp_violations": 0,
+      "estop_triggered": false,
+      "estop_latency_ms": 0.0,
+      "fallback_policy": "compliant_release",
+      "ok": true
+    },
+    {
+      "scenario": "asymmetric_weight_shift",
+      "mode": "incomplete_qdd",
+      "dof_mode": "6dof",
+      "steps_1khz": 2000,
+      "fell": false,
+      "max_pelvic_roll_deg": 5.0,
+      "left_support_torque_nm": 4.59,
+      "right_support_torque_nm": 57.8,
+      "knee_buckle_arrested": true,
+      "rom_violations": 0,
+      "fallback_policy": "compliant_release",
+      "ok": true
+    },
+    {
+      "scenario": "estop_fault",
+      "mode": "incomplete_qdd",
+      "dof_mode": "6dof",
+      "steps_1khz": 2000,
+      "tracking_rmse_deg": 1.99,
+      "peak_torque_nm": 3.11,
+      "rom_violations": 0,
+      "zmp_violations": 0,
+      "estop_triggered": true,
+      "estop_latency_ms": 1.0,
+      "fallback_policy": "compliant_release",
+      "ok": true
+    },
+    {
+      "scenario": "sensor_dropout",
+      "mode": "incomplete_qdd",
+      "dof_mode": "6dof",
+      "steps_1khz": 2000,
+      "tracking_rmse_deg": 2.13,
+      "peak_torque_nm": 4.21,
+      "rom_violations": 0,
+      "zmp_violations": 0,
+      "estop_triggered": true,
+      "estop_latency_ms": 1.0,
+      "fallback_policy": "compliant_release",
+      "ok": true
+    }
+  ],
+  "all_scenarios_ok": true
+}

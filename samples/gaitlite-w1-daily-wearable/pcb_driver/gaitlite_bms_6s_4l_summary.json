@@ -1,0 +1,19 @@
+{
+  "board": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_bms_6s_4l.kicad_pcb",
+  "width_mm": 80.0,
+  "height_mm": 42.0,
+  "copper_layers": 4,
+  "footprints": 55,
+  "nets": 42,
+  "tracks": 413,
+  "vias": 58,
+  "zones": 7,
+  "drc": {
+    "errors": 0,
+    "warnings": 70,
+    "unconnected": 0,
+    "sample_errors": [],
+    "sample_unc": []
+  },
+  "passed": true
+}

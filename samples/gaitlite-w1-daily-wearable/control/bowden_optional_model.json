@@ -1,0 +1,35 @@
+{
+  "straight_route_30deg": {
+    "target_output_tension_n": 150.0,
+    "joint_torque_nm": 12.0,
+    "wrap_angle_deg": 30.0,
+    "friction_mu": 0.16,
+    "capstan_efficiency_pct": 91.96,
+    "required_input_tension_n": 163.11,
+    "pretension_input_n": 10.87,
+    "effective_stiffness_n_m": 2912.6,
+    "elastic_stroke_loss_cm": 5.15
+  },
+  "moderate_route_90deg": {
+    "target_output_tension_n": 150.0,
+    "joint_torque_nm": 12.0,
+    "wrap_angle_deg": 90.0,
+    "friction_mu": 0.16,
+    "capstan_efficiency_pct": 77.78,
+    "required_input_tension_n": 192.86,
+    "pretension_input_n": 12.86,
+    "effective_stiffness_n_m": 2912.6,
+    "elastic_stroke_loss_cm": 5.15
+  },
+  "tight_route_180deg": {
+    "target_output_tension_n": 150.0,
+    "joint_torque_nm": 12.0,
+    "wrap_angle_deg": 180.0,
+    "friction_mu": 0.16,
+    "capstan_efficiency_pct": 60.49,
+    "required_input_tension_n": 247.97,
+    "pretension_input_n": 16.53,
+    "effective_stiffness_n_m": 2912.6,
+    "elastic_stroke_loss_cm": 5.15
+  }
+}

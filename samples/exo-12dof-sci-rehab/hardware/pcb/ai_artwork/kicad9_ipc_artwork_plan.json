@@ -1,0 +1,107 @@
+{
+  "api_transport": "protobuf_pynng",
+  "board_form_factor": "annular_joint_ring",
+  "copper_pour_layers": [
+    "In1.Cu_PGND",
+    "In2.Cu_VBUS",
+    "B.Cu_Thermal_Spread"
+  ],
+  "phase_thermal_via_template_mm": [
+    {
+      "x_mm": -1.5,
+      "y_mm": -1.5,
+      "drill_mm": 0.35,
+      "vippo": true
+    },
+    {
+      "x_mm": -1.5,
+      "y_mm": -0.5,
+      "drill_mm": 0.35,
+      "vippo": true
+    },
+    {
+      "x_mm": -1.5,
+      "y_mm": 0.5,
+      "drill_mm": 0.35,
+      "vippo": true
+    },
+    {
+      "x_mm": -1.5,
+      "y_mm": 1.5,
+      "drill_mm": 0.35,
+      "vippo": true
+    },
+    {
+      "x_mm": -0.5,
+      "y_mm": -1.5,
+      "drill_mm": 0.35,
+      "vippo": true
+    },
+    {
+      "x_mm": -0.5,
+      "y_mm": -0.5,
+      "drill_mm": 0.35,
+      "vippo": true
+    },
+    {
+      "x_mm": -0.5,
+      "y_mm": 0.5,
+      "drill_mm": 0.35,
+      "vippo": true
+    },
+    {
+      "x_mm": -0.5,
+      "y_mm": 1.5,
+      "drill_mm": 0.35,
+      "vippo": true
+    },
+    {
+      "x_mm": 0.5,
+      "y_mm": -1.5,
+      "drill_mm": 0.35,
+      "vippo": true
+    },
+    {
+      "x_mm": 0.5,
+      "y_mm": -0.5,
+      "drill_mm": 0.35,
+      "vippo": true
+    },
+    {
+      "x_mm": 0.5,
+      "y_mm": 0.5,
+      "drill_mm": 0.35,
+      "vippo": true
+    },
+    {
+      "x_mm": 0.5,
+      "y_mm": 1.5,
+      "drill_mm": 0.35,
+      "vippo": true
+    },
+    {
+      "x_mm": 1.5,
+      "y_mm": -1.5,
+      "drill_mm": 0.35,
+      "vippo": true
+    },
+    {
+      "x_mm": 1.5,
+      "y_mm": -0.5,
+      "drill_mm": 0.35,
+      "vippo": true
+    },
+    {
+      "x_mm": 1.5,
+      "y_mm": 0.5,
+      "drill_mm": 0.35,
+      "vippo": true
+    },
+    {
+      "x_mm": 1.5,
+      "y_mm": 1.5,
+      "drill_mm": 0.35,
+      "vippo": true
+    }
+  ]
+}

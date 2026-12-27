@@ -1,0 +1,47 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvOptions;
+}
+
+// Total PelvicHub-8L heat load: 42.0 W
+mosfet_power_stage
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    selectionMode   cellZone;
+    cellZone        mosfet_zone;
+    volumeMode      absolute;
+    sources
+    {
+        h           (16.00 0);
+    }
+}
+
+regen_dump_resistor
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    selectionMode   cellZone;
+    cellZone        regen_zone;
+    volumeMode      absolute;
+    sources
+    {
+        h           (22.00 0);
+    }
+}
+
+mcu_ethercat_core
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    selectionMode   cellZone;
+    cellZone        mcu_zone;
+    volumeMode      absolute;
+    sources
+    {
+        h           (4.00 0);
+    }
+}

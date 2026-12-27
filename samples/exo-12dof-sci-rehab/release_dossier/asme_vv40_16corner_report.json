@@ -1,0 +1,393 @@
+{
+  "standard": "ASME V&V 40-2018 / NASA-STD-7009A",
+  "profile": "complete_sci_12dof",
+  "corners_total": 16,
+  "corners_passed": 16,
+  "passed": true,
+  "failed_corners": [],
+  "worst_case": {
+    "iq_peak_a": 54.18,
+    "svpwm_peak_pct": 90.9,
+    "v_bus_min_v": 47.31,
+    "skin_temp_c": 39.96,
+    "skin_pressure_peak_kpa": 14.07,
+    "sf_static_shock": 2.53
+  },
+  "margins": {
+    "svpwm_headroom_pct": 1.1,
+    "vbus_margin_v": 7.31,
+    "skin_temp_margin_c": 1.04,
+    "skin_pressure_margin_kpa": 20.93,
+    "sf_static_margin": 0.53
+  },
+  "corners": [
+    {
+      "corner_id": "C01_Cu25_ESRBOL_Eff100_M100",
+      "factors": {
+        "hot_cu_105c": false,
+        "eol_pack_esr_1p25": false,
+        "gear_eff_drop_0p92": false,
+        "patient_mass_1p10": false
+      },
+      "iq_peak_a": 43.57,
+      "svpwm_peak_pct": 85.7,
+      "v_bus_min_v": 47.68,
+      "skin_temp_c": 36.8,
+      "skin_pressure_peak_kpa": 12.52,
+      "sf_static_shock": 2.9,
+      "checks": {
+        "svpwm_ok": true,
+        "vbus_ok": true,
+        "skin_temp_ok": true,
+        "skin_pressure_ok": true,
+        "sf_static_ok": true
+      },
+      "passed": true
+    },
+    {
+      "corner_id": "C02_Cu25_ESRBOL_Eff100_M110",
+      "factors": {
+        "hot_cu_105c": false,
+        "eol_pack_esr_1p25": false,
+        "gear_eff_drop_0p92": false,
+        "patient_mass_1p10": true
+      },
+      "iq_peak_a": 47.93,
+      "svpwm_peak_pct": 86.5,
+      "v_bus_min_v": 47.63,
+      "skin_temp_c": 37.44,
+      "skin_pressure_peak_kpa": 14.07,
+      "sf_static_shock": 2.64,
+      "checks": {
+        "svpwm_ok": true,
+        "vbus_ok": true,
+        "skin_temp_ok": true,
+        "skin_pressure_ok": true,
+        "sf_static_ok": true
+      },
+      "passed": true
+    },
+    {
+      "corner_id": "C03_Cu25_ESRBOL_Eff92_M100",
+      "factors": {
+        "hot_cu_105c": false,
+        "eol_pack_esr_1p25": false,
+        "gear_eff_drop_0p92": true,
+        "patient_mass_1p10": false
+      },
+      "iq_peak_a": 49.26,
+      "svpwm_peak_pct": 86.7,
+      "v_bus_min_v": 47.62,
+      "skin_temp_c": 37.65,
+      "skin_pressure_peak_kpa": 12.52,
+      "sf_static_shock": 2.79,
+      "checks": {
+        "svpwm_ok": true,
+        "vbus_ok": true,
+        "skin_temp_ok": true,
+        "skin_pressure_ok": true,
+        "sf_static_ok": true
+      },
+      "passed": true
+    },
+    {
+      "corner_id": "C04_Cu25_ESRBOL_Eff92_M110",
+      "factors": {
+        "hot_cu_105c": false,
+        "eol_pack_esr_1p25": false,
+        "gear_eff_drop_0p92": true,
+        "patient_mass_1p10": true
+      },
+      "iq_peak_a": 54.18,
+      "svpwm_peak_pct": 87.7,
+      "v_bus_min_v": 47.55,
+      "skin_temp_c": 38.47,
+      "skin_pressure_peak_kpa": 14.07,
+      "sf_static_shock": 2.53,
+      "checks": {
+        "svpwm_ok": true,
+        "vbus_ok": true,
+        "skin_temp_ok": true,
+        "skin_pressure_ok": true,
+        "sf_static_ok": true
+      },
+      "passed": true
+    },
+    {
+      "corner_id": "C05_Cu25_ESREOL_Eff100_M100",
+      "factors": {
+        "hot_cu_105c": false,
+        "eol_pack_esr_1p25": true,
+        "gear_eff_drop_0p92": false,
+        "patient_mass_1p10": false
+      },
+      "iq_peak_a": 43.57,
+      "svpwm_peak_pct": 85.8,
+      "v_bus_min_v": 47.6,
+      "skin_temp_c": 36.8,
+      "skin_pressure_peak_kpa": 12.52,
+      "sf_static_shock": 2.9,
+      "checks": {
+        "svpwm_ok": true,
+        "vbus_ok": true,
+        "skin_temp_ok": true,
+        "skin_pressure_ok": true,
+        "sf_static_ok": true
+      },
+      "passed": true
+    },
+    {
+      "corner_id": "C06_Cu25_ESREOL_Eff100_M110",
+      "factors": {
+        "hot_cu_105c": false,
+        "eol_pack_esr_1p25": true,
+        "gear_eff_drop_0p92": false,
+        "patient_mass_1p10": true
+      },
+      "iq_peak_a": 47.93,
+      "svpwm_peak_pct": 86.7,
+      "v_bus_min_v": 47.53,
+      "skin_temp_c": 37.44,
+      "skin_pressure_peak_kpa": 14.07,
+      "sf_static_shock": 2.64,
+      "checks": {
+        "svpwm_ok": true,
+        "vbus_ok": true,
+        "skin_temp_ok": true,
+        "skin_pressure_ok": true,
+        "sf_static_ok": true
+      },
+      "passed": true
+    },
+    {
+      "corner_id": "C07_Cu25_ESREOL_Eff92_M100",
+      "factors": {
+        "hot_cu_105c": false,
+        "eol_pack_esr_1p25": true,
+        "gear_eff_drop_0p92": true,
+        "patient_mass_1p10": false
+      },
+      "iq_peak_a": 49.26,
+      "svpwm_peak_pct": 86.9,
+      "v_bus_min_v": 47.52,
+      "skin_temp_c": 37.65,
+      "skin_pressure_peak_kpa": 12.52,
+      "sf_static_shock": 2.79,
+      "checks": {
+        "svpwm_ok": true,
+        "vbus_ok": true,
+        "skin_temp_ok": true,
+        "skin_pressure_ok": true,
+        "sf_static_ok": true
+      },
+      "passed": true
+    },
+    {
+      "corner_id": "C08_Cu25_ESREOL_Eff92_M110",
+      "factors": {
+        "hot_cu_105c": false,
+        "eol_pack_esr_1p25": true,
+        "gear_eff_drop_0p92": true,
+        "patient_mass_1p10": true
+      },
+      "iq_peak_a": 54.18,
+      "svpwm_peak_pct": 87.9,
+      "v_bus_min_v": 47.44,
+      "skin_temp_c": 38.47,
+      "skin_pressure_peak_kpa": 14.07,
+      "sf_static_shock": 2.53,
+      "checks": {
+        "svpwm_ok": true,
+        "vbus_ok": true,
+        "skin_temp_ok": true,
+        "skin_pressure_ok": true,
+        "sf_static_ok": true
+      },
+      "passed": true
+    },
+    {
+      "corner_id": "C09_Cu105_ESRBOL_Eff100_M100",
+      "factors": {
+        "hot_cu_105c": true,
+        "eol_pack_esr_1p25": false,
+        "gear_eff_drop_0p92": false,
+        "patient_mass_1p10": false
+      },
+      "iq_peak_a": 45.32,
+      "svpwm_peak_pct": 88.5,
+      "v_bus_min_v": 47.59,
+      "skin_temp_c": 38.09,
+      "skin_pressure_peak_kpa": 12.52,
+      "sf_static_shock": 2.79,
+      "checks": {
+        "svpwm_ok": true,
+        "vbus_ok": true,
+        "skin_temp_ok": true,
+        "skin_pressure_ok": true,
+        "sf_static_ok": true
+      },
+      "passed": true
+    },
+    {
+      "corner_id": "C10_Cu105_ESRBOL_Eff100_M110",
+      "factors": {
+        "hot_cu_105c": true,
+        "eol_pack_esr_1p25": false,
+        "gear_eff_drop_0p92": false,
+        "patient_mass_1p10": true
+      },
+      "iq_peak_a": 49.85,
+      "svpwm_peak_pct": 89.6,
+      "v_bus_min_v": 47.51,
+      "skin_temp_c": 39.0,
+      "skin_pressure_peak_kpa": 14.07,
+      "sf_static_shock": 2.53,
+      "checks": {
+        "svpwm_ok": true,
+        "vbus_ok": true,
+        "skin_temp_ok": true,
+        "skin_pressure_ok": true,
+        "sf_static_ok": true
+      },
+      "passed": true
+    },
+    {
+      "corner_id": "C11_Cu105_ESRBOL_Eff92_M100",
+      "factors": {
+        "hot_cu_105c": true,
+        "eol_pack_esr_1p25": false,
+        "gear_eff_drop_0p92": true,
+        "patient_mass_1p10": false
+      },
+      "iq_peak_a": 49.26,
+      "svpwm_peak_pct": 89.4,
+      "v_bus_min_v": 47.53,
+      "skin_temp_c": 38.88,
+      "skin_pressure_peak_kpa": 12.52,
+      "sf_static_shock": 2.79,
+      "checks": {
+        "svpwm_ok": true,
+        "vbus_ok": true,
+        "skin_temp_ok": true,
+        "skin_pressure_ok": true,
+        "sf_static_ok": true
+      },
+      "passed": true
+    },
+    {
+      "corner_id": "C12_Cu105_ESRBOL_Eff92_M110",
+      "factors": {
+        "hot_cu_105c": true,
+        "eol_pack_esr_1p25": false,
+        "gear_eff_drop_0p92": true,
+        "patient_mass_1p10": true
+      },
+      "iq_peak_a": 54.18,
+      "svpwm_peak_pct": 90.7,
+      "v_bus_min_v": 47.45,
+      "skin_temp_c": 39.96,
+      "skin_pressure_peak_kpa": 14.07,
+      "sf_static_shock": 2.53,
+      "checks": {
+        "svpwm_ok": true,
+        "vbus_ok": true,
+        "skin_temp_ok": true,
+        "skin_pressure_ok": true,
+        "sf_static_ok": true
+      },
+      "passed": true
+    },
+    {
+      "corner_id": "C13_Cu105_ESREOL_Eff100_M100",
+      "factors": {
+        "hot_cu_105c": true,
+        "eol_pack_esr_1p25": true,
+        "gear_eff_drop_0p92": false,
+        "patient_mass_1p10": false
+      },
+      "iq_peak_a": 45.32,
+      "svpwm_peak_pct": 88.7,
+      "v_bus_min_v": 47.48,
+      "skin_temp_c": 38.09,
+      "skin_pressure_peak_kpa": 12.52,
+      "sf_static_shock": 2.79,
+      "checks": {
+        "svpwm_ok": true,
+        "vbus_ok": true,
+        "skin_temp_ok": true,
+        "skin_pressure_ok": true,
+        "sf_static_ok": true
+      },
+      "passed": true
+    },
+    {
+      "corner_id": "C14_Cu105_ESREOL_Eff100_M110",
+      "factors": {
+        "hot_cu_105c": true,
+        "eol_pack_esr_1p25": true,
+        "gear_eff_drop_0p92": false,
+        "patient_mass_1p10": true
+      },
+      "iq_peak_a": 49.85,
+      "svpwm_peak_pct": 89.8,
+      "v_bus_min_v": 47.39,
+      "skin_temp_c": 39.0,
+      "skin_pressure_peak_kpa": 14.07,
+      "sf_static_shock": 2.53,
+      "checks": {
+        "svpwm_ok": true,
+        "vbus_ok": true,
+        "skin_temp_ok": true,
+        "skin_pressure_ok": true,
+        "sf_static_ok": true
+      },
+      "passed": true
+    },
+    {
+      "corner_id": "C15_Cu105_ESREOL_Eff92_M100",
+      "factors": {
+        "hot_cu_105c": true,
+        "eol_pack_esr_1p25": true,
+        "gear_eff_drop_0p92": true,
+        "patient_mass_1p10": false
+      },
+      "iq_peak_a": 49.26,
+      "svpwm_peak_pct": 89.7,
+      "v_bus_min_v": 47.41,
+      "skin_temp_c": 38.88,
+      "skin_pressure_peak_kpa": 12.52,
+      "sf_static_shock": 2.79,
+      "checks": {
+        "svpwm_ok": true,
+        "vbus_ok": true,
+        "skin_temp_ok": true,
+        "skin_pressure_ok": true,
+        "sf_static_ok": true
+      },
+      "passed": true
+    },
+    {
+      "corner_id": "C16_Cu105_ESREOL_Eff92_M110",
+      "factors": {
+        "hot_cu_105c": true,
+        "eol_pack_esr_1p25": true,
+        "gear_eff_drop_0p92": true,
+        "patient_mass_1p10": true
+      },
+      "iq_peak_a": 54.18,
+      "svpwm_peak_pct": 90.9,
+      "v_bus_min_v": 47.31,
+      "skin_temp_c": 39.96,
+      "skin_pressure_peak_kpa": 14.07,
+      "sf_static_shock": 2.53,
+      "checks": {
+        "svpwm_ok": true,
+        "vbus_ok": true,
+        "skin_temp_ok": true,
+        "skin_pressure_ok": true,
+        "sf_static_ok": true
+      },
+      "passed": true
+    }
+  ]
+}

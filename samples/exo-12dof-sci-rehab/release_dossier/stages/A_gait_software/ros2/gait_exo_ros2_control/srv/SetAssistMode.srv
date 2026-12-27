@@ -1,0 +1,7 @@
+# Modes: 0=OFF, 1=TRANSPARENT, 2=AAN, 3=FULL_TRAJECTORY, 4=EXERCISE
+uint8 mode
+uint8 assist_level
+bool clear_fault
+---
+bool accepted
+string message

@@ -1,0 +1,20 @@
+{
+  "profile": "gaitlite_w1",
+  "all_checks_ok": true,
+  "bom_coverage_pct": 100.0,
+  "bom_unique_pns": 16,
+  "bom_total_instances": 61,
+  "safety_checks": {
+    "dag_acyclic": true,
+    "bom_reconciled": true,
+    "galvanic_before_cfrp_bolt": true,
+    "battery_last": true,
+    "esd_on_pcba": true,
+    "torque_within_iso": true
+  },
+  "exports": {
+    "markdown": "./samples/gaitlite-w1-daily-wearable/release_dossier/stages/B_assembly_guide/ASSEMBLY_GUIDE.ko.md",
+    "json": "./samples/gaitlite-w1-daily-wearable/release_dossier/stages/B_assembly_guide/assembly_plan.json",
+    "csv": "./samples/gaitlite-w1-daily-wearable/release_dossier/stages/B_assembly_guide/assembly_checklist.csv"
+  }
+}

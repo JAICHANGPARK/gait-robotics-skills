@@ -22,6 +22,7 @@
   <a href="./README.ja.md">日本語</a> ·
   <a href="./docs/SKILLS-SPECIFICATION.md">技能规范文档</a> ·
   <a href="./docs/README.md">深度研究文档</a> ·
+  <a href="./samples/README.md">示例机器人 (2款)</a> ·
   <a href="./CHANGELOG.md">更新日志</a> ·
   <a href="./CONTRIBUTING.md">贡献指南</a>
 </p>
@@ -654,6 +655,7 @@ gait-robotics-skills/
 ├── assets/logo.svg                    # 矢量图标
 ├── rules/AGENTS.md                    # 公共 SI / REP-103 / uv / 软硬件安全规则
 ├── docs/                              # 深度研究论文整理 + SKILLS-SPECIFICATION.md
+├── samples/                           # 完整参考机器人 2 款 (EXO-12DOF / GaitLite-W1)
 ├── skills/                            # 27 项独立全栈技能
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md

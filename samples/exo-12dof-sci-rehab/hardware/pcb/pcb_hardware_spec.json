@@ -1,0 +1,80 @@
+{
+  "profile": "complete_sci_12dof",
+  "title": "12-DOF Complete-SCI Whole-Body Exoskeleton (Waist/Pelvis/Hip/Knee/Ankle)",
+  "regulatory_track": "IEC 80601-2-78 / IEC 60601-1 (2xMOPP Charger Isolation)",
+  "bus_inputs": {
+    "v_bus_v": 48.0,
+    "v_clamp_v": 56.0,
+    "i_cont_a": 18.0,
+    "i_peak_a": 50.0,
+    "f_sw_khz": 20.0,
+    "r_ds_25c_mohm": 2.5,
+    "cu_oz": 3.0,
+    "layers": 6,
+    "temp_rise_c": 20.0
+  },
+  "modular_pcbs": [
+    {
+      "module": "B",
+      "name": "Annular Joint BLDC Motor-Driver PCB (EtherCAT)",
+      "qty": 12,
+      "layers": 6,
+      "cu_oz": 3.0,
+      "est_mass_g": 34.0
+    },
+    {
+      "module": "C",
+      "name": "Central 48V Power/BMS/STO/Holding-Brake Backplane PCB",
+      "qty": 1,
+      "layers": 6,
+      "cu_oz": 3.0,
+      "est_mass_g": 135.0
+    },
+    {
+      "module": "E",
+      "name": "Bilateral Foot Load-Cell & IMU Rigid-Flex PCB",
+      "qty": 2,
+      "layers": 4,
+      "cu_oz": 1.0,
+      "est_mass_g": 12.0
+    }
+  ],
+  "total_pcb_count": 15,
+  "total_est_pcb_mass_g": 567.0,
+  "driver_circuit": {
+    "mosfet_min_vds_v": 84.0,
+    "recommended_mosfet_vds_v": 100,
+    "p_cond_6fet_w": 3.523,
+    "p_sw_6fet_w": 1.1,
+    "p_total_6fet_w": 4.623,
+    "p_single_fet_w": 0.771,
+    "t_junction_c": 38.87,
+    "r_gate_ohm": 10.0,
+    "i_gate_avg_ma": 7.8,
+    "c_boot_min_nf": 1300.0,
+    "dead_time_ns": 200,
+    "r_shunt_mohm": 1.0,
+    "shunt_power_cont_w": 0.324,
+    "recommended_shunt_rating_w": 1.0,
+    "ina_gain_v_v": 30,
+    "i_dclink_ripple_rms_a": 9.9,
+    "c_dclink_min_uf": 93.7,
+    "r_chopper_max_ohm": 5.7,
+    "ipc2221_ext_trace_mm": 3.542,
+    "ipc2221_int_trace_mm": 9.215,
+    "use_copper_pour_or_busbar": true,
+    "checks": {
+      "vds_derating_ok": true,
+      "shunt_derating_ok": true,
+      "junction_temp_ok": true
+    }
+  },
+  "isolation_iec60601_1": {
+    "charger_interface": "2xMOPP medical-grade isolated charger or interlock-disable during use",
+    "applied_part_type_bf": false,
+    "lv_non_patient_clearance_mm": 0.8,
+    "mopp_creepage_target_mm": 4.0,
+    "milled_isolation_slot_mm": 0.0
+  },
+  "all_checks_ok": true
+}

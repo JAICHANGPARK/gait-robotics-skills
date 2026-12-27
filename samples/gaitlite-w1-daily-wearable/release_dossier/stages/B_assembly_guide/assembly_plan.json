@@ -1,0 +1,424 @@
+{
+  "plan": {
+    "schema": "gait_robot_assembly_plan_v1",
+    "profile": "gaitlite_w1",
+    "robot_name": "GaitLite-W1 Rev 2.0 경량 일상 보행보조 로봇",
+    "doc_id": "WI-GLW1-ASM-001",
+    "revision": "Rev 2.0",
+    "lang": "ko",
+    "generated_date": "2026-12-27",
+    "standard": "ISO 13485:2016 Work Instruction / IEC 80601-2-78 / ANSI/ESD S20.20",
+    "target_mass_spec": "1,922.2 g (<= 2.0 kg)",
+    "steps": [
+      {
+        "step_id": "GL-01",
+        "module": "SPINE-BELT",
+        "title": "작업대 준비, BOM 키팅 및 3D프린트/사출 황동 인서트 압입",
+        "depends_on": [],
+        "duration_min": 12,
+        "parts": [
+          {
+            "part_no": "LW-104",
+            "qty": 1
+          }
+        ],
+        "tools": [
+          "ESD 접지 매트 & 손목 스트랩 (1 MΩ)",
+          "디지털 캘리퍼스 (0.01 mm)",
+          "인서트 압입기 (230 °C PC/ABS용)",
+          "99% IPA 무진 와이퍼"
+        ],
+        "torques": [],
+        "poka_yoke": "BLE 6.0 RF 투명창(LW-105)과 라이트파이프(LW-106)는 비대칭 키홈 방향을 확인하고 클릭음이 날 때까지 수직 장착.",
+        "safety_warnings": [
+          "열압입 팁 화상 주의(230–240 °C). PC/ABS 보스 균열 방지를 위해 압입 후 60초 자연 냉각."
+        ],
+        "qc_check": "황동 인서트 단면 -0.1 mm 이하 매립, USB-C 개스킷(LW-110) 밀착 확인.",
+        "esd_required": false,
+        "is_pcba_step": false,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": false,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "GL-02",
+        "module": "SPINE-BELT",
+        "title": "CNC 등뼈 아치·허리 윙 조립 및 허리 벨트 고정",
+        "depends_on": [
+          "GL-01"
+        ],
+        "duration_min": 15,
+        "parts": [
+          {
+            "part_no": "LW-101",
+            "qty": 1
+          },
+          {
+            "part_no": "LW-102",
+            "qty": 1
+          }
+        ],
+        "tools": [
+          "토크 드라이버 M3 (1.2 N·m) / M4 (3.0 N·m)",
+          "Loctite 243 (중강도 블루)",
+          "토크 마킹 펜 (노란색)"
+        ],
+        "torques": [
+          {
+            "joint": "Waist Wing → Spine Arch",
+            "thread": "M4",
+            "qty": 4,
+            "torque_nm": 3.0,
+            "retention": "Loctite 243"
+          },
+          {
+            "joint": "Belt Anchor Plate (LW-113B)",
+            "thread": "M3",
+            "qty": 4,
+            "torque_nm": 1.2,
+            "retention": "A4-80 / Passivated"
+          }
+        ],
+        "poka_yoke": "좌/우 CNC 허리 윙(LW-111)의 Ø66 mm 고관절 플랜지가 앞쪽으로 향하도록 L/R 각인 확인 후 체결.",
+        "safety_warnings": [
+          "M4 나사는 대각선 순서(30%→70%→100%)로 체결해 아치 뒤틀림을 방지."
+        ],
+        "qc_check": "Fidlock 마그네틱 버클(LW-114) 350 N 전단 걸림·원터치 해제 확인, 요추 패드(LW-101) 중앙 정렬.",
+        "esd_required": false,
+        "is_pcba_step": false,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": false,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "GL-03",
+        "module": "SPINE-BELT",
+        "title": "GaitLite-4L 메인보드 PCBA 장착 및 Pogo 전원 독 연결 (ESD 필수)",
+        "depends_on": [
+          "GL-02"
+        ],
+        "duration_min": 14,
+        "parts": [
+          {
+            "part_no": "LW-103",
+            "qty": 1
+          },
+          {
+            "part_no": "FST-M25",
+            "qty": 4
+          }
+        ],
+        "tools": [
+          "ESD 접지 손목 스트랩 (매일 저항 테스트 0.75–35 MΩ)",
+          "이오나이저 송풍기",
+          "프리시전 토크 드라이버 M2.5 (0.5 N·m)",
+          "디지털 멀티미터(DMM)"
+        ],
+        "torques": [
+          {
+            "joint": "Mainboard PCBA → Spine Standoffs",
+            "thread": "M2.5",
+            "qty": 4,
+            "torque_nm": 0.5,
+            "retention": "A4-80 / Dry or Loctite 222"
+          }
+        ],
+        "poka_yoke": "nRF54L15 BLE 6.0 안테나 킵아웃(4층 무동박 구역)이 RF 투명창(LW-105) 바로 아래에 위치하도록 방향 확인.",
+        "safety_warnings": [
+          "ANSI/ESD S20.20 필수: ESD 매트 접지 + 손목 스트랩 착용, 기판 모서리만 파지.",
+          "ICM-42688-P + BMM350 9축 IMU가 모터 커넥터에서 40.66 mm 이상 이격된 위치 유지 확인."
+        ],
+        "qc_check": "배터리 미연결 상태에서 DMM으로 VBAT+ ↔ GND 단락 없음(> 10 kΩ) 확인.",
+        "esd_required": true,
+        "is_pcba_step": true,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": false,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "GL-04",
+        "module": "QDD-HIP",
+        "title": "QDD 좌/우 스테이터 하우징·권선·6802ZZ 베어링·자석 로터 조립",
+        "depends_on": [],
+        "duration_min": 28,
+        "parts": [
+          {
+            "part_no": "LW-201",
+            "qty": 2
+          },
+          {
+            "part_no": "LW-204B",
+            "qty": 2
+          },
+          {
+            "part_no": "LW-204C",
+            "qty": 2
+          }
+        ],
+        "tools": [
+          "베어링 압입 지그 (내륜/외륜 전용 슬리브)",
+          "비자성 황동/POM 자석 정렬 지그",
+          "케블라/니트릴 내절단 장갑 & 보안경",
+          "LCR 미터 (상저항 0.14 Ω ±5% 확인)"
+        ],
+        "torques": [],
+        "poka_yoke": "N52SH 아크 자석 14극은 N-S 교대 극성 표시 펜으로 검수 후 1개씩 황동 스페이서 지그로 접착(에어갭 0.6 mm).",
+        "safety_warnings": [
+          "N52SH 네오디뮴 자석 협착(Pinch) 위험! 강자성 공구 30 cm 밖 이격, 내절단 장갑 및 보안경 필수.",
+          "6802ZZ 베어링 압입 시 절대 볼을 통해 하중 전달 금지(내/외륜 면만 가압)."
+        ],
+        "qc_check": "상저항 U-V / V-W / W-U 모두 0.14 Ω ±5% 대칭, 엔코더 자석(LW-204E) 런아웃 < 0.05 mm.",
+        "esd_required": false,
+        "is_pcba_step": false,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": false,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "GL-05",
+        "module": "QDD-HIP",
+        "title": "유성감속기(Z=42/18/12)·RU42 교차롤러 베어링·AS5047P 엔코더 조립",
+        "depends_on": [
+          "GL-04"
+        ],
+        "duration_min": 25,
+        "parts": [
+          {
+            "part_no": "LW-204D",
+            "qty": 2
+          },
+          {
+            "part_no": "LW-209",
+            "qty": 2
+          },
+          {
+            "part_no": "FST-M3B",
+            "qty": 24
+          }
+        ],
+        "tools": [
+          "ESD 접지 손목 스트랩 (AS5047P 취급)",
+          "MoS2 합성 구리스 (치면 도포 0.3 g/조)",
+          "토크 드라이버 M3 (1.5 N·m) + Loctite 243",
+          "다이얼 게이지 (런아웃 < 0.005 mm)"
+        ],
+        "torques": [
+          {
+            "joint": "QDD Stator Mount / Cap / CRB Retainer",
+            "thread": "M3",
+            "qty": 24,
+            "torque_nm": 1.5,
+            "retention": "Loctite 243 (12.9)"
+          }
+        ],
+        "poka_yoke": "AS5047P 14비트 엔코더 PCB(LW-204D)는 Ø6×2.5 mm 자석과 동심도 ±0.10 mm 이내로 정렬 후 고정.",
+        "safety_warnings": [
+          "ANSI/ESD S20.20 필수: AS5047P 엔코더 PCB 장착 시 ESD 스트랩 착용.",
+          "구리스 과도포 금지(엔코더 PCB 오염 및 브레이크 슬립 방지)."
+        ],
+        "qc_check": "출력 플랜지를 손으로 3회전 이상 돌렸을 때 걸림·이음 없이 부드럽고, RU42 런아웃 < 0.005 mm.",
+        "esd_required": true,
+        "is_pcba_step": true,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": false,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "GL-06",
+        "module": "THIGH-CUFF",
+        "title": "G10/GFRP 갈바닉 절연 슬리브 장착 (CFRP 체결 전 필수)",
+        "depends_on": [],
+        "duration_min": 8,
+        "parts": [
+          {
+            "part_no": "LW-302",
+            "qty": 2
+          }
+        ],
+        "tools": [
+          "99% IPA 무진 와이퍼",
+          "디지털 멀티미터 (절연저항 확인)"
+        ],
+        "torques": [],
+        "poka_yoke": "CFRP 허벅지 블레이드(LW-303)와 Al 7075 암/클램프 사이에 0.5 mm G10/GFRP 녹색 슬리브가 완전히 개재되도록 삽입.",
+        "safety_warnings": [
+          "카본(CFRP)↔알루미늄 직접 접촉 금지(땀/습기 환경 갈바닉 부식 방지)."
+        ],
+        "qc_check": "DMM으로 절연 구간 전도 없음(> 1 MΩ) 및 슬리브 균열·들뜸 없음 확인.",
+        "esd_required": false,
+        "is_pcba_step": false,
+        "is_galvanic_step": true,
+        "requires_galvanic_check": false,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "GL-07",
+        "module": "THIGH-CUFF",
+        "title": "CFRP 허벅지 블레이드·길이조절 슬라이더·요크·패들/스트랩 조립",
+        "depends_on": [
+          "GL-05",
+          "GL-06"
+        ],
+        "duration_min": 20,
+        "parts": [
+          {
+            "part_no": "LW-303",
+            "qty": 2
+          },
+          {
+            "part_no": "FST-M3B",
+            "qty": 12
+          }
+        ],
+        "tools": [
+          "토크 드라이버 M3 (1.5 N·m) / M4 (3.0 N·m)",
+          "Loctite 243 + 토크 마킹 펜"
+        ],
+        "torques": [
+          {
+            "joint": "Hip Output Arm (6-Bolt Flange, PCD 35)",
+            "thread": "M3",
+            "qty": 12,
+            "torque_nm": 1.5,
+            "retention": "Loctite 243 (star pattern)"
+          },
+          {
+            "joint": "Split Collar / Yoke / Thigh Paddle",
+            "thread": "M4",
+            "qty": 10,
+            "torque_nm": 3.0,
+            "retention": "Loctite 243 (12.9)"
+          }
+        ],
+        "poka_yoke": "키형 길이조절 슬라이더(LW-306) 6단 Ø5.1 디텐트 홀이 스프링 플런저(LW-305)와 정직선 정렬되는지 딸깍음으로 검수.",
+        "safety_warnings": [
+          "GL-06의 G10/GFRP 갈바닉 절연 슬리브 장착 확인 후 스플릿 클램프(LW-304) 체결."
+        ],
+        "qc_check": "6개 볼트 PCD 35 대각선 체결 + 페인트 마킹 완료, 허벅지 쿠션(LW-309) 피부 접촉면 이물 없음.",
+        "esd_required": false,
+        "is_pcba_step": false,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": true,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "GL-08",
+        "module": "HARNESS",
+        "title": "고굴곡 실리콘 상/엔코더 하네스 배선 및 IP54 O-링 클램셸 밀봉",
+        "depends_on": [
+          "GL-03",
+          "GL-07"
+        ],
+        "duration_min": 16,
+        "parts": [
+          {
+            "part_no": "HAR-01",
+            "qty": 1
+          },
+          {
+            "part_no": "LW-104B",
+            "qty": 1
+          }
+        ],
+        "tools": [
+          "Dow Corning 111 실리콘 구리스 (극박막)",
+          "ESD 손목 스트랩 (하네스 커넥터 삽입)",
+          "토크 드라이버 M3 (1.2 N·m)",
+          "디지털 멀티미터 (DMM)"
+        ],
+        "torques": [
+          {
+            "joint": "IP54 Rear Clamshell Perimeter",
+            "thread": "M3",
+            "qty": 4,
+            "torque_nm": 1.2,
+            "retention": "A4-80 / EPDM O-ring preload"
+          }
+        ],
+        "poka_yoke": "EPDM O-링(LW-104B)에 Dow Corning 111을 광택 수준으로 얇게 도포하고 꼬임 없이 홈에 안착(20% 압축).",
+        "safety_warnings": [
+          "ANSI/ESD S20.20 필수: 상선(U/V/W) 및 엔코더 SPI 하네스(HAR-01) 커넥터 삽입 시 클릭음 확인.",
+          "힌지/벨트 회전 반경에 배선 끼임·장력이 없는지 전체 ROM 확인."
+        ],
+        "qc_check": "DMM으로 섀시↔상선 절연(> 1 MΩ) 및 VBAT↔GND 무단락 확인.",
+        "esd_required": true,
+        "is_pcba_step": true,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": false,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "GL-09",
+        "module": "SPINE-BELT",
+        "title": "배터리 팩 최종 도킹(Battery-Last)·펌웨어 플래싱 및 EOL 출하 QC",
+        "depends_on": [
+          "GL-08"
+        ],
+        "duration_min": 18,
+        "parts": [
+          {
+            "part_no": "LW-108",
+            "qty": 1
+          }
+        ],
+        "tools": [
+          "SWD / 포고핀 플래셔 (STM32G474 + nRF54L15)",
+          "BLE 6.0 테스트 스마트폰 앱",
+          "정밀 전자저울 (0.1 g, ≤ 2.0 kg 검증)",
+          "적외선 열화상/온도계"
+        ],
+        "torques": [],
+        "poka_yoke": "21.6 V 5.0 Ah 배터리(LW-108)를 블라인드메이트 Pogo 독에 수직 슬라이드하여 주황색 래치(LW-109) 이중 잠금 클릭 확인.",
+        "safety_warnings": [
+          "BATTERY-LAST 원칙: GL-08 무단락 DMM 판정 서명 전 절대 배터리 장착 금지.",
+          "30분 열부하 시 피부 접촉면 온도 < 45 °C 초과 시 즉시 차단."
+        ],
+        "qc_check": "펌웨어 부팅, 9축 IMU 자체진단 PASS, BLE 6.0 RSSI > -65 dBm, AS5047P 영점 < 0.10°, 총질량 ≤ 2,000 g.",
+        "esd_required": false,
+        "is_pcba_step": false,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": false,
+        "is_battery_step": true
+      }
+    ]
+  },
+  "validation": {
+    "all_checks_ok": true,
+    "dag_acyclic": true,
+    "missing_deps": [],
+    "topological_order": [
+      "GL-01",
+      "GL-04",
+      "GL-06",
+      "GL-02",
+      "GL-05",
+      "GL-03",
+      "GL-07",
+      "GL-08",
+      "GL-09"
+    ],
+    "bom_unique_pns": 16,
+    "bom_total_instances": 61,
+    "plan_total_instances": 61,
+    "bom_coverage_pct": 100.0,
+    "missing_parts": [],
+    "unknown_parts": [],
+    "qty_mismatches": [],
+    "safety_checks": {
+      "dag_acyclic": true,
+      "bom_reconciled": true,
+      "galvanic_before_cfrp_bolt": true,
+      "battery_last": true,
+      "esd_on_pcba": true,
+      "torque_within_iso": true
+    },
+    "violations": {
+      "galvanic_before_cfrp_bolt": [],
+      "battery_last": [],
+      "esd_on_pcba": [],
+      "torque_within_iso": []
+    }
+  },
+  "all_checks_ok": true,
+  "bom_coverage_pct": 100.0
+}

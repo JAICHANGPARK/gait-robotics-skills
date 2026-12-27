@@ -1,0 +1,67 @@
+{
+  "edge_ai_budgets": {
+    "jetson_orin_nano": {
+      "target_hw": "jetson_orin_nano",
+      "total_inference_ms": 5.3,
+      "max_allowed_ms": 7.0,
+      "utilization_pct": 53.0,
+      "ram_used_mb": 620.0,
+      "ram_budget_mb": 4096.0,
+      "est_power_w": 12.0,
+      "latency_ok": true,
+      "ram_ok": true,
+      "vision_supported_ok": true,
+      "all_ok": true
+    },
+    "stm32n6_npu": {
+      "target_hw": "stm32n6_npu",
+      "total_inference_ms": 1.8,
+      "max_allowed_ms": 7.0,
+      "utilization_pct": 18.0,
+      "ram_used_mb": 1.4,
+      "ram_budget_mb": 4.0,
+      "est_power_w": 1.5,
+      "latency_ok": true,
+      "ram_ok": true,
+      "vision_supported_ok": true,
+      "all_ok": true
+    }
+  },
+  "clinical_report_demo": {
+    "verified_metrics": {
+      "patient_profile": "stroke_hemiparesis",
+      "pre_10mwt_m_s": 0.48,
+      "post_10mwt_m_s": 0.61,
+      "delta_10mwt_m_s": 0.13,
+      "perera_2006_mcid": "substantial_meaningful_change",
+      "robinson_symmetry_index_pct": 16.0,
+      "mtc_below_15mm_pct": 8.0,
+      "fog_events": 0,
+      "torque_saturation_pct": 2.5,
+      "max_skin_temp_c": 37.8,
+      "safety_flags": [],
+      "bounded_next_session_recommendations": [
+        "Maintain current parameters and continue progressive gait training."
+      ]
+    },
+    "grounded_llm_prompt": {
+      "system": "You are a clinical gait-rehabilitation reporting assistant. Use ONLY the exact numerical values in `verified_metrics`. Never invent clinical scores, diagnoses, or raw motor torques. Output a concise SOAP summary (Subjective placeholder, Objective, Assessment, Plan).",
+      "verified_metrics": {
+        "patient_profile": "stroke_hemiparesis",
+        "pre_10mwt_m_s": 0.48,
+        "post_10mwt_m_s": 0.61,
+        "delta_10mwt_m_s": 0.13,
+        "perera_2006_mcid": "substantial_meaningful_change",
+        "robinson_symmetry_index_pct": 16.0,
+        "mtc_below_15mm_pct": 8.0,
+        "fog_events": 0,
+        "torque_saturation_pct": 2.5,
+        "max_skin_temp_c": 37.8,
+        "safety_flags": [],
+        "bounded_next_session_recommendations": [
+          "Maintain current parameters and continue progressive gait training."
+        ]
+      }
+    }
+  }
+}

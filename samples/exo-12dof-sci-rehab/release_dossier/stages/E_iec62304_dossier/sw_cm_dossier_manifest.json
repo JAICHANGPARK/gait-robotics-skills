@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "generator": "iec62304_sw_cm_generator.py",
+  "device_name": "GaitExo-12DOF Clinical Exoskeleton",
+  "version": "1.0.0",
+  "generated_at_utc": "2026-12-27T04:16:03Z",
+  "profile": {
+    "safety_class": "C",
+    "fda_level": "enhanced",
+    "markets": [
+      "MFDS",
+      "FDA",
+      "EU_MDR"
+    ],
+    "serious_injury_risk": true,
+    "iec62304_clauses": {
+      "5.1_planning": "FULL",
+      "5.2_requirements": "FULL",
+      "5.3_architecture": "FULL (incl. 5.3.5 segregation)",
+      "5.4_detailed_design": "FULL",
+      "5.5_unit_verification": "FULL (5.5.1-5.5.5)",
+      "5.6_integration_test": "FULL",
+      "5.7_system_test": "FULL",
+      "5.8_release": "FULL (5.8.1-5.8.8)",
+      "6_maintenance": "FULL",
+      "7_risk_management": "FULL (7.1-7.4)",
+      "8_configuration_management": "FULL (8.1, 8.2, 8.3)",
+      "9_problem_resolution": "FULL (9.1-9.7)"
+    },
+    "clause_8_mandatory_full": true,
+    "clause_9_mandatory_full": true,
+    "segregation_required": true,
+    "fda_required_documents": [
+      "Documentation Level Evaluation",
+      "Software Description",
+      "Risk Management File (ISO 14971)",
+      "Software Requirements Specification (SRS)",
+      "System and Software Architecture Design Chart",
+      "Software Lifecycle Process Description (CM & Maintenance Summary or IEC 62304 DoC)",
+      "Software Testing Summary (System-level)",
+      "Unresolved Anomalies List",
+      "Section 524B Cybersecurity & SBOM (CycloneDX/SPDX)",
+      "Software Design Specification (SDS)",
+      "Complete Configuration Management Plan (CMP) & Maintenance Plan (or IEC 62304 DoC)",
+      "Unit & Integration Verification Summaries + Regression Linkage",
+      "Detailed Unresolved Anomalies with Risk-Based Justification",
+      "Source Code Custodial Control & Reproducible Build Environment Spec"
+    ],
+    "mfds_required_documents": [
+      "\uc18c\ud504\ud2b8\uc6e8\uc5b4 \ud615\uc0c1\uad00\ub9ac\uacc4\ud68d\uc11c (SCMP)",
+      "\ud615\uc0c1\ud56d\ubaa9(CI) \uc2dd\ubcc4 \ubaa9\ub85d \ubc0f SHA-256 \ud574\uc2dc \ub300\uc7a5",
+      "SOUP \ubaa9\ub85d \ubc0f \uc774\uc0c1\uc0ac\ub840\u00b7\uc704\ud5d8\uc131 \ud3c9\uac00\uc11c",
+      "\ubcc0\uacbd\uad00\ub9ac \uc694\uccad\uc11c \ubc0f \uc774\ub825 (CR/ECO)",
+      "\ubb38\uc81c\ud574\uacb0\ubcf4\uace0\uc11c (PR/CAPA) \ubc0f \uacbd\ud5a5\ubd84\uc11d(\u00a79.6)",
+      "\uc591\ubc29\ud5a5 \ucd94\uc801\uc131 \ub9e4\ud2b8\ub9ad\uc2a4 (\uc704\ud574\uc694\uc778-URS-SRS-SDS-CI-\ud14c\uc2a4\ud2b8)",
+      "\ube4c\ub4dc \uc7ac\ud604\uc131 \ubc0f \ub9b4\ub9ac\uc988 \uae30\ub85d\uc11c",
+      "\uc0ac\uc774\ubc84\ubcf4\uc548 / SBOM (CycloneDX 1.5)"
+    ],
+    "eu_mdr_required_documents": [
+      "Annex II \u00a74 GSPR 17.1-17.4 Software Lifecycle & Cybersecurity Evidence",
+      "Annex II \u00a76 Verification & Validation Traceability Matrix",
+      "MDCG 2019-11 Rule 11 Classification Rationale",
+      "Post-Market Surveillance (PMS) / Clause 6 & 9 Linkage"
+    ]
+  },
+  "git_info": {
+    "repo_scanned": false,
+    "has_git": false,
+    "git_head": "BASELINE_TEMPLATE",
+    "git_tag": "v1.0.0",
+    "git_branch": "main",
+    "git_dirty": false
+  },
+  "counts": {
+    "dossier_files": 10,
+    "ci_items": 10,
+    "soup_components": 5,
+    "traceability_links": 8
+  },
+  "files_sha256": {
+    "01_SCMP_Software_Configuration_Management_Plan.md": "47ec4b6da3b031ec12a8455246534593ff607ae6b151167d5bf955ed1d2b27b0",
+    "02_CI_Baseline_Register.csv": "bdaad20ca9fc5c48694b08e0141d078035f469b2bc26eaaf31c8ab3314d16409",
+    "03_SOUP_Inventory_and_Risk_Eval.csv": "75aeefe718db5ff26873a381299e71bc260d3d5b9fcbc14bdf2eeef6fc097683",
+    "03_SOUP_Evaluation_Report.md": "5e6ee78fe10496e17ae0ffadfe1badd9c61c6b1c26b87155eefe213ef9c3e131",
+    "04_Change_Control_Request_and_Log.md": "be3ae01639cb621d4fa3d9d4c22c67658ac65415ab19a2fd6648b099098f119c",
+    "05_Problem_Resolution_and_Unresolved_Anomalies.md": "0ca78240682bebc553dbfc2877125dc32c40e141618da290e7a018a67a44f9a3",
+    "06_Bidirectional_Traceability_Matrix.csv": "95fa481f72c8a7fa3e71dd9b6c2b7cd6987cf58b52268f5dcccb798011794396",
+    "07_Build_Reproducibility_and_Release_Record.md": "dc8a2b420b6bbfc0bb4a66deeed1a55cd0d085bd30c7a6e624940ab8cbc38e69",
+    "08_Software_Lifecycle_Submission_Checklist.md": "32ebce6ab8bbf2ce0bcbadfc67ac6d00f8106b970a3ccd2d1daab4e9b3b8cab8",
+    "09_SBOM_CycloneDX.json": "9db62feb35305c4be6b0cbfceeb6770b6a75370acbdc07bf12abe9993f9003c7"
+  }
+}

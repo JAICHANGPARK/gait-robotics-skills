@@ -1,0 +1,72 @@
+{
+  "profile": "lightweight_hip_qdd",
+  "title": "Lightweight Daily Hip QDD (<3 kg, ISO 13482)",
+  "regulatory_track": "ISO 13482 (Personal Care Robot)",
+  "bus_inputs": {
+    "v_bus_v": 24.0,
+    "v_clamp_v": 29.0,
+    "i_cont_a": 8.0,
+    "i_peak_a": 22.0,
+    "f_sw_khz": 30.0,
+    "r_ds_25c_mohm": 4.0,
+    "cu_oz": 2.0,
+    "layers": 6,
+    "temp_rise_c": 20.0
+  },
+  "modular_pcbs": [
+    {
+      "module": "A",
+      "name": "Integrated Waist Dual-QDD & MCU PCB",
+      "qty": 1,
+      "layers": 6,
+      "cu_oz": 2.0,
+      "est_mass_g": 42.0
+    },
+    {
+      "module": "E",
+      "name": "Magnetic Encoder Carrier PCB",
+      "qty": 2,
+      "layers": 2,
+      "cu_oz": 1.0,
+      "est_mass_g": 4.0
+    }
+  ],
+  "total_pcb_count": 3,
+  "total_est_pcb_mass_g": 50.0,
+  "driver_circuit": {
+    "mosfet_min_vds_v": 43.5,
+    "recommended_mosfet_vds_v": 60,
+    "p_cond_6fet_w": 1.114,
+    "p_sw_6fet_w": 0.305,
+    "p_total_6fet_w": 1.419,
+    "p_single_fet_w": 0.237,
+    "t_junction_c": 30.68,
+    "r_gate_ohm": 10.0,
+    "i_gate_avg_ma": 6.3,
+    "c_boot_min_nf": 700.0,
+    "dead_time_ns": 200,
+    "r_shunt_mohm": 5.0,
+    "shunt_power_cont_w": 0.32,
+    "recommended_shunt_rating_w": 1.0,
+    "ina_gain_v_v": 15,
+    "i_dclink_ripple_rms_a": 4.4,
+    "c_dclink_min_uf": 55.6,
+    "r_chopper_max_ohm": 7.01,
+    "ipc2221_ext_trace_mm": 1.736,
+    "ipc2221_int_trace_mm": 4.516,
+    "use_copper_pour_or_busbar": false,
+    "checks": {
+      "vds_derating_ok": true,
+      "shunt_derating_ok": true,
+      "junction_temp_ok": true
+    }
+  },
+  "isolation_iec60601_1": {
+    "charger_interface": "2xMOPP medical-grade isolated charger or interlock-disable during use",
+    "applied_part_type_bf": false,
+    "lv_non_patient_clearance_mm": 0.5,
+    "mopp_creepage_target_mm": 4.0,
+    "milled_isolation_slot_mm": 0.0
+  },
+  "all_checks_ok": true
+}

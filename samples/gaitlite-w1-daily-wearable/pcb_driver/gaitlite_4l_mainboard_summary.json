@@ -1,0 +1,21 @@
+{
+  "board": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_4l_mainboard.kicad_pcb",
+  "width_mm": 118.0,
+  "height_mm": 64.0,
+  "copper_layers": 4,
+  "footprints": 235,
+  "nets": 169,
+  "tracks": 2470,
+  "vias": 389,
+  "zones": 10,
+  "drc": {
+    "errors": 0,
+    "warnings": 64,
+    "unconnected": 0,
+    "sample_errors": [],
+    "sample_unconnected": []
+  },
+  "mag_motor_dist_mm": 54.45,
+  "charger_ic": "TI BQ25756RRVR (1-14S / 6S 4-switch buck-boost USB-C PD)",
+  "imu_9axis": "TDK ICM-42688-P (LGA-14) + Bosch BMM350 (WLCSP-9) + TPS7A2018 1.8V LDO"
+}

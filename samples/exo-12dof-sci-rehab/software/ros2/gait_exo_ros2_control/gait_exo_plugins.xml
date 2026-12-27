@@ -1,0 +1,12 @@
+<library path="gait_exo_ros2_control">
+  <class name="gait_exo_ros2_control/GaitExoHardwareInterface"
+         type="gait_exo_ros2_control::GaitExoHardwareInterface"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>Hardware SystemInterface for lower-limb gait robot (complete_sci, ethercat).</description>
+  </class>
+  <class name="gait_exo_ros2_control/GaitActiveController"
+         type="gait_exo_ros2_control::GaitActiveController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>Real-time 1 kHz active controller with DOB, impedance, Ames HOCBF, and IEC 80601-2-78 safety.</description>
+  </class>
+</library>

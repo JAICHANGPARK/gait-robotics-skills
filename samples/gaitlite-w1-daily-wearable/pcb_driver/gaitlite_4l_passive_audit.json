@@ -1,0 +1,37 @@
+{
+  "board": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_4l_mainboard.kicad_pcb",
+  "profile": "gaitlite_4l",
+  "all_checks_ok": true,
+  "counts": {
+    "total_footprints": 173,
+    "resistors": 58,
+    "capacitors": 64,
+    "mosfets": 4,
+    "fuses": 2,
+    "ferrites": 1,
+    "tvs_esd": 5,
+    "bulk_caps": 3,
+    "switches": 2,
+    "leds": 3
+  },
+  "checks": {
+    "no_floating_ctrl_nets": true,
+    "no_single_pad_signal_nets": true,
+    "no_overvoltage_ldo_on_48v": true,
+    "has_dedicated_swd_and_boot0": true,
+    "has_fuses_bat_and_vbus": true,
+    "has_tvs_and_usb_esd": true,
+    "has_bulk_electrolytics_ge_2": true,
+    "resistor_count_ge_30": true,
+    "capacitor_count_ge_50": true,
+    "tps54331_fb_comp_ss": true,
+    "bq25756_4sw_and_shunts": true,
+    "drv8316_buck_resistors": true,
+    "vdda_ferrite_and_boot": true,
+    "vbat_adc_and_ntc": true,
+    "onboard_hmi_sw_and_leds": true,
+    "diff_canfd_phy_and_damped_spi": true
+  },
+  "failed_checks": [],
+  "details": {}
+}

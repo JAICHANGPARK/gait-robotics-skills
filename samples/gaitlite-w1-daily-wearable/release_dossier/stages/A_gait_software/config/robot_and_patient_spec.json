@@ -1,0 +1,217 @@
+{
+  "patient": {
+    "height_m": 1.7,
+    "mass_kg": 70.0,
+    "pelvis_width_m": 0.325,
+    "trunk_height_m": 0.4896,
+    "thigh_len_m": 0.416,
+    "shank_len_m": 0.418,
+    "ankle_height_m": 0.066,
+    "foot_len_m": 0.277,
+    "foot_width_m": 0.1
+  },
+  "support_polygon_m": {
+    "foot_heel_x_m": -0.0831,
+    "foot_toe_x_m": 0.1939,
+    "foot_half_width_y_m": 0.05,
+    "double_stance_half_width_y_m": 0.2125
+  },
+  "torque_envelope_12dof": {
+    "hip_pitch": {
+      "peak_nm": 80.48,
+      "rms_nm": 28.97
+    },
+    "hip_roll": {
+      "peak_nm": 71.7,
+      "rms_nm": 25.81
+    },
+    "hip_yaw": {
+      "peak_nm": 7.28,
+      "rms_nm": 2.62
+    },
+    "knee_pitch": {
+      "peak_nm": 56.18,
+      "rms_nm": 20.23
+    },
+    "ankle_pitch": {
+      "peak_nm": 119.29,
+      "rms_nm": 42.94
+    },
+    "ankle_roll": {
+      "peak_nm": 21.21,
+      "rms_nm": 7.64
+    }
+  },
+  "disorder_profile": {
+    "key": "geriatric_frailty",
+    "title_ko": "노인/일상 보행보조 초경량형 (<2.5 kg)",
+    "title_en": "Daily-Life Mobility Weakness / Aging Assist",
+    "target_joint": "hip",
+    "ros2_mode": "incomplete_qdd",
+    "actuator_topology": "Waist-Integrated Bilateral QDD (<2.5 kg, <50 dBA)",
+    "control_law": "Minimal-Sensor 5-Mode Classifier + Phase-Lead Hip Assist + DOB + HOCBF",
+    "regulatory_track": "ISO 13482 (Personal Care Assistant Robot)",
+    "safety_fallback": "compliant_release",
+    "j_nom": 0.08,
+    "b_nom": 0.15,
+    "m_l_g": 3.0,
+    "coulomb_nm": 0.1,
+    "dob_cutoff_hz": 18.0,
+    "kp_base": 22.0,
+    "kd_base": 3.4,
+    "rom_min_rad": -0.45,
+    "rom_max_rad": 1.2,
+    "max_torque_nm": 18.0,
+    "max_rate_nm_s": 160.0,
+    "safe_damping": 1.5,
+    "watchdog_s": 0.01,
+    "voluntary_gain": 0.48,
+    "deficit_bias_nm": -2.0,
+    "freeze_window": false,
+    "evidence_note": "Perera (2006) MCID 0.05/0.10 m/s; Mooney (2014) AF mass placement."
+  },
+  "selected_terrain": "level_walk",
+  "terrain_analysis": {
+    "level_walk": {
+      "terrain": "level_walk",
+      "label_ko": "평지 걷기",
+      "label_en": "Level Walking",
+      "torque_scale": 1.0,
+      "kp_scale": 1.0,
+      "kd_scale": 1.0,
+      "stride_freq_hz": 0.85,
+      "power_mode": "balanced",
+      "gravitational_power_w": 0.0,
+      "regenerative_braking": false,
+      "regen_peak_est_w": 0.0,
+      "rom_rad": {
+        "hip": [
+          -0.45,
+          1.2
+        ],
+        "knee": [
+          -0.05,
+          1.65
+        ],
+        "ankle": [
+          -0.5,
+          0.4
+        ]
+      }
+    },
+    "ramp_ascent": {
+      "terrain": "ramp_ascent",
+      "label_ko": "경사 오르기",
+      "label_en": "Ramp Ascent (+8°)",
+      "torque_scale": 1.28,
+      "kp_scale": 1.15,
+      "kd_scale": 1.05,
+      "stride_freq_hz": 0.78,
+      "power_mode": "concentric_lift",
+      "gravitational_power_w": 95.57,
+      "regenerative_braking": false,
+      "regen_peak_est_w": 0.0,
+      "rom_rad": {
+        "hip": [
+          -0.45,
+          1.32
+        ],
+        "knee": [
+          -0.05,
+          1.72
+        ],
+        "ankle": [
+          -0.45,
+          0.5
+        ]
+      }
+    },
+    "ramp_descent": {
+      "terrain": "ramp_descent",
+      "label_ko": "경사 내려가기",
+      "label_en": "Ramp Descent (-8°)",
+      "torque_scale": 1.22,
+      "kp_scale": 1.1,
+      "kd_scale": 1.35,
+      "stride_freq_hz": 0.8,
+      "power_mode": "eccentric_regen",
+      "gravitational_power_w": -95.57,
+      "regenerative_braking": true,
+      "regen_peak_est_w": 133.8,
+      "rom_rad": {
+        "hip": [
+          -0.45,
+          1.2
+        ],
+        "knee": [
+          -0.05,
+          1.75
+        ],
+        "ankle": [
+          -0.52,
+          0.45
+        ]
+      }
+    },
+    "stair_ascent": {
+      "terrain": "stair_ascent",
+      "label_ko": "계단 오르기",
+      "label_en": "Stair Ascent",
+      "torque_scale": 1.65,
+      "kp_scale": 1.35,
+      "kd_scale": 1.15,
+      "stride_freq_hz": 0.62,
+      "power_mode": "high_concentric_lift",
+      "gravitational_power_w": 133.53,
+      "regenerative_braking": false,
+      "regen_peak_est_w": 0.0,
+      "rom_rad": {
+        "hip": [
+          -0.3,
+          1.42
+        ],
+        "knee": [
+          -0.05,
+          1.9
+        ],
+        "ankle": [
+          -0.45,
+          0.52
+        ]
+      }
+    },
+    "stair_descent": {
+      "terrain": "stair_descent",
+      "label_ko": "계단 내려가기",
+      "label_en": "Stair Descent",
+      "torque_scale": 1.45,
+      "kp_scale": 1.2,
+      "kd_scale": 1.55,
+      "stride_freq_hz": 0.65,
+      "power_mode": "high_eccentric_regen",
+      "gravitational_power_w": -133.53,
+      "regenerative_braking": true,
+      "regen_peak_est_w": 186.94,
+      "rom_rad": {
+        "hip": [
+          -0.35,
+          1.25
+        ],
+        "knee": [
+          -0.05,
+          1.92
+        ],
+        "ankle": [
+          -0.55,
+          0.5
+        ]
+      }
+    }
+  },
+  "mooney_augmentation_factor": {
+    "delivered_pos_power_w": 13.3,
+    "metabolic_benefit_w": 32.44,
+    "mass_penalty_w": 14.86,
+    "augmentation_factor_w": 17.58
+  }
+}

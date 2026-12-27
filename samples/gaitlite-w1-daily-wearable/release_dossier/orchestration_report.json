@@ -1,0 +1,278 @@
+{
+  "ssot": {
+    "schema_version": "1.0.0",
+    "suite_version": "1.46.0",
+    "profile": "lightweight_daily_hip",
+    "disorder": "geriatric_frailty",
+    "markets": [
+      "MFDS",
+      "FDA",
+      "EU_MDR"
+    ],
+    "skin_temp_limit_c": 41.0,
+    "anthropometry": {
+      "height_cm": 170.0,
+      "height_m": 1.7,
+      "mass_kg": 70.0,
+      "foot_eu": 40.0,
+      "pelvis_width_m": 0.325,
+      "trunk_height_m": 0.49,
+      "thigh_len_m": 0.416,
+      "shank_len_m": 0.418,
+      "ankle_height_m": 0.066,
+      "foot_len_m": 0.277,
+      "foot_width_m": 0.1
+    },
+    "robot_mass_kg": 2.2,
+    "total_system_mass_kg": 72.2,
+    "iec62304_class": "A",
+    "is_lightweight": true,
+    "dof_mode": "6dof",
+    "sim_mode": "incomplete_qdd",
+    "asm_profile": "gaitlite_w1",
+    "harness_profile": "lightweight_hip_qdd",
+    "battery_profile": "gaitlite_w1",
+    "thermal_profile": "gaitlite_w1_21v6",
+    "ble_profile": "lightweight_hip_2dof",
+    "bus_protocol": "canfd",
+    "bus_length_m": 0.45,
+    "bus_bitrate_bps": 5000000,
+    "drivetrain": {
+      "peak_torque_nm": 18.0,
+      "hip_gear_ratio": 10.0,
+      "knee_gear_ratio": 10.0,
+      "ankle_gear_ratio": 10.0,
+      "gear_eff_nom": 0.92,
+      "motor_kt_nm_a": 0.095,
+      "phase_r_25c_ohm": 0.19,
+      "peak_joint_speed_rad_s": 4.2
+    },
+    "electrical": {
+      "nominal_bus_v": 21.6,
+      "min_bus_cutoff_v": 18.0,
+      "regen_clamp_v": 26.0,
+      "pack_esr_ohm": 0.085,
+      "pack_energy_wh": 97.2,
+      "pack_config": "6S2P Li-ion"
+    },
+    "ambient_temp_c": 30.0,
+    "skin_thermal_rise_nom_c": 6.2,
+    "cuff_area_m2": 0.022,
+    "cuff_normal_nom_n": 180.0,
+    "sf_static_nom": 3.1
+  },
+  "stages": [
+    {
+      "group": "A",
+      "name": "gait_software",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_s": 0.04,
+      "stdout_bytes": 372,
+      "stderr_tail": ""
+    },
+    {
+      "group": "B",
+      "name": "structural_fatigue",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_s": 0.023,
+      "stdout_bytes": 9527,
+      "stderr_tail": ""
+    },
+    {
+      "group": "B",
+      "name": "biomechanics_ergo",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_s": 0.023,
+      "stdout_bytes": 5407,
+      "stderr_tail": ""
+    },
+    {
+      "group": "B",
+      "name": "mech_ebom",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_s": 0.037,
+      "stdout_bytes": 1445,
+      "stderr_tail": ""
+    },
+    {
+      "group": "B",
+      "name": "assembly_guide",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_s": 0.031,
+      "stdout_bytes": 887,
+      "stderr_tail": ""
+    },
+    {
+      "group": "C",
+      "name": "electrical_harness",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_s": 0.035,
+      "stdout_bytes": 803,
+      "stderr_tail": ""
+    },
+    {
+      "group": "C",
+      "name": "battery_charger",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_s": 0.025,
+      "stdout_bytes": 188,
+      "stderr_tail": ""
+    },
+    {
+      "group": "C",
+      "name": "comm_bus_si",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_s": 0.025,
+      "stdout_bytes": 518,
+      "stderr_tail": ""
+    },
+    {
+      "group": "C",
+      "name": "pcb_20gate_audit",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_s": 11.578,
+      "stdout_bytes": 5492,
+      "stderr_tail": ""
+    },
+    {
+      "group": "C",
+      "name": "thermal_stress",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_s": 0.152,
+      "stdout_bytes": 5861,
+      "stderr_tail": ""
+    },
+    {
+      "group": "D",
+      "name": "ble_gatt_spec",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_s": 0.029,
+      "stdout_bytes": 1198,
+      "stderr_tail": ""
+    },
+    {
+      "group": "D",
+      "name": "emc_kc_audit",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_s": 0.026,
+      "stdout_bytes": 8467,
+      "stderr_tail": ""
+    },
+    {
+      "group": "E",
+      "name": "mujoco_sim_dryrun",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_s": 0.051,
+      "stdout_bytes": 2092,
+      "stderr_tail": ""
+    },
+    {
+      "group": "E",
+      "name": "anatomical_phri",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_s": 0.03,
+      "stdout_bytes": 2024,
+      "stderr_tail": ""
+    },
+    {
+      "group": "E",
+      "name": "medical_cert_gap",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_s": 0.027,
+      "stdout_bytes": 546,
+      "stderr_tail": ""
+    },
+    {
+      "group": "E",
+      "name": "iec62304_dossier",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_s": 0.031,
+      "stdout_bytes": 403,
+      "stderr_tail": ""
+    },
+    {
+      "group": "B",
+      "name": "waist_thigh_belts",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_s": 0.024,
+      "stdout_bytes": 1730,
+      "stderr_tail": ""
+    },
+    {
+      "group": "B",
+      "name": "lightweight_dfm",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_s": 0.024,
+      "stdout_bytes": 1064,
+      "stderr_tail": ""
+    },
+    {
+      "group": "E",
+      "name": "iec62304_audit",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_s": 0.028,
+      "stdout_bytes": 3348,
+      "stderr_tail": ""
+    }
+  ],
+  "asme_vv40": {
+    "passed": true,
+    "corners_passed": 16,
+    "corners_total": 16,
+    "worst_case": {
+      "iq_peak_a": 25.61,
+      "svpwm_peak_pct": 64.3,
+      "v_bus_min_v": 20.98,
+      "skin_temp_c": 39.08,
+      "skin_pressure_peak_kpa": 15.29,
+      "sf_static_shock": 2.71
+    },
+    "margins": {
+      "svpwm_headroom_pct": 27.7,
+      "vbus_margin_v": 2.98,
+      "skin_temp_margin_c": 1.92,
+      "skin_pressure_margin_kpa": 19.71,
+      "sf_static_margin": 0.71
+    },
+    "failed_corners": []
+  },
+  "consistency": {
+    "passed": true,
+    "gates_total": 10,
+    "gates_passed": 10,
+    "failed_gates": [],
+    "checks": {
+      "all_stages_rc_zero": true,
+      "all_5_domains_covered": true,
+      "ssot_anthropometry_propagated": true,
+      "voltage_class_consistent": true,
+      "skin_temp_limit_enforced": true,
+      "asme_vv40_16corners_pass": true,
+      "iec62304_cm_audit_pass": true,
+      "hil_bench_protocol_generated": true,
+      "sha256_manifest_complete": true,
+      "human_signoff_gate_generated": true
+    },
+    "artifact_count": 87
+  },
+  "overall_passed": true
+}

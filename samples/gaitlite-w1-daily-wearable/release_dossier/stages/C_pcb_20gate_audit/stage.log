@@ -1,0 +1,255 @@
+{
+  "suite_name": "GaitExo-17PCB-Suite-v6",
+  "audit_mode": "primepcb_20gate",
+  "boards_audited": 4,
+  "critical_failures": 0,
+  "advisories": 12,
+  "ready_for_cam_review": true,
+  "board_summary": {
+    "pelvic_hub": {
+      "critical_failures": 0,
+      "advisories": 3,
+      "primepcb_pillars": {
+        "Builds": {
+          "gates": [
+            5,
+            11,
+            13,
+            15,
+            18
+          ],
+          "status": "PASS",
+          "fails": 0,
+          "advisories": 0
+        },
+        "Works": {
+          "gates": [
+            2,
+            3,
+            4,
+            9,
+            12,
+            14,
+            20
+          ],
+          "status": "ADVISORY",
+          "fails": 0,
+          "advisories": 2
+        },
+        "Fits": {
+          "gates": [
+            6,
+            7,
+            10,
+            16,
+            19
+          ],
+          "status": "PASS",
+          "fails": 0,
+          "advisories": 0
+        },
+        "Craft": {
+          "gates": [
+            1,
+            8,
+            17
+          ],
+          "status": "ADVISORY",
+          "fails": 0,
+          "advisories": 1
+        }
+      },
+      "failed_gates": [],
+      "advisory_gates": [
+        "G2:probing_and_bringup",
+        "G9:decoupling_loop_length",
+        "G17:craft_routing_quality_and_vip"
+      ]
+    },
+    "joint_ring": {
+      "critical_failures": 0,
+      "advisories": 4,
+      "primepcb_pillars": {
+        "Builds": {
+          "gates": [
+            5,
+            11,
+            13,
+            15,
+            18
+          ],
+          "status": "PASS",
+          "fails": 0,
+          "advisories": 0
+        },
+        "Works": {
+          "gates": [
+            2,
+            3,
+            4,
+            9,
+            12,
+            14,
+            20
+          ],
+          "status": "ADVISORY",
+          "fails": 0,
+          "advisories": 2
+        },
+        "Fits": {
+          "gates": [
+            6,
+            7,
+            10,
+            16,
+            19
+          ],
+          "status": "ADVISORY",
+          "fails": 0,
+          "advisories": 1
+        },
+        "Craft": {
+          "gates": [
+            1,
+            8,
+            17
+          ],
+          "status": "ADVISORY",
+          "fails": 0,
+          "advisories": 1
+        }
+      },
+      "failed_gates": [],
+      "advisory_gates": [
+        "G2:probing_and_bringup",
+        "G6:polarity_and_cpl_orientation",
+        "G9:decoupling_loop_length",
+        "G17:craft_routing_quality_and_vip"
+      ]
+    },
+    "foot_grf": {
+      "critical_failures": 0,
+      "advisories": 3,
+      "primepcb_pillars": {
+        "Builds": {
+          "gates": [
+            5,
+            11,
+            13,
+            15,
+            18
+          ],
+          "status": "PASS",
+          "fails": 0,
+          "advisories": 0
+        },
+        "Works": {
+          "gates": [
+            2,
+            3,
+            4,
+            9,
+            12,
+            14,
+            20
+          ],
+          "status": "ADVISORY",
+          "fails": 0,
+          "advisories": 2
+        },
+        "Fits": {
+          "gates": [
+            6,
+            7,
+            10,
+            16,
+            19
+          ],
+          "status": "PASS",
+          "fails": 0,
+          "advisories": 0
+        },
+        "Craft": {
+          "gates": [
+            1,
+            8,
+            17
+          ],
+          "status": "ADVISORY",
+          "fails": 0,
+          "advisories": 1
+        }
+      },
+      "failed_gates": [],
+      "advisory_gates": [
+        "G2:probing_and_bringup",
+        "G9:decoupling_loop_length",
+        "G17:craft_routing_quality_and_vip"
+      ]
+    },
+    "crutch_ui": {
+      "critical_failures": 0,
+      "advisories": 2,
+      "primepcb_pillars": {
+        "Builds": {
+          "gates": [
+            5,
+            11,
+            13,
+            15,
+            18
+          ],
+          "status": "PASS",
+          "fails": 0,
+          "advisories": 0
+        },
+        "Works": {
+          "gates": [
+            2,
+            3,
+            4,
+            9,
+            12,
+            14,
+            20
+          ],
+          "status": "ADVISORY",
+          "fails": 0,
+          "advisories": 1
+        },
+        "Fits": {
+          "gates": [
+            6,
+            7,
+            10,
+            16,
+            19
+          ],
+          "status": "PASS",
+          "fails": 0,
+          "advisories": 0
+        },
+        "Craft": {
+          "gates": [
+            1,
+            8,
+            17
+          ],
+          "status": "ADVISORY",
+          "fails": 0,
+          "advisories": 1
+        }
+      },
+      "failed_gates": [],
+      "advisory_gates": [
+        "G2:probing_and_bringup",
+        "G17:craft_routing_quality_and_vip"
+      ]
+    }
+  },
+  "exported_files": {
+    "json": "./samples/gaitlite-w1-daily-wearable/release_dossier/stages/C_pcb_20gate_audit/pcb_primepcb_20gate_audit.json",
+    "markdown": "./samples/gaitlite-w1-daily-wearable/release_dossier/stages/C_pcb_20gate_audit/pcb_primepcb_20gate_audit.md",
+    "gemini_review_prompt_pack": "./samples/gaitlite-w1-daily-wearable/release_dossier/stages/C_pcb_20gate_audit/gemini_pcb_review_prompt_pack.md"
+  }
+}

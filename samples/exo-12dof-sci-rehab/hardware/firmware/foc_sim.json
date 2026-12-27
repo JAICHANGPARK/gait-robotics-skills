@@ -1,0 +1,27 @@
+{
+  "foc_step_15a": {
+    "iq_ref_a": 15.0,
+    "iq_final_a": 15.0,
+    "ss_error_pct": 0.0,
+    "overshoot_pct": 0.0,
+    "rise_time_ms": 0.7,
+    "kp_v_a": 1.0996,
+    "ki_v_as": 691.15
+  },
+  "regen_without_chopper": {
+    "use_chopper": false,
+    "v_bus_nom_v": 48.0,
+    "v_clamp_v": 52.0,
+    "v_bus_peak_v": 205.72,
+    "chopper_energy_j": 0.0,
+    "within_60v_rating": false
+  },
+  "regen_with_chopper": {
+    "use_chopper": true,
+    "v_bus_nom_v": 48.0,
+    "v_clamp_v": 52.0,
+    "v_bus_peak_v": 52.24,
+    "chopper_energy_j": 10.34,
+    "within_60v_rating": true
+  }
+}

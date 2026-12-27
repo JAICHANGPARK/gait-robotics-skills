@@ -1,0 +1,98 @@
+{
+  "dossier_dir": "./samples/gaitlite-w1-daily-wearable/release_dossier/stages/E_iec62304_dossier",
+  "safety_class": "A",
+  "fda_level": "enhanced",
+  "passed_gates": 12,
+  "total_gates": 12,
+  "readiness_score_pct": 100.0,
+  "critical_failures": 0,
+  "major_failures": 0,
+  "minor_failures": 0,
+  "release_ready": true,
+  "gates": [
+    {
+      "gate_id": "SCMP_PRESENT_AND_COMPLETE",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "message": "SCMP covers Identification, Change Control (CCB), Status Accounting, Custodial Control, and FCA/PCA audits.",
+      "remediation": ""
+    },
+    {
+      "gate_id": "CI_BASELINE_SHA256_INTEGRITY",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "message": "All 10 CI items have unique IDs, versions, and valid 64-hex SHA-256 hashes.",
+      "remediation": ""
+    },
+    {
+      "gate_id": "SOUP_VERSION_PINNING",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "message": "All 5 SOUP components use exact pinned versions (no floating specifiers).",
+      "remediation": ""
+    },
+    {
+      "gate_id": "SOUP_ANOMALY_AND_RISK_ASSESSED",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "message": "All SOUP entries have anomaly checks, risk-control refs, and evaluation report.",
+      "remediation": ""
+    },
+    {
+      "gate_id": "CHANGE_CONTROL_RECORDED",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "message": "Change control log records CR entries, ISO 14971 impact, CCB decision, and verification.",
+      "remediation": ""
+    },
+    {
+      "gate_id": "PROBLEM_RESOLUTION_AND_TREND_ANALYSIS",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "message": "Problem resolution workflow covers Clause 9.1-9.7 including \u00a79.6 trend analysis.",
+      "remediation": ""
+    },
+    {
+      "gate_id": "UNRESOLVED_ANOMALIES_JUSTIFIED",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "message": "Zero unmitigated CRITICAL/HIGH unresolved anomalies (1 total listed).",
+      "remediation": ""
+    },
+    {
+      "gate_id": "BIDIRECTIONAL_TRACEABILITY_ZERO_ORPHANS",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "message": "All 8 traceability chains link Hazard\u2194URS\u2194SRS\u2194SDS\u2194CI\u2194PASS Test with zero orphans.",
+      "remediation": ""
+    },
+    {
+      "gate_id": "BUILD_REPRODUCIBILITY_LOCKED",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "message": "Build reproducibility record locks compiler versions, flags, Git commit, and SHA-256 digests.",
+      "remediation": ""
+    },
+    {
+      "gate_id": "SBOM_CYCLONEDX_VALID",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "message": "Valid CycloneDX 1.5 SBOM with 5 components matching SOUP register.",
+      "remediation": ""
+    },
+    {
+      "gate_id": "CLASS_C_SEGREGATION_VERIFIED",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "message": "Layer-0 RT safety software segregation from Layer-2 non-safety telemetry documented per IEC 62304 \u00a75.3.5.",
+      "remediation": ""
+    },
+    {
+      "gate_id": "GIT_CUSTODIAL_HYGIENE",
+      "severity": "MAJOR",
+      "status": "PASS",
+      "message": "Manifest SHA-256 digests intact across all dossier files (no --repo-dir specified).",
+      "remediation": ""
+    }
+  ]
+}

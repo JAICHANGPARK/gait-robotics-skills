@@ -1,0 +1,93 @@
+{
+  "product": "12-DOF Clinical Exoskeleton Outer Product Design Covers (EXO-ID-Rev1)",
+  "all_brep_valid": true,
+  "total_cover_mass_g": 1549.4,
+  "total_cover_parts": 17,
+  "plate_3mf_exported": true,
+  "parts": [
+    {
+      "part_id": "EXO_ID_01_Pelvis_Aero_Cowl",
+      "mating_module": "ASM-100 Pelvis Chassis",
+      "qty_per_robot": 1,
+      "material": "Medical PC-ABS (Makrolon 2458, ISO 10993-5, UL 94 V-0)",
+      "wall_mm": 2.5,
+      "draft_angle_deg": 2.5,
+      "surface_finish": "VDI 27 Fine Matte (Pearl White #F4F6F9 / Slate #1E293B)",
+      "bbox_mm": [
+        360.0,
+        168.0,
+        70.0
+      ],
+      "volume_cm3": 312.64,
+      "mass_each_g": 359.5,
+      "mass_total_g": 359.5,
+      "is_valid_brep": true,
+      "step_kb": 451.2,
+      "stl_kb": 260.8,
+      "exported_3mf": true
+    },
+    {
+      "part_id": "EXO_ID_02_QDD_Joint_Shroud",
+      "mating_module": "ASM-200A QDD Actuator (×12)",
+      "qty_per_robot": 12,
+      "material": "Medical PC-ABS (Makrolon 2458, ISO 10993-5, UL 94 V-0)",
+      "wall_mm": 2.5,
+      "draft_angle_deg": 2.5,
+      "surface_finish": "VDI 27 Fine Matte (Pearl White #F4F6F9 / Slate #1E293B)",
+      "bbox_mm": [
+        118.0,
+        118.0,
+        38.0
+      ],
+      "volume_cm3": 49.37,
+      "mass_each_g": 56.8,
+      "mass_total_g": 681.3,
+      "is_valid_brep": true,
+      "step_kb": 365.7,
+      "stl_kb": 203.0,
+      "exported_3mf": true
+    },
+    {
+      "part_id": "EXO_ID_03_Thigh_Fairing_Shell",
+      "mating_module": "ASM-300 Thigh Module (L/R)",
+      "qty_per_robot": 2,
+      "material": "Medical PC-ABS (Makrolon 2458, ISO 10993-5, UL 94 V-0)",
+      "wall_mm": 2.5,
+      "draft_angle_deg": 2.5,
+      "surface_finish": "VDI 27 Fine Matte (Pearl White #F4F6F9 / Slate #1E293B)",
+      "bbox_mm": [
+        280.05,
+        92.0,
+        42.0
+      ],
+      "volume_cm3": 125.64,
+      "mass_each_g": 144.5,
+      "mass_total_g": 289.0,
+      "is_valid_brep": true,
+      "step_kb": 229.6,
+      "stl_kb": 230.8,
+      "exported_3mf": true
+    },
+    {
+      "part_id": "EXO_ID_04_Shank_Shin_Guard",
+      "mating_module": "ASM-400 Shank Module (L/R)",
+      "qty_per_robot": 2,
+      "material": "Medical PC-ABS (Makrolon 2458, ISO 10993-5, UL 94 V-0)",
+      "wall_mm": 2.5,
+      "draft_angle_deg": 2.5,
+      "surface_finish": "VDI 27 Fine Matte (Pearl White #F4F6F9 / Slate #1E293B)",
+      "bbox_mm": [
+        250.0,
+        78.0,
+        36.1
+      ],
+      "volume_cm3": 95.47,
+      "mass_each_g": 109.8,
+      "mass_total_g": 219.6,
+      "is_valid_brep": true,
+      "step_kb": 286.3,
+      "stl_kb": 180.8,
+      "exported_3mf": true
+    }
+  ]
+}

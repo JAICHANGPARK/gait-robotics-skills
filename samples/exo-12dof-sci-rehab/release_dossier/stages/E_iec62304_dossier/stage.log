@@ -1,0 +1,17 @@
+{
+  "status": "OK",
+  "out_dir": "./samples/exo-12dof-sci-rehab/release_dossier/stages/E_iec62304_dossier",
+  "safety_class": "C",
+  "fda_level": "enhanced",
+  "markets": [
+    "MFDS",
+    "FDA",
+    "EU_MDR"
+  ],
+  "counts": {
+    "dossier_files": 10,
+    "ci_items": 10,
+    "soup_components": 5,
+    "traceability_links": 8
+  }
+}

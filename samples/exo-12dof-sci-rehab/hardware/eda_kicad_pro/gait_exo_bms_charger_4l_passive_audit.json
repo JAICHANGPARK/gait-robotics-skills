@@ -1,0 +1,29 @@
+{
+  "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_bms_charger_4l.kicad_pcb",
+  "profile": "exo_bms_charger_4l",
+  "all_checks_ok": true,
+  "counts": {
+    "total_footprints": 137,
+    "resistors": 53,
+    "capacitors": 40,
+    "mosfets": 11,
+    "fuses": 2,
+    "ferrites": 0,
+    "tvs_esd": 3,
+    "bulk_caps": 1,
+    "switches": 0,
+    "leds": 2
+  },
+  "checks": {
+    "no_floating_ctrl_nets": true,
+    "no_single_pad_signal_nets": true,
+    "no_overvoltage_ldo_on_48v": true,
+    "has_dedicated_swd_and_boot0": true,
+    "led_series_current_limit_no_mcu_short": true,
+    "bq25756_15s_charger_stage": true,
+    "bq76952_15s_bms_and_precharge": true,
+    "fuel_gauge_mcu_can_and_hv_buck": true
+  },
+  "failed_checks": [],
+  "details": {}
+}

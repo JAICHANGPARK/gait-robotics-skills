@@ -1,0 +1,67 @@
+{
+  "coordinate_system": "REP-103 (+X forward, +Y left, +Z up, meters)",
+  "mode": "complete_sci",
+  "height_m": 1.8,
+  "mass_kg": 100.0,
+  "dimensions_m": {
+    "pelvis_width": 0.37,
+    "hip_y_offset": 0.235,
+    "hip_z": 0.955,
+    "thigh_len": 0.44,
+    "knee_z": 0.515,
+    "shank_len": 0.44,
+    "ankle_z": 0.075,
+    "foot_len": 0.28,
+    "foot_width": 0.105,
+    "actuator_radius": 0.052,
+    "actuator_width": 0.058,
+    "tube_radius": 0.022,
+    "hard_stop_outer_r": 0.06
+  },
+  "links": [
+    "pelvis",
+    "left_thigh",
+    "left_shank",
+    "left_foot",
+    "right_thigh",
+    "right_shank",
+    "right_foot"
+  ],
+  "joints": [
+    "left_hip_pitch",
+    "left_knee_pitch",
+    "left_ankle_pitch",
+    "right_hip_pitch",
+    "right_knee_pitch",
+    "right_ankle_pitch"
+  ],
+  "keyframes_count": 60,
+  "sample_keyframes": [
+    {
+      "frame": 1,
+      "left_rot_y_rad": {
+        "hip": -0.43633,
+        "knee": 0.08727,
+        "ankle": -0.0
+      },
+      "right_rot_y_rad": {
+        "hip": 0.12083,
+        "knee": 0.40948,
+        "ankle": 0.09398
+      }
+    },
+    {
+      "frame": 2,
+      "left_rot_y_rad": {
+        "hip": -0.42761,
+        "knee": 0.11636,
+        "ankle": 0.02327
+      },
+      "right_rot_y_rad": {
+        "hip": 0.10964,
+        "knee": 0.47661,
+        "ankle": 0.14992
+      }
+    }
+  ]
+}

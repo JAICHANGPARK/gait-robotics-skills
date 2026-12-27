@@ -1,0 +1,29 @@
+{
+  "results": [
+    {
+      "scenario": "standing",
+      "classified_mode": "STANDING",
+      "hip_torque_nm_lvl3": 0.0
+    },
+    {
+      "scenario": "level_walk",
+      "classified_mode": "LEVEL_WALK",
+      "hip_torque_nm_lvl3": 6.0
+    },
+    {
+      "scenario": "stair_ascent",
+      "classified_mode": "STAIR_ASCENT",
+      "hip_torque_nm_lvl3": 9.43
+    },
+    {
+      "scenario": "stair_descent",
+      "classified_mode": "STAIR_DESCENT",
+      "hip_torque_nm_lvl3": -3.6
+    },
+    {
+      "scenario": "sit_to_stand",
+      "classified_mode": "SIT_TO_STAND",
+      "hip_torque_nm_lvl3": -8.4
+    }
+  ]
+}

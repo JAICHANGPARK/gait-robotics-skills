@@ -1,0 +1,6 @@
+Wire_ID,From,To,Class,Conductors,AWG,Length_m,Cut_Length_with_Slack_m,Vdrop_pct,Mass_g,Min_Bend_Radius_mm,Shielded,Connector_A,Connector_B
+W1,BAT_PACK,WAIST_PCB,power,2,16,0.18,0.21,0.11,6.5,17.8,False,XT30-M,XT30-F
+W2,WAIST_PCB,L_HIP_QDD,motor_phase,3,18,0.22,0.25,0.2,7.9,33.5,False,MicroFit-3P,Solder-Pad
+W3,WAIST_PCB,R_HIP_QDD,motor_phase,3,18,0.22,0.25,0.2,7.9,33.5,False,MicroFit-3P,Solder-Pad
+W4,WAIST_PCB,L_R_ENC,digital_bus,6,26,0.3,0.34,0.09,5.5,29.3,True,JST-GH-6P,JST-GH-6P
+W5,ESTOP_SW,WAIST_STO,safety_sto,4,24,0.28,0.32,0.03,4.3,12.6,False,JST-GH-4P,JST-GH-4P

@@ -1,0 +1,160 @@
+{
+  "schema": "wearable_sizing_enclosure_v2",
+  "patient_fit_range_cm": [
+    155.0,
+    195.0
+  ],
+  "shoe_eu_range": [
+    35,
+    46
+  ],
+  "requested_height_cm": 175.0,
+  "requested_mass_kg": 100.0,
+  "target_dimensions_mm": {
+    "pelvis_width": 355.0,
+    "thigh_len": 420.0,
+    "shank_len": 400.0,
+    "shoe_len": 262.0,
+    "ankle_height": 80.0,
+    "shoe_width": 98.0
+  },
+  "adjusters": [
+    {
+      "name": "Pelvis_Width_DualRail",
+      "range_mm": [
+        310.0,
+        430.0
+      ],
+      "stroke_mm": 120.0,
+      "detent_pitch_mm": 5.0,
+      "min_overlap_mm": 75.0,
+      "pin_shear_sf": 39.19,
+      "euler_buckling_sf": 71.77,
+      "cable_slack_mm": 140.0,
+      "fit_class": "ISO 286 H7/g6 (0.025\u20130.055 mm)",
+      "mass_g": 680.0,
+      "ok": true
+    },
+    {
+      "name": "Thigh_CFRP_Al7075_Slider",
+      "range_mm": [
+        360.0,
+        480.0
+      ],
+      "stroke_mm": 120.0,
+      "detent_pitch_mm": 10.0,
+      "min_overlap_mm": 95.0,
+      "pin_shear_sf": 27.43,
+      "euler_buckling_sf": 96.66,
+      "cable_slack_mm": 140.0,
+      "fit_class": "ISO 286 H7/g6 (0.025\u20130.055 mm)",
+      "mass_g": 510.0,
+      "ok": true
+    },
+    {
+      "name": "Shank_CFRP_Al7075_Slider",
+      "range_mm": [
+        340.0,
+        460.0
+      ],
+      "stroke_mm": 120.0,
+      "detent_pitch_mm": 10.0,
+      "min_overlap_mm": 90.0,
+      "pin_shear_sf": 27.43,
+      "euler_buckling_sf": 68.28,
+      "cable_slack_mm": 140.0,
+      "fit_class": "ISO 286 H7/g6 (0.025\u20130.055 mm)",
+      "mass_g": 430.0,
+      "ok": true
+    },
+    {
+      "name": "Shoe_Length_Telescopic_Sole",
+      "range_mm": [
+        220.0,
+        300.0
+      ],
+      "stroke_mm": 80.0,
+      "detent_pitch_mm": 5.0,
+      "min_overlap_mm": 65.0,
+      "pin_shear_sf": 18.76,
+      "euler_buckling_sf": 70.43,
+      "cable_slack_mm": 100.0,
+      "fit_class": "ISO 286 H7/g6 (0.025\u20130.055 mm)",
+      "mass_g": 290.0,
+      "ok": true
+    },
+    {
+      "name": "Ankle_Malleolus_Height_Stirrup",
+      "range_mm": [
+        65.0,
+        95.0
+      ],
+      "stroke_mm": 30.0,
+      "detent_pitch_mm": 5.0,
+      "min_overlap_mm": 42.0,
+      "pin_shear_sf": 19.05,
+      "euler_buckling_sf": 720.41,
+      "cable_slack_mm": 50.0,
+      "fit_class": "ISO 286 H7/g6 (0.025\u20130.055 mm)",
+      "mass_g": 115.0,
+      "ok": true
+    },
+    {
+      "name": "Shoe_Forefoot_Width_Wings",
+      "range_mm": [
+        85.0,
+        112.0
+      ],
+      "stroke_mm": 27.0,
+      "detent_pitch_mm": 4.5,
+      "min_overlap_mm": 40.0,
+      "pin_shear_sf": 48.77,
+      "euler_buckling_sf": 655.99,
+      "cable_slack_mm": 0.0,
+      "fit_class": "ISO 286 H7/g6 (0.025\u20130.055 mm)",
+      "mass_g": 95.0,
+      "ok": true
+    }
+  ],
+  "enclosure_ip54": {
+    "shell_material": "UL 94 V-0 Medical-White PC/ABS (2.2 mm nominal wall)",
+    "gasket_type": "Shore 50A EPDM/Silicone O-Ring",
+    "groove_depth_mm": 1.6,
+    "cord_dia_mm": 2.15,
+    "squeeze_pct": 25.6,
+    "ip_rating": "IP54 (Splash & Dust Protected)",
+    "ip54_ok": true
+  },
+  "shells": [
+    {
+      "part": "Pelvic_Backpack_IP54_Shell",
+      "material": "UL 94 V-0 PC/ABS + 2.2mm wall",
+      "size_mm": "295\u00d7190\u00d778",
+      "mass_g": 465.0,
+      "houses": "PelvicHub-8L + Quick-Swap 48V 24Ah Pack"
+    },
+    {
+      "part": "Hip_Knee_Ankle_Pod_Shells (\u00d76)",
+      "material": "Medical-White PC/ABS + Silicone Ring",
+      "size_mm": "\u00d8106\u00d744",
+      "mass_g": 540.0,
+      "houses": "QDD BLDC + 10:1 Gear + JointRing-6L"
+    },
+    {
+      "part": "Ergonomic_Thigh_Shank_Cuffs (\u00d74)",
+      "material": "CF-Nylon Shell + TPU Breathable Liner",
+      "size_mm": "165\u00d7110\u00d765",
+      "mass_g": 520.0,
+      "houses": "Boa/Velcro Straps + Soft Tissue Compliance"
+    },
+    {
+      "part": "AFO_Footplate_Shell (\u00d72)",
+      "material": "CFRP T700 Leaf Spring + Rubber Sole",
+      "size_mm": "220-300\u00d785-112\u00d723",
+      "mass_g": 340.0,
+      "houses": "FootGRF-4L 4-Pt Load-Cell + IMU"
+    }
+  ],
+  "total_structure_and_shell_mass_kg": 5.42,
+  "all_checks_ok": true
+}

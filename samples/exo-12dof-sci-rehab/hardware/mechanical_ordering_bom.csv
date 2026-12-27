@@ -1,0 +1,17 @@
+Part_ID,Module,Category,Description,Material_Spec,Finish_Tolerance,Qty,Unit_Mass_g,Total_Mass_g,CAD_File,Supplier_Ref
+EXO-101,ASM-100,CNC,Pelvis Dual-Rail Main Chassis,AL7075-T6,Hard Anodize Type III · ISO 2768-mK,1,1180.0,1180.0,asm100_pelvis_chassis_shell.step,CNC 5-Axis Job Shop
+EXO-201,ASM-200A,CNC,QDD Finned Outer Housing (24 Fins),AL6061-T6,Black Anodize · Ra 1.6,12,185.0,2220.0,asm200_qdd_joint_actuator.step,CNC Turn-Mill
+EXO-202,ASM-200A,Gear,Planetary Gear Set Z=54/30/12 (Hollow),20MnCr5 Case-Hardened,58–62 HRC · AGMA Q10,12,142.0,1704.0,asm200_qdd_joint_actuator.step,Precision Gear Vendor
+EXO-203,ASM-200A,COTS,Crossed Roller Output Bearing RB9016,52100 Bearing Steel,ABEC-5 / P5 Preload,12,170.0,2040.0,EXO_Sheet6_Bearings_Fasteners.svg,THK / IKO RB9016UUCC0
+EXO-204,ASM-200A,COTS,Deep-Groove Hollow Support Brg 6806-2RS,52100 Bearing Steel,ABEC-5 · 2RS Seal,12,24.0,288.0,EXO_Sheet6_Bearings_Fasteners.svg,SKF / NSK 6806-2RS
+EXO-205,ASM-200A,CNC,Mechanical ROM End-Stop Pin,Ti-6Al-4V Grade 5,Passivated · h6,24,8.5,204.0,asm200_qdd_joint_actuator.step,CNC Swiss Turn
+EXO-301,ASM-300,CNC/CF,Thigh Telescoping Rail + Tube (360–480),AL7075-T6 + CFRP 3K,Anodize / Matte Clear,2,420.0,840.0,asm300_thigh_telescoping_module.step,CNC + CF Tube
+EXO-401,ASM-400,CNC/CF,Shank Telescoping Rail + Tube (340–460),AL7075-T6 + CFRP 3K,Anodize / Matte Clear,2,360.0,720.0,asm400_shank_telescoping_module.step,CNC + CF Tube
+EXO-501,ASM-500,CNC,AFO Forefoot Slide & Ankle Stirrup,AL7075-T6 + Ti-6Al-4V,Anodize / Bead Blast,2,390.0,780.0,asm500_afo_shoe_adjuster_module.step,CNC 3/5-Axis
+EXO-ID-01,EXO-ID,Mold/3DP,Pelvis Aero Outer Cowl (IP54),PC-ABS Makrolon 2458,VDI 27 · UL94 V-0 · 2.5mm,1,359.5,359.5,EXO_ID_01_Pelvis_Aero_Cowl.step,Injection Mold / SLS PA12
+EXO-ID-02,EXO-ID,Mold/3DP,QDD Joint Louvered Shroud (OD118),PC-ABS Makrolon 2458,VDI 27 · UL94 V-0 · 2.5mm,12,56.8,681.6,EXO_ID_02_QDD_Joint_Shroud.step,Injection Mold / SLS PA12
+EXO-ID-03,EXO-ID,Mold/3DP,Thigh Ergonomic Fairing Shell,PC-ABS Makrolon 2458,VDI 27 · UL94 V-0 · 2.5mm,2,144.5,289.0,EXO_ID_03_Thigh_Fairing_Shell.step,Injection Mold / SLS PA12
+EXO-ID-04,EXO-ID,Mold/3DP,Shank Shin Guard (Boa® Slots),PC-ABS Makrolon 2458,VDI 27 · UL94 V-0 · 2.5mm,2,109.8,219.6,EXO_ID_04_Shank_Shin_Guard.step,Injection Mold / SLS PA12
+FAST-M5,ALL,COTS,ISO 4762 M5×14 SHCS + Nord-Lock X5,12.9 Alloy / Dacromet,Loctite 243 · 5.8 Nm,96,3.8,364.8,EXO_Sheet6_Bearings_Fasteners.svg,McMaster / Misumi
+FAST-M3M4,EXO-ID,COTS,ISO 7380 M3×8 / M4×10 + Brass Inserts,A2-70 SS / C36000,M3=0.8 Nm / M4=1.6 Nm,68,2.4,163.2,EXO_Sheet7_Product_Covers.pdf,Ruthex / Bossard
+SEAL-OR,EXO-ID,COTS,IP54 Perimeter O-Ring Cord Ø2.0 mm,EPDM 70A Medical,25% Squeeze Compression,1,12.4,12.4,EXO_Sheet7_Product_Covers.pdf,Parker / Trelleborg

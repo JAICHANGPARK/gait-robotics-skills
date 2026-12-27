@@ -1,0 +1,37 @@
+motor,driver,f_sw_effective_khz,pwm_ripple_pct,compatible,reasons
+tmotor_ak80_9,elmo_gold_twitter,40.0,10.4,False,INTEGRATED_DRIVER_CONFLICT: Do not connect an external FOC driver to an integrated actuator.
+tmotor_ak80_9,maxon_epos4,40.0,10.4,False,INTEGRATED_DRIVER_CONFLICT: Do not connect an external FOC driver to an integrated actuator.
+tmotor_ak80_9,odrive_pro,40.0,10.4,False,INTEGRATED_DRIVER_CONFLICT: Do not connect an external FOC driver to an integrated actuator.; BUS_MISMATCH: EtherCAT not supported by ODrive Pro.
+tmotor_ak80_9,mjbots_moteus,40.0,10.4,False,INTEGRATED_DRIVER_CONFLICT: Do not connect an external FOC driver to an integrated actuator.; VOLTAGE_MARGIN: driver v_max=54.0V < 1.25*48.0V.; BUS_MISMATCH: EtherCAT not supported by mjbots moteus.
+tmotor_ak80_9,vesc_6,40.0,10.4,False,INTEGRATED_DRIVER_CONFLICT: Do not connect an external FOC driver to an integrated actuator.; ENCODER_MISMATCH: BiSS-C not supported by VESC 6.; BUS_MISMATCH: EtherCAT not supported by VESC 6.
+tmotor_ak80_9,custom_stm32g474_drv8353,80.0,5.2,False,INTEGRATED_DRIVER_CONFLICT: Do not connect an external FOC driver to an integrated actuator.
+cubemars_ri70,elmo_gold_twitter,40.0,18.5,True,
+cubemars_ri70,maxon_epos4,40.0,18.5,True,
+cubemars_ri70,odrive_pro,40.0,18.5,False,BUS_MISMATCH: EtherCAT not supported by ODrive Pro.
+cubemars_ri70,mjbots_moteus,40.0,18.5,False,VOLTAGE_MARGIN: driver v_max=54.0V < 1.25*48.0V.; BUS_MISMATCH: EtherCAT not supported by mjbots moteus.
+cubemars_ri70,vesc_6,40.0,18.5,False,ENCODER_MISMATCH: BiSS-C not supported by VESC 6.; BUS_MISMATCH: EtherCAT not supported by VESC 6.
+cubemars_ri70,custom_stm32g474_drv8353,80.0,9.2,True,
+cubemars_ri80,elmo_gold_twitter,40.0,17.0,True,
+cubemars_ri80,maxon_epos4,40.0,17.0,True,
+cubemars_ri80,odrive_pro,40.0,17.0,False,BUS_MISMATCH: EtherCAT not supported by ODrive Pro.
+cubemars_ri80,mjbots_moteus,40.0,17.0,False,VOLTAGE_MARGIN: driver v_max=54.0V < 1.25*48.0V.; BUS_MISMATCH: EtherCAT not supported by mjbots moteus.
+cubemars_ri80,vesc_6,40.0,17.0,False,ENCODER_MISMATCH: BiSS-C not supported by VESC 6.; BUS_MISMATCH: EtherCAT not supported by VESC 6.
+cubemars_ri80,custom_stm32g474_drv8353,80.0,8.5,True,
+maxon_ec90_flat_260w,elmo_gold_twitter,40.0,7.6,True,
+maxon_ec90_flat_260w,maxon_epos4,40.0,7.6,True,
+maxon_ec90_flat_260w,odrive_pro,40.0,7.6,False,BUS_MISMATCH: EtherCAT not supported by ODrive Pro.
+maxon_ec90_flat_260w,mjbots_moteus,40.0,7.6,False,VOLTAGE_MARGIN: driver v_max=54.0V < 1.25*48.0V.; BUS_MISMATCH: EtherCAT not supported by mjbots moteus.
+maxon_ec90_flat_260w,vesc_6,40.0,7.6,False,ENCODER_MISMATCH: BiSS-C not supported by VESC 6.; BUS_MISMATCH: EtherCAT not supported by VESC 6.
+maxon_ec90_flat_260w,custom_stm32g474_drv8353,80.0,3.8,True,
+tq_ilm_70x18,elmo_gold_twitter,40.0,19.0,True,
+tq_ilm_70x18,maxon_epos4,40.0,19.0,True,
+tq_ilm_70x18,odrive_pro,40.0,19.0,False,BUS_MISMATCH: EtherCAT not supported by ODrive Pro.
+tq_ilm_70x18,mjbots_moteus,40.0,19.0,False,VOLTAGE_MARGIN: driver v_max=54.0V < 1.25*48.0V.; BUS_MISMATCH: EtherCAT not supported by mjbots moteus.
+tq_ilm_70x18,vesc_6,40.0,19.0,False,ENCODER_MISMATCH: BiSS-C not supported by VESC 6.; BUS_MISMATCH: EtherCAT not supported by VESC 6.
+tq_ilm_70x18,custom_stm32g474_drv8353,80.0,9.5,True,
+kollmorgen_tbm2g_085,elmo_gold_twitter,40.0,6.6,True,
+kollmorgen_tbm2g_085,maxon_epos4,40.0,6.6,True,
+kollmorgen_tbm2g_085,odrive_pro,40.0,6.6,False,BUS_MISMATCH: EtherCAT not supported by ODrive Pro.
+kollmorgen_tbm2g_085,mjbots_moteus,40.0,6.6,False,VOLTAGE_MARGIN: driver v_max=54.0V < 1.25*48.0V.; BUS_MISMATCH: EtherCAT not supported by mjbots moteus.
+kollmorgen_tbm2g_085,vesc_6,40.0,6.6,False,ENCODER_MISMATCH: BiSS-C not supported by VESC 6.; BUS_MISMATCH: EtherCAT not supported by VESC 6.
+kollmorgen_tbm2g_085,custom_stm32g474_drv8353,80.0,3.3,True,

@@ -1,0 +1,846 @@
+{
+  "spec": {
+    "spec_version": "1.37.0",
+    "profile": "complete_sci_12dof",
+    "profile_label": "GaitExo-SCI12 (12-DOF Complete SCI AIS A/B)",
+    "vendor_base_uuid": "7a40xxxx-5b1e-4c9a-9f10-000000000001",
+    "bluetooth_baseline": "Bluetooth 5.3 / 6.0 / 6.1 / 6.2",
+    "advertising": {
+      "legacy_max_bytes": 31,
+      "adv_payload_bytes": 31,
+      "adv_structures": [
+        {
+          "type": "0x01 Flags",
+          "bytes": 3,
+          "content": "LE General Discoverable + BR/EDR Not Supported (0x06)"
+        },
+        {
+          "type": "0x07 Complete List 128-bit UUID",
+          "bytes": 18,
+          "content": "7a400001-5b1e-4c9a-9f10-000000000001 (Gait Control)"
+        },
+        {
+          "type": "0xFF Manufacturer Specific Data",
+          "bytes": 10,
+          "content": "AD hdr(2B) + 8B payload: CompanyID(2B, 0xFFFF test-only) + ProtoVer(1B) + Profile(0x01) + Mode(1B) + SoC%(1B) + Faults(2B)"
+        }
+      ],
+      "scan_rsp_bytes": 22,
+      "scan_rsp_structures": [
+        {
+          "type": "0x09 Complete Local Name",
+          "bytes": 15,
+          "content": "GaitExo-SCI12"
+        },
+        {
+          "type": "0x19 Appearance",
+          "bytes": 4,
+          "content": "0x0540 (Wearable / Generic Sensor)"
+        },
+        {
+          "type": "0x0A TX Power Level",
+          "bytes": 3,
+          "content": "+3 dBm (nRF) / +8 dBm (ESP32)"
+        }
+      ],
+      "fast_adv_interval_ms": [
+        20,
+        40
+      ],
+      "slow_adv_interval_ms": [
+        500,
+        1000
+      ],
+      "company_id_warning": "0xFFFF is Bluetooth SIG internal testing ONLY \u2014 assign a registered 16-bit Company ID before shipping."
+    },
+    "link_and_phy": {
+      "att_mtu": 247,
+      "data_length_extension_bytes": 251,
+      "conn_interval_active_ms": [
+        15,
+        30
+      ],
+      "conn_interval_idle_ms": [
+        60,
+        100
+      ],
+      "bt62_low_latency_interval_us": 375,
+      "slave_latency": 0,
+      "supervision_timeout_ms": 1500,
+      "preferred_phy": "LE 2M PHY (fallback LE 1M / LE Coded S=2)",
+      "bt60_channel_sounding": "Optional cm-level therapist proximity check before mode change"
+    },
+    "security_and_safety": {
+      "pairing": "LE Secure Connections (Numeric Comparison MITM)",
+      "just_works_allowed": false,
+      "rpa_privacy": "Bluetooth 6.1 Randomized RPA Timing",
+      "disconnect_fallback": "SAFE_HOLD_STANCE",
+      "raw_torque_over_rf_allowed": false,
+      "ota_interlock": "standing == 1 && worn == 0 && estop == 0 && ecdsa_p256_valid == 1"
+    },
+    "fault_bitmask": [
+      {
+        "bit": 0,
+        "name": "ESTOP_STO",
+        "hex": "0x0001",
+        "severity": "CRITICAL",
+        "desc": "Hardware E-Stop / STO loop open"
+      },
+      {
+        "bit": 1,
+        "name": "DC_BUS_OVP",
+        "hex": "0x0002",
+        "severity": "CRITICAL",
+        "desc": "DC bus over-voltage (regen clamp limit)"
+      },
+      {
+        "bit": 2,
+        "name": "DC_BUS_UVP",
+        "hex": "0x0004",
+        "severity": "ERROR",
+        "desc": "DC bus under-voltage brownout"
+      },
+      {
+        "bit": 3,
+        "name": "PHASE_OCP",
+        "hex": "0x0008",
+        "severity": "CRITICAL",
+        "desc": "Motor phase over-current trip"
+      },
+      {
+        "bit": 4,
+        "name": "SKIN_TEMP_GT_41C",
+        "hex": "0x0010",
+        "severity": "CRITICAL",
+        "desc": "IEC 60601-1 touch surface > 41.0 C"
+      },
+      {
+        "bit": 5,
+        "name": "MOSFET_TJ_GT_115C",
+        "hex": "0x0020",
+        "severity": "ERROR",
+        "desc": "Inverter MOSFET junction > 115 C"
+      },
+      {
+        "bit": 6,
+        "name": "IMU_DROPOUT",
+        "hex": "0x0040",
+        "severity": "WARNING",
+        "desc": "IMU SPI frame timeout / CRC error"
+      },
+      {
+        "bit": 7,
+        "name": "GRF_DROPOUT",
+        "hex": "0x0080",
+        "severity": "WARNING",
+        "desc": "Foot GRF load-cell dropout"
+      },
+      {
+        "bit": 8,
+        "name": "ROM_LIMIT_TRIP",
+        "hex": "0x0100",
+        "severity": "ERROR",
+        "desc": "Joint virtual ROM / HOCBF boundary hit"
+      },
+      {
+        "bit": 9,
+        "name": "BLE_HB_TIMEOUT",
+        "hex": "0x0200",
+        "severity": "WARNING",
+        "desc": "Mobile app heartbeat > 1500 ms"
+      },
+      {
+        "bit": 10,
+        "name": "BATT_LOW_SOC",
+        "hex": "0x0400",
+        "severity": "WARNING",
+        "desc": "Battery state-of-charge <= 15%"
+      },
+      {
+        "bit": 11,
+        "name": "MCU_WDT_RESET",
+        "hex": "0x0800",
+        "severity": "ERROR",
+        "desc": "Recent hardware watchdog recovery"
+      }
+    ],
+    "services": [
+      {
+        "id": "GAP_SVC",
+        "name": "Generic Access (GAP)",
+        "uuid": "0x1800",
+        "standard": true,
+        "characteristics": [
+          {
+            "id": "GAP_DEV_NAME",
+            "name": "Device Name",
+            "uuid": "0x2A00",
+            "props": [
+              "read"
+            ],
+            "bytes": 20,
+            "auth": false,
+            "enc": false,
+            "rate": "on_read",
+            "format": "UTF-8"
+          },
+          {
+            "id": "GAP_APPEARANCE",
+            "name": "Appearance (0x0540 Generic Sensor / Wearable)",
+            "uuid": "0x2A01",
+            "props": [
+              "read"
+            ],
+            "bytes": 2,
+            "auth": false,
+            "enc": false,
+            "rate": "on_read",
+            "format": "uint16_le"
+          },
+          {
+            "id": "GAP_PPCP",
+            "name": "Peripheral Preferred Conn Params",
+            "uuid": "0x2A04",
+            "props": [
+              "read"
+            ],
+            "bytes": 8,
+            "auth": false,
+            "enc": false,
+            "rate": "on_read",
+            "format": "4\u00d7 uint16_le"
+          }
+        ]
+      },
+      {
+        "id": "GATT_SVC",
+        "name": "Generic Attribute (GATT)",
+        "uuid": "0x1801",
+        "standard": true,
+        "characteristics": [
+          {
+            "id": "GATT_SVC_CHANGED",
+            "name": "Service Changed",
+            "uuid": "0x2A05",
+            "props": [
+              "indicate"
+            ],
+            "bytes": 4,
+            "auth": false,
+            "enc": true,
+            "rate": "on_ota",
+            "format": "2\u00d7 uint16_le"
+          },
+          {
+            "id": "GATT_CLIENT_SUP_FEAT",
+            "name": "Client Supported Features (Robust Caching)",
+            "uuid": "0x2B29",
+            "props": [
+              "read",
+              "write"
+            ],
+            "bytes": 1,
+            "auth": false,
+            "enc": true,
+            "rate": "on_connect",
+            "format": "bitfield (BT 5.1+)"
+          },
+          {
+            "id": "GATT_DB_HASH",
+            "name": "Database Hash (Robust Caching)",
+            "uuid": "0x2B2A",
+            "props": [
+              "read"
+            ],
+            "bytes": 16,
+            "auth": false,
+            "enc": false,
+            "rate": "on_connect",
+            "format": "AES-CMAC 128-bit"
+          }
+        ]
+      },
+      {
+        "id": "DIS_SVC",
+        "name": "Device Information Service (DIS)",
+        "uuid": "0x180A",
+        "standard": true,
+        "characteristics": [
+          {
+            "id": "DIS_MFG_NAME",
+            "name": "Manufacturer Name",
+            "uuid": "0x2A29",
+            "props": [
+              "read"
+            ],
+            "bytes": 24,
+            "auth": false,
+            "enc": false,
+            "rate": "on_read",
+            "format": "UTF-8"
+          },
+          {
+            "id": "DIS_MODEL_NUM",
+            "name": "Model Number",
+            "uuid": "0x2A24",
+            "props": [
+              "read"
+            ],
+            "bytes": 20,
+            "auth": false,
+            "enc": false,
+            "rate": "on_read",
+            "format": "UTF-8"
+          },
+          {
+            "id": "DIS_SERIAL_NUM",
+            "name": "Serial Number",
+            "uuid": "0x2A25",
+            "props": [
+              "read"
+            ],
+            "bytes": 20,
+            "auth": false,
+            "enc": true,
+            "rate": "on_read",
+            "format": "UTF-8"
+          },
+          {
+            "id": "DIS_HW_REV",
+            "name": "Hardware Revision",
+            "uuid": "0x2A27",
+            "props": [
+              "read"
+            ],
+            "bytes": 12,
+            "auth": false,
+            "enc": false,
+            "rate": "on_read",
+            "format": "UTF-8"
+          },
+          {
+            "id": "DIS_FW_REV",
+            "name": "Firmware Revision",
+            "uuid": "0x2A26",
+            "props": [
+              "read"
+            ],
+            "bytes": 16,
+            "auth": false,
+            "enc": false,
+            "rate": "on_read",
+            "format": "UTF-8"
+          },
+          {
+            "id": "DIS_SW_REV",
+            "name": "Software Revision",
+            "uuid": "0x2A28",
+            "props": [
+              "read"
+            ],
+            "bytes": 16,
+            "auth": false,
+            "enc": false,
+            "rate": "on_read",
+            "format": "UTF-8"
+          },
+          {
+            "id": "DIS_REG_CERT",
+            "name": "IEEE 11073-20601 Regulatory Cert List",
+            "uuid": "0x2A2A",
+            "props": [
+              "read"
+            ],
+            "bytes": 24,
+            "auth": false,
+            "enc": false,
+            "rate": "on_read",
+            "format": "bytes"
+          },
+          {
+            "id": "DIS_PNP_ID",
+            "name": "PnP ID",
+            "uuid": "0x2A50",
+            "props": [
+              "read"
+            ],
+            "bytes": 7,
+            "auth": false,
+            "enc": false,
+            "rate": "on_read",
+            "format": "uint8+3\u00d7uint16"
+          }
+        ]
+      },
+      {
+        "id": "BAS_SVC",
+        "name": "Battery Service (BAS)",
+        "uuid": "0x180F",
+        "standard": true,
+        "characteristics": [
+          {
+            "id": "BAS_LEVEL",
+            "name": "Battery Level (%)",
+            "uuid": "0x2A19",
+            "props": [
+              "read",
+              "notify"
+            ],
+            "bytes": 1,
+            "auth": false,
+            "enc": false,
+            "rate": "0.2\u20131 Hz",
+            "format": "uint8 (0..100)"
+          },
+          {
+            "id": "BAS_POWER_STATE",
+            "name": "Battery Power State",
+            "uuid": "0x2A1A",
+            "props": [
+              "read",
+              "notify"
+            ],
+            "bytes": 1,
+            "auth": false,
+            "enc": false,
+            "rate": "on_change",
+            "format": "bitfield"
+          },
+          {
+            "id": "BAS_LEVEL_STATUS",
+            "name": "Battery Level Status",
+            "uuid": "0x2BED",
+            "props": [
+              "read",
+              "notify"
+            ],
+            "bytes": 4,
+            "auth": false,
+            "enc": false,
+            "rate": "on_change",
+            "format": "SIG BAS 1.1 bitfield"
+          }
+        ]
+      },
+      {
+        "id": "CTS_SVC",
+        "name": "Current Time Service (CTS \u2014 Log Timestamp Sync)",
+        "uuid": "0x1805",
+        "standard": true,
+        "characteristics": [
+          {
+            "id": "CTS_CURRENT_TIME",
+            "name": "Current Time",
+            "uuid": "0x2A2B",
+            "props": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "bytes": 10,
+            "auth": false,
+            "enc": true,
+            "rate": "on_connect",
+            "format": "SIG Exact Time 256"
+          }
+        ]
+      },
+      {
+        "id": "UDS_SVC",
+        "name": "User Data Service (UDS \u2014 Standard Biometrics)",
+        "uuid": "0x181C",
+        "standard": true,
+        "characteristics": [
+          {
+            "id": "UDS_HEIGHT",
+            "name": "Height",
+            "uuid": "0x2A8E",
+            "props": [
+              "read",
+              "write"
+            ],
+            "bytes": 2,
+            "auth": true,
+            "enc": true,
+            "rate": "setup",
+            "format": "uint16 cm"
+          },
+          {
+            "id": "UDS_WEIGHT",
+            "name": "Weight",
+            "uuid": "0x2A98",
+            "props": [
+              "read",
+              "write"
+            ],
+            "bytes": 2,
+            "auth": true,
+            "enc": true,
+            "rate": "setup",
+            "format": "uint16 0.005 kg"
+          }
+        ]
+      },
+      {
+        "id": "PAMS_SVC",
+        "name": "Physical Activity Monitor Service (PAMS)",
+        "uuid": "0x183E",
+        "standard": true,
+        "characteristics": [
+          {
+            "id": "PAMS_SESSION_DATA",
+            "name": "General Activity Session Data",
+            "uuid": "0x2B40",
+            "props": [
+              "notify"
+            ],
+            "bytes": 20,
+            "auth": false,
+            "enc": true,
+            "rate": "1 Hz",
+            "format": "SIG PAMS"
+          }
+        ]
+      },
+      {
+        "id": "MCUMGR_SMP_SVC",
+        "name": "MCUmgr SMP OTA Service (Industry Standard)",
+        "uuid": "8d53dc1d-1db7-4cd3-868b-8a527460aa84",
+        "standard": false,
+        "characteristics": [
+          {
+            "id": "MCUMGR_SMP_CHR",
+            "name": "SMP Characteristic (CBOR DFU/Stats)",
+            "uuid": "da2e7828-fbce-4e01-ae9e-261174997c48",
+            "props": [
+              "write_without_response",
+              "notify"
+            ],
+            "bytes": 244,
+            "auth": true,
+            "enc": true,
+            "rate": "ota_stream",
+            "format": "MCUmgr CBOR (Zephyr/MCUboot)"
+          }
+        ]
+      },
+      {
+        "id": "NUS_SVC",
+        "name": "Nordic UART Service (NUS \u2014 Optional Bench Debug)",
+        "uuid": "6e400001-b5a3-f393-e0a9-e50e24dcca9e",
+        "standard": false,
+        "characteristics": [
+          {
+            "id": "NUS_RX",
+            "name": "NUS RX (Write to Robot Debug)",
+            "uuid": "6e400002-b5a3-f393-e0a9-e50e24dcca9e",
+            "props": [
+              "write",
+              "write_without_response"
+            ],
+            "bytes": 244,
+            "auth": true,
+            "enc": true,
+            "rate": "debug_only",
+            "format": "Disable in clinical release"
+          },
+          {
+            "id": "NUS_TX",
+            "name": "NUS TX (Notify from Robot Debug)",
+            "uuid": "6e400003-b5a3-f393-e0a9-e50e24dcca9e",
+            "props": [
+              "notify"
+            ],
+            "bytes": 244,
+            "auth": false,
+            "enc": true,
+            "rate": "debug_only",
+            "format": "Disable in clinical release"
+          }
+        ]
+      },
+      {
+        "id": "RSC_SVC",
+        "name": "Running Speed & Cadence (RSC \u2014 Optional Interop)",
+        "uuid": "0x1814",
+        "standard": true,
+        "characteristics": [
+          {
+            "id": "RSC_MEAS",
+            "name": "RSC Measurement",
+            "uuid": "0x2A53",
+            "props": [
+              "notify"
+            ],
+            "bytes": 10,
+            "auth": false,
+            "enc": false,
+            "rate": "1\u20132 Hz",
+            "format": "SIG RSC"
+          },
+          {
+            "id": "RSC_FEAT",
+            "name": "RSC Feature",
+            "uuid": "0x2A54",
+            "props": [
+              "read"
+            ],
+            "bytes": 2,
+            "auth": false,
+            "enc": false,
+            "rate": "on_read",
+            "format": "uint16_le"
+          }
+        ]
+      },
+      {
+        "id": "GAIT_CTRL_SVC",
+        "name": "Gait Control Service",
+        "uuid": "7a400001-5b1e-4c9a-9f10-000000000001",
+        "standard": false,
+        "characteristics": [
+          {
+            "id": "CTRL_MODE_CMD",
+            "name": "Mode_Cmd",
+            "uuid": "7a400002-5b1e-4c9a-9f10-000000000001",
+            "props": [
+              "write_with_response"
+            ],
+            "bytes": 1,
+            "auth": true,
+            "enc": true,
+            "rate": "event",
+            "format": "uint8 enum (0..5, standing-only)"
+          },
+          {
+            "id": "CTRL_ASSIST_PCT",
+            "name": "Assist_Level_Pct",
+            "uuid": "7a400003-5b1e-4c9a-9f10-000000000001",
+            "props": [
+              "write_with_response"
+            ],
+            "bytes": 1,
+            "auth": true,
+            "enc": true,
+            "rate": "event",
+            "format": "uint8 clamped [0..100]"
+          },
+          {
+            "id": "CTRL_HEARTBEAT",
+            "name": "Heartbeat_Ping",
+            "uuid": "7a400004-5b1e-4c9a-9f10-000000000001",
+            "props": [
+              "write_without_response"
+            ],
+            "bytes": 8,
+            "auth": true,
+            "enc": true,
+            "rate": "2 Hz",
+            "format": "8B CRC-16 cmd frame"
+          },
+          {
+            "id": "CTRL_SESSION",
+            "name": "Session_Control",
+            "uuid": "7a400005-5b1e-4c9a-9f10-000000000001",
+            "props": [
+              "write_with_response"
+            ],
+            "bytes": 4,
+            "auth": true,
+            "enc": true,
+            "rate": "event",
+            "format": "start/pause/stop + flags"
+          }
+        ]
+      },
+      {
+        "id": "GAIT_TELEM_SVC",
+        "name": "Gait Telemetry & Kinematics Service",
+        "uuid": "7a400101-5b1e-4c9a-9f10-000000000001",
+        "standard": false,
+        "characteristics": [
+          {
+            "id": "TELEM_LIVE",
+            "name": "Live_Telemetry_1_5Hz",
+            "uuid": "7a400102-5b1e-4c9a-9f10-000000000001",
+            "props": [
+              "notify"
+            ],
+            "bytes": 20,
+            "auth": false,
+            "enc": true,
+            "rate": "1\u20135 Hz",
+            "format": "20B CRC-16 frame"
+          },
+          {
+            "id": "TELEM_FAULT",
+            "name": "Safety_Fault_Event",
+            "uuid": "7a400103-5b1e-4c9a-9f10-000000000001",
+            "props": [
+              "indicate"
+            ],
+            "bytes": 8,
+            "auth": false,
+            "enc": true,
+            "rate": "event",
+            "format": "uint32 fault_bits + uint32 ts_ms"
+          },
+          {
+            "id": "TELEM_KINEMATICS_20HZ",
+            "name": "Bilateral_Kinematics_20Hz",
+            "uuid": "7a400104-5b1e-4c9a-9f10-000000000001",
+            "props": [
+              "notify"
+            ],
+            "bytes": 32,
+            "auth": false,
+            "enc": true,
+            "rate": "20 Hz",
+            "format": "L/R hip/knee/ankle deg\u00d710 + \u03c4\u00d710 + GRF"
+          },
+          {
+            "id": "TELEM_THERMAL_POWER",
+            "name": "Thermal_Power_Status",
+            "uuid": "7a400105-5b1e-4c9a-9f10-000000000001",
+            "props": [
+              "notify"
+            ],
+            "bytes": 16,
+            "auth": false,
+            "enc": true,
+            "rate": "1 Hz",
+            "format": "V_bus, I_bus, P_W, T_skin, T_mos, T_batt"
+          }
+        ]
+      },
+      {
+        "id": "GAIT_OTA_SVC",
+        "name": "Signed Dual-Bank OTA Service",
+        "uuid": "7a400201-5b1e-4c9a-9f10-000000000001",
+        "standard": false,
+        "characteristics": [
+          {
+            "id": "OTA_IMAGE",
+            "name": "Signed_FW_Image",
+            "uuid": "7a400202-5b1e-4c9a-9f10-000000000001",
+            "props": [
+              "write_with_response"
+            ],
+            "bytes": 244,
+            "auth": true,
+            "enc": true,
+            "rate": "stream",
+            "format": "ECDSA-P256 chunk (unworn+standing)"
+          },
+          {
+            "id": "OTA_CTRL_STATUS",
+            "name": "OTA_Control_Status",
+            "uuid": "7a400203-5b1e-4c9a-9f10-000000000001",
+            "props": [
+              "write_with_response",
+              "indicate"
+            ],
+            "bytes": 8,
+            "auth": true,
+            "enc": true,
+            "rate": "event",
+            "format": "state, pct, slot, err_code"
+          }
+        ]
+      },
+      {
+        "id": "GAIT_CFG_SVC",
+        "name": "Anthropometry, Calibration & Patient Profile",
+        "uuid": "7a400301-5b1e-4c9a-9f10-000000000001",
+        "standard": false,
+        "characteristics": [
+          {
+            "id": "CFG_ANTHRO",
+            "name": "Patient_Anthropometry",
+            "uuid": "7a400302-5b1e-4c9a-9f10-000000000001",
+            "props": [
+              "read",
+              "write_with_response"
+            ],
+            "bytes": 16,
+            "auth": true,
+            "enc": true,
+            "rate": "setup",
+            "format": "H, m, pelvis, thigh, shank, foot, ankle (mm/100g)"
+          },
+          {
+            "id": "CFG_CALIB_CMD",
+            "name": "Sensor_Calibration_Cmd",
+            "uuid": "7a400303-5b1e-4c9a-9f10-000000000001",
+            "props": [
+              "write_with_response",
+              "indicate"
+            ],
+            "bytes": 6,
+            "auth": true,
+            "enc": true,
+            "rate": "setup",
+            "format": "IMU/encoder/GRF zero-tare command"
+          },
+          {
+            "id": "CFG_ROM_LIMITS",
+            "name": "ROM_Safety_Limits",
+            "uuid": "7a400304-5b1e-4c9a-9f10-000000000001",
+            "props": [
+              "read",
+              "write_with_response"
+            ],
+            "bytes": 16,
+            "auth": true,
+            "enc": true,
+            "rate": "setup",
+            "format": "Clinician-locked min/max deg (cannot exceed HW stop)"
+          }
+        ]
+      },
+      {
+        "id": "GAIT_LOG_SVC",
+        "name": "Clinical Session Log Service",
+        "uuid": "7a400401-5b1e-4c9a-9f10-000000000001",
+        "standard": false,
+        "characteristics": [
+          {
+            "id": "LOG_SESSION_SUMMARY",
+            "name": "Session_Summary",
+            "uuid": "7a400402-5b1e-4c9a-9f10-000000000001",
+            "props": [
+              "read",
+              "notify"
+            ],
+            "bytes": 24,
+            "auth": true,
+            "enc": true,
+            "rate": "end_session",
+            "format": "steps, dist_m, dur_s, sym_pct, faults"
+          },
+          {
+            "id": "LOG_RECORD_PULL",
+            "name": "Log_Record_Pull",
+            "uuid": "7a400403-5b1e-4c9a-9f10-000000000001",
+            "props": [
+              "write_with_response",
+              "notify"
+            ],
+            "bytes": 64,
+            "auth": true,
+            "enc": true,
+            "rate": "on_pull",
+            "format": "paged binary audit record"
+          }
+        ]
+      }
+    ]
+  },
+  "audit": {
+    "ok": true,
+    "uuid_count": 56,
+    "adv_bytes": 31,
+    "scan_rsp_bytes": 22,
+    "errors": []
+  }
+}

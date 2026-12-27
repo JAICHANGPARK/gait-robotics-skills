@@ -1,0 +1,178 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:f23ed282-37be-489a-9975-d6b0380a7c8a",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-27T04:16:15Z",
+    "tools": [
+      {
+        "vendor": "gait-robotics-skills",
+        "name": "iec62304_sw_cm_generator.py",
+        "version": "1.44.0"
+      }
+    ],
+    "component": {
+      "type": "device",
+      "name": "GaitExo-12DOF Clinical Exoskeleton",
+      "version": "1.0.0"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "SOUP-001",
+      "name": "FreeRTOS-Kernel",
+      "version": "11.1.0",
+      "supplier": {
+        "name": "Amazon Web Services"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:github/FreeRTOS/FreeRTOS-Kernel@11.1.0",
+      "properties": [
+        {
+          "name": "iec62304:layer",
+          "value": "Layer-0-RT"
+        },
+        {
+          "name": "iec62304:disposition",
+          "value": "APPROVED"
+        },
+        {
+          "name": "iec62304:risk_control",
+          "value": "RC-WDG-001 (external HW watchdog + static pools)"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "SOUP-002",
+      "name": "CMSIS-Core",
+      "version": "6.1.0",
+      "supplier": {
+        "name": "ARM Limited"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:github/ARM-software/CMSIS_6@6.1.0",
+      "properties": [
+        {
+          "name": "iec62304:layer",
+          "value": "Layer-0-RT"
+        },
+        {
+          "name": "iec62304:disposition",
+          "value": "APPROVED"
+        },
+        {
+          "name": "iec62304:risk_control",
+          "value": "RC-STO-001 (HW STO relay independent of MCU)"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "SOUP-003",
+      "name": "ROS 2 Jazzy Jalisco",
+      "version": "2024.05.23",
+      "supplier": {
+        "name": "Open Robotics"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:generic/openrobotics/ros2-jazzy@2024.05.23",
+      "properties": [
+        {
+          "name": "iec62304:layer",
+          "value": "Layer-1-Control"
+        },
+        {
+          "name": "iec62304:disposition",
+          "value": "APPROVED"
+        },
+        {
+          "name": "iec62304:risk_control",
+          "value": "RC-SEG-001 (Layer-0 HOCBF & CRC-16 timeout)"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "SOUP-004",
+      "name": "Eigen",
+      "version": "3.4.0",
+      "supplier": {
+        "name": "Eigen Developers"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:gitlab/libeigen/eigen@3.4.0",
+      "properties": [
+        {
+          "name": "iec62304:layer",
+          "value": "Layer-1-Control"
+        },
+        {
+          "name": "iec62304:disposition",
+          "value": "APPROVED"
+        },
+        {
+          "name": "iec62304:risk_control",
+          "value": "RC-HOCBF-001 (fixed-size matrices + torque clamp)"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "SOUP-005",
+      "name": "Zephyr RTOS",
+      "version": "3.7.0",
+      "supplier": {
+        "name": "Linux Foundation"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:github/zephyrproject-rtos/zephyr@3.7.0",
+      "properties": [
+        {
+          "name": "iec62304:layer",
+          "value": "Layer-2-Telemetry"
+        },
+        {
+          "name": "iec62304:disposition",
+          "value": "APPROVED"
+        },
+        {
+          "name": "iec62304:risk_control",
+          "value": "RC-BLE-001 (read-only telemetry; cannot override STO)"
+        }
+      ]
+    }
+  ]
+}

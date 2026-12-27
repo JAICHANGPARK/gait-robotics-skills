@@ -1,0 +1,73 @@
+{
+  "inputs": {
+    "mass_kg": 70.0,
+    "height_m": 1.72,
+    "disorder": "geriatric_frailty",
+    "terrain": "level_walk",
+    "target_runtime_h": 2.5,
+    "ambient_c": 25.0
+  },
+  "torque_summary": {
+    "ankle_peak_worst_nm": 41.95,
+    "hip_peak_worst_nm": 22.71,
+    "max_joint_peak_nm": 41.95,
+    "max_joint_rms_walk_nm": 16.07,
+    "bilateral_mech_power_rms_w": 57.0,
+    "bilateral_mech_power_peak_w": 345.57
+  },
+  "actuation": {
+    "topology": "Backdrivable QDD 9:1",
+    "gear_ratio": 9.0,
+    "motor_kt_nm_a": 0.14,
+    "i_phase_cont_a": 17.01,
+    "i_phase_peak_a": 42.54,
+    "holding_brake_min_nm": 0.0,
+    "heavy_duty_class": false
+  },
+  "pcb_and_driver": {
+    "v_bus_v": 24.0,
+    "v_clamp_v": 28.0,
+    "mosfet_vds_v": 60,
+    "r_ds_25c_mohm": 1.6,
+    "cu_oz": 3.0,
+    "thermal_vias_per_fet": 24,
+    "via_array_rth_kw": 6.784,
+    "ipc2221_width_mm": 3.276,
+    "ipc2152_width_mm": 2.392,
+    "copper_routing_method": "ipc2152_pour_3oz",
+    "t_junction_c": 29.33,
+    "shunt_mohm": 2.0,
+    "shunt_rating_w": 2.0
+  },
+  "electrical_and_battery": {
+    "chemistry": "liion_21700",
+    "pack_config": "7S3P",
+    "v_nom_v": 24.0,
+    "v_max_v": 29.4,
+    "capacity_ah": 13.5,
+    "energy_wh": 324.0,
+    "pack_mass_kg": 1.64,
+    "p_elec_cont_w": 85.4,
+    "p_elec_peak_w": 242.7,
+    "i_pack_cont_a": 3.56,
+    "i_pack_peak_a": 10.11,
+    "est_runtime_h": 3.23,
+    "peak_c_rate": 0.75,
+    "main_fuse_a": 15,
+    "trunk_awg": 20,
+    "trunk_vdrop_pct": 0.65,
+    "power_connector": {
+      "family": "XT60 (keyed)",
+      "rating_a": 60,
+      "cont_rating_a": 30
+    }
+  },
+  "checks": {
+    "selv_under_60v_ok": true,
+    "driver_thermal_ok": true,
+    "battery_runtime_ok": true,
+    "battery_crate_ok": true,
+    "trunk_vdrop_ok": true
+  },
+  "all_domains_ok": true
+}

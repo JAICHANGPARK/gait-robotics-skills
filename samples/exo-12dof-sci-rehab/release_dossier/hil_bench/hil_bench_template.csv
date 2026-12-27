@@ -1,0 +1,4 @@
+time_s,sim_torque_nm,hil_torque_nm,sim_iq_a,hil_iq_a,sim_vbus_v,hil_vbus_v
+0.0,0.0,,0.0,,48.0,
+0.5,112.5,,12.0,,47.2,
+1.0,200.0,,24.0,,46.5,

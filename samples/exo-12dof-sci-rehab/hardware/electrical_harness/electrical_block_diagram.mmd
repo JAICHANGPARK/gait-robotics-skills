@@ -1,0 +1,17 @@
+flowchart LR
+  BAT["Battery 15S2P (48.0V, 576.0Wh)"]
+  BMS["Smart BMS (IEC 62133-2)"]
+  FUSE["Main Fuse (15A) & Pre-Charge"]
+  STO["Dual-Ch NC E-Stop & STO Loop"]
+  CHG["AC Charger Interlock"]
+  BUS["DC Distribution (EtherCAT (100 Mbps, 1–4 kHz))"]
+  DRV["Joint BLDC Motor Drivers"]
+  SNS["Sensors (IMU / Encoders / FSR)"]
+  BAT --> BMS --> FUSE --> BUS
+  CHG -.->|Disable Motion| STO
+  STO ==>|Hard Cut EN_GATE| DRV
+  BUS --> DRV
+  BUS --> SNS
+  BRK["24V Holding Brakes"]
+  BUS --> BRK
+  STO ==>|Engage Fail-Safe| BRK

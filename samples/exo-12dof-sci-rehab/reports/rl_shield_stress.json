@@ -1,0 +1,36 @@
+{
+  "exported": [
+    "samples/exo-12dof-sci-rehab/software/rl/rl_shielded_policy.hpp",
+    "samples/exo-12dof-sci-rehab/software/rl/rl_shielded_policy.h"
+  ],
+  "stress_suite": {
+    "profile": "complete_sci_12dof",
+    "all_passed": true,
+    "scenarios": {
+      "nominal_walk": {
+        "peak_torque_nm": 10.602,
+        "rom_violations": 0,
+        "nan_outputs": 0,
+        "shield_interventions": 30,
+        "nan_fallbacks": 0,
+        "ok": true
+      },
+      "severe_dr_push": {
+        "peak_torque_nm": 22.223,
+        "rom_violations": 0,
+        "nan_outputs": 0,
+        "shield_interventions": 31,
+        "nan_fallbacks": 0,
+        "ok": true
+      },
+      "adversarial_rl_spike": {
+        "peak_torque_nm": 40.917,
+        "rom_violations": 0,
+        "nan_outputs": 0,
+        "shield_interventions": 249,
+        "nan_fallbacks": 40,
+        "ok": true
+      }
+    }
+  }
+}

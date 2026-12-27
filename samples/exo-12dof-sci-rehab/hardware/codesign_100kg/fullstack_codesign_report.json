@@ -1,0 +1,73 @@
+{
+  "inputs": {
+    "mass_kg": 100.0,
+    "height_m": 1.8,
+    "disorder": "complete_sci",
+    "terrain": "stair_ascent",
+    "target_runtime_h": 2.5,
+    "ambient_c": 25.0
+  },
+  "torque_summary": {
+    "ankle_peak_worst_nm": 271.18,
+    "hip_peak_worst_nm": 147.27,
+    "max_joint_peak_nm": 271.18,
+    "max_joint_rms_walk_nm": 65.06,
+    "bilateral_mech_power_rms_w": 232.94,
+    "bilateral_mech_power_peak_w": 1680.21
+  },
+  "actuation": {
+    "topology": "Harmonic 80:1 + NC Holding Brake",
+    "gear_ratio": 80.0,
+    "motor_kt_nm_a": 0.14,
+    "i_phase_cont_a": 8.71,
+    "i_phase_peak_a": 34.81,
+    "holding_brake_min_nm": 97.6,
+    "heavy_duty_class": true
+  },
+  "pcb_and_driver": {
+    "v_bus_v": 48.0,
+    "v_clamp_v": 56.0,
+    "mosfet_vds_v": 100,
+    "r_ds_25c_mohm": 2.5,
+    "cu_oz": 3.0,
+    "thermal_vias_per_fet": 16,
+    "via_array_rth_kw": 10.176,
+    "ipc2221_width_mm": 1.301,
+    "ipc2152_width_mm": 0.95,
+    "copper_routing_method": "ipc2152_pour_3oz",
+    "t_junction_c": 27.75,
+    "shunt_mohm": 3.0,
+    "shunt_rating_w": 0.5
+  },
+  "electrical_and_battery": {
+    "chemistry": "lifepo4_32700",
+    "pack_config": "15S4P",
+    "v_nom_v": 48.0,
+    "v_max_v": 54.8,
+    "capacity_ah": 24.0,
+    "energy_wh": 1152.0,
+    "pack_mass_kg": 10.03,
+    "p_elec_cont_w": 354.8,
+    "p_elec_peak_w": 1273.9,
+    "i_pack_cont_a": 7.39,
+    "i_pack_peak_a": 26.54,
+    "est_runtime_h": 2.76,
+    "peak_c_rate": 1.11,
+    "main_fuse_a": 15,
+    "trunk_awg": 16,
+    "trunk_vdrop_pct": 0.41,
+    "power_connector": {
+      "family": "XT60 (keyed)",
+      "rating_a": 60,
+      "cont_rating_a": 30
+    }
+  },
+  "checks": {
+    "selv_under_60v_ok": true,
+    "driver_thermal_ok": true,
+    "battery_runtime_ok": true,
+    "battery_crate_ok": true,
+    "trunk_vdrop_ok": true
+  },
+  "all_domains_ok": true
+}

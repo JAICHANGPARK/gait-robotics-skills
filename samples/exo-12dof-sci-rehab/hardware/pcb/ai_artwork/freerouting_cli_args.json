@@ -1,0 +1,15 @@
+{
+  "args": [
+    "-de",
+    "complete_sci_12dof.dsn",
+    "-do",
+    "complete_sci_12dof.ses",
+    "--router.autorouter.ignore_net_classes=Power_Bus_Phase,PGND,Kelvin_Shunt_Sense",
+    "--router.max_passes=30"
+  ],
+  "ignored_net_classes": [
+    "Power_Bus_Phase",
+    "PGND",
+    "Kelvin_Shunt_Sense"
+  ]
+}

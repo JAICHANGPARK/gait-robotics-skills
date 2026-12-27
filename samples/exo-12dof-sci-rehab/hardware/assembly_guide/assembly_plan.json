@@ -1,0 +1,1273 @@
+{
+  "plan": {
+    "schema": "gait_robot_assembly_plan_v1",
+    "profile": "exo_12dof_sci",
+    "robot_name": "12-DOF Clinical SCI Exoskeleton (100 kg급 임상 외골격)",
+    "doc_id": "WI-EXO12-ASM-001",
+    "revision": "Rev 2.0",
+    "lang": "ko",
+    "generated_date": "2026-12-26",
+    "standard": "ISO 13485:2016 Work Instruction / IEC 80601-2-78 / ANSI/ESD S20.20",
+    "target_mass_spec": "26.41 kg (7 modules)",
+    "ebom_summary": {
+      "major_modules": 7,
+      "unique_part_numbers": 157,
+      "total_physical_part_instances": 1981,
+      "total_iso_fastener_and_hardware_instances": 1004,
+      "total_assembly_mass_kg": 26.41,
+      "rom_hard_stop_pins": 24,
+      "raw_cfrp_al_galvanic_delta_v_sce": 1.0,
+      "mitigated_cfrp_al_galvanic_risk": "ISOLATED_WITH_G10_GFRP_BARRIER"
+    },
+    "mating_interfaces": [
+      {
+        "interface_id": "MAT-01",
+        "module_a": "ASM-100 (Pelvis Arm)",
+        "module_b": "ASM-200A (Hip QDD)",
+        "bolt_circle_pcd_mm": 68.0,
+        "bolt_size": "M5",
+        "bolt_count": 6,
+        "dowel_pin_spec": "ISO 2338 Ø4×12",
+        "dowel_count": 2,
+        "fit_class": "ISO 286 H7/p6",
+        "galvanic_barrier": "Al-to-Al anodized + wet film",
+        "seal_spec": "EPDM gasket face",
+        "pass_a_matches_b": true
+      },
+      {
+        "interface_id": "MAT-02",
+        "module_a": "ASM-200A (Hip Output)",
+        "module_b": "ASM-300 (Thigh Upper Clevis)",
+        "bolt_circle_pcd_mm": 52.0,
+        "bolt_size": "M5",
+        "bolt_count": 6,
+        "dowel_pin_spec": "ISO 2338 Ø4×10",
+        "dowel_count": 2,
+        "fit_class": "ISO 286 H7/g6",
+        "galvanic_barrier": "Al-to-Al (GFRP @ CFRP tube)",
+        "seal_spec": "NBR lip seal Ø78",
+        "pass_a_matches_b": true
+      },
+      {
+        "interface_id": "MAT-03",
+        "module_a": "ASM-300 (Thigh Lower Clevis)",
+        "module_b": "ASM-200A (Knee Housing)",
+        "bolt_circle_pcd_mm": 68.0,
+        "bolt_size": "M4",
+        "bolt_count": 6,
+        "dowel_pin_spec": "ISO 2338 Ø3×10",
+        "dowel_count": 2,
+        "fit_class": "ISO 286 H7/g6",
+        "galvanic_barrier": "G10/GFRP 0.5 mm sleeve",
+        "seal_spec": "Through-bore grommet Ø26",
+        "pass_a_matches_b": true
+      },
+      {
+        "interface_id": "MAT-04",
+        "module_a": "ASM-200A (Knee Output)",
+        "module_b": "ASM-400 (Shank Upper Clevis)",
+        "bolt_circle_pcd_mm": 52.0,
+        "bolt_size": "M5",
+        "bolt_count": 6,
+        "dowel_pin_spec": "ISO 2338 Ø4×10",
+        "dowel_count": 2,
+        "fit_class": "ISO 286 H7/g6",
+        "galvanic_barrier": "Al-to-Al (GFRP @ CFRP tube)",
+        "seal_spec": "NBR lip seal Ø78",
+        "pass_a_matches_b": true
+      },
+      {
+        "interface_id": "MAT-05",
+        "module_a": "ASM-400 (Shank Lower Clevis)",
+        "module_b": "ASM-200B (Ankle Housing)",
+        "bolt_circle_pcd_mm": 42.0,
+        "bolt_size": "M4",
+        "bolt_count": 6,
+        "dowel_pin_spec": "ISO 2338 Ø3×8",
+        "dowel_count": 2,
+        "fit_class": "ISO 286 H7/g6",
+        "galvanic_barrier": "G10/GFRP 0.5 mm sleeve",
+        "seal_spec": "Through-bore grommet Ø22",
+        "pass_a_matches_b": true
+      },
+      {
+        "interface_id": "MAT-06",
+        "module_a": "ASM-200B (Ankle Output)",
+        "module_b": "ASM-500 (Foot Stirrup)",
+        "bolt_circle_pcd_mm": 42.0,
+        "bolt_size": "M4",
+        "bolt_count": 6,
+        "dowel_pin_spec": "ISO 2338 Ø3×8",
+        "dowel_count": 2,
+        "fit_class": "ISO 286 H7/g6",
+        "galvanic_barrier": "Ti-6Al-4V / GFRP shim",
+        "seal_spec": "IP54 Foot pod seal",
+        "pass_a_matches_b": true
+      }
+    ],
+    "steps": [
+      {
+        "step_id": "EX-01",
+        "module": "ASM-100",
+        "title": "골반 척추 메인 프레임 및 MGN12H 폭조절 리니어 레일 조립",
+        "depends_on": [],
+        "duration_min": 35,
+        "parts": [
+          {
+            "part_no": "PEL-101",
+            "qty": 1
+          },
+          {
+            "part_no": "PEL-102",
+            "qty": 2
+          },
+          {
+            "part_no": "PEL-103",
+            "qty": 2
+          },
+          {
+            "part_no": "PEL-104",
+            "qty": 2
+          },
+          {
+            "part_no": "PEL-105",
+            "qty": 4
+          },
+          {
+            "part_no": "PEL-106",
+            "qty": 2
+          },
+          {
+            "part_no": "PEL-107",
+            "qty": 2
+          }
+        ],
+        "tools": [
+          "토크 렌치 M3 (2.15 N·m) / M5 (9.5 N·m)",
+          "Nord-Lock X3/X5 와셔 & Loctite 243",
+          "다이얼 게이지 (평행도 0.03 mm)"
+        ],
+        "torques": [
+          {
+            "joint": "J-PEL-RAIL (MGN12H Rails)",
+            "thread": "M3",
+            "qty": 16,
+            "torque_nm": 2.15,
+            "retention": "Nord-Lock X3"
+          },
+          {
+            "joint": "J-PEL-HIP (Width Arm Flange)",
+            "thread": "M5",
+            "qty": 12,
+            "torque_nm": 9.5,
+            "retention": "Nord-Lock X5 + Loctite 243 (audit max 9.8 N·m)"
+          }
+        ],
+        "poka_yoke": "좌/우 MGN12H 레일(PEL-104)의 기준면 마킹을 척추 프레임(PEL-101) 홈에 밀착 후 2개 블록 슬라이드 유격 확인.",
+        "safety_warnings": [
+          "M5 12.9 볼트 체결 시 30%→70%→100% 대각선 체결 및 토크 페인트 마킹 필수."
+        ],
+        "qc_check": "폭조절 스프링 플런저(PEL-107) 전 구간 걸림·해제 및 155–190 cm 호환 스트로크 확인.",
+        "esd_required": false,
+        "is_pcba_step": false,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": false,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "EX-02",
+        "module": "ASM-100",
+        "title": "골반 IP54 쉘 황동 인서트·EPDM O-링·BLE 6.0 RF 창 장착",
+        "depends_on": [
+          "EX-01"
+        ],
+        "duration_min": 20,
+        "parts": [
+          {
+            "part_no": "PEL-108",
+            "qty": 1
+          },
+          {
+            "part_no": "PEL-109",
+            "qty": 1
+          },
+          {
+            "part_no": "PEL-110",
+            "qty": 1
+          },
+          {
+            "part_no": "PEL-111",
+            "qty": 1
+          },
+          {
+            "part_no": "PEL-112",
+            "qty": 1
+          },
+          {
+            "part_no": "PEL-113",
+            "qty": 1
+          }
+        ],
+        "tools": [
+          "황동 인서트 프레스 (230 °C)",
+          "Dow Corning 111 실리콘 구리스"
+        ],
+        "torques": [],
+        "poka_yoke": "BLE 6.0 RF 투명창 베젤(PEL-110)이 상단 U.FL 안테나 위치와 일치하도록 장착.",
+        "safety_warnings": [
+          "EPDM O-링(PEL-112) 과도 윤활·꼬임 금지."
+        ],
+        "qc_check": "ISO 10993 요추 패드(PEL-113) 부착력 및 라이트파이프(PEL-111) 균일 안착 확인.",
+        "esd_required": false,
+        "is_pcba_step": false,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": false,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "EX-03",
+        "module": "ASM-100",
+        "title": "PelvicHub-8L 메인보드 PCBA·E-Stop·M12/XT60E 커넥터 장착 (ESD 필수)",
+        "depends_on": [
+          "EX-02"
+        ],
+        "duration_min": 28,
+        "parts": [
+          {
+            "part_no": "PEL-114",
+            "qty": 1
+          },
+          {
+            "part_no": "PEL-116",
+            "qty": 1
+          },
+          {
+            "part_no": "PEL-117",
+            "qty": 2
+          },
+          {
+            "part_no": "PEL-118",
+            "qty": 2
+          },
+          {
+            "part_no": "PEL-119",
+            "qty": 2
+          },
+          {
+            "part_no": "PEL-120",
+            "qty": 1
+          },
+          {
+            "part_no": "PEL-124",
+            "qty": 16
+          }
+        ],
+        "tools": [
+          "ESD 접지 매트 & 손목 스트랩 (0.75–35 MΩ)",
+          "이오나이저 & DMM",
+          "토크 드라이버 M3 (0.7 N·m)"
+        ],
+        "torques": [
+          {
+            "joint": "PelvicHub-8L & Connectors",
+            "thread": "M3",
+            "qty": 12,
+            "torque_nm": 0.7,
+            "retention": "Brass insert + EPDM preload"
+          }
+        ],
+        "poka_yoke": "2.0 mm 써멀 갭패드(PEL-119) 이형지 양면 제거 후 알루미늄 방열면에 기포 없이 밀착.",
+        "safety_warnings": [
+          "ANSI/ESD S20.20 필수: PelvicHub-8L(8층, STM32H7+LAN9252) 취급 시 스트랩 착용 및 모서리 파지.",
+          "배터리 카세트(PEL-115)는 EX-15 이전 절대 삽입 금지!"
+        ],
+        "qc_check": "IP67 듀얼-NC E-Stop(PEL-116) 눌림/회전 복귀 접촉저항 확인(< 0.1 Ω).",
+        "esd_required": true,
+        "is_pcba_step": true,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": false,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "EX-04",
+        "module": "ASM-100",
+        "title": "골반 모듈 ISO 체결구 및 쉘 마감 토크 검수",
+        "depends_on": [
+          "EX-03"
+        ],
+        "duration_min": 20,
+        "parts": [
+          {
+            "part_no": "FST-P01",
+            "qty": 12
+          },
+          {
+            "part_no": "FST-P02",
+            "qty": 12
+          },
+          {
+            "part_no": "FST-P03",
+            "qty": 4
+          },
+          {
+            "part_no": "FST-P04",
+            "qty": 16
+          },
+          {
+            "part_no": "FST-P05",
+            "qty": 16
+          },
+          {
+            "part_no": "FST-P06",
+            "qty": 4
+          },
+          {
+            "part_no": "FST-P07",
+            "qty": 12
+          },
+          {
+            "part_no": "FST-P08",
+            "qty": 12
+          },
+          {
+            "part_no": "FST-P09",
+            "qty": 12
+          },
+          {
+            "part_no": "FST-P10",
+            "qty": 6
+          },
+          {
+            "part_no": "FST-P11",
+            "qty": 12
+          },
+          {
+            "part_no": "FST-P12",
+            "qty": 4
+          },
+          {
+            "part_no": "FST-P13",
+            "qty": 16
+          },
+          {
+            "part_no": "FST-P14",
+            "qty": 2
+          },
+          {
+            "part_no": "PEL-121",
+            "qty": 8
+          },
+          {
+            "part_no": "PEL-122",
+            "qty": 8
+          },
+          {
+            "part_no": "PEL-123",
+            "qty": 4
+          }
+        ],
+        "tools": [
+          "토크 드라이버 M3 (0.7 / 1.5 N·m)",
+          "토크 페인트 마킹 펜"
+        ],
+        "torques": [
+          {
+            "joint": "J-PEL-SHL (IP54 Shell)",
+            "thread": "M3",
+            "qty": 12,
+            "torque_nm": 0.7,
+            "retention": "Brass insert + EPDM O-ring"
+          }
+        ],
+        "poka_yoke": "17종 골반 체결구 키트 전량 수량 대조 및 여분 0개 원칙 확인.",
+        "safety_warnings": [
+          "브라스 인서트 파손 방지를 위해 0.7 N·m 초과 체결 금지."
+        ],
+        "qc_check": "골반 어셈블리 IP54 심(seam) 균일 밀착 및 증표 마킹 완료.",
+        "esd_required": false,
+        "is_pcba_step": false,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": false,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "EX-05",
+        "module": "ASM-200A",
+        "title": "고관절/슬관절 QDD (6축) 하우징·ROM 하드스톱·교차롤러 베어링 조립",
+        "depends_on": [],
+        "duration_min": 45,
+        "parts": [
+          {
+            "part_no": "QDD-201",
+            "qty": 6
+          },
+          {
+            "part_no": "QDD-202",
+            "qty": 6
+          },
+          {
+            "part_no": "QDD-203",
+            "qty": 6
+          },
+          {
+            "part_no": "QDD-204",
+            "qty": 12
+          },
+          {
+            "part_no": "QDD-205",
+            "qty": 6
+          },
+          {
+            "part_no": "QDD-206",
+            "qty": 6
+          },
+          {
+            "part_no": "QDD-207",
+            "qty": 96
+          },
+          {
+            "part_no": "QDD-208",
+            "qty": 96
+          },
+          {
+            "part_no": "QDD-209",
+            "qty": 6
+          },
+          {
+            "part_no": "QDD-232",
+            "qty": 24
+          },
+          {
+            "part_no": "QDD-235",
+            "qty": 12
+          }
+        ],
+        "tools": [
+          "베어링 프레스 & DTI 다이얼 게이지",
+          "토크 렌치 M4 (4.9 N·m)",
+          "99% IPA & MoS2 / 합성 구리스"
+        ],
+        "torques": [
+          {
+            "joint": "J-QDD-CRB (CRB Retainer ×6)",
+            "thread": "M4",
+            "qty": 48,
+            "torque_nm": 4.9,
+            "retention": "Loctite 243 (star pattern)"
+          }
+        ],
+        "poka_yoke": "IEC 80601 ROM 기계식 하드스톱 핀(QDD-204, Ø6×14) 12개 모두 전량 장착 확인.",
+        "safety_warnings": [
+          "립씰(QDD-209, Ø78×Ø90×5) 장착 시 샤프트 엣지에 립이 뒤집히지 않도록 가이드 콘 사용."
+        ],
+        "qc_check": "CRB 런아웃 < 0.005 mm 및 하드스톱 대칭 각도 실측 확인.",
+        "esd_required": false,
+        "is_pcba_step": false,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": false,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "EX-06",
+        "module": "ASM-200A",
+        "title": "QDD 10:1 유성감속기·18슬롯 스테이터·Halbach N52SH 로터·전자브레이크",
+        "depends_on": [
+          "EX-05"
+        ],
+        "duration_min": 60,
+        "parts": [
+          {
+            "part_no": "QDD-210",
+            "qty": 6
+          },
+          {
+            "part_no": "QDD-211",
+            "qty": 6
+          },
+          {
+            "part_no": "QDD-212",
+            "qty": 18
+          },
+          {
+            "part_no": "QDD-213",
+            "qty": 18
+          },
+          {
+            "part_no": "QDD-214",
+            "qty": 18
+          },
+          {
+            "part_no": "QDD-215",
+            "qty": 6
+          },
+          {
+            "part_no": "QDD-216",
+            "qty": 36
+          },
+          {
+            "part_no": "QDD-217",
+            "qty": 6
+          },
+          {
+            "part_no": "QDD-218",
+            "qty": 108
+          },
+          {
+            "part_no": "QDD-219",
+            "qty": 120
+          },
+          {
+            "part_no": "QDD-220",
+            "qty": 6
+          },
+          {
+            "part_no": "QDD-221",
+            "qty": 12
+          },
+          {
+            "part_no": "QDD-222",
+            "qty": 12
+          },
+          {
+            "part_no": "QDD-223",
+            "qty": 6
+          },
+          {
+            "part_no": "QDD-224",
+            "qty": 6
+          },
+          {
+            "part_no": "QDD-225",
+            "qty": 36
+          }
+        ],
+        "tools": [
+          "비자성 Halbach 자석 조립 지그",
+          "내절단 장갑 & 보안경",
+          "LCR 미터 & 24 V 브레이크 시험기"
+        ],
+        "torques": [],
+        "poka_yoke": "Halbach 자석(QDD-219, 120개) 극성 화살표 검수 및 24 V 전자 브레이크(QDD-223) 코일 에어갭 검수.",
+        "safety_warnings": [
+          "N52SH 고자력 협착 위험! 강자성 공구 30 cm 이격 및 보호장구 착용 필수."
+        ],
+        "qc_check": "3상 저항 균형(±5%), 무전원 시 전자 브레이크 즉시 잠김 및 24 V 인가 시 원활 해제.",
+        "esd_required": false,
+        "is_pcba_step": false,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": false,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "EX-07",
+        "module": "ASM-200A",
+        "title": "JointRing-6L 링형 FOC 드라이버 PCBA·듀얼 엔코더·슈라우드 (ESD 필수)",
+        "depends_on": [
+          "EX-06"
+        ],
+        "duration_min": 40,
+        "parts": [
+          {
+            "part_no": "QDD-226",
+            "qty": 6
+          },
+          {
+            "part_no": "QDD-227",
+            "qty": 12
+          },
+          {
+            "part_no": "QDD-228",
+            "qty": 6
+          },
+          {
+            "part_no": "QDD-229",
+            "qty": 6
+          },
+          {
+            "part_no": "QDD-230",
+            "qty": 6
+          },
+          {
+            "part_no": "QDD-231",
+            "qty": 6
+          },
+          {
+            "part_no": "FST-Q01",
+            "qty": 36
+          },
+          {
+            "part_no": "FST-Q02",
+            "qty": 36
+          },
+          {
+            "part_no": "FST-Q03",
+            "qty": 12
+          },
+          {
+            "part_no": "FST-Q04",
+            "qty": 48
+          },
+          {
+            "part_no": "FST-Q05",
+            "qty": 36
+          },
+          {
+            "part_no": "FST-Q06",
+            "qty": 36
+          },
+          {
+            "part_no": "FST-Q07",
+            "qty": 24
+          },
+          {
+            "part_no": "FST-Q08",
+            "qty": 24
+          },
+          {
+            "part_no": "FST-Q09",
+            "qty": 24
+          },
+          {
+            "part_no": "QDD-233",
+            "qty": 36
+          },
+          {
+            "part_no": "QDD-234",
+            "qty": 36
+          },
+          {
+            "part_no": "QDD-236",
+            "qty": 12
+          }
+        ],
+        "tools": [
+          "ESD 접지 매트 & 손목 스트랩",
+          "토크 드라이버 M3 (0.7 N·m) / M5 (9.5 N·m)",
+          "DMM (MOSFET/전원 단락 체크)"
+        ],
+        "torques": [
+          {
+            "joint": "J-QDD-COV (Outer Shroud ×6)",
+            "thread": "M3",
+            "qty": 36,
+            "torque_nm": 0.7,
+            "retention": "Brass insert + EPDM preload"
+          },
+          {
+            "joint": "J-QDD-OUT (Output Flange ×6)",
+            "thread": "M5",
+            "qty": 36,
+            "torque_nm": 9.5,
+            "retention": "Nord-Lock X5 + 2× Ø4 Dowel (audit max 9.8 N·m)"
+          }
+        ],
+        "poka_yoke": "관통 중공 실리콘 그로밋(QDD-236, Ø26)을 먼저 끼워 링형 PCB 내경(ID 26) 손상 방지.",
+        "safety_warnings": [
+          "ANSI/ESD S20.20 필수: 6층 JointRing-6L FOC 보드(QDD-226) 장착 시 ESD 제어 필수."
+        ],
+        "qc_check": "듀얼 오프축 엔코더(QDD-227) 동심도 확인 및 DMM 48V↔GND 단락 없음.",
+        "esd_required": true,
+        "is_pcba_step": true,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": false,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "EX-08",
+        "module": "ASM-200B",
+        "title": "발목/보조 QDC (6축) 하우징·베어링·감속기·모터 기계 조립",
+        "depends_on": [],
+        "duration_min": 35,
+        "parts": [
+          {
+            "part_no": "QDC-251",
+            "qty": 6
+          },
+          {
+            "part_no": "QDC-252",
+            "qty": 6
+          },
+          {
+            "part_no": "QDC-253",
+            "qty": 6
+          },
+          {
+            "part_no": "QDC-254",
+            "qty": 6
+          },
+          {
+            "part_no": "QDC-255",
+            "qty": 6
+          },
+          {
+            "part_no": "QDC-258",
+            "qty": 12
+          },
+          {
+            "part_no": "QDC-262",
+            "qty": 12
+          }
+        ],
+        "tools": [
+          "베어링 프레스 & 내절단 장갑",
+          "MoS2 구리스 & LCR 미터"
+        ],
+        "torques": [],
+        "poka_yoke": "소형 ROM 하드스톱 핀(QDC-258, Ø5×10) 12개 누락 여부 육안 검수.",
+        "safety_warnings": [
+          "프레임리스 스테이터/로터(QDC-255) 합체 시 손가락 끼임 주의."
+        ],
+        "qc_check": "무부하 3회전 원활 작동 및 중공 그로밋(QDC-262) 밀착 확인.",
+        "esd_required": false,
+        "is_pcba_step": false,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": false,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "EX-09",
+        "module": "ASM-200B",
+        "title": "JointRing-6L 소형 FOC PCBA·슈라우드·체결구 조립 (ESD 필수)",
+        "depends_on": [
+          "EX-08"
+        ],
+        "duration_min": 28,
+        "parts": [
+          {
+            "part_no": "QDC-256",
+            "qty": 6
+          },
+          {
+            "part_no": "QDC-257",
+            "qty": 6
+          },
+          {
+            "part_no": "FST-C01",
+            "qty": 36
+          },
+          {
+            "part_no": "FST-C02",
+            "qty": 12
+          },
+          {
+            "part_no": "FST-C03",
+            "qty": 36
+          },
+          {
+            "part_no": "FST-C04",
+            "qty": 36
+          },
+          {
+            "part_no": "QDC-259",
+            "qty": 24
+          },
+          {
+            "part_no": "QDC-260",
+            "qty": 24
+          },
+          {
+            "part_no": "QDC-261",
+            "qty": 12
+          }
+        ],
+        "tools": [
+          "ESD 접지 손목 스트랩 & 매트",
+          "토크 드라이버 M3 (0.7 N·m) / M4 (4.9 N·m)"
+        ],
+        "torques": [
+          {
+            "joint": "Compact QDC Shroud",
+            "thread": "M3",
+            "qty": 36,
+            "torque_nm": 0.7,
+            "retention": "EPDM O-ring preload"
+          },
+          {
+            "joint": "Compact QDC Flange",
+            "thread": "M4",
+            "qty": 12,
+            "torque_nm": 4.9,
+            "retention": "Loctite 243"
+          }
+        ],
+        "poka_yoke": "Ø22 관통 배선 경로가 엔코더/MOSFET 엣지에 간섭되지 않도록 실리콘 그로밋으로 중심 유지.",
+        "safety_warnings": [
+          "ANSI/ESD S20.20 필수: JointRing-6L 소형 FOC 보드(QDC-256) ESD 보호."
+        ],
+        "qc_check": "DMM 전원선 단락 없음 및 6축 외관 마킹 완료.",
+        "esd_required": true,
+        "is_pcba_step": true,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": false,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "EX-10",
+        "module": "ASM-300/400/500",
+        "title": "G10/GFRP 갈바닉 절연 슬리브/심 전량 선행 장착 (CFRP 체결 전 필수)",
+        "depends_on": [],
+        "duration_min": 12,
+        "parts": [
+          {
+            "part_no": "THG-303",
+            "qty": 4
+          },
+          {
+            "part_no": "SHK-403",
+            "qty": 4
+          },
+          {
+            "part_no": "FT-503",
+            "qty": 4
+          }
+        ],
+        "tools": [
+          "99% IPA 무진 와이퍼",
+          "DMM (절연저항 > 1 MΩ)"
+        ],
+        "torques": [],
+        "poka_yoke": "허벅지(THG-303)·종아리(SHK-403) 0.5 mm 슬리브 8개와 발목 AFO 심(FT-503) 4개 전량 분리 배치 확인.",
+        "safety_warnings": [
+          "카본(CFRP)↔알루미늄/티타늄 직결 금지(갈바닉 부식 차단 필수)."
+        ],
+        "qc_check": "DMM 전도 없음(> 1 MΩ) 및 슬리브/심 손상 없음 확인.",
+        "esd_required": false,
+        "is_pcba_step": false,
+        "is_galvanic_step": true,
+        "requires_galvanic_check": false,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "EX-11",
+        "module": "ASM-300",
+        "title": "허벅지 텔레스코프 CFRP 스트럿·스플릿 클램프·Boa 커프 조립",
+        "depends_on": [
+          "EX-07",
+          "EX-10"
+        ],
+        "duration_min": 25,
+        "parts": [
+          {
+            "part_no": "THG-301",
+            "qty": 2
+          },
+          {
+            "part_no": "THG-302",
+            "qty": 2
+          },
+          {
+            "part_no": "THG-304",
+            "qty": 2
+          },
+          {
+            "part_no": "THG-305",
+            "qty": 2
+          },
+          {
+            "part_no": "THG-306",
+            "qty": 2
+          },
+          {
+            "part_no": "THG-307",
+            "qty": 2
+          },
+          {
+            "part_no": "THG-308",
+            "qty": 2
+          },
+          {
+            "part_no": "THG-309",
+            "qty": 2
+          },
+          {
+            "part_no": "THG-310",
+            "qty": 2
+          },
+          {
+            "part_no": "THG-311",
+            "qty": 2
+          },
+          {
+            "part_no": "THG-312",
+            "qty": 2
+          },
+          {
+            "part_no": "FST-T01",
+            "qty": 4
+          },
+          {
+            "part_no": "FST-T02",
+            "qty": 4
+          },
+          {
+            "part_no": "FST-T03",
+            "qty": 12
+          },
+          {
+            "part_no": "FST-T04",
+            "qty": 4
+          },
+          {
+            "part_no": "FST-T05",
+            "qty": 8
+          },
+          {
+            "part_no": "FST-T06",
+            "qty": 12
+          },
+          {
+            "part_no": "FST-T07",
+            "qty": 20
+          },
+          {
+            "part_no": "FST-T08",
+            "qty": 8
+          },
+          {
+            "part_no": "FST-T09",
+            "qty": 8
+          }
+        ],
+        "tools": [
+          "토크 렌치 M5 (9.5 N·m)",
+          "DIN 985 Nylock & 토크 마킹 펜"
+        ],
+        "torques": [
+          {
+            "joint": "J-THG-COL (Split Clamp Pinch)",
+            "thread": "M5",
+            "qty": 4,
+            "torque_nm": 9.5,
+            "retention": "Nylock + Ø6 17-4PH Detent (audit max 9.8 N·m)"
+          }
+        ],
+        "poka_yoke": "EX-10 G10/GFRP 절연 슬리브 위에 에어로 오벌 CFRP 튜브(THG-304) 삽입 후 Ø6 퀵릴리즈 핀 작동 검증.",
+        "safety_warnings": [
+          "절연 슬리브 누락 시 즉시 분해 후 EX-10 재실시."
+        ],
+        "qc_check": "Boa 다이얼(THG-312) 장력 체결/해제 원활, 케이블 레이스웨이 커버(THG-306) 단차 없음.",
+        "esd_required": false,
+        "is_pcba_step": false,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": true,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "EX-12",
+        "module": "ASM-400",
+        "title": "종아리(하퇴) 텔레스코프 CFRP 스트럿·정강이 커프·케이블 클립 조립",
+        "depends_on": [
+          "EX-09",
+          "EX-10",
+          "EX-11"
+        ],
+        "duration_min": 22,
+        "parts": [
+          {
+            "part_no": "SHK-401",
+            "qty": 2
+          },
+          {
+            "part_no": "SHK-402",
+            "qty": 2
+          },
+          {
+            "part_no": "SHK-404",
+            "qty": 2
+          },
+          {
+            "part_no": "SHK-405",
+            "qty": 2
+          },
+          {
+            "part_no": "SHK-406",
+            "qty": 2
+          },
+          {
+            "part_no": "SHK-407",
+            "qty": 2
+          },
+          {
+            "part_no": "SHK-408",
+            "qty": 2
+          },
+          {
+            "part_no": "SHK-409",
+            "qty": 2
+          },
+          {
+            "part_no": "SHK-410",
+            "qty": 8
+          },
+          {
+            "part_no": "FST-S01",
+            "qty": 12
+          },
+          {
+            "part_no": "FST-S02",
+            "qty": 4
+          },
+          {
+            "part_no": "FST-S03",
+            "qty": 8
+          },
+          {
+            "part_no": "FST-S04",
+            "qty": 4
+          },
+          {
+            "part_no": "FST-S05",
+            "qty": 16
+          },
+          {
+            "part_no": "FST-S06",
+            "qty": 8
+          },
+          {
+            "part_no": "FST-S07",
+            "qty": 4
+          }
+        ],
+        "tools": [
+          "토크 렌치 M5 (9.5 N·m)",
+          "DIN 985 Nylock & 토크 마킹 펜"
+        ],
+        "torques": [
+          {
+            "joint": "J-SHK-COL (Split Clamp Pinch)",
+            "thread": "M5",
+            "qty": 4,
+            "torque_nm": 9.5,
+            "retention": "Nylock + Ø6 17-4PH Detent (audit max 9.8 N·m)"
+          }
+        ],
+        "poka_yoke": "EX-10 절연 슬리브(SHK-403) 개재 후 스플릿 클램프 체결; 내부 PA66 케이블 클립(SHK-410) 8개 스냅 안착.",
+        "safety_warnings": [
+          "CFRP 튜브 압궤 방지를 위해 과토크 엄금."
+        ],
+        "qc_check": "상/하 클레비스 동축 정렬 및 피부 접촉 패드(SHK-409) 청결 확인.",
+        "esd_required": false,
+        "is_pcba_step": false,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": true,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "EX-13",
+        "module": "ASM-500",
+        "title": "CFRP 리프스프링 발판·4채널 GRF 로드셀·FootGRF-4L PCBA 조립 (ESD)",
+        "depends_on": [
+          "EX-10",
+          "EX-12"
+        ],
+        "duration_min": 24,
+        "parts": [
+          {
+            "part_no": "FT-501",
+            "qty": 2
+          },
+          {
+            "part_no": "FT-502",
+            "qty": 2
+          },
+          {
+            "part_no": "FT-504",
+            "qty": 8
+          },
+          {
+            "part_no": "FT-505",
+            "qty": 2
+          },
+          {
+            "part_no": "FT-506",
+            "qty": 2
+          },
+          {
+            "part_no": "FT-507",
+            "qty": 2
+          },
+          {
+            "part_no": "FT-508",
+            "qty": 16
+          },
+          {
+            "part_no": "FT-509",
+            "qty": 12
+          },
+          {
+            "part_no": "FT-510",
+            "qty": 4
+          },
+          {
+            "part_no": "FT-511",
+            "qty": 28
+          }
+        ],
+        "tools": [
+          "ESD 접지 손목 스트랩 (FootGRF-4L)",
+          "토크 렌치 M4 (4.9 N·m) + Nord-Lock X4"
+        ],
+        "torques": [
+          {
+            "joint": "J-FT-ANK (Ti-6Al-4V Stirrup ↔ Ankle QDC)",
+            "thread": "M4",
+            "qty": 12,
+            "torque_nm": 4.9,
+            "retention": "Nord-Lock X4 + 2× Ø3 Dowel"
+          }
+        ],
+        "poka_yoke": "EX-10 G10 심(FT-503)을 Ti-6Al-4V 요크(FT-502)와 CFRP 밑창(FT-501) 사이에 배치 후 체결.",
+        "safety_warnings": [
+          "ANSI/ESD S20.20 필수: 밀봉 FootGRF-4L PCBA(FT-505) 및 리지드플렉스 스트립(FT-506) 취급 시 스트랩 착용."
+        ],
+        "qc_check": "4개 로드셀(FT-504) 5 kg 분동 시험 선형성 확인 및 미끄럼 방지 러버 솔(FT-507) 들뜸 없음.",
+        "esd_required": true,
+        "is_pcba_step": true,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": true,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "EX-14",
+        "module": "ASM-600",
+        "title": "스마트 목발 CrutchUI-2L PCBA·48V/EtherCAT 통합 하네스 배선 (ESD)",
+        "depends_on": [
+          "EX-04",
+          "EX-13"
+        ],
+        "duration_min": 30,
+        "parts": [
+          {
+            "part_no": "CRU-601",
+            "qty": 2
+          },
+          {
+            "part_no": "CRU-602",
+            "qty": 2
+          },
+          {
+            "part_no": "CRU-603",
+            "qty": 2
+          },
+          {
+            "part_no": "HRN-604",
+            "qty": 12
+          },
+          {
+            "part_no": "HRN-605",
+            "qty": 12
+          },
+          {
+            "part_no": "HRN-606",
+            "qty": 48
+          },
+          {
+            "part_no": "HRN-607",
+            "qty": 32
+          },
+          {
+            "part_no": "FST-M01",
+            "qty": 24
+          },
+          {
+            "part_no": "FST-M02",
+            "qty": 24
+          }
+        ],
+        "tools": [
+          "ESD 접지 손목 스트랩",
+          "페룰 압착기 & 히트건 (IP67 글랜드)",
+          "DMM (연속성/절연저항 시험기)"
+        ],
+        "torques": [],
+        "poka_yoke": "모든 IP67 PG7/M12 글랜드(HRN-605) 및 실드 페룰(HRN-606)에 열수축 부트 장착, 좌/우 트렁크 라벨 색상 일치 확인.",
+        "safety_warnings": [
+          "ANSI/ESD S20.20 필수: CrutchUI-2L PCBA(CRU-602) 장착 및 하네스 연결 시 ESD 보호.",
+          "배터리(PEL-115) 장착 전 전체 48V/GND/섀시 절연저항 > 1 MΩ 필수 확인."
+        ],
+        "qc_check": "전 관절 12축 풀 ROM 굴곡 시 배선 당김/마찰 없음, 스마트 목발 팁(CRU-603) 유격 없음.",
+        "esd_required": true,
+        "is_pcba_step": true,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": false,
+        "is_battery_step": false
+      },
+      {
+        "step_id": "EX-15",
+        "module": "ASM-100",
+        "title": "48 V LiFePO4 배터리 최종 도킹(Battery-Last) 및 12축 EOL 출하 QC",
+        "depends_on": [
+          "EX-14"
+        ],
+        "duration_min": 30,
+        "parts": [
+          {
+            "part_no": "PEL-115",
+            "qty": 1
+          }
+        ],
+        "tools": [
+          "EtherCAT 마스터 PC & SWD 플래셔",
+          "E-Stop 스톱워치 (< 50 ms 브레이크 잠금)",
+          "열화상 카메라 (< 45 °C 확인)"
+        ],
+        "torques": [],
+        "poka_yoke": "48 V 15S4P LiFePO4 카세트(PEL-115)를 가이드 레일 끝까지 밀어 잠금 클릭 확인.",
+        "safety_warnings": [
+          "BATTERY-LAST 원칙: EX-14 절연/무단락 DMM 성적서 서명 전 절대 배터리 장착 금지."
+        ],
+        "qc_check": "EtherCAT 1 kHz 12축 동기, E-Stop 차단 < 50 ms, 30분 연속 부하 피부 접촉면 < 45 °C, 총질량 ≤ 27 kg.",
+        "esd_required": false,
+        "is_pcba_step": false,
+        "is_galvanic_step": false,
+        "requires_galvanic_check": false,
+        "is_battery_step": true
+      }
+    ]
+  },
+  "validation": {
+    "all_checks_ok": true,
+    "dag_acyclic": true,
+    "missing_deps": [],
+    "topological_order": [
+      "EX-01",
+      "EX-05",
+      "EX-08",
+      "EX-10",
+      "EX-02",
+      "EX-06",
+      "EX-09",
+      "EX-03",
+      "EX-07",
+      "EX-04",
+      "EX-11",
+      "EX-12",
+      "EX-13",
+      "EX-14",
+      "EX-15"
+    ],
+    "bom_unique_pns": 157,
+    "bom_total_instances": 1981,
+    "plan_total_instances": 1981,
+    "bom_coverage_pct": 100.0,
+    "missing_parts": [],
+    "unknown_parts": [],
+    "qty_mismatches": [],
+    "safety_checks": {
+      "dag_acyclic": true,
+      "bom_reconciled": true,
+      "galvanic_before_cfrp_bolt": true,
+      "battery_last": true,
+      "esd_on_pcba": true,
+      "torque_within_iso": true
+    },
+    "violations": {
+      "galvanic_before_cfrp_bolt": [],
+      "battery_last": [],
+      "esd_on_pcba": [],
+      "torque_within_iso": []
+    }
+  },
+  "all_checks_ok": true,
+  "bom_coverage_pct": 100.0
+}

@@ -1,0 +1,45 @@
+{
+  "lightweight_4dof_single_canfd": {
+    "bus": "CAN-FD",
+    "num_buses": 1,
+    "num_actuators": 4,
+    "num_sensor_nodes": 2,
+    "loop_hz": 1000.0,
+    "period_us": 1000.0,
+    "cycle_airtime_us_per_bus": 816.78,
+    "utilization_pct": 81.68,
+    "margin_ok_50pct": false
+  },
+  "lightweight_4dof_dual_canfd": {
+    "bus": "CAN-FD",
+    "num_buses": 2,
+    "num_actuators": 4,
+    "num_sensor_nodes": 2,
+    "loop_hz": 1000.0,
+    "period_us": 1000.0,
+    "cycle_airtime_us_per_bus": 408.39,
+    "utilization_pct": 40.84,
+    "margin_ok_50pct": true
+  },
+  "complete_sci_12dof_canfd": {
+    "bus": "CAN-FD",
+    "num_buses": 1,
+    "num_actuators": 12,
+    "num_sensor_nodes": 4,
+    "loop_hz": 1000.0,
+    "period_us": 1000.0,
+    "cycle_airtime_us_per_bus": 2250.92,
+    "utilization_pct": 225.09,
+    "margin_ok_50pct": false
+  },
+  "complete_sci_12dof_ethercat": {
+    "bus": "EtherCAT",
+    "num_actuators": 12,
+    "num_sensor_nodes": 4,
+    "loop_hz": 1000.0,
+    "period_us": 1000.0,
+    "cycle_airtime_us": 105.6,
+    "utilization_pct": 10.56,
+    "margin_ok_50pct": true
+  }
+}

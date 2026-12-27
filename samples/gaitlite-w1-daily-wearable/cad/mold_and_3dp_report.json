@@ -1,0 +1,300 @@
+{
+  "project": "GaitLite-W1 Rev 2.0",
+  "mold_ready_dir": "samples/gaitlite-w1-daily-wearable/cad/mold_ready",
+  "print_3dp_dir": "samples/gaitlite-w1-daily-wearable/cad/print_3dp",
+  "full_build_plate_3mf": "samples/gaitlite-w1-daily-wearable/cad/print_3dp/GaitLite_W1_Full_BuildPlate.3mf",
+  "full_build_plate_kb": 123.9,
+  "all_mold_ok": true,
+  "all_3dp_ok": true,
+  "mold_parts": [
+    {
+      "part_id": "LW_104_Clamshell",
+      "resin": "PC_ABS_FR",
+      "shrinkage_pct_range": [
+        0.4,
+        0.7
+      ],
+      "mold_checks_ok": true,
+      "failed_checks": [],
+      "checks": {
+        "wall_thickness": {
+          "ok": true,
+          "detail": "2.50 mm in [1.8, 4.0] mm (PC_ABS_FR)"
+        },
+        "draft_exterior": {
+          "ok": true,
+          "detail": "2.00 deg >= 1.50 deg"
+        },
+        "draft_ribs": {
+          "ok": true,
+          "detail": "1.00 deg >= 0.50 deg"
+        },
+        "rib_to_wall_ratio": {
+          "ok": true,
+          "detail": "rib/wall=0.60 <= 0.65 (sink-mark prevention)"
+        },
+        "internal_fillets": {
+          "ok": true,
+          "detail": "R1.00 mm >= R0.50 mm"
+        },
+        "undercuts_zero_or_sliders": {
+          "ok": true,
+          "detail": "undercuts=0, slider_defined=False"
+        },
+        "boss_od_to_id_ratio": {
+          "ok": true,
+          "detail": "OD/ID=2.06 >= 1.80"
+        },
+        "ip54_oring_squeeze": {
+          "ok": true,
+          "detail": "squeeze=21.2% in [15, 28]%"
+        }
+      },
+      "step_file": "samples/gaitlite-w1-daily-wearable/cad/mold_ready/LW_104_Clamshell_MoldReady.step",
+      "step_size_kb": 581.1,
+      "occt_is_valid": true,
+      "volume_mm3": 89536.7,
+      "bbox_mm": [
+        220.0,
+        76.0,
+        30.0
+      ]
+    },
+    {
+      "part_id": "LW_210_DomedCover",
+      "resin": "PC_ABS_FR",
+      "shrinkage_pct_range": [
+        0.4,
+        0.7
+      ],
+      "mold_checks_ok": true,
+      "failed_checks": [],
+      "checks": {
+        "wall_thickness": {
+          "ok": true,
+          "detail": "2.50 mm in [1.8, 4.0] mm (PC_ABS_FR)"
+        },
+        "draft_exterior": {
+          "ok": true,
+          "detail": "2.00 deg >= 1.50 deg"
+        },
+        "draft_ribs": {
+          "ok": true,
+          "detail": "1.50 deg >= 0.50 deg"
+        },
+        "rib_to_wall_ratio": {
+          "ok": true,
+          "detail": "rib/wall=0.48 <= 0.65 (sink-mark prevention)"
+        },
+        "internal_fillets": {
+          "ok": true,
+          "detail": "R0.80 mm >= R0.50 mm"
+        },
+        "undercuts_zero_or_sliders": {
+          "ok": true,
+          "detail": "undercuts=0, slider_defined=False"
+        },
+        "boss_od_to_id_ratio": {
+          "ok": true,
+          "detail": "OD/ID=1.88 >= 1.80"
+        }
+      },
+      "step_file": "samples/gaitlite-w1-daily-wearable/cad/mold_ready/LW_210_DomedCover_MoldReady.step",
+      "step_size_kb": 98.6,
+      "occt_is_valid": true,
+      "volume_mm3": 7233.7,
+      "bbox_mm": [
+        66.0,
+        66.0,
+        5.2
+      ]
+    },
+    {
+      "part_id": "LW_308_ThighPaddle",
+      "resin": "PA66_GF30",
+      "shrinkage_pct_range": [
+        0.2,
+        0.6
+      ],
+      "mold_checks_ok": true,
+      "failed_checks": [],
+      "checks": {
+        "wall_thickness": {
+          "ok": true,
+          "detail": "2.70 mm in [1.5, 4.5] mm (PA66_GF30)"
+        },
+        "draft_exterior": {
+          "ok": true,
+          "detail": "1.50 deg >= 1.00 deg"
+        },
+        "draft_ribs": {
+          "ok": true,
+          "detail": "1.00 deg >= 0.50 deg"
+        },
+        "rib_to_wall_ratio": {
+          "ok": true,
+          "detail": "rib/wall=0.56 <= 0.65 (sink-mark prevention)"
+        },
+        "internal_fillets": {
+          "ok": true,
+          "detail": "R1.00 mm >= R0.50 mm"
+        },
+        "undercuts_zero_or_sliders": {
+          "ok": true,
+          "detail": "undercuts=0, slider_defined=False"
+        }
+      },
+      "step_file": "samples/gaitlite-w1-daily-wearable/cad/mold_ready/LW_308_ThighPaddle_MoldReady.step",
+      "step_size_kb": 209.0,
+      "occt_is_valid": true,
+      "volume_mm3": 45221.7,
+      "bbox_mm": [
+        115.0,
+        59.6,
+        56.0
+      ]
+    }
+  ],
+  "print_3dp_parts": [
+    {
+      "part_id": "LW_104_Clamshell",
+      "process": "PA12_MJF",
+      "print_checks_ok": true,
+      "failed_checks": [],
+      "checks": {
+        "watertight_manifold": {
+          "ok": true,
+          "detail": "watertight=True, triangles=6884"
+        },
+        "bed_seated_z0": {
+          "ok": true,
+          "detail": "z_min=0.000 mm (|z_min| <= 0.15 mm)"
+        },
+        "fits_build_volume": {
+          "ok": true,
+          "detail": "220.0x76.0x30.0 mm <= 250x250x250 mm"
+        },
+        "min_wall_thickness": {
+          "ok": true,
+          "detail": "2.50 mm >= 1.20 mm (PA12_MJF)"
+        },
+        "overhang_angle": {
+          "ok": true,
+          "detail": "42.0 deg <= 90.0 deg (PA12_MJF)"
+        },
+        "heatset_boss_wall": {
+          "ok": true,
+          "detail": "1.70 mm >= 1.60 mm radial wall for brass insert"
+        }
+      },
+      "stl_file": "samples/gaitlite-w1-daily-wearable/cad/print_3dp/LW_104_Clamshell_Z0.stl",
+      "threemf_file": "samples/gaitlite-w1-daily-wearable/cad/print_3dp/LW_104_Clamshell_Z0.3mf",
+      "plate_center_xy_mm": [
+        125.0,
+        52.0
+      ]
+    },
+    {
+      "part_id": "LW_210_DomedCover",
+      "process": "FDM_PETG_CF",
+      "print_checks_ok": true,
+      "failed_checks": [],
+      "checks": {
+        "watertight_manifold": {
+          "ok": true,
+          "detail": "watertight=True, triangles=2580"
+        },
+        "bed_seated_z0": {
+          "ok": true,
+          "detail": "z_min=0.000 mm (|z_min| <= 0.15 mm)"
+        },
+        "fits_build_volume": {
+          "ok": true,
+          "detail": "66.0x66.0x5.2 mm <= 250x250x250 mm"
+        },
+        "min_wall_thickness": {
+          "ok": true,
+          "detail": "2.50 mm >= 1.60 mm (FDM_PETG_CF)"
+        },
+        "overhang_angle": {
+          "ok": true,
+          "detail": "35.0 deg <= 50.0 deg (FDM_PETG_CF)"
+        }
+      },
+      "stl_file": "samples/gaitlite-w1-daily-wearable/cad/print_3dp/LW_210_DomedCover_Z0.stl",
+      "threemf_file": "samples/gaitlite-w1-daily-wearable/cad/print_3dp/LW_210_DomedCover_Z0.3mf",
+      "plate_center_xy_mm": [
+        182.0,
+        142.0
+      ]
+    },
+    {
+      "part_id": "LW_308_ThighPaddle",
+      "process": "PA12_MJF",
+      "print_checks_ok": true,
+      "failed_checks": [],
+      "checks": {
+        "watertight_manifold": {
+          "ok": true,
+          "detail": "watertight=True, triangles=1402"
+        },
+        "bed_seated_z0": {
+          "ok": true,
+          "detail": "z_min=0.000 mm (|z_min| <= 0.15 mm)"
+        },
+        "fits_build_volume": {
+          "ok": true,
+          "detail": "115.0x59.6x56.0 mm <= 250x250x250 mm"
+        },
+        "min_wall_thickness": {
+          "ok": true,
+          "detail": "2.70 mm >= 1.20 mm (PA12_MJF)"
+        },
+        "overhang_angle": {
+          "ok": true,
+          "detail": "45.0 deg <= 90.0 deg (PA12_MJF)"
+        }
+      },
+      "stl_file": "samples/gaitlite-w1-daily-wearable/cad/print_3dp/LW_308_ThighPaddle_Z0.stl",
+      "threemf_file": "samples/gaitlite-w1-daily-wearable/cad/print_3dp/LW_308_ThighPaddle_Z0.3mf",
+      "plate_center_xy_mm": [
+        72.0,
+        142.0
+      ]
+    },
+    {
+      "part_id": "LW_Buckle_Strap_Kit",
+      "process": "FDM_PETG_CF",
+      "print_checks_ok": true,
+      "failed_checks": [],
+      "checks": {
+        "watertight_manifold": {
+          "ok": true,
+          "detail": "watertight=True, triangles=2252"
+        },
+        "bed_seated_z0": {
+          "ok": true,
+          "detail": "z_min=0.000 mm (|z_min| <= 0.15 mm)"
+        },
+        "fits_build_volume": {
+          "ok": true,
+          "detail": "104.9x41.5x7.4 mm <= 250x250x250 mm"
+        },
+        "min_wall_thickness": {
+          "ok": true,
+          "detail": "2.40 mm >= 1.60 mm (FDM_PETG_CF)"
+        },
+        "overhang_angle": {
+          "ok": true,
+          "detail": "25.0 deg <= 50.0 deg (FDM_PETG_CF)"
+        }
+      },
+      "stl_file": "samples/gaitlite-w1-daily-wearable/cad/print_3dp/LW_Buckle_Strap_Kit_Z0.stl",
+      "threemf_file": "samples/gaitlite-w1-daily-wearable/cad/print_3dp/LW_Buckle_Strap_Kit_Z0.3mf",
+      "plate_center_xy_mm": [
+        125.0,
+        212.0
+      ]
+    }
+  ]
+}

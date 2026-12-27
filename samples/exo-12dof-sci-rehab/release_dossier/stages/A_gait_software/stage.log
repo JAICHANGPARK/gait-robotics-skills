@@ -1,0 +1,10 @@
+{
+  "disorder": "complete_sci",
+  "terrain": "level_walk",
+  "ctrl_name": "CompleteSci",
+  "out_dir": "./samples/exo-12dof-sci-rehab/release_dossier/stages/A_gait_software",
+  "included_ros2": true,
+  "included_12dof_controller": true,
+  "included_multi_terrain": true,
+  "ros2_files": 15
+}

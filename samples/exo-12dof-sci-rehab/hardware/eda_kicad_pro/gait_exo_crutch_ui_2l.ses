@@ -1,0 +1,167 @@
+(session gait_exo_crutch_ui_2l
+  (base_design gait_exo_crutch_ui_2l)
+  (placement
+    (resolution um 10)
+    (component "D_SOD-123"
+      (place D1 140000 -150000 front 0)
+      (place D2 280000 -150000 front 0)
+    )
+    (component SW_SPST_CK_RS282G05A3
+      (place SW2 280000 -85000 front 0)
+      (place SW1 140000 -85000 front 0)
+    )
+    (component MountingHole_2.7mm_M2.5_Pad_TopBottom
+      (place H2 390000 -30000 front 0)
+      (place H4 390000 -210000 front 0)
+      (place H3 30000 -210000 front 0)
+      (place H1 30000 -30000 front 0)
+    )
+    (component R_0402_1005Metric
+      (place R2 235000 -130000 front 0)
+      (place R1 185000 -130000 front 0)
+    )
+    (component "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal"
+      (place J_UI 210000 -205000 front 180)
+    )
+  )
+  (was_is
+  )
+  (routes 
+    (resolution um 10)
+    (parser
+      (host_cad "KiCad's Pcbnew")
+      (host_version 10.0.9)
+    )
+    (library_out 
+      (padstack "Via[0-1]_600:300_um"
+        (shape
+          (circle F.Cu 6000 0 0)
+        )
+        (shape
+          (circle B.Cu 6000 0 0)
+        )
+        (attach off)
+      )
+      (padstack "Via[0-1]_600:300_um"
+        (shape
+          (circle F.Cu 6000 0 0)
+        )
+        (shape
+          (circle B.Cu 6000 0 0)
+        )
+        (attach off)
+      )
+    )
+    (network_out 
+      (net BTN_MODE
+        (wire
+          (path F.Cu 2000
+            123500 -123466
+            123500 -150000
+          )
+        )
+        (wire
+          (path F.Cu 2000
+            101000 -95517
+            123500 -118017
+            123500 -123466
+          )
+        )
+        (wire
+          (path F.Cu 2000
+            123500 -123466
+            183566 -123466
+            190100 -130000
+          )
+        )
+        (wire
+          (path F.Cu 2000
+            190100 -130000
+            203750 -143650
+            203750 -223500
+          )
+        )
+        (wire
+          (path F.Cu 2000
+            101000 -85000
+            101000 -95517
+          )
+        )
+      )
+      (net BTN_STOP
+        (wire
+          (path F.Cu 2000
+            240100 -130000
+            241553 -131453
+            241553 -169166
+          )
+        )
+        (wire
+          (path F.Cu 2000
+            186321 -169690
+            186321 -218571
+            191250 -223500
+          )
+        )
+        (via "Via[0-1]_600:300_um" 186321 -169690
+        )
+        (wire
+          (path B.Cu 2000
+            241553 -169166
+            186845 -169166
+            186321 -169690
+          )
+        )
+        (via "Via[0-1]_600:300_um" 241553 -169166
+        )
+        (wire
+          (path F.Cu 2000
+            240100 -130000
+            240100 -124246
+            241000 -123346
+          )
+        )
+        (wire
+          (path F.Cu 2000
+            241000 -123346
+            242951 -123346
+            263500 -143895
+            263500 -150000
+          )
+        )
+        (wire
+          (path F.Cu 2000
+            241000 -123346
+            241000 -95517
+          )
+        )
+        (wire
+          (path F.Cu 2000
+            241000 -85000
+            241000 -95517
+          )
+        )
+      )
+      (net 3V3_DIG
+        (wire
+          (path F.Cu 2000
+            228750 -223500
+            228750 -226305
+            220038 -235017
+            200179 -235017
+            197500 -232338
+            197500 -147600
+            179900 -130000
+          )
+        )
+        (wire
+          (path F.Cu 2000
+            228750 -223500
+            229900 -222350
+            229900 -130000
+          )
+        )
+      )
+    )
+  )
+)

@@ -1,0 +1,24 @@
+{
+  "prototype_100kg_sci": {
+    "total_gates": 16,
+    "pass_count": 2,
+    "partial_count": 6,
+    "fail_count": 8,
+    "readiness_score_pct": 31.2,
+    "open_critical_gaps": 8,
+    "open_major_gaps": 6,
+    "open_minor_gaps": 0,
+    "submission_ready": false
+  },
+  "cert_ready_submission_candidate": {
+    "total_gates": 16,
+    "pass_count": 16,
+    "partial_count": 0,
+    "fail_count": 0,
+    "readiness_score_pct": 100.0,
+    "open_critical_gaps": 0,
+    "open_major_gaps": 0,
+    "open_minor_gaps": 0,
+    "submission_ready": true
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "summary": {
+    "major_modules": 7,
+    "unique_part_numbers": 160,
+    "total_physical_part_instances": 1993,
+    "total_iso_fastener_and_hardware_instances": 1012,
+    "total_assembly_mass_kg": 35.3,
+    "rom_hard_stop_pins": 24,
+    "raw_cfrp_al_galvanic_delta_v_sce": 1.0,
+    "mitigated_cfrp_al_galvanic_risk": "ISOLATED_WITH_G10_GFRP_BARRIER"
+  },
+  "module_totals": {
+    "ASM-100": {
+      "unique_lines": 41,
+      "total_parts": 219,
+      "mass_kg": 7.658
+    },
+    "ASM-200A": {
+      "unique_lines": 45,
+      "total_parts": 1098,
+      "mass_kg": 14.664
+    },
+    "ASM-200B": {
+      "unique_lines": 16,
+      "total_parts": 246,
+      "mass_kg": 6.055
+    },
+    "ASM-300": {
+      "unique_lines": 21,
+      "total_parts": 106,
+      "mass_kg": 2.348
+    },
+    "ASM-400": {
+      "unique_lines": 17,
+      "total_parts": 84,
+      "mass_kg": 1.821
+    },
+    "ASM-500": {
+      "unique_lines": 11,
+      "total_parts": 82,
+      "mass_kg": 1.335
+    },
+    "ASM-600": {
+      "unique_lines": 9,
+      "total_parts": 158,
+      "mass_kg": 1.417
+    }
+  },
+  "checks": {
+    "total_parts_ge_1000": true,
+    "all_6_modules_present": true,
+    "all_fastener_joints_ok": true,
+    "all_mating_interfaces_ok": true,
+    "galvanic_cfrp_al_isolated_ok": true,
+    "ul94_v0_shells_ok": true,
+    "iso10993_skin_liners_ok": true,
+    "iec80601_rom_hard_stops_ok": true,
+    "ble6_rf_window_ok": true
+  },
+  "all_checks_ok": true
+}

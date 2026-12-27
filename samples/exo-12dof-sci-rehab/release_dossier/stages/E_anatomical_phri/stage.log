@@ -1,0 +1,87 @@
+{
+  "audit": {
+    "passed": true,
+    "counts": {
+      "bodies": 20,
+      "joints": 25,
+      "spatial_tendons": 18,
+      "hill_muscles": 18,
+      "mtp_joints": 2,
+      "icr_sliders": 2,
+      "elbow_joints": 2,
+      "cuff_welds": 4
+    },
+    "checks": {
+      "has_18_spatial_tendons": true,
+      "has_18_hill_muscles": true,
+      "has_2_mtp_toe_joints": true,
+      "has_2_knee_icr_sliders": true,
+      "has_multisegment_spine": true,
+      "has_2_elbow_joints": true,
+      "has_4_soft_tissue_cuff_welds": true
+    },
+    "failed_checks": []
+  },
+  "riener_edrich_sample_nm": {
+    "hip_passive_nm": -2.44,
+    "knee_passive_nm": -14.728,
+    "ankle_passive_nm": -7.452
+  },
+  "knee_icr_drift_at_69deg_mm": {
+    "dx_mm": -13.049,
+    "dz_mm": -2.869,
+    "total_mm": 13.36
+  },
+  "mas3_knee_torque_at_1p8_rad_s_nm": -34.7,
+  "phri_rigid_bad": {
+    "skin_pressure_kpa": 26.84,
+    "f_shear_n": 95.0,
+    "slip_mm": 18.0,
+    "yandell_eff_pct": 59.0,
+    "passed": false,
+    "checks": {
+      "pressure_cyclic_ok": false,
+      "pressure_peak_ok": true,
+      "slip_ok": false,
+      "shear_ok": false,
+      "yandell_eff_ok": false
+    },
+    "failed_checks": [
+      "pressure_cyclic_ok",
+      "slip_ok",
+      "shear_ok",
+      "yandell_eff_ok"
+    ]
+  },
+  "phri_icr_slider_good": {
+    "skin_pressure_kpa": 15.02,
+    "f_shear_n": 22.0,
+    "slip_mm": 4.8,
+    "yandell_eff_pct": 79.0,
+    "passed": true,
+    "checks": {
+      "pressure_cyclic_ok": true,
+      "pressure_peak_ok": true,
+      "slip_ok": true,
+      "shear_ok": true,
+      "yandell_eff_ok": true
+    },
+    "failed_checks": []
+  },
+  "clothed_phri_good": {
+    "k_eq_n_mm": 4.271,
+    "skin_pressure_kpa": 10.41,
+    "shear_traction_kpa": 1.18,
+    "garment_slip_mm": 9.37,
+    "yandell_eff_pct": 79.0,
+    "passed": true,
+    "checks": {
+      "pressure_cyclic_ok": true,
+      "pressure_peak_ok": true,
+      "garment_slip_ok": true,
+      "shear_traction_ok": true,
+      "yandell_eff_ok": true
+    },
+    "failed_checks": []
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "CANFD @ 0.45 m",
+  "protocol": "canfd",
+  "length_m": 0.45,
+  "bitrate_bps": 5000000,
+  "c_total_pf": 81.5,
+  "t_rise_ns": 35.0,
+  "t_prop_ns": 2.27,
+  "l_crit_m": 1.154,
+  "reflection_gamma": 0.0,
+  "dv_gnd_v": 0.2,
+  "noise_margin_v": 11.8,
+  "eye_opening_pct": 96.0,
+  "status": "PASS",
+  "issues": [],
+  "notes": [
+    "Consider split termination (60.4 Ω + 60.4 Ω + 4.7 nF) for lower EMI"
+  ],
+  "recommendation": "CAN-FD 120 Ω PUR STP + ACM2012 CMC + PESD2CAN ESD + split 60.4+60.4 Ω + 4.7 nF"
+}

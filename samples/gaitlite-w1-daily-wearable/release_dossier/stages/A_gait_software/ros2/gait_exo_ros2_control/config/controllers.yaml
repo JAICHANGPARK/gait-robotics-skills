@@ -1,0 +1,54 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    gait_active_controller:
+      type: gait_exo_ros2_control/GaitActiveController
+
+gait_active_controller:
+  ros__parameters:
+    mode: "incomplete_qdd"
+    bus_type: "can_fd_dual"
+    fallback_policy: "compliant_release"
+    joints:
+      - left_hip_pitch
+      - left_knee_pitch
+      - left_ankle_pitch
+      - right_hip_pitch
+      - right_knee_pitch
+      - right_ankle_pitch
+    kp_base: 22.0
+    kd_base: 2.4
+    safe_damping: 2.2
+    max_torque_nm:
+      left_hip_pitch: 35.0
+      left_knee_pitch: 30.0
+      left_ankle_pitch: 25.0
+      right_hip_pitch: 35.0
+      right_knee_pitch: 30.0
+      right_ankle_pitch: 25.0
+    rom_min_rad:
+      left_hip_pitch: -0.45
+      left_knee_pitch: -0.05
+      left_ankle_pitch: -0.5
+      right_hip_pitch: -0.45
+      right_knee_pitch: -0.05
+      right_ankle_pitch: -0.5
+    rom_max_rad:
+      left_hip_pitch: 1.2
+      left_knee_pitch: 1.65
+      left_ankle_pitch: 0.4
+      right_hip_pitch: 1.2
+      right_knee_pitch: 1.65
+      right_ankle_pitch: 0.4
+    anthropometry:
+      patient_mass_kg: 75.000
+      thigh_len_m: 0.4290
+      shank_len_m: 0.4310
+      foot_len_m: 0.2550
+      foot_width_m: 0.0950
+      ankle_height_m: 0.0700
+      pelvis_width_m: 0.2400

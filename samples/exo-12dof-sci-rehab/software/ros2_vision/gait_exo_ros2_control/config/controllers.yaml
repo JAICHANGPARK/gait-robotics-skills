@@ -1,0 +1,46 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    gait_active_controller:
+      type: gait_exo_ros2_control/GaitActiveController
+
+gait_active_controller:
+  ros__parameters:
+    mode: "complete_sci"
+    bus_type: "ethercat"
+    fallback_policy: "holding_brake_damped"
+    joints:
+      - left_hip_pitch
+      - left_knee_pitch
+      - left_ankle_pitch
+      - right_hip_pitch
+      - right_knee_pitch
+      - right_ankle_pitch
+    kp_base: 65.0
+    kd_base: 7.5
+    safe_damping: 5.0
+    max_torque_nm:
+      left_hip_pitch: 70.0
+      left_knee_pitch: 60.0
+      left_ankle_pitch: 60.0
+      right_hip_pitch: 70.0
+      right_knee_pitch: 60.0
+      right_ankle_pitch: 60.0
+    rom_min_rad:
+      left_hip_pitch: -0.45
+      left_knee_pitch: -0.05
+      left_ankle_pitch: -0.5
+      right_hip_pitch: -0.45
+      right_knee_pitch: -0.05
+      right_ankle_pitch: -0.5
+    rom_max_rad:
+      left_hip_pitch: 1.2
+      left_knee_pitch: 1.65
+      left_ankle_pitch: 0.4
+      right_hip_pitch: 1.2
+      right_knee_pitch: 1.65
+      right_ankle_pitch: 0.4

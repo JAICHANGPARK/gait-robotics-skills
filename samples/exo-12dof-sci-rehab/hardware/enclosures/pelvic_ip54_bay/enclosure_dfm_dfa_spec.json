@@ -1,0 +1,79 @@
+{
+  "schema": "pcb_enclosure_dfm_dfa_spec_v1",
+  "name": "Pelvic Central Backplane & 15S4P Battery IP54 Enclosure",
+  "shape": "box",
+  "material": "UL 94 V-0 PC/ABS (Injection Molded)",
+  "process": "injection_molding",
+  "ip_rating": "IP54",
+  "inner_dims": {
+    "inner_len_mm": 141.0,
+    "inner_wid_mm": 106.0,
+    "inner_z_mm": 27.5
+  },
+  "outer_dims": {
+    "outer_len_mm": 147.0,
+    "outer_wid_mm": 112.0,
+    "outer_z_mm": 33.5
+  },
+  "z_stack_mm": {
+    "bottom_wall": 3.0,
+    "standoff": 5.0,
+    "pcb_thickness": 2.0,
+    "top_components": 18.0,
+    "top_headroom": 2.5,
+    "top_wall": 3.0,
+    "total_outer_z": 33.5
+  },
+  "sealing_and_thermal": {
+    "o_ring_cord_mm": 2.0,
+    "o_ring_groove_depth_mm": 1.55,
+    "o_ring_groove_width_mm": 2.6,
+    "o_ring_squeeze_pct": 22.5,
+    "thermal_gap_pad_free_mm": 2.0,
+    "thermal_gap_pad_compressed_mm": 1.5,
+    "thermal_pad_squeeze_pct": 25.0
+  },
+  "factory_dfa": {
+    "screw_size": "M3",
+    "screw_count": 6,
+    "torque_spec_nm": 0.7,
+    "boss_od_mm": 6.5,
+    "poka_yoke_pins": [
+      {
+        "id": "PY1",
+        "x_mm": -65.0,
+        "y_mm": -47.5,
+        "d_mm": 3.0
+      },
+      {
+        "id": "PY2",
+        "x_mm": 65.0,
+        "y_mm": 39.5,
+        "d_mm": 3.0
+      }
+    ],
+    "cutouts": [
+      "XT90_BAT",
+      "ETHERCAT_M12",
+      "ESTOP_DUAL_NC",
+      "CHARGER_2XMOPP_INTERLOCK",
+      "SWD_SEALED_CAP"
+    ],
+    "est_shell_mass_g": 165.8,
+    "est_factory_assembly_time_s": 81.0
+  },
+  "checks": {
+    "pcb_xy_clearance_ok": true,
+    "bottom_standoff_ok": true,
+    "top_headroom_ok": true,
+    "wall_thickness_ok": true,
+    "draft_angle_ok": true,
+    "internal_fillet_ok": true,
+    "o_ring_squeeze_15_25_pct_ok": true,
+    "thermal_pad_squeeze_15_35_pct_ok": true,
+    "driver_tool_clearance_ok": true,
+    "single_fastener_family_ok": true,
+    "unidirectional_z_dfa_ok": true
+  },
+  "all_dfm_dfa_ok": true
+}

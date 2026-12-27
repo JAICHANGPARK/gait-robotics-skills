@@ -1,0 +1,33 @@
+{
+  "schema": "gait-robot-kicad-drc-v1",
+  "profile": "complete_sci_12dof",
+  "layers": 6,
+  "copper_weight_oz": 3.0,
+  "netclasses": {
+    "Default": {
+      "track_width_mm": 0.25,
+      "clearance_mm": 0.2,
+      "via_drill_mm": 0.3
+    },
+    "Power_Bus_Phase": {
+      "track_width_mm": 3.542,
+      "internal_track_width_mm": 9.215,
+      "use_copper_pour_or_busbar": true,
+      "clearance_mm": 0.8
+    },
+    "Diff_CANFD_120": {
+      "track_width_mm": 0.22,
+      "gap_mm": 0.18,
+      "target_ohm": 120
+    },
+    "Diff_EtherCAT_100": {
+      "track_width_mm": 0.2,
+      "gap_mm": 0.15,
+      "target_ohm": 100
+    },
+    "Patient_TypeBF_Iso": {
+      "creepage_target_mm": 4.0,
+      "milled_slot_mm": 0.0
+    }
+  }
+}

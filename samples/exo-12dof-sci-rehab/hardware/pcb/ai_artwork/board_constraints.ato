@@ -1,0 +1,18 @@
+# Auto-generated atopile starter constraints (complete_sci_12dof)
+# Layout mode: hybrid_power_locked_required
+# Pair with KiCad 9 IPC API for final placement, pours, and DRC sign-off.
+
+module GaitExoDriverBoard:
+    # Electrical operating envelope
+    v_bus_v = 48.0V
+    i_cont_a = 18.0A
+    i_peak_a = 50.0A
+    cu_weight_oz = 3.0
+    layer_count = 6
+
+    # Locked manual power/safety zones (do NOT delegate to generic autorouter)
+    max_didt_loop_mm = 6.0
+    kelvin_sense_match_mm = 0.5
+    thermal_vias_per_fet = 16
+    hardware_sto_enabled = True
+    # Non-Type-BF board: standard reinforced functional spacing

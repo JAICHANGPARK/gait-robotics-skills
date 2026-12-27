@@ -1,0 +1,66 @@
+{
+  "schema": "motor_ic_mcu_cpu_flash_plan_v1",
+  "inputs": {
+    "profile": "complete_sci_12dof",
+    "v_bus_v": 48.0,
+    "v_clamp_v": 56.0,
+    "use_gan": false,
+    "bus": "ethercat",
+    "has_vision_rl": true,
+    "prefer_native_ethercat": false
+  },
+  "recommended_driver_ic": {
+    "key": "ti_drv8353rs",
+    "name": "TI DRV8353RS",
+    "type": "3-Phase Smart Gate Driver",
+    "v_max_v": 100.0,
+    "i_source_a": 1.0,
+    "i_sink_a": 2.0,
+    "supports_gan": false,
+    "has_integrated_csa": true,
+    "interface": "SPI (configurable IDRIVE, VDS_LVL, DT)",
+    "package": "VQFN",
+    "spi_init_notes": "Set IDRIVEP/N to match Qg/trise, dead-time 150-200 ns, VDS_LVL above I_peak*Rds_hot.",
+    "datasheet_check": {
+      "ic_key": "ti_drv8353rs",
+      "name": "TI DRV8353RS",
+      "v_max_v": 100.0,
+      "v_required_1_25x_clamp_v": 70.0,
+      "voltage_ok": true,
+      "i_drive_req_a": 0.8,
+      "i_source_a": 1.0,
+      "drive_ok": true,
+      "gan_ok": true,
+      "has_integrated_csa": true,
+      "compatible": true,
+      "spi_init_notes": "Set IDRIVEP/N to match Qg/trise, dead-time 150-200 ns, VDS_LVL above I_peak*Rds_hot."
+    }
+  },
+  "recommended_motor_mcu": {
+    "key": "stm32g474",
+    "name": "STM32G474 (Cortex-M4F 170 MHz)",
+    "peripherals": "HRTIM (184 ps), CORDIC, FMAC, 5x fast ADCs, FDCAN",
+    "native_ethercat": false,
+    "toolchain": "arm-none-eabi-gcc + CMake / STM32CubeIDE",
+    "flash_commands": [
+      "STM32_Programmer_CLI -c port=SWD -w build/motor_foc.bin 0x08000000 -v -rst",
+      "openocd -f interface/stlink.cfg -f target/stm32g4x.cfg -c \"program build/motor_foc.elf verify reset exit\"",
+      "probe-rs download --chip STM32G474RETx build/motor_foc.elf"
+    ],
+    "field_ota": "Signed CAN-FD bootloader (or external LAN9252 EtherCAT FoE)"
+  },
+  "recommended_host_cpu": {
+    "key": "jetson_orin_nx",
+    "name": "NVIDIA Jetson Orin NX (16 GB)",
+    "power_w": "10-25 W",
+    "role": "Multi-cam vision + edge VLM/LLM + RL"
+  },
+  "safe_bringup_steps": [
+    "1. Unpowered short check: VBUS+<->PGND, PHASE U/V/W<->PGND, 3V3<->GND.",
+    "2. Current-limited first power-on: PSU limit 0.5-1.0 A (motor disconnected), verify rails & I_q < 150 mA.",
+    "3. Flash via SWD/JTAG, verify driver IC SPI fault register = 0, press E-Stop and confirm EN_GATE_HW drops LOW.",
+    "4. Open-loop 1-2 A d-axis align (unloaded shaft): confirm phase order, pole pairs, encoder direction & zero offset.",
+    "5. Closed-loop d-q current step (2 -> 5 -> 10 A): check scope ringing/ripple and tune IDRIVE + PI gains.",
+    "6. Thermal soak (T_skin <= 41 C, T_j <= 125 C), then lock RDP Level 2 / TI CSM debug port for FDA 524B."
+  ]
+}

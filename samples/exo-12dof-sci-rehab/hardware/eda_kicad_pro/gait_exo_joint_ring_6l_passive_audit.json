@@ -1,0 +1,37 @@
+{
+  "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_joint_ring_6l.kicad_pcb",
+  "profile": "joint_ring_6l",
+  "all_checks_ok": true,
+  "counts": {
+    "total_footprints": 106,
+    "resistors": 38,
+    "capacitors": 39,
+    "mosfets": 6,
+    "fuses": 1,
+    "ferrites": 2,
+    "tvs_esd": 2,
+    "bulk_caps": 0,
+    "switches": 0,
+    "leds": 0
+  },
+  "checks": {
+    "no_floating_ctrl_nets": true,
+    "no_single_pad_signal_nets": true,
+    "no_overvoltage_ldo_on_48v": true,
+    "has_dedicated_swd_and_boot0": true,
+    "led_series_current_limit_no_mcu_short": true,
+    "has_fuse_48v_and_tvs": true,
+    "six_mosfets_3phase": true,
+    "six_gate_resistors": true,
+    "six_gs_pulldowns": true,
+    "three_shunts_and_kelvin": true,
+    "drv_cp_vcp_vgls_caps": true,
+    "hv_buck_5v_and_enc_3v3": true,
+    "resistor_count_ge_18": true,
+    "bulk_bus_caps_ge_4": true,
+    "diff_canfd_phy_daisy_chain": true,
+    "phase_rc_snubbers_and_5v_pi_filter": true
+  },
+  "failed_checks": [],
+  "details": {}
+}

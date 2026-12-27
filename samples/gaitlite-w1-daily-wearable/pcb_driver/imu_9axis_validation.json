@@ -1,0 +1,19 @@
+{
+  "profile": "icm42688p_bmm350",
+  "name": "TDK ICM-42688-P + Bosch BMM350",
+  "is_true_9axis": true,
+  "all_checks_ok": true,
+  "issue_count": 0,
+  "issues": [],
+  "warnings": [],
+  "spec_summary": {
+    "imu": "ICM-42688-P (LGA-14, 14 pins)",
+    "mag": "BMM350 (WLCSP-9, 9 pins)",
+    "mag_vdd_range_v": [
+      1.72,
+      1.98
+    ],
+    "mag_field_shock_recovery": true,
+    "motor_keepout_mm": 18.0
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "bearing": {
+    "bearing": "THK_RU42",
+    "type": "crossed_roller",
+    "dp_mm": 42.5,
+    "fr_eq_from_moment_n": 5647.1,
+    "pc_n": 10240.6,
+    "p0_n": 6823.1,
+    "l10_mrev": 0.33,
+    "l10_hours": 300.9,
+    "static_s0": 1.22,
+    "single_bearing_moment_warning": false,
+    "ok": false
+  },
+  "selected_pair": {
+    "motor": "cubemars_ri70",
+    "driver": "custom_stm32g474_drv8353",
+    "f_sw_effective_khz": 80.0,
+    "pwm_ripple_pct": 9.2,
+    "erpm": 56000.0,
+    "gates": {
+      "no_double_driver": true,
+      "voltage_margin": true,
+      "current_margin": true,
+      "pwm_ripple_ok": true,
+      "erpm_ok": true,
+      "encoder_ok": true,
+      "bus_ok": true,
+      "clinical_sto_ok": true
+    },
+    "compatible": true,
+    "reasons": []
+  }
+}

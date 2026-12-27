@@ -1,0 +1,70 @@
+{
+  "robot": "12-DOF Clinical Exoskeleton (100 kg SCI Rehab)",
+  "boards": [
+    {
+      "name": "gait_exo_pelvic_hub_8l",
+      "pcb": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l.kicad_pcb",
+      "gerbers": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/fab_gerbers/gait_exo_pelvic_hub_8l",
+      "pos_csv": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/fab_gerbers/gait_exo_pelvic_hub_8l/gait_exo_pelvic_hub_8l_pos.csv",
+      "drc_json": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l_drc.json",
+      "erc_json": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l_erc.json",
+      "audit_json": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l_passive_audit.json",
+      "out_dir": "samples/exo-12dof-sci-rehab/hardware/fab_release/gait_exo_pelvic_hub_8l",
+      "layers": 8,
+      "copper_oz": "2oz/1ozx6/2oz",
+      "impedance_notes": "100\u03a9 EtherCAT; 120\u03a9 dual CAN-FD + RS-485; 50\u03a9 BLE 6.0; 58V medical dock (no bare 220V)"
+    },
+    {
+      "name": "gait_exo_bms_charger_4l",
+      "pcb": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_bms_charger_4l.kicad_pcb",
+      "gerbers": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/fab_gerbers/gait_exo_bms_charger_4l",
+      "pos_csv": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/fab_gerbers/gait_exo_bms_charger_4l/gait_exo_bms_charger_4l_pos.csv",
+      "drc_json": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_bms_charger_4l_drc.json",
+      "erc_json": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_bms_charger_4l_erc.json",
+      "audit_json": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_bms_charger_4l_passive_audit.json",
+      "out_dir": "samples/exo-12dof-sci-rehab/hardware/fab_release/gait_exo_bms_charger_4l",
+      "layers": 4,
+      "copper_oz": "2oz/1oz/1oz/2oz",
+      "impedance_notes": "15S2P LiFePO4 576Wh; BQ25756 58->54V/5A (BAT46W 100V); BQ76952 VC15->VC14 + 20R pre-charge"
+    },
+    {
+      "name": "gait_exo_joint_ring_6l",
+      "pcb": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_joint_ring_6l.kicad_pcb",
+      "gerbers": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/fab_gerbers/gait_exo_joint_ring_6l",
+      "pos_csv": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/fab_gerbers/gait_exo_joint_ring_6l/gait_exo_joint_ring_6l_pos.csv",
+      "drc_json": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_joint_ring_6l_drc.json",
+      "erc_json": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_joint_ring_6l_erc.json",
+      "audit_json": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_joint_ring_6l_passive_audit.json",
+      "out_dir": "samples/exo-12dof-sci-rehab/hardware/fab_release/gait_exo_joint_ring_6l",
+      "layers": 6,
+      "copper_oz": "3oz/2ozx4/3oz",
+      "impedance_notes": "Annular OD94/ID26mm; 120\u03a9 CAN-FD daisy-chain; LM5164 48->5V buck + DRV8353RS 6-FET"
+    },
+    {
+      "name": "gait_exo_foot_grf_4l",
+      "pcb": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_foot_grf_4l.kicad_pcb",
+      "gerbers": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/fab_gerbers/gait_exo_foot_grf_4l",
+      "pos_csv": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/fab_gerbers/gait_exo_foot_grf_4l/gait_exo_foot_grf_4l_pos.csv",
+      "drc_json": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_foot_grf_4l_drc.json",
+      "erc_json": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_foot_grf_4l_erc.json",
+      "audit_json": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_foot_grf_4l_passive_audit.json",
+      "out_dir": "samples/exo-12dof-sci-rehab/hardware/fab_release/gait_exo_foot_grf_4l",
+      "layers": 4,
+      "copper_oz": "1oz/1oz/1oz/1oz",
+      "impedance_notes": "24-bit ADS1256 (5VA LDO + REF5025 NR) + 4-ch load-cell Kelvin RC + 120\u03a9 CAN-FD"
+    },
+    {
+      "name": "gait_exo_crutch_ui_2l",
+      "pcb": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_crutch_ui_2l.kicad_pcb",
+      "gerbers": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/fab_gerbers/gait_exo_crutch_ui_2l",
+      "pos_csv": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/fab_gerbers/gait_exo_crutch_ui_2l/gait_exo_crutch_ui_2l_pos.csv",
+      "drc_json": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_crutch_ui_2l_drc.json",
+      "erc_json": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_crutch_ui_2l_erc.json",
+      "audit_json": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_crutch_ui_2l_passive_audit.json",
+      "out_dir": "samples/exo-12dof-sci-rehab/hardware/fab_release/gait_exo_crutch_ui_2l",
+      "layers": 2,
+      "copper_oz": "1oz/1oz",
+      "impedance_notes": "120\u03a9 RS-485 470\u03a9 fail-safe bias + SMAJ5.0A TVS + local 3.3V LDO"
+    }
+  ]
+}

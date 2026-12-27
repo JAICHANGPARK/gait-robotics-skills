@@ -1,0 +1,40 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+dimensions      [0 0 0 1 0 0 0];
+internalField   uniform 298.15;
+boundaryField
+{
+    fan_intake
+    {
+        type            inletOutlet;
+        inletValue      uniform 298.15;
+        value           uniform 298.15;
+    }
+    exhaust_louver_35deg
+    {
+        type            inletOutlet;
+        inletValue      uniform 298.15;
+        value           uniform 298.15;
+    }
+    air_to_heatsink
+    {
+        type            compressible::turbulentTemperatureCoupledBaffleMixed;
+        Tnbr            T;
+        kappaMethod     fluidThermo;
+        value           uniform 298.15;
+    }
+    shroud_walls
+    {
+        type            externalWallHeatFluxTemperature;
+        mode            coefficient;
+        h               uniform 14.0;
+        Ta              uniform 298.15;
+        kappaMethod     fluidThermo;
+        value           uniform 298.15;
+    }
+}

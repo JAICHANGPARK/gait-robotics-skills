@@ -1,0 +1,26 @@
+{
+  "lightweight_4dof_qdd": {
+    "num_joints": 4,
+    "total_bus_power_w": 126.0,
+    "total_copper_loss_w": 48.0,
+    "total_driver_loss_w": 14.0,
+    "max_chopper_resistor_ohm": 15.02,
+    "mosfet_t_junction_c": 48.8,
+    "surface_t_skin_c": 28.94,
+    "junction_ok": true,
+    "skin_temp_ok": true,
+    "all_ok": true
+  },
+  "complete_sci_6dof": {
+    "num_joints": 6,
+    "total_bus_power_w": 268.0,
+    "total_copper_loss_w": 48.0,
+    "total_driver_loss_w": 30.0,
+    "max_chopper_resistor_ohm": 7.73,
+    "mosfet_t_junction_c": 59.0,
+    "surface_t_skin_c": 30.62,
+    "junction_ok": true,
+    "skin_temp_ok": true,
+    "all_ok": true
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "speed_10mwt": {
+    "pre_m_s": 0.62,
+    "post_m_s": 0.75,
+    "gain_m_s": 0.13,
+    "mcid_class": "SUBSTANTIAL_MCID"
+  },
+  "robinson_si_pct": {
+    "pre": 28.57,
+    "post": 7.06,
+    "improved": true
+  },
+  "patterson_swing_ratio": {
+    "pre": 1.333,
+    "post": 1.073,
+    "improved": true
+  },
+  "mtc": {
+    "pre": {
+      "mean_cm": 1.18,
+      "risk_rate_pct": 80.0
+    },
+    "post": {
+      "mean_cm": 1.82,
+      "risk_rate_pct": 0.0
+    }
+  }
+}

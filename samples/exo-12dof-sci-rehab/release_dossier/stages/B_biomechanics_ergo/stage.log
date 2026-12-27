@@ -1,0 +1,214 @@
+{
+  "before_all_ok": false,
+  "before": {
+    "exo_thigh_cuff": {
+      "gate": "cuff_pressure_exo_thigh",
+      "contact_area_cm2": 147.8,
+      "p_cyclic_kpa": 30.0,
+      "p_peak_kpa": 45.1,
+      "checks": {
+        "cyclic_pressure_ok": false,
+        "peak_pressure_ok": false
+      },
+      "failed_checks": [
+        "cyclic_pressure_ok",
+        "peak_pressure_ok"
+      ],
+      "passed": false
+    },
+    "exo_shank_cuff": {
+      "gate": "cuff_pressure_exo_shank",
+      "contact_area_cm2": 96.5,
+      "p_cyclic_kpa": 37.4,
+      "p_peak_kpa": 57.6,
+      "checks": {
+        "cyclic_pressure_ok": false,
+        "peak_pressure_ok": false
+      },
+      "failed_checks": [
+        "cyclic_pressure_ok",
+        "peak_pressure_ok"
+      ],
+      "passed": false
+    },
+    "exo_nerve_icr": {
+      "gate": "anatomical_nerve_and_icr_alignment",
+      "peroneal_nerve_clearance_mm": 22.0,
+      "passive_knee_icr_travel_mm": 0.0,
+      "malleolus_clearance_mm": 15.0,
+      "checks": {
+        "peroneal_nerve_clearance_ok": false,
+        "passive_knee_icr_compliance_ok": false,
+        "malleolus_clearance_ok": true
+      },
+      "failed_checks": [
+        "peroneal_nerve_clearance_ok",
+        "passive_knee_icr_compliance_ok"
+      ],
+      "passed": false
+    },
+    "gaitlite_hip_fit": {
+      "gate": "anthropometry_ansur2_fit",
+      "span_mm": [
+        296.0,
+        296.0
+      ],
+      "checks": {
+        "covers_5th_percentile_ok": true,
+        "covers_95th_percentile_ok": false
+      },
+      "failed_checks": [
+        "covers_95th_percentile_ok"
+      ],
+      "passed": false
+    },
+    "gaitlite_paddle": {
+      "gate": "cuff_pressure_gaitlite_thigh",
+      "contact_area_cm2": 71.6,
+      "p_cyclic_kpa": 9.4,
+      "p_peak_kpa": 14.0,
+      "checks": {
+        "cyclic_pressure_ok": true,
+        "peak_pressure_ok": true
+      },
+      "failed_checks": [],
+      "passed": true
+    },
+    "gaitlite_ee": {
+      "gate": "electrical_patient_safety",
+      "checks": {
+        "charger_2xmopp_ok": true,
+        "hardwired_sto_ok": true,
+        "contraindication_label_ok": false
+      },
+      "failed_checks": [
+        "contraindication_label_ok"
+      ],
+      "passed": false
+    }
+  },
+  "after_all_ok": true,
+  "after": {
+    "exo_hip_fit": {
+      "gate": "anthropometry_ansur2_fit",
+      "span_mm": [
+        310.0,
+        430.0
+      ],
+      "checks": {
+        "covers_5th_percentile_ok": true,
+        "covers_95th_percentile_ok": true
+      },
+      "failed_checks": [],
+      "passed": true
+    },
+    "exo_thigh_cuff": {
+      "gate": "cuff_pressure_exo_thigh",
+      "contact_area_cm2": 259.7,
+      "p_cyclic_kpa": 17.1,
+      "p_peak_kpa": 25.7,
+      "checks": {
+        "cyclic_pressure_ok": true,
+        "peak_pressure_ok": true
+      },
+      "failed_checks": [],
+      "passed": true
+    },
+    "exo_shank_cuff": {
+      "gate": "cuff_pressure_exo_shank",
+      "contact_area_cm2": 184.7,
+      "p_cyclic_kpa": 19.5,
+      "p_peak_kpa": 30.1,
+      "checks": {
+        "cyclic_pressure_ok": true,
+        "peak_pressure_ok": true
+      },
+      "failed_checks": [],
+      "passed": true
+    },
+    "exo_nerve_icr": {
+      "gate": "anatomical_nerve_and_icr_alignment",
+      "peroneal_nerve_clearance_mm": 38.0,
+      "passive_knee_icr_travel_mm": 15.0,
+      "malleolus_clearance_mm": 16.5,
+      "checks": {
+        "peroneal_nerve_clearance_ok": true,
+        "passive_knee_icr_compliance_ok": true,
+        "malleolus_clearance_ok": true
+      },
+      "failed_checks": [],
+      "passed": true
+    },
+    "exo_physics": {
+      "gate": "physics_metabolic_and_thermal",
+      "browning_cot_penalty_pct": 117.6,
+      "max_skin_temp_c": 39.2,
+      "doffing_time_s": 24.0,
+      "checks": {
+        "skin_temp_iec60601_ok": true,
+        "emergency_doffing_ok": true,
+        "cot_penalty_ok": true
+      },
+      "failed_checks": [],
+      "passed": true
+    },
+    "exo_ee": {
+      "gate": "electrical_patient_safety",
+      "checks": {
+        "charger_2xmopp_ok": true,
+        "hardwired_sto_ok": true,
+        "contraindication_label_ok": true
+      },
+      "failed_checks": [],
+      "passed": true
+    },
+    "gaitlite_hip_fit": {
+      "gate": "anthropometry_ansur2_fit",
+      "span_mm": [
+        325.0,
+        415.0
+      ],
+      "checks": {
+        "covers_5th_percentile_ok": true,
+        "covers_95th_percentile_ok": true
+      },
+      "failed_checks": [],
+      "passed": true
+    },
+    "gaitlite_paddle": {
+      "gate": "cuff_pressure_gaitlite_thigh",
+      "contact_area_cm2": 124.2,
+      "p_cyclic_kpa": 5.4,
+      "p_peak_kpa": 8.1,
+      "checks": {
+        "cyclic_pressure_ok": true,
+        "peak_pressure_ok": true
+      },
+      "failed_checks": [],
+      "passed": true
+    },
+    "gaitlite_physics": {
+      "gate": "physics_metabolic_and_thermal",
+      "browning_cot_penalty_pct": 4.8,
+      "max_skin_temp_c": 38.4,
+      "doffing_time_s": 38.0,
+      "checks": {
+        "skin_temp_iec60601_ok": true,
+        "emergency_doffing_ok": true,
+        "cot_penalty_ok": true
+      },
+      "failed_checks": [],
+      "passed": true
+    },
+    "gaitlite_ee": {
+      "gate": "electrical_patient_safety",
+      "checks": {
+        "charger_2xmopp_ok": true,
+        "hardwired_sto_ok": true,
+        "contraindication_label_ok": true
+      },
+      "failed_checks": [],
+      "passed": true
+    }
+  }
+}

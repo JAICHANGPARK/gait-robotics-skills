@@ -1,0 +1,8 @@
+Ref,Qty,Part,Role
+U1,1,u-blox NORA-B206-10B (nRF54L15),Wireless SoC Module (Pre-certified)
+U2,1,TPS7A2033 (0.3A) / TPS62825A (2.0A),3.3V Rail (300 mA)
+C_BULK,1,22uF 10V X5R/Polymer (low ESR),TX Burst Brownout Decoupling
+"C1,C2",2,11.0pF C0G 5%,32 MHz Crystal Load Caps (if bare SoC)
+"C3,C4",2,13.0pF C0G 5%,32.768 kHz RTC Load Caps
+MATCH,3,C-L-C 0402 RF Pi-Match (DNP/Tune),50 ohm Antenna Tuning
+D_ESD,2,USBLC6-2SC6 / PESD5V0,USB/SWD/Button ESD Protection

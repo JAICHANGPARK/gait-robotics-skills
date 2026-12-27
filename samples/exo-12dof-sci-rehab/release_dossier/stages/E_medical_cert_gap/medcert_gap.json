@@ -1,0 +1,595 @@
+{
+  "prototype_100kg_sci": {
+    "schema": "gait_robot_medical_cert_gap_audit_v1",
+    "disclaimer": "Engineering design-gap audit only. Does NOT certify any device, does NOT constitute legal/regulatory advice, and does NOT replace licensed RA specialists, accredited labs, IRB/ethics review, or MFDS / US FDA / EU Notified Body conformity assessment.",
+    "audit_context": {
+      "markets": "all",
+      "use_setting": "hospital_rehab",
+      "impairment": "complete_sci",
+      "discovered_artifacts": {}
+    },
+    "summary": {
+      "total_gates": 16,
+      "pass_count": 2,
+      "partial_count": 6,
+      "fail_count": 8,
+      "readiness_score_pct": 31.2,
+      "open_critical_gaps": 8,
+      "open_major_gaps": 6,
+      "open_minor_gaps": 0,
+      "submission_ready": false
+    },
+    "gates": [
+      {
+        "gate_id": "ELEC_SELV_AND_2XMOPP",
+        "domain": "Electrical Safety",
+        "standard_clause": "IEC 60601-1 (SELV & 2xMOPP)",
+        "status": "PARTIAL",
+        "severity": "CRITICAL",
+        "observed_evidence": "Design specifies v_bus=48.0 V SELV and 2xMOPP charger (2xMOPP medical-grade isolated charger), but accredited dielectric/leakage test & physical interlock evidence are missing.",
+        "gap_description": "Design spec meets SELV/2xMOPP intent, but lacks accredited IEC 60601-1 lab test report (4 kVAC dielectric, < 100 uA patient leakage) and verified charging motion-disable interlock.",
+        "required_design_modifications": [
+          "Verify hardware motion-disable interlock physically cuts STO/motor enable whenever charger plug is inserted.",
+          "Specify medical-grade 2xMOPP external AC charger (IEC 60601-1 certified) and >= 4 mm creepage + milled slot if adding conductive sEMG applied parts.",
+          "Run accredited IEC 60601-1 dielectric & patient leakage tests (NC < 100 uA, SFC < 500 uA)."
+        ]
+      },
+      {
+        "gate_id": "THERMAL_SKIN_LIMIT",
+        "domain": "Thermal Safety",
+        "standard_clause": "IEC 60601-1 Clause 11.1 Table 24",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "observed_evidence": "Max applied-part skin temp = 40.67 C in 'high_ambient_35c_walk' (<= 41.0 C ideal limit).",
+        "gap_description": "Simulation passes <= 41.0 C across all scenarios; confirm on physical hardware thermocouple test during IEC 60601-1 lab run.",
+        "required_design_modifications": []
+      },
+      {
+        "gate_id": "BATTERY_AND_IP_SAFETY",
+        "domain": "Battery & Enclosure",
+        "standard_clause": "IEC 62133-2 / UN 38.3 / UL 94 V-0 / IEC 60529",
+        "status": "PARTIAL",
+        "severity": "MAJOR",
+        "observed_evidence": "Design specifies IEC 62133-2 + Smart BMS and IP54, but certified pack reports (IEC 62133-2 / UN 38.3) and UL 94 V-0 enclosure rating are not attached.",
+        "gap_description": "Battery safety standard and IP rating are defined in design spec, but physical cell/pack certificates and flame-retardancy compliance are unverified.",
+        "required_design_modifications": [
+          "Procure or certify battery cells & pack to IEC 62133-2 plus UN 38.3 transport test.",
+          "Specify UL 94 V-0 flame-retardant PC/ABS or composite battery/driver enclosure (FDA Special Control #4).",
+          "Perform IEC 60529 IP54 dust/sweat/splash ingress test on production-equivalent gaskets."
+        ]
+      },
+      {
+        "gate_id": "CONFIG_BOM_CONSISTENCY",
+        "domain": "Configuration Control",
+        "standard_clause": "ISO 13485 Clause 7.3.8 (Design Transfer)",
+        "status": "FAIL",
+        "severity": "CRITICAL",
+        "observed_evidence": "Battery pack config mismatch: electrical_system_spec=15S2P vs fullstack_codesign_report=15S4P",
+        "gap_description": "Cross-document hardware specification mismatch detected! Regulatory submissions (STED / 510(k) / EU MDR Technical File) will be rejected or placed on hold if BOM/electrical specs disagree across files.",
+        "required_design_modifications": [
+          "Freeze a single canonical Design Master BOM and reconcile battery pack configuration (e.g., standardize on 15S4P for 100 kg stair-climb margin or re-verify 15S2P runtime/C-rate).",
+          "Re-generate PCB, electrical harness, mass budget, CAD, and thermal reports from that single frozen configuration before lab testing."
+        ]
+      },
+      {
+        "gate_id": "EMC_ACCREDITED_LAB",
+        "domain": "EMC Safety",
+        "standard_clause": "IEC 60601-1-2 Ed 4.1 (Class A)",
+        "status": "FAIL",
+        "severity": "CRITICAL",
+        "observed_evidence": "No accredited IEC 60601-1-2 EMC lab test report found (12x BLDC inverters + compute/vision electronics create high radiated EMI risk).",
+        "gap_description": "Missing CISPR 11 Class A emissions, ESD (+/-8/15 kV), and radiated RF immunity lab test evidence.",
+        "required_design_modifications": [
+          "Add common-mode chokes on 48 V DC bus & EtherCAT/CAN-FD lines, TVS ESD protection on all external ports, and solid 4/6-layer GND reference planes.",
+          "Use shielded twisted-pair cables with 3-zone harness segregation (PWM/power vs digital vs analog).",
+          "Run pre-compliance CISPR 11 Class A scan before scheduling accredited IEC 60601-1-2 Ed 4.1 lab testing."
+        ]
+      },
+      {
+        "gate_id": "MECH_HARDSTOP_FATIGUE_EGRESS",
+        "domain": "Mechanical Safety",
+        "standard_clause": "IEC 80601-2-78 / EU Machinery Reg Art 1(6)",
+        "status": "FAIL",
+        "severity": "CRITICAL",
+        "observed_evidence": "Rated mass=100.0 kg; fatigue cycles_completed=0; hard_stops=False; manual_egress_s=None.",
+        "gap_description": "Missing 10^6-cycle structural fatigue validation, verified mechanical hard ROM stops, pinch/shear guards, and timed power-off manual patient egress (<= 30 s).",
+        "required_design_modifications": [
+          "Execute B-Rep nonlinear + cyclic fatigue FEA and bench durability (>= 1,000,000 cycles) for 100.0 kg mass + stair-climb shock factor.",
+          "Install independent mechanical hard ROM stops sized >= 2.0x actuator stall torque plus pinch/shear covers over rotating joints/linkages.",
+          "Add tool-free quick-release buckles and verify unpowered patient egress time < 30 s (rehab) / < 60 s (daily wear)."
+        ]
+      },
+      {
+        "gate_id": "BIOCOMPATIBILITY_ISO10993",
+        "domain": "Biocompatibility",
+        "standard_clause": "ISO 10993-1 / -5 / -10 / -23 (Intact Skin)",
+        "status": "FAIL",
+        "severity": "CRITICAL",
+        "observed_evidence": "No biocompatibility_iso10993.json evidence found for skin-contacting cuffs, straps, liners, or adhesives.",
+        "gap_description": "FDA Special Control #1, MFDS STED, and EU MDR GSPR require intact-skin biological evaluation for all prolonged/long-term wearable interface materials.",
+        "required_design_modifications": [
+          "Replace consumer foam/neoprene/Velcro glues with medical-grade platinum-cured silicone, USP Class VI TPU, or ISO 10993-backed breathable textiles.",
+          "Compile Biological Evaluation Plan (ISO 10993-1) + chemical screen (ISO 10993-18) and pass Cytotoxicity (-5), Sensitization (-10), and RhE Irritation (-23)."
+        ]
+      },
+      {
+        "gate_id": "LAYER0_DETERMINISTIC_SAFETY",
+        "domain": "Essential Performance",
+        "standard_clause": "IEC 80601-2-78 (Stop-and-Hold / ROM / E-Stop)",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "observed_evidence": "MuJoCo 3D 4/4 scenarios PASS, HIL gate PASS, RL HOCBF stress suite PASS.",
+        "gap_description": "Simulation & logic-level gates pass; confirm with physical dynamometer HIL bench prior to clinical trial.",
+        "required_design_modifications": []
+      },
+      {
+        "gate_id": "SW_LIFECYCLE_IEC62304",
+        "domain": "Software Lifecycle",
+        "standard_clause": "IEC 62304 (Class C)",
+        "status": "PARTIAL",
+        "severity": "CRITICAL",
+        "observed_evidence": "ros2_cpp20_compile_ok=True; iec62304_traceability.json=missing.",
+        "gap_description": "Missing formal IEC 62304 Class C lifecycle documentation (SDP, bidirectional SRS->SDS->Test traceability, SOUP risk evaluation for ROS 2/Linux/Jetson/ONNX, and MISRA-C/CERT C++ static analysis).",
+        "required_design_modifications": [
+          "Create IEC 62304 Class C Software Development Plan (SDP) and bidirectional SRS->SDS->Unit/Integration/System test traceability matrix.",
+          "Pin exact versions & document known anomalies for all SOUP (ROS 2, Linux kernel, JetPack/CUDA, TensorRT/ONNX, FreeRTOS).",
+          "Run MISRA-C:2012 (C99 firmware) / CERT C++ (C++20) static analysis and enforce zero heap allocation in Layer 0 1 kHz loop."
+        ]
+      },
+      {
+        "gate_id": "AI_RL_VISION_LOCK_PCCP",
+        "domain": "AI / ML Governance",
+        "standard_clause": "FDA AI/ML PCCP / IEC 62304",
+        "status": "PARTIAL",
+        "severity": "MAJOR",
+        "observed_evidence": "privacy_ok=True, rl_shield_ok=True, llm_guardrail=True, weights_sha256_locked=False, ood_validation=False.",
+        "gap_description": "Runtime safety guardrails (HOCBF/privacy/LLM blocks) are designed, but formal regulatory AI/ML freeze artifacts (SHA-256 weight lock, demographic/OOD test report, FDA PCCP) are missing.",
+        "required_design_modifications": [
+          "Lock/freeze all deployed RL and vision model weights with cryptographic SHA-256 checksums inside the DHF (zero online learning during human wear).",
+          "Document training/validation dataset demographics and OOD stress tests (glare, glass stairs, occlusion, low light, sensor dropout fallback).",
+          "Draft an FDA Predetermined Change Control Plan (PCCP) if post-market model updates are planned."
+        ]
+      },
+      {
+        "gate_id": "CYBERSECURITY_524B_SBOM",
+        "domain": "Cybersecurity",
+        "standard_clause": "FDA Section 524B / IEC 81001-5-1",
+        "status": "FAIL",
+        "severity": "CRITICAL",
+        "observed_evidence": "sbom_present=False, cybersecurity_524b.json=missing.",
+        "gap_description": "Under FDORA Section 524B, any software-enabled exoskeleton is a 'cyber device' — omitting SBOM & SPDF triggers automatic FDA Refuse-to-Accept (RTA).",
+        "required_design_modifications": [
+          "Generate machine-readable CycloneDX or SPDX SBOM covering all OS, ROS 2, firmware, and open-source libraries with End-of-Life tracking.",
+          "Implement IEC 81001-5-1 SPDF: STRIDE threat model, hardware secure boot, ECDSA/Ed25519 signed OTA, disabled JTAG/SWD debug ports, and encrypted telemetry.",
+          "Run SAST/DAST scanning and independent third-party penetration testing before submission."
+        ]
+      },
+      {
+        "gate_id": "RISK_MGMT_ISO14971",
+        "domain": "Risk Management",
+        "standard_clause": "ISO 14971:2019",
+        "status": "PARTIAL",
+        "severity": "MAJOR",
+        "observed_evidence": "Starter FMEA has only 4 hazards (all_acceptable=True).",
+        "gap_description": "Starter FMEA is insufficient for medical certification; complete-SCI exoskeleton RMF must cover >= 12–20 device- and clinic-specific hazards.",
+        "required_design_modifications": [
+          "Expand ISO 14971 RMF to >= 12–20 hazards including: osteoporotic fragility fracture, insensate pressure ulcer, low-temp burn, stair fall, crutch slip, involuntary mode switch, spasticity fight, battery thermal runaway, EMI false trigger, pinch/shear, power-loss collapse, and cyber hijack.",
+          "Trace every residual risk control to objective verification evidence and sign off overall residual risk benefit-risk analysis."
+        ]
+      },
+      {
+        "gate_id": "USABILITY_IEC62366",
+        "domain": "Usability & Human Factors",
+        "standard_clause": "IEC 62366-1 / IEC 80601-2-78 AMD1:2024",
+        "status": "FAIL",
+        "severity": "MAJOR",
+        "observed_evidence": "summative_n_per_group=0, multimodal_situation_awareness=False.",
+        "gap_description": "Missing AMD1:2024 situation-awareness verification and IEC 62366-1 summative human-factors validation (n >= 15 per user group).",
+        "required_design_modifications": [
+          "Add distinct visual (LED/screen) + audio + haptic alerts for gait mode, stair confirmation, vision fallback, low battery, and faults.",
+          "Conduct uFMEA and formative + summative usability study (n >= 15 per group: PT clinicians, patients, caregivers) covering donning, emergency doffing, and stair confirmation."
+        ]
+      },
+      {
+        "gate_id": "QMS_ISO13485_KGMP",
+        "domain": "Quality Management System",
+        "standard_clause": "ISO 13485:2016 / KGMP / FDA QMSR",
+        "status": "FAIL",
+        "severity": "CRITICAL",
+        "observed_evidence": "No qms_iso13485.json certificate or compiled DHF/STED/GSPR dossier found.",
+        "gap_description": "Commercial medical device submissions require certified QMS (KGMP in Korea, FDA QMSR / 21 CFR 820 in US, ISO 13485 + PRRC in EU).",
+        "required_design_modifications": [
+          "Establish ISO 13485:2016 QMS (document control, design reviews, CAPA, supplier qualification) or partner with an ISO 13485 / KGMP-certified contract manufacturer.",
+          "Compile formal DHF / STED (MFDS) / eSTAR 510(k) (FDA) / Annex II-III GSPR Technical File (EU MDR)."
+        ]
+      },
+      {
+        "gate_id": "IFU_LABELING_UDI",
+        "domain": "Labeling & IFU",
+        "standard_clause": "FDA 21 CFR 801 / EU MDR GSPR §23 / MFDS IFU",
+        "status": "FAIL",
+        "severity": "MAJOR",
+        "observed_evidence": "No controlled ifu_labeling.json found.",
+        "gap_description": "Missing mandatory clinical contraindications (DEXA bone mineral density against osteoporotic fractures, spasticity limit), supervision claims, cleaning instructions, and UDI.",
+        "required_design_modifications": [
+          "Author controlled IFU specifying DEXA BMD exclusion threshold, Modified Ashworth Scale limit, mass/height/limb envelope, skin-check schedule, and clinic vs home supervision level.",
+          "Validate cleaning/disinfection instructions for reusable cuffs/liners and assign UDI / Basic UDI-DI barcode labels."
+        ]
+      },
+      {
+        "gate_id": "CLINICAL_EVIDENCE_IND",
+        "domain": "Clinical Evidence",
+        "standard_clause": "ISO 14155 / MFDS IND / FDA IDE / EU MDR CER",
+        "status": "PARTIAL",
+        "severity": "MAJOR",
+        "observed_evidence": "clinical_mcid_demo=present; clinical_protocol.json=missing.",
+        "gap_description": "Preliminary MCID analytics exist, but no formal ISO 14155 / MFDS IND / FDA IDE clinical protocol or EU MDR CER is attached.",
+        "required_design_modifications": [
+          "Draft clinical investigation protocol (ISO 14155 GCP) with inclusion/exclusion criteria, safety stopping rules, primary endpoints (10MWT, 6MWT, FAC, TUG, WISCI II), and AE tracking (falls, skin injury, fractures).",
+          "Obtain IRB approval + MFDS IND (for Class 3 SCI robot) or FDA IDE (if Significant Risk) / EU MDR competent authority clearance before enrolling patients."
+        ]
+      }
+    ],
+    "prioritized_remediation_plan": [
+      {
+        "priority_rank": 1,
+        "gate_id": "BIOCOMPATIBILITY_ISO10993",
+        "severity": "CRITICAL",
+        "status": "FAIL",
+        "domain": "Biocompatibility",
+        "standard_clause": "ISO 10993-1 / -5 / -10 / -23 (Intact Skin)",
+        "exact_design_changes": [
+          "Replace consumer foam/neoprene/Velcro glues with medical-grade platinum-cured silicone, USP Class VI TPU, or ISO 10993-backed breathable textiles.",
+          "Compile Biological Evaluation Plan (ISO 10993-1) + chemical screen (ISO 10993-18) and pass Cytotoxicity (-5), Sensitization (-10), and RhE Irritation (-23)."
+        ]
+      },
+      {
+        "priority_rank": 2,
+        "gate_id": "CONFIG_BOM_CONSISTENCY",
+        "severity": "CRITICAL",
+        "status": "FAIL",
+        "domain": "Configuration Control",
+        "standard_clause": "ISO 13485 Clause 7.3.8 (Design Transfer)",
+        "exact_design_changes": [
+          "Freeze a single canonical Design Master BOM and reconcile battery pack configuration (e.g., standardize on 15S4P for 100 kg stair-climb margin or re-verify 15S2P runtime/C-rate).",
+          "Re-generate PCB, electrical harness, mass budget, CAD, and thermal reports from that single frozen configuration before lab testing."
+        ]
+      },
+      {
+        "priority_rank": 3,
+        "gate_id": "CYBERSECURITY_524B_SBOM",
+        "severity": "CRITICAL",
+        "status": "FAIL",
+        "domain": "Cybersecurity",
+        "standard_clause": "FDA Section 524B / IEC 81001-5-1",
+        "exact_design_changes": [
+          "Generate machine-readable CycloneDX or SPDX SBOM covering all OS, ROS 2, firmware, and open-source libraries with End-of-Life tracking.",
+          "Implement IEC 81001-5-1 SPDF: STRIDE threat model, hardware secure boot, ECDSA/Ed25519 signed OTA, disabled JTAG/SWD debug ports, and encrypted telemetry.",
+          "Run SAST/DAST scanning and independent third-party penetration testing before submission."
+        ]
+      },
+      {
+        "priority_rank": 4,
+        "gate_id": "EMC_ACCREDITED_LAB",
+        "severity": "CRITICAL",
+        "status": "FAIL",
+        "domain": "EMC Safety",
+        "standard_clause": "IEC 60601-1-2 Ed 4.1 (Class A)",
+        "exact_design_changes": [
+          "Add common-mode chokes on 48 V DC bus & EtherCAT/CAN-FD lines, TVS ESD protection on all external ports, and solid 4/6-layer GND reference planes.",
+          "Use shielded twisted-pair cables with 3-zone harness segregation (PWM/power vs digital vs analog).",
+          "Run pre-compliance CISPR 11 Class A scan before scheduling accredited IEC 60601-1-2 Ed 4.1 lab testing."
+        ]
+      },
+      {
+        "priority_rank": 5,
+        "gate_id": "MECH_HARDSTOP_FATIGUE_EGRESS",
+        "severity": "CRITICAL",
+        "status": "FAIL",
+        "domain": "Mechanical Safety",
+        "standard_clause": "IEC 80601-2-78 / EU Machinery Reg Art 1(6)",
+        "exact_design_changes": [
+          "Execute B-Rep nonlinear + cyclic fatigue FEA and bench durability (>= 1,000,000 cycles) for 100.0 kg mass + stair-climb shock factor.",
+          "Install independent mechanical hard ROM stops sized >= 2.0x actuator stall torque plus pinch/shear covers over rotating joints/linkages.",
+          "Add tool-free quick-release buckles and verify unpowered patient egress time < 30 s (rehab) / < 60 s (daily wear)."
+        ]
+      },
+      {
+        "priority_rank": 6,
+        "gate_id": "QMS_ISO13485_KGMP",
+        "severity": "CRITICAL",
+        "status": "FAIL",
+        "domain": "Quality Management System",
+        "standard_clause": "ISO 13485:2016 / KGMP / FDA QMSR",
+        "exact_design_changes": [
+          "Establish ISO 13485:2016 QMS (document control, design reviews, CAPA, supplier qualification) or partner with an ISO 13485 / KGMP-certified contract manufacturer.",
+          "Compile formal DHF / STED (MFDS) / eSTAR 510(k) (FDA) / Annex II-III GSPR Technical File (EU MDR)."
+        ]
+      },
+      {
+        "priority_rank": 7,
+        "gate_id": "ELEC_SELV_AND_2XMOPP",
+        "severity": "CRITICAL",
+        "status": "PARTIAL",
+        "domain": "Electrical Safety",
+        "standard_clause": "IEC 60601-1 (SELV & 2xMOPP)",
+        "exact_design_changes": [
+          "Verify hardware motion-disable interlock physically cuts STO/motor enable whenever charger plug is inserted.",
+          "Specify medical-grade 2xMOPP external AC charger (IEC 60601-1 certified) and >= 4 mm creepage + milled slot if adding conductive sEMG applied parts.",
+          "Run accredited IEC 60601-1 dielectric & patient leakage tests (NC < 100 uA, SFC < 500 uA)."
+        ]
+      },
+      {
+        "priority_rank": 8,
+        "gate_id": "SW_LIFECYCLE_IEC62304",
+        "severity": "CRITICAL",
+        "status": "PARTIAL",
+        "domain": "Software Lifecycle",
+        "standard_clause": "IEC 62304 (Class C)",
+        "exact_design_changes": [
+          "Create IEC 62304 Class C Software Development Plan (SDP) and bidirectional SRS->SDS->Unit/Integration/System test traceability matrix.",
+          "Pin exact versions & document known anomalies for all SOUP (ROS 2, Linux kernel, JetPack/CUDA, TensorRT/ONNX, FreeRTOS).",
+          "Run MISRA-C:2012 (C99 firmware) / CERT C++ (C++20) static analysis and enforce zero heap allocation in Layer 0 1 kHz loop."
+        ]
+      },
+      {
+        "priority_rank": 9,
+        "gate_id": "IFU_LABELING_UDI",
+        "severity": "MAJOR",
+        "status": "FAIL",
+        "domain": "Labeling & IFU",
+        "standard_clause": "FDA 21 CFR 801 / EU MDR GSPR §23 / MFDS IFU",
+        "exact_design_changes": [
+          "Author controlled IFU specifying DEXA BMD exclusion threshold, Modified Ashworth Scale limit, mass/height/limb envelope, skin-check schedule, and clinic vs home supervision level.",
+          "Validate cleaning/disinfection instructions for reusable cuffs/liners and assign UDI / Basic UDI-DI barcode labels."
+        ]
+      },
+      {
+        "priority_rank": 10,
+        "gate_id": "USABILITY_IEC62366",
+        "severity": "MAJOR",
+        "status": "FAIL",
+        "domain": "Usability & Human Factors",
+        "standard_clause": "IEC 62366-1 / IEC 80601-2-78 AMD1:2024",
+        "exact_design_changes": [
+          "Add distinct visual (LED/screen) + audio + haptic alerts for gait mode, stair confirmation, vision fallback, low battery, and faults.",
+          "Conduct uFMEA and formative + summative usability study (n >= 15 per group: PT clinicians, patients, caregivers) covering donning, emergency doffing, and stair confirmation."
+        ]
+      },
+      {
+        "priority_rank": 11,
+        "gate_id": "AI_RL_VISION_LOCK_PCCP",
+        "severity": "MAJOR",
+        "status": "PARTIAL",
+        "domain": "AI / ML Governance",
+        "standard_clause": "FDA AI/ML PCCP / IEC 62304",
+        "exact_design_changes": [
+          "Lock/freeze all deployed RL and vision model weights with cryptographic SHA-256 checksums inside the DHF (zero online learning during human wear).",
+          "Document training/validation dataset demographics and OOD stress tests (glare, glass stairs, occlusion, low light, sensor dropout fallback).",
+          "Draft an FDA Predetermined Change Control Plan (PCCP) if post-market model updates are planned."
+        ]
+      },
+      {
+        "priority_rank": 12,
+        "gate_id": "BATTERY_AND_IP_SAFETY",
+        "severity": "MAJOR",
+        "status": "PARTIAL",
+        "domain": "Battery & Enclosure",
+        "standard_clause": "IEC 62133-2 / UN 38.3 / UL 94 V-0 / IEC 60529",
+        "exact_design_changes": [
+          "Procure or certify battery cells & pack to IEC 62133-2 plus UN 38.3 transport test.",
+          "Specify UL 94 V-0 flame-retardant PC/ABS or composite battery/driver enclosure (FDA Special Control #4).",
+          "Perform IEC 60529 IP54 dust/sweat/splash ingress test on production-equivalent gaskets."
+        ]
+      },
+      {
+        "priority_rank": 13,
+        "gate_id": "CLINICAL_EVIDENCE_IND",
+        "severity": "MAJOR",
+        "status": "PARTIAL",
+        "domain": "Clinical Evidence",
+        "standard_clause": "ISO 14155 / MFDS IND / FDA IDE / EU MDR CER",
+        "exact_design_changes": [
+          "Draft clinical investigation protocol (ISO 14155 GCP) with inclusion/exclusion criteria, safety stopping rules, primary endpoints (10MWT, 6MWT, FAC, TUG, WISCI II), and AE tracking (falls, skin injury, fractures).",
+          "Obtain IRB approval + MFDS IND (for Class 3 SCI robot) or FDA IDE (if Significant Risk) / EU MDR competent authority clearance before enrolling patients."
+        ]
+      },
+      {
+        "priority_rank": 14,
+        "gate_id": "RISK_MGMT_ISO14971",
+        "severity": "MAJOR",
+        "status": "PARTIAL",
+        "domain": "Risk Management",
+        "standard_clause": "ISO 14971:2019",
+        "exact_design_changes": [
+          "Expand ISO 14971 RMF to >= 12–20 hazards including: osteoporotic fragility fracture, insensate pressure ulcer, low-temp burn, stair fall, crutch slip, involuntary mode switch, spasticity fight, battery thermal runaway, EMI false trigger, pinch/shear, power-loss collapse, and cyber hijack.",
+          "Trace every residual risk control to objective verification evidence and sign off overall residual risk benefit-risk analysis."
+        ]
+      }
+    ]
+  },
+  "cert_ready_submission_candidate": {
+    "schema": "gait_robot_medical_cert_gap_audit_v1",
+    "disclaimer": "Engineering design-gap audit only. Does NOT certify any device, does NOT constitute legal/regulatory advice, and does NOT replace licensed RA specialists, accredited labs, IRB/ethics review, or MFDS / US FDA / EU Notified Body conformity assessment.",
+    "audit_context": {
+      "markets": "all",
+      "use_setting": "personal_home",
+      "impairment": "complete_sci",
+      "discovered_artifacts": {}
+    },
+    "summary": {
+      "total_gates": 16,
+      "pass_count": 16,
+      "partial_count": 0,
+      "fail_count": 0,
+      "readiness_score_pct": 100.0,
+      "open_critical_gaps": 0,
+      "open_major_gaps": 0,
+      "open_minor_gaps": 0,
+      "submission_ready": true
+    },
+    "gates": [
+      {
+        "gate_id": "ELEC_SELV_AND_2XMOPP",
+        "domain": "Electrical Safety",
+        "standard_clause": "IEC 60601-1 (SELV & 2xMOPP)",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "observed_evidence": "v_bus=48.0 V (< 60 V SELV), 2xMOPP charger, interlock & dielectric lab PASS.",
+        "gap_description": "None.",
+        "required_design_modifications": []
+      },
+      {
+        "gate_id": "THERMAL_SKIN_LIMIT",
+        "domain": "Thermal Safety",
+        "standard_clause": "IEC 60601-1 Clause 11.1 Table 24",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "observed_evidence": "Max applied-part skin temp = 40.67 C in 'high_ambient_35c_walk' (<= 41.0 C ideal limit).",
+        "gap_description": "Simulation passes <= 41.0 C across all scenarios; confirm on physical hardware thermocouple test during IEC 60601-1 lab run.",
+        "required_design_modifications": []
+      },
+      {
+        "gate_id": "BATTERY_AND_IP_SAFETY",
+        "domain": "Battery & Enclosure",
+        "standard_clause": "IEC 62133-2 / UN 38.3 / UL 94 V-0 / IEC 60529",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "observed_evidence": "IEC 62133-2 + UN 38.3 certified, UL 94 V-0 enclosure, IP54.",
+        "gap_description": "None.",
+        "required_design_modifications": []
+      },
+      {
+        "gate_id": "CONFIG_BOM_CONSISTENCY",
+        "domain": "Configuration Control",
+        "standard_clause": "ISO 13485 Clause 7.3.8 (Design Transfer)",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "observed_evidence": "Consistent pack configuration (15S4P).",
+        "gap_description": "None.",
+        "required_design_modifications": []
+      },
+      {
+        "gate_id": "EMC_ACCREDITED_LAB",
+        "domain": "EMC Safety",
+        "standard_clause": "IEC 60601-1-2 Ed 4.1 (Class B)",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "observed_evidence": "Accredited IEC 60601-1-2 Ed 4.1 lab report PASS (Class B).",
+        "gap_description": "None.",
+        "required_design_modifications": []
+      },
+      {
+        "gate_id": "MECH_HARDSTOP_FATIGUE_EGRESS",
+        "domain": "Mechanical Safety",
+        "standard_clause": "IEC 80601-2-78 / EU Machinery Reg Art 1(6)",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "observed_evidence": "1,200,000 cycles verified, hard ROM stops verified, manual egress=22.0 s (<= 30 s).",
+        "gap_description": "None.",
+        "required_design_modifications": []
+      },
+      {
+        "gate_id": "BIOCOMPATIBILITY_ISO10993",
+        "domain": "Biocompatibility",
+        "standard_clause": "ISO 10993-1 / -5 / -10 / -23 (Intact Skin)",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "observed_evidence": "Cytotoxicity (-5), Sensitization (-10), and Irritation (-23 RhE) verified for all skin-contacting cuffs/straps/pads.",
+        "gap_description": "None.",
+        "required_design_modifications": []
+      },
+      {
+        "gate_id": "LAYER0_DETERMINISTIC_SAFETY",
+        "domain": "Essential Performance",
+        "standard_clause": "IEC 80601-2-78 (Stop-and-Hold / ROM / E-Stop)",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "observed_evidence": "MuJoCo 3D 4/4 scenarios PASS, HIL gate PASS, RL HOCBF stress suite PASS.",
+        "gap_description": "Simulation & logic-level gates pass; confirm with physical dynamometer HIL bench prior to clinical trial.",
+        "required_design_modifications": []
+      },
+      {
+        "gate_id": "SW_LIFECYCLE_IEC62304",
+        "domain": "Software Lifecycle",
+        "standard_clause": "IEC 62304 (Class C)",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "observed_evidence": "SDP, SRS->Test traceability, SOUP inventory, and static analysis complete (Class C).",
+        "gap_description": "None.",
+        "required_design_modifications": []
+      },
+      {
+        "gate_id": "AI_RL_VISION_LOCK_PCCP",
+        "domain": "AI / ML Governance",
+        "standard_clause": "FDA AI/ML PCCP / IEC 62304",
+        "status": "PASS",
+        "severity": "MAJOR",
+        "observed_evidence": "AI/RL/vision guardrails, privacy-by-design FOV, SHA-256 frozen weights, and OOD validation complete.",
+        "gap_description": "None.",
+        "required_design_modifications": []
+      },
+      {
+        "gate_id": "CYBERSECURITY_524B_SBOM",
+        "domain": "Cybersecurity",
+        "standard_clause": "FDA Section 524B / IEC 81001-5-1",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "observed_evidence": "SBOM, STRIDE threat model, signed OTA, and independent pen-test complete.",
+        "gap_description": "None.",
+        "required_design_modifications": []
+      },
+      {
+        "gate_id": "RISK_MGMT_ISO14971",
+        "domain": "Risk Management",
+        "standard_clause": "ISO 14971:2019",
+        "status": "PASS",
+        "severity": "MAJOR",
+        "observed_evidence": "16 hazards documented and all post-mitigation residual risks acceptable.",
+        "gap_description": "None.",
+        "required_design_modifications": []
+      },
+      {
+        "gate_id": "USABILITY_IEC62366",
+        "domain": "Usability & Human Factors",
+        "standard_clause": "IEC 62366-1 / IEC 80601-2-78 AMD1:2024",
+        "status": "PASS",
+        "severity": "MAJOR",
+        "observed_evidence": "Summative usability PASS (n=15/group, multimodal situation awareness, 0 critical errors).",
+        "gap_description": "None.",
+        "required_design_modifications": []
+      },
+      {
+        "gate_id": "QMS_ISO13485_KGMP",
+        "domain": "Quality Management System",
+        "standard_clause": "ISO 13485:2016 / KGMP / FDA QMSR",
+        "status": "PASS",
+        "severity": "CRITICAL",
+        "observed_evidence": "ISO 13485 / KGMP certificate & DHF/STED/GSPR Technical File ready.",
+        "gap_description": "None.",
+        "required_design_modifications": []
+      },
+      {
+        "gate_id": "IFU_LABELING_UDI",
+        "domain": "Labeling & IFU",
+        "standard_clause": "FDA 21 CFR 801 / EU MDR GSPR §23 / MFDS IFU",
+        "status": "PASS",
+        "severity": "MAJOR",
+        "observed_evidence": "IFU includes DEXA BMD exclusion, MAS spasticity limit, supervision level, and UDI.",
+        "gap_description": "None.",
+        "required_design_modifications": []
+      },
+      {
+        "gate_id": "CLINICAL_EVIDENCE_IND",
+        "domain": "Clinical Evidence",
+        "standard_clause": "ISO 14155 / MFDS IND / FDA IDE / EU MDR CER",
+        "status": "PASS",
+        "severity": "MAJOR",
+        "observed_evidence": "Approved clinical protocol (IRB/IND/IDE) with primary endpoints and AE monitoring.",
+        "gap_description": "None.",
+        "required_design_modifications": []
+      }
+    ],
+    "prioritized_remediation_plan": []
+  }
+}

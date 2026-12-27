@@ -1,0 +1,113 @@
+{
+  "device_name_prefix": "GaitExo-lightweight_hip_qdd",
+  "bluetooth_spec": "Bluetooth 6.0 / 6.2 (LE Secure Connections + Channel Sounding, v6.2 375us intervals)",
+  "security": {
+    "pairing": "LE_Secure_Connections_MITM_NumericComparison",
+    "just_works_allowed": false,
+    "encrypted_bonding_required": true,
+    "rpa_privacy": "Bluetooth 6.1 Randomized RPA Timing",
+    "ota_signature": "ECDSA-P256 + Dual-Bank A/B Rollback (Standing-Only Interlock)"
+  },
+  "safety_policy": {
+    "layer": "Layer-2 UX Only (Zero Raw Torque Over RF)",
+    "heartbeat_timeout_ms": 1500,
+    "disconnect_fallback": "COMPLIANT_RAMP_DOWN",
+    "mode_change_requires_standing": true,
+    "assist_level_range_pct": [
+      0,
+      100
+    ]
+  },
+  "services": [
+    {
+      "name": "Battery Service",
+      "uuid": "0x180F",
+      "characteristics": [
+        {
+          "name": "Battery Level",
+          "uuid": "0x2A19",
+          "props": [
+            "read",
+            "notify"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Device Information",
+      "uuid": "0x180A",
+      "characteristics": [
+        {
+          "name": "FW Revision",
+          "uuid": "0x2A26",
+          "props": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gait Control Service",
+      "uuid": "7a400001-5b1e-4c9a-9f10-000000000001",
+      "characteristics": [
+        {
+          "name": "Mode_Cmd",
+          "uuid": "7a400002-5b1e-4c9a-9f10-000000000001",
+          "props": [
+            "write_with_response"
+          ],
+          "auth": true
+        },
+        {
+          "name": "Assist_Level_Pct",
+          "uuid": "7a400003-5b1e-4c9a-9f10-000000000001",
+          "props": [
+            "write_with_response"
+          ],
+          "auth": true
+        },
+        {
+          "name": "Heartbeat_Ping",
+          "uuid": "7a400004-5b1e-4c9a-9f10-000000000001",
+          "props": [
+            "write_without_response"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gait Telemetry Service",
+      "uuid": "7a400101-5b1e-4c9a-9f10-000000000001",
+      "characteristics": [
+        {
+          "name": "Live_Telemetry_1_5Hz",
+          "uuid": "7a400102-5b1e-4c9a-9f10-000000000001",
+          "props": [
+            "notify"
+          ]
+        },
+        {
+          "name": "Safety_Fault_Event",
+          "uuid": "7a400103-5b1e-4c9a-9f10-000000000001",
+          "props": [
+            "indicate"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Signed OTA Service",
+      "uuid": "7a400201-5b1e-4c9a-9f10-000000000001",
+      "characteristics": [
+        {
+          "name": "Signed_FW_Image",
+          "uuid": "7a400202-5b1e-4c9a-9f10-000000000001",
+          "props": [
+            "write_with_response"
+          ],
+          "auth": true
+        }
+      ]
+    }
+  ]
+}

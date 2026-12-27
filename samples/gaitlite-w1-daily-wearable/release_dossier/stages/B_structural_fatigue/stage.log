@@ -1,0 +1,325 @@
+{
+  "analysis_mode": "CLOSED_FORM_ANALYTICAL_AND_NOTCHED_FATIGUE",
+  "fea_3d_status": "PENDING_NATIVE_CALCULIX_GMSH_BINARY",
+  "pre_human_wear_gate": "REQUIRES_3D_FEA_AND_DUMMY_LOAD_TEST",
+  "before_rev4": {
+    "materials": {
+      "gate": "no_3dp_thermoplastic_load_bearing",
+      "checked_parts": 5,
+      "rejected": [],
+      "passed": true
+    },
+    "asm500_afo": {
+      "gate": "afo_lyoke_and_bolts",
+      "material": "Ti_6Al_4V",
+      "saddle_stress_mpa": 1268.4,
+      "saddle_sf_static": 0.69,
+      "mast_stress_mpa": 469.4,
+      "mast_sf_static": 1.87,
+      "clevis_stress_mpa": 863.1,
+      "clevis_sf_static": 1.02,
+      "bolt_spacing_mm": 12.0,
+      "bolt_shear_stress_mpa": 586.9,
+      "bolt_sf_shear": 1.08,
+      "checks": {
+        "saddle_static_ok": false,
+        "mast_static_ok": false,
+        "clevis_static_ok": false,
+        "bolt_spacing_ok": false,
+        "bolt_shear_ok": false
+      },
+      "failed_checks": [
+        "saddle_static_ok",
+        "mast_static_ok",
+        "clevis_static_ok",
+        "bolt_spacing_ok",
+        "bolt_shear_ok"
+      ],
+      "passed": false
+    },
+    "asm300_thigh_slider": {
+      "gate": "telescoping_slider_fatigue",
+      "material": "Al_7075_T651",
+      "peak_net_stress_mpa": 135.3,
+      "sf_static": 3.72,
+      "cyclic_notched_stress_mpa": 198.4,
+      "sf_fatigue_1e7": 0.8,
+      "euler_pcr_kn": 47.14,
+      "sf_buckling": 18.86,
+      "pin_shear_mpa": 44.2,
+      "sf_pin_shear": 15.27,
+      "bearing_stress_mpa": 65.1,
+      "sf_bearing": 7.73,
+      "checks": {
+        "static_bending_ok": true,
+        "fatigue_1e7_notched_ok": false,
+        "euler_buckling_ok": true,
+        "pin_double_shear_ok": true,
+        "hole_bearing_ok": true
+      },
+      "failed_checks": [
+        "fatigue_1e7_notched_ok"
+      ],
+      "passed": false
+    },
+    "asm400_shank_slider": {
+      "gate": "telescoping_slider_fatigue",
+      "material": "Al_7075_T651",
+      "peak_net_stress_mpa": 175.5,
+      "sf_static": 2.87,
+      "cyclic_notched_stress_mpa": 251.0,
+      "sf_fatigue_1e7": 0.63,
+      "euler_pcr_kn": 26.96,
+      "sf_buckling": 10.78,
+      "pin_shear_mpa": 44.2,
+      "sf_pin_shear": 15.27,
+      "bearing_stress_mpa": 74.4,
+      "sf_bearing": 6.76,
+      "checks": {
+        "static_bending_ok": true,
+        "fatigue_1e7_notched_ok": false,
+        "euler_buckling_ok": true,
+        "pin_double_shear_ok": true,
+        "hole_bearing_ok": true
+      },
+      "failed_checks": [
+        "fatigue_1e7_notched_ok"
+      ],
+      "passed": false
+    },
+    "asm100_pelvis": {
+      "gate": "pelvis_rail_and_arm",
+      "arm_material": "Al_7075_T651",
+      "rail_stumble_force_n": 2604.0,
+      "rail_sf_stumble": 1.51,
+      "rail_pitch_pullout_n": 1250.0,
+      "rail_sf_pitch": 3.14,
+      "arm_torsion_mpa": 64.5,
+      "arm_sf_static": 4.5,
+      "arm_sf_fatigue": 1.23,
+      "checks": {
+        "rail_stumble_c0_ok": false,
+        "rail_pitch_c0_ok": true,
+        "arm_torsion_static_ok": true,
+        "arm_torsion_fatigue_ok": false
+      },
+      "failed_checks": [
+        "rail_stumble_c0_ok",
+        "arm_torsion_fatigue_ok"
+      ],
+      "passed": false
+    },
+    "gaitlite_w1": {
+      "gate": "lightweight_lateral_impact_and_hinge",
+      "material": "Al_7075_T651",
+      "bridge_sag_mpa": 70.3,
+      "bridge_sf_sag": 7.15,
+      "bridge_bump_mpa": 343.8,
+      "bridge_sf_bump": 1.46,
+      "slider_sag_mpa": 60.5,
+      "slider_sf_sag": 8.31,
+      "slider_bump_mpa": 332.6,
+      "slider_sf_bump": 1.51,
+      "has_real_abduction_hinge": false,
+      "checks": {
+        "bridge_sag_ok": true,
+        "bridge_bump_ok": false,
+        "slider_sag_ok": true,
+        "slider_bump_ok": false,
+        "real_abduction_hinge_ok": false
+      },
+      "failed_checks": [
+        "bridge_bump_ok",
+        "slider_bump_ok",
+        "real_abduction_hinge_ok"
+      ],
+      "passed": false
+    },
+    "asymmetric_coronal": {
+      "gate": "asymmetric_coronal_lean",
+      "detent_hole_axis": "X",
+      "thigh_coronal_sf_static": 2.64,
+      "thigh_coronal_sf_fatigue": 1.13,
+      "shank_coronal_sf_static": 2.09,
+      "shank_coronal_sf_fatigue": 0.93,
+      "hip_crb_p0_kn": 13.17,
+      "hip_crb_sf_c0": 1.85,
+      "ankle_crb_p0_kn": 11.94,
+      "ankle_crb_sf_c0": 0.96,
+      "ankle_saddle_inv_sf": 1.89,
+      "ankle_clevis_inv_sf": 2.24,
+      "weight_bearing_indication_ok": true,
+      "checks": {
+        "detent_hole_neutral_axis_ok": false,
+        "thigh_coronal_static_ok": true,
+        "thigh_coronal_fatigue_ok": false,
+        "shank_coronal_static_ok": false,
+        "shank_coronal_fatigue_ok": false,
+        "hip_crb_c0_ok": false,
+        "ankle_crb_c0_ok": false,
+        "ankle_saddle_inv_ok": false,
+        "ankle_clevis_inv_ok": false,
+        "weight_bearing_indication_ok": true
+      },
+      "failed_checks": [
+        "detent_hole_neutral_axis_ok",
+        "thigh_coronal_fatigue_ok",
+        "shank_coronal_static_ok",
+        "shank_coronal_fatigue_ok",
+        "hip_crb_c0_ok",
+        "ankle_crb_c0_ok",
+        "ankle_saddle_inv_ok",
+        "ankle_clevis_inv_ok"
+      ],
+      "passed": false
+    }
+  },
+  "before_all_ok": false,
+  "after_rev5": {
+    "materials": {
+      "gate": "no_3dp_thermoplastic_load_bearing",
+      "checked_parts": 7,
+      "rejected": [],
+      "passed": true
+    },
+    "asm500_afo": {
+      "gate": "afo_lyoke_and_bolts",
+      "material": "Ti_6Al_4V",
+      "saddle_stress_mpa": 251.3,
+      "saddle_sf_static": 3.5,
+      "mast_stress_mpa": 140.9,
+      "mast_sf_static": 6.24,
+      "clevis_stress_mpa": 245.3,
+      "clevis_sf_static": 3.59,
+      "bolt_spacing_mm": 28.0,
+      "bolt_shear_stress_mpa": 177.7,
+      "bolt_sf_shear": 3.57,
+      "checks": {
+        "saddle_static_ok": true,
+        "mast_static_ok": true,
+        "clevis_static_ok": true,
+        "bolt_spacing_ok": true,
+        "bolt_shear_ok": true
+      },
+      "failed_checks": [],
+      "passed": true
+    },
+    "asm300_thigh_slider": {
+      "gate": "telescoping_slider_fatigue",
+      "material": "Ti_6Al_4V",
+      "peak_net_stress_mpa": 128.6,
+      "sf_static": 6.84,
+      "cyclic_notched_stress_mpa": 188.6,
+      "sf_fatigue_1e7": 2.39,
+      "euler_pcr_kn": 78.72,
+      "sf_buckling": 31.49,
+      "pin_shear_mpa": 44.2,
+      "sf_pin_shear": 15.27,
+      "bearing_stress_mpa": 59.5,
+      "sf_bearing": 14.78,
+      "checks": {
+        "static_bending_ok": true,
+        "fatigue_1e7_notched_ok": true,
+        "euler_buckling_ok": true,
+        "pin_double_shear_ok": true,
+        "hole_bearing_ok": true
+      },
+      "failed_checks": [],
+      "passed": true
+    },
+    "asm400_shank_slider": {
+      "gate": "telescoping_slider_fatigue",
+      "material": "Ti_6Al_4V",
+      "peak_net_stress_mpa": 155.9,
+      "sf_static": 5.65,
+      "cyclic_notched_stress_mpa": 222.9,
+      "sf_fatigue_1e7": 2.02,
+      "euler_pcr_kn": 48.18,
+      "sf_buckling": 19.27,
+      "pin_shear_mpa": 44.2,
+      "sf_pin_shear": 15.27,
+      "bearing_stress_mpa": 59.5,
+      "sf_bearing": 14.78,
+      "checks": {
+        "static_bending_ok": true,
+        "fatigue_1e7_notched_ok": true,
+        "euler_buckling_ok": true,
+        "pin_double_shear_ok": true,
+        "hole_bearing_ok": true
+      },
+      "failed_checks": [],
+      "passed": true
+    },
+    "asm100_pelvis": {
+      "gate": "pelvis_rail_and_arm",
+      "arm_material": "Al_7075_T651",
+      "rail_stumble_force_n": 2604.0,
+      "rail_sf_stumble": 9.72,
+      "rail_pitch_pullout_n": 1250.0,
+      "rail_sf_pitch": 20.24,
+      "arm_torsion_mpa": 29.4,
+      "arm_sf_static": 9.86,
+      "arm_sf_fatigue": 2.7,
+      "checks": {
+        "rail_stumble_c0_ok": true,
+        "rail_pitch_c0_ok": true,
+        "arm_torsion_static_ok": true,
+        "arm_torsion_fatigue_ok": true
+      },
+      "failed_checks": [],
+      "passed": true
+    },
+    "gaitlite_w1": {
+      "gate": "lightweight_lateral_impact_and_hinge",
+      "material": "Al_7075_T651",
+      "bridge_sag_mpa": 23.5,
+      "bridge_sf_sag": 21.41,
+      "bridge_bump_mpa": 99.7,
+      "bridge_sf_bump": 5.04,
+      "slider_sag_mpa": 44.1,
+      "slider_sf_sag": 11.41,
+      "slider_bump_mpa": 159.8,
+      "slider_sf_bump": 3.15,
+      "has_real_abduction_hinge": true,
+      "checks": {
+        "bridge_sag_ok": true,
+        "bridge_bump_ok": true,
+        "slider_sag_ok": true,
+        "slider_bump_ok": true,
+        "real_abduction_hinge_ok": true
+      },
+      "failed_checks": [],
+      "passed": true
+    },
+    "asymmetric_coronal": {
+      "gate": "asymmetric_coronal_lean",
+      "detent_hole_axis": "Y",
+      "thigh_coronal_sf_static": 4.06,
+      "thigh_coronal_sf_fatigue": 3.61,
+      "shank_coronal_sf_static": 3.48,
+      "shank_coronal_sf_fatigue": 3.22,
+      "hip_crb_p0_kn": 10.83,
+      "hip_crb_sf_c0": 3.89,
+      "ankle_crb_p0_kn": 8.17,
+      "ankle_crb_sf_c0": 2.98,
+      "ankle_saddle_inv_sf": 3.34,
+      "ankle_clevis_inv_sf": 3.39,
+      "weight_bearing_indication_ok": true,
+      "checks": {
+        "detent_hole_neutral_axis_ok": true,
+        "thigh_coronal_static_ok": true,
+        "thigh_coronal_fatigue_ok": true,
+        "shank_coronal_static_ok": true,
+        "shank_coronal_fatigue_ok": true,
+        "hip_crb_c0_ok": true,
+        "ankle_crb_c0_ok": true,
+        "ankle_saddle_inv_ok": true,
+        "ankle_clevis_inv_ok": true,
+        "weight_bearing_indication_ok": true
+      },
+      "failed_checks": [],
+      "passed": true
+    }
+  },
+  "after_all_ok": true
+}

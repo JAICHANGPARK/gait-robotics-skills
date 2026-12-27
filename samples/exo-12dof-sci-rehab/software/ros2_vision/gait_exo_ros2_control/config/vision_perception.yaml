@@ -1,0 +1,17 @@
+# Layer 1 Onboard RGB-D Vision Perception Config (complete_sci)
+# Safety invariant: NEVER outputs raw motor torques; > 200 ms falls back to Layer 0 IMU + FSR.
+vision_perception:
+  ros__parameters:
+    camera_frame: ego_rgbd_cam_optical_frame
+    mount: pelvis_front
+    pitch_deg: -35.0
+    rate_hz: 30.0
+    qos_reliability: best_effort
+    qos_depth: 1
+    min_confidence: 0.80
+    hysteresis_frames: 3
+    watchdog_timeout_ms: 200.0
+    obstacle_stop_dist_m: 0.70
+    require_confirm_for_stairs: true
+    fallback_source: imu_fsr_nominal
+    privacy_save_raw_video: false

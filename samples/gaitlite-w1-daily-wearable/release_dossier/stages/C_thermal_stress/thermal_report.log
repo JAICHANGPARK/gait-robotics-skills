@@ -1,0 +1,200 @@
+{
+  "unprotected_stall": {
+    "profile": "gaitlite_w1_21v6",
+    "scenario": "locked_rotor_stall_15s",
+    "label": "Locked-Rotor Stall Peak Current (15 s)",
+    "protection_enabled": false,
+    "stall_watchdog_tripped": false,
+    "min_derate_factor": 1.0,
+    "peak_temps_c": {
+      "t_winding": 48.72,
+      "t_junction": 47.36,
+      "t_pcb": 32.47,
+      "t_regen_resistor": 28.0,
+      "t_housing": 29.54,
+      "t_skin": 28.04
+    },
+    "iec_60601_1_skin_ok": true,
+    "iec_60601_1_ideal_41c": true,
+    "silicon_tj_ok": true,
+    "winding_class_f_ok": true,
+    "regen_resistor_ok": true,
+    "all_thermal_gates_ok": true
+  },
+  "protected_scenarios": [
+    {
+      "profile": "gaitlite_w1_21v6",
+      "scenario": "hot_ambient_40c_walk_60min",
+      "label": "Hot Ambient 40°C Walk (60 min)",
+      "protection_enabled": true,
+      "stall_watchdog_tripped": false,
+      "min_derate_factor": 1.0,
+      "peak_temps_c": {
+        "t_winding": 69.03,
+        "t_junction": 57.58,
+        "t_pcb": 55.87,
+        "t_regen_resistor": 40.0,
+        "t_housing": 54.77,
+        "t_skin": 37.25
+      },
+      "iec_60601_1_skin_ok": true,
+      "iec_60601_1_ideal_41c": true,
+      "silicon_tj_ok": true,
+      "winding_class_f_ok": true,
+      "regen_resistor_ok": true,
+      "all_thermal_gates_ok": true
+    },
+    {
+      "profile": "gaitlite_w1_21v6",
+      "scenario": "stair_climb_100kg_burst_120s",
+      "label": "Stair Climb 100 kg Burst (120 s)",
+      "protection_enabled": true,
+      "stall_watchdog_tripped": false,
+      "min_derate_factor": 1.0,
+      "peak_temps_c": {
+        "t_winding": 56.17,
+        "t_junction": 38.33,
+        "t_pcb": 34.36,
+        "t_regen_resistor": 28.0,
+        "t_housing": 33.62,
+        "t_skin": 28.62
+      },
+      "iec_60601_1_skin_ok": true,
+      "iec_60601_1_ideal_41c": true,
+      "silicon_tj_ok": true,
+      "winding_class_f_ok": true,
+      "regen_resistor_ok": true,
+      "all_thermal_gates_ok": true
+    },
+    {
+      "profile": "gaitlite_w1_21v6",
+      "scenario": "locked_rotor_stall_15s",
+      "label": "Locked-Rotor Stall Peak Current (15 s)",
+      "protection_enabled": true,
+      "stall_watchdog_tripped": true,
+      "min_derate_factor": 0.08,
+      "peak_temps_c": {
+        "t_winding": 31.62,
+        "t_junction": 41.7,
+        "t_pcb": 29.6,
+        "t_regen_resistor": 28.0,
+        "t_housing": 29.09,
+        "t_skin": 28.04
+      },
+      "iec_60601_1_skin_ok": true,
+      "iec_60601_1_ideal_41c": true,
+      "silicon_tj_ok": true,
+      "winding_class_f_ok": true,
+      "regen_resistor_ok": true,
+      "all_thermal_gates_ok": true
+    },
+    {
+      "profile": "gaitlite_w1_21v6",
+      "scenario": "repeated_sts_5x_with_regen",
+      "label": "5x Consecutive STS + Regen Dump",
+      "protection_enabled": true,
+      "stall_watchdog_tripped": false,
+      "min_derate_factor": 1.0,
+      "peak_temps_c": {
+        "t_winding": 39.53,
+        "t_junction": 33.72,
+        "t_pcb": 30.67,
+        "t_regen_resistor": 47.33,
+        "t_housing": 29.71,
+        "t_skin": 28.11
+      },
+      "iec_60601_1_skin_ok": true,
+      "iec_60601_1_ideal_41c": true,
+      "silicon_tj_ok": true,
+      "winding_class_f_ok": true,
+      "regen_resistor_ok": true,
+      "all_thermal_gates_ok": true
+    },
+    {
+      "profile": "gaitlite_w1_21v6",
+      "scenario": "blocked_airflow_single_fault",
+      "label": "Blocked Airflow Fault (Cl.13, 0.4x)",
+      "protection_enabled": true,
+      "stall_watchdog_tripped": false,
+      "min_derate_factor": 0.596,
+      "peak_temps_c": {
+        "t_winding": 64.1,
+        "t_junction": 53.13,
+        "t_pcb": 52.22,
+        "t_regen_resistor": 30.0,
+        "t_housing": 51.68,
+        "t_skin": 39.61
+      },
+      "iec_60601_1_skin_ok": true,
+      "iec_60601_1_ideal_41c": true,
+      "silicon_tj_ok": true,
+      "winding_class_f_ok": true,
+      "regen_resistor_ok": true,
+      "all_thermal_gates_ok": true
+    },
+    {
+      "profile": "gaitlite_w1_21v6",
+      "scenario": "low_soc_high_current_surge",
+      "label": "Low-SoC Sag (+18% Current Surge)",
+      "protection_enabled": true,
+      "stall_watchdog_tripped": false,
+      "min_derate_factor": 1.0,
+      "peak_temps_c": {
+        "t_winding": 61.05,
+        "t_junction": 47.01,
+        "t_pcb": 44.81,
+        "t_regen_resistor": 30.0,
+        "t_housing": 44.0,
+        "t_skin": 33.22
+      },
+      "iec_60601_1_skin_ok": true,
+      "iec_60601_1_ideal_41c": true,
+      "silicon_tj_ok": true,
+      "winding_class_f_ok": true,
+      "regen_resistor_ok": true,
+      "all_thermal_gates_ok": true
+    }
+  ],
+  "heatsink_options": [
+    {
+      "option": "bare_enclosure",
+      "label": "Bare PC-ABS/Al Shell (no fins)",
+      "fin_efficiency": 0.9981,
+      "added_mass_g": 0.0,
+      "peak_t_skin_c": 29.04,
+      "peak_t_j_c": 38.34,
+      "peak_t_winding_c": 56.18,
+      "passes_41c_unthrottled": true
+    },
+    {
+      "option": "al6061_24fin_potted_tim",
+      "label": "24x Rounded Al6061 Fins + Stator Potting + TIM",
+      "fin_efficiency": 0.9981,
+      "added_mass_g": 92.0,
+      "peak_t_skin_c": 28.62,
+      "peak_t_j_c": 38.33,
+      "peak_t_winding_c": 56.17,
+      "passes_41c_unthrottled": true
+    },
+    {
+      "option": "al6061_fin_plus_aerogel_pcm",
+      "label": "Al6061 Fins + Potting + 2 mm Aerogel/PCM Skin Barrier",
+      "fin_efficiency": 0.9981,
+      "added_mass_g": 118.0,
+      "peak_t_skin_c": 28.39,
+      "peak_t_j_c": 38.37,
+      "peak_t_winding_c": 56.2,
+      "passes_41c_unthrottled": true
+    },
+    {
+      "option": "forced_micro_blower",
+      "label": "Al6061 Fins + Micro Blower (25x25 mm, 1.2 CFM)",
+      "fin_efficiency": 0.9981,
+      "added_mass_g": 152.0,
+      "peak_t_skin_c": 28.37,
+      "peak_t_j_c": 38.16,
+      "peak_t_winding_c": 56.07,
+      "passes_41c_unthrottled": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+.title Gait Robot Half-Bridge Motor Driver (lightweight_hip_qdd)
+* Generated for prototyping/education; verify with official Ngspice & lab tests.
+V_BUS vbus_src 0 DC 24.00
+L_PAR vbus_src vbus 50n
+C_BUS vbus vbus_esr 222.4u
+R_ESR vbus_esr 0 0.03
+C_MLCC vbus 0 22u
+* Gate PWM sources with non-overlapping dead-time
+V_HS gh 0 PULSE(0 12 0 15n 15n 16.467u 33.333u)
+V_LS gl 0 PULSE(0 12 16.667u 15n 15n 16.467u 33.333u)
+* Voltage-controlled switch models representing hot MOSFET legs
+.model SW_FET SW(Ron=0.00580 Roff=1e6 Vt=6 Vh=0.5)
+S_HS vbus sw gh 0 SW_FET
+S_LS sw sh gl 0 SW_FET
+* RC snubber across switch node
+R_SNUB sw snub_mid 4.7
+C_SNUB snub_mid 0 2.2n
+* 4-wire Kelvin low-side current sense shunt
+R_SHUNT sh 0 0.00500
+* Representative RL motor phase winding load
+L_PHASE sw ph_mid 180u
+R_PHASE ph_mid 0 0.35
+.tran 100n 200.0u uic
+.control
+  run
+  meas tran vsw_max MAX v(sw)
+  meas tran ishunt_pk MAX i(V_BUS)
+  quit
+.endc
+.end

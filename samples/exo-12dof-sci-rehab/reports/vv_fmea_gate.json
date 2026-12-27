@@ -1,0 +1,45 @@
+{
+  "fmea": {
+    "max_acceptable_score": 6,
+    "total_hazards": 4,
+    "unacceptable_ids": [],
+    "all_acceptable": true,
+    "items": [
+      {
+        "hazard_id": "H-01",
+        "pre_score": 15,
+        "post_score": 5,
+        "acceptable": true
+      },
+      {
+        "hazard_id": "H-02",
+        "pre_score": 12,
+        "post_score": 4,
+        "acceptable": true
+      },
+      {
+        "hazard_id": "H-03",
+        "pre_score": 12,
+        "post_score": 3,
+        "acceptable": true
+      },
+      {
+        "hazard_id": "H-04",
+        "pre_score": 15,
+        "post_score": 5,
+        "acceptable": true
+      }
+    ]
+  },
+  "hil_gate": {
+    "checks": {
+      "jitter_p999_ok": true,
+      "torque_rmse_ok": true,
+      "backdrive_ok": true,
+      "skin_temp_ok": true,
+      "estop_latency_ok": true
+    },
+    "failed_checks": [],
+    "gate_passed": true
+  }
+}

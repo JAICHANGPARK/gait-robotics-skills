@@ -1,0 +1,31 @@
+{
+  "robot": "GaitLite-W1 (Lightweight Daily Hip Exoskeleton)",
+  "boards": [
+    {
+      "name": "gaitlite_4l_mainboard",
+      "pcb": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_4l_mainboard.kicad_pcb",
+      "gerbers": "samples/gaitlite-w1-daily-wearable/pcb_driver/fab_gerbers",
+      "pos_csv": "samples/gaitlite-w1-daily-wearable/pcb_driver/fab_gerbers/gaitlite_4l_mainboard_pos.csv",
+      "drc_json": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_4l_mainboard_drc.json",
+      "erc_json": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_4l_mainboard_erc.json",
+      "audit_json": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_4l_mainboard_passive_audit.json",
+      "out_dir": "samples/gaitlite-w1-daily-wearable/fab_release/gaitlite_4l_mainboard",
+      "layers": 4,
+      "copper_oz": "2oz/1oz/1oz/2oz",
+      "impedance_notes": "50\u03a9 RF (U.FL/BLE 6.0); 90\u03a9 USB-C; 120\u03a9 CAN-FD; PD 3.0 65W + BQ25756 BAT46W 100V"
+    },
+    {
+      "name": "gaitlite_bms_6s_4l",
+      "pcb": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_bms_6s_4l.kicad_pcb",
+      "gerbers": "samples/gaitlite-w1-daily-wearable/pcb_driver/fab_gerbers/gaitlite_bms_6s_4l",
+      "pos_csv": "samples/gaitlite-w1-daily-wearable/pcb_driver/fab_gerbers/gaitlite_bms_6s_4l/gaitlite_bms_6s_4l_pos.csv",
+      "drc_json": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_bms_6s_4l_drc.json",
+      "erc_json": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_bms_6s_4l_erc.json",
+      "audit_json": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_bms_6s_4l_passive_audit.json",
+      "out_dir": "samples/gaitlite-w1-daily-wearable/fab_release/gaitlite_bms_6s_4l",
+      "layers": 4,
+      "copper_oz": "2oz/1oz/1oz/2oz",
+      "impedance_notes": "6S1P Molicel P45B (97.2 Wh <100Wh UN38.3); BQ76942 + BQ34Z100-R2 Kelvin shunt"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "solid_count": 205,
+  "face_count": 3487,
+  "colliding_pair_count": 0,
+  "connected_component_count": 1,
+  "bom_line_count": 51,
+  "fastener_qty": 62,
+  "total_mass_g": 1922.2,
+  "enclosure_wall_mm": 2.5,
+  "enclosure_material": "PC/ABS",
+  "oring_squeeze_pct": 20.0,
+  "drivetrain_tokens": {
+    "stator": true,
+    "rotor_and_magnets": true,
+    "bearing_fit_h7_g6": true,
+    "reduction_stage": true,
+    "encoder": true
+  },
+  "strap_tokens": {
+    "webbing_slots": true,
+    "ladder_lock": true,
+    "magnetic_quick_buckle": true
+  },
+  "checks": {
+    "interference_free": true,
+    "mechanically_connected": true,
+    "single_solid_parts_ok": true,
+    "fasteners_ok": true,
+    "enclosure_wall_ok": true,
+    "oring_squeeze_ok": true,
+    "drivetrain_ok": true,
+    "strap_hardware_ok": true,
+    "mass_ok": true
+  },
+  "limits": {
+    "max_total_mass_g": 2000.0,
+    "min_fastener_qty": 20,
+    "min_wall_pcabs_mm": 2.0,
+    "min_wall_cnc_al_mm": 1.5,
+    "oring_squeeze_min_pct": 15.0,
+    "oring_squeeze_max_pct": 30.0
+  },
+  "all_checks_ok": true
+}

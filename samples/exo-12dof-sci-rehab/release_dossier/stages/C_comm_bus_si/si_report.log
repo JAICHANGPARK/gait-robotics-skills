@@ -1,0 +1,18 @@
+{
+  "name": "ETHERCAT @ 1.40 m",
+  "protocol": "ethercat",
+  "length_m": 1.4,
+  "bitrate_bps": 100000000,
+  "c_total_pf": 186.0,
+  "t_rise_ns": 4.0,
+  "t_prop_ns": 7.08,
+  "l_crit_m": 0.13,
+  "reflection_gamma": 0.0,
+  "dv_gnd_v": 0.05,
+  "noise_margin_v": 1500.0,
+  "eye_opening_pct": 97.0,
+  "status": "PASS",
+  "issues": [],
+  "notes": [],
+  "recommendation": "Cat6A Flex 100 Ω PUR STP + RJ45/M12-X magnetics (1.5 kVrms isolated)"
+}
