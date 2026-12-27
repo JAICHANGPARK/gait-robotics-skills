@@ -251,6 +251,12 @@
   <img src="assets/exo12dof_cable_harness_assembly.png" alt="12-DOF Exo 线束与 Nailboard 图纸 (EXO-HAR-001)" width="880" />
 </p>
 <p align="center">
+  <img src="assets/exo12dof_system_power_tree_voltage_flow.png" alt="12-DOF Exo 整机电压与电源树流程图 (EXO-PWR-TREE-001)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_system_power_tree_voltage_flow.png" alt="GaitLite-W1 整机电压与电源树流程图 (GW1-PWR-TREE-001)" width="880" />
+</p>
+<p align="center">
   <img src="assets/gaitlite_modular_assembly_diagrams.png" alt="GaitLite-W1 工厂标准模块装配图 (GW1-ASM-STD-001)" width="880" />
 </p>
 <p align="center">

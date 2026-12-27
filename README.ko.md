@@ -280,6 +280,15 @@
   <img src="assets/exo12dof_cable_harness_assembly.png" alt="12-DOF 임상 외골격 3-Zone EMI 케이블 하네스 & Nailboard 조립도 (W1–W12 · EXO-HAR-001)" width="880" />
 </p>
 <p align="center">
+  <img src="assets/exo12dof_system_power_tree_voltage_flow.png" alt="12-DOF 임상 외골격 전체 시스템 전압·전원 트리 흐름도 (EXO-PWR-TREE-001 · 48V→24V/12V/5V/3.3V/1.8V)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_system_power_tree_voltage_flow.png" alt="GaitLite-W1 전체 시스템 전압·전원 트리 흐름도 (GW1-PWR-TREE-001 · 21.6V→5V/3.3V/RF/ANA/1.8V)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>로봇 전체 전압 흐름도 &amp; 파워 트리 (<code>EXO-PWR-TREE-001</code> · <code>GW1-PWR-TREE-001</code> · <code>system_power_tree_diagram.py</code>)</strong>: AC <code>2×MOPP</code>/USB-C PD 충전 → BMS/퓨즈/프리차지/회생클램프 → <strong><code>_UNSW</code>(상시 유지) vs <code>_MOTOR_SW</code>(이중화 NC STO/E-Stop 차단)</strong> 분리 → 전 <code>Buck/Iso/ULN LDO</code> 레일(<code>48V/24V/12V/5V/3.3V/1.8V</code> · <code>21.6V→1.8V</code>) → <code>t0..E-STOP</code> 시퀀싱 &amp; 전류/전력/리플 예산표.</sub>
+</p>
+<p align="center">
   <img src="assets/gaitlite_modular_assembly_diagrams.png" alt="GaitLite-W1 공장 표준 ISO 128 모듈별 폭발 조립도 (GW1-ASM-STD-001)" width="880" />
 </p>
 <p align="center">

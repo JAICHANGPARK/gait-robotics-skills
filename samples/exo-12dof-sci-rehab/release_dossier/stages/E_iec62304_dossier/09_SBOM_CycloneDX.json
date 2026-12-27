@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:1e283391-20fe-4cea-a594-535f3bc58124",
+  "serialNumber": "urn:uuid:9b40cb86-9d4c-4691-87b4-9980fde22325",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-27T04:31:22Z",
+    "timestamp": "2026-12-27T04:38:33Z",
     "tools": [
       {
         "vendor": "gait-robotics-skills",

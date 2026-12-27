@@ -581,6 +581,16 @@ def run_full_orchestration(
         ),
         (
             "C",
+            "power_tree_diagram",
+            [
+                py, str(repo_root / "skills/gait-robot-electrical-system-harness/scripts/system_power_tree_diagram.py"),
+                "--preset", "gaitlite" if ssot["is_lightweight"] else "exo12dof",
+                "--out-dir", str(st / "C_power_tree_diagram"),
+            ],
+            st / "C_power_tree_diagram" / "stage.log",
+        ),
+        (
+            "C",
             "comm_bus_si",
             [
                 py, str(repo_root / "skills/gait-robot-comm-bus-signal-integrity/scripts/comm_bus_si_analyzer.py"),

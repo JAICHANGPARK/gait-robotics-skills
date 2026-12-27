@@ -3,7 +3,7 @@
   "generator": "iec62304_sw_cm_generator.py",
   "device_name": "GaitExo-12DOF Clinical Exoskeleton",
   "version": "1.0.0",
-  "generated_at_utc": "2026-12-27T04:31:34Z",
+  "generated_at_utc": "2026-12-27T04:38:46Z",
   "profile": {
     "safety_class": "A",
     "fda_level": "enhanced",
@@ -78,15 +78,15 @@
     "traceability_links": 8
   },
   "files_sha256": {
-    "01_SCMP_Software_Configuration_Management_Plan.md": "ff3501b72f4c02683308806badded33e8afa75808554e41f6b6a583b114be39a",
+    "01_SCMP_Software_Configuration_Management_Plan.md": "684f7c3f2a3008f720986adcb551b9d5c68b172ba6edb45f41172e5066b4fcaf",
     "02_CI_Baseline_Register.csv": "97fc713b79800afd5d2e24cdf3db0896fc53f2e0e4b3e6bb0886c3a25b81e0d3",
     "03_SOUP_Inventory_and_Risk_Eval.csv": "75aeefe718db5ff26873a381299e71bc260d3d5b9fcbc14bdf2eeef6fc097683",
     "03_SOUP_Evaluation_Report.md": "5e6ee78fe10496e17ae0ffadfe1badd9c61c6b1c26b87155eefe213ef9c3e131",
     "04_Change_Control_Request_and_Log.md": "be3ae01639cb621d4fa3d9d4c22c67658ac65415ab19a2fd6648b099098f119c",
     "05_Problem_Resolution_and_Unresolved_Anomalies.md": "0ca78240682bebc553dbfc2877125dc32c40e141618da290e7a018a67a44f9a3",
     "06_Bidirectional_Traceability_Matrix.csv": "4e2a28c237de4192493f00bc4fadcd3d53c8340fecd6e0bc2de9966de12baadf",
-    "07_Build_Reproducibility_and_Release_Record.md": "67b4f2092962280986d44da6d3e4238058a3314abc10d8cac2c849a5f4824d78",
+    "07_Build_Reproducibility_and_Release_Record.md": "bbb636fa37897e9ec6af523bcafed3f3e29f850d6b2992b98208a0890223f90b",
     "08_Software_Lifecycle_Submission_Checklist.md": "b944cba7249ce030b8e7e6ed62e892d38e1d56b391e858a6d2f40f24d7f67386",
-    "09_SBOM_CycloneDX.json": "3ebdbe0cda8470753d8c046c4d0616360c0df9ecfa62e12d6bc280a9519c2980"
+    "09_SBOM_CycloneDX.json": "911de8e128a0b09339206b21f135514493e9722d822efb2e2e219383a67e5722"
   }
 }

@@ -280,6 +280,15 @@
   <img src="assets/exo12dof_cable_harness_assembly.png" alt="12-DOF Exo 3-Zone EMI Cable Harness & Nailboard Assembly (W1–W12 · EXO-HAR-001)" width="880" />
 </p>
 <p align="center">
+  <img src="assets/exo12dof_system_power_tree_voltage_flow.png" alt="12-DOF Exo System-Wide Voltage & Power Tree Flow Diagram (EXO-PWR-TREE-001 · 48V→24V/12V/5V/3.3V/1.8V)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_system_power_tree_voltage_flow.png" alt="GaitLite-W1 System-Wide Voltage & Power Tree Flow Diagram (GW1-PWR-TREE-001 · 21.6V→5V/3.3V/RF/ANA/1.8V)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>System-Wide Voltage &amp; Power Tree Flow Diagrams (<code>EXO-PWR-TREE-001</code> · <code>GW1-PWR-TREE-001</code> · <code>system_power_tree_diagram.py</code>)</strong>: AC <code>2×MOPP</code>/USB-C PD charger → BMS/fuse/pre-charge/regen clamp → <strong><code>_UNSW</code> (always-on) vs <code>_MOTOR_SW</code> (dual-NC STO/E-Stop cutoff)</strong> split → all Buck/Iso/ULN LDO rails → <code>t0..E-STOP</code> sequencing &amp; current/power/ripple budget.</sub>
+</p>
+<p align="center">
   <img src="assets/gaitlite_modular_assembly_diagrams.png" alt="GaitLite-W1 Production Shop-Floor Modular Assembly Drawing (GW1-ASM-STD-001)" width="880" />
 </p>
 <p align="center">

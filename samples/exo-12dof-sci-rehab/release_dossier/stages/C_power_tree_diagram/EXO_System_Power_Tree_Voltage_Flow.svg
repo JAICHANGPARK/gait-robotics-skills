@@ -1,0 +1,359 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1188" viewBox="0 0 1680 1188">
+<defs>
+  <marker id="arrBlk" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0.8 L6.2,3.5 L0,6.2 Z" fill="#111111"/></marker>
+  <marker id="arrRed" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0.8 L6.2,3.5 L0,6.2 Z" fill="#C62828"/></marker>
+  <marker id="arrBlu" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0.8 L6.2,3.5 L0,6.2 Z" fill="#1565C0"/></marker>
+</defs>
+<rect width="1680" height="1188" fill="#FFFFFF"/>
+<rect x="26" y="26" width="1628" height="1136" fill="none" stroke="#0A0A0A" stroke-width="2.2"/>
+<rect x="40" y="40" width="1600" height="1108" fill="none" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="90.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">1</text>
+<text x="90.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">1</text>
+<text x="190.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">2</text>
+<text x="190.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">2</text>
+<text x="290.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">3</text>
+<text x="290.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">3</text>
+<text x="390.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">4</text>
+<text x="390.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">4</text>
+<text x="490.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">5</text>
+<text x="490.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">5</text>
+<text x="590.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">6</text>
+<text x="590.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">6</text>
+<text x="690.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">7</text>
+<text x="690.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">7</text>
+<text x="790.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">8</text>
+<text x="790.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">8</text>
+<text x="890.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">9</text>
+<text x="890.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">9</text>
+<text x="990.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">10</text>
+<text x="990.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">10</text>
+<text x="1090.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">11</text>
+<text x="1090.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">11</text>
+<text x="1190.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">12</text>
+<text x="1190.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">12</text>
+<text x="1290.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">13</text>
+<text x="1290.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">13</text>
+<text x="1390.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">14</text>
+<text x="1390.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">14</text>
+<text x="1490.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">15</text>
+<text x="1490.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">15</text>
+<text x="1590.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">16</text>
+<text x="1590.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">16</text>
+<text x="33" y="85.6" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">A</text>
+<text x="1647" y="85.6" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">A</text>
+<text x="33" y="170.8" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">B</text>
+<text x="1647" y="170.8" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">B</text>
+<text x="33" y="256.1" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">C</text>
+<text x="1647" y="256.1" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">C</text>
+<text x="33" y="341.3" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">D</text>
+<text x="1647" y="341.3" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">D</text>
+<text x="33" y="426.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">E</text>
+<text x="1647" y="426.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">E</text>
+<text x="33" y="511.8" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">F</text>
+<text x="1647" y="511.8" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">F</text>
+<text x="33" y="597.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">G</text>
+<text x="1647" y="597.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">G</text>
+<text x="33" y="682.2" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">H</text>
+<text x="1647" y="682.2" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">H</text>
+<text x="33" y="767.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">I</text>
+<text x="1647" y="767.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">I</text>
+<text x="33" y="852.7" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">J</text>
+<text x="1647" y="852.7" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">J</text>
+<text x="33" y="937.9" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">K</text>
+<text x="1647" y="937.9" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">K</text>
+<text x="33" y="1023.2" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">L</text>
+<text x="1647" y="1023.2" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">L</text>
+<text x="33" y="1108.4" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">M</text>
+<text x="1647" y="1108.4" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">M</text>
+<text x="56" y="67" font-family="sans-serif" font-size="19" font-weight="bold" fill="#0A0A0A">12-DOF EXO — SYSTEM-WIDE VOLTAGE &amp; POWER TREE FLOW DIAGRAM</text>
+<text x="56" y="84" font-family="sans-serif" font-size="10.0" fill="#444444">100–240 VAC 2×MOPP + 48 V 15S4P LiFePO4 (614.4 Wh) → _UNSW / _MOTOR_SW (Dual-NC STO) → 8 Regulated Rails → Power-Up / E-Stop Sequence</text>
+<line x1="40" y1="94" x2="1640" y2="94" stroke="#0A0A0A" stroke-width="1.1"/>
+<rect x="56.0" y="104.0" width="250.0" height="22" fill="#0A0A0A"/>
+<text x="181.0" y="118.5" text-anchor="middle" font-family="sans-serif" font-size="8.6" font-weight="bold" fill="#FFFFFF">1. ENERGY SOURCES &amp; CHARGER</text>
+<rect x="346.0" y="104.0" width="266.0" height="22" fill="#0A0A0A"/>
+<text x="479.0" y="118.5" text-anchor="middle" font-family="sans-serif" font-size="8.6" font-weight="bold" fill="#FFFFFF">2. BMS, FUSE &amp; STO SPLIT</text>
+<rect x="680.0" y="104.0" width="404.0" height="22" fill="#0A0A0A"/>
+<text x="882.0" y="118.5" text-anchor="middle" font-family="sans-serif" font-size="8.6" font-weight="bold" fill="#FFFFFF">3. VOLTAGE REGULATORS (BUCK / ISO / LDO)</text>
+<rect x="1150.0" y="104.0" width="474.0" height="22" fill="#0A0A0A"/>
+<text x="1387.0" y="118.5" text-anchor="middle" font-family="sans-serif" font-size="8.6" font-weight="bold" fill="#FFFFFF">4. DOWNSTREAM LOADS &amp; SUBSYSTEMS</text>
+<rect x="56.0" y="186.0" width="250.0" height="162.0" rx="6" fill="#ECEFF1" stroke="#263238" stroke-width="1.6"/>
+<rect x="56.0" y="186.0" width="250.0" height="28" rx="4" fill="#263238"/>
+<text x="181.0" y="204.0" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF">AC WALL MAINS &amp; CHARGER</text>
+<text x="70.0" y="240.0" font-family="sans-serif" font-size="9.2" fill="#111111">• 100–240 VAC, 50/60 Hz</text>
+<text x="70.0" y="264.0" font-family="sans-serif" font-size="9.2" fill="#111111">• IEC 60601-1 2×MOPP (4 kVAC)</text>
+<text x="70.0" y="288.0" font-family="sans-serif" font-size="9.2" fill="#111111">• 58.4 V / 8.0 A CC-CV Output</text>
+<text x="70.0" y="312.0" font-family="sans-serif" font-size="9.2" fill="#111111">• STO_CHG_LOCK Dock Interlock</text>
+<line x1="306.0" y1="267.0" x2="342.0" y2="267.0" stroke="#263238" stroke-width="2.2" marker-end="url(#arrBlk)"/>
+<rect x="56.0" y="432.0" width="250.0" height="162.0" rx="6" fill="#FFEBEE" stroke="#B71C1C" stroke-width="1.6"/>
+<rect x="56.0" y="432.0" width="250.0" height="28" rx="4" fill="#B71C1C"/>
+<text x="181.0" y="450.0" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF">48 V 15S4P LiFePO4 PACK</text>
+<text x="70.0" y="486.0" font-family="sans-serif" font-size="9.2" fill="#111111">• Nom 48.0 V (37.5–54.75 V)</text>
+<text x="70.0" y="510.0" font-family="sans-serif" font-size="9.2" fill="#111111">• 12.8 Ah · 614.4 Wh (60 Cells)</text>
+<text x="70.0" y="534.0" font-family="sans-serif" font-size="9.2" fill="#111111">• XT60E-M Quick-Swap Cassette</text>
+<text x="70.0" y="558.0" font-family="sans-serif" font-size="9.2" fill="#111111">• IEC 62133-2 / UN 38.3</text>
+<line x1="306.0" y1="513.0" x2="342.0" y2="513.0" stroke="#B71C1C" stroke-width="2.2" marker-end="url(#arrBlk)"/>
+<rect x="346.0" y="176.0" width="266.0" height="300.0" rx="6" fill="#FFFDE7" stroke="#F57F17" stroke-width="1.7"/>
+<rect x="346.0" y="176.0" width="266.0" height="42" rx="4" fill="#F57F17"/>
+<text x="479.0" y="193.0" text-anchor="middle" font-family="sans-serif" font-size="10.0" font-weight="bold" fill="#FFFFFF">BMS, FUSE &amp; STO SPLIT</text>
+<text x="479.0" y="209.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" fill="#FFF8E1">Exo-BMS-Charger-4L (BQ76952)</text>
+<text x="360.0" y="244.0" font-family="sans-serif" font-size="9.0" font-weight="600" fill="#212121">• Main Fuse: 40 A (I²t Co-ord.)</text>
+<text x="360.0" y="272.0" font-family="sans-serif" font-size="9.0" font-weight="600" fill="#212121">• Pre-Charge: 20 Ω / 150 ms</text>
+<text x="360.0" y="300.0" font-family="sans-serif" font-size="9.0" font-weight="600" fill="#212121">• TVS: SMDJ58A (Reverse-Pol OK)</text>
+<text x="360.0" y="328.0" font-family="sans-serif" font-size="9.0" font-weight="600" fill="#212121">• Regen: 54 V Clamp + 4.7 Ω/50 W</text>
+<text x="360.0" y="356.0" font-family="sans-serif" font-size="9.0" font-weight="600" fill="#212121">• Faraday Snubber: 65 V &lt; 85 V</text>
+<text x="360.0" y="384.0" font-family="sans-serif" font-size="9.0" font-weight="600" fill="#212121">• OV / UV / OC / OT Hardware Cut</text>
+<rect x="346.0" y="500.0" width="266.0" height="68" rx="5" fill="#FFEBEE" stroke="#C62828" stroke-width="1.6"/>
+<text x="479.0" y="522.0" text-anchor="middle" font-family="sans-serif" font-size="9.2" font-weight="bold" fill="#B71C1C">+48V_MOTOR_SW (Dual-NC STO)</text>
+<text x="479.0" y="540.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" fill="#333333">Opens &lt; 15 ms on E-Stop / Dock Interlock</text>
+<text x="479.0" y="555.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold" fill="#B71C1C">Peak Sag Verified: 44.50 V (&gt; 37.5 V)</text>
+<line x1="479.0" y1="476.0" x2="479.0" y2="497.0" stroke="#C62828" stroke-width="2.0" marker-end="url(#arrRed)"/>
+<rect x="346.0" y="590.0" width="266.0" height="62" rx="5" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.6"/>
+<text x="479.0" y="612.0" text-anchor="middle" font-family="sans-serif" font-size="9.2" font-weight="bold" fill="#0D47A1">+48V_UNSW (Always-On)</text>
+<text x="479.0" y="630.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" fill="#333333">Stays Alive on E-Stop for Telemetry &amp; Fault Log</text>
+<path d="M 612.0,366.0 L 630.0,366.0 L 630.0,621.0 L 615.0,621.0" fill="none" stroke="#1565C0" stroke-width="1.8" marker-end="url(#arrBlu)"/>
+<path d="M 612.0,534.0 L 638.0,534.0 L 638.0,170.4" fill="none" stroke="#C62828" stroke-width="2.6"/>
+<path d="M 612.0,621.0 L 660.0,621.0 L 660.0,323.9" fill="none" stroke="#1565C0" stroke-width="2.2"/>
+<circle cx="638.0" cy="170.4" r="3.4" fill="#C62828"/>
+<line x1="638.0" y1="170.4" x2="677.0" y2="170.4" stroke="#C62828" stroke-width="1.9" marker-end="url(#arrRed)"/>
+<rect x="680.0" y="138.0" width="404.0" height="64.8" rx="5" fill="#FFEBEE" stroke="#C62828" stroke-width="1.4"/>
+<rect x="680.0" y="138.0" width="8" height="64.8" rx="2" fill="#C62828"/>
+<text x="698.0" y="161.3" font-family="sans-serif" font-size="10.2" font-weight="bold" fill="#C62828">R1 · +48V_MOTOR_SW  (37.5–54.8 V)</text>
+<text x="698.0" y="179.4" font-family="sans-serif" font-size="8.4" fill="#111111">Bus-Direct (STO FETs)  |  η=99%  |  5.10 A avg / 53.9 A max</text>
+<text x="698.0" y="193.7" font-family="sans-serif" font-size="7.6" fill="#444444">Ripple: ≤ 400 mVpp  ·  Source: SW</text>
+<line x1="1084.0" y1="170.4" x2="1147.0" y2="170.4" stroke="#C62828" stroke-width="2.0" marker-end="url(#arrBlk)"/>
+<rect x="1092.0" y="155.4" width="50" height="13" rx="2" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.6"/>
+<text x="1117.0" y="164.6" text-anchor="middle" font-family="sans-serif" font-size="7.2" font-weight="bold" fill="#222222">244.8 W</text>
+<rect x="1150.0" y="138.0" width="474.0" height="64.8" rx="5" fill="#FFFFFF" stroke="#C62828" stroke-width="1.3"/>
+<text x="1164.0" y="165.2" font-family="sans-serif" font-size="9.8" font-weight="bold" fill="#0A0A0A">12× JointRing-6L (DRV8353RS FOC)</text>
+<text x="1164.0" y="184.6" font-family="sans-serif" font-size="8.2" fill="#444444">QDD Stator · 40 kHz SVPWM · 260 Nm pk</text>
+<circle cx="638.0" cy="247.1" r="3.4" fill="#C62828"/>
+<line x1="638.0" y1="247.1" x2="677.0" y2="247.1" stroke="#C62828" stroke-width="1.9" marker-end="url(#arrRed)"/>
+<rect x="680.0" y="214.8" width="404.0" height="64.8" rx="5" fill="#FBE9E7" stroke="#D84315" stroke-width="1.4"/>
+<rect x="680.0" y="214.8" width="8" height="64.8" rx="2" fill="#D84315"/>
+<text x="698.0" y="238.1" font-family="sans-serif" font-size="10.2" font-weight="bold" fill="#D84315">R2 · +24V_BRAKE  (24.0 V ±2%)</text>
+<text x="698.0" y="256.2" font-family="sans-serif" font-size="8.4" fill="#111111">Buck LM5164 (STO-Gated)  |  η=91%  |  1.10 A avg / 4.0 A max</text>
+<text x="698.0" y="270.4" font-family="sans-serif" font-size="7.6" fill="#444444">Ripple: ≤ 150 mVpp  ·  Source: SW</text>
+<line x1="1084.0" y1="247.1" x2="1147.0" y2="247.1" stroke="#D84315" stroke-width="2.0" marker-end="url(#arrBlk)"/>
+<rect x="1092.0" y="232.1" width="50" height="13" rx="2" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.6"/>
+<text x="1117.0" y="241.3" text-anchor="middle" font-family="sans-serif" font-size="7.2" font-weight="bold" fill="#222222">26.4 W</text>
+<rect x="1150.0" y="214.8" width="474.0" height="64.8" rx="5" fill="#FFFFFF" stroke="#D84315" stroke-width="1.3"/>
+<text x="1164.0" y="241.9" font-family="sans-serif" font-size="9.8" font-weight="bold" fill="#0A0A0A">12× 24 V Failsafe Holding Brakes</text>
+<text x="1164.0" y="261.4" font-family="sans-serif" font-size="8.2" fill="#444444">0 V on E-Stop → Lock &lt; 50 ms (≥120 Nm)</text>
+<circle cx="660.0" cy="323.9" r="3.4" fill="#1565C0"/>
+<line x1="660.0" y1="323.9" x2="677.0" y2="323.9" stroke="#1565C0" stroke-width="1.9" marker-end="url(#arrBlu)"/>
+<rect x="680.0" y="291.5" width="404.0" height="64.8" rx="5" fill="#FFF3E0" stroke="#EF6C00" stroke-width="1.4"/>
+<rect x="680.0" y="291.5" width="8" height="64.8" rx="2" fill="#EF6C00"/>
+<text x="698.0" y="314.8" font-family="sans-serif" font-size="10.2" font-weight="bold" fill="#EF6C00">R3 · +12V_FAN_AUX  (12.0 V ±3%)</text>
+<text x="698.0" y="332.9" font-family="sans-serif" font-size="8.4" fill="#111111">Buck LM5164 (PelvicHub)  |  η=90%  |  0.45 A avg / 2.0 A max</text>
+<text x="698.0" y="347.2" font-family="sans-serif" font-size="7.6" fill="#444444">Ripple: ≤ 120 mVpp  ·  Source: UNSW</text>
+<line x1="1084.0" y1="323.9" x2="1147.0" y2="323.9" stroke="#EF6C00" stroke-width="2.0" marker-end="url(#arrBlk)"/>
+<rect x="1092.0" y="308.9" width="50" height="13" rx="2" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.6"/>
+<text x="1117.0" y="318.1" text-anchor="middle" font-family="sans-serif" font-size="7.2" font-weight="bold" fill="#222222">5.4 W</text>
+<rect x="1150.0" y="291.5" width="474.0" height="64.8" rx="5" fill="#FFFFFF" stroke="#EF6C00" stroke-width="1.3"/>
+<text x="1164.0" y="318.7" font-family="sans-serif" font-size="9.8" font-weight="bold" fill="#0A0A0A">40 mm Radial Blower + Status LEDs</text>
+<text x="1164.0" y="338.1" font-family="sans-serif" font-size="8.2" fill="#444444">PWM Tach · 3.58 CFM · &lt; 35 dBA</text>
+<circle cx="660.0" cy="400.6" r="3.4" fill="#1565C0"/>
+<line x1="660.0" y1="400.6" x2="677.0" y2="400.6" stroke="#1565C0" stroke-width="1.9" marker-end="url(#arrBlu)"/>
+<rect x="680.0" y="368.2" width="404.0" height="64.8" rx="5" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.4"/>
+<rect x="680.0" y="368.2" width="8" height="64.8" rx="2" fill="#2E7D32"/>
+<text x="698.0" y="391.6" font-family="sans-serif" font-size="10.2" font-weight="bold" fill="#2E7D32">R4 · +5V_SYS  (5.0 V ±2%)</text>
+<text x="698.0" y="409.7" font-family="sans-serif" font-size="8.4" fill="#111111">Sync Buck TPS54360B  |  η=91%  |  0.90 A avg / 3.0 A max</text>
+<text x="698.0" y="423.9" font-family="sans-serif" font-size="7.6" fill="#444444">Ripple: ≤ 50 mVpp  ·  Source: UNSW</text>
+<line x1="1084.0" y1="400.6" x2="1147.0" y2="400.6" stroke="#2E7D32" stroke-width="2.0" marker-end="url(#arrBlk)"/>
+<rect x="1092.0" y="385.6" width="50" height="13" rx="2" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.6"/>
+<text x="1117.0" y="394.8" text-anchor="middle" font-family="sans-serif" font-size="7.2" font-weight="bold" fill="#222222">4.5 W</text>
+<rect x="1150.0" y="368.2" width="474.0" height="64.8" rx="5" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.3"/>
+<text x="1164.0" y="395.4" font-family="sans-serif" font-size="9.8" font-weight="bold" fill="#0A0A0A">Bus Transceivers · USB · CrutchUI-2L</text>
+<text x="1164.0" y="414.9" font-family="sans-serif" font-size="8.2" fill="#444444">Point-of-Load Input for 3.3 V &amp; 1.8 V</text>
+<circle cx="660.0" cy="477.4" r="3.4" fill="#1565C0"/>
+<line x1="660.0" y1="477.4" x2="677.0" y2="477.4" stroke="#1565C0" stroke-width="1.9" marker-end="url(#arrBlu)"/>
+<rect x="680.0" y="445.0" width="404.0" height="64.8" rx="5" fill="#E0F2F1" stroke="#00695C" stroke-width="1.4"/>
+<rect x="680.0" y="445.0" width="8" height="64.8" rx="2" fill="#00695C"/>
+<text x="698.0" y="468.3" font-family="sans-serif" font-size="10.2" font-weight="bold" fill="#00695C">R5 · +5V_ISO  (5.0 V ±3%)</text>
+<text x="698.0" y="486.4" font-family="sans-serif" font-size="8.4" fill="#111111">Iso DC-DC SN6505B + LDO  |  η=80%  |  0.16 A avg / 0.50 A max</text>
+<text x="698.0" y="500.7" font-family="sans-serif" font-size="7.6" fill="#444444">Ripple: ≤ 30 mVpp  ·  Source: UNSW</text>
+<line x1="1084.0" y1="477.4" x2="1147.0" y2="477.4" stroke="#00695C" stroke-width="2.0" marker-end="url(#arrBlk)"/>
+<rect x="1092.0" y="462.4" width="50" height="13" rx="2" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.6"/>
+<text x="1117.0" y="471.6" text-anchor="middle" font-family="sans-serif" font-size="7.2" font-weight="bold" fill="#222222">0.8 W</text>
+<rect x="1150.0" y="445.0" width="474.0" height="64.8" rx="5" fill="#FFFFFF" stroke="#00695C" stroke-width="1.3"/>
+<text x="1164.0" y="472.2" font-family="sans-serif" font-size="9.8" font-weight="bold" fill="#0A0A0A">ISO1042 CAN-FD · ADM2587E RS-485</text>
+<text x="1164.0" y="491.6" font-family="sans-serif" font-size="8.2" fill="#444444">2.5 kVrms Reinforced Isolation Barrier</text>
+<circle cx="660.0" cy="554.1" r="3.4" fill="#1565C0"/>
+<line x1="660.0" y1="554.1" x2="677.0" y2="554.1" stroke="#1565C0" stroke-width="1.9" marker-end="url(#arrBlu)"/>
+<rect x="680.0" y="521.8" width="404.0" height="64.8" rx="5" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.4"/>
+<rect x="680.0" y="521.8" width="8" height="64.8" rx="2" fill="#1565C0"/>
+<text x="698.0" y="545.1" font-family="sans-serif" font-size="10.2" font-weight="bold" fill="#1565C0">R6 · +3.3V_MCU  (3.3 V ±1.5%)</text>
+<text x="698.0" y="563.2" font-family="sans-serif" font-size="8.4" fill="#111111">Sync Buck TPS62825  |  η=93%  |  0.55 A avg / 1.5 A max</text>
+<text x="698.0" y="577.4" font-family="sans-serif" font-size="7.6" fill="#444444">Ripple: ≤ 30 mVpp  ·  Source: UNSW</text>
+<line x1="1084.0" y1="554.1" x2="1147.0" y2="554.1" stroke="#1565C0" stroke-width="2.0" marker-end="url(#arrBlk)"/>
+<rect x="1092.0" y="539.1" width="50" height="13" rx="2" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.6"/>
+<text x="1117.0" y="548.3" text-anchor="middle" font-family="sans-serif" font-size="7.2" font-weight="bold" fill="#222222">1.8 W</text>
+<rect x="1150.0" y="521.8" width="474.0" height="64.8" rx="5" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.3"/>
+<text x="1164.0" y="548.9" font-family="sans-serif" font-size="9.8" font-weight="bold" fill="#0A0A0A">STM32H743 · 12× STM32G474 · BLE</text>
+<text x="1164.0" y="568.4" font-family="sans-serif" font-size="8.2" fill="#444444">nRF54L15 (BLE 6.0) / ESP32-C5 · SWD</text>
+<circle cx="660.0" cy="630.9" r="3.4" fill="#1565C0"/>
+<line x1="660.0" y1="630.9" x2="677.0" y2="630.9" stroke="#1565C0" stroke-width="1.9" marker-end="url(#arrBlu)"/>
+<rect x="680.0" y="598.5" width="404.0" height="64.8" rx="5" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.4"/>
+<rect x="680.0" y="598.5" width="8" height="64.8" rx="2" fill="#6A1B9A"/>
+<text x="698.0" y="621.8" font-family="sans-serif" font-size="10.2" font-weight="bold" fill="#6A1B9A">R7 · +3.3V_ANA  (3.3 V ±1%)</text>
+<text x="698.0" y="639.9" font-family="sans-serif" font-size="8.4" fill="#111111">ULN LDO TPS7A2033 + FB  |  η=66%  |  0.12 A avg / 0.30 A max</text>
+<text x="698.0" y="654.2" font-family="sans-serif" font-size="7.6" fill="#444444">Ripple: ≤ 10 mVpp  ·  Source: UNSW</text>
+<line x1="1084.0" y1="630.9" x2="1147.0" y2="630.9" stroke="#6A1B9A" stroke-width="2.0" marker-end="url(#arrBlk)"/>
+<rect x="1092.0" y="615.9" width="50" height="13" rx="2" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.6"/>
+<text x="1117.0" y="625.1" text-anchor="middle" font-family="sans-serif" font-size="7.2" font-weight="bold" fill="#222222">0.4 W</text>
+<rect x="1150.0" y="598.5" width="474.0" height="64.8" rx="5" fill="#FFFFFF" stroke="#6A1B9A" stroke-width="1.3"/>
+<text x="1164.0" y="625.7" font-family="sans-serif" font-size="9.8" font-weight="bold" fill="#0A0A0A">15× ICM-42688-P · BMM350 · GRF</text>
+<text x="1164.0" y="645.1" font-family="sans-serif" font-size="8.2" fill="#444444">PSRR 90 dB · 12× AS5047P · ADS1256</text>
+<circle cx="660.0" cy="707.6" r="3.4" fill="#1565C0"/>
+<line x1="660.0" y1="707.6" x2="677.0" y2="707.6" stroke="#1565C0" stroke-width="1.9" marker-end="url(#arrBlu)"/>
+<rect x="680.0" y="675.2" width="404.0" height="64.8" rx="5" fill="#EDE7F6" stroke="#4527A0" stroke-width="1.4"/>
+<rect x="680.0" y="675.2" width="8" height="64.8" rx="2" fill="#4527A0"/>
+<text x="698.0" y="698.6" font-family="sans-serif" font-size="10.2" font-weight="bold" fill="#4527A0">R8 · +1.8V_VDDIO  (1.8 V ±1%)</text>
+<text x="698.0" y="716.7" font-family="sans-serif" font-size="8.4" fill="#111111">ULN LDO TPS7A2018  |  η=55%  |  0.05 A avg / 0.20 A max</text>
+<text x="698.0" y="730.9" font-family="sans-serif" font-size="7.6" fill="#444444">Ripple: ≤ 10 mVpp  ·  Source: UNSW</text>
+<line x1="1084.0" y1="707.6" x2="1147.0" y2="707.6" stroke="#4527A0" stroke-width="2.0" marker-end="url(#arrBlk)"/>
+<rect x="1092.0" y="692.6" width="50" height="13" rx="2" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.6"/>
+<text x="1117.0" y="701.8" text-anchor="middle" font-family="sans-serif" font-size="7.2" font-weight="bold" fill="#222222">0.1 W</text>
+<rect x="1150.0" y="675.2" width="474.0" height="64.8" rx="5" fill="#FFFFFF" stroke="#4527A0" stroke-width="1.3"/>
+<text x="1164.0" y="702.4" font-family="sans-serif" font-size="9.8" font-weight="bold" fill="#0A0A0A">IMU Digital I/O (10 nF Bypass)</text>
+<text x="1164.0" y="721.9" font-family="sans-serif" font-size="8.2" fill="#444444">SPI/I2C Level-Matched Logic Domain</text>
+<rect x="56.0" y="764.0" width="720.0" height="372.0" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="1.1"/>
+<rect x="56.0" y="764.0" width="720.0" height="24" fill="#0A0A0A"/>
+<text x="66.0" y="780.0" font-family="sans-serif" font-size="9.2" font-weight="bold" fill="#FFFFFF">POWER-UP &amp; E-STOP SAFE SHUTDOWN SEQUENCING TIMELINE (t0 → E-STOP)</text>
+<rect x="74.0" y="820.0" width="102.7" height="48" rx="4" fill="#B71C1C"/>
+<text x="125.3" y="840.0" text-anchor="middle" font-family="sans-serif" font-size="7.8" font-weight="bold" fill="#FFFFFF">t0 · 0 ms</text>
+<text x="125.3" y="856.0" text-anchor="middle" font-family="sans-serif" font-size="6.4" fill="#FFFFFF">SEQ 1</text>
+<line x1="176.7" y1="844.0" x2="186.7" y2="844.0" stroke="#111111" stroke-width="1.4" marker-end="url(#arrBlk)"/>
+<text x="125.3" y="890.0" text-anchor="middle" font-family="sans-serif" font-size="6.9" fill="#111111">VBAT Plugged /</text>
+<text x="125.3" y="902.0" text-anchor="middle" font-family="sans-serif" font-size="6.9" fill="#111111">Power Btn</text>
+<rect x="186.7" y="820.0" width="102.7" height="48" rx="4" fill="#EF6C00"/>
+<text x="238.0" y="840.0" text-anchor="middle" font-family="sans-serif" font-size="7.8" font-weight="bold" fill="#FFFFFF">t1 · 0–150 ms</text>
+<text x="238.0" y="856.0" text-anchor="middle" font-family="sans-serif" font-size="6.4" fill="#FFFFFF">SEQ 2</text>
+<line x1="289.3" y1="844.0" x2="299.3" y2="844.0" stroke="#111111" stroke-width="1.4" marker-end="url(#arrBlk)"/>
+<text x="238.0" y="890.0" text-anchor="middle" font-family="sans-serif" font-size="6.9" fill="#111111">20 Ω Pre-Charge</text>
+<text x="238.0" y="902.0" text-anchor="middle" font-family="sans-serif" font-size="6.9" fill="#111111">(Cap Soft-Start)</text>
+<rect x="299.3" y="820.0" width="102.7" height="48" rx="4" fill="#1565C0"/>
+<text x="350.7" y="840.0" text-anchor="middle" font-family="sans-serif" font-size="7.8" font-weight="bold" fill="#FFFFFF">t2 · 150–250 ms</text>
+<text x="350.7" y="856.0" text-anchor="middle" font-family="sans-serif" font-size="6.4" fill="#FFFFFF">SEQ 3</text>
+<line x1="402.0" y1="844.0" x2="412.0" y2="844.0" stroke="#111111" stroke-width="1.4" marker-end="url(#arrBlk)"/>
+<text x="350.7" y="890.0" text-anchor="middle" font-family="sans-serif" font-size="6.9" fill="#111111">5V→3.3V→1.8V</text>
+<text x="350.7" y="902.0" text-anchor="middle" font-family="sans-serif" font-size="6.9" fill="#111111">Boot + MCU OK</text>
+<rect x="412.0" y="820.0" width="102.7" height="48" rx="4" fill="#00695C"/>
+<text x="463.3" y="840.0" text-anchor="middle" font-family="sans-serif" font-size="7.8" font-weight="bold" fill="#FFFFFF">t3 · 250–350 ms</text>
+<text x="463.3" y="856.0" text-anchor="middle" font-family="sans-serif" font-size="6.4" fill="#FFFFFF">SEQ 4</text>
+<line x1="514.7" y1="844.0" x2="524.7" y2="844.0" stroke="#111111" stroke-width="1.4" marker-end="url(#arrBlk)"/>
+<text x="463.3" y="890.0" text-anchor="middle" font-family="sans-serif" font-size="6.9" fill="#111111">STO Dual-NC &amp;</text>
+<text x="463.3" y="902.0" text-anchor="middle" font-family="sans-serif" font-size="6.9" fill="#111111">Charger Check</text>
+<rect x="524.7" y="820.0" width="102.7" height="48" rx="4" fill="#2E7D32"/>
+<text x="576.0" y="840.0" text-anchor="middle" font-family="sans-serif" font-size="7.8" font-weight="bold" fill="#FFFFFF">t4 · 350–450 ms</text>
+<text x="576.0" y="856.0" text-anchor="middle" font-family="sans-serif" font-size="6.4" fill="#FFFFFF">SEQ 5</text>
+<line x1="627.3" y1="844.0" x2="637.3" y2="844.0" stroke="#111111" stroke-width="1.4" marker-end="url(#arrBlk)"/>
+<text x="576.0" y="890.0" text-anchor="middle" font-family="sans-serif" font-size="6.9" fill="#111111">+48V_MOTOR_SW</text>
+<text x="576.0" y="902.0" text-anchor="middle" font-family="sans-serif" font-size="6.9" fill="#111111">ON · FOC Ready</text>
+<rect x="637.3" y="820.0" width="102.7" height="48" rx="4" fill="#C62828"/>
+<text x="688.7" y="840.0" text-anchor="middle" font-family="sans-serif" font-size="7.8" font-weight="bold" fill="#FFFFFF">E-STOP</text>
+<text x="688.7" y="856.0" text-anchor="middle" font-family="sans-serif" font-size="6.4" fill="#FFFFFF">SAFETY</text>
+<text x="688.7" y="890.0" text-anchor="middle" font-family="sans-serif" font-size="6.9" fill="#111111">STO &lt;15 ms · Brake</text>
+<text x="688.7" y="902.0" text-anchor="middle" font-family="sans-serif" font-size="6.9" fill="#111111">&lt;50 ms (MCU ON)</text>
+<rect x="70.0" y="1014.0" width="167.5" height="46" rx="4" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="153.8" y="1030.0" text-anchor="middle" font-family="sans-serif" font-size="7.0" fill="#555555">PACK ENERGY</text>
+<text x="153.8" y="1048.0" text-anchor="middle" font-family="sans-serif" font-size="9.0" font-weight="bold" fill="#0A0A0A">614.4 Wh (522.2 usable)</text>
+<rect x="243.5" y="1014.0" width="167.5" height="46" rx="4" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="327.2" y="1030.0" text-anchor="middle" font-family="sans-serif" font-size="7.0" fill="#555555">AVG TOTAL INPUT</text>
+<text x="327.2" y="1048.0" text-anchor="middle" font-family="sans-serif" font-size="9.0" font-weight="bold" fill="#0A0A0A">290.9 W</text>
+<rect x="417.0" y="1014.0" width="167.5" height="46" rx="4" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="500.8" y="1030.0" text-anchor="middle" font-family="sans-serif" font-size="7.0" fill="#555555">EST. RUNTIME</text>
+<text x="500.8" y="1048.0" text-anchor="middle" font-family="sans-serif" font-size="9.0" font-weight="bold" fill="#0A0A0A">1.79 h (85% DoD)</text>
+<rect x="590.5" y="1014.0" width="167.5" height="46" rx="4" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="674.2" y="1030.0" text-anchor="middle" font-family="sans-serif" font-size="7.0" fill="#555555">MIN BUS (PEAK SAG)</text>
+<text x="674.2" y="1048.0" text-anchor="middle" font-family="sans-serif" font-size="9.0" font-weight="bold" fill="#0A0A0A">44.50 V (> 37.5 V)</text>
+<text x="70.0" y="1084.0" font-family="sans-serif" font-size="7.8" fill="#B71C1C" font-weight="bold">SAFETY RULE: Dual-NC E-Stop &amp; AC Charger Interlock cut _MOTOR_SW independent of MCU/ROS 2 software.</text>
+<text x="70.0" y="1104.0" font-family="sans-serif" font-size="7.8" fill="#111111">STAR-GND &amp; EMI: Separate AGND/DGND/PGND; join at single Star-GND stud near main bulk capacitor; keep &gt; 20 mm Zone A/B/C separation.</text>
+<rect x="790.0" y="764.0" width="482.0" height="24" fill="#0A0A0A"/>
+<text x="800.0" y="780.0" font-family="sans-serif" font-size="8.8" font-weight="bold" fill="#FFFFFF">RAIL VOLTAGE, CURRENT, POWER &amp; RIPPLE BUDGET</text>
+<rect x="790.0" y="788.0" width="482.0" height="20" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="0.8"/>
+<text x="795.0" y="801.5" font-family="sans-serif" font-size="7.2" font-weight="bold">ID</text>
+<text x="827.0" y="801.5" font-family="sans-serif" font-size="7.2" font-weight="bold">RAIL</text>
+<text x="945.0" y="801.5" font-family="sans-serif" font-size="7.2" font-weight="bold">AVG/MAX I</text>
+<text x="1033.0" y="801.5" font-family="sans-serif" font-size="7.2" font-weight="bold">P_AVG</text>
+<text x="1089.0" y="801.5" font-family="sans-serif" font-size="7.2" font-weight="bold">P_PK</text>
+<text x="1147.0" y="801.5" font-family="sans-serif" font-size="7.2" font-weight="bold">RIPPLE</text>
+<rect x="790.0" y="808.0" width="482.0" height="30.0" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<text x="795.0" y="827.2" font-family="sans-serif" font-size="7.3" font-weight="bold">R1</text>
+<text x="827.0" y="827.2" font-family="sans-serif" font-size="7.3" font-weight="normal">+48V_MOTOR_SW</text>
+<text x="945.0" y="827.2" font-family="sans-serif" font-size="7.3" font-weight="normal">5.10/53.9A</text>
+<text x="1033.0" y="827.2" font-family="sans-serif" font-size="7.3" font-weight="normal">244.8W</text>
+<text x="1089.0" y="827.2" font-family="sans-serif" font-size="7.3" font-weight="normal">2587W</text>
+<text x="1147.0" y="827.2" font-family="sans-serif" font-size="7.3" font-weight="normal">≤ 400 mVpp</text>
+<rect x="790.0" y="838.0" width="482.0" height="30.0" fill="#F8F9FA" stroke="#777777" stroke-width="0.6"/>
+<text x="795.0" y="857.2" font-family="sans-serif" font-size="7.3" font-weight="bold">R2</text>
+<text x="827.0" y="857.2" font-family="sans-serif" font-size="7.3" font-weight="normal">+24V_BRAKE</text>
+<text x="945.0" y="857.2" font-family="sans-serif" font-size="7.3" font-weight="normal">1.10/4.0A</text>
+<text x="1033.0" y="857.2" font-family="sans-serif" font-size="7.3" font-weight="normal">26.4W</text>
+<text x="1089.0" y="857.2" font-family="sans-serif" font-size="7.3" font-weight="normal">96W</text>
+<text x="1147.0" y="857.2" font-family="sans-serif" font-size="7.3" font-weight="normal">≤ 150 mVpp</text>
+<rect x="790.0" y="868.0" width="482.0" height="30.0" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<text x="795.0" y="887.2" font-family="sans-serif" font-size="7.3" font-weight="bold">R3</text>
+<text x="827.0" y="887.2" font-family="sans-serif" font-size="7.3" font-weight="normal">+12V_FAN_AUX</text>
+<text x="945.0" y="887.2" font-family="sans-serif" font-size="7.3" font-weight="normal">0.45/2.0A</text>
+<text x="1033.0" y="887.2" font-family="sans-serif" font-size="7.3" font-weight="normal">5.4W</text>
+<text x="1089.0" y="887.2" font-family="sans-serif" font-size="7.3" font-weight="normal">24W</text>
+<text x="1147.0" y="887.2" font-family="sans-serif" font-size="7.3" font-weight="normal">≤ 120 mVpp</text>
+<rect x="790.0" y="898.0" width="482.0" height="30.0" fill="#F8F9FA" stroke="#777777" stroke-width="0.6"/>
+<text x="795.0" y="917.2" font-family="sans-serif" font-size="7.3" font-weight="bold">R4</text>
+<text x="827.0" y="917.2" font-family="sans-serif" font-size="7.3" font-weight="normal">+5V_SYS</text>
+<text x="945.0" y="917.2" font-family="sans-serif" font-size="7.3" font-weight="normal">0.90/3.0A</text>
+<text x="1033.0" y="917.2" font-family="sans-serif" font-size="7.3" font-weight="normal">4.5W</text>
+<text x="1089.0" y="917.2" font-family="sans-serif" font-size="7.3" font-weight="normal">15W</text>
+<text x="1147.0" y="917.2" font-family="sans-serif" font-size="7.3" font-weight="normal">≤ 50 mVpp</text>
+<rect x="790.0" y="928.0" width="482.0" height="30.0" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<text x="795.0" y="947.2" font-family="sans-serif" font-size="7.3" font-weight="bold">R5</text>
+<text x="827.0" y="947.2" font-family="sans-serif" font-size="7.3" font-weight="normal">+5V_ISO</text>
+<text x="945.0" y="947.2" font-family="sans-serif" font-size="7.3" font-weight="normal">0.16/0.50A</text>
+<text x="1033.0" y="947.2" font-family="sans-serif" font-size="7.3" font-weight="normal">0.8W</text>
+<text x="1089.0" y="947.2" font-family="sans-serif" font-size="7.3" font-weight="normal">2W</text>
+<text x="1147.0" y="947.2" font-family="sans-serif" font-size="7.3" font-weight="normal">≤ 30 mVpp</text>
+<rect x="790.0" y="958.0" width="482.0" height="30.0" fill="#F8F9FA" stroke="#777777" stroke-width="0.6"/>
+<text x="795.0" y="977.2" font-family="sans-serif" font-size="7.3" font-weight="bold">R6</text>
+<text x="827.0" y="977.2" font-family="sans-serif" font-size="7.3" font-weight="normal">+3.3V_MCU</text>
+<text x="945.0" y="977.2" font-family="sans-serif" font-size="7.3" font-weight="normal">0.55/1.5A</text>
+<text x="1033.0" y="977.2" font-family="sans-serif" font-size="7.3" font-weight="normal">1.8W</text>
+<text x="1089.0" y="977.2" font-family="sans-serif" font-size="7.3" font-weight="normal">5W</text>
+<text x="1147.0" y="977.2" font-family="sans-serif" font-size="7.3" font-weight="normal">≤ 30 mVpp</text>
+<rect x="790.0" y="988.0" width="482.0" height="30.0" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<text x="795.0" y="1007.2" font-family="sans-serif" font-size="7.3" font-weight="bold">R7</text>
+<text x="827.0" y="1007.2" font-family="sans-serif" font-size="7.3" font-weight="normal">+3.3V_ANA</text>
+<text x="945.0" y="1007.2" font-family="sans-serif" font-size="7.3" font-weight="normal">0.12/0.30A</text>
+<text x="1033.0" y="1007.2" font-family="sans-serif" font-size="7.3" font-weight="normal">0.4W</text>
+<text x="1089.0" y="1007.2" font-family="sans-serif" font-size="7.3" font-weight="normal">1W</text>
+<text x="1147.0" y="1007.2" font-family="sans-serif" font-size="7.3" font-weight="normal">≤ 10 mVpp</text>
+<rect x="790.0" y="1018.0" width="482.0" height="30.0" fill="#F8F9FA" stroke="#777777" stroke-width="0.6"/>
+<text x="795.0" y="1037.2" font-family="sans-serif" font-size="7.3" font-weight="bold">R8</text>
+<text x="827.0" y="1037.2" font-family="sans-serif" font-size="7.3" font-weight="normal">+1.8V_VDDIO</text>
+<text x="945.0" y="1037.2" font-family="sans-serif" font-size="7.3" font-weight="normal">0.05/0.20A</text>
+<text x="1033.0" y="1037.2" font-family="sans-serif" font-size="7.3" font-weight="normal">0.1W</text>
+<text x="1089.0" y="1037.2" font-family="sans-serif" font-size="7.3" font-weight="normal">0W</text>
+<text x="1147.0" y="1037.2" font-family="sans-serif" font-size="7.3" font-weight="normal">≤ 10 mVpp</text>
+<rect x="1286.0" y="764.0" width="340.0" height="372.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/>
+<rect x="1286.0" y="764.0" width="340.0" height="28" fill="#0A0A0A"/>
+<text x="1456.0" y="782.0" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF">IEC 60601-1 / IEC 62133-2 POWER TREE</text>
+<text x="1298.0" y="816.0" font-family="sans-serif" font-size="7.2" fill="#555555">PROJECT</text>
+<text x="1298.0" y="834.0" font-family="sans-serif" font-size="8.8" font-weight="bold">12-DOF COMPLETE-SCI CLINICAL EXOSKELETON (100 kg)</text>
+<line x1="1286.0" y1="852.0" x2="1626.0" y2="852.0" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="1298.0" y="872.0" font-family="sans-serif" font-size="7.2" fill="#555555">DRAWING TITLE</text>
+<text x="1298.0" y="892.0" font-family="sans-serif" font-size="9.5" font-weight="bold">SYSTEM VOLTAGE &amp; POWER TREE</text>
+<text x="1298.0" y="910.0" font-family="sans-serif" font-size="8.0" fill="#444444">8 Regulated Rails · Dual Bus Split · Seq</text>
+<line x1="1286.0" y1="932.0" x2="1626.0" y2="932.0" stroke="#0A0A0A" stroke-width="0.9"/>
+<line x1="1286.0" y1="932.0" x2="1286.0" y2="1136.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1294.0" y="952.0" font-family="sans-serif" font-size="6.8" fill="#555555">DWG NO</text>
+<text x="1294.0" y="980.0" font-family="sans-serif" font-size="8.2" font-weight="bold">EXO-PWR-TREE-001</text>
+<line x1="1414.0" y1="932.0" x2="1414.0" y2="1136.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1422.0" y="952.0" font-family="sans-serif" font-size="6.8" fill="#555555">SIZE</text>
+<text x="1422.0" y="980.0" font-family="sans-serif" font-size="8.2" font-weight="bold">A1</text>
+<line x1="1460.0" y1="932.0" x2="1460.0" y2="1136.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1468.0" y="952.0" font-family="sans-serif" font-size="6.8" fill="#555555">REV</text>
+<text x="1468.0" y="980.0" font-family="sans-serif" font-size="8.2" font-weight="bold">4.0</text>
+<line x1="1508.0" y1="932.0" x2="1508.0" y2="1136.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1516.0" y="952.0" font-family="sans-serif" font-size="6.8" fill="#555555">STATUS</text>
+<text x="1516.0" y="980.0" font-family="sans-serif" font-size="8.2" font-weight="bold">PROTOTYPE</text>
+</svg>

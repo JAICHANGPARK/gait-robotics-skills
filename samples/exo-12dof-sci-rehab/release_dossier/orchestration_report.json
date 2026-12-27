@@ -67,7 +67,7 @@
       "name": "gait_software",
       "returncode": 0,
       "passed": true,
-      "elapsed_s": 0.044,
+      "elapsed_s": 0.046,
       "stdout_bytes": 354,
       "stderr_tail": ""
     },
@@ -85,7 +85,7 @@
       "name": "biomechanics_ergo",
       "returncode": 0,
       "passed": true,
-      "elapsed_s": 0.023,
+      "elapsed_s": 0.024,
       "stdout_bytes": 5407,
       "stderr_tail": ""
     },
@@ -94,7 +94,7 @@
       "name": "mech_ebom",
       "returncode": 0,
       "passed": true,
-      "elapsed_s": 0.039,
+      "elapsed_s": 0.041,
       "stdout_bytes": 1445,
       "stderr_tail": ""
     },
@@ -103,7 +103,7 @@
       "name": "assembly_guide",
       "returncode": 0,
       "passed": true,
-      "elapsed_s": 0.033,
+      "elapsed_s": 0.036,
       "stdout_bytes": 871,
       "stderr_tail": ""
     },
@@ -112,7 +112,7 @@
       "name": "part_fab_drawings",
       "returncode": 0,
       "passed": true,
-      "elapsed_s": 0.033,
+      "elapsed_s": 0.036,
       "stdout_bytes": 814,
       "stderr_tail": ""
     },
@@ -121,7 +121,7 @@
       "name": "motor_frame_leg_drawings",
       "returncode": 0,
       "passed": true,
-      "elapsed_s": 0.03,
+      "elapsed_s": 0.032,
       "stdout_bytes": 428,
       "stderr_tail": ""
     },
@@ -139,7 +139,7 @@
       "name": "electrical_harness",
       "returncode": 0,
       "passed": true,
-      "elapsed_s": 0.034,
+      "elapsed_s": 0.035,
       "stdout_bytes": 774,
       "stderr_tail": ""
     },
@@ -148,8 +148,17 @@
       "name": "battery_charger",
       "returncode": 0,
       "passed": true,
-      "elapsed_s": 0.025,
+      "elapsed_s": 0.026,
       "stdout_bytes": 181,
+      "stderr_tail": ""
+    },
+    {
+      "group": "C",
+      "name": "power_tree_diagram",
+      "returncode": 0,
+      "passed": true,
+      "elapsed_s": 0.028,
+      "stdout_bytes": 540,
       "stderr_tail": ""
     },
     {
@@ -157,7 +166,7 @@
       "name": "comm_bus_si",
       "returncode": 0,
       "passed": true,
-      "elapsed_s": 0.026,
+      "elapsed_s": 0.027,
       "stdout_bytes": 437,
       "stderr_tail": ""
     },
@@ -166,7 +175,7 @@
       "name": "pcb_20gate_audit",
       "returncode": 0,
       "passed": true,
-      "elapsed_s": 11.684,
+      "elapsed_s": 12.559,
       "stdout_bytes": 5471,
       "stderr_tail": ""
     },
@@ -175,7 +184,7 @@
       "name": "thermal_stress",
       "returncode": 0,
       "passed": true,
-      "elapsed_s": 0.157,
+      "elapsed_s": 0.163,
       "stdout_bytes": 5834,
       "stderr_tail": ""
     },
@@ -202,7 +211,7 @@
       "name": "mujoco_sim_dryrun",
       "returncode": 0,
       "passed": true,
-      "elapsed_s": 0.053,
+      "elapsed_s": 0.055,
       "stdout_bytes": 2103,
       "stderr_tail": ""
     },
@@ -211,7 +220,7 @@
       "name": "anatomical_phri",
       "returncode": 0,
       "passed": true,
-      "elapsed_s": 0.031,
+      "elapsed_s": 0.03,
       "stdout_bytes": 2024,
       "stderr_tail": ""
     },
@@ -238,7 +247,7 @@
       "name": "iec62304_audit",
       "returncode": 0,
       "passed": true,
-      "elapsed_s": 0.028,
+      "elapsed_s": 0.029,
       "stdout_bytes": 3341,
       "stderr_tail": ""
     }
@@ -281,7 +290,7 @@
       "sha256_manifest_complete": true,
       "human_signoff_gate_generated": true
     },
-    "artifact_count": 100
+    "artifact_count": 103
   },
   "overall_passed": true
 }
