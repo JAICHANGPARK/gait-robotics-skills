@@ -11,8 +11,11 @@
 <p align="center">
   <img src="https://img.shields.io/badge/version-v1.49.0-06B6D4?style=flat-square" alt="Version v1.49.0" />
   <img src="https://img.shields.io/badge/skills-28%20Full--Stack-0EA5E9?style=flat-square" alt="28 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-533%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="533 Python + 6 TS Tests" />
-  <img src="https://img.shields.io/badge/runtime-uv%20(Python%203.12)-6366F1?style=flat-square" alt="uv Python 3.12" />
+  <img src="https://img.shields.io/badge/tests-535%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="535 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/PCBs-7%20Boards%20%C2%B7%20883%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="7 PCBs 883 FPs 0 DRC" />
+  <img src="https://img.shields.io/badge/connectors-39%2F39%20Outward-14B8A6?style=flat-square" alt="39/39 Outward Connectors" />
+  <img src="https://img.shields.io/badge/3D%20Print-201%20Unique%20STLs%20%C2%B7%2029%203MF-F97316?style=flat-square" alt="201 Unique STLs and 29 3MF Plates" />
+  <img src="https://img.shields.io/badge/docs-26%20Guides%20%2B%20arXiv%20PDF-EC4899?style=flat-square" alt="26 Docs + arXiv PDF" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
 
@@ -34,6 +37,23 @@
 
 ---
 
+## What's Inside — 2 Complete Reference Robots & Verified Deliverables
+
+> **Everything is generated, cross-verified, and ready to explore** — jump directly to [Samples](./samples/README.md) · [arXiv Paper PDF](./docs/paper/main.pdf) · [26 Research Docs](./docs/README.md) · [Connector & Cable BOM (`docs/26`)](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) · [28 Skills Matrix](#28-skill-suite-matrix-5-engineering-domains) · [Install](#installation-claude-code--openai-codex--google-antigravity).
+
+| Deliverable Layer | **`EXO-12DOF`** ([`samples/exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/))<br/>Hospital Complete-SCI (`100 kg` patient + `35.30 kg`) | **`GaitLite-W1`** ([`samples/gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/))<br/>Daily Community Hip Assist (`2.44 kg` non-WB) |
+| :--- | :--- | :--- |
+| **Mechanical CAD & IP54 Cases** | `ASM-100..500` real OpenCASCADE B-Rep `.step`/`.stl`, dual-zone chimney louvers, IP54 `USB-C/microSD` door, `58.4 V` dock, dual `TMP117` lumbar probes ([Spec](./docs/CAD_DESIGN_SPECIFICATION.ko.md)) | Single-piece `234×92×36 mm` `LW_104` case (`< 250 mm` bed), `LW_110B` IP54 TPU flap, micro-louvers, flush `LW_101B` `TMP117` probe ([Spec](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)) |
+| **3D-Printable Packs (`.stl`/`.3mf`)** | **`120` unique / `125` watertight STLs** · **`22` `.3MF` build plates** (`241` COTS excluded) ([Guide](./samples/exo-12dof-sci-rehab/hardware/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) | **`81` unique / `81` watertight STLs** · **`7` `.3MF` build plates** (`114` COTS excluded) ([Guide](./samples/gaitlite-w1-daily-wearable/cad/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) |
+| **KiCad 10 + Kelvin PCBs (`883 FPs`)** | **5 boards (`566 FPs`)**: `PelvicHub-8L` · `JointRing-6L` (×12) · `Exo-BMS-Charger-4L` · `FootGRF-4L` · `CrutchUI-2L` — **`0 ERR / 0 UNC · 23/23 outward`** | **2 boards (`317 FPs`)**: `GaitLite-4L` (`USB-C PD 65W`, `microSD` primary + `DNP` `NAND/FRAM`) · `GaitLite-BMS-6S-4L` — **`0 ERR / 0 UNC · 16/16 outward`** |
+| **Cable / Connector & Power Tree** | `48 V 15S4P LiFePO4`, 8-rail Power Tree, 3D B-Rep voltage/current map, `JST-GH`/`XT60`/`CAT6A`/`TC2030` BOM ([`docs/26`](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)) | `21.6 V 6S1P 21700` (`97.2 Wh`), 6-rail Power Tree, 3D B-Rep voltage/current map, `XT30`/`Phoenix`/`JST-GH` BOM ([`docs/26`](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)) |
+| **JIS/ISO Drawings & Assembly Guides** | 8-sheet ISO PDF + 18 part fab sheets + motor↔frame Loctite + **160 PNs / 1,993 pcs** WI ([Guide](./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md)) | 7-sheet ISO PDF + 12 part fab sheets + leg frame Rev 4.0 + **51 PNs / 146 pcs** WI ([Guide](./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md)) |
+| **Thermal, Storage & Safety** | `TMP1075` + `TMP117` (`39.5/41.0°C ALERT→STO`) + `RT_FET` + `103AT` stator NTC, `microSD` primary + `DNP` `FRAM` ([`docs/23`](./docs/23-per-board-temperature-sensing-and-thermal-telemetry.md)) | `RT_FET_L/R` + `J_STATOR_NTC` + `TMP117` skin (`ALERT→STO`), `microSD` primary + `DNP` `NAND/FRAM` ([`docs/23`](./docs/23-per-board-temperature-sensing-and-thermal-telemetry.md)) |
+| **Clinical Sim & Interactive Viewers** | `1.00×` real-time MuJoCo + **`MyoSuite/MyoLegs` 80-muscle (`0.258 m/s`, Louie 2015)**, HTML5 sim, [QDD Cutaway](./samples/exo-12dof-sci-rehab/hardware/illustrate/exo12dof_qdd_cutaway.html) ([`docs/25`](./docs/25-clinical-gait-speed-credibility-and-realtime-validation.md)) | `2-DOF` hip assist sim, zero-heap C++20/C99 + BLE 6.0 GATT, [Hip Cutaway](./samples/gaitlite-w1-daily-wearable/illustrate/gaitlite_w1_cutaway.html) |
+| **Orchestrator & V&V 40 Gate** | **`21/21` stages · `10/10` gates · `16/16` ASME V&V 40 corners · PASS** ([Dossier](./samples/exo-12dof-sci-rehab/release_dossier/ORCHESTRATION_SUMMARY.md)) | **`23/23` stages · `10/10` gates · `16/16` ASME V&V 40 corners · PASS** ([Dossier](./samples/gaitlite-w1-daily-wearable/release_dossier/ORCHESTRATION_SUMMARY.md)) |
+
+---
+
 ## Live Clinical 3D Simulation Showcase
 
 <p align="center">
@@ -49,6 +69,9 @@
 <p align="center">
   <sub><strong>Built end-to-end with this skill suite</strong>: <strong>Real Rev 6.1 OpenCASCADE B-Rep CAD mounted 1:1 in MuJoCo (<code>ASM-100..500</code>, 73 OBJs)</strong> + <strong>bilateral Loftstrand forearm crutches (<code>CrutchUI-2L</code>) &amp; clinical parallel rehab handrails</strong> + <strong><code>PEL-125</code> therapist spotter grab handles &amp; <code>PEL-126</code> overhead BWS D-rings</strong> + left/right accompanying physical therapists + full clinical workflow (<strong>Seated Donning → Sit-to-Stand → Squat Strength Training → Stand-to-Sit → Clinical ZMP 4-Rocker Gait Training</strong>: <code>48–51 spm</code> · <code>41.1–41.3 cm</code> step · <code>45–47%</code> double support · <code>58.4°</code> knee · <code>−13.8°</code> hip ext · <code>≤ 7.2°</code> tilt) + live 3D COM/foot trails &amp; telemetry (<a href="assets/demo_mujoco_3d_sim.gif"><strong>Unobstructed Side-3/4 Parallel Bars GIF</strong></a>).</sub>
 </p>
+
+<details>
+<summary><strong>Expand: Treadmill BWS, Coronal Sway Stress & 135.3 kg FOC Telemetry GIFs (3 more)</strong></summary>
 
 <p align="center">
   <img src="assets/demo_treadmill_bws_rehab.gif" alt="Medical Rehab Treadmill + Overhead Ceiling BWS Harness Gantry (20% Body-Weight Unloading) with PEL-125 Grab Handles & PEL-126 ISO 10535 D-Rings" width="860" />
@@ -71,12 +94,17 @@
   <sub><strong><code>135.30 kg</code> Full-Load Dynamics &amp; Live FOC Motor Telemetry (<code>100 kg</code> Winter Patient + <code>35.3 kg</code> Rev 6.1 Exo · 500 Hz MuJoCo)</strong>: Real-time 4-channel oscilloscope (<code>q_ref vs q_act</code> <strong><code>2.87°</code> RMS</strong> · Torques <code>≤260 Nm</code> · FOC <code>Iq_pk 47.4 A</code> · <code>48 V 15S4P</code> bus <strong><code>44.5–48.01 V</code></strong> / <code>I_bus_pk 63.0 A</code> / <code>SVPWM 64.0%</code> / <strong><code>521 W · 1.88 h</code></strong>). Caught real undersized-winding bottleneck (<code>qdd_9p75: 3,738 W · 102 A · 151.5% SVPWM · 37.5 V</code> → fixed with <code>clinical_24_1</code> <code>24:1/20:1, 0.14/0.18 Ω</code>, <a href="assets/motor_voltage_current_torque_135kg.png"><strong>12-Joint Voltage/Current/Torque Report PNG</strong></a>).</sub>
 </p>
 
+</details>
+
 <p align="center">
   <img src="assets/demo_disorder_before_after_exo.gif" alt="4-Disorder Before (No Robot) vs After (With 12-DOF Rev 6.1 Exo) Split-Screen MuJoCo 500 Hz Simulation GIF" width="860" />
 </p>
 <p align="center">
   <sub><strong>4-Disorder Before/After Exoskeleton &amp; 3-Height Anthropometry Adaptation (<code>500 Hz</code> MuJoCo · <code>175 cm / 75 kg / EU 41</code>)</strong>: Left = bare patient (<strong>No Robot</strong>), Right = same patient in <strong>Rev 6.1 12-DOF Exo</strong>. <strong>Complete SCI</strong> <code>0 Nm Collapse (0.29 s)</code> → <strong><code>39.1 cm · 6.1°</code></strong> · <strong>Stroke (R-Hemi)</strong> <code>17.0 cm / R-Clr 2.1 cm</code> → <strong><code>37.8 cm / 5.8 cm</code></strong> · <strong>Parkinson's FOG</strong> <code>1.5 s Freeze / 3.3 cm / 12.9°</code> → <strong><code>40.4 cm / 0 ms FOG</code></strong> · <strong>Sarcopenia</strong> <code>9.0 cm / 9.4°</code> → <strong><code>36.6 cm / 6.2°</code></strong>. Caught &amp; fixed EU 41 foot-size ZMP toe-edge tip via <code>foot_scale</code>; all <strong>3/3 heights</strong> (<code>155/175/195 cm</code>) PASS (<a href="assets/disorder_and_anthropometry_verification.png"><strong>4-Panel Verification Dashboard PNG</strong></a>).</sub>
 </p>
+
+<details>
+<summary><strong>Expand: Clinical Field Compensations & Anatomical 18-Muscle pHRI GIFs (2 more)</strong></summary>
 
 <p align="center">
   <img src="assets/demo_clinical_field_compensations.gif" alt="Real-World Clinical Field Scenarios: Complete SCI PT Spotter + Ceiling BWS Harness, Foot-Drag Circumduction & Waist/Pelvic Gait GIF" width="860" />
@@ -91,6 +119,8 @@
 <p align="center">
   <sub><strong>Anatomical Musculoskeletal &amp; Soft-Tissue pHRI (<code>500 Hz</code> MuJoCo <code>4.2</code> · <code>nbody=27, ntendon=18, nu=32</code>)</strong>: 18 bilateral <strong>Rajagopal (2016)</strong> Hill-type muscles + <strong>Riener &amp; Edrich (1999)</strong> passive elastic moments + 2-segment MTP toe rocker (<code>0.78×foot_toe, 115 Nm/rad</code>) + Voigt cuff pHRI. <strong>SCI + Rigid 1-Axis Knee (No ICR)</strong> triggers <strong><code>38.3 kPa / 140.3 N / 15.0 mm</code></strong> (<strong>ULCER WARN &gt;35 kPa</strong>, <code>91.8% Eff</code>) → <strong>Rev 6.1 <code>±15 mm</code> ICR Slider</strong> cuts peak pressure to <strong><code>24.5 kPa (-36%) / 97.5 N (-31%) / 10.4 mm</code></strong> (<code>95.7% Eff, +3.9%</code>, <strong>PASS</strong>); <strong>Spastic Stroke (<code>MAS 3</code>)</strong> handles <code>49.4 Nm / 1,294.2 N</code> spasm at <code>24.1 kPa</code> (<strong>PASS</strong>) (<a href="assets/anatomical_musculoskeletal_phri_verification.png"><strong>4-Panel Anatomical Verification PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong>Biomechanics &amp; Bridge <code>docs/17</code></strong></a>).</sub>
 </p>
+
+</details>
 
 <p align="center">
   <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="Clothed Patient + 80-Muscle X-Ray Cutaway MyoSuite / MyoLegs + Rev 6.1 Exoskeleton Aerospace Digital Twin GIF" width="860" />
@@ -117,7 +147,7 @@
   <img src="assets/pcb_layer_by_layer_breakdown.png" alt="Complete 20-Layer PCB Copper Artwork Breakdown across All 4 Boards" width="880" />
 </p>
 <p align="center">
-  <sub><strong>[Verified Real KiCad 10.0.9 + Kelvin v0.2.6 Rev 3.3 Apple Matte Black + ENIG — 7 Boards / <code>830</code> FPs]</strong> <code>GaitLite-4L</code> (235 FPs, 2,914 trk) · <code>GaitLite-BMS-6S</code> (55 FPs, 458 trk) · <code>PelvicHub-8L</code> (171 FPs, 1,394 trk) · <code>Exo-BMS-Charger-4L</code> (137 FPs, 1,466 trk) · <code>JointRing-6L</code> (106 FPs, 826 trk) · <code>FootGRF-4L</code> (72 FPs, 750 trk) · <code>CrutchUI-2L</code> (54 FPs, 342 trk) — <strong>ALL 7 boards official KiCad 10 DRC/ERC: <code>0 Errors · 0 Unconnected · warnings −84.5% (1,438→223) · 7/7 Turnkey ZIPs</code></strong> (<a href="./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md">Release Audit</a>).</sub>
+  <sub><strong>[Verified Real KiCad 10.0.9 + Kelvin v0.2.6 Rev 3.3 Apple Matte Black + ENIG — 7 Boards / <code>883</code> FPs · <code>39/39</code> Outward Connectors]</strong> <code>GaitLite-4L</code> (262 FPs, 2,930 trk) · <code>GaitLite-BMS-6S</code> (55 FPs, 443 trk) · <code>PelvicHub-8L</code> (187 FPs, 1,655 trk) · <code>Exo-BMS-Charger-4L</code> (137 FPs, 1,335 trk) · <code>JointRing-6L</code> (116 FPs, 893 trk) · <code>FootGRF-4L</code> (72 FPs, 634 trk) · <code>CrutchUI-2L</code> (54 FPs, 302 trk) — <strong>ALL 7 boards official KiCad 10 DRC: <code>0 Errors · 0 Unconnected · 39/39 Outward · 7/7 Turnkey ZIPs</code></strong> (<a href="./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md">Release Audit</a> · <a href="./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md">Cable BOM</a>).</sub>
 </p>
 
 <p align="center">
@@ -127,7 +157,7 @@
   <sub><strong>Per-Board Close-Up Tour (KiCad 9-Style Copper Pours/Pads + Solo Blender 3D)</strong>: <code>PelvicHub-8L</code> (<code>799</code> seg, <code>72</code> caps, <code>2× TC2030</code>, <code>2×MOPP</code>) · <code>JointRing-6L</code> (<code>942</code> seg, <code>56</code> caps, <code>Ø26 mm</code> bore, <code>TC2030</code>) · <code>FootGRF-4L</code> (<code>208</code> seg, <code>20</code> caps) · <code>CrutchUI-2L</code> (<code>63</code> seg, <code>5</code> caps).</sub>
 </p>
 
-### Official KiCad 10 Schematics — All 7 Boards (Rev 3.3 · Apple Matte Black + ENIG · `830 FPs` · `ERC 0 Errors`)
+### Official KiCad 10 Schematics — All 7 Boards (Rev 3.3 · Apple Matte Black + ENIG · `883 FPs` · `ERC 0 Errors`)
 
 > Release Audit: [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) · Battery/BMS/Charger: [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · Harness: [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · Comm SI: [COMM_BUS_AND_HARNESS_SPEC.ko.md](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md) · **Connector Orientation & Mating Cable BOM (`39/39` outward):** [26-pcb-connector-orientation-and-mating-cable-bom.ko.md](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)
 
@@ -166,11 +196,14 @@
   <sub><strong>Backpack &amp; Waist Case Redesign (Real OpenCASCADE B-Rep · Zero Cartoon Primitives)</strong>: <strong>EXO-12DOF (<code>ASM-100 + EXO_ID_01/01B</code>)</strong> tool-free IP54 <code>USB-C + microSD</code> TPU door (<code>PEL_119 / EXO_ID_01B</code>), opposite-side <code>58.4 V 2×MOPP</code> charge dock (<code>PEL_120</code>), dual-zone chimney cooling louvers &amp; dual lumbar <code>TMP117</code> probes (<code>PEL_121 L/R</code>) · <strong>GaitLite-W1 (<code>LW_104</code>, <code>234×92×36 mm &lt; 250 mm</code> single-piece 3DP)</strong> East-edge <code>USB-C PD 65W + microSD</code> TPU flap (<code>LW_110B</code>), micro-louvers &amp; flush lumbar <code>TMP117</code> probe (<code>LW_101B</code>).</sub>
 </p>
 
+<details>
+<summary><strong>Expand: PCB Copper Layer Breakdown, All 7 Official Schematics, Thermal CFD, EMC/KC & KiCad vs Kelvin</strong></summary>
+
 <p align="center">
-  <img src="assets/gaitlite_4l_schematic.png" alt="GaitLite-4L Mainboard Official KiCad 10 Schematic (Rev 3.3 · 235 FPs · ERC 0)" width="880" />
+  <img src="assets/gaitlite_4l_schematic.png" alt="GaitLite-4L Mainboard Official KiCad 10 Schematic (Rev 3.3 · 262 FPs · ERC 0)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>GaitLite-4L</code> Mainboard Schematic (Rev 3.3 · A1 · <code>235 FPs</code> · <code>ERC Errors = 0</code>)</strong>: Apple-style <code>01..12</code> functional zones · <code>STUSB4500QTR</code> PD 3.0 + <code>BQ25756RRVR</code> (<code>BAT46W</code>, <code>CHG_FBG</code>, JEITA <code>5.23k/30.1k</code>) + <code>2× DRV8316CR</code> + <code>STM32G474RET6</code> + <code>J_ESTOP</code> + 4-Btn + <code>J_BMS</code>.</sub>
+  <sub><strong><code>GaitLite-4L</code> Mainboard Schematic (Rev 3.3 · A1 · <code>262 FPs</code> · <code>ERC Errors = 0</code>)</strong>: Apple-style <code>01..12</code> functional zones · <code>STUSB4500QTR</code> PD 3.0 + <code>BQ25756RRVR</code> (<code>BAT46W</code>, <code>CHG_FBG</code>, JEITA <code>5.23k/30.1k</code>) + <code>2× DRV8316CR</code> + <code>STM32G474RET6</code> + <code>J_ESTOP</code> + 4-Btn + <code>J_BMS</code>.</sub>
 </p>
 
 <p align="center">
@@ -235,9 +268,14 @@
 | Metric | KiCad 10.0.9 | Kelvin v0.2.6 (Rust) | Recommended Role |
 | :--- | :---: | :---: | :--- |
 | Official footprints, `.kicad_sch` / `.kicad_pcb` | **Source of truth (100%)** | Native KiCad compat | **KiCad 10** authoring |
-| Autoroute (`235 FPs / 380 nets`) | Manual / external | **`27.7 s` (`0 open`)** | **Kelvin v0.2.6** routing |
+| Autoroute (`262 FPs / 380 nets`) | Manual / external | **`27.7 s` (`0 open`)** | **Kelvin v0.2.6** routing |
 | Final DRC / ERC, Gerber / Excellon / POS | **Authoritative release gate** | Secondary | **KiCad 10 CLI** sign-off |
 | GPU Studio raytrace (`64 samples`) | Basic raytracer | **`15.8 s` (`172/179` 3D)** | **Kelvin v0.2.6** visual QA |
+
+</details>
+
+<details>
+<summary><strong>Expand: 12-DOF ISO 128 / 5457 / 7200 Drawing Pack (8 Sheets + Fatigue Audit)</strong></summary>
 
 <p align="center">
   <img src="assets/hardware_frame_drawings_and_bom.png" alt="Hardware Frame & 4-Region Adjuster CAD Blueprint Plate (5 Zero-Collision B-Rep STEPs)" width="880" />
@@ -278,6 +316,11 @@
 
 ### 3D Cable Harnesses · Nailboard Drawings · Factory Shop-Floor Modular Assembly (ISO 128 / 13485)
 
+</details>
+
+<details>
+<summary><strong>Expand: Cable Nailboards, Power Trees, Motor/Leg Couplings, Part Fab Sheets, Covers & 3D Cutaways (1/2)</strong></summary>
+
 <p align="center">
   <img src="assets/gaitlite_length_adjuster_detail_drawing.png" alt="GaitLite-W1 ISO 128 Sheet 7 Thigh/Waist/AP Adjusters & Fidlock Threading (GW1-ADJ-701)" width="880" />
 </p>
@@ -296,6 +339,9 @@
 <p align="center">
   <sub><strong>System-Wide Voltage &amp; Power Tree Flow Diagrams (<code>EXO-PWR-TREE-001</code> · <code>GW1-PWR-TREE-001</code> · <code>system_power_tree_diagram.py</code>)</strong>: AC <code>2×MOPP</code>/USB-C PD charger → BMS/fuse/pre-charge/regen clamp → <strong><code>_UNSW</code> (always-on) vs <code>_MOTOR_SW</code> (dual-NC STO/E-Stop cutoff)</strong> split → all Buck/Iso/ULN LDO rails → <code>t0..E-STOP</code> sequencing &amp; current/power/ripple budget.</sub>
 </p>
+
+</details>
+
 <p align="center">
   <img src="assets/EXO_Robot_3D_Voltage_Current_Cable_Map.png" alt="12-DOF Exo Real 3D B-Rep Overlay Voltage, Current & Cable Routing Blueprint (EXO-PWR-ROUTE-002)" width="880" />
 </p>
@@ -320,6 +366,9 @@
 <p align="center">
   <sub><strong>All-Parts 3D-Printable STL &amp; Multi-Plate <code>.3MF</code> Packs (<code>export_all_parts_3dp_pack.py</code> · <code>250×250×250 mm</code>)</strong>: 100% of non-COTS mechanical hardware — <strong>EXO-12DOF <code>120</code> unique / <code>125</code> watertight STLs (<code>22</code> <code>.3MF</code> plates, <code>5</code> oversized auto-split, <code>241</code> COTS excluded)</strong> · <strong>GaitLite-W1 <code>81</code> unique / <code>81</code> watertight STLs (<code>7</code> <code>.3MF</code> plates, <code>114</code> COTS excluded)</strong>. Tier 1 load-bearing frames = <strong>Metal LPBF for human wear</strong> (desktop <code>PA12-CF</code> fit-check only); Tier 2 = direct <code>PA12-CF/SLS</code>; Tier 3 = direct <code>TPU 95A/85A</code> (incl. IP54 <code>USB-C/microSD</code> flaps!).</sub>
 </p>
+<details>
+<summary><strong>Expand: Cable Nailboards, Power Trees, Motor/Leg Couplings, Part Fab Sheets, Covers & 3D Cutaways (2/2)</strong></summary>
+
 <p align="center">
   <img src="assets/exo12dof_motor_frame_coupling_assembly.png" alt="12-DOF Exo Motor-to-Frame Coupling, Shear-Dowel Load Path & Loctite Standard (EXO-CPL-202)" width="880" />
 </p>
@@ -399,6 +448,8 @@
 
 > Detailed engineering specification (Korean): **[docs/GAITLITE_W1_DESIGN_SPEC.ko.md](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)**
 
+</details>
+
 <p align="center">
   <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 2.44 kg Daily Hip Exoskeleton 3-Act PBR Demo (6S1P 21700 + RB3510 + ANSUR II 370 mm + Real Ø6 Hinge)" width="840" />
 </p>
@@ -413,6 +464,9 @@
 </p>
 
 #### `GaitLite-W1` ISO 128 / 5457 / 7200 Drawing Pack (`gait-robot-technical-drawings`, 6 Sheets)
+
+<details>
+<summary><strong>Expand: GaitLite-W1 ISO Drawing Pack (6 Sheets), Legacy PCB Artwork & Mold/3DP DFM</strong></summary>
 
 <p align="center">
   <img src="assets/gaitlite_iso_sheet1_ga.png" alt="GaitLite-W1 ISO 128 Sheet 1 (GW1-GA-101)" width="880" />
@@ -440,7 +494,7 @@
   <img src="assets/gaitlite_pcb_imu_macro.png" alt="GaitLite-4L ICM-42688-P LGA-14 + MLCC Decoupling Macro 3D Render" width="435" />
 </p>
 <p align="center">
-  <sub><strong><code>GaitLite-4L</code> Rev 3.1 Mainboard (<code>118×64 mm</code> · KiCad 10.0.9 + Kelvin v0.2.6 Rust) + Dedicated <code>GaitLite-BMS-6S</code> (<code>55 FPs</code>)</strong>: <code>184</code> official KiCad 10 footprints w/ <code>.step</code> 3D models · <code>STM32G474RET6</code> + <code>2× DRV8316CR</code> + <strong><code>STUSB4500QTR</code> PD 3.0</strong> + <strong><code>TI BQ25756RRVR</code> (<code>BAT46W 100V</code>, <code>CHG_FBG</code>, JEITA <code>5.23k/30.1k</code>)</strong> + <code>J_BMS</code> + <code>nRF54L15</code> BLE 6.0 + <strong>True 9-Axis IMU (<code>ICM-42688-P</code> LGA-14 + <code>BMM350</code> WLCSP-9 + <code>TPS7A2018</code> 1.8 V LDO, <code>54.45 mm</code> from motor)</strong> · <strong><code>2,580</code> tracks · <code>316</code> vias · <code>KiCad 10 DRC/ERC: 0 Errors · 0 Unconnected</code> · <code>29</code> Gerber/Excellon files</strong>.</sub>
+  <sub><strong><code>GaitLite-4L</code> Rev 3.1 Mainboard (<code>134×66 mm</code> · KiCad 10.0.9 + Kelvin v0.2.6 Rust) + Dedicated <code>GaitLite-BMS-6S</code> (<code>55 FPs</code>)</strong>: <code>184</code> official KiCad 10 footprints w/ <code>.step</code> 3D models · <code>STM32G474RET6</code> + <code>2× DRV8316CR</code> + <strong><code>STUSB4500QTR</code> PD 3.0</strong> + <strong><code>TI BQ25756RRVR</code> (<code>BAT46W 100V</code>, <code>CHG_FBG</code>, JEITA <code>5.23k/30.1k</code>)</strong> + <code>J_BMS</code> + <code>nRF54L15</code> BLE 6.0 + <strong>True 9-Axis IMU (<code>ICM-42688-P</code> LGA-14 + <code>BMM350</code> WLCSP-9 + <code>TPS7A2018</code> 1.8 V LDO, <code>54.45 mm</code> from motor)</strong> · <strong><code>2,580</code> tracks · <code>316</code> vias · <code>KiCad 10 DRC/ERC: 0 Errors · 0 Unconnected</code> · <code>29</code> Gerber/Excellon files</strong>.</sub>
 </p>
 <p align="center">
   <img src="assets/gaitlite_mold_and_3dp_dfm.png" alt="GaitLite-W1 Injection-Mold Tooling (.STEP) and 3D-Printing (.3MF/.STL) DFM Pack" width="880" />
@@ -450,6 +504,9 @@
 </p>
 
 #### Part-by-Part Assembly Guides (Work Instructions — `gait-robot-assembly-guide`, ISO 13485)
+
+</details>
+
 <p align="center">
   <img src="assets/parts_assembly_guide_overview.png" alt="ISO 13485 Part-by-Part Assembly Guide Overview Poster for GaitLite-W1 and 12-DOF Clinical Exoskeleton" width="880" />
 </p>
@@ -492,9 +549,9 @@ flowchart LR
 
 ---
 
-## 25-Skill Suite Matrix (5 Engineering Domains)
+## 28-Skill Suite Matrix (5 Engineering Domains)
 
-> All 27 skills keep flat `skills/<skill-id>/` paths for plugin-loader compatibility while being logically grouped into **5 domains (A–E)**. Full I/O contracts, CLI flags, safety invariants, and inter-skill dataflows are documented in **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**.
+> All 28 skills keep flat `skills/<skill-id>/` paths for plugin-loader compatibility while being logically grouped into **5 domains (A–E)**. Full I/O contracts, CLI flags, safety invariants, and inter-skill dataflows are documented in **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**.
 
 ### Group A — Software, Control Algorithms, ROS 2, Vision, AI/RL & HiLO Personalization (7)
 | # | Skill | Domain Layer | Entry Point |
@@ -510,39 +567,39 @@ flowchart LR
 ### Group B — Mechanical Hardware, CAD/CAE, Materials, Drawings & Assembly (7)
 | # | Skill | Domain Layer | Entry Point |
 | :-: | :--- | :--- | :--- |
-| 7 | **`gait-robot-design-blender`** | BLDC/QDD/harmonic sizing, **PCB-matched enclosure CAD & DFM/DFA**, Blender CAD, URDF/MJCF | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
-| 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` daily hip/soft-exosuit, `< 50 dBA` UX, Bowden Capstan & minimal-sensor 5-mode classifier | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
-| 9 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** fatigue & galvanic, eGaN vs Si, **MISUMI KR / Mouser KR / DeviceMart / Eleparts** BOM CSV | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
-| 10 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` bearings (`ISO 281/76`)**, custom motor exploded SVG/SOP, COTS motors & **8-gate driver compat** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
-| 11 | **`gait-robot-opensource-cad-cae-web3d`** | **12-repo Open-Source CAD/CAE/Web3D** (`FreeCAD`, `CadQuery`, `build123d`, `Pyleecan`, `Elmer`, `CalculiX`, `Three.js`) | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
-| 12 | **`gait-robot-technical-drawings`** | **ISO 128 / 5457 / 7200** monochrome drawings (`OCP.HLRBRep_Algo`, sections, exploded BOM, `.SVG/.PDF/.PNG`) | [SKILL.md](./skills/gait-robot-technical-drawings/SKILL.md) |
-| 13 | **`gait-robot-assembly-guide`** | **ISO 13485 Work Instructions** (BOM reconciliation, Mermaid DAG, torque/Loctite, Poka-Yoke, EOL QC) | [SKILL.md](./skills/gait-robot-assembly-guide/SKILL.md) |
+| 8 | **`gait-robot-design-blender`** | BLDC/QDD/harmonic sizing, **PCB-matched enclosure CAD & DFM/DFA**, Blender CAD, URDF/MJCF | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
+| 9 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` daily hip/soft-exosuit, `< 50 dBA` UX, Bowden Capstan & minimal-sensor 5-mode classifier | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
+| 10 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** fatigue & galvanic, eGaN vs Si, **MISUMI KR / Mouser KR / DeviceMart / Eleparts** BOM CSV | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
+| 11 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` bearings (`ISO 281/76`)**, custom motor exploded SVG/SOP, COTS motors & **8-gate driver compat** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
+| 12 | **`gait-robot-opensource-cad-cae-web3d`** | **12-repo Open-Source CAD/CAE/Web3D** (`FreeCAD`, `CadQuery`, `build123d`, `Pyleecan`, `Elmer`, `CalculiX`, `Three.js`) | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
+| 13 | **`gait-robot-technical-drawings`** | **ISO 128 / 5457 / 7200** monochrome drawings (`OCP.HLRBRep_Algo`, sections, exploded BOM, `.SVG/.PDF/.PNG`) | [SKILL.md](./skills/gait-robot-technical-drawings/SKILL.md) |
+| 14 | **`gait-robot-assembly-guide`** | **ISO 13485 Work Instructions** (BOM reconciliation, Mermaid DAG, torque/Loctite, Poka-Yoke, EOL QC) | [SKILL.md](./skills/gait-robot-assembly-guide/SKILL.md) |
 
 ### Group C — Electronics, PCB, Harness, Comm-Bus SI & Thermal Stress (4)
 | # | Skill | Domain Layer | Entry Point |
 | :-: | :--- | :--- | :--- |
-| 14 | **`gait-robot-pcb-hardware-design`** | **17-PCB (`8L/6L/4L/2L`)**, A\* router, KiCad 9/10, Specctra `.dsn`, Cauer thermal, **PrimePCB 20-gate + RF cert audit** | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
-| 15 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4**, 100 kg+ co-designer, cable `I²t` fire/crimp validator, AWG (`≤ 2.5%`), E-Stop/STO | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
-| 16 | **`gait-robot-comm-bus-signal-integrity`** | **Comm-bus SI** (`I2C/UART` 2 m physics, `CAN-FD 5 Mbps` split term, `RS-485`, `EtherCAT` harnesses) | [SKILL.md](./skills/gait-robot-comm-bus-signal-integrity/SKILL.md) |
-| 17 | **`gait-robot-thermal-stress-testing`** | 6 extreme thermal/stall/regen stress scenarios, heatsink/CFD, **`IEC 60601-1` `41/43°C`**, C99/C++20 foldback | [SKILL.md](./skills/gait-robot-thermal-stress-testing/SKILL.md) |
+| 15 | **`gait-robot-pcb-hardware-design`** | **17-PCB (`8L/6L/4L/2L`)**, A\* router, KiCad 9/10, Specctra `.dsn`, Cauer thermal, **PrimePCB 20-gate + RF cert audit** | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
+| 16 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4**, 100 kg+ co-designer, cable `I²t` fire/crimp validator, AWG (`≤ 2.5%`), E-Stop/STO | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
+| 17 | **`gait-robot-comm-bus-signal-integrity`** | **Comm-bus SI** (`I2C/UART` 2 m physics, `CAN-FD 5 Mbps` split term, `RS-485`, `EtherCAT` harnesses) | [SKILL.md](./skills/gait-robot-comm-bus-signal-integrity/SKILL.md) |
+| 18 | **`gait-robot-thermal-stress-testing`** | 6 extreme thermal/stall/regen stress scenarios, heatsink/CFD, **`IEC 60601-1` `41/43°C`**, C99/C++20 foldback | [SKILL.md](./skills/gait-robot-thermal-stress-testing/SKILL.md) |
 
 ### Group D — Firmware, Wireless BLE/Wi-Fi & RF/EMC Certification (4)
 | # | Skill | Domain Layer | Entry Point |
 | :-: | :--- | :--- | :--- |
-| 18 | **`gait-robot-electronics-firmware`** | 20–40 kHz FOC, **C99 SVPWM/STO**, 2-tier bus (`docs/10`), **12-encoder guard (`docs/12`)**, IC/MCU flashing | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
-| 19 | **`gait-robot-esp32-nrf-firmware`** | **Nordic nRF (`Zephyr`/MCUboot A/B)** & **ESP32 (`ESP-IDF`/NimBLE)**, `56` UUIDs (`docs/09`), Flutter BLE SDK | [SKILL.md](./skills/gait-robot-esp32-nrf-firmware/SKILL.md) |
-| 20 | **`gait-robot-wireless-ble-mobile-control`** | BLE 6.0/6.2 & Wi-Fi 6, **`B7_RF_CERT_TEST` (LPF/`SWF`/`DTM`/shield/`RP-SMA`)**, **open-source EM sim (`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`, `docs/16`)** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
-| 21 | **`gait-robot-emc-kc-certification`** | 5-region **KC/FCC/CE RED/TELEC/SRRC**, **modular reuse, wearable `SAR`/`MPE` & collocation, 2.4/5 GHz `.kicad_pcb` RF audit (`docs/16`)** | [SKILL.md](./skills/gait-robot-emc-kc-certification/SKILL.md) |
+| 19 | **`gait-robot-electronics-firmware`** | 20–40 kHz FOC, **C99 SVPWM/STO**, 2-tier bus (`docs/10`), **12-encoder guard (`docs/12`)**, IC/MCU flashing | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
+| 20 | **`gait-robot-esp32-nrf-firmware`** | **Nordic nRF (`Zephyr`/MCUboot A/B)** & **ESP32 (`ESP-IDF`/NimBLE)**, `56` UUIDs (`docs/09`), Flutter BLE SDK | [SKILL.md](./skills/gait-robot-esp32-nrf-firmware/SKILL.md) |
+| 21 | **`gait-robot-wireless-ble-mobile-control`** | BLE 6.0/6.2 & Wi-Fi 6, **`B7_RF_CERT_TEST` (LPF/`SWF`/`DTM`/shield/`RP-SMA`)**, **open-source EM sim (`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`, `docs/16`)** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
+| 22 | **`gait-robot-emc-kc-certification`** | 5-region **KC/FCC/CE RED/TELEC/SRRC**, **modular reuse, wearable `SAR`/`MPE` & collocation, 2.4/5 GHz `.kicad_pcb` RF audit (`docs/16`)** | [SKILL.md](./skills/gait-robot-emc-kc-certification/SKILL.md) |
 
-### Group E — Simulation, 3D Digital Twin, V&V, Medical Cert & IEC 62304 SW CM (5)
+### Group E — Simulation, 3D Digital Twin, V&V, Medical Cert & IEC 62304 SW CM (6)
 | # | Skill | Domain Layer | Entry Point |
 | :-: | :--- | :--- | :--- |
-| 22 | **`gait-robot-interactive-simulator`** | Offline **HTML5 Canvas** + **MuJoCo 3D** 1 kHz verifier, `135.3 kg` full-load & anthropometry (`docs/15`) | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
-| 23 | **`gait-robot-3d-engineering-builds`** | **`@meta_pavy` 13-panel 3D twin** + **6 `subject.json` cutaway explainers, quote gate & 4-state visual QA (`docs/11`)** | [SKILL.md](./skills/gait-robot-3d-engineering-builds/SKILL.md) |
-| 24 | **`gait-robot-validation-regulatory`** | HIL dynamometer & fault injection, ISO 14971 FMEA, IEC 60601/80601/62304 vs ISO 13482, Perera MCID | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
-| 25 | **`gait-robot-medical-certification`** | **MFDS / FDA 510(k) `PHL` / EU MDR** planner + **16-gate design gap auditor** (`ISO 10993`, `524B` SBOM, AI PCCP) | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
-| 26 | **`gait-robot-iec62304-sw-lifecycle-cm`** | **IEC 62304 §5–9 · IEEE 828 SCMP** 10-file dossier, **SOUP**, traceability, **CycloneDX 1.5 SBOM** & **12-gate auditor** (`docs/19`) | [SKILL.md](./skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) |
-| 27 | **`gait-robot-master-orchestrator`** | **One-command SSOT orchestrator** (Groups A–E), **ASME V&V 40 16-corner sweep**, **HIL residual auditor** & **27-skill CI gate** (`docs/20`) | [SKILL.md](./skills/gait-robot-master-orchestrator/SKILL.md) |
+| 23 | **`gait-robot-interactive-simulator`** | Offline **HTML5 Canvas** + **MuJoCo 3D** 1 kHz verifier, `135.3 kg` full-load & anthropometry (`docs/15`) | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
+| 24 | **`gait-robot-3d-engineering-builds`** | **`@meta_pavy` 13-panel 3D twin** + **6 `subject.json` cutaway explainers, quote gate & 4-state visual QA (`docs/11`)** | [SKILL.md](./skills/gait-robot-3d-engineering-builds/SKILL.md) |
+| 25 | **`gait-robot-validation-regulatory`** | HIL dynamometer & fault injection, ISO 14971 FMEA, IEC 60601/80601/62304 vs ISO 13482, Perera MCID | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
+| 26 | **`gait-robot-medical-certification`** | **MFDS / FDA 510(k) `PHL` / EU MDR** planner + **16-gate design gap auditor** (`ISO 10993`, `524B` SBOM, AI PCCP) | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
+| 27 | **`gait-robot-iec62304-sw-lifecycle-cm`** | **IEC 62304 §5–9 · IEEE 828 SCMP** 10-file dossier, **SOUP**, traceability, **CycloneDX 1.5 SBOM** & **12-gate auditor** (`docs/19`) | [SKILL.md](./skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) |
+| 28 | **`gait-robot-master-orchestrator`** | **One-command SSOT orchestrator** (Groups A–E), **ASME V&V 40 16-corner sweep**, **HIL residual auditor** & **28-skill CI gate** (`docs/20`) | [SKILL.md](./skills/gait-robot-master-orchestrator/SKILL.md) |
 
 ---
 
@@ -594,7 +651,7 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 
 | Document | Coverage |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.47.0 specification** for all 28 skills (5 engineering domains, `uv`-managed Python 3.12), invariants, I/O contracts, and verification gates |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.49.0 specification** for all 28 skills (5 engineering domains, `uv`-managed Python 3.12), invariants, I/O contracts, and verification gates |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI (Miller 2016), Stroke (Mehrholz 2020), Parkinson's FOG (Kim 2024 *Nature Medicine*), CP crouch gait (Lerner 2017), Perera (2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins (2015), Browning (2007), **Mooney (2014) AF**, **Yandell (2017)** interface loss, metabolic economy through Luo (2024) |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | Gap-radius scaling, QDD/SEA physics, **Näf (2019)** misalignment taxonomy, Atalante & WalkON Suit |
@@ -610,18 +667,26 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 | [13-gait-odometry-distance-speed-and-cadence.md](./docs/13-gait-odometry-distance-speed-and-cadence.md) | **Real-time gait odometry** (FK + ZUPT linear-detrend fusion, distance, speed, stride, cadence, SI `%`, `10MWT`/`6MWT`, C++20/C99) |
 | [14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md](./docs/14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md) | **Clinical Master FSM, turning/backward, trip/slip/fall recovery, `6.5 Hz` clonus notch & anthropometry propagation** (foot-drag integration, sEMG `MDF` fatigue AAN, online ICP, treadmill/BWS) |
 | [16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md](./docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) | **BLE/Wi-Fi radio-certification hardware, `SAR`/`MPE` & open-source EM simulation stack** (modular `FCC 15.203`, harmonic LPF/`SWF`/`DTM`, collocation SAR, `openEMS`/`gerber2ems`/`Palace`/`scikit-rf`/`Ngspice RF`) |
-| [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **Master scientific foundations, theories, verified `51`-DOI bibliography, `40+` standards & `45+` open-source ecosystems** mapped across all 27 skills |
+| [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **Master scientific foundations, theories, verified `51`-DOI bibliography, `40+` standards & `45+` open-source ecosystems** mapped across all 28 skills |
 | [19-iec62304-software-configuration-management-and-lifecycle.md](./docs/19-iec62304-software-configuration-management-and-lifecycle.md) | **Medical device SW configuration management & lifecycle guide (`v1.44.0`)** — `IEC 62304` §5–9, `IEEE 828` SCMP, `ISO 13485`, **MFDS STED**, **FDA June 2023 Basic/Enhanced & Sec. 524B SBOM**, EU MDR Annex II |
-| [20-master-orchestration-asme-vv40-hil-and-reliability.md](./docs/20-master-orchestration-asme-vv40-hil-and-reliability.md) | **Master SSOT Orchestrator · ASME V&V 40 16-Corner Sweep · HIL Residuals · 28-Skill CI Gate (`v1.46.0`)** — End-to-end reliability & human sign-off boundary |
+| [20-master-orchestration-asme-vv40-hil-and-reliability.md](./docs/20-master-orchestration-asme-vv40-hil-and-reliability.md) | **Master SSOT Orchestrator · ASME V&V 40 16-Corner Sweep · HIL Residuals · 28-Skill CI Gate (`v1.49.0`)** — End-to-end reliability & human sign-off boundary |
 | [21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md](./docs/21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md) | **Rigid-body dynamics · `SE(3)` PoE · 3-DOF hybrid GRF/impact · VHIP/Flywheel-LIPM · Joseph EKF · DARE LQR & 4 textbooks** |
-| [22-user-personalization-hilo-bo-cmaes-and-rma.md](./docs/22-user-personalization-hilo-bo-cmaes-and-rma.md) | **Per-user personalization · Safe HiLO (`GP-BO`/`CMA-ES`) · Locked-Weight RMA · weaning (`v1.47.0`)** |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 7-stage co-design guide pairing these 27 skills with official Antigravity Robotics / CAD / Blender plugins |
+| [22-user-personalization-hilo-bo-cmaes-and-rma.md](./docs/22-user-personalization-hilo-bo-cmaes-and-rma.md) | **Per-user personalization · Safe HiLO (`GP-BO`/`CMA-ES`) · Locked-Weight RMA · weaning (`v1.49.0`)** |
+| [paper/main.pdf](./docs/paper/main.pdf) | **arXiv Preprint Paper (`v1.49.0`, LaTeX/PDF)** — 28-skill architecture, 4-layer control, ASME V&V 40 & 92 Crossref+DataCite verified refs |
+| [15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md](./docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md) | **SCI anthropometry, `135.30 kg` full-load physics & 12 full-stack lessons learned (`Rev 1.0 → 6.4`)** |
+| [17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md](./docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md) | **18-muscle Rajagopal + Voigt soft-tissue pHRI + `±15 mm` ICR slider + `MyoSuite/MyoLegs` 80-muscle twin** |
+| [23-per-board-temperature-sensing-and-thermal-telemetry.md](./docs/23-per-board-temperature-sensing-and-thermal-telemetry.md) | **Per-board thermal sensors (`TMP117`/`TMP1075`/`103AT` NTC), `ALERT→STO` & 8-byte CAN-FD telemetry** |
+| [24-pelvic-driven-gait-and-multi-imu-sensor-fusion.md](./docs/24-pelvic-driven-gait-and-multi-imu-sensor-fusion.md) | **Pelvic-driven gait intent, Hip-Hiking compensation & 15-IMU distributed sensor fusion** |
+| [25-clinical-gait-speed-credibility-and-realtime-validation.md](./docs/25-clinical-gait-speed-credibility-and-realtime-validation.md) | **Clinical gait-speed credibility norms (`0.258 m/s`, Louie 2015) & `1.00×` real-time GIF verification** |
+| [26-pcb-connector-orientation-and-mating-cable-bom.ko.md](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) | **PCB connector orientation audit (`32/39 → 0/39`) & complete mating cable/housing/pinout BOM (7 boards)** |
+| **8 Engineering Spec Books (`.ko.md`)** | [CAD Spec](./docs/CAD_DESIGN_SPECIFICATION.ko.md) · [GaitLite Spec](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md) · [Battery/BMS](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · [Harness](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · [Comm SI](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md) · [EXO WI](./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md) · [GW1 WI](./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md) · [Release Audit](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 7-stage co-design guide pairing these 28 skills with official Antigravity Robotics / CAD / Blender plugins |
 
 ---
 
 ## Installation (Claude Code · OpenAI Codex · Google Antigravity)
 
-Install the entire 18-skill suite as a native plugin in any of the three supported coding agents.
+Install the entire 28-skill suite as a native plugin in any of the three supported coding agents.
 
 ### 1. Claude Code
 
@@ -737,7 +802,7 @@ Copy or symlink any single directory under `skills/<skill-name>` into:
 > **Python Runtime (`uv`):** All core scripts use zero external dependencies managed via [`pyproject.toml`](./pyproject.toml) and [`.python-version`](./.python-version) (`3.12`, `[tool.uv] package = false`). Run core tools directly with `uv run python ...`, and optional stacks with `uv run --extra sim|cad|rf python ...`.
 
 ```bash
-# Run all 28 skill unit-test suites (517 tests) via uv
+# Run all 28 skill unit-test suites (535 tests) via uv
 for d in skills/*/scripts; do
   uv run python -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -754,7 +819,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 gait-robotics-skills/
 ├── .python-version                    # Pinned Python 3.12 for uv
 ├── pyproject.toml                     # uv config (zero core deps + sim/cad/rf extras)
-├── plugin.json                        # Antigravity native manifest (v1.47.0)
+├── plugin.json                        # Antigravity native manifest (v1.49.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code plugin manifest
 │   └── marketplace.json               # Claude Code marketplace catalog
@@ -765,7 +830,7 @@ gait-robotics-skills/
 ├── rules/AGENTS.md                    # Shared SI, REP-103, uv & hardware/control safety rules
 ├── docs/                              # Deep research monographs + SKILLS-SPECIFICATION.md
 ├── samples/                           # 2 complete reference robots (EXO-12DOF & GaitLite-W1)
-├── skills/                            # 27 self-contained full-stack skills
+├── skills/                            # 28 self-contained full-stack skills
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT

@@ -11,8 +11,11 @@
 <p align="center">
   <img src="https://img.shields.io/badge/version-v1.49.0-06B6D4?style=flat-square" alt="Version v1.49.0" />
   <img src="https://img.shields.io/badge/skills-28%20Full--Stack-0EA5E9?style=flat-square" alt="28 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-533%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="533 Python + 6 TS Tests" />
-  <img src="https://img.shields.io/badge/runtime-uv%20(Python%203.12)-6366F1?style=flat-square" alt="uv Python 3.12" />
+  <img src="https://img.shields.io/badge/tests-535%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="535 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/PCBs-7%20Boards%20%C2%B7%20883%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="7 PCBs 883 FPs 0 DRC" />
+  <img src="https://img.shields.io/badge/connectors-39%2F39%20Outward-14B8A6?style=flat-square" alt="39/39 Outward Connectors" />
+  <img src="https://img.shields.io/badge/3D%20Print-201%20Unique%20STLs%20%C2%B7%2029%203MF-F97316?style=flat-square" alt="201 Unique STLs and 29 3MF Plates" />
+  <img src="https://img.shields.io/badge/docs-26%20Guides%20%2B%20arXiv%20PDF-EC4899?style=flat-square" alt="26 Docs + arXiv PDF" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
 
@@ -34,6 +37,22 @@
 
 ---
 
+## 完整成果总览 — 2 款参考机器人与实测工程交付包
+
+> **从 CAD、PCB、3D 打印、工程图、线束、临床仿真到 arXiv 论文 PDF 全部齐备** — [样本总览](./samples/README.md) · [arXiv 预印本 PDF](./docs/paper/main.pdf) · [26 篇深度文档](./docs/README.md) · [连接器与线材 BOM (`docs/26`)](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) · [28 项技能矩阵](#28-项全栈技能矩阵5-大工程领域分组) · [安装方式](#安装方法claude-code--openai-codex--google-antigravity).
+
+| 交付层级 | **`EXO-12DOF`** ([`samples/exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/))<br/>临床完全截瘫康复 (`100 kg` + `35.30 kg`) | **`GaitLite-W1`** ([`samples/gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/))<br/>日常超轻量髋部助行 (`2.44 kg`) |
+| :--- | :--- | :--- |
+| **机械 CAD 与 IP54 外壳** | `ASM-100..500` 真实 B-Rep `.step`/`.stl` · 散热百叶 · IP54 `USB-C/microSD` 门 · `58.4 V` 充电口 · `TMP117` | 单件打印 `234×92×36 mm` `LW_104` · `LW_110B` IP54 翻盖 · 微型百叶 · `TMP117` |
+| **3D 打印包 (`.stl`/`.3mf`)** | **独特 `120` 件 / `125` STL · `.3MF` `22` 盘** ([指南](./samples/exo-12dof-sci-rehab/hardware/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) | **独特 `81` 件 / `81` STL · `.3MF` `7` 盘** ([指南](./samples/gaitlite-w1-daily-wearable/cad/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) |
+| **KiCad 10 + Kelvin PCB (`883 FPs`)** | **5 款 (`566 FPs`)** · **`0 ERR / 0 UNC · 23/23 朝外`** | **2 款 (`317 FPs`)** · **`0 ERR / 0 UNC · 16/16 朝外`** |
+| **线束 · 连接器 · 电压流图** | `48 V 15S4P LiFePO4` · 8 路 Power Tree · 3D B-Rep 线束图 ([`docs/26`](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)) | `21.6 V 6S1P 21700` · 6 路 Power Tree · 3D B-Rep 线束图 ([`docs/26`](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)) |
+| **JIS/ISO 图纸与装配指南** | 8 张 PDF + 18 份零件制造图 + **`160 PNs / 1,993 pcs`** ([指南](./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md)) | 7 张 PDF + 12 份零件制造图 + **`51 PNs / 146 pcs`** ([指南](./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md)) |
+| **临床仿真与论文** | `1.00×` 实时 MuJoCo + **`MyoSuite` 80 肌 (`0.258 m/s`)** ([`docs/25`](./docs/25-clinical-gait-speed-credibility-and-realtime-validation.md)) | HTML5 仿真 · Zero-Heap C++20/C99 · [剖视交互图](./samples/gaitlite-w1-daily-wearable/illustrate/gaitlite_w1_cutaway.html) |
+| **V&V 40 验证门** | **`21/21` · `10/10` · `16/16` PASS** ([Dossier](./samples/exo-12dof-sci-rehab/release_dossier/ORCHESTRATION_SUMMARY.md)) | **`23/23` · `10/10` · `16/16` PASS** ([Dossier](./samples/gaitlite-w1-daily-wearable/release_dossier/ORCHESTRATION_SUMMARY.md)) |
+
+---
+
 ## 实时临床 3D 仿真演示
 
 <p align="center">
@@ -49,6 +68,9 @@
 <p align="center">
   <sub><strong>使用本技能套件即可完成完整的产品级 3D 临床仿真</strong>：<strong>真实 Rev 6.1 OpenCASCADE B-Rep CAD 1:1 导入 MuJoCo（<code>ASM-100..500</code> · 73个 OBJ）</strong> + <strong>双手 <code>CrutchUI-2L</code> 前臂拐杖与临床平行杠扶手</strong> + <strong><code>PEL-125</code> 治疗师扶手与 <code>PEL-126</code> 顶挂 BWS D 型环</strong> + <strong>左右物理治疗师陪同保护</strong> + 全流程训练（<strong>坐姿穿戴 → 起立 → 深蹲肌力训练 → 坐下 → 临床 ZMP 4-摇杆步行训练</strong>：<code>48–51 spm</code> · 步幅 <code>41.1–41.3 cm</code> · 双足支撑 <code>45–47%</code> · 屈膝 <code>58.4°</code> · 髋伸展 <code>−13.8°</code> · 躯干倾角 <code>≤ 7.2°</code>）+ 实时 3D 轨迹与 GRF 曲线（<a href="assets/demo_mujoco_3d_sim.gif"><strong>侧面 3/4 平行杠·拐杖步行 GIF</strong></a>）。</sub>
 </p>
+
+<details>
+<summary><strong>展开：跑台 BWS・侧向晃动应力・135.3 kg FOC 遥测 GIF（3 项）</strong></summary>
 
 <p align="center">
   <img src="assets/demo_treadmill_bws_rehab.gif" alt="医用康复跑步机 + 天花板减重(BWS)安全吊带龙门架（20% 减重）· PEL-125 扶手与 PEL-126 ISO 10535 D 型环" width="860" />
@@ -71,12 +93,17 @@
   <sub><strong><code>135.30 kg</code> 满载动力学 &amp; 实时 FOC 电机电流·电压·力矩遥测（500 Hz MuJoCo）</strong>：四通道实时示波器（<code>q_ref vs q_act</code> <strong><code>2.87°</code> RMS</strong> · 力矩 <code>≤260 Nm</code> · FOC <code>Iq_pk 47.4 A</code> · <code>48 V 15S4P</code> <strong><code>44.5–48.01 V</code></strong> / <code>I_bus_pk 63.0 A</code> / <code>SVPWM 64.0%</code> / <strong><code>521 W · 1.88 h</code></strong>）。实测发现旧绕组瓶颈（<code>qdd_9p75: 3,738 W · 151.5% SVPWM</code>）并修正为 <code>clinical_24_1</code>（<code>24:1/20:1</code>，<a href="assets/motor_voltage_current_torque_135kg.png"><strong>12 关节电压·电流·力矩报告 PNG</strong></a>）。</sub>
 </p>
 
+</details>
+
 <p align="center">
   <img src="assets/demo_disorder_before_after_exo.gif" alt="4种步态障碍 Before（未穿戴）vs After（穿戴 Rev 6.1 12-DOF 外骨骼）MuJoCo 500 Hz 对比 GIF" width="860" />
 </p>
 <p align="center">
   <sub><strong>4 种步态障碍 Before/After 对比 &amp; 3 档体型自适应（<code>500 Hz</code> MuJoCo · <code>175 cm / 75 kg / EU 41</code>）</strong>：左 = 未穿戴，右 = <strong>Rev 6.1 12-DOF 外骨骼</strong>。<strong>完全性 SCI</strong> <code>0 Nm 塌陷 (0.29 s)</code> → <strong><code>39.1 cm · 6.1°</code></strong> · <strong>脑卒中</strong> <code>17.0 cm / R-Clr 2.1 cm</code> → <strong><code>37.8 cm / 5.8 cm</code></strong> · <strong>帕金森 FOG</strong> <code>1.5 s 冻结 / 3.3 cm</code> → <strong><code>40.4 cm / 0 ms</code></strong> · <strong>肌少症</strong> <code>9.0 cm / 9.4°</code> → <strong><code>36.6 cm / 6.2°</code></strong>。<code>155/175/195 cm</code> 全部 <strong>3/3 PASS</strong>（<a href="assets/disorder_and_anthropometry_verification.png"><strong>四面板验证图 PNG</strong></a>）。</sub>
 </p>
+
+<details>
+<summary><strong>展开：临床现场代偿・18 肌解剖 pHRI GIF（2 项）</strong></summary>
 
 <p align="center">
   <img src="assets/demo_clinical_field_compensations.gif" alt="真实临床现场三大场景：完全性SCI治疗师+天轨BWS・拖脚画圈步态・腰/骨盆代偿步态 GIF" width="860" />
@@ -91,6 +118,8 @@
 <p align="center">
   <sub><strong>解剖学肌肉骨骼 &amp; 软组织 pHRI（<code>500 Hz</code> MuJoCo <code>4.2</code> · <code>nbody=27, ntendon=18, nu=32</code>）</strong>：双侧 18 块 <strong>Rajagopal (2016)</strong> Hill 型肌肉 + <strong>Riener &amp; Edrich (1999)</strong> 被动弹性力矩 + 两节 MTP 脚趾摇杆（<code>0.78×foot_toe, 115 Nm/rad</code>）+ Voigt 绑带 pHRI。<strong>SCI + 刚体单轴膝（NO ICR）</strong>峰值 <strong><code>38.3 kPa / 140.3 N / 15.0 mm</code></strong>（<strong>ULCER WARN &gt;35 kPa</strong>, <code>91.8% Eff</code>）→ <strong>Rev 6.1 <code>±15 mm</code> ICR 滑块</strong>降至 <strong><code>24.5 kPa (-36%) / 97.5 N (-31%) / 10.4 mm</code></strong>（<code>95.7% Eff, +3.9%</code>, <strong>PASS</strong>）；<strong>痉挛性脑卒中（<code>MAS 3</code>）</strong>在 <code>49.4 Nm / 1,294.2 N</code> 痉挛下稳定维持 <code>24.1 kPa</code>（<strong>PASS</strong>）（<a href="assets/anatomical_musculoskeletal_phri_verification.png"><strong>四面板验证图 PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>）。</sub>
 </p>
+
+</details>
 
 <p align="center">
   <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="着装患者 + 80肌肉 X-Ray 透视剖面 MyoSuite / MyoLegs + Rev 6.1 航天级数字孪生 GIF" width="860" />
@@ -117,7 +146,7 @@
   <img src="assets/pcb_layer_by_layer_breakdown.png" alt="PCB 分层覆铜版图拆解：PelvicHub-8L 全8层与 JointRing-6L 全6层" width="880" />
 </p>
 <p align="center">
-  <sub><strong>[KiCad 10.0.9 + Kelvin v0.2.6 Rev 3.3 Apple Matte Black + ENIG 实测验证 — 全部 7 款 / <code>830</code> FPs]</strong> <code>GaitLite-4L</code> (235 FPs, 2,914 trk) · <code>GaitLite-BMS-6S</code> (55 FPs, 458 trk) · <code>PelvicHub-8L</code> (171 FPs, 1,394 trk) · <code>Exo-BMS-Charger-4L</code> (137 FPs, 1,466 trk) · <code>JointRing-6L</code> (106 FPs, 826 trk) · <code>FootGRF-4L</code> (72 FPs, 750 trk) · <code>CrutchUI-2L</code> (54 FPs, 342 trk) — <strong>全部 7 款官方 KiCad 10 DRC/ERC：<code>0 Errors · 0 Unconnected · warnings −84.5% (1,438→223) · 7/7 Turnkey ZIPs</code></strong>（<a href="./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md">综合审计报告</a>）。</sub>
+  <sub><strong>[KiCad 10.0.9 + Kelvin v0.2.6 Rev 3.3 Apple Matte Black + ENIG 实测验证 — 全部 7 款 / <code>883</code> FPs · <code>39/39</code> 朝外连接器]</strong> <code>GaitLite-4L</code> (262 FPs, 2,930 trk) · <code>GaitLite-BMS-6S</code> (55 FPs, 443 trk) · <code>PelvicHub-8L</code> (187 FPs, 1,655 trk) · <code>Exo-BMS-Charger-4L</code> (137 FPs, 1,335 trk) · <code>JointRing-6L</code> (116 FPs, 893 trk) · <code>FootGRF-4L</code> (72 FPs, 634 trk) · <code>CrutchUI-2L</code> (54 FPs, 302 trk) — <strong>全部 7 款官方 KiCad 10 DRC：<code>0 Errors · 0 Unconnected · 39/39 朝外 · 7/7 Turnkey ZIPs</code></strong>（<a href="./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md">综合审计报告</a> · <a href="./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md">线材 BOM</a>）。</sub>
 </p>
 
 <p align="center">
@@ -127,7 +156,7 @@
   <sub><strong>各电路板独立特写巡览（KiCad 9 风格覆铜焊盘 + 单独 Blender 3D）</strong>：<code>PelvicHub-8L</code>（<code>799</code> 走线, <code>72</code> 电容）· <code>JointRing-6L</code>（<code>942</code> 走线, <code>56</code> 电容, <code>Ø26 mm</code>）· <code>FootGRF-4L</code>（<code>208</code> 走线, <code>20</code> 电容）· <code>CrutchUI-2L</code>（<code>63</code> 走线, <code>5</code> 电容）。</sub>
 </p>
 
-### 全部 7 款电路板官方 KiCad 10 原理图（Rev 3.3 · Apple Matte Black + ENIG · `830 FPs` · `ERC 0`）
+### 全部 7 款电路板官方 KiCad 10 原理图（Rev 3.3 · Apple Matte Black + ENIG · `883 FPs` · `ERC 0`）
 
 > 审计: [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) · 电池/BMS/充电: [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · 线束: [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · 通信SI: [COMM_BUS_AND_HARNESS_SPEC.ko.md](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md) · **连接器朝向与匹配线材BOM (`39/39` 朝外):** [26-pcb-connector-orientation-and-mating-cable-bom.ko.md](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)
 
@@ -156,8 +185,11 @@
 <p align="center">
   <sub><strong>背包与腰部外壳重设计（真实 OpenCASCADE B-Rep）</strong>：<strong>EXO-12DOF（<code>ASM-100 + EXO_ID_01/01B</code>）</strong> 免工具 IP54 <code>USB-C+microSD</code> TPU 门（<code>PEL_119 / EXO_ID_01B</code>）· <code>58.4 V</code> 充电口（<code>PEL_120</code>）· 双区烟囱散热百叶 · 双侧腰部 <code>TMP117</code> 探头（<code>PEL_121 L/R</code>） · <strong>GaitLite-W1（<code>LW_104</code>, <code>234×92×36 mm</code> 单件打印）</strong> <code>USB-C PD 65W+microSD</code> TPU 翻盖（<code>LW_110B</code>）· 微型散热百叶 · <code>TMP117</code>（<code>LW_101B</code>）。</sub>
 </p>
+<details>
+<summary><strong>展开：PCB 覆铜分层・全部 7 张原理图・热 CFD・EMC/KC・KiCad vs Kelvin 对比</strong></summary>
+
 <p align="center">
-  <img src="assets/gaitlite_4l_schematic.png" alt="GaitLite-4L 原理图 Rev 3.3 (235 FPs · ERC 0)" width="880" />
+  <img src="assets/gaitlite_4l_schematic.png" alt="GaitLite-4L 原理图 Rev 3.3 (262 FPs · ERC 0)" width="880" />
 </p>
 <p align="center">
   <img src="assets/bms_charger_schematics.png" alt="Smart BMS 与充电器原理图 Rev 3.3 (ERC 0)" width="880" />
@@ -206,9 +238,14 @@
 | 指标 | KiCad 10.0.9 | Kelvin v0.2.6 (Rust) | 推荐职责 |
 | :--- | :---: | :---: | :--- |
 | 官方封装与 `.kicad_sch`/`.kicad_pcb` | **权威源 (100%)** | 原生兼容 | **KiCad 10** 设计管理 |
-| 自动布线 (`235 FPs / 380 nets`) | 手动/外部 | **`27.7 s` (`0 open`)** | **Kelvin v0.2.6** 高速布线 |
+| 自动布线 (`262 FPs / 380 nets`) | 手动/外部 | **`27.7 s` (`0 open`)** | **Kelvin v0.2.6** 高速布线 |
 | 最终 DRC/ERC · Gerber/Excellon/POS | **投产门禁** | 辅助 | **KiCad 10 CLI** 终检导出 |
 | GPU Studio 3D 渲染 (`64 samples`) | 基础 | **`15.3 s` (`188/195` 3D)** | **Kelvin v0.2.6** 视觉评审 |
+
+</details>
+
+<details>
+<summary><strong>展开：12-DOF ISO 128 / 5457 / 7200 图纸集（8 张 + 疲劳审计）</strong></summary>
 
 <p align="center">
   <img src="assets/hardware_frame_drawings_and_bom.png" alt="硬件框架与4部位调节机构 CAD 图纸板（5种零干涉 B-Rep STEP）" width="880" />
@@ -249,6 +286,11 @@
 
 ### 3D 线束 · Nailboard 图纸 · 工厂标准模块装配图（ISO 128 / 13485）
 
+</details>
+
+<details>
+<summary><strong>展开：线束 Nailboard・电压流图・电机/腿框结合・单件制造图・外壳・3D 剖视图 (1/2)</strong></summary>
+
 <p align="center">
   <img src="assets/gaitlite_length_adjuster_detail_drawing.png" alt="GaitLite-W1 ISO 128 Sheet 7 调节机构详图 (GW1-ADJ-701)" width="880" />
 </p>
@@ -264,6 +306,9 @@
 <p align="center">
   <img src="assets/gaitlite_system_power_tree_voltage_flow.png" alt="GaitLite-W1 整机电压与电源树流程图 (GW1-PWR-TREE-001)" width="880" />
 </p>
+
+</details>
+
 <p align="center">
   <img src="assets/EXO_Robot_3D_Voltage_Current_Cable_Map.png" alt="12-DOF Exo 真实 3D B-Rep 电压/电流/线束叠加总图 (EXO-PWR-ROUTE-002)" width="880" />
 </p>
@@ -288,6 +333,9 @@
 <p align="center">
   <img src="assets/GW1_AllParts_3DP_BuildPlates.png" alt="GaitLite-W1 全零件 3D 打印构建板 (81种 / 81 STLs, 7 .3MF)" width="880" />
 </p>
+<details>
+<summary><strong>展开：线束 Nailboard・电压流图・电机/腿框结合・单件制造图・外壳・3D 剖视图 (2/2)</strong></summary>
+
 <p align="center">
   <img src="assets/exo12dof_motor_frame_coupling_assembly.png" alt="12-DOF Exo 电机与机架连接剖面图及乐泰胶标准 (EXO-CPL-202)" width="880" />
 </p>
@@ -349,6 +397,8 @@
 
 > 详细设计文档（韩语）：**[docs/GAITLITE_W1_DESIGN_SPEC.ko.md](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)**
 
+</details>
+
 <p align="center">
   <img src="assets/demo_lightweight_daily_hip_robot.gif" alt="GaitLite-W1 实测 2.44 kg 日常助行髋部外骨骼" width="840" />
 </p>
@@ -358,6 +408,9 @@
 <p align="center">
   <img src="assets/lightweight_hip_cad_blueprint.png" alt="GaitLite-W1 Rev 2.0 正交 CAD 图纸" width="880" />
 </p>
+<details>
+<summary><strong>展开：GaitLite-W1 ISO 图纸集（6 张）・PCB 微距・模具/3DP DFM</strong></summary>
+
 <p align="center">
   <img src="assets/gaitlite_iso_sheet1_ga.png" alt="GaitLite-W1 ISO 128 Sheet 1 (GW1-GA-101)" width="880" />
 </p>
@@ -384,7 +437,7 @@
   <img src="assets/gaitlite_pcb_imu_macro.png" alt="GaitLite-4L ICM-42688-P LGA-14 + MLCC 去耦微距 3D 渲染图" width="435" />
 </p>
 <p align="center">
-  <sub><strong><code>GaitLite-4L</code> 单一 4 层 2 oz 集成主板（<code>118×64 mm</code> · Rev 3.3 Apple Matte Black + ENIG · KiCad 10.0.9 + Kelvin v0.2.6）</strong>：官方封装 <code>208</code> 个 · <code>STM32G474RET6</code> + <code>2× DRV8316CR</code> + <code>STUSB4500</code> PD 3.0 + <strong><code>TI BQ25756RRVR</code></strong> + <code>nRF54L15</code> BLE 6.0 + <strong><code>ICM-42688-P</code> + <code>BMM350</code>（距电机 <code>54.45 mm</code>）</strong> + <code>J_ESTOP</code> + 4按键 + <code>3×FID / 5×ICT</code> · <strong><code>2,759</code> 条走线 · <code>359</code> 过孔 · <code>DRC/ERC: 0 Errors · 0 Unconnected</code>（64-sample Studio）</strong>。</sub>
+  <sub><strong><code>GaitLite-4L</code> 单一 4 层 2 oz 集成主板（<code>134×66 mm</code> · Rev 3.3 Apple Matte Black + ENIG · KiCad 10.0.9 + Kelvin v0.2.6）</strong>：官方封装 <code>208</code> 个 · <code>STM32G474RET6</code> + <code>2× DRV8316CR</code> + <code>STUSB4500</code> PD 3.0 + <strong><code>TI BQ25756RRVR</code></strong> + <code>nRF54L15</code> BLE 6.0 + <strong><code>ICM-42688-P</code> + <code>BMM350</code>（距电机 <code>54.45 mm</code>）</strong> + <code>J_ESTOP</code> + 4按键 + <code>3×FID / 5×ICT</code> · <strong><code>2,759</code> 条走线 · <code>359</code> 过孔 · <code>DRC/ERC: 0 Errors · 0 Unconnected</code>（64-sample Studio）</strong>。</sub>
 </p>
 <p align="center">
   <img src="assets/gaitlite_mold_and_3dp_dfm.png" alt="GaitLite-W1 注塑模具（.STEP）与 3D 打印（.3MF/.STL）DFM 交付包" width="880" />
@@ -394,6 +447,9 @@
 </p>
 
 #### 分零件装配指南（作业指导书 — `gait-robot-assembly-guide`, ISO 13485）
+
+</details>
+
 <p align="center">
   <img src="assets/parts_assembly_guide_overview.png" alt="GaitLite-W1 与 12-DOF 临床外骨骼 ISO 13485 分零件装配指南总览海报" width="880" />
 </p>
@@ -454,39 +510,39 @@ flowchart LR
 ### Group B — 机构硬件・CAD/CAE・材料・制图・装配（7）
 | # | 技能 | 领域层 | 入口文档 |
 | :-: | :--- | :--- | :--- |
-| 7 | **`gait-robot-design-blender`** | BLDC/QDD/谐波选型・**PCB 匹配外壳 DFM/DFA**・Blender CAD・URDF/MJCF | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
-| 8 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` 日常助行服・`< 50 dBA` UX・鲍登 Capstan・极简传感器分类 | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
-| 9 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** 疲劳・电偶腐蚀・eGaN/Si・**MISUMI/Mouser/DeviceMart/Eleparts** BOM CSV | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
-| 10 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` 轴承**・电机爆炸图 SVG/SOP・市售电机 **8 项驱动器兼容性** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
-| 11 | **`gait-robot-opensource-cad-cae-web3d`** | **12 仓库开源 CAD/CAE/Web3D**（`FreeCAD`/`CadQuery`/`build123d`/`Pyleecan`/`Elmer`/`CalculiX`/`Three.js`） | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
-| 12 | **`gait-robot-technical-drawings`** | **ISO 128 / 5457 / 7200** 单色工程制图（HLR・剖面・BOM・`.SVG/.PDF/.PNG`） | [SKILL.md](./skills/gait-robot-technical-drawings/SKILL.md) |
-| 13 | **`gait-robot-assembly-guide`** | **ISO 13485** 分零件装配作业指导书(WI)・Mermaid DAG・扭矩・防呆・EOL QC | [SKILL.md](./skills/gait-robot-assembly-guide/SKILL.md) |
+| 8 | **`gait-robot-design-blender`** | BLDC/QDD/谐波选型・**PCB 匹配外壳 DFM/DFA**・Blender CAD・URDF/MJCF | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
+| 9 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` 日常助行服・`< 50 dBA` UX・鲍登 Capstan・极简传感器分类 | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
+| 10 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** 疲劳・电偶腐蚀・eGaN/Si・**MISUMI/Mouser/DeviceMart/Eleparts** BOM CSV | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
+| 11 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` 轴承**・电机爆炸图 SVG/SOP・市售电机 **8 项驱动器兼容性** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
+| 12 | **`gait-robot-opensource-cad-cae-web3d`** | **12 仓库开源 CAD/CAE/Web3D**（`FreeCAD`/`CadQuery`/`build123d`/`Pyleecan`/`Elmer`/`CalculiX`/`Three.js`） | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
+| 13 | **`gait-robot-technical-drawings`** | **ISO 128 / 5457 / 7200** 单色工程制图（HLR・剖面・BOM・`.SVG/.PDF/.PNG`） | [SKILL.md](./skills/gait-robot-technical-drawings/SKILL.md) |
+| 14 | **`gait-robot-assembly-guide`** | **ISO 13485** 分零件装配作业指导书(WI)・Mermaid DAG・扭矩・防呆・EOL QC | [SKILL.md](./skills/gait-robot-assembly-guide/SKILL.md) |
 
 ### Group C — 电子电路・PCB・线束・通信 SI・热应力（4）
 | # | 技能 | 领域层 | 入口文档 |
 | :-: | :--- | :--- | :--- |
-| 14 | **`gait-robot-pcb-hardware-design`** | **17-PCB(`8L/6L/4L/2L`)**・A\*布线・KiCad 9/10・Specctra `.dsn`・Cauer 热・**PrimePCB 20 项 + RF 审计** | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
-| 15 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4**・100 kg+ 协同设计・`I²t` 防火/压接・AWG(`≤ 2.5%`)・E-Stop/STO | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
-| 16 | **`gait-robot-comm-bus-signal-integrity`** | **通信总线 SI**（`I2C/UART` 2 m 极限・`CAN-FD 5 Mbps` 分裂端接・`RS-485`・`EtherCAT`） | [SKILL.md](./skills/gait-robot-comm-bus-signal-integrity/SKILL.md) |
-| 17 | **`gait-robot-thermal-stress-testing`** | 6 大极限热/堵转/再生应力・散热器/CFD・**`IEC 60601-1` `41/43°C`**・C99/C++20 | [SKILL.md](./skills/gait-robot-thermal-stress-testing/SKILL.md) |
+| 15 | **`gait-robot-pcb-hardware-design`** | **17-PCB(`8L/6L/4L/2L`)**・A\*布线・KiCad 9/10・Specctra `.dsn`・Cauer 热・**PrimePCB 20 项 + RF 审计** | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
+| 16 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4**・100 kg+ 协同设计・`I²t` 防火/压接・AWG(`≤ 2.5%`)・E-Stop/STO | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
+| 17 | **`gait-robot-comm-bus-signal-integrity`** | **通信总线 SI**（`I2C/UART` 2 m 极限・`CAN-FD 5 Mbps` 分裂端接・`RS-485`・`EtherCAT`） | [SKILL.md](./skills/gait-robot-comm-bus-signal-integrity/SKILL.md) |
+| 18 | **`gait-robot-thermal-stress-testing`** | 6 大极限热/堵转/再生应力・散热器/CFD・**`IEC 60601-1` `41/43°C`**・C99/C++20 | [SKILL.md](./skills/gait-robot-thermal-stress-testing/SKILL.md) |
 
 ### Group D — 固件・无线 BLE/Wi-Fi・射频/EMC 认证（4）
 | # | 技能 | 领域层 | 入口文档 |
 | :-: | :--- | :--- | :--- |
-| 18 | **`gait-robot-electronics-firmware`** | 20–40 kHz FOC・C99 SVPWM/STO・双层总线(`docs/10`)・**12 种编码器(`docs/12`)**・烧录 | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
-| 19 | **`gait-robot-esp32-nrf-firmware`** | **Nordic nRF(Zephyr/MCUboot)**・**ESP32(ESP-IDF/NimBLE)**・`56` UUID(`docs/09`)・Flutter SDK | [SKILL.md](./skills/gait-robot-esp32-nrf-firmware/SKILL.md) |
-| 20 | **`gait-robot-wireless-ble-mobile-control`** | BLE 6.0/6.2 & Wi-Fi 6・**`B7_RF_CERT_TEST`(LPF/`SWF`/`DTM`/`RP-SMA`)**・**开源 EM 6 文件(`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`, `docs/16`)** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
-| 21 | **`gait-robot-emc-kc-certification`** | 5 地区 **KC/FCC/CE RED/TELEC/SRRC**・**模块复用・`SAR`/`MPE`・2.4/5 GHz `.kicad_pcb` RF 审计(`docs/16`)** | [SKILL.md](./skills/gait-robot-emc-kc-certification/SKILL.md) |
+| 19 | **`gait-robot-electronics-firmware`** | 20–40 kHz FOC・C99 SVPWM/STO・双层总线(`docs/10`)・**12 种编码器(`docs/12`)**・烧录 | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
+| 20 | **`gait-robot-esp32-nrf-firmware`** | **Nordic nRF(Zephyr/MCUboot)**・**ESP32(ESP-IDF/NimBLE)**・`56` UUID(`docs/09`)・Flutter SDK | [SKILL.md](./skills/gait-robot-esp32-nrf-firmware/SKILL.md) |
+| 21 | **`gait-robot-wireless-ble-mobile-control`** | BLE 6.0/6.2 & Wi-Fi 6・**`B7_RF_CERT_TEST`(LPF/`SWF`/`DTM`/`RP-SMA`)**・**开源 EM 6 文件(`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`, `docs/16`)** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
+| 22 | **`gait-robot-emc-kc-certification`** | 5 地区 **KC/FCC/CE RED/TELEC/SRRC**・**模块复用・`SAR`/`MPE`・2.4/5 GHz `.kicad_pcb` RF 审计(`docs/16`)** | [SKILL.md](./skills/gait-robot-emc-kc-certification/SKILL.md) |
 
-### Group E — 仿真・数字孪生・V&V・医疗认证・软件配置管理（5）
+### Group E — 仿真・数字孪生・V&V・医疗认证・软件配置管理（6）
 | # | 技能 | 领域层 | 入口文档 |
 | :-: | :--- | :--- | :--- |
-| 22 | **`gait-robot-interactive-simulator`** | 离线 **HTML5 Canvas** + **MuJoCo 3D** 验证・`135.3 kg` 满载/尺寸(`docs/15`) | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
-| 23 | **`gait-robot-3d-engineering-builds`** | **`@meta_pavy` 13 面板 3D 孪生** + **6 种剖视讲解・引用核验・4 状态视觉 QA(`docs/11`)** | [SKILL.md](./skills/gait-robot-3d-engineering-builds/SKILL.md) |
-| 24 | **`gait-robot-validation-regulatory`** | HIL 测功台・故障注入・ISO 14971 FMEA・IEC 60601/80601/62304・MCID | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
-| 25 | **`gait-robot-medical-certification`** | **MFDS / FDA 510(k) `PHL` / EU MDR** 路径 + **16 项设计差距审计** | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
-| 26 | **`gait-robot-iec62304-sw-lifecycle-cm`** | **IEC 62304 §5–9・IEEE 828 SCMP** 10 文件套件・**SOUP**・**CycloneDX 1.5 SBOM**・**12 项审计**（`docs/19`） | [SKILL.md](./skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) |
-| 27 | **`gait-robot-master-orchestrator`** | **一键 SSOT 编排器**・**ASME V&V 40 16 角扫掠**・**HIL 残差验证**・**27 技能 CI 认证**（`docs/20`） | [SKILL.md](./skills/gait-robot-master-orchestrator/SKILL.md) |
+| 23 | **`gait-robot-interactive-simulator`** | 离线 **HTML5 Canvas** + **MuJoCo 3D** 验证・`135.3 kg` 满载/尺寸(`docs/15`) | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
+| 24 | **`gait-robot-3d-engineering-builds`** | **`@meta_pavy` 13 面板 3D 孪生** + **6 种剖视讲解・引用核验・4 状态视觉 QA(`docs/11`)** | [SKILL.md](./skills/gait-robot-3d-engineering-builds/SKILL.md) |
+| 25 | **`gait-robot-validation-regulatory`** | HIL 测功台・故障注入・ISO 14971 FMEA・IEC 60601/80601/62304・MCID | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
+| 26 | **`gait-robot-medical-certification`** | **MFDS / FDA 510(k) `PHL` / EU MDR** 路径 + **16 项设计差距审计** | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
+| 27 | **`gait-robot-iec62304-sw-lifecycle-cm`** | **IEC 62304 §5–9・IEEE 828 SCMP** 10 文件套件・**SOUP**・**CycloneDX 1.5 SBOM**・**12 项审计**（`docs/19`） | [SKILL.md](./skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) |
+| 28 | **`gait-robot-master-orchestrator`** | **一键 SSOT 编排器**・**ASME V&V 40 16 角扫掠**・**HIL 残差验证**・**27 技能 CI 认证**（`docs/20`） | [SKILL.md](./skills/gait-robot-master-orchestrator/SKILL.md) |
 
 ---
 
@@ -538,7 +594,7 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 
 | 文档 | 内容摘要 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 28 项技能官方规范（`v1.47.0`・5 大领域分组・`uv` Python 3.12）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全部 28 项技能官方规范（`v1.49.0`・5 大领域分组・`uv` Python 3.12）** — 全局不变量、I/O 契约、CLI 与验收门槛 |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、卒中（Mehrholz 2020）、帕金森冻结步态（Kim 2024 *Nature Medicine*）、脑瘫蹲伏步态（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**人机界面损耗、至 Luo（2024）的代谢节能研究脉络 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | 气隙半径标度律、QDD/SEA 物理、**Näf（2019）**对准误差分类、Atalante 与 WalkON Suit |
@@ -554,18 +610,26 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 | [13-gait-odometry-distance-speed-and-cadence.md](./docs/13-gait-odometry-distance-speed-and-cadence.md) | **实时步态里程计**（FK + ZUPT 融合、距离・速度・步幅・步频・`10MWT`/`6MWT`・C++20/C99） |
 | [14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md](./docs/14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md) | **临床主 FSM・转向/后退・绊倒/打滑/跌倒恢复・阵挛抑制・人体尺寸传播**（拖脚集成・`6.5 Hz` 陷波・肌疲劳 AAN・ICP・跑步机/BWS） |
 | [16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md](./docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) | **BLE/Wi-Fi 射频认证硬件・`SAR`/`MPE`・开源 EM 仿真**（模块复用・`FL_RF`/`SWF`/`DTM`・`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`） |
-| [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **核心理论・已验证 `51` DOI 同行评审论文・`40+` 国际标准・`45+` 开源生态总览**（全部 27 项技能溯源表） |
+| [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **核心理论・已验证 `51` DOI 同行评审论文・`40+` 国际标准・`45+` 开源生态总览**（全部 28 项技能溯源表） |
 | [19-iec62304-software-configuration-management-and-lifecycle.md](./docs/19-iec62304-software-configuration-management-and-lifecycle.md) | **医疗器械软件配置管理 (SCM) 与生命周期指南（`v1.44.0`）** — `IEC 62304` §5–9・`IEEE 828`・**MFDS / FDA 2023 / EU MDR**・`CycloneDX 1.5` SBOM |
-| [20-master-orchestration-asme-vv40-hil-and-reliability.md](./docs/20-master-orchestration-asme-vv40-hil-and-reliability.md) | **主控 SSOT 编排器・ASME V&V 40 16 角扫掠・HIL 残差审计・28 技能 CI 认证（`v1.46.0`）** |
+| [20-master-orchestration-asme-vv40-hil-and-reliability.md](./docs/20-master-orchestration-asme-vv40-hil-and-reliability.md) | **主控 SSOT 编排器・ASME V&V 40 16 角扫掠・HIL 残差审计・28 技能 CI 认证（`v1.49.0`）** |
 | [21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md](./docs/21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md) | **刚体动力学・`SE(3)` PoE・3-DOF 混合 GRF/冲击・VHIP・Joseph EKF・DARE LQR** |
-| [22-user-personalization-hilo-bo-cmaes-and-rma.md](./docs/22-user-personalization-hilo-bo-cmaes-and-rma.md) | **用户个性化・Safe HiLO (`GP-BO`/`CMA-ES`)・Locked-Weight RMA・渐进减辅（`v1.47.0`）** |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 27 项技能 + Antigravity 官方 Robotics / CAD / Blender 插件 7 阶段协同设计指南 |
+| [22-user-personalization-hilo-bo-cmaes-and-rma.md](./docs/22-user-personalization-hilo-bo-cmaes-and-rma.md) | **用户个性化・Safe HiLO (`GP-BO`/`CMA-ES`)・Locked-Weight RMA・渐进减辅（`v1.49.0`）** |
+| [paper/main.pdf](./docs/paper/main.pdf) | **arXiv 预印本论文（`v1.49.0`, LaTeX/PDF）** — 28 技能架构、4 层控制、ASME V&V 40、92 篇验证参考文献 |
+| [15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md](./docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md) | **SCI 体重/BMI 文献・`135.30 kg` 满载物理・12 条全栈教训 (`Rev 1.0 → 6.4`)** |
+| [17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md](./docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md) | **18 肌 Rajagopal + Voigt pHRI + `±15 mm` ICR + `MyoSuite` 80 肌孪生** |
+| [23-per-board-temperature-sensing-and-thermal-telemetry.md](./docs/23-per-board-temperature-sensing-and-thermal-telemetry.md) | **逐板温度传感器（`TMP117`/`TMP1075`/`103AT` NTC）・`ALERT→STO`・8B CAN-FD** |
+| [24-pelvic-driven-gait-and-multi-imu-sensor-fusion.md](./docs/24-pelvic-driven-gait-and-multi-imu-sensor-fusion.md) | **骨盆驱动步态意图・Hip-Hiking 补偿・15-IMU 分布式融合** |
+| [25-clinical-gait-speed-credibility-and-realtime-validation.md](./docs/25-clinical-gait-speed-credibility-and-realtime-validation.md) | **临床步速可信度标准（`0.258 m/s`, Louie 2015）・`1.00×` 实时 GIF** |
+| [26-pcb-connector-orientation-and-mating-cable-bom.ko.md](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) | **PCB 连接器朝向审计（`32/39 → 0/39`）・全部 7 板匹配线材/引脚 BOM** |
+| **8 大设计/装配/审计规范 (`.ko.md`)** | [EXO CAD](./docs/CAD_DESIGN_SPECIFICATION.ko.md) · [GW1 CAD](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md) · [Battery/BMS](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · [Harness](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · [Comm SI](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md) · [EXO WI](./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md) · [GW1 WI](./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md) · [Audit](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 28 项技能 + Antigravity 官方 Robotics / CAD / Blender 插件 7 阶段协同设计指南 |
 
 ---
 
 ## 安装方法（Claude Code · OpenAI Codex · Google Antigravity）
 
-支持在三大编程智能体中**将全部 27 项技能作为完整插件一键安装**。
+支持在三大编程智能体中**将全部 28 项技能作为完整插件一键安装**。
 
 ### 1. Claude Code
 
@@ -681,7 +745,7 @@ git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPRO
 > **Python 运行时 (`uv`):** 核心脚本零外部依赖，由 [`pyproject.toml`](./pyproject.toml) 与 [`.python-version`](./.python-version)（`3.12`, `[tool.uv] package = false`）统一管理。核心脚本使用 `uv run python ...`，可选依赖使用 `uv run --extra sim|cad|rf python ...`。
 
 ```bash
-# 通过 uv 运行全部 28 项技能单元测试（共 517 个测试）
+# 通过 uv 运行全部 28 项技能单元测试（共 535 个测试）
 for d in skills/*/scripts; do
   uv run python -m unittest discover -s "$d" -p "test_*.py" -v
 done
@@ -698,7 +762,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 gait-robotics-skills/
 ├── .python-version                    # uv 固定 Python 3.12
 ├── pyproject.toml                     # uv 配置（零核心依赖 + sim/cad/rf extra）
-├── plugin.json                        # Antigravity 原生清单 (v1.47.0)
+├── plugin.json                        # Antigravity 原生清单 (v1.49.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code 插件清单
 │   └── marketplace.json               # Claude Code 市场目录
