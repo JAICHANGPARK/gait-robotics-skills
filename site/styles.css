@@ -48,10 +48,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-img {
+img,
+video {
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 a {
@@ -116,7 +121,7 @@ a {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 1.6rem;
+  gap: 1.45rem;
 }
 
 .site-nav a {
@@ -176,7 +181,7 @@ a {
   padding: 0.32rem 0.72rem;
 }
 
-/* Hero (non-split centered headline + wide interactive stage) */
+/* Hero (non-split centered headline + wide interactive cinema stage) */
 .hero {
   padding-top: 7.2rem;
   padding-bottom: 4.5rem;
@@ -248,12 +253,17 @@ a {
   box-shadow: 0 28px 65px -28px rgba(15, 23, 42, 0.28);
 }
 
-.stage-frame img {
+.stage-frame img,
+.stage-frame video {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   background: #0d1117;
   transition: opacity 220ms var(--ease);
+}
+
+.stage-frame video {
+  object-fit: contain;
 }
 
 .stage-frame figcaption {
@@ -327,6 +337,29 @@ a {
   box-shadow: none;
 }
 
+/* Interactive visual buttons */
+.visual-trigger {
+  appearance: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  text-align: left;
+  cursor: zoom-in;
+  font: inherit;
+  color: inherit;
+}
+
+.tile-btn {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  display: block;
+  background: transparent;
+  cursor: zoom-in;
+}
+
 /* Robots showcase */
 .controls-row {
   display: flex;
@@ -350,6 +383,11 @@ a {
   border-radius: 16px;
   overflow: hidden;
   padding: 0.75rem;
+  transition: border-color 180ms var(--ease);
+}
+
+.robot-visual:hover {
+  border-color: var(--accent);
 }
 
 .robot-visual img {
@@ -445,6 +483,11 @@ a {
   overflow: hidden;
   background: #0d1117;
   border: 1px solid var(--border);
+  transition: border-color 180ms var(--ease);
+}
+
+.sim-media:hover {
+  border-color: var(--accent);
 }
 
 .sim-media img {
@@ -475,6 +518,11 @@ a {
   border: 1px solid var(--border-dark);
   border-radius: 16px;
   overflow: hidden;
+  transition: border-color 180ms var(--ease);
+}
+
+.pcb-tile:hover {
+  border-color: var(--accent-dark);
 }
 
 .pcb-tile-wide {
@@ -490,6 +538,8 @@ a {
 
 .pcb-tile-wide img {
   aspect-ratio: 21 / 9;
+  object-fit: contain;
+  background: #ffffff;
 }
 
 .pcb-tile figcaption {
@@ -575,18 +625,105 @@ a {
   white-space: nowrap;
 }
 
-/* Skills Explorer */
+/* Complete Engineering Asset Atlas */
+.atlas-toolbar,
 .skills-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.15rem;
+}
+
+.atlas-count {
+  margin: 0 0 1.4rem;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.atlas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.atlas-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms var(--ease), transform 180ms var(--ease);
+}
+
+.atlas-card:hover,
+.atlas-card:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.atlas-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0d1117;
+  border-bottom: 1px solid var(--border);
+}
+
+.atlas-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 240ms var(--ease);
+}
+
+.atlas-thumb.is-contain {
+  background: #f8fafc;
+}
+
+.atlas-thumb.is-contain img {
+  object-fit: contain;
+}
+
+.atlas-card:hover .atlas-thumb img {
+  transform: scale(1.02);
+}
+
+.atlas-body {
+  padding: 0.9rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.atlas-title {
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.atlas-meta {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* Search field */
+.search-field {
+  flex: 1 1 240px;
+  max-width: 320px;
 }
 
 .search-field input {
-  width: min(320px, 100%);
+  width: 100%;
   padding: 0.6rem 1rem;
   border-radius: 999px;
   border: 1px solid var(--border);
@@ -602,6 +739,7 @@ a {
   border-color: var(--accent);
 }
 
+/* Skills Explorer */
 .skill-rows {
   border-top: 1px solid var(--border);
 }
@@ -747,7 +885,7 @@ a {
 /* Footer */
 .site-footer {
   padding: 3rem 0;
-  background: var(--bg);
+  background: var(--surface);
   border-top: 1px solid var(--border);
   font-size: var(--text-sm);
   color: var(--text-muted);
@@ -798,6 +936,114 @@ a {
   max-width: 90ch;
 }
 
+/* Native Lightbox Dialog */
+.lightbox {
+  width: min(1160px, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--border-dark);
+  border-radius: 18px;
+  background: var(--ink-bg);
+  color: var(--text-on-dark);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.55);
+}
+
+.lightbox::backdrop {
+  background: rgba(5, 8, 13, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox-shell {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 2rem);
+}
+
+.lightbox-bar,
+.lightbox-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.lightbox-bar {
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.lightbox-heading h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
+}
+
+.lightbox-heading p {
+  margin: 0.2rem 0 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted-dark);
+}
+
+.lightbox-media {
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  background: #070a0f;
+}
+
+.lightbox-media img,
+.lightbox-media video {
+  max-height: 68dvh;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.lightbox-foot {
+  border-top: 1px solid var(--border-dark);
+  flex-wrap: wrap;
+}
+
+.lightbox-nav {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.lightbox-btn {
+  appearance: none;
+  border: 1px solid var(--border-dark);
+  background: var(--ink-surface);
+  color: var(--text-on-dark);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.lightbox-btn:hover {
+  background: var(--accent-dark);
+  color: #042f2e;
+}
+
+.lightbox-foot a {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent-dark);
+  text-decoration: none;
+}
+
+.lightbox-foot a:hover {
+  text-decoration: underline;
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .robot-showcase,
@@ -805,6 +1051,10 @@ a {
   .thermal-detail,
   .split-grid {
     grid-template-columns: 1fr;
+  }
+
+  .atlas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .pcb-gallery {
@@ -842,6 +1092,10 @@ a {
 
   .section {
     padding: 3.6rem 0;
+  }
+
+  .atlas-grid {
+    grid-template-columns: 1fr;
   }
 
   .spec-list {
@@ -899,6 +1153,11 @@ a {
   .doc-links a {
     flex-direction: column;
     gap: 0.2rem;
+  }
+
+  .lightbox-bar {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 

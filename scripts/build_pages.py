@@ -2,6 +2,12 @@
 """Build static GitHub Pages showcase bundle from site/, assets/, and standalone sample demos.
 
 Pure Python 3 standard library ONLY.
+Features:
+  - Copies site/, assets/ (including 1080p MP4 showcase videos), and 3 standalone offline HTML demos.
+  - Converts all assets/videos/*.srt subtitle files into valid WebVTT (.vtt) tracks for HTML5 <video>.
+  - Validates every ./assets/... and ./demos/... reference exists (exits non-zero if missing).
+  - Prints exact asset utilization coverage against all media files in assets/.
+
 Usage:
     uv run python scripts/build_pages.py --out-dir _site
 """
@@ -20,6 +26,15 @@ DEMO_SOURCES = {
     "exo12dof_qdd_cutaway.html": Path("samples/exo-12dof-sci-rehab/hardware/illustrate/exo12dof_qdd_cutaway.html"),
     "gaitlite_w1_cutaway.html": Path("samples/gaitlite-w1-daily-wearable/illustrate/gaitlite_w1_cutaway.html"),
 }
+
+_SRT_TIME_RE = re.compile(r"(\d{2}:\d{2}:\d{2}),(\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}),(\d{3})")
+
+
+def srt_to_vtt(srt_text: str) -> str:
+    """Convert SubRip (.srt) subtitle content into valid WebVTT (.vtt)."""
+    normalized = srt_text.replace("\r\n", "\n").replace("\r", "\n").lstrip("\ufeff").strip()
+    converted = _SRT_TIME_RE.sub(r"\1.\2 --> \3.\4", normalized)
+    return "WEBVTT\n\n" + converted + "\n"
 
 
 def build_pages(repo_root: Path, out_dir: Path) -> int:
@@ -45,10 +60,21 @@ def build_pages(repo_root: Path, out_dir: Path) -> int:
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dst)
 
-    # 2. Copy repository assets/
+    # 2. Copy repository assets/ (including videos/)
     shutil.copytree(assets_dir, out_dir / "assets")
 
-    # 3. Copy standalone offline HTML demos
+    # 3. Convert every assets/videos/*.srt -> out_dir/assets/videos/*.vtt
+    vtt_count = 0
+    videos_in = assets_dir / "videos"
+    videos_out = out_dir / "assets" / "videos"
+    if videos_in.is_dir():
+        videos_out.mkdir(parents=True, exist_ok=True)
+        for srt_path in sorted(videos_in.glob("*.srt")):
+            vtt_path = videos_out / f"{srt_path.stem}.vtt"
+            vtt_path.write_text(srt_to_vtt(srt_path.read_text(encoding="utf-8")), encoding="utf-8")
+            vtt_count += 1
+
+    # 4. Copy standalone offline HTML demos
     demos_out = out_dir / "demos"
     demos_out.mkdir(parents=True, exist_ok=True)
     for out_name, rel_src in DEMO_SOURCES.items():
@@ -58,10 +84,10 @@ def build_pages(repo_root: Path, out_dir: Path) -> int:
             return 1
         shutil.copy2(src_path, demos_out / out_name)
 
-    # 4. Write .nojekyll so GitHub Pages serves everything untouched
+    # 5. Write .nojekyll so GitHub Pages serves everything untouched
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
 
-    # 5. Validate every ./assets/... and ./demos/... reference in site/
+    # 6. Validate every ./assets/... and ./demos/... reference in site/
     refs: set[str] = set()
     ref_pattern = re.compile(r"\./((?:assets|demos)/[A-Za-z0-9._\-/]+)")
     for src_name in ("index.html", "app.js", "styles.css"):
@@ -78,11 +104,26 @@ def build_pages(repo_root: Path, out_dir: Path) -> int:
             print(f"  - ./{m}", file=sys.stderr)
         return 1
 
+    # 7. Coverage audit against all PNG/GIF/MP4 media files in assets/
+    all_media = {
+        p.relative_to(repo_root).as_posix()
+        for p in assets_dir.rglob("*")
+        if p.is_file() and p.suffix.lower() in {".png", ".gif", ".mp4"}
+    }
+    used_media = all_media & refs
+    unused_media = sorted(all_media - refs)
+
     print(
         f"Built GitHub Pages bundle at {out_dir} | "
-        f"Validated {len(refs)} ./assets and ./demos references | "
+        f"Validated {len(refs)} ./assets and ./demos refs | "
+        f"Media coverage: {len(used_media)}/{len(all_media)} | "
+        f"WebVTT tracks: {vtt_count} | "
         f"Standalone demos: {len(DEMO_SOURCES)} | Missing: 0"
     )
+    if unused_media:
+        print(f"NOTE: {len(unused_media)} unreferenced media file(s):", file=sys.stderr)
+        for u in unused_media:
+            print(f"  - {u}", file=sys.stderr)
     return 0
 
 
