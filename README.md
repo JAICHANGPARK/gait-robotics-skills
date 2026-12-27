@@ -537,6 +537,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 | [13-gait-odometry-distance-speed-and-cadence.md](./docs/13-gait-odometry-distance-speed-and-cadence.md) | **Real-time gait odometry** (FK + ZUPT linear-detrend fusion, distance, speed, stride, cadence, SI `%`, `10MWT`/`6MWT`, C++20/C99) |
 | [14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md](./docs/14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md) | **Clinical Master FSM, turning/backward, trip/slip/fall recovery, `6.5 Hz` clonus notch & anthropometry propagation** (foot-drag integration, sEMG `MDF` fatigue AAN, online ICP, treadmill/BWS) |
 | [16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md](./docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) | **BLE/Wi-Fi radio-certification hardware, `SAR`/`MPE` & open-source EM simulation stack** (modular `FCC 15.203`, harmonic LPF/`SWF`/`DTM`, collocation SAR, `openEMS`/`gerber2ems`/`Palace`/`scikit-rf`/`Ngspice RF`) |
+| [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **Master scientific foundations, theories, verified `51`-DOI bibliography, `40+` standards & `45+` open-source ecosystems** mapped across all 25 skills |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 7-stage co-design guide pairing these 18 skills with official Antigravity Robotics / CAD / Blender plugins |
 
 ---

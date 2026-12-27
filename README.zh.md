@@ -493,6 +493,7 @@ python3 skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py \
 | [13-gait-odometry-distance-speed-and-cadence.md](./docs/13-gait-odometry-distance-speed-and-cadence.md) | **实时步态里程计**（FK + ZUPT 融合、距离・速度・步幅・步频・`10MWT`/`6MWT`・C++20/C99） |
 | [14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md](./docs/14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md) | **临床主 FSM・转向/后退・绊倒/打滑/跌倒恢复・阵挛抑制・人体尺寸传播**（拖脚集成・`6.5 Hz` 陷波・肌疲劳 AAN・ICP・跑步机/BWS） |
 | [16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md](./docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) | **BLE/Wi-Fi 射频认证硬件・`SAR`/`MPE`・开源 EM 仿真**（模块复用・`FL_RF`/`SWF`/`DTM`・`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`） |
+| [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **核心理论・已验证 `51` DOI 同行评审论文・`40+` 国际标准・`45+` 开源生态总览**（全部 25 项技能溯源表） |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 18 项技能 + Antigravity 官方 Robotics / CAD / Blender 插件 7 阶段协同设计指南 |
 
 ---

@@ -4,7 +4,8 @@
 
 본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 개발하기 위한 **25종 에이전트 스킬 공식 명세서**입니다.
 
-> **디렉토리 호환성 안내:** Antigravity / Claude Code / OpenAI Codex 플러그인 로더와 CI 검증 규칙과의 100% 호환성을 위해 디스크상의 물리 경로는 1단계 플랫 구조(`skills/<skill-id>/SKILL.md`)를 그대로 유지하며, 본 명세서 및 4개 언어 README에서 **5대 공학 도메인 그룹(A~E)**으로 논리 분류·정렬해 관리합니다.
+> **디렉토리 호환성 안내:** Antigravity / Claude Code / OpenAI Codex 플러그인 로더와 CI 검증 규칙과의 100% 호환성을 위해 디스크상의 물리 경로는 1단계 플랫 구조(`skills/<skill-id>/SKILL.md`)를 그대로 유지하며, 본 명세서 및 4개 언어 README에서 **5대 공학 도메인 그룹(A~E)**으로 논리 분류·정렬해 관리합니다.  
+> **과학적 근거 · 논문 · 표준 총람:** 25개 스킬 전체의 기반 이론, 검증된 `51`개 고유 DOI 동료심사 논문, `40+` 국제 표준은 [`18-scientific-foundations-theories-papers-and-standards.md`](./18-scientific-foundations-theories-papers-and-standards.md)에서 일괄 확인할 수 있습니다.
 
 ---
 
