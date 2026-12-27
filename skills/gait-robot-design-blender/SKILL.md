@@ -95,7 +95,7 @@ All scripts work with **Python 3 standard library only** (`blender_exoskeleton_g
 
 - [ ] **Independent Mechanical Hard Stops:** Physical lugs/bumpers placed outside software soft ROM walls (`IEC 80601-2-78`).
 - [ ] **Pinch-Point & Shear Shielding:** Rotating gears, linkages, and telescoping sliders enclosed or guarded.
-- [ ] **Quick-Release Doffing:** Straps and cuffs releasable in `< 30 s` without power.
+- [ ] **Quick-Release Doffing & 4-Layer Loose-Cuff Prevention (`docs/32`):** Straps and cuffs releasable in `< 30 s` without power; pair torque-limiting `Boa®` (`4–6 kPa` indicator), high-friction `ISO 10993` silicone micro-grip liners (`μ ≈ 0.8–1.0`), skeletal anchoring (iliac crest / PTB / heel cup), and `FSR 3–25 kPa` pre-walk + `|θ_exo − θ_imu| > 8°` Safe-Hold interlock (`torque_scale ≤ 1.0`).
 - [ ] **Surface Temperature & STO:** Touchable surfaces stay below `41–43°C` continuous; hardware E-Stop / Safe Torque Off present.
 - [ ] **No 3D-Printed Thermoplastics in Load Paths:** **HARD REJECT** `PLA`/`PETG`/`ABS`/`ASA`/`TPU`/SLA resin/unreinforced `PA12` FDM/SLS on primary load-bearing struts, yokes, sliders, clevises, or brackets (cosmetic covers/pads only).
 - [ ] **Structural Fracture & `10⁷`-Cycle Fatigue Gate:** Run `scripts/structural_fracture_fatigue_auditor.py` — enforce `SF_static ≥ 2.5` at `2.5×BW` stumble, `SF_fatigue ≥ 1.5` at `10⁷` notched cycles (use `Ti-6Al-4V` / `17-4PH` for high-cycle detent-hole sliders), `HGR15+` pelvic rails for `100 kg` loads, and height-lock bolt spacing `≥ 24 mm`.

@@ -194,6 +194,20 @@
 
 </details>
 
+<details>
+<summary><strong>NEW: 80-Muscle Incomplete SCI (<code>AIS C/D</code>) AAN &amp; C99 Loose-Cuff Safety Interlock (<code>docs/32</code> · Rev 6.2 C-Arch)</strong></summary>
+
+<p align="center">
+  <img src="assets/myosuite_80m_incomplete_sci_aan_dashboard.png" alt="Incomplete SCI AIS C/D AAN vs Stiff Dashboard" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_incomplete_sci_aan.gif" alt="MyoLegs 80-Muscle Incomplete SCI AIS C/D: NO ROBOT vs Stiff vs AAN GIF" width="840" /><br/>
+  <img src="assets/myosuite_80m_cuff_slip_interlock_dashboard.png" alt="MyoLegs Loose-Cuff Fault Interlock Dashboard" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_cuff_slip_interlock.gif" alt="MyoLegs 80-Muscle Cuff-Slip Interlock: NO ROBOT vs Unprotected vs FSR+IMU Safe-Hold GIF" width="840" />
+</p>
+
+<sub><strong><code>6/6</code> AAN Gates PASS &amp; C99 Parity (<code>docs/32</code>):</strong> Both GIFs show <strong><code>1. NO ROBOT</code></strong> on the left with <strong>Rev 6.2 <code>PEL-102B</code> 95 mm C-Arch CAD</strong>. Incomplete SCI (<code>28% R / 42% L</code>): AAN Cooperative walks <strong><code>2.18 m (+114%)</code></strong>, cuts exo energy <strong><code>1,908→811 J/m (−57.5%)</code></strong>, and raises human voluntary share <strong><code>43.8%→56.5%</code></strong>. Loose-cuff interlock (<code>cuff_fit_safety_interlock.h</code>, zero-heap C99): detects <code>t=3.60 s</code> loosening in <strong><code>196.0 ms</code></strong>, enters upright <code>SAFE_HOLD</code> (<code>angSlip 2.2°→1.2°</code>, <code>torque_scale ≤ 1.0×</code>).</sub>
+
+</details>
+
 ### Real MuJoCo 4.2.0 × Native Compiled C99 Binary Closed-Loop HIL (`Rev 5.4`)
 
 > **Honesty note:** Earlier synthetic 2D GIFs (`sin()`/`exp()` proxies) were removed. Only genuine physics-engine (`mj_step`) and native `clang`-compiled binary simulations are shown as live GIFs. Offline unit-test visualizers ([`algorithm_simulation_lab.html`](./samples/exo-12dof-sci-rehab/sim/algorithm_simulation_lab.html), [`sensor_mcu_hil_simulator.html`](./samples/exo-12dof-sci-rehab/sim/sensor_mcu_hil_simulator.html)) are kept explicitly as lightweight educational/unit-test tools — not 3D physics proofs.

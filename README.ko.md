@@ -194,6 +194,20 @@
 
 </details>
 
+<details>
+<summary><strong>신규: 80-근육 불완전마비(<code>AIS C/D</code>) AAN 협조제어 &amp; C99 루즈 커프 안전정지 인터록 (<code>docs/32</code> · Rev 6.2 C-아치)</strong></summary>
+
+<p align="center">
+  <img src="assets/myosuite_80m_incomplete_sci_aan_dashboard.png" alt="불완전마비 AIS C/D AAN vs 강제 위치제어 대시보드" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_incomplete_sci_aan.gif" alt="80근육 불완전마비 AIS C/D: NO ROBOT vs 강제 위치제어 vs AAN 협조제어 GIF" width="840" /><br/>
+  <img src="assets/myosuite_80m_cuff_slip_interlock_dashboard.png" alt="80근육 루즈 커프 고장 인터록 대시보드" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_cuff_slip_interlock.gif" alt="80근육 커프 슬립 인터록: NO ROBOT vs 미감지 vs FSR+IMU 안전정지 GIF" width="840" />
+</p>
+
+<sub><strong><code>6/6</code> AAN PASS &amp; C99 패리티 (<code>docs/32</code>):</strong> 두 GIF 모두 <strong>왼쪽(1번)이 <code>NO ROBOT</code></strong>이며 <strong>Rev 6.2 <code>PEL-102B</code> 95 mm 전방 C-아치 CAD</strong>가 적용되었습니다. 불완전마비(<code>우 28% / 좌 42%</code>): AAN 협조제어는 <strong><code>2.18 m (+114%)</code></strong> 보행, 단위거리 에너지 <strong><code>1,908→811 J/m (−57.5%)</code></strong> 절감, 자발 기여율 <strong><code>43.8%→56.5%</code></strong> 향상을 달성했습니다. 루즈 커프 인터록(<code>cuff_fit_safety_interlock.h</code>, Zero-Heap C99): <code>t=3.60 s</code> 이완 고장을 <strong><code>196.0 ms</code></strong> 내 감지해 직립 <code>SAFE_HOLD</code> 진입(<code>각도 슬립 2.2°→1.2°</code>, <code>토크 배율 ≤ 1.0×</code>).</sub>
+
+</details>
+
 ### 실물 MuJoCo 4.2.0 × 네이티브 컴파일 C99 바이너리 폐루프 HIL (`Rev 5.4`)
 
 > **정직한 정정 안내:** 기존에 단순 수식(`sin()`/`exp()`)으로 그렸던 합성 2D GIF 5종은 모두 삭제했습니다. 앞으로는 **실제 MuJoCo 3D 물리엔진(`mj_step`) + 실제 `clang` 컴파일 바이너리**가 연동된 검증 결과만 라이브 GIF로 게시합니다. ([`algorithm_simulation_lab.html`](./samples/exo-12dof-sci-rehab/sim/algorithm_simulation_lab.html), [`sensor_mcu_hil_simulator.html`](./samples/exo-12dof-sci-rehab/sim/sensor_mcu_hil_simulator.html)는 교육·단위테스트용 경량 도구로만 구분 표기합니다.)
