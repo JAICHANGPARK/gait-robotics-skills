@@ -56,6 +56,13 @@
 </p>
 
 <p align="center">
+  <img src="assets/demo_coronal_sway_stress_test.gif" alt="Coronal Sway, Lateral Stagger & Extreme Field-Stress Test in MuJoCo (3D Force Vector Arrow, CrutchUI-2L Bracing & Counter-Torques)" width="860" />
+</p>
+<p align="center">
+  <sub><strong>Coronal Sway / Lateral Stagger &amp; 3-Tier Extreme Field-Stress Test (500 Hz MuJoCo)</strong>: 3-Act walk (<code>+95 N</code> hemiplegic lean → <code>±105–230 N</code> L/R stagger wave → <code>+180 N</code> shove + <code>+75 Nm</code> knee spasm; <code>max roll 12.0° · 11 steps · fell=False</code>) with reactive <code>hip_roll/ankle_roll</code> torque boost, lateral DOB, Capture-Point foot widening (<code>23→34.5 cm</code>), anti-buckle reflex, and <code>CrutchUI-2L</code> bracing. Real tipping boundary: <strong>Unassisted Exo</strong> <code>+60–70 N PASS / ≥90 N FALL</code> · <strong>+<code>CrutchUI-2L</code></strong> <code>+60..260 N PASS (≤4.8°)</code> · <strong><code>PEL-126</code> 20% BWS</strong> <code>+160 N PASS / +220 N BWS_CAUGHT (23.4°)</code> (<a href="assets/coronal_sway_field_stress_matrix.png"><strong>8-Scenario &amp; 3-Tier Stress Matrix PNG</strong></a>).</sub>
+</p>
+
+<p align="center">
   <img src="assets/demo_motor_actuator_driver.gif" alt="Real OpenCASCADE B-Rep ASM-200A Hollow-Shaft QDD Actuator (108 Solids), Crossed Roller Bearing, Planetary Gears & FOC Driver" width="840" />
 </p>
 <p align="center">

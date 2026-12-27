@@ -227,3 +227,28 @@
   - `BWS 20%`: `fell=False`, `min_pz=0.899 m`, `tilt=8.6°`, `10 steps`, `50.0 spm`, `step=0.405 m`, `DS=47.0%`, `K=58.4°`, `H=−11.2°`, `GRF=802 N`, `BWS=201 N`, `arrests=0`
   - `BWS 30%`: `fell=False`, `min_pz=0.901 m`, `tilt=10.3°`, `11 steps`, `55.0 spm`, `step=0.359 m`, `DS=38.8%`, `K=58.3°`, `H=−3.6°`, `GRF=703 N`, `BWS=301 N`, `arrests=0`
 - **신규 시연 GIF:** [`assets/demo_treadmill_bws_rehab.gif`](../assets/demo_treadmill_bws_rehab.gif) (`2,551 KB`, `91` 프레임, `20% BWS = 201 N`, `PEL-126` 실좌표 스트랩 연결).
+
+---
+
+## 부록 · Rev 6.2 업데이트 (2026-12-27): 좌우 휘청거림(Coronal Sway) & 극한 필드 스트레스 3단계 MuJoCo 실물리 검증
+
+- **시각 검증 자료:** [`assets/demo_coronal_sway_stress_test.gif`](../assets/demo_coronal_sway_stress_test.gif) (3막 14.5초 연속 좌우 휘청거림·3D 외력 화살표·`CrutchUI-2L` 브레이싱 시연, `max_roll=12.0°`, `max_fy=180 N`, `max_crutch=125 N`, `11 steps`, `fell=False`) · [`assets/coronal_sway_field_stress_matrix.png`](../assets/coronal_sway_field_stress_matrix.png) (8개 시나리오 + 3단계 전도 한계 스위프).
+- **제어 대응 메커니즘 (`walking_controller.py`):** ① 고관절 롤(`±240 Nm`)·발목 롤(`±180 Nm`) 반력 토크 확대(평상시 `±45 Nm` → 위기 시 `±110 Nm`), ② `coronal_stress` 게이트형 횡방향 DOB 적분 트림(`±30 mm`), ③ Capture-Point(DCM) 외측 발 벌림(`23 cm → 최대 34.5 cm`), ④ 지지각 무릎 꺾임 방지 반사(Anti-Buckle), ⑤ 선택형 `CrutchUI-2L` 목발 횡방향 브레이싱(`≤125 N`) 및 `PEL-126` 천장 BWS 스틸 테더 캐치(`ISO 10535 ≥ 2,500 N`).
+- **8개 극한 필드 스트레스 시나리오 실측 (`500 Hz`, `wearable_exo.xml` Rev 6.1):**
+
+| 시나리오 | 보호 티어 | 피크 외력 (`Fy`) | 피크 롤 (`°`) | RMS `HR / AR` (`Nm`) | 최저 골반고 (`m`) | 목발 보조 (`N`) | 판정 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `S1` 정상 보행 (`0 N`) | `EXO` 단독 | `0 N` | **`5.7°`** | `96 / 42` | `0.90` | — | **PASS** |
+| `S2` 만성 편측 기울임 (`2..8.5 s`) | `EXO` 단독 | `+30 N` 연속 | `160.6°` | `192 / 62` | `0.13` | — | **TIP_LIMIT** |
+| `S3` 주기적 좌우 흔들림 (`0.50 Hz`) | `EXO` 단독 | `±50 N` | `100.4°` | `136 / 41` | `0.21` | — | **TIP_LIMIT** |
+| `S4` 격렬한 좌우 비틀거림 (동시 피크) | `CRUTCH` | `265 N` 동시 | `179.9°` | `142 / 35` | `0.09` | `125 N` | **TIP_LIMIT** |
+| `S5` 단일지지 측면 밀기 (`0.25 s`) | `EXO` 단독 | `+70 N` | **`9.4°`** | `100 / 44` | `0.90` | — | **PASS** |
+| `S6` 극한 측면 충격 (`0.25 s`) | `BWS20` | `+220 N` | **`23.4°`** | `88 / 32` | `0.64` | — | **BWS_CAUGHT (`arr=1`)** |
+| `S7` 젖은 타일 슬립 (`μ = 0.25`) | `EXO` 단독 | `±45 N` | `179.9°` | `122 / 39` | `0.12` | — | **TIP_LIMIT** |
+| `S8` 지지각 무릎 경련 (`+75 Nm`) | `EXO` 단독 | 경련 토크 | **`6.0°`** | `95 / 42` | `0.90` | — | **PASS** |
+
+- **3단계 전도 한계 스위프 (`0.25 s` 단일지지 측면 충격 `Fy = +60..+260 N`):**
+  - **`EXO` 단독 (발바닥 ZMP 한계, 정적 단일지지 `~60 Nm`):** `+60 N` (`8.6°`) **PASS** → **`+90 N` 이상 전수 전도 (`163–180°`)**.
+  - **`EXO + CrutchUI-2L` 목발 브레이싱 (`≤125 N`):** **`+60 / +90 / +120 / +160 / +220 / +260 N` 전수 PASS (`4.7°–4.8°`, `CR=85–125 N`)**.
+  - **`BWS20` 천장 BWS (`PEL-126` 스틸 테더, 목발 없음):** `+60 / +90 / +120 / +160 N` **PASS (`8.4°–9.5°`)**, **`+220 N` BWS_CAUGHT (`23.4°, Z=0.64 m, arr=1`)**, **`+260 N` 한계 (`43.6°, Z=0.61 m, arr=3`)**.
+- **신규 순수 표준라이브러리 스킬 게이트:** `audit_coronal_perturbation_stress()` (`skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py`).

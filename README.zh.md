@@ -56,6 +56,13 @@
 </p>
 
 <p align="center">
+  <img src="assets/demo_coronal_sway_stress_test.gif" alt="左右晃动(Coronal Sway)与极限侧向冲击实地压力测试 MuJoCo 3D 仿真" width="860" />
+</p>
+<p align="center">
+  <sub><strong>左右晃动（Coronal Sway）&amp; 三级极限实地压力测试（500 Hz MuJoCo）</strong>：三幕连续步行（<code>+95 N</code> 偏侧倾斜 → <code>±105–230 N</code> 左右晃动 → <code>+180 N</code> 冲击 + <code>+75 Nm</code> 膝痉挛；<code>最大侧倾 12.0° · 11 步 · 零跌倒</code>）。实测边界：<strong>外骨骼裸机</strong> <code>+60–70 N PASS / ≥90 N 倾倒</code> · <strong>+<code>CrutchUI-2L</code> 拐杖</strong> <code>+60..260 N PASS (≤4.8°)</code> · <strong><code>PEL-126</code> 20% BWS</strong> <code>+160 N PASS / +220 N 吊带拉住 (23.4°)</code>（<a href="assets/coronal_sway_field_stress_matrix.png"><strong>8 场景三级压力矩阵 PNG</strong></a>）。</sub>
+</p>
+
+<p align="center">
   <img src="assets/demo_motor_actuator_driver.gif" alt="真实 OpenCASCADE B-Rep ASM-200A 中空轴 QDD 执行器（102 实体）· 交叉滚子轴承 · 行星齿轮 · FOC 驱动板" width="840" />
 </p>
 <p align="center">

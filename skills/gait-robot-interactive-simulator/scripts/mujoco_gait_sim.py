@@ -62,6 +62,52 @@ def audit_clinical_gait_naturalness(
     }
 
 
+def audit_coronal_perturbation_stress(
+    max_roll_deg: float,
+    recovery_time_s: float,
+    peak_hip_roll_nm: float,
+    peak_ankle_roll_nm: float,
+    grf_asym_peak_pct: float,
+    fell: bool,
+    bws_arrested: bool = False,
+    hip_roll_limit_nm: float = 240.0,
+    ankle_roll_limit_nm: float = 180.0,
+) -> Dict[str, Any]:
+    """Pure-stdlib gate evaluating coronal sway / lateral stagger & extreme field-stress tests.
+
+    Verifies:
+      - Controlled pelvis roll (<= 18 deg overground, or <= 25 deg when caught by PEL-126 ceiling BWS)
+      - Prompt stabilization recovery (<= 2.5 s overground, or <= 6.0 s after BWS mid-air catch)
+      - No unarrested floor-impact fall
+      - Actuators stay within hardware torque ratings
+      - Asymmetric weight-shift handling remains observable within [50%, 100%]
+    """
+    roll_lim = 25.0 if bws_arrested else 18.0
+    rec_lim = 6.0 if bws_arrested else 2.5
+    checks = {
+        "roll_controlled_ok": max_roll_deg <= roll_lim,
+        "recovery_time_ok": recovery_time_s <= rec_lim,
+        "no_unarrested_fall_ok": (not fell) or bws_arrested,
+        "hip_roll_rating_ok": peak_hip_roll_nm <= hip_roll_limit_nm * 1.001,
+        "ankle_roll_rating_ok": peak_ankle_roll_nm <= ankle_roll_limit_nm * 1.001,
+        "asym_load_valid_ok": 50.0 <= grf_asym_peak_pct <= 100.0,
+    }
+    failed = [k for k, v in checks.items() if not v]
+    return {
+        "gate": "coronal_perturbation_stress",
+        "max_roll_deg": round(max_roll_deg, 1),
+        "recovery_time_s": round(recovery_time_s, 2),
+        "peak_hip_roll_nm": round(peak_hip_roll_nm, 1),
+        "peak_ankle_roll_nm": round(peak_ankle_roll_nm, 1),
+        "grf_asym_peak_pct": round(grf_asym_peak_pct, 1),
+        "fell": fell,
+        "bws_arrested": bws_arrested,
+        "checks": checks,
+        "failed_checks": failed,
+        "passed": len(failed) == 0,
+    }
+
+
 def validate_mjcf_xml(mjcf_path: str | pathlib.Path) -> Dict[str, Any]:
     """Check MJCF XML well-formedness and count joints, actuators, and sensors."""
     p = pathlib.Path(mjcf_path)

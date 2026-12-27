@@ -87,6 +87,45 @@ class TestGaitInteractiveSimulator(unittest.TestCase):
         self.assertTrue(good["passed"], f"Unexpected failures: {good['failed_checks']}")
         self.assertEqual(good["failed_checks"], [])
 
+    def test_coronal_perturbation_stress_gate(self) -> None:
+        # 1. Nominal / CrutchUI-2L braced severe sway recovery passes
+        ok = mj_sim.audit_coronal_perturbation_stress(
+            max_roll_deg=12.0,
+            recovery_time_s=0.45,
+            peak_hip_roll_nm=240.0,
+            peak_ankle_roll_nm=180.0,
+            grf_asym_peak_pct=84.0,
+            fell=False,
+            bws_arrested=False,
+        )
+        self.assertTrue(ok["passed"], f"Unexpected failures: {ok['failed_checks']}")
+
+        # 2. Extreme unarrested floor fall fails cleanly
+        fail_fall = mj_sim.audit_coronal_perturbation_stress(
+            max_roll_deg=179.6,
+            recovery_time_s=99.0,
+            peak_hip_roll_nm=240.0,
+            peak_ankle_roll_nm=180.0,
+            grf_asym_peak_pct=100.0,
+            fell=True,
+            bws_arrested=False,
+        )
+        self.assertFalse(fail_fall["passed"])
+        self.assertIn("roll_controlled_ok", fail_fall["failed_checks"])
+        self.assertIn("no_unarrested_fall_ok", fail_fall["failed_checks"])
+
+        # 3. Extreme +220 N impulse caught mid-air by PEL-126 ceiling BWS passes under catch criteria
+        bws_ok = mj_sim.audit_coronal_perturbation_stress(
+            max_roll_deg=23.4,
+            recovery_time_s=4.67,
+            peak_hip_roll_nm=240.0,
+            peak_ankle_roll_nm=180.0,
+            grf_asym_peak_pct=96.0,
+            fell=False,
+            bws_arrested=True,
+        )
+        self.assertTrue(bws_ok["passed"], f"Unexpected failures: {bws_ok['failed_checks']}")
+
 
 if __name__ == "__main__":
     unittest.main()

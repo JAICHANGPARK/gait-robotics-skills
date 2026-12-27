@@ -66,3 +66,7 @@ All scripts use **Python 3 standard library only** (`mujoco` is imported strictl
 
 - The Tier 1 HTML5 simulator models articulated sagittal/coronal kinematics, planar/lateral LIPM CoM-ZMP balance, and joint-level DOB/Impedance/HOCBF dynamics for **rapid visualization, intuition, and education** — it does **not** replace full 3D foot-ground contact friction/impact physics.
 - Always run **Tier 2 MuJoCo / Gazebo 3D contact simulation**, followed by **physical HIL dynamometer bench testing**, **ISO 14971 FMEA**, and accredited **IEC 60601-1 / 60601-1-2 / 80601-2-78** (or **ISO 13482**) safety testing before any human clinical trial.
+
+### 5.1 Coronal Sway, Lateral Stagger & Extreme Field-Stress Gate
+- `audit_coronal_perturbation_stress(...)` in [scripts/mujoco_gait_sim.py](./scripts/mujoco_gait_sim.py) provides a pure-stdlib pass/fail audit for left-right staggering, asymmetric weight shifts, and extreme lateral impulse testing (`hip_roll` / `ankle_roll` rating bounds, roll limits `≤ 18°` overground or `≤ 25°` with `PEL-126` ceiling BWS catch, recovery time, and no unarrested floor falls).
+- Always test all **3 real-world clinical protection tiers** separately instead of hiding physical limits: (1) unassisted exoskeleton foot-ZMP limit, (2) clinical exoskeleton + active `CrutchUI-2L` forearm-crutch bracing, and (3) overhead `PEL-126` ceiling BWS steel tether catch.

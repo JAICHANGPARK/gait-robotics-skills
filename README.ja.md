@@ -56,6 +56,13 @@
 </p>
 
 <p align="center">
+  <img src="assets/demo_coronal_sway_stress_test.gif" alt="左右ふらつき（Coronal Sway）および極限側面外力フィールドストレステスト MuJoCo 3D シミュレーション" width="860" />
+</p>
+<p align="center">
+  <sub><strong>左右ふらつき（Coronal Sway）&amp; 3 段階極限フィールドストレステスト（500 Hz MuJoCo）</strong>：3 幕連続歩行（<code>+95 N</code> 偏側傾斜 → <code>±105–230 N</code> 左右揺れ → <code>+180 N</code> 衝撃 + <code>+75 Nm</code> 膝痙縮；<code>最大ロール 12.0°・11 歩・転倒 0</code>）。実測限界：<strong>外骨格単体</strong> <code>+60–70 N PASS / ≥90 N 転倒</code>・<strong>+<code>CrutchUI-2L</code></strong> <code>+60..260 N PASS (≤4.8°)</code>・<strong><code>PEL-126</code> 20% BWS</strong> <code>+160 N PASS / +220 N BWS キャッチ (23.4°)</code>（<a href="assets/coronal_sway_field_stress_matrix.png"><strong>8 シナリオ・3 段階ストレスマトリクス PNG</strong></a>）。</sub>
+</p>
+
+<p align="center">
   <img src="assets/demo_motor_actuator_driver.gif" alt="OpenCASCADE B-Rep ASM-200A 中空軸 QDD アクチュエータ（102 ソリッド）・クロスローラ軸受・遊星ギア・FOC ドライバ" width="840" />
 </p>
 <p align="center">

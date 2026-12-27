@@ -56,6 +56,13 @@
 </p>
 
 <p align="center">
+  <img src="assets/demo_coronal_sway_stress_test.gif" alt="좌우 휘청거림(Coronal Sway) 및 극한 측면 외력 필드 스트레스 테스트 MuJoCo 3D 시뮬레이션" width="860" />
+</p>
+<p align="center">
+  <sub><strong>좌우 휘청거림(Coronal Sway) &amp; 3단계 극한 필드 스트레스 테스트 (500 Hz MuJoCo)</strong>: 3막 연속 보행(<code>+95 N</code> 편측 기울임 → <code>±105–230 N</code> 좌우 비틀거림 → <code>+180 N</code> 충격 + <code>+75 Nm</code> 무릎 경련; <code>최대 롤 12.0° · 11걸음 · 낙상 0회</code>). <code>hip_roll/ankle_roll</code> 반력 토크 확대·횡방향 DOB·Capture-Point 발 벌림(<code>23→34.5 cm</code>)·Anti-Buckle·<code>CrutchUI-2L</code> 브레이싱 실측 한계: <strong>외골격 단독</strong> <code>+60–70 N PASS / ≥90 N 전도</code> · <strong>+목발</strong> <code>+60..260 N PASS (≤4.8°)</code> · <strong><code>PEL-126</code> 20% BWS</strong> <code>+160 N PASS / +220 N 캐치 (23.4°)</code> (<a href="assets/coronal_sway_field_stress_matrix.png"><strong>8-시나리오·3단계 스트레스 매트릭스 PNG</strong></a>).</sub>
+</p>
+
+<p align="center">
   <img src="assets/demo_motor_actuator_driver.gif" alt="실제 OpenCASCADE B-Rep ASM-200A 중공축 QDD 액추에이터(108 솔리드), 크로스롤러 베어링, 2단 9.75:1 유성기어 & FOC 드라이버" width="840" />
 </p>
 <p align="center">
