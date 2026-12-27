@@ -21,3 +21,6 @@ uv.lock
 MUJOCO_LOG.TXT
 **/.history/
 *_unrouted.kicad_*
+
+# Local archived scratch workspaces
+samples/_archive/
