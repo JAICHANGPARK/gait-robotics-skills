@@ -84,6 +84,13 @@
 </p>
 
 <p align="center">
+  <img src="assets/demo_anatomical_musculoskeletal_phri.gif" alt="해부학적 18근육 Rajagopal 근골격 · 2분절 MTP 발가락 · Voigt 연조직 커프 pHRI · 다중심 무릎 ICR 슬라이더 · 경직성 뇌졸중 MAS 3 시뮬레이션 GIF" width="860" />
+</p>
+<p align="center">
+  <sub><strong>해부학적 근골격 &amp; 연조직 pHRI (<code>500 Hz</code> MuJoCo <code>4.2</code> · <code>nbody=27, ntendon=18, nu=32</code>)</strong>: 양측 18개 <strong>Rajagopal (2016)</strong> Hill형 근육 + <strong>Riener &amp; Edrich (1999)</strong> 수동 탄성 모멘트 + 2분절 MTP 발가락 로커(<code>0.78×foot_toe, 115 Nm/rad</code>) + Voigt 커프 pHRI. <strong>SCI + 강체 1축 무릎(NO ICR)</strong>의 <strong><code>38.3 kPa / 140.3 N / 15.0 mm</code></strong>(<strong>ULCER WARN &gt;35 kPa</strong>, <code>91.8% Eff</code>) → <strong>Rev 6.1 <code>±15 mm</code> ICR 슬라이더</strong> 적용 시 <strong><code>24.5 kPa (-36%) / 97.5 N (-31%) / 10.4 mm</code></strong>(<code>95.7% Eff, +3.9%</code>, <strong>PASS</strong>)로 감소. <strong>경직성 뇌졸중(<code>MAS 3</code>)</strong>의 <code>49.4 Nm / 1,294.2 N</code> 경직 반사도 <code>24.1 kPa</code>로 안정 통과(<strong>PASS</strong>). <strong><code>MyoSuite / MyoLegs</code> (80근육 · 29자유도)</strong> <code>MjSpec</code> 공동 시뮬레이션 브리지 포함 (<a href="assets/anatomical_musculoskeletal_phri_verification.png"><strong>4패널 해부학 검증 PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong>생체역학·브리지 <code>docs/17</code></strong></a>).</sub>
+</p>
+
+<p align="center">
   <img src="assets/demo_motor_actuator_driver.gif" alt="실제 OpenCASCADE B-Rep ASM-200A 중공축 QDD 액추에이터(108 솔리드), 크로스롤러 베어링, 2단 9.75:1 유성기어 & FOC 드라이버" width="840" />
 </p>
 <p align="center">

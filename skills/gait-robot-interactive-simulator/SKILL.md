@@ -61,6 +61,8 @@ All scripts use **Python 3 standard library only** (`mujoco` is imported strictl
 | [scripts/cad_3d_builds_engine.py](./scripts/cad_3d_builds_engine.py) | Watertight solid mesh engine, **`export_glb()`**, **`.STL`/`.OBJ`/`.3MF` importers**, custom JSON composer & 10-file fabrication exporter | `python3 scripts/cad_3d_builds_engine.py --import-file ./part.3mf --out-dir ./fab_out` |
 | [scripts/test_cad_3d_builds_engine.py](./scripts/test_cad_3d_builds_engine.py) | 13 unit tests: watertight manifold, binary STL, 3MF ZIP/XML, STEP AP214, binary glTF 2.0 GLB, OBJ/MTL, STL/OBJ/3MF round-trips, custom JSON composer & 10-file export | `python3 -m unittest -v scripts/test_cad_3d_builds_engine.py` |
 | [scripts/test_exoskeleton_3d_builds_studio.py](./scripts/test_exoskeleton_3d_builds_studio.py) | 8 unit tests: WebGL PBR shaders, circle-lasso Change, per-part editor, in-browser 3MF/STL/STEP/GLB builders, 13-file export & `.3MF` re-import round-trip | `python3 -m unittest -v scripts/test_exoskeleton_3d_builds_studio.py` |
+| [scripts/anatomical_phri_and_myosuite_builder.py](./scripts/anatomical_phri_and_myosuite_builder.py) | Pure-stdlib **18-muscle Rajagopal anatomical MJCF builder**, Riener-Edrich (1999) passive moments, MAS 0–4 spasticity, polycentric knee ICR drift, Voigt cuff pHRI gate & **`MyoSuite/MyoLegs` 80-muscle bridge exporter** | `python3 scripts/anatomical_phri_and_myosuite_builder.py --demo` |
+| [scripts/test_anatomical_phri_and_myosuite.py](./scripts/test_anatomical_phri_and_myosuite.py) | 7 unit tests covering Rajagopal muscles, Riener-Edrich growth, ICR drift, MAS monotonicity, Schiele/Yandell pHRI gates, MJCF audit & MyoSuite export | `python3 -m unittest -v scripts/test_anatomical_phri_and_myosuite.py` |
 
 ## 5. Simulation Fidelity & Safety Disclaimer
 
@@ -85,3 +87,8 @@ All scripts use **Python 3 standard library only** (`mujoco` is imported strictl
   1. **`complete_sci_field_rehab`:** visible **physical therapist handle spotting** (`PEL-125`, `mean 3.9 N`) + **overhead `20%` ceiling BWS harness** (`PEL-126`, `216.4 N`) + `CrutchUI-2L` preventing `0 Nm` collapse.
   2. **`foot_drag_circumduction`:** reduces swing floor-drag (`76.4% → 12.0%`), cuts outward semicircle circumduction (`10.8 → 8.0 cm`), and raises clearance (`2.4 → 5.8 cm`).
   3. **`pelvic_waist_compensation`:** cuts Trendelenburg/hip-hiking coronal roll (`11.7° → 6.6°`) and waist yaw twist (`10.3° → 5.1°`).
+
+### 5.5 Anatomical Musculoskeletal (`18` Rajagopal Muscles), Voigt Soft-Tissue pHRI & `MyoSuite/MyoLegs` (`80` Muscles)
+- [scripts/anatomical_phri_and_myosuite_builder.py](./scripts/anatomical_phri_and_myosuite_builder.py) upgrades rigid lumped human dummies to **18 Hill-type muscles**, **Riener & Edrich (1999)** biarticular passive moments (`fpmax=0.02` avoids double-counting passive tendon lock-up!), **MAS 0–4** spasticity, **2-segment MTP toe rocker** (`0.78 · foot_toe`, `115 Nm/rad`), **multi-segment spine + elbows**, and **Voigt soft-tissue cuffs** (`docs/17`).
+- **Real `500 Hz` MuJoCo 4.2 proof of passive `±15 mm` knee ICR slider:** Rigid 1-axis knee spiked thigh cuff pressure to **`38.3 kPa` (`ULCER WARN > 35 kPa`) / `140.3 N` shear**, whereas Rev 6.1 `±15 mm` ICR slider dropped it to **`24.5 kPa (-36%) / 97.5 N (-31%) / 95.7%` Yandell efficiency**.
+- Also emits `myosuite_myolegs_rev61_cosim.py` coupling `myo_sim.load_model("myolegs")` (80 muscles, 29 DoFs) with Rev 6.1 frames via MuJoCo `MjSpec` + `<equality><weld>`.

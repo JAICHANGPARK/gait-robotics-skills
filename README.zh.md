@@ -84,6 +84,13 @@
 </p>
 
 <p align="center">
+  <img src="assets/demo_anatomical_musculoskeletal_phri.gif" alt="解剖学18块Rajagopal肌肉・两节MTP脚趾・Voigt软组织pHRI・多中心膝ICR滑块・痉挛性脑卒中MAS 3仿真GIF" width="860" />
+</p>
+<p align="center">
+  <sub><strong>解剖学肌肉骨骼 &amp; 软组织 pHRI（<code>500 Hz</code> MuJoCo <code>4.2</code> · <code>nbody=27, ntendon=18, nu=32</code>）</strong>：双侧 18 块 <strong>Rajagopal (2016)</strong> Hill 型肌肉 + <strong>Riener &amp; Edrich (1999)</strong> 被动弹性力矩 + 两节 MTP 脚趾摇杆（<code>0.78×foot_toe, 115 Nm/rad</code>）+ Voigt 绑带 pHRI。<strong>SCI + 刚体单轴膝（NO ICR）</strong>峰值 <strong><code>38.3 kPa / 140.3 N / 15.0 mm</code></strong>（<strong>ULCER WARN &gt;35 kPa</strong>, <code>91.8% Eff</code>）→ <strong>Rev 6.1 <code>±15 mm</code> ICR 滑块</strong>降至 <strong><code>24.5 kPa (-36%) / 97.5 N (-31%) / 10.4 mm</code></strong>（<code>95.7% Eff, +3.9%</code>, <strong>PASS</strong>）；<strong>痉挛性脑卒中（<code>MAS 3</code>）</strong>在 <code>49.4 Nm / 1,294.2 N</code> 痉挛下稳定维持 <code>24.1 kPa</code>（<strong>PASS</strong>）。附 <strong><code>MyoSuite / MyoLegs</code>（80 肌肉 · 29 自由度）</strong> <code>MjSpec</code> 联合仿真桥（<a href="assets/anatomical_musculoskeletal_phri_verification.png"><strong>四面板验证图 PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>）。</sub>
+</p>
+
+<p align="center">
   <img src="assets/demo_motor_actuator_driver.gif" alt="真实 OpenCASCADE B-Rep ASM-200A 中空轴 QDD 执行器（102 实体）· 交叉滚子轴承 · 行星齿轮 · FOC 驱动板" width="840" />
 </p>
 <p align="center">

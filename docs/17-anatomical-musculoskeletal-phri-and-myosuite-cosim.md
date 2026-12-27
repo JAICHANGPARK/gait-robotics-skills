@@ -1,0 +1,59 @@
+# 17 — 해부학적 근골격(18 Rajagopal 근육) · 연조직 pHRI · 2분절 MTP · 다중심 무릎 ICR & `MyoSuite / MyoLegs` 80-근육 공동 시뮬레이션 (`Rev 6.6`)
+
+본 문서는 단순 강체 인체 모델을 넘어 **실제 인간의 해부학·생체역학·연조직 접촉 물리(pHRI)**를 MuJoCo `4.2` `500 Hz` 시뮬레이터에 직접 구현한 리서치 근거, 수식, 실측 결과 및 **`MyoSuite / MyoLegs` (80근육, 29자유도)** 결합 브리지 명세를 정리합니다.
+
+- **핵심 순수 stdlib 스킬 도구:** [`anatomical_phri_and_myosuite_builder.py`](../skills/gait-robot-interactive-simulator/scripts/anatomical_phri_and_myosuite_builder.py)
+- **단위 테스트 (7종):** [`test_anatomical_phri_and_myosuite.py`](../skills/gait-robot-interactive-simulator/scripts/test_anatomical_phri_and_myosuite.py)
+- **시각 검증:** [`assets/demo_anatomical_musculoskeletal_phri.gif`](../assets/demo_anatomical_musculoskeletal_phri.gif) · [`assets/anatomical_musculoskeletal_phri_verification.png`](../assets/anatomical_musculoskeletal_phri_verification.png)
+
+---
+
+## 1. 반영된 동료심사 해부학 · 생체역학 문헌 근거
+
+| 모델 요소 | 적용 수식 / 파라미터 | 원천 논문 / 표준 |
+| :--- | :--- | :--- |
+| **18개 Hill-type 근육-힘줄 (편측 9 × 2)** | `iliopsoas (1,250 N)`, `gluteus_maximus (1,850 N)`, `gluteus_medius (2,199 N)`, `rectus_femoris (1,311 N, 이관절)`, `vastus_lat (1,850 N)`, `hamstrings (1,450 N, 이관절)`, `gastrocnemius (1,900 N, 이관절)`, `soleus (3,549 N)`, `tibialis_anterior (1,815 N)` (비장력 `60 N/cm²`) | **Rajagopal et al. (2016)**, Ward (2009), Handsfield (2014) |
+| **수동 인대·관절낭 지수 저항 모멘트** | 이관절 커플링 이중지수 모델 $M(\vartheta) = \exp(c_1 + c_2\vartheta_{\text{dist}} + c_3\vartheta + c_4\vartheta_{\text{prox}}) - \exp(\cdots) + c_9$ (`±80 Nm` 안전 클램프; `<muscle>`의 `fpmax = 0.02`로 수동력 이중계산 방지) | **Riener & Edrich (1999, *J. Biomech.* 32:539–544)** |
+| **경직(MAS 0–4) 속도 의존 신장반사** | $\tau_{\text{spasm}} = -\text{sgn}(\dot{q})\tau_b - k_v \dot{q}$ (`MAS 0..4`: $k_v = 0, 4.0, 9.5, 16.5, 26.0\ \text{Nm}\cdot\text{s/rad}$) | Modified Ashworth Scale 임상 생체역학 |
+| **다중심 무릎 ICR 롤-슬라이드 이동** | $\Delta x = -14.0\sin q_k\ \text{mm}$, $\Delta z = -4.5(1 - \cos q_k)\ \text{mm}$ (`0–110°`에서 **`0–15 mm` 이동**) → `±15 mm` 수동 슬라이더가 기생 전단력 **`80%` 흡수** | Walker / **Näf et al. (2019)** |
+| **Voigt 연조직 커프 pHRI (피부압·전단·슬립)** | $k_n = 3.5\ \text{N/mm}$, $k_s = 1.8\ \text{N/mm}$, $P_{\text{skin}} = P_0 + F_n / A_{\text{cuff}}$ (`P_0 = 3.2 kPa`, `A_cuff = 0.034 m²`, 반복 한계 `≤ 25 kPa`, 피크 `≤ 35 kPa`) | **Schiele & van der Helm (2006/2009)**, **Yandell et al. (2017)** |
+| **2분절 발가락 MTP 로커 힌지** | 전족부 중족골두(`mtp_x = 0.78 · foot_toe`), 힌지 `range=[-0.26, 0.87] rad`, AFO 탄소섬유 복합 강성 `115 N·m/rad` (`armature=0.015`) | 족저근막 Windlass / MTP 로커 역학 |
+| **다분절 척추 & 상지 팔꿈치** | 스탠드얼론 MJCF: `pelvis → lumbar → thorax → head` + 양측 `upper_arm → forearm (elbow)` | Winter (2009) 인체 관성 비율 |
+
+---
+
+## 2. 개발 중 발견한 2대 핵심 실물리 함정 (Real-Physics Catches)
+
+1. **`<muscle>` 자동 `lengthrange` 수동 잠김 현상:**
+   - 초기 `fpmax = 1.3` 설정 시 `m_vastus_lat` (`2,267 N`)과 `m_soleus` (`2,879 N`)가 **`ctrl = 0.0` (0% 활성)** 상태에서도 직립 자세에서 수동으로 팽팽하게 당겨져 양 무릎/발목을 잠가버렸습니다.
+   - **해결:** 수동 탄성 저항은 이미 `Riener & Edrich (1999)` 이중지수 모델이 정확히 담당하므로 `<muscle>`의 `fpmax = 0.02`로 낮춰 **이중계산을 제거**하고 순수 Hill 활성근력(`502 N` 정상 / `71.4 N` 완전마비 / `1,294.2 N` MAS 3 경직)을 복원했습니다.
+2. **짧은 MTP 전족부 힌지(`0.62 · foot_toe`, `28 Nm/rad`) 꺾임 전도:**
+   - 부드러운 슬리퍼 수준의 `28 Nm/rad` 발가락 힌지와 짧은 후족부(`0.62`)는 보폭 진행 시 `MTP = 56°`로 꺾이며 6걸음째 앞으로 넘어졌습니다.
+   - **해결:** 실제 중족골두(Ball-of-Foot) 위치(`0.78 · foot_toe`)와 임상 AFO 탄소섬유 로커 강성(`115 Nm/rad`)으로 교정하고, ZMP 기준을 실제 후족부 강성 경계에 자동 연동해 **4/4 전수 무전도(`fell=False`)**를 달성했습니다.
+
+---
+
+## 3. `500 Hz` MuJoCo 4.2 실측 검증 결과 (`nbody=27, ntendon=18, nu=32`)
+
+| 시뮬레이션 조건 (`175 cm / 75 kg / EU 41`, `8.0 s`) | 전도 | 보폭 (`cm`) | 피부압 `avg/pk` (`kPa`) | 기생 전단 (`N`) | 커프 슬립 (`mm`) | Yandell 효율 (`%`) | 근육 피크 (`N`) | 경직 (`Nm`) | `MTP°` | 판정 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Healthy Anat (18-Mus, MTP, No Exo)** | `False` | `38.5` | `9.9 / 21.0` | `83.0` | `8.9` | `95.4%` | `502.0` | `0.0` | `3.9°` | **PASS** |
+| **SCI + Exo · 강체 1축 무릎 (`NO ICR`)** | `False` | `37.5` | `16.9 /` **`38.3`** | **`140.3`** | **`15.0`** | `91.8%` | `71.4` | `0.0` | `5.8°` | **ULCER WARN (`>35 kPa`)** |
+| **SCI + Exo · Rev 6.1 (`±15 mm ICR`)** | `False` | `37.5` | **`11.5 / 24.5`** (`-36%`) | **`97.5`** (`-31%`) | **`10.4`** | **`95.7%`** (`+3.9%`) | `71.4` | `0.0` | `5.8°` | **PASS** |
+| **Spastic Stroke (`MAS 3`) + Rev 6.1** | `False` | `30.6` | **`13.6 / 24.1`** | `96.2` | `10.3` | `95.3%` | **`1,294.2`** | **`49.4`** | `5.4°` | **PASS** |
+
+---
+
+## 4. `MyoSuite / MyoLegs` (80근육 · 29자유도) 공동 시뮬레이션 브리지
+
+```bash
+# 1) 독립 해부학 MJCF + MyoLegs 80-근육 브리지 스크립트 생성
+python3 skills/gait-robot-interactive-simulator/scripts/anatomical_phri_and_myosuite_builder.py \
+  --height-cm 175 --mass-kg 75 --out-dir ./anat_out
+
+# 2) MyoSuite 환경에서 80-근육 MyoLegs + Rev 6.1 외골격 공동 시뮬레이션 실행
+pip install myosuite myo-sim mujoco numpy
+python3 ./anat_out/myosuite_myolegs_rev61_cosim.py
+```
+
+- **한계 투명성:** 현재 로컬 MuJoCo 가상환경에는 `myosuite`/`myo_sim` 패키지가 미설치 상태이므로, **18-근육·2분절 MTP·Voigt 연조직 커프·다중심 무릎 ICR 모델은 실측 `500 Hz` MuJoCo 4.2로 즉시 검증**했고, **80-근육 `MyoLegs` 브리지는 표준 `MjSpec` + `<equality><weld>` 결합 스크립트**로 바로 실행 가능하도록 내장했습니다.

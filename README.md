@@ -84,6 +84,13 @@
 </p>
 
 <p align="center">
+  <img src="assets/demo_anatomical_musculoskeletal_phri.gif" alt="Anatomical 18-Muscle Rajagopal Musculoskeletal, 2-Segment MTP Toe, Voigt Cuff pHRI, Polycentric Knee ICR Slider & Spastic Stroke MAS 3 Simulation GIF" width="860" />
+</p>
+<p align="center">
+  <sub><strong>Anatomical Musculoskeletal &amp; Soft-Tissue pHRI (<code>500 Hz</code> MuJoCo <code>4.2</code> · <code>nbody=27, ntendon=18, nu=32</code>)</strong>: 18 bilateral <strong>Rajagopal (2016)</strong> Hill-type muscles + <strong>Riener &amp; Edrich (1999)</strong> passive elastic moments + 2-segment MTP toe rocker (<code>0.78×foot_toe, 115 Nm/rad</code>) + Voigt cuff pHRI. <strong>SCI + Rigid 1-Axis Knee (No ICR)</strong> triggers <strong><code>38.3 kPa / 140.3 N / 15.0 mm</code></strong> (<strong>ULCER WARN &gt;35 kPa</strong>, <code>91.8% Eff</code>) → <strong>Rev 6.1 <code>±15 mm</code> ICR Slider</strong> cuts peak pressure to <strong><code>24.5 kPa (-36%) / 97.5 N (-31%) / 10.4 mm</code></strong> (<code>95.7% Eff, +3.9%</code>, <strong>PASS</strong>); <strong>Spastic Stroke (<code>MAS 3</code>)</strong> handles <code>49.4 Nm / 1,294.2 N</code> spasm at <code>24.1 kPa</code> (<strong>PASS</strong>). Includes exportable <strong><code>MyoSuite / MyoLegs</code> (80-muscle, 29-DoF)</strong> <code>MjSpec</code> co-sim bridge (<a href="assets/anatomical_musculoskeletal_phri_verification.png"><strong>4-Panel Anatomical Verification PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong>Biomechanics &amp; Bridge <code>docs/17</code></strong></a>).</sub>
+</p>
+
+<p align="center">
   <img src="assets/demo_motor_actuator_driver.gif" alt="Real OpenCASCADE B-Rep ASM-200A Hollow-Shaft QDD Actuator (108 Solids), Crossed Roller Bearing, Planetary Gears & FOC Driver" width="840" />
 </p>
 <p align="center">

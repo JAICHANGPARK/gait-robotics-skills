@@ -317,3 +317,15 @@
   - **발 끌림 · 회선보행:** 미착용 `drag 76.4% · 외측 회선 10.8 cm · R-Clr 2.4 cm · 보폭 12.3 cm` → **Rev 6.1: `drag 12.0% (-84%) · 회선 8.0 cm (-26%) · R-Clr 5.8 cm · 보폭 37.8 cm (PASS)`**.
   - **허리 · 골반 보상(Trendelenburg/Hip-Hiking):** 미착용 `Roll 11.7° · Yaw 10.3° · 보폭 8.0 cm` → **Rev 6.1: `Roll 6.6° (-44%) · Yaw 5.1° (-50%) · 보폭 37.0 cm (PASS)`**.
 - **문헌 정리 & 신규 스킬 게이트:** [`docs/15`](15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md) Part 3 · `audit_compensatory_gait_reduction()` (`skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py`).
+
+---
+
+## 부록 · Rev 6.6 업데이트 (2026-12-27): 해부학적 18-근육(Rajagopal) · Voigt 연조직 pHRI · 2분절 MTP · 다중심 무릎 ICR · `MyoSuite/MyoLegs` 브리지
+
+- **시각 검증 자료:** [`assets/demo_anatomical_musculoskeletal_phri.gif`](../assets/demo_anatomical_musculoskeletal_phri.gif) (`860×440`, `72` 프레임, `2.96 MB`, 3막 실시간 오실로스코프) · [`assets/anatomical_musculoskeletal_phri_verification.png`](../assets/anatomical_musculoskeletal_phri_verification.png) (4패널 실측 대시보드).
+- **실측 요약 (`nbody=27, ntendon=18, nu=32`, `500 Hz` MuJoCo 4.2, `175 cm / 75 kg / EU 41`):**
+  - **Healthy Anat (`18-Mus, MTP`):** `fell=False`, `38.5 cm`, `P=9.9/21.0 kPa`, `Sh=83.0 N`, `Eff=95.4%`, `Mus=502.0 N`, `MTP=3.9°` (**PASS**).
+  - **SCI + Exo Rigid Knee (`NO ICR`):** `fell=False`, `37.5 cm`, `P=16.9/`**`38.3 kPa`** (`> 35 kPa` 욕창 경고!), `Sh=140.3 N`, `Slip=15.0 mm`, `Eff=91.8%` (**ULCER WARN**).
+  - **SCI + Exo Rev 6.1 (`±15 mm ICR`):** `fell=False`, `37.5 cm`, **`P=11.5/24.5 kPa (-36%)`**, **`Sh=97.5 N (-31%)`**, `Slip=10.4 mm`, **`Eff=95.7% (+3.9%)`** (**PASS**).
+  - **Spastic Stroke (`MAS 3`) + Rev 6.1:** `fell=False`, `30.6 cm`, `P=13.6/24.1 kPa`, `Spasm=49.4 Nm`, `Mus=1,294.2 N`, `MTP=5.4°` (**PASS**).
+- **문헌 정리 & 신규 스킬:** [`docs/17`](17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md) · [`anatomical_phri_and_myosuite_builder.py`](../skills/gait-robot-interactive-simulator/scripts/anatomical_phri_and_myosuite_builder.py) (`test_anatomical_phri_and_myosuite.py` `7/7 OK`).

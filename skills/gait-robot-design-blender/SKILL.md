@@ -64,6 +64,7 @@ End-to-end engineering runbook for designing lower-limb exoskeleton and gait-reh
 - [references/06-pcb-enclosure-ecad-mcad-and-factory-dfm-dfa.md](./references/06-pcb-enclosure-ecad-mcad-and-factory-dfm-dfa.md) — ECAD–MCAD PCB clearance, `IP54` O-ring squeeze (`15–25%`), mold draft/fillet DFM, **unidirectional `+Z` factory DFA**, asymmetric Poka-Yoke pins, and EOL QC SOP.
 - Deep physics monograph: [docs/06-electric-motor-and-driver-physics-research.md](../../docs/06-electric-motor-and-driver-physics-research.md) — **Seok (2015)**, **Yu (2020) `36s42p` QDD**, Maxwell shear stress, **Bertotti (1988)** core loss, and **NdFeB `N42SH`/`N45UH`/`N42EH`** demagnetization.
 - SCI weight literature & 12 lessons learned: [docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md](../../docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md) — Spungen/Gorgey/Laughton body composition, FDA caps (`100–113 kg`), `135.30 kg` full-load catches & `PEL-125/126` load-path rules.
+- Anatomical musculoskeletal & soft-tissue pHRI proof: [docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md](../../docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md) — `500 Hz` MuJoCo 4.2 proof that `±15 mm` passive knee ICR slider cuts thigh cuff pressure (`38.3 → 24.5 kPa`, `-36%`) and parasitic shear (`140.3 → 97.5 N`, `-31%`) vs rigid 1-axis knee.
 
 ## 5. Executable Scripts
 

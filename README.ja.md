@@ -84,6 +84,13 @@
 </p>
 
 <p align="center">
+  <img src="assets/demo_anatomical_musculoskeletal_phri.gif" alt="解剖学的18筋 Rajagopal 筋骨格・2分節MTP・Voigt軟組織pHRI・多中心膝ICRスライダ・痙性脳卒中 MAS 3 シミュレーション GIF" width="860" />
+</p>
+<p align="center">
+  <sub><strong>解剖学的筋骨格 &amp; 軟組織 pHRI（<code>500 Hz</code> MuJoCo <code>4.2</code>・<code>nbody=27, ntendon=18, nu=32</code>）</strong>：両側 18 筋 <strong>Rajagopal (2016)</strong> Hill 型筋 + <strong>Riener &amp; Edrich (1999)</strong> 受動弾性モーメント + 2分節 MTP つま先ロッカー（<code>0.78×foot_toe, 115 Nm/rad</code>）+ Voigt カフ pHRI。<strong>SCI + 剛体1軸膝（NO ICR）</strong>の <strong><code>38.3 kPa / 140.3 N / 15.0 mm</code></strong>（<strong>ULCER WARN &gt;35 kPa</strong>, <code>91.8% Eff</code>）→ <strong>Rev 6.1 <code>±15 mm</code> ICR スライダ</strong>で <strong><code>24.5 kPa (-36%) / 97.5 N (-31%) / 10.4 mm</code></strong>（<code>95.7% Eff, +3.9%</code>, <strong>PASS</strong>）へ低減。<strong>痙性脳卒中（<code>MAS 3</code>）</strong>の <code>49.4 Nm / 1,294.2 N</code> 痙縮も <code>24.1 kPa</code> で制御（<strong>PASS</strong>）。<strong><code>MyoSuite / MyoLegs</code>（80筋・29自由度）</strong>連成ブリッジ同梱（<a href="assets/anatomical_musculoskeletal_phri_verification.png"><strong>4パネル検証 PNG</strong></a>・<a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>）。</sub>
+</p>
+
+<p align="center">
   <img src="assets/demo_motor_actuator_driver.gif" alt="OpenCASCADE B-Rep ASM-200A 中空軸 QDD アクチュエータ（102 ソリッド）・クロスローラ軸受・遊星ギア・FOC ドライバ" width="840" />
 </p>
 <p align="center">
