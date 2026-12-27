@@ -45,7 +45,14 @@
   <img src="assets/demo_wearable_clinical_rehab.gif" alt="102 kg Wearable 12-DOF Clinical Rehab Exoskeleton Simulation with Spotter Therapists" width="860" />
 </p>
 <p align="center">
-  <sub><strong>Built end-to-end with this skill suite</strong>: <strong>Real Rev 6.0 OpenCASCADE B-Rep CAD mounted 1:1 in MuJoCo (<code>ASM-100..500</code>, 73 OBJs)</strong> + <strong>bilateral Loftstrand forearm crutches (<code>CrutchUI-2L</code>) &amp; clinical parallel rehab handrails</strong> + left/right accompanying physical therapists + full clinical workflow (<strong>Seated Donning → Sit-to-Stand → Squat Strength Training → Stand-to-Sit → Clinical ZMP 4-Rocker Gait Training</strong>: <code>48–51 spm</code> · <code>41.1–41.3 cm</code> step · <code>45–47%</code> double support · <code>58.4°</code> knee · <code>−13.8°</code> hip ext · <code>≤ 7.2°</code> tilt) + live 3D COM/foot trails &amp; telemetry (<a href="assets/demo_mujoco_3d_sim.gif"><strong>Unobstructed Side-3/4 Parallel Bars GIF</strong></a>).</sub>
+  <sub><strong>Built end-to-end with this skill suite</strong>: <strong>Real Rev 6.1 OpenCASCADE B-Rep CAD mounted 1:1 in MuJoCo (<code>ASM-100..500</code>, 73 OBJs)</strong> + <strong>bilateral Loftstrand forearm crutches (<code>CrutchUI-2L</code>) &amp; clinical parallel rehab handrails</strong> + <strong><code>PEL-125</code> therapist spotter grab handles &amp; <code>PEL-126</code> overhead BWS D-rings</strong> + left/right accompanying physical therapists + full clinical workflow (<strong>Seated Donning → Sit-to-Stand → Squat Strength Training → Stand-to-Sit → Clinical ZMP 4-Rocker Gait Training</strong>: <code>48–51 spm</code> · <code>41.1–41.3 cm</code> step · <code>45–47%</code> double support · <code>58.4°</code> knee · <code>−13.8°</code> hip ext · <code>≤ 7.2°</code> tilt) + live 3D COM/foot trails &amp; telemetry (<a href="assets/demo_mujoco_3d_sim.gif"><strong>Unobstructed Side-3/4 Parallel Bars GIF</strong></a>).</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_treadmill_bws_rehab.gif" alt="Medical Rehab Treadmill + Overhead Ceiling BWS Harness Gantry (20% Body-Weight Unloading) with PEL-125 Grab Handles & PEL-126 ISO 10535 D-Rings" width="860" />
+</p>
+<p align="center">
+  <sub><strong>Medical Rehab Treadmill + Overhead Ceiling BWS Harness Gantry (<code>ZeroG / LiteGait</code>-class)</strong>: Galilean-exact zero-slip belt cleats, bilateral handrails, console E-Stop, and orange harness straps physically anchored to <strong><code>PEL-126</code> forged D-rings (<code>ISO 10535 ≥ 2,500 N</code>)</strong> + <strong><code>PEL-125</code> rear therapist grab handles</strong> (tied directly to the internal <code>PEL-101</code> aluminum spine). Verified <code>0% / 20% / 30%</code> partial unloading + pendulum stabilization (<code>20% BWS: 201 N · GRF 802 N · 46–50 spm · 40.3–40.5 cm · 47–48% DS · 0 arrests</code>). Lightweight <code>GaitLite-W1</code> (<code>2.44 kg</code> non-WB) intentionally omits handles/D-rings.</sub>
 </p>
 
 <p align="center">
@@ -185,7 +192,7 @@
   <img src="assets/hardware_frame_drawings_and_bom.png" alt="Hardware Frame & 4-Region Adjuster CAD Blueprint Plate (5 Zero-Collision B-Rep STEPs)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>Hardware Frame &amp; 4-Region Adjuster CAD Blueprint Plate (<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>)</strong>: Projected directly from 5 OpenCASCADE <code>.STEP</code> assemblies (<code>ASM-100/200A/300/400/500</code> · <strong><code>349</code> solids · <code>3,597</code> faces · <code>0</code> invalid / <code>0.0 mm³</code> overlaps</strong>) — Pelvis <code>310–430</code> · Thigh <code>360–480</code> · Shank <code>340–460</code> · Shoe <code>220–300</code> / Ankle <code>65–95</code> / Width <code>85–112 mm</code> · <code>1,981</code>-part eBOM · <a href="assets/structural_fracture_fatigue_audit.png"><strong>Rev 5.0 Anti-Fracture Audit</strong></a> · <a href="assets/multidisciplinary_ergo_coronal_audit.png"><strong>Rev 6.0 Coronal &amp; Ergonomics Audit</strong></a>.</sub>
+  <sub><strong>Hardware Frame &amp; 4-Region Adjuster CAD Blueprint Plate (<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>)</strong>: Projected directly from 5 OpenCASCADE <code>.STEP</code> assemblies (<code>ASM-100/200A/300/400/500</code> · <strong><code>365</code> solids · <code>3,691</code> faces · <code>0</code> invalid / <code>0.0 mm³</code> overlaps</strong>) — Pelvis <code>310–430</code> (+ <code>PEL-125/122</code>) · Thigh <code>360–480</code> · Shank <code>340–460</code> · Shoe <code>220–300</code> / Ankle <code>65–95</code> / Width <code>85–112 mm</code> · <code>1,993</code>-part eBOM · <a href="assets/structural_fracture_fatigue_audit.png"><strong>Rev 5.0 Anti-Fracture Audit</strong></a> · <a href="assets/multidisciplinary_ergo_coronal_audit.png"><strong>Rev 6.0 Coronal &amp; Ergonomics Audit</strong></a>.</sub>
 </p>
 
 #### 12-DOF Clinical Exoskeleton ISO 128 / 5457 / 7200 Drawing Pack (`Exo12DOF_ISO_Drawing_Pack.pdf`, 7 Sheets)
@@ -263,10 +270,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="Real OpenCASCADE B-Rep 1,981-Part Wearable Exoskeleton Sizing Sweep & ASM-100 Sculpted IP54 Pelvis Exploded View" width="840" />
+  <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="Real OpenCASCADE B-Rep 1,993-Part Wearable Exoskeleton Sizing Sweep & ASM-100 Sculpted IP54 Pelvis Exploded View" width="840" />
 </p>
 <p align="center">
-  <sub><strong>Real B-Rep Wearable Exoskeleton &amp; 1,981-Part Master eBOM (<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>)</strong>: <strong><code>7</code> modules · <code>157</code> unique PNs · <code>1,981</code> physical parts (<code>1,004</code> ISO fasteners &amp; retaining hardware) · <code>34.84 kg</code></strong> · <strong><code>155–195 cm</code> 3-axis telescoping sweep</strong> + exploded <code>ASM-100</code> sculpted <code>UL 94 V-0 PC/ABS</code> IP54 pelvis (<code>HIWIN HGR15R</code> rails, <code>16 mm</code> arms, <code>RB8016/RB6013</code> CRBs, Y-axis detent holes, <code>±15 mm</code> ICR sliders, <code>48 V 15S4P</code> cassette, BLE 6.0 RF window, EPDM O-ring, brass inserts, <code>G10/GFRP</code> galvanic isolation).</sub>
+  <sub><strong>Real B-Rep Wearable Exoskeleton &amp; 1,993-Part Master eBOM (<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>)</strong>: <strong><code>7</code> modules · <code>160</code> unique PNs · <code>1,993</code> physical parts (<code>1,012</code> ISO fasteners &amp; retaining hardware) · <code>35.30 kg</code></strong> · <strong><code>155–195 cm</code> 3-axis telescoping sweep</strong> + exploded <code>ASM-100</code> sculpted <code>UL 94 V-0 PC/ABS</code> IP54 pelvis (<code>HIWIN HGR15R</code> rails, <code>16 mm</code> arms, <code>PEL-125</code> grab handles, <code>PEL-126</code> <code>ISO 10535</code> D-rings, <code>RB8016/RB6013</code> CRBs, Y-axis detent holes, <code>±15 mm</code> ICR sliders, <code>48 V 15S4P</code> cassette, BLE 6.0 RF window, EPDM O-ring, brass inserts, <code>G10/GFRP</code> galvanic isolation).</sub>
 </p>
 
 <p align="center">
@@ -342,7 +349,7 @@
   <img src="assets/parts_assembly_guide_overview.png" alt="ISO 13485 Part-by-Part Assembly Guide Overview Poster for GaitLite-W1 and 12-DOF Clinical Exoskeleton" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>gait-robot-assembly-guide</code> Verified (<code>7/7 Unit Tests OK</code> · Pure Python 3 Stdlib)</strong>: <strong>GaitLite-W1</strong> (<code>51</code> PNs / <code>146</code> pcs · 9 steps · 156 min · <a href="./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md">Assembly Guide KO</a>) · <strong>12-DOF Clinical Exoskeleton</strong> (<code>157</code> PNs / <code>1,981</code> pcs · 7 modules / 15 steps · 454 min · <a href="./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md">Assembly Guide KO</a>) · Skill: <a href="./skills/gait-robot-assembly-guide/SKILL.md">SKILL.md</a> · <code>100% BOM · Kahn DAG · ESD · G10 Galvanic · Battery-Last · ISO Torque</code>.</sub>
+  <sub><strong><code>gait-robot-assembly-guide</code> Verified (<code>7/7 Unit Tests OK</code> · Pure Python 3 Stdlib)</strong>: <strong>GaitLite-W1</strong> (<code>51</code> PNs / <code>146</code> pcs · 9 steps · 156 min · <a href="./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md">Assembly Guide KO</a>) · <strong>12-DOF Clinical Exoskeleton</strong> (<code>160</code> PNs / <code>1,993</code> pcs · 7 modules / 15 steps · 454 min · <a href="./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md">Assembly Guide KO</a>) · Skill: <a href="./skills/gait-robot-assembly-guide/SKILL.md">SKILL.md</a> · <code>100% BOM · Kahn DAG · ESD · G10 Galvanic · Battery-Last · ISO Torque</code>.</sub>
 </p>
 
 ---

@@ -211,3 +211,19 @@
 - **B-Rep 무간섭 & 질량 검증:** `ASM-100..500` **총 `349` 솔리드 · `3,597` 면 · `invalid = 0` · `ASM-300/400` 충돌 `[]`**, `GaitLite-W1` **`225` 솔리드 · `3,978` 면 · `COLLISIONS = []`**. 정직한 총 질량: `12-DOF Clinical Exo` **`34.84 kg`** (`master_assembly_ebom.json`, `all_checks_ok: true`), `GaitLite-W1` **`2.44 kg`** (`2,439.4 g`).
 - **신규/확장 순수 표준라이브러리 스킬 게이트:** `audit_asymmetric_coronal_lean()` (`structural_fracture_fatigue_auditor.py`) 및 `biomechanics_ergonomics_auditor.py` 신설.
 - **인체 착용 전 필수 잔여 검증:** ① 로컬 `gmsh` + `calculix-ccx` 설치 후 `fea_parts/*.step` 6종 3D 사면체 FEA 실행, ② `2.5×BW` 정적 더미 하중 시험 + `10⁶`회 피로 벤치 시험, ③ `IEC 60601-1 / 80601-2-78 / ISO 13482` 및 `2×MOPP` 충전 절연 공인 시험.
+
+---
+
+## 부록 · Rev 6.1 업데이트 (2026-12-27): `PEL-125/126` 치료사 그랩 핸들·천장 BWS D링 & 트레드밀 시뮬레이션
+
+- **`ASM-100` 실제 B-Rep 반영 & 무간섭 검증:**
+  - `PEL-125` 물리치료사 스포터 그랩 핸들(`2×145 g`, `PEL-125B` 내부 타이바를 통해 `PEL-101` 알루미늄 스파인 직결 — 플라스틱 쉘 하중 비인가)
+  - `PEL-126` 천장형 체중지지(BWS) 하네스 단조 D링(`2×62 g`, `ISO 10535 ≥ 2,500 N`, `PEL-126B` 내부 거셋 보강) + `FST-P15` `M6` 체결류(`8×6.2 g`)
+  - **`asm100_pelvis_chassis_shell.step`:** **`113` 솔리드 · `856` 면 · `invalid = 0` · `NEW_PART_OVERLAPS: []` (`0.0 mm³`)** (5종 `.STEP` 합계: **`365` 솔리드 · `3,691` 면**).
+  - **`master_assembly_ebom.json`:** `7` 모듈 · **`160` 고유 품번** · **`1,993` 물리 부품** (`1,012` ISO 체결류) · 정직한 총 질량 **`35.30 kg`** (`all_checks_ok: true`).
+  - **`GaitLite-W1` 제외 사유:** `2.44 kg` 경량 비체중지지 일상 보조기이므로 치료사 핸들 및 천장 BWS D링 **의도적 미적용**.
+- **MuJoCo 의료용 트레드밀 + 천장형 BWS 하네스 갠트리(`ZeroG / LiteGait`급) 검증 (`12 s`, `complete_sci`, 갈릴레이 무슬립 벨트):**
+  - `BWS 0%`: `fell=False`, `min_pz=0.897 m`, `tilt=6.2°`, `10 steps`, `50.0 spm`, `step=0.414 m`, `DS=47.4%`, `K=58.4°`, `H=−14.2°`, `GRF=1,002 N`, `BWS=0 N`, `arrests=0`
+  - `BWS 20%`: `fell=False`, `min_pz=0.899 m`, `tilt=8.6°`, `10 steps`, `50.0 spm`, `step=0.405 m`, `DS=47.0%`, `K=58.4°`, `H=−11.2°`, `GRF=802 N`, `BWS=201 N`, `arrests=0`
+  - `BWS 30%`: `fell=False`, `min_pz=0.901 m`, `tilt=10.3°`, `11 steps`, `55.0 spm`, `step=0.359 m`, `DS=38.8%`, `K=58.3°`, `H=−3.6°`, `GRF=703 N`, `BWS=301 N`, `arrests=0`
+- **신규 시연 GIF:** [`assets/demo_treadmill_bws_rehab.gif`](../assets/demo_treadmill_bws_rehab.gif) (`2,551 KB`, `91` 프레임, `20% BWS = 201 N`, `PEL-126` 실좌표 스트랩 연결).

@@ -45,7 +45,14 @@
   <img src="assets/demo_wearable_clinical_rehab.gif" alt="102 kg 착용형 12-DOF 임상 보행재활 외골격 + 좌우 물리치료사 보조 동행 3D 시뮬레이션" width="860" />
 </p>
 <p align="center">
-  <sub><strong>본 스킬 스위트로 이렇게 실제 제품급 3D 임상 시뮬레이션까지 구축할 수 있습니다</strong>: <strong>실제 Rev 6.0 OpenCASCADE B-Rep CAD 1:1 MuJoCo 탑재 (<code>ASM-100..500</code>, OBJ 73종)</strong> + <strong>양손 <code>CrutchUI-2L</code> 전완목발·임상 평행봉 손잡이</strong> + <strong>좌·우 물리치료사 보조 동행</strong> + 전체 임상 워크플로우(<strong>앉아서 착용 → 일어서기 → 스쿼트 근력훈련 → 앉기 → 임상 ZMP 4-로커 보행훈련</strong>: <code>48–51 spm</code> · 보폭 <code>41.1–41.3 cm</code> · 양발지지 <code>45–47%</code> · 슬관절 <code>58.4°</code> · 고관절 신전 <code>−13.8°</code> · 체간 기울기 <code>≤ 7.2°</code>) + 실시간 3D 궤적·GRF 그래프 (<a href="assets/demo_mujoco_3d_sim.gif"><strong>측면 3/4 평행봉·목발 보행 GIF</strong></a>).</sub>
+  <sub><strong>본 스킬 스위트로 이렇게 실제 제품급 3D 임상 시뮬레이션까지 구축할 수 있습니다</strong>: <strong>실제 Rev 6.1 OpenCASCADE B-Rep CAD 1:1 MuJoCo 탑재 (<code>ASM-100..500</code>, OBJ 73종)</strong> + <strong>양손 <code>CrutchUI-2L</code> 전완목발·임상 평행봉 손잡이</strong> + <strong><code>PEL-125</code> 치료사 그랩 핸들·<code>PEL-126</code> 천장 BWS D링</strong> + <strong>좌·우 물리치료사 보조 동행</strong> + 전체 임상 워크플로우(<strong>앉아서 착용 → 일어서기 → 스쿼트 근력훈련 → 앉기 → 임상 ZMP 4-로커 보행훈련</strong>: <code>48–51 spm</code> · 보폭 <code>41.1–41.3 cm</code> · 양발지지 <code>45–47%</code> · 슬관절 <code>58.4°</code> · 고관절 신전 <code>−13.8°</code> · 체간 기울기 <code>≤ 7.2°</code>) + 실시간 3D 궤적·GRF 그래프 (<a href="assets/demo_mujoco_3d_sim.gif"><strong>측면 3/4 평행봉·목발 보행 GIF</strong></a>).</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_treadmill_bws_rehab.gif" alt="의료용 트레드밀 + 천장형 체중지지(BWS) 하네스 갠트리 (20% 하중 분산) · PEL-125 손잡이 & PEL-126 ISO 10535 D링 시뮬레이션" width="860" />
+</p>
+<p align="center">
+  <sub><strong>의료용 재활 트레드밀 + 천장형 체중지지(BWS) 하네스 갠트리(<code>ZeroG / LiteGait</code>급)</strong>: 갈릴레이 무슬립 벨트 클릿, 양측 핸드레일·콘솔 비상정지, <strong><code>PEL-126</code> 단조 D링(<code>ISO 10535 ≥ 2,500 N</code>)</strong>에 실좌표로 체결된 오렌지 하네스 스트랩 및 <strong>내부 <code>PEL-101</code> 알루미늄 스파인에 직결된 <code>PEL-125</code> 치료사 스포터 핸들</strong>. <code>0% / 20% / 30%</code> 부분 하중 분산 + 펜듈럼 복원 검증 완료(<code>20% BWS: 201 N · GRF 802 N · 46–50 spm · 40.3–40.5 cm · 47–48% DS · 낙상 0회</code>). 경량 <code>GaitLite-W1</code>(<code>2.44 kg</code> 비체중지지)은 의도적으로 미적용합니다.</sub>
 </p>
 
 <p align="center">
@@ -185,7 +192,7 @@
   <img src="assets/hardware_frame_drawings_and_bom.png" alt="하드웨어 프레임 형상 및 4대 조절부 CAD 정투상 도면 플레이트 (5종 무간섭 B-Rep STEP)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>하드웨어 프레임 형상 &amp; 4대 조절부 CAD 정투상 도면 (<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>)</strong>: 실제 OpenCASCADE <code>.STEP</code> 5종(<code>ASM-100/200A/300/400/500</code> · <strong><code>349</code> 솔리드 · <code>3,597</code> 면 · 유효하지 않은 솔리드 <code>0</code> · 간섭 <code>0.0 mm³</code></strong>) 직접 투상 — 골반 <code>310–430</code> · 허벅지 <code>360–480</code> · 종아리 <code>340–460</code> · 신발 <code>220–300</code> / 발목 높이 <code>65–95</code> / 발볼 <code>85–112 mm</code> · <code>1,981</code> 파츠 eBOM · <a href="assets/structural_fracture_fatigue_audit.png"><strong>Rev 5.0 파손·피로 감사</strong></a> · <a href="assets/multidisciplinary_ergo_coronal_audit.png"><strong>Rev 6.0 관상면·인체공학 감사</strong></a>.</sub>
+  <sub><strong>하드웨어 프레임 형상 &amp; 4대 조절부 CAD 정투상 도면 (<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>)</strong>: 실제 OpenCASCADE <code>.STEP</code> 5종(<code>ASM-100/200A/300/400/500</code> · <strong><code>365</code> 솔리드 · <code>3,691</code> 면 · 유효하지 않은 솔리드 <code>0</code> · 간섭 <code>0.0 mm³</code></strong>) 직접 투상 — 골반 <code>310–430</code> (+ <code>PEL-125/122</code>) · 허벅지 <code>360–480</code> · 종아리 <code>340–460</code> · 신발 <code>220–300</code> / 발목 높이 <code>65–95</code> / 발볼 <code>85–112 mm</code> · <code>1,993</code> 파츠 eBOM · <a href="assets/structural_fracture_fatigue_audit.png"><strong>Rev 5.0 파손·피로 감사</strong></a> · <a href="assets/multidisciplinary_ergo_coronal_audit.png"><strong>Rev 6.0 관상면·인체공학 감사</strong></a>.</sub>
 </p>
 
 #### 12-DOF 임상 외골격 ISO 128 / 5457 / 7200 흑백 엔지니어링 도면 세트 (`Exo12DOF_ISO_Drawing_Pack.pdf`, 7장)
@@ -263,10 +270,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="실제 OpenCASCADE B-Rep 1,981파츠 착용형 외골격 길이조절 & ASM-100 골반 IP54 분해조립 뷰" width="840" />
+  <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="실제 OpenCASCADE B-Rep 1,993파츠 착용형 외골격 길이조절 & ASM-100 골반 IP54 분해조립 뷰" width="840" />
 </p>
 <p align="center">
-  <sub><strong>실제 B-Rep 착용형 외골격 &amp; 1,981파츠 마스터 eBOM (<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>)</strong>: <strong><code>7</code>개 모듈 · <code>157</code> 고유 품번 · 총 <code>1,981</code>개 파츠 (ISO 체결품·리테이닝 <code>1,004</code>개) · <code>34.84 kg</code></strong> · <strong><code>155–195 cm</code> 3축 길이조절 스윕</strong> + <code>ASM-100</code> 사출 <code>UL 94 V-0 PC/ABS</code> IP54 골반 분해조립(<code>HIWIN HGR15R</code> 레일 · <code>16 mm</code> 암 · <code>RB8016/RB6013</code> · Y축 디텐트 홀 · <code>±15 mm</code> ICR · <code>48 V 15S4P</code> 카세트 · BLE 6.0 RF 윈도우 · EPDM O-링 · 황동 인서트 · <code>G10/GFRP</code> 갈바닉 절연).</sub>
+  <sub><strong>실제 B-Rep 착용형 외골격 &amp; 1,993파츠 마스터 eBOM (<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>)</strong>: <strong><code>7</code>개 모듈 · <code>160</code> 고유 품번 · 총 <code>1,993</code>개 파츠 (ISO 체결품·리테이닝 <code>1,012</code>개) · <code>35.30 kg</code></strong> · <strong><code>155–195 cm</code> 3축 길이조절 스윕</strong> + <code>ASM-100</code> 사출 <code>UL 94 V-0 PC/ABS</code> IP54 골반 분해조립(<code>HIWIN HGR15R</code> 레일 · <code>16 mm</code> 암 · <code>PEL-125</code> 그랩 핸들 · <code>PEL-126</code> <code>ISO 10535</code> D링 · <code>RB8016/RB6013</code> · Y축 디텐트 홀 · <code>±15 mm</code> ICR · <code>48 V 15S4P</code> 카세트 · BLE 6.0 RF 윈도우 · EPDM O-링 · 황동 인서트 · <code>G10/GFRP</code> 갈바닉 절연).</sub>
 </p>
 
 <p align="center">
@@ -342,7 +349,7 @@
   <img src="assets/parts_assembly_guide_overview.png" alt="GaitLite-W1 및 12-DOF 임상 외골격 ISO 13485 부품별 조립 가이드 개요 포스터" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>gait-robot-assembly-guide</code> 자동 검증 완료 (<code>7/7 Unit Tests OK</code> · Pure Python 3 Stdlib)</strong>: <strong>GaitLite-W1</strong> (<code>51</code> PNs / <code>146</code> pcs · 9단계 · 156분 · <a href="./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md">조립 가이드 KO</a>) · <strong>12-DOF 임상 외골격</strong> (<code>157</code> PNs / <code>1,981</code> pcs · 7모듈 15단계 · 454분 · <a href="./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md">조립 가이드 KO</a>) · 스킬 문서: <a href="./skills/gait-robot-assembly-guide/SKILL.md">SKILL.md</a> · <code>100% BOM 대조 · Kahn DAG 무순환 · ESD · G10 갈바닉 · Battery-Last · ISO 토크</code>.</sub>
+  <sub><strong><code>gait-robot-assembly-guide</code> 자동 검증 완료 (<code>7/7 Unit Tests OK</code> · Pure Python 3 Stdlib)</strong>: <strong>GaitLite-W1</strong> (<code>51</code> PNs / <code>146</code> pcs · 9단계 · 156분 · <a href="./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md">조립 가이드 KO</a>) · <strong>12-DOF 임상 외골격</strong> (<code>160</code> PNs / <code>1,993</code> pcs · 7모듈 15단계 · 454분 · <a href="./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md">조립 가이드 KO</a>) · 스킬 문서: <a href="./skills/gait-robot-assembly-guide/SKILL.md">SKILL.md</a> · <code>100% BOM 대조 · Kahn DAG 무순환 · ESD · G10 갈바닉 · Battery-Last · ISO 토크</code>.</sub>
 </p>
 
 ---

@@ -45,7 +45,14 @@
   <img src="assets/demo_wearable_clinical_rehab.gif" alt="102 kg 装着型 12-DOF 臨床リハビリ外骨格 + 左右理学療法士介助 3D シミュレーション" width="860" />
 </p>
 <p align="center">
-  <sub><strong>本スキルスイートでここまで本格的な 3D 臨床シミュレーションを構築できます</strong>：<strong>実 Rev 6.0 OpenCASCADE B-Rep CAD を MuJoCo へ 1:1 搭載（<code>ASM-100..500</code>・OBJ 73種）</strong> + <strong>両手 <code>CrutchUI-2L</code> 前腕松葉杖・臨床平行棒ハンドレール</strong> + <strong>左右の理学療法士による介助同行</strong> + 全臨床フロー（<strong>着座装着 → 起立 → スクワット筋力訓練 → 着座 → 臨床 ZMP 4-ロッカー歩行訓練</strong>：<code>48–51 spm</code>・歩幅 <code>41.1–41.3 cm</code>・両脚支持 <code>45–47%</code>・膝屈曲 <code>58.4°</code>・股関節伸展 <code>−13.8°</code>・体幹傾斜 <code>≤ 7.2°</code>）+ リアルタイム 3D 軌跡・GRF グラフ（<a href="assets/demo_mujoco_3d_sim.gif"><strong>側面 3/4 平行棒・松葉杖歩行 GIF</strong></a>）。</sub>
+  <sub><strong>本スキルスイートでここまで本格的な 3D 臨床シミュレーションを構築できます</strong>：<strong>実 Rev 6.1 OpenCASCADE B-Rep CAD を MuJoCo へ 1:1 搭載（<code>ASM-100..500</code>・OBJ 73種）</strong> + <strong>両手 <code>CrutchUI-2L</code> 前腕松葉杖・臨床平行棒ハンドレール</strong> + <strong><code>PEL-125</code> 療法士ハンドル・<code>PEL-126</code> 天井 BWS D リング</strong> + <strong>左右の理学療法士による介助同行</strong> + 全臨床フロー（<strong>着座装着 → 起立 → スクワット筋力訓練 → 着座 → 臨床 ZMP 4-ロッカー歩行訓練</strong>：<code>48–51 spm</code>・歩幅 <code>41.1–41.3 cm</code>・両脚支持 <code>45–47%</code>・膝屈曲 <code>58.4°</code>・股関節伸展 <code>−13.8°</code>・体幹傾斜 <code>≤ 7.2°</code>）+ リアルタイム 3D 軌跡・GRF グラフ（<a href="assets/demo_mujoco_3d_sim.gif"><strong>側面 3/4 平行棒・松葉杖歩行 GIF</strong></a>）。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_treadmill_bws_rehab.gif" alt="医療用トレッドミル + 天井吊り BWS 免荷ハーネスガントリー（20% 免荷）・PEL-125 ハンドル & PEL-126 ISO 10535 D リング" width="860" />
+</p>
+<p align="center">
+  <sub><strong>医療用リハビリトレッドミル + 天井吊り BWS 免荷ハーネスガントリー（<code>ZeroG / LiteGait</code> 級）</strong>：ガリレイ無滑走ベルト、両側ハンドレール・非常停止、<strong><code>PEL-126</code> 鍛造 D リング（<code>ISO 10535 ≥ 2,500 N</code>）</strong>直結ハーネスおよび <strong><code>PEL-101</code> 内部アルミ背骨直結 <code>PEL-125</code> 療法士ハンドル</strong>。<code>0% / 20% / 30%</code> 免荷・振り子安定化検証済（<code>20% BWS: 201 N · GRF 802 N · 46–50 spm · 40.3–40.5 cm · 47–48% DS · 転倒 0</code>）。軽量 <code>GaitLite-W1</code>（<code>2.44 kg</code>）には意図的に非搭載。</sub>
 </p>
 
 <p align="center">
@@ -156,7 +163,7 @@
   <img src="assets/hardware_frame_drawings_and_bom.png" alt="ハードウェアフレーム & 4部位調節機構 CAD 図面プレート（5種無干渉 B-Rep STEP）" width="880" />
 </p>
 <p align="center">
-  <sub><strong>ハードウェアフレーム &amp; 4部位調節機構 CAD 図面プレート（<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>）</strong>：OpenCASCADE <code>.STEP</code> 5種（<code>ASM-100/200A/300/400/500</code>・<strong><code>349</code> ソリッド・<code>3,597</code> 面・干渉 <code>0</code></strong>）— 骨盤 <code>310–430</code>・大腿 <code>360–480</code>・下腿 <code>340–460</code>・靴 <code>220–300</code> / 足関節高 <code>65–95</code> / 幅 <code>85–112 mm</code>・<a href="assets/structural_fracture_fatigue_audit.png"><strong>Rev 5.0 破壊・疲労監査</strong></a>・<a href="assets/multidisciplinary_ergo_coronal_audit.png"><strong>Rev 6.0 前額面・人間工学監査</strong></a>。</sub>
+  <sub><strong>ハードウェアフレーム &amp; 4部位調節機構 CAD 図面プレート（<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>）</strong>：OpenCASCADE <code>.STEP</code> 5種（<code>ASM-100/200A/300/400/500</code>・<strong><code>365</code> ソリッド・<code>3,691</code> 面・干渉 <code>0</code></strong>）— 骨盤 <code>310–430</code> (+ <code>PEL-125/122</code>)・大腿 <code>360–480</code>・下腿 <code>340–460</code>・靴 <code>220–300</code> / 足関節高 <code>65–95</code> / 幅 <code>85–112 mm</code>・<a href="assets/structural_fracture_fatigue_audit.png"><strong>Rev 5.0 破壊・疲労監査</strong></a>・<a href="assets/multidisciplinary_ergo_coronal_audit.png"><strong>Rev 6.0 前額面・人間工学監査</strong></a>。</sub>
 </p>
 
 #### 12-DOF 臨床外骨格 ISO 128 / 5457 / 7200 図面パック（`Exo12DOF_ISO_Drawing_Pack.pdf`・全8枚）
@@ -225,10 +232,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="OpenCASCADE B-Rep 1,981 部品 装着型外骨格サイズ調整・ASM-100 IP54 骨盤分解図" width="840" />
+  <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="OpenCASCADE B-Rep 1,993 部品 装着型外骨格サイズ調整・ASM-100 IP54 骨盤分解図" width="840" />
 </p>
 <p align="center">
-  <sub><strong>実 B-Rep 装着型外骨格 &amp; 1,981 部品マスター eBOM（<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>）</strong>：<strong><code>7</code> モジュール・<code>157</code> 品番・総 <code>1,981</code> 部品（ISO 締結部品 <code>1,004</code> 個）・<code>34.84 kg</code></strong>・<strong><code>155–195 cm</code> 3 軸伸縮</strong>＋<code>ASM-100</code> <code>PC/ABS</code> IP54 骨盤分解図（<code>HGR15R</code> / <code>RB8016/RB6013</code> / Y 軸穴 / <code>±15 mm</code> ICR）。</sub>
+  <sub><strong>実 B-Rep 装着型外骨格 &amp; 1,993 部品マスター eBOM（<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>）</strong>：<strong><code>7</code> モジュール・<code>160</code> 品番・総 <code>1,993</code> 部品（ISO 締結部品 <code>1,012</code> 個）・<code>35.30 kg</code></strong>・<strong><code>155–195 cm</code> 3 軸伸縮</strong>＋<code>ASM-100</code> <code>PC/ABS</code> IP54 骨盤分解図（<code>HGR15R</code> / <code>PEL-125/122</code> / <code>RB8016/RB6013</code> / Y 軸穴 / <code>±15 mm</code> ICR）。</sub>
 </p>
 
 <p align="center">
@@ -298,7 +305,7 @@
   <img src="assets/parts_assembly_guide_overview.png" alt="GaitLite-W1・12-DOF 臨床外骨格 ISO 13485 部品別組立ガイド概要ポスター" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>gait-robot-assembly-guide</code> 検証済（<code>7/7 Unit Tests OK</code>・Pure Python 3 Stdlib）</strong>：<strong>GaitLite-W1</strong>（<code>51</code> PNs / <code>146</code> pcs・9 工程・156 分・<a href="./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md">組立ガイド KO</a>）・<strong>12-DOF 臨床外骨格</strong>（<code>157</code> PNs / <code>1,981</code> pcs・7 モジュール 15 工程・454 分・<a href="./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md">組立ガイド KO</a>）・スキル：<a href="./skills/gait-robot-assembly-guide/SKILL.md">SKILL.md</a>。</sub>
+  <sub><strong><code>gait-robot-assembly-guide</code> 検証済（<code>7/7 Unit Tests OK</code>・Pure Python 3 Stdlib）</strong>：<strong>GaitLite-W1</strong>（<code>51</code> PNs / <code>146</code> pcs・9 工程・156 分・<a href="./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md">組立ガイド KO</a>）・<strong>12-DOF 臨床外骨格</strong>（<code>160</code> PNs / <code>1,993</code> pcs・7 モジュール 15 工程・454 分・<a href="./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md">組立ガイド KO</a>）・スキル：<a href="./skills/gait-robot-assembly-guide/SKILL.md">SKILL.md</a>。</sub>
 </p>
 
 ---

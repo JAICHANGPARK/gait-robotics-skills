@@ -45,7 +45,14 @@
   <img src="assets/demo_wearable_clinical_rehab.gif" alt="102 kg 穿戴式 12-DOF 临床康复外骨骼 + 左右物理治疗师陪同保护 3D 仿真" width="860" />
 </p>
 <p align="center">
-  <sub><strong>使用本技能套件即可完成完整的产品级 3D 临床仿真</strong>：<strong>真实 Rev 6.0 OpenCASCADE B-Rep CAD 1:1 导入 MuJoCo（<code>ASM-100..500</code> · 73个 OBJ）</strong> + <strong>双手 <code>CrutchUI-2L</code> 前臂拐杖与临床平行杠扶手</strong> + <strong>左右物理治疗师陪同保护</strong> + 全流程训练（<strong>坐姿穿戴 → 起立 → 深蹲肌力训练 → 坐下 → 临床 ZMP 4-摇杆步行训练</strong>：<code>48–51 spm</code> · 步幅 <code>41.1–41.3 cm</code> · 双足支撑 <code>45–47%</code> · 屈膝 <code>58.4°</code> · 髋伸展 <code>−13.8°</code> · 躯干倾角 <code>≤ 7.2°</code>）+ 实时 3D 轨迹与 GRF 曲线（<a href="assets/demo_mujoco_3d_sim.gif"><strong>侧面 3/4 平行杠·拐杖步行 GIF</strong></a>）。</sub>
+  <sub><strong>使用本技能套件即可完成完整的产品级 3D 临床仿真</strong>：<strong>真实 Rev 6.1 OpenCASCADE B-Rep CAD 1:1 导入 MuJoCo（<code>ASM-100..500</code> · 73个 OBJ）</strong> + <strong>双手 <code>CrutchUI-2L</code> 前臂拐杖与临床平行杠扶手</strong> + <strong><code>PEL-125</code> 治疗师扶手与 <code>PEL-126</code> 顶挂 BWS D 型环</strong> + <strong>左右物理治疗师陪同保护</strong> + 全流程训练（<strong>坐姿穿戴 → 起立 → 深蹲肌力训练 → 坐下 → 临床 ZMP 4-摇杆步行训练</strong>：<code>48–51 spm</code> · 步幅 <code>41.1–41.3 cm</code> · 双足支撑 <code>45–47%</code> · 屈膝 <code>58.4°</code> · 髋伸展 <code>−13.8°</code> · 躯干倾角 <code>≤ 7.2°</code>）+ 实时 3D 轨迹与 GRF 曲线（<a href="assets/demo_mujoco_3d_sim.gif"><strong>侧面 3/4 平行杠·拐杖步行 GIF</strong></a>）。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo_treadmill_bws_rehab.gif" alt="医用康复跑步机 + 天花板减重(BWS)安全吊带龙门架（20% 减重）· PEL-125 扶手与 PEL-126 ISO 10535 D 型环" width="860" />
+</p>
+<p align="center">
+  <sub><strong>医用康复跑步机 + 天花板减重(BWS)吊带龙门架（<code>ZeroG / LiteGait</code> 级）</strong>：伽利略无滑移传送带、双侧扶手与急停按钮、<strong><code>PEL-126</code> 锻造 D 型环（<code>ISO 10535 ≥ 2,500 N</code>）</strong>直连吊带及<strong>直连内部 <code>PEL-101</code> 铝脊梁的 <code>PEL-125</code> 治疗师扶手</strong>。已验证 <code>0% / 20% / 30%</code> 部分减重与单摆稳态（<code>20% BWS: 201 N · GRF 802 N · 46–50 spm · 40.3–40.5 cm · 47–48% DS · 零跌倒</code>）。轻量 <code>GaitLite-W1</code>（<code>2.44 kg</code>）按设计不装配。</sub>
 </p>
 
 <p align="center">
@@ -156,7 +163,7 @@
   <img src="assets/hardware_frame_drawings_and_bom.png" alt="硬件框架与4部位调节机构 CAD 图纸板（5种零干涉 B-Rep STEP）" width="880" />
 </p>
 <p align="center">
-  <sub><strong>硬件框架与4部位调节机构 CAD 图纸板（<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>）</strong>：OpenCASCADE <code>.STEP</code> 5种（<code>ASM-100/200A/300/400/500</code> · <strong><code>349</code> 实体 · <code>3,597</code> 面 · 零干涉</strong>）— 骨盆 <code>310–430</code> · 大腿 <code>360–480</code> · 小腿 <code>340–460</code> · 鞋 <code>220–300</code> / 踝高 <code>65–95</code> / 宽 <code>85–112 mm</code> · <a href="assets/structural_fracture_fatigue_audit.png"><strong>Rev 5.0 抗断裂审计</strong></a> · <a href="assets/multidisciplinary_ergo_coronal_audit.png"><strong>Rev 6.0 冠状面与人因审计</strong></a>。</sub>
+  <sub><strong>硬件框架与4部位调节机构 CAD 图纸板（<code>docs/CAD_DESIGN_SPECIFICATION.ko.md</code>）</strong>：OpenCASCADE <code>.STEP</code> 5种（<code>ASM-100/200A/300/400/500</code> · <strong><code>365</code> 实体 · <code>3,691</code> 面 · 零干涉</strong>）— 骨盆 <code>310–430</code> (+ <code>PEL-125/122</code>) · 大腿 <code>360–480</code> · 小腿 <code>340–460</code> · 鞋 <code>220–300</code> / 踝高 <code>65–95</code> / 宽 <code>85–112 mm</code> · <a href="assets/structural_fracture_fatigue_audit.png"><strong>Rev 5.0 抗断裂审计</strong></a> · <a href="assets/multidisciplinary_ergo_coronal_audit.png"><strong>Rev 6.0 冠状面与人因审计</strong></a>。</sub>
 </p>
 
 #### 12-DOF 临床外骨骼 ISO 128 / 5457 / 7200 工程图纸集（`Exo12DOF_ISO_Drawing_Pack.pdf`，8 张）
@@ -225,10 +232,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="真实 OpenCASCADE B-Rep 1,981 零件穿戴式外骨骼调节机构与 ASM-100 IP54 骨盆爆炸图" width="840" />
+  <img src="assets/demo_wearable_sizing_enclosure_cad.gif" alt="真实 OpenCASCADE B-Rep 1,993 零件穿戴式外骨骼调节机构与 ASM-100 IP54 骨盆爆炸图" width="840" />
 </p>
 <p align="center">
-  <sub><strong>真实 B-Rep 穿戴式外骨骼 &amp; 1,981 零件主 eBOM（<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>）</strong>：<strong><code>7</code> 大模块 · <code>157</code> 料号 · 共 <code>1,981</code> 零件（ISO 紧固件 <code>1,004</code> 个）· <code>34.84 kg</code></strong> · <strong><code>155–195 cm</code> 三轴伸缩</strong> + <code>ASM-100</code> <code>PC/ABS</code> IP54 骨盆爆炸图（<code>HGR15R</code> / <code>RB8016/RB6013</code> / Y 轴孔 / <code>±15 mm</code> ICR）。</sub>
+  <sub><strong>真实 B-Rep 穿戴式外骨骼 &amp; 1,993 零件主 eBOM（<code>mechanical_assembly_bom_cad.py</code> + Build123d <code>.STEP</code>）</strong>：<strong><code>7</code> 大模块 · <code>160</code> 料号 · 共 <code>1,993</code> 零件（ISO 紧固件 <code>1,012</code> 个）· <code>35.30 kg</code></strong> · <strong><code>155–195 cm</code> 三轴伸缩</strong> + <code>ASM-100</code> <code>PC/ABS</code> IP54 骨盆爆炸图（<code>HGR15R</code> / <code>PEL-125/122</code> / <code>RB8016/RB6013</code> / Y 轴孔 / <code>±15 mm</code> ICR）。</sub>
 </p>
 
 <p align="center">
@@ -298,7 +305,7 @@
   <img src="assets/parts_assembly_guide_overview.png" alt="GaitLite-W1 与 12-DOF 临床外骨骼 ISO 13485 分零件装配指南总览海报" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>gait-robot-assembly-guide</code> 已验证（<code>7/7 Unit Tests OK</code> · Pure Python 3 Stdlib）</strong>：<strong>GaitLite-W1</strong>（<code>51</code> PNs / <code>146</code> pcs · 9 步 · 156 分钟 · <a href="./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md">装配指南 KO</a>）· <strong>12-DOF 临床外骨骼</strong>（<code>157</code> PNs / <code>1,981</code> pcs · 7 模块 15 步 · 454 分钟 · <a href="./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md">装配指南 KO</a>）· 技能：<a href="./skills/gait-robot-assembly-guide/SKILL.md">SKILL.md</a>。</sub>
+  <sub><strong><code>gait-robot-assembly-guide</code> 已验证（<code>7/7 Unit Tests OK</code> · Pure Python 3 Stdlib）</strong>：<strong>GaitLite-W1</strong>（<code>51</code> PNs / <code>146</code> pcs · 9 步 · 156 分钟 · <a href="./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md">装配指南 KO</a>）· <strong>12-DOF 临床外骨骼</strong>（<code>160</code> PNs / <code>1,993</code> pcs · 7 模块 15 步 · 454 分钟 · <a href="./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md">装配指南 KO</a>）· 技能：<a href="./skills/gait-robot-assembly-guide/SKILL.md">SKILL.md</a>。</sub>
 </p>
 
 ---
