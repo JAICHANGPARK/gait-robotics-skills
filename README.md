@@ -165,6 +165,21 @@
 
 </details>
 
+<details>
+<summary><strong>NEW: Hospital Rehab 3-Tier Assist (Overhead BWS · Rear/Side PT · CrutchUI-2L) &amp; Live 7-IMU 3D Spatial Frame Estimation (<code>docs/30</code>)</strong></summary>
+
+<p align="center">
+  <img src="assets/myosuite_80m_hospital_rehab_assist_dashboard.png" alt="Hospital Rehab Assist 4-Panel Load Sharing and Structural Safety Dashboard" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_rehab_overhead_bws_rear_pt.gif" alt="80-Muscle Complete SCI with visible Overhead BWS PEL-126 & Rear PT holding PEL-125" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_rehab_side_pt_stroke.gif" alt="80-Muscle Stroke R-Hemiplegia with visible Overhead BWS & Side PT BLE Remote" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_rehab_3tier_progression.gif" alt="80-Muscle 3-Act Hospital Rehab Progression: BWS + Rear PT + Side PT + CrutchUI-2L" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_7imu_spatial_frame_estimation.gif" alt="Live 7-IMU (Waist 1, Hip L/R 2, Knee L/R 2, Ankle L/R 2) 3D Spatial Frame Estimation inside MuJoCo 3.17.0 x MyoLegs" width="840" />
+</p>
+
+<sub><strong>Live 7-IMU <code>EXO_7IMU_LOGICAL</code> × Real <code>MultiImuSpatialEstimator</code> (<code>100 Hz</code> inside <code>MuJoCo 3.17.0</code>):</strong> <code>GT 1.985 m vs Est 2.000 m</code> (<strong><code>ODOM RMSE 1.38 cm</code></strong>) · <strong><code>R-Knee RMSE 1.12°</code></strong> · <code>BMM350</code> motor-EMI gate (<strong><code>518 accepted / 190 blocked &gt;15 A</code></strong>) · <code>Yaw unc. 2.87°</code>. Full details: <a href="docs/30-myosuite-80muscle-hospital-rehab-bws-pt-crutch-cosim.md"><strong><code>docs/30</code></strong></a>.</sub>
+
+</details>
+
 ### Real MuJoCo 4.2.0 × Native Compiled C99 Binary Closed-Loop HIL (`Rev 5.4`)
 
 > **Honesty note:** Earlier synthetic 2D GIFs (`sin()`/`exp()` proxies) were removed. Only genuine physics-engine (`mj_step`) and native `clang`-compiled binary simulations are shown as live GIFs. Offline unit-test visualizers ([`algorithm_simulation_lab.html`](./samples/exo-12dof-sci-rehab/sim/algorithm_simulation_lab.html), [`sensor_mcu_hil_simulator.html`](./samples/exo-12dof-sci-rehab/sim/sensor_mcu_hil_simulator.html)) are kept explicitly as lightweight educational/unit-test tools — not 3D physics proofs.
@@ -200,7 +215,7 @@
   <img src="assets/pcb_layer_by_layer_breakdown.png" alt="Complete 20-Layer PCB Copper Artwork Breakdown across All 4 Boards" width="880" />
 </p>
 <p align="center">
-  <sub><strong>[Verified Real KiCad 10.0.9 + Kelvin v0.2.6 Rev 4.7 Official Silicon Pinout & Turnkey Fab Audit — 7 Boards / <code>1,004</code> FPs · <code>47/47</code> Outward · <code>7/7</code> Ordering ZIPs]</strong> <code>GaitLite-4L</code> (273 FPs) · <code>GaitLite-BMS-6S</code> (55 FPs) · <code>PelvicHub-8L</code> (225 FPs, 1,931 trk) · <code>Exo-BMS-Charger-4L</code> (151 FPs, 1,630 trk) · <code>JointRing-6L</code> (140 FPs, 999 trk) · <code>FootGRF-4L</code> (101 FPs, 765 trk) · <code>CrutchUI-2L</code> (59 FPs, 353 trk) — <strong>ALL 7 DRC <code>0/0</code> · 7/7 15-Zone <code>.kicad_sch</code> ERC <code>0</code> · <code>0</code> Unmapped BOM Parts · <code>0</code> Single-Pin Nets</strong> (<a href="./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md">Release Audit</a> · <a href="./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md">Cable BOM</a>).</sub>
+  <sub><strong>[Verified Real KiCad 10.0.9 + Kelvin v0.2.6 Rev 5.0 Full Datasheet Remediation — 7 Boards / <code>1,026</code> FPs · Min Via <code>0.20 mm</code> · <code>7/7</code> Ordering ZIPs]</strong> <code>GaitLite-4L</code> (275 FPs) · <code>GaitLite-BMS-6S</code> (56 FPs) · <code>PelvicHub-8L</code> (235 FPs, 1,785 trk) · <code>Exo-BMS-Charger-4L</code> (155 FPs, 1,436 trk) · <code>JointRing-6L</code> (145 FPs, 1,260 trk) · <code>FootGRF-4L</code> (101 FPs, 725 trk) · <code>CrutchUI-2L</code> (59 FPs, 337 trk) — <strong>ALL 7 DRC <code>0/0</code> · 8/8 <code>.kicad_sch</code> ERC <code>0</code> (<code>0</code> MNN/LMW) · <code>0</code> Unmapped BOM Parts · Real Copper/FR-4 Stackup</strong> (<a href="./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md">Release Audit</a> · <a href="./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md">Cable BOM</a>).</sub>
 </p>
 
 <p align="center">
@@ -218,7 +233,7 @@
   <img src="assets/exo_joint_ring_6l_kelvin_studio.png" alt="JointRing-6L Actual Annular 6L 2oz/1oz Hybrid Joint Motor-Driver 3D PCB (116 FPs, OD94/ID26, RT_FET, J_STATOR_NTC, TMP1075, 0 DRC / 0 Unc)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>JointRing-6L</code> Actual Joint Motor-Driver PCB (All 12 Joints · <code>OD 94 / ID 26 mm</code> · 6L 2oz/1oz Hybrid · <code>116 FPs / 86 nets / 893 tracks / 162 vias</code> · 0 DRC / 0 Unc · <code>3/3</code> outward)</strong>: <code>DRV8353RS</code> + <strong><code>6× IPT015N10N5</code></strong> + <strong><code>AS5047P</code></strong> + <strong><code>ICM-42688-P</code></strong> + <strong><code>RT_FET</code> + <code>J_STATOR_NTC (103AT)</code> + <code>U_TEMP_BRD (TMP1075)</code></strong> + <code>3× RC Snubbers</code> + <code>5 V Pi-Filter</code>.</sub>
+  <sub><strong><code>JointRing-6L</code> Actual Joint Motor-Driver PCB (All 12 Joints · <code>OD 94 / ID 26 mm</code> · 6L 2oz/1oz Hybrid · <code>145 FPs / 101 nets / 1,260 tracks / 213 vias</code> · 0 DRC / 0 Unc · 0 ERC)</strong>: <code>DRV8353RS</code> + <strong><code>6× ISC036N10NM6</code></strong> + <strong><code>BAT54A</code> HW STO Isolation</strong> + <strong><code>MKDS-3 45A</code> Terminals</strong> + <strong><code>AS5047P</code></strong> + <strong><code>ICM-42688-P</code></strong> + <code>TMP1075 / Stator NTC</code> + <code>3× RC Snubbers</code> + <code>5 V Pi-Filter</code>.</sub>
 </p>
 
 <p align="center">
@@ -232,14 +247,14 @@
   <img src="assets/exo_all_boards_3d_gallery.png" alt="4-Board Macro 3D Studio Gallery (Exo-BMS-Charger-4L, GaitLite-BMS-6S-4L, FootGRF-4L, CrutchUI-2L)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>Remaining 4-Board Macro 3D Studio Gallery</strong>: <code>Exo-BMS-Charger-4L</code> (<code>137 FPs</code>) · <code>GaitLite-BMS-6S-4L</code> (<code>55 FPs</code>) · <code>FootGRF-4L</code> (<code>72 FPs</code>) · <code>CrutchUI-2L</code> (<code>54 FPs</code>) — <strong>7/7 real raytraced 3D PCBs shown!</strong></sub>
+  <sub><strong>Remaining 4-Board Macro 3D Studio Gallery (Rev 5.0 · <code>1,026 Total FPs</code>)</strong>: <code>Exo-BMS-Charger-4L</code> (<code>155 FPs</code>) · <code>GaitLite-BMS-6S-4L</code> (<code>56 FPs</code>) · <code>FootGRF-4L</code> (<code>101 FPs</code>) · <code>CrutchUI-2L</code> (<code>59 FPs</code>) — <strong>7/7 real raytraced 3D PCBs shown!</strong></sub>
 </p>
 
 <p align="center">
   <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L 4-Layer Matte Black + ENIG 3D Studio Render (262 FPs, microSD primary, DNP NAND/FRAM, RT_FET_L/R, J_STATOR_NTC, TMP117 skin)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>GaitLite-4L</code> Matte Black + ENIG (<code>134×66 mm</code> · 4L · <code>262 FPs / 182 nets / 2,930 tracks / 429 vias</code> · 0 DRC / 0 Unc · <code>11/11</code> outward)</strong>: 3D <strong><code>USB-C PD 65W (USB4105)</code></strong> · cost-optimized <strong><code>microSD Primary (DM3AT, 47µF holdup)</code></strong> + <strong><code>DNP</code> optional <code>NAND/FRAM</code> pads</strong> (<code>$0</code> base BOM) · <strong><code>RT_FET_L/R</code> + <code>J_STATOR_NTC (L/R 103AT)</code> + <code>U_TEMP_SKIN (TMP117 0x49)</code></strong> · <code>21.6 V Phoenix 2P (24 A)</code> · <code>nRF54L15</code> offload · <code>J_ESTOP</code> NC.</sub>
+  <sub><strong><code>GaitLite-4L</code> Matte Black + ENIG (<code>134×66 mm</code> · 4L · <code>275 FPs / 188 nets / 3,293 tracks / 486 vias</code> · 0 DRC / 0 Unc · 0 ERC)</strong>: <strong><code>LM5164DDAR</code></strong> (<code>5.00 V</code>, <code>158k/49.9k</code>) · <strong><code>BQ25756RRVR + Bourns SRP1038C + 4× BSC016N06NS</code></strong> · <strong><code>STUSB4500 + SI4435DDY</code></strong> · <strong><code>BAT54C</code> Fail-Safe NC E-Stop</strong> · <strong><code>MDBT50Q-1MV2</code></strong> (PCB ant) · <strong><code>Hirose DM3AT microSD</code></strong> · <strong><code>MKDS-3 24A</code></strong>.</sub>
 </p>
 
 <p align="center">
@@ -256,14 +271,14 @@
   <img src="assets/gaitlite_4l_schematic.png" alt="GaitLite-4L Mainboard Official KiCad 10 Schematic (Rev 4.6 · 273 FPs · +R_OSC_EXT · ERC 0)" width="880" />
 </p>
 <p align="center">
-  <sub><strong><code>GaitLite-4L</code> Mainboard Schematic (Rev 3.3 · A1 · <code>262 FPs</code> · <code>ERC Errors = 0</code>)</strong>: Apple-style <code>01..12</code> functional zones · <code>STUSB4500QTR</code> PD 3.0 + <code>BQ25756RRVR</code> (<code>BAT46W</code>, <code>CHG_FBG</code>, JEITA <code>5.23k/30.1k</code>) + <code>2× DRV8316CR</code> + <code>STM32G474RET6</code> + <code>J_ESTOP</code> + 4-Btn + <code>J_BMS</code>.</sub>
+  <sub><strong><code>GaitLite-4L</code> Mainboard Schematic (Rev 5.0 · A1 · <code>275 FPs</code> · <code>ERC 0 Errors / 0 MNN</code>)</strong>: <code>STUSB4500QTR</code> + <code>SI4435DDY</code> + <code>BQ25756RRVR</code> (<code>BAT46W</code>, <code>SRP1038C</code>, <code>4× BSC016N06NS</code>) + <code>LM5164DDAR</code> (<code>5.00 V</code>) + <code>2× DRV8316CR</code> + <code>STM32G474RET6</code> + <code>BAT54C</code> E-Stop + <code>MDBT50Q-1MV2</code>.</sub>
 </p>
 
 <p align="center">
   <img src="assets/bms_charger_schematics.png" alt="Smart BMS and Charger Official KiCad 10 Schematics (GaitLite-BMS-6S 55 FPs + Exo12DOF-BMS-Charger-4L 137 FPs · ERC 0)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>Smart BMS &amp; Charger Schematics (Rev 3.3 · A1 · <code>ERC Errors = 0</code>)</strong>: Left <code>GaitLite-BMS-6S-4L</code> (<code>55 FPs</code> · <code>BQ76942PFBR</code> + <code>BQ34Z100PW-R2</code>) · Right <code>Exo12DOF-BMS-Charger-4L</code> (<code>137 FPs</code> · <code>BQ25756</code> + <code>BQ76952PFBR</code> 15S <code>VC15→VC14</code> + <code>20 Ω</code> pre-charge + <code>STM32G031</code>/CAN-FD).</sub>
+  <sub><strong>Smart BMS &amp; Charger Schematics (Rev 5.0 · A1 · <code>ERC 0 Errors / 0 MNN</code>)</strong>: Left <code>GaitLite-BMS-6S-4L</code> (<code>56 FPs</code> · <code>BQ76942PFBR TQFP-48</code> + <code>BQ34Z100PW-R2</code> + <code>2× ISC036N10NM6</code>) · Right <code>Exo12DOF-BMS-Charger-4L</code> (<code>155 FPs</code> · <code>BQ25756 + SRP1245A</code> + <code>BQ76952PFBR TQFP-48</code> + <code>STM32G431</code> CAN-FD + <code>JST-XH</code> 250V).</sub>
 </p>
 
 <p align="center">
@@ -273,10 +288,10 @@
   <img src="assets/mcu_clock_crystal_circuits_rev46.png" alt="Rev 4.6/4.7 MCU & IC Crystal / Clock Circuit Close-Up (Official Datasheet Pins & IEEE |[]| Crystal Symbols)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>Rev 4.7 Official Silicon Pinouts &amp; Turnkey Fab Release (KiCad 10 <code>.kicad_sch</code> · IEEE <code>|[]|</code> Crystal Symbols · <code>7/7 DRC 0/0 · 7/7 ERC 0 · 7/7 ZIPs Ready</code>)</strong>: Fixed <strong><code>LAN9252</code></strong> (<code>DS00001909</code>: <code>OSCI/O 1/2</code>, <code>TX/RX 52–55</code>, <code>RBIAS 57</code>), <strong><code>BQ76952PFBR</code></strong> (<code>SLUSDU1</code>/KiCad 10 official 48-TQFP: <code>SRN 20, REG18 24, SCL/SDA 26/27, PCHG 40, DSG 43, CHG 45, CP1 46, BAT 47</code>), <strong><code>DRV8353RS</code></strong> (<code>SLVSES1</code> RGZ-48 + <code>R_DRV_SDO 10k</code> pull-up), &amp; <strong><code>ADS1256</code></strong> (<code>SBAS288</code> SSOP-28: <code>XTAL 19/20</code>); repackaged all 7 <code>ORDERING_PACKAGE.zip</code> archives (<strong><code>1,004 FPs</code> · <code>0</code> unmapped BOM lines</strong>).</sub>
+  <sub><strong>Rev 5.0 Official Silicon Pinouts &amp; Turnkey Fab Release (KiCad 10 <code>.kicad_sch</code> · <code>7/7 DRC 0/0 · 8/8 ERC 0 · 0 MNN · 7/7 ZIPs Ready</code>)</strong>: Fixed <strong><code>LAN9252</code></strong> (<code>TQFP-64-1EP</code>, <code>OSCI/O 1/2</code>, <code>TX/RX 52–55</code>, <code>RBIAS 57</code>), <strong><code>BQ76952PFBR</code> / <code>BQ76942PFBR</code></strong> (<code>TQFP-48</code>, no EPAD), <strong><code>DRV8353RS</code></strong> (<code>RGZ-48</code>), <strong><code>ADS1256IDBR</code></strong> (<code>SSOP-28</code>: <code>XTAL 18/19</code>, <code>CS/DRDY/SPI 20–24</code>), <strong><code>STM32H743/G474/G431/G031</code></strong>, &amp; <strong><code>LM5164DDAR</code></strong> (<code>SOIC-8-1EP</code>); repackaged all 7 <code>ORDERING_PACKAGE.zip</code> archives (<strong><code>1,026 FPs</code> · <code>0</code> unmapped BOM lines</strong>).</sub>
 </p>
 <p align="center">
-  <sub><strong><code>12-DOF Exo</code> 4-Board Schematics (Rev 3.3 · <code>ERC Errors = 0</code>)</strong>: <code>PelvicHub-8L</code> (<code>171 FPs</code>, <code>58V_MED_DOCK</code>+<code>BLE_WAKE</code>+<code>SW_ARM</code>+<code>STO_CHG_LOCK</code>+<code>5×ICT</code>) · <code>JointRing-6L</code> (<code>106 FPs</code>, <code>LM5164 48→5V</code>) · <code>FootGRF-4L</code> (<code>72 FPs</code>, <code>5VA+REF5025</code>) · <code>CrutchUI-2L</code> (<code>54 FPs</code>, series <code>330R</code> LED fixed).</sub>
+  <sub><strong><code>12-DOF Exo</code> 4-Board Schematics (Rev 5.0 · <code>ERC 0 Errors / 0 MNN</code>)</strong>: <code>PelvicHub-8L</code> (<code>235 FPs</code>, <code>TPS563201</code>+<code>SS34</code>+<code>BSC070N10LS5</code>+<code>TLV431DBZ</code>) · <code>JointRing-6L</code> (<code>145 FPs</code>, <code>6× ISC036N10NM6</code>+<code>BAT54A STO</code>) · <code>FootGRF-4L</code> (<code>101 FPs</code>, <code>ADS1256 SSOP-28</code>) · <code>CrutchUI-2L</code> (<code>59 FPs</code>, <code>STM32G031G8U6</code>).</sub>
 </p>
 
 <p align="center">

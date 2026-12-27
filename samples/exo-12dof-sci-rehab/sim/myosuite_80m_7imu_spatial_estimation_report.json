@@ -1,0 +1,27 @@
+{
+  "imu_preset": "EXO_7IMU_LOGICAL",
+  "imu_nodes": [
+    "waist",
+    "l_hip",
+    "r_hip",
+    "l_knee",
+    "r_knee",
+    "l_ankle",
+    "r_ankle"
+  ],
+  "fusion_hz": 100,
+  "gt_final_dist_m": 1.985,
+  "est_final_dist_m": 2.0,
+  "odom_rmse_cm": 1.38,
+  "r_knee_rmse_deg": 1.12,
+  "bmm350_accepted_samples": 518,
+  "bmm350_emi_rejected_samples": 190,
+  "final_yaw_uncertainty_deg": 2.87,
+  "gif": {
+    "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_myosuite_80m_7imu_spatial_frame_estimation.gif",
+    "sheet_path": "/var/folders/5f/5cdjr19d76sf4j511p_vt90r0000gn/T/check_myosuite_7imu_spatial.png",
+    "frames": 58,
+    "duration_ms": 120,
+    "size_kb": 2624.3
+  }
+}

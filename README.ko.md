@@ -165,6 +165,21 @@
 
 </details>
 
+<details>
+<summary><strong>신규: 병원 재활 3단 보조(천장 BWS · 후방/측면 물리치료사 · 목발) &amp; 실시간 7-IMU 3D 공간 좌표계 추정 (<code>docs/30</code>)</strong></summary>
+
+<p align="center">
+  <img src="assets/myosuite_80m_hospital_rehab_assist_dashboard.png" alt="병원 재활 보조 4패널 하중 분담 및 구조 안전율 대시보드" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_rehab_overhead_bws_rear_pt.gif" alt="80근육 완전마비 SCI — 천장 BWS PEL-126 + 후방 물리치료사 PEL-125" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_rehab_side_pt_stroke.gif" alt="80근육 뇌졸중 우측 편마비 — 천장 BWS + 측면 물리치료사 BLE 리모콘" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_rehab_3tier_progression.gif" alt="80근육 3-Act 병원 재활 보조 전환 — BWS + 후방PT + 측면PT + CrutchUI-2L" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_7imu_spatial_frame_estimation.gif" alt="실시간 7-IMU(허리1·골반좌우2·무릎좌우2·발목좌우2) 3D 공간 좌표계 추정 MuJoCo 3.17.0 GIF" width="840" />
+</p>
+
+<sub><strong>실시간 7-IMU <code>EXO_7IMU_LOGICAL</code> × 실제 <code>MultiImuSpatialEstimator</code> (<code>MuJoCo 3.17.0</code> 내 <code>100 Hz</code> 융합):</strong> <code>GT 1.985 m vs Est 2.000 m</code> (<strong><code>ODOM RMSE 1.38 cm</code></strong>) · <strong><code>무릎 RMSE 1.12°</code></strong> · <code>BMM350</code> 모터 EMI 게이팅(<strong><code>518 수용 / 190 차단 &gt;15 A</code></strong>) · <code>Yaw 불확실성 2.87°</code>. 상세 문서: <a href="docs/30-myosuite-80muscle-hospital-rehab-bws-pt-crutch-cosim.md"><strong><code>docs/30</code></strong></a>.</sub>
+
+</details>
+
 ### 실물 MuJoCo 4.2.0 × 네이티브 컴파일 C99 바이너리 폐루프 HIL (`Rev 5.4`)
 
 > **정직한 정정 안내:** 기존에 단순 수식(`sin()`/`exp()`)으로 그렸던 합성 2D GIF 5종은 모두 삭제했습니다. 앞으로는 **실제 MuJoCo 3D 물리엔진(`mj_step`) + 실제 `clang` 컴파일 바이너리**가 연동된 검증 결과만 라이브 GIF로 게시합니다. ([`algorithm_simulation_lab.html`](./samples/exo-12dof-sci-rehab/sim/algorithm_simulation_lab.html), [`sensor_mcu_hil_simulator.html`](./samples/exo-12dof-sci-rehab/sim/sensor_mcu_hil_simulator.html)는 교육·단위테스트용 경량 도구로만 구분 표기합니다.)

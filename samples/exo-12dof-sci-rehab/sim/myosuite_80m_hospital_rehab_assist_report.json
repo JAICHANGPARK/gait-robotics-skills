@@ -1,0 +1,295 @@
+{
+  "overhead_bws_rear_pt": {
+    "total_mass_kg": 93.36,
+    "freq_hz": 0.34,
+    "distance_m": 1.99,
+    "avg_speed_ms": 0.221,
+    "mean_pelvis_z_m": 0.926,
+    "max_r_foot_clr_cm": 8.7,
+    "mean_feet_grf_pct_bw": 65.8,
+    "mean_bws_pct_bw": 34.4,
+    "mean_crutch_pct_bw": 0.0,
+    "mean_pt_hand_force_n": 103.0,
+    "peak_pt_hand_force_n": 180.0,
+    "structural_reaction_audit": {
+      "passed": true,
+      "motor_caps_nm": {
+        "hip": 165.0,
+        "knee": 130.0,
+        "ankle": 85.0
+      },
+      "peak_torque_nm": {
+        "hip": 165.0,
+        "knee": 93.3,
+        "ankle": 57.6
+      },
+      "motor_saturation_pct": {
+        "hip": 100.0,
+        "knee": 71.7,
+        "ankle": 67.8
+      },
+      "motor_within_rating": true,
+      "cfrc_int_peak": {
+        "thigh_moment_nm": 195.4,
+        "thigh_force_n": 570.0,
+        "shank_moment_nm": 102.2,
+        "shank_force_n": 359.4
+      },
+      "sf_bolt_slip_mat02": 1.54,
+      "sf_bolt_slip_mat04": 2.73,
+      "sf_bolt_slip_mat06": 2.23,
+      "sf_bolt_slip_min": 1.54,
+      "sf_dowel_shear_min": 3.33,
+      "thigh_cfrp_stress_mpa": 80.1,
+      "sf_cfrp_thigh_static": 7.49,
+      "sf_cfrp_thigh_fatigue_1e7": 3.0,
+      "shank_cfrp_stress_mpa": 56.7,
+      "sf_cfrp_shank_static": 10.58,
+      "sf_cfrp_shank_fatigue_1e7": 4.23,
+      "sf_detent_pin": 68.5,
+      "virtual_support_disclosure": {
+        "bws_z_mean_pct_bw": 34.4,
+        "virtual_pelvis_rot_nm_pk": 215.8,
+        "note": "Overhead BWS harness + virtual trunk/crutch stabilization proxy (no physical crutches attached in MyoLegs scene)"
+      },
+      "checks": {
+        "motor_within_rating": true,
+        "mat02_bolt_slip_ok": true,
+        "mat04_bolt_slip_ok": true,
+        "mat06_bolt_slip_ok": true,
+        "dowel_shear_ok": true,
+        "thigh_cfrp_static_ok": true,
+        "thigh_cfrp_fatigue_ok": true,
+        "shank_cfrp_static_ok": true,
+        "shank_cfrp_fatigue_ok": true,
+        "detent_pin_shear_ok": true
+      },
+      "failed_checks": []
+    },
+    "gif": {
+      "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_myosuite_80m_rehab_overhead_bws_rear_pt.gif",
+      "sheet_path": "/var/folders/5f/5cdjr19d76sf4j511p_vt90r0000gn/T/check_rehab_bws_rear_pt.png",
+      "frames": 58,
+      "duration_ms": 120,
+      "size_kb": 3358.8
+    }
+  },
+  "overhead_bws_side_pt": {
+    "total_mass_kg": 93.36,
+    "freq_hz": 0.38,
+    "distance_m": 1.26,
+    "avg_speed_ms": 0.141,
+    "mean_pelvis_z_m": 0.946,
+    "max_r_foot_clr_cm": 8.9,
+    "mean_feet_grf_pct_bw": 76.5,
+    "mean_bws_pct_bw": 23.6,
+    "mean_crutch_pct_bw": 0.0,
+    "mean_pt_hand_force_n": 85.1,
+    "peak_pt_hand_force_n": 180.0,
+    "structural_reaction_audit": {
+      "passed": true,
+      "motor_caps_nm": {
+        "hip": 165.0,
+        "knee": 130.0,
+        "ankle": 85.0
+      },
+      "peak_torque_nm": {
+        "hip": 165.0,
+        "knee": 127.9,
+        "ankle": 85.0
+      },
+      "motor_saturation_pct": {
+        "hip": 100.0,
+        "knee": 98.4,
+        "ankle": 100.0
+      },
+      "motor_within_rating": true,
+      "cfrc_int_peak": {
+        "thigh_moment_nm": 181.3,
+        "thigh_force_n": 398.7,
+        "shank_moment_nm": 157.7,
+        "shank_force_n": 245.2
+      },
+      "sf_bolt_slip_mat02": 1.54,
+      "sf_bolt_slip_mat04": 1.99,
+      "sf_bolt_slip_mat06": 1.51,
+      "sf_bolt_slip_min": 1.51,
+      "sf_dowel_shear_min": 3.08,
+      "thigh_cfrp_stress_mpa": 73.9,
+      "sf_cfrp_thigh_static": 8.12,
+      "sf_cfrp_thigh_fatigue_1e7": 3.25,
+      "shank_cfrp_stress_mpa": 86.5,
+      "sf_cfrp_shank_static": 6.94,
+      "sf_cfrp_shank_fatigue_1e7": 2.77,
+      "sf_detent_pin": 97.9,
+      "virtual_support_disclosure": {
+        "bws_z_mean_pct_bw": 23.6,
+        "virtual_pelvis_rot_nm_pk": 251.1,
+        "note": "Overhead BWS harness + virtual trunk/crutch stabilization proxy (no physical crutches attached in MyoLegs scene)"
+      },
+      "checks": {
+        "motor_within_rating": true,
+        "mat02_bolt_slip_ok": true,
+        "mat04_bolt_slip_ok": true,
+        "mat06_bolt_slip_ok": true,
+        "dowel_shear_ok": true,
+        "thigh_cfrp_static_ok": true,
+        "thigh_cfrp_fatigue_ok": true,
+        "shank_cfrp_static_ok": true,
+        "shank_cfrp_fatigue_ok": true,
+        "detent_pin_shear_ok": true
+      },
+      "failed_checks": []
+    },
+    "gif": {
+      "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_myosuite_80m_rehab_side_pt_stroke.gif",
+      "sheet_path": "/var/folders/5f/5cdjr19d76sf4j511p_vt90r0000gn/T/check_rehab_side_pt_stroke.png",
+      "frames": 58,
+      "duration_ms": 120,
+      "size_kb": 3113.5
+    }
+  },
+  "cp_crouch_crutches_side_pt": {
+    "total_mass_kg": 93.36,
+    "freq_hz": 0.36,
+    "distance_m": 1.66,
+    "avg_speed_ms": 0.23,
+    "mean_pelvis_z_m": 0.914,
+    "max_r_foot_clr_cm": 8.8,
+    "mean_feet_grf_pct_bw": 60.0,
+    "mean_bws_pct_bw": 28.8,
+    "mean_crutch_pct_bw": 11.2,
+    "mean_pt_hand_force_n": 90.1,
+    "peak_pt_hand_force_n": 180.0,
+    "structural_reaction_audit": {
+      "passed": true,
+      "motor_caps_nm": {
+        "hip": 165.0,
+        "knee": 130.0,
+        "ankle": 85.0
+      },
+      "peak_torque_nm": {
+        "hip": 165.0,
+        "knee": 126.3,
+        "ankle": 52.4
+      },
+      "motor_saturation_pct": {
+        "hip": 100.0,
+        "knee": 97.1,
+        "ankle": 61.6
+      },
+      "motor_within_rating": true,
+      "cfrc_int_peak": {
+        "thigh_moment_nm": 192.7,
+        "thigh_force_n": 512.5,
+        "shank_moment_nm": 142.7,
+        "shank_force_n": 344.5
+      },
+      "sf_bolt_slip_mat02": 1.54,
+      "sf_bolt_slip_mat04": 2.02,
+      "sf_bolt_slip_mat06": 2.45,
+      "sf_bolt_slip_min": 1.54,
+      "sf_dowel_shear_min": 3.33,
+      "thigh_cfrp_stress_mpa": 78.8,
+      "sf_cfrp_thigh_static": 7.61,
+      "sf_cfrp_thigh_fatigue_1e7": 3.04,
+      "shank_cfrp_stress_mpa": 78.7,
+      "sf_cfrp_shank_static": 7.62,
+      "sf_cfrp_shank_fatigue_1e7": 3.05,
+      "sf_detent_pin": 76.1,
+      "virtual_support_disclosure": {
+        "bws_z_mean_pct_bw": 40.0,
+        "virtual_pelvis_rot_nm_pk": 273.5,
+        "note": "Overhead BWS harness + virtual trunk/crutch stabilization proxy (no physical crutches attached in MyoLegs scene)"
+      },
+      "checks": {
+        "motor_within_rating": true,
+        "mat02_bolt_slip_ok": true,
+        "mat04_bolt_slip_ok": true,
+        "mat06_bolt_slip_ok": true,
+        "dowel_shear_ok": true,
+        "thigh_cfrp_static_ok": true,
+        "thigh_cfrp_fatigue_ok": true,
+        "shank_cfrp_static_ok": true,
+        "shank_cfrp_fatigue_ok": true,
+        "detent_pin_shear_ok": true
+      },
+      "failed_checks": []
+    }
+  },
+  "parkinsons_crutches_rear_pt": {
+    "total_mass_kg": 93.36,
+    "freq_hz": 0.38,
+    "distance_m": 0.72,
+    "avg_speed_ms": 0.1,
+    "mean_pelvis_z_m": 0.928,
+    "max_r_foot_clr_cm": 9.8,
+    "mean_feet_grf_pct_bw": 66.3,
+    "mean_bws_pct_bw": 25.0,
+    "mean_crutch_pct_bw": 8.8,
+    "mean_pt_hand_force_n": 87.6,
+    "peak_pt_hand_force_n": 152.4,
+    "structural_reaction_audit": {
+      "passed": true,
+      "motor_caps_nm": {
+        "hip": 165.0,
+        "knee": 130.0,
+        "ankle": 85.0
+      },
+      "peak_torque_nm": {
+        "hip": 165.0,
+        "knee": 130.0,
+        "ankle": 85.0
+      },
+      "motor_saturation_pct": {
+        "hip": 100.0,
+        "knee": 100.0,
+        "ankle": 100.0
+      },
+      "motor_within_rating": true,
+      "cfrc_int_peak": {
+        "thigh_moment_nm": 224.0,
+        "thigh_force_n": 692.3,
+        "shank_moment_nm": 129.8,
+        "shank_force_n": 301.2
+      },
+      "sf_bolt_slip_mat02": 1.54,
+      "sf_bolt_slip_mat04": 1.96,
+      "sf_bolt_slip_mat06": 1.51,
+      "sf_bolt_slip_min": 1.51,
+      "sf_dowel_shear_min": 3.08,
+      "thigh_cfrp_stress_mpa": 91.9,
+      "sf_cfrp_thigh_static": 6.53,
+      "sf_cfrp_thigh_fatigue_1e7": 2.61,
+      "shank_cfrp_stress_mpa": 71.5,
+      "sf_cfrp_shank_static": 8.39,
+      "sf_cfrp_shank_fatigue_1e7": 3.36,
+      "sf_detent_pin": 56.4,
+      "virtual_support_disclosure": {
+        "bws_z_mean_pct_bw": 33.7,
+        "virtual_pelvis_rot_nm_pk": 173.8,
+        "note": "Overhead BWS harness + virtual trunk/crutch stabilization proxy (no physical crutches attached in MyoLegs scene)"
+      },
+      "checks": {
+        "motor_within_rating": true,
+        "mat02_bolt_slip_ok": true,
+        "mat04_bolt_slip_ok": true,
+        "mat06_bolt_slip_ok": true,
+        "dowel_shear_ok": true,
+        "thigh_cfrp_static_ok": true,
+        "thigh_cfrp_fatigue_ok": true,
+        "shank_cfrp_static_ok": true,
+        "shank_cfrp_fatigue_ok": true,
+        "detent_pin_shear_ok": true
+      },
+      "failed_checks": []
+    }
+  },
+  "rehab_3tier_progression_gif": {
+    "path": "/Users/jaichang/Documents/GitHub/gait-robotics-skills/assets/demo_myosuite_80m_rehab_3tier_progression.gif",
+    "sheet_path": "/var/folders/5f/5cdjr19d76sf4j511p_vt90r0000gn/T/check_rehab_3tier_progression.png",
+    "frames": 60,
+    "duration_ms": 150,
+    "size_kb": 3435.0
+  }
+}
