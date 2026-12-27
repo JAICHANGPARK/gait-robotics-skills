@@ -81,12 +81,34 @@ class TestAnatomicalPhriAndMyoSuite(unittest.TestCase):
         self.assertFalse(bad_res["passed"])
         self.assertIn("has_18_hill_muscles", bad_res["failed_checks"])
 
+    def test_clothed_phri_interface_pass_and_fail(self) -> None:
+        good = anat.evaluate_clothed_phri_interface(245.0, 40.0, 200.0, 158.0)
+        self.assertTrue(good["passed"], good["failed_checks"])
+        self.assertLessEqual(good["skin_pressure_kpa"], 25.0)
+        self.assertLessEqual(good["garment_slip_mm"], 12.0)
+        self.assertGreater(good["k_eq_n_mm"], 2.0)
+        self.assertLess(good["k_eq_n_mm"], 6.0)
+
+        bad = anat.evaluate_clothed_phri_interface(1150.0, 320.0, 200.0, 118.0)
+        self.assertFalse(bad["passed"])
+        for k in ("pressure_cyclic_ok", "pressure_peak_ok", "garment_slip_ok", "shear_traction_ok", "yandell_eff_ok"):
+            self.assertIn(k, bad["failed_checks"])
+
     def test_myosuite_bridge_and_cli_export(self) -> None:
         bridge = anat.generate_myosuite_myolegs_exo_bridge()
-        self.assertIn("myo_sim.load_spec", bridge)
-        self.assertIn("mjEQ_WELD", bridge)
-        self.assertIn("rev61_icr_slide", bridge)
-        self.assertIn("80", bridge)
+        for token in (
+            "myo_sim.load_spec",
+            "mjEQ_WELD",
+            "rev61_icr_slide",
+            "visual_style",
+            '"clothed"',
+            '"xray_cutaway"',
+            "human_upper_arm_",
+            "garment_slip_mm",
+            "foc_svpwm_peak_pct",
+            "aerospace_twin_pass",
+        ):
+            self.assertIn(token, bridge)
         with tempfile.TemporaryDirectory() as td:
             od = pathlib.Path(td)
             (od / "anatomical_human_exo_phri.xml").write_text(

@@ -58,6 +58,6 @@ flowchart LR
 7. `ID_COLLISION` — 동일 버스 내 중복 CAN-FD ID / EtherCAT 슬레이브 번호 검출
 
 ```bash
-python3 skills/gait-robot-electronics-firmware/scripts/joint_central_bus_architect.py \
+uv run python skills/gait-robot-electronics-firmware/scripts/joint_central_bus_architect.py \
   --profile incomplete_qdd_6dof --out-dir ./bus_6dof_out
 ```

@@ -11,7 +11,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/version-v1.45.0-06B6D4?style=flat-square" alt="Version v1.45.0" />
   <img src="https://img.shields.io/badge/skills-26%20Full--Stack-0EA5E9?style=flat-square" alt="26 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-470%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="470 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-471%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="471 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/runtime-uv%20(Python%203.12)-6366F1?style=flat-square" alt="uv Python 3.12" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -91,14 +91,14 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="实测 MyoSuite / MyoLegs 80 肌肉(29 关节)骨骼 + Rev 6.1 外骨骼联合仿真 GIF" width="860" />
+  <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="着装患者 + 80肌肉 X-Ray 透视剖面 MyoSuite / MyoLegs + Rev 6.1 航天级数字孪生 GIF" width="860" />
 </p>
 <p align="center">
-  <sub><strong>我方 Rev 6.1 × <code>MyoSuite 3.1 / MyoLegs</code> 80 肌肉双视角前进步行（<code>t=1.0→4.5 s · Fy=0 N · 12-Gate PASS</code>）</strong>：以<strong>正侧＋3/4 斜视角</strong>展示 <strong>Rev 6.1</strong> 稳态步行（80 块下肢肌肉、<code>93.0 kg</code>、<code>GRF+BWS = 100.3% mg</code>）：<strong><code>+3.24 m (0.72 m/s)</code> · 屈膝 <code>66.3°</code> · 足底/足跟离地 <code>9.7 / 25.0 cm</code> · 直立 <code>pitch +4.3° / 0.0°</code> · <code>271.5 Nm</code>（未饱和）· 平均绑带力 <code>243.5 N (−78.5% vs Rigid)</code></strong>（<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>四面板对比 PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>）。</sub>
+  <sub><strong>着装人体 + 80 肌肉剖面 × 我方 Rev 6.1 航天级数字孪生（<code>uv</code> · MuJoCo <code>3.17</code> · <code>t=1.0→4.5 s · Fy=0 N · 16/16 PASS</code>）</strong>：左为着装态（运动衣・紧身裤・EVA 缓震跑鞋・摆臂・环抱式碳纤/氯丁橡胶绑带・BWS 吊索），中为半透明衣物内的<strong>80 块下肢肌肉</strong>（人体 <code>74.98 kg</code> 守恒、总重 <code>93.36 kg</code>、<code>GRF+BWS = 100.3% mg</code>、EVA 峰值 <code>1.75 BW</code>）。<strong><code>+3.19 m (0.71 m/s)</code> · 屈膝 <code>66.4°</code> · 离地 <code>9.5 / 25.1 cm</code> · <code>pitch +4.8° / +1.8°</code> · 滑移 <code>9.4 mm</code> · <code>50:1/28:1/40:1</code> FOC（<code>272.7 Nm · 53.9 A · SVPWM 88.5% · 45.97 V · 2.24 h</code>）</strong>（<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>四面板 16-Gate PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>）。</sub>
 </p>
 
 <p align="center">
-  <img src="assets/demo_motor_actuator_driver.gif" alt="真实 OpenCASCADE B-Rep ASM-200A 中空轴 QDD 执行器（102 实体）· 交叉滚子轴承 · 行星齿轮 · FOC 驱动板" width="840" />
+  <img src="assets/demo_motor_actuator_driver.gif" alt="真实 OpenCASCADE B-Rep ASM-200A 中空轴 QDD 执行器（108 实体）· 交叉滚子轴承 · 行星齿轮 · FOC 驱动板" width="840" />
 </p>
 <p align="center">
   <sub><strong>真实 B-Rep 中空轴 QDD 执行器（<code>asm200_qdd_joint_actuator.step</code> · Build123d / OpenCASCADE + Blender 5.3 PBR）</strong>：<strong><code>108</code> 个有效实体</strong>（<code>24</code> 散热鳍片 · <code>OD94 / THK RB6013</code> STEP=<code>ASM-200B</code>, Rev 6.0 eBOM <code>ASM-200A</code> 为 <code>THK RB8016</code> · <code>2段 9.75:1</code> 行星 · <code>PCD52</code> <code>M5</code>+<code>Ø4</code> 销 · <code>2× Ti-6Al-4V</code> 限位 · <code>24 V</code> 抱闸 · <code>JointRing-6L</code>）+ <strong>40 kHz SVPWM</strong>。</sub>
@@ -330,7 +330,7 @@
 </p>
 <p align="center">
   <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Kelvin v0.2.6 棚拍级 3D PCB 渲染图 (Apple Matte Black + ENIG)" width="435" />
-  <img src="assets/gaitlite_pcb_kelvin_studio-hero.png" alt="GaitLite-4L STM32G474 微距 3D 渲染图" width="435" />
+  <img src="assets/gaitlite_pcb_imu_macro.png" alt="GaitLite-4L ICM-42688-P LGA-14 + MLCC 去耦微距 3D 渲染图" width="435" />
 </p>
 <p align="center">
   <sub><strong><code>GaitLite-4L</code> 单一 4 层 2 oz 集成主板（<code>118×64 mm</code> · Rev 3.3 Apple Matte Black + ENIG · KiCad 10.0.9 + Kelvin v0.2.6）</strong>：官方封装 <code>208</code> 个 · <code>STM32G474RET6</code> + <code>2× DRV8316CR</code> + <code>STUSB4500</code> PD 3.0 + <strong><code>TI BQ25756RRVR</code></strong> + <code>nRF54L15</code> BLE 6.0 + <strong><code>ICM-42688-P</code> + <code>BMM350</code>（距电机 <code>54.45 mm</code>）</strong> + <code>J_ESTOP</code> + 4按键 + <code>3×FID / 5×ICT</code> · <strong><code>2,759</code> 条走线 · <code>359</code> 过孔 · <code>DRC/ERC: 0 Errors · 0 Unconnected</code>（64-sample Studio）</strong>。</sub>
@@ -385,7 +385,7 @@ flowchart LR
 
 ---
 
-## 25 项全栈技能矩阵（5 大工程领域分组）
+## 26 项全栈技能矩阵（5 大工程领域分组）
 
 > 为兼容各插件加载器，磁盘路径保持 `skills/<skill-id>/` 一级结构；本表与 **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)** 按 **5 大工程领域（A–E）** 逻辑分组排序。
 
@@ -503,13 +503,13 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 | [16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md](./docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) | **BLE/Wi-Fi 射频认证硬件・`SAR`/`MPE`・开源 EM 仿真**（模块复用・`FL_RF`/`SWF`/`DTM`・`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`） |
 | [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **核心理论・已验证 `51` DOI 同行评审论文・`40+` 国际标准・`45+` 开源生态总览**（全部 26 项技能溯源表） |
 | [19-iec62304-software-configuration-management-and-lifecycle.md](./docs/19-iec62304-software-configuration-management-and-lifecycle.md) | **医疗器械软件配置管理 (SCM) 与生命周期指南（`v1.44.0`）** — `IEC 62304` §5–9・`IEEE 828`・**MFDS / FDA 2023 / EU MDR**・`CycloneDX 1.5` SBOM |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 18 项技能 + Antigravity 官方 Robotics / CAD / Blender 插件 7 阶段协同设计指南 |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 26 项技能 + Antigravity 官方 Robotics / CAD / Blender 插件 7 阶段协同设计指南 |
 
 ---
 
 ## 安装方法（Claude Code · OpenAI Codex · Google Antigravity）
 
-支持在三大编程智能体中**将全部 18 项技能作为完整插件一键安装**。
+支持在三大编程智能体中**将全部 26 项技能作为完整插件一键安装**。
 
 ### 1. Claude Code
 

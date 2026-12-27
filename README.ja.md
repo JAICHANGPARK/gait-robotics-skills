@@ -11,7 +11,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/version-v1.45.0-06B6D4?style=flat-square" alt="Version v1.45.0" />
   <img src="https://img.shields.io/badge/skills-26%20Full--Stack-0EA5E9?style=flat-square" alt="26 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-470%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="470 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-471%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="471 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/runtime-uv%20(Python%203.12)-6366F1?style=flat-square" alt="uv Python 3.12" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -91,14 +91,14 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="実測 MyoSuite / MyoLegs 80筋(29関節)骨格 + Rev 6.1 外骨格連成シミュレーション GIF" width="860" />
+  <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="着衣患者 + 80筋 X-Ray カットアウェイ MyoSuite / MyoLegs + Rev 6.1 航空宇宙級デジタルツイン GIF" width="860" />
 </p>
 <p align="center">
-  <sub><strong>当社 Rev 6.1 × <code>MyoSuite 3.1 / MyoLegs</code> 80 筋デュアルアングル前進歩行（<code>t=1.0→4.5 s・Fy=0 N・12-Gate PASS</code>）</strong>：<strong>Rev 6.1</strong> の定常歩行を<strong>側面＋3/4 斜めビュー</strong>で表示（80 筋、<code>93.0 kg</code>、<code>GRF+BWS = 100.3% mg</code>）：<strong><code>+3.24 m (0.72 m/s)</code>・膝 <code>66.3°</code>・足底/踵挙上 <code>9.7 / 25.0 cm</code>・直立 <code>pitch +4.3° / 0.0°</code>・<code>271.5 Nm</code>（非飽和）・平均カフ <code>243.5 N (−78.5% vs Rigid)</code></strong>（<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4パネル比較 PNG</strong></a>・<a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>）。</sub>
+  <sub><strong>着衣人体 + 80 筋カットアウェイ × 当社 Rev 6.1（<code>uv</code>・MuJoCo <code>3.17</code>・<code>t=1.0→4.5 s・Fy=0 N・16/16 PASS</code>）</strong>：左は着衣状態（ジャージ・タイツ・EVA スニーカー・腕振り・ラップアラウンドカフ・BWS テザー）、中央は半透明衣服内の<strong>80 筋</strong>（<code>74.98 kg</code> 保存・計 <code>93.36 kg</code>・<code>GRF+BWS = 100.3% mg</code>・EVA ピーク <code>1.75 BW</code>）。<strong><code>+3.19 m (0.71 m/s)</code>・膝 <code>66.4°</code>・挙上 <code>9.5 / 25.1 cm</code>・<code>pitch +4.8° / +1.8°</code>・ズレ <code>9.4 mm</code>・<code>50:1/28:1/40:1</code> FOC（<code>272.7 Nm・53.9 A・SVPWM 88.5%・45.97 V・2.24 h</code>）</strong>（<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4パネル 16-Gate PNG</strong></a>・<a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>）。</sub>
 </p>
 
 <p align="center">
-  <img src="assets/demo_motor_actuator_driver.gif" alt="OpenCASCADE B-Rep ASM-200A 中空軸 QDD アクチュエータ（102 ソリッド）・クロスローラ軸受・遊星ギア・FOC ドライバ" width="840" />
+  <img src="assets/demo_motor_actuator_driver.gif" alt="OpenCASCADE B-Rep ASM-200A 中空軸 QDD アクチュエータ（108 ソリッド）・クロスローラ軸受・遊星ギア・FOC ドライバ" width="840" />
 </p>
 <p align="center">
   <sub><strong>実 B-Rep 中空軸 QDD アクチュエータ（<code>asm200_qdd_joint_actuator.step</code>・Build123d / OpenCASCADE + Blender 5.3 PBR）</strong>：<strong>有効ソリッド <code>108</code> 個</strong>（冷却フィン <code>24</code>・<code>OD94 / THK RB6013</code> STEP=<code>ASM-200B</code>, Rev 6.0 eBOM <code>ASM-200A</code> は <code>THK RB8016</code>・<code>2段 9.75:1</code> 遊星・<code>PCD52</code> <code>M5</code>+<code>Ø4</code> ピン・<code>2× Ti-6Al-4V</code> 終端ストッパ・<code>24 V</code> ブレーキ・<code>JointRing-6L</code>）＋ <strong>40 kHz SVPWM</strong>。</sub>
@@ -330,7 +330,7 @@
 </p>
 <p align="center">
   <img src="assets/gaitlite_pcb_kelvin_studio.png" alt="GaitLite-4L Kelvin v0.2.6 スタジオ 3D PCB レンダー (Apple Matte Black + ENIG)" width="435" />
-  <img src="assets/gaitlite_pcb_kelvin_studio-hero.png" alt="GaitLite-4L STM32G474 マクロ 3D レンダー" width="435" />
+  <img src="assets/gaitlite_pcb_imu_macro.png" alt="GaitLite-4L ICM-42688-P LGA-14 + MLCC デカップリング マクロ 3D レンダー" width="435" />
 </p>
 <p align="center">
   <sub><strong><code>GaitLite-4L</code> 単一 4層 2 oz 統合メインボード（<code>118×64 mm</code>・Rev 3.3 Apple Matte Black + ENIG・KiCad 10.0.9 + Kelvin v0.2.6）</strong>：公式フットプリント <code>208</code> 個・<code>STM32G474RET6</code> + <code>2× DRV8316CR</code> + <code>STUSB4500</code> PD 3.0 + <strong><code>TI BQ25756RRVR</code></strong> + <code>nRF54L15</code> BLE 6.0 + <strong><code>ICM-42688-P</code> + <code>BMM350</code>（モータから <code>54.45 mm</code>）</strong> + <code>J_ESTOP</code> + 4ボタン + <code>3×FID / 5×ICT</code> · <strong><code>2,759</code> トラック・<code>359</code> ビア・<code>DRC/ERC: 0 Errors · 0 Unconnected</code>（64-sample Studio）</strong>。</sub>
@@ -503,7 +503,7 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 | [16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md](./docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) | **BLE/Wi-Fi 電波認証ハードウェア・`SAR`/`MPE`・OSS EM シミュレーション**（モジュール再利用・`FL_RF`/`SWF`/`DTM`・`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`） |
 | [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **基礎理論・検証済み `51` DOI 査読論文・`40+` 国際規格・`45+` OSS エコシステム総覧**（全 26 スキル対応表） |
 | [19-iec62304-software-configuration-management-and-lifecycle.md](./docs/19-iec62304-software-configuration-management-and-lifecycle.md) | **医療機器ソフトウェア構成管理 (SCM)・ライフサイクル規格ガイド（`v1.44.0`）** — `IEC 62304` §5–9・`IEEE 828`・**MFDS / FDA 2023 / EU MDR**・`CycloneDX 1.5` SBOM |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 18 スキル + Antigravity 公式 Robotics / CAD / Blender プラグイン 7 段階 Co-Design ガイド |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 26 スキル + Antigravity 公式 Robotics / CAD / Blender プラグイン 7 段階 Co-Design ガイド |
 
 ---
 

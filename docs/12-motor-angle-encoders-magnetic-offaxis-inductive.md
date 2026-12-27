@@ -106,14 +106,14 @@ flowchart LR
 
 ```bash
 # 3개 프로파일 듀얼 엔코더 자동 설계 + 8대 물리/자기/EMI 린트 + C99 헤더 내보내기
-python3 skills/gait-robot-electronics-firmware/scripts/motor_angle_encoder_designer.py \
+uv run python skills/gait-robot-electronics-firmware/scripts/motor_angle_encoder_designer.py \
   --profile complete_sci_12dof --out-dir ./encoder_sci_out
 
 # AS5600(I2C) 고출력 FOC 오용 차단 테스트 (exit 1)
-python3 skills/gait-robot-electronics-firmware/scripts/motor_angle_encoder_designer.py \
+uv run python skills/gait-robot-electronics-firmware/scripts/motor_angle_encoder_designer.py \
   --profile incomplete_qdd_6dof --motor-encoder AS5600
 
 # BOM 검색 카탈로그에서 신규 엔코더 조회 (Mouser KR / DigiKey KR / DeviceMart / Eleparts URL 자동 생성)
-python3 skills/gait-robot-materials-and-components/scripts/parts_search_and_bom_exporter.py \
+uv run python skills/gait-robot-materials-and-components/scripts/parts_search_and_bom_exporter.py \
   --search MT6835
 ```

@@ -84,12 +84,12 @@ flowchart TD
 | **D. 펌웨어 · 무선 · 전파/EMC 인증 (4)** | 19 | [`gait-robot-esp32-nrf-firmware`](../skills/gait-robot-esp32-nrf-firmware/SKILL.md) | `nRF54L15/5340/52840`(Zephyr)·`ESP32-C5/C6/S3`(ESP-IDF)·`56` UUID(`docs/09`)·OTA | 2 | 18 |
 | **D. 펌웨어 · 무선 · 전파/EMC 인증 (4)** | 20 | [`gait-robot-wireless-ble-mobile-control`](../skills/gait-robot-wireless-ble-mobile-control/SKILL.md) | BLE 6.0/6.2 & Wi-Fi 6·`B7_RF_CERT_TEST`·SAR/모듈 게이트·**오픈소스 EM 6파일(`docs/16`)** | 2 | 14 |
 | **D. 펌웨어 · 무선 · 전파/EMC 인증 (4)** | 21 | [`gait-robot-emc-kc-certification`](../skills/gait-robot-emc-kc-certification/SKILL.md) | 5개국 KC/FCC/CE RED/TELEC/SRRC·**모듈 재사용·SAR/MPE·`.kicad_pcb` RF 감사(`docs/16`)** | 1 | 11 |
-| **E. 시뮬레이션 · V&V · 의료 인증 · SW CM (5)** | 22 | [`gait-robot-interactive-simulator`](../skills/gait-robot-interactive-simulator/SKILL.md) | 오프라인 HTML5 Canvas·MuJoCo 3D·`135.3 kg` 풀로드(`docs/15`)·MyoSuite(`docs/17`) | 5 | 36 |
+| **E. 시뮬레이션 · V&V · 의료 인증 · SW CM (5)** | 22 | [`gait-robot-interactive-simulator`](../skills/gait-robot-interactive-simulator/SKILL.md) | 오프라인 HTML5 Canvas·MuJoCo 3D·`135.3 kg` 풀로드(`docs/15`)·MyoSuite 착의 트윈(`docs/17`) | 5 | 37 |
 | **E. 시뮬레이션 · V&V · 의료 인증 · SW CM (5)** | 23 | [`gait-robot-3d-engineering-builds`](../skills/gait-robot-3d-engineering-builds/SKILL.md) | 13-패널 3D 디지털 트윈·6대 서브시스템 컷어웨이·4상태 시각 QA(`docs/11`) | 5 | 22 |
 | **E. 시뮬레이션 · V&V · 의료 인증 · SW CM (5)** | 24 | [`gait-robot-validation-regulatory`](../skills/gait-robot-validation-regulatory/SKILL.md) | HIL 다이나모·고장 주입·ISO 14971 FMEA·Perera MCID 임상 분석 | 2 | 4 |
 | **E. 시뮬레이션 · V&V · 의료 인증 · SW CM (5)** | 25 | [`gait-robot-medical-certification`](../skills/gait-robot-medical-certification/SKILL.md) | MFDS / FDA 510(k) `PHL` / EU MDR 경로 & 16게이트 설계 갭 감사 | 2 | 7 |
 | **E. 시뮬레이션 · V&V · 의료 인증 · SW CM (5)** | 26 | [`gait-robot-iec62304-sw-lifecycle-cm`](../skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) | **IEC 62304 §5–9·IEEE 828 SCMP·SOUP·추적성·CycloneDX 1.5 SBOM·12게이트 감사(`docs/19`)** | 2 | 10 |
-| **합계** | **26** | **5대 도메인 그룹 · 26 Full-Stack Skills** | **SW → 기구/제조 → PCB/전장/발열 → FW/무선/전파 → 시뮬/인증/SW CM** | **102 (Py 101 + TS 1)** | **470 Py + 6 TS** |
+| **합계** | **26** | **5대 도메인 그룹 · 26 Full-Stack Skills** | **SW → 기구/제조 → PCB/전장/발열 → FW/무선/전파 → 시뮬/인증/SW CM** | **102 (Py 101 + TS 1)** | **471 Py + 6 TS** |
 
 ---
 
@@ -231,8 +231,8 @@ flowchart TD
 
 #### E.1 `gait-robot-interactive-simulator`
 - **진입 문서:** [`skills/gait-robot-interactive-simulator/SKILL.md`](../skills/gait-robot-interactive-simulator/SKILL.md)
-- **핵심 범위:** 오프라인 HTML5 Canvas 60 FPS 시뮬레이터 + MuJoCo 3D / stdlib 1 kHz 5대 시나리오 + `135.3 kg` 풀로드/신체치수 ZMP·FOC 텔레메트리·Before/After·임상 필드 3대 시나리오(`audit_compensatory_gait_reduction`, [`docs/15`](../docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md)) + **18-근육 Rajagopal 해부학·Voigt pHRI·2분절 MTP·다중심 ICR·`MyoSuite/MyoLegs` 80-근육 브리지([`docs/17`](../docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md))**.
-- **주요 스크립트 (5종, 36 Py):** [`generate_web_gait_simulator.py`](../skills/gait-robot-interactive-simulator/scripts/generate_web_gait_simulator.py), [`mujoco_gait_sim.py`](../skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py), [`anatomical_phri_and_myosuite_builder.py`](../skills/gait-robot-interactive-simulator/scripts/anatomical_phri_and_myosuite_builder.py) 외 2종
+- **핵심 범위:** 오프라인 HTML5 Canvas 60 FPS 시뮬레이터 + MuJoCo 3D / stdlib 1 kHz 5대 시나리오 + `135.3 kg` 풀로드/신체치수 ZMP·FOC 텔레메트리·Before/After·임상 필드 3대 시나리오(`audit_compensatory_gait_reduction`, [`docs/15`](../docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md)) + **18-근육 Rajagopal 해부학·Voigt/3층 의복 pHRI·2분절 MTP·다중심 ICR·착의 `MyoSuite/MyoLegs` 80-근육 16-게이트 항공우주급 디지털 트윈([`docs/17`](../docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md))**.
+- **주요 스크립트 (5종, 37 Py):** [`generate_web_gait_simulator.py`](../skills/gait-robot-interactive-simulator/scripts/generate_web_gait_simulator.py), [`mujoco_gait_sim.py`](../skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py), [`anatomical_phri_and_myosuite_builder.py`](../skills/gait-robot-interactive-simulator/scripts/anatomical_phri_and_myosuite_builder.py) 외 2종
 
 #### E.2 `gait-robot-3d-engineering-builds`
 - **진입 문서:** [`skills/gait-robot-3d-engineering-builds/SKILL.md`](../skills/gait-robot-3d-engineering-builds/SKILL.md)

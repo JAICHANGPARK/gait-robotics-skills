@@ -23,12 +23,25 @@
 | [13-gait-odometry-distance-speed-and-cadence.md](./13-gait-odometry-distance-speed-and-cadence.md) | **실시간 보행 오도메트리 — 이동거리 · 속도 · 보폭 · 케이던스 · `10MWT`/`6MWT`** — 지지발 2링크 FK + 발 IMU ZUPT 선형 디트렌드 융합, 오검출 차단, C++20/C99 | Foxlin (2005), Skog (2010), Robinson (1987), Perera (2006) |
 | [14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md](./14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md) | **임상 마스터 FSM · 회전/후진 · 걸림/미끄러짐/낙상 회복 · `6.5 Hz` 클로누스 억제 · 인체 치수 전파 (`v1.42.0`)** — 발 끌림 방지 통합 계층 + sEMG `MDF` 근피로 AAN + 온라인 ICP + 트레드밀/BWS | Eng (1994), Hof (2005), Pratt (2006), Winter (2009), De Luca (1984), IEC 80601-2-78 |
 | [15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md](./15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md) | **SCI 완전/불완전마비 환자 체중·BMI 문헌 리서치 · `135.30 kg` 풀로드 물리 · 12대 풀스택 설계 교훈 (`Rev 1.0 → 6.4`)** — `foot_scale` ZMP 발끝 마진, `clinical_24_1` 권선 사이징, 3단계 측방 스트레스, 상용 FDA 허용 체중 비교 | Spungen (2003), Gorgey (2007), Laughton (2009), Winter (2009), NSCISC, ISO 10535, FDA 510(k) |
-| [17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md](./17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md) | **해부학적 근골격(18 Rajagopal 근육) · Voigt 연조직 pHRI · 2분절 MTP · 다중심 무릎 ICR · `MyoSuite/MyoLegs` 80-근육 공동 시뮬레이션 (`Rev 6.6`)** — `±15 mm` ICR 슬라이더 전단/피부압 실증(`38.3 → 24.5 kPa`), `MAS 3` 경직 반사 | Rajagopal (2016), Riener & Edrich (1999), Schiele (2006/2009), Yandell (2017), Näf (2019), MyoSuite |
 | [16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md](./16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) | **BLE/Wi-Fi 전파인증 하드웨어·회로 · `SAR`/`MPE` · 오픈소스 EM 시뮬레이션 스택 (`v1.43.0`)** — 모듈 재사용 판별(`FCC 15.203`), 고조파 LPF/`SWF`/`DTM`, 동시 송신 SAR 합산, **`openEMS`·`gerber2ems`·`AWS Palace`·`scikit-rf`·`Ngspice RF`** | KC `KS X 3126`, FCC `15.247/KDB 447498`, CE RED `EN 300 328/62479`, TELEC, SRRC |
+| [17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md](./17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md) | **해부학적 근골격(18 Rajagopal 근육) · Voigt 연조직 pHRI · 2분절 MTP · 다중심 무릎 ICR · `MyoSuite/MyoLegs` 80-근육 착의 디지털 트윈 (`Rev 6.7`)** — `±15 mm` ICR 슬라이더 전단/피부압 실증(`38.3 → 24.5 kPa`), `MAS 3` 경직 반사 | Rajagopal (2016), Riener & Edrich (1999), Schiele (2006/2009), Yandell (2017), Näf (2019), MyoSuite |
 | [18-scientific-foundations-theories-papers-and-standards.md](./18-scientific-foundations-theories-papers-and-standards.md) | **핵심 이론 · 검증된 동료심사 논문(`51` 고유 DOI) · 국제 표준(`40+`) · 오픈소스 생태계(`45+`) 총람** — 26개 스킬 × 이론 × 논문 × 표준 마스터 추적표 | 전체 26종 스킬 · `docs/01`–`docs/19` 검증 문헌 통합 |
 | [19-iec62304-software-configuration-management-and-lifecycle.md](./19-iec62304-software-configuration-management-and-lifecycle.md) | **의료기기 소프트웨어 형상관리(SCM) & 수명주기 규격 심층 가이드 (`v1.44.0`)** — `IEC 62304` Clause 5–9 (A/B/C 전면 적용 Clause 8/9), `IEEE 828-2012` SCMP/FCA/PCA, `ISO 13485`, 식약처 MFDS STED/KGMP, **FDA 2023 Basic vs Enhanced & Section 524B SBOM**, EU MDR Annex II / `MDCG 2019-11` | IEC 62304:2006+AMD1:2015, IEEE 828-2012, ISO 13485:2016, FDA June 2023, MDCG 2019-11 |
-| [SKILLS-SPECIFICATION.md](./SKILLS-SPECIFICATION.md) | **26종 풀스택 스킬 공식 명세서 (`v1.44.0`, 5대 도메인 그룹 정렬)** — 전역 안전/좌표 규약, 스킬 간 데이터 흐름, 입출력/CLI/검증 게이트 | 전체 26종 스킬 + MFDS/FDA/EU MDR/IEC/ISO/IPC 표준 |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./PLUGIN-ECOSYSTEM-CODESIGN.md) | 15종 풀스택 스킬 + Antigravity 공식 **Blender · CAD · MuJoCo · Hardware Design · Planning & Control · Overview** 플러그인 7단계 Co-Design 가이드 | 전체 생태계 통합 |
+| [SKILLS-SPECIFICATION.md](./SKILLS-SPECIFICATION.md) | **26종 풀스택 스킬 공식 명세서 (`v1.45.0`, 5대 도메인 그룹 정렬)** — 전역 안전/좌표 규약, 스킬 간 데이터 흐름, 입출력/CLI/검증 게이트 | 전체 26종 스킬 + MFDS/FDA/EU MDR/IEC/ISO/IPC 표준 |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./PLUGIN-ECOSYSTEM-CODESIGN.md) | 26종 풀스택 스킬 + Antigravity 공식 **Blender · CAD · MuJoCo · Hardware Design · Planning & Control · Overview** 플러그인 7단계 Co-Design 가이드 | 전체 생태계 통합 |
+
+### 1.2 하드웨어 · 전장 · 조립 · 출하 감사 설계 명세서 (`.ko.md`)
+
+| 문서 | 핵심 주제 | 대상 제품군 |
+| :--- | :--- | :--- |
+| [CAD_DESIGN_SPECIFICATION.ko.md](./CAD_DESIGN_SPECIFICATION.ko.md) | 12-DOF 재활 외골격 기구·커버·길이조절부·내부 PCB 통합 CAD 설계 명세서 | `EXO-12DOF` (`Rev 6.1`) |
+| [GAITLITE_W1_DESIGN_SPEC.ko.md](./GAITLITE_W1_DESIGN_SPEC.ko.md) | 초경량 `< 3 kg` 일상 보행보조 고관절 로봇 CAD·금형/3DP·DFM 설계 명세서 | `GaitLite-W1` |
+| [BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md](./BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) | `15S4P LiFePO4` / `8S2P` 배터리 팩, Smart BMS, 충전 회로 및 보호 소자 설계서 | 공통 (`EXO-12DOF` / `GaitLite-W1`) |
+| [ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md](./ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) | 시스템 전장부, AWG 배선, 퓨즈 `I²t`, 커넥터 핀아웃, 이중화 E-Stop/STO 규격서 | 공통 |
+| [COMM_BUS_AND_HARNESS_SPEC.ko.md](./COMM_BUS_AND_HARNESS_SPEC.ko.md) | 관절 ↔ 중앙보드 통신 버스(`CAN-FD` / `EtherCAT` / `RS-422`) 신호무결성 및 하네스 사양서 | 공통 |
+| [EXO12DOF_ASSEMBLY_GUIDE.ko.md](./EXO12DOF_ASSEMBLY_GUIDE.ko.md) | `EXO-12DOF` 부품별·모듈별·PCB 통합 현장 조립 작업지도서 (ISO 13485 WI) | `EXO-12DOF` (`Rev 6.1`) |
+| [GAITLITE_W1_ASSEMBLY_GUIDE.ko.md](./GAITLITE_W1_ASSEMBLY_GUIDE.ko.md) | `GaitLite-W1` 부품별·모듈별·PCB 통합 현장 조립 작업지도서 (ISO 13485 WI) | `GaitLite-W1` |
+| [PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md](./PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) | 실물 발주·출하 전 풀스택 설계 검증 감사 리포트 | 공통 |
 
 ---
 
@@ -66,7 +79,10 @@
 | `13-gait-odometry-distance-speed-and-cadence.md` | `gait-robotics-algorithms` | `gait_odometry_and_spatiotemporal_estimator.py`, `test_gait_odometry.py` |
 | `14-clinical-fsm-turning-recovery-clonus-and-anthropometry.md` | `gait-robotics-algorithms`, `gait-robot-active-control-software`, `gait-robot-ros2-integration` | `clinical_fsm_turning_and_recovery_controller.py`, `swing_clearance_and_sts_controller.py`, `balance_and_mpc.py`, `active_leg_dynamics_ctc.py`, `active_controller_codegen.py`, `ros2_package_generator.py` |
 | `15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md` | `gait-robot-interactive-simulator`, `gait-robotics-algorithms`, `gait-robot-design-blender`, `gait-robot-bearings-motors-and-drivetrain`, `gait-robot-electrical-system-harness`, `gait-robot-assembly-guide` | `mujoco_gait_sim.py` (`compute_anthropometric_control_params`, `audit_before_after_disorder_correction`, `compute_pmsm_foc_bus_telemetry`, `audit_coronal_perturbation_stress`), `test_simulator.py` |
-| `17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md` | `gait-robot-interactive-simulator`, `gait-robot-design-blender` | `anatomical_phri_and_myosuite_builder.py`, `test_anatomical_phri_and_myosuite.py` |
 | `16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md` | `gait-robot-emc-kc-certification`, `gait-robot-wireless-ble-mobile-control`, `gait-robot-pcb-hardware-design` | `emc_kc_and_grounding_analyzer.py`, `wireless_ble_circuit_and_app_designer.py`, `rf_opensource_em_sim_exporter.py`, `pcb_14point_preorder_auditor.py` |
+| `17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md` | `gait-robot-interactive-simulator`, `gait-robot-design-blender` | `anatomical_phri_and_myosuite_builder.py`, `test_anatomical_phri_and_myosuite.py` |
 | `18-scientific-foundations-theories-papers-and-standards.md` | 전체 26종 스킬 (Group A–E) | 전 스킬 `SKILL.md` · `references/*.md` · `docs/01`–`docs/19` 과학적 근거/DOI/표준 총람 |
 | `19-iec62304-software-configuration-management-and-lifecycle.md` | `gait-robot-iec62304-sw-lifecycle-cm`, `gait-robot-medical-certification` | `iec62304_sw_cm_generator.py`, `iec62304_cm_compliance_auditor.py`, `test_iec62304_sw_cm_and_lifecycle.py` |
+| `COMM_BUS_AND_HARNESS_SPEC.ko.md` | `gait-robot-comm-bus-signal-integrity`, `gait-robot-electrical-system-harness` | `comm_bus_si_analyzer.py`, `cable_harness_nailboard_generator.py` |
+| `CAD_DESIGN_SPECIFICATION.ko.md` · `GAITLITE_W1_DESIGN_SPEC.ko.md` | `gait-robot-technical-drawings`, `gait-robot-design-blender` | `iso_drawing_engine.py`, `occt_step_to_iso_drawings.py`, `length_adjuster_iso_drawing.py` |
+| `PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md` | `gait-robot-thermal-stress-testing`, `gait-robot-vision-perception`, `gait-robot-medical-certification` | `airflow_cfd_heatsink_simulator.py`, `thermal_and_stress_simulator.py`, `terrain_hazard_classifier.py`, `medical_cert_gap_auditor.py` |

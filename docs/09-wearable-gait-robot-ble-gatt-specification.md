@@ -88,7 +88,7 @@
 ## 5. 다중 플랫폼 코드 생성 (C99 / Flutter / iOS / Android)
 
 ```bash
-python3 skills/gait-robot-esp32-nrf-firmware/scripts/wearable_ble_spec_generator.py \
+uv run python skills/gait-robot-esp32-nrf-firmware/scripts/wearable_ble_spec_generator.py \
   --profile complete_sci_12dof \
   --out-dir ./ble_spec_out
 ```

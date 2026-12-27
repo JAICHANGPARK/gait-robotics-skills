@@ -11,7 +11,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/version-v1.45.0-06B6D4?style=flat-square" alt="Version v1.45.0" />
   <img src="https://img.shields.io/badge/skills-26%20Full--Stack-0EA5E9?style=flat-square" alt="26 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-470%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="470 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-471%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="471 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/runtime-uv%20(Python%203.12)-6366F1?style=flat-square" alt="uv Python 3.12" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -91,10 +91,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="실측 MyoSuite / MyoLegs 80근육(29관절) 골격 + Rev 6.1 외골격 공동 시뮬레이션 GIF (강체 NO-ICR vs Voigt ±15mm ICR)" width="860" />
+  <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="착의 환자 + 80근육 X-Ray 컷어웨이 MyoSuite / MyoLegs + Rev 6.1 항공우주급 디지털 트윈 GIF" width="860" />
 </p>
 <p align="center">
-  <sub><strong>당사 Rev 6.1 × <code>MyoSuite 3.1 / MyoLegs</code> 80-근육 듀얼 앵글 전진 보행 (<code>uv</code> · MuJoCo <code>3.17</code> · <code>t=1.0→4.5 s · Fy=0 N · 12-게이트 PASS</code>)</strong>: 붉은 점선(Rigid 베이스라인)과 분리해 <strong>당사 Rev 6.1</strong>의 정상 보행을 <strong>순수 측면 + 3/4 사선 뷰</strong>로 표시(80개 하지 Hill형 근육, <code>93.0 kg</code>, <code>GRF+BWS = 100.3% mg</code>): <strong><code>+3.24 m (0.72 m/s)</code> · 무릎 <code>66.3°</code> · 발바닥/뒤꿈치 들림 <code>9.7 / 25.0 cm</code> · 직립 <code>pitch +4.3° 평균 / 0.0° 최소</code> · <code>271.5 Nm</code>(비포화) · 평균 커프 <code>243.5 N (−78.5% vs Rigid 1,135 N)</code></strong> (<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4패널 베이스라인 비교 PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>).</sub>
+  <sub><strong>착의 인체 + 80-근육 X-Ray 컷어웨이 × 당사 Rev 6.1 항공우주급 디지털 트윈 (<code>uv</code> · MuJoCo <code>3.17</code> · <code>t=1.0→4.5 s · Fy=0 N · 16/16 PASS</code>)</strong>: 좌측은 실제 착용 상태(운동복 저지·압박 타이츠·EVA 쿠션 운동화·팔 스윙·감싸는 카본/네오프렌 커프·BWS 테더), 중앙은 반투명 의복 내부에서 작동하는 <strong>80개 하지 근육</strong>(<code>인체 74.98 kg</code> 보존·총 <code>93.36 kg</code>·<code>GRF+BWS = 100.3% mg</code>·EVA 피크 <code>1.75 BW</code>). <strong><code>+3.19 m (0.71 m/s)</code> · 무릎 <code>66.4°</code> · 들림 <code>9.5 / 25.1 cm</code> · <code>pitch +4.8° / +1.8°</code> · 의복 슬립 <code>9.4 mm</code> · <code>50:1/28:1/40:1</code> FOC (<code>272.7 Nm · 53.9 A · SVPWM 88.5% · 45.97 V · 2.24 h</code>)</strong> (<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4패널 16-게이트 PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>).</sub>
 </p>
 
 <p align="center">
@@ -429,7 +429,7 @@ flowchart LR
 
 ---
 
-## 포함 스킬 (25종 풀스택 · 5대 도메인 그룹 정렬)
+## 포함 스킬 (26종 풀스택 · 5대 도메인 그룹 정렬)
 
 > 플러그인 로더 호환성을 위해 디스크 경로는 `skills/<skill-id>/` 1단계 구조를 유지하고, 아래 매트릭스와 **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)** 에서 **5대 공학 도메인(A~E)**으로 분류·정렬해 관리합니다.
 
@@ -547,13 +547,13 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 | [16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md](./docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) | **BLE/Wi-Fi 전파인증 하드웨어·회로 · `SAR`/`MPE` · 오픈소스 EM 시뮬레이션 스택** (모듈 재사용·`FL_RF`/`SWF`/`DTM`·`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`/`Ngspice RF`) |
 | [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **핵심 이론 · 검증된 `51` 고유 DOI 동료심사 논문 · `40+` 국제 표준 · `45+` 오픈소스 생태계 총람** (26개 스킬 전체 근거 추적표) |
 | [19-iec62304-software-configuration-management-and-lifecycle.md](./docs/19-iec62304-software-configuration-management-and-lifecycle.md) | **의료기기 소프트웨어 형상관리(SCM) & 수명주기 규격 심층 가이드 (`v1.44.0`)** — `IEC 62304` §5–9, `IEEE 828` SCMP, `ISO 13485`, **MFDS STED**, **FDA 2023 Basic/Enhanced & 524B SBOM**, EU MDR Annex II |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 18종 스킬 + Antigravity 공식 Robotics/CAD/Blender 플러그인 7단계 Co-Design 가이드 |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 26종 스킬 + Antigravity 공식 Robotics/CAD/Blender 플러그인 7단계 Co-Design 가이드 |
 
 ---
 
 ## 설치 방법 (Claude Code · OpenAI Codex · Google Antigravity)
 
-3개 에이전트 모두에서 **18종 스킬 전체를 플러그인으로 한 번에 설치**할 수 있습니다.
+3개 에이전트 모두에서 **26종 스킬 전체를 플러그인으로 한 번에 설치**할 수 있습니다.
 
 ### 1. Claude Code
 

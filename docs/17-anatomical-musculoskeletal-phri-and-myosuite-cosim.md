@@ -1,9 +1,9 @@
-# 17 — 해부학적 근골격(18 Rajagopal 근육) · 연조직 pHRI · 2분절 MTP · 다중심 무릎 ICR & `MyoSuite / MyoLegs` 80-근육 공동 시뮬레이션 (`Rev 6.6`)
+# 17 — 해부학적 근골격(18 Rajagopal 근육) · 연조직 pHRI · 2분절 MTP · 다중심 무릎 ICR & `MyoSuite / MyoLegs` 80-근육 착의 항공우주급 디지털 트윈 (`Rev 6.7`)
 
-본 문서는 단순 강체 인체 모델을 넘어 **실제 인간의 해부학·생체역학·연조직 접촉 물리(pHRI)**를 MuJoCo `4.2` `500 Hz` 시뮬레이터에 직접 구현한 리서치 근거, 수식, 실측 결과 및 **`MyoSuite / MyoLegs` (80근육, 29자유도)** 결합 브리지 명세를 정리합니다.
+본 문서는 단순 강체 인체 모델을 넘어 **실제 인간의 해부학·생체역학·연조직·의복 3층 접촉 물리(pHRI)**와 **착의 상태 운동복·EVA 쿠션 운동화·질량 보존 팔 스윙·실시간 48 V FOC 버스**를 MuJoCo `500 Hz` 시뮬레이터에 직접 구현한 리서치 근거, 수식, 실측 결과 및 **`MyoSuite / MyoLegs` (80근육, 29자유도)** 결합 브리지 명세를 정리합니다.
 
 - **핵심 순수 stdlib 스킬 도구:** [`anatomical_phri_and_myosuite_builder.py`](../skills/gait-robot-interactive-simulator/scripts/anatomical_phri_and_myosuite_builder.py)
-- **단위 테스트 (7종):** [`test_anatomical_phri_and_myosuite.py`](../skills/gait-robot-interactive-simulator/scripts/test_anatomical_phri_and_myosuite.py)
+- **단위 테스트 (8종):** [`test_anatomical_phri_and_myosuite.py`](../skills/gait-robot-interactive-simulator/scripts/test_anatomical_phri_and_myosuite.py)
 - **시각 검증:** [`assets/demo_anatomical_musculoskeletal_phri.gif`](../assets/demo_anatomical_musculoskeletal_phri.gif) · [`assets/anatomical_musculoskeletal_phri_verification.png`](../assets/anatomical_musculoskeletal_phri_verification.png)
 
 ---
@@ -44,9 +44,9 @@
 
 ---
 
-## 4. `MyoSuite / MyoLegs` (80근육 · 29관절) 실측 전진 보행 · 중력/GRF 보존 공동 시뮬레이션 (`uv` + MuJoCo `3.17.0`)
+## 4. `MyoSuite / MyoLegs` (80근육 · 29관절) 착의 인체 + 80-근육 컷어웨이 항공우주급 16-게이트 디지털 트윈 (`uv` + MuJoCo `3.17.0`)
 
-Apple Silicon(`arm64`) Python `3.12` 환경에 `uv`로 격리 가상환경을 구성하여 **`myosuite 3.1.0` + `myo-sim 0.2.5` + `mujoco 3.17.0`** 실측 **전진 보행(`Fy = 0.00 N`, 순수 지면반발력 추진)** 공동 시뮬레이션을 통과했습니다.
+Apple Silicon(`arm64`) Python `3.12` 환경에 `uv`로 격리 가상환경을 구성하여 **`myosuite 3.1.0` + `myo-sim 0.2.5` + `mujoco 3.17.0`** 실측 **전진 보행(`Fy = 0.00 N`, 순수 지면반발력 추진)** 항공우주급 착의 디지털 트윈(`Rev 6.7`)을 통과했습니다.
 
 > **실측 설치 주의사항 (`mujoco-core` 휠 충돌 해결):** `myosuite 3.1.0`이 의존하는 `mjviser`가 `mujoco-core 4.2.0`을 함께 설치하여 `mujoco 3.17.0`의 `plugin/libelasticity.dylib` 로드가 실패합니다. 아래와 같이 `mujoco-core`를 제거하고 `mujoco==3.17.0`을 재설치하면 완벽하게 동작합니다.
 
@@ -57,27 +57,27 @@ uv pip install --python ~/.venvs/myosuite/bin/python myosuite mujoco numpy pillo
 uv pip uninstall --python ~/.venvs/myosuite/bin/python mujoco-core
 uv pip install --python ~/.venvs/myosuite/bin/python --reinstall-package mujoco "mujoco==3.17.0"
 
-# 2) 독립 해부학 MJCF + MyoLegs 80-근육 브리지 스크립트 생성 및 실측 전진 보행(4.0 s) 실행
-python3 skills/gait-robot-interactive-simulator/scripts/anatomical_phri_and_myosuite_builder.py \
+# 2) 독립 해부학 MJCF + 착의 MyoLegs 80-근육 브리지 스크립트 생성 및 실측 전진 보행(4.5 s) 실행
+uv run python skills/gait-robot-interactive-simulator/scripts/anatomical_phri_and_myosuite_builder.py \
   --height-cm 175 --mass-kg 75 --out-dir ./anat_out
-~/.venvs/myosuite/bin/python ./anat_out/myosuite_myolegs_rev61_cosim.py --mode all --steps 2000
+~/.venvs/myosuite/bin/python ./anat_out/myosuite_myolegs_rev61_cosim.py --mode all --visual-style clothed --steps 2250
+~/.venvs/myosuite/bin/python ./anat_out/myosuite_myolegs_rev61_cosim.py --mode compliant --visual-style xray_cutaway --steps 2250
 ```
 
-### 실측 중 잡아낸 핵심 결함 4건 (사용자 재검토 요청 기반 전수 교정)
-1. **정적 원판(`y = 0`) 고정 버그 제거:** 초기 `-kp_xy * pos[1]`이 환자를 1.05 m 원판 중앙에 묶어 전진 보행을 차단하던 결함을 제거하고, `8 m` 임상 보행로(`0.5 m` 거리 눈금) 위에서 **`Fy = 0.00 N` 순수 지면반발력 추진**으로 전환했습니다.
-2. **강체 1축 무릎(`mjEQ_WELD`) 잠김(`0.9°`) 규명 및 3D 컴플라이언트 해법:** 실제 `MyoLegs` 무릎은 `4°` 기울어진 축 + 병진(`translation1/2`) + 경골 스크루홈 회전(`rotation3`)이 결합되어 있어, 순수 1축 `[1,0,0]` 힌지를 용접하면 공중에서도 **`0.6°`로 잠깁니다.** **해부학적 축 정렬 + 임상 3D ICR 슬라이더(`X/Z ±10 mm`, `Y ±12 mm`) + 수동 스크루홈/외반순응 DOF**를 부여해 **`58.5°` 정상 굴곡 및 평균 커프 하중 `-75.4%`**를 달성했습니다.
-3. **AFO 발판 이탈 · 후경 워터스키 자세 · 침하(`0.86 m`) 전수 교정:** 느슨한 발판 용접(`solref=0.024`) 및 약한 상체 자세 제어(`kp_rot=600`), 고관절 신전 부족(`Hr_min=+2.8°`)을 재검토로 적발해 **신발 스트랩 강성 용접(`solref=0.006` → 로컬 드리프트 `≤ 14.9 mm`), 고토크 서보(`hip 680 / knee 520 / ankle 280`, `-24°` 신전 목표), 자세 하네스(`kp_rot=2200, kd_rot=240`, `+3.5°` 전경)**로 교정하여 **실측 고관절 `-15.5° ~ +31.9°`, 골반 높이 `≥ 0.923 m`, 체간 피치 `≥ -2.0°` (12대 게이트 전원 `PASS`)**를 확보했습니다.
-4. **근육 시각 가시성 & 상/하체 해부 범위 투명 안내:** `MyoLegs`는 **골격(두개골·척추·흉곽·골반·하지) + 하지 80개 Hill형 근육-힘줄(`1,060` 랩핑 사이트)** 구성이며(상체 팔/복근은 수동 관성 스캐폴드), 힘줄 두께를 `5 → 7.5 mm`로 보정해 붉은 80개 근육 경로가 한눈에 구분되도록 개선했습니다(물리량 불변).
+### 실물 착의 디지털 트윈 핵심 구성 (`Rev 6.7`, 동일 `500 Hz` 물리 공유)
+1. **실제 착용 상태 (`visual_style="clothed"`, 기본값):** 뼈·근육이 드러난 해부학 더미 대신 **운동복 저지 · 압박 타이츠 · 발목 양말 · 임계 감쇠 EVA 쿠션 운동화(`solref=[0.032, 1.0]`, 정상 피크 `1.75 BW ≤ 1.85`) · 질량 보존 팔 스윙(`torso 18.62 → 12.22 kg` + 양팔 `6.40 kg` = 인체 정확히 `74.98 kg`)** 위에 **곡면 랩어라운드 카본/네오프렌 커프 · Boa 다이얼 · 배면 배터리팩 · 주황 PT 손잡이 · 천장 BWS 강선 테더**를 착용한 현실적 재활 환경으로 구현했습니다.
+2. **투시 컷어웨이 (`visual_style="xray_cutaway"`):** 의복을 반투명(`alpha = 0.16`)으로 투시하고 골격(`alpha = 1.0` 불투명)과 **80개 붉은 Hill형 하지 근육(`7.5 mm` 리본)**을 그대로 드러내어, **옷 내부에서 작동하는 근육과 외골격 간 상호작용**을 동시에 검증합니다.
+3. **3층 의복/피부/라이너 pHRI · 2 ms 통신 지연 · 센서 노이즈:** 피부 연조직(`10.5 N/mm`) + 압박 운동복(`12.0 N/mm`) + 네오프렌 라이너(`18.0 N/mm`) 직렬 강성(`k_eq = 4.27 N/mm`, `μ = 0.42`)으로 의복 슬립(`9.40 mm ≤ 12.0 mm`)을 계산하며, **`2 ms` EtherCAT/CAN-FD 명령 지연**, **`AS5047P` (`0.022°` 양자화)** 및 **`ICM-42688-P` (`0.05°` RMS)** 노이즈를 실시간 반영했습니다.
+4. **관절별 최적 감속비(`50:1 / 28:1 / 40:1`) 실시간 `48 V 15S4P LiFePO4` FOC 텔레메트리:** 초기 `24:1` 단일비(`Iq = 102.7 A`, `SVPWM = 94.2%`, `V_min = 41.72 V`)와 `50:1` 일괄 적용(무릎 역기전력 `SVPWM = 142.7%` 과변조!)의 실물리 결함을 잡아내어, **고관절 `50:1` (`272.7 Nm @ 3.2 rad/s`) · 무릎 `28:1` (`164.1 Nm @ 5.4 rad/s`, 역기전력 억제) · 발목 `40:1` (`98.6 Nm @ 2.8 rad/s`)**으로 최적화해 **`Iq = 53.86 A` · `SVPWM = 88.5%` · `V_bus_min = 45.97 V` · `273.9 W` · `2.24 h`**를 달성했습니다.
 
 ### 실측 결과 (`500 Hz` MuJoCo `3.17.0`, `2,250` 스텝 / `4.5 s`, `g = −9.81 m/s²`, `Fy = 0.00 N`, `0 warnings`)
 
-- **시각 검증:** [`assets/demo_myosuite_80muscle_cosim.gif`](../assets/demo_myosuite_80muscle_cosim.gif) (`860×440`, `48` 프레임, `2.76 MB`, **정상 보행 구간 `t=1.0→4.5 s` 듀얼 앵글: 순수 측면 + 3/4 사선 뷰**) · [`assets/myosuite_80muscle_cosim_verification.png`](../assets/myosuite_80muscle_cosim_verification.png) (4패널 비교 대시보드: `NO EXO` / `RIGID 1-AXIS` / `OUR REV 6.1`).
+- **시각 검증:** [`assets/demo_myosuite_80muscle_cosim.gif`](../assets/demo_myosuite_80muscle_cosim.gif) (`860×440`, `48` 프레임, `2.30 MB`, **착의 측면 + 반투명 의복 내부 80-근육 컷어웨이 3/4 + 실시간 4채널 항공우주 HUD**) · [`assets/myosuite_80muscle_cosim_verification.png`](../assets/myosuite_80muscle_cosim_verification.png) (4패널 비교 대시보드 + 16-게이트 검증표).
 
-| 조건 (`myo_sim.load_spec('myolegs')`) | 전진 (`Fy=0`) | 고관절 `min/max` | 무릎 피크 | 발바닥 / 뒤꿈치 들림 | 피치 `mean/min` · `pelZ` | 피크 토크 (한계 `280`) | 발판 로컬 드리프트 | `GRF` / 힘 보존 | 커프 `avg / pk` | 12-게이트 |
+| 조건 (`myo_sim.load_spec('myolegs')`) | 인체/총 질량 (`kg`) | 전진 (`Fy=0`) | 고관절 / 무릎 피크 | 들림 (발바닥/뒤꿈치) | 피치 `mean/min` · `pelZ` | `GRF` / 균형 / EVA 피크 | 커프 `avg / pk` · 슬립 | 피부압 `avg / pk` | FOC `Tq / Iq / SVPWM / V_min` | 16-게이트 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Baseline: No Exo (`74.98 kg`)** | `+1.13 m` *(전도)* | `-19.4° / +40.6°` | `98.8°` *(붕괴)* | `1.8 / 18.8 cm` | `-1.4° / -3.0°` · `0.734 m` | — | — | `13.7% / 100.0%` | — | **FAIL** |
-| **Baseline: Rigid 1-Axis (`93.0 kg`)** | `+0.44 m` | `0.0° / +28.1°` | **`1.0°` *(잠김)*** | `3.0 / 3.0 cm` | `+4.9° / -0.6°` · `0.947 m` | `280.0 Nm` *(포화)* | `3.1 mm` | `79.2% / 100.1%` | `1,134.7 / 2,135.4 N` | **FAIL** |
-| **Our Rev 6.1 3D Compliant (`93.0 kg`)** | **`+3.24 m` (`0.72 m/s`)** | **`-12.9° / +35.6°`** | **`66.3°`** | **`9.7 / 25.0 cm`** | **`+4.3° / 0.0°` · `0.913 m`** | **`271.5 Nm` (비포화)** | **`17.1 mm`** | **`72.8% / 100.3%`** | **`243.5 / 539.5 N` (`-78.5% / -74.7%`)** | **PASS** |
+| **Baseline: Bare (`clothed`)** | `74.98 / 74.98` | `+1.13 m` *(전도)* | `-19.3..+40.1°` / `98.8°` | `1.8 / 18.7 cm` | `-1.4° / -3.0°` · `0.733 m` | `13.5% / 100.0% / 0.28 BW` | — | — | — | **FAIL** |
+| **Baseline: Rigid 1-Axis (`clothed`)** | `74.98 / 93.36` | `+0.46 m` | `0.0..+27.0°` / **`1.0°` *(잠김)*** | `2.2 / 2.2 cm` | `+5.3° / 0.0°` · `0.945 m` | `78.6% / 100.0% / 1.34 BW` | `1,136 / 2,011 N` · `42.6 mm` | `24.9 / 41.6 kPa` | `280 (SAT) / 91.9 A / 98.6% / 43.56 V` | **FAIL** |
+| **Our Clothed Rev 6.1 (`50/28/40:1`)** | **`74.98 / 93.36`** | **`+3.19 m` (`0.71 m/s`)** | **`-13.0..+35.8°` / `66.4°`** | **`9.5 / 25.1 cm`** | **`+4.8° / +1.8°` · `0.911 m`** | **`71.7% / 100.3% / 1.75 BW`** | **`251 / 566 N` (`-77.9%`) · `9.4 mm`** | **`8.0 / 14.0 kPa`** | **`272.7 Nm / 53.9 A / 88.5% / 45.97 V` (`2.24 h`)** | **16/16 PASS** |
 
-- **시각 개선 포인트:** 이전 GIF 좌측의 `Rigid` 베이스라인(뒤로 기울고 무릎이 잠긴 붉은 모델)이 우리 로봇 실패로 오해되지 않도록 **GIF 3D 화면은 `OUR Rev 6.1` 듀얼 앵글(측면 + 3/4 사선) 정상 보행 구간(`t=1.0→4.5 s`)**으로 교체하고, 우측 오실로스코프에 `Rigid` 베이스라인을 붉은 점선으로 중첩했습니다.
-- **토크 & 자세 요약:** `MyoLegs` 자체의 머리 `+5.3 cm` 후방 오프셋 및 수동 고관절 굴곡근(`recfem+psoas`) 장력을 고려해 **`±280 Nm` 비포화 헤드룸(`실측 271.5 Nm`)**과 **`+6°` 목표 전경 자세 하네스(`실측 +4.3° 평균, 최소 0.0°`)**로 교정해 뒤로 넘어짐·발 끌림·무릎 잠김을 완전히 제거했습니다.
+- **16-게이트 판정 항목:** Gate 1–12 보행/자세/발판 드리프트(`17.86 mm ≤ 18 mm`)/토크 비포화/중력·GRF 보존(`100.3% mg`) + **Gate 13** 3층 의복/피부/라이너 pHRI(`슬립 9.40 mm ≤ 12.0 mm`, `8.0/14.0 kPa`) + **Gate 14** 실시간 `48 V` FOC 버스(`SVPWM 88.5% ≤ 92%`, `V_min 45.97 V ≥ 42 V`) + **Gate 15** EVA 쿠션 충격 감쇠(`1.75 BW ≤ 1.85 BW`) + **Gate 16** 인체 질량 보존(`74.98 kg`)·무결성(`NaN = 0`, `Fy = 0.00 N`).

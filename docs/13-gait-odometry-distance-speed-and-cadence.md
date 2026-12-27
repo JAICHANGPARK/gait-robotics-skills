@@ -43,11 +43,11 @@ flowchart LR
 
 ```bash
 # 5대 시나리오 전체 검증 (평지 15m / 경량 ZUPT 전용 / 편마비 비대칭 / 제자리걸음 차단 / 8° 경사 상승)
-python3 skills/gait-robotics-algorithms/scripts/gait_odometry_and_spatiotemporal_estimator.py \
+uv run python skills/gait-robotics-algorithms/scripts/gait_odometry_and_spatiotemporal_estimator.py \
   --scenario all
 
 # Zero-heap C++20 (.hpp) & ISO C99 (.h) 헤더 내보내기
-python3 skills/gait-robotics-algorithms/scripts/gait_odometry_and_spatiotemporal_estimator.py \
+uv run python skills/gait-robotics-algorithms/scripts/gait_odometry_and_spatiotemporal_estimator.py \
   --scenario normal_overground_15m --emit-headers --out-dir ./odometry_out
 ```
 

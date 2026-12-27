@@ -11,7 +11,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/version-v1.45.0-06B6D4?style=flat-square" alt="Version v1.45.0" />
   <img src="https://img.shields.io/badge/skills-26%20Full--Stack-0EA5E9?style=flat-square" alt="26 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-470%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="470 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/tests-471%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="471 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/runtime-uv%20(Python%203.12)-6366F1?style=flat-square" alt="uv Python 3.12" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
@@ -91,10 +91,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="Live MyoSuite / MyoLegs 80-Muscle (29-DoF) Skeleton + Rev 6.1 Exoskeleton Co-Simulation GIF (Rigid No-ICR vs Voigt ±15mm ICR)" width="860" />
+  <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="Clothed Patient + 80-Muscle X-Ray Cutaway MyoSuite / MyoLegs + Rev 6.1 Exoskeleton Aerospace Digital Twin GIF" width="860" />
 </p>
 <p align="center">
-  <sub><strong>Our Rev 6.1 × <code>MyoSuite 3.1 / MyoLegs</code> 80-Muscle Dual-Angle Walking (<code>uv</code> · MuJoCo <code>3.17</code> · <code>t=1.0→4.5 s · Fy=0 N · 12-Gate PASS</code>)</strong>: Side + 3/4 views of <strong>OUR Rev 6.1</strong> striding cleanly across <code>8 m</code> with 80 crimson lower-limb muscles (<code>93.0 kg</code>, <code>GRF+BWS = 100.3% mg</code>): <strong><code>+3.24 m (0.72 m/s)</code> · knee <code>66.3°</code> · sole/heel lift <code>9.7 / 25.0 cm</code> · upright <code>pitch +4.3° avg / 0.0° min</code> · <code>271.5 Nm</code> (no sat.) · avg cuff <code>243.5 N (−78.5% vs Rigid 1,135 N)</code></strong> (<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4-Panel Baselines vs Rev 6.1 PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>).</sub>
+  <sub><strong>Clothed Human + 80-Muscle Cutaway × Rev 6.1 Aerospace Twin (<code>uv</code> · MuJoCo <code>3.17</code> · <code>t=1.0→4.5 s · Fy=0 N · 16/16 PASS</code>)</strong>: Left: clothed rehab patient (athletic jersey, compression tights, cushioned EVA sneakers, swinging arms, wrap-around cuffs, BWS tether). Center: translucent-clothes X-ray cutaway revealing <strong>80 active crimson lower-limb muscles</strong> (<code>74.98 kg</code> human conserved, <code>93.36 kg</code> total, <code>GRF+BWS = 100.3% mg</code>, EVA peak <code>1.75 BW</code>). <strong><code>+3.19 m (0.71 m/s)</code> · knee <code>66.4°</code> · lift <code>9.5 / 25.1 cm</code> · <code>pitch +4.8° / +1.8°</code> · slip <code>9.4 mm</code> · <code>50:1/28:1/40:1</code> FOC (<code>272.7 Nm · 53.9 A · SVPWM 88.5% · 45.97 V · 2.24 h</code>)</strong> (<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4-Panel 16-Gate PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>).</sub>
 </p>
 
 <p align="center">
@@ -431,7 +431,7 @@ flowchart LR
 
 ## 25-Skill Suite Matrix (5 Engineering Domains)
 
-> All 25 skills keep flat `skills/<skill-id>/` paths for plugin-loader compatibility while being logically grouped into **5 domains (A–E)**. Full I/O contracts, CLI flags, safety invariants, and inter-skill dataflows are documented in **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**.
+> All 26 skills keep flat `skills/<skill-id>/` paths for plugin-loader compatibility while being logically grouped into **5 domains (A–E)**. Full I/O contracts, CLI flags, safety invariants, and inter-skill dataflows are documented in **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**.
 
 ### Group A — Software, Control Algorithms, ROS 2, Vision & AI/RL (6)
 | # | Skill | Domain Layer | Entry Point |
@@ -547,7 +547,7 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 | [16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md](./docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) | **BLE/Wi-Fi radio-certification hardware, `SAR`/`MPE` & open-source EM simulation stack** (modular `FCC 15.203`, harmonic LPF/`SWF`/`DTM`, collocation SAR, `openEMS`/`gerber2ems`/`Palace`/`scikit-rf`/`Ngspice RF`) |
 | [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **Master scientific foundations, theories, verified `51`-DOI bibliography, `40+` standards & `45+` open-source ecosystems** mapped across all 26 skills |
 | [19-iec62304-software-configuration-management-and-lifecycle.md](./docs/19-iec62304-software-configuration-management-and-lifecycle.md) | **Medical device SW configuration management & lifecycle guide (`v1.44.0`)** — `IEC 62304` §5–9, `IEEE 828` SCMP, `ISO 13485`, **MFDS STED**, **FDA June 2023 Basic/Enhanced & Sec. 524B SBOM**, EU MDR Annex II |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 7-stage co-design guide pairing these 18 skills with official Antigravity Robotics / CAD / Blender plugins |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 7-stage co-design guide pairing these 26 skills with official Antigravity Robotics / CAD / Blender plugins |
 
 ---
 
