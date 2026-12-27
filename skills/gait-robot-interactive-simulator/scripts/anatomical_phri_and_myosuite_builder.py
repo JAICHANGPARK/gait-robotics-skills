@@ -341,74 +341,513 @@ def generate_myosuite_myolegs_exo_bridge() -> str:
     return '''#!/usr/bin/env python3
 """MyoSuite / MyoLegs (80 Muscles, 29 DoFs) + Rev 6.1 12-DOF Exoskeleton Co-Simulation Bridge.
 
-Requires:
-    pip install myosuite myo-sim mujoco numpy
+Verified on Apple Silicon (arm64) Python 3.12 with uv:
+    uv venv --python 3.12 ~/.venvs/myosuite
+    uv pip install --python ~/.venvs/myosuite/bin/python myosuite mujoco numpy pillow matplotlib
+    # Note: myosuite 3.1 pulls mjviser -> mujoco-core 4.2 which clashes with mujoco 3.17.
+    uv pip uninstall --python ~/.venvs/myosuite/bin/python mujoco-core
+    uv pip install --python ~/.venvs/myosuite/bin/python --reinstall-package mujoco "mujoco==3.17.0"
 """
 from __future__ import annotations
 
+import argparse
 import json
+import math
+import pathlib
 import sys
+import warnings
+
+
+MUSCLE_GROUPS = {
+    "iliopsoas": ("iliacus", "psoas"),
+    "gluteals": ("glmax", "glmed", "glmin", "piri", "tfl"),
+    "quadriceps": ("recfem", "vaslat", "vasmed", "vasint"),
+    "hamstrings": ("bflh", "bfsh", "semimem", "semiten", "grac", "sart"),
+    "adductors": ("addbrev", "addlong", "addmag"),
+    "gastrocnemius": ("gaslat", "gasmed"),
+    "soleus": ("soleus",),
+    "tibialis_ant": ("tibant", "edl", "ehl"),
+    "ankle_invert_evert": ("tibpost", "perbrev", "perlong", "fdl", "fhl"),
+}
+
+
+def load_myolegs_spec():
+    """Load the real 80-muscle MyoLegs MjSpec using myo_sim 0.2.5 or bundled myosuite simhive."""
+    import mujoco  # type: ignore
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)
+        try:
+            import myo_sim  # type: ignore
+
+            if hasattr(myo_sim, "load_spec"):
+                return myo_sim.load_spec("myolegs"), "myo_sim.load_spec('myolegs')"
+            if hasattr(myo_sim, "load_model"):
+                ret = myo_sim.load_model("myolegs")
+                if isinstance(ret, (str, pathlib.Path)):
+                    return mujoco.MjSpec.from_file(str(ret)), f"myo_sim.load_model({ret})"
+        except Exception:
+            pass
+
+        try:
+            import myosuite  # type: ignore
+
+            root = pathlib.Path(myosuite.__file__).resolve().parent
+            for cand in [
+                root / "simhive" / "myo_sim" / "leg" / "myolegs.xml",
+                *sorted(root.rglob("myolegs.xml")),
+            ]:
+                if cand.exists():
+                    return mujoco.MjSpec.from_file(str(cand)), str(cand)
+        except Exception:
+            pass
+
+    raise FileNotFoundError("Could not locate MyoLegs model via myo_sim or myosuite.")
+
+
+def _body_world_pos(spec, name: str):
+    import mujoco  # type: ignore
+
+    tmp = spec.compile()
+    d = mujoco.MjData(tmp)
+    mujoco.mj_forward(tmp, d)
+    bid = mujoco.mj_name2id(tmp, mujoco.mjtObj.mjOBJ_BODY, name)
+    return d.xpos[bid].copy(), tmp, d
+
+
+def build_myolegs_rev61_model(
+    mode: str = "compliant",
+    offwidth: int = 1280,
+    offheight: int = 960,
+):
+    """Build MyoLegs (80 muscles) bare or coupled to the Rev 6.1 exoskeleton.
+
+    mode: "bare" | "rigid" (1-axis rigid cuffs, no ICR) | "compliant" (Voigt cuffs + +/-15 mm ICR slider)
+    """
+    import mujoco  # type: ignore
+    import numpy as np  # type: ignore
+
+    spec, src = load_myolegs_spec()
+    spec.visual.global_.offwidth = offwidth
+    spec.visual.global_.offheight = offheight
+
+    # Pre-sample anatomical bone positions in default upright pose (facing -Y, R=-X, L=+X)
+    pelvis_p, tmp_m, tmp_d = _body_world_pos(spec, "pelvis")
+
+    def _p(bname: str):
+        bid = mujoco.mj_name2id(tmp_m, mujoco.mjtObj.mjOBJ_BODY, bname)
+        return tmp_d.xpos[bid].copy()
+
+    hip_r, hip_l = _p("femur_r"), _p("femur_l")
+    knee_r, knee_l = _p("tibia_r"), _p("tibia_l")
+    ank_r, ank_l = _p("talus_r"), _p("talus_l")
+    cal_r, cal_l = _p("calcn_r"), _p("calcn_l")
+
+    # Raise floor slightly? Keep clinical rehab platform top at z=0.015 (feet sit at ~0.055 and settle cleanly)
+    n_bio_muscles = int(tmp_m.nu)
+
+    exo_act_indices: dict[str, int] = {}
+    cuff_eq_names: list[str] = []
+
+    if mode != "bare":
+        is_compliant = mode == "compliant"
+        solref = [0.032, 1.0] if is_compliant else [0.008, 1.0]
+        solimp = [0.84, 0.94, 0.004, 0.5, 2.0] if is_compliant else [0.97, 0.995, 0.001, 0.5, 2.0]
+
+        world = spec.worldbody
+        # Exoskeleton materials
+        c_shell = [0.10, 0.56, 0.72, 1.0] if is_compliant else [0.76, 0.28, 0.22, 1.0]
+        c_dark = [0.16, 0.19, 0.23, 1.0]
+        c_silver = [0.78, 0.82, 0.86, 1.0]
+        c_cuff = [0.20, 0.24, 0.28, 0.92]
+        c_handle = [0.92, 0.55, 0.12, 1.0]
+
+        exo_pel = world.add_body(name="rev61_exo_pelvis", pos=[0.0, float(pelvis_p[1]), float(pelvis_p[2])])
+        exo_pel.add_freejoint(name="rev61_exo_root")
+        # Dorsal power/MCU backpack (behind pelvis at +Y since human faces -Y)
+        exo_pel.add_geom(
+            name="rev61_pack_main", type=mujoco.mjtGeom.mjGEOM_BOX,
+            pos=[0.0, 0.175, 0.13], size=[0.135, 0.048, 0.155], mass=3.2,
+            rgba=c_shell, contype=0, conaffinity=0,
+        )
+        exo_pel.add_geom(
+            name="rev61_battery_bay", type=mujoco.mjtGeom.mjGEOM_BOX,
+            pos=[0.0, 0.228, 0.10], size=[0.095, 0.022, 0.105], mass=2.2,
+            rgba=c_dark, contype=0, conaffinity=0,
+        )
+        # Dual PT spotting handles (PEL-125)
+        for xs in (-1.0, 1.0):
+            exo_pel.add_geom(
+                type=mujoco.mjtGeom.mjGEOM_CAPSULE,
+                fromto=[xs * 0.115, 0.235, 0.22, xs * 0.115, 0.275, 0.10],
+                size=[0.014, 0.0, 0.0], mass=0.18, rgba=c_handle, contype=0, conaffinity=0,
+            )
+        # Waist belt + iliac lateral wings
+        exo_pel.add_geom(
+            type=mujoco.mjtGeom.mjGEOM_CAPSULE,
+            fromto=[-0.175, 0.06, 0.01, 0.175, 0.06, 0.01],
+            size=[0.022, 0.0, 0.0], mass=0.6, rgba=c_cuff, contype=0, conaffinity=0,
+        )
+        for xs in (-1.0, 1.0):
+            exo_pel.add_geom(
+                type=mujoco.mjtGeom.mjGEOM_CAPSULE,
+                fromto=[xs * 0.175, 0.06, 0.01, xs * 0.175, 0.15, 0.09],
+                size=[0.018, 0.0, 0.0], mass=0.35, rgba=c_silver, contype=0, conaffinity=0,
+            )
+        eq_pel = spec.add_equality(
+            name="cuff_weld_pelvis", type=mujoco.mjtEq.mjEQ_WELD,
+            objtype=mujoco.mjtObj.mjOBJ_BODY,
+            name1="pelvis", name2="rev61_exo_pelvis",
+            solref=solref, solimp=solimp,
+        )
+        cuff_eq_names.append(eq_pel.name)
+
+        for side, xs, hp, kp, ap, cp in (
+            ("r", -1.0, hip_r, knee_r, ank_r, cal_r),
+            ("l", 1.0, hip_l, knee_l, ank_l, cal_l),
+        ):
+            x_lat = xs * 0.168
+            # Relative to exo_pelvis (at [0, pelvis_p[1], pelvis_p[2]])
+            th_rel = [x_lat, float(hp[1] - pelvis_p[1]), float(hp[2] - pelvis_p[2])]
+            exo_th = exo_pel.add_body(name=f"rev61_exo_thigh_{side}", pos=th_rel)
+            exo_th.add_joint(
+                name=f"rev61_hip_pitch_{side}", type=mujoco.mjtJoint.mjJNT_HINGE,
+                axis=[-1.0, 0.0, 0.0], range=[-0.55, 1.85], damping=6.0, armature=0.05,
+            )
+            # Hip QDD actuator housing
+            exo_th.add_geom(
+                type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+                pos=[xs * 0.018, 0.0, 0.0], quat=[0.7071, 0.0, 0.7071, 0.0],
+                size=[0.054, 0.026, 0.0], mass=1.15, rgba=c_dark, contype=0, conaffinity=0,
+            )
+            exo_th.add_geom(
+                type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+                pos=[xs * 0.044, 0.0, 0.0], quat=[0.7071, 0.0, 0.7071, 0.0],
+                size=[0.040, 0.008, 0.0], mass=0.15, rgba=c_shell, contype=0, conaffinity=0,
+            )
+            d_hk = kp - hp
+            # Thigh lateral carbon strut
+            exo_th.add_geom(
+                type=mujoco.mjtGeom.mjGEOM_CAPSULE,
+                fromto=[0.0, 0.0, -0.02, 0.0, float(d_hk[1]), float(d_hk[2]) + 0.02],
+                size=[0.017, 0.0, 0.0], mass=0.95, rgba=c_silver, contype=0, conaffinity=0,
+            )
+            # Thigh Voigt soft-tissue cuff ring
+            exo_th.add_geom(
+                type=mujoco.mjtGeom.mjGEOM_CAPSULE,
+                fromto=[0.0, 0.0, float(0.52 * d_hk[2]), -xs * 0.13, 0.0, float(0.52 * d_hk[2])],
+                size=[0.022, 0.0, 0.0], mass=0.32, rgba=c_cuff, contype=0, conaffinity=0,
+            )
+            eq_th = spec.add_equality(
+                name=f"cuff_weld_thigh_{side}", type=mujoco.mjtEq.mjEQ_WELD,
+                objtype=mujoco.mjtObj.mjOBJ_BODY,
+                name1=f"femur_{side}", name2=f"rev61_exo_thigh_{side}",
+                solref=solref, solimp=solimp,
+            )
+            cuff_eq_names.append(eq_th.name)
+
+            # Knee body (with optional +/-15 mm passive polycentric ICR slider)
+            exo_sh = exo_th.add_body(name=f"rev61_exo_shank_{side}", pos=[0.0, float(d_hk[1]), float(d_hk[2])])
+            if is_compliant:
+                exo_sh.add_joint(
+                    name=f"rev61_icr_slide_{side}", type=mujoco.mjtJoint.mjJNT_SLIDE,
+                    axis=[0.0, 1.0, 0.0], range=[-0.015, 0.015],
+                    stiffness=180.0, damping=28.0, armature=0.01,
+                )
+            exo_sh.add_joint(
+                name=f"rev61_knee_pitch_{side}", type=mujoco.mjtJoint.mjJNT_HINGE,
+                axis=[1.0, 0.0, 0.0], range=[0.0, 2.00], damping=5.0, armature=0.04,
+            )
+            exo_sh.add_geom(
+                type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+                pos=[xs * 0.016, 0.0, 0.0], quat=[0.7071, 0.0, 0.7071, 0.0],
+                size=[0.048, 0.024, 0.0], mass=0.95, rgba=c_dark, contype=0, conaffinity=0,
+            )
+            exo_sh.add_geom(
+                type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+                pos=[xs * 0.040, 0.0, 0.0], quat=[0.7071, 0.0, 0.7071, 0.0],
+                size=[0.036, 0.008, 0.0], mass=0.12, rgba=c_shell, contype=0, conaffinity=0,
+            )
+            d_ka = ap - kp
+            exo_sh.add_geom(
+                type=mujoco.mjtGeom.mjGEOM_CAPSULE,
+                fromto=[0.0, 0.0, -0.02, 0.0, float(d_ka[1]), float(d_ka[2]) + 0.02],
+                size=[0.015, 0.0, 0.0], mass=0.72, rgba=c_silver, contype=0, conaffinity=0,
+            )
+            # Calf Voigt soft-tissue cuff ring
+            exo_sh.add_geom(
+                type=mujoco.mjtGeom.mjGEOM_CAPSULE,
+                fromto=[0.0, float(0.45 * d_ka[1]), float(0.45 * d_ka[2]), -xs * 0.12, float(0.45 * d_ka[1]), float(0.45 * d_ka[2])],
+                size=[0.019, 0.0, 0.0], mass=0.25, rgba=c_cuff, contype=0, conaffinity=0,
+            )
+            eq_sh = spec.add_equality(
+                name=f"cuff_weld_shank_{side}", type=mujoco.mjtEq.mjEQ_WELD,
+                objtype=mujoco.mjtObj.mjOBJ_BODY,
+                name1=f"tibia_{side}", name2=f"rev61_exo_shank_{side}",
+                solref=solref, solimp=solimp,
+            )
+            cuff_eq_names.append(eq_sh.name)
+
+            # Ankle & carbon AFO footplate
+            exo_ft = exo_sh.add_body(name=f"rev61_exo_foot_{side}", pos=[0.0, float(d_ka[1]), float(d_ka[2])])
+            exo_ft.add_joint(
+                name=f"rev61_ankle_pitch_{side}", type=mujoco.mjtJoint.mjJNT_HINGE,
+                axis=[-1.0, 0.0, 0.0], range=[-0.60, 0.50], damping=3.5, armature=0.02,
+            )
+            exo_ft.add_geom(
+                type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+                pos=[xs * 0.012, 0.0, 0.0], quat=[0.7071, 0.0, 0.7071, 0.0],
+                size=[0.036, 0.020, 0.0], mass=0.55, rgba=c_dark, contype=0, conaffinity=0,
+            )
+            exo_ft.add_geom(
+                type=mujoco.mjtGeom.mjGEOM_BOX,
+                pos=[-xs * 0.088, -0.055, -0.052], size=[0.048, 0.115, 0.008], mass=0.32,
+                rgba=c_shell, contype=0, conaffinity=0,
+            )
+            eq_ft = spec.add_equality(
+                name=f"cuff_weld_foot_{side}", type=mujoco.mjtEq.mjEQ_WELD,
+                objtype=mujoco.mjtObj.mjOBJ_BODY,
+                name1=f"calcn_{side}", name2=f"rev61_exo_foot_{side}",
+                solref=solref, solimp=solimp,
+            )
+            cuff_eq_names.append(eq_ft.name)
+
+            # Register 3 exoskeleton position-servo actuators per leg (hip, knee, ankle)
+            for jkey, jname, kp_gain, kd_gain, ctrl_lo, ctrl_hi in (
+                (f"hip_{side}", f"rev61_hip_pitch_{side}", 180.0, 18.0, -0.55, 1.85),
+                (f"knee_{side}", f"rev61_knee_pitch_{side}", 160.0, 16.0, 0.0, 2.00),
+                (f"ankle_{side}", f"rev61_ankle_pitch_{side}", 95.0, 10.0, -0.60, 0.50),
+            ):
+                act = spec.add_actuator(
+                    name=f"rev61_act_{jkey}",
+                    target=jname,
+                    trntype=mujoco.mjtTrn.mjTRN_JOINT,
+                    dyntype=mujoco.mjtDyn.mjDYN_NONE,
+                    gaintype=mujoco.mjtGain.mjGAIN_FIXED,
+                    biastype=mujoco.mjtBias.mjBIAS_AFFINE,
+                    gainprm=[kp_gain] + [0.0] * 9,
+                    biasprm=[0.0, -kp_gain, -kd_gain] + [0.0] * 7,
+                    ctrlrange=[ctrl_lo, ctrl_hi],
+                    forcerange=[-160.0, 160.0],
+                )
+                act.ctrllimited = True
+                act.forcelimited = True
+
+    model = spec.compile()
+    if mode != "bare":
+        for i in range(n_bio_muscles, model.nu):
+            aname = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_ACTUATOR, i)
+            exo_act_indices[aname] = i
+
+    return model, {
+        "source": src,
+        "mode": mode,
+        "n_bio_muscles": n_bio_muscles,
+        "n_exo_actuators": int(model.nu - n_bio_muscles),
+        "exo_act_indices": exo_act_indices,
+        "cuff_eq_names": cuff_eq_names,
+    }
+
+
+def _gait_targets(t: float, freq_hz: float = 0.55) -> dict[str, float]:
+    """Smooth clinical exoskeleton gait cycle (hip flexion+, knee flexion+, ankle DF+ in rad)."""
+    out = {}
+    for side, phase0 in (("r", 0.0), ("l", math.pi)):
+        ph = 2.0 * math.pi * freq_hz * t + phase0
+        hip = 0.22 + 0.32 * math.sin(ph)
+        knee = 0.32 + 0.42 * max(0.0, math.sin(ph + 0.55))
+        ankle = 0.06 * math.sin(ph - 0.6) - 0.08 * max(0.0, math.sin(ph + 0.8))
+        out[f"rev61_act_hip_{side}"] = hip
+        out[f"rev61_act_knee_{side}"] = knee
+        out[f"rev61_act_ankle_{side}"] = ankle
+    return out
+
+
+def _muscle_phase_ctrl(act_name: str, t: float, act_scale: float, freq_hz: float = 0.55) -> float:
+    """Physiological muscle-group activation timing aligned to the gait cycle."""
+    if act_scale <= 0.025:
+        return act_scale
+    phase0 = 0.0 if act_name.endswith("_r") else math.pi
+    ph = 2.0 * math.pi * freq_hz * t + phase0
+    base = 0.04
+    if act_name.startswith(("iliacus", "psoas", "recfem", "sart", "tfl")):
+        wave = max(0.0, math.sin(ph))
+    elif act_name.startswith(("glmax", "glmed", "glmin", "piri")):
+        wave = max(0.0, -math.sin(ph + 0.2))
+    elif act_name.startswith(("vaslat", "vasmed", "vasint")):
+        wave = max(0.0, math.sin(ph + 0.6)) * 0.85
+    elif act_name.startswith(("bflh", "bfsh", "semimem", "semiten", "grac")):
+        wave = max(0.0, math.sin(ph - 0.9)) * 0.75
+    elif act_name.startswith(("soleus", "gaslat", "gasmed", "tibpost", "fdl", "fhl")):
+        wave = max(0.0, -math.sin(ph - 0.4))
+    elif act_name.startswith(("tibant", "edl", "ehl")):
+        wave = max(0.0, math.sin(ph + 0.25)) * 0.70
+    else:
+        wave = 0.25 * (0.5 + 0.5 * math.sin(ph))
+    return min(1.0, act_scale * (base + wave))
+
+
+def run_cosim(mode: str = "compliant", steps: int = 1000, muscle_act_scale: float = 0.12) -> dict:
+    """Execute real 80-muscle MyoLegs + Rev 6.1 Exoskeleton co-simulation and return telemetry."""
+    import mujoco  # type: ignore
+    import numpy as np  # type: ignore
+
+    model, meta = build_myolegs_rev61_model(mode=mode)
+    data = mujoco.MjData(model)
+    mujoco.mj_forward(model, data)
+
+    n_bio = meta["n_bio_muscles"]
+    bio_names = [mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_ACTUATOR, i) for i in range(n_bio)]
+    pelvis_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "Full Body")
+    root_z0 = float(data.xpos[pelvis_id, 2])
+    cuff_eq_ids = {
+        mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_EQUALITY, nm): nm
+        for nm in meta["cuff_eq_names"]
+    }
+
+    # Soft ceiling BWS / parallel-bar stabilization wrench mimicking PEL-126 clinical harness
+    kp_z, kd_z = 2600.0, 260.0
+    kp_xy, kd_xy = 420.0, 110.0
+    kp_rot, kd_rot = 520.0, 95.0
+
+    group_peak = {g: 0.0 for g in MUSCLE_GROUPS}
+    cuff_forces = []
+    cuff_peak_by_name = {nm: 0.0 for nm in meta["cuff_eq_names"]}
+    exo_peak_nm = 0.0
+    icr_peak_mm = 0.0
+    icr_jids = [
+        mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, nm)
+        for nm in ("rev61_icr_slide_r", "rev61_icr_slide_l")
+    ]
+    icr_jids = [j for j in icr_jids if j >= 0]
+    total_mass = float(np.sum(model.body_mass))
+    unstable = False
+
+    for _ in range(steps):
+        t = float(data.time)
+        # Apply biological muscle activations across all 80 muscles
+        for i, bname in enumerate(bio_names):
+            data.ctrl[i] = _muscle_phase_ctrl(bname, t, muscle_act_scale)
+        # Apply exoskeleton cyclic gait motor commands
+        if mode != "bare":
+            tgts = _gait_targets(t)
+            for aname, idx in meta["exo_act_indices"].items():
+                data.ctrl[idx] = tgts[aname]
+
+        # Clinical overhead BWS + lateral/attitude harness keeping torso upright above floor
+        pos = data.xpos[pelvis_id]
+        vel = data.cvel[pelvis_id]  # [wx, wy, wz, vx, vy, vz]
+        rot = data.xmat[pelvis_id].reshape(3, 3)
+        # Orientation error vector from upright identity
+        err_r = 0.5 * np.array([
+            rot[2, 1] - rot[1, 2],
+            rot[0, 2] - rot[2, 0],
+            rot[1, 0] - rot[0, 1],
+        ])
+        data.xfrc_applied[pelvis_id, 0] = -kp_xy * pos[0] - kd_xy * vel[3]
+        data.xfrc_applied[pelvis_id, 1] = -kp_xy * pos[1] - kd_xy * vel[4]
+        data.xfrc_applied[pelvis_id, 2] = total_mass * 9.81 * 0.25 + kp_z * (root_z0 - pos[2]) - kd_z * vel[5]
+        data.xfrc_applied[pelvis_id, 3:6] = -kp_rot * err_r - kd_rot * vel[0:3]
+
+        mujoco.mj_step(model, data)
+        if not np.all(np.isfinite(data.qacc)):
+            unstable = True
+            break
+
+        mforces = np.abs(data.actuator_force[:n_bio])
+        for gname, prefixes in MUSCLE_GROUPS.items():
+            idx_g = [i for i, nm in enumerate(bio_names) if nm.startswith(prefixes)]
+            if idx_g:
+                gval = float(np.sum(mforces[idx_g]))
+                if gval > group_peak[gname]:
+                    group_peak[gname] = gval
+
+        if mode != "bare":
+            exo_f = np.abs(data.actuator_force[n_bio:])
+            if exo_f.size:
+                exo_peak_nm = max(exo_peak_nm, float(np.max(exo_f)))
+            for jid in icr_jids:
+                icr_peak_mm = max(icr_peak_mm, abs(float(data.qpos[model.jnt_qposadr[jid]])) * 1000.0)
+            # Extract per-equality-weld cuff force magnitude from efc_force
+            step_cuff_max = 0.0
+            by_eq = {nm: 0.0 for nm in meta["cuff_eq_names"]}
+            for ci in range(int(data.nefc)):
+                if int(data.efc_type[ci]) == int(mujoco.mjtConstraint.mjCNSTR_EQUALITY):
+                    eq_id = int(data.efc_id[ci])
+                    if eq_id in cuff_eq_ids:
+                        nm = cuff_eq_ids[eq_id]
+                        by_eq[nm] += float(data.efc_force[ci]) ** 2
+            for nm, sq in by_eq.items():
+                mag = math.sqrt(sq)
+                cuff_peak_by_name[nm] = max(cuff_peak_by_name[nm], mag)
+                step_cuff_max = max(step_cuff_max, mag)
+            cuff_forces.append(step_cuff_max)
+
+    cuff_area_m2 = 0.034
+    preload_kpa = 3.2
+    peak_cuff_n = float(max(cuff_peak_by_name.values(), default=0.0))
+    mean_cuff_n = float(np.mean(cuff_forces)) if cuff_forces else 0.0
+    skin_peak_kpa = (preload_kpa + (0.65 * peak_cuff_n / cuff_area_m2) / 1000.0) if mode != "bare" else 0.0
+    skin_avg_kpa = (preload_kpa + (0.65 * mean_cuff_n / cuff_area_m2) / 1000.0) if mode != "bare" else 0.0
+
+    return {
+        "source": meta["source"],
+        "mode": mode,
+        "steps": steps,
+        "sim_time_s": round(float(data.time), 3),
+        "unstable": unstable,
+        "n_bodies": int(model.nbody),
+        "n_joints": int(model.njnt),
+        "n_dofs": int(model.nv),
+        "n_tendons": int(model.ntendon),
+        "n_muscles_bio": n_bio,
+        "n_exo_actuators": meta["n_exo_actuators"],
+        "n_equalities": int(model.neq),
+        "total_mass_kg": round(total_mass, 2),
+        "exo_peak_torque_nm": round(exo_peak_nm, 2),
+        "icr_peak_slide_mm": round(icr_peak_mm, 2),
+        "peak_cuff_constraint_n": round(peak_cuff_n, 2),
+        "mean_cuff_constraint_n": round(mean_cuff_n, 2),
+        "skin_pressure_avg_kpa": round(skin_avg_kpa, 2),
+        "skin_pressure_peak_kpa": round(skin_peak_kpa, 2),
+        "cuff_peak_by_name_n": {k: round(v, 2) for k, v in cuff_peak_by_name.items()},
+        "muscle_group_peak_sum_n": {k: round(v, 1) for k, v in group_peak.items()},
+    }
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="MyoSuite / MyoLegs (80-Muscle) + Rev 6.1 Exo Co-Simulation")
+    parser.add_argument("--mode", choices=["bare", "rigid", "compliant", "all"], default="compliant")
+    parser.add_argument("--steps", type=int, default=1000)
+    parser.add_argument("--muscle-act", type=float, default=0.12)
+    parser.add_argument("--json-out", type=str, default=None)
+    args = parser.parse_args()
+
     try:
-        import mujoco  # type: ignore
-        import myo_sim  # type: ignore
-        import numpy as np  # type: ignore
+        import mujoco  # type: ignore  # noqa: F401
+        import numpy  # type: ignore  # noqa: F401
     except ImportError as exc:
         print(
             "MyoSuite / myo_sim not installed in this environment.\\n"
-            "Install via: pip install myosuite myo-sim mujoco numpy\\n"
+            "Install via uv: uv venv --python 3.12 ~/.venvs/myosuite && "
+            "uv pip install --python ~/.venvs/myosuite/bin/python myosuite mujoco numpy\\n"
             f"Missing module: {exc}"
         )
         sys.exit(0)
 
-    xml_path = myo_sim.load_model("myolegs")
-    spec = mujoco.MjSpec.from_file(xml_path)
-    world = spec.worldbody
+    if args.mode == "all":
+        res = {
+            "bare_passive": run_cosim("bare", steps=args.steps, muscle_act_scale=0.02),
+            "rigid_no_icr": run_cosim("rigid", steps=args.steps, muscle_act_scale=args.muscle_act),
+            "compliant_icr": run_cosim("compliant", steps=args.steps, muscle_act_scale=args.muscle_act),
+        }
+    else:
+        res = run_cosim(args.mode, steps=args.steps, muscle_act_scale=args.muscle_act)
 
-    # Attach compliant Voigt soft-tissue Rev 6.1 thigh/shank exoskeleton frames via equality welds
-    for side, ys in (("l", 1.0), ("r", -1.0)):
-        femur_name = f"femur_{side}"
-        tibia_name = f"tibia_{side}"
-        exo_th = world.add_body(name=f"rev61_exo_thigh_{side}", pos=[0.0, ys * 0.18, 0.72])
-        exo_th.add_freejoint(name=f"rev61_exo_thigh_{side}_fj")
-        exo_th.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.024, 0.018, 0.16], mass=3.5, rgba=[0.12, 0.58, 0.74, 0.85])
-        exo_sh = world.add_body(name=f"rev61_exo_shank_{side}", pos=[0.0, ys * 0.18, 0.30])
-        exo_sh.add_freejoint(name=f"rev61_exo_shank_{side}_fj")
-        exo_sh.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.020, 0.016, 0.16], mass=2.2, rgba=[0.12, 0.58, 0.74, 0.85])
-        try:
-            spec.add_equality(
-                type=mujoco.mjtEq.mjEQ_WELD,
-                name1=femur_name,
-                name2=f"rev61_exo_thigh_{side}",
-                solref=[0.035, 1.0],
-                solimp=[0.85, 0.95, 0.005],
-            )
-            spec.add_equality(
-                type=mujoco.mjtEq.mjEQ_WELD,
-                name1=tibia_name,
-                name2=f"rev61_exo_shank_{side}",
-                solref=[0.035, 1.0],
-                solimp=[0.85, 0.95, 0.005],
-            )
-        except Exception:
-            pass
-
-    model = spec.compile()
-    data = mujoco.MjData(model)
-    for _ in range(250):
-        data.ctrl[:] = 0.05  # baseline passive/tonic excitation across all 80 MyoLegs muscles
-        mujoco.mj_step(model, data)
-
-    summary = {
-        "n_bodies": int(model.nbody),
-        "n_dofs": int(model.nv),
-        "n_muscles_actuators": int(model.nu),
-        "mean_muscle_force_n": float(np.mean(np.abs(data.actuator_force))),
-        "peak_cuff_constraint_n": float(np.max(np.abs(data.efc_force))) if data.nefc > 0 else 0.0,
-    }
-    print(json.dumps(summary, indent=2))
+    out_txt = json.dumps(res, indent=2)
+    if args.json_out:
+        pathlib.Path(args.json_out).write_text(out_txt, encoding="utf-8")
+    print(out_txt)
 
 
 if __name__ == "__main__":

@@ -83,8 +83,9 @@ class TestAnatomicalPhriAndMyoSuite(unittest.TestCase):
 
     def test_myosuite_bridge_and_cli_export(self) -> None:
         bridge = anat.generate_myosuite_myolegs_exo_bridge()
-        self.assertIn("myo_sim.load_model", bridge)
+        self.assertIn("myo_sim.load_spec", bridge)
         self.assertIn("mjEQ_WELD", bridge)
+        self.assertIn("rev61_icr_slide", bridge)
         self.assertIn("80", bridge)
         with tempfile.TemporaryDirectory() as td:
             od = pathlib.Path(td)

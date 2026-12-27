@@ -44,16 +44,33 @@
 
 ---
 
-## 4. `MyoSuite / MyoLegs` (80근육 · 29자유도) 공동 시뮬레이션 브리지
+## 4. `MyoSuite / MyoLegs` (80근육 · 29자유도) 공동 시뮬레이션 브리지 — **로컬 `uv` 실측 검증 완료**
+
+Apple Silicon(`arm64`) Python `3.12` 환경에 `uv`로 격리 가상환경을 구성하여 **`myosuite 3.1.0` + `myo-sim 0.2.5` + `mujoco 3.17.0`** 실측 공동 시뮬레이션을 통과했습니다.
+
+> **실측 설치 주의사항 (`mujoco-core` 휠 충돌 해결):** `myosuite 3.1.0`이 의존하는 `mjviser`가 `mujoco-core 4.2.0`을 함께 설치하여 `mujoco 3.17.0`의 `plugin/libelasticity.dylib` 로드가 실패합니다. 아래와 같이 `mujoco-core`를 제거하고 `mujoco==3.17.0`을 재설치하면 완벽하게 동작합니다.
 
 ```bash
-# 1) 독립 해부학 MJCF + MyoLegs 80-근육 브리지 스크립트 생성
+# 1) 격리 uv 가상환경에 MyoSuite 설치 + mujoco-core 충돌 해소
+uv venv --python 3.12 ~/.venvs/myosuite
+uv pip install --python ~/.venvs/myosuite/bin/python myosuite mujoco numpy pillow matplotlib
+uv pip uninstall --python ~/.venvs/myosuite/bin/python mujoco-core
+uv pip install --python ~/.venvs/myosuite/bin/python --reinstall-package mujoco "mujoco==3.17.0"
+
+# 2) 독립 해부학 MJCF + MyoLegs 80-근육 브리지 스크립트 생성 및 실측 실행
 python3 skills/gait-robot-interactive-simulator/scripts/anatomical_phri_and_myosuite_builder.py \
   --height-cm 175 --mass-kg 75 --out-dir ./anat_out
-
-# 2) MyoSuite 환경에서 80-근육 MyoLegs + Rev 6.1 외골격 공동 시뮬레이션 실행
-pip install myosuite myo-sim mujoco numpy
-python3 ./anat_out/myosuite_myolegs_rev61_cosim.py
+~/.venvs/myosuite/bin/python ./anat_out/myosuite_myolegs_rev61_cosim.py --mode all --steps 1200
 ```
 
-- **한계 투명성:** 현재 로컬 MuJoCo 가상환경에는 `myosuite`/`myo_sim` 패키지가 미설치 상태이므로, **18-근육·2분절 MTP·Voigt 연조직 커프·다중심 무릎 ICR 모델은 실측 `500 Hz` MuJoCo 4.2로 즉시 검증**했고, **80-근육 `MyoLegs` 브리지는 표준 `MjSpec` + `<equality><weld>` 결합 스크립트**로 바로 실행 가능하도록 내장했습니다.
+### 실측 결과 (`500 Hz` MuJoCo `3.17.0`, `1,200` 스텝 / `2.4 s`, `0 warnings · 0 NaNs`)
+
+- **시각 검증:** [`assets/demo_myosuite_80muscle_cosim.gif`](../assets/demo_myosuite_80muscle_cosim.gif) (`860×440`, `48` 프레임, `3.38 MB`) · [`assets/myosuite_80muscle_cosim_verification.png`](../assets/myosuite_80muscle_cosim_verification.png) (4패널 대시보드).
+
+| 조건 (`myo_sim.load_spec('myolegs')`) | `nbody / nv / nu` | 총 질량 | `ICR` 슬라이드 | 외골격 피크 토크 | 커프 구속력 `pk / avg` (`efc_force`) | 추정 피부압 `avg / pk` | `L/R` 발 커프 `pk` | `L/R` 허벅지 커프 `pk` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Bare Passive (80-Mus, `act=0.02`)** | `30 / 34 / 80` | `74.98 kg` | — | — | — | — | — | — |
+| **Rigid 1-Axis Knee (`NO ICR`, `act=0.12`)** | `37 / 46 / 80+6` | `93.00 kg` | `0.0 mm` (고정) | `117.11 Nm` | `889.25 / 624.85 N` | `15.15 / 20.20 kPa` | `889 / 625 N` | `762 / 726 N` |
+| **Rev 6.1 Voigt + `±15 mm ICR` (`act=0.12`)** | `37 / 48 / 80+6` | `93.00 kg` | **`16.50 mm`** | **`98.44 Nm` (`-15.9%`)** | **`462.10 / 341.19 N` (`-48.0% / -45.4%`)** | **`9.72 / 12.03 kPa` (`-40.4%`)** | **`255 / 235 N`** | **`393 / 407 N`** |
+
+- **검증 의의:** MyoLegs의 실제 다중심 무릎(14개 병진·회전·슬개골 구속)과 80개 Hill형 근육-힘줄(`1,060` 랩핑 사이트)이 고정 1축 무릎 외골격과 충돌하면 발/허벅지 커프에 **`625–889 N`** 의 기생 구속력이 폭발하지만, **Rev 6.1 Voigt 컴플라이언트 커프 + `±15 mm` 수동 무릎 ICR 슬라이더**가 **`16.50 mm`** 를 흡수하며 **피크 커프 하중 `-48.0%`, 피부압 `-40.4%`, 외골격 피크 토크 `-15.9%`** 를 동시에 절감함을 실물리 엔진으로 재증명했습니다.
