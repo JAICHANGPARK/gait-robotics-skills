@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.41.0] - 2026-12-27
+
+### Added — Real-Time Gait Odometry, Walking Speed, Stride Length, Cadence & `10MWT`/`6MWT` Estimator (`docs/13`)
+- Added [`gait_odometry_and_spatiotemporal_estimator.py`](skills/gait-robotics-algorithms/scripts/gait_odometry_and_spatiotemporal_estimator.py), [`references/13-gait-odometry-speed-stride-and-cadence-estimation.md`](skills/gait-robotics-algorithms/references/13-gait-odometry-speed-stride-and-cadence-estimation.md), and [`docs/13-gait-odometry-distance-speed-and-cadence.md`](docs/13-gait-odometry-distance-speed-and-cadence.md):
+  - Fuses **Stance-Foot 2-link FK odometry** (`0.72` weight, drift-free for 6–12 DOF) with **Foot-IMU ZUPT linear-velocity detrending** (`0.28` weight, cancels constant accelerometer bias for `< 3 kg` wearables) and automatic `FK_ONLY`/`ZUPT_ONLY` dropout fallbacks.
+  - Includes false-step rejection (`dt < 0.25 s` or `dx < 0.08 m`), FK/ZUPT divergence alerts (`> 0.20 m`), `NaN`/`Inf` fault guard, Robinson step-length symmetry (`SI %`), automated flying-start **`10MWT`** (`2.0 → 12.0 m`), **`6MWT`**, and **zero-heap ISO C99 (`.h`) / C++20 (`.hpp`) header codegen**.
+- Added [`test_gait_odometry.py`](skills/gait-robotics-algorithms/scripts/test_gait_odometry.py) (`10/10` PASS incl. live `clang -std=c99 -Wall -Wextra -Werror` and `clang++ -std=c++20 -Wall -Wextra -Werror`).
+
+---
+
 ## [1.40.0] - 2026-12-27
 
 ### Added — Motor Angle Encoder Selector, 8-Rule Magnetic/EMI Linter, C99 Dual-Encoder Slip Guard & BOM Catalog (`docs/12`)

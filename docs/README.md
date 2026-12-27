@@ -20,7 +20,8 @@
 | [10-joint-to-central-sensor-bus-architecture.md](./10-joint-to-central-sensor-bus-architecture.md) | **관절 ↔ 중앙 보드 2계층 센서·구동기 통신 & 거리 제한 명세** — `I2C (<=0.10m/400pF)` · `SPI (<=0.12m)` · `UART TTL (<=0.30/0.50m)` · `Analog` · `RS-422/BiSS-C` · `CAN-FD` · `EtherCAT`, **7대 린터 & C99 집계기** | `CAN-FD (1/5 Mbps)` / `EtherCAT (100BASE-TX)` |
 | [11-interactive-cutaway-explainers-and-visual-qa.md](./11-interactive-cutaway-explainers-and-visual-qa.md) | **인터랙티브 서브시스템 컷어웨이 해설서 · 4상태 시각 QA · 원문 인용 검증 (`boraiks/illustrate` 패턴)** — 선언적 `subject.json` 검증, 부유 부품/무출처 차단, 6대 보행로봇 서브시스템 해설 HTML, 동반 스킬 연동 가이드 | `boraiks/illustrate` (MIT) + WebGL 1.0 + Headless Chrome |
 | [12-motor-angle-encoders-magnetic-offaxis-inductive.md](./12-motor-angle-encoders-magnetic-offaxis-inductive.md) | **모터 각도 엔코더 리서치** — 경방향 착자 자석, `Hall`/`AMR`/`iGMR`/`TMR`, `AS5600`/`AS5047P`/`MT6835`/`MA732`/`TLE5012B`, **`RM44` vs `RJ45`**, 중공축 `AksIM-2`/`iC-MU`/`IncOder`/레졸버 & 듀얼 엔코더 아키텍처 | ams · MagnTek · MPS · Infineon · RLS/Renishaw · iC-Haus · Celera |
-| [SKILLS-SPECIFICATION.md](./SKILLS-SPECIFICATION.md) | **20종 풀스택 스킬 공식 명세서 (`v1.40.0`)** — 전역 안전/좌표 규약, 스킬 간 데이터 흐름, 입출력/CLI/검증 게이트 | 전체 20종 스킬 + MFDS/FDA/EU MDR/IEC/ISO/IPC 표준 |
+| [13-gait-odometry-distance-speed-and-cadence.md](./13-gait-odometry-distance-speed-and-cadence.md) | **실시간 보행 오도메트리 — 이동거리 · 속도 · 보폭 · 케이던스 · `10MWT`/`6MWT`** — 지지발 2링크 FK + 발 IMU ZUPT 선형 디트렌드 융합, 오검출 차단, C++20/C99 | Foxlin (2005), Skog (2010), Robinson (1987), Perera (2006) |
+| [SKILLS-SPECIFICATION.md](./SKILLS-SPECIFICATION.md) | **20종 풀스택 스킬 공식 명세서 (`v1.41.0`)** — 전역 안전/좌표 규약, 스킬 간 데이터 흐름, 입출력/CLI/검증 게이트 | 전체 20종 스킬 + MFDS/FDA/EU MDR/IEC/ISO/IPC 표준 |
 | [PLUGIN-ECOSYSTEM-CODESIGN.md](./PLUGIN-ECOSYSTEM-CODESIGN.md) | 15종 풀스택 스킬 + Antigravity 공식 **Blender · CAD · MuJoCo · Hardware Design · Planning & Control · Overview** 플러그인 7단계 Co-Design 가이드 | 전체 생태계 통합 |
 
 ---
@@ -56,3 +57,4 @@
 | `10-joint-to-central-sensor-bus-architecture.md` | `gait-robot-electronics-firmware`, `gait-robot-ros2-integration` | `joint_central_bus_architect.py`, `canfd_bus_budget.py`, `ros2_package_generator.py` |
 | `11-interactive-cutaway-explainers-and-visual-qa.md` | `gait-robot-3d-engineering-builds` | `subsystem_cutaway_explainer.py`, `explainer_qa_and_quote_verifier.py` |
 | `12-motor-angle-encoders-magnetic-offaxis-inductive.md` | `gait-robot-electronics-firmware`, `gait-robot-materials-and-components`, `gait-robot-pcb-hardware-design`, `gait-robot-bearings-motors-and-drivetrain` | `motor_angle_encoder_designer.py`, `parts_search_and_bom_exporter.py`, `foc_current_loop_sim.py`, `joint_central_bus_architect.py` |
+| `13-gait-odometry-distance-speed-and-cadence.md` | `gait-robotics-algorithms` | `gait_odometry_and_spatiotemporal_estimator.py`, `test_gait_odometry.py` |
