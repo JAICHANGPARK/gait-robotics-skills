@@ -2,7 +2,7 @@
 """Continuous gait phase estimation and pathological gait event detection.
 
 Zero-dependency (Python 3 stdlib only) reference implementation covering:
-  - AdaptiveFrequencyOscillator (Ronsse et al., 2011; DOI: 10.1109/TBME.2010.2095875)
+  - AdaptiveFrequencyOscillator (Ronsse et al., 2011; DOI: 10.1109/TBME.2010.2089629)
   - PhaseVariableEstimator (Villarreal & Gregg, 2016/2017) with contralateral fusion
   - detect_gait_events (Zeni kinematic HS/TO local extrema)
   - compute_fog_freeze_index (spectral Freeze Index: E[3-8 Hz] / E[0.5-3 Hz])

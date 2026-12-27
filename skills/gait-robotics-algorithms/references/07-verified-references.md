@@ -17,10 +17,10 @@
 | 저자 | 연도 | 제목 / 매체 | DOI | 매핑 문서·스크립트 |
 | :--- | :--- | :--- | :--- | :--- |
 | Madgwick, S. O. H., Harrison, A. J. L., & Vaidyanathan, R. | 2011 | *Estimation of IMU and MARG Orientation Using a Gradient Descent Algorithm*, IEEE ICORR, 1–7 | `10.1109/ICORR.2011.5975346` | `02-perception-and-gait-phase-estimation.md` |
-| Ronsse, R., et al. | 2011 | *Human–robot synchrony: flexible assistance using adaptive oscillators*, IEEE Trans. Biomed. Eng., 58(4), 1001–1012 | `10.1109/TBME.2010.2095875` | `02`, `gait_phase_estimator.py` |
-| Qian, Y., Yu, H., Fu, C., & Ronsse, R. | 2022 | Adaptive oscillator gait assistance application, IEEE TNSRE | `10.1109/TNSRE.2022.3213810` | `02` |
-| Villarreal, D. J., Poonawala, H. A., & Gregg, R. D. | 2016 | *A Robust Parameterization of Human Gait Patterns Across Phase-Shifting Perturbations*, IEEE TNSRE | `10.1109/TNSRE.2016.2580575` | `02`, `gait_phase_estimator.py` |
-| Villarreal, D. J., Quintero, D., & Gregg, R. D. | 2017 | *Piecewise and Unified Phase Variables in the Control of a Powered Prosthetic Leg*, IEEE TNSRE, 25(6), 635–645 | `10.1109/TNSRE.2016.2625257` | `02`, `gait_phase_estimator.py` |
+| Ronsse, R., et al. | 2011 | *Human–robot synchrony: flexible assistance using adaptive oscillators*, IEEE Trans. Biomed. Eng., 58(4), 1001–1012 | `10.1109/TBME.2010.2089629` | `02`, `gait_phase_estimator.py` |
+| Qian, Y., Yu, H., & Fu, C. | 2022 | *Adaptive Oscillator-Based Assistive Torque Control for Gait Asymmetry Correction With a nSEA-Driven Hip Exoskeleton*, IEEE TNSRE, 30, 2906–2915 | `10.1109/TNSRE.2022.3213810` | `02` |
+| Villarreal, D. J., Poonawala, H. A., & Gregg, R. D. | 2017 | *A Robust Parameterization of Human Gait Patterns Across Phase-Shifting Perturbations*, IEEE TNSRE, 25(3), 265–278 | `10.1109/TNSRE.2016.2569019` | `02`, `gait_phase_estimator.py` |
+| Villarreal, D. J., Quintero, D., & Gregg, R. D. | 2017 | *Piecewise and Unified Phase Variables in the Control of a Powered Prosthetic Leg*, 2017 IEEE ICORR, 1425–1430 | `10.1109/ICORR.2017.8009448` | `02`, `gait_phase_estimator.py` |
 
 ## 3. 완전마비 동적 균형 및 궤적 계획 (LIPM / ZMP / ICP / MPC)
 
@@ -36,7 +36,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | Hogan, N. | 1985 | *Impedance Control: An Approach to Manipulation: Part I—Theory*, ASME J. Dyn. Sys., Meas., Control | `10.1115/1.3140702` | `04`, `aan_impedance_controller.py` |
 | Emken, J. L., Benitez, R., & Reinkensmeyer, D. J. | 2007 | *Human-robot cooperative movement training: learning a novel sensory motor transformation during walking with robotic assistance-as-needed*, JNER, 4:8 | `10.1186/1743-0003-4-8` | `04`, `aan_impedance_controller.py` |
-| Sartori, M., Reggiani, M., Farina, D., & Lloyd, D. G. | 2012 | *EMG-driven forward-dynamic estimation of muscle force and joint moment about multiple degrees of freedom in the human lower extremity*, PLoS ONE | `10.1371/journal.pone.052618` | `04` |
+| Sartori, M., Reggiani, M., Farina, D., & Lloyd, D. G. | 2012 | *EMG-driven forward-dynamic estimation of muscle force and joint moment about multiple degrees of freedom in the human lower extremity*, PLoS ONE, 7(12), e52618 | `10.1371/journal.pone.0052618` | `04` |
 | Durandau, G., Farina, D., Asín-Prieto, G., Dimbwadyo-Terrer, I., Lerma-Lara, S., Pons, J. L., Moreno, J. C., & Sartori, M. | 2019 | *Voluntary control of wearable robotic exoskeletons by patients with paresis via neuromechanical modeling*, JNER | `10.1186/s12984-019-0559-z` | `04` |
 
 ## 5. 강화학습(Sim-to-Real), AMP 및 Human-in-the-Loop 최적화

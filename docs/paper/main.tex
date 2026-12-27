@@ -1,0 +1,722 @@
+\documentclass[10pt]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+
+\usepackage{arxiv}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\graphicspath{{../../assets/}}
+
+% Custom colors for diagrams and badges
+\definecolor{domA}{HTML}{0284C7}
+\definecolor{domB}{HTML}{0F766E}
+\definecolor{domC}{HTML}{B45309}
+\definecolor{domD}{HTML}{7C3AED}
+\definecolor{domE}{HTML}{BE123C}
+\definecolor{orchCol}{HTML}{1E293B}
+\definecolor{softBG}{HTML}{F8FAFC}
+
+% Compact table column helper
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{Gait Robotics Full-Stack Suite: A Safety-Enforced, Cross-Agent 28-Skill Architecture for End-to-End Co-Design, Musculoskeletal Co-Simulation, Personalization, and Regulatory Pre-Verification of Wearable Gait Robots}
+\shorttitle{Gait Robotics Full-Stack Suite: Cross-Agent 28-Skill Co-Design Architecture}
+
+\author{
+  Jaichang Park (\texttt{JAICHANGPARK}) \\
+  Independent Researcher \\
+  \texttt{aristojeff@gmail.com} \\
+  \url{https://github.com/JAICHANGPARK/gait-robotics-skills}
+}
+
+\date{December 27, 2026 \quad (Suite Version \texttt{v1.48.0})}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Developing wearable gait-rehabilitation exoskeletons and lightweight daily walking-assistance robots requires tight coupling across biomechanics, real-time control, mechanical CAD/fatigue, power electronics, printed circuit board (PCB) layout, embedded firmware, wireless RF/EMC compliance, musculoskeletal physics simulation, user personalization, per-board thermal safety, and medical-device regulatory engineering. Existing engineering workflows fragment these disciplines across incompatible tools, while unconstrained large language model (LLM) agents risk hallucinating unsafe torques, invalid part numbers, or non-compliant hardware margins. We present the \textbf{Gait Robotics Full-Stack Suite} (\texttt{v1.48.0}), an open-source, cross-agent 28-skill plugin architecture compatible with Google Antigravity, Claude Code, and OpenAI Codex. Built on a reproducible \texttt{uv}-managed Python~3.12 runtime with zero external dependencies for its core library (194 Python files, 74,912 lines of code, 114 executable scripts, 95 reference specifications, and 525 Python \texttt{def test\_} unit tests across 81 test files plus 6 TypeScript tests), the suite organizes 28 modular skills into five engineering domains (A--E) governed by 13 hard safety invariants derived from IEC~80601-2-78, IEC~60601-1, IEC~62304, ISO~14971, ISO~13482, and IPC-2221. A master orchestrator propagates a SHA-256-indexed single source of truth (SSOT) manifest across domains, executes 10 cross-domain consistency gates, runs an ASME~V\&V~40-2018 16-corner ($2^4$) worst-case tolerance and aging sweep, and generates hardware-in-the-loop (HIL) residual protocols alongside CycloneDX~1.5 SBOMs and IEC~62304 configuration-management dossiers. We evaluate the suite on two contrasting flagship platforms: \textbf{EXO-12DOF} (a 35.30\,kg, 12-DOF clinical exoskeleton rated for 100\,kg complete spinal cord injury patients; 1,993 parts, 17 PCBs, 21/21 orchestration stages in 13.37\,s, 16/16 ASME corners, and 103 SHA-256 artifacts) and \textbf{GaitLite-W1} (a sub-3\,kg daily hip-assistance wearable; 2.44\,kg honest Rev~6.0 mass / 1,922.2\,g Rev~2.0 core BOM, 23/23 stages in 12.90\,s, 16/16 corners, and 104 SHA-256 artifacts). Across 500\,Hz MuJoCo rigid-body and clothed 80-muscle MyoSuite/MyoLegs co-simulations, the closed-loop workflow surfaces and eliminates concrete physical defects---including EU~41 ZMP toe-edge tipping, 151.5\% SVPWM winding saturation at 135.30\,kg total load, 38.3\,kPa ulcer-risk cuff pressure (cut to 24.5\,kPa via $\pm$15\,mm polycentric knee ICR sliders), 48.3\,$^\circ$C passive skin overheating (reduced to 29.6\,$^\circ$C via forced-air ducting), and PCB/BOM faults---while rigorously demarcating the boundary between digital pre-verification and mandatory accredited physical certification.
+\end{abstract}
+
+\keywords{Wearable Robotics \and Lower-Limb Exoskeletons \and Agentic Co-Design \and Model-Based Systems Engineering \and Musculoskeletal Co-Simulation \and ASME V\&V 40 \and IEC 80601-2-78 \and IEC 62304}
+
+% ============================================================================
+% SECTION 1: INTRODUCTION
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Lower-limb wearable robots span two markedly different engineering regimes: (i) high-torque, weight-bearing \emph{clinical rehabilitation exoskeletons} supporting complete spinal cord injury (SCI, AIS~A/B) patients with zero voluntary lower-limb torque \cite{miller2016clinical,choi2017walkon,harib2018hzd}, and (ii) ultra-lightweight ($<3$\,kg), non-weight-bearing \emph{daily walking-assistance wearables} targeting stroke survivors, older adults, patients with Parkinson's disease experiencing freezing of gait (FOG), and children with cerebral palsy crouch gait \cite{mehrholz2020stroke,lerner2017crouch,kim2024parkinsons,perera2006mcid}. Although landmark research over the past decade has achieved dramatic metabolic cost reductions---from 7.2\% with unpowered springs \cite{collins2015unpowered} to 24.3\% with experiment-free simulation-trained reinforcement learning (RL) \cite{luo2024rl}---translating these advances into safe, manufacturable, and certifiable hardware remains a daunting multidisciplinary bottleneck.
+
+In conventional practice, biomechanics modeling, trajectory optimization, zero-heap embedded C++20/C99 code generation, mechanical CAD and cyclic fatigue checks, motor-drive PCB design, wire-harness fire-coordination audits, BLE/Wi-Fi RF certification, musculoskeletal physical human--robot interaction (pHRI) simulation, and medical software lifecycle documentation (IEC~62304) live in disconnected silos \cite{iec80601_2_78,iec62304,iso14971,iso13482}. A small change in one domain propagates nonlinearly across all others: shrinking a patient's foot length from 290\,mm to 265\,mm (EU~41) shifts the zero-moment point (ZMP) toe-edge margin into instability; increasing hip gear ratio to satisfy 100\,kg sit-to-stand torque triggers knee back-EMF saturation and space-vector PWM (SVPWM) overmodulation; removing passive thermal margins pushes applied-part skin temperatures above the 41\,$^\circ$C insensate-skin threshold mandated by IEC~60601-1 \cite{iec60601_1}.
+
+Recent agentic AI systems combine LLM reasoning with external tools and code synthesis \cite{yao2023react,schick2023toolformer,liang2023cap,wu2023autogen,ma2024eureka}. Yet applying unconstrained general-purpose coding agents directly to medical wearable robotics introduces severe failure modes: ungrounded torque commands bypassing hard safety envelopes, fabricated component datasheets or DOIs, magic-literal dimensions that drift between CAD and control software, unverified PCB layouts missing creepage/clearance slots, and confusion between research simulation passes and clinical certification.
+
+To address this gap, we introduce the \textbf{Gait Robotics Full-Stack Suite} (\texttt{v1.48.0}), a cross-agent plugin architecture that embeds peer-reviewed physics models, deterministic Python standard-library verifiers, and regulatory safety invariants directly into modular agent skills. The suite runs identically across Google Antigravity, Claude Code, and OpenAI Codex, with a \texttt{uv}-managed Python~3.12 runtime whose core analytical, code-generation, and auditing tools have \emph{zero} third-party dependencies, isolating heavy optional solvers (MuJoCo, MyoSuite, Build123d/OpenCASCADE, KiCad~10, Kelvin, and OpenEMS) at explicit execution boundaries.
+
+\paragraph{Contributions.} The primary contributions of this paper are:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Cross-Agent 28-Skill Full-Stack Architecture (Section~\ref{sec:arch}):} A five-domain (A--E) modular skill taxonomy spanning control/AI/personalization, mechanical CAD/manufacturing, PCB/electrical/thermal, firmware/RF/EMC, and simulation/regulatory/orchestration, governed by 13 machine-auditable global safety invariants (\texttt{rules/AGENTS.md}) and backed by 194 Python files (74,912 LOC), 114 executable scripts, 95 reference specifications, and 525 Python \texttt{def test\_} unit tests plus 6 TypeScript tests.
+  \item \textbf{Unified Multi-Physics, Control Software \& Clinical Formulation (Section~\ref{sec:physics}):} Cohesive codification of a 4-tier real-time control/safety software stack (CTC, Tustin DOB, RK4 ESO, HZD B\'ezier, 2nd-order Ames HOCBF, AAN forgetting-factor, ROS~2, zero-heap C99/C++20), 3D-LIPM/VHIP/ICP/ZMP-MPC balance control, 5-DOF hybrid heel-strike impact dynamics, Joseph-form EKF/DARE LQR, Maxwell/Bertotti/Kolar/Harnefors motor-driver physics, per-board NTC/\texttt{TMP117}/\texttt{TMP1075} thermal interlocks, IEC~60601-1/FCC~KDB~447498 RF-EMC bounds, anatomical 18-/80-muscle soft-tissue pHRI dynamics, and safe HiLO personalization with locked-weight RMA grounded in 92 registry-verified references (79 papers/books/preprints and 13 standards; 100\% Crossref/DataCite HTTP~200 verified).
+  \item \textbf{SSOT Orchestration, ASME~V\&V~40 Uncertainty \& Regulatory Pre-Verification (Section~\ref{sec:ssot}):} A single-command master orchestrator that generates a SHA-256-verified \texttt{robot\_ssot\_manifest.json}, enforces 10 cross-domain consistency gates, evaluates a $2^4=16$-corner ASME~V\&V~40-2018 worst-case tolerance and aging sweep, emits HIL dynamometer residual protocols, and produces IEC~62304 Clauses~5--9 dossiers with CycloneDX~1.5 SBOMs and 12-gate/16-gate compliance audits.
+  \item \textbf{Dual Flagship Case Studies \& Empirical Defect Discovery (Sections~\ref{sec:results}--\ref{sec:lessons}):} End-to-end verification on \textbf{EXO-12DOF} (100\,kg complete SCI clinical exoskeleton) and \textbf{GaitLite-W1} (sub-3\,kg daily hip wearable), including 500\,Hz MuJoCo 4-disorder Before/After tests, clothed 80-muscle MyoSuite/MyoLegs 16-gate co-simulation, 2D conjugate heat transfer (CHT) cooling analysis, and 12 concrete cross-domain defects caught and converted into permanent regression gates.
+\end{enumerate}
+
+% ============================================================================
+% SECTION 2: RELATED WORK
+% ============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Clinical Rehabilitation Exoskeletons and Daily Assistive Wearables}
+Clinical evidence for powered exoskeletons has grown substantially across neurological populations. Meta-analytic review by Miller et al.~\cite{miller2016clinical} demonstrated that 76\% of trained SCI participants could ambulate without physical assistance following powered exoskeleton training (with 4.4\% fall and 3.4\% fracture incidence rates), underscoring the necessity of rigorous structural and fall-arrest engineering. In stroke rehabilitation, the Cochrane review by Mehrholz et al.~\cite{mehrholz2020stroke} confirmed improved independent walking outcomes when electromechanical-assisted gait training augments conventional physiotherapy. For pediatric cerebral palsy crouch gait, Lerner et al.~\cite{lerner2017crouch} showed that robotic knee-extension assistance significantly improves posture in 6 of 7 participants (mean peak improvement $\sim$13$^\circ$). More recently, Kim et al.~\cite{kim2024parkinsons} averted Parkinsonian freezing of gait using soft robotic hip apparel (reducing indoor freezing duration from $39\pm16\%$ to 0\% and extending walking distance by 55\%). For geriatric populations, Perera et al.~\cite{perera2006mcid} established gait-speed minimal clinically important differences (MCIDs) of 0.05\,m/s (small meaningful) and 0.10\,m/s (substantial), providing quantitative clinical validation thresholds.
+
+Parallel biomechanical work has quantified the energetic trade-offs of wearable mass and soft-tissue interfaces. Browning et al.~\cite{browning2007distal,browning2007obesity} established that distal leg mass penalizes metabolic cost far more steeply than proximal mass, while obesity alters lower-limb loading. Mooney et al.~\cite{mooney2014af,mooney2014ankle} formulated the \emph{Augmentation Factor} (AF) linking net metabolic savings to positive mechanical power minus mass penalties. Asbeck et al.~\cite{asbeck2013exosuit,asbeck2015exosuit} and Sawicki et al.~\cite{sawicki2020economy} synthesized design principles for lightweight soft exosuits, while Yandell et al.~\cite{yandell2017interface} revealed that soft-tissue and textile compliance absorbs substantial actuator work. Similarly, N{\"a}f et al.~\cite{naf2019misalignment} and Schiele and van der Helm~\cite{schiele2006ergonomics} categorized kinematic misalignment compensation mechanisms that reduce parasitic shear forces and skin ulceration risk. Driven by these insights, landmark metabolic-reduction studies progressed from unpowered ankle clutches ($-7.2\%$) \cite{collins2015unpowered}, tethered human-in-the-loop (HiLO) CMA-ES optimization ($-24.2\%$) \cite{zhang2017hilo}, Bayesian HiLO hip exosuits \cite{ding2018bayesian}, portable walk-to-run hip exosuits ($-9.3\%$ walking, $-4.0\%$ running) \cite{kim2019hip}, and real-world personalized ankle assistance ($-17\%$) \cite{slade2022personalizing}, to experiment-free Sim-to-Real RL hip assistance ($-24.3\%$ walking, $-13.1\%$ running, $-15.4\%$ stair climbing) \cite{luo2024rl}.
+
+For complete SCI anthropometry and structural sizing, cohort studies demonstrate marked lower-limb muscle atrophy and elevated adiposity relative to able-bodied adults~\cite{spungen2003bodycomp,gorgey2007atrophy}, prompting lowered SCI-specific BMI obesity thresholds ($\ge 22$\,kg/m$^2$ overweight, $\ge 25$\,kg/m$^2$ obese)~\cite{laughton2009bmi}. These findings directly motivate full body-weight support (100\,kg patient rating, consistent with commercial FDA-cleared devices), ISO~10535 overhead harness D-rings~\cite{iso10535}, and Winter's anthropometric segment proportions~\cite{winter2009biomechanics} paired with Perry and Burnfield's Rancho 8-phase gait taxonomy~\cite{perry2010gait}.
+
+\subsection{Hierarchical Gait Control, Actuation Physics, and Musculoskeletal Simulation}
+Tucker et al.~\cite{tucker2015review} organized active lower-limb prosthetic and orthotic control into a three-tier hierarchy: high-level intent/terrain recognition, mid-level phase and trajectory generation, and low-level actuation control. At the perception layer, orientation estimation leverages gradient-descent IMU/MARG filters~\cite{madgwick2011imu}, zero-velocity updates (ZUPTs) for drift-bounded foot-mounted odometry~\cite{foxlin2005pedestrian,skog2010zupt}, adaptive frequency oscillators (AFOs) for human--robot synchrony~\cite{ronsse2011oscillators,qian2022oscillators}, and perturbation-robust holonomic phase variables~\cite{villarreal2017phase,villarreal2017unified}. For balance and complete-paralysis ambulation, foundational bipedal frameworks include ZMP preview control~\cite{kajita2003preview}, capture point / instantaneous capture point (ICP) push recovery~\cite{pratt2006capture}, extrapolated center of mass (XcoM) dynamic stability~\cite{hof2005stability}, linear MPC~\cite{wieber2006mpc}, and hybrid zero dynamics (HZD) virtual constraints demonstrated on hands-free paraplegic exoskeletons~\cite{westervelt2003hzd,harib2018hzd} alongside platforms such as the WalkON Suit~\cite{choi2017walkon,choi2022walkon}.
+
+For incomplete paralysis and cooperative pHRI, interaction frameworks build upon impedance control~\cite{hogan1985impedance}, disturbance observers (DOBs)~\cite{ohnishi1996dob}, active disturbance rejection control / extended state observers (ADRC/ESO)~\cite{han2009adrc}, assist-as-needed (AAN) forgetting-factor adaptation~\cite{emken2007aan}, and virtual-gain shaping~\cite{kong2009virtual}. Voluntary intent decoding utilizes sEMG-driven Hill-type neuromusculoskeletal models~\cite{sartori2012emg,durandau2019voluntary}, while localized muscle fatigue is tracked via sEMG median frequency shift~\cite{deluca1984fatigue}. Perturbation and pathology handling incorporates trip-recovery elevating/lowering strategies~\cite{eng1994trip}, spastic clonus reflex instability modeling~\cite{hidler1999clonus}, Robinson symmetry indices~\cite{robinson1987symmetry}, and adversarial motion priors (AMP) for natural RL gait~\cite{peng2021amp}. Hard safety invariance is enforced via control barrier functions (CBFs/HOCBFs)~\cite{ames2019cbf}. Next-generation hybrid neuro-rehabilitation also motivates modularity for epidural electrical stimulation (EES)~\cite{wagner2018ees} and wireless brain--spine interfaces (BSIs)~\cite{lorach2023bsi}.
+
+At the hardware layer, actuation spans series elastic actuators (SEAs)~\cite{pratt1995sea,kong2009sea,kong2012compact} and proprioceptive quasi-direct-drive (QDD) actuators inspired by MIT Cheetah design principles~\cite{seok2015cheetah,wensing2017qdd,yu2020qdd}. Electrical and motor-drive sizing relies on Bertotti iron-loss decomposition~\cite{bertotti1988losses}, Kolar and Round DC-link capacitor RMS current analytics~\cite{kolar2006dclink}, and Harnefors and Nee internal model control (IMC) current-loop tuning~\cite{harnefors1998imc}. For realistic \emph{in silico} pHRI verification, rigid-body contact engines such as MuJoCo~\cite{todorov2012mujoco} pair with anatomically detailed Hill-type musculoskeletal models from Rajagopal et al.~\cite{rajagopal2016fullbody}, passive elastic joint-moment characterizations by Riener and Edrich~\cite{riener1999passive}, and contact-rich musculoskeletal suites such as MyoSuite~\cite{caggiano2022myosuite}.
+
+\subsection{Agentic AI, Tool Use, and Engineering Code Generation}
+Recent advances demonstrate that LLMs gain substantial reliability when coupled to structured reasoning loops, external tools, and executable environments. ReAct~\cite{yao2023react} interleaves verbal reasoning with grounded actions; Toolformer~\cite{schick2023toolformer} trains models to invoke calculators, search, and APIs autonomously; Code as Policies~\cite{liang2023cap} synthesizes hierarchical Python robot policies; AutoGen~\cite{wu2023autogen} orchestrates multi-agent conversations; and Eureka~\cite{ma2024eureka} uses coding LLMs for evolutionary RL reward design in simulation. However, general-purpose agent frameworks lack domain-specific physical safety invariants, cross-domain SSOT parameter locking, automated medical software configuration management (IEC~62304 / IEEE~828), and formal computational credibility frameworks (ASME~V\&V~40-2018 / NASA-STD-7009A)~\cite{ieee828,asme_vv40,nasa7009a}. Our work bridges this divide by packaging executable physics models, deterministic safety gates, and regulatory traceability inside a portable, cross-agent 28-skill plugin suite. Table~\ref{tab:positioning} positions the proposed architecture relative to prior paradigms.
+
+\begin{table}[t]
+\centering
+\caption{Qualitative positioning of \texttt{gait-robotics-skills} against existing engineering and agentic robotics paradigms (\checkmark = native, $\triangle$ = partial/manual, --- = absent).}
+\label{tab:positioning}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}L{3.7cm} C{1.55cm} C{1.45cm} C{1.55cm} C{1.45cm} C{1.45cm} C{1.45cm} C{1.55cm}@{}}
+\toprule
+\textbf{Paradigm / Framework} & \textbf{Cross-Dom.\ SSOT} & \textbf{Safety Invariants} & \textbf{Zero-Dep Verifiers} & \textbf{Musculo.\ pHRI} & \textbf{ASME V\&V\,40} & \textbf{IEC~62304 / SBOM} & \textbf{Multi-Agent Plugin} \\
+\midrule
+Unconstrained Coding LLMs & --- & --- & --- & --- & --- & --- & $\triangle$ \\
+Isolated Sim/CAD/EDA Suites & --- & $\triangle$ & --- & \checkmark & $\triangle$ & --- & --- \\
+Code-Gen Agents~\cite{liang2023cap,ma2024eureka} & --- & $\triangle$ & --- & --- & --- & --- & $\triangle$ \\
+\textbf{Gait Robotics Suite (\texttt{v1.48.0})} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ============================================================================
+% SECTION 3: SYSTEM ARCHITECTURE & CROSS-AGENT 27-SKILL FRAMEWORK
+% ============================================================================
+\section{System Architecture and Cross-Agent 28-Skill Framework}
+\label{sec:arch}
+
+\subsection{Cross-Agent Packaging and Pure-Stdlib Reproducible Execution}
+The \texttt{gait-robotics-skills} repository (\texttt{v1.48.0}) maintains a single flat physical directory layout (\texttt{skills/<skill-id>/SKILL.md}) for 100\% loader compatibility across three agent ecosystems while presenting a logical five-domain taxonomy (Groups~A--E). Synchronized version manifests are shipped for Google Antigravity (\texttt{plugin.json}), Claude Code (\texttt{.claude-plugin/plugin.json} and \texttt{marketplace.json}), OpenAI Codex (\texttt{.codex-plugin/plugin.json} and \texttt{.agents/plugins/marketplace.json}), and Python packaging (\texttt{pyproject.toml} and \texttt{.python-version} pinned to Python~3.12).
+
+A core architectural decision is \textbf{pure standard-library isolation}: all core scripts across the 28 skills declare \texttt{dependencies = []} in \texttt{pyproject.toml} and are invoked deterministically via \texttt{uv run python}. Heavy domain solvers---such as MuJoCo~\cite{todorov2012mujoco}, MyoSuite~\cite{caggiano2022myosuite}, Build123d/OpenCASCADE, KiCad~10, Kelvin, OpenFOAM, and openEMS---are confined to optional extras (\texttt{sim}, \texttt{cad}, \texttt{rf}) or isolated \texttt{uv} virtual environments. Across the suite, this yields \textbf{194 Python files} (\textbf{74,912 LOC}), \textbf{114 executable scripts} (113 Python + 1 TypeScript bridge), \textbf{95 skill reference documents}, \textbf{23 deep-research guides} (\texttt{docs/01}--\texttt{docs/23}), and \textbf{525 Python \texttt{def test\_} unit tests} (across 81 Python test modules; \texttt{v1.47.0} baseline 517/517 passed in 144.71\,s, plus 21/21 thermal tests in 6.66\,s under \texttt{v1.48.0}) plus \textbf{6 TypeScript tests}.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=5mm and 5.5mm,
+  font=\sffamily\footnotesize,
+  box/.style={rectangle, rounded corners=3pt, draw=#1!85!black, fill=#1!8, line width=0.9pt, minimum height=14.5mm, text width=28.5mm, align=center, inner sep=3.5pt},
+  ssot/.style={rectangle, rounded corners=4pt, draw=orchCol, fill=orchCol!92, text=white, line width=1.1pt, minimum height=10mm, text width=155mm, align=center, inner sep=4pt},
+  gate/.style={rectangle, rounded corners=3pt, draw=orchCol!80, fill=softBG, line width=0.9pt, minimum height=10.5mm, text width=49mm, align=center, inner sep=3pt},
+  arr/.style={-{Stealth[length=2.4mm,width=1.8mm]}, line width=0.85pt, draw=orchCol!80}
+]
+
+% Top SSOT banner
+\node[ssot] (ssot) {\textbf{Skill \#27: \texttt{gait-robot-master-orchestrator}} --- Single Source of Truth (\texttt{robot\_ssot\_manifest.json}, SHA-256) \\ Winter (2009) Anthropometry $\cdot$ Gear Ratios $\cdot$ Bus Voltage (48\,V / 21.6\,V) $\cdot$ Thermal Limits ($T_{\text{skin}} \le 41^\circ$C) $\cdot$ Safety Class (IEC 62304)};
+
+% Five Domains
+\node[box=domA, below=7mm of ssot, xshift=-66mm] (A) {\textbf{\color{domA}Group A (7 Skills)}\\[1.5pt]Control, FSM, ROS~2\\Vision, RL, LLM, HiLO\\{\scriptsize Zero-Heap C++20/C99}};
+\node[box=domB, right=of A] (B) {\textbf{\color{domB}Group B (7 Skills)}\\[1.5pt]CAD, Fatigue, Belts\\Bearings, ISO~128/13485\\{\scriptsize B-Rep STEP / eBOM}};
+\node[box=domC, right=of B] (C) {\textbf{\color{domC}Group C (4 Skills)}\\[1.5pt]17-PCB, BMS, Harness\\Comm SI, CHT Thermal\\{\scriptsize PrimePCB 20-Gate}};
+\node[box=domD, right=of C] (D) {\textbf{\color{domD}Group D (4 Skills)}\\[1.5pt]FOC FW, nRF/ESP32\\BLE~6.0, 5-Nation EMC\\{\scriptsize SAR / openEMS}};
+\node[box=domE, right=of D] (E) {\textbf{\color{domE}Group E (6 Skills)}\\[1.5pt]MuJoCo/MyoSuite, V\&V\\MFDS/FDA/EU MDR\\{\scriptsize IEC 62304 CM / SBOM}};
+
+% Arrows from SSOT down to groups
+\foreach \n in {A,B,C,D,E} {
+  \draw[arr] ([xshift=0mm]ssot.south -| \n.north) -- (\n.north);
+}
+
+% Inter-domain flow arrows
+\draw[arr, domA] (A.east) -- (B.west);
+\draw[arr, domB] (B.east) -- (C.west);
+\draw[arr, domC] (C.east) -- (D.west);
+\draw[arr, domD] (D.east) -- (E.west);
+
+% Bottom Verification Layer
+\node[gate, below=12.5mm of B, xshift=-17mm] (G1) {\textbf{10 Cross-Domain Gates}\\[1pt]{\scriptsize BOM/PN, Bus Drop, Voltage, STO,}\\{\scriptsize Mass, Units, SHA-256 Integrity}};
+\node[gate, right=of G1] (G2) {\textbf{ASME V\&V 40-2018 ($2^4=16$)}\\[1pt]{\scriptsize Cu 105$^\circ$C $\cdot$ EOL ESR $\times1.25$}\\{\scriptsize Gear $\eta\times0.92$ $\cdot$ Mass $\times1.10$}};
+\node[gate, right=of G2] (G3) {\textbf{Human / Lab Boundary}\\[1pt]{\scriptsize HIL Residual ($\le$5\% RMSE, E-Stop $\le$5\,ms)}\\{\scriptsize 10$^6$ Fatigue $\cdot$ EMC $\cdot$ IRB $\cdot$ MFDS/FDA}};
+
+% Arrows down to gates
+\draw[arr] (A.south) |- ([yshift=2mm]G1.north) -- (G1.north);
+\draw[arr] (B.south) -- (B.south |- G1.north);
+\draw[arr] (C.south) -- (G2.north);
+\draw[arr] (D.south) -- (D.south |- G3.north);
+\draw[arr] (E.south) |- ([yshift=2mm]G3.north) -- (G3.north);
+
+% Background band for Safety Rules
+\begin{scope}[on background layer]
+  \node[rectangle, rounded corners=5pt, draw=domE!45, dashed, fill=softBG, inner sep=5.5pt, fit=(A)(B)(C)(D)(E)] (band) {};
+\end{scope}
+\node[anchor=north, fill=white, inner xsep=4pt, inner ysep=1.5pt, font=\sffamily\scriptsize\bfseries, text=domE!85!black] at ([yshift=-1.2mm]band.south) {Enforced by 13 Global Invariants (\texttt{rules/AGENTS.md}): SI/REP-103 $\cdot$ IEC~80601-2-78 $\cdot$ 2$\times$MOPP $\cdot$ Layer-0 HOCBF $\cdot$ \texttt{uv}-First};
+
+\end{tikzpicture}%
+}
+\caption{End-to-end architecture of the Gait Robotics Full-Stack Suite (\texttt{v1.48.0}, 28 skills). Skill~\#27 propagates a SHA-256-indexed SSOT manifest across five engineering domains (A--E), bounded by 13 global safety invariants and verified by 10 cross-domain consistency gates, a 16-corner ASME~V\&V~40-2018 uncertainty sweep, and explicit physical HIL/accredited-lab sign-off boundaries.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Five-Domain 28-Skill Catalog}
+Figure~\ref{fig:arch} illustrates the end-to-end data flow, and Table~\ref{tab:skills} summarizes all 28 skills, their script and unit-test counts, core engineering scope, and governing standards. Every skill ships a declarative \texttt{SKILL.md} manifest with YAML frontmatter, structured \texttt{references/} documentation, deterministic CLI/library scripts, and self-contained \texttt{unittest} suites.
+
+\begin{table}[!htbp]
+\centering
+\caption{Master catalog of the 28 full-stack skills in \texttt{gait-robotics-skills} (\texttt{v1.48.0}), organized into five logical engineering domains (A--E). Script counts cover executable modules (113 Python + 1 TypeScript); unit tests total 525 Python \texttt{def test\_} methods + 6 TypeScript tests.}
+\label{tab:skills}
+\fontsize{6.2}{7.3}\selectfont
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabularx}{\textwidth}{@{}c L{5.25cm} c c Y L{2.25cm}@{}}
+\toprule
+\textbf{Grp} & \textbf{Skill ID} & \textbf{Scr.} & \textbf{Test} & \textbf{Primary Engineering Scope} & \textbf{Key Standards / Models} \\
+\midrule
+\multirow{7}{*}{A}
+ & \texttt{gait-robotics-algorithms} & 14 & 77+6 & Phase est., EKF/LQR, odom., 15-state FSM, clonus, 12-DOF SCI & IEC 80601-2-78, LIPM \\
+ & \texttt{gait-robot-active-control-software} & 5 & 18 & 2-/3-DOF hybrid, SE(3) PoE, DOB/ESO, HZD, HOCBF, C++20/C99 & Winter, Ames HOCBF \\
+ & \texttt{gait-robot-ros2-integration} & 2 & 3 & ROS~2 Jazzy/Humble \texttt{ros2\_control}, CRC-16, anthropometry YAML & REP-103, PREEMPT\_RT \\
+ & \texttt{gait-robot-vision-perception} & 2 & 5 & RGB-D/ToF stair/ramp detection, privacy tilt, IMU/FSR fallback & IEC 80601-2-78, ISO 14971 \\
+ & \texttt{gait-robot-rl-sim2real} & 2 & 3 & Domain randomization, Layer-0 HOCBF shield, locked MLP export & AMP, IEC 80601-2-78 \\
+ & \texttt{gait-robot-ai-llm-integration} & 2 & 5 & 3-layer Edge AI/LLM isolation, guardrails, MCID SOAP reports & IEC 62304, IEC 81001-5-1 \\
+ & \texttt{gait-robot-user-personalization-hilo} & 1 & 10 & 3-min calib., Safe HiLO (GP-BO/CMA-ES), locked RMA, weaning & FDA PCCP, IEC 62304 \\
+\midrule
+\multirow{7}{*}{B}
+ & \texttt{gait-robot-design-blender} & 9 & 44 & QDD/SEA sizing, Blender CAD, PCB enclosure DFM, URDF/MJCF & ISO 13482, ISO 10535 \\
+ & \texttt{gait-robot-lightweight-daily-wearable} & 4 & 11 & $<3$\,kg hip/soft exosuit, Bowden Capstan, $<50$\,dBA UX, 5-mode & ISO 13482, Capstan \\
+ & \texttt{gait-robot-materials-and-components} & 3 & 14 & CFRP/Ti/Al fatigue ($10^7$), galvanic SCE, eGaN/Si, 6-file BOM & ISO 10993, UL 94 V-0 \\
+ & \texttt{gait-robot-bearings-motors-and-drivetrain} & 1 & 7 & THK RB/RU CRB ($L_{10}$, $2M/d_p$), COTS 8-gate compatibility & ISO 281, ISO 76 \\
+ & \texttt{gait-robot-opensource-cad-cae-web3d} & 1 & 6 & 12-repo CAD/CAE/Web3D integration, shaft-interference prop. & STEP AP214/AP242 \\
+ & \texttt{gait-robot-technical-drawings} & 7 & 16 & Real OCCT B-Rep ISO~128 / JIS~B~0001 HLR \& hatched sections & ISO 128, 5457, 7200 \\
+ & \texttt{gait-robot-assembly-guide} & 4 & 15 & BOM-linked WI, Kahn DAG, torque/Loctite, Poka-Yoke, EOL QC & ISO 13485, ANSI/ESD \\
+\midrule
+\multirow{4}{*}{C}
+ & \texttt{gait-robot-pcb-hardware-design} & 15 & 72 & 17-PCB (8L/6L/4L/2L), A* routing, KiCad~10, PrimePCB 20-gate & IPC-2221, 2$\times$MOPP \\
+ & \texttt{gait-robot-electrical-system-harness} & 7 & 25 & Battery S$\times$P, BMS, power tree, 3D cable map, $I^2t$, E-Stop/STO & IEC 62133-2, IP54 \\
+ & \texttt{gait-robot-comm-bus-signal-integrity} & 1 & 8 & I$^2$C/SPI limits vs.\ RS-422/BiSS-C/CAN-FD 5\,Mbps/EtherCAT SI & CAN-FD, EtherCAT \\
+ & \texttt{gait-robot-thermal-stress-testing} & 3 & 21 & 6-scenario Cauer RC, 2D CHT CFD, NTC/TMP117/1075 CAN-FD (\texttt{docs/23}) & IEC 60601-1 (41/43$^\circ$C) \\
+\midrule
+\multirow{4}{*}{D}
+ & \texttt{gait-robot-electronics-firmware} & 7 & 32 & 20--40\,kHz FOC, C99 SVPWM/STO, 2-tier bus, 12-encoder linter & IMC FOC, BiSS-C \\
+ & \texttt{gait-robot-esp32-nrf-firmware} & 2 & 18 & nRF54L15 (Zephyr/MCUboot), ESP32-C5/S3, 56-UUID GATT/OTA & Bluetooth 6.0/6.2 \\
+ & \texttt{gait-robot-wireless-ble-mobile-control} & 2 & 14 & 50\,$\Omega$ CPWG, B7 RF cert circuit, openEMS/Palace/skrf 6-file & FCC 15.247, KS X 3126 \\
+ & \texttt{gait-robot-emc-kc-certification} & 1 & 11 & 5-nation KC/FCC/CE/TELEC/SRRC, modular/SAR, KiCad RF audit & KDB 447498, EN 62479 \\
+\midrule
+\multirow{6}{*}{E}
+ & \texttt{gait-robot-interactive-simulator} & 5 & 37 & HTML5 60\,FPS, MuJoCo 500\,Hz, 18- \& 80-muscle MyoSuite twin & Rajagopal, Riener \\
+ & \texttt{gait-robot-3d-engineering-builds} & 5 & 22 & 13-panel WebGL twin, 6 cutaway explainers, quote/visual QA & WebGL 1.0 offline \\
+ & \texttt{gait-robot-validation-regulatory} & 2 & 4 & HIL bench, fault injection, ISO~14971 FMEA, Perera MCID stats & ISO 14971, ISO 14155 \\
+ & \texttt{gait-robot-medical-certification} & 2 & 7 & MFDS / FDA 510(k) \texttt{PHL} / EU MDR pathways \& 16-gate gap audit & 21 CFR 890.3480, MDR \\
+ & \texttt{gait-robot-iec62304-sw-lifecycle-cm} & 2 & 10 & IEC 62304 \S5--9, IEEE 828 SCMP, CycloneDX 1.5, 12-gate audit & FDA 2023, MDCG 2019-11 \\
+ & \texttt{gait-robot-master-orchestrator} & 3 & 10 & SSOT SHA-256 pipeline, ASME V\&V 40 $2^4$, HIL residuals, CI gate & ASME V\&V 40, NASA \\
+\midrule
+\textbf{All} & \textbf{28 Full-Stack Skills (A--E)} & \textbf{114} & \textbf{525+6} & \textbf{End-to-End SW $\to$ CAD $\to$ PCB/Elec $\to$ FW/RF $\to$ Sim/Reg} & \textbf{40+ Standards} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Thirteen Global Safety and Co-Design Invariants}
+To prevent unsafe outputs across multi-agent invocations, \texttt{rules/AGENTS.md} enforces 13 non-negotiable invariants whenever the plugin is active:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{SI Units \& REP-103 Coordinates:} Strict SI (\texttt{m, kg, s, rad, Nm, A, V, W}) internally; right-handed Z-up (\texttt{+X} forward, \texttt{+Y} left, \texttt{+Z} up) with explicit hanging-leg sign convention (hip flexion $-Y$, knee flexion $+Y$, ankle dorsiflexion $-Y$).
+  \item \textbf{IEC~80601-2-78 Safety Envelope~\cite{iec80601_2_78}:} No raw controller or RL output reaches actuators directly; every command passes peak-torque clamp, slew-rate limit ($d\tau/dt$), dual virtual ROM + mechanical hard stops, overspeed damping, and $<5$--$10$\,ms watchdog. Complete SCI defaults to posture-locking damping; incomplete/daily wearables default to compliant release.
+  \item \textbf{Blender MCP Safety:} Prohibits factory-reset calls that drop active MCP sessions; requires scale application and multi-view visual QA before mesh export.
+  \item \textbf{Physical Validity \& Evidence Integrity:} Enforces positive principal inertia moments and triangle inequalities, zero fabricated DOIs/PMIDs, and explicit non-certified research/prototyping disclaimers.
+  \item \textbf{PCB \& Motor-Driver Safety~\cite{ipc2221,iec60601_1}:} Hardware Safe Torque Off (STO) independent of MCU firmware, $V_{DS} \ge 1.5 V_{\text{clamp}}$, 4-wire Kelvin shunts ($\ge 2\times$ wattage derating), 100--300\,ns dead-time, IPC-2221 $\Delta T \le 20^\circ$C, and 2$\times$MOPP isolation slots for patient-contact boards.
+  \item \textbf{Electrical Harness, Battery \& Fire Prevention:} IEC~62133-2 packs with Smart BMS and main fuse ($\le 5$\,cm from $+$ terminal), branch $I^2t$/eFuse coordination, DC-link pre-charge ($\le 10$\,A, $\le 500$\,ms), keyed connectors, AC-charger motion interlock, dual-NC E-Stop$\to$STO, hot voltage drop $\le 3\%$ ($\le 2.5\%$ target), UL~3135/PUR flex wire (no 80$^\circ$C PVC, $\ge 8\times$OD bend radius), 3-zone EMI segregation, and IP42--IP54 sealing.
+  \item \textbf{3-Layer AI/LLM Supervisory Isolation:} LLMs operate solely in Layer~2 via schema-validated JSON tool calls with deterministic delta/permission/prompt-injection guardrails; Layer~0 deterministic walking remains fail-independent if Layer~2 disconnects.
+  \item \textbf{Onboard Vision Safety \& Privacy-by-Design:} RGB-D/ToF runs strictly in Layer~1 (15--30\,Hz) with confidence $\ge 0.80$, $\ge 3$-frame hysteresis, $>200$\,ms IMU/FSR fallback, downward pitch ($-30^\circ$ to $-45^\circ$), and in-RAM local processing.
+  \item \textbf{Safe Sim-to-Real RL Shielding:} Frozen, locked weights with zero heap allocation running in Layer~1 (50--200\,Hz) wrapped inside Layer~0 (1\,kHz) Ames HOCBF, \texttt{NaN/Inf} guards, and $\le 15$\,ms inference watchdog.
+  \item \textbf{Medical Certification Gap Boundaries~\cite{fda2023sw,eumdr2017}:} Mandatory 16-gate pre-market audit covering MFDS, FDA~510(k) \texttt{PHL} / Section~524B SBOM, and EU~MDR, enforcing $T_{\text{skin}} \le 41^\circ$C steady-state at 35$^\circ$C ambient, ISO~10993 biocompatibility, $10^6$-cycle fatigue, and $<30$\,s manual egress.
+  \item \textbf{Structural Fatigue \& Galvanic Isolation:} Prohibits load-bearing FDM plastics (PLA/ABS); mandates $SF_{\text{static}} \ge 2.5$, $10^7$-cycle Modified Goodman $SF_{\text{fatigue}} \ge 1.5$ ($K_f \ge 1.8$), and GFRP/Ti barriers between bare CFRP ($+0.25$\,V~SCE) and Aluminum ($-0.75$\,V~SCE).
+  \item \textbf{\texttt{uv}-First Python Execution:} Anchors all scripts and tests to root \texttt{.python-version} (3.12) and \texttt{pyproject.toml} with pure-stdlib core isolation.
+  \item \textbf{SSOT Orchestration, ASME~V\&V~40 \& HIL Boundary~\cite{asme_vv40,nasa7009a}:} Mandates \texttt{robot\_ssot\_manifest.json} SHA-256 checksums, $2^4=16$-corner worst-case sweep, HIL protocol emission, and human sign-off before claiming physical readiness.
+\end{enumerate}
+
+% ============================================================================
+% SECTION 4: MULTI-PHYSICS & ALGORITHMIC FOUNDATIONS
+% ============================================================================
+\section{Multi-Physics, Control Software, and Algorithmic Foundations}
+\label{sec:physics}
+
+Every executable script implements closed-form analytical equations or validated dynamical formulations from the peer-reviewed literature rather than ad-hoc heuristics. Figure~\ref{fig:ctrlstack} depicts the four-tier real-time software and control stack isolating non-deterministic AI/perception modules from deterministic 1\,kHz safety loops and 20--40\,kHz actuator drives.
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  tier/.style={rectangle, rounded corners=3.5pt, draw=#1!85!black, fill=#1!7, line width=0.95pt, minimum height=11.5mm, text width=155mm, align=left, inner xsep=7pt, inner ysep=4pt},
+  arr/.style={-{Stealth[length=2.3mm,width=1.8mm]}, line width=0.9pt, draw=orchCol!85}
+]
+\node[tier=domD] (L2) {\textbf{\color{domD}Layer 2 --- Supervisory, Vision \& Personalization (1--30\,Hz)} \hfill {\scriptsize\texttt{fail-independent}}\\
+  Edge LLM JSON Guardrail (delta/permission/injection checks) $\cdot$ RGB-D/ToF Terrain (pitch $-30^\circ$ to $-45^\circ$, $>200$\,ms IMU/FSR fallback) $\cdot$ Safe HiLO (\texttt{GP-BO}/\texttt{CMA-ES}, \texttt{SAFETY\_ROLLBACK}) $\cdot$ BLE~6.0/6.2 App Firewall (56 UUIDs, zero direct torque path)};
+
+\node[tier=domA, below=4.5mm of L2] (L1) {\textbf{\color{domA}Layer 1 --- State Estimation, Clinical FSM \& Locked AI (50--200\,Hz)} \hfill {\scriptsize\texttt{ROS~2 / Edge}}\\
+  Madgwick MARG / Joseph-form EKF (Mahalanobis gate) $\cdot$ AFO / Holonomic Phase / FK+ZUPT Odometry $\cdot$ 15-State Master FSM (walk, turn, backward, stairs, \texttt{ELEVATING}/\texttt{LOWERING} trip, fall recovery) $\cdot$ Locked-Weight RL/RMA (SHA-256 frozen MLP, $\le 15$\,ms watchdog)};
+
+\node[tier=domB, below=4.5mm of L1] (L0) {\textbf{\color{domB}Layer 0 --- Deterministic Safety \& Control Loop (1\,kHz)} \hfill {\scriptsize\texttt{PREEMPT\_RT / Zero-Heap C99$\cdot$C++20}}\\
+  2-/3-DOF Lagrangian CTC ($M\!+\!N^2J_m$, $J_c^\top F_{\text{GRF}}$) $\cdot$ Tustin DOB / RK4 3rd-Order ESO $\cdot$ HZD B\'ezier / AAN Forgetting-Factor $\cdot$ 6.5\,Hz Clonus Notch $\rightarrow$ \textbf{2nd-Order Ames HOCBF} $\rightarrow$ \textbf{\texttt{SafetySupervisor}} ($\tau_{\max}$, $d\tau/dt$, NaN/Inf, 5--10\,ms WD, SCI lock / incomplete release)};
+
+\node[tier=domE, below=4.5mm of L0] (HW) {\textbf{\color{domE}Hardware \& Actuator Drive Tier (20--40\,kHz)} \hfill {\scriptsize\texttt{JointRing-6L / BMS / Dual-NC STO}}\\
+  $d$-$q$ PMSM IMC FOC ($\text{PM}\ge45^\circ$--$60^\circ$) $\cdot$ Dual-Encoder Slip Guard $\cdot$ 2-Tier Bus (\texttt{SPI/BiSS-C} $\leftrightarrow$ \texttt{CAN-FD 5\,Mbps}/\texttt{EtherCAT}, \texttt{CRC-16-CCITT}) $\cdot$ Per-Board NTC + \texttt{TMP117}/\texttt{TMP1075} \texttt{ALERT$\to$STO} (\texttt{<BBBBBBH>}, 39.5/41.0\,$^\circ$C skin) $\cdot$ Dual-NC E-Stop $\to$ Hardware STO};
+
+\draw[arr] (L2.south) -- (L1.north) node[midway,right,font=\sffamily\scriptsize,text=orchCol] {validated mode / $\theta^*$ / terrain};
+\draw[arr] (L1.south) -- (L0.north) node[midway,right,font=\sffamily\scriptsize,text=orchCol] {phase $s$, FSM state, bounded $\Delta\tau_{\text{res}}$};
+\draw[arr] (L0.south) -- (HW.north) node[midway,right,font=\sffamily\scriptsize,text=orchCol] {safe torque $u_{\text{safe}}$ (zero raw AI bypass)};
+\end{tikzpicture}%
+}
+\caption{Four-tier real-time software, control, and hardware safety architecture isolating non-deterministic supervisory/AI modules (Layer~2) and phase/FSM/locked-policy logic (Layer~1) from deterministic 1\,kHz zero-heap safety control (Layer~0) and 20--40\,kHz motor-drive/thermal hardware interlocks.}
+\label{fig:ctrlstack}
+\end{figure}
+
+\subsection{Hierarchical Control Algorithms, Balance, Safety Barriers, and Embedded Middleware}
+In Group~A (\texttt{balance\_and\_mpc.py}, \texttt{clinical\_fsm\_turning\_and\_recovery\_controller.py}), complete-paralysis balance uses the 3D linear inverted pendulum model (3D-LIPM) with center-of-mass (COM) height $z_c$ and gravity $g$~\cite{kajita2003preview,pratt2006capture,wieber2006mpc,hof2005stability}:
+\begin{equation}
+  \omega_n = \sqrt{\frac{g}{z_c}}, \qquad
+  \xi = x + \frac{\dot{x}}{\omega_n}, \qquad
+  p = x - \frac{z_c}{g}\ddot{x},
+  \label{eq:lipm}
+\end{equation}
+where $\xi$ is the instantaneous capture point (ICP/XcoM) guiding lateral foot placement widening under coronal pushes, and $p$ is the ZMP constrained within anthropometric foot polygons scaled by \texttt{foot\_toe}. For clinical safety invariance, nominal torques $u_{\text{nom}}$ from impedance, HZD B\'ezier~\cite{westervelt2003hzd,harib2018hzd}, or RL policies are filtered by a second-order Ames high-order control barrier function (HOCBF)~\cite{ames2019cbf} enforcing forward invariance of safe ROM set $\mathcal{C} = \{x : h(x) \ge 0\}$ via minimal-intervention quadratic modification. Spastic clonus suppression cascades a 6.5\,Hz RBJ biquad notch filter ($Q=2.0$, $\ge 12$\,dB attenuation) modeled after Hidler and Rymer~\cite{hidler1999clonus}, while fatigue-adaptive AAN scales assistance gain ($1.0\to 1.35\times$) using sEMG median-frequency drift~\cite{deluca1984fatigue}, and real-time gait odometry fuses two-link stance forward kinematics with foot-IMU ZUPT linear detrending~\cite{foxlin2005pedestrian,skog2010zupt}.
+
+In addition, grounded in four canonical robotics textbooks~\cite{lynch2017modern,astrom2021feedback,corke2023robotics,thrun2005probabilistic} (\texttt{docs/21}), \texttt{hybrid\_leg\_3dof\_and\_se3\_dynamics.py} and \texttt{ekf\_and\_state\_space\_control.py} generalize planar balance to variable-height inverted pendulum / flywheel-LIPM dynamics, rigid-body $SE(3)$ product-of-exponentials (PoE) kinematics with inelastic heel-strike impact maps, and covariance-preserving Joseph-form Extended Kalman Filtering (EKF) paired with discrete algebraic Riccati equation (DARE) LQR:
+\begin{equation}
+  \mathrm{ZMP}_x = x - \frac{z_c}{g + \ddot{z}_c}\ddot{x} - \frac{\dot{L}_y}{m(g + \ddot{z}_c)}, \qquad
+  \Lambda = -(J_c M_e^{-1} J_c^\top)^{-1} J_c \dot{q}_e^-, \qquad
+  \dot{q}_e^+ = \dot{q}_e^- + M_e^{-1} J_c^\top \Lambda,
+  \label{eq:hybrid}
+\end{equation}
+\begin{equation}
+  P_{k|k} = (I - K_k H_k)P_{k|k-1}(I - K_k H_k)^\top + K_k R_k K_k^\top, \qquad
+  \rho(A - BK_{\mathrm{LQR}}) < 1.
+  \label{eq:ekflqr}
+\end{equation}
+Unit tests verify passivity skew-symmetry ($\dot{M}-2C = -(\dot{M}-2C)^\top$), post-impact zero foot velocity ($\|J_c \dot{q}_e^+\| < 10^{-9}$), and non-negative impact energy dissipation ($\Delta K \ge 0$), alongside Mahalanobis outlier gating in the EKF.
+
+\paragraph{Explicit Core Control Laws (Layer~0, 1\,kHz).}
+In \texttt{active\_leg\_dynamics\_ctc.py}, \texttt{dob\_and\_eso\_observer.py}, \texttt{hzd\_bezier\_phase\_scheduler.py}, and \texttt{aan\_impedance\_controller.py}, the zero-heap real-time loop executes four tightly coupled control stages:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+  \item \textbf{2-/3-DOF Lagrangian CTC with Reflected Rotor Inertia:} Under REP-103 knee-flexion-positive sign conventions, joint dynamics incorporate gearbox-reflected motor inertia $M_{ii} \leftarrow M_{ii} + N_i^2 J_{mi}$ and stance contact wrench $J_c^\top F_{\text{GRF}}$:
+  \begin{equation}
+    M(q)\ddot{q} + C(q,\dot{q})\dot{q} + G(q) + J_c^\top F_{\text{GRF}} = \tau.
+    \label{eq:ctc}
+  \end{equation}
+  \item \textbf{Tustin Velocity-Form DOB \& 3rd-Order RK4 Linear ESO:} Bilinear discretization of the 1st-order $Q$-filter ($\omega_q = 2\pi f_c$, $\alpha = \tfrac{1}{2}\omega_q\Delta t$) rejects friction and interaction disturbances without differentiating noisy velocity:
+  \begin{equation}
+    z_k = \frac{(1-\alpha)z_{k-1} + 2\alpha\big(u + (\omega_q J_n - b_n)\dot{q}\big)}{1+\alpha}, \qquad
+    \hat{d}_k = \omega_q J_n \dot{q} - z_k.
+    \label{eq:dob}
+  \end{equation}
+  Alternatively, the 3rd-order linear ESO~\cite{han2009adrc} estimates $[q, \dot{q}, d_{\text{accel}}]$ using poles $(\beta_1,\beta_2,\beta_3) = (3\omega_o, 3\omega_o^2, \omega_o^3)$ integrated via 4th-order Runge--Kutta (\texttt{step\_rk4}).
+  \item \textbf{HZD B\'ezier Virtual Constraints \& AAN Forgetting-Factor Adaptation:} Smooth phase-parameterized reference trajectories use $M$-th order B\'ezier polynomials with exact analytical 1st/2nd derivatives, while incomplete-paralysis impedance stiffness adapts to suppress patient slacking~\cite{emken2007aan} ($\gamma = 0.995$, $\alpha_e = 0.8$):
+  \begin{equation}
+    h_d(s) = \sum_{k=0}^{M} c_k \binom{M}{k} s^k (1-s)^{M-k}, \qquad
+    K_{p,k+1} = \operatorname{clip}\!\big(\gamma K_{p,k} + \alpha_e e_{\text{excess}},\, K_{p,\min},\, K_{p,\max}\big).
+    \label{eq:bezier_aan}
+  \end{equation}
+  \item \textbf{Closed-Form 2nd-Order Ames HOCBF Torque Filter:} Every nominal command $u_{\text{nom}}$ is projected onto the safe ROM invariant set ($\alpha_1=12$, $\alpha_2=8$ default) before entering the \texttt{SafetySupervisor} (peak torque, slew rate $d\tau/dt$, \texttt{NaN/Inf} latch, 5--10\,ms watchdog):
+  \begin{equation}
+    u_{\max}^{\text{CBF}} = \tau_{\text{ff}} + I\big(\alpha_1\alpha_2(q_{\max}-q) - (\alpha_1+\alpha_2)\dot{q}\big), \quad
+    u_{\min}^{\text{CBF}} = \tau_{\text{ff}} + I\big(-(\alpha_1+\alpha_2)\dot{q} - \alpha_1\alpha_2(q-q_{\min})\big),
+    \label{eq:hocbf}
+  \end{equation}
+  yielding $u_{\text{safe}} = \operatorname{clip}(u_{\text{nom}}, u_{\min}^{\text{CBF}}, u_{\max}^{\text{CBF}})$.
+\end{enumerate}
+
+\paragraph{Embedded Middleware, ROS~2, and Zero-Heap Codegen Pipeline.}
+Group~A and Group~D translate verified Python controllers directly into deterministic embedded software: \texttt{ros2\_package\_generator.py} emits ROS~2 Jazzy/Humble \texttt{ros2\_control} packages running under \texttt{PREEMPT\_RT} (1\,kHz) with a 7-field \texttt{anthropometry:} block in \texttt{controllers.yaml} and a \texttt{CRC-16-CCITT} 16\,B/24\,B wire codec. Static-allocation C99 (\texttt{.h}) and C++20 (\texttt{.hpp}) generators avoid dynamic heap allocation (\texttt{malloc}-free), while \texttt{esp32\_nrf\_firmware\_generator.py} targets \texttt{nRF54L15} (Zephyr/MCUboot dual-bank A/B OTA) and \texttt{ESP32-C5/S3} (ESP-IDF/NimBLE) behind a 56-UUID GATT firewall that blocks mobile apps from issuing raw motor torques.
+
+\subsection{Electric Motors, Power Electronics, and Field-Oriented Control}
+Group~C and Group~D (\texttt{motor\_and\_driver\_physics\_analyzer.py}, \texttt{foc\_current\_loop\_sim.py}) link electromagnetic torque density to inverter and thermal limits. Air-gap Maxwell shear stress $\sigma_{\text{tan}}$ yields pancake QDD torque scaling with rotor air-gap radius squared~\cite{seok2015cheetah,wensing2017qdd,yu2020qdd}, while stator core losses follow Bertotti's three-term decomposition~\cite{bertotti1988losses}:
+\begin{equation}
+  \tau = 2\pi R_g^2 L_{\text{stk}} \sigma_{\text{tan}}, \qquad
+  P_{\text{fe}} = k_h f B_m^\alpha + k_c f^2 B_m^2 + k_e f^{1.5} B_m^{1.5}.
+  \label{eq:motor}
+\end{equation}
+DC-link capacitor ripple stress is computed analytically using Kolar and Round~\cite{kolar2006dclink} with modulation index $M = 2\hat{V}_{\text{ph}}/V_{\text{dc}}$ and power factor $\cos\phi$:
+\begin{equation}
+  I_{C,\text{rms}} = I_{\text{ph,rms}} \sqrt{2M \left[\frac{\sqrt{3}}{4\pi} + \cos^2\phi \left(\frac{\sqrt{3}}{\pi} - \frac{9}{16}M\right)\right]}.
+  \label{eq:kolar}
+\end{equation}
+Digital $d$-$q$ FOC current loops adopt Harnefors and Nee's internal model control (IMC) tuning~\cite{harnefors1998imc}, accounting for the $1.5\,T_s$ computation/PWM delay to guarantee phase margin $\text{PM} \ge 45^\circ$--$60^\circ$:
+\begin{equation}
+  K_p = \omega_{\text{bw}} L_s, \qquad
+  K_i = \omega_{\text{bw}} R_s, \qquad
+  \text{PM} \approx 90^\circ - \omega_{\text{bw}} (1.5\,T_s)\frac{180^\circ}{\pi}.
+  \label{eq:imc}
+\end{equation}
+For GaN vs.\ silicon comparisons, the analyzer tracks six loss mechanisms including zero reverse recovery ($Q_{rr}=0$) versus elevated third-quadrant dead-time drop ($V_{sd}\approx 1.8$--$2.5$\,V requiring 15--50\,ns dead-time) and Miller shoot-through risk $V_{gs,\text{spike}} \approx R_{g,\text{off}} C_{gd}(dV/dt) < V_{GS,\text{th}}(T_j)$.
+
+\subsection{Medical Leakage, RF Certification, and SAR/MPE Bounds}
+Group~D (\texttt{emc\_kc\_and\_grounding\_analyzer.py}, \texttt{rf\_opensource\_em\_sim\_exporter.py}) couples IEC~60601-1 earth-leakage limits~\cite{iec60601_1} with multi-jurisdiction RF SAR/MPE screening (Korea KC \texttt{KS X 3126}, FCC Part~15/\texttt{KDB 447498}, EU CE~RED \texttt{EN 62479}, TELEC, SRRC):
+\begin{equation}
+  I_{\text{leak}} = 2\pi f V_{\text{ac}} C_Y \le 100\,\mu\text{A}, \qquad
+  \sum_{i} \frac{1}{3.0}\left(\frac{P_{\text{cond,avg},i}\,[\text{mW}]}{d_{\text{eff},i}\,[\text{mm}]}\sqrt{f_i\,[\text{GHz}]}\right) \le 1.0,
+  \label{eq:rf}
+\end{equation}
+constraining $C_Y \le 1.0$\,nF at 240\,VAC/60\,Hz (90.5\,$\mu$A) and separating exempt BLE ($+8$\,dBm at 10\,mm) from Wi-Fi ($+20$\,dBm at 10\,mm, requiring backoff or chamber SAR testing).
+
+\paragraph{Per-Board Thermal Sensing, NTC Diagnostics, and CAN-FD Telemetry (\texttt{v1.48.0}, \texttt{docs/23}).}
+Because PCB sensors lag internal motor-stator heating by 10--30\,s, \texttt{board\_temp\_sensor\_and\_telemetry.py} standardizes monitoring across all 7 production PCBs using winding/MOSFET \texttt{10\,k$\Omega$ NTC} thermistors, \texttt{TMP1075} board sensors (12-bit, 0.0625\,$^\circ$C/LSB), and \texttt{TMP117} skin-contact sensors ($\pm 0.1^\circ$C, 16-bit, 0.0078125\,$^\circ$C/LSB; 39.5\,$^\circ$C warn / 41.0\,$^\circ$C hardware \texttt{ALERT$\to$STO} latch). On a 3.3\,V / 10\,k$\Omega$ pull-up divider, readings below 0.08\,V flag \texttt{NTC\_SHORT\_GND} and above 3.15\,V flag \texttt{NTC\_OPEN\_CIRCUIT}: a single-sensor fault caps output gently (\texttt{derate\_scale = 0.25}) to prevent sudden fall-inducing shutdowns, whereas $\ge 2$ simultaneous faults or any limit breach triggers \texttt{STO\_TRIP} (\texttt{derate\_scale = 0.0}). Every board publishes an 8-byte \texttt{CAN-FD} thermal frame (\texttt{<BBBBBBH>}: \texttt{board\_id}, $+40^\circ$C-offset FET/stator/PCB/skin temps, \texttt{derate\_pct}, and 16-bit \texttt{fault\_mask}) with zero-heap C99/C++20 guard parity verified by 21/21 passing unit tests (6.66\,s).
+
+\subsection{Anatomical Musculoskeletal Dynamics and Soft-Tissue pHRI}
+In Group~E (\texttt{anatomical\_phri\_and\_myosuite\_builder.py}), the standalone 18-muscle Hill-type model incorporates bilateral muscles parameterized from Rajagopal et al.~\cite{rajagopal2016fullbody} (specific tension 60\,N/cm$^2$), bi-articular passive elastic moments from Riener and Edrich~\cite{riener1999passive}, velocity-dependent Modified Ashworth Scale (MAS~0--4) spasticity torques, and polycentric knee instantaneous center of rotation (ICR) roll-slide kinematics~\cite{naf2019misalignment}:
+\begin{equation}
+  M(\vartheta) = e^{c_1 + c_2\vartheta_{\text{dist}} + c_3\vartheta + c_4\vartheta_{\text{prox}}} - e^{c_5 + c_6\vartheta_{\text{dist}} + c_7\vartheta + c_8\vartheta_{\text{prox}}} + c_9, \qquad
+  \tau_{\text{spasm}} = -\operatorname{sgn}(\dot{q})\tau_b - k_v\dot{q},
+  \label{eq:riener}
+\end{equation}
+\begin{equation}
+  \Delta x = -14.0\sin q_k\ \text{mm}, \qquad
+  \Delta z = -4.5(1-\cos q_k)\ \text{mm}.
+  \label{eq:icr}
+\end{equation}
+To prevent passive double-counting alongside \eqref{eq:riener}, MuJoCo muscle passive force is set to $f_{p,\max}=0.02$. Soft-tissue cuff pressure follows a Voigt contact model~\cite{schiele2006ergonomics,yandell2017interface}, $P_{\text{skin}} = P_0 + F_n / A_{\text{cuff}}$ ($P_0=3.2$\,kPa, $A_{\text{cuff}}=0.034$\,m$^2$, cyclic limit $\le 25$\,kPa, peak $\le 35$\,kPa). In the clothed 80-muscle MyoSuite/MyoLegs co-simulation~\cite{caggiano2022myosuite}, skin soft tissue ($10.5$\,N/mm), compression garment ($12.0$\,N/mm), and neoprene liner ($18.0$\,N/mm) act in series to give equivalent tangential cuff stiffness:
+\begin{equation}
+  k_{\text{eq}} = \left(\frac{1}{10.5} + \frac{1}{12.0} + \frac{1}{18.0}\right)^{-1} = 4.27\ \text{N/mm} \quad (\mu = 0.42).
+  \label{eq:keq}
+\end{equation}
+
+\subsection{Safe Human-in-the-Loop Optimization (HiLO) and Locked-Weight RMA}
+Skill~\#28 (\texttt{gait-robot-user-personalization-hilo}, \texttt{docs/22}) replaces unconstrained on-body online RL---which risks unsafe torque exploration and breaks IEC~62304 reproducibility---with bounded \textbf{Human-in-the-Loop Optimization (HiLO)}~\cite{zhang2017hilo,ding2018bayesian,slade2022personalizing} paired with \textbf{locked-weight rapid motor adaptation (RMA)}. Six interpretable waveform parameters $\theta = [t_{\text{onset}}, t_{\text{peak}}, t_{\text{rise}}, t_{\text{fall}}, \tau_{\text{peak}}, r_{L/R}]$ are optimized via Gaussian-process Bayesian optimization (GP-BO) or CMA-ES within explicit box constraints, per-trial step limits ($\Delta\theta_{\max}$), and impairment-specific assist floors (e.g., $\ge 60\%$ for complete SCI vs.\ $\ge 10\%$ for healthy daily walking). Discomfort, ROM violation, foot drag, or $T_{\text{skin}} > 41^\circ$C triggers immediate \texttt{SAFETY\_ROLLBACK} to the best verified safe setting, while the RMA encoder remains SHA-256 frozen (\texttt{weights\_mutated = false}) for FDA AI/ML PCCP and IEC~62304 traceability~\cite{iec62304,fda2023sw}.
+
+% ============================================================================
+% SECTION 5: SSOT ORCHESTRATION, ASME V&V 40 & REGULATORY PRE-VERIFICATION
+% ============================================================================
+\section{SSOT Orchestration, ASME V\&V 40 Uncertainty, and Regulatory Pre-Verification}
+\label{sec:ssot}
+
+\subsection{Single-Command Master Orchestrator and SHA-256 SSOT Manifest}
+Skill~\#27 (\texttt{master\_robot\_orchestrator.py}) eliminates cross-domain parameter drift by deriving a unified JSON SSOT for six supported robot profiles (\texttt{complete\_sci\_12dof}, \texttt{stroke\_hemiparesis\_6dof}, \texttt{foot\_drop\_afo}, \texttt{parkinsons\_fog\_hip}, \texttt{cp\_crouch\_knee}, and \texttt{lightweight\_daily\_hip}) from a single patient/product specification (height, mass, EU foot size, target markets). It sequentially invokes real subprocesses across Groups~A--E---control/ROS~2 generation, structural fatigue and eBOM, ISO~13485 assembly guides, electrical harness/BMS/SI/PrimePCB 20-gate/thermal checks, BLE 56-UUID GATT and 5-nation EMC audits, MuJoCo 5-scenario dry-run, anatomical pHRI, 16-gate medical certification gap analysis, and IEC~62304 10-file dossier generation plus 12-gate compliance auditing---recording every emitted artifact's SHA-256 digest in \texttt{robot\_ssot\_manifest.json} and verifying 10 cross-domain consistency gates.
+
+\subsection{ASME V\&V 40-2018 16-Corner Worst-Case Tolerance and Aging Sweep}
+Nominal single-point simulations systematically overestimate margins under aging, thermal rise, and patient variability. Following ASME~V\&V~40-2018~\cite{asme_vv40} and NASA-STD-7009A~\cite{nasa7009a}, \texttt{reliability\_and\_hil\_trust\_auditor.py} evaluates all $2^4=16$ binary corners of four dominant uncertainty axes:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,topsep=2pt]
+  \item \textbf{Copper winding temperature (\texttt{hot\_cu\_105c}):} $25^\circ\text{C} \to 105^\circ\text{C}$ via annealed copper TCR $\alpha_{\text{Cu}} = 0.00393\,/^\circ\text{C}$, increasing phase resistance $R_{\text{ph}}$ by $+31.4\%$.
+  \item \textbf{End-of-life battery pack ESR (\texttt{eol\_pack\_esr\_1p25}):} $R_{\text{pack}} \times 1.25$.
+  \item \textbf{Low-temperature / worn gearbox efficiency (\texttt{gear\_eff\_drop\_0p92}):} $\eta_{\text{gear}} \times 0.92$.
+  \item \textbf{Patient effective mass (\texttt{patient\_mass\_1p10}):} $m_p \times 1.10$ (clothing, braces, fluctuation), paired with a 1.04 misalignment/spasm torque factor when thermal or efficiency degradation is active.
+\end{itemize}
+At each corner, the auditor solves the Level-1 reduced-order quadratic DC-bus sag equation, $V_{\text{bus,min}} = \frac{1}{2}\big(V_{\text{nom}} + \sqrt{\max(0, V_{\text{nom}}^2 - 4 R_{\text{pack}} P_{\text{bus,pk}})}\big)$ using duty-cycled gait power (0.28 copper-loss duty factor), computes peak $q$-axis modulation SVPWM (\%) relative to $V_{\text{bus,min}}/\sqrt{3}$, models active thermal foldback capping steady-state skin temperature at $\le 40.5^\circ$C when raw rise remains $\le 46.5^\circ$C, and evaluates cuff peak pressure and shock static safety factor. Every corner must satisfy:
+\begin{equation}
+  \text{SVPWM} \le 92.0\%, \quad
+  V_{\text{bus,min}} \ge V_{\text{cut}}, \quad
+  T_{\text{skin}} \le 41.0^\circ\text{C}, \quad
+  P_{\text{skin,pk}} \le 35.0\,\text{kPa}, \quad
+  SF_{\text{static}} \ge 2.0.
+  \label{eq:vv40}
+\end{equation}
+
+\subsection{IEC 62304 Software Configuration Management, HIL Protocol, and CI Gate}
+For medical-device traceability, Skill~\#26 (\texttt{iec62304\_sw\_cm\_generator.py} and \texttt{iec62304\_cm\_compliance\_auditor.py}) emits a 10-file lifecycle dossier satisfying IEC~62304 Clauses~5--9~\cite{iec62304}, IEEE~Std~828-2012~\cite{ieee828}, ISO~13485:2016~\cite{iso13485}, U.S.\ FDA June~2023 Basic vs.\ Enhanced guidance and Section~524B~\cite{fda2023sw}, and EU~MDR Annex~II / MDCG~2019-11~\cite{eumdr2017}, including a machine-readable CycloneDX~1.5 SBOM, SOUP pinning, bidirectional requirement-to-test traceability, and a 12-gate deterministic auditor.
+
+To close the simulation-to-hardware gap, \texttt{reliability\_and\_hil\_trust\_auditor.py} emits an 8-test \texttt{hil\_bench\_protocol.json}, a CSV measurement template, and a residual comparator enforcing torque/current $\text{RMSE} \le 5.0\%$, $V_{\text{bus}}$ error $\le 3.0\%$, E-Stop cutout $\le 5.0$\,ms, and $T_{\text{skin}} \le 41.0^\circ$C. Finally, \texttt{verify\_all\_skills\_reliability.py} serves as a continuous-integration gate checking all 27 \texttt{SKILL.md} frontmatters, \texttt{py\_compile} across all Python files, pure-stdlib import isolation, 5-manifest version parity, live end-to-end orchestration of both flagship profiles, HIL self-checks, and presence of Rules~1--13 in \texttt{rules/AGENTS.md}.
+
+% ============================================================================
+% SECTION 6: DUAL FLAGSHIP CASE STUDIES & EXPERIMENTAL EVALUATION
+% ============================================================================
+\section{Dual Flagship Case Studies and Experimental Evaluation}
+\label{sec:results}
+
+We validate the suite end-to-end on two contrasting reference robot packages archived under \texttt{samples/}: (1)~\textbf{EXO-12DOF} (\texttt{exo-12dof-sci-rehab/}), a full-body 12-DOF clinical rehabilitation exoskeleton rated for 100\,kg complete SCI patients; and (2)~\textbf{GaitLite-W1} (\texttt{gaitlite-w1-daily-wearable/}), a sub-3\,kg daily community walking-assistance hip wearable explicitly contraindicated for weight-bearing paralysis.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{system_master_blueprint.png}
+\caption{Master full-system architecture blueprint of \textbf{EXO-12DOF} generated via the suite: dual-source power ($48$\,V 15S4P LiFePO$_4$ + external IEC~60601-1 2$\times$MOPP medical charger dock), 17 PCBs across 5 board designs (\texttt{PelvicHub-8L}, $12\times$\texttt{JointRing-6L}, $2\times$\texttt{FootGRF-4L}, $2\times$\texttt{CrutchUI-2L}), 15$\times$\texttt{ICM-42688-P} IMUs, BLE~6.0/6.2 firewall, 16$\times$\texttt{TC2030} SWD ports, 794 PDN capacitors, and dual-NC hardware STO.}
+\label{fig:blueprint}
+\end{figure}
+
+\subsection{Platform Comparison, Revision Lineage, and Full-Stack Artifacts}
+Table~\ref{tab:flagships} contrasts the verified hardware, electronics, CAD, and orchestration metrics of both flagship packages. To maintain full transparency across iterative engineering revisions:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,topsep=1pt]
+  \item \textbf{EXO-12DOF drivetrain \& battery lineage:} Actuator ratios evolved from \texttt{qdd\_9p75} (9.75:1, saturated at 135.30\,kg) $\to$ \texttt{clinical\_24\_1} (24:1/20:1 in rigid-body 135.30\,kg MuJoCo) $\to$ \textbf{50:1/28:1/40:1} in the 80-muscle clothed MyoLegs twin (matching the SSOT 50:1 hip baseline). Battery sizing spans the lighter Rev~3.3 audit configuration (15S2P, 576\,Wh) and the full-shift SSOT pack baseline (15S4P, 614.4\,Wh).
+  \item \textbf{GaitLite-W1 mass lineage:} Reported mass progresses from \textbf{1,922.2\,g} (Rev~2.0 core 51-PN structural/drive BOM) $\to$ \textbf{2.20\,kg} (orchestrator SSOT nominal) $\to$ \textbf{2.44\,kg} (Rev~6.0 honest all-inclusive mass adding ANSUR~II waist belt, outer covers, and RB3510 bearings).
+\end{itemize}
+Figure~\ref{fig:blueprint} depicts the full-system electrical/control architecture of \textbf{EXO-12DOF}, while Figure~\ref{fig:pcbs} shows official KiCad~10.0.9 + Kelvin~v0.2.6 (Rust) copper artwork verification across all 7 unique boards (830 total footprints, zero DRC/ERC errors, zero unconnected nets, and warnings reduced by 84.5\% from 1,438 to 223).
+
+\begin{table}[t]
+\centering
+\caption{Comparison of the two CI-verified flagship robot packages generated by \texttt{gait-robotics-skills} (\texttt{v1.48.0}).}
+\label{tab:flagships}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}L{4.2cm} Y Y@{}}
+\toprule
+\textbf{Metric / Attribute} & \textbf{EXO-12DOF (Clinical SCI Rehab)} & \textbf{GaitLite-W1 (Daily Hip Assist)} \\
+\midrule
+Target Population / Track & Complete SCI (AIS A/B), up to 100\,kg patient & Non-WB community gait assist (ISO~13482) \\
+Actuated DOFs / Drive & 12-DOF QDD (50:1 / 28:1 / 40:1 MyoLegs; 24:1 / 20:1 MuJoCo 135\,kg) & 2-DOF QDD hip (10:1), $<44$\,dBA @ 1\,m target \\
+Robot Mass & 35.30\,kg (135.30\,kg full load w/ 100\,kg patient) & 2.44\,kg (Rev~6.0 honest) / 1,922.2\,g (Rev~2.0 51-PN BOM) \\
+Battery / BMS Pack & 48\,V 15S4P LiFePO$_4$ (Rev~3.3 audit: 15S2P 576\,Wh / SSOT: 614.4\,Wh) & 21.6\,V 6S1P 21700, 97.2\,Wh ($<100$\,Wh UN38.3) \\
+Unique PCBs / Footprints & 5 unique designs (17 PCBs total): 171 / 137 / 106 / 72 / 54 FPs & 2 unique designs: 235 FPs (\texttt{4L}) + 55 FPs (\texttt{BMS-6S}) \\
+KiCad 10 DRC / ERC & 0 errors, 0 unconnected, 5/5 turnkey ZIPs & 0 errors, 0 unconnected, 2/2 turnkey ZIPs \\
+Mechanical Parts / Fasteners & 7 modules, 160 unique PNs, 1,993 parts (1,012 ISO) & 51 unique PNs, 146 pcs (62 DIN~912 SHCS), 205 solids \\
+ISO 128 Drawings / DFM & 8-sheet HLR PDF + 3-zone EMI nailboard & 7-sheet HLR PDF + mold/3DP DFM (3/3 \& 4/4 PASS) \\
+BWS / Therapist Hardware & \texttt{PEL-125} grab handles + \texttt{PEL-126} D-rings ($\ge$2,500\,N) & Intentionally omitted (non-weight-bearing) \\
+Master Orchestrator Verdict & \textbf{21/21 stages PASS}, 10/10 gates, 16/16 ASME & \textbf{23/23 stages PASS}, 10/10 gates, 16/16 ASME \\
+SSOT Hashed Artifacts & 103 SHA-256 entries (\texttt{robot\_ssot\_manifest.json}) & 104 SHA-256 entries (\texttt{robot\_ssot\_manifest.json}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{pcb_layer_by_layer_breakdown.png}
+\caption{Layer-by-layer copper artwork verification across all 7 unique KiCad~10.0.9 + Kelvin~v0.2.6 (Rev~3.3, Apple Matte Black + ENIG) boards totaling 830 footprints: \texttt{GaitLite-4L} (235 FPs), \texttt{GaitLite-BMS-6S} (55 FPs), \texttt{PelvicHub-8L} (171 FPs), \texttt{Exo-BMS-Charger-4L} (137 FPs), \texttt{JointRing-6L} (106 FPs), \texttt{FootGRF-4L} (72 FPs), and \texttt{CrutchUI-2L} (54 FPs). Official KiCad~10 CLI reports 0 DRC/ERC errors, 0 unconnected nets, and 7/7 turnkey ZIP release packages.}
+\label{fig:pcbs}
+\end{figure}
+
+\subsection{Full-Load Dynamics, 4-Disorder Correction, and Anthropometric Adaptation}
+At 135.30\,kg total load (100\,kg Winter patient + 35.30\,kg Rev~6.1 exoskeleton) in 500\,Hz MuJoCo, live 12-joint PMSM FOC telemetry (Figure~\ref{fig:foc135}) initially exposed an undersized winding bottleneck on \texttt{qdd\_9p75} (9.75:1, 0.276\,$\Omega$): 3,738.4\,W peak draw, 102.4\,A phase current, \textbf{151.5\% SVPWM} overmodulation, 37.5\,V bus sag, and 0.26\,h runtime. Upgrading to \texttt{clinical\_24\_1} (24:1/20:1, 0.14/0.18\,$\Omega$) reduced power to \textbf{520.9\,W}, peak $I_q$ to \textbf{47.4\,A}, SVPWM to \textbf{64.0\%}, maintained 44.5--48.01\,V bus voltage, achieved 2.87$^\circ$ RMS tracking error, and extended runtime to \textbf{1.88\,h}. Under coronal lateral-stagger perturbation sweeps, the unassisted exoskeleton tipped at $\ge 90$\,N (+60--70\,N PASS), whereas adding \texttt{CrutchUI-2L} bracing ($\le 125$\,N) passed up to +260\,N ($\le 4.8^\circ$ roll) and 20\% overhead BWS via \texttt{PEL-126} caught +220\,N impacts safely (23.4$^\circ$ peak roll, zero falls).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.97\textwidth]{motor_voltage_current_torque_135kg.png}
+\caption{500\,Hz MuJoCo 135.30\,kg full-load (100\,kg patient + 35.30\,kg Rev~6.1 Exo) 12-joint PMSM FOC voltage, current, and torque telemetry. Switching from \texttt{qdd\_9p75} (151.5\% SVPWM saturation, 37.5\,V sag) to \texttt{clinical\_24\_1} (24:1/20:1) restores healthy margins (64.0\% SVPWM, 44.5--48.01\,V, 47.4\,A peak $I_q$, 520.9\,W, 1.88\,h runtime).}
+\label{fig:foc135}
+\end{figure}
+
+Figure~\ref{fig:disorders} and Table~\ref{tab:disorders} summarize split-screen 500\,Hz MuJoCo Before (No Robot) vs.\ After (with Rev~6.1 12-DOF Exo) evaluations across four gait disorders and three real-world clinical compensation scenarios at 175\,cm / 75\,kg / EU~41. Scaling ankle/ZMP offsets dynamically with \texttt{foot\_scale = foot\_toe / 0.213} resolved an EU~41 stroke toe-edge tip and yielded 3/3 passing anthropometric heights (155\,cm, 175\,cm, and 195\,cm).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{disorder_and_anthropometry_verification.png}
+\caption{4-disorder Before (bare patient) vs.\ After (with Rev~6.1 12-DOF Exo) verification and 3-height anthropometric adaptation (155\,cm / 175\,cm / 195\,cm) at 500\,Hz in MuJoCo. All 4/4 disorders and 3/3 heights pass without falls after introducing foot-size-aware ZMP scaling (\texttt{foot\_scale}) and stoop compensation (\texttt{stoop\_back}).}
+\label{fig:disorders}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{500\,Hz MuJoCo Before vs.\ After gait restoration across four pathology profiles and three clinical field compensation scenarios (175\,cm / 75\,kg / EU~41). Metrics reported from \texttt{README.md} and \texttt{docs/15}.}
+\label{tab:disorders}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}L{4.05cm} c Y L{2.65cm} c@{}}
+\toprule
+\textbf{Scenario (175\,cm/75\,kg/EU\,41)} & \textbf{Mode} & \textbf{Key Baseline / Assisted Metrics} & \textbf{Clinical Outcome} & \textbf{Status} \\
+\midrule
+\multirow{2}{*}{Complete SCI (4-Disorder)} & No Robot & 0\,Nm torque $\to$ collapse at 0.29\,s & Unrecoverable collapse & FAIL \\
+ & +Rev~6.1 Exo & 39.1\,cm step, 6.1$^\circ$ tilt & Restored rhythmic gait & PASS \\
+\multirow{2}{*}{Stroke (R-Hemiparesis)} & No Robot & 17.0\,cm step, R-clearance 2.1\,cm & Asymmetric low clearance & COMP. \\
+ & +Rev~6.1 Exo & 37.8\,cm step, R-clearance 5.8\,cm & +122\% step, +176\% clr. & PASS \\
+\multirow{2}{*}{Parkinson's FOG} & No Robot & 1.5\,s freeze, 3.3\,cm step, 12.9$^\circ$ tilt & Freezing episode & FAIL \\
+ & +Rev~6.1 Exo & 40.4\,cm step, 0\,ms FOG & Freeze eliminated & PASS \\
+\multirow{2}{*}{Sarcopenia / Weak Gait} & No Robot & 9.0\,cm step, 9.4$^\circ$ tilt & Short shuffling gait & COMP. \\
+ & +Rev~6.1 Exo & 36.6\,cm step, 6.2$^\circ$ tilt & +307\% step length & PASS \\
+\midrule
+\multirow{2}{*}{Field: SCI + PT + BWS} & No Robot & 0.0\,cm step, collapse at 0.29\,s & No voluntary support & FAIL \\
+ & +Exo/PT/20\% & 39.7\,cm step, 5.6$^\circ$ roll, BWS 216.4\,N, PT 3.9\,N & Safe spotted ambulation & PASS \\
+\multirow{2}{*}{Field: Foot-Drag / Circum.} & No Robot & 12.3\,cm step, drag 76\%, arc 10.8\,cm, clr.\ 2.4\,cm & High trip/drag risk & COMP. \\
+ & +Rev~6.1 Exo & 37.8\,cm step, drag 12\% ($-84\%$), arc 8.0\,cm ($-26\%$), clr.\ 5.8\,cm & Reduced circumduction & PASS \\
+\multirow{2}{*}{Field: Waist / Pelvic Gait} & No Robot & 8.0\,cm step, drag 74\%, roll 11.7$^\circ$, yaw 10.3$^\circ$ & Trendelenburg/hip-hiking & COMP. \\
+ & +Rev~6.1 Exo & 37.0\,cm step, drag 12\%, roll 6.6$^\circ$ ($-44\%$), yaw 5.1$^\circ$ ($-50\%$) & Normalized pelvic motion & PASS \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Anatomical 18-Muscle pHRI and 80-Muscle Clothed MyoSuite/MyoLegs Co-Simulation}
+Table~\ref{tab:phri} reports quantitative soft-tissue pHRI results from both the standalone 18-muscle Rajagopal MuJoCo model ($n_{\text{body}}=27$, $n_{\text{tendon}}=18$, $n_u=32$, 8.0\,s at 500\,Hz) and the full clothed 80-muscle MyoSuite/MyoLegs~\cite{caggiano2022myosuite} co-simulation (MuJoCo~3.17.0, 2,250 steps / 4.5\,s, free overground propulsion $F_y=0.00$\,N, zero warnings; Figure~\ref{fig:myosuite}). In the 18-muscle model, a rigid single-axis knee joint generated \textbf{38.3\,kPa} peak skin pressure (exceeding the 35\,kPa ulcer-warning limit) and 140.3\,N parasitic shear; adding the Rev~6.1 $\pm$15\,mm polycentric ICR slider lowered peak pressure by \textbf{36\%} to \textbf{24.5\,kPa}, shear by \textbf{31\%} to \textbf{97.5\,N}, and increased Yandell transmission efficiency from 91.8\% to \textbf{95.7\%}. In the 80-muscle MyoLegs twin, optimizing per-joint gear ratios from a uniform 24:1 or 50:1 (which suffered knee back-EMF overmodulation at 142.7\% SVPWM) to \textbf{50:1 hip / 28:1 knee / 40:1 ankle} passed all \textbf{16/16} validation gates: $+3.19$\,m forward progression (0.71\,m/s), 66.4$^\circ$ knee flexion, 9.40\,mm garment slip ($\le 12.0$\,mm), 14.0\,kPa peak skin pressure, 88.5\% SVPWM, 45.97\,V minimum bus, 1.75\,BW EVA-sneaker impact peak ($\le 1.85$\,BW), and 100.3\% $mg$ vertical GRF+BWS balance with human mass conserved at 74.98\,kg.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{myosuite_80muscle_cosim_verification.png}
+\caption{Clothed human + 80-muscle X-ray cutaway MyoSuite/MyoLegs $\times$ Rev~6.1 aerospace digital twin (MuJoCo~3.17.0, $F_y=0.00$\,N, 4.5\,s at 500\,Hz). All \textbf{16/16 gates PASS}: +3.19\,m progression, 66.4$^\circ$ knee flexion, 9.40\,mm 3-layer garment slip, 14.0\,kPa peak skin pressure, 272.7\,Nm / 53.9\,A / 88.5\% SVPWM / 45.97\,V FOC telemetry, and 100.3\% $mg$ force balance.}
+\label{fig:myosuite}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Anatomical musculoskeletal and soft-tissue pHRI verification across the standalone 18-muscle Rajagopal model (8.0\,s) and the 80-muscle clothed MyoSuite/MyoLegs digital twin (4.5\,s, $F_y=0.00$\,N, MuJoCo~3.17.0).}
+\label{tab:phri}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l c c c c c c c@{}}
+\toprule
+\textbf{Model \& Condition} & \textbf{Prog./Step} & \textbf{Knee ($^\circ$)} & \textbf{Skin avg/pk} & \textbf{Shear / Cuff} & \textbf{Slip (mm)} & \textbf{Eff. / FOC} & \textbf{Verdict} \\
+\midrule
+18-Mus: Healthy (No Exo) & 38.5\,cm step & --- & 9.9 / 21.0\,kPa & 83.0\,N & 8.9 & 95.4\% eff. & PASS \\
+18-Mus: SCI Rigid 1-Axis & 37.5\,cm step & --- & 16.9 / \textbf{38.3\,kPa} & 140.3\,N & 15.0 & 91.8\% eff. & ULCER WARN \\
+18-Mus: SCI + $\pm$15\,mm ICR & 37.5\,cm step & --- & 11.5 / \textbf{24.5\,kPa} & 97.5\,N & 10.4 & 95.7\% eff. & PASS \\
+18-Mus: Spastic MAS~3 + Rev~6.1 & 30.6\,cm step & --- & 13.6 / 24.1\,kPa & 96.2\,N & 10.3 & 95.3\% eff. & PASS \\
+\midrule
+80-Mus: Bare (Clothed) & +1.13\,m (fall) & 98.8$^\circ$ & --- & --- & --- & 0.28\,BW GRF & FAIL \\
+80-Mus: Rigid 1-Axis (Clothed) & +0.46\,m & 1.0$^\circ$ (lock) & 24.9 / 41.6\,kPa & 1,136 / 2,011\,N & 42.6 & 98.6\% SVPWM & FAIL \\
+\textbf{80-Mus: Rev~6.1 (50/28/40:1)} & \textbf{+3.19\,m} & \textbf{66.4$^\circ$} & \textbf{8.0 / 14.0\,kPa} & \textbf{251 / 566\,N} & \textbf{9.4} & \textbf{88.5\% SVPWM} & \textbf{16/16 PASS} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Thermal CHT Cooling and ASME V\&V 40 16-Corner Results}
+Figure~\ref{fig:cfd} shows the 2D conjugate heat transfer (CHT) evaluation (\texttt{airflow\_cfd\_heatsink\_simulator.py}) matching a $40\times40\times10$\,mm radial blower to an Al~6061 16-fin heatsink behind IP54 mesh (3.58\,CFM @ 10.6\,Pa, 1.42\,m/s). Active cooling drops MOSFET temperature from 127.3\,$^\circ$C to 38.6\,$^\circ$C ($-88.7^\circ$C), regen resistor from 129.1\,$^\circ$C to 45.5\,$^\circ$C, and applied-part skin surface from \textbf{48.3\,$^\circ$C (IEC~60601-1 FAIL)} to \textbf{29.6\,$^\circ$C (PASS)}, exporting both a 7-solid OpenCASCADE STEP duct and an OpenFOAM \texttt{chtMultiRegionFoam} case.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{airflow_cfd_heatsink_simulation.png}
+\caption{2D CHT forced-air heatsink duct simulation and fan $P$--$Q$ operating point matching (3.58\,CFM @ 10.6\,Pa). Forced convection lowers MOSFET temperatures from 127.3\,$^\circ$C to 38.6\,$^\circ$C and outer skin temperature from 48.3\,$^\circ$C (IEC~60601-1 fail) to 29.6\,$^\circ$C (pass).}
+\label{fig:cfd}
+\end{figure}
+
+Table~\ref{tab:vv40} summarizes the exact nominal (\texttt{C01}) versus worst-case (\texttt{C16}: 105\,$^\circ$C copper, EOL ESR $\times 1.25$, gear efficiency $\times 0.92$, patient mass $\times 1.10$) ASME~V\&V~40-2018 sweep results retrieved directly from \texttt{samples/*/release\_dossier/asme\_vv40\_16corner\_report.json}. Both flagship architectures pass all \textbf{16/16} corners; notably, \textbf{EXO-12DOF} exhibits tight but positive headroom on SVPWM (+1.1\%) and skin temperature (+1.04\,$^\circ$C), highlighting the highest-priority measurements for physical HIL dynamometer verification. Importantly, the duty-cycled Level-1 worst-case bus voltage (\textbf{47.31\,V}) should not be confused with instantaneous transient sag observed in full dynamic 500\,Hz MuJoCo simulations (\textbf{44.5\,V} at 135.30\,kg and \textbf{45.97\,V} in MyoLegs), because the former captures sustained RMS/duty-cycled loading whereas the latter resolves sub-second peak torque impulses.
+
+\subsection{Runtime, Unit Tests, HiLO Personalization, and HIL Auditor Sensitivity}
+Across both live release dossiers (\texttt{ORCHESTRATION\_SUMMARY.md}), pure-stdlib orchestration stages execute in \textbf{0.02--0.16\,s} each. The single dominant stage is \texttt{pcb\_20gate\_audit} (\textbf{12.56\,s} for \textbf{EXO-12DOF}; \textbf{12.07\,s} for \textbf{GaitLite-W1}), yielding end-to-end cumulative execution times of \textbf{13.37\,s} (21/21 stages) and \textbf{12.90\,s} (23/23 stages), respectively. Live execution of the 28-skill Python test suite passed \textbf{517/517} unit tests in \textbf{144.71\,s} at \texttt{v1.47.0} (0 failed skills), and the newly added \texttt{v1.48.0} per-board thermal sensing suite passed \textbf{21/21} tests in \textbf{6.66\,s} (bringing the total to \textbf{525 Python \texttt{def test\_} methods} across 81 test files), alongside \textbf{6 TypeScript} bridge tests and strict zero-heap compilation checks (\texttt{clang -std=c99 -Wall -Wextra -Werror} and \texttt{clang++ -std=c++20 -Wall -Wextra -Werror}) on \texttt{verify\_gaitlite\_c99/cpp20}, \texttt{verify\_all\_c99/cpp20}, and \texttt{thermal\_derating\_guard.h/.hpp}.
+
+Live \texttt{hilo\_personalization\_engine.py} synthetic demonstrations converged without safety rollbacks: \textbf{stroke\_hemiparesis} (GP-BO, 18 trials, $r_{L/R}\!=\!1.226$, floor 20\%) reduced composite gait cost from $3.8006 \to 1.2409$ (\textbf{$-67.3\%$}), while \textbf{healthy\_daily\_walk} (CMA-ES, 24 trials, $\tau_{\text{peak}}\!=\!10.05$\,Nm, floor 10\%) reduced cost from $3.3770 \to 1.8831$ (\textbf{$-44.2\%$}), both exporting SHA-256-frozen RMA weights (\texttt{weights\_mutated = false}) and zero-heap C99/C++20 user-profile headers.
+
+Finally, Table~\ref{tab:hilsens} verifies the discrimination sensitivity of \texttt{audit\_sim\_vs\_hil\_residuals()} under five \emph{synthetic fault-injection scenarios} (explicitly distinct from physical dynamometer testing): each injected limit violation independently flips the auditor verdict from \texttt{VALIDATED\_PASS} to \texttt{RECALIBRATE\_REQUIRED} and isolates the exact failing check.
+
+\begin{table}[t]
+\centering
+\caption{Synthetic fault-injection sensitivity verification of the HIL residual auditor (\texttt{audit\_sim\_vs\_hil\_residuals}, 10 samples, $V_{\text{nom}}=48.0$\,V). These tests verify auditor gating logic, \emph{not} physical dynamometer validation.}
+\label{tab:hilsens}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l c c c c c c@{}}
+\toprule
+\textbf{Injected Test Scenario} & \textbf{Torque RMSE} & \textbf{Current RMSE} & \textbf{$V_{\text{bus}}$ Err.} & \textbf{E-Stop (ms)} & \textbf{$T_{\text{skin}}$ ($^\circ$C)} & \textbf{Verdict / Failed Gate} \\
+\midrule
+\textit{Acceptance Limit} & $\le 5.0\%$ & $\le 5.0\%$ & $\le 3.0\%$ & $\le 5.0$ & $\le 41.0$ & \texttt{VALIDATED\_PASS} \\
+\midrule
+Nominal Match & 1.60\% & 1.60\% & 0.42\% & 3.2 & 38.9 & \textbf{\texttt{VALIDATED\_PASS}} (---) \\
+Torque $+8\%$ Drift & \textbf{6.38\%} & 1.60\% & 0.42\% & 3.2 & 38.9 & \texttt{RECALIBRATE\_REQUIRED} (\texttt{torque\_rmse\_ok}) \\
+$V_{\text{bus}}$ Sag $-4.6\%$ & 1.60\% & 1.60\% & \textbf{4.58\%} & 3.2 & 38.9 & \texttt{RECALIBRATE\_REQUIRED} (\texttt{vbus\_err\_ok}) \\
+E-Stop 6.4\,ms Lag & 1.60\% & 1.60\% & 0.42\% & \textbf{6.4} & 38.9 & \texttt{RECALIBRATE\_REQUIRED} (\texttt{estop\_latency\_ok}) \\
+Skin 42.1\,$^\circ$C Fault & 1.60\% & 1.60\% & 0.42\% & 3.2 & \textbf{42.1} & \texttt{RECALIBRATE\_REQUIRED} (\texttt{skin\_temp\_ok}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{ASME~V\&V~40-2018 16-corner ($2^4$) tolerance and aging sweep results for both flagship platforms (exact values from \texttt{samples/*/release\_dossier/asme\_vv40\_16corner\_report.json}).}
+\label{tab:vv40}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l c c c c c c@{}}
+\toprule
+\textbf{Platform / Corner} & \textbf{$I_{q,\text{pk}}$ (A)} & \textbf{SVPWM (\%)} & \textbf{$V_{\text{bus,min}}$ (V)} & \textbf{$T_{\text{skin}}$ ($^\circ$C)} & \textbf{$P_{\text{skin,pk}}$ (kPa)} & \textbf{$SF_{\text{static}}$} \\
+\midrule
+\textit{Limit Criterion} & --- & $\le 92.0$ & $\ge 40.0 / 18.0$ & $\le 41.0$ & $\le 35.0$ & $\ge 2.0$ \\
+\midrule
+EXO-12DOF \texttt{C01} (Nominal) & 43.57 & 85.7 & 47.68 & 36.80 & 12.52 & 2.90 \\
+EXO-12DOF \texttt{C16} (Worst-Case) & 54.18 & 90.9 & 47.31 & 39.96 & 14.07 & 2.53 \\
+\textbf{EXO-12DOF Margin} & --- & \textbf{+1.1\%} & \textbf{+7.31\,V} & \textbf{+1.04\,$^\circ$C} & \textbf{+20.93\,kPa} & \textbf{+0.53} \\
+\midrule
+GaitLite-W1 \texttt{C01} (Nominal) & 20.59 & 43.6 & 21.31 & 36.20 & 13.57 & 3.10 \\
+GaitLite-W1 \texttt{C16} (Worst-Case) & 25.61 & 64.3 & 20.98 & 39.08 & 15.29 & 2.71 \\
+\textbf{GaitLite-W1 Margin} & --- & \textbf{+27.7\%} & \textbf{+2.98\,V} & \textbf{+1.92\,$^\circ$C} & \textbf{+19.71\,kPa} & \textbf{+0.71} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ============================================================================
+% SECTION 7: EMPIRICAL DEFECT DISCOVERY, LIMITATIONS & REGULATORY BOUNDARY
+% ============================================================================
+\section{Empirical Defect Discovery, Limitations, and Regulatory Boundary}
+\label{sec:lessons}
+
+\subsection{Cross-Domain Defects Caught and Codified into Permanent Gates}
+A key empirical outcome of iterating through \texttt{Rev 1.0}--\texttt{Rev 6.7} in a coupled simulation-CAD-EDA loop was catching subtle physical failures invisible to isolated single-domain scripts. Table~\ref{tab:defects} catalogs eight representative high-severity defects (from the 12 documented in \texttt{docs/15} plus subsequent \texttt{docs/17}/\texttt{Rev 3.3} audits), their quantitative evidence, and the permanent deterministic gates added back into the skill suite.
+
+\begin{table}[t]
+\centering
+\caption{Selected real physical, mechanical, electrical, and simulation defects caught during closed-loop co-design and permanently encoded as regression gates inside \texttt{gait-robotics-skills}.}
+\label{tab:defects}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}L{2.85cm} Y Y L{3.2cm}@{}}
+\toprule
+\textbf{Defect Class} & \textbf{Observed Failure (Before)} & \textbf{Root-Cause Fix (After)} & \textbf{Codified Skill Gate} \\
+\midrule
+EU~41 ZMP Toe-Edge Tip & Fixed 290\,mm offset hit $-0.2$\,mm margin on EU~41 (265\,mm); stroke patient tipped at 7.53\,s & Added \texttt{foot\_scale}, \texttt{adv\_scale}, and \texttt{stoop\_back} scaling; 4/4 disorders \& 3/3 heights PASS & \texttt{compute\_anthropometric\_} \texttt{control\_params()} \\
+135.3\,kg Winding Bottleneck & \texttt{qdd\_9p75} hit 3,738.4\,W, 102.4\,A, 151.5\% SVPWM, 37.5\,V sag (0.26\,h) & Upgraded to \texttt{clinical\_24\_1}: 520.9\,W, 47.4\,A, 64.0\% SVPWM, 44.5--48.01\,V (1.88\,h) & \texttt{compute\_pmsm\_foc\_bus\_} \texttt{telemetry()} \\
+MyoLegs 50:1 Knee Back-EMF & Uniform 50:1 ratio triggered 142.7\% SVPWM overmodulation on knee swing & Split ratios to 50:1 hip / 28:1 knee / 40:1 ankle: 88.5\% SVPWM, 45.97\,V (16/16 PASS) & Gate~14 in MyoLegs 16-gate auditor \\
+\texttt{<muscle>} Passive Lock & Default $f_{p,\max}=1.3$ locked knees/ankles at \texttt{ctrl=0} (2,267--2,879\,N passive tension) & Set $f_{p,\max}=0.02$ to eliminate double counting with Riener \& Edrich~\cite{riener1999passive} & \texttt{anatomical\_phri\_and\_} \texttt{myosuite\_builder.py} \\
+MTP Toe-Hinge Buckle & Short 0.62$\times$ toe hinge (28\,Nm/rad) buckled at 56$^\circ$ on step~6 & Corrected to 0.78$\times$ ball-of-foot \& 115\,Nm/rad carbon AFO stiffness (4/4 no-fall) & \texttt{test\_anatomical\_phri\_} \texttt{and\_myosuite.py} \\
+eBOM Part-Number Collision & Grab-handle/D-ring IDs \texttt{PEL-121/122} collided with battery-latch fasteners & Renumbered to \texttt{PEL-125/126}; 160 unique PNs, 1,993 parts, 0.0\,mm$^3$ clash & Automated \texttt{DUP\_PNS == \{\}} gate \\
+High-Voltage / Diode Hazards & Raw 220\,VAC backpack inlet; undersized diode rating on charger rail & External 2$\times$MOPP 58\,V/6\,A dock + \texttt{STO\_CHG\_LOCK}; 100\,V \texttt{BAT46W} Schottky & \texttt{pcb\_14point\_preorder\_} \texttt{auditor.py} \\
+Passive Enclosure Overheat & Stagnant pelvic bay reached 48.3\,$^\circ$C skin surface (IEC~60601-1 FAIL) & Added Al~6061 16-fin + 40\,mm radial blower duct (3.58\,CFM): skin 29.6\,$^\circ$C & \texttt{airflow\_cfd\_heatsink\_} \texttt{simulator.py} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Honest Limitations and Human / Accredited-Lab Certification Boundary}
+Passing all digital gates---21/21 (or 23/23) orchestrator stages, 10/10 cross-domain checks, 16/16 ASME~V\&V~40 corners, 12/12 IEC~62304 CM gates, 0 KiCad DRC/ERC errors, and 16/16 MyoSuite checks---\textbf{does not constitute medical-device certification or clinical readiness}. Five concrete limitations remain explicit in our generated dossiers (\texttt{PRE\_ORDER\_HUMAN\_SIGNOFF\_CHECKLIST.md}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Analytical vs.\ High-Fidelity 3D Solvers:} The pure-stdlib ASME~V\&V~40 sweep uses reduced-order duty-cycled electrical/thermal coupling with an idealized 40.5\,$^\circ$C thermal-foldback cap (for raw rises $\le 46.5^\circ$C); it under-predicts instantaneous peak bus sag relative to 500\,Hz dynamic simulations and must be superseded before release by 3D nonlinear structural FEA (e.g., CalculiX/ANSYS), electromagnetic FEA (Pyleecan/Elmer), and 3D OpenFOAM CHT runs.
+  \item \textbf{Physical HIL Residual Closure:} No physical dynamometer dataset has yet closed the sim-to-real residual loop ($\text{RMSE}\le 5\%$, $V_{\text{bus}}\le 3\%$, E-Stop $\le 5.0$\,ms, thermal soak at 35--40\,$^\circ$C ambient) on assembled prototypes.
+  \item \textbf{PCB Cosmetic Warnings \& External Sourcing:} While all 7 KiCad~10 boards pass with zero DRC/ERC errors and zero unconnected nets, 223 cosmetic warnings (e.g., footprint links, silk overlaps) remain, and specialty components (e.g., \texttt{NORA-B206-10B}, \texttt{BMM350}) require external distributor verification beyond LCSC.
+  \item \textbf{Hardware Life, Acoustic \& Safety Testing:} $10^6$--$10^7$-cycle structural fatigue testing, anechoic dBA measurements for \textbf{GaitLite-W1}, UN38.3/IEC~62133-2 battery abuse tests, and accredited EMC/SAR chamber tests (KC, FCC, CE~RED, TELEC, SRRC) remain mandatory pre-production gates.
+  \item \textbf{Clinical \& Regulatory Review:} Formal QMS audits (ISO~13485), biocompatibility testing (ISO~10993), usability engineering (IEC~62366-1), IRB clinical trials, and regulatory filings with Korea MFDS, U.S.\ FDA (510(k)/De~Novo), or EU~MDR Notified Bodies must be executed by qualified human engineers and accredited laboratories.
+\end{enumerate}
+
+% ============================================================================
+% SECTION 8: CONCLUSION & FUTURE WORK
+% ============================================================================
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+We presented the \textbf{Gait Robotics Full-Stack Suite} (\texttt{v1.48.0}), a cross-agent 28-skill architecture unifying biomechanics, 4-tier real-time active control, ROS~2, safe HiLO personalization, mechanical CAD/fatigue, PCB/harness/per-board thermal sensing, embedded firmware, RF/EMC compliance, musculoskeletal co-simulation, and medical-device regulatory engineering under 13 enforced safety invariants and a reproducible \texttt{uv}-managed Python~3.12 pure-stdlib core. By linking all five engineering domains through a SHA-256-verified SSOT manifest, 10 cross-domain consistency gates, a 16-corner ASME~V\&V~40-2018 worst-case sweep, and IEC~62304 configuration management, the suite bridges the gap between flexible agentic AI workflows and deterministic, audit-ready robotics co-design. Dual flagship evaluations on \textbf{EXO-12DOF} and \textbf{GaitLite-W1} confirm end-to-end coherence across 1,993-part/205-solid mechanical assemblies, 7 error-free KiCad~10 PCBs, 500\,Hz MuJoCo pathology sweeps, and clothed 80-muscle MyoSuite/MyoLegs co-simulation, while transparently bounding digital pre-verification against physical certification requirements.
+
+Future work will focus on four priorities: (1)~fabricating and instrumenting physical \textbf{GaitLite-W1} and single-joint \textbf{EXO-12DOF} QDD testbeds to close the HIL dynamometer residual loop; (2)~automating headless 3D CalculiX fatigue, OpenFOAM CHT, and openEMS S-parameter verification inside CI runners; (3)~extending anatomical co-simulation with subject-specific MRI-derived musculoskeletal geometry and closed-loop neuro-interface (EES/BSI) timing; and (4)~evaluating controlled user studies comparing error rates and engineering cycle times of domain engineers using \texttt{gait-robotics-skills} versus unconstrained general-purpose coding agents.
+
+% ============================================================================
+% ACKNOWLEDGEMENTS & REPRODUCIBILITY STATEMENT
+% ============================================================================
+\FloatBarrier
+\section*{Reproducibility and Availability}
+The complete 28-skill suite, unit tests, reference packages (\texttt{samples/exo-12dof-sci-rehab/} and \texttt{samples/gaitlite-w1-daily-wearable/}), 23 deep-research documents, and this LaTeX manuscript are publicly structured for reproducible execution via \texttt{uv}:
+\begin{center}
+\texttt{uv run python skills/gait-robot-master-orchestrator/scripts/verify\_all\_skills\_reliability.py}
+\end{center}
+Source repository: \url{https://github.com/JAICHANGPARK/gait-robotics-skills} (MIT License). All generated engineering artifacts, simulations, and compliance dossiers are intended strictly for \textbf{education, research, simulation, and early prototyping}, and do not represent certified medical devices.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
