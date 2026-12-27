@@ -94,7 +94,7 @@
   <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="実測 MyoSuite / MyoLegs 80筋(29関節)骨格 + Rev 6.1 外骨格連成シミュレーション GIF" width="860" />
 </p>
 <p align="center">
-  <sub><strong>実測 <code>MyoSuite 3.1 / MyoLegs</code> 80 筋前進歩行（<code>uv</code>・MuJoCo <code>3.17</code>・<code>Fy=0 N・12-Gate PASS</code>）</strong>：80 筋の下肢 Hill 型筋（<code>93.0 kg</code>、<code>GRF+BWS = 100.1% mg</code>）・<code>8 m</code> 歩行路。<strong>剛体1軸膝（NO ICR）</strong>は <strong><code>0.9°</code> 固着・<code>+0.16 m</code>・平均カフ <code>998.7 N</code></strong>（<strong>FAIL</strong>）→ <strong>Rev 6.1 3D コンプライアントカフ</strong>（足板ずれ <code>14.9 mm</code>・股関節 <code>−15.5°..+31.9°</code>・<code>pelZ ≥ 0.923 m</code>）は <strong><code>+2.83 m (0.71 m/s)</code>・歩幅 <code>36 cm</code>・膝 <code>58.5°</code>・GRF <code>74.7% BW</code>・平均カフ <code>246.1 N (−75.4%)</code></strong>（<strong>PASS</strong>）（<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4パネル歩行・GRF PNG</strong></a>・<a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>）。</sub>
+  <sub><strong>当社 Rev 6.1 × <code>MyoSuite 3.1 / MyoLegs</code> 80 筋デュアルアングル前進歩行（<code>t=1.0→4.5 s・Fy=0 N・12-Gate PASS</code>）</strong>：<strong>Rev 6.1</strong> の定常歩行を<strong>側面＋3/4 斜めビュー</strong>で表示（80 筋、<code>93.0 kg</code>、<code>GRF+BWS = 100.3% mg</code>）：<strong><code>+3.24 m (0.72 m/s)</code>・膝 <code>66.3°</code>・足底/踵挙上 <code>9.7 / 25.0 cm</code>・直立 <code>pitch +4.3° / 0.0°</code>・<code>271.5 Nm</code>（非飽和）・平均カフ <code>243.5 N (−78.5% vs Rigid)</code></strong>（<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>4パネル比較 PNG</strong></a>・<a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>）。</sub>
 </p>
 
 <p align="center">

@@ -692,11 +692,11 @@ def build_myolegs_rev61_model(
             )
             cuff_eq_names.append(eq_ft.name)
 
-            # High-torque dual-stage clinical rehab QDD / harmonic servo actuators
+            # High-torque dual-stage clinical rehab QDD / harmonic servo actuators (zero saturation)
             for jkey, jname, kp_gain, kd_gain, ctrl_lo, ctrl_hi in (
-                (f"hip_{side}", f"rev61_hip_pitch_{side}", 680.0, 48.0, -0.65, 1.85),
-                (f"knee_{side}", f"rev61_knee_pitch_{side}", 520.0, 36.0, 0.0, 2.00),
-                (f"ankle_{side}", f"rev61_ankle_pitch_{side}", 280.0, 22.0, -0.65, 0.55),
+                (f"hip_{side}", f"rev61_hip_pitch_{side}", 700.0, 50.0, -0.65, 1.85),
+                (f"knee_{side}", f"rev61_knee_pitch_{side}", 560.0, 38.0, 0.0, 2.00),
+                (f"ankle_{side}", f"rev61_ankle_pitch_{side}", 300.0, 24.0, -0.65, 0.55),
             ):
                 act = spec.add_actuator(
                     name=f"rev61_act_{jkey}",
@@ -708,7 +708,7 @@ def build_myolegs_rev61_model(
                     gainprm=[kp_gain] + [0.0] * 9,
                     biasprm=[0.0, -kp_gain, -kd_gain] + [0.0] * 7,
                     ctrlrange=[ctrl_lo, ctrl_hi],
-                    forcerange=[-260.0, 260.0],
+                    forcerange=[-280.0, 280.0],
                 )
                 act.ctrllimited = True
                 act.forcelimited = True
@@ -742,9 +742,9 @@ def _interp_periodic(phi: float, pts: list[tuple[float, float]]) -> float:
     return pts[0][1]
 
 
-_WINTER_HIP_DEG = [(0.00, 28.0), (0.14, 18.0), (0.32, 0.0), (0.50, -24.0), (0.64, -6.0), (0.80, 34.0), (0.93, 30.0), (1.00, 28.0)]
-_WINTER_KNEE_DEG = [(0.00, 4.0), (0.12, 12.0), (0.38, 4.0), (0.54, 24.0), (0.72, 64.0), (0.88, 20.0), (1.00, 4.0)]
-_WINTER_ANKLE_DEG = [(0.00, 4.0), (0.10, -4.0), (0.42, 10.0), (0.58, -14.0), (0.76, 12.0), (0.92, 8.0), (1.00, 4.0)]
+_WINTER_HIP_DEG = [(0.00, 30.0), (0.14, 18.0), (0.32, 0.0), (0.50, -24.0), (0.64, -4.0), (0.80, 38.0), (0.93, 33.0), (1.00, 30.0)]
+_WINTER_KNEE_DEG = [(0.00, 4.0), (0.12, 12.0), (0.38, 4.0), (0.54, 28.0), (0.72, 72.0), (0.88, 22.0), (1.00, 4.0)]
+_WINTER_ANKLE_DEG = [(0.00, 5.0), (0.10, -4.0), (0.42, 10.0), (0.58, -14.0), (0.76, 15.0), (0.92, 9.0), (1.00, 5.0)]
 
 
 def _gait_targets(t: float, freq_hz: float = 0.68) -> dict[str, float]:
@@ -854,8 +854,8 @@ def run_cosim(
     z_catch = 0.965 if mode != "bare" else 0.88
     kp_x, kd_x = 420.0, 100.0
     kp_catch, kd_z = 4500.0, 220.0
-    kp_rot, kd_rot = 2200.0, 240.0
-    pitch_rad = math.radians(-3.5) if mode != "bare" else 0.0
+    kp_rot, kd_rot = (2800.0, 300.0) if mode != "bare" else (1200.0, 160.0)
+    pitch_rad = math.radians(-6.0) if mode != "bare" else 0.0
     cp, sp = math.cos(pitch_rad), math.sin(pitch_rad)
     r_des = np.array([[1.0, 0.0, 0.0], [0.0, cp, sp], [0.0, -sp, cp]])
 
@@ -868,7 +868,7 @@ def run_cosim(
     cuff_forces, grf_totals, bws_forces, fy_forces = [], [], [], []
     hip_r_hist, knee_r_hist, knee_l_hist, ank_r_hist = [], [], [], []
     pitch_hist, pel_z_hist, ft_drift_hist = [], [], []
-    clr_hist = []
+    clr_hist, heel_hist = [], []
     step_sep_peaks = []
     prev_sep = 0.0
     cuff_peak_by_name = {nm: 0.0 for nm in meta["cuff_eq_names"]}
@@ -946,6 +946,7 @@ def run_cosim(
         foot_rz = min(float(data.xpos[cal_r_id, 2]), float(data.xpos[toe_r_id, 2]))
         foot_lz = min(float(data.xpos[cal_l_id, 2]), float(data.xpos[toe_l_id, 2]))
         clr_hist.append(max(foot_rz, foot_lz) - sole_z0)
+        heel_hist.append(max(float(data.xpos[cal_r_id, 2]), float(data.xpos[cal_l_id, 2])) - sole_z0)
         sep = abs(float(data.xpos[cal_r_id, 1] - data.xpos[cal_l_id, 1]))
         if sep > 0.12 and s > 200 and sep < prev_sep and prev_sep > max(step_sep_peaks[-1:] or [0.0]) * 0.4:
             if not step_sep_peaks or abs(sep - step_sep_peaks[-1]) > 0.05:
@@ -993,11 +994,13 @@ def run_cosim(
     hip_rom = hip_max - hip_min
     ank_rom = max(ank_r_hist, default=0.0) - min(ank_r_hist, default=0.0)
     clr_cm = max(clr_hist, default=0.0) * 100.0
+    heel_cm = max(heel_hist, default=0.0) * 100.0
     step_len_cm = float(np.mean(step_sep_peaks)) * 100.0 if step_sep_peaks else float(max(prev_sep, 0.0) * 100.0)
     pitch_mean = float(np.mean(pitch_hist)) if pitch_hist else 0.0
     pitch_min = min(pitch_hist, default=0.0)
     pel_z_min = min(pel_z_hist, default=0.0)
     max_ft_drift_mm = max(ft_drift_hist, default=0.0)
+    torque_saturated = bool(exo_peak_nm >= 279.0)
 
     cuff_area_m2 = 0.034
     preload_kpa = 3.2
@@ -1008,15 +1011,16 @@ def run_cosim(
 
     walking_pass = bool(
         (not unstable)
-        and forward_dist_m >= 1.5
+        and forward_dist_m >= 2.2
         and step_len_cm >= 32.0
-        and 48.0 <= knee_peak <= 72.0
-        and clr_cm >= 4.5
-        and hip_min <= -6.0
-        and hip_max >= 22.0
-        and pitch_min >= -3.0
+        and 58.0 <= knee_peak <= 75.0
+        and clr_cm >= 6.5
+        and hip_min <= -10.0
+        and hip_max >= 24.0
+        and pitch_min >= 0.0
         and pel_z_min >= 0.90
         and max_ft_drift_mm <= 18.0
+        and (not torque_saturated)
         and grf_pct_bw >= 68.0
         and 96.0 <= balance_pct_bw <= 104.0
     ) if mode != "bare" else False
@@ -1052,10 +1056,12 @@ def run_cosim(
         "knee_swing_peak_deg": round(knee_peak, 1),
         "ankle_rom_deg": round(ank_rom, 1),
         "foot_clearance_cm": round(clr_cm, 1),
+        "heel_clearance_cm": round(heel_cm, 1),
         "pelvis_pitch_mean_deg": round(pitch_mean, 1),
         "pelvis_pitch_min_deg": round(pitch_min, 1),
         "pelvis_z_min_m": round(pel_z_min, 3),
         "max_footplate_drift_mm": round(max_ft_drift_mm, 2),
+        "torque_saturated": torque_saturated,
         "walking_pass": walking_pass,
         "exo_peak_torque_nm": round(exo_peak_nm, 2),
         "icr_peak_slide_mm": round(icr_peak_mm, 2),

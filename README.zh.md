@@ -94,7 +94,7 @@
   <img src="assets/demo_myosuite_80muscle_cosim.gif" alt="实测 MyoSuite / MyoLegs 80 肌肉(29 关节)骨骼 + Rev 6.1 外骨骼联合仿真 GIF" width="860" />
 </p>
 <p align="center">
-  <sub><strong>实测 <code>MyoSuite 3.1 / MyoLegs</code> 80 肌肉前进步行（<code>uv</code> · MuJoCo <code>3.17</code> · <code>Fy=0 N · 12-Gate PASS</code>）</strong>：80 块下肢 Hill 型肌肉（<code>93.0 kg</code>、<code>GRF+BWS = 100.1% mg</code>）+ <code>8 m</code> 步道。<strong>刚体单轴膝（NO ICR）</strong>卡死在 <strong><code>0.9° / +0.16 m / 998.7 N</code></strong>（<strong>FAIL</strong>）→ <strong>Rev 6.1 3D 柔顺绑带</strong>（足板偏移 <code>14.9 mm</code>、髋 <code>−15.5°..+31.9°</code>、<code>pelZ ≥ 0.923 m</code>）成功前进 <strong><code>+2.83 m (0.71 m/s)</code>、步幅 <code>36 cm</code>、屈膝 <code>58.5°</code>、GRF <code>74.7% BW</code>、平均绑带力 <code>246.1 N (−75.4%)</code></strong>（<strong>PASS</strong>）（<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>四面板步行与 GRF PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>）。</sub>
+  <sub><strong>我方 Rev 6.1 × <code>MyoSuite 3.1 / MyoLegs</code> 80 肌肉双视角前进步行（<code>t=1.0→4.5 s · Fy=0 N · 12-Gate PASS</code>）</strong>：以<strong>正侧＋3/4 斜视角</strong>展示 <strong>Rev 6.1</strong> 稳态步行（80 块下肢肌肉、<code>93.0 kg</code>、<code>GRF+BWS = 100.3% mg</code>）：<strong><code>+3.24 m (0.72 m/s)</code> · 屈膝 <code>66.3°</code> · 足底/足跟离地 <code>9.7 / 25.0 cm</code> · 直立 <code>pitch +4.3° / 0.0°</code> · <code>271.5 Nm</code>（未饱和）· 平均绑带力 <code>243.5 N (−78.5% vs Rigid)</code></strong>（<a href="assets/myosuite_80muscle_cosim_verification.png"><strong>四面板对比 PNG</strong></a> · <a href="docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md"><strong><code>docs/17</code></strong></a>）。</sub>
 </p>
 
 <p align="center">
