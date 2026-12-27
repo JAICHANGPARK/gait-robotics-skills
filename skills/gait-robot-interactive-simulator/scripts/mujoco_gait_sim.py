@@ -22,6 +22,112 @@ from typing import Any, Dict, List
 SCENARIOS: List[str] = ["flat_walk", "push_perturbation", "asymmetric_weight_shift", "estop_fault", "sensor_dropout"]
 
 
+CLINICAL_GAIT_SPEED_NORMS: Dict[str, Dict[str, Any]] = {
+    "complete_sci": {
+        "speed_mps": (0.10, 0.45),
+        "target_speed_mps": 0.24,
+        "cadence_spm": (15.0, 48.0),
+        "ds_ratio_pct": (40.0, 72.0),
+        "step_length_m": (0.22, 0.42),
+        "citation": "Louie et al. 2015 JNER (n=84 powered exo mean 0.26 m/s); Miller et al. 2016",
+    },
+    "stroke_hemiparesis": {
+        "speed_mps": (0.15, 0.55),
+        "target_speed_mps": 0.30,
+        "cadence_spm": (25.0, 68.0),
+        "ds_ratio_pct": (30.0, 60.0),
+        "step_length_m": (0.20, 0.48),
+        "citation": "Perry et al. 1995 Stroke (<0.40 m/s household, 0.40-0.80 m/s limited community)",
+    },
+    "parkinsons_fog": {
+        "speed_mps": (0.20, 0.65),
+        "target_speed_mps": 0.34,
+        "cadence_spm": (35.0, 95.0),
+        "ds_ratio_pct": (30.0, 55.0),
+        "step_length_m": (0.18, 0.45),
+        "citation": "Morris et al. 1996; Hausdorff et al. 2003 (short-step PD shuffling/FOG)",
+    },
+    "cp_crouch": {
+        "speed_mps": (0.20, 0.65),
+        "target_speed_mps": 0.36,
+        "cadence_spm": (32.0, 80.0),
+        "ds_ratio_pct": (28.0, 55.0),
+        "step_length_m": (0.22, 0.48),
+        "citation": "Steele et al. 2012; Lerner et al. 2017 (CP crouch rehab speed)",
+    },
+    "geriatric_frailty": {
+        "speed_mps": (0.35, 0.85),
+        "target_speed_mps": 0.58,
+        "cadence_spm": (55.0, 95.0),
+        "ds_ratio_pct": (25.0, 42.0),
+        "step_length_m": (0.32, 0.58),
+        "citation": "Studenski et al. 2011 JAMA (<0.80 m/s frailty threshold)",
+    },
+    "healthy_control": {
+        "speed_mps": (1.00, 1.50),
+        "target_speed_mps": 1.25,
+        "cadence_spm": (95.0, 125.0),
+        "ds_ratio_pct": (18.0, 26.0),
+        "step_length_m": (0.55, 0.80),
+        "citation": "Winter 2009; Bohannon 1997 healthy adult normative gait",
+    },
+}
+
+
+def audit_clinical_speed_and_realtime_credibility(
+    disorder: str,
+    speed_mps: float,
+    cadence_spm: float,
+    ds_ratio_pct: float,
+    step_length_m: float | None = None,
+    sim_dt_per_frame_ms: float | None = None,
+    gif_duration_ms: float | None = None,
+    allow_timelapse_label: bool = False,
+) -> Dict[str, Any]:
+    """Pure-stdlib gate verifying disorder-matched clinical speed & 1.00x real-time GIF playback.
+
+    Prevents misleading fast-forward demonstrations or healthy-speed trajectories being labeled
+    as complete-SCI, stroke, Parkinson's, CP crouch, or geriatric-frailty gait.
+    """
+    if disorder not in CLINICAL_GAIT_SPEED_NORMS:
+        raise ValueError(f"Unknown disorder '{disorder}'. Valid keys: {sorted(CLINICAL_GAIT_SPEED_NORMS)}")
+    band = CLINICAL_GAIT_SPEED_NORMS[disorder]
+    v_lo, v_hi = band["speed_mps"]
+    c_lo, c_hi = band["cadence_spm"]
+    d_lo, d_hi = band["ds_ratio_pct"]
+    s_lo, s_hi = band["step_length_m"]
+
+    checks: Dict[str, bool] = {
+        "speed_in_clinical_band_ok": v_lo <= speed_mps <= v_hi,
+        "cadence_in_clinical_band_ok": c_lo <= cadence_spm <= c_hi,
+        "ds_in_clinical_band_ok": d_lo <= ds_ratio_pct <= d_hi,
+    }
+    if step_length_m is not None:
+        checks["step_length_in_clinical_band_ok"] = s_lo <= step_length_m <= s_hi
+
+    playback_ratio: float | None = None
+    if sim_dt_per_frame_ms is not None and gif_duration_ms is not None and gif_duration_ms > 0.0:
+        playback_ratio = sim_dt_per_frame_ms / gif_duration_ms
+        checks["realtime_playback_1x_ok"] = allow_timelapse_label or (0.95 <= playback_ratio <= 1.05)
+
+    failed = [k for k, v in checks.items() if not v]
+    return {
+        "gate": "clinical_speed_and_realtime_credibility",
+        "disorder": disorder,
+        "speed_mps": round(speed_mps, 3),
+        "cadence_spm": round(cadence_spm, 1),
+        "ds_ratio_pct": round(ds_ratio_pct, 1),
+        "step_length_m": round(step_length_m, 3) if step_length_m is not None else None,
+        "playback_ratio": round(playback_ratio, 3) if playback_ratio is not None else None,
+        "allow_timelapse_label": allow_timelapse_label,
+        "reference_band": band,
+        "citation": band["citation"],
+        "checks": checks,
+        "failed_checks": failed,
+        "passed": len(failed) == 0,
+    }
+
+
 def audit_clinical_gait_naturalness(
     cadence_spm: float,
     step_length_m: float,

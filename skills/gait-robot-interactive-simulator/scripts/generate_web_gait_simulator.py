@@ -25,7 +25,12 @@ DISORDER_PRESETS: Dict[str, Dict[str, Any]] = {
         "deficit_ankle_deg": -12.0,
         "assist_gain_pct": 95,
         "torque_limit_nm": 75,
-        "cadence_hz": 0.72,
+        "cadence_hz": 0.30,
+        "step_len_m": 0.34,
+        "ds_pct": 54,
+        "speed_min_mps": 0.10,
+        "speed_max_mps": 0.45,
+        "speed_ref": "0.10-0.45 m/s (Louie 2015: 0.26 m/s)",
         "fallback": "HOLDING_BRAKE_LOCK",
         "power_base_w": 195,
     },
@@ -38,7 +43,12 @@ DISORDER_PRESETS: Dict[str, Dict[str, Any]] = {
         "deficit_ankle_deg": -14.0,
         "assist_gain_pct": 65,
         "torque_limit_nm": 38,
-        "cadence_hz": 0.85,
+        "cadence_hz": 0.38,
+        "step_len_m": 0.36,
+        "ds_pct": 44,
+        "speed_min_mps": 0.15,
+        "speed_max_mps": 0.55,
+        "speed_ref": "0.15-0.55 m/s (Perry 1995 <0.40 household)",
         "fallback": "COMPLIANT_RELEASE",
         "power_base_w": 68,
     },
@@ -51,7 +61,12 @@ DISORDER_PRESETS: Dict[str, Dict[str, Any]] = {
         "deficit_ankle_deg": -20.0,
         "assist_gain_pct": 70,
         "torque_limit_nm": 28,
-        "cadence_hz": 0.92,
+        "cadence_hz": 0.48,
+        "step_len_m": 0.44,
+        "ds_pct": 36,
+        "speed_min_mps": 0.30,
+        "speed_max_mps": 0.80,
+        "speed_ref": "0.35-0.75 m/s (Perry limited comm.)",
         "fallback": "COMPLIANT_RELEASE",
         "power_base_w": 38,
     },
@@ -64,7 +79,12 @@ DISORDER_PRESETS: Dict[str, Dict[str, Any]] = {
         "deficit_ankle_deg": -4.0,
         "assist_gain_pct": 72,
         "torque_limit_nm": 30,
-        "cadence_hz": 0.90,
+        "cadence_hz": 0.50,
+        "step_len_m": 0.32,
+        "ds_pct": 40,
+        "speed_min_mps": 0.20,
+        "speed_max_mps": 0.65,
+        "speed_ref": "0.25-0.65 m/s (short-step PD cueing)",
         "fallback": "COMPLIANT_RELEASE",
         "power_base_w": 42,
     },
@@ -77,7 +97,12 @@ DISORDER_PRESETS: Dict[str, Dict[str, Any]] = {
         "deficit_ankle_deg": 8.0,
         "assist_gain_pct": 75,
         "torque_limit_nm": 35,
-        "cadence_hz": 0.82,
+        "cadence_hz": 0.44,
+        "step_len_m": 0.38,
+        "ds_pct": 40,
+        "speed_min_mps": 0.20,
+        "speed_max_mps": 0.65,
+        "speed_ref": "0.25-0.65 m/s (CP crouch rehab)",
         "fallback": "COMPLIANT_RELEASE",
         "power_base_w": 56,
     },
@@ -90,7 +115,12 @@ DISORDER_PRESETS: Dict[str, Dict[str, Any]] = {
         "deficit_ankle_deg": -3.0,
         "assist_gain_pct": 48,
         "torque_limit_nm": 18,
-        "cadence_hz": 0.88,
+        "cadence_hz": 0.58,
+        "step_len_m": 0.48,
+        "ds_pct": 32,
+        "speed_min_mps": 0.35,
+        "speed_max_mps": 0.85,
+        "speed_ref": "0.40-0.80 m/s (Studenski 2011 <0.80)",
         "fallback": "COMPLIANT_RELEASE",
         "power_base_w": 34,
     },
@@ -294,7 +324,7 @@ def build_simulator_html(initial_disorder: str = "complete_sci", initial_terrain
     <h2>Active Controller &amp; Unilateral Support</h2>
     <div class="ctrl-group"><label>Assist Gain <span id="valGain">95%</span></label><input id="slGain" type="range" min="0" max="100" step="1" value="95" /></div>
     <div class="ctrl-group"><label>Weight-Shift Bias <span id="valWeightBias">50/50</span></label><input id="slWeightBias" type="range" min="20" max="80" step="1" value="50" /></div>
-    <div class="ctrl-group"><label>Stride Freq <span id="valCadence">0.72 Hz</span></label><input id="slCadence" type="range" min="0.50" max="1.25" step="0.01" value="0.72" /></div>
+    <div class="ctrl-group"><label>Stride Freq (1.0× RT) <span id="valCadence">0.30 Hz (36 spm)</span></label><input id="slCadence" type="range" min="0.20" max="1.05" step="0.02" value="0.30" /></div>
     <div class="ctrl-group"><label>Torque Limit (HOCBF) <span id="valTorqueLim">75 Nm</span></label><input id="slTorqueLim" type="range" min="15" max="100" step="1" value="75" /></div>
 
     <h2>Stress Tests &amp; Fault Injection</h2>
@@ -320,7 +350,7 @@ def build_simulator_html(initial_disorder: str = "complete_sci", initial_terrain
 
     <div class="chain-strip">
       <div id="kinematicChainStatus">INVERTED MANIPULATOR: Ground → Foot_L [BASE] → Pelvis [CoM] → Foot_R [Swing EE]</div>
-      <span class="sub">Closed-loop stance base alternates L/R · Pelvis = moving End-Effector</span>
+      <span class="sub" id="speedCredStatus">1.0× REAL-TIME · 0.20 m/s · 36 spm · DS 54% · Ref: 0.10-0.45 m/s (Louie 2015: 0.26 m/s)</span>
     </div>
 
     <div class="views">
@@ -458,7 +488,8 @@ function updateLabels() {{
   el("valGain").textContent = (+el("slGain").value) + "%";
   const wbR = +el("slWeightBias").value;
   el("valWeightBias").textContent = `L${{100 - wbR}}% / R${{wbR}}%`;
-  el("valCadence").textContent = (+el("slCadence").value).toFixed(2) + " Hz";
+  const cadHz = +el("slCadence").value;
+  el("valCadence").textContent = `${{cadHz.toFixed(2)}} Hz (${{Math.round(cadHz * 120)}} spm)`;
   el("valTorqueLim").textContent = (+el("slTorqueLim").value) + " Nm";
   const b = el("btnEstop");
   b.classList.toggle("active", state.estop);
@@ -533,6 +564,17 @@ function drawStickLeg(ctx, hx, hy, thighPx, shankPx, footPx, qhDeg, qkDeg, qaDeg
   ctx.restore();
 }}
 
+function warpDoubleSupport(phi, dsPct) {{
+  // Pause legs visibly during bilateral double-support weight transfer (2x per stride)
+  const p = ((phi % 1.0) + 1.0) % 1.0;
+  const dsHalf = Math.min(0.32, Math.max(0.08, (dsPct / 100) * 0.5));
+  const ss = 0.5 - dsHalf;
+  if (p < dsHalf) return 0.05 * (p / dsHalf);
+  if (p < 0.5) return 0.05 + 0.45 * ((p - dsHalf) / ss);
+  if (p < 0.5 + dsHalf) return 0.50 + 0.05 * ((p - 0.5) / dsHalf);
+  return 0.55 + 0.45 * ((p - 0.5 - dsHalf) / ss);
+}}
+
 function stepAndRender() {{
   const dt = 1 / 60;
   const p = getParams();
@@ -548,12 +590,21 @@ function stepAndRender() {{
     }}
   }}
 
-  const refH = interpNorm("hip", state.phase, p.terrain);
-  const refK = interpNorm("knee", state.phase, p.terrain);
-  const refA = interpNorm("ankle", state.phase, p.terrain);
-  const refH_R = interpNorm("hip", state.phase + 0.5, p.terrain);
-  const refK_R = interpNorm("knee", state.phase + 0.5, p.terrain);
-  const refA_R = interpNorm("ankle", state.phase + 0.5, p.terrain);
+  const dsPct = p.preset.ds_pct || 40;
+  const legScale = (p.thigh + p.shank) / 0.85;
+  const stepLenM = (p.preset.step_len_m || 0.34) * legScale;
+  const liveCadSpm = p.cadence * 120.0;
+  const liveSpeedMps = p.cadence * 2.0 * stepLenM;
+  const speedInBand = liveSpeedMps >= p.preset.speed_min_mps && liveSpeedMps <= p.preset.speed_max_mps;
+
+  const wL = warpDoubleSupport(state.phase, dsPct);
+  const wR = warpDoubleSupport(state.phase + 0.5, dsPct);
+  const refH = interpNorm("hip", wL, p.terrain);
+  const refK = interpNorm("knee", wL, p.terrain);
+  const refA = interpNorm("ankle", wL, p.terrain);
+  const refH_R = interpNorm("hip", wR, p.terrain);
+  const refK_R = interpNorm("knee", wR, p.terrain);
+  const refA_R = interpNorm("ankle", wR, p.terrain);
 
   const spasmDeg = (state.spasmTimer > 0) ? 14 * Math.sin(state.t * 28) : 0;
   const pushDeg = (state.pushTimer > 0) ? 12 * (state.pushForce / 120) : 0;
@@ -709,10 +760,19 @@ function stepAndRender() {{
   el("kpiTorque").textContent = tauCmd.toFixed(1) + " Nm";
   el("kpiAsym").textContent = `${{asymL.toFixed(0)}} / ${{asymR.toFixed(0)}} Nm`;
   el("kpiTemp").textContent = state.tempC.toFixed(1) + "°C";
+  const scEl = el("speedCredStatus");
+  if (scEl) {{
+    scEl.textContent = `1.0× REAL-TIME · ${{liveSpeedMps.toFixed(2)}} m/s · ${{Math.round(liveCadSpm)}} spm · DS ${{dsPct}}% · Ref: ${{p.preset.speed_ref}}${{speedInBand ? " [OK]" : " [FAST! > CLINICAL BAND]"}}`;
+    scEl.style.color = speedInBand ? "#34d399" : "#fbbf24";
+  }}
+
   const badge = el("safetyBadge");
   if (state.estop) {{
     badge.className = "badge fault";
     badge.textContent = "E-STOP: " + p.preset.fallback;
+  }} else if (!speedInBand) {{
+    badge.className = "badge warn";
+    badge.textContent = `SPEED ${{liveSpeedMps.toFixed(2)}} m/s (OUTSIDE CLINICAL BAND)`;
   }} else if (state.buckleTimer > 0 || Math.abs(wbR - 0.5) > 0.12) {{
     badge.className = "badge warn";
     badge.textContent = state.buckleTimer > 0 ? "ANTI-BUCKLE SUPPORT ACTIVE" : "ASYMMETRIC LOAD SUPPORT";
@@ -732,9 +792,9 @@ function stepAndRender() {{
   const trunkPx = Math.max(85, (p.height - p.thigh - p.shank - 0.08) * scale * 0.65);
   const hipX = 330 + state.comX * 140, hipY = groundY - (thighPx + shankPx) * 0.96;
 
-  // Terrain-matched moving ground (level / ramp ±8° / stairs)
+  // Terrain-matched moving ground (level / ramp ±8° / stairs) proportional to live speed (m/s)
   ctx.strokeStyle = "#334155"; ctx.lineWidth = 2.5;
-  const offset = (state.t * p.cadence * 120) % 60;
+  const offset = (state.t * liveSpeedMps * scale * 0.92) % 60;
   if (p.terrain === "stair_ascent" || p.terrain === "stair_descent") {{
     const dir = p.terrain === "stair_ascent" ? -1 : 1;
     ctx.beginPath();

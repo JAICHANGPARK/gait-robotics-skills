@@ -1175,7 +1175,7 @@ _WINTER_KNEE_DEG = [(0.00, 4.0), (0.12, 12.0), (0.38, 4.0), (0.54, 28.0), (0.72,
 _WINTER_ANKLE_DEG = [(0.00, 5.0), (0.10, -4.0), (0.42, 10.0), (0.58, -14.0), (0.76, 15.0), (0.92, 9.0), (1.00, 5.0)]
 
 
-def _gait_targets(t: float, freq_hz: float = 0.68) -> dict[str, float]:
+def _gait_targets(t: float, freq_hz: float = 0.34) -> dict[str, float]:
     ramp = 0.5 * (1.0 - math.cos(math.pi * min(1.0, t / 0.20)))
     out = {}
     for side, p_off in (("r", 0.0), ("l", 0.5)):
@@ -1204,7 +1204,7 @@ def _in_phase(phi: float, start: float, end: float) -> float:
     return math.sin(math.pi * u)
 
 
-def _muscle_phase_ctrl(act_name: str, t: float, act_scale: float, freq_hz: float = 0.68) -> float:
+def _muscle_phase_ctrl(act_name: str, t: float, act_scale: float, freq_hz: float = 0.34) -> float:
     if act_scale <= 0.025:
         return act_scale
     p_off = 0.0 if act_name.endswith("_r") else 0.5
@@ -1278,9 +1278,9 @@ def _clothed_garment_slip_mm(mean_cuff_n: float) -> float:
 def run_cosim(
     mode: str = "compliant",
     visual_style: str = "clothed",
-    steps: int = 2250,
+    steps: int = 4500,
     muscle_act_scale: float = 0.12,
-    freq_hz: float = 0.68,
+    freq_hz: float = 0.34,
 ) -> dict:
     """Execute live 16-gate clothed aerospace digital-twin co-simulation (2 ms bus delay + FOC + GRF)."""
     import mujoco  # type: ignore

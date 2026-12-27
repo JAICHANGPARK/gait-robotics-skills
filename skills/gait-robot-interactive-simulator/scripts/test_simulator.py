@@ -257,6 +257,54 @@ class TestGaitInteractiveSimulator(unittest.TestCase):
         self.assertFalse(bad_pv["passed"])
         self.assertIn("pelvic_roll_reduced", bad_pv["failed_checks"])
 
+    def test_clinical_speed_and_realtime_credibility_gate(self) -> None:
+        # 1. Complete SCI at 0.71 m/s, 81.6 spm, 20% DS must FAIL
+        bad_fast = mj_sim.audit_clinical_speed_and_realtime_credibility(
+            disorder="complete_sci",
+            speed_mps=0.71,
+            cadence_spm=81.6,
+            ds_ratio_pct=20.0,
+        )
+        self.assertFalse(bad_fast["passed"])
+        self.assertIn("speed_in_clinical_band_ok", bad_fast["failed_checks"])
+        self.assertIn("cadence_in_clinical_band_ok", bad_fast["failed_checks"])
+        self.assertIn("ds_in_clinical_band_ok", bad_fast["failed_checks"])
+
+        # 2. Complete SCI clinical speed with hidden 2.15x fast-forward GIF must FAIL
+        bad_tl = mj_sim.audit_clinical_speed_and_realtime_credibility(
+            disorder="complete_sci",
+            speed_mps=0.24,
+            cadence_spm=36.0,
+            ds_ratio_pct=54.0,
+            sim_dt_per_frame_ms=290.0,
+            gif_duration_ms=135.0,
+        )
+        self.assertFalse(bad_tl["passed"])
+        self.assertIn("realtime_playback_1x_ok", bad_tl["failed_checks"])
+        self.assertAlmostEqual(bad_tl["playback_ratio"], 290.0 / 135.0, places=2)
+
+        # 3. Complete SCI clinical speed with exact 1.00x real-time GIF must PASS
+        ok_sci = mj_sim.audit_clinical_speed_and_realtime_credibility(
+            disorder="complete_sci",
+            speed_mps=0.24,
+            cadence_spm=36.0,
+            ds_ratio_pct=54.0,
+            step_length_m=0.34,
+            sim_dt_per_frame_ms=150.0,
+            gif_duration_ms=150.0,
+        )
+        self.assertTrue(ok_sci["passed"], ok_sci["failed_checks"])
+        self.assertEqual(ok_sci["playback_ratio"], 1.0)
+
+        # 4. Stroke hemiparesis household ambulator passes
+        ok_stroke = mj_sim.audit_clinical_speed_and_realtime_credibility(
+            disorder="stroke_hemiparesis",
+            speed_mps=0.30,
+            cadence_spm=44.0,
+            ds_ratio_pct=44.0,
+        )
+        self.assertTrue(ok_stroke["passed"], ok_stroke["failed_checks"])
+
 
 if __name__ == "__main__":
     unittest.main()

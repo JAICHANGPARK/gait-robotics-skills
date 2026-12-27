@@ -127,7 +127,7 @@
     <h2>Active Controller &amp; Unilateral Support</h2>
     <div class="ctrl-group"><label>Assist Gain <span id="valGain">95%</span></label><input id="slGain" type="range" min="0" max="100" step="1" value="95" /></div>
     <div class="ctrl-group"><label>Weight-Shift Bias <span id="valWeightBias">50/50</span></label><input id="slWeightBias" type="range" min="20" max="80" step="1" value="50" /></div>
-    <div class="ctrl-group"><label>Stride Freq <span id="valCadence">0.72 Hz</span></label><input id="slCadence" type="range" min="0.50" max="1.25" step="0.01" value="0.72" /></div>
+    <div class="ctrl-group"><label>Stride Freq (1.0× RT) <span id="valCadence">0.30 Hz (36 spm)</span></label><input id="slCadence" type="range" min="0.20" max="1.05" step="0.02" value="0.30" /></div>
     <div class="ctrl-group"><label>Torque Limit (HOCBF) <span id="valTorqueLim">75 Nm</span></label><input id="slTorqueLim" type="range" min="15" max="100" step="1" value="75" /></div>
 
     <h2>Stress Tests &amp; Fault Injection</h2>
@@ -153,7 +153,7 @@
 
     <div class="chain-strip">
       <div id="kinematicChainStatus">INVERTED MANIPULATOR: Ground → Foot_L [BASE] → Pelvis [CoM] → Foot_R [Swing EE]</div>
-      <span class="sub">Closed-loop stance base alternates L/R · Pelvis = moving End-Effector</span>
+      <span class="sub" id="speedCredStatus">1.0× REAL-TIME · 0.20 m/s · 36 spm · DS 54% · Ref: 0.10-0.45 m/s (Louie 2015: 0.26 m/s)</span>
     </div>
 
     <div class="views">
@@ -204,7 +204,7 @@
 <footer>Education, research, simulation &amp; prototyping only — not a certified medical device. Verify with MuJoCo 3D, HIL bench, and IEC 60601-1 / 80601-2-78 / ISO 13482 testing before human use.</footer>
 
 <script>
-const PRESETS = {"complete_sci": {"label": "Complete SCI (AIS A/B, 12-DOF)", "mode": "complete_sci", "voluntary_gain": 0.0, "deficit_hip_deg": 0.0, "deficit_knee_deg": 0.0, "deficit_ankle_deg": -12.0, "assist_gain_pct": 95, "torque_limit_nm": 75, "cadence_hz": 0.72, "fallback": "HOLDING_BRAKE_LOCK", "power_base_w": 195}, "stroke_hemiparesis": {"label": "Stroke Hemiparesis (Unilateral AAN)", "mode": "incomplete_qdd", "voluntary_gain": 0.45, "deficit_hip_deg": -8.0, "deficit_knee_deg": -18.0, "deficit_ankle_deg": -14.0, "assist_gain_pct": 65, "torque_limit_nm": 38, "cadence_hz": 0.85, "fallback": "COMPLIANT_RELEASE", "power_base_w": 68}, "foot_drop": {"label": "Foot Drop (Ankle Dorsiflexion Assist)", "mode": "incomplete_qdd", "voluntary_gain": 0.75, "deficit_hip_deg": 0.0, "deficit_knee_deg": -4.0, "deficit_ankle_deg": -20.0, "assist_gain_pct": 70, "torque_limit_nm": 28, "cadence_hz": 0.92, "fallback": "COMPLIANT_RELEASE", "power_base_w": 38}, "parkinsons_fog": {"label": "Parkinson's FOG (Hip Flexion Cue/Assist)", "mode": "incomplete_qdd", "voluntary_gain": 0.62, "deficit_hip_deg": -12.0, "deficit_knee_deg": -8.0, "deficit_ankle_deg": -4.0, "assist_gain_pct": 72, "torque_limit_nm": 30, "cadence_hz": 0.9, "fallback": "COMPLIANT_RELEASE", "power_base_w": 42}, "cp_crouch": {"label": "CP Crouch Gait (Knee Extension Assist)", "mode": "incomplete_qdd", "voluntary_gain": 0.55, "deficit_hip_deg": 10.0, "deficit_knee_deg": 22.0, "deficit_ankle_deg": 8.0, "assist_gain_pct": 75, "torque_limit_nm": 35, "cadence_hz": 0.82, "fallback": "COMPLIANT_RELEASE", "power_base_w": 56}, "geriatric_frailty": {"label": "Geriatric Frailty (<3 kg Daily Hip QDD)", "mode": "incomplete_qdd", "voluntary_gain": 0.68, "deficit_hip_deg": -6.0, "deficit_knee_deg": -5.0, "deficit_ankle_deg": -3.0, "assist_gain_pct": 48, "torque_limit_nm": 18, "cadence_hz": 0.88, "fallback": "COMPLIANT_RELEASE", "power_base_w": 34}};
+const PRESETS = {"complete_sci": {"label": "Complete SCI (AIS A/B, 12-DOF)", "mode": "complete_sci", "voluntary_gain": 0.0, "deficit_hip_deg": 0.0, "deficit_knee_deg": 0.0, "deficit_ankle_deg": -12.0, "assist_gain_pct": 95, "torque_limit_nm": 75, "cadence_hz": 0.3, "step_len_m": 0.34, "ds_pct": 54, "speed_min_mps": 0.1, "speed_max_mps": 0.45, "speed_ref": "0.10-0.45 m/s (Louie 2015: 0.26 m/s)", "fallback": "HOLDING_BRAKE_LOCK", "power_base_w": 195}, "stroke_hemiparesis": {"label": "Stroke Hemiparesis (Unilateral AAN)", "mode": "incomplete_qdd", "voluntary_gain": 0.45, "deficit_hip_deg": -8.0, "deficit_knee_deg": -18.0, "deficit_ankle_deg": -14.0, "assist_gain_pct": 65, "torque_limit_nm": 38, "cadence_hz": 0.38, "step_len_m": 0.36, "ds_pct": 44, "speed_min_mps": 0.15, "speed_max_mps": 0.55, "speed_ref": "0.15-0.55 m/s (Perry 1995 <0.40 household)", "fallback": "COMPLIANT_RELEASE", "power_base_w": 68}, "foot_drop": {"label": "Foot Drop (Ankle Dorsiflexion Assist)", "mode": "incomplete_qdd", "voluntary_gain": 0.75, "deficit_hip_deg": 0.0, "deficit_knee_deg": -4.0, "deficit_ankle_deg": -20.0, "assist_gain_pct": 70, "torque_limit_nm": 28, "cadence_hz": 0.48, "step_len_m": 0.44, "ds_pct": 36, "speed_min_mps": 0.3, "speed_max_mps": 0.8, "speed_ref": "0.35-0.75 m/s (Perry limited comm.)", "fallback": "COMPLIANT_RELEASE", "power_base_w": 38}, "parkinsons_fog": {"label": "Parkinson's FOG (Hip Flexion Cue/Assist)", "mode": "incomplete_qdd", "voluntary_gain": 0.62, "deficit_hip_deg": -12.0, "deficit_knee_deg": -8.0, "deficit_ankle_deg": -4.0, "assist_gain_pct": 72, "torque_limit_nm": 30, "cadence_hz": 0.5, "step_len_m": 0.32, "ds_pct": 40, "speed_min_mps": 0.2, "speed_max_mps": 0.65, "speed_ref": "0.25-0.65 m/s (short-step PD cueing)", "fallback": "COMPLIANT_RELEASE", "power_base_w": 42}, "cp_crouch": {"label": "CP Crouch Gait (Knee Extension Assist)", "mode": "incomplete_qdd", "voluntary_gain": 0.55, "deficit_hip_deg": 10.0, "deficit_knee_deg": 22.0, "deficit_ankle_deg": 8.0, "assist_gain_pct": 75, "torque_limit_nm": 35, "cadence_hz": 0.44, "step_len_m": 0.38, "ds_pct": 40, "speed_min_mps": 0.2, "speed_max_mps": 0.65, "speed_ref": "0.25-0.65 m/s (CP crouch rehab)", "fallback": "COMPLIANT_RELEASE", "power_base_w": 56}, "geriatric_frailty": {"label": "Geriatric Frailty (<3 kg Daily Hip QDD)", "mode": "incomplete_qdd", "voluntary_gain": 0.68, "deficit_hip_deg": -6.0, "deficit_knee_deg": -5.0, "deficit_ankle_deg": -3.0, "assist_gain_pct": 48, "torque_limit_nm": 18, "cadence_hz": 0.58, "step_len_m": 0.48, "ds_pct": 32, "speed_min_mps": 0.35, "speed_max_mps": 0.85, "speed_ref": "0.40-0.80 m/s (Studenski 2011 <0.80)", "fallback": "COMPLIANT_RELEASE", "power_base_w": 34}};
 const TERRAIN_NORM = {"level_walk": {"label": "Level Walk (\ud3c9\uc9c0\uac77\uae30)", "torque_scale": 1.0, "regen": false, "slope_deg": 0.0, "norm": {"hip": [[0.0, 25], [0.1, 22], [0.25, 5], [0.42, -10], [0.55, -5], [0.68, 15], [0.8, 28], [0.95, 27], [1.0, 25]], "knee": [[0.0, 5], [0.1, 15], [0.25, 5], [0.42, 5], [0.55, 35], [0.68, 60], [0.8, 50], [0.95, 8], [1.0, 5]], "ankle": [[0.0, 0], [0.1, -8], [0.25, 5], [0.42, 10], [0.55, -15], [0.68, -5], [0.8, 2], [0.95, 0], [1.0, 0]]}}, "ramp_ascent": {"label": "Ramp Ascent +8\u00b0 (\uacbd\uc0ac \uc624\ub974\uae30)", "torque_scale": 1.28, "regen": false, "slope_deg": 8.0, "norm": {"hip": [[0.0, 36], [0.1, 32], [0.25, 16], [0.42, -4], [0.55, 4], [0.68, 24], [0.8, 40], [0.95, 38], [1.0, 36]], "knee": [[0.0, 18], [0.1, 26], [0.25, 12], [0.42, 8], [0.55, 34], [0.68, 62], [0.8, 52], [0.95, 22], [1.0, 18]], "ankle": [[0.0, 8], [0.1, 2], [0.25, 12], [0.42, 16], [0.55, -12], [0.68, 2], [0.8, 10], [0.95, 9], [1.0, 8]]}}, "ramp_descent": {"label": "Ramp Descent -8\u00b0 (\uacbd\uc0ac \ub0b4\ub824\uac00\uae30)", "torque_scale": 1.22, "regen": true, "slope_deg": -8.0, "norm": {"hip": [[0.0, 20], [0.1, 16], [0.25, 2], [0.42, -10], [0.55, -2], [0.68, 12], [0.8, 25], [0.95, 22], [1.0, 20]], "knee": [[0.0, 12], [0.1, 24], [0.25, 22], [0.42, 28], [0.55, 48], [0.68, 66], [0.8, 50], [0.95, 18], [1.0, 12]], "ankle": [[0.0, -4], [0.1, -10], [0.25, 6], [0.42, 14], [0.55, -16], [0.68, -6], [0.8, 0], [0.95, -2], [1.0, -4]]}}, "stair_ascent": {"label": "Stair Ascent (\uacc4\ub2e8 \uc624\ub974\uae30)", "torque_scale": 1.65, "regen": false, "slope_deg": 28.0, "norm": {"hip": [[0.0, 58], [0.1, 48], [0.25, 28], [0.42, 12], [0.55, 14], [0.68, 42], [0.8, 66], [0.95, 62], [1.0, 58]], "knee": [[0.0, 56], [0.1, 42], [0.25, 22], [0.42, 10], [0.55, 26], [0.68, 80], [0.8, 94], [0.95, 68], [1.0, 56]], "ankle": [[0.0, 10], [0.1, 8], [0.25, 12], [0.42, 16], [0.55, -14], [0.68, 0], [0.8, 14], [0.95, 12], [1.0, 10]]}}, "stair_descent": {"label": "Stair Descent (\uacc4\ub2e8 \ub0b4\ub824\uac00\uae30)", "torque_scale": 1.45, "regen": true, "slope_deg": -28.0, "norm": {"hip": [[0.0, 18], [0.1, 14], [0.25, 10], [0.42, 14], [0.55, 26], [0.68, 38], [0.8, 32], [0.95, 22], [1.0, 18]], "knee": [[0.0, 12], [0.1, 26], [0.25, 44], [0.42, 68], [0.55, 88], [0.68, 94], [0.8, 62], [0.95, 24], [1.0, 12]], "ankle": [[0.0, -18], [0.1, -4], [0.25, 8], [0.42, 16], [0.55, 14], [0.68, -10], [0.8, -16], [0.95, -18], [1.0, -18]]}}};
 const INITIAL_DISORDER = "complete_sci";
 const INITIAL_TERRAIN = "level_walk";
@@ -291,7 +291,8 @@ function updateLabels() {
   el("valGain").textContent = (+el("slGain").value) + "%";
   const wbR = +el("slWeightBias").value;
   el("valWeightBias").textContent = `L${100 - wbR}% / R${wbR}%`;
-  el("valCadence").textContent = (+el("slCadence").value).toFixed(2) + " Hz";
+  const cadHz = +el("slCadence").value;
+  el("valCadence").textContent = `${cadHz.toFixed(2)} Hz (${Math.round(cadHz * 120)} spm)`;
   el("valTorqueLim").textContent = (+el("slTorqueLim").value) + " Nm";
   const b = el("btnEstop");
   b.classList.toggle("active", state.estop);
@@ -366,6 +367,17 @@ function drawStickLeg(ctx, hx, hy, thighPx, shankPx, footPx, qhDeg, qkDeg, qaDeg
   ctx.restore();
 }
 
+function warpDoubleSupport(phi, dsPct) {
+  // Pause legs visibly during bilateral double-support weight transfer (2x per stride)
+  const p = ((phi % 1.0) + 1.0) % 1.0;
+  const dsHalf = Math.min(0.32, Math.max(0.08, (dsPct / 100) * 0.5));
+  const ss = 0.5 - dsHalf;
+  if (p < dsHalf) return 0.05 * (p / dsHalf);
+  if (p < 0.5) return 0.05 + 0.45 * ((p - dsHalf) / ss);
+  if (p < 0.5 + dsHalf) return 0.50 + 0.05 * ((p - 0.5) / dsHalf);
+  return 0.55 + 0.45 * ((p - 0.5 - dsHalf) / ss);
+}
+
 function stepAndRender() {
   const dt = 1 / 60;
   const p = getParams();
@@ -381,12 +393,21 @@ function stepAndRender() {
     }
   }
 
-  const refH = interpNorm("hip", state.phase, p.terrain);
-  const refK = interpNorm("knee", state.phase, p.terrain);
-  const refA = interpNorm("ankle", state.phase, p.terrain);
-  const refH_R = interpNorm("hip", state.phase + 0.5, p.terrain);
-  const refK_R = interpNorm("knee", state.phase + 0.5, p.terrain);
-  const refA_R = interpNorm("ankle", state.phase + 0.5, p.terrain);
+  const dsPct = p.preset.ds_pct || 40;
+  const legScale = (p.thigh + p.shank) / 0.85;
+  const stepLenM = (p.preset.step_len_m || 0.34) * legScale;
+  const liveCadSpm = p.cadence * 120.0;
+  const liveSpeedMps = p.cadence * 2.0 * stepLenM;
+  const speedInBand = liveSpeedMps >= p.preset.speed_min_mps && liveSpeedMps <= p.preset.speed_max_mps;
+
+  const wL = warpDoubleSupport(state.phase, dsPct);
+  const wR = warpDoubleSupport(state.phase + 0.5, dsPct);
+  const refH = interpNorm("hip", wL, p.terrain);
+  const refK = interpNorm("knee", wL, p.terrain);
+  const refA = interpNorm("ankle", wL, p.terrain);
+  const refH_R = interpNorm("hip", wR, p.terrain);
+  const refK_R = interpNorm("knee", wR, p.terrain);
+  const refA_R = interpNorm("ankle", wR, p.terrain);
 
   const spasmDeg = (state.spasmTimer > 0) ? 14 * Math.sin(state.t * 28) : 0;
   const pushDeg = (state.pushTimer > 0) ? 12 * (state.pushForce / 120) : 0;
@@ -542,10 +563,19 @@ function stepAndRender() {
   el("kpiTorque").textContent = tauCmd.toFixed(1) + " Nm";
   el("kpiAsym").textContent = `${asymL.toFixed(0)} / ${asymR.toFixed(0)} Nm`;
   el("kpiTemp").textContent = state.tempC.toFixed(1) + "°C";
+  const scEl = el("speedCredStatus");
+  if (scEl) {
+    scEl.textContent = `1.0× REAL-TIME · ${liveSpeedMps.toFixed(2)} m/s · ${Math.round(liveCadSpm)} spm · DS ${dsPct}% · Ref: ${p.preset.speed_ref}${speedInBand ? " [OK]" : " [FAST! > CLINICAL BAND]"}`;
+    scEl.style.color = speedInBand ? "#34d399" : "#fbbf24";
+  }
+
   const badge = el("safetyBadge");
   if (state.estop) {
     badge.className = "badge fault";
     badge.textContent = "E-STOP: " + p.preset.fallback;
+  } else if (!speedInBand) {
+    badge.className = "badge warn";
+    badge.textContent = `SPEED ${liveSpeedMps.toFixed(2)} m/s (OUTSIDE CLINICAL BAND)`;
   } else if (state.buckleTimer > 0 || Math.abs(wbR - 0.5) > 0.12) {
     badge.className = "badge warn";
     badge.textContent = state.buckleTimer > 0 ? "ANTI-BUCKLE SUPPORT ACTIVE" : "ASYMMETRIC LOAD SUPPORT";
@@ -565,9 +595,9 @@ function stepAndRender() {
   const trunkPx = Math.max(85, (p.height - p.thigh - p.shank - 0.08) * scale * 0.65);
   const hipX = 330 + state.comX * 140, hipY = groundY - (thighPx + shankPx) * 0.96;
 
-  // Terrain-matched moving ground (level / ramp ±8° / stairs)
+  // Terrain-matched moving ground (level / ramp ±8° / stairs) proportional to live speed (m/s)
   ctx.strokeStyle = "#334155"; ctx.lineWidth = 2.5;
-  const offset = (state.t * p.cadence * 120) % 60;
+  const offset = (state.t * liveSpeedMps * scale * 0.92) % 60;
   if (p.terrain === "stair_ascent" || p.terrain === "stair_descent") {
     const dir = p.terrain === "stair_ascent" ? -1 : 1;
     ctx.beginPath();
