@@ -180,6 +180,20 @@
 
 </details>
 
+<details>
+<summary><strong>NEW: <code>100 kg</code> SCI Torque Envelope (<code>165/130/85</code> vs <code>200/180/110 M6</code>) &amp; 80-Muscle Cuff Tightness Sweep (<code>docs/31</code>)</strong></summary>
+
+<p align="center">
+  <img src="assets/100kg_sci_torque_envelope_dashboard.png" alt="100 kg Complete SCI Torque Envelope Dashboard" width="840" /><br/>
+  <img src="assets/demo_100kg_sci_torque_envelope_stress_test.gif" alt="100 kg Complete SCI Torque Stress Test: Level Walk, Sit-to-Stand, 8-deg Ramp, 16-cm Stair" width="840" /><br/>
+  <img src="assets/myosuite_80m_cuff_tightness_sweep_dashboard.png" alt="MyoLegs 80-Muscle Cuff Tightness Sweep Dashboard" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_tight_vs_loose_cuff.gif" alt="MyoLegs 80-Muscle Loose/Slipping vs Tight Fitted Cuff GIF" width="840" />
+</p>
+
+<sub><strong>Honest Limits (<code>docs/31</code>):</strong> <code>100 kg</code> Level Walk (<code>20% BWS</code>) <strong>PASS</strong> on both tiers (<code>165 M5 SF 1.54</code> / <code>200 M6 SF 2.03</code>). Unassisted <code>Sit-to-Stand</code> &amp; <code>16 cm Stair</code> <strong>FAIL</strong> without crutches/handrails; <code>165/130/85 + 25% crutch push</code> stands cleanly (<strong><code>0.56→0.954 m, H-sat 0.3%</code></strong>). Loose cuffs immediately lose <code>42%</code> distance and drop clearance to <strong><code>3.3 cm (80% toe-drag)</code></strong>.</sub>
+
+</details>
+
 ### Real MuJoCo 4.2.0 × Native Compiled C99 Binary Closed-Loop HIL (`Rev 5.4`)
 
 > **Honesty note:** Earlier synthetic 2D GIFs (`sin()`/`exp()` proxies) were removed. Only genuine physics-engine (`mj_step`) and native `clang`-compiled binary simulations are shown as live GIFs. Offline unit-test visualizers ([`algorithm_simulation_lab.html`](./samples/exo-12dof-sci-rehab/sim/algorithm_simulation_lab.html), [`sensor_mcu_hil_simulator.html`](./samples/exo-12dof-sci-rehab/sim/sensor_mcu_hil_simulator.html)) are kept explicitly as lightweight educational/unit-test tools — not 3D physics proofs.

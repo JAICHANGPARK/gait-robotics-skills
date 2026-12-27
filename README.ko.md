@@ -180,6 +180,20 @@
 
 </details>
 
+<details>
+<summary><strong>신규: <code>100 kg</code> 완전마비 토크 한계(<code>165/130/85</code> vs <code>200/180/110 M6</code>) &amp; 80-근육 커프 밀착도 스윕 (<code>docs/31</code>)</strong></summary>
+
+<p align="center">
+  <img src="assets/100kg_sci_torque_envelope_dashboard.png" alt="100 kg 완전마비 토크 한계 4패널 대시보드" width="840" /><br/>
+  <img src="assets/demo_100kg_sci_torque_envelope_stress_test.gif" alt="100 kg 완전마비 평지/기립/경사/계단 토크 한계 테스트 GIF" width="840" /><br/>
+  <img src="assets/myosuite_80m_cuff_tightness_sweep_dashboard.png" alt="80근육 커프 밀착도 5단계 스윕 대시보드" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_tight_vs_loose_cuff.gif" alt="80근육 헐거운 커프 vs 밀착 커프(Boa) 비교 GIF" width="840" />
+</p>
+
+<sub><strong>정직한 한계 결과 (<code>docs/31</code>):</strong> <code>100 kg</code> 평지 보행(<code>20% BWS</code>)은 양 체급 모두 <strong>PASS</strong>(<code>165 M5 SF 1.54</code> / <code>200 M6 SF 2.03</code>). 무보조 의자 기립·<code>16 cm</code> 계단은 단독 <strong>FAIL</strong>하며, <code>165/130/85 + 25% 목발 지지</code> 시 깔끔히 기립(<strong><code>0.56→0.954 m, H-sat 0.3%</code></strong>)합니다. 커프가 헐거우면 발 들림이 <strong><code>3.3 cm (스윙 80% 끌림)</code></strong>로 붕괴합니다.</sub>
+
+</details>
+
 ### 실물 MuJoCo 4.2.0 × 네이티브 컴파일 C99 바이너리 폐루프 HIL (`Rev 5.4`)
 
 > **정직한 정정 안내:** 기존에 단순 수식(`sin()`/`exp()`)으로 그렸던 합성 2D GIF 5종은 모두 삭제했습니다. 앞으로는 **실제 MuJoCo 3D 물리엔진(`mj_step`) + 실제 `clang` 컴파일 바이너리**가 연동된 검증 결과만 라이브 GIF로 게시합니다. ([`algorithm_simulation_lab.html`](./samples/exo-12dof-sci-rehab/sim/algorithm_simulation_lab.html), [`sensor_mcu_hil_simulator.html`](./samples/exo-12dof-sci-rehab/sim/sensor_mcu_hil_simulator.html)는 교육·단위테스트용 경량 도구로만 구분 표기합니다.)
