@@ -21,13 +21,13 @@ To help users generate ready-to-run **normal-gait correction software** for any 
 
 ```bash
 # List all 6 supported disorders and synthesized control laws
-python3 scripts/generate_gait_software.py --list-disorders
+uv run python scripts/generate_gait_software.py --list-disorders
 
 # List all 5 supported locomotion terrains (level walk, ramp up/down, stair up/down)
-python3 scripts/generate_gait_software.py --list-terrains
+uv run python scripts/generate_gait_software.py --list-terrains
 
 # Generate full multi-terrain runnable bundle with explicit patient anthropometry
-python3 scripts/generate_gait_software.py \
+uv run python scripts/generate_gait_software.py \
   --disorder complete_sci --terrain multi_terrain --slope-deg 8.0 --stair-riser-m 0.175 \
   --height 1.72 --mass 70 \
   --pelvis-width 0.35 --thigh-len 0.43 --shank-len 0.42 \
@@ -35,7 +35,7 @@ python3 scripts/generate_gait_software.py \
   --include-ros2 --out-dir ./my_sci_robot
 
 # Run Before-vs-After normal-gait simulation demo without writing files
-python3 scripts/generate_gait_software.py --disorder foot_drop --demo
+uv run python scripts/generate_gait_software.py --disorder foot_drop --demo
 ```
 
 Each generated bundle includes a standalone zero-dependency `python/normal_gait_controller.py --simulate --terrain all` comparing **Unassisted Pathological Walk** vs **Robot-Assisted Normal-Gait Correction** across **level walking, ramp ascent/descent, and stair ascent/descent** (DOB + impedance/CTC + Ames HOCBF + IEC 80601-2-78 safety limits), plus warning-clean single-joint AND **C1-blended multi-terrain C++20 / C99** headers and optional 15-file **ROS 2 `ros2_control` + Gazebo Sim** package.
@@ -101,28 +101,28 @@ All Python scripts rely solely on the Python 3 standard library; the TypeScript 
 
 | Script | Purpose | Command |
 | :--- | :--- | :--- |
-| [scripts/generate_gait_software.py](./scripts/generate_gait_software.py) | One-command normal-gait correction software generator (6 disorders → Python/C++20/C99/ROS 2) | `python3 scripts/generate_gait_software.py --demo` |
-| [scripts/test_generator.py](./scripts/test_generator.py) | E2E verification across all 6 disorders (sim improvement, clang++/clang compile, ROS 2) | `python3 -m unittest -v scripts/test_generator.py` |
-| [scripts/asymmetric_load_support_controller.py](./scripts/asymmetric_load_support_controller.py) | Bilateral load-sharing (`L/R GRF`), anti-buckle stance-knee support, coronal Trendelenburg lift & C++20/C99 codegen | `python3 scripts/asymmetric_load_support_controller.py --demo` |
-| [scripts/test_asymmetric_load_support.py](./scripts/test_asymmetric_load_support.py) | 6 unit tests covering `50/50` symmetry, `75/25` unilateral overload, knee buckle arrest, Trendelenburg lift & `-Werror` C99/C++20 compile | `python3 -m unittest -v scripts/test_asymmetric_load_support.py` |
-| [scripts/swing_clearance_and_sts_controller.py](./scripts/swing_clearance_and_sts_controller.py) | Clinical anti-foot-drag swing clearance (`GRF < 10% BW` gate, DOB triple-flexion boost, MAS 4 spasm-yield guard), `45–100 kg` STS peak torque audit & C99/C++20 export | `python3 scripts/swing_clearance_and_sts_controller.py --demo` |
-| [scripts/test_swing_clearance_and_sts_controller.py](./scripts/test_swing_clearance_and_sts_controller.py) | 7 unit tests covering toe FK clearance, pre-swing block, spastic drag boost, MAS 4 yield clamp, NaN guard, `100 kg` STS margins & C99/C++20 export | `python3 -m unittest -v scripts/test_swing_clearance_and_sts_controller.py` |
-| [scripts/complete_sci_fullbody_sim.py](./scripts/complete_sci_fullbody_sim.py) | Patient-specific 12-DOF complete-SCI anthropometry, IK/FK, torque envelope, coupled X/Y 3D-LIPM walk | `python3 scripts/complete_sci_fullbody_sim.py --demo` |
-| [scripts/test_complete_sci_fullbody.py](./scripts/test_complete_sci_fullbody.py) | Unit tests for anthropometric scaling, IK/FK round-trip, and coupled X/Y ZMP stability | `python3 -m unittest -v scripts/test_complete_sci_fullbody.py` |
-| [scripts/gait_phase_estimator.py](./scripts/gait_phase_estimator.py) | AFO, holonomic phase variable, Zeni HS/TO, FOG Freeze Index | `python3 scripts/gait_phase_estimator.py --demo` |
-| [scripts/gait_odometry_and_spatiotemporal_estimator.py](./scripts/gait_odometry_and_spatiotemporal_estimator.py) | **Real-time FK + ZUPT linear-detrend gait odometry** (distance `m`, speed `m/s`, stride, cadence, SI `%`, `10MWT`/`6MWT`, false-step gate) + **zero-heap C++20/C99 export** | `python3 scripts/gait_odometry_and_spatiotemporal_estimator.py --scenario all` |
-| [scripts/test_gait_odometry.py](./scripts/test_gait_odometry.py) | 10 unit tests covering `15 m` overground, `0.15 m/s²` bias detrend, hemiparesis SI, marching rejection, `8°` ramp, dropouts, `NaN`, divergence & live C99/C++20 `-Werror` | `python3 -m unittest -v scripts/test_gait_odometry.py` |
-| [scripts/imu_attitude_and_motion_compensator.py](./scripts/imu_attitude_and_motion_compensator.py) | PCB `R_sb` auto-alignment, shock-gated Madgwick, ZUPT bias, trunk-tilt torque & zero-heap C++20/C99 export | `python3 scripts/imu_attitude_and_motion_compensator.py --demo` |
-| [scripts/test_imu_compensation.py](./scripts/test_imu_compensation.py) | Unit tests for `R_sb` calibration, `3.5 g` gating, ZUPT bias, NaN guard, trunk torque & live `-Werror` C++20/C99 compile | `python3 -m unittest -v scripts/test_imu_compensation.py` |
-| [scripts/ankle_foot_contact_fusion.py](./scripts/ankle_foot_contact_fusion.py) | Ankle/foot-contact triple fusion (FSR + IMU/Encoder + Motor observer), 2-of-3 fault isolation, 5 rocker phases, CoP & MTC | `python3 scripts/ankle_foot_contact_fusion.py --demo` |
-| [scripts/test_ankle_foot_fusion.py](./scripts/test_ankle_foot_fusion.py) | Unit tests for CoP/ankle moment, 5 rocker phases, FSR open-circuit fallback, foot-drop MTC & NaN guard | `python3 -m unittest -v scripts/test_ankle_foot_fusion.py` |
-| [scripts/gait_torque_profile_planner.py](./scripts/gait_torque_profile_planner.py) | `0–100%` continuous stance support + phase-burst torque planner (`45–130 kg`, 6 disorders × 5 terrains) + C++20/C99 LUT export | `python3 scripts/gait_torque_profile_planner.py --demo` |
-| [scripts/test_gait_torque_profile_planner.py](./scripts/test_gait_torque_profile_planner.py) | Unit tests for mass/terrain scaling, continuous support, biomechanical timing & live C++20/C99 LUT compile | `python3 -m unittest -v scripts/test_gait_torque_profile_planner.py` |
-| [scripts/balance_and_mpc.py](./scripts/balance_and_mpc.py) | 3D-LIPM, ICP capture step, receding-horizon ZMP-constrained MPC & anthropometric `zmp_bounds_from_foot()` (`--foot-len/--foot-width/--pelvis-width/--com-height`) | `python3 scripts/balance_and_mpc.py --demo` |
-| [scripts/clinical_fsm_turning_and_recovery_controller.py](./scripts/clinical_fsm_turning_and_recovery_controller.py) | Clinical Master FSM (`HW_ESTOP > THERAPIST > CRUTCH > BLE`), turning/pivot/backward, trip/slip/fall recovery, `6.5 Hz` clonus notch + sEMG `MDF` fatigue AAN, online ICP replan, treadmill/BWS adapter & zero-heap C99/C++20 export | `python3 scripts/clinical_fsm_turning_and_recovery_controller.py --demo` |
-| [scripts/test_clinical_fsm_turning_and_recovery.py](./scripts/test_clinical_fsm_turning_and_recovery.py) | 12 unit tests covering FSM guards, turning/backward, trip/slip/fall, `>= 12 dB` `6.5 Hz` notch, fatigue AAN, ICP/BWS & live `clang`/`clang++` `-Werror` compile | `python3 -m unittest -v scripts/test_clinical_fsm_turning_and_recovery.py` |
-| [scripts/aan_impedance_controller.py](./scripts/aan_impedance_controller.py) | Emken AAN impedance, admittance loop, sEMG proportional assist, SafetySupervisor | `python3 scripts/aan_impedance_controller.py --demo` |
-| [scripts/test_algorithms.py](./scripts/test_algorithms.py) | Unit test suite validating convergence, bounds, decay/growth, and safety limits | `python3 -m unittest -v scripts/test_algorithms.py` |
+| [scripts/generate_gait_software.py](./scripts/generate_gait_software.py) | One-command normal-gait correction software generator (6 disorders → Python/C++20/C99/ROS 2) | `uv run python scripts/generate_gait_software.py --demo` |
+| [scripts/test_generator.py](./scripts/test_generator.py) | E2E verification across all 6 disorders (sim improvement, clang++/clang compile, ROS 2) | `uv run python -m unittest -v scripts/test_generator.py` |
+| [scripts/asymmetric_load_support_controller.py](./scripts/asymmetric_load_support_controller.py) | Bilateral load-sharing (`L/R GRF`), anti-buckle stance-knee support, coronal Trendelenburg lift & C++20/C99 codegen | `uv run python scripts/asymmetric_load_support_controller.py --demo` |
+| [scripts/test_asymmetric_load_support.py](./scripts/test_asymmetric_load_support.py) | 6 unit tests covering `50/50` symmetry, `75/25` unilateral overload, knee buckle arrest, Trendelenburg lift & `-Werror` C99/C++20 compile | `uv run python -m unittest -v scripts/test_asymmetric_load_support.py` |
+| [scripts/swing_clearance_and_sts_controller.py](./scripts/swing_clearance_and_sts_controller.py) | Clinical anti-foot-drag swing clearance (`GRF < 10% BW` gate, DOB triple-flexion boost, MAS 4 spasm-yield guard), `45–100 kg` STS peak torque audit & C99/C++20 export | `uv run python scripts/swing_clearance_and_sts_controller.py --demo` |
+| [scripts/test_swing_clearance_and_sts_controller.py](./scripts/test_swing_clearance_and_sts_controller.py) | 7 unit tests covering toe FK clearance, pre-swing block, spastic drag boost, MAS 4 yield clamp, NaN guard, `100 kg` STS margins & C99/C++20 export | `uv run python -m unittest -v scripts/test_swing_clearance_and_sts_controller.py` |
+| [scripts/complete_sci_fullbody_sim.py](./scripts/complete_sci_fullbody_sim.py) | Patient-specific 12-DOF complete-SCI anthropometry, IK/FK, torque envelope, coupled X/Y 3D-LIPM walk | `uv run python scripts/complete_sci_fullbody_sim.py --demo` |
+| [scripts/test_complete_sci_fullbody.py](./scripts/test_complete_sci_fullbody.py) | Unit tests for anthropometric scaling, IK/FK round-trip, and coupled X/Y ZMP stability | `uv run python -m unittest -v scripts/test_complete_sci_fullbody.py` |
+| [scripts/gait_phase_estimator.py](./scripts/gait_phase_estimator.py) | AFO, holonomic phase variable, Zeni HS/TO, FOG Freeze Index | `uv run python scripts/gait_phase_estimator.py --demo` |
+| [scripts/gait_odometry_and_spatiotemporal_estimator.py](./scripts/gait_odometry_and_spatiotemporal_estimator.py) | **Real-time FK + ZUPT linear-detrend gait odometry** (distance `m`, speed `m/s`, stride, cadence, SI `%`, `10MWT`/`6MWT`, false-step gate) + **zero-heap C++20/C99 export** | `uv run python scripts/gait_odometry_and_spatiotemporal_estimator.py --scenario all` |
+| [scripts/test_gait_odometry.py](./scripts/test_gait_odometry.py) | 10 unit tests covering `15 m` overground, `0.15 m/s²` bias detrend, hemiparesis SI, marching rejection, `8°` ramp, dropouts, `NaN`, divergence & live C99/C++20 `-Werror` | `uv run python -m unittest -v scripts/test_gait_odometry.py` |
+| [scripts/imu_attitude_and_motion_compensator.py](./scripts/imu_attitude_and_motion_compensator.py) | PCB `R_sb` auto-alignment, shock-gated Madgwick, ZUPT bias, trunk-tilt torque & zero-heap C++20/C99 export | `uv run python scripts/imu_attitude_and_motion_compensator.py --demo` |
+| [scripts/test_imu_compensation.py](./scripts/test_imu_compensation.py) | Unit tests for `R_sb` calibration, `3.5 g` gating, ZUPT bias, NaN guard, trunk torque & live `-Werror` C++20/C99 compile | `uv run python -m unittest -v scripts/test_imu_compensation.py` |
+| [scripts/ankle_foot_contact_fusion.py](./scripts/ankle_foot_contact_fusion.py) | Ankle/foot-contact triple fusion (FSR + IMU/Encoder + Motor observer), 2-of-3 fault isolation, 5 rocker phases, CoP & MTC | `uv run python scripts/ankle_foot_contact_fusion.py --demo` |
+| [scripts/test_ankle_foot_fusion.py](./scripts/test_ankle_foot_fusion.py) | Unit tests for CoP/ankle moment, 5 rocker phases, FSR open-circuit fallback, foot-drop MTC & NaN guard | `uv run python -m unittest -v scripts/test_ankle_foot_fusion.py` |
+| [scripts/gait_torque_profile_planner.py](./scripts/gait_torque_profile_planner.py) | `0–100%` continuous stance support + phase-burst torque planner (`45–130 kg`, 6 disorders × 5 terrains) + C++20/C99 LUT export | `uv run python scripts/gait_torque_profile_planner.py --demo` |
+| [scripts/test_gait_torque_profile_planner.py](./scripts/test_gait_torque_profile_planner.py) | Unit tests for mass/terrain scaling, continuous support, biomechanical timing & live C++20/C99 LUT compile | `uv run python -m unittest -v scripts/test_gait_torque_profile_planner.py` |
+| [scripts/balance_and_mpc.py](./scripts/balance_and_mpc.py) | 3D-LIPM, ICP capture step, receding-horizon ZMP-constrained MPC & anthropometric `zmp_bounds_from_foot()` (`--foot-len/--foot-width/--pelvis-width/--com-height`) | `uv run python scripts/balance_and_mpc.py --demo` |
+| [scripts/clinical_fsm_turning_and_recovery_controller.py](./scripts/clinical_fsm_turning_and_recovery_controller.py) | Clinical Master FSM (`HW_ESTOP > THERAPIST > CRUTCH > BLE`), turning/pivot/backward, trip/slip/fall recovery, `6.5 Hz` clonus notch + sEMG `MDF` fatigue AAN, online ICP replan, treadmill/BWS adapter & zero-heap C99/C++20 export | `uv run python scripts/clinical_fsm_turning_and_recovery_controller.py --demo` |
+| [scripts/test_clinical_fsm_turning_and_recovery.py](./scripts/test_clinical_fsm_turning_and_recovery.py) | 12 unit tests covering FSM guards, turning/backward, trip/slip/fall, `>= 12 dB` `6.5 Hz` notch, fatigue AAN, ICP/BWS & live `clang`/`clang++` `-Werror` compile | `uv run python -m unittest -v scripts/test_clinical_fsm_turning_and_recovery.py` |
+| [scripts/aan_impedance_controller.py](./scripts/aan_impedance_controller.py) | Emken AAN impedance, admittance loop, sEMG proportional assist, SafetySupervisor | `uv run python scripts/aan_impedance_controller.py --demo` |
+| [scripts/test_algorithms.py](./scripts/test_algorithms.py) | Unit test suite validating convergence, bounds, decay/growth, and safety limits | `uv run python -m unittest -v scripts/test_algorithms.py` |
 | [scripts/gait_control_bridge.ts](./scripts/gait_control_bridge.ts) | Browser/GaitLab-compatible TypeScript bridge with mode routing and safety flags | `bun run scripts/gait_control_bridge.ts --test` |
 
 Run these commands from `skills/gait-robotics-algorithms/` (or `cd skills/gait-robotics-algorithms/scripts`).

@@ -53,9 +53,9 @@ Engineering runbook linking [gait-robot-pcb-hardware-design](../gait-robot-pcb-h
 
 | Script | Purpose | Command |
 | :--- | :--- | :--- |
-| [scripts/comm_bus_si_analyzer.py](./scripts/comm_bus_si_analyzer.py) | Analyzes SI (`C_tot`, `t_r`, `L_crit`, `|Γ|`, `ΔV_GND`, eye %), compares protocols at `2 m`, and emits full robot harness JSON/MD specs | `python3 scripts/comm_bus_si_analyzer.py --compare-2m` |
-| [scripts/comm_bus_si_analyzer.py](./scripts/comm_bus_si_analyzer.py) | Generate complete `GaitLite-W1` & `12-DOF` inter-board comm & cable specs | `python3 scripts/comm_bus_si_analyzer.py --robot all --out-spec-md ../../docs/COMM_BUS_AND_HARNESS_SPEC.ko.md` |
-| [scripts/test_comm_bus_si_analyzer.py](./scripts/test_comm_bus_si_analyzer.py) | 8 unit tests covering `I2C`/`UART` `2 m` failures, damped `SPI`, split-term `CAN-FD`, unterminated `CAN-FD`, `RS-485`, and both robot presets | `python3 -m unittest -v scripts/test_comm_bus_si_analyzer.py` |
+| [scripts/comm_bus_si_analyzer.py](./scripts/comm_bus_si_analyzer.py) | Analyzes SI (`C_tot`, `t_r`, `L_crit`, `|Γ|`, `ΔV_GND`, eye %), compares protocols at `2 m`, and emits full robot harness JSON/MD specs | `uv run python scripts/comm_bus_si_analyzer.py --compare-2m` |
+| [scripts/comm_bus_si_analyzer.py](./scripts/comm_bus_si_analyzer.py) | Generate complete `GaitLite-W1` & `12-DOF` inter-board comm & cable specs | `uv run python scripts/comm_bus_si_analyzer.py --robot all --out-spec-md ../../docs/COMM_BUS_AND_HARNESS_SPEC.ko.md` |
+| [scripts/test_comm_bus_si_analyzer.py](./scripts/test_comm_bus_si_analyzer.py) | 8 unit tests covering `I2C`/`UART` `2 m` failures, damped `SPI`, split-term `CAN-FD`, unterminated `CAN-FD`, `RS-485`, and both robot presets | `uv run python -m unittest -v scripts/test_comm_bus_si_analyzer.py` |
 
 ## 5. Pre-Build Hardware & Bench Checklist
 

@@ -67,9 +67,9 @@ All scripts use **Python 3 standard library only** (zero ML/OpenCV dependencies 
 
 | Script | Purpose | Command |
 | :--- | :--- | :--- |
-| [scripts/camera_mount_and_fov_designer.py](./scripts/camera_mount_and_fov_designer.py) | Camera FOV, blind-zone, motion-blur, bystander privacy calculator + URDF/MJCF XML emitter | `python3 scripts/camera_mount_and_fov_designer.py --demo` |
-| [scripts/vision_terrain_analyzer.py](./scripts/vision_terrain_analyzer.py) | Pinhole depth unprojection, terrain/stair/obstacle detector, 7 synthetic scenes & `VisionTerrainSupervisor` | `python3 scripts/vision_terrain_analyzer.py --demo` |
-| [scripts/test_vision_perception.py](./scripts/test_vision_perception.py) | Unit tests for FOV/privacy, XML validity, 7 terrain scenes, hysteresis, stair confirm & dropout fallback | `python3 -m unittest discover -s scripts -p "test_*.py" -v` |
+| [scripts/camera_mount_and_fov_designer.py](./scripts/camera_mount_and_fov_designer.py) | Camera FOV, blind-zone, motion-blur, bystander privacy calculator + URDF/MJCF XML emitter | `uv run python scripts/camera_mount_and_fov_designer.py --demo` |
+| [scripts/vision_terrain_analyzer.py](./scripts/vision_terrain_analyzer.py) | Pinhole depth unprojection, terrain/stair/obstacle detector, 7 synthetic scenes & `VisionTerrainSupervisor` | `uv run python scripts/vision_terrain_analyzer.py --demo` |
+| [scripts/test_vision_perception.py](./scripts/test_vision_perception.py) | Unit tests for FOV/privacy, XML validity, 7 terrain scenes, hysteresis, stair confirm & dropout fallback | `uv run python -m unittest discover -s scripts -p "test_*.py" -v` |
 
 ## 6. Hard Vision Safety & Privacy Checklist
 

@@ -12,8 +12,8 @@ passive values for:
   - ST STUSB4500 (USB-C PD 3.0 standalone sink controller)
 
 Usage:
-  python3 battery_pack_and_charger_designer.py --profile gaitlite_w1 --out <json>
-  python3 battery_pack_and_charger_designer.py --profile exo_12dof --out <json>
+  uv run python battery_pack_and_charger_designer.py --profile gaitlite_w1 --out <json>
+  uv run python battery_pack_and_charger_designer.py --profile exo_12dof --out <json>
 """
 from __future__ import annotations
 

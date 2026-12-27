@@ -37,7 +37,7 @@ Comprehensive pre-compliance EMC/RF design and real-`.kicad_pcb` auditing skill 
 4. **Harden Against `IEC 60601-1-2 Ed. 4.1` Immunity:**
    - Verify `ESD ±8 kV contact / ±15 kV air`, `RS 10 V/m`, `EFT ±2 kV`, `Surge ±1/±2 kV`, `CS 6 Vrms`, and `PFMF 30 A/m` using `USBLC6-2SC6`, `PESD2CAN`, `SM712`, `SMDJ58CA/28CA`, and `47 Ω` series damping.
 5. **Audit Real `.kicad_pcb` & Run Active-Radio Pre-Compliance:**
-   - Run `python3 scripts/emc_kc_and_grounding_analyzer.py --pcb <board.kicad_pcb>` on every board before fab. At the RRA/KC lab, test **with BLE actively streaming during worst-case gait switching**.
+   - Run `uv run python scripts/emc_kc_and_grounding_analyzer.py --pcb <board.kicad_pcb>` on every board before fab. At the RRA/KC lab, test **with BLE actively streaming during worst-case gait switching**.
 
 ## 3. Reference Index
 
@@ -48,8 +48,8 @@ Comprehensive pre-compliance EMC/RF design and real-`.kicad_pcb` auditing skill 
 
 | Script | Purpose | Command |
 | :--- | :--- | :--- |
-| [scripts/emc_kc_and_grounding_analyzer.py](./scripts/emc_kc_and_grounding_analyzer.py) | 5-region certification matrix, KC/CISPR Class B spectrum model, Y-cap leakage check, `λ/20` via-fence, **modular approval reuse (`evaluate_modular_approval`), wearable `SAR`/`MPE` (`evaluate_wearable_sar_mpe`), & `.kicad_pcb` EMC + RF certification auditor (`--rf-cert --max-freq-ghz`)** | `python3 scripts/emc_kc_and_grounding_analyzer.py --demo` |
-| [scripts/test_emc_kc_and_grounding_analyzer.py](./scripts/test_emc_kc_and_grounding_analyzer.py) | 11 unit tests: KC Class B margin, Y-cap `100 µA`, `λ/20` via pitch, 360° shield, **modular `SMA`/gain gates, BLE vs Wi-Fi `SAR` backoff, simultaneous TX summation, & 2.4/5 GHz `.kicad_pcb` RF audits** | `python3 -m unittest -v scripts/test_emc_kc_and_grounding_analyzer.py` |
+| [scripts/emc_kc_and_grounding_analyzer.py](./scripts/emc_kc_and_grounding_analyzer.py) | 5-region certification matrix, KC/CISPR Class B spectrum model, Y-cap leakage check, `λ/20` via-fence, **modular approval reuse (`evaluate_modular_approval`), wearable `SAR`/`MPE` (`evaluate_wearable_sar_mpe`), & `.kicad_pcb` EMC + RF certification auditor (`--rf-cert --max-freq-ghz`)** | `uv run python scripts/emc_kc_and_grounding_analyzer.py --demo` |
+| [scripts/test_emc_kc_and_grounding_analyzer.py](./scripts/test_emc_kc_and_grounding_analyzer.py) | 11 unit tests: KC Class B margin, Y-cap `100 µA`, `λ/20` via pitch, 360° shield, **modular `SMA`/gain gates, BLE vs Wi-Fi `SAR` backoff, simultaneous TX summation, & 2.4/5 GHz `.kicad_pcb` RF audits** | `uv run python -m unittest -v scripts/test_emc_kc_and_grounding_analyzer.py` |
 
 ## 5. Hard Global EMC / KC Sign-Off Checklist
 

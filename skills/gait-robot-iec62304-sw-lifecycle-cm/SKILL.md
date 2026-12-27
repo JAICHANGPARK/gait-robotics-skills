@@ -79,9 +79,9 @@ Unlike software design decomposition and unit verification sub-clauses (which sc
 
 | Script | Purpose | Command |
 | :--- | :--- | :--- |
-| [scripts/iec62304_sw_cm_generator.py](./scripts/iec62304_sw_cm_generator.py) | Generates 10-file IEC 62304 / IEEE 828 / MFDS / FDA 2023 / EU MDR SW CM dossier + CycloneDX 1.5 SBOM + SHA-256 manifest | `python3 scripts/iec62304_sw_cm_generator.py --demo --safety-class C --fda-level auto --markets all --out-dir ./sw_cm_dossier` |
-| [scripts/iec62304_cm_compliance_auditor.py](./scripts/iec62304_cm_compliance_auditor.py) | Audits generated dossier (and optional live `--repo-dir`) across 12 deterministic compliance gates (JSON + Markdown report) | `python3 scripts/iec62304_cm_compliance_auditor.py --dossier-dir ./sw_cm_dossier --safety-class C --fda-level enhanced --md-out ./AUDIT_REPORT.md` |
-| [scripts/test_iec62304_sw_cm_and_lifecycle.py](./scripts/test_iec62304_sw_cm_and_lifecycle.py) | Unit tests for Class A/B/C & FDA auto-derivation, 10-file dossier generation, CycloneDX 1.5 SBOM, 12-gate pass, fault injections, and live repo scan | `python3 -m unittest -v scripts/test_iec62304_sw_cm_and_lifecycle.py` |
+| [scripts/iec62304_sw_cm_generator.py](./scripts/iec62304_sw_cm_generator.py) | Generates 10-file IEC 62304 / IEEE 828 / MFDS / FDA 2023 / EU MDR SW CM dossier + CycloneDX 1.5 SBOM + SHA-256 manifest | `uv run python scripts/iec62304_sw_cm_generator.py --demo --safety-class C --fda-level auto --markets all --out-dir ./sw_cm_dossier` |
+| [scripts/iec62304_cm_compliance_auditor.py](./scripts/iec62304_cm_compliance_auditor.py) | Audits generated dossier (and optional live `--repo-dir`) across 12 deterministic compliance gates (JSON + Markdown report) | `uv run python scripts/iec62304_cm_compliance_auditor.py --dossier-dir ./sw_cm_dossier --safety-class C --fda-level enhanced --md-out ./AUDIT_REPORT.md` |
+| [scripts/test_iec62304_sw_cm_and_lifecycle.py](./scripts/test_iec62304_sw_cm_and_lifecycle.py) | Unit tests for Class A/B/C & FDA auto-derivation, 10-file dossier generation, CycloneDX 1.5 SBOM, 12-gate pass, fault injections, and live repo scan | `uv run python -m unittest -v scripts/test_iec62304_sw_cm_and_lifecycle.py` |
 
 ## 7. Mandatory Engineering & Regulatory Disclaimer
 

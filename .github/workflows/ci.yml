@@ -11,8 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.12"
 
@@ -21,9 +21,10 @@ jobs:
 
       - name: Byte-compile all Python scripts
         run: |
-          python3 - <<'PY'
+          uv --version && uv run python --version
+          uv run python - <<'PY'
           import pathlib, py_compile
-          files = sorted(p for p in pathlib.Path(".").rglob("*.py") if "__pycache__" not in p.parts)
+          files = sorted(p for p in pathlib.Path(".").rglob("*.py") if "__pycache__" not in p.parts and ".venv" not in p.parts)
           for f in files:
               py_compile.compile(str(f), doraise=True)
           print(f"Compiled {len(files)} Python files with 0 errors.")
@@ -33,16 +34,16 @@ jobs:
         run: |
           for d in skills/*/scripts; do
             echo "=== Testing $d ==="
-            python3 -m unittest discover -s "$d" -p "test_*.py" -v
+            uv run python -m unittest discover -s "$d" -p "test_*.py" -v
           done
 
       - name: Run TypeScript bridge tests
         run: bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
-      - name: Validate plugin & marketplace manifests, SKILL.md frontmatters, Markdown links, and local paths
+      - name: Validate plugin & marketplace manifests, uv pyproject, SKILL.md frontmatters, Markdown links, and local paths
         run: |
-          python3 - <<'PY'
-          import json, pathlib, re, sys
+          uv run python - <<'PY'
+          import json, pathlib, re, sys, tomllib
 
           root = pathlib.Path(".")
           errors = []
@@ -56,6 +57,22 @@ jobs:
           if len(set(versions.values())) != 1:
               errors.append(f"Manifest version mismatch: {versions}")
           expected_ver = next(iter(versions.values()))
+
+          if not (root / ".python-version").exists():
+              errors.append("Missing .python-version")
+          pyproject_path = root / "pyproject.toml"
+          if not pyproject_path.exists():
+              errors.append("Missing pyproject.toml")
+          else:
+              pyproj = tomllib.loads(pyproject_path.read_text(encoding="utf-8"))
+              py_ver = pyproj.get("project", {}).get("version")
+              if py_ver != expected_ver:
+                  errors.append(f"pyproject.toml version mismatch: {py_ver} != {expected_ver}")
+              if pyproj.get("project", {}).get("dependencies") != []:
+                  errors.append("pyproject.toml core dependencies must stay empty ([])")
+              if pyproj.get("tool", {}).get("uv", {}).get("package") is not False:
+                  errors.append("pyproject.toml [tool.uv].package must be false")
+              versions["pyproject.toml"] = py_ver
 
           claude_mp_path = root / ".claude-plugin/marketplace.json"
           if not claude_mp_path.exists():
@@ -121,6 +138,7 @@ jobs:
               if p.is_file()
               and ".git" not in p.parts
               and "__pycache__" not in p.parts
+              and ".venv" not in p.parts
               and p.suffix.lower() not in binary_exts
               and p.as_posix() != ".github/workflows/ci.yml"
           )

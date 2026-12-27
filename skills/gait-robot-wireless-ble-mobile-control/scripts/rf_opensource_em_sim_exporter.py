@@ -401,11 +401,11 @@ def export_opensource_rf_sim_suite(
             "commercial tools such as Sim4Life or accredited test labs are required."
         ),
         "workflow_commands": [
-            "1. python3 openems_pcb_antenna_and_sar.py  # FDTD full-wave S11 + phantom",
+            "1. uv run python openems_pcb_antenna_and_sar.py  # FDTD full-wave S11 + phantom",
             "2. gerber2ems -c gerber2ems_stackup.json   # Direct KiCad Gerber -> openEMS",
             "3. palace palace_rf_enclosure_fem.json     # 3D FEM enclosure/shield cavity",
             "4. ngspice -b ngspice_rf_pi_match_and_lpf.cir  # Harmonic LPF attenuation",
-            "5. python3 skrf_postprocess_vna_and_s11.py openems_out/antenna_s11.s1p",
+            "5. uv run python skrf_postprocess_vna_and_s11.py openems_out/antenna_s11.s1p",
         ],
     }
 

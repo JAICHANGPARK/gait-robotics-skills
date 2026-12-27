@@ -978,7 +978,7 @@ function refreshUI() {{
   ].map(([n,v,ok]) => `<div class="crit ${{ok?'ok':'warn'}}"><span>${{n}}</span><strong style="color:${{ok?'#4ade80':'#f87171'}}">${{v}}</strong></div>`).join('');
 
   document.getElementById('cliCmdBox').value =
-    `python3 skills/gait-robot-interactive-simulator/scripts/exoskeleton_3d_builds_studio.py --profile ${{state.profile}} --patient-mass-kg ${{state.massKg}} --thigh-od-mm ${{state.thighOdMm}} --wall-mm ${{state.wallMm}} --out-dir ./exo_3d_build`;
+    `uv run python skills/gait-robot-interactive-simulator/scripts/exoskeleton_3d_builds_studio.py --profile ${{state.profile}} --patient-mass-kg ${{state.massKg}} --thigh-od-mm ${{state.thighOdMm}} --wall-mm ${{state.wallMm}} --out-dir ./exo_3d_build`;
 }}
 
 function selectPart(pid) {{

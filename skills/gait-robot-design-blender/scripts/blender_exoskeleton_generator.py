@@ -3,7 +3,7 @@
 
 Usage:
   1) Pure Python 3 dry-run (no Blender required):
-       python3 blender_exoskeleton_generator.py --dry-run --height 1.75 --mass 70 --mode incomplete_qdd
+       uv run python blender_exoskeleton_generator.py --dry-run --height 1.75 --mass 70 --mode incomplete_qdd
 
   2) Blender headless CLI:
        blender --background --python blender_exoskeleton_generator.py -- \

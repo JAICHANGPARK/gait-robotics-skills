@@ -49,9 +49,9 @@ All scripts use **Python 3 standard library only**.
 
 | Script | Purpose | Command |
 | :--- | :--- | :--- |
-| [scripts/vv_fmea_checker.py](./scripts/vv_fmea_checker.py) | ISO 14971 FMEA residual-risk scorer, HIL bench validator & **`evaluate_structural_prehuman_gate`** (anti-3DP load path, `SF_static ≥ 2.5`, `SF_fatigue ≥ 1.5`, 3D FEA & dummy static/fatigue tests) | `python3 scripts/vv_fmea_checker.py --demo` |
-| [scripts/clinical_outcome_analyzer.py](./scripts/clinical_outcome_analyzer.py) | Pre/post Robinson SI, Patterson Ratio, MTC risk rate, and 10MWT Perera MCID analyzer | `python3 scripts/clinical_outcome_analyzer.py --demo` |
-| [scripts/test_validation_regulatory.py](./scripts/test_validation_regulatory.py) | Unit tests for FMEA mitigation, HIL gate failures, MCID classification, and symmetry math | `python3 -m unittest -v scripts/test_validation_regulatory.py` |
+| [scripts/vv_fmea_checker.py](./scripts/vv_fmea_checker.py) | ISO 14971 FMEA residual-risk scorer, HIL bench validator & **`evaluate_structural_prehuman_gate`** (anti-3DP load path, `SF_static ≥ 2.5`, `SF_fatigue ≥ 1.5`, 3D FEA & dummy static/fatigue tests) | `uv run python scripts/vv_fmea_checker.py --demo` |
+| [scripts/clinical_outcome_analyzer.py](./scripts/clinical_outcome_analyzer.py) | Pre/post Robinson SI, Patterson Ratio, MTC risk rate, and 10MWT Perera MCID analyzer | `uv run python scripts/clinical_outcome_analyzer.py --demo` |
+| [scripts/test_validation_regulatory.py](./scripts/test_validation_regulatory.py) | Unit tests for FMEA mitigation, HIL gate failures, MCID classification, and symmetry math | `uv run python -m unittest -v scripts/test_validation_regulatory.py` |
 
 ## 5. Pre-Human-Trial Launch Gate Checklist
 

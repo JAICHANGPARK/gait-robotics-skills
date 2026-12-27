@@ -1015,7 +1015,7 @@ if __name__ == "__main__":
 
 ```bash
 # 1. 정상 보행 교정 전/후(Unassisted vs Assisted) 시뮬레이션 검증
-python3 python/normal_gait_controller.py --simulate
+uv run python python/normal_gait_controller.py --simulate
 
 # 2. 생성된 C++20 / C99 헤더 사용 위치
 #    cpp/active_joint_controller.hpp  (ros2_control 1 kHz loop, noexcept, zero-heap)

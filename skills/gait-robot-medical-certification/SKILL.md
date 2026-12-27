@@ -72,9 +72,9 @@ All scripts use **Python 3 standard library only**.
 
 | Script | Purpose | Command |
 | :--- | :--- | :--- |
-| [scripts/regulatory_pathway_planner.py](./scripts/regulatory_pathway_planner.py) | Multi-market (MFDS / FDA / EU MDR) classification, standards, lab tests, dossier checklist & shared-evidence planner | `python3 scripts/regulatory_pathway_planner.py --markets all --impairment complete_sci --use-setting hospital_rehab --has-ai-vision --has-rl --has-wireless` |
-| [scripts/medical_cert_gap_auditor.py](./scripts/medical_cert_gap_auditor.py) | Audits a generated robot project directory or JSON spec across 16 gates and outputs a prioritized design modification plan (JSON + Markdown) | `python3 scripts/medical_cert_gap_auditor.py --project-dir <robot_dir> --markets all --md-out GAP_REPORT.md` |
-| [scripts/test_medical_certification.py](./scripts/test_medical_certification.py) | Unit tests for pathway classification, BOM mismatch detection, `35°C` thermal gating, mock cert-ready uplift, and Markdown export | `python3 -m unittest -v scripts/test_medical_certification.py` |
+| [scripts/regulatory_pathway_planner.py](./scripts/regulatory_pathway_planner.py) | Multi-market (MFDS / FDA / EU MDR) classification, standards, lab tests, dossier checklist & shared-evidence planner | `uv run python scripts/regulatory_pathway_planner.py --markets all --impairment complete_sci --use-setting hospital_rehab --has-ai-vision --has-rl --has-wireless` |
+| [scripts/medical_cert_gap_auditor.py](./scripts/medical_cert_gap_auditor.py) | Audits a generated robot project directory or JSON spec across 16 gates and outputs a prioritized design modification plan (JSON + Markdown) | `uv run python scripts/medical_cert_gap_auditor.py --project-dir <robot_dir> --markets all --md-out GAP_REPORT.md` |
+| [scripts/test_medical_certification.py](./scripts/test_medical_certification.py) | Unit tests for pathway classification, BOM mismatch detection, `35°C` thermal gating, mock cert-ready uplift, and Markdown export | `uv run python -m unittest -v scripts/test_medical_certification.py` |
 
 ## 6. Mandatory Engineering & Regulatory Disclaimer
 

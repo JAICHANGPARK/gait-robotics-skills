@@ -1,8 +1,8 @@
 {
   "name": "gait-robotics-skills",
   "displayName": "Gait Robotics Full-Stack Suite",
-  "version": "1.44.0",
-  "description": "Complete 26-skill full-stack plugin suite grouped into 5 domains (Software/Control/AI, Mechanical CAD/Drawings/Assembly, Electronics/PCB/Harness/SI/Thermal, Firmware/BLE-WiFi/RF-EMC, Sim/3D-Twin/V&V/Medical & IEC 62304 SW CM), now with IEC 62304 Clause 5-9 software configuration management dossier generation, IEEE 828 SCMP, CycloneDX 1.5 SBOM, and 12-gate compliance auditing.",
+  "version": "1.45.0",
+  "description": "Complete 26-skill full-stack plugin suite grouped into 5 domains (uv-managed Python 3.12 with zero core external dependencies), covering Software/Control/AI, Mechanical CAD/Drawings/Assembly, Electronics/PCB/Harness/SI/Thermal, Firmware/BLE-WiFi/RF-EMC, Sim/3D-Twin/V&V, Medical Certification & IEC 62304 SW Configuration Management / CycloneDX 1.5 SBOM.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"

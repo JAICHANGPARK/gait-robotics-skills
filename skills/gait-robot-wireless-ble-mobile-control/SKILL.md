@@ -65,10 +65,10 @@ All scripts use **Python 3 standard library only**.
 
 | Script | Purpose | Command |
 | :--- | :--- | :--- |
-| [scripts/wireless_ble_circuit_and_app_designer.py](./scripts/wireless_ble_circuit_and_app_designer.py) | SoC selector, RF EM physics (`50 Ω`, `λ_g/20`, Friis), crystal/brownout, **modular `RP-SMA` / `SAR` backoff gates**, and 5-file exporter (incl. `FL_RF`/`J_SWF`/`J_DTM`/`SH_RF` in KiCad sch & BOM) | `python3 scripts/wireless_ble_circuit_and_app_designer.py --demo` |
-| [scripts/rf_opensource_em_sim_exporter.py](./scripts/rf_opensource_em_sim_exporter.py) | Exports 6 ready-to-run **open-source RF/EM solver decks** (`openEMS`/CSXCAD FDTD + phantom, `gerber2ems`, `AWS Palace` FEM, `Ngspice` RF LPF, `scikit-rf` `.s1p`, manifest) | `python3 scripts/rf_opensource_em_sim_exporter.py --demo` |
-| [scripts/test_wireless_ble_designer.py](./scripts/test_wireless_ble_designer.py) | 8 unit tests for auto SoC selection, ESP32 burst buck sizing, aluminum/CFRP U.FL switching, RF EM math, modular/SAR backoff gates, `B7_RF_CERT_TEST` sch/BOM & C99 safety invariants | `python3 -m unittest -v scripts/test_wireless_ble_designer.py` |
-| [scripts/test_rf_opensource_em_sim_exporter.py](./scripts/test_rf_opensource_em_sim_exporter.py) | 6 unit tests validating 7-tool catalog, `2.45/5.5 GHz` scaling, Python AST, JSON configs & Ngspice RF LPF deck | `python3 -m unittest -v scripts/test_rf_opensource_em_sim_exporter.py` |
+| [scripts/wireless_ble_circuit_and_app_designer.py](./scripts/wireless_ble_circuit_and_app_designer.py) | SoC selector, RF EM physics (`50 Ω`, `λ_g/20`, Friis), crystal/brownout, **modular `RP-SMA` / `SAR` backoff gates**, and 5-file exporter (incl. `FL_RF`/`J_SWF`/`J_DTM`/`SH_RF` in KiCad sch & BOM) | `uv run python scripts/wireless_ble_circuit_and_app_designer.py --demo` |
+| [scripts/rf_opensource_em_sim_exporter.py](./scripts/rf_opensource_em_sim_exporter.py) | Exports 6 ready-to-run **open-source RF/EM solver decks** (`openEMS`/CSXCAD FDTD + phantom, `gerber2ems`, `AWS Palace` FEM, `Ngspice` RF LPF, `scikit-rf` `.s1p`, manifest) | `uv run python scripts/rf_opensource_em_sim_exporter.py --demo` |
+| [scripts/test_wireless_ble_designer.py](./scripts/test_wireless_ble_designer.py) | 8 unit tests for auto SoC selection, ESP32 burst buck sizing, aluminum/CFRP U.FL switching, RF EM math, modular/SAR backoff gates, `B7_RF_CERT_TEST` sch/BOM & C99 safety invariants | `uv run python -m unittest -v scripts/test_wireless_ble_designer.py` |
+| [scripts/test_rf_opensource_em_sim_exporter.py](./scripts/test_rf_opensource_em_sim_exporter.py) | 6 unit tests validating 7-tool catalog, `2.45/5.5 GHz` scaling, Python AST, JSON configs & Ngspice RF LPF deck | `uv run python -m unittest -v scripts/test_rf_opensource_em_sim_exporter.py` |
 
 ## 5. Wireless Hardware & Mobile Control Safety Checklist
 

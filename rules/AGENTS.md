@@ -41,3 +41,7 @@ These rules apply whenever the `gait-robotics-skills` plugin is active.
     - Never use brittle FDM 3D-print plastics (PLA/ABS) for load-bearing gait links; screen every structural link for both static yield (`SF_static ≥ 2.5`) and `10^7`-cycle Modified Goodman cyclic fatigue (`SF_fatigue ≥ 1.5`) with bolted-joint notch factor (`K_f ≥ 1.8`).
     - Never mate bare **CFRP (`+0.25 V SCE`)** directly to **Aluminum (`-0.75 V SCE`)** — insert a fiberglass (`GFRP`) barrier ply, epoxy primer, or `Ti-6Al-4V` insert with wet-installed bolts.
     - Prioritize distal mass reduction (shank/ankle/foot), hollow-shaft frameless motor internal cable routing, `UL 94 V-0` snag-free enclosures, `ISO 10993` cuffs, and `Active` AEC-Q100/derated electronic components (`V_DS ≥ 1.5 × V_clamp`, hot `R_DS(on)`).
+
+12. **`uv`-First Python Execution & Reproducible Environments**
+   - Always invoke repository Python scripts and unit tests via **`uv run python <script.py>`** or **`uv run python -m unittest ...`**, anchored to root `.python-version` (`3.12`) and `pyproject.toml`.
+   - Keep core skill scripts **pure Python 3 standard library only** (`dependencies = []`, `[tool.uv] package = false`). When optional simulation, CAD, or RF libraries (`mujoco`, `build123d`, `scikit-rf`, `myosuite`) are needed, use `uv run --extra sim|cad|rf python ...` or an isolated `uv venv` + `uv pip install` — never run bare `pip install` against system Python.

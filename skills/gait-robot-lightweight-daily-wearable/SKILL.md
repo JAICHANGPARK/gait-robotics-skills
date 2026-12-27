@@ -50,11 +50,11 @@ All scripts use **Python 3 standard library only**.
 
 | Script | Purpose | Command |
 | :--- | :--- | :--- |
-| [scripts/waist_thigh_belt_sizing.py](./scripts/waist_thigh_belt_sizing.py) | Waist/thigh circumferential belt sizing, anti-slip friction retention, contact pressure, buckle/webbing SF & donning estimate | `python3 scripts/waist_thigh_belt_sizing.py --demo` |
-| [scripts/dfm_manufacturing_audit.py](./scripts/dfm_manufacturing_audit.py) | Factory-DFM audit gate: zero collisions, single connected assembly, ISO fasteners/torque, thin-wall/O-ring, drivetrain & strap hardware completeness | `python3 scripts/dfm_manufacturing_audit.py --demo` |
-| [scripts/bowden_cable_model.py](./scripts/bowden_cable_model.py) | Capstan friction loss, effective cable+tissue stiffness, and pretension slack stroke | `python3 scripts/bowden_cable_model.py --demo` |
-| [scripts/minimal_sensor_classifier.py](./scripts/minimal_sensor_classifier.py) | Waist-IMU + hip-encoder 5-mode classifier with dwell hysteresis & torque shaping | `python3 scripts/minimal_sensor_classifier.py --demo` |
-| [scripts/test_lightweight_wearable.py](./scripts/test_lightweight_wearable.py) | Unit tests for Capstan monotonicity, series stiffness, and hysteresis stability | `python3 -m unittest -v scripts/test_lightweight_wearable.py` |
+| [scripts/waist_thigh_belt_sizing.py](./scripts/waist_thigh_belt_sizing.py) | Waist/thigh circumferential belt sizing, anti-slip friction retention, contact pressure, buckle/webbing SF & donning estimate | `uv run python scripts/waist_thigh_belt_sizing.py --demo` |
+| [scripts/dfm_manufacturing_audit.py](./scripts/dfm_manufacturing_audit.py) | Factory-DFM audit gate: zero collisions, single connected assembly, ISO fasteners/torque, thin-wall/O-ring, drivetrain & strap hardware completeness | `uv run python scripts/dfm_manufacturing_audit.py --demo` |
+| [scripts/bowden_cable_model.py](./scripts/bowden_cable_model.py) | Capstan friction loss, effective cable+tissue stiffness, and pretension slack stroke | `uv run python scripts/bowden_cable_model.py --demo` |
+| [scripts/minimal_sensor_classifier.py](./scripts/minimal_sensor_classifier.py) | Waist-IMU + hip-encoder 5-mode classifier with dwell hysteresis & torque shaping | `uv run python scripts/minimal_sensor_classifier.py --demo` |
+| [scripts/test_lightweight_wearable.py](./scripts/test_lightweight_wearable.py) | Unit tests for Capstan monotonicity, series stiffness, and hysteresis stability | `uv run python -m unittest -v scripts/test_lightweight_wearable.py` |
 
 ## 5. Daily-Wearable UX & Safety Checklist
 

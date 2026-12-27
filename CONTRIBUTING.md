@@ -4,8 +4,9 @@ Thank you for helping improve open-source engineering skills for clinical gait-r
 
 ## Core Engineering Rules
 
-1. **Zero External Dependencies**
-   - Python scripts under `skills/*/scripts/` must use **Python 3 standard library only** (`bpy` may be imported only inside Blender/MCP execution paths).
+1. **Zero External Core Dependencies (`uv`-Managed)**
+   - Run all Python scripts and tests via **`uv run python`** (anchored to root `.python-version` `3.12` and `pyproject.toml`, `[tool.uv] package = false`).
+   - Core Python scripts under `skills/*/scripts/` must use **Python 3 standard library only** (`dependencies = []`). Optional stacks (`mujoco`, `build123d`, `scikit-rf`) live under `[project.optional-dependencies]` (`uv run --extra sim|cad|rf python ...`).
    - TypeScript scripts must use **Bun built-ins only**.
 2. **SI Units & REP-103 Coordinate Convention**
    - Use SI units (`m`, `kg`, `s`, `rad`, `Nm`, `A`, `V`, `W`) internally; convert degrees only at UI/display boundaries.
@@ -21,12 +22,12 @@ Thank you for helping improve open-source engineering skills for clinical gait-r
 ## Local Verification Before Opening a PR
 
 ```bash
-# 1. Byte-compile all Python files
-python3 -m compileall -q skills
+# 1. Byte-compile all Python files via uv
+uv run python -m compileall -q skills
 
-# 2. Run all 11 skill unit-test suites
+# 2. Run all 26 skill unit-test suites (470 tests)
 for d in skills/*/scripts; do
-  python3 -m unittest discover -s "$d" -p "test_*.py" -v
+  uv run python -m unittest discover -s "$d" -p "test_*.py" -v
 done
 
 # 3. Run the TypeScript bridge test
@@ -35,7 +36,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 
 ## Pull Request Checklist
 
-- [ ] Every new or updated script has unit tests and runs cleanly with zero external dependencies.
+- [ ] Every new or updated script has unit tests and runs cleanly via `uv run python` with zero external core dependencies.
 - [ ] All Markdown relative links resolve to existing files.
-- [ ] Version numbers and skill counts match across `plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `README.md`, `README.ko.md`, and `docs/SKILLS-SPECIFICATION.md`.
+- [ ] Version numbers and skill counts match across `pyproject.toml`, `plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json`, `README.md`, `README.ko.md`, `README.ja.md`, `README.zh.md`, and `docs/SKILLS-SPECIFICATION.md`.
 - [ ] CI workflow (`.github/workflows/ci.yml`) passes.

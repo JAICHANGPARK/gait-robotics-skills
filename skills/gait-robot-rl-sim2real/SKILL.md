@@ -63,9 +63,9 @@ All scripts use **Python 3 standard library only** (zero PyTorch/JAX dependencie
 
 | Script | Purpose | Command |
 | :--- | :--- | :--- |
-| [scripts/rl_env_and_dr_builder.py](./scripts/rl_env_and_dr_builder.py) | 3 robot RL profiles, MDP/reward spec, pHRI/actuator/terrain DR builder & deterministic episode sampler | `python3 scripts/rl_env_and_dr_builder.py --demo` |
-| [scripts/rl_policy_shield_and_export.py](./scripts/rl_policy_shield_and_export.py) | Compact MLP + Layer-0 Ames HOCBF/NaN/watchdog shield, 3-scenario stress suite & zero-heap C++20/C99 exporter | `python3 scripts/rl_policy_shield_and_export.py --demo` |
-| [scripts/test_rl_sim2real.py](./scripts/test_rl_sim2real.py) | Unit tests for DR ranges, stress tests, adversarial spike/NaN rejection & live C++20/C99 compile + parity | `python3 -m unittest discover -s scripts -p "test_*.py" -v` |
+| [scripts/rl_env_and_dr_builder.py](./scripts/rl_env_and_dr_builder.py) | 3 robot RL profiles, MDP/reward spec, pHRI/actuator/terrain DR builder & deterministic episode sampler | `uv run python scripts/rl_env_and_dr_builder.py --demo` |
+| [scripts/rl_policy_shield_and_export.py](./scripts/rl_policy_shield_and_export.py) | Compact MLP + Layer-0 Ames HOCBF/NaN/watchdog shield, 3-scenario stress suite & zero-heap C++20/C99 exporter | `uv run python scripts/rl_policy_shield_and_export.py --demo` |
+| [scripts/test_rl_sim2real.py](./scripts/test_rl_sim2real.py) | Unit tests for DR ranges, stress tests, adversarial spike/NaN rejection & live C++20/C99 compile + parity | `uv run python -m unittest discover -s scripts -p "test_*.py" -v` |
 
 ## 6. Hard RL Safety & Regulatory Checklist
 

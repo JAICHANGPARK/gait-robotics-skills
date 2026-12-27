@@ -48,9 +48,9 @@ All scripts use **Python 3 standard library only**.
 
 | Script | Purpose | Command |
 | :--- | :--- | :--- |
-| [scripts/bearing_motor_cots_and_assembly_designer.py](./scripts/bearing_motor_cots_and_assembly_designer.py) | ISO 281/THK bearing life, COTS motor recommender, 8-gate motor-driver compatibility checker, and 4-file exporter (`.json`, `.svg`, `SOP.md`, `.csv`) | `python3 scripts/bearing_motor_cots_and_assembly_designer.py --demo` |
-| [scripts/bearing_motor_cots_and_assembly_designer.py](./scripts/bearing_motor_cots_and_assembly_designer.py) | Export full bearing, blueprint SVG, SOP & COTS compatibility bundle | `python3 scripts/bearing_motor_cots_and_assembly_designer.py --bearing THK_RU66 --motor tq_ilm_70x18 --driver custom_stm32g474_drv8353 --clinical-sci --out-dir ./drivetrain_out` |
-| [scripts/test_bearing_motor_cots.py](./scripts/test_bearing_motor_cots.py) | Unit tests for THK vs ball moment life, monotonicity, hollow-shaft filter, integrated-driver conflict, clinical STO gate, low-`L` PWM ripple & SVG/SOP export | `python3 -m unittest -v scripts/test_bearing_motor_cots.py` |
+| [scripts/bearing_motor_cots_and_assembly_designer.py](./scripts/bearing_motor_cots_and_assembly_designer.py) | ISO 281/THK bearing life, COTS motor recommender, 8-gate motor-driver compatibility checker, and 4-file exporter (`.json`, `.svg`, `SOP.md`, `.csv`) | `uv run python scripts/bearing_motor_cots_and_assembly_designer.py --demo` |
+| [scripts/bearing_motor_cots_and_assembly_designer.py](./scripts/bearing_motor_cots_and_assembly_designer.py) | Export full bearing, blueprint SVG, SOP & COTS compatibility bundle | `uv run python scripts/bearing_motor_cots_and_assembly_designer.py --bearing THK_RU66 --motor tq_ilm_70x18 --driver custom_stm32g474_drv8353 --clinical-sci --out-dir ./drivetrain_out` |
+| [scripts/test_bearing_motor_cots.py](./scripts/test_bearing_motor_cots.py) | Unit tests for THK vs ball moment life, monotonicity, hollow-shaft filter, integrated-driver conflict, clinical STO gate, low-`L` PWM ripple & SVG/SOP export | `uv run python -m unittest -v scripts/test_bearing_motor_cots.py` |
 
 ## 4. Hard Drivetrain Safety & Prototyping Checklist
 

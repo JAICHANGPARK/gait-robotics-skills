@@ -673,7 +673,7 @@ def _build_release_record_md(
         "| Layer-0 (RT MCU) | `arm-none-eabi-gcc` | `13.2.1` | `-std=c99 -O2 -Wall -Wextra -Werror -fno-common -fstack-usage` |",
         "| Layer-1 (ROS 2 / Control) | `gcc` / `g++` | `13.2.0` | `-std=c++20 -O2 -Wall -Wextra -Werror -DCMAKE_BUILD_TYPE=Release` |",
         "| Layer-2 (Wireless BLE) | `zephyr-sdk` | `0.16.8` | `west build -p always -b nrf5340dk_nrf5340_cpuapp` |",
-        "| Verification Runner | `python3` | `3.12` | `python3 -m unittest discover -p 'test_*.py' -v` |",
+        "| Verification Runner | `uv / python3` | `uv (Python 3.12)` | `uv run python -m unittest discover -p 'test_*.py' -v` |",
         "",
         "## 3. Baseline Configuration Item Checksums (Sample / Full in `02_CI_Baseline_Register.csv`)",
         "",

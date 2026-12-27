@@ -1,6 +1,6 @@
 # Gait Robotics Full-Stack Suite — 스킬 명세서 (Skills Specification)
 
-> **버전:** `v1.44.0` | **스킬 수:** 26종 풀스택 모듈 (**5대 도메인 그룹 정렬**) | **런타임:** Python 3 표준 라이브러리 전용 · Bun 내장 전용 (`bpy`/`mujoco`는 선택 사용) | **라이선스:** MIT
+> **버전:** `v1.45.0` | **스킬 수:** 26종 풀스택 모듈 (**5대 도메인 그룹 정렬**) | **런타임:** **`uv` 기반 Python 3.12** (`.python-version` / `pyproject.toml`, 표준 라이브러리 전용 · 선택 extra `sim`/`cad`/`rf`) · Bun 내장 전용 | **라이선스:** MIT
 
 본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇** 및 **일상 보행보조용 초경량 로봇(`< 3 kg`)**을 개발하기 위한 **26종 에이전트 스킬 공식 명세서**입니다.
 
@@ -14,10 +14,11 @@
 ### 1.1 크로스 에이전트 매니페스트 및 마켓플레이스 카탈로그
 | 에이전트 | 매니페스트 / 카탈로그 경로 | 버전 |
 | :--- | :--- | :---: |
-| Google Antigravity | [`plugin.json`](../plugin.json) | `1.44.0` |
-| Claude Code (Plugin) | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.44.0` |
-| Claude Code (Marketplace) | [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | `1.44.0` |
-| OpenAI Codex (Plugin) | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.44.0` |
+| Python (`uv`) | [`pyproject.toml`](../pyproject.toml) · [`.python-version`](../.python-version) | `1.45.0` (`3.12`) |
+| Google Antigravity | [`plugin.json`](../plugin.json) | `1.45.0` |
+| Claude Code (Plugin) | [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) | `1.45.0` |
+| Claude Code (Marketplace) | [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | `1.45.0` |
+| OpenAI Codex (Plugin) | [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) | `1.45.0` |
 | OpenAI Codex (Marketplace) | [`.agents/plugins/marketplace.json`](../.agents/plugins/marketplace.json) | `local (./)` |
 
 ### 1.2 단위계 및 좌표계 규약 (SI & REP-103)
@@ -261,10 +262,10 @@ flowchart TD
 
 | 게이트 | 검증 명령 | 합격 기준 |
 | :--- | :--- | :--- |
-| 구문 컴파일 | `python3 -m py_compile <all .py>` | **174개 추적 `.py` 파일**, 오류 `0` |
-| Python 단위 테스트 | `python3 -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **26개 스킬 (5대 그룹) 470/470 PASS** |
+| 구문 컴파일 | `uv run python -m py_compile <all .py>` | **174개 추적 `.py` 파일**, 오류 `0` |
+| Python 단위 테스트 | `uv run python -m unittest discover -s skills/<id>/scripts -p "test_*.py" -v` | **26개 스킬 (5대 그룹) 470/470 PASS** |
 | TypeScript 브리지 | `bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test` | **6/6 PASS** |
 | C++20/C99 라이브 컴파일 | `test_active_control.py`, `test_ros2_integration.py`, `test_generator.py`, `test_clinical_fsm_turning_and_recovery.py`, `test_gait_odometry.py`, `wireless_safety_bridge.h` (`clang++`/`clang` 존재 시) | `-Wall -Wextra -Werror` 통과 및 런타임 어서션 성공 |
-| 매니페스트 & 링크 | JSON 파싱, `SKILL.md` frontmatter(26종), 상대 링크 검사, 로컬 홈 절대경로 무포함 | 깨진 링크 `0`, 모든 매니페스트 `version: 1.44.0` |
+| 매니페스트 & 링크 | JSON/`pyproject.toml`(`tomllib`) 파싱, `SKILL.md` frontmatter(26종), 상대 링크 검사, 로컬 홈 절대경로 무포함 | 깨진 링크 `0`, 모든 매니페스트 & `pyproject.toml` `version: 1.45.0` |
 
 > **의료·규제 안내:** 본 명세서의 모든 산출물은 **교육·연구·시뮬레이션·초기 프로토타이핑 목적**입니다. 실제 인체 착용 및 상용화 전에는 공인 시험소 **IEC 60601-1 / 60601-1-2 / 80601-2-78 / IEC 62133-2 / ISO 13482 / KC·FCC·CE RED·TELEC·SRRC** 검증, IRB 임상시험 및 규제 당국 인허가가 필수입니다.

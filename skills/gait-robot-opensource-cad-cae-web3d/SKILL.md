@@ -57,9 +57,9 @@ All scripts use **Python 3 standard library only**.
 
 | Script | Purpose | Command |
 | :--- | :--- | :--- |
-| [scripts/opensource_cad_cae_web3d_builder.py](./scripts/opensource_cad_cae_web3d_builder.py) | 7-interface interference audit, shaft-diameter propagation test, hollow-shaft analytic pre-check & 9-file multi-tool bundle exporter | `python3 scripts/opensource_cad_cae_web3d_builder.py --demo` |
-| [scripts/opensource_cad_cae_web3d_builder.py](./scripts/opensource_cad_cae_web3d_builder.py) | Export full 9-file CAD/CAE/Web3D workbench bundle | `python3 scripts/opensource_cad_cae_web3d_builder.py --shaft-od 26 --test-shaft-diameter 30 --out-dir ./cad_workbench` |
-| [scripts/test_opensource_cad_cae_web3d.py](./scripts/test_opensource_cad_cae_web3d.py) | Unit tests for baseline fit, shaft mismatch detection, auto-propagate fix, airgap collision, torsion monotonicity & 9-file export | `python3 -m unittest -v scripts/test_opensource_cad_cae_web3d.py` |
+| [scripts/opensource_cad_cae_web3d_builder.py](./scripts/opensource_cad_cae_web3d_builder.py) | 7-interface interference audit, shaft-diameter propagation test, hollow-shaft analytic pre-check & 9-file multi-tool bundle exporter | `uv run python scripts/opensource_cad_cae_web3d_builder.py --demo` |
+| [scripts/opensource_cad_cae_web3d_builder.py](./scripts/opensource_cad_cae_web3d_builder.py) | Export full 9-file CAD/CAE/Web3D workbench bundle | `uv run python scripts/opensource_cad_cae_web3d_builder.py --shaft-od 26 --test-shaft-diameter 30 --out-dir ./cad_workbench` |
+| [scripts/test_opensource_cad_cae_web3d.py](./scripts/test_opensource_cad_cae_web3d.py) | Unit tests for baseline fit, shaft mismatch detection, auto-propagate fix, airgap collision, torsion monotonicity & 9-file export | `uv run python -m unittest -v scripts/test_opensource_cad_cae_web3d.py` |
 
 ## 5. Hard Engineering & Prototyping Checklist
 

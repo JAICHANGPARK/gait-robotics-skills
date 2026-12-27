@@ -27,7 +27,7 @@ All-in-one **Full-System 3D Digital-Twin Engineering Studio** skill connecting [
 ## 1. Quick Start (Single-Command 12-File Studio Bundle)
 
 ```bash
-python3 skills/gait-robot-3d-engineering-builds/scripts/generate_3d_engineering_builds_studio.py \
+uv run python skills/gait-robot-3d-engineering-builds/scripts/generate_3d_engineering_builds_studio.py \
   --profile complete_sci_12dof \
   --patient-mass-kg 100 \
   --height-m 1.78 \
@@ -69,13 +69,13 @@ Open `./eng3d_out/gait_3d_engineering_builds_studio.html` in any browser (**100%
 
 ```bash
 # Run all 22 Skill #19 unit tests
-python3 -m unittest discover -s skills/gait-robot-3d-engineering-builds/scripts -p "test_*.py" -v
+uv run python -m unittest discover -s skills/gait-robot-3d-engineering-builds/scripts -p "test_*.py" -v
 
 # Generate patient/therapist subsystem cutaway explainers (6 built-in subsystems)
-python3 skills/gait-robot-3d-engineering-builds/scripts/subsystem_cutaway_explainer.py --all --out-dir ./cutaway_out
+uv run python skills/gait-robot-3d-engineering-builds/scripts/subsystem_cutaway_explainer.py --all --out-dir ./cutaway_out
 
 # Verify verbatim doc quotes + generate 4-state visual QA contact sheet
-python3 skills/gait-robot-3d-engineering-builds/scripts/explainer_qa_and_quote_verifier.py \
+uv run python skills/gait-robot-3d-engineering-builds/scripts/explainer_qa_and_quote_verifier.py \
   --subject-json ./cutaway_out/qdd_actuator_subject.json \
   --html ./cutaway_out/qdd_actuator_cutaway_explainer.html \
   --repo-root . --capture --out-dir ./cutaway_qa_out

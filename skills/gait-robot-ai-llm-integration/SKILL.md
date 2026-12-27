@@ -57,9 +57,9 @@ All scripts use **Python 3 standard library only** (zero API keys or ML framewor
 
 | Script | Purpose | Command |
 | :--- | :--- | :--- |
-| [scripts/llm_safety_guardrail.py](./scripts/llm_safety_guardrail.py) | 5 bounded JSON tool schemas, deterministic guardrail validator, offline KO/EN voice command parser | `python3 scripts/llm_safety_guardrail.py --demo` |
-| [scripts/edge_ai_and_clinical_report.py](./scripts/edge_ai_and_clinical_report.py) | Edge NPU/GPU/CPU latency/RAM/thermal budgeter + deterministic Perera MCID clinical report prompt builder | `python3 scripts/edge_ai_and_clinical_report.py --demo` |
-| [scripts/test_ai_llm_integration.py](./scripts/test_ai_llm_integration.py) | Unit tests for schemas, delta clamping, injection rejection, `complete_sci` locks, E-Stop bypass, Edge budget & MCID report | `python3 -m unittest discover -s scripts -p "test_*.py" -v` |
+| [scripts/llm_safety_guardrail.py](./scripts/llm_safety_guardrail.py) | 5 bounded JSON tool schemas, deterministic guardrail validator, offline KO/EN voice command parser | `uv run python scripts/llm_safety_guardrail.py --demo` |
+| [scripts/edge_ai_and_clinical_report.py](./scripts/edge_ai_and_clinical_report.py) | Edge NPU/GPU/CPU latency/RAM/thermal budgeter + deterministic Perera MCID clinical report prompt builder | `uv run python scripts/edge_ai_and_clinical_report.py --demo` |
+| [scripts/test_ai_llm_integration.py](./scripts/test_ai_llm_integration.py) | Unit tests for schemas, delta clamping, injection rejection, `complete_sci` locks, E-Stop bypass, Edge budget & MCID report | `uv run python -m unittest discover -s scripts -p "test_*.py" -v` |
 
 ## 5. Hard AI / LLM Safety & SaMD Checklist
 

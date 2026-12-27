@@ -57,11 +57,11 @@ All Python scripts rely strictly on the **Python 3 standard library**.
 
 | Script | Purpose | Command |
 | :--- | :--- | :--- |
-| [scripts/active_leg_dynamics_ctc.py](./scripts/active_leg_dynamics_ctc.py) | Exact 2-DOF planar leg Lagrangian dynamics (`from_anthropometry` Winter 2009 + `--mass/--thigh-len/--shank-len/--foot-len`), CTC tracking, zero-torque transparency | `python3 scripts/active_leg_dynamics_ctc.py --demo` |
-| [scripts/dob_and_eso_observer.py](./scripts/dob_and_eso_observer.py) | Velocity-form Q-filter DOB & 3rd-order Linear ESO/ADRC torque estimation | `python3 scripts/dob_and_eso_observer.py --demo` |
-| [scripts/hzd_bezier_phase_scheduler.py](./scripts/hzd_bezier_phase_scheduler.py) | HZD Bézier polynomial virtual constraints & C1 phase-scheduled impedance/FF | `python3 scripts/hzd_bezier_phase_scheduler.py --demo` |
-| [scripts/active_controller_codegen.py](./scripts/active_controller_codegen.py) | Generates zero-heap C++20 (`ros2_control`) & C99 (STM32) active controller headers with `scale_spec_for_anthropometry()` (`--mass/--thigh-len/--shank-len/--foot-len`) | `python3 scripts/active_controller_codegen.py --demo` |
-| [scripts/test_active_control.py](./scripts/test_active_control.py) | Unit tests + live `clang++`/`clang` compilation & execution test of generated headers | `python3 -m unittest -v scripts/test_active_control.py` |
+| [scripts/active_leg_dynamics_ctc.py](./scripts/active_leg_dynamics_ctc.py) | Exact 2-DOF planar leg Lagrangian dynamics (`from_anthropometry` Winter 2009 + `--mass/--thigh-len/--shank-len/--foot-len`), CTC tracking, zero-torque transparency | `uv run python scripts/active_leg_dynamics_ctc.py --demo` |
+| [scripts/dob_and_eso_observer.py](./scripts/dob_and_eso_observer.py) | Velocity-form Q-filter DOB & 3rd-order Linear ESO/ADRC torque estimation | `uv run python scripts/dob_and_eso_observer.py --demo` |
+| [scripts/hzd_bezier_phase_scheduler.py](./scripts/hzd_bezier_phase_scheduler.py) | HZD Bézier polynomial virtual constraints & C1 phase-scheduled impedance/FF | `uv run python scripts/hzd_bezier_phase_scheduler.py --demo` |
+| [scripts/active_controller_codegen.py](./scripts/active_controller_codegen.py) | Generates zero-heap C++20 (`ros2_control`) & C99 (STM32) active controller headers with `scale_spec_for_anthropometry()` (`--mass/--thigh-len/--shank-len/--foot-len`) | `uv run python scripts/active_controller_codegen.py --demo` |
+| [scripts/test_active_control.py](./scripts/test_active_control.py) | Unit tests + live `clang++`/`clang` compilation & execution test of generated headers | `uv run python -m unittest -v scripts/test_active_control.py` |
 
 ## 5. Real-Time Active Control Verification Checklist
 

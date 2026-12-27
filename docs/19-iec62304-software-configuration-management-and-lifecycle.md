@@ -97,17 +97,17 @@
 
 ```bash
 # 1) 10개 파일 IEC 62304 / IEEE 828 / MFDS / FDA 2023 / EU MDR 패키지 + SBOM 생성
-python3 skills/gait-robot-iec62304-sw-lifecycle-cm/scripts/iec62304_sw_cm_generator.py \
+uv run python skills/gait-robot-iec62304-sw-lifecycle-cm/scripts/iec62304_sw_cm_generator.py \
   --demo --safety-class C --fda-level auto --markets all \
   --out-dir ./iec62304_sw_cm_dossier
 
 # 2) 실제 소스 저장소(--repo-dir)의 Git 메타데이터 및 SHA-256을 포함해 생성
-python3 skills/gait-robot-iec62304-sw-lifecycle-cm/scripts/iec62304_sw_cm_generator.py \
+uv run python skills/gait-robot-iec62304-sw-lifecycle-cm/scripts/iec62304_sw_cm_generator.py \
   --device-name "GaitExo-12DOF" --version 1.0.0 --safety-class C --markets all \
   --repo-dir . --out-dir ./iec62304_sw_cm_dossier
 
 # 3) 12개 결정론적 컴플라이언스 게이트 감사 (JSON + Markdown 리포트)
-python3 skills/gait-robot-iec62304-sw-lifecycle-cm/scripts/iec62304_cm_compliance_auditor.py \
+uv run python skills/gait-robot-iec62304-sw-lifecycle-cm/scripts/iec62304_cm_compliance_auditor.py \
   --dossier-dir ./iec62304_sw_cm_dossier --safety-class C --fda-level enhanced \
   --md-out ./IEC62304_AUDIT_REPORT.md
 ```

@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.45.0] - 2026-12-27
+
+### Changed — Standardized Python Execution on `uv` Across All 26 Skills, Rules, Docs & CI
+- Added [`.python-version`](.python-version) (`3.12`) and [`pyproject.toml`](pyproject.toml) (`dependencies = []`, `[tool.uv] package = false`, optional extras `sim` / `cad` / `rf`) preserving zero external core dependencies for instant `uv run python` execution.
+- Added **Rule 12 (`uv`-First Python Execution & Reproducible Environments)** to [`rules/AGENTS.md`](rules/AGENTS.md).
+- Converted **192 `python3 ` CLI invocations → `uv run python `** across all 26 `skills/*/SKILL.md` files, 6 CLI-emitting scripts, [`docs/19`](docs/19-iec62304-software-configuration-management-and-lifecycle.md), and [`CONTRIBUTING.md`](CONTRIBUTING.md) (`0` leftover `python3 ` commands in `SKILL.md`).
+- Upgraded [`.github/workflows/ci.yml`](.github/workflows/ci.yml) from `actions/setup-python@v5` to **`astral-sh/setup-uv@v5` (`python-version: "3.12"`)**, running all Python steps via `uv run python` and asserting `pyproject.toml` (`tomllib`) version parity, empty core `dependencies`, and `[tool.uv].package = false`.
+- Synchronized all 4 plugin manifests, [`docs/SKILLS-SPECIFICATION.md`](docs/SKILLS-SPECIFICATION.md), and all 4 READMEs (`README.md`, `README.ko.md`, `README.ja.md`, `README.zh.md`) to **`v1.45.0`**.
+
+---
+
 ## [1.44.0] - 2026-12-27
 
 ### Added — 26th Skill `gait-robot-iec62304-sw-lifecycle-cm`: Medical Device Software Configuration Management, SOUP, Traceability & CycloneDX 1.5 SBOM (`docs/19`)
