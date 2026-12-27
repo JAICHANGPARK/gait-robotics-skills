@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1188" viewBox="0 0 1680 1188">
+<defs>
+  <marker id="arrR" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0.8 L5.5,3 L0,5.2 Z" fill="#111111"/></marker>
+  <marker id="arrL" markerWidth="6" markerHeight="6" refX="1" refY="3" orient="auto"><path d="M5.5,0.8 L0,3 L5.5,5.2 Z" fill="#111111"/></marker>
+  <marker id="arrRed" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0.8 L5.5,3 L0,5.2 Z" fill="#C62828"/></marker>
+  <marker id="arrBlu" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0.8 L5.5,3 L0,5.2 Z" fill="#1565C0"/></marker>
+</defs>
+<rect width="1680" height="1188" fill="#FFFFFF"/>
+<rect x="26" y="26" width="1628" height="1136" fill="none" stroke="#0A0A0A" stroke-width="2.2"/>
+<rect x="40" y="40" width="1600" height="1108" fill="none" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="90.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">1</text>
+<text x="90.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">1</text>
+<text x="190.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">2</text>
+<text x="190.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">2</text>
+<text x="290.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">3</text>
+<text x="290.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">3</text>
+<text x="390.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">4</text>
+<text x="390.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">4</text>
+<text x="490.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">5</text>
+<text x="490.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">5</text>
+<text x="590.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">6</text>
+<text x="590.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">6</text>
+<text x="690.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">7</text>
+<text x="690.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">7</text>
+<text x="790.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">8</text>
+<text x="790.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">8</text>
+<text x="890.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">9</text>
+<text x="890.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">9</text>
+<text x="990.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">10</text>
+<text x="990.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">10</text>
+<text x="1090.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">11</text>
+<text x="1090.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">11</text>
+<text x="1190.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">12</text>
+<text x="1190.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">12</text>
+<text x="1290.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">13</text>
+<text x="1290.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">13</text>
+<text x="1390.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">14</text>
+<text x="1390.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">14</text>
+<text x="1490.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">15</text>
+<text x="1490.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">15</text>
+<text x="1590.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">16</text>
+<text x="1590.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">16</text>
+<text x="33" y="85.6" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">A</text>
+<text x="1647" y="85.6" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">A</text>
+<text x="33" y="170.8" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">B</text>
+<text x="1647" y="170.8" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">B</text>
+<text x="33" y="256.1" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">C</text>
+<text x="1647" y="256.1" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">C</text>
+<text x="33" y="341.3" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">D</text>
+<text x="1647" y="341.3" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">D</text>
+<text x="33" y="426.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">E</text>
+<text x="1647" y="426.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">E</text>
+<text x="33" y="511.8" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">F</text>
+<text x="1647" y="511.8" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">F</text>
+<text x="33" y="597.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">G</text>
+<text x="1647" y="597.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">G</text>
+<text x="33" y="682.2" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">H</text>
+<text x="1647" y="682.2" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">H</text>
+<text x="33" y="767.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">I</text>
+<text x="1647" y="767.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">I</text>
+<text x="33" y="852.7" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">J</text>
+<text x="1647" y="852.7" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">J</text>
+<text x="33" y="937.9" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">K</text>
+<text x="1647" y="937.9" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">K</text>
+<text x="33" y="1023.2" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">L</text>
+<text x="1647" y="1023.2" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">L</text>
+<text x="33" y="1108.4" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">M</text>
+<text x="1647" y="1108.4" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">M</text>
+<text x="56" y="67" font-family="sans-serif" font-size="18.5" font-weight="bold" fill="#0A0A0A">GAITLITE-W1 — THIGH ARM, ABDUCTION HINGE &amp; CUFF EXPLODED ASSEMBLY</text>
+<text x="56" y="84" font-family="sans-serif" font-size="10.0" fill="#444444">Rev 4.0 Full Exploded Stack (12 Balloons) · Ø6 Passive Abduction Hinge (±12°) · 0.5 mm G10 Sleeve · Tool-Free 60 mm Slider · L1–L6</text>
+<line x1="40" y1="94" x2="1640" y2="94" stroke="#0A0A0A" stroke-width="1.1"/>
+<rect x="54.0" y="108.0" width="910.0" height="620.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="54.0" y="108.0" width="910.0" height="24" fill="#EFEFEF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="64.0" y="124.0" font-family="sans-serif" font-size="9.8" font-weight="bold">EXPLODED LEG FRAME STACK (PROXIMAL HIP → DISTAL CUFF / ANKLE · DASHED ASSEMBLY AXIS)</text>
+<line x1="284.0" y1="154.0" x2="284.0" y2="700.0" stroke="#444444" stroke-width="0.8" stroke-dasharray="10,4,2,4"/>
+<rect x="252.0" y="164.0" width="64" height="18" rx="3" fill="#E3F2FD" stroke="#0A0A0A" stroke-width="1.3"/>
+<line x1="252.0" y1="173.0" x2="166.0" y2="173.0" stroke="#111111" stroke-width="0.75"/>
+<circle cx="252.0" cy="173.0" r="2.2" fill="#111111"/>
+<circle cx="166.0" cy="173.0" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="166.0" y="176.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">1</text>
+<rect x="262.0" y="200.0" width="8" height="12" fill="#90A4AE" stroke="#0A0A0A" stroke-width="1.0"/>
+<rect x="298.0" y="200.0" width="8" height="12" fill="#90A4AE" stroke="#0A0A0A" stroke-width="1.0"/>
+<line x1="257.0" y1="206.0" x2="166.0" y2="206.0" stroke="#111111" stroke-width="0.75"/>
+<circle cx="257.0" cy="206.0" r="2.2" fill="#111111"/>
+<circle cx="166.0" cy="206.0" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="166.0" y="209.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">2</text>
+<rect x="250.0" y="230.0" width="68" height="42" rx="3" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="1.3"/>
+<line x1="250.0" y1="251.0" x2="166.0" y2="251.0" stroke="#111111" stroke-width="0.75"/>
+<circle cx="250.0" cy="251.0" r="2.2" fill="#111111"/>
+<circle cx="166.0" cy="251.0" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="166.0" y="254.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">3</text>
+<rect x="257.0" y="290.0" width="54" height="16" rx="3" fill="#DCEDC8" stroke="#0A0A0A" stroke-width="1.3"/>
+<line x1="257.0" y1="298.0" x2="166.0" y2="298.0" stroke="#111111" stroke-width="0.75"/>
+<circle cx="257.0" cy="298.0" r="2.2" fill="#111111"/>
+<circle cx="166.0" cy="298.0" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="166.0" y="301.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">4</text>
+<rect x="261.0" y="324.0" width="46" height="110" rx="6" fill="#455A64" stroke="#0A0A0A" stroke-width="1.4"/>
+<rect x="301.0" y="332.0" width="6" height="94" fill="#263238"/>
+<path d="M 307.0,338.0 C 355.0,354.0 355.0,410.0 307.0,424.0" fill="none" stroke="#E65100" stroke-width="3.0" stroke-dasharray="6,2"/>
+<line x1="341.0" y1="381.2" x2="362.0" y2="381.2" stroke="#111111" stroke-width="0.75"/>
+<circle cx="341.0" cy="381.2" r="2.2" fill="#111111"/>
+<circle cx="362.0" cy="381.2" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="362.0" y="384.5" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">6</text>
+<line x1="261.0" y1="379.0" x2="166.0" y2="379.0" stroke="#111111" stroke-width="0.75"/>
+<circle cx="261.0" cy="379.0" r="2.2" fill="#111111"/>
+<circle cx="166.0" cy="379.0" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="166.0" y="382.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">5</text>
+<rect x="251.0" y="452.0" width="66" height="26" rx="3" fill="#80DEEA" stroke="#0A0A0A" stroke-width="1.3"/>
+<line x1="251.0" y1="465.0" x2="166.0" y2="465.0" stroke="#111111" stroke-width="0.75"/>
+<circle cx="251.0" cy="465.0" r="2.2" fill="#111111"/>
+<circle cx="166.0" cy="465.0" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="166.0" y="468.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">6</text>
+<rect x="268.0" y="496.0" width="32" height="108" rx="4" fill="#ECEFF1" stroke="#0A0A0A" stroke-width="1.3"/>
+<circle cx="284.0" cy="510.0" r="3.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<circle cx="284.0" cy="526.0" r="3.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<circle cx="284.0" cy="542.0" r="3.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<circle cx="284.0" cy="558.0" r="3.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<circle cx="284.0" cy="574.0" r="3.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<circle cx="284.0" cy="590.0" r="3.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="210.0" y="506.0" width="32" height="10" rx="2" fill="#FF7043" stroke="#0A0A0A" stroke-width="1.0"/>
+<line x1="242.0" y1="511.0" x2="266.0" y2="511.0" stroke="#111111" stroke-width="0.8" marker-end="url(#arrR)"/>
+<line x1="210.0" y1="511.0" x2="182.0" y2="511.0" stroke="#111111" stroke-width="0.75"/>
+<circle cx="210.0" cy="511.0" r="2.2" fill="#111111"/>
+<circle cx="182.0" cy="511.0" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="182.0" y="514.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">7</text>
+<line x1="300.0" y1="550.0" x2="362.0" y2="550.0" stroke="#111111" stroke-width="0.75"/>
+<circle cx="300.0" cy="550.0" r="2.2" fill="#111111"/>
+<circle cx="362.0" cy="550.0" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="362.0" y="553.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">8</text>
+<rect x="248.0" y="622.0" width="72" height="40" rx="3" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="1.3"/>
+<line x1="248.0" y1="642.0" x2="166.0" y2="642.0" stroke="#111111" stroke-width="0.75"/>
+<circle cx="248.0" cy="642.0" r="2.2" fill="#111111"/>
+<circle cx="166.0" cy="642.0" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="166.0" y="645.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">10</text>
+<path d="M 228.0,722.0 Q 228.0,680.0 284.0,680.0 Q 340.0,680.0 340.0,722.0 L 326.0,722.0 Q 326.0,692.0 284.0,692.0 Q 242.0,692.0 242.0,722.0 Z" fill="#F5F5F5" stroke="#0A0A0A" stroke-width="1.3"/>
+<line x1="225.0" y1="701.0" x2="166.0" y2="701.0" stroke="#111111" stroke-width="0.75"/>
+<circle cx="225.0" cy="701.0" r="2.2" fill="#111111"/>
+<circle cx="166.0" cy="701.0" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="166.0" y="704.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">9</text>
+<rect x="484.0" y="148.0" width="464" height="564.0" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="484.0" y="148.0" width="464" height="22" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="0.8"/>
+<text x="494.0" y="163.0" font-family="sans-serif" font-size="8.6" font-weight="bold">EXPLODED PARTS BALLOON LIST (1–12)</text>
+<circle cx="504.0" cy="186.0" r="9.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="504.0" y="189.0" text-anchor="middle" font-family="sans-serif" font-size="7.6" font-weight="bold">1</text>
+<text x="522.0" y="189.5" font-family="sans-serif" font-size="8.2" fill="#111111">LW-208 Planet Carrier Output Flange (PCD Ø35)</text>
+<circle cx="504.0" cy="218.0" r="9.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="504.0" y="221.0" text-anchor="middle" font-family="sans-serif" font-size="7.6" font-weight="bold">2</text>
+<text x="522.0" y="221.5" font-family="sans-serif" font-size="8.2" fill="#111111">2× ISO 2338 Ø3×8 m6 Shear Dowel Pins</text>
+<circle cx="504.0" cy="250.0" r="9.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="504.0" y="253.0" text-anchor="middle" font-family="sans-serif" font-size="7.6" font-weight="bold">3</text>
+<text x="522.0" y="253.5" font-family="sans-serif" font-size="8.2" fill="#111111">LW-301 CNC Hip Output Arm (6× M3 Gr 12.9)</text>
+<circle cx="504.0" cy="282.0" r="9.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="504.0" y="285.0" text-anchor="middle" font-family="sans-serif" font-size="7.6" font-weight="bold">4</text>
+<text x="522.0" y="285.5" font-family="sans-serif" font-size="8.2" fill="#111111">Ø6 H7 Passive Abduction Hinge Pin (±12° Stop)</text>
+<circle cx="504.0" cy="314.0" r="9.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="504.0" y="317.0" text-anchor="middle" font-family="sans-serif" font-size="7.6" font-weight="bold">5</text>
+<text x="522.0" y="317.5" font-family="sans-serif" font-size="8.2" fill="#111111">LW-302 G10/GFRP 0.5 mm Galvanic Sleeve (&gt;10 MΩ)</text>
+<circle cx="504.0" cy="346.0" r="9.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="504.0" y="349.0" text-anchor="middle" font-family="sans-serif" font-size="7.6" font-weight="bold">6</text>
+<text x="522.0" y="349.5" font-family="sans-serif" font-size="8.2" fill="#111111">LW-303 Aero-Oval CFRP T700 Thigh Blade (24×14)</text>
+<circle cx="504.0" cy="378.0" r="9.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="504.0" y="381.0" text-anchor="middle" font-family="sans-serif" font-size="7.6" font-weight="bold">7</text>
+<text x="522.0" y="381.5" font-family="sans-serif" font-size="8.2" fill="#111111">LW-304 Teal Split-Clamp Collar (2.0 mm Slit, M4)</text>
+<circle cx="504.0" cy="410.0" r="9.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="504.0" y="413.0" text-anchor="middle" font-family="sans-serif" font-size="7.6" font-weight="bold">8</text>
+<text x="522.0" y="413.5" font-family="sans-serif" font-size="8.2" fill="#111111">LW-305 Spring Detent Quick-Release Plunger (Ø4.6)</text>
+<circle cx="504.0" cy="442.0" r="9.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="504.0" y="445.0" text-anchor="middle" font-family="sans-serif" font-size="7.6" font-weight="bold">9</text>
+<text x="522.0" y="445.5" font-family="sans-serif" font-size="8.2" fill="#111111">LW-306 Keyed Thigh Length Slider (19×9, 60 mm)</text>
+<circle cx="504.0" cy="474.0" r="9.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="504.0" y="477.0" text-anchor="middle" font-family="sans-serif" font-size="7.6" font-weight="bold">10</text>
+<text x="522.0" y="477.5" font-family="sans-serif" font-size="8.2" fill="#111111">LW-307 Concentric Clevis Paddle Yoke (±8° Pivot)</text>
+<circle cx="504.0" cy="506.0" r="9.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="504.0" y="509.0" text-anchor="middle" font-family="sans-serif" font-size="7.6" font-weight="bold">11</text>
+<text x="522.0" y="509.5" font-family="sans-serif" font-size="8.2" fill="#111111">LW-308 PA12-CF30 Paddle (124 cm², NO Loctite!)</text>
+<circle cx="504.0" cy="538.0" r="9.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="504.0" y="541.0" text-anchor="middle" font-family="sans-serif" font-size="7.6" font-weight="bold">12</text>
+<text x="522.0" y="541.5" font-family="sans-serif" font-size="8.2" fill="#111111">LW-309..313 TPU Pad + 32 mm Fidlock Mag Strap</text>
+<rect x="980.0" y="108.0" width="646.0" height="302.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="980.0" y="108.0" width="646.0" height="24" fill="#EFEFEF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="990.0" y="124.0" font-family="sans-serif" font-size="9.4" font-weight="bold">SECTION A–A (2:1) — CFRP + 0.5 mm G10 + Y-DETENT PIN</text>
+<rect x="1160.7" y="192.0" width="220" height="132" rx="46" fill="#455A64" stroke="#0A0A0A" stroke-width="1.6"/>
+<rect x="1178.7" y="210.0" width="184" height="96" rx="34" fill="#C5E1A5" stroke="#33691E" stroke-width="1.3"/>
+<rect x="1190.7" y="220.0" width="160" height="76" rx="26" fill="#ECEFF1" stroke="#0A0A0A" stroke-width="1.4"/>
+<rect x="1130.7" y="248.0" width="280" height="20" rx="3" fill="#FFAB91" stroke="#BF360C" stroke-width="1.2"/>
+<text x="1270.7" y="261.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">Ø6.05 17-4PH PIN (Y-AXIS NEUTRAL!)</text>
+<rect x="1246.7" y="192.0" width="48" height="14" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="1270.7" y="182.0" text-anchor="middle" font-family="sans-serif" font-size="7.8" font-weight="bold">8 mm CABLE RACEWAY (W2/W4/W6)</text>
+<text x="1270.7" y="390.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" fill="#1B5E20" font-weight="bold">GREEN = 0.5 mm G10/GFRP ISOLATION (&gt; 10 MΩ · ZERO GALVANIC PITTING)</text>
+<rect x="980.0" y="426.0" width="646.0" height="302.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="980.0" y="426.0" width="646.0" height="24" fill="#EFEFEF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="990.0" y="442.0" font-family="sans-serif" font-size="9.4" font-weight="bold">SECTION B–B — Ø6 PASSIVE ABDUCTION HINGE (±12°)</text>
+<rect x="1153.0" y="516.0" width="300" height="48" rx="6" fill="#F5F5F5" stroke="#0A0A0A" stroke-width="1.3"/>
+<rect x="1248.0" y="506.0" width="110" height="68" rx="4" fill="#B2EBF2" stroke="#006064" stroke-width="1.4"/>
+<text x="1303.0" y="543.0" text-anchor="middle" font-family="sans-serif" font-size="8.4" font-weight="bold">Ø6 H7 ±12°</text>
+<line x1="1183.0" y1="540.0" x2="1243.0" y2="540.0" stroke="#0A0A0A" stroke-width="1.1" marker-start="url(#arrL)"/>
+<line x1="1363.0" y1="540.0" x2="1423.0" y2="540.0" stroke="#0A0A0A" stroke-width="1.1" marker-end="url(#arrR)"/>
+<text x="1000.0" y="620.0" font-family="sans-serif" font-size="8.4" fill="#111111">• Allows natural hip abduction/adduction during daily walking</text>
+<text x="1000.0" y="642.0" font-family="sans-serif" font-size="8.4" fill="#111111">• and sit-to-stand without binding thigh blade against leg.</text>
+<text x="1000.0" y="664.0" font-family="sans-serif" font-size="8.4" fill="#111111">• Split Collar LW-304: 1× M4×14 Gr 12.9 (3.0 Nm + 243).</text>
+<text x="1000.0" y="686.0" font-family="sans-serif" font-size="8.4" fill="#111111">• Daily Fit: Pull LW-305 orange knob → 6×10 mm detents.</text>
+<rect x="54.0" y="744.0" width="1154.0" height="24" fill="#0A0A0A"/>
+<text x="64.0" y="760.0" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF">STEP-BY-STEP LEG FRAME ASSEMBLY SEQUENCE (L1–L6 · LOCTITE &amp; QC GATES)</text>
+<rect x="54.0" y="768.0" width="1154.0" height="22" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="61.0" y="782.5" font-family="sans-serif" font-size="7.8" font-weight="bold">STEP</text>
+<text x="113.0" y="782.5" font-family="sans-serif" font-size="7.8" font-weight="bold">ASSEMBLY ACTION (MOTOR ↔ LEG FRAME ↔ CUFF)</text>
+<text x="733.0" y="782.5" font-family="sans-serif" font-size="7.8" font-weight="bold">LOCTITE / BARRIER</text>
+<text x="913.0" y="782.5" font-family="sans-serif" font-size="7.8" font-weight="bold">TORQUE / QC GATE</text>
+<rect x="54.0" y="790.0" width="1154.0" height="57.7" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<text x="61.0" y="824.6" font-family="sans-serif" font-size="8.0" font-weight="bold">L1</text>
+<text x="113.0" y="824.6" font-family="sans-serif" font-size="8.0" font-weight="normal">Clean LW-303 CFRP blade end w/ IPA; bond LW-302 0.5 mm G10 sleeve inside socket.</text>
+<text x="733.0" y="824.6" font-family="sans-serif" font-size="8.0" font-weight="normal">Epoxy Film</text>
+<text x="913.0" y="824.6" font-family="sans-serif" font-size="8.0" font-weight="normal">&gt; 10 MΩ DMM</text>
+<rect x="54.0" y="847.7" width="1154.0" height="57.7" fill="#F8F9FA" stroke="#777777" stroke-width="0.6"/>
+<text x="61.0" y="882.3" font-family="sans-serif" font-size="8.0" font-weight="bold">L2</text>
+<text x="113.0" y="882.3" font-family="sans-serif" font-size="8.0" font-weight="normal">Seat 2× Ø3 dowels + mate LW-301 to LW-208 PCD Ø35 flange; star-torque 6× M3×8.</text>
+<text x="733.0" y="882.3" font-family="sans-serif" font-size="8.0" font-weight="normal">Loctite 243 (Blue)</text>
+<text x="913.0" y="882.3" font-family="sans-serif" font-size="8.0" font-weight="normal">1.50 Nm + Stripe</text>
+<rect x="54.0" y="905.3" width="1154.0" height="57.7" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<text x="61.0" y="939.9" font-family="sans-serif" font-size="8.0" font-weight="bold">L3</text>
+<text x="113.0" y="939.9" font-family="sans-serif" font-size="8.0" font-weight="normal">Install Ø6 H7 passive abduction hinge pin w/ polymer thrust washers (±12° stop).</text>
+<text x="733.0" y="939.9" font-family="sans-serif" font-size="8.0" font-weight="normal">Light PTFE Lube</text>
+<text x="913.0" y="939.9" font-family="sans-serif" font-size="8.0" font-weight="normal">0 lateral play</text>
+<rect x="54.0" y="963.0" width="1154.0" height="57.7" fill="#F8F9FA" stroke="#777777" stroke-width="0.6"/>
+<text x="61.0" y="997.6" font-family="sans-serif" font-size="8.0" font-weight="bold">L4</text>
+<text x="113.0" y="997.6" font-family="sans-serif" font-size="8.0" font-weight="normal">Slide keyed LW-306 slider into LW-303; tighten LW-304 collar (M4×14, 3.0 Nm).</text>
+<text x="733.0" y="997.6" font-family="sans-serif" font-size="8.0" font-weight="normal">243 Metal Ear Only</text>
+<text x="913.0" y="997.6" font-family="sans-serif" font-size="8.0" font-weight="normal">≥ 400 N Detent Pull</text>
+<rect x="54.0" y="1020.7" width="1154.0" height="57.7" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<text x="61.0" y="1055.3" font-family="sans-serif" font-size="8.0" font-weight="bold">L5</text>
+<text x="113.0" y="1055.3" font-family="sans-serif" font-size="8.0" font-weight="normal">Attach LW-307 yoke &amp; LW-308 PA12-CF30 paddle (Nyloc/backing plate — NO Loctite!).</text>
+<text x="733.0" y="1055.3" font-family="sans-serif" font-size="8.0" font-weight="normal">Dry / Steel Plate</text>
+<text x="913.0" y="1055.3" font-family="sans-serif" font-size="8.0" font-weight="normal">±8° self-align OK</text>
+<rect x="54.0" y="1078.3" width="1154.0" height="57.7" fill="#F8F9FA" stroke="#777777" stroke-width="0.6"/>
+<text x="61.0" y="1112.9" font-family="sans-serif" font-size="8.0" font-weight="bold">L6</text>
+<text x="113.0" y="1112.9" font-family="sans-serif" font-size="8.0" font-weight="normal">Snap LW-309 TPU cushion, thread 32 mm Fidlock strap &amp; clip W4 SPI cable dorsally.</text>
+<text x="733.0" y="1112.9" font-family="sans-serif" font-size="8.0" font-weight="normal">P-Clip + Slack</text>
+<text x="913.0" y="1112.9" font-family="sans-serif" font-size="8.0" font-weight="normal">0 pinch @ 60 mm</text>
+<rect x="1220.0" y="744.0" width="406.0" height="396.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/>
+<rect x="1220.0" y="744.0" width="406.0" height="24" fill="#0A0A0A"/>
+<text x="1423.0" y="760.0" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF">MANUFACTURING ASSEMBLY STANDARD — ISO 13485</text>
+<text x="1230.0" y="784.0" font-family="sans-serif" font-size="7.0" fill="#555555">PROJECT</text>
+<text x="1230.0" y="799.0" font-family="sans-serif" font-size="9.2" font-weight="bold">GAITLITE-W1 DAILY WALKING-ASSIST HIP EXOSKELETON (&lt; 2 kg)</text>
+<line x1="1220.0" y1="808.0" x2="1626.0" y2="808.0" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="1230.0" y="822.0" font-family="sans-serif" font-size="7.0" fill="#555555">DRAWING TITLE</text>
+<text x="1230.0" y="837.0" font-family="sans-serif" font-size="9.0" font-weight="bold">LEG FRAME DESIGN &amp; ASSEMBLY</text>
+<line x1="1220.0" y1="848.0" x2="1626.0" y2="848.0" stroke="#0A0A0A" stroke-width="0.9"/>
+<line x1="1220.0" y1="848.0" x2="1220.0" y2="1140.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1226.0" y="862.0" font-family="sans-serif" font-size="6.8" fill="#555555">DWG NO</text>
+<text x="1226.0" y="880.0" font-family="sans-serif" font-size="9.0" font-weight="bold">GW1-LEG-301</text>
+<line x1="1338.0" y1="848.0" x2="1338.0" y2="1140.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1344.0" y="862.0" font-family="sans-serif" font-size="6.8" fill="#555555">SCALE</text>
+<text x="1344.0" y="880.0" font-family="sans-serif" font-size="9.0" font-weight="bold">2:1 / NTS</text>
+<line x1="1410.0" y1="848.0" x2="1410.0" y2="1140.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1416.0" y="862.0" font-family="sans-serif" font-size="6.8" fill="#555555">SIZE</text>
+<text x="1416.0" y="880.0" font-family="sans-serif" font-size="9.0" font-weight="bold">A1</text>
+<line x1="1454.0" y1="848.0" x2="1454.0" y2="1140.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1460.0" y="862.0" font-family="sans-serif" font-size="6.8" fill="#555555">REV</text>
+<text x="1460.0" y="880.0" font-family="sans-serif" font-size="9.0" font-weight="bold">4.0</text>
+<line x1="1498.0" y1="848.0" x2="1498.0" y2="1140.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1504.0" y="862.0" font-family="sans-serif" font-size="6.8" fill="#555555">SHEET</text>
+<text x="1504.0" y="880.0" font-family="sans-serif" font-size="9.0" font-weight="bold">LEG Rev 4.0</text>
+</svg>

@@ -1,6 +1,6 @@
 # GaitLite-W1 Rev 2.0 경량 일상 보행보조 로봇 — 부품별 조립 가이드 (Work Instructions)
 
-> **문서번호:** `WI-GLW1-ASM-001` | **개정:** `Rev 2.0` | **발행일:** `2026-12-26`  
+> **문서번호:** `WI-GLW1-ASM-001` | **개정:** `Rev 2.0` | **발행일:** `2026-12-27`  
 > **적용 규격:** ISO 13485:2016 Work Instruction / IEC 80601-2-78 / ANSI/ESD S20.20  
 > **목표 총질량:** `1,922.2 g (<= 2.0 kg)` | **예상 조립 공수:** `156 min` (`2.6 h`, 9 단계)
 
@@ -21,7 +21,7 @@
 
 - **ESD 보호구:** ANSI/ESD S20.20 접지 매트(`1 MΩ`), 일일 점검 손목 스트랩(`0.75–35 MΩ`), 이오나이저 송풍기
 - **기계·토크 공구:** 교정 완료 토크 드라이버/렌치 (`M2.5 / M3 / M4 / M5`), 디지털 캘리퍼스, DTI 다이얼 게이지, 베어링 압입 슬리브
-- **소모품:** `Loctite 243`(중강도 블루), `Nord-Lock` 쐐기 와셔, `MoS2` 기어 구리스, `Dow Corning 111` 실리콘 O-링 구리스, `99% IPA`, 토크 증표 페인트
+- **소모품:** `Loctite 222`(저강도 보라), `Loctite 243`(중강도 블루), `Loctite 263`(고강도 레드), `Loctite 609`(베어링 리테이닝 그린), `Loctite SF 7649`(부동태 금속 프라이머), `Nord-Lock` 쐐기 와셔, `MoS2` 기어 구리스, `Dow Corning 111` 실리콘 O-링 구리스, `99% IPA`, `Dykem Cross-Check` 토크 증표 페인트
 - **안전 보호구(PPE):** 보안경, 내절단 니트릴 장갑(`N52SH` 자석 협착 방지), 열압입 화상 주의 장갑
 
 ## 3. 서브어셈블리 의존관계 DAG (공정 흐름도)
@@ -53,17 +53,17 @@ flowchart TD
 | :-: | :--- | :-: | :--- | :--- | :--- | :--- | :-: |
 | 1 | `LW-101` | 1 | `SPINE-BELT` | Contoured Breathable Lumbar Pad | ISO 10993-5/-10 Medical TPU + Mesh | Compression Molding | ☐ |
 | 2 | `LW-102` | 1 | `SPINE-BELT` | CNC Rear Spine Arch w/ 4x Standoffs | Al 7075-T6 | 3-Axis CNC Milling | ☐ |
-| 3 | `LW-103` | 1 | `SPINE-BELT` | GaitLite-4L Mainboard PCBA (88x46 mm) | FR-4 4L 2oz + nRF54L15 + STM32G474 | SMT Reflow + Conformal Coat | ☐ |
+| 3 | `LW-103` | 1 | `SPINE-BELT` | GaitLite-4L Mainboard PCBA (118x64 mm) | FR-4 4L 2oz/1oz + nRF54L15 + STM32G474 | SMT Reflow + Conformal Coat | ☐ |
 | 4 | `LW-104` | 1 | `SPINE-BELT` | Thin-Wall Rear Clamshell (2.5 mm wall) | UL 94 V-0 PC/ABS | SLS Proto / Injection Mold | ☐ |
 | 5 | `LW-104B` | 1 | `SPINE-BELT` | IP54 Perimeter Elastomer O-Ring | EPDM 70 Shore A (Ø1.5 mm cord) | COTS Spliced O-Ring | ☐ |
 | 6 | `LW-105` | 1 | `SPINE-BELT` | BLE 6.0 RF-Transparent Window | Polycarbonate (RF-clear) | Injection Mold / Snap-in | ☐ |
 | 7 | `LW-106` | 1 | `SPINE-BELT` | Cyan LED Status Light-Pipe Ring | PMMA Frosted Diffuser | CNC / Injection Mold | ☐ |
 | 8 | `LW-107` | 1 | `SPINE-BELT` | 24-Flute Knurled Mode/Assist Dial | Al 6061-T6 | CNC Lathe + Indexing | ☐ |
-| 9 | `LW-108` | 1 | `SPINE-BELT` | 21.6V 5.0Ah (108Wh) Swap Battery Pack | 6S1P 21700 High-Energy + BMS | Spot-Weld + PC/ABS Case | ☐ |
+| 9 | `LW-108` | 1 | `SPINE-BELT` | 21.6V 5.0Ah (108Wh) Swap Battery Pack (140x80x26) | 6S1P 21700 (6x69g) + BMS + Case | Spot-Weld + PC/ABS Case | ☐ |
 | 10 | `LW-108B` | 1 | `SPINE-BELT` | Blind-Mate 4-Pin Pogo Power Dock | Brass Gold-Plated + LCP Housing | COTS SMT/Panel Dock | ☐ |
 | 11 | `LW-109` | 1 | `SPINE-BELT` | Battery Spring Release Latch | PA12-GF30 + SS304 Spring | SLS / Injection Mold | ☐ |
 | 12 | `LW-110` | 1 | `SPINE-BELT` | USB-C PD 65W Receptacle w/ Gasket | SS Shell + IPX7 Gasket | COTS Waterproof Type-C | ☐ |
-| 13 | `LW-111` | 2 | `SPINE-BELT` | CNC Waist Wing w/ Ø66 mm Hip Flange | Al 7075-T6 | 5-Axis CNC Milling | ☐ |
+| 13 | `LW-111` | 2 | `SPINE-BELT` | CNC Waist Wing (ANSUR II 330-420mm, 22x9.5mm Bridge) | Al 7075-T6 | 5-Axis CNC Milling | ☐ |
 | 14 | `LW-112` | 2 | `SPINE-BELT` | Waist Width Detent Clamp Block | Al 6061-T6 | 3-Axis CNC Milling | ☐ |
 | 15 | `LW-113` | 2 | `SPINE-BELT` | 38 mm Curved Waist Belt Strap | Nylon Webbing + TPU Sleeve | Die-Cut + Ultrasonic Weld | ☐ |
 | 16 | `LW-113B` | 2 | `SPINE-BELT` | Belt Anchor Retention Plate | Al 6061-T6 | CNC / Stamping | ☐ |
@@ -78,20 +78,20 @@ flowchart TD
 | 25 | `LW-204C` | 2 | `QDD-HIP` | 6802ZZ Deep-Groove Rotor Bearing | SUJ2 52100 Bearing Steel | COTS Precision ABEC-5 | ☐ |
 | 26 | `LW-204D` | 2 | `QDD-HIP` | AS5047P 14-Bit Magnetic Encoder PCB | FR-4 2L + AS5047P + SPI Header | SMT Reflow | ☐ |
 | 27 | `LW-204E` | 2 | `QDD-HIP` | Ø6×2.5 mm Diametric Encoder Magnet | SmCo / N42H Diametric | COTS Magnet | ☐ |
-| 28 | `LW-205` | 2 | `QDD-HIP` | Internal Ring Gear Z=42, m=0.90 | 42CrMo4 Case-Hardened 58 HRC | Broach / Power Skiving | ☐ |
-| 29 | `LW-206` | 2 | `QDD-HIP` | Sun Gear Z=18, m=0.90 | 20MnCr5 Carburized 60 HRC | Hobbing + Profile Grind | ☐ |
-| 30 | `LW-207` | 6 | `QDD-HIP` | Planet Gear Z=12, m=0.90 (3/pod) | 20MnCr5 Carburized 60 HRC | Hobbing + Profile Grind | ☐ |
+| 28 | `LW-205` | 2 | `QDD-HIP` | Internal Ring Gear Z=60, m=0.85 (6.00:1) | 42CrMo4 Case-Hardened 58 HRC | Broach / Power Skiving | ☐ |
+| 29 | `LW-206` | 2 | `QDD-HIP` | Sun Gear Z=12, m=0.85 | 20MnCr5 Carburized 60 HRC | Hobbing + Profile Grind | ☐ |
+| 30 | `LW-207` | 6 | `QDD-HIP` | Planet Gear Z=24, m=0.85 (3/pod) | 20MnCr5 Carburized 60 HRC | Hobbing + Profile Grind | ☐ |
 | 31 | `LW-208` | 2 | `QDD-HIP` | CNC 3-Pin Planet Carrier & Output Flange | Al 7075-T6 + Pressed Dowels | 5-Axis CNC Milling | ☐ |
-| 32 | `LW-209` | 2 | `QDD-HIP` | RU42-Class Crossed-Roller Output Bearing | SUJ2 (Note: RU66 for heavy-duty) | COTS Precision CRB | ☐ |
+| 32 | `LW-209` | 2 | `QDD-HIP` | THK RB3510 Crossed-Roller Bearing (ID35/OD55/W10) | SUJ2 Catalog Bearing | COTS Precision CRB | ☐ |
 | 33 | `LW-210` | 2 | `QDD-HIP` | Domed Outer Cap + Cyan Trim Ring | UL 94 V-0 PC/ABS + PMMA | CNC / Injection Mold | ☐ |
-| 34 | `LW-301` | 2 | `THIGH-CUFF` | CNC Hip Output Arm (6-Bolt Flange) | Al 7075-T6 | 3-Axis CNC Milling | ☐ |
+| 34 | `LW-301` | 2 | `THIGH-CUFF` | CNC Hip Output Arm + Ø6 Real Abduction Hinge | Al 7075-T6 | 3-Axis CNC Milling | ☐ |
 | 35 | `LW-302` | 2 | `THIGH-CUFF` | G10/GFRP Galvanic Isolation Sleeve (0.5mm) | FR-4 / G10 Woven Glass Epoxy | CNC / Bonded Tube | ☐ |
-| 36 | `LW-303` | 2 | `THIGH-CUFF` | Aero-Oval CFRP T700 Thigh Blade | Toray T700 3K Twill Prepreg | Bladder Compression Mold | ☐ |
+| 36 | `LW-303` | 2 | `THIGH-CUFF` | Aero-Oval CFRP T700 Thigh Blade (24x14x2.5mm) | Toray T700 3K Twill Prepreg | Bladder Compression Mold | ☐ |
 | 37 | `LW-304` | 2 | `THIGH-CUFF` | Split Clamp Collar (2 mm Pinch Slit) | Al 6061-T6 | 3-Axis CNC + Slitting Saw | ☐ |
 | 38 | `LW-305` | 2 | `THIGH-CUFF` | Spring Detent Quick-Release Plunger | SS304 Shaft + PA66 Knob | COTS Indexing Plunger | ☐ |
-| 39 | `LW-306` | 2 | `THIGH-CUFF` | Keyed Thigh Length Slider (6 Detents) | Al 7075-T6 | 3-Axis CNC Milling | ☐ |
+| 39 | `LW-306` | 2 | `THIGH-CUFF` | Keyed Thigh Length Slider (19x9.0mm, 6 Detents) | Al 7075-T6 | 3-Axis CNC Milling | ☐ |
 | 40 | `LW-307` | 2 | `THIGH-CUFF` | Concentric Clevis Paddle Yoke (R56-61.5) | Al 7075-T6 | 3-Axis CNC Milling | ☐ |
-| 41 | `LW-308` | 2 | `THIGH-CUFF` | PA12-CF30 Thigh Paddle w/ Webbing Slots | PA12-CF30 (30% Carbon Nylon) | SLS 3D Print / Inj. Mold | ☐ |
+| 41 | `LW-308` | 2 | `THIGH-CUFF` | PA12-CF30 Ergonomic Thigh Paddle (R52x76mm, 124cm2) | PA12-CF30 (30% Carbon Nylon) | SLS 3D Print / Inj. Mold | ☐ |
 | 42 | `LW-309` | 2 | `THIGH-CUFF` | ISO 10993 Washable Thigh Cushion | Medical-Grade TPU Foam | Compression Mold | ☐ |
 | 43 | `LW-310` | 2 | `THIGH-CUFF` | 32 mm Circumferential Thigh Wrap Strap | Nylon Webbing + Hook-Loop | Die-Cut + Box-X Stitch | ☐ |
 | 44 | `LW-311` | 2 | `THIGH-CUFF` | 2-Part Thigh Magnetic Quick-Buckle (32mm) | PA66-GF30 + N42 Magnet | COTS Mag Quick-Buckle | ☐ |
@@ -125,7 +125,7 @@ flowchart TD
 - **사용 부품 (11 PNs, 23 pcs):**
   - `LW-101` × **1** — Contoured Breathable Lumbar Pad
   - `LW-102` × **1** — CNC Rear Spine Arch w/ 4x Standoffs
-  - `LW-111` × **2** — CNC Waist Wing w/ Ø66 mm Hip Flange
+  - `LW-111` × **2** — CNC Waist Wing (ANSUR II 330-420mm, 22x9.5mm Bridge)
   - `LW-112` × **2** — Waist Width Detent Clamp Block
   - `LW-113` × **2** — 38 mm Curved Waist Belt Strap
   - `LW-113B` × **2** — Belt Anchor Retention Plate
@@ -146,7 +146,7 @@ flowchart TD
 ### GL-03 — GaitLite-4L 메인보드 PCBA 장착 및 Pogo 전원 독 연결 (ESD 필수) `ESD`
 - **모듈:** `SPINE-BELT` | **선행 단계:** `GL-02` | **예상 시간:** `14 min`
 - **사용 부품 (3 PNs, 6 pcs):**
-  - `LW-103` × **1** — GaitLite-4L Mainboard PCBA (88x46 mm)
+  - `LW-103` × **1** — GaitLite-4L Mainboard PCBA (118x64 mm)
   - `LW-108B` × **1** — Blind-Mate 4-Pin Pogo Power Dock
   - `FST-M25` × **4** — ISO 4762 M2.5×6 SHCS (PCB to Spine)
 - **공구/치구:** ESD 접지 손목 스트랩 (매일 저항 테스트 0.75–35 MΩ); 이오나이저 송풍기; 프리시전 토크 드라이버 M2.5 (0.5 N·m); 디지털 멀티미터(DMM)
@@ -179,11 +179,11 @@ flowchart TD
 - **모듈:** `QDD-HIP` | **선행 단계:** `GL-04` | **예상 시간:** `25 min`
 - **사용 부품 (8 PNs, 42 pcs):**
   - `LW-204D` × **2** — AS5047P 14-Bit Magnetic Encoder PCB
-  - `LW-205` × **2** — Internal Ring Gear Z=42, m=0.90
-  - `LW-206` × **2** — Sun Gear Z=18, m=0.90
-  - `LW-207` × **6** — Planet Gear Z=12, m=0.90 (3/pod)
+  - `LW-205` × **2** — Internal Ring Gear Z=60, m=0.85 (6.00:1)
+  - `LW-206` × **2** — Sun Gear Z=12, m=0.85
+  - `LW-207` × **6** — Planet Gear Z=24, m=0.85 (3/pod)
   - `LW-208` × **2** — CNC 3-Pin Planet Carrier & Output Flange
-  - `LW-209` × **2** — RU42-Class Crossed-Roller Output Bearing
+  - `LW-209` × **2** — THK RB3510 Crossed-Roller Bearing (ID35/OD55/W10)
   - `LW-210` × **2** — Domed Outer Cap + Cyan Trim Ring
   - `FST-M3B` × **24** — ISO 4762 M3×8/10 SHCS (QDD Mount/Cap/Arm)
 - **공구/치구:** ESD 접지 손목 스트랩 (AS5047P 취급); MoS2 합성 구리스 (치면 도포 0.3 g/조); 토크 드라이버 M3 (1.5 N·m) + Loctite 243; 다이얼 게이지 (런아웃 < 0.005 mm)
@@ -208,13 +208,13 @@ flowchart TD
 ### GL-07 — CFRP 허벅지 블레이드·길이조절 슬라이더·요크·패들/스트랩 조립 `CFRP-CHECK`
 - **모듈:** `THIGH-CUFF` | **선행 단계:** `GL-05`, `GL-06` | **예상 시간:** `20 min`
 - **사용 부품 (14 PNs, 46 pcs):**
-  - `LW-301` × **2** — CNC Hip Output Arm (6-Bolt Flange)
-  - `LW-303` × **2** — Aero-Oval CFRP T700 Thigh Blade
+  - `LW-301` × **2** — CNC Hip Output Arm + Ø6 Real Abduction Hinge
+  - `LW-303` × **2** — Aero-Oval CFRP T700 Thigh Blade (24x14x2.5mm)
   - `LW-304` × **2** — Split Clamp Collar (2 mm Pinch Slit)
   - `LW-305` × **2** — Spring Detent Quick-Release Plunger
-  - `LW-306` × **2** — Keyed Thigh Length Slider (6 Detents)
+  - `LW-306` × **2** — Keyed Thigh Length Slider (19x9.0mm, 6 Detents)
   - `LW-307` × **2** — Concentric Clevis Paddle Yoke (R56-61.5)
-  - `LW-308` × **2** — PA12-CF30 Thigh Paddle w/ Webbing Slots
+  - `LW-308` × **2** — PA12-CF30 Ergonomic Thigh Paddle (R52x76mm, 124cm2)
   - `LW-309` × **2** — ISO 10993 Washable Thigh Cushion
   - `LW-310` × **2** — 32 mm Circumferential Thigh Wrap Strap
   - `LW-311` × **2** — 2-Part Thigh Magnetic Quick-Buckle (32mm)
@@ -249,7 +249,7 @@ flowchart TD
 ### GL-09 — 배터리 팩 최종 도킹(Battery-Last)·펌웨어 플래싱 및 EOL 출하 QC `BATTERY-LAST`
 - **모듈:** `SPINE-BELT` | **선행 단계:** `GL-08` | **예상 시간:** `18 min`
 - **사용 부품 (1 PNs, 1 pcs):**
-  - `LW-108` × **1** — 21.6V 5.0Ah (108Wh) Swap Battery Pack
+  - `LW-108` × **1** — 21.6V 5.0Ah (108Wh) Swap Battery Pack (140x80x26)
 - **공구/치구:** SWD / 포고핀 플래셔 (STM32G474 + nRF54L15); BLE 6.0 테스트 스마트폰 앱; 정밀 전자저울 (0.1 g, ≤ 2.0 kg 검증); 적외선 열화상/온도계
 - **Poka-Yoke (오조립 방지):** 21.6 V 5.0 Ah 배터리(LW-108)를 블라인드메이트 Pogo 독에 수직 슬라이드하여 주황색 래치(LW-109) 이중 잠금 클릭 확인.
 - **⚠ 안전 주의:** BATTERY-LAST 원칙: GL-08 무단락 DMM 판정 서명 전 절대 배터리 장착 금지.
@@ -268,6 +268,24 @@ flowchart TD
 | `GL-07` | Hip Output Arm (6-Bolt Flange, PCD 35) | `M3` | 12 | **1.50** | `2.2` | Loctite 243 (star pattern) |
 | `GL-07` | Split Collar / Yoke / Thigh Paddle | `M4` | 10 | **3.00** | `5.0` | Loctite 243 (12.9) |
 | `GL-08` | IP54 Rear Clamshell Perimeter | `M3` | 4 | **1.20** | `2.2` | A4-80 / EPDM O-ring preload |
+
+### 6.1 록타이트(Loctite)·체결 유지제 적용 기준표 (금속 vs 플라스틱 주의)
+
+| 색상 | 등급 | 강도/유형 | 적용 부위 | 경화 (22°C) | 필수 수칙 / 금지 사항 |
+| :-: | :--- | :--- | :--- | :--- | :--- |
+| **보라** | `Loctite 222` | 저강도 (분해용) | `M2–M2.5` PCB 스탠드오프, 엔코더 베젤, 소형 세트스크류 | `10 min / 24 h` | 육각홈 뭉개짐 없이 정비 가능 |
+| **파랑** | `Loctite 243` | 중강도 (유분 내성) | **기본 표준**: `M3/M4/M5` 모터↔프레임, 플랜지, 레일, 클램프 | `10 min / 24 h` | 수공구 분해 가능 + `Dykem` 마킹 필수 |
+| **빨강** | `Loctite 263` | 고강도 (영구 고정) | `Ti-6Al-4V` ROM 하드스톱 핀, 영구 스터드 | `10 min / 24 h` | 분해 시 `~250°C` 가열 필요(정비 볼트 금지) |
+| **초록** | `Loctite 609` | 리테이닝 (원통) | `6802ZZ` / `RB8016` / `RB3510` 베어링 시트, 다웰 허브 | `10 min / 24 h` | 극박막 도포(전동체/씰 유입 금지) |
+| **프라이머** | `Loctite SF 7649` | 활성제 | `Ti-6Al-4V`, `SS304/A4-80`, 경질 아노다이징 Al 등 부동태 금속 | `3–5 min` 건조 | 부동태 금속에 222/243/263 **도포 전 필수** |
+| **금지** | **혐기성 금지** | 플라스틱 크래킹 | `PC/ABS` 커버, `PA12-CF30` 커프/패들, `POM` 버클 | **사용 금지** | 황동 인서트·`Nyloc`·스틸 백플레이트·`Loctite 425` 사용 |
+| **점검** | `Dykem Cross-Check` | 토크 증표 페인트 | 최종 토크 완료된 전 구조 볼트 헤드 + 하우징 | 지촉건조 `5 min` | 풀림·미체결 육안 즉시 판별 |
+
+### 6.2 나사 최소화(DFA) 및 체결 공구 통합 분석
+
+- **체결 부품 집계:** 고유 PN `4`종 / 총 `62` pcs (규격별: `M2.5=4`, `M3=44`, `M4=14`)
+- **필요 육각렌치(공구) 수:** **`3`종** (`M2.5, M3, M4`) — 목표 `≤ 4`종 PASS ✅
+- **최소화 원칙:** ① 모터↔프레임 결합부에 `2× ISO 2338` 다웰핀 + `H7/g6` 스파이곳을 적용해 전단력을 핀이 부담하도록 하여 볼트 수 절감(단, 인체 하중 조인트는 단일고장점 방지를 위해 대칭 `6×` 이상 유지) · ② 환자 길이 조절부는 나사 대신 디텐트 핀/캠 레버/Fidlock/Boa 적용 · ③ 커버류는 텅앤그루브 리브+EPDM O-링으로 나사 수 최소화.
 
 ## 7. 전원 인가 전 점검 및 EOL 출하 성적서
 

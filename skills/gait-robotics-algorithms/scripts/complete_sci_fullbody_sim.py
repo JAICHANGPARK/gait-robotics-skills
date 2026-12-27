@@ -201,8 +201,8 @@ def simulate_complete_sci_walk(
         if phase < 0.25 or phase > 0.85:
             # Double support: wide lateral margin allows safe CoM shift
             return x_c, x_c + foot_x_lo, x_c + foot_x_hi, 0.0, -ds_half_y, ds_half_y
-        # Single support: shift toward stance foot while respecting wider ankle+pelvis cushion
-        return x_c, x_c + foot_x_lo, x_c + foot_x_hi, side_y * 0.45, -ds_half_y, ds_half_y
+        # Single support: enforce true stance-foot lateral support polygon bounds.
+        return x_c, x_c + foot_x_lo, x_c + foot_x_hi, side_y, side_y - foot_half_y, side_y + foot_half_y
 
     sx = [0.0, 0.0, 0.0]
     sy = [0.0, 0.0, 0.0]

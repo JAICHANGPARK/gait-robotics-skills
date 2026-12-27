@@ -286,6 +286,33 @@
   <img src="assets/exo12dof_modular_assembly_diagrams.png" alt="12-DOF 임상 외골격 공장 표준 ISO 128 모듈별 폭발 조립도 (EXO-ASM-STD-001)" width="880" />
 </p>
 <p align="center">
+  <img src="assets/exo12dof_motor_frame_coupling_assembly.png" alt="12-DOF 임상 외골격 모터-프레임 결합 단면도, 다웰핀 하중 경로 및 록타이트 기준표 (EXO-CPL-202)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_motor_frame_coupling_assembly.png" alt="GaitLite-W1 모터-프레임 결합 단면도, 다웰핀 하중 경로 및 록타이트 기준표 (GW1-CPL-202)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_leg_frame_assembly_drawing.png" alt="GaitLite-W1 허벅지 프레임·Ø6 수동 외전 힌지·커프 폭발 조립도 (GW1-LEG-301 Rev 4.0)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_fab01_pelvis_qdd_parts.png" alt="12-DOF 임상 외골격 개별 부품 제작도 1 — 골반 및 QDD 액추에이터 (EXO-FAB-01)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_fab02_leg_frame_parts.png" alt="12-DOF 임상 외골격 개별 부품 제작도 2 — 다리 프레임 및 신축 파트 (EXO-FAB-02)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_fab03_foot_cuff_mold_parts.png" alt="12-DOF 임상 외골격 개별 부품 제작도 3 — 발목·발판·커프·사출쉘·G10 절연 (EXO-FAB-03)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_fab01_spine_wings_qdd_parts.png" alt="GaitLite-W1 개별 부품 제작도 1 — 등뼈·허리윙·QDD 모터 (GW1-FAB-01)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_fab02_leg_arm_mold_parts.png" alt="GaitLite-W1 개별 부품 제작도 2 — 다리암·슬라이더·사출쉘 (GW1-FAB-02)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>개별 부품 제작도 30종 &amp; 모터↔프레임 결합 · 록타이트 기준표 (Rev 4.0 · Pure-Stdlib)</strong>: <code>EXO-FAB-01..03</code>(18부품) · <code>GW1-FAB-01..02</code>(12부품) 2면 정투상/해칭 단면·PCD·GD&amp;T·<code>Ra</code>·ISO 286 공차 + <code>EXO-CPL-202</code>/<code>GW1-CPL-202</code>(스파이곳·다웰핀·스타패턴 토크·<strong>Loctite 222/243/263/609/SF 7649 + 플라스틱 금지</strong>) + <code>EXO-ASM340-301</code>/<code>GW1-LEG-301</code> 다리 프레임 폭발 조립도 + <strong>DFA 나사 최소화 분석</strong>.</sub>
+</p>
+<p align="center">
   <img src="assets/pcb_in_enclosure_assembly_drawings.png" alt="ISO 128 실 B-Rep HLR 하드웨어 내부 PCB·배터리 통합 조립도 (ALL-PCBA-BAT-ASM-001 Rev 4.0)" width="880" />
 </p>
 <p align="center">

@@ -11,7 +11,7 @@ Compliant with **IEC 62304 §5.8 (Software Release)**, **§8.3 (Configuration St
 - **Git Tag:** `v1.0.0`
 - **Git Branch:** `main`
 - **Working Tree Dirty?:** `False` *(must be `False` for formal release freeze)*
-- **Record Generated (UTC):** `2026-12-27T04:16:15Z`
+- **Record Generated (UTC):** `2026-12-27T04:31:34Z`
 
 ## 2. Locked Build Environment & Toolchain
 

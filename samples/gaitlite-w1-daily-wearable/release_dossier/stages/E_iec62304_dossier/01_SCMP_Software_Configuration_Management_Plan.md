@@ -6,7 +6,7 @@
 - **FDA 2023 Documentation Level:** `ENHANCED`
 - **Target Markets:** MFDS, FDA, EU_MDR
 - **Standards Alignment:** IEC 62304:2006+AMD1:2015 (§8.1–8.3, §9.1–9.7), IEEE Std 828-2012, ISO 13485:2016 (§4.2.4, §4.2.5, §7.3.9), Korea MFDS STED/KGMP, US FDA June 2023 Final Guidance, EU MDR 2017/745 Annex II / MDCG 2019-11
-- **Generated (UTC):** `2026-12-27T04:16:15Z`
+- **Generated (UTC):** `2026-12-27T04:31:34Z`
 
 > **Disclaimer:** Engineering template only. Not legal/regulatory advice and does not replace licensed RA review, ISO 13485/KGMP audits, or MFDS/FDA/EU Notified Body approval.
 

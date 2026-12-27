@@ -5,6 +5,7 @@ from __future__ import annotations
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -18,10 +19,14 @@ class TestFactoryModularAssemblySheet(unittest.TestCase):
                 out = Path(td) / f"{preset}_asm.svg"
                 self.assertEqual(fa.main(["--preset", preset, "--out-svg", str(out)]), 0)
                 txt = out.read_text(encoding="utf-8")
+                ET.fromstring(txt)
                 self.assertIn('fill="#FFFFFF"', txt)
                 self.assertIn(token, txt)
                 self.assertIn("Sensor/Comm:", txt)
                 self.assertIn("Torque:", txt)
+                self.assertIn("Mate:", txt)
+                self.assertIn("LOCTITE KEY:", txt)
+                self.assertIn("Fastener DFA:", txt)
 
 
 if __name__ == "__main__":

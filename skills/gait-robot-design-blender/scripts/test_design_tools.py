@@ -16,6 +16,7 @@ from actuator_sizing import (
     compute_augmentation_factor,
     estimate_battery_pack,
     evaluate_actuator,
+    evaluate_regenerative_torque,
 )
 from blender_exoskeleton_generator import build_exoskeleton_spec
 from urdf_mjcf_exporter import (
@@ -76,6 +77,29 @@ class TestActuatorSizing(unittest.TestCase):
         af_soft = compute_augmentation_factor(pos_power_w=12.0, interface_eff=0.75, waist_kg=1.0)
         self.assertLess(af_soft["augmentation_factor_w"], af_waist["augmentation_factor_w"])
 
+    def test_rotor_accel_torque_regen_and_dq_voltage_ellipse(self) -> None:
+        m_dq = MotorSpec(
+            name="PMSM-DQ", kt_nm_a=0.14, r_ohm=0.22, j_rotor_kg_m2=6e-5,
+            mass_kg=0.5, v_bus_v=48.0, i_cont_a=15.0, i_peak_a=35.0, max_rpm=4000.0,
+            l_ph_h=95e-6, pole_pairs=21,
+        )
+        m_dc = MotorSpec(
+            name="PMSM-DC", kt_nm_a=0.14, r_ohm=0.22, j_rotor_kg_m2=6e-5,
+            mass_kg=0.5, v_bus_v=48.0, i_cont_a=15.0, i_peak_a=35.0, max_rpm=4000.0,
+        )
+        gear = GearboxSpec(ratio=9.0, efficiency=0.90, mass_kg=0.25, backdrivable=True, topology="qdd")
+        req0 = JointRequirement("hip", peak_torque_nm=25.0, rms_torque_nm=10.0, peak_vel_rad_s=3.5, rms_vel_rad_s=1.4, peak_accel_rad_s2=0.0)
+        req_a = JointRequirement("hip", peak_torque_nm=25.0, rms_torque_nm=10.0, peak_vel_rad_s=3.5, rms_vel_rad_s=1.4, peak_accel_rad_s2=100.0)
+        r0 = evaluate_actuator(m_dc, gear, req0)
+        ra = evaluate_actuator(m_dq, gear, req_a)
+        self.assertGreater(ra.rotor_accel_torque_nm, 0.0)
+        self.assertGreater(ra.required_motor_peak_torque_nm, r0.required_motor_peak_torque_nm)
+        self.assertGreater(ra.required_v_peak_v, evaluate_actuator(m_dc, gear, req_a).required_v_peak_v)
+        # Regenerative braking returns less torque than motoring demand
+        tau_mot = abs(evaluate_regenerative_torque(20.0, 2.0, 10.0, 0.85))
+        tau_reg = abs(evaluate_regenerative_torque(20.0, -2.0, 10.0, 0.85))
+        self.assertGreater(tau_mot, tau_reg)
+
 
 class TestUrdfMjcfExporter(unittest.TestCase):
     def test_anthropometry_winter_ratios(self) -> None:
@@ -115,6 +139,8 @@ class TestUrdfMjcfExporter(unittest.TestCase):
             mj_root = ET.fromstring(mjcf_str)
             self.assertEqual(mj_root.tag, "mujoco")
             self.assertEqual(len(mj_root.findall("./actuator/motor")), 6)
+            expected_arm = "0.0350" if mode == "complete_sci" else "0.0050"
+            self.assertEqual(mj_root.find("./default/joint").attrib["armature"], expected_arm)
 
     def test_urdf_ros2_control_tag(self) -> None:
         urdf_ros2 = generate_urdf(1.75, 70.0, "incomplete_qdd", include_ros2_control=True)

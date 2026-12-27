@@ -532,6 +532,36 @@ def run_full_orchestration(
             st / "B_assembly_guide" / "stage.log",
         ),
         (
+            "B",
+            "part_fab_drawings",
+            [
+                py, str(repo_root / "skills/gait-robot-technical-drawings/scripts/part_fabrication_sheet_generator.py"),
+                "--preset", "gaitlite" if ssot["is_lightweight"] else "exo12dof",
+                "--out-dir", str(st / "B_part_fab_drawings"),
+            ],
+            st / "B_part_fab_drawings" / "stage.log",
+        ),
+        (
+            "B",
+            "motor_frame_leg_drawings",
+            [
+                py, str(repo_root / "skills/gait-robot-assembly-guide/scripts/motor_frame_leg_assembly_sheet.py"),
+                "--preset", "gaitlite" if ssot["is_lightweight"] else "exo12dof",
+                "--out-dir", str(st / "B_motor_frame_leg_drawings"),
+            ],
+            st / "B_motor_frame_leg_drawings" / "stage.log",
+        ),
+        (
+            "B",
+            "modular_assembly_sheet",
+            [
+                py, str(repo_root / "skills/gait-robot-assembly-guide/scripts/factory_modular_assembly_sheet.py"),
+                "--preset", "gaitlite" if ssot["is_lightweight"] else "exo12dof",
+                "--out-svg", str(st / "B_modular_assembly_sheet" / ("gaitlite_modular_asm.svg" if ssot["is_lightweight"] else "exo12dof_modular_asm.svg")),
+            ],
+            st / "B_modular_assembly_sheet" / "stage.log",
+        ),
+        (
             "C",
             "electrical_harness",
             [

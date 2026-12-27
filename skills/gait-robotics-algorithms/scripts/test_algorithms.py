@@ -14,7 +14,14 @@ from aan_impedance_controller import (
     SafetySupervisor,
     cbf_rom_safety_filter,
 )
-from balance_and_mpc import LIPMBalanceController, quintic_swing_trajectory, zmp_bounds_from_foot
+from balance_and_mpc import (
+    LIPMBalanceController,
+    compute_generalized_zmp,
+    compute_vhip_dcm,
+    compute_vhip_omega,
+    quintic_swing_trajectory,
+    zmp_bounds_from_foot,
+)
 from gait_phase_estimator import (
     TWO_PI,
     AdaptiveFrequencyOscillator,
@@ -114,6 +121,20 @@ class TestBalanceAndMPC(unittest.TestCase):
         self.assertGreater(res["final_com_x_m"], 0.65)
         self.assertLess(res["final_com_x_m"], 0.85)
         self.assertLess(abs(res["final_com_vel_m_s"]), 0.2)
+
+    def test_vhip_and_flywheel_lipm_generalized_zmp(self) -> None:
+        z_c = 0.9
+        # Reduces identically to standard LIPM when z_ddot = 0 and L_dot_y = 0
+        zmp_std = 0.2 - (z_c / 9.81) * 1.0
+        self.assertAlmostEqual(compute_generalized_zmp(0.2, 1.0, z_c, 0.0, 0.0), zmp_std, places=9)
+        # Positive vertical accel (stair ascent) increases effective gravity -> smaller ZMP excursion
+        zmp_up = compute_generalized_zmp(0.2, 1.0, z_c, z_ddot=2.0, l_dot_y=0.0)
+        self.assertGreater(zmp_up, zmp_std)
+        # Centroidal angular momentum rate (lunging/braking) shifts ZMP by -L_dot/(m*g_eff)
+        zmp_fw = compute_generalized_zmp(0.2, 1.0, z_c, z_ddot=0.0, l_dot_y=85.0 * 9.81 * 0.02, total_mass_kg=85.0)
+        self.assertAlmostEqual(zmp_std - zmp_fw, 0.02, places=6)
+        self.assertGreater(compute_vhip_omega(z_c, z_ddot=2.0), compute_vhip_omega(z_c, z_ddot=0.0))
+        self.assertLess(compute_vhip_dcm(0.2, 0.5, z_c, z_ddot=2.0), compute_vhip_dcm(0.2, 0.5, z_c, z_ddot=0.0))
 
     def test_quintic_swing_boundaries(self) -> None:
         x0, z0 = quintic_swing_trajectory(0.0, 0.1, 0.4, 0.06)

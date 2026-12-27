@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1020" viewBox="0 0 1600 1020">
+<rect width="1600" height="1020" fill="#FFFFFF"/>
+<rect x="18" y="18" width="1564" height="984" fill="none" stroke="#0A0A0A" stroke-width="2.2"/>
+<text x="42" y="52" font-family="sans-serif" font-size="21" font-weight="bold">GAITLITE-W1 PRODUCTION MODULAR ASSEMBLY SHEET (ISO 13485 · REV 4.0)</text>
+<text x="42" y="73" font-family="sans-serif" font-size="11.0" fill="#444444">DWG NO: GW1-ASM-STD-001 · White-Paper ISO 128 Shop-Floor Format · Exploded Modules + Motor↔Frame Coupling + Loctite 222/243/263/609</text>
+<line x1="34" y1="88" x2="1566" y2="88" stroke="#0A0A0A" stroke-width="1"/>
+<rect x="42" y="104" width="751" height="248" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="42" y="104" width="751" height="28" fill="#EFEFEF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="52" y="122" font-family="sans-serif" font-size="11.5" font-weight="bold">MOD-1 · Waist Spine, 6S1P BMS &amp; GaitLite-4L</text>
+<circle cx="765" cy="158" r="16" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.3"/>
+<text x="765" y="162" text-anchor="middle" font-family="sans-serif" font-size="9.0" font-weight="bold">1–4</text>
+<line x1="68.0" y1="195.0" x2="725.0" y2="195.0" stroke="#666666" stroke-width="0.65" stroke-dasharray="8,3,2,3"/>
+<rect x="344.5" y="169.0" width="104" height="52" rx="6" fill="#ECEFF1" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="362.5" y="179.0" width="68" height="32" rx="2" fill="#C8E6C9" stroke="#1B5E20" stroke-width="1.0"/>
+<circle cx="320.5" cy="195.0" r="18" fill="#E3F2FD" stroke="#0A0A0A" stroke-width="1.2"/>
+<circle cx="472.5" cy="195.0" r="18" fill="#E3F2FD" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="396.5" y="198.0" text-anchor="middle" font-family="sans-serif" font-size="6.8" font-weight="bold">HUB/BMS</text>
+<line x1="42" y1="276" x2="793" y2="276" stroke="#BDBDBD" stroke-width="0.8"/>
+<text x="54" y="292" font-family="sans-serif" font-size="9.6" font-weight="bold" fill="#0D47A1">Mate: Datum A -&gt; MOD-2 (LW-111 Ø54 H7)</text>
+<text x="54" y="308" font-family="sans-serif" font-size="9.4" fill="#111111">Sensor/Comm: XT30 · GH-4P (BMS/STO/CAN) · GH-6P</text>
+<text x="54" y="324" font-family="sans-serif" font-size="9.4" font-weight="bold">Torque: 4×M2.5 · 0.45 Nm · Loctite 222 (Purple) + Star-GND</text>
+<text x="54" y="340" font-family="sans-serif" font-size="9.0" fill="#222222">QC Gate: 5V/3.3V ICT TP · BLE 6.0 OK</text>
+<rect x="807" y="104" width="751" height="248" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="807" y="104" width="751" height="28" fill="#EFEFEF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="817" y="122" font-family="sans-serif" font-size="11.5" font-weight="bold">MOD-2 · Bilateral Hip QDD Pod (6:1 + RB3510)</text>
+<circle cx="1530" cy="158" r="16" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.3"/>
+<text x="1530" y="162" text-anchor="middle" font-family="sans-serif" font-size="9.0" font-weight="bold">5–8</text>
+<line x1="833.0" y1="195.0" x2="1490.0" y2="195.0" stroke="#666666" stroke-width="0.65" stroke-dasharray="8,3,2,3"/>
+<ellipse cx="1087.5" cy="195.0" rx="14" ry="24" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="1.15"/>
+<ellipse cx="1087.5" cy="195.0" rx="4.9" ry="8.4" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<ellipse cx="1131.5" cy="195.0" rx="12" ry="22" fill="#FFE0B2" stroke="#0A0A0A" stroke-width="1.15"/>
+<ellipse cx="1131.5" cy="195.0" rx="4.2" ry="7.7" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<ellipse cx="1177.5" cy="195.0" rx="12" ry="22" fill="#C8E6C9" stroke="#0A0A0A" stroke-width="1.15"/>
+<ellipse cx="1177.5" cy="195.0" rx="4.2" ry="7.7" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<ellipse cx="1223.5" cy="195.0" rx="13" ry="23" fill="#FFF8E1" stroke="#0A0A0A" stroke-width="1.15"/>
+<ellipse cx="1223.5" cy="195.0" rx="4.5" ry="8.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="1087.5" y="231.0" text-anchor="middle" font-family="sans-serif" font-size="6.2">FLG</text>
+<text x="1131.5" y="231.0" text-anchor="middle" font-family="sans-serif" font-size="6.2">STAT</text>
+<text x="1177.5" y="231.0" text-anchor="middle" font-family="sans-serif" font-size="6.2">GEAR</text>
+<text x="1223.5" y="231.0" text-anchor="middle" font-family="sans-serif" font-size="6.2">CRB</text>
+<line x1="807" y1="276" x2="1558" y2="276" stroke="#BDBDBD" stroke-width="0.8"/>
+<text x="819" y="292" font-family="sans-serif" font-size="9.6" font-weight="bold" fill="#0D47A1">Mate: PCD Ø58/Ø35 + 2×Ø3 m6 Dowels</text>
+<text x="819" y="308" font-family="sans-serif" font-size="9.4" fill="#111111">Sensor/Comm: W2/W3 MF-3P · W4 GH-6P (AS5047P)</text>
+<text x="819" y="324" font-family="sans-serif" font-size="9.4" font-weight="bold">Torque: 6×M3 · 1.50 Nm · Loctite 243 (Blue) · Brg 609</text>
+<text x="819" y="340" font-family="sans-serif" font-size="9.0" fill="#222222">QC Gate: Backdrive &lt; 0.25 Nm</text>
+<rect x="42" y="366" width="751" height="248" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="42" y="366" width="751" height="28" fill="#EFEFEF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="52" y="384" font-family="sans-serif" font-size="11.5" font-weight="bold">MOD-3 · Telescoping Thigh Arm &amp; 360° Cuff</text>
+<circle cx="765" cy="420" r="16" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.3"/>
+<text x="765" y="424" text-anchor="middle" font-family="sans-serif" font-size="9.0" font-weight="bold">9–12</text>
+<line x1="68.0" y1="457.0" x2="725.0" y2="457.0" stroke="#666666" stroke-width="0.65" stroke-dasharray="8,3,2,3"/>
+<rect x="304.5" y="441.0" width="26" height="32" rx="3" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="1.1"/>
+<rect x="338.5" y="444.0" width="12" height="26" fill="#C5E1A5" stroke="#33691E" stroke-width="1.0"/>
+<rect x="356.5" y="445.0" width="54" height="24" rx="4" fill="#455A64" stroke="#0A0A0A" stroke-width="1.1"/>
+<rect x="416.5" y="439.0" width="14" height="36" rx="2" fill="#80DEEA" stroke="#0A0A0A" stroke-width="1.1"/>
+<rect x="436.5" y="449.0" width="50" height="16" rx="3" fill="#ECEFF1" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="446.5" cy="457.0" r="2.1" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.7"/>
+<circle cx="456.5" cy="457.0" r="2.1" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.7"/>
+<circle cx="466.5" cy="457.0" r="2.1" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.7"/>
+<circle cx="476.5" cy="457.0" r="2.1" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.7"/>
+<line x1="42" y1="538" x2="793" y2="538" stroke="#BDBDBD" stroke-width="0.8"/>
+<text x="54" y="554" font-family="sans-serif" font-size="9.6" font-weight="bold" fill="#0D47A1">Mate: LW-301 Ø6 Abd. Hinge (±12°) -&gt; Cuff</text>
+<text x="54" y="570" font-family="sans-serif" font-size="9.4" fill="#111111">Sensor/Comm: W4 Shd SPI Dorsal P-Clip</text>
+<text x="54" y="586" font-family="sans-serif" font-size="9.4" font-weight="bold">Torque: M4×14 · 3.00 Nm · G10 0.5mm + 243 Metal Only</text>
+<text x="54" y="602" font-family="sans-serif" font-size="9.0" fill="#222222">QC Gate: Detent Pull ≥ 400 N</text>
+<rect x="807" y="366" width="751" height="248" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="807" y="366" width="751" height="28" fill="#EFEFEF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="817" y="384" font-family="sans-serif" font-size="11.5" font-weight="bold">MOD-4 · PC-ABS Clamshell, O-Ring &amp; EOL QC</text>
+<circle cx="1530" cy="420" r="16" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.3"/>
+<text x="1530" y="424" text-anchor="middle" font-family="sans-serif" font-size="9.0" font-weight="bold">13–16</text>
+<line x1="833.0" y1="457.0" x2="1490.0" y2="457.0" stroke="#666666" stroke-width="0.65" stroke-dasharray="8,3,2,3"/>
+<rect x="1093.5" y="435.0" width="136" height="44" rx="14" fill="#F5F5F5" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="1101.5" y="443.0" width="120" height="28" rx="9" fill="none" stroke="#37474F" stroke-width="1.0" stroke-dasharray="5,2"/>
+<circle cx="1115.5" cy="457.0" r="4.2" fill="#FFD54F" stroke="#0A0A0A" stroke-width="0.8"/>
+<circle cx="1207.5" cy="457.0" r="4.2" fill="#FFD54F" stroke="#0A0A0A" stroke-width="0.8"/>
+<line x1="807" y1="538" x2="1558" y2="538" stroke="#BDBDBD" stroke-width="0.8"/>
+<text x="819" y="554" font-family="sans-serif" font-size="9.6" font-weight="bold" fill="#0D47A1">Mate: 4× M3 Brass Heat-Set @ 230°C</text>
+<text x="819" y="570" font-family="sans-serif" font-size="9.4" fill="#111111">Sensor/Comm: USB-C PD65W + CAN-FD Cap</text>
+<text x="819" y="586" font-family="sans-serif" font-size="9.4" font-weight="bold">Torque: 4×M3×8 · 0.80 Nm · NO LOCTITE ON PC/ABS!</text>
+<text x="819" y="602" font-family="sans-serif" font-size="9.0" fill="#222222">QC Gate: Mass ≤ 2.0 kg · Hi-Pot</text>
+<rect x="42" y="636" width="1516" height="26" fill="#0A0A0A"/>
+<text x="52" y="653" font-family="sans-serif" font-size="10.0" font-weight="bold" fill="#FFFFFF">SHOP-FLOOR MODULAR ASSEMBLY ROUTING, MATING INTERFACE, LOCTITE &amp; EOL QC SCHEDULE</text>
+<rect x="42" y="662" width="1516" height="26" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="48" y="679" font-family="sans-serif" font-size="9.0" font-weight="bold">BAL#</text>
+<text x="110" y="679" font-family="sans-serif" font-size="9.0" font-weight="bold">MOD</text>
+<text x="182" y="679" font-family="sans-serif" font-size="9.0" font-weight="bold">SUB-ASSEMBLY</text>
+<text x="450" y="679" font-family="sans-serif" font-size="9.0" font-weight="bold">MOTOR↔FRAME MATING</text>
+<text x="682" y="679" font-family="sans-serif" font-size="9.0" font-weight="bold">SENSOR COMM / CONNECTOR</text>
+<text x="952" y="679" font-family="sans-serif" font-size="9.0" font-weight="bold">TORQUE</text>
+<text x="1088" y="679" font-family="sans-serif" font-size="9.0" font-weight="bold">LOCTITE / SEAL</text>
+<text x="1318" y="679" font-family="sans-serif" font-size="9.0" font-weight="bold">EOL / FAT QC</text>
+<rect x="42" y="688" width="1516" height="28" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<text x="48" y="706" font-family="sans-serif" font-size="8.6">1–4</text>
+<text x="110" y="706" font-family="sans-serif" font-size="8.6">MOD-1</text>
+<text x="182" y="706" font-family="sans-serif" font-size="8.6">Waist Spine, 6S1P BMS &amp; GaitLite-4L</text>
+<text x="450" y="706" font-family="sans-serif" font-size="8.6">Datum A -&gt; MOD-2 (LW-111 Ø54 H7)</text>
+<text x="682" y="706" font-family="sans-serif" font-size="8.6">XT30 · GH-4P (BMS/STO/CAN) · GH-6P</text>
+<text x="952" y="706" font-family="sans-serif" font-size="8.6">4×M2.5 · 0.45 Nm</text>
+<text x="1088" y="706" font-family="sans-serif" font-size="8.6">Loctite 222 (Purple) + Star-GND</text>
+<text x="1318" y="706" font-family="sans-serif" font-size="8.6">5V/3.3V ICT TP · BLE 6.0 OK</text>
+<rect x="42" y="716" width="1516" height="28" fill="#F8F8F8" stroke="#777777" stroke-width="0.6"/>
+<text x="48" y="734" font-family="sans-serif" font-size="8.6">5–8</text>
+<text x="110" y="734" font-family="sans-serif" font-size="8.6">MOD-2</text>
+<text x="182" y="734" font-family="sans-serif" font-size="8.6">Bilateral Hip QDD Pod (6:1 + RB3510)</text>
+<text x="450" y="734" font-family="sans-serif" font-size="8.6">PCD Ø58/Ø35 + 2×Ø3 m6 Dowels</text>
+<text x="682" y="734" font-family="sans-serif" font-size="8.6">W2/W3 MF-3P · W4 GH-6P (AS5047P)</text>
+<text x="952" y="734" font-family="sans-serif" font-size="8.6">6×M3 · 1.50 Nm</text>
+<text x="1088" y="734" font-family="sans-serif" font-size="8.6">Loctite 243 (Blue) · Brg 609</text>
+<text x="1318" y="734" font-family="sans-serif" font-size="8.6">Backdrive &lt; 0.25 Nm</text>
+<rect x="42" y="744" width="1516" height="28" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<text x="48" y="762" font-family="sans-serif" font-size="8.6">9–12</text>
+<text x="110" y="762" font-family="sans-serif" font-size="8.6">MOD-3</text>
+<text x="182" y="762" font-family="sans-serif" font-size="8.6">Telescoping Thigh Arm &amp; 360° Cuff</text>
+<text x="450" y="762" font-family="sans-serif" font-size="8.6">LW-301 Ø6 Abd. Hinge (±12°) -&gt; Cuff</text>
+<text x="682" y="762" font-family="sans-serif" font-size="8.6">W4 Shd SPI Dorsal P-Clip</text>
+<text x="952" y="762" font-family="sans-serif" font-size="8.6">M4×14 · 3.00 Nm</text>
+<text x="1088" y="762" font-family="sans-serif" font-size="8.6">G10 0.5mm + 243 Metal Only</text>
+<text x="1318" y="762" font-family="sans-serif" font-size="8.6">Detent Pull ≥ 400 N</text>
+<rect x="42" y="772" width="1516" height="28" fill="#F8F8F8" stroke="#777777" stroke-width="0.6"/>
+<text x="48" y="790" font-family="sans-serif" font-size="8.6">13–16</text>
+<text x="110" y="790" font-family="sans-serif" font-size="8.6">MOD-4</text>
+<text x="182" y="790" font-family="sans-serif" font-size="8.6">PC-ABS Clamshell, O-Ring &amp; EOL QC</text>
+<text x="450" y="790" font-family="sans-serif" font-size="8.6">4× M3 Brass Heat-Set @ 230°C</text>
+<text x="682" y="790" font-family="sans-serif" font-size="8.6">USB-C PD65W + CAN-FD Cap</text>
+<text x="952" y="790" font-family="sans-serif" font-size="8.6">4×M3×8 · 0.80 Nm</text>
+<text x="1088" y="790" font-family="sans-serif" font-size="8.6">NO LOCTITE ON PC/ABS!</text>
+<text x="1318" y="790" font-family="sans-serif" font-size="8.6">Mass ≤ 2.0 kg · Hi-Pot</text>
+<rect x="42" y="820" width="1516" height="82" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="56" y="842" font-family="sans-serif" font-size="10.2" font-weight="bold">FASTENER MINIMIZATION (DFA) &amp; LOCTITE SAFETY RULES</text>
+<text x="56" y="862" font-family="sans-serif" font-size="9.5">Fastener DFA: 62 screws consolidated into 3 metric hex keys (M2.5=4 · M3=44 · M4=14) · Dowels carry shear · Tool-free slider &amp; Fidlock straps</text>
+<text x="56" y="882" font-family="sans-serif" font-size="9.2" fill="#C62828" font-weight="bold">LOCTITE KEY: 222 (Purple)=M2.5 · 243 (Blue)=M3–M5 Metal · 263 (Red)=ROM Stop · 609 (Green)=Bearings · SF 7649=Ti/SS · ZERO ANAEROBIC ON PC/ABS &amp; PA12-CF!</text>
+</svg>

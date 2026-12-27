@@ -108,6 +108,7 @@ def compute_anthropometry(
         "total_exo_mass_kg": round(total_mass, 3),
         "joint_effort_nm": effort,
         "joint_damping": damping,
+        "joint_armature_kg_m2": 0.035 if mode == "complete_sci" else 0.005,
         "rom_rad": {
             "hip": [-0.45, 1.20],
             "hip_roll": [-0.30, 0.35],
@@ -349,7 +350,7 @@ def generate_mjcf(
         '  <option integrator="implicitfast" timestep="0.001" gravity="0 0 -9.81" cone="elliptic"/>',
         '  <default>',
         '    <geom condim="3" friction="1.0 0.01 0.0001" solref="0.015 1" solimp="0.9 0.95 0.001"/>',
-        '    <joint armature="0.02"/>',
+        f'    <joint armature="{a["joint_armature_kg_m2"]:.4f}"/>',
         '  </default>',
         '  <worldbody>',
         '    <geom name="ground" type="plane" size="8 8 0.1" condim="3" friction="1.0 0.01 0.0001"/>',

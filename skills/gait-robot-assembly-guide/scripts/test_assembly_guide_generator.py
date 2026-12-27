@@ -109,6 +109,8 @@ class TestAssemblyGuideGenerator(unittest.TestCase):
             self.assertIn("```mermaid", md)
             self.assertIn("flowchart TD", md)
             self.assertIn("QC-08", md)
+            for tok in ("Loctite 222", "Loctite 243", "Loctite 263", "Loctite 609", "SF 7649", "DFA"):
+                self.assertIn(tok, md)
             self.assertTrue(Path(paths["json"]).exists())
             self.assertTrue(Path(paths["csv"]).exists())
             csv_lines = Path(paths["csv"]).read_text(encoding="utf-8").strip().splitlines()

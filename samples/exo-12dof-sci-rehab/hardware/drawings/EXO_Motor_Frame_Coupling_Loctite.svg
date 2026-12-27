@@ -1,0 +1,581 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1188" viewBox="0 0 1680 1188">
+<defs>
+  <marker id="arrR" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0.8 L5.5,3 L0,5.2 Z" fill="#111111"/></marker>
+  <marker id="arrL" markerWidth="6" markerHeight="6" refX="1" refY="3" orient="auto"><path d="M5.5,0.8 L0,3 L5.5,5.2 Z" fill="#111111"/></marker>
+  <marker id="arrRed" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0.8 L5.5,3 L0,5.2 Z" fill="#C62828"/></marker>
+  <marker id="arrBlu" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0.8 L5.5,3 L0,5.2 Z" fill="#1565C0"/></marker>
+</defs>
+<rect width="1680" height="1188" fill="#FFFFFF"/>
+<rect x="26" y="26" width="1628" height="1136" fill="none" stroke="#0A0A0A" stroke-width="2.2"/>
+<rect x="40" y="40" width="1600" height="1108" fill="none" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="90.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">1</text>
+<text x="90.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">1</text>
+<text x="190.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">2</text>
+<text x="190.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">2</text>
+<text x="290.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">3</text>
+<text x="290.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">3</text>
+<text x="390.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">4</text>
+<text x="390.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">4</text>
+<text x="490.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">5</text>
+<text x="490.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">5</text>
+<text x="590.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">6</text>
+<text x="590.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">6</text>
+<text x="690.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">7</text>
+<text x="690.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">7</text>
+<text x="790.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">8</text>
+<text x="790.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">8</text>
+<text x="890.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">9</text>
+<text x="890.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">9</text>
+<text x="990.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">10</text>
+<text x="990.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">10</text>
+<text x="1090.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">11</text>
+<text x="1090.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">11</text>
+<text x="1190.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">12</text>
+<text x="1190.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">12</text>
+<text x="1290.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">13</text>
+<text x="1290.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">13</text>
+<text x="1390.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">14</text>
+<text x="1390.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">14</text>
+<text x="1490.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">15</text>
+<text x="1490.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">15</text>
+<text x="1590.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">16</text>
+<text x="1590.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">16</text>
+<text x="33" y="85.6" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">A</text>
+<text x="1647" y="85.6" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">A</text>
+<text x="33" y="170.8" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">B</text>
+<text x="1647" y="170.8" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">B</text>
+<text x="33" y="256.1" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">C</text>
+<text x="1647" y="256.1" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">C</text>
+<text x="33" y="341.3" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">D</text>
+<text x="1647" y="341.3" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">D</text>
+<text x="33" y="426.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">E</text>
+<text x="1647" y="426.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">E</text>
+<text x="33" y="511.8" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">F</text>
+<text x="1647" y="511.8" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">F</text>
+<text x="33" y="597.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">G</text>
+<text x="1647" y="597.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">G</text>
+<text x="33" y="682.2" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">H</text>
+<text x="1647" y="682.2" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">H</text>
+<text x="33" y="767.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">I</text>
+<text x="1647" y="767.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">I</text>
+<text x="33" y="852.7" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">J</text>
+<text x="1647" y="852.7" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">J</text>
+<text x="33" y="937.9" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">K</text>
+<text x="1647" y="937.9" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">K</text>
+<text x="33" y="1023.2" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">L</text>
+<text x="1647" y="1023.2" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">L</text>
+<text x="33" y="1108.4" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">M</text>
+<text x="1647" y="1108.4" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">M</text>
+<text x="56" y="67" font-family="sans-serif" font-size="18.5" font-weight="bold" fill="#0A0A0A">12-DOF EXO — MOTOR-TO-FRAME COUPLING, DOWEL LOAD PATH &amp; LOCTITE STANDARD</text>
+<text x="56" y="84" font-family="sans-serif" font-size="10.0" fill="#444444">2:1 Hatched Axial Stack: PEL-103 Flange ↔ ASM-200A QDD (THK RB8016/6013) ↔ THG-301 Yoke · Star-Pattern Torque &amp; Loctite 222/243/263/609</text>
+<line x1="40" y1="94" x2="1640" y2="94" stroke="#0A0A0A" stroke-width="1.1"/>
+<rect x="54.0" y="108.0" width="980.0" height="490.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="54.0" y="108.0" width="980.0" height="24" fill="#EFEFEF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="64.0" y="124.0" font-family="sans-serif" font-size="10.0" font-weight="bold">VIEW A — 2:1 AXIAL COUPLING CROSS-SECTION (PROXIMAL FRAME ↔ QDD MOTOR ↔ CRB ↔ DISTAL LEG FRAME)</text>
+<line x1="99.0" y1="358.0" x2="989.0" y2="358.0" stroke="#222222" stroke-width="0.7" stroke-dasharray="14,4,2,4"/>
+<rect x="179.0" y="216.0" width="68.0" height="98.0" fill="#F3F4F6" stroke="#0A0A0A" stroke-width="1.6"/>
+<line x1="179.0" y1="223.0" x2="186.0" y2="216.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="230.0" x2="193.0" y2="216.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="237.0" x2="200.0" y2="216.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="244.0" x2="207.0" y2="216.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="251.0" x2="214.0" y2="216.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="258.0" x2="221.0" y2="216.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="265.0" x2="228.0" y2="216.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="272.0" x2="235.0" y2="216.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="279.0" x2="242.0" y2="216.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="286.0" x2="247.0" y2="218.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="293.0" x2="247.0" y2="225.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="300.0" x2="247.0" y2="232.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="307.0" x2="247.0" y2="239.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="314.0" x2="247.0" y2="246.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="186.0" y1="314.0" x2="247.0" y2="253.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="193.0" y1="314.0" x2="247.0" y2="260.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="200.0" y1="314.0" x2="247.0" y2="267.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="207.0" y1="314.0" x2="247.0" y2="274.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="214.0" y1="314.0" x2="247.0" y2="281.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="221.0" y1="314.0" x2="247.0" y2="288.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="228.0" y1="314.0" x2="247.0" y2="295.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="235.0" y1="314.0" x2="247.0" y2="302.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="242.0" y1="314.0" x2="247.0" y2="309.0" stroke="#666666" stroke-width="0.55"/>
+<rect x="179.0" y="402.0" width="68.0" height="98.0" fill="#F3F4F6" stroke="#0A0A0A" stroke-width="1.6"/>
+<line x1="179.0" y1="409.0" x2="186.0" y2="402.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="416.0" x2="193.0" y2="402.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="423.0" x2="200.0" y2="402.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="430.0" x2="207.0" y2="402.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="437.0" x2="214.0" y2="402.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="444.0" x2="221.0" y2="402.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="451.0" x2="228.0" y2="402.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="458.0" x2="235.0" y2="402.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="465.0" x2="242.0" y2="402.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="472.0" x2="247.0" y2="404.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="479.0" x2="247.0" y2="411.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="486.0" x2="247.0" y2="418.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="493.0" x2="247.0" y2="425.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="179.0" y1="500.0" x2="247.0" y2="432.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="186.0" y1="500.0" x2="247.0" y2="439.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="193.0" y1="500.0" x2="247.0" y2="446.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="200.0" y1="500.0" x2="247.0" y2="453.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="207.0" y1="500.0" x2="247.0" y2="460.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="214.0" y1="500.0" x2="247.0" y2="467.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="221.0" y1="500.0" x2="247.0" y2="474.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="228.0" y1="500.0" x2="247.0" y2="481.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="235.0" y1="500.0" x2="247.0" y2="488.0" stroke="#666666" stroke-width="0.55"/>
+<line x1="242.0" y1="500.0" x2="247.0" y2="495.0" stroke="#666666" stroke-width="0.55"/>
+<rect x="233.0" y="242.0" width="14" height="16" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<rect x="233.0" y="458.0" width="14" height="16" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<rect x="247.0" y="208.0" width="230.0" height="46" fill="#E3F2FD" stroke="#0A0A0A" stroke-width="1.5"/>
+<line x1="255.0" y1="254.0" x2="247.0" y2="246.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="263.0" y1="254.0" x2="247.0" y2="238.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="271.0" y1="254.0" x2="247.0" y2="230.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="279.0" y1="254.0" x2="247.0" y2="222.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="287.0" y1="254.0" x2="247.0" y2="214.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="249.0" y1="208.0" x2="295.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="257.0" y1="208.0" x2="303.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="265.0" y1="208.0" x2="311.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="273.0" y1="208.0" x2="319.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="281.0" y1="208.0" x2="327.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="289.0" y1="208.0" x2="335.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="297.0" y1="208.0" x2="343.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="305.0" y1="208.0" x2="351.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="313.0" y1="208.0" x2="359.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="321.0" y1="208.0" x2="367.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="329.0" y1="208.0" x2="375.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="337.0" y1="208.0" x2="383.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="345.0" y1="208.0" x2="391.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="353.0" y1="208.0" x2="399.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="361.0" y1="208.0" x2="407.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="369.0" y1="208.0" x2="415.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="377.0" y1="208.0" x2="423.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="385.0" y1="208.0" x2="431.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="393.0" y1="208.0" x2="439.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="401.0" y1="208.0" x2="447.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="409.0" y1="208.0" x2="455.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="417.0" y1="208.0" x2="463.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="425.0" y1="208.0" x2="471.0" y2="254.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="433.0" y1="208.0" x2="477.0" y2="252.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="441.0" y1="208.0" x2="477.0" y2="244.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="449.0" y1="208.0" x2="477.0" y2="236.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="457.0" y1="208.0" x2="477.0" y2="228.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="465.0" y1="208.0" x2="477.0" y2="220.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="473.0" y1="208.0" x2="477.0" y2="212.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<rect x="247.0" y="462.0" width="230.0" height="46" fill="#E3F2FD" stroke="#0A0A0A" stroke-width="1.5"/>
+<line x1="255.0" y1="508.0" x2="247.0" y2="500.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="263.0" y1="508.0" x2="247.0" y2="492.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="271.0" y1="508.0" x2="247.0" y2="484.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="279.0" y1="508.0" x2="247.0" y2="476.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="287.0" y1="508.0" x2="247.0" y2="468.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="249.0" y1="462.0" x2="295.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="257.0" y1="462.0" x2="303.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="265.0" y1="462.0" x2="311.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="273.0" y1="462.0" x2="319.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="281.0" y1="462.0" x2="327.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="289.0" y1="462.0" x2="335.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="297.0" y1="462.0" x2="343.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="305.0" y1="462.0" x2="351.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="313.0" y1="462.0" x2="359.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="321.0" y1="462.0" x2="367.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="329.0" y1="462.0" x2="375.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="337.0" y1="462.0" x2="383.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="345.0" y1="462.0" x2="391.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="353.0" y1="462.0" x2="399.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="361.0" y1="462.0" x2="407.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="369.0" y1="462.0" x2="415.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="377.0" y1="462.0" x2="423.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="385.0" y1="462.0" x2="431.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="393.0" y1="462.0" x2="439.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="401.0" y1="462.0" x2="447.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="409.0" y1="462.0" x2="455.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="417.0" y1="462.0" x2="463.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="425.0" y1="462.0" x2="471.0" y2="508.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="433.0" y1="462.0" x2="477.0" y2="506.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="441.0" y1="462.0" x2="477.0" y2="498.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="449.0" y1="462.0" x2="477.0" y2="490.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="457.0" y1="462.0" x2="477.0" y2="482.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="465.0" y1="462.0" x2="477.0" y2="474.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<line x1="473.0" y1="462.0" x2="477.0" y2="466.0" stroke="#3B6EA5" stroke-width="0.55"/>
+<rect x="233.0" y="242.0" width="14" height="16" fill="#E3F2FD" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="233.0" y="458.0" width="14" height="16" fill="#E3F2FD" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="263.0" y="194.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="263.0" y="508.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="282.0" y="194.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="282.0" y="508.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="301.0" y="194.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="301.0" y="508.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="320.0" y="194.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="320.0" y="508.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="339.0" y="194.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="339.0" y="508.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="358.0" y="194.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="358.0" y="508.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="377.0" y="194.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="377.0" y="508.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="396.0" y="194.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="396.0" y="508.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="415.0" y="194.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="415.0" y="508.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="434.0" y="194.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="434.0" y="508.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="453.0" y="194.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="453.0" y="508.0" width="7" height="14" fill="#CFD8DC" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="265.0" y="254.0" width="84" height="36" fill="#FFE0B2" stroke="#8D4B00" stroke-width="1.1"/>
+<rect x="265.0" y="426.0" width="84" height="36" fill="#FFE0B2" stroke="#8D4B00" stroke-width="1.1"/>
+<text x="307.0" y="275.0" text-anchor="middle" font-family="sans-serif" font-size="7.5" font-weight="bold">STATOR/COIL</text>
+<rect x="363.0" y="254.0" width="92" height="44" fill="#ECEFF1" stroke="#0A0A0A" stroke-width="1.1"/>
+<rect x="363.0" y="418.0" width="92" height="44" fill="#ECEFF1" stroke="#0A0A0A" stroke-width="1.1"/>
+<text x="409.0" y="279.0" text-anchor="middle" font-family="sans-serif" font-size="7.5" font-weight="bold">PLANETARY</text>
+<rect x="461.0" y="254.0" width="16" height="44" fill="#C8E6C9" stroke="#1B5E20" stroke-width="1.3"/>
+<rect x="461.0" y="418.0" width="16" height="44" fill="#C8E6C9" stroke="#1B5E20" stroke-width="1.3"/>
+<line x1="461.0" y1="254.0" x2="477.0" y2="298.0" stroke="#1B5E20" stroke-width="0.9"/>
+<line x1="477.0" y1="254.0" x2="461.0" y2="298.0" stroke="#1B5E20" stroke-width="0.9"/>
+<rect x="491.0" y="226.0" width="66.0" height="88.0" fill="#FFF8E1" stroke="#0A0A0A" stroke-width="1.5"/>
+<line x1="491.0" y1="233.0" x2="498.0" y2="226.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="240.0" x2="505.0" y2="226.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="247.0" x2="512.0" y2="226.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="254.0" x2="519.0" y2="226.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="261.0" x2="526.0" y2="226.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="268.0" x2="533.0" y2="226.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="275.0" x2="540.0" y2="226.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="282.0" x2="547.0" y2="226.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="289.0" x2="554.0" y2="226.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="296.0" x2="557.0" y2="230.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="303.0" x2="557.0" y2="237.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="310.0" x2="557.0" y2="244.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="494.0" y1="314.0" x2="557.0" y2="251.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="501.0" y1="314.0" x2="557.0" y2="258.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="508.0" y1="314.0" x2="557.0" y2="265.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="515.0" y1="314.0" x2="557.0" y2="272.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="522.0" y1="314.0" x2="557.0" y2="279.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="529.0" y1="314.0" x2="557.0" y2="286.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="536.0" y1="314.0" x2="557.0" y2="293.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="543.0" y1="314.0" x2="557.0" y2="300.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="550.0" y1="314.0" x2="557.0" y2="307.0" stroke="#8D6E63" stroke-width="0.55"/>
+<rect x="491.0" y="402.0" width="66.0" height="88.0" fill="#FFF8E1" stroke="#0A0A0A" stroke-width="1.5"/>
+<line x1="491.0" y1="409.0" x2="498.0" y2="402.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="416.0" x2="505.0" y2="402.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="423.0" x2="512.0" y2="402.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="430.0" x2="519.0" y2="402.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="437.0" x2="526.0" y2="402.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="444.0" x2="533.0" y2="402.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="451.0" x2="540.0" y2="402.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="458.0" x2="547.0" y2="402.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="465.0" x2="554.0" y2="402.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="472.0" x2="557.0" y2="406.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="479.0" x2="557.0" y2="413.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="491.0" y1="486.0" x2="557.0" y2="420.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="494.0" y1="490.0" x2="557.0" y2="427.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="501.0" y1="490.0" x2="557.0" y2="434.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="508.0" y1="490.0" x2="557.0" y2="441.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="515.0" y1="490.0" x2="557.0" y2="448.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="522.0" y1="490.0" x2="557.0" y2="455.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="529.0" y1="490.0" x2="557.0" y2="462.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="536.0" y1="490.0" x2="557.0" y2="469.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="543.0" y1="490.0" x2="557.0" y2="476.0" stroke="#8D6E63" stroke-width="0.55"/>
+<line x1="550.0" y1="490.0" x2="557.0" y2="483.0" stroke="#8D6E63" stroke-width="0.55"/>
+<rect x="477.0" y="226.0" width="14" height="32" fill="#E0E0E0" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="477.0" y="458.0" width="14" height="32" fill="#E0E0E0" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="557.0" y="216.0" width="72.0" height="98.0" fill="#F3F4F6" stroke="#0A0A0A" stroke-width="1.6"/>
+<line x1="564.0" y1="314.0" x2="557.0" y2="307.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="571.0" y1="314.0" x2="557.0" y2="300.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="578.0" y1="314.0" x2="557.0" y2="293.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="585.0" y1="314.0" x2="557.0" y2="286.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="592.0" y1="314.0" x2="557.0" y2="279.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="599.0" y1="314.0" x2="557.0" y2="272.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="606.0" y1="314.0" x2="557.0" y2="265.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="613.0" y1="314.0" x2="557.0" y2="258.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="620.0" y1="314.0" x2="557.0" y2="251.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="627.0" y1="314.0" x2="557.0" y2="244.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="557.0" y1="237.0" x2="629.0" y2="309.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="557.0" y1="230.0" x2="629.0" y2="302.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="557.0" y1="223.0" x2="629.0" y2="295.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="557.0" y1="216.0" x2="629.0" y2="288.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="564.0" y1="216.0" x2="629.0" y2="281.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="571.0" y1="216.0" x2="629.0" y2="274.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="578.0" y1="216.0" x2="629.0" y2="267.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="585.0" y1="216.0" x2="629.0" y2="260.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="592.0" y1="216.0" x2="629.0" y2="253.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="599.0" y1="216.0" x2="629.0" y2="246.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="606.0" y1="216.0" x2="629.0" y2="239.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="613.0" y1="216.0" x2="629.0" y2="232.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="620.0" y1="216.0" x2="629.0" y2="225.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="627.0" y1="216.0" x2="629.0" y2="218.0" stroke="#555555" stroke-width="0.55"/>
+<rect x="557.0" y="402.0" width="72.0" height="98.0" fill="#F3F4F6" stroke="#0A0A0A" stroke-width="1.6"/>
+<line x1="564.0" y1="500.0" x2="557.0" y2="493.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="571.0" y1="500.0" x2="557.0" y2="486.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="578.0" y1="500.0" x2="557.0" y2="479.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="585.0" y1="500.0" x2="557.0" y2="472.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="592.0" y1="500.0" x2="557.0" y2="465.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="599.0" y1="500.0" x2="557.0" y2="458.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="606.0" y1="500.0" x2="557.0" y2="451.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="613.0" y1="500.0" x2="557.0" y2="444.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="620.0" y1="500.0" x2="557.0" y2="437.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="627.0" y1="500.0" x2="557.0" y2="430.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="557.0" y1="423.0" x2="629.0" y2="495.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="557.0" y1="416.0" x2="629.0" y2="488.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="557.0" y1="409.0" x2="629.0" y2="481.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="557.0" y1="402.0" x2="629.0" y2="474.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="564.0" y1="402.0" x2="629.0" y2="467.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="571.0" y1="402.0" x2="629.0" y2="460.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="578.0" y1="402.0" x2="629.0" y2="453.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="585.0" y1="402.0" x2="629.0" y2="446.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="592.0" y1="402.0" x2="629.0" y2="439.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="599.0" y1="402.0" x2="629.0" y2="432.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="606.0" y1="402.0" x2="629.0" y2="425.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="613.0" y1="402.0" x2="629.0" y2="418.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="620.0" y1="402.0" x2="629.0" y2="411.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="627.0" y1="402.0" x2="629.0" y2="404.0" stroke="#555555" stroke-width="0.55"/>
+<rect x="161.0" y="224.0" width="18" height="22" fill="#212121" stroke="#0A0A0A" stroke-width="1.0"/>
+<rect x="177.0" y="223.0" width="5" height="24" fill="#FFD54F" stroke="#0A0A0A" stroke-width="0.7"/>
+<rect x="182.0" y="229.0" width="108" height="12" fill="#424242" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="261.0" y="229.0" width="26" height="12" fill="#1565C0" stroke="#0D47A1" stroke-width="0.8"/>
+<rect x="225.0" y="476.0" width="44" height="12" rx="2" fill="#90A4AE" stroke="#0A0A0A" stroke-width="1.1"/>
+<text x="247.0" y="485.0" text-anchor="middle" font-family="sans-serif" font-size="6.4" font-weight="bold">DOWEL</text>
+<rect x="629.0" y="232.0" width="16" height="22" fill="#212121" stroke="#0A0A0A" stroke-width="1.0"/>
+<rect x="625.0" y="231.0" width="4" height="24" fill="#FFD54F" stroke="#0A0A0A" stroke-width="0.7"/>
+<rect x="513.0" y="237.0" width="114" height="12" fill="#424242" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="515.0" y="237.0" width="24" height="12" fill="#1565C0" stroke="#0D47A1" stroke-width="0.8"/>
+<rect x="537.0" y="468.0" width="40" height="12" rx="2" fill="#90A4AE" stroke="#0A0A0A" stroke-width="1.1"/>
+<text x="557.0" y="477.0" text-anchor="middle" font-family="sans-serif" font-size="6.4" font-weight="bold">DOWEL</text>
+<rect x="473.0" y="194.0" width="14" height="24" fill="#C62828" stroke="#7F0000" stroke-width="1.0"/>
+<path d="M 114.0,348.0 L 719.0,348.0" fill="none" stroke="#37474F" stroke-width="6.5" stroke-dasharray="12,3"/>
+<path d="M 114.0,366.0 L 719.0,366.0" fill="none" stroke="#E65100" stroke-width="4.5"/>
+<rect x="245.0" y="350.0" width="234" height="15" rx="3" fill="#FFFFFF" stroke="#555555" stroke-width="0.6"/>
+<text x="362.0" y="360.8" text-anchor="middle" font-family="sans-serif" font-size="7.9" font-weight="bold" fill="#0A0A0A">Ø26 mm Hollow Bore (W2/W4/W6 Harness)</text>
+<rect x="669.0" y="276.0" width="190" height="60" rx="4" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="679.0" y="294.0" font-family="sans-serif" font-size="8.2" font-weight="bold">AS5047P ENCODER &amp; ROM</text>
+<text x="679.0" y="308.0" font-family="sans-serif" font-size="7.6">Airgap: 1.0 ± 0.15 mm</text>
+<text x="679.0" y="321.0" font-family="sans-serif" font-size="7.6">Check 14-bit zero @ 0°</text>
+<text x="679.0" y="332.0" font-family="sans-serif" font-size="7.3" fill="#C62828">ROM Pin: Loctite 263 (Red)</text>
+<line x1="169.0" y1="224.0" x2="153.0" y2="178.0" stroke="#111111" stroke-width="0.75"/>
+<circle cx="169.0" cy="224.0" r="2.2" fill="#111111"/>
+<circle cx="153.0" cy="178.0" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="153.0" y="181.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">1</text>
+<line x1="213.0" y1="216.0" x2="213.0" y2="162.0" stroke="#111111" stroke-width="0.75"/>
+<circle cx="213.0" cy="216.0" r="2.2" fill="#111111"/>
+<circle cx="213.0" cy="162.0" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="213.0" y="165.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">2</text>
+<line x1="274.0" y1="229.0" x2="287.0" y2="158.0" stroke="#111111" stroke-width="0.75"/>
+<circle cx="274.0" cy="229.0" r="2.2" fill="#111111"/>
+<circle cx="287.0" cy="158.0" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="287.0" y="161.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">3</text>
+<line x1="397.0" y1="194.0" x2="397.0" y2="158.0" stroke="#111111" stroke-width="0.75"/>
+<circle cx="397.0" cy="194.0" r="2.2" fill="#111111"/>
+<circle cx="397.0" cy="158.0" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="397.0" y="161.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">4</text>
+<line x1="472.0" y1="194.0" x2="472.0" y2="158.0" stroke="#111111" stroke-width="0.75"/>
+<circle cx="472.0" cy="194.0" r="2.2" fill="#111111"/>
+<circle cx="472.0" cy="158.0" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="472.0" y="161.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">5</text>
+<line x1="525.0" y1="226.0" x2="525.0" y2="162.0" stroke="#111111" stroke-width="0.75"/>
+<circle cx="525.0" cy="226.0" r="2.2" fill="#111111"/>
+<circle cx="525.0" cy="162.0" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="525.0" y="165.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">6</text>
+<line x1="593.0" y1="216.0" x2="593.0" y2="162.0" stroke="#111111" stroke-width="0.75"/>
+<circle cx="593.0" cy="216.0" r="2.2" fill="#111111"/>
+<circle cx="593.0" cy="162.0" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="593.0" y="165.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">7</text>
+<line x1="637.0" y1="232.0" x2="639.0" y2="180.0" stroke="#111111" stroke-width="0.75"/>
+<circle cx="637.0" cy="232.0" r="2.2" fill="#111111"/>
+<circle cx="639.0" cy="180.0" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="639.0" y="183.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">8</text>
+<line x1="247.0" y1="488.0" x2="247.0" y2="546.0" stroke="#111111" stroke-width="0.75"/>
+<circle cx="247.0" cy="488.0" r="2.2" fill="#111111"/>
+<circle cx="247.0" cy="546.0" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="247.0" y="549.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">9</text>
+<line x1="557.0" y1="480.0" x2="557.0" y2="546.0" stroke="#111111" stroke-width="0.75"/>
+<circle cx="557.0" cy="480.0" r="2.2" fill="#111111"/>
+<circle cx="557.0" cy="546.0" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="557.0" y="549.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">10</text>
+<line x1="469.0" y1="462.0" x2="469.0" y2="546.0" stroke="#111111" stroke-width="0.75"/>
+<circle cx="469.0" cy="462.0" r="2.2" fill="#111111"/>
+<circle cx="469.0" cy="546.0" r="10.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="469.0" y="549.3" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="bold">11</text>
+<rect x="66.0" y="540.0" width="956.0" height="48" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="0.8"/>
+<text x="74.0" y="556.0" font-family="sans-serif" font-size="7.8"><tspan font-weight="bold">1</tspan> Input SHCS+NL (6× M5×16 Gr 12.9 + NL-X5 · 9.8 Nm)   <tspan font-weight="bold">2</tspan> PEL-103 / THG-302 (Al 7075-T651 · Ø74 H7 Spigot)   <tspan font-weight="bold">3</tspan> Blue Loctite 243 (2.0D engage)   <tspan font-weight="bold">4</tspan> QDD-201 Housing</text>
+<text x="74.0" y="570.0" font-family="sans-serif" font-size="7.8"><tspan font-weight="bold">5</tspan> Red Loctite 263 ROM Hard-Stop (Ti-6Al-4V)   <tspan font-weight="bold">6</tspan> QDD-202 Carrier   <tspan font-weight="bold">7</tspan> THG-301 / SHK-401   <tspan font-weight="bold">8</tspan> Output SHCS+NL (6× M5×14 Gr 12.9 + NL-X5 · 9.8 Nm)</text>
+<text x="74.0" y="583.0" font-family="sans-serif" font-size="7.8"><tspan font-weight="bold">9–10</tspan> 2× ISO 2338 m6 Shear Dowel Pins (carry radial torque shear!)   <tspan font-weight="bold">11</tspan> Green Loctite 609 Bearing Retain (THK RB8016 / RB6013)</text>
+<rect x="1050.0" y="108.0" width="576.0" height="490.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="1050.0" y="108.0" width="576.0" height="24" fill="#EFEFEF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="1060.0" y="124.0" font-family="sans-serif" font-size="9.6" font-weight="bold">VIEW B — STAR-PATTERN TORQUE &amp; SHEAR-DOWEL DFA</text>
+<circle cx="1338.0" cy="266.0" r="118.0" fill="#F8F9FA" stroke="#0A0A0A" stroke-width="1.5"/>
+<circle cx="1338.0" cy="266.0" r="92.0" fill="none" stroke="#444444" stroke-width="0.7" stroke-dasharray="8,3,2,3"/>
+<circle cx="1338.0" cy="266.0" r="36" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.3"/>
+<text x="1338.0" y="269.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">PCD Ø68</text>
+<line x1="1338.0" y1="174.0" x2="1338.0" y2="358.0" stroke="#1565C0" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrBlu)"/>
+<line x1="1338.0" y1="358.0" x2="1417.7" y2="220.0" stroke="#1565C0" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrBlu)"/>
+<line x1="1417.7" y1="220.0" x2="1258.3" y2="312.0" stroke="#1565C0" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrBlu)"/>
+<line x1="1258.3" y1="312.0" x2="1417.7" y2="312.0" stroke="#1565C0" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrBlu)"/>
+<line x1="1417.7" y1="312.0" x2="1258.3" y2="220.0" stroke="#1565C0" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrBlu)"/>
+<circle cx="1338.0" cy="174.0" r="14" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="1338.0" y="178.0" text-anchor="middle" font-family="sans-serif" font-size="10.0" font-weight="bold">1</text>
+<circle cx="1338.0" cy="358.0" r="14" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="1338.0" y="362.0" text-anchor="middle" font-family="sans-serif" font-size="10.0" font-weight="bold">2</text>
+<circle cx="1417.7" cy="220.0" r="14" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="1417.7" y="224.0" text-anchor="middle" font-family="sans-serif" font-size="10.0" font-weight="bold">3</text>
+<circle cx="1258.3" cy="312.0" r="14" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="1258.3" y="316.0" text-anchor="middle" font-family="sans-serif" font-size="10.0" font-weight="bold">4</text>
+<circle cx="1417.7" cy="312.0" r="14" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="1417.7" y="316.0" text-anchor="middle" font-family="sans-serif" font-size="10.0" font-weight="bold">5</text>
+<circle cx="1258.3" cy="220.0" r="14" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="1258.3" y="224.0" text-anchor="middle" font-family="sans-serif" font-size="10.0" font-weight="bold">6</text>
+<rect x="1306.0" y="257.0" width="64" height="18" rx="4" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="1338.0" y="269.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">PCD Ø68</text>
+<circle cx="1398.0" cy="266.0" r="7.5" fill="#90A4AE" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="1398.0" y="268.6" text-anchor="middle" font-family="sans-serif" font-size="6.0" font-weight="bold">PIN</text>
+<circle cx="1278.0" cy="266.0" r="7.5" fill="#90A4AE" stroke="#0A0A0A" stroke-width="1.2"/>
+<text x="1278.0" y="268.6" text-anchor="middle" font-family="sans-serif" font-size="6.0" font-weight="bold">PIN</text>
+<rect x="1066.0" y="414.0" width="544.0" height="166" rx="4" fill="#F8F9FA" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="1078.0" y="434.0" font-family="sans-serif" font-size="9.0" font-weight="bold">3-STAGE TORQUE &amp; FASTENER MINIMIZATION RULE</text>
+<text x="1078.0" y="454.0" font-family="sans-serif" font-size="8.0" fill="#111111">1. Finger-start ALL 6 bolts; confirm spigot H7/g6 sits flat (0.00 gap).</text>
+<text x="1078.0" y="469.5" font-family="sans-serif" font-size="8.0" fill="#111111">2. Stage 1: 30% torque in star order (1 → 2 → 3 → 4 → 5 → 6).</text>
+<text x="1078.0" y="485.0" font-family="sans-serif" font-size="8.0" fill="#111111">3. Stage 2: 70% torque, check dowel pins &amp; zero flange tilt.</text>
+<text x="1078.0" y="500.5" font-family="sans-serif" font-size="8.0" fill="#111111">4. Stage 3: 100% final torque + Dykem Cross-Check witness stripe.</text>
+<text x="1078.0" y="516.0" font-family="sans-serif" font-size="8.0" fill="#111111">5. WHY DOWELS MATTER (DFA): 2× ISO 2338 m6 pins carry</text>
+<text x="1078.0" y="531.5" font-family="sans-serif" font-size="8.0" fill="#111111">   radial torque shear → bolts carry pure axial preload only!</text>
+<text x="1078.0" y="547.0" font-family="sans-serif" font-size="8.0" fill="#111111">   Result: 6 bolts match strength of 10–12 bolts with zero slip.</text>
+<text x="1078.0" y="562.5" font-family="sans-serif" font-size="8.0" fill="#111111">6. SERVICE LIFE: Use Heli-Coil on Al flanges (&gt; 5 teardown cycles).</text>
+<rect x="54.0" y="614.0" width="980.0" height="24" fill="#0A0A0A"/>
+<text x="64.0" y="630.0" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF">COMPLETE LOCTITE / RETAINING COMPOUND / ACTIVATOR SELECTION MATRIX (METAL vs PLASTIC SAFETY)</text>
+<rect x="54.0" y="638.0" width="980.0" height="22" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="60.0" y="652.5" font-family="sans-serif" font-size="7.8" font-weight="bold">COLOR</text>
+<text x="124.0" y="652.5" font-family="sans-serif" font-size="7.8" font-weight="bold">GRADE</text>
+<text x="242.0" y="652.5" font-family="sans-serif" font-size="7.8" font-weight="bold">STRENGTH / TYPE</text>
+<text x="377.0" y="652.5" font-family="sans-serif" font-size="7.8" font-weight="bold">TARGET JOINTS IN THIS ROBOT</text>
+<text x="652.0" y="652.5" font-family="sans-serif" font-size="7.8" font-weight="bold">CURE (22°C)</text>
+<text x="760.0" y="652.5" font-family="sans-serif" font-size="7.8" font-weight="bold">MANDATORY NOTE / BAN</text>
+<rect x="54.0" y="660.0" width="980.0" height="39.0" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<rect x="60.0" y="669.0" width="52" height="20" rx="3" fill="#7B1FA2" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="86.0" y="682.5" text-anchor="middle" font-family="sans-serif" font-size="6.8" font-weight="bold" fill="#FFFFFF">PURPLE</text>
+<text x="124.0" y="683.0" font-family="sans-serif" font-size="7.8" font-weight="bold">Loctite 222</text>
+<text x="242.0" y="683.0" font-family="sans-serif" font-size="7.8" font-weight="normal">Low (Removable)</text>
+<text x="377.0" y="683.0" font-family="sans-serif" font-size="7.8" font-weight="normal">M2–M2.5 PCB standoffs, encoder bezel, small setscrews</text>
+<text x="652.0" y="683.0" font-family="sans-serif" font-size="7.8" font-weight="normal">10 min / 24 h</text>
+<text x="760.0" y="683.0" font-family="sans-serif" font-size="7.8" font-weight="normal">Easy disassembly w/ small hex key; no strip.</text>
+<rect x="54.0" y="699.0" width="980.0" height="39.0" fill="#F8F9FA" stroke="#777777" stroke-width="0.6"/>
+<rect x="60.0" y="708.0" width="52" height="20" rx="3" fill="#1565C0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="86.0" y="721.5" text-anchor="middle" font-family="sans-serif" font-size="6.8" font-weight="bold" fill="#FFFFFF">BLUE</text>
+<text x="124.0" y="722.0" font-family="sans-serif" font-size="7.8" font-weight="bold">Loctite 243</text>
+<text x="242.0" y="722.0" font-family="sans-serif" font-size="7.8" font-weight="normal">Medium (Oil-Tolerant)</text>
+<text x="377.0" y="722.0" font-family="sans-serif" font-size="7.8" font-weight="normal">ALL M3/M4/M5 motor↔frame, flange, rail, collar bolts</text>
+<text x="652.0" y="722.0" font-family="sans-serif" font-size="7.8" font-weight="normal">10 min / 24 h</text>
+<text x="760.0" y="722.0" font-family="sans-serif" font-size="7.8" font-weight="normal">PRIMARY STANDARD! Removable w/ hand tools.</text>
+<rect x="54.0" y="738.0" width="980.0" height="39.0" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<rect x="60.0" y="747.0" width="52" height="20" rx="3" fill="#C62828" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="86.0" y="760.5" text-anchor="middle" font-family="sans-serif" font-size="6.8" font-weight="bold" fill="#FFFFFF">RED</text>
+<text x="124.0" y="761.0" font-family="sans-serif" font-size="7.8" font-weight="bold">Loctite 263</text>
+<text x="242.0" y="761.0" font-family="sans-serif" font-size="7.8" font-weight="normal">High (Permanent)</text>
+<text x="377.0" y="761.0" font-family="sans-serif" font-size="7.8" font-weight="normal">Ti-6Al-4V ROM hard-stop pins, permanent studs</text>
+<text x="652.0" y="761.0" font-family="sans-serif" font-size="7.8" font-weight="normal">10 min / 24 h</text>
+<text x="760.0" y="761.0" font-family="sans-serif" font-size="7.8" font-weight="normal">Requires 250°C heat to remove; never service bolt!</text>
+<rect x="54.0" y="777.0" width="980.0" height="39.0" fill="#F8F9FA" stroke="#777777" stroke-width="0.6"/>
+<rect x="60.0" y="786.0" width="52" height="20" rx="3" fill="#2E7D32" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="86.0" y="799.5" text-anchor="middle" font-family="sans-serif" font-size="6.8" font-weight="bold" fill="#FFFFFF">GREEN</text>
+<text x="124.0" y="800.0" font-family="sans-serif" font-size="7.8" font-weight="bold">Loctite 609 / 638</text>
+<text x="242.0" y="800.0" font-family="sans-serif" font-size="7.8" font-weight="normal">Retaining (Cylindrical)</text>
+<text x="377.0" y="800.0" font-family="sans-serif" font-size="7.8" font-weight="normal">6802ZZ / RB8016 / RB3510 bearing races, dowel hubs</text>
+<text x="652.0" y="800.0" font-family="sans-serif" font-size="7.8" font-weight="normal">10 min / 24 h</text>
+<text x="760.0" y="800.0" font-family="sans-serif" font-size="7.8" font-weight="normal">Thin film only! Keep away from rolling elements.</text>
+<rect x="54.0" y="816.0" width="980.0" height="39.0" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<rect x="60.0" y="825.0" width="52" height="20" rx="3" fill="#00838F" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="86.0" y="838.5" text-anchor="middle" font-family="sans-serif" font-size="6.8" font-weight="bold" fill="#FFFFFF">PRIMER</text>
+<text x="124.0" y="839.0" font-family="sans-serif" font-size="7.8" font-weight="bold">Loctite SF 7649</text>
+<text x="242.0" y="839.0" font-family="sans-serif" font-size="7.8" font-weight="normal">Activator / Primer</text>
+<text x="377.0" y="839.0" font-family="sans-serif" font-size="7.8" font-weight="normal">Ti-6Al-4V (FT-502B), SS304/A4-80, Hard Anod. Al</text>
+<text x="652.0" y="839.0" font-family="sans-serif" font-size="7.8" font-weight="normal">Flash 3–5 min</text>
+<text x="760.0" y="839.0" font-family="sans-serif" font-size="7.8" font-weight="normal">REQUIRED on passive metals before 222/243/263!</text>
+<rect x="54.0" y="855.0" width="980.0" height="39.0" fill="#FFF3E0" stroke="#777777" stroke-width="0.6"/>
+<rect x="60.0" y="864.0" width="52" height="20" rx="3" fill="#D84315" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="86.0" y="877.5" text-anchor="middle" font-family="sans-serif" font-size="6.8" font-weight="bold" fill="#FFFFFF">BANNED</text>
+<text x="124.0" y="878.0" font-family="sans-serif" font-size="7.8" font-weight="bold">NO ANAEROBIC</text>
+<text x="242.0" y="878.0" font-family="sans-serif" font-size="7.8" font-weight="bold">Plastic Crazing Hazard</text>
+<text x="377.0" y="878.0" font-family="sans-serif" font-size="7.8" font-weight="bold">PC/ABS clamshell, PA12-CF30 cuffs/paddles, POM</text>
+<text x="652.0" y="878.0" font-family="sans-serif" font-size="7.8" font-weight="bold">N/A — DO NOT USE</text>
+<text x="760.0" y="878.0" font-family="sans-serif" font-size="7.8" font-weight="bold">USE brass heat-set inserts, Nyloc, or Loctite 425!</text>
+<rect x="54.0" y="894.0" width="980.0" height="39.0" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<rect x="60.0" y="903.0" width="52" height="20" rx="3" fill="#F9A825" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="86.0" y="916.5" text-anchor="middle" font-family="sans-serif" font-size="6.8" font-weight="bold" fill="#FFFFFF">INSPECT</text>
+<text x="124.0" y="917.0" font-family="sans-serif" font-size="7.8" font-weight="bold">Dykem Cross-Check</text>
+<text x="242.0" y="917.0" font-family="sans-serif" font-size="7.8" font-weight="normal">Torque Witness Paint</text>
+<text x="377.0" y="917.0" font-family="sans-serif" font-size="7.8" font-weight="normal">EVERY torqued structural fastener head + housing</text>
+<text x="652.0" y="917.0" font-family="sans-serif" font-size="7.8" font-weight="normal">Touch dry 5 min</text>
+<text x="760.0" y="917.0" font-family="sans-serif" font-size="7.8" font-weight="normal">Apply stripe immediately after final torque click.</text>
+<rect x="1050.0" y="614.0" width="576.0" height="24" fill="#0A0A0A"/>
+<text x="1060.0" y="630.0" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF">MATING INTERFACE SCHEDULE (MOTOR ↔ FRAME)</text>
+<rect x="1050.0" y="638.0" width="576.0" height="22" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="1055.0" y="652.5" font-family="sans-serif" font-size="7.4" font-weight="bold">ID</text>
+<text x="1107.0" y="652.5" font-family="sans-serif" font-size="7.4" font-weight="bold">INTERFACE</text>
+<text x="1257.0" y="652.5" font-family="sans-serif" font-size="7.4" font-weight="bold">PCD / FIT</text>
+<text x="1355.0" y="652.5" font-family="sans-serif" font-size="7.4" font-weight="bold">TORQUE / LOCK</text>
+<text x="1467.0" y="652.5" font-family="sans-serif" font-size="7.4" font-weight="bold">LOCTITE / QC</text>
+<rect x="1050.0" y="660.0" width="576.0" height="44.0" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<text x="1055.0" y="680.0" font-family="sans-serif" font-size="7.5" font-weight="bold">MAT-01</text>
+<text x="1107.0" y="680.0" font-family="sans-serif" font-size="7.5" font-weight="normal">PEL-103 ↔ QDD-201 (Hip)</text>
+<text x="1257.0" y="680.0" font-family="sans-serif" font-size="7.5" font-weight="normal">Ø68 / Ø74 H7/g6</text>
+<text x="1355.0" y="680.0" font-family="sans-serif" font-size="7.5" font-weight="normal">9.8 Nm + NL-X5</text>
+<text x="1467.0" y="680.0" font-family="sans-serif" font-size="7.5" font-weight="normal">Loctite 243 (Blue)</text>
+<text x="1107.0" y="694.0" font-family="sans-serif" font-size="6.9" fill="#555555">2× Ø4×12 m6 · 6×M5 Gr12.9 · 2.0D · QC: DTI &lt; 0.01 mm</text>
+<rect x="1050.0" y="704.0" width="576.0" height="44.0" fill="#F8F9FA" stroke="#777777" stroke-width="0.6"/>
+<text x="1055.0" y="724.0" font-family="sans-serif" font-size="7.5" font-weight="bold">MAT-02</text>
+<text x="1107.0" y="724.0" font-family="sans-serif" font-size="7.5" font-weight="normal">QDD-202 ↔ THG-301 (Thigh)</text>
+<text x="1257.0" y="724.0" font-family="sans-serif" font-size="7.5" font-weight="normal">Ø52 / Ø42 H7/g6</text>
+<text x="1355.0" y="724.0" font-family="sans-serif" font-size="7.5" font-weight="normal">9.8 Nm + NL-X5</text>
+<text x="1467.0" y="724.0" font-family="sans-serif" font-size="7.5" font-weight="normal">Loctite 243 (Blue)</text>
+<text x="1107.0" y="738.0" font-family="sans-serif" font-size="6.9" fill="#555555">2× Ø4×10 m6 · 6×M5 Gr12.9 · 2.0D · QC: Witness Stripe</text>
+<rect x="1050.0" y="748.0" width="576.0" height="44.0" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<text x="1055.0" y="768.0" font-family="sans-serif" font-size="7.5" font-weight="bold">MAT-03</text>
+<text x="1107.0" y="768.0" font-family="sans-serif" font-size="7.5" font-weight="normal">THG-302 ↔ QDD-201 (Knee)</text>
+<text x="1257.0" y="768.0" font-family="sans-serif" font-size="7.5" font-weight="normal">Ø68 / Ø74 H7/g6</text>
+<text x="1355.0" y="768.0" font-family="sans-serif" font-size="7.5" font-weight="normal">4.9 Nm + NL-X4</text>
+<text x="1467.0" y="768.0" font-family="sans-serif" font-size="7.5" font-weight="normal">Loctite 243 (Blue)</text>
+<text x="1107.0" y="782.0" font-family="sans-serif" font-size="6.9" fill="#555555">2× Ø3×10 m6 · 6×M4 Gr12.9 · 2.0D · QC: 24V Brake ≥120 Nm</text>
+<rect x="1050.0" y="792.0" width="576.0" height="44.0" fill="#F8F9FA" stroke="#777777" stroke-width="0.6"/>
+<text x="1055.0" y="812.0" font-family="sans-serif" font-size="7.5" font-weight="bold">MAT-04</text>
+<text x="1107.0" y="812.0" font-family="sans-serif" font-size="7.5" font-weight="normal">QDD-202 ↔ SHK-401 (Shank)</text>
+<text x="1257.0" y="812.0" font-family="sans-serif" font-size="7.5" font-weight="normal">Ø52 / Ø42 H7/g6</text>
+<text x="1355.0" y="812.0" font-family="sans-serif" font-size="7.5" font-weight="normal">9.8 Nm + NL-X5</text>
+<text x="1467.0" y="812.0" font-family="sans-serif" font-size="7.5" font-weight="normal">Loctite 243 (Blue)</text>
+<text x="1107.0" y="826.0" font-family="sans-serif" font-size="6.9" fill="#555555">2× Ø4×10 m6 · 6×M5 Gr12.9 · 2.0D · QC: 1,000 N Pull</text>
+<rect x="1050.0" y="836.0" width="576.0" height="44.0" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<text x="1055.0" y="856.0" font-family="sans-serif" font-size="7.5" font-weight="bold">MAT-05</text>
+<text x="1107.0" y="856.0" font-family="sans-serif" font-size="7.5" font-weight="normal">SHK-402 ↔ QDD-200B (Ankle)</text>
+<text x="1257.0" y="856.0" font-family="sans-serif" font-size="7.5" font-weight="normal">Ø42 / Ø34 H7/g6</text>
+<text x="1355.0" y="856.0" font-family="sans-serif" font-size="7.5" font-weight="normal">4.9 Nm + NL-X4</text>
+<text x="1467.0" y="856.0" font-family="sans-serif" font-size="7.5" font-weight="normal">Loctite 243 (Blue)</text>
+<text x="1107.0" y="870.0" font-family="sans-serif" font-size="6.9" fill="#555555">2× Ø3×8 m6 · 6×M4 Gr12.9 · 1.9D · QC: 0 Pinch Full ROM</text>
+<rect x="1050.0" y="880.0" width="576.0" height="44.0" fill="#F8F9FA" stroke="#777777" stroke-width="0.6"/>
+<text x="1055.0" y="900.0" font-family="sans-serif" font-size="7.5" font-weight="bold">MAT-06</text>
+<text x="1107.0" y="900.0" font-family="sans-serif" font-size="7.5" font-weight="normal">QDD-200B ↔ FT-502B (Ti-6Al-4V)</text>
+<text x="1257.0" y="900.0" font-family="sans-serif" font-size="7.5" font-weight="normal">Ø42 / Ø34 H7/g6</text>
+<text x="1355.0" y="900.0" font-family="sans-serif" font-size="7.5" font-weight="normal">4.9 Nm + NL-X4</text>
+<text x="1467.0" y="900.0" font-family="sans-serif" font-size="7.5" font-weight="normal">SF7649 + Loctite 243</text>
+<text x="1107.0" y="914.0" font-family="sans-serif" font-size="6.9" fill="#555555">2× Ø3×8 m6 · 6×M4 Gr12.9 · 2.0D · QC: Passive Metal OK</text>
+<rect x="54.0" y="962.0" width="1148.0" height="178.0" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="68.0" y="988.0" font-family="sans-serif" font-size="10.0" font-weight="bold">FASTENER MINIMIZATION &amp; SHOP-FLOOR PRE-POWER-ON CHECK</text>
+<text x="68.0" y="1012.0" font-family="sans-serif" font-size="8.6">DFA Consolidation: 1,004 structural fasteners use 4 metric hex keys (M2.5/M3/M4/M5 ISO 4762). Dowels absorb shear so bolts stay compact (6× vs 12×).</text>
+<text x="68.0" y="1034.0" font-family="sans-serif" font-size="8.4">1. Degrease EVERY tapped hole &amp; bolt with 99% IPA before Loctite; verify thread engagement ≥ 1.8D–2.0D in Al 7075-T6.</text>
+<text x="68.0" y="1054.0" font-family="sans-serif" font-size="8.4">2. Wait 10 min fixture / 24 h full cure at 22°C BEFORE dynamic torque load testing or patient trials.</text>
+<text x="68.0" y="1074.0" font-family="sans-serif" font-size="8.4">3. NEVER place structural bolts inside polymer bosses without steel backing plate or ultrasonic/heat-set brass insert.</text>
+<rect x="1214.0" y="962.0" width="412.0" height="178.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/>
+<rect x="1214.0" y="962.0" width="412.0" height="24" fill="#0A0A0A"/>
+<text x="1420.0" y="978.0" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF">MANUFACTURING ASSEMBLY STANDARD — ISO 13485</text>
+<text x="1224.0" y="1002.0" font-family="sans-serif" font-size="7.0" fill="#555555">PROJECT</text>
+<text x="1224.0" y="1017.0" font-family="sans-serif" font-size="9.2" font-weight="bold">12-DOF COMPLETE-SCI CLINICAL EXOSKELETON (100 kg)</text>
+<line x1="1214.0" y1="1026.0" x2="1626.0" y2="1026.0" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="1224.0" y="1040.0" font-family="sans-serif" font-size="7.0" fill="#555555">DRAWING TITLE</text>
+<text x="1224.0" y="1055.0" font-family="sans-serif" font-size="9.0" font-weight="bold">MOTOR-FRAME COUPLING &amp; LOCTITE</text>
+<line x1="1214.0" y1="1066.0" x2="1626.0" y2="1066.0" stroke="#0A0A0A" stroke-width="0.9"/>
+<line x1="1214.0" y1="1066.0" x2="1214.0" y2="1140.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1220.0" y="1080.0" font-family="sans-serif" font-size="6.8" fill="#555555">DWG NO</text>
+<text x="1220.0" y="1098.0" font-family="sans-serif" font-size="9.0" font-weight="bold">EXO-CPL-202</text>
+<line x1="1332.0" y1="1066.0" x2="1332.0" y2="1140.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1338.0" y="1080.0" font-family="sans-serif" font-size="6.8" fill="#555555">SCALE</text>
+<text x="1338.0" y="1098.0" font-family="sans-serif" font-size="9.0" font-weight="bold">2:1 / NTS</text>
+<line x1="1404.0" y1="1066.0" x2="1404.0" y2="1140.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1410.0" y="1080.0" font-family="sans-serif" font-size="6.8" fill="#555555">SIZE</text>
+<text x="1410.0" y="1098.0" font-family="sans-serif" font-size="9.0" font-weight="bold">A1</text>
+<line x1="1448.0" y1="1066.0" x2="1448.0" y2="1140.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1454.0" y="1080.0" font-family="sans-serif" font-size="6.8" fill="#555555">REV</text>
+<text x="1454.0" y="1098.0" font-family="sans-serif" font-size="9.0" font-weight="bold">4.0</text>
+<line x1="1492.0" y1="1066.0" x2="1492.0" y2="1140.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1498.0" y="1080.0" font-family="sans-serif" font-size="6.8" fill="#555555">SHEET</text>
+<text x="1498.0" y="1098.0" font-family="sans-serif" font-size="9.0" font-weight="bold">CPL 1 of 1</text>
+</svg>

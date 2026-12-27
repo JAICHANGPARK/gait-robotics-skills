@@ -476,7 +476,7 @@ def _run_mujoco_3d_scenario(model: Any, data: Any, mujoco: Any, mode: str, dof_m
         if scenario in ("estop_fault", "sensor_dropout"):
             ok = ok and estop_triggered and (estop_latency_ms <= 5.0)
 
-    return {
+    res: Dict[str, Any] = {
         "scenario": scenario,
         "mode": mode,
         "dof_mode": dof_mode,

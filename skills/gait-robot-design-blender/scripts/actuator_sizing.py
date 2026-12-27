@@ -28,6 +28,8 @@ class MotorSpec:
     i_cont_a: float
     i_peak_a: float
     max_rpm: float
+    l_ph_h: float = 0.0
+    pole_pairs: int = 14
 
 
 @dataclass
@@ -46,6 +48,7 @@ class JointRequirement:
     rms_torque_nm: float
     peak_vel_rad_s: float
     rms_vel_rad_s: float
+    peak_accel_rad_s2: float = 0.0
 
 
 @dataclass
@@ -72,6 +75,21 @@ class ActuatorReport:
     voltage_ok: bool
     speed_ok: bool
     all_ok: bool
+    rotor_accel_torque_nm: float = 0.0
+
+
+def evaluate_regenerative_torque(
+    joint_torque_nm: float,
+    joint_vel_rad_s: float,
+    ratio: float,
+    efficiency: float,
+) -> float:
+    """Compute motor-side torque accounting for motoring (1/eta) vs regeneration (eta)."""
+    if ratio <= 0.0 or not (0.0 < efficiency <= 1.0):
+        raise ValueError("Gear ratio must be > 0 and efficiency in (0, 1]")
+    if joint_torque_nm * joint_vel_rad_s >= 0.0:
+        return joint_torque_nm / (ratio * efficiency)
+    return (joint_torque_nm * efficiency) / ratio
 
 
 def evaluate_actuator(
@@ -89,7 +107,8 @@ def evaluate_actuator(
     eta = gearbox.efficiency
     km = motor.kt_nm_a / math.sqrt(motor.r_ohm)
 
-    tau_m_peak = req.peak_torque_nm / (n * eta)
+    tau_m_accel = motor.j_rotor_kg_m2 * n * abs(req.peak_accel_rad_s2)
+    tau_m_peak = req.peak_torque_nm / (n * eta) + tau_m_accel
     tau_m_rms = req.rms_torque_nm / (n * eta)
 
     i_peak = tau_m_peak / motor.kt_nm_a
@@ -98,8 +117,14 @@ def evaluate_actuator(
     omega_m_peak = req.peak_vel_rad_s * n
     rpm_peak = omega_m_peak * 60.0 / (2.0 * math.pi)
 
-    # SI back-EMF approximation: Ke ≈ Kt (V·s/rad)
-    v_req_peak = motor.kt_nm_a * omega_m_peak + i_peak * motor.r_ohm
+    # Use exact PMSM d-q voltage ellipse when phase inductance is specified; else DC approximation
+    if motor.l_ph_h > 0.0:
+        omega_e = motor.pole_pairs * omega_m_peak
+        v_d = -omega_e * motor.l_ph_h * i_peak
+        v_q = motor.r_ohm * i_peak + motor.kt_nm_a * omega_m_peak
+        v_req_peak = math.hypot(v_d, v_q)
+    else:
+        v_req_peak = motor.kt_nm_a * omega_m_peak + i_peak * motor.r_ohm
 
     j_reflected = (n * n) * motor.j_rotor_kg_m2
     p_cu_cont = (i_rms * i_rms) * motor.r_ohm
@@ -136,6 +161,7 @@ def evaluate_actuator(
         voltage_ok=voltage_ok,
         speed_ok=speed_ok,
         all_ok=(torque_ok and continuous_thermal_ok and voltage_ok and speed_ok),
+        rotor_accel_torque_nm=round(tau_m_accel, 4),
     )
 
 

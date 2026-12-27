@@ -1,0 +1,536 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1188" viewBox="0 0 1680 1188">
+<defs>
+  <marker id="arrR" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0.8 L5.5,3 L0,5.2 Z" fill="#111111"/></marker>
+  <marker id="arrL" markerWidth="6" markerHeight="6" refX="1" refY="3" orient="auto"><path d="M5.5,0.8 L0,3 L5.5,5.2 Z" fill="#111111"/></marker>
+</defs>
+<rect width="1680" height="1188" fill="#FFFFFF"/>
+<rect x="26" y="26" width="1628" height="1136" fill="none" stroke="#0A0A0A" stroke-width="2.2"/>
+<rect x="40" y="40" width="1600" height="1108" fill="none" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="90.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">1</text>
+<text x="90.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">1</text>
+<text x="190.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">2</text>
+<text x="190.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">2</text>
+<line x1="140.0" y1="26" x2="140.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="140.0" y1="1148" x2="140.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="290.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">3</text>
+<text x="290.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">3</text>
+<line x1="240.0" y1="26" x2="240.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="240.0" y1="1148" x2="240.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="390.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">4</text>
+<text x="390.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">4</text>
+<line x1="340.0" y1="26" x2="340.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="340.0" y1="1148" x2="340.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="490.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">5</text>
+<text x="490.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">5</text>
+<line x1="440.0" y1="26" x2="440.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="440.0" y1="1148" x2="440.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="590.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">6</text>
+<text x="590.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">6</text>
+<line x1="540.0" y1="26" x2="540.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="540.0" y1="1148" x2="540.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="690.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">7</text>
+<text x="690.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">7</text>
+<line x1="640.0" y1="26" x2="640.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="640.0" y1="1148" x2="640.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="790.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">8</text>
+<text x="790.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">8</text>
+<line x1="740.0" y1="26" x2="740.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="740.0" y1="1148" x2="740.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="890.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">9</text>
+<text x="890.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">9</text>
+<line x1="840.0" y1="26" x2="840.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="840.0" y1="1148" x2="840.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="990.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">10</text>
+<text x="990.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">10</text>
+<line x1="940.0" y1="26" x2="940.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="940.0" y1="1148" x2="940.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="1090.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">11</text>
+<text x="1090.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">11</text>
+<line x1="1040.0" y1="26" x2="1040.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1040.0" y1="1148" x2="1040.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="1190.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">12</text>
+<text x="1190.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">12</text>
+<line x1="1140.0" y1="26" x2="1140.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1140.0" y1="1148" x2="1140.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="1290.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">13</text>
+<text x="1290.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">13</text>
+<line x1="1240.0" y1="26" x2="1240.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1240.0" y1="1148" x2="1240.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="1390.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">14</text>
+<text x="1390.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">14</text>
+<line x1="1340.0" y1="26" x2="1340.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1340.0" y1="1148" x2="1340.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="1490.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">15</text>
+<text x="1490.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">15</text>
+<line x1="1440.0" y1="26" x2="1440.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1440.0" y1="1148" x2="1440.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="1590.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">16</text>
+<text x="1590.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">16</text>
+<line x1="1540.0" y1="26" x2="1540.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1540.0" y1="1148" x2="1540.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="85.6" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">A</text>
+<text x="1647" y="85.6" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">A</text>
+<text x="33" y="170.8" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">B</text>
+<text x="1647" y="170.8" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">B</text>
+<line x1="26" y1="125.2" x2="40" y2="125.2" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="125.2" x2="1654" y2="125.2" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="256.1" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">C</text>
+<text x="1647" y="256.1" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">C</text>
+<line x1="26" y1="210.5" x2="40" y2="210.5" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="210.5" x2="1654" y2="210.5" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="341.3" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">D</text>
+<text x="1647" y="341.3" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">D</text>
+<line x1="26" y1="295.7" x2="40" y2="295.7" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="295.7" x2="1654" y2="295.7" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="426.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">E</text>
+<text x="1647" y="426.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">E</text>
+<line x1="26" y1="380.9" x2="40" y2="380.9" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="380.9" x2="1654" y2="380.9" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="511.8" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">F</text>
+<text x="1647" y="511.8" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">F</text>
+<line x1="26" y1="466.2" x2="40" y2="466.2" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="466.2" x2="1654" y2="466.2" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="597.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">G</text>
+<text x="1647" y="597.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">G</text>
+<line x1="26" y1="551.4" x2="40" y2="551.4" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="551.4" x2="1654" y2="551.4" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="682.2" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">H</text>
+<text x="1647" y="682.2" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">H</text>
+<line x1="26" y1="636.6" x2="40" y2="636.6" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="636.6" x2="1654" y2="636.6" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="767.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">I</text>
+<text x="1647" y="767.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">I</text>
+<line x1="26" y1="721.8" x2="40" y2="721.8" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="721.8" x2="1654" y2="721.8" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="852.7" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">J</text>
+<text x="1647" y="852.7" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">J</text>
+<line x1="26" y1="807.1" x2="40" y2="807.1" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="807.1" x2="1654" y2="807.1" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="937.9" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">K</text>
+<text x="1647" y="937.9" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">K</text>
+<line x1="26" y1="892.3" x2="40" y2="892.3" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="892.3" x2="1654" y2="892.3" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="1023.2" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">L</text>
+<text x="1647" y="1023.2" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">L</text>
+<line x1="26" y1="977.5" x2="40" y2="977.5" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="977.5" x2="1654" y2="977.5" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="1108.4" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">M</text>
+<text x="1647" y="1108.4" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">M</text>
+<line x1="26" y1="1062.8" x2="40" y2="1062.8" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="1062.8" x2="1654" y2="1062.8" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="56" y="66" font-family="sans-serif" font-size="18" font-weight="bold" fill="#0A0A0A">12-DOF EXO — PART FABRICATION SHEET 3: FOOT, CUFFS, SHELLS &amp; ISOLATORS</text>
+<text x="56" y="82" font-family="sans-serif" font-size="10.0" fill="#444444">Ti-6Al-4V Ankle Yoke, CFRP Footplate, GRF Sub-Deck, PA12-CF30 Cuff, PC/ABS Molded Shell &amp; G10 Sleeve</text>
+<line x1="40" y1="92" x2="1640" y2="92" stroke="#0A0A0A" stroke-width="1.1"/>
+<rect x="52.0" y="102.0" width="517.3" height="376.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="52.0" y="102.0" width="517.3" height="32" fill="#EFEFEF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="60.0" y="116.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0A0A0A">FT-502B · Monolithic Ankle L-Yoke (×2)</text>
+<text x="60.0" y="129.0" font-family="sans-serif" font-size="8.0" fill="#333333">Ti-6Al-4V Gr 5  |  5-Axis CNC · Shot Peen + Passiv.</text>
+<text x="219.0" y="150.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">L-YOKE SIDE VIEW</text>
+<path d="M 175.0,245.0 L 195.0,245.0 L 195.0,291.0 Q 195.0,297.0 201.0,297.0 L 265.0,297.0 L 265.0,313.0 L 175.0,313.0 Z" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/>
+<circle cx="185.0" cy="255.0" r="2.2" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<circle cx="185.0" cy="261.0" r="2.2" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<circle cx="185.0" cy="267.0" r="2.2" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<circle cx="185.0" cy="273.0" r="2.2" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<circle cx="185.0" cy="279.0" r="2.2" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<circle cx="185.0" cy="285.0" r="2.2" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<line x1="175.0" y1="245.0" x2="157.0" y2="245.0" stroke="#222222" stroke-width="0.55"/>
+<line x1="175.0" y1="313.0" x2="157.0" y2="313.0" stroke="#222222" stroke-width="0.55"/>
+<line x1="161.0" y1="245.0" x2="161.0" y2="313.0" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<g transform="translate(158.0,279.0) rotate(-90)">
+<rect x="-20.5" y="-6.0" width="41.0" height="10.0" fill="#FFFFFF"/>
+<text x="0" y="2.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="600" fill="#111111">68.0 mm</text>
+</g>
+<line x1="175.0" y1="313.0" x2="175.0" y2="329.0" stroke="#222222" stroke-width="0.55"/>
+<line x1="265.0" y1="313.0" x2="265.0" y2="329.0" stroke="#222222" stroke-width="0.55"/>
+<line x1="175.0" y1="325.0" x2="265.0" y2="325.0" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="198.8" y="318.5" width="42.4" height="10.5" fill="#FFFFFF"/>
+<text x="220.0" y="326.8" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">90.0 mm</text>
+<text x="443.1" y="150.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">TOP PCD42 FLANGE</text>
+<circle cx="443.1" cy="283.0" r="34.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/>
+<circle cx="443.1" cy="283.0" r="11.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.3"/>
+<circle cx="443.1" cy="283.0" r="24.0" fill="none" stroke="#444444" stroke-width="0.6" stroke-dasharray="8,3,2,3"/>
+<line x1="401.1" y1="283.0" x2="485.1" y2="283.0" stroke="#444444" stroke-width="0.55" stroke-dasharray="10,3,2,3"/>
+<line x1="443.1" y1="241.0" x2="443.1" y2="325.0" stroke="#444444" stroke-width="0.55" stroke-dasharray="10,3,2,3"/>
+<circle cx="467.1" cy="283.0" r="2.8" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="467.1" cy="283.0" r="4.4" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="455.1" cy="303.8" r="2.8" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="455.1" cy="303.8" r="4.4" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="431.1" cy="303.8" r="2.8" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="431.1" cy="303.8" r="4.4" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="419.1" cy="283.0" r="2.8" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="419.1" cy="283.0" r="4.4" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="431.1" cy="262.2" r="2.8" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="431.1" cy="262.2" r="4.4" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="455.1" cy="262.2" r="2.8" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="455.1" cy="262.2" r="4.4" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="443.1" cy="301.0" r="2.2" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="1.1"/>
+<line x1="438.9" y1="301.0" x2="447.3" y2="301.0" stroke="#222222" stroke-width="0.45"/>
+<line x1="443.1" y1="296.8" x2="443.1" y2="305.2" stroke="#222222" stroke-width="0.45"/>
+<circle cx="443.1" cy="265.0" r="2.2" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="1.1"/>
+<line x1="438.9" y1="265.0" x2="447.3" y2="265.0" stroke="#222222" stroke-width="0.45"/>
+<line x1="443.1" y1="260.8" x2="443.1" y2="269.2" stroke="#222222" stroke-width="0.45"/>
+<line x1="409.1" y1="283.0" x2="409.1" y2="333.0" stroke="#222222" stroke-width="0.55"/>
+<line x1="477.1" y1="283.0" x2="477.1" y2="333.0" stroke="#222222" stroke-width="0.55"/>
+<line x1="409.1" y1="329.0" x2="477.1" y2="329.0" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="411.5" y="322.5" width="63.2" height="10.5" fill="#FFFFFF"/>
+<text x="443.1" y="330.8" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">Ø56 / PCD42</text>
+<text x="66.0" y="422.0" font-family="sans-serif" font-size="7.4" fill="#222222">SF 7649 activator REQUIRED before Loctite 243/263 on Ti-6Al-4V!</text>
+<rect x="52.0" y="432.0" width="517.3" height="46" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="0.8"/>
+<g font-family="sans-serif" font-size="8.0" fill="#111111"><rect x="60.0" y="438.0" width="70.0" height="14" fill="#FFFFFF" stroke="#111111" stroke-width="0.8"/><line x1="78.0" y1="438.0" x2="78.0" y2="452.0" stroke="#111111" stroke-width="0.7"/><text x="69.0" y="448.0" text-anchor="middle" font-weight="bold">⊥</text><text x="96.0" y="448.0" text-anchor="middle">0.020</text><line x1="114.0" y1="438.0" x2="114.0" y2="452.0" stroke="#111111" stroke-width="0.7"/><text x="122.0" y="448.0" text-anchor="middle" font-weight="bold">A</text></g>
+<text x="148.0" y="448.0" font-family="sans-serif" font-size="8.0" font-weight="bold" fill="#111111">Ra 0.8 fillet R4.0</text>
+<text x="60.0" y="468.0" font-family="sans-serif" font-size="7.8" fill="#222222">PCD Ø42 (6×M4) + 2× Ø3 H7 dowels · 65–95 mm ankle height @ 5 mm pitch</text>
+<rect x="581.3" y="102.0" width="517.3" height="376.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="581.3" y="102.0" width="517.3" height="32" fill="#EFEFEF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="589.3" y="116.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0A0A0A">FT-501 · CFRP Leaf-Spring Footplate (×2)</text>
+<text x="589.3" y="129.0" font-family="sans-serif" font-size="8.0" fill="#333333">Toray T700 3K  |  Autoclave / Comp. Mold</text>
+<text x="748.3" y="150.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">SIDE ROCKER PROFILE</text>
+<path d="M 670.3,301.0 L 780.3,301.0 Q 804.3,301.0 826.3,279.0 L 821.3,272.0 Q 800.3,292.0 780.3,292.0 L 670.3,292.0 Z" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/>
+<rect x="683.3" y="287.0" width="14" height="5" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="0.8"/>
+<rect x="719.3" y="287.0" width="14" height="5" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="0.8"/>
+<rect x="757.3" y="287.0" width="14" height="5" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="0.8"/>
+<rect x="789.3" y="287.0" width="14" height="5" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="0.8"/>
+<text x="808.3" y="267.0" text-anchor="middle" font-family="sans-serif" font-size="7.6" font-weight="bold">15° ROCKER</text>
+<line x1="670.3" y1="301.0" x2="670.3" y2="321.0" stroke="#222222" stroke-width="0.55"/>
+<line x1="826.3" y1="279.0" x2="826.3" y2="321.0" stroke="#222222" stroke-width="0.55"/>
+<line x1="670.3" y1="317.0" x2="826.3" y2="317.0" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="719.3" y="310.5" width="58.0" height="10.5" fill="#FFFFFF"/>
+<text x="748.3" y="318.8" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">260.0 ±0.3</text>
+<text x="972.4" y="150.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">TOP GRF LAYOUT</text>
+<rect x="916.4" y="257.0" width="112" height="52" rx="22" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.4"/>
+<rect x="934.4" y="267.0" width="12" height="10" fill="#EEEEEE" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="934.4" y="289.0" width="12" height="10" fill="#EEEEEE" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="990.4" y="266.0" width="12" height="10" fill="#EEEEEE" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="990.4" y="290.0" width="12" height="10" fill="#EEEEEE" stroke="#0A0A0A" stroke-width="0.9"/>
+<line x1="1024.4" y1="257.0" x2="1042.4" y2="257.0" stroke="#222222" stroke-width="0.55"/>
+<line x1="1024.4" y1="309.0" x2="1042.4" y2="309.0" stroke="#222222" stroke-width="0.55"/>
+<line x1="1038.4" y1="257.0" x2="1038.4" y2="309.0" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<g transform="translate(1035.4,283.0) rotate(-90)">
+<rect x="-20.5" y="-6.0" width="41.0" height="10.0" fill="#FFFFFF"/>
+<text x="0" y="2.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="600" fill="#111111">92.0 mm</text>
+</g>
+<text x="595.3" y="422.0" font-family="sans-serif" font-size="7.4" fill="#222222">4× FC22 GRF seats · Shore 55A rubber outsole pad</text>
+<rect x="581.3" y="432.0" width="517.3" height="46" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="0.8"/>
+<g font-family="sans-serif" font-size="8.0" fill="#111111"><rect x="589.3" y="438.0" width="68.0" height="14" fill="#FFFFFF" stroke="#111111" stroke-width="0.8"/><line x1="607.3" y1="438.0" x2="607.3" y2="452.0" stroke="#111111" stroke-width="0.7"/><text x="598.3" y="448.0" text-anchor="middle" font-weight="bold">⌓</text><text x="624.3" y="448.0" text-anchor="middle">0.30</text><line x1="641.3" y1="438.0" x2="641.3" y2="452.0" stroke="#111111" stroke-width="0.7"/><text x="649.3" y="448.0" text-anchor="middle" font-weight="bold">A</text></g>
+<text x="677.3" y="448.0" font-family="sans-serif" font-size="8.0" font-weight="bold" fill="#111111">Matte Clear UV</text>
+<text x="589.3" y="468.0" font-family="sans-serif" font-size="7.8" fill="#222222">260×92×4.5 mm · 15° toe-off rocker · 4× GRF pockets · 85–112 mm slots</text>
+<rect x="1110.7" y="102.0" width="517.3" height="376.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="1110.7" y="102.0" width="517.3" height="32" fill="#EFEFEF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="1118.7" y="116.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0A0A0A">FT-504 · GRF Sub-Deck &amp; Shoe Adjuster</text>
+<text x="1118.7" y="129.0" font-family="sans-serif" font-size="8.0" fill="#333333">Al 7075-T6  |  3-Axis CNC · Hard Anod.</text>
+<text x="1295.5" y="150.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold" fill="#222222">PLAN / ELEVATION VIEW</text>
+<rect x="1142.7" y="227.9" width="305.6" height="110.2" rx="3" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/>
+<circle cx="1161.7" cy="283.0" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.05"/>
+<line x1="1155.7" y1="283.0" x2="1167.7" y2="283.0" stroke="#444444" stroke-width="0.4"/>
+<line x1="1161.7" y1="277.0" x2="1161.7" y2="289.0" stroke="#444444" stroke-width="0.4"/>
+<circle cx="1199.9" cy="283.0" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.05"/>
+<line x1="1193.9" y1="283.0" x2="1205.9" y2="283.0" stroke="#444444" stroke-width="0.4"/>
+<line x1="1199.9" y1="277.0" x2="1199.9" y2="289.0" stroke="#444444" stroke-width="0.4"/>
+<circle cx="1238.1" cy="283.0" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.05"/>
+<line x1="1232.1" y1="283.0" x2="1244.1" y2="283.0" stroke="#444444" stroke-width="0.4"/>
+<line x1="1238.1" y1="277.0" x2="1238.1" y2="289.0" stroke="#444444" stroke-width="0.4"/>
+<circle cx="1276.4" cy="283.0" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.05"/>
+<line x1="1270.4" y1="283.0" x2="1282.4" y2="283.0" stroke="#444444" stroke-width="0.4"/>
+<line x1="1276.4" y1="277.0" x2="1276.4" y2="289.0" stroke="#444444" stroke-width="0.4"/>
+<circle cx="1314.6" cy="283.0" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.05"/>
+<line x1="1308.6" y1="283.0" x2="1320.6" y2="283.0" stroke="#444444" stroke-width="0.4"/>
+<line x1="1314.6" y1="277.0" x2="1314.6" y2="289.0" stroke="#444444" stroke-width="0.4"/>
+<circle cx="1352.8" cy="283.0" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.05"/>
+<line x1="1346.8" y1="283.0" x2="1358.8" y2="283.0" stroke="#444444" stroke-width="0.4"/>
+<line x1="1352.8" y1="277.0" x2="1352.8" y2="289.0" stroke="#444444" stroke-width="0.4"/>
+<circle cx="1391.0" cy="283.0" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.05"/>
+<line x1="1385.0" y1="283.0" x2="1397.0" y2="283.0" stroke="#444444" stroke-width="0.4"/>
+<line x1="1391.0" y1="277.0" x2="1391.0" y2="289.0" stroke="#444444" stroke-width="0.4"/>
+<circle cx="1429.3" cy="283.0" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.05"/>
+<line x1="1423.3" y1="283.0" x2="1435.3" y2="283.0" stroke="#444444" stroke-width="0.4"/>
+<line x1="1429.3" y1="277.0" x2="1429.3" y2="289.0" stroke="#444444" stroke-width="0.4"/>
+<rect x="1160.7" y="237.9" width="69.5" height="8" rx="4" fill="#F2F2F2" stroke="#111111" stroke-width="0.9"/>
+<rect x="1160.7" y="320.1" width="69.5" height="8" rx="4" fill="#F2F2F2" stroke="#111111" stroke-width="0.9"/>
+<rect x="1256.2" y="237.9" width="69.5" height="8" rx="4" fill="#F2F2F2" stroke="#111111" stroke-width="0.9"/>
+<rect x="1256.2" y="320.1" width="69.5" height="8" rx="4" fill="#F2F2F2" stroke="#111111" stroke-width="0.9"/>
+<rect x="1351.7" y="237.9" width="69.5" height="8" rx="4" fill="#F2F2F2" stroke="#111111" stroke-width="0.9"/>
+<rect x="1351.7" y="320.1" width="69.5" height="8" rx="4" fill="#F2F2F2" stroke="#111111" stroke-width="0.9"/>
+<line x1="1134.7" y1="283.0" x2="1456.3" y2="283.0" stroke="#444444" stroke-width="0.55" stroke-dasharray="10,3,2,3"/>
+<line x1="1142.7" y1="338.1" x2="1142.7" y2="364.1" stroke="#222222" stroke-width="0.55"/>
+<line x1="1448.3" y1="338.1" x2="1448.3" y2="364.1" stroke="#222222" stroke-width="0.55"/>
+<line x1="1142.7" y1="360.1" x2="1448.3" y2="360.1" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="1266.5" y="353.6" width="58.0" height="10.5" fill="#FFFFFF"/>
+<text x="1295.5" y="361.9" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">220–300 mm</text>
+<line x1="1142.7" y1="227.9" x2="1124.7" y2="227.9" stroke="#222222" stroke-width="0.55"/>
+<line x1="1142.7" y1="338.1" x2="1124.7" y2="338.1" stroke="#222222" stroke-width="0.55"/>
+<line x1="1128.7" y1="227.9" x2="1128.7" y2="338.1" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<g transform="translate(1125.7,283.0) rotate(-90)">
+<rect x="-13.0" y="-6.0" width="26.0" height="10.0" fill="#FFFFFF"/>
+<text x="0" y="2.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="600" fill="#111111">72.0</text>
+</g>
+<line x1="1219.1" y1="227.9" x2="1219.1" y2="217.9" stroke="#0A0A0A" stroke-width="0.8"/>
+<polygon points="1215.1,227.9 1223.1,227.9 1219.1,223.9" fill="#0A0A0A"/>
+<rect x="1212.1" y="205.9" width="14" height="12" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.8"/>
+<text x="1219.1" y="214.9" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">A</text>
+<text x="1522.1" y="150.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold" fill="#222222">SECTION A–A</text>
+<rect x="1513.1" y="232.3" width="18.0" height="101.4" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.4"/>
+<line x1="1513.1" y1="237.8" x2="1518.6" y2="232.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1513.1" y1="243.3" x2="1524.1" y2="232.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1513.1" y1="248.8" x2="1529.6" y2="232.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1513.1" y1="254.3" x2="1531.1" y2="236.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1513.1" y1="259.8" x2="1531.1" y2="241.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1513.1" y1="265.3" x2="1531.1" y2="247.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1513.1" y1="270.8" x2="1531.1" y2="252.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1513.1" y1="276.3" x2="1531.1" y2="258.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1513.1" y1="281.8" x2="1531.1" y2="263.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1513.1" y1="287.3" x2="1531.1" y2="269.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1513.1" y1="292.8" x2="1531.1" y2="274.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1513.1" y1="298.3" x2="1531.1" y2="280.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1513.1" y1="303.8" x2="1531.1" y2="285.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1513.1" y1="309.3" x2="1531.1" y2="291.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1513.1" y1="314.8" x2="1531.1" y2="296.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1513.1" y1="320.3" x2="1531.1" y2="302.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1513.1" y1="325.8" x2="1531.1" y2="307.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1513.1" y1="331.3" x2="1531.1" y2="313.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1516.2" y1="333.7" x2="1531.1" y2="318.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1521.7" y1="333.7" x2="1531.1" y2="324.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1527.2" y1="333.7" x2="1531.1" y2="329.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1513.1" y1="333.7" x2="1513.1" y2="359.7" stroke="#222222" stroke-width="0.55"/>
+<line x1="1531.1" y1="333.7" x2="1531.1" y2="359.7" stroke="#222222" stroke-width="0.55"/>
+<line x1="1513.1" y1="355.7" x2="1531.1" y2="355.7" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="1500.9" y="349.2" width="42.4" height="10.5" fill="#FFFFFF"/>
+<text x="1522.1" y="357.5" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">10.0 mm</text>
+<text x="1124.7" y="422.0" font-family="sans-serif" font-size="7.6" fill="#222222">Flush rail + side Ø4 quick-pin · 4× GH-4P GRF routing grooves</text>
+<rect x="1110.7" y="432.0" width="517.3" height="46" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="0.8"/>
+<g font-family="sans-serif" font-size="8.0" fill="#111111"><rect x="1118.7" y="438.0" width="70.0" height="14" fill="#FFFFFF" stroke="#111111" stroke-width="0.8"/><line x1="1136.7" y1="438.0" x2="1136.7" y2="452.0" stroke="#111111" stroke-width="0.7"/><text x="1127.7" y="448.0" text-anchor="middle" font-weight="bold">□</text><text x="1154.7" y="448.0" text-anchor="middle">0.030</text><line x1="1172.7" y1="438.0" x2="1172.7" y2="452.0" stroke="#111111" stroke-width="0.7"/><text x="1180.7" y="448.0" text-anchor="middle" font-weight="bold">A</text></g>
+<text x="1206.7" y="448.0" font-family="sans-serif" font-size="8.0" font-weight="bold" fill="#111111">Ra 1.6 / Rail Ra 0.8</text>
+<text x="1118.7" y="468.0" font-family="sans-serif" font-size="7.8" fill="#222222">220–300 mm (EU 35–46) · 5 mm pitch · Ø4 side quick-pin + 4× M4 clamp</text>
+<rect x="52.0" y="490.0" width="517.3" height="376.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="52.0" y="490.0" width="517.3" height="32" fill="#EFEFEF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="60.0" y="504.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0A0A0A">THG-309 · Ergonomic Thigh/Shank Cuff (×4)</text>
+<text x="60.0" y="517.0" font-family="sans-serif" font-size="8.0" fill="#333333">PA12-CF30  |  SLS / Inj. Mold · 3.2 wall</text>
+<text x="208.8" y="538.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">CONTOUR / SHELL VIEW</text>
+<path d="M 127.3,689.0 A 81.5,81.5 0 1,1 290.3,689.0 L 281.3,689.0 A 72.5,72.5 0 1,0 136.3,689.0 Z" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/>
+<rect x="128.3" y="675.0" width="7" height="12" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="282.3" y="675.0" width="7" height="12" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<line x1="119.3" y1="675.0" x2="298.3" y2="675.0" stroke="#444444" stroke-width="0.55" stroke-dasharray="10,3,2,3"/>
+<line x1="208.8" y1="589.5" x2="208.8" y2="760.5" stroke="#444444" stroke-width="0.55" stroke-dasharray="10,3,2,3"/>
+<line x1="127.3" y1="689.0" x2="127.3" y2="711.0" stroke="#222222" stroke-width="0.55"/>
+<line x1="290.3" y1="689.0" x2="290.3" y2="711.0" stroke="#222222" stroke-width="0.55"/>
+<line x1="127.3" y1="707.0" x2="290.3" y2="707.0" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="185.0" y="700.5" width="47.6" height="10.5" fill="#FFFFFF"/>
+<text x="208.8" y="708.8" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">136.0 mm</text>
+<text x="432.9" y="538.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">SECTION A–A (WALL/BOSS)</text>
+<polygon points="390.9,647.0 474.9,647.0 477.9,693.0 468.9,693.0 465.9,656.0 399.9,656.0 396.9,693.0 387.9,693.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.4"/>
+<line x1="399.9" y1="652.0" x2="404.9" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="400.9" y1="656.0" x2="409.9" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="405.9" y1="656.0" x2="414.9" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="410.9" y1="656.0" x2="419.9" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="415.9" y1="656.0" x2="424.9" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="420.9" y1="656.0" x2="429.9" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="425.9" y1="656.0" x2="434.9" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="430.9" y1="656.0" x2="439.9" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="435.9" y1="656.0" x2="444.9" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="440.9" y1="656.0" x2="449.9" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="445.9" y1="656.0" x2="454.9" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="450.9" y1="656.0" x2="459.9" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="455.9" y1="656.0" x2="464.9" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="460.9" y1="656.0" x2="465.9" y2="651.0" stroke="#555555" stroke-width="0.55"/>
+<rect x="425.9" y="656.0" width="14" height="22" fill="#F2F2F2" stroke="#0A0A0A" stroke-width="1.1"/>
+<rect x="429.9" y="656.0" width="6" height="17" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<line x1="387.9" y1="693.0" x2="387.9" y2="711.0" stroke="#222222" stroke-width="0.55"/>
+<line x1="477.9" y1="693.0" x2="477.9" y2="711.0" stroke="#222222" stroke-width="0.55"/>
+<line x1="387.9" y1="707.0" x2="477.9" y2="707.0" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="409.1" y="700.5" width="47.6" height="10.5" fill="#FFFFFF"/>
+<text x="432.9" y="708.8" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">3.2 wall</text>
+<text x="66.0" y="810.0" font-family="sans-serif" font-size="7.4" fill="#222222">CRITICAL: NO anaerobic Loctite on PA12-CF! Use Nyloc / steel plate</text>
+<rect x="52.0" y="820.0" width="517.3" height="46" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="0.8"/>
+<g font-family="sans-serif" font-size="8.0" fill="#111111"><rect x="60.0" y="826.0" width="68.0" height="14" fill="#FFFFFF" stroke="#111111" stroke-width="0.8"/><line x1="78.0" y1="826.0" x2="78.0" y2="840.0" stroke="#111111" stroke-width="0.7"/><text x="69.0" y="836.0" text-anchor="middle" font-weight="bold">⌓</text><text x="95.0" y="836.0" text-anchor="middle">0.25</text><line x1="112.0" y1="826.0" x2="112.0" y2="840.0" stroke="#111111" stroke-width="0.7"/><text x="120.0" y="836.0" text-anchor="middle" font-weight="bold">A</text></g>
+<text x="148.0" y="836.0" font-family="sans-serif" font-size="8.0" font-weight="bold" fill="#111111">Bead-Blast Matte</text>
+<text x="60.0" y="856.0" font-family="sans-serif" font-size="7.8" fill="#222222">R68×88 mm · 4× M4 steel backing plate · Boa® L6 boss · NO LOCTITE!</text>
+<rect x="581.3" y="490.0" width="517.3" height="376.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="581.3" y="490.0" width="517.3" height="32" fill="#EFEFEF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="589.3" y="504.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0A0A0A">PEL-108 · Rear Backpack Clamshell (Mold)</text>
+<text x="589.3" y="517.0" font-family="sans-serif" font-size="8.0" fill="#333333">PC/ABS UL94 V-0  |  Inj. Mold · 2.0° Draft</text>
+<text x="738.1" y="538.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">CONTOUR / SHELL VIEW</text>
+<rect x="674.1" y="628.0" width="128.0" height="86.0" rx="18" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/>
+<rect x="681.1" y="635.0" width="114.0" height="72.0" rx="13" fill="none" stroke="#444444" stroke-width="0.7" stroke-dasharray="5,2"/>
+<line x1="710.1" y1="649.0" x2="766.1" y2="649.0" stroke="#111111" stroke-width="1.3"/>
+<line x1="710.1" y1="657.0" x2="766.1" y2="657.0" stroke="#111111" stroke-width="1.3"/>
+<line x1="710.1" y1="665.0" x2="766.1" y2="665.0" stroke="#111111" stroke-width="1.3"/>
+<line x1="710.1" y1="673.0" x2="766.1" y2="673.0" stroke="#111111" stroke-width="1.3"/>
+<line x1="710.1" y1="681.0" x2="766.1" y2="681.0" stroke="#111111" stroke-width="1.3"/>
+<line x1="710.1" y1="689.0" x2="766.1" y2="689.0" stroke="#111111" stroke-width="1.3"/>
+<circle cx="690.1" cy="644.0" r="4.0" fill="#EEEEEE" stroke="#0A0A0A" stroke-width="0.9"/>
+<circle cx="690.1" cy="698.0" r="4.0" fill="#EEEEEE" stroke="#0A0A0A" stroke-width="0.9"/>
+<circle cx="786.1" cy="644.0" r="4.0" fill="#EEEEEE" stroke="#0A0A0A" stroke-width="0.9"/>
+<circle cx="786.1" cy="698.0" r="4.0" fill="#EEEEEE" stroke="#0A0A0A" stroke-width="0.9"/>
+<line x1="674.1" y1="714.0" x2="674.1" y2="737.0" stroke="#222222" stroke-width="0.55"/>
+<line x1="802.1" y1="714.0" x2="802.1" y2="737.0" stroke="#222222" stroke-width="0.55"/>
+<line x1="674.1" y1="733.0" x2="802.1" y2="733.0" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="714.3" y="726.5" width="47.6" height="10.5" fill="#FFFFFF"/>
+<text x="738.1" y="734.8" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">264.0 mm</text>
+<line x1="674.1" y1="628.0" x2="656.1" y2="628.0" stroke="#222222" stroke-width="0.55"/>
+<line x1="674.1" y1="714.0" x2="656.1" y2="714.0" stroke="#222222" stroke-width="0.55"/>
+<line x1="660.1" y1="628.0" x2="660.1" y2="714.0" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<g transform="translate(657.1,671.0) rotate(-90)">
+<rect x="-15.5" y="-6.0" width="31.0" height="10.0" fill="#FFFFFF"/>
+<text x="0" y="2.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="600" fill="#111111">198.0</text>
+</g>
+<text x="962.2" y="538.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">SECTION A–A (WALL/BOSS)</text>
+<polygon points="920.2,647.0 1004.2,647.0 1007.2,693.0 998.2,693.0 995.2,656.0 929.2,656.0 926.2,693.0 917.2,693.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.4"/>
+<line x1="929.2" y1="652.0" x2="934.2" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="930.2" y1="656.0" x2="939.2" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="935.2" y1="656.0" x2="944.2" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="940.2" y1="656.0" x2="949.2" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="945.2" y1="656.0" x2="954.2" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="950.2" y1="656.0" x2="959.2" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="955.2" y1="656.0" x2="964.2" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="960.2" y1="656.0" x2="969.2" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="965.2" y1="656.0" x2="974.2" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="970.2" y1="656.0" x2="979.2" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="975.2" y1="656.0" x2="984.2" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="980.2" y1="656.0" x2="989.2" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="985.2" y1="656.0" x2="994.2" y2="647.0" stroke="#555555" stroke-width="0.55"/>
+<line x1="990.2" y1="656.0" x2="995.2" y2="651.0" stroke="#555555" stroke-width="0.55"/>
+<rect x="955.2" y="656.0" width="14" height="22" fill="#F2F2F2" stroke="#0A0A0A" stroke-width="1.1"/>
+<rect x="959.2" y="656.0" width="6" height="17" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<line x1="917.2" y1="693.0" x2="917.2" y2="711.0" stroke="#222222" stroke-width="0.55"/>
+<line x1="1007.2" y1="693.0" x2="1007.2" y2="711.0" stroke="#222222" stroke-width="0.55"/>
+<line x1="917.2" y1="707.0" x2="1007.2" y2="707.0" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="938.4" y="700.5" width="47.6" height="10.5" fill="#FFFFFF"/>
+<text x="962.2" y="708.8" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">2.5 ±0.1</text>
+<text x="595.3" y="810.0" font-family="sans-serif" font-size="7.4" fill="#222222">NO Loctite on PC/ABS! Heat-set brass insert @ 230°C · 20% EPDM sqz</text>
+<rect x="581.3" y="820.0" width="517.3" height="46" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="0.8"/>
+<g font-family="sans-serif" font-size="8.0" fill="#111111"><rect x="589.3" y="826.0" width="68.0" height="14" fill="#FFFFFF" stroke="#111111" stroke-width="0.8"/><line x1="607.3" y1="826.0" x2="607.3" y2="840.0" stroke="#111111" stroke-width="0.7"/><text x="598.3" y="836.0" text-anchor="middle" font-weight="bold">⌓</text><text x="624.3" y="836.0" text-anchor="middle">0.20</text><line x1="641.3" y1="826.0" x2="641.3" y2="840.0" stroke="#111111" stroke-width="0.7"/><text x="649.3" y="836.0" text-anchor="middle" font-weight="bold">A</text></g>
+<text x="677.3" y="836.0" font-family="sans-serif" font-size="8.0" font-weight="bold" fill="#111111">SPI C-2 / Matte</text>
+<text x="589.3" y="856.0" font-family="sans-serif" font-size="7.8" fill="#222222">2.5±0.1 mm wall · 35° louvers · 6× M3 brass inserts · Ø2.15 EPDM groove</text>
+<rect x="1110.7" y="490.0" width="517.3" height="376.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="1110.7" y="490.0" width="517.3" height="32" fill="#EFEFEF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="1118.7" y="504.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0A0A0A">THG-303 · G10/GFRP Galvanic Sleeve (×4)</text>
+<text x="1118.7" y="517.0" font-family="sans-serif" font-size="8.0" fill="#333333">FR-4 / G10  |  CNC Tube · 0.5 mm wall</text>
+<text x="1267.5" y="538.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">CLAMP END VIEW</text>
+<rect x="1219.5" y="632.1" width="96.0" height="72.0" rx="36.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/>
+<rect x="1251.5" y="614.1" width="32" height="22" rx="3" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.4"/>
+<rect x="1265.3" y="613.1" width="4.4" height="32" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="1230.5" y="643.1" width="74.0" height="50.0" rx="25.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<line x1="1243.5" y1="623.1" x2="1291.5" y2="623.1" stroke="#222222" stroke-width="0.8" stroke-dasharray="6,2"/>
+<line x1="1209.5" y1="668.1" x2="1325.5" y2="668.1" stroke="#444444" stroke-width="0.55" stroke-dasharray="10,3,2,3"/>
+<line x1="1267.5" y1="622.1" x2="1267.5" y2="714.1" stroke="#444444" stroke-width="0.55" stroke-dasharray="10,3,2,3"/>
+<line x1="1219.5" y1="668.1" x2="1219.5" y2="728.1" stroke="#222222" stroke-width="0.55"/>
+<line x1="1315.5" y1="668.1" x2="1315.5" y2="728.1" stroke="#222222" stroke-width="0.55"/>
+<line x1="1219.5" y1="724.1" x2="1315.5" y2="724.1" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="1243.7" y="717.6" width="47.6" height="10.5" fill="#FFFFFF"/>
+<text x="1267.5" y="725.9" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">36.05 mm</text>
+<text x="1293.5" y="626.1" font-family="sans-serif" font-size="7.3">0.5 wall</text>
+<text x="1491.6" y="538.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">SIDE / SECTION A–A</text>
+<rect x="1465.6" y="632.1" width="52.0" height="72.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
+<line x1="1465.6" y1="637.1" x2="1470.6" y2="632.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1465.6" y1="642.1" x2="1475.6" y2="632.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1469.6" y1="643.1" x2="1480.6" y2="632.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1474.6" y1="643.1" x2="1485.6" y2="632.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1479.6" y1="643.1" x2="1490.6" y2="632.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1484.6" y1="643.1" x2="1495.6" y2="632.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1489.6" y1="643.1" x2="1500.6" y2="632.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1494.6" y1="643.1" x2="1505.6" y2="632.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1499.6" y1="643.1" x2="1510.6" y2="632.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1504.6" y1="643.1" x2="1515.6" y2="632.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1509.6" y1="643.1" x2="1517.6" y2="635.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1514.6" y1="643.1" x2="1517.6" y2="640.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1465.6" y1="698.1" x2="1470.6" y2="693.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1465.6" y1="703.1" x2="1475.6" y2="693.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1469.6" y1="704.1" x2="1480.6" y2="693.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1474.6" y1="704.1" x2="1485.6" y2="693.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1479.6" y1="704.1" x2="1490.6" y2="693.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1484.6" y1="704.1" x2="1495.6" y2="693.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1489.6" y1="704.1" x2="1500.6" y2="693.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1494.6" y1="704.1" x2="1505.6" y2="693.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1499.6" y1="704.1" x2="1510.6" y2="693.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1504.6" y1="704.1" x2="1515.6" y2="693.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1509.6" y1="704.1" x2="1517.6" y2="696.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="1514.6" y1="704.1" x2="1517.6" y2="701.1" stroke="#555555" stroke-width="0.55"/>
+<rect x="1465.6" y="614.1" width="52.0" height="18" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<circle cx="1479.6" cy="623.1" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<circle cx="1503.6" cy="623.1" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<rect x="1482.6" y="704.1" width="18" height="14" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<line x1="1465.6" y1="704.1" x2="1465.6" y2="732.1" stroke="#222222" stroke-width="0.55"/>
+<line x1="1517.6" y1="704.1" x2="1517.6" y2="732.1" stroke="#222222" stroke-width="0.55"/>
+<line x1="1465.6" y1="728.1" x2="1517.6" y2="728.1" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="1470.4" y="721.6" width="42.4" height="10.5" fill="#FFFFFF"/>
+<text x="1491.6" y="729.9" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">14.0 mm</text>
+<text x="1124.7" y="810.0" font-family="sans-serif" font-size="7.5" fill="#222222">35.05 ID · Epoxy film bonded · Zero bare carbon · Detent Boss Ø6 H7</text>
+<rect x="1110.7" y="820.0" width="517.3" height="46" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="0.8"/>
+<g font-family="sans-serif" font-size="8.0" fill="#111111"><rect x="1118.7" y="826.0" width="68.0" height="14" fill="#FFFFFF" stroke="#111111" stroke-width="0.8"/><line x1="1136.7" y1="826.0" x2="1136.7" y2="840.0" stroke="#111111" stroke-width="0.7"/><text x="1127.7" y="836.0" text-anchor="middle" font-weight="bold">○</text><text x="1153.7" y="836.0" text-anchor="middle">0.05</text><line x1="1170.7" y1="826.0" x2="1170.7" y2="840.0" stroke="#111111" stroke-width="0.7"/><text x="1178.7" y="836.0" text-anchor="middle" font-weight="bold">A</text></g>
+<text x="1206.7" y="836.0" font-family="sans-serif" font-size="8.0" font-weight="bold" fill="#111111">Ra 1.6 · C0.3 lead-in</text>
+<text x="1118.7" y="856.0" font-family="sans-serif" font-size="7.8" fill="#222222">36.05×28.05×0.5 mm · &gt;10 MΩ barrier · Blocks CFRP↔Al pitting corrosion</text>
+<rect x="52.0" y="886.0" width="610.0" height="20" fill="#0A0A0A"/>
+<text x="60.0" y="899.5" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#FFFFFF">FABRICATION, SURFACE FINISH &amp; CMM INSPECTION SCHEDULE</text>
+<rect x="52.0" y="906.0" width="610.0" height="18" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="0.8"/>
+<text x="57.0" y="918.5" font-family="sans-serif" font-size="7.6" font-weight="bold">PART NO</text>
+<text x="139.0" y="918.5" font-family="sans-serif" font-size="7.6" font-weight="bold">NAME</text>
+<text x="317.0" y="918.5" font-family="sans-serif" font-size="7.6" font-weight="bold">MATERIAL</text>
+<text x="425.0" y="918.5" font-family="sans-serif" font-size="7.6" font-weight="bold">PROCESS / FINISH</text>
+<text x="565.0" y="918.5" font-family="sans-serif" font-size="7.6" font-weight="bold">GD&amp;T / Ra</text>
+<rect x="52.0" y="924.0" width="610.0" height="22.0" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<text x="57.0" y="938.3" font-family="sans-serif" font-size="7.4">FT-502B</text>
+<text x="139.0" y="938.3" font-family="sans-serif" font-size="7.4">Monolithic Ankle L-Yoke (×2)</text>
+<text x="317.0" y="938.3" font-family="sans-serif" font-size="7.4">Ti-6Al-4V Gr 5</text>
+<text x="425.0" y="938.3" font-family="sans-serif" font-size="7.4">5-Axis CNC · Shot Peen + Passiv.</text>
+<text x="565.0" y="938.3" font-family="sans-serif" font-size="7.4">⊥ 0.020 [A]</text>
+<rect x="52.0" y="946.0" width="610.0" height="22.0" fill="#F8F8F8" stroke="#777777" stroke-width="0.6"/>
+<text x="57.0" y="960.3" font-family="sans-serif" font-size="7.4">FT-501</text>
+<text x="139.0" y="960.3" font-family="sans-serif" font-size="7.4">CFRP Leaf-Spring Footplate (×2)</text>
+<text x="317.0" y="960.3" font-family="sans-serif" font-size="7.4">Toray T700 3K</text>
+<text x="425.0" y="960.3" font-family="sans-serif" font-size="7.4">Autoclave / Comp. Mold</text>
+<text x="565.0" y="960.3" font-family="sans-serif" font-size="7.4">⌓ 0.30 [A]</text>
+<rect x="52.0" y="968.0" width="610.0" height="22.0" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<text x="57.0" y="982.3" font-family="sans-serif" font-size="7.4">FT-504</text>
+<text x="139.0" y="982.3" font-family="sans-serif" font-size="7.4">GRF Sub-Deck &amp; Shoe Adjuster</text>
+<text x="317.0" y="982.3" font-family="sans-serif" font-size="7.4">Al 7075-T6</text>
+<text x="425.0" y="982.3" font-family="sans-serif" font-size="7.4">3-Axis CNC · Hard Anod.</text>
+<text x="565.0" y="982.3" font-family="sans-serif" font-size="7.4">□ 0.030 [A]</text>
+<rect x="52.0" y="990.0" width="610.0" height="22.0" fill="#F8F8F8" stroke="#777777" stroke-width="0.6"/>
+<text x="57.0" y="1004.3" font-family="sans-serif" font-size="7.4">THG-309</text>
+<text x="139.0" y="1004.3" font-family="sans-serif" font-size="7.4">Ergonomic Thigh/Shank Cuff (×4)</text>
+<text x="317.0" y="1004.3" font-family="sans-serif" font-size="7.4">PA12-CF30</text>
+<text x="425.0" y="1004.3" font-family="sans-serif" font-size="7.4">SLS / Inj. Mold · 3.2 wall</text>
+<text x="565.0" y="1004.3" font-family="sans-serif" font-size="7.4">⌓ 0.25 [A]</text>
+<rect x="52.0" y="1012.0" width="610.0" height="22.0" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<text x="57.0" y="1026.3" font-family="sans-serif" font-size="7.4">PEL-108</text>
+<text x="139.0" y="1026.3" font-family="sans-serif" font-size="7.4">Rear Backpack Clamshell (Mold)</text>
+<text x="317.0" y="1026.3" font-family="sans-serif" font-size="7.4">PC/ABS UL94 V-0</text>
+<text x="425.0" y="1026.3" font-family="sans-serif" font-size="7.4">Inj. Mold · 2.0° Draft</text>
+<text x="565.0" y="1026.3" font-family="sans-serif" font-size="7.4">⌓ 0.20 [A]</text>
+<rect x="52.0" y="1034.0" width="610.0" height="22.0" fill="#F8F8F8" stroke="#777777" stroke-width="0.6"/>
+<text x="57.0" y="1048.3" font-family="sans-serif" font-size="7.4">THG-303</text>
+<text x="139.0" y="1048.3" font-family="sans-serif" font-size="7.4">G10/GFRP Galvanic Sleeve (×4)</text>
+<text x="317.0" y="1048.3" font-family="sans-serif" font-size="7.4">FR-4 / G10</text>
+<text x="425.0" y="1048.3" font-family="sans-serif" font-size="7.4">CNC Tube · 0.5 mm wall</text>
+<text x="565.0" y="1048.3" font-family="sans-serif" font-size="7.4">○ 0.05 [A]</text>
+<rect x="674.0" y="886.0" width="532.0" height="254.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<rect x="674.0" y="886.0" width="532.0" height="20" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="0.8"/>
+<text x="682.0" y="899.5" font-family="sans-serif" font-size="8.5" font-weight="bold">GENERAL FABRICATION, TOLERANCE &amp; SAFETY NOTES (ISO 2768-mK)</text>
+<text x="682.0" y="924.0" font-family="sans-serif" font-size="8.0" fill="#111111">1. PLASTIC CRAZING BAN: NEVER apply anaerobic Loctite (222/243/263) to PC/ABS or PA12-CF30; causes stress cracking!</text>
+<text x="682.0" y="946.0" font-family="sans-serif" font-size="8.0" fill="#111111">2. PASSIVE METAL ACTIVATOR: Apply Loctite SF 7649 primer on Ti-6Al-4V (FT-502B) &amp; SS304/A4-80 before threadlocker.</text>
+<text x="682.0" y="968.0" font-family="sans-serif" font-size="8.0" fill="#111111">3. Molding: Uniform 2.5±0.1 mm nominal wall, 2.0° external draft, max rib thickness 0.6× wall (1.5 mm) to avoid sink.</text>
+<text x="682.0" y="990.0" font-family="sans-serif" font-size="8.0" fill="#111111">4. Brass heat-set inserts: Press vertically at 220–240°C (PC/ABS) / 260–280°C (PA12-CF); cool 60 s undisturbed.</text>
+<text x="682.0" y="1012.0" font-family="sans-serif" font-size="8.0" fill="#111111">5. All skin-contact TPU pads comply with ISO 10993-5/-10 cytotoxicity &amp; sensitization requirements.</text>
+<rect x="1222.0" y="886.0" width="410.0" height="254.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/>
+<rect x="1222.0" y="886.0" width="410.0" height="24" fill="#0A0A0A"/>
+<text x="1427.0" y="902.0" text-anchor="middle" font-family="sans-serif" font-size="10.0" font-weight="bold" fill="#FFFFFF">PROTOTYPE — FOR CNC / MOLD RFQ</text>
+<text x="1232.0" y="928.0" font-family="sans-serif" font-size="7.2" fill="#555555">PROJECT</text>
+<text x="1232.0" y="942.0" font-family="sans-serif" font-size="9.5" font-weight="bold">12-DOF COMPLETE-SCI CLINICAL EXOSKELETON (100 kg)</text>
+<line x1="1222.0" y1="952.0" x2="1632.0" y2="952.0" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="1232.0" y="966.0" font-family="sans-serif" font-size="7.2" fill="#555555">DRAWING TITLE</text>
+<text x="1232.0" y="982.0" font-family="sans-serif" font-size="9.0" font-weight="bold">EXO-FAB-03 · 6 INDIVIDUAL FABRICATION PARTS</text>
+<line x1="1222.0" y1="994.0" x2="1632.0" y2="994.0" stroke="#0A0A0A" stroke-width="0.9"/>
+<line x1="1222.0" y1="994.0" x2="1222.0" y2="1140.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1228.0" y="1008.0" font-family="sans-serif" font-size="6.8" fill="#555555">DWG NO</text>
+<text x="1228.0" y="1028.0" font-family="sans-serif" font-size="9.2" font-weight="bold">EXO-FAB-03</text>
+<line x1="1330.0" y1="994.0" x2="1330.0" y2="1140.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1336.0" y="1008.0" font-family="sans-serif" font-size="6.8" fill="#555555">UNITS</text>
+<text x="1336.0" y="1028.0" font-family="sans-serif" font-size="9.2" font-weight="bold">mm</text>
+<line x1="1382.0" y1="994.0" x2="1382.0" y2="1140.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1388.0" y="1008.0" font-family="sans-serif" font-size="6.8" fill="#555555">SIZE</text>
+<text x="1388.0" y="1028.0" font-family="sans-serif" font-size="9.2" font-weight="bold">A1</text>
+<line x1="1426.0" y1="994.0" x2="1426.0" y2="1140.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1432.0" y="1008.0" font-family="sans-serif" font-size="6.8" fill="#555555">REV</text>
+<text x="1432.0" y="1028.0" font-family="sans-serif" font-size="9.2" font-weight="bold">4.0</text>
+<line x1="1474.0" y1="994.0" x2="1474.0" y2="1140.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1480.0" y="1008.0" font-family="sans-serif" font-size="6.8" fill="#555555">SHEET</text>
+<text x="1480.0" y="1028.0" font-family="sans-serif" font-size="9.2" font-weight="bold">3 of 3 (FAB)</text>
+</svg>

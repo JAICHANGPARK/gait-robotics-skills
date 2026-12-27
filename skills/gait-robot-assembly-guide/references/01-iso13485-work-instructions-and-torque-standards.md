@@ -20,8 +20,28 @@ Reference specification for generating repeatable, medical-device-grade assembly
 ### Star-Pattern Tightening & Witness Marks
 1. Finger-start every bolt to prevent cross-threading in `Al 7075-T6` or brass inserts.
 2. Snug opposing pairs at **30% target torque** first, then **70%**, then **100%** in a diametral star pattern (`1-4-2-5-3-6` for 6-bolt flanges).
-3. Apply a torque-seal witness stripe (yellow/cyan tamper paint) across bolt head and housing after final click.
+3. Apply a torque-seal witness stripe (`Dykem Cross-Check` yellow/cyan tamper paint) across bolt head and housing after final click.
 4. For `Loctite 243` (medium-strength blue, oil-tolerant): fixture time `10 min`, full cure `24 h` at `22°C` before dynamic load testing.
+
+### 1.2 Complete Loctite, Retaining Compound & Activator Selection Matrix
+
+| Color / Label | Grade | Strength / Type | Target Joints in Wearable Gait Robots | Cure (22 °C) | Mandatory Rule / Warning |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **PURPLE** | `Loctite 222` | Low (Removable) | `M2–M2.5` PCB standoffs, encoder bezel, small setscrews | `10 min / 24 h` | Easy service without stripping small hex sockets |
+| **BLUE** | `Loctite 243` | Medium (Oil-Tolerant) | **Primary standard** for ALL `M3/M4/M5` motor↔frame, flange, rail, collar bolts | `10 min / 24 h` | Removable with standard hand tools; witness paint required |
+| **RED** | `Loctite 263` / `271` | High (Permanent) | `Ti-6Al-4V` ROM hard-stop pins, permanent structural studs | `10 min / 24 h` | Needs `~250 °C` heat to remove — **never** on serviced bolts |
+| **GREEN** | `Loctite 609` / `638` | Retaining (Cylindrical) | `6802ZZ` / `RB8016` / `RB3510` bearing races, pressed dowel hubs | `10 min / 24 h` | Thin film only; zero leak into rolling elements/seals |
+| **PRIMER** | `Loctite SF 7649` | Activator / Primer | **Passive metals:** `Ti-6Al-4V` (`FT-502B`), `SS304/A4-80`, Hard-Anodized Al | Flash `3–5 min` | **Mandatory** before 222/243/263 on passive metals |
+| **BANNED** | **NO ANAEROBIC** | Plastic Crazing Hazard | `PC/ABS` clamshells, `PA12-CF30` cuffs/paddles, `POM` buckles | **DO NOT USE** | Causes stress cracking! Use dry brass inserts, `Nyloc`, or `Loctite 425` |
+| **INSPECT** | `Dykem Cross-Check` | Torque Witness Paint | Every torqued structural screw head + housing mating edge | Touch dry `5 min` | Instant visual tamper/backing-out check on floor & clinic |
+
+### 1.3 Fastener Minimization & Consolidation Rules (Boothroyd-Dewhurst DFA)
+
+- **Consolidate Drive Sizes:** Target **3–4 standard metric hex-key sizes** (`M2.5 / M3 / M4 / M5` ISO 4762 SHCS) across the entire robot (`GaitLite-W1`: `3` keys / `62` screws; `EXO-12DOF`: `4` keys / `1,004` screws).
+- **Shear-Dowel Offloading (Halve Bolt Count Safely):** Pair every motor↔frame flange with **`2× ISO 2338` m6 dowel pins** + an **`H7/g6` spigot pilot**. Dowels carry radial torque shear while bolts carry pure axial preload — enabling `6×` bolts instead of `10–12×` while maintaining fail-safe redundancy (`zero` single-point failure on human-load joints).
+- **Tool-Free Patient Adjustments:** Use spring-loaded detent pins, split-clamp cam levers, `Boa®` L6 dials, and `Fidlock` magnetic buckles instead of hex screws on every daily fitting axis.
+- **Snap/Lip Enclosure Reduction:** Use interlocking tongue-and-groove lips + perimeter `EPDM` O-ring to reduce cover screws to `4–6× M3` into brass heat-set inserts.
+- **Minimum Thread Engagement:** Maintain `≥ 1.8D–2.0D` in `Al 7075-T6`, and specify stainless `Heli-Coil` / `Keensert` inserts on any aluminum flange expected to see `> 5` service disassembly cycles.
 
 ---
 

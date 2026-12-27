@@ -1168,7 +1168,7 @@ def render_markdown_guide(
     lines.append("")
     lines.append(t("- **ESD 보호구:** ANSI/ESD S20.20 접지 매트(`1 MΩ`), 일일 점검 손목 스트랩(`0.75–35 MΩ`), 이오나이저 송풍기", "- **ESD Protection:** Grounded mat (`1 MΩ`), tested wrist strap (`0.75–35 MΩ`), ionized blower"))
     lines.append(t("- **기계·토크 공구:** 교정 완료 토크 드라이버/렌치 (`M2.5 / M3 / M4 / M5`), 디지털 캘리퍼스, DTI 다이얼 게이지, 베어링 압입 슬리브", "- **Mechanical Tools:** Calibrated torque drivers (`M2.5 / M3 / M4 / M5`), digital calipers, DTI gauge, bearing press sleeves"))
-    lines.append(t("- **소모품:** `Loctite 243`(중강도 블루), `Nord-Lock` 쐐기 와셔, `MoS2` 기어 구리스, `Dow Corning 111` 실리콘 O-링 구리스, `99% IPA`, 토크 증표 페인트", "- **Consumables:** `Loctite 243`, `Nord-Lock` wedge washers, `MoS2` grease, `Dow Corning 111`, `99% IPA`, witness paint"))
+    lines.append(t("- **소모품:** `Loctite 222`(저강도 보라), `Loctite 243`(중강도 블루), `Loctite 263`(고강도 레드), `Loctite 609`(베어링 리테이닝 그린), `Loctite SF 7649`(부동태 금속 프라이머), `Nord-Lock` 쐐기 와셔, `MoS2` 기어 구리스, `Dow Corning 111` 실리콘 O-링 구리스, `99% IPA`, `Dykem Cross-Check` 토크 증표 페인트", "- **Consumables:** `Loctite 222` (Purple), `Loctite 243` (Blue), `Loctite 263` (Red), `Loctite 609` (Green), `Loctite SF 7649` (Primer), `Nord-Lock` wedge washers, `MoS2` grease, `Dow Corning 111`, `99% IPA`, `Dykem Cross-Check` witness paint"))
     lines.append(t("- **안전 보호구(PPE):** 보안경, 내절단 니트릴 장갑(`N52SH` 자석 협착 방지), 열압입 화상 주의 장갑", "- **PPE:** Safety glasses, cut-resistant nitrile gloves (`N52SH` magnet pinch), heat-safe grip"))
     lines.append("")
 
@@ -1237,6 +1237,52 @@ def render_markdown_guide(
     for sid, joint, thr, q, nm, ret in torque_rows:
         lim = ISO_TORQUE_LIMITS_NM.get(thr.upper(), 0.0)
         lines.append(f"| `{sid}` | {joint} | `{thr}` | {q} | **{nm:.2f}** | `{lim:.1f}` | {ret} |")
+    lines.append("")
+
+    # Section 6.1: Complete Loctite & Retaining Compound Matrix
+    lines.append("### " + t("6.1 록타이트(Loctite)·체결 유지제 적용 기준표 (금속 vs 플라스틱 주의)", "6.1 Loctite, Retaining Compound & Activator Selection Matrix"))
+    lines.append("")
+    lines.append(t("| 색상 | 등급 | 강도/유형 | 적용 부위 | 경화 (22°C) | 필수 수칙 / 금지 사항 |", "| Color | Grade | Strength / Type | Target Joints | Cure (22°C) | Mandatory Rule / Ban |"))
+    lines.append("| :-: | :--- | :--- | :--- | :--- | :--- |")
+    lines.append(t("| **보라** | `Loctite 222` | 저강도 (분해용) | `M2–M2.5` PCB 스탠드오프, 엔코더 베젤, 소형 세트스크류 | `10 min / 24 h` | 육각홈 뭉개짐 없이 정비 가능 |", "| **Purple** | `Loctite 222` | Low (Removable) | `M2–M2.5` PCB standoffs, encoder bezel, small setscrews | `10 min / 24 h` | Easy service without stripping hex sockets |"))
+    lines.append(t("| **파랑** | `Loctite 243` | 중강도 (유분 내성) | **기본 표준**: `M3/M4/M5` 모터↔프레임, 플랜지, 레일, 클램프 | `10 min / 24 h` | 수공구 분해 가능 + `Dykem` 마킹 필수 |", "| **Blue** | `Loctite 243` | Medium (Oil-Tolerant) | **Primary std:** `M3/M4/M5` motor↔frame, flange, rail, collar | `10 min / 24 h` | Hand-tool removable + `Dykem` witness stripe |"))
+    lines.append(t("| **빨강** | `Loctite 263` | 고강도 (영구 고정) | `Ti-6Al-4V` ROM 하드스톱 핀, 영구 스터드 | `10 min / 24 h` | 분해 시 `~250°C` 가열 필요(정비 볼트 금지) |", "| **Red** | `Loctite 263` | High (Permanent) | `Ti-6Al-4V` ROM hard-stop pins, permanent studs | `10 min / 24 h` | Requires `~250°C` heat (never service bolts) |"))
+    lines.append(t("| **초록** | `Loctite 609` | 리테이닝 (원통) | `6802ZZ` / `RB8016` / `RB3510` 베어링 시트, 다웰 허브 | `10 min / 24 h` | 극박막 도포(전동체/씰 유입 금지) |", "| **Green** | `Loctite 609` | Retaining (Cyl.) | `6802ZZ` / `RB8016` / `RB3510` bearing races, dowel hubs | `10 min / 24 h` | Thin film only (keep off rollers/seals) |"))
+    lines.append(t("| **프라이머** | `Loctite SF 7649` | 활성제 | `Ti-6Al-4V`, `SS304/A4-80`, 경질 아노다이징 Al 등 부동태 금속 | `3–5 min` 건조 | 부동태 금속에 222/243/263 **도포 전 필수** |", "| **Primer** | `Loctite SF 7649` | Activator | Passive metals (`Ti-6Al-4V`, `SS304/A4-80`, Hard-Anod. Al) | Flash `3–5 min` | **Required** before 222/243/263 on passive metals |"))
+    lines.append(t("| **금지** | **혐기성 금지** | 플라스틱 크래킹 | `PC/ABS` 커버, `PA12-CF30` 커프/패들, `POM` 버클 | **사용 금지** | 황동 인서트·`Nyloc`·스틸 백플레이트·`Loctite 425` 사용 |", "| **BANNED** | **NO ANAEROBIC** | Plastic Crazing | `PC/ABS` shells, `PA12-CF30` cuffs/paddles, `POM` buckles | **DO NOT USE** | Use dry brass inserts, `Nyloc`, steel backing or `425` |"))
+    lines.append(t("| **점검** | `Dykem Cross-Check` | 토크 증표 페인트 | 최종 토크 완료된 전 구조 볼트 헤드 + 하우징 | 지촉건조 `5 min` | 풀림·미체결 육안 즉시 판별 |", "| **Inspect** | `Dykem Cross-Check` | Witness Paint | Every final-torqued structural bolt head + housing | Touch dry `5 min` | Instant tamper / loosening visual check |"))
+    lines.append("")
+
+    # Section 6.2: Dynamic Fastener Minimization (DFA) Audit
+    thread_counts: Dict[str, int] = {}
+    fst_pns = 0
+    fst_pcs = 0
+    for bp in bom_parts:
+        pn_u = bp["part_no"].upper()
+        nm_u = bp["name"].upper()
+        cat_u = bp.get("category", "").upper()
+        if "FASTENER" in cat_u or pn_u.startswith("FST-") or "SHCS" in nm_u or "BUTTON HEAD" in nm_u:
+            fst_pns += 1
+            fst_pcs += int(bp["qty"])
+            for sz in ("M2.5", "M2", "M3", "M4", "M5", "M6"):
+                if sz in nm_u or sz in pn_u:
+                    thread_counts[sz] = thread_counts.get(sz, 0) + int(bp["qty"])
+                    break
+    unique_keys = sorted(thread_counts.keys())
+    lines.append("### " + t("6.2 나사 최소화(DFA) 및 체결 공구 통합 분석", "6.2 Fastener Minimization (DFA) & Tool Consolidation Audit"))
+    lines.append("")
+    lines.append(t(
+        f"- **체결 부품 집계:** 고유 PN `{fst_pns}`종 / 총 `{fst_pcs:,}` pcs (규격별: {', '.join(f'`{k}={v}`' for k, v in sorted(thread_counts.items())) or '`N/A`'})",
+        f"- **Fastener Tally:** `{fst_pns}` unique PNs / `{fst_pcs:,}` pcs (by size: {', '.join(f'`{k}={v}`' for k, v in sorted(thread_counts.items())) or '`N/A`'})",
+    ))
+    lines.append(t(
+        f"- **필요 육각렌치(공구) 수:** **`{len(unique_keys)}`종** (`{', '.join(unique_keys) or 'ISO 4762'}`) — 목표 `≤ 4`종 {'PASS ✅' if len(unique_keys) <= 4 else 'REVIEW ⚠️'}",
+        f"- **Required Hex Keys:** **`{len(unique_keys)}` sizes** (`{', '.join(unique_keys) or 'ISO 4762'}`) — target `≤ 4` {'PASS ✅' if len(unique_keys) <= 4 else 'REVIEW ⚠️'}",
+    ))
+    lines.append(t(
+        "- **최소화 원칙:** ① 모터↔프레임 결합부에 `2× ISO 2338` 다웰핀 + `H7/g6` 스파이곳을 적용해 전단력을 핀이 부담하도록 하여 볼트 수 절감(단, 인체 하중 조인트는 단일고장점 방지를 위해 대칭 `6×` 이상 유지) · ② 환자 길이 조절부는 나사 대신 디텐트 핀/캠 레버/Fidlock/Boa 적용 · ③ 커버류는 텅앤그루브 리브+EPDM O-링으로 나사 수 최소화.",
+        "- **Minimization Rules:** (1) Offload radial shear to `2× ISO 2338` dowel pins + `H7/g6` spigot pilots so bolts carry axial preload only (keep `≥ 6×` symmetric bolts on primary human-load joints for zero single-point failure); (2) use tool-free detents/cam levers/Fidlock/Boa on patient adjustment axes; (3) use interlocking lips + EPDM O-rings to minimize cover screws.",
+    ))
     lines.append("")
 
     # Pre-Power-On & EOL Sign-Off

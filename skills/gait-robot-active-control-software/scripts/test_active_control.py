@@ -77,6 +77,34 @@ class TestActiveLegDynamicsCTC(unittest.TestCase):
         self.assertGreater(l_spec.m_l_g, s_spec.m_l_g)
         self.assertGreater(l_spec.max_torque_nm, s_spec.max_torque_nm)
 
+    def test_rep103_knee_flexion_sign_and_reflected_inertia(self) -> None:
+        leg_rep = PlanarLeg2DOF(j_rotor1=6e-5, n1=24.0, j_rotor2=6e-5, n2=24.0, knee_flexion_positive=True)
+        leg_legacy = PlanarLeg2DOF(j_rotor1=0.0, n1=1.0, j_rotor2=0.0, n2=1.0, knee_flexion_positive=False)
+        m_rep = leg_rep.mass_matrix((0.2, 0.5))
+        m_no_rot = PlanarLeg2DOF(knee_flexion_positive=True).mass_matrix((0.2, 0.5))
+        # Reflected rotor inertia N^2 * J_m added to diagonal
+        self.assertAlmostEqual(m_rep[0][0] - m_no_rot[0][0], 24.0**2 * 6e-5, places=8)
+        self.assertAlmostEqual(m_rep[1][1] - m_no_rot[1][1], 24.0**2 * 6e-5, places=8)
+        # Opposite knee-flexion sign yields negative off-diagonal coupling M12
+        self.assertLess(m_rep[0][1], 0.0)
+        self.assertGreater(leg_legacy.mass_matrix((0.2, 0.5))[0][1], 0.0)
+        # At hip=0, knee flexion q2=+0.5 bends shank toward -X -> gravity pulls shank back toward 0
+        g_rep = leg_rep.gravity_vector((0.0, 0.5))
+        self.assertGreater(g_rep[1], 0.0)
+        # Stance GRF torque mapping reduces static gravity torque when upward Fz supports limb
+        tg = leg_rep.stance_grf_torque((0.2, 0.4), (0.0, 500.0))
+        self.assertTrue(all(math.isfinite(v) for v in tg))
+
+    def test_rk4_step_accuracy(self) -> None:
+        leg = PlanarLeg2DOF(b1=0.0, b2=0.0, tau_c1=0.0, tau_c2=0.0)
+        q, qd = (0.3, 0.4), (0.0, 0.0)
+        tau = leg.zero_torque_transparency(q, qd, gravity_scale=1.0, friction_scale=0.0)
+        q_next, qd_next = leg.step_rk4(q, qd, tau, 0.005)
+        self.assertAlmostEqual(q_next[0], q[0], places=6)
+        self.assertAlmostEqual(q_next[1], q[1], places=6)
+        self.assertAlmostEqual(qd_next[0], 0.0, places=6)
+        self.assertAlmostEqual(qd_next[1], 0.0, places=6)
+
 
 class TestDOBandESO(unittest.TestCase):
     def test_dob_and_eso_converge_to_step_disturbance(self) -> None:
@@ -94,6 +122,22 @@ class TestDOBandESO(unittest.TestCase):
             d_dob = dob.step(u, qd, dt)
             _, _, d_eso = eso.step(u, q, dt)
 
+        self.assertLess(abs(d_dob - d_true) / d_true, 0.05)
+        self.assertLess(abs(d_eso - (d_true - b_true * qd)) / d_true, 0.05)
+
+    def test_dob_tustin_and_eso_rk4_converge(self) -> None:
+        dt = 0.002
+        j_true, b_true = 0.15, 0.40
+        dob = DisturbanceObserver1DOF(j_nom=j_true, b_nom=b_true, cutoff_hz=15.0)
+        eso = LinearESO1DOF(j_nom=j_true, observer_bw_rad_s=60.0)
+        q, qd = 0.0, 0.0
+        d_true = 8.0
+        for _ in range(600):
+            qdd = (d_true - b_true * qd) / j_true
+            qd += qdd * dt
+            q += qd * dt
+            d_dob = dob.step_tustin(0.0, qd, dt)
+            _, _, d_eso = eso.step_rk4(0.0, q, dt)
         self.assertLess(abs(d_dob - d_true) / d_true, 0.05)
         self.assertLess(abs(d_eso - (d_true - b_true * qd)) / d_true, 0.05)
 

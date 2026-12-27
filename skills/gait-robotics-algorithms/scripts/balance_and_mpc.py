@@ -83,6 +83,44 @@ def zmp_bounds_from_foot(
     }
 
 
+def compute_vhip_omega(z_c: float, z_ddot: float = 0.0, gravity: float = 9.81) -> float:
+    """Effective natural frequency for Variable-Height Inverted Pendulum (VHIP)."""
+    if z_c <= 0.05:
+        raise ValueError("z_c must be > 0.05 m")
+    g_eff = max(0.5, gravity + z_ddot)
+    return math.sqrt(g_eff / z_c)
+
+
+def compute_vhip_dcm(
+    x: float,
+    x_dot: float,
+    z_c: float,
+    z_ddot: float = 0.0,
+    gravity: float = 9.81,
+) -> float:
+    """Divergent Component of Motion (DCM/ICP) under vertical CoM acceleration z_ddot."""
+    return x + x_dot / compute_vhip_omega(z_c, z_ddot=z_ddot, gravity=gravity)
+
+
+def compute_generalized_zmp(
+    x: float,
+    x_ddot: float,
+    z_c: float,
+    z_ddot: float = 0.0,
+    l_dot_y: float = 0.0,
+    total_mass_kg: float = 85.0,
+    gravity: float = 9.81,
+) -> float:
+    """Generalized VHIP + Flywheel-LIPM ZMP accounting for z_ddot and centroidal angular momentum rate.
+
+    ZMP_x = x - (z_c / (g + z_ddot)) * x_ddot - L_dot_y / (m * (g + z_ddot))
+    """
+    if z_c <= 0.05 or total_mass_kg <= 1.0:
+        raise ValueError("z_c must be > 0.05 m and total_mass_kg > 1.0 kg")
+    g_eff = max(0.5, gravity + z_ddot)
+    return x - (z_c / g_eff) * x_ddot - l_dot_y / (total_mass_kg * g_eff)
+
+
 @dataclass
 class LIPMBalanceController:
     """Discrete 3D-LIPM controller with ICP recovery and ZMP-constrained Linear MPC."""

@@ -20,7 +20,14 @@ Mat2 = Tuple[Tuple[float, float], Tuple[float, float]]
 
 @dataclass
 class PlanarLeg2DOF:
-    """2-link sagittal thigh+shank model (q1: thigh pitch from -Z, q2: knee flexion)."""
+    """2-link sagittal thigh+shank model (REP-103 default: q1 hip flex +, q2 knee flex +).
+
+    When ``knee_flexion_positive=True`` (REP-103 hanging -Z leg convention):
+      - hip flexion (q1 > 0) swings thigh toward +X (absolute angle theta1 = q1)
+      - knee flexion (q2 > 0) bends shank toward -X (absolute angle theta2 = q1 - q2)
+    When ``knee_flexion_positive=False``:
+      - legacy same-sign convention (theta2 = q1 + q2).
+    """
 
     m1: float = 1.6
     m2: float = 0.9
@@ -35,6 +42,12 @@ class PlanarLeg2DOF:
     tau_c2: float = 0.20
     v_smooth: float = 0.05
     gravity: float = 9.81
+    l2: float = 0.431
+    j_rotor1: float = 0.0
+    n1: float = 1.0
+    j_rotor2: float = 0.0
+    n2: float = 1.0
+    knee_flexion_positive: bool = True
 
     @classmethod
     def from_anthropometry(
@@ -46,6 +59,11 @@ class PlanarLeg2DOF:
         exo_thigh_mass_kg: float = 1.6,
         exo_shank_mass_kg: float = 0.9,
         include_human_limb_mass: bool = True,
+        j_rotor1: float = 0.0,
+        n1: float = 1.0,
+        j_rotor2: float = 0.0,
+        n2: float = 1.0,
+        knee_flexion_positive: bool = True,
     ) -> "PlanarLeg2DOF":
         """Build segment mass, CoM, and inertia from Winter (2009) anthropometry."""
         m_th_h = 0.100 * mass_kg if include_human_limb_mass else 0.0
@@ -67,6 +85,12 @@ class PlanarLeg2DOF:
             lc2=lc2,
             i1=i1,
             i2=i2,
+            l2=shank_len_m,
+            j_rotor1=j_rotor1,
+            n1=n1,
+            j_rotor2=j_rotor2,
+            n2=n2,
+            knee_flexion_positive=knee_flexion_positive,
         )
 
     def _inertia_constants(self) -> Tuple[float, float, float]:
@@ -78,22 +102,57 @@ class PlanarLeg2DOF:
     def mass_matrix(self, q: Vec2) -> Mat2:
         alpha, beta, delta = self._inertia_constants()
         c2 = math.cos(q[1])
-        m11 = alpha + 2.0 * beta * c2
-        m12 = delta + beta * c2
-        return ((m11, m12), (m12, delta))
+        jm1 = (self.n1 ** 2) * self.j_rotor1
+        jm2 = (self.n2 ** 2) * self.j_rotor2
+        m11 = alpha + 2.0 * beta * c2 + jm1
+        m22 = delta + jm2
+        if self.knee_flexion_positive:
+            m12 = -(delta + beta * c2)
+        else:
+            m12 = delta + beta * c2
+        return ((m11, m12), (m12, m22))
 
     def coriolis_vector(self, q: Vec2, qd: Vec2) -> Vec2:
         _, beta, _ = self._inertia_constants()
         s2 = math.sin(q[1])
-        c1 = -beta * s2 * (2.0 * qd[0] * qd[1] + qd[1] * qd[1])
-        c2 = beta * s2 * (qd[0] * qd[0])
+        if self.knee_flexion_positive:
+            c1 = beta * s2 * (qd[1] * qd[1] - 2.0 * qd[0] * qd[1])
+            c2 = beta * s2 * (qd[0] * qd[0])
+        else:
+            c1 = -beta * s2 * (2.0 * qd[0] * qd[1] + qd[1] * qd[1])
+            c2 = beta * s2 * (qd[0] * qd[0])
         return (c1, c2)
 
     def gravity_vector(self, q: Vec2) -> Vec2:
         g = self.gravity
-        g1 = (self.m1 * self.lc1 + self.m2 * self.l1) * g * math.sin(q[0]) + self.m2 * self.lc2 * g * math.sin(q[0] + q[1])
-        g2 = self.m2 * self.lc2 * g * math.sin(q[0] + q[1])
+        if self.knee_flexion_positive:
+            theta2 = q[0] - q[1]
+            g1 = (self.m1 * self.lc1 + self.m2 * self.l1) * g * math.sin(q[0]) + self.m2 * self.lc2 * g * math.sin(theta2)
+            g2 = -self.m2 * self.lc2 * g * math.sin(theta2)
+        else:
+            theta2 = q[0] + q[1]
+            g1 = (self.m1 * self.lc1 + self.m2 * self.l1) * g * math.sin(q[0]) + self.m2 * self.lc2 * g * math.sin(theta2)
+            g2 = self.m2 * self.lc2 * g * math.sin(theta2)
         return (g1, g2)
+
+    def foot_jacobian(self, q: Vec2) -> Mat2:
+        """Exact 2x2 sagittal ankle/foot Jacobian J(q) = d[x_a, z_a]/d[q1, q2]."""
+        s = -1.0 if self.knee_flexion_positive else 1.0
+        th1 = q[0]
+        th2 = q[0] + s * q[1]
+        dx_dq1 = self.l1 * math.cos(th1) + self.l2 * math.cos(th2)
+        dx_dq2 = s * self.l2 * math.cos(th2)
+        dz_dq1 = self.l1 * math.sin(th1) + self.l2 * math.sin(th2)
+        dz_dq2 = s * self.l2 * math.sin(th2)
+        return ((dx_dq1, dx_dq2), (dz_dq1, dz_dq2))
+
+    def stance_grf_torque(self, q: Vec2, f_grf_xz: Vec2) -> Vec2:
+        """Compute generalized torque J(q)^T * [Fx, Fz] applied by ground reaction force."""
+        J = self.foot_jacobian(q)
+        return (
+            J[0][0] * f_grf_xz[0] + J[1][0] * f_grf_xz[1],
+            J[0][1] * f_grf_xz[0] + J[1][1] * f_grf_xz[1],
+        )
 
     def friction_vector(self, qd: Vec2) -> Vec2:
         f1 = self.b1 * qd[0] + self.tau_c1 * math.tanh(qd[0] / self.v_smooth)
@@ -114,16 +173,55 @@ class PlanarLeg2DOF:
         qd: Vec2,
         tau_act: Vec2,
         tau_human: Vec2 = (0.0, 0.0),
+        f_grf_xz: Vec2 = (0.0, 0.0),
     ) -> Vec2:
         m = self.mass_matrix(q)
         c = self.coriolis_vector(q, qd)
         g = self.gravity_vector(q)
         f = self.friction_vector(qd)
+        tau_grf = self.stance_grf_torque(q, f_grf_xz) if (f_grf_xz[0] != 0.0 or f_grf_xz[1] != 0.0) else (0.0, 0.0)
         rhs = (
-            tau_act[0] + tau_human[0] - c[0] - g[0] - f[0],
-            tau_act[1] + tau_human[1] - c[1] - g[1] - f[1],
+            tau_act[0] + tau_human[0] + tau_grf[0] - c[0] - g[0] - f[0],
+            tau_act[1] + tau_human[1] + tau_grf[1] - c[1] - g[1] - f[1],
         )
         return self._solve_2x2(m, rhs)
+
+    def step_rk4(
+        self,
+        q: Vec2,
+        qd: Vec2,
+        tau_act: Vec2,
+        dt: float,
+        tau_human: Vec2 = (0.0, 0.0),
+        f_grf_xz: Vec2 = (0.0, 0.0),
+    ) -> Tuple[Vec2, Vec2]:
+        """Integrate 2-DOF Lagrangian dynamics one step using 4th-order Runge-Kutta (RK4)."""
+        def deriv(sq: Vec2, sqd: Vec2) -> Tuple[Vec2, Vec2]:
+            sqdd = self.forward_dynamics(sq, sqd, tau_act, tau_human=tau_human, f_grf_xz=f_grf_xz)
+            return sqd, sqdd
+
+        k1q, k1v = deriv(q, qd)
+        k2q, k2v = deriv(
+            (q[0] + 0.5 * dt * k1q[0], q[1] + 0.5 * dt * k1q[1]),
+            (qd[0] + 0.5 * dt * k1v[0], qd[1] + 0.5 * dt * k1v[1]),
+        )
+        k3q, k3v = deriv(
+            (q[0] + 0.5 * dt * k2q[0], q[1] + 0.5 * dt * k2q[1]),
+            (qd[0] + 0.5 * dt * k2v[0], qd[1] + 0.5 * dt * k2v[1]),
+        )
+        k4q, k4v = deriv(
+            (q[0] + dt * k3q[0], q[1] + dt * k3q[1]),
+            (qd[0] + dt * k3v[0], qd[1] + dt * k3v[1]),
+        )
+        q_next = (
+            q[0] + (dt / 6.0) * (k1q[0] + 2.0 * k2q[0] + 2.0 * k3q[0] + k4q[0]),
+            q[1] + (dt / 6.0) * (k1q[1] + 2.0 * k2q[1] + 2.0 * k3q[1] + k4q[1]),
+        )
+        qd_next = (
+            qd[0] + (dt / 6.0) * (k1v[0] + 2.0 * k2v[0] + 2.0 * k3v[0] + k4v[0]),
+            qd[1] + (dt / 6.0) * (k1v[1] + 2.0 * k2v[1] + 2.0 * k3v[1] + k4v[1]),
+        )
+        return q_next, qd_next
 
     def computed_torque_control(
         self,
@@ -134,16 +232,18 @@ class PlanarLeg2DOF:
         qdd_d: Vec2,
         kp: Vec2 = (100.0, 100.0),
         kd: Vec2 = (20.0, 20.0),
+        f_grf_xz: Vec2 = (0.0, 0.0),
     ) -> Vec2:
         m = self.mass_matrix(q)
         c = self.coriolis_vector(q, qd)
         g = self.gravity_vector(q)
         f = self.friction_vector(qd)
+        tau_grf = self.stance_grf_torque(q, f_grf_xz) if (f_grf_xz[0] != 0.0 or f_grf_xz[1] != 0.0) else (0.0, 0.0)
         aq0 = qdd_d[0] + kp[0] * (q_d[0] - q[0]) + kd[0] * (qd_d[0] - qd[0])
         aq1 = qdd_d[1] + kp[1] * (q_d[1] - q[1]) + kd[1] * (qd_d[1] - qd[1])
         return (
-            m[0][0] * aq0 + m[0][1] * aq1 + c[0] + g[0] + f[0],
-            m[1][0] * aq0 + m[1][1] * aq1 + c[1] + g[1] + f[1],
+            m[0][0] * aq0 + m[0][1] * aq1 + c[0] + g[0] + f[0] - tau_grf[0],
+            m[1][0] * aq0 + m[1][1] * aq1 + c[1] + g[1] + f[1] - tau_grf[1],
         )
 
     def zero_torque_transparency(
@@ -192,9 +292,7 @@ def _run_demo(
         qdd_d = (-0.35 * w * w * math.sin(w * t), -0.35 * w * w * math.sin(w * t - 0.5))
 
         tau = leg.computed_torque_control(q, qd, q_d, qd_d, qdd_d)
-        qdd = leg.forward_dynamics(q, qd, tau)
-        qd = (qd[0] + qdd[0] * dt, qd[1] + qdd[1] * dt)
-        q = (q[0] + qd[0] * dt, q[1] + qd[1] * dt)
+        q, qd = leg.step_rk4(q, qd, tau, dt)
 
         if t >= 1.0:
             err1_sq += (q_d[0] - q[0]) ** 2

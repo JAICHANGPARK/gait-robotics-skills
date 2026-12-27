@@ -6,15 +6,15 @@
     "doc_id": "WI-EXO12-ASM-001",
     "revision": "Rev 2.0",
     "lang": "ko",
-    "generated_date": "2026-12-26",
+    "generated_date": "2026-12-27",
     "standard": "ISO 13485:2016 Work Instruction / IEC 80601-2-78 / ANSI/ESD S20.20",
-    "target_mass_spec": "26.41 kg (7 modules)",
+    "target_mass_spec": "35.3 kg (7 modules)",
     "ebom_summary": {
       "major_modules": 7,
-      "unique_part_numbers": 157,
-      "total_physical_part_instances": 1981,
-      "total_iso_fastener_and_hardware_instances": 1004,
-      "total_assembly_mass_kg": 26.41,
+      "unique_part_numbers": 160,
+      "total_physical_part_instances": 1993,
+      "total_iso_fastener_and_hardware_instances": 1012,
+      "total_assembly_mass_kg": 35.3,
       "rom_hard_stop_pins": 24,
       "raw_cfrp_al_galvanic_delta_v_sce": 1.0,
       "mitigated_cfrp_al_galvanic_risk": "ISOLATED_WITH_G10_GFRP_BARRIER"
@@ -298,6 +298,18 @@
         "duration_min": 20,
         "parts": [
           {
+            "part_no": "PEL-125",
+            "qty": 2
+          },
+          {
+            "part_no": "PEL-126",
+            "qty": 2
+          },
+          {
+            "part_no": "FST-P15",
+            "qty": 8
+          },
+          {
             "part_no": "FST-P01",
             "qty": 12
           },
@@ -477,34 +489,6 @@
         "duration_min": 60,
         "parts": [
           {
-            "part_no": "QDD-210",
-            "qty": 6
-          },
-          {
-            "part_no": "QDD-211",
-            "qty": 6
-          },
-          {
-            "part_no": "QDD-212",
-            "qty": 18
-          },
-          {
-            "part_no": "QDD-213",
-            "qty": 18
-          },
-          {
-            "part_no": "QDD-214",
-            "qty": 18
-          },
-          {
-            "part_no": "QDD-215",
-            "qty": 6
-          },
-          {
-            "part_no": "QDD-216",
-            "qty": 36
-          },
-          {
             "part_no": "QDD-217",
             "qty": 6
           },
@@ -567,6 +551,34 @@
         ],
         "duration_min": 40,
         "parts": [
+          {
+            "part_no": "QDD-210",
+            "qty": 6
+          },
+          {
+            "part_no": "QDD-211",
+            "qty": 6
+          },
+          {
+            "part_no": "QDD-212",
+            "qty": 18
+          },
+          {
+            "part_no": "QDD-213",
+            "qty": 18
+          },
+          {
+            "part_no": "QDD-214",
+            "qty": 18
+          },
+          {
+            "part_no": "QDD-215",
+            "qty": 6
+          },
+          {
+            "part_no": "QDD-216",
+            "qty": 36
+          },
           {
             "part_no": "QDD-226",
             "qty": 6
@@ -1246,9 +1258,9 @@
       "EX-14",
       "EX-15"
     ],
-    "bom_unique_pns": 157,
-    "bom_total_instances": 1981,
-    "plan_total_instances": 1981,
+    "bom_unique_pns": 160,
+    "bom_total_instances": 1993,
+    "plan_total_instances": 1993,
     "bom_coverage_pct": 100.0,
     "missing_parts": [],
     "unknown_parts": [],

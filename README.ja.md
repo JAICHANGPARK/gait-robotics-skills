@@ -263,6 +263,30 @@
   <img src="assets/exo12dof_modular_assembly_diagrams.png" alt="12-DOF Exo 工場標準モジュール組立図 (EXO-ASM-STD-001)" width="880" />
 </p>
 <p align="center">
+  <img src="assets/exo12dof_motor_frame_coupling_assembly.png" alt="12-DOF Exo モーター・フレーム結合断面図およびロックタイト基準 (EXO-CPL-202)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_motor_frame_coupling_assembly.png" alt="GaitLite-W1 モーター・フレーム結合断面図およびロックタイト基準 (GW1-CPL-202)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_leg_frame_assembly_drawing.png" alt="GaitLite-W1 大腿フレーム・Ø6 受動外転ヒンジ・カフ分解組立図 (GW1-LEG-301 Rev 4.0)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_fab01_pelvis_qdd_parts.png" alt="12-DOF Exo 個別部品製作図 1 — 骨盤・QDD (EXO-FAB-01)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_fab02_leg_frame_parts.png" alt="12-DOF Exo 個別部品製作図 2 — 脚フレーム伸縮部 (EXO-FAB-02)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_fab03_foot_cuff_mold_parts.png" alt="12-DOF Exo 個別部品製作図 3 — 足首・足板・カフ・成形シェル・G10 (EXO-FAB-03)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_fab01_spine_wings_qdd_parts.png" alt="GaitLite-W1 個別部品製作図 1 — 脊椎・ウエスト・QDD (GW1-FAB-01)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_fab02_leg_arm_mold_parts.png" alt="GaitLite-W1 個別部品製作図 2 — 大腿アーム・スライダー・成形シェル (GW1-FAB-02)" width="880" />
+</p>
+<p align="center">
   <img src="assets/product_industrial_design_covers.png" alt="製品外装カバー (PC-ABS · 1,549.4 g)" width="880" />
 </p>
 <p align="center">

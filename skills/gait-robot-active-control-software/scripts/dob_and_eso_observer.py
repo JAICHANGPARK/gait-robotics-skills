@@ -34,6 +34,16 @@ class DisturbanceObserver1DOF:
         d_hat = w_q * self.j_nom * q_dot_rad_s - self.z_state
         return d_hat
 
+    def step_tustin(self, u_applied_nm: float, q_dot_rad_s: float, dt: float) -> float:
+        """Exact bilinear (Tustin) discretization for improved high-bandwidth stability."""
+        if dt <= 0.0:
+            raise ValueError("dt must be positive")
+        w_q = 2.0 * math.pi * self.cutoff_hz
+        inp = u_applied_nm + (w_q * self.j_nom - self.b_nom) * q_dot_rad_s
+        alpha = 0.5 * w_q * dt
+        self.z_state = ((1.0 - alpha) * self.z_state + 2.0 * alpha * inp) / (1.0 + alpha)
+        return w_q * self.j_nom * q_dot_rad_s - self.z_state
+
 
 @dataclass
 class LinearESO1DOF:
@@ -59,6 +69,27 @@ class LinearESO1DOF:
         self.z2 += dz2 * dt
         self.z3 += dz3 * dt
         return self.z1, self.z2, self.z3 * self.j_nom  # returns total disturbance torque estimate (Nm)
+
+    def step_rk4(self, u_applied_nm: float, q_meas_rad: float, dt: float) -> tuple[float, float, float]:
+        """Integrate 3rd-order Linear ESO using 4th-order Runge-Kutta (RK4)."""
+        if dt <= 0.0:
+            raise ValueError("dt must be positive")
+        w = self.observer_bw_rad_s
+        b1, b2, b3 = 3.0 * w, 3.0 * w * w, w * w * w
+        b0 = 1.0 / max(self.j_nom, 1e-6)
+
+        def rhs(z1: float, z2: float, z3: float) -> tuple[float, float, float]:
+            err = q_meas_rad - z1
+            return z2 + b1 * err, z3 + b0 * u_applied_nm + b2 * err, b3 * err
+
+        k1 = rhs(self.z1, self.z2, self.z3)
+        k2 = rhs(self.z1 + 0.5 * dt * k1[0], self.z2 + 0.5 * dt * k1[1], self.z3 + 0.5 * dt * k1[2])
+        k3 = rhs(self.z1 + 0.5 * dt * k2[0], self.z2 + 0.5 * dt * k2[1], self.z3 + 0.5 * dt * k2[2])
+        k4 = rhs(self.z1 + dt * k3[0], self.z2 + dt * k3[1], self.z3 + dt * k3[2])
+        self.z1 += (dt / 6.0) * (k1[0] + 2.0 * k2[0] + 2.0 * k3[0] + k4[0])
+        self.z2 += (dt / 6.0) * (k1[1] + 2.0 * k2[1] + 2.0 * k3[1] + k4[1])
+        self.z3 += (dt / 6.0) * (k1[2] + 2.0 * k2[2] + 2.0 * k3[2] + k4[2])
+        return self.z1, self.z2, self.z3 * self.j_nom
 
 
 def _run_demo() -> Dict:

@@ -286,6 +286,33 @@
   <img src="assets/exo12dof_modular_assembly_diagrams.png" alt="12-DOF Exo Production Shop-Floor Modular Assembly Drawing (EXO-ASM-STD-001)" width="880" />
 </p>
 <p align="center">
+  <img src="assets/exo12dof_motor_frame_coupling_assembly.png" alt="12-DOF Exo Motor-to-Frame Coupling, Shear-Dowel Load Path & Loctite Standard (EXO-CPL-202)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_motor_frame_coupling_assembly.png" alt="GaitLite-W1 Motor-to-Frame Coupling, Shear-Dowel Load Path & Loctite Standard (GW1-CPL-202)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_leg_frame_assembly_drawing.png" alt="GaitLite-W1 Thigh Frame, Ø6 Passive Abduction Hinge & Cuff Exploded Assembly (GW1-LEG-301 Rev 4.0)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_fab01_pelvis_qdd_parts.png" alt="12-DOF Exo Part Fabrication Sheet 1 — Pelvis & QDD Parts (EXO-FAB-01)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_fab02_leg_frame_parts.png" alt="12-DOF Exo Part Fabrication Sheet 2 — Leg Frame & Telescoping Parts (EXO-FAB-02)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/exo12dof_fab03_foot_cuff_mold_parts.png" alt="12-DOF Exo Part Fabrication Sheet 3 — Foot, Cuffs, Molded Shells & G10 (EXO-FAB-03)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_fab01_spine_wings_qdd_parts.png" alt="GaitLite-W1 Part Fabrication Sheet 1 — Spine, Wings & QDD Parts (GW1-FAB-01)" width="880" />
+</p>
+<p align="center">
+  <img src="assets/gaitlite_fab02_leg_arm_mold_parts.png" alt="GaitLite-W1 Part Fabrication Sheet 2 — Leg Arm, Slider & Molded Shells (GW1-FAB-02)" width="880" />
+</p>
+<p align="center">
+  <sub><strong>30 Individual Part Fabrication Drawings &amp; Motor↔Frame Coupling / Loctite Standard (Rev 4.0 · Pure-Stdlib)</strong>: <code>EXO-FAB-01..03</code> (18 parts) &amp; <code>GW1-FAB-01..02</code> (12 parts) with 2-view orthographic/hatched sections, PCD, GD&amp;T, <code>Ra</code> &amp; ISO 286 fits + <code>EXO-CPL-202</code>/<code>GW1-CPL-202</code> (spigot pilot, shear dowels, star-pattern torque &amp; <strong>Loctite 222/243/263/609/SF 7649 + plastic ban</strong>) + <code>EXO-ASM340-301</code>/<code>GW1-LEG-301</code> exploded leg frame assemblies + <strong>DFA fastener minimization audit</strong>.</sub>
+</p>
+<p align="center">
   <img src="assets/pcb_in_enclosure_assembly_drawings.png" alt="ISO 128 Real B-Rep HLR PCBA & Battery-in-Enclosure Integration Assembly (ALL-PCBA-BAT-ASM-001 Rev 4.0)" width="880" />
 </p>
 <p align="center">

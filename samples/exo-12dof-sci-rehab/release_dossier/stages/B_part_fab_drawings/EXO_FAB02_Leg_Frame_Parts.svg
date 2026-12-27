@@ -1,0 +1,747 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1188" viewBox="0 0 1680 1188">
+<defs>
+  <marker id="arrR" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0.8 L5.5,3 L0,5.2 Z" fill="#111111"/></marker>
+  <marker id="arrL" markerWidth="6" markerHeight="6" refX="1" refY="3" orient="auto"><path d="M5.5,0.8 L0,3 L5.5,5.2 Z" fill="#111111"/></marker>
+</defs>
+<rect width="1680" height="1188" fill="#FFFFFF"/>
+<rect x="26" y="26" width="1628" height="1136" fill="none" stroke="#0A0A0A" stroke-width="2.2"/>
+<rect x="40" y="40" width="1600" height="1108" fill="none" stroke="#0A0A0A" stroke-width="1.0"/>
+<text x="90.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">1</text>
+<text x="90.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">1</text>
+<text x="190.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">2</text>
+<text x="190.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">2</text>
+<line x1="140.0" y1="26" x2="140.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="140.0" y1="1148" x2="140.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="290.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">3</text>
+<text x="290.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">3</text>
+<line x1="240.0" y1="26" x2="240.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="240.0" y1="1148" x2="240.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="390.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">4</text>
+<text x="390.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">4</text>
+<line x1="340.0" y1="26" x2="340.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="340.0" y1="1148" x2="340.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="490.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">5</text>
+<text x="490.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">5</text>
+<line x1="440.0" y1="26" x2="440.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="440.0" y1="1148" x2="440.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="590.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">6</text>
+<text x="590.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">6</text>
+<line x1="540.0" y1="26" x2="540.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="540.0" y1="1148" x2="540.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="690.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">7</text>
+<text x="690.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">7</text>
+<line x1="640.0" y1="26" x2="640.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="640.0" y1="1148" x2="640.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="790.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">8</text>
+<text x="790.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">8</text>
+<line x1="740.0" y1="26" x2="740.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="740.0" y1="1148" x2="740.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="890.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">9</text>
+<text x="890.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">9</text>
+<line x1="840.0" y1="26" x2="840.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="840.0" y1="1148" x2="840.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="990.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">10</text>
+<text x="990.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">10</text>
+<line x1="940.0" y1="26" x2="940.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="940.0" y1="1148" x2="940.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="1090.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">11</text>
+<text x="1090.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">11</text>
+<line x1="1040.0" y1="26" x2="1040.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1040.0" y1="1148" x2="1040.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="1190.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">12</text>
+<text x="1190.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">12</text>
+<line x1="1140.0" y1="26" x2="1140.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1140.0" y1="1148" x2="1140.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="1290.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">13</text>
+<text x="1290.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">13</text>
+<line x1="1240.0" y1="26" x2="1240.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1240.0" y1="1148" x2="1240.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="1390.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">14</text>
+<text x="1390.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">14</text>
+<line x1="1340.0" y1="26" x2="1340.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1340.0" y1="1148" x2="1340.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="1490.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">15</text>
+<text x="1490.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">15</text>
+<line x1="1440.0" y1="26" x2="1440.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1440.0" y1="1148" x2="1440.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="1590.0" y="36.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">16</text>
+<text x="1590.0" y="1158.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">16</text>
+<line x1="1540.0" y1="26" x2="1540.0" y2="40" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1540.0" y1="1148" x2="1540.0" y2="1162" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="85.6" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">A</text>
+<text x="1647" y="85.6" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">A</text>
+<text x="33" y="170.8" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">B</text>
+<text x="1647" y="170.8" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">B</text>
+<line x1="26" y1="125.2" x2="40" y2="125.2" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="125.2" x2="1654" y2="125.2" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="256.1" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">C</text>
+<text x="1647" y="256.1" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">C</text>
+<line x1="26" y1="210.5" x2="40" y2="210.5" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="210.5" x2="1654" y2="210.5" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="341.3" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">D</text>
+<text x="1647" y="341.3" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">D</text>
+<line x1="26" y1="295.7" x2="40" y2="295.7" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="295.7" x2="1654" y2="295.7" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="426.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">E</text>
+<text x="1647" y="426.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">E</text>
+<line x1="26" y1="380.9" x2="40" y2="380.9" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="380.9" x2="1654" y2="380.9" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="511.8" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">F</text>
+<text x="1647" y="511.8" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">F</text>
+<line x1="26" y1="466.2" x2="40" y2="466.2" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="466.2" x2="1654" y2="466.2" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="597.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">G</text>
+<text x="1647" y="597.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">G</text>
+<line x1="26" y1="551.4" x2="40" y2="551.4" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="551.4" x2="1654" y2="551.4" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="682.2" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">H</text>
+<text x="1647" y="682.2" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">H</text>
+<line x1="26" y1="636.6" x2="40" y2="636.6" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="636.6" x2="1654" y2="636.6" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="767.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">I</text>
+<text x="1647" y="767.5" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">I</text>
+<line x1="26" y1="721.8" x2="40" y2="721.8" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="721.8" x2="1654" y2="721.8" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="852.7" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">J</text>
+<text x="1647" y="852.7" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">J</text>
+<line x1="26" y1="807.1" x2="40" y2="807.1" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="807.1" x2="1654" y2="807.1" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="937.9" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">K</text>
+<text x="1647" y="937.9" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">K</text>
+<line x1="26" y1="892.3" x2="40" y2="892.3" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="892.3" x2="1654" y2="892.3" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="1023.2" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">L</text>
+<text x="1647" y="1023.2" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">L</text>
+<line x1="26" y1="977.5" x2="40" y2="977.5" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="977.5" x2="1654" y2="977.5" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="33" y="1108.4" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">M</text>
+<text x="1647" y="1108.4" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">M</text>
+<line x1="26" y1="1062.8" x2="40" y2="1062.8" stroke="#0A0A0A" stroke-width="0.6"/>
+<line x1="1640" y1="1062.8" x2="1654" y2="1062.8" stroke="#0A0A0A" stroke-width="0.6"/>
+<text x="56" y="66" font-family="sans-serif" font-size="18" font-weight="bold" fill="#0A0A0A">12-DOF EXO — PART FABRICATION SHEET 2: LEG FRAME &amp; TELESCOPING PARTS</text>
+<text x="56" y="82" font-family="sans-serif" font-size="10.0" fill="#444444">Thigh (ASM-300) &amp; Shank (ASM-400) Individual CNC / CFRP Fabrication Details · Coronal Neutral-Axis Drilling</text>
+<line x1="40" y1="92" x2="1640" y2="92" stroke="#0A0A0A" stroke-width="1.1"/>
+<rect x="52.0" y="102.0" width="517.3" height="376.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="52.0" y="102.0" width="517.3" height="32" fill="#EFEFEF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="60.0" y="116.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0A0A0A">THG-301 · Upper Hip Clevis Yoke (×2)</text>
+<text x="60.0" y="129.0" font-family="sans-serif" font-size="8.0" fill="#333333">Al 7075-T651  |  5-Axis CNC · Clear Hard Anod.</text>
+<text x="208.8" y="150.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">FRONT (BOSS + SOCKET)</text>
+<polygon points="158.7,269.1 258.9,269.1 249.2,351.8 168.4,351.8" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.4"/>
+<polygon points="182.4,300.4 235.2,300.4 226.9,337.8 190.7,337.8" fill="#F6F6F6" stroke="#222222" stroke-width="0.8"/>
+<rect x="164.3" y="347.8" width="89.1" height="20" rx="3" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
+<circle cx="208.8" cy="248.2" r="69.6" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/>
+<circle cx="208.8" cy="248.2" r="23.7" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.3"/>
+<circle cx="208.8" cy="248.2" r="50.1" fill="none" stroke="#444444" stroke-width="0.6" stroke-dasharray="8,3,2,3"/>
+<line x1="131.2" y1="248.2" x2="286.4" y2="248.2" stroke="#444444" stroke-width="0.55" stroke-dasharray="10,3,2,3"/>
+<line x1="208.8" y1="170.6" x2="208.8" y2="325.8" stroke="#444444" stroke-width="0.55" stroke-dasharray="10,3,2,3"/>
+<circle cx="258.9" cy="248.2" r="3.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="258.9" cy="248.2" r="4.6" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="233.9" cy="291.6" r="3.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="233.9" cy="291.6" r="4.6" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="183.7" cy="291.6" r="3.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="183.7" cy="291.6" r="4.6" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="158.7" cy="248.2" r="3.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="158.7" cy="248.2" r="4.6" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="183.7" cy="204.8" r="3.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="183.7" cy="204.8" r="4.6" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="233.9" cy="204.8" r="3.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="233.9" cy="204.8" r="4.6" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="208.8" cy="287.2" r="2.4" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="1.1"/>
+<line x1="204.4" y1="287.2" x2="213.2" y2="287.2" stroke="#222222" stroke-width="0.45"/>
+<line x1="208.8" y1="282.8" x2="208.8" y2="291.6" stroke="#222222" stroke-width="0.45"/>
+<circle cx="208.8" cy="209.2" r="2.4" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="1.1"/>
+<line x1="204.4" y1="209.2" x2="213.2" y2="209.2" stroke="#222222" stroke-width="0.45"/>
+<line x1="208.8" y1="204.8" x2="208.8" y2="213.6" stroke="#222222" stroke-width="0.45"/>
+<line x1="139.2" y1="178.6" x2="117.2" y2="178.6" stroke="#222222" stroke-width="0.55"/>
+<line x1="164.3" y1="367.8" x2="117.2" y2="367.8" stroke="#222222" stroke-width="0.55"/>
+<line x1="121.2" y1="178.6" x2="121.2" y2="367.8" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<g transform="translate(118.2,273.2) rotate(-90)">
+<rect x="-20.5" y="-6.0" width="41.0" height="10.0" fill="#FFFFFF"/>
+<text x="0" y="2.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="600" fill="#111111">86.0 mm</text>
+</g>
+<line x1="164.3" y1="367.8" x2="164.3" y2="384.8" stroke="#222222" stroke-width="0.55"/>
+<line x1="253.3" y1="367.8" x2="253.3" y2="384.8" stroke="#222222" stroke-width="0.55"/>
+<line x1="164.3" y1="380.8" x2="253.3" y2="380.8" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="179.8" y="374.3" width="58.0" height="10.5" fill="#FFFFFF"/>
+<text x="208.8" y="382.6" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">40×32 sock</text>
+<text x="432.9" y="150.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">SIDE SECTION A–A</text>
+<rect x="418.9" y="178.6" width="18" height="139.2" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.4"/>
+<line x1="418.9" y1="183.6" x2="423.9" y2="178.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="188.6" x2="428.9" y2="178.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="193.6" x2="433.9" y2="178.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="198.6" x2="436.9" y2="180.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="203.6" x2="436.9" y2="185.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="208.6" x2="436.9" y2="190.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="213.6" x2="436.9" y2="195.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="218.6" x2="436.9" y2="200.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="223.6" x2="436.9" y2="205.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="423.7" y1="223.8" x2="436.9" y2="210.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="428.7" y1="223.8" x2="436.9" y2="215.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="433.7" y1="223.8" x2="436.9" y2="220.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="277.6" x2="423.9" y2="272.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="282.6" x2="428.9" y2="272.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="287.6" x2="433.9" y2="272.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="292.6" x2="436.9" y2="274.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="297.6" x2="436.9" y2="279.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="302.6" x2="436.9" y2="284.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="307.6" x2="436.9" y2="289.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="312.6" x2="436.9" y2="294.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="317.6" x2="436.9" y2="299.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="423.7" y1="317.8" x2="436.9" y2="304.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="428.7" y1="317.8" x2="436.9" y2="309.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="433.7" y1="317.8" x2="436.9" y2="314.6" stroke="#555555" stroke-width="0.55"/>
+<rect x="418.9" y="317.8" width="14" height="30" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<line x1="418.9" y1="322.8" x2="423.9" y2="317.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="327.8" x2="428.9" y2="317.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="332.8" x2="432.9" y2="318.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="337.8" x2="432.9" y2="323.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="342.8" x2="432.9" y2="328.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="347.8" x2="432.9" y2="333.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="423.9" y1="347.8" x2="432.9" y2="338.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="428.9" y1="347.8" x2="432.9" y2="343.8" stroke="#555555" stroke-width="0.55"/>
+<rect x="410.9" y="347.8" width="32" height="20" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.4"/>
+<rect x="416.9" y="350.8" width="20" height="17" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<line x1="410.9" y1="351.8" x2="414.9" y2="347.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="410.9" y1="355.8" x2="416.9" y2="349.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="410.9" y1="359.8" x2="416.9" y2="353.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="410.9" y1="363.8" x2="416.9" y2="357.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="410.9" y1="367.8" x2="416.9" y2="361.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="414.9" y1="367.8" x2="416.9" y2="365.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="436.9" y1="351.8" x2="440.9" y2="347.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="436.9" y1="355.8" x2="442.9" y2="349.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="436.9" y1="359.8" x2="442.9" y2="353.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="436.9" y1="363.8" x2="442.9" y2="357.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="436.9" y1="367.8" x2="442.9" y2="361.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="440.9" y1="367.8" x2="442.9" y2="365.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="418.9" y1="178.6" x2="418.9" y2="164.6" stroke="#222222" stroke-width="0.55"/>
+<line x1="436.9" y1="178.6" x2="436.9" y2="164.6" stroke="#222222" stroke-width="0.55"/>
+<line x1="418.9" y1="168.6" x2="436.9" y2="168.6" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="406.7" y="162.1" width="42.4" height="10.5" fill="#FFFFFF"/>
+<text x="427.9" y="170.4" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">10.0 mm</text>
+<text x="66.0" y="422.0" font-family="sans-serif" font-size="7.5" fill="#222222">PCD Ø52 (6×M5) · 2×Ø4 H7 dowel · G10 bond seat</text>
+<rect x="52.0" y="432.0" width="517.3" height="46" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="0.8"/>
+<g font-family="sans-serif" font-size="8.0" fill="#111111"><rect x="60.0" y="438.0" width="70.0" height="14" fill="#FFFFFF" stroke="#111111" stroke-width="0.8"/><line x1="78.0" y1="438.0" x2="78.0" y2="452.0" stroke="#111111" stroke-width="0.7"/><text x="69.0" y="448.0" text-anchor="middle" font-weight="bold">⊥</text><text x="96.0" y="448.0" text-anchor="middle">0.025</text><line x1="114.0" y1="438.0" x2="114.0" y2="452.0" stroke="#111111" stroke-width="0.7"/><text x="122.0" y="448.0" text-anchor="middle" font-weight="bold">A</text></g>
+<text x="148.0" y="448.0" font-family="sans-serif" font-size="8.0" font-weight="bold" fill="#111111">Ra 1.6 / Bore Ra 0.8</text>
+<text x="60.0" y="468.0" font-family="sans-serif" font-size="7.8" fill="#222222">6× Ø5.5 thru PCD Ø52 · 2× Ø4 H7 dowels · 36.2×28.2 socket ↧16 mm</text>
+<rect x="581.3" y="102.0" width="517.3" height="376.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="581.3" y="102.0" width="517.3" height="32" fill="#EFEFEF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="589.3" y="116.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0A0A0A">THG-302 · Lower Knee Clevis + ICR Rail Seat</text>
+<text x="589.3" y="129.0" font-family="sans-serif" font-size="8.0" fill="#333333">Al 7075-T651  |  5-Axis CNC · Clear Hard Anod.</text>
+<text x="738.1" y="150.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">FRONT (BOSS + SOCKET)</text>
+<polygon points="688.0,269.1 788.2,269.1 778.5,351.8 697.8,351.8" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.4"/>
+<polygon points="711.7,300.4 764.6,300.4 756.2,337.8 720.0,337.8" fill="#F6F6F6" stroke="#222222" stroke-width="0.8"/>
+<rect x="693.6" y="347.8" width="89.1" height="20" rx="3" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
+<circle cx="738.1" cy="248.2" r="69.6" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/>
+<circle cx="738.1" cy="248.2" r="23.7" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.3"/>
+<circle cx="738.1" cy="248.2" r="50.1" fill="none" stroke="#444444" stroke-width="0.6" stroke-dasharray="8,3,2,3"/>
+<line x1="660.5" y1="248.2" x2="815.7" y2="248.2" stroke="#444444" stroke-width="0.55" stroke-dasharray="10,3,2,3"/>
+<line x1="738.1" y1="170.6" x2="738.1" y2="325.8" stroke="#444444" stroke-width="0.55" stroke-dasharray="10,3,2,3"/>
+<circle cx="788.2" cy="248.2" r="3.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="788.2" cy="248.2" r="4.6" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="763.2" cy="291.6" r="3.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="763.2" cy="291.6" r="4.6" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="713.1" cy="291.6" r="3.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="713.1" cy="291.6" r="4.6" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="688.0" cy="248.2" r="3.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="688.0" cy="248.2" r="4.6" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="713.1" cy="204.8" r="3.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="713.1" cy="204.8" r="4.6" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="763.2" cy="204.8" r="3.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="763.2" cy="204.8" r="4.6" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="738.1" cy="287.2" r="2.4" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="1.1"/>
+<line x1="733.7" y1="287.2" x2="742.5" y2="287.2" stroke="#222222" stroke-width="0.45"/>
+<line x1="738.1" y1="282.8" x2="738.1" y2="291.6" stroke="#222222" stroke-width="0.45"/>
+<circle cx="738.1" cy="209.2" r="2.4" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="1.1"/>
+<line x1="733.7" y1="209.2" x2="742.5" y2="209.2" stroke="#222222" stroke-width="0.45"/>
+<line x1="738.1" y1="204.8" x2="738.1" y2="213.6" stroke="#222222" stroke-width="0.45"/>
+<line x1="668.5" y1="178.6" x2="646.5" y2="178.6" stroke="#222222" stroke-width="0.55"/>
+<line x1="693.6" y1="367.8" x2="646.5" y2="367.8" stroke="#222222" stroke-width="0.55"/>
+<line x1="650.5" y1="178.6" x2="650.5" y2="367.8" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<g transform="translate(647.5,273.2) rotate(-90)">
+<rect x="-20.5" y="-6.0" width="41.0" height="10.0" fill="#FFFFFF"/>
+<text x="0" y="2.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="600" fill="#111111">92.0 mm</text>
+</g>
+<line x1="693.6" y1="367.8" x2="693.6" y2="384.8" stroke="#222222" stroke-width="0.55"/>
+<line x1="782.7" y1="367.8" x2="782.7" y2="384.8" stroke="#222222" stroke-width="0.55"/>
+<line x1="693.6" y1="380.8" x2="782.7" y2="380.8" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="716.9" y="374.3" width="42.4" height="10.5" fill="#FFFFFF"/>
+<text x="738.1" y="382.6" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">±15 ICR</text>
+<text x="962.2" y="150.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">SIDE SECTION A–A</text>
+<rect x="948.2" y="178.6" width="18" height="139.2" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.4"/>
+<line x1="948.2" y1="183.6" x2="953.2" y2="178.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="188.6" x2="958.2" y2="178.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="193.6" x2="963.2" y2="178.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="198.6" x2="966.2" y2="180.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="203.6" x2="966.2" y2="185.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="208.6" x2="966.2" y2="190.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="213.6" x2="966.2" y2="195.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="218.6" x2="966.2" y2="200.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="223.6" x2="966.2" y2="205.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="953.0" y1="223.8" x2="966.2" y2="210.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="958.0" y1="223.8" x2="966.2" y2="215.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="963.0" y1="223.8" x2="966.2" y2="220.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="277.6" x2="953.2" y2="272.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="282.6" x2="958.2" y2="272.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="287.6" x2="963.2" y2="272.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="292.6" x2="966.2" y2="274.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="297.6" x2="966.2" y2="279.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="302.6" x2="966.2" y2="284.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="307.6" x2="966.2" y2="289.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="312.6" x2="966.2" y2="294.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="317.6" x2="966.2" y2="299.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="953.0" y1="317.8" x2="966.2" y2="304.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="958.0" y1="317.8" x2="966.2" y2="309.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="963.0" y1="317.8" x2="966.2" y2="314.6" stroke="#555555" stroke-width="0.55"/>
+<rect x="948.2" y="317.8" width="14" height="30" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<line x1="948.2" y1="322.8" x2="953.2" y2="317.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="327.8" x2="958.2" y2="317.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="332.8" x2="962.2" y2="318.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="337.8" x2="962.2" y2="323.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="342.8" x2="962.2" y2="328.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="347.8" x2="962.2" y2="333.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="953.2" y1="347.8" x2="962.2" y2="338.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="958.2" y1="347.8" x2="962.2" y2="343.8" stroke="#555555" stroke-width="0.55"/>
+<rect x="940.2" y="347.8" width="32" height="20" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.4"/>
+<rect x="946.2" y="350.8" width="20" height="17" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<line x1="940.2" y1="351.8" x2="944.2" y2="347.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="940.2" y1="355.8" x2="946.2" y2="349.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="940.2" y1="359.8" x2="946.2" y2="353.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="940.2" y1="363.8" x2="946.2" y2="357.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="940.2" y1="367.8" x2="946.2" y2="361.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="944.2" y1="367.8" x2="946.2" y2="365.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="966.2" y1="351.8" x2="970.2" y2="347.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="966.2" y1="355.8" x2="972.2" y2="349.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="966.2" y1="359.8" x2="972.2" y2="353.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="966.2" y1="363.8" x2="972.2" y2="357.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="966.2" y1="367.8" x2="972.2" y2="361.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="970.2" y1="367.8" x2="972.2" y2="365.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="948.2" y1="178.6" x2="948.2" y2="164.6" stroke="#222222" stroke-width="0.55"/>
+<line x1="966.2" y1="178.6" x2="966.2" y2="164.6" stroke="#222222" stroke-width="0.55"/>
+<line x1="948.2" y1="168.6" x2="966.2" y2="168.6" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="936.0" y="162.1" width="42.4" height="10.5" fill="#FFFFFF"/>
+<text x="957.2" y="170.4" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">12.0 mm</text>
+<text x="595.3" y="422.0" font-family="sans-serif" font-size="7.5" fill="#222222">PCD Ø68 (6×M4) · MGN12H seat · reduces cuff shear −36%</text>
+<rect x="581.3" y="432.0" width="517.3" height="46" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="0.8"/>
+<g font-family="sans-serif" font-size="8.0" fill="#111111"><rect x="589.3" y="438.0" width="70.0" height="14" fill="#FFFFFF" stroke="#111111" stroke-width="0.8"/><line x1="607.3" y1="438.0" x2="607.3" y2="452.0" stroke="#111111" stroke-width="0.7"/><text x="598.3" y="448.0" text-anchor="middle" font-weight="bold">□</text><text x="625.3" y="448.0" text-anchor="middle">0.020</text><line x1="643.3" y1="438.0" x2="643.3" y2="452.0" stroke="#111111" stroke-width="0.7"/><text x="651.3" y="448.0" text-anchor="middle" font-weight="bold">A</text></g>
+<text x="677.3" y="448.0" font-family="sans-serif" font-size="8.0" font-weight="bold" fill="#111111">Ra 0.8 ICR pocket</text>
+<text x="589.3" y="468.0" font-family="sans-serif" font-size="7.8" fill="#222222">6× M4-6H ↧10 PCD Ø68 · MGN12H ±15 mm ICR rail pocket · 2× Ø3 H7 dowels</text>
+<rect x="1110.7" y="102.0" width="517.3" height="376.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="1110.7" y="102.0" width="517.3" height="32" fill="#EFEFEF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="1118.7" y="116.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0A0A0A">THG-304 · Aero-Oval CFRP T700 Thigh Strut</text>
+<text x="1118.7" y="129.0" font-family="sans-serif" font-size="8.0" fill="#333333">Toray T700 3K  |  Bladder Mold · 3.2 mm wall</text>
+<text x="1295.5" y="150.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold" fill="#222222">PLAN / ELEVATION VIEW</text>
+<rect x="1142.7" y="227.9" width="305.6" height="110.2" rx="8" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/>
+<circle cx="1161.7" cy="283.0" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.05"/>
+<line x1="1155.7" y1="283.0" x2="1167.7" y2="283.0" stroke="#444444" stroke-width="0.4"/>
+<line x1="1161.7" y1="277.0" x2="1161.7" y2="289.0" stroke="#444444" stroke-width="0.4"/>
+<line x1="1134.7" y1="283.0" x2="1456.3" y2="283.0" stroke="#444444" stroke-width="0.55" stroke-dasharray="10,3,2,3"/>
+<line x1="1142.7" y1="338.1" x2="1142.7" y2="364.1" stroke="#222222" stroke-width="0.55"/>
+<line x1="1448.3" y1="338.1" x2="1448.3" y2="364.1" stroke="#222222" stroke-width="0.55"/>
+<line x1="1142.7" y1="360.1" x2="1448.3" y2="360.1" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="1266.5" y="353.6" width="58.0" height="10.5" fill="#FFFFFF"/>
+<text x="1295.5" y="361.9" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">166.0 ±0.2</text>
+<line x1="1142.7" y1="227.9" x2="1124.7" y2="227.9" stroke="#222222" stroke-width="0.55"/>
+<line x1="1142.7" y1="338.1" x2="1124.7" y2="338.1" stroke="#222222" stroke-width="0.55"/>
+<line x1="1128.7" y1="227.9" x2="1128.7" y2="338.1" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<g transform="translate(1125.7,283.0) rotate(-90)">
+<rect x="-15.5" y="-6.0" width="31.0" height="10.0" fill="#FFFFFF"/>
+<text x="0" y="2.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="600" fill="#111111">36×28</text>
+</g>
+<text x="1522.1" y="150.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold" fill="#222222">SECTION A–A</text>
+<rect x="1499.1" y="232.3" width="46.0" height="101.4" rx="14" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
+<rect x="1506.1" y="239.3" width="32.0" height="87.4" rx="8" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<rect x="1515.1" y="232.3" width="14" height="4.5" fill="#EEEEEE" stroke="#0A0A0A" stroke-width="0.8"/>
+<line x1="1501.1" y1="248.3" x2="1505.1" y2="244.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1501.1" y1="252.3" x2="1506.1" y2="247.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1501.1" y1="256.3" x2="1506.1" y2="251.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1501.1" y1="260.3" x2="1506.1" y2="255.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1501.1" y1="264.3" x2="1506.1" y2="259.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1501.1" y1="268.3" x2="1506.1" y2="263.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1501.1" y1="272.3" x2="1506.1" y2="267.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1501.1" y1="276.3" x2="1506.1" y2="271.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1501.1" y1="280.3" x2="1506.1" y2="275.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1501.1" y1="284.3" x2="1506.1" y2="279.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1501.1" y1="288.3" x2="1506.1" y2="283.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1501.1" y1="292.3" x2="1506.1" y2="287.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1501.1" y1="296.3" x2="1506.1" y2="291.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1501.1" y1="300.3" x2="1506.1" y2="295.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1501.1" y1="304.3" x2="1506.1" y2="299.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1501.1" y1="308.3" x2="1506.1" y2="303.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1501.1" y1="312.3" x2="1506.1" y2="307.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1501.1" y1="316.3" x2="1506.1" y2="311.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1501.1" y1="320.3" x2="1506.1" y2="315.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1503.7" y1="321.7" x2="1506.1" y2="319.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1538.1" y1="248.3" x2="1542.1" y2="244.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1538.1" y1="252.3" x2="1543.1" y2="247.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1538.1" y1="256.3" x2="1543.1" y2="251.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1538.1" y1="260.3" x2="1543.1" y2="255.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1538.1" y1="264.3" x2="1543.1" y2="259.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1538.1" y1="268.3" x2="1543.1" y2="263.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1538.1" y1="272.3" x2="1543.1" y2="267.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1538.1" y1="276.3" x2="1543.1" y2="271.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1538.1" y1="280.3" x2="1543.1" y2="275.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1538.1" y1="284.3" x2="1543.1" y2="279.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1538.1" y1="288.3" x2="1543.1" y2="283.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1538.1" y1="292.3" x2="1543.1" y2="287.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1538.1" y1="296.3" x2="1543.1" y2="291.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1538.1" y1="300.3" x2="1543.1" y2="295.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1538.1" y1="304.3" x2="1543.1" y2="299.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1538.1" y1="308.3" x2="1543.1" y2="303.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1538.1" y1="312.3" x2="1543.1" y2="307.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1538.1" y1="316.3" x2="1543.1" y2="311.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1538.1" y1="320.3" x2="1543.1" y2="315.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1540.7" y1="321.7" x2="1543.1" y2="319.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="1499.1" y1="333.7" x2="1499.1" y2="359.7" stroke="#222222" stroke-width="0.55"/>
+<line x1="1545.1" y1="333.7" x2="1545.1" y2="359.7" stroke="#222222" stroke-width="0.55"/>
+<line x1="1499.1" y1="355.7" x2="1545.1" y2="355.7" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="1498.3" y="349.2" width="47.6" height="10.5" fill="#FFFFFF"/>
+<text x="1522.1" y="357.5" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">3.2 wall</text>
+<text x="1124.7" y="422.0" font-family="sans-serif" font-size="7.6" fill="#222222">Coronal neutral-axis Y-bored Ø6.05 detent · Wrap 0.5 mm G10 sleeve!</text>
+<rect x="1110.7" y="432.0" width="517.3" height="46" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="0.8"/>
+<g font-family="sans-serif" font-size="8.0" fill="#111111"><rect x="1118.7" y="438.0" width="68.0" height="14" fill="#FFFFFF" stroke="#111111" stroke-width="0.8"/><line x1="1136.7" y1="438.0" x2="1136.7" y2="452.0" stroke="#111111" stroke-width="0.7"/><text x="1127.7" y="448.0" text-anchor="middle" font-weight="bold">∥</text><text x="1153.7" y="448.0" text-anchor="middle">0.10</text><line x1="1170.7" y1="438.0" x2="1170.7" y2="452.0" stroke="#111111" stroke-width="0.7"/><text x="1178.7" y="448.0" text-anchor="middle" font-weight="bold">A</text></g>
+<text x="1206.7" y="448.0" font-family="sans-serif" font-size="8.0" font-weight="bold" fill="#111111">Matte UV Clear</text>
+<text x="1118.7" y="468.0" font-family="sans-serif" font-size="7.8" fill="#222222">36×28×3.2 mm wall · 8×1.4 mm cable raceway · Y-axis neutral detent bore!</text>
+<rect x="52.0" y="490.0" width="517.3" height="376.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="52.0" y="490.0" width="517.3" height="32" fill="#EFEFEF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="60.0" y="504.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0A0A0A">THG-305 · Keyed Inner Thigh Slider (×2)</text>
+<text x="60.0" y="517.0" font-family="sans-serif" font-size="8.0" fill="#333333">Al 7075-T651  |  CNC Mill · Hard Anod. + Laser</text>
+<text x="236.8" y="538.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold" fill="#222222">PLAN / ELEVATION VIEW</text>
+<rect x="84.0" y="615.9" width="305.6" height="110.2" rx="8" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/>
+<circle cx="103.0" cy="671.0" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.05"/>
+<line x1="97.0" y1="671.0" x2="109.0" y2="671.0" stroke="#444444" stroke-width="0.4"/>
+<line x1="103.0" y1="665.0" x2="103.0" y2="677.0" stroke="#444444" stroke-width="0.4"/>
+<circle cx="132.7" cy="671.0" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.05"/>
+<line x1="126.7" y1="671.0" x2="138.7" y2="671.0" stroke="#444444" stroke-width="0.4"/>
+<line x1="132.7" y1="665.0" x2="132.7" y2="677.0" stroke="#444444" stroke-width="0.4"/>
+<circle cx="162.5" cy="671.0" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.05"/>
+<line x1="156.5" y1="671.0" x2="168.5" y2="671.0" stroke="#444444" stroke-width="0.4"/>
+<line x1="162.5" y1="665.0" x2="162.5" y2="677.0" stroke="#444444" stroke-width="0.4"/>
+<circle cx="192.2" cy="671.0" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.05"/>
+<line x1="186.2" y1="671.0" x2="198.2" y2="671.0" stroke="#444444" stroke-width="0.4"/>
+<line x1="192.2" y1="665.0" x2="192.2" y2="677.0" stroke="#444444" stroke-width="0.4"/>
+<circle cx="221.9" cy="671.0" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.05"/>
+<line x1="215.9" y1="671.0" x2="227.9" y2="671.0" stroke="#444444" stroke-width="0.4"/>
+<line x1="221.9" y1="665.0" x2="221.9" y2="677.0" stroke="#444444" stroke-width="0.4"/>
+<circle cx="251.7" cy="671.0" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.05"/>
+<line x1="245.7" y1="671.0" x2="257.7" y2="671.0" stroke="#444444" stroke-width="0.4"/>
+<line x1="251.7" y1="665.0" x2="251.7" y2="677.0" stroke="#444444" stroke-width="0.4"/>
+<circle cx="281.4" cy="671.0" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.05"/>
+<line x1="275.4" y1="671.0" x2="287.4" y2="671.0" stroke="#444444" stroke-width="0.4"/>
+<line x1="281.4" y1="665.0" x2="281.4" y2="677.0" stroke="#444444" stroke-width="0.4"/>
+<circle cx="311.1" cy="671.0" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.05"/>
+<line x1="305.1" y1="671.0" x2="317.1" y2="671.0" stroke="#444444" stroke-width="0.4"/>
+<line x1="311.1" y1="665.0" x2="311.1" y2="677.0" stroke="#444444" stroke-width="0.4"/>
+<circle cx="340.9" cy="671.0" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.05"/>
+<line x1="334.9" y1="671.0" x2="346.9" y2="671.0" stroke="#444444" stroke-width="0.4"/>
+<line x1="340.9" y1="665.0" x2="340.9" y2="677.0" stroke="#444444" stroke-width="0.4"/>
+<circle cx="370.6" cy="671.0" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.05"/>
+<line x1="364.6" y1="671.0" x2="376.6" y2="671.0" stroke="#444444" stroke-width="0.4"/>
+<line x1="370.6" y1="665.0" x2="370.6" y2="677.0" stroke="#444444" stroke-width="0.4"/>
+<line x1="76.0" y1="671.0" x2="397.6" y2="671.0" stroke="#444444" stroke-width="0.55" stroke-dasharray="10,3,2,3"/>
+<line x1="84.0" y1="726.1" x2="84.0" y2="752.1" stroke="#222222" stroke-width="0.55"/>
+<line x1="389.6" y1="726.1" x2="389.6" y2="752.1" stroke="#222222" stroke-width="0.55"/>
+<line x1="84.0" y1="748.1" x2="389.6" y2="748.1" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="205.2" y="741.6" width="63.2" height="10.5" fill="#FFFFFF"/>
+<text x="236.8" y="749.9" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">240.0 ±0.05</text>
+<line x1="84.0" y1="615.9" x2="66.0" y2="615.9" stroke="#222222" stroke-width="0.55"/>
+<line x1="84.0" y1="726.1" x2="66.0" y2="726.1" stroke="#222222" stroke-width="0.55"/>
+<line x1="70.0" y1="615.9" x2="70.0" y2="726.1" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<g transform="translate(67.0,671.0) rotate(-90)">
+<rect x="-20.5" y="-6.0" width="41.0" height="10.0" fill="#FFFFFF"/>
+<text x="0" y="2.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="600" fill="#111111">28.6 g6</text>
+</g>
+<line x1="160.4" y1="615.9" x2="160.4" y2="605.9" stroke="#0A0A0A" stroke-width="0.8"/>
+<polygon points="156.4,615.9 164.4,615.9 160.4,611.9" fill="#0A0A0A"/>
+<rect x="153.4" y="593.9" width="14" height="12" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.8"/>
+<text x="160.4" y="602.9" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">A</text>
+<text x="463.5" y="538.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold" fill="#222222">SECTION A–A</text>
+<rect x="440.5" y="620.3" width="46.0" height="101.4" rx="14" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
+<rect x="447.5" y="627.3" width="32.0" height="87.4" rx="8" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<rect x="456.5" y="620.3" width="14" height="4.5" fill="#EEEEEE" stroke="#0A0A0A" stroke-width="0.8"/>
+<line x1="442.5" y1="636.3" x2="446.5" y2="632.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="442.5" y1="640.3" x2="447.5" y2="635.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="442.5" y1="644.3" x2="447.5" y2="639.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="442.5" y1="648.3" x2="447.5" y2="643.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="442.5" y1="652.3" x2="447.5" y2="647.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="442.5" y1="656.3" x2="447.5" y2="651.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="442.5" y1="660.3" x2="447.5" y2="655.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="442.5" y1="664.3" x2="447.5" y2="659.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="442.5" y1="668.3" x2="447.5" y2="663.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="442.5" y1="672.3" x2="447.5" y2="667.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="442.5" y1="676.3" x2="447.5" y2="671.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="442.5" y1="680.3" x2="447.5" y2="675.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="442.5" y1="684.3" x2="447.5" y2="679.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="442.5" y1="688.3" x2="447.5" y2="683.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="442.5" y1="692.3" x2="447.5" y2="687.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="442.5" y1="696.3" x2="447.5" y2="691.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="442.5" y1="700.3" x2="447.5" y2="695.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="442.5" y1="704.3" x2="447.5" y2="699.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="442.5" y1="708.3" x2="447.5" y2="703.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="445.1" y1="709.7" x2="447.5" y2="707.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="479.5" y1="636.3" x2="483.5" y2="632.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="479.5" y1="640.3" x2="484.5" y2="635.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="479.5" y1="644.3" x2="484.5" y2="639.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="479.5" y1="648.3" x2="484.5" y2="643.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="479.5" y1="652.3" x2="484.5" y2="647.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="479.5" y1="656.3" x2="484.5" y2="651.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="479.5" y1="660.3" x2="484.5" y2="655.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="479.5" y1="664.3" x2="484.5" y2="659.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="479.5" y1="668.3" x2="484.5" y2="663.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="479.5" y1="672.3" x2="484.5" y2="667.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="479.5" y1="676.3" x2="484.5" y2="671.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="479.5" y1="680.3" x2="484.5" y2="675.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="479.5" y1="684.3" x2="484.5" y2="679.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="479.5" y1="688.3" x2="484.5" y2="683.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="479.5" y1="692.3" x2="484.5" y2="687.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="479.5" y1="696.3" x2="484.5" y2="691.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="479.5" y1="700.3" x2="484.5" y2="695.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="479.5" y1="704.3" x2="484.5" y2="699.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="479.5" y1="708.3" x2="484.5" y2="703.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="482.1" y1="709.7" x2="484.5" y2="707.3" stroke="#555555" stroke-width="0.55"/>
+<line x1="440.5" y1="721.7" x2="440.5" y2="747.7" stroke="#222222" stroke-width="0.55"/>
+<line x1="486.5" y1="721.7" x2="486.5" y2="747.7" stroke="#222222" stroke-width="0.55"/>
+<line x1="440.5" y1="743.7" x2="486.5" y2="743.7" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="442.3" y="737.2" width="42.4" height="10.5" fill="#FFFFFF"/>
+<text x="463.5" y="745.5" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">20.6 mm</text>
+<text x="66.0" y="810.0" font-family="sans-serif" font-size="7.6" fill="#222222">10× Ø6.05 H7 @10.0 ±0.03 · Laser depth marks · Key flat anti-rot.</text>
+<rect x="52.0" y="820.0" width="517.3" height="46" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="0.8"/>
+<g font-family="sans-serif" font-size="8.0" fill="#111111"><rect x="60.0" y="826.0" width="70.0" height="14" fill="#FFFFFF" stroke="#111111" stroke-width="0.8"/><line x1="78.0" y1="826.0" x2="78.0" y2="840.0" stroke="#111111" stroke-width="0.7"/><text x="69.0" y="836.0" text-anchor="middle" font-weight="bold">∥</text><text x="96.0" y="836.0" text-anchor="middle">0.025</text><line x1="114.0" y1="826.0" x2="114.0" y2="840.0" stroke="#111111" stroke-width="0.7"/><text x="122.0" y="836.0" text-anchor="middle" font-weight="bold">A</text></g>
+<text x="148.0" y="836.0" font-family="sans-serif" font-size="8.0" font-weight="bold" fill="#111111">Ra 0.8 sliding OD</text>
+<text x="60.0" y="856.0" font-family="sans-serif" font-size="7.8" fill="#222222">28.6×20.6 oval H7/g6 · 10× Ø6.05 H7 @10 mm pitch · 360–480 mm scale</text>
+<rect x="581.3" y="490.0" width="517.3" height="376.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="581.3" y="490.0" width="517.3" height="32" fill="#EFEFEF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="589.3" y="504.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0A0A0A">THG-307 · Split-Clamp Locking Collar (×2)</text>
+<text x="589.3" y="517.0" font-family="sans-serif" font-size="8.0" fill="#333333">Al 6061-T6  |  CNC + Slit Saw · Teal Anod.</text>
+<text x="738.1" y="538.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">CLAMP END VIEW</text>
+<rect x="690.1" y="632.1" width="96.0" height="72.0" rx="36.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/>
+<rect x="722.1" y="614.1" width="32" height="22" rx="3" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.4"/>
+<rect x="735.9" y="613.1" width="4.4" height="32" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.9"/>
+<rect x="701.1" y="643.1" width="74.0" height="50.0" rx="25.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<line x1="714.1" y1="623.1" x2="762.1" y2="623.1" stroke="#222222" stroke-width="0.8" stroke-dasharray="6,2"/>
+<line x1="680.1" y1="668.1" x2="796.1" y2="668.1" stroke="#444444" stroke-width="0.55" stroke-dasharray="10,3,2,3"/>
+<line x1="738.1" y1="622.1" x2="738.1" y2="714.1" stroke="#444444" stroke-width="0.55" stroke-dasharray="10,3,2,3"/>
+<line x1="690.1" y1="668.1" x2="690.1" y2="728.1" stroke="#222222" stroke-width="0.55"/>
+<line x1="786.1" y1="668.1" x2="786.1" y2="728.1" stroke="#222222" stroke-width="0.55"/>
+<line x1="690.1" y1="724.1" x2="786.1" y2="724.1" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="716.9" y="717.6" width="42.4" height="10.5" fill="#FFFFFF"/>
+<text x="738.1" y="725.9" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">44.0 mm</text>
+<text x="764.1" y="626.1" font-family="sans-serif" font-size="7.3">2.0 slit</text>
+<text x="962.2" y="538.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">SIDE / SECTION A–A</text>
+<rect x="936.2" y="632.1" width="52.0" height="72.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
+<line x1="936.2" y1="637.1" x2="941.2" y2="632.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="936.2" y1="642.1" x2="946.2" y2="632.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="940.2" y1="643.1" x2="951.2" y2="632.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="945.2" y1="643.1" x2="956.2" y2="632.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="950.2" y1="643.1" x2="961.2" y2="632.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="955.2" y1="643.1" x2="966.2" y2="632.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="960.2" y1="643.1" x2="971.2" y2="632.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="965.2" y1="643.1" x2="976.2" y2="632.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="970.2" y1="643.1" x2="981.2" y2="632.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="975.2" y1="643.1" x2="986.2" y2="632.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="980.2" y1="643.1" x2="988.2" y2="635.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="985.2" y1="643.1" x2="988.2" y2="640.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="936.2" y1="698.1" x2="941.2" y2="693.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="936.2" y1="703.1" x2="946.2" y2="693.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="940.2" y1="704.1" x2="951.2" y2="693.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="945.2" y1="704.1" x2="956.2" y2="693.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="950.2" y1="704.1" x2="961.2" y2="693.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="955.2" y1="704.1" x2="966.2" y2="693.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="960.2" y1="704.1" x2="971.2" y2="693.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="965.2" y1="704.1" x2="976.2" y2="693.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="970.2" y1="704.1" x2="981.2" y2="693.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="975.2" y1="704.1" x2="986.2" y2="693.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="980.2" y1="704.1" x2="988.2" y2="696.1" stroke="#555555" stroke-width="0.55"/>
+<line x1="985.2" y1="704.1" x2="988.2" y2="701.1" stroke="#555555" stroke-width="0.55"/>
+<rect x="936.2" y="614.1" width="52.0" height="18" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<circle cx="950.2" cy="623.1" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<circle cx="974.2" cy="623.1" r="4.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<rect x="953.2" y="704.1" width="18" height="14" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<line x1="936.2" y1="704.1" x2="936.2" y2="732.1" stroke="#222222" stroke-width="0.55"/>
+<line x1="988.2" y1="704.1" x2="988.2" y2="732.1" stroke="#222222" stroke-width="0.55"/>
+<line x1="936.2" y1="728.1" x2="988.2" y2="728.1" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="941.0" y="721.6" width="42.4" height="10.5" fill="#FFFFFF"/>
+<text x="962.2" y="729.9" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">28.0 mm</text>
+<text x="595.3" y="810.0" font-family="sans-serif" font-size="7.5" fill="#222222">36.2×28.2 H7 · 2×M5 Gr12.9 + Loctite 243 · Detent Boss Ø6 H7</text>
+<rect x="581.3" y="820.0" width="517.3" height="46" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="0.8"/>
+<g font-family="sans-serif" font-size="8.0" fill="#111111"><rect x="589.3" y="826.0" width="68.0" height="14" fill="#FFFFFF" stroke="#111111" stroke-width="0.8"/><line x1="607.3" y1="826.0" x2="607.3" y2="840.0" stroke="#111111" stroke-width="0.7"/><text x="598.3" y="836.0" text-anchor="middle" font-weight="bold">⊥</text><text x="624.3" y="836.0" text-anchor="middle">0.03</text><line x1="641.3" y1="826.0" x2="641.3" y2="840.0" stroke="#111111" stroke-width="0.7"/><text x="649.3" y="836.0" text-anchor="middle" font-weight="bold">A</text></g>
+<text x="677.3" y="836.0" font-family="sans-serif" font-size="8.0" font-weight="bold" fill="#111111">Ra 1.6 / Bore Ra 0.8</text>
+<text x="589.3" y="856.0" font-family="sans-serif" font-size="7.8" fill="#222222">2.0 mm pinch slit · 2× M5 ears · Ø6 H7 17-4PH detent pin + cam pivot</text>
+<rect x="1110.7" y="490.0" width="517.3" height="376.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<rect x="1110.7" y="490.0" width="517.3" height="32" fill="#EFEFEF" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="1118.7" y="504.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0A0A0A">SHK-401/402 · Shank Upper &amp; Ankle Clevis Yokes</text>
+<text x="1118.7" y="517.0" font-family="sans-serif" font-size="8.0" fill="#333333">Al 7075-T651  |  5-Axis CNC · Clear Hard Anod.</text>
+<text x="1267.5" y="538.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">FRONT (BOSS + SOCKET)</text>
+<polygon points="1217.4,657.1 1317.6,657.1 1307.8,739.8 1227.1,739.8" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.4"/>
+<polygon points="1241.0,688.4 1293.9,688.4 1285.6,725.8 1249.4,725.8" fill="#F6F6F6" stroke="#222222" stroke-width="0.8"/>
+<rect x="1222.9" y="735.8" width="89.1" height="20" rx="3" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/>
+<circle cx="1267.5" cy="636.2" r="69.6" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/>
+<circle cx="1267.5" cy="636.2" r="23.7" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.3"/>
+<circle cx="1267.5" cy="636.2" r="50.1" fill="none" stroke="#444444" stroke-width="0.6" stroke-dasharray="8,3,2,3"/>
+<line x1="1189.9" y1="636.2" x2="1345.1" y2="636.2" stroke="#444444" stroke-width="0.55" stroke-dasharray="10,3,2,3"/>
+<line x1="1267.5" y1="558.6" x2="1267.5" y2="713.8" stroke="#444444" stroke-width="0.55" stroke-dasharray="10,3,2,3"/>
+<circle cx="1317.6" cy="636.2" r="3.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="1317.6" cy="636.2" r="4.6" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="1292.5" cy="679.6" r="3.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="1292.5" cy="679.6" r="4.6" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="1242.4" cy="679.6" r="3.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="1242.4" cy="679.6" r="4.6" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="1217.4" cy="636.2" r="3.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="1217.4" cy="636.2" r="4.6" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="1242.4" cy="592.8" r="3.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="1242.4" cy="592.8" r="4.6" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="1292.5" cy="592.8" r="3.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.1"/>
+<circle cx="1292.5" cy="592.8" r="4.6" fill="none" stroke="#333333" stroke-width="0.45" stroke-dasharray="3,2"/>
+<circle cx="1267.5" cy="675.2" r="2.4" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="1.1"/>
+<line x1="1263.1" y1="675.2" x2="1271.9" y2="675.2" stroke="#222222" stroke-width="0.45"/>
+<line x1="1267.5" y1="670.8" x2="1267.5" y2="679.6" stroke="#222222" stroke-width="0.45"/>
+<circle cx="1267.5" cy="597.2" r="2.4" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="1.1"/>
+<line x1="1263.1" y1="597.2" x2="1271.9" y2="597.2" stroke="#222222" stroke-width="0.45"/>
+<line x1="1267.5" y1="592.8" x2="1267.5" y2="601.6" stroke="#222222" stroke-width="0.45"/>
+<line x1="1197.9" y1="566.6" x2="1175.9" y2="566.6" stroke="#222222" stroke-width="0.55"/>
+<line x1="1222.9" y1="755.8" x2="1175.9" y2="755.8" stroke="#222222" stroke-width="0.55"/>
+<line x1="1179.9" y1="566.6" x2="1179.9" y2="755.8" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<g transform="translate(1176.9,661.2) rotate(-90)">
+<rect x="-20.5" y="-6.0" width="41.0" height="10.0" fill="#FFFFFF"/>
+<text x="0" y="2.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="600" fill="#111111">82.0 mm</text>
+</g>
+<line x1="1222.9" y1="755.8" x2="1222.9" y2="772.8" stroke="#222222" stroke-width="0.55"/>
+<line x1="1312.0" y1="755.8" x2="1312.0" y2="772.8" stroke="#222222" stroke-width="0.55"/>
+<line x1="1222.9" y1="768.8" x2="1312.0" y2="768.8" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="1246.3" y="762.3" width="42.4" height="10.5" fill="#FFFFFF"/>
+<text x="1267.5" y="770.6" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">340–460</text>
+<text x="1491.6" y="538.0" text-anchor="middle" font-family="sans-serif" font-size="8.0" font-weight="bold">SIDE SECTION A–A</text>
+<rect x="1477.6" y="566.6" width="18" height="139.2" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.4"/>
+<line x1="1477.6" y1="571.6" x2="1482.6" y2="566.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="576.6" x2="1487.6" y2="566.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="581.6" x2="1492.6" y2="566.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="586.6" x2="1495.6" y2="568.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="591.6" x2="1495.6" y2="573.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="596.6" x2="1495.6" y2="578.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="601.6" x2="1495.6" y2="583.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="606.6" x2="1495.6" y2="588.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="611.6" x2="1495.6" y2="593.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1482.3" y1="611.8" x2="1495.6" y2="598.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1487.3" y1="611.8" x2="1495.6" y2="603.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1492.3" y1="611.8" x2="1495.6" y2="608.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="665.6" x2="1482.6" y2="660.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="670.6" x2="1487.6" y2="660.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="675.6" x2="1492.6" y2="660.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="680.6" x2="1495.6" y2="662.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="685.6" x2="1495.6" y2="667.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="690.6" x2="1495.6" y2="672.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="695.6" x2="1495.6" y2="677.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="700.6" x2="1495.6" y2="682.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="705.6" x2="1495.6" y2="687.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1482.3" y1="705.8" x2="1495.6" y2="692.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1487.3" y1="705.8" x2="1495.6" y2="697.6" stroke="#555555" stroke-width="0.55"/>
+<line x1="1492.3" y1="705.8" x2="1495.6" y2="702.6" stroke="#555555" stroke-width="0.55"/>
+<rect x="1477.6" y="705.8" width="14" height="30" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2"/>
+<line x1="1477.6" y1="710.8" x2="1482.6" y2="705.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="715.8" x2="1487.6" y2="705.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="720.8" x2="1491.6" y2="706.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="725.8" x2="1491.6" y2="711.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="730.8" x2="1491.6" y2="716.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="735.8" x2="1491.6" y2="721.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1482.6" y1="735.8" x2="1491.6" y2="726.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1487.6" y1="735.8" x2="1491.6" y2="731.8" stroke="#555555" stroke-width="0.55"/>
+<rect x="1469.6" y="735.8" width="32" height="20" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.4"/>
+<rect x="1475.6" y="738.8" width="20" height="17" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<line x1="1469.6" y1="739.8" x2="1473.6" y2="735.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1469.6" y1="743.8" x2="1475.6" y2="737.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1469.6" y1="747.8" x2="1475.6" y2="741.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1469.6" y1="751.8" x2="1475.6" y2="745.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1469.6" y1="755.8" x2="1475.6" y2="749.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1473.6" y1="755.8" x2="1475.6" y2="753.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1495.6" y1="739.8" x2="1499.6" y2="735.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1495.6" y1="743.8" x2="1501.6" y2="737.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1495.6" y1="747.8" x2="1501.6" y2="741.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1495.6" y1="751.8" x2="1501.6" y2="745.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1495.6" y1="755.8" x2="1501.6" y2="749.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1499.6" y1="755.8" x2="1501.6" y2="753.8" stroke="#555555" stroke-width="0.55"/>
+<line x1="1477.6" y1="566.6" x2="1477.6" y2="552.6" stroke="#222222" stroke-width="0.55"/>
+<line x1="1495.6" y1="566.6" x2="1495.6" y2="552.6" stroke="#222222" stroke-width="0.55"/>
+<line x1="1477.6" y1="556.6" x2="1495.6" y2="556.6" stroke="#111111" stroke-width="0.7" marker-start="url(#arrL)" marker-end="url(#arrR)"/>
+<rect x="1465.4" y="550.1" width="42.4" height="10.5" fill="#FFFFFF"/>
+<text x="1486.6" y="558.4" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#111111">10.0 mm</text>
+<text x="1124.7" y="810.0" font-family="sans-serif" font-size="7.5" fill="#222222">PCD Ø52 / Ø42 · 0.5 mm G10 barrier + 140 mm cable loop</text>
+<rect x="1110.7" y="820.0" width="517.3" height="46" fill="#FAFAFA" stroke="#0A0A0A" stroke-width="0.8"/>
+<g font-family="sans-serif" font-size="8.0" fill="#111111"><rect x="1118.7" y="826.0" width="70.0" height="14" fill="#FFFFFF" stroke="#111111" stroke-width="0.8"/><line x1="1136.7" y1="826.0" x2="1136.7" y2="840.0" stroke="#111111" stroke-width="0.7"/><text x="1127.7" y="836.0" text-anchor="middle" font-weight="bold">⊥</text><text x="1154.7" y="836.0" text-anchor="middle">0.025</text><line x1="1172.7" y1="826.0" x2="1172.7" y2="840.0" stroke="#111111" stroke-width="0.7"/><text x="1180.7" y="836.0" text-anchor="middle" font-weight="bold">A</text></g>
+<text x="1206.7" y="836.0" font-family="sans-serif" font-size="8.0" font-weight="bold" fill="#111111">Ra 1.6 / Bore Ra 0.8</text>
+<text x="1118.7" y="856.0" font-family="sans-serif" font-size="7.8" fill="#222222">Upper PCD Ø52 (6×M5) / Lower Ankle PCD Ø42 (6×M4) · 2× dowel pins ea.</text>
+<rect x="52.0" y="886.0" width="610.0" height="20" fill="#0A0A0A"/>
+<text x="60.0" y="899.5" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#FFFFFF">FABRICATION, SURFACE FINISH &amp; CMM INSPECTION SCHEDULE</text>
+<rect x="52.0" y="906.0" width="610.0" height="18" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="0.8"/>
+<text x="57.0" y="918.5" font-family="sans-serif" font-size="7.6" font-weight="bold">PART NO</text>
+<text x="139.0" y="918.5" font-family="sans-serif" font-size="7.6" font-weight="bold">NAME</text>
+<text x="317.0" y="918.5" font-family="sans-serif" font-size="7.6" font-weight="bold">MATERIAL</text>
+<text x="425.0" y="918.5" font-family="sans-serif" font-size="7.6" font-weight="bold">PROCESS / FINISH</text>
+<text x="565.0" y="918.5" font-family="sans-serif" font-size="7.6" font-weight="bold">GD&amp;T / Ra</text>
+<rect x="52.0" y="924.0" width="610.0" height="22.0" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<text x="57.0" y="938.3" font-family="sans-serif" font-size="7.4">THG-301</text>
+<text x="139.0" y="938.3" font-family="sans-serif" font-size="7.4">Upper Hip Clevis Yoke (×2)</text>
+<text x="317.0" y="938.3" font-family="sans-serif" font-size="7.4">Al 7075-T651</text>
+<text x="425.0" y="938.3" font-family="sans-serif" font-size="7.4">5-Axis CNC · Clear Hard Anod.</text>
+<text x="565.0" y="938.3" font-family="sans-serif" font-size="7.4">⊥ 0.025 [A]</text>
+<rect x="52.0" y="946.0" width="610.0" height="22.0" fill="#F8F8F8" stroke="#777777" stroke-width="0.6"/>
+<text x="57.0" y="960.3" font-family="sans-serif" font-size="7.4">THG-302</text>
+<text x="139.0" y="960.3" font-family="sans-serif" font-size="7.4">Lower Knee Clevis + ICR Rail Seat</text>
+<text x="317.0" y="960.3" font-family="sans-serif" font-size="7.4">Al 7075-T651</text>
+<text x="425.0" y="960.3" font-family="sans-serif" font-size="7.4">5-Axis CNC · Clear Hard Anod.</text>
+<text x="565.0" y="960.3" font-family="sans-serif" font-size="7.4">□ 0.020 [A]</text>
+<rect x="52.0" y="968.0" width="610.0" height="22.0" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<text x="57.0" y="982.3" font-family="sans-serif" font-size="7.4">THG-304</text>
+<text x="139.0" y="982.3" font-family="sans-serif" font-size="7.4">Aero-Oval CFRP T700 Thigh Strut</text>
+<text x="317.0" y="982.3" font-family="sans-serif" font-size="7.4">Toray T700 3K</text>
+<text x="425.0" y="982.3" font-family="sans-serif" font-size="7.4">Bladder Mold · 3.2 mm wall</text>
+<text x="565.0" y="982.3" font-family="sans-serif" font-size="7.4">∥ 0.10 [A]</text>
+<rect x="52.0" y="990.0" width="610.0" height="22.0" fill="#F8F8F8" stroke="#777777" stroke-width="0.6"/>
+<text x="57.0" y="1004.3" font-family="sans-serif" font-size="7.4">THG-305</text>
+<text x="139.0" y="1004.3" font-family="sans-serif" font-size="7.4">Keyed Inner Thigh Slider (×2)</text>
+<text x="317.0" y="1004.3" font-family="sans-serif" font-size="7.4">Al 7075-T651</text>
+<text x="425.0" y="1004.3" font-family="sans-serif" font-size="7.4">CNC Mill · Hard Anod. + Laser</text>
+<text x="565.0" y="1004.3" font-family="sans-serif" font-size="7.4">∥ 0.025 [A]</text>
+<rect x="52.0" y="1012.0" width="610.0" height="22.0" fill="#FFFFFF" stroke="#777777" stroke-width="0.6"/>
+<text x="57.0" y="1026.3" font-family="sans-serif" font-size="7.4">THG-307</text>
+<text x="139.0" y="1026.3" font-family="sans-serif" font-size="7.4">Split-Clamp Locking Collar (×2)</text>
+<text x="317.0" y="1026.3" font-family="sans-serif" font-size="7.4">Al 6061-T6</text>
+<text x="425.0" y="1026.3" font-family="sans-serif" font-size="7.4">CNC + Slit Saw · Teal Anod.</text>
+<text x="565.0" y="1026.3" font-family="sans-serif" font-size="7.4">⊥ 0.03 [A]</text>
+<rect x="52.0" y="1034.0" width="610.0" height="22.0" fill="#F8F8F8" stroke="#777777" stroke-width="0.6"/>
+<text x="57.0" y="1048.3" font-family="sans-serif" font-size="7.4">SHK-401/402</text>
+<text x="139.0" y="1048.3" font-family="sans-serif" font-size="7.4">Shank Upper &amp; Ankle Clevis Yokes</text>
+<text x="317.0" y="1048.3" font-family="sans-serif" font-size="7.4">Al 7075-T651</text>
+<text x="425.0" y="1048.3" font-family="sans-serif" font-size="7.4">5-Axis CNC · Clear Hard Anod.</text>
+<text x="565.0" y="1048.3" font-family="sans-serif" font-size="7.4">⊥ 0.025 [A]</text>
+<rect x="674.0" y="886.0" width="532.0" height="254.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.0"/>
+<rect x="674.0" y="886.0" width="532.0" height="20" fill="#E6E6E6" stroke="#0A0A0A" stroke-width="0.8"/>
+<text x="682.0" y="899.5" font-family="sans-serif" font-size="8.5" font-weight="bold">GENERAL FABRICATION, TOLERANCE &amp; SAFETY NOTES (ISO 2768-mK)</text>
+<text x="682.0" y="924.0" font-family="sans-serif" font-size="8.0" fill="#111111">1. DRILLING CRITICAL: Bore detent cross-holes STRICTLY ALONG Y-AXIS (coronal neutral axis) — zero sagittal notch penalty.</text>
+<text x="682.0" y="946.0" font-family="sans-serif" font-size="8.0" fill="#111111">2. MANDATORY GALVANIC BARRIER: Bond 0.5 mm G10/GFRP sleeve (THG-303) to EVERY CFRP↔Al clamp interface before bolting.</text>
+<text x="682.0" y="968.0" font-family="sans-serif" font-size="8.0" fill="#111111">3. Verify anti-rotation keyway clearance (0.04–0.09 mm, ISO 286 H7/g6) over full 120 mm telescoping stroke.</text>
+<text x="682.0" y="990.0" font-family="sans-serif" font-size="8.0" fill="#111111">4. All leg clevis dowel pins (ISO 2338 Ø4 / Ø3 m6) press into H7 bores with chamfer lead-in; NO force across CFRP walls.</text>
+<text x="682.0" y="1012.0" font-family="sans-serif" font-size="8.0" fill="#111111">5. Deburr CFRP edges using diamond wet stone; seal cut carbon ends with thin epoxy to stop delamination.</text>
+<rect x="1222.0" y="886.0" width="410.0" height="254.0" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/>
+<rect x="1222.0" y="886.0" width="410.0" height="24" fill="#0A0A0A"/>
+<text x="1427.0" y="902.0" text-anchor="middle" font-family="sans-serif" font-size="10.0" font-weight="bold" fill="#FFFFFF">PROTOTYPE — FOR CNC / MOLD RFQ</text>
+<text x="1232.0" y="928.0" font-family="sans-serif" font-size="7.2" fill="#555555">PROJECT</text>
+<text x="1232.0" y="942.0" font-family="sans-serif" font-size="9.5" font-weight="bold">12-DOF COMPLETE-SCI CLINICAL EXOSKELETON (100 kg)</text>
+<line x1="1222.0" y1="952.0" x2="1632.0" y2="952.0" stroke="#0A0A0A" stroke-width="0.9"/>
+<text x="1232.0" y="966.0" font-family="sans-serif" font-size="7.2" fill="#555555">DRAWING TITLE</text>
+<text x="1232.0" y="982.0" font-family="sans-serif" font-size="9.0" font-weight="bold">EXO-FAB-02 · 6 INDIVIDUAL FABRICATION PARTS</text>
+<line x1="1222.0" y1="994.0" x2="1632.0" y2="994.0" stroke="#0A0A0A" stroke-width="0.9"/>
+<line x1="1222.0" y1="994.0" x2="1222.0" y2="1140.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1228.0" y="1008.0" font-family="sans-serif" font-size="6.8" fill="#555555">DWG NO</text>
+<text x="1228.0" y="1028.0" font-family="sans-serif" font-size="9.2" font-weight="bold">EXO-FAB-02</text>
+<line x1="1330.0" y1="994.0" x2="1330.0" y2="1140.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1336.0" y="1008.0" font-family="sans-serif" font-size="6.8" fill="#555555">UNITS</text>
+<text x="1336.0" y="1028.0" font-family="sans-serif" font-size="9.2" font-weight="bold">mm</text>
+<line x1="1382.0" y1="994.0" x2="1382.0" y2="1140.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1388.0" y="1008.0" font-family="sans-serif" font-size="6.8" fill="#555555">SIZE</text>
+<text x="1388.0" y="1028.0" font-family="sans-serif" font-size="9.2" font-weight="bold">A1</text>
+<line x1="1426.0" y1="994.0" x2="1426.0" y2="1140.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1432.0" y="1008.0" font-family="sans-serif" font-size="6.8" fill="#555555">REV</text>
+<text x="1432.0" y="1028.0" font-family="sans-serif" font-size="9.2" font-weight="bold">4.0</text>
+<line x1="1474.0" y1="994.0" x2="1474.0" y2="1140.0" stroke="#0A0A0A" stroke-width="0.7"/>
+<text x="1480.0" y="1008.0" font-family="sans-serif" font-size="6.8" fill="#555555">SHEET</text>
+<text x="1480.0" y="1028.0" font-family="sans-serif" font-size="9.2" font-weight="bold">2 of 3 (FAB)</text>
+</svg>
