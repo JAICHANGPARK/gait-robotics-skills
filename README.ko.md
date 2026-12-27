@@ -63,6 +63,13 @@
 </p>
 
 <p align="center">
+  <img src="assets/demo_full_load_135kg_motor_telemetry.gif" alt="135.30 kg 풀로드(100 kg 환자 + 35.3 kg Rev 6.1 외골격) 실시간 PMSM FOC 전류·전압·토크·제어 추종 오실로스코프 GIF" width="860" />
+</p>
+<p align="center">
+  <sub><strong><code>135.30 kg</code> 풀로드 실물리 &amp; 실시간 FOC 모터 전류·전압·토크 텔레메트리 (<code>100 kg</code> 환자 + <code>35.3 kg</code> Rev 6.1 로봇 · 500 Hz MuJoCo)</strong>: 실시간 4채널 오실로스코프(<code>q_ref vs q_act</code> <strong><code>2.87°</code> RMS</strong> · 토크 <code>≤260 Nm</code> · FOC <code>Iq_pk 47.4 A</code> · <code>48 V 15S4P</code> 버스 <strong><code>44.5–48.01 V</code></strong> / <code>I_bus_pk 63.0 A</code> / <code>SVPWM 64.0%</code> / <strong><code>521 W · 1.88 h</code></strong>). 기존 소형 권선 병목(<code>qdd_9p75: 3,738 W · 102 A · 151.5% SVPWM · 37.5 V</code>)을 실측으로 적발하고 <code>clinical_24_1</code>(<code>24:1/20:1, 0.14/0.18 Ω</code>)로 교정 (<a href="assets/motor_voltage_current_torque_135kg.png"><strong>12관절 전압·전류·토크 리포트 PNG</strong></a>).</sub>
+</p>
+
+<p align="center">
   <img src="assets/demo_motor_actuator_driver.gif" alt="실제 OpenCASCADE B-Rep ASM-200A 중공축 QDD 액추에이터(108 솔리드), 크로스롤러 베어링, 2단 9.75:1 유성기어 & FOC 드라이버" width="840" />
 </p>
 <p align="center">

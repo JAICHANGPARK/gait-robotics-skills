@@ -252,3 +252,23 @@
   - **`EXO + CrutchUI-2L` 목발 브레이싱 (`≤125 N`):** **`+60 / +90 / +120 / +160 / +220 / +260 N` 전수 PASS (`4.7°–4.8°`, `CR=85–125 N`)**.
   - **`BWS20` 천장 BWS (`PEL-126` 스틸 테더, 목발 없음):** `+60 / +90 / +120 / +160 N` **PASS (`8.4°–9.5°`)**, **`+220 N` BWS_CAUGHT (`23.4°, Z=0.64 m, arr=1`)**, **`+260 N` 한계 (`43.6°, Z=0.61 m, arr=3`)**.
 - **신규 순수 표준라이브러리 스킬 게이트:** `audit_coronal_perturbation_stress()` (`skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py`).
+
+---
+
+## 부록 · Rev 6.3 업데이트 (2026-12-27): `135.30 kg` 풀로드 실측 물리·전기(PMSM FOC 전류·전압·토크·제어 추종) 검증
+
+- **시각 검증 자료:** [`assets/demo_full_load_135kg_motor_telemetry.gif`](../assets/demo_full_load_135kg_motor_telemetry.gif) (실시간 4채널 오실로스코프: `q_ref/q_act` · 토크 · `Iq` · `V_bus/I_bus/V_dq`) · [`assets/motor_voltage_current_torque_135kg.png`](../assets/motor_voltage_current_torque_135kg.png) (12관절 전류·전압·토크·추종 4패널 리포트).
+- **질량 분포 실측 정렬 (`full_load_135kg=True`):** **`100.00 kg` Winter(2009) 성인 환자 + `35.30 kg` Rev 6.1 eBOM = 총 `135.30 kg` (`1,327.3 N`)**.
+  - `GRF=1,325.3 N`, `9 steps`, `48.2 spm`, `step=0.389 m`, `DS=49.9%`, `max_tilt=6.8°`, `fell=False`.
+- **실물리 시뮬레이션으로 발견한 핵심 모터 사이징 결함 및 교정 (Before / After):**
+
+| 항목 | `qdd_9p75_baseline` (`9.75:1 / 0.276 Ω`, 소형 QDD) | `clinical_24_1` (`24:1/20:1, 0.14/0.18 Ω`, `ILM85/TBM2G`급) | 요구 기준 | 판정 |
+| :--- | :---: | :---: | :---: | :---: |
+| 평균 총 소비전력 (`P_avg`) | `3,738.4 W` (**과대 발열**) | **`520.9 W`** (`BWS20`: `410.5 W`) | 실용 범위 | **7.2× 절감** |
+| 예상 운용 시간 (`979.2 Wh` 가용) | `0.26 h` (**16분**) | **`1.88 h`** (`BWS20`: **`2.4 h`**) | `≥ 1.5 h` | **PASS** |
+| 피크 상전류 (`Iq_pk`) | `102.4 A` (**FAIL**) | **`47.4 A`** (`DRV8353RS` `65 A pk` 이내) | `≤ 65 A` | **PASS** |
+| 피크 `SVPWM` 변조율 (`V_dq / (V_bus/√3)`) | `151.5%` (**전압 포화**) | **`64.0%`** (`V_dq_pk = 17.23 V`) | `< 100%` | **PASS** |
+| `48 V 15S4P LiFePO4` 최저/최고 전압 | `37.5 V` (**브라운아웃**) | **`44.50 – 48.01 V`** (`I_bus_pk = 63.0 A`) | `42–58 V` | **PASS** |
+| 12관절 제어 추종 RMS 오차 (`q_ref − q_act`) | `2.87°` (기계적 PD) | **`2.87°`** (Hip `4.52°`, Knee `4.51/4.76°`, Ankle `3.52°`) | `≤ 4.0°` | **PASS** |
+
+- **신규 순수 표준라이브러리 스킬 게이트:** `compute_pmsm_foc_bus_telemetry()`, `audit_electromechanical_motor_telemetry()` (`skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py`).

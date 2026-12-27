@@ -63,6 +63,13 @@
 </p>
 
 <p align="center">
+  <img src="assets/demo_full_load_135kg_motor_telemetry.gif" alt="135.30 kg 满载（100 kg 患者 + 35.3 kg 外骨骼）实时 PMSM FOC 电流·电压·力矩·跟踪误差示波器 GIF" width="860" />
+</p>
+<p align="center">
+  <sub><strong><code>135.30 kg</code> 满载动力学 &amp; 实时 FOC 电机电流·电压·力矩遥测（500 Hz MuJoCo）</strong>：四通道实时示波器（<code>q_ref vs q_act</code> <strong><code>2.87°</code> RMS</strong> · 力矩 <code>≤260 Nm</code> · FOC <code>Iq_pk 47.4 A</code> · <code>48 V 15S4P</code> <strong><code>44.5–48.01 V</code></strong> / <code>I_bus_pk 63.0 A</code> / <code>SVPWM 64.0%</code> / <strong><code>521 W · 1.88 h</code></strong>）。实测发现旧绕组瓶颈（<code>qdd_9p75: 3,738 W · 151.5% SVPWM</code>）并修正为 <code>clinical_24_1</code>（<code>24:1/20:1</code>，<a href="assets/motor_voltage_current_torque_135kg.png"><strong>12 关节电压·电流·力矩报告 PNG</strong></a>）。</sub>
+</p>
+
+<p align="center">
   <img src="assets/demo_motor_actuator_driver.gif" alt="真实 OpenCASCADE B-Rep ASM-200A 中空轴 QDD 执行器（102 实体）· 交叉滚子轴承 · 行星齿轮 · FOC 驱动板" width="840" />
 </p>
 <p align="center">

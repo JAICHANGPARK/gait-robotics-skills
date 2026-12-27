@@ -63,6 +63,13 @@
 </p>
 
 <p align="center">
+  <img src="assets/demo_full_load_135kg_motor_telemetry.gif" alt="135.30 kg フルロード（100 kg 患者 + 35.3 kg 外骨格）リアルタイム PMSM FOC 電流・電圧・トルク・追従オシロスコープ GIF" width="860" />
+</p>
+<p align="center">
+  <sub><strong><code>135.30 kg</code> フルロード動力学 &amp; リアルタイム FOC モーター電流・電圧・トルク検証（500 Hz MuJoCo）</strong>：4 チャンネル波形（<code>q_ref vs q_act</code> <strong><code>2.87°</code> RMS</strong>・トルク <code>≤260 Nm</code>・FOC <code>Iq_pk 47.4 A</code>・<code>48 V 15S4P</code> <strong><code>44.5–48.01 V</code></strong> / <code>I_bus_pk 63.0 A</code> / <code>SVPWM 64.0%</code> / <strong><code>521 W・1.88 h</code></strong>）。<code>qdd_9p75</code> 過負荷ボトルネック（<code>3,738 W・151.5% SVPWM</code>）を検出し <code>clinical_24_1</code>（<code>24:1/20:1</code>）へ改善（<a href="assets/motor_voltage_current_torque_135kg.png"><strong>12 関節 電圧・電流・トルク図 PNG</strong></a>）。</sub>
+</p>
+
+<p align="center">
   <img src="assets/demo_motor_actuator_driver.gif" alt="OpenCASCADE B-Rep ASM-200A 中空軸 QDD アクチュエータ（102 ソリッド）・クロスローラ軸受・遊星ギア・FOC ドライバ" width="840" />
 </p>
 <p align="center">

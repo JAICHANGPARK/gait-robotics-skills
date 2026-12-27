@@ -108,6 +108,95 @@ def audit_coronal_perturbation_stress(
     }
 
 
+def compute_pmsm_foc_bus_telemetry(
+    joint_torques_nm: Dict[str, float],
+    joint_vels_rad_s: Dict[str, float],
+    drive_spec: str = "clinical_24_1",
+    v_oc_v: float = 48.0,
+    r_pack_ohm: float = 0.0555,
+    p_avionics_w: float = 18.0,
+) -> Dict[str, Any]:
+    """Pure-stdlib PMSM FOC (Iq, Vdq) & 48 V 15S4P LiFePO4 quadratic DC-bus solver."""
+    r_ds_on = 0.0023
+    p_elec_sum = 0.0
+    peak_iq_a = 0.0
+    peak_vdq_v = 0.0
+    joints: Dict[str, Dict[str, float]] = {}
+
+    for j, tau_j in joint_torques_nm.items():
+        qd_j = float(joint_vels_rad_s.get(j, 0.0))
+        is_200a = j.endswith(("hip_pitch", "knee_pitch", "hip_roll"))
+        if drive_spec == "qdd_9p75_baseline":
+            g_ratio, eta_g = 9.75, 0.93
+            kt, pp, r_ph, l_ph = (0.28, 21.0, 0.276, 85e-6) if is_200a else (0.22, 14.0, 0.340, 110e-6)
+        else:
+            if is_200a:
+                g_ratio, eta_g, kt, pp, r_ph, l_ph = 24.0, 0.88, 0.26, 21.0, 0.140, 95e-6
+            else:
+                g_ratio, eta_g, kt, pp, r_ph, l_ph = 20.0, 0.88, 0.20, 14.0, 0.180, 115e-6
+
+        omega_m = g_ratio * qd_j
+        tau_m = (tau_j / (g_ratio * eta_g)) if (tau_j * qd_j >= 0.0) else ((tau_j * eta_g) / g_ratio)
+        i_q = tau_m / kt
+        omega_e = pp * omega_m
+        lam_m = kt / (1.5 * pp)
+        v_dq = math.hypot(-omega_e * l_ph * i_q, r_ph * i_q + omega_e * lam_m)
+        p_elec = tau_m * omega_m + 1.5 * (i_q * i_q) * (r_ph + 2.0 * r_ds_on) + 0.8
+        joints[j] = {"iq_a": round(i_q, 2), "vdq_v": round(v_dq, 2), "p_elec_w": round(p_elec, 2)}
+        p_elec_sum += p_elec
+        peak_iq_a = max(peak_iq_a, abs(i_q))
+        peak_vdq_v = max(peak_vdq_v, v_dq)
+
+    p_tot = p_elec_sum + p_avionics_w
+    disc = max(1.0, v_oc_v * v_oc_v - 4.0 * r_pack_ohm * p_tot)
+    i_bus = (v_oc_v - math.sqrt(disc)) / (2.0 * r_pack_ohm)
+    v_bus = max(37.5, min(58.0, v_oc_v - i_bus * r_pack_ohm))
+    v_svpwm_max = v_bus / math.sqrt(3.0)
+    return {
+        "drive_spec": drive_spec,
+        "v_bus_v": round(v_bus, 2),
+        "i_bus_a": round(i_bus, 2),
+        "p_tot_w": round(p_tot, 1),
+        "peak_iq_a": round(peak_iq_a, 2),
+        "peak_vdq_v": round(peak_vdq_v, 2),
+        "svpwm_mod_max_pct": round(100.0 * peak_vdq_v / max(1.0, v_svpwm_max), 1),
+        "joints": joints,
+    }
+
+
+def audit_electromechanical_motor_telemetry(
+    v_bus_min_v: float,
+    v_bus_max_v: float,
+    max_svpwm_mod_pct: float,
+    peak_iq_a: float,
+    track_rms_deg: float,
+    fell: bool = False,
+    iq_limit_a: float = 65.0,
+) -> Dict[str, Any]:
+    """Pure-stdlib gate verifying full-load PMSM FOC voltage/current, bus sag & tracking control."""
+    checks = {
+        "no_bus_brownout_ok": v_bus_min_v >= 42.0,
+        "no_bus_overvoltage_ok": v_bus_max_v <= 58.0,
+        "svpwm_linear_ok": max_svpwm_mod_pct < 100.0,
+        "iq_driver_rating_ok": peak_iq_a <= iq_limit_a,
+        "tracking_rms_ok": track_rms_deg <= 4.0,
+        "no_fall_ok": not fell,
+    }
+    failed = [k for k, v in checks.items() if not v]
+    return {
+        "gate": "electromechanical_motor_telemetry",
+        "v_bus_min_v": round(v_bus_min_v, 2),
+        "v_bus_max_v": round(v_bus_max_v, 2),
+        "max_svpwm_mod_pct": round(max_svpwm_mod_pct, 1),
+        "peak_iq_a": round(peak_iq_a, 1),
+        "track_rms_deg": round(track_rms_deg, 2),
+        "fell": fell,
+        "checks": checks,
+        "failed_checks": failed,
+        "passed": len(failed) == 0,
+    }
+
+
 def validate_mjcf_xml(mjcf_path: str | pathlib.Path) -> Dict[str, Any]:
     """Check MJCF XML well-formedness and count joints, actuators, and sensors."""
     p = pathlib.Path(mjcf_path)

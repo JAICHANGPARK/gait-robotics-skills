@@ -63,6 +63,13 @@
 </p>
 
 <p align="center">
+  <img src="assets/demo_full_load_135kg_motor_telemetry.gif" alt="135.30 kg Full-Load (100 kg Patient + 35.3 kg Rev 6.1 Exo) MuJoCo Walk with Live PMSM FOC Current, Voltage, Torque & Control Tracking Oscilloscope" width="860" />
+</p>
+<p align="center">
+  <sub><strong><code>135.30 kg</code> Full-Load Dynamics &amp; Live FOC Motor Telemetry (<code>100 kg</code> Winter Patient + <code>35.3 kg</code> Rev 6.1 Exo · 500 Hz MuJoCo)</strong>: Real-time 4-channel oscilloscope (<code>q_ref vs q_act</code> <strong><code>2.87°</code> RMS</strong> · Torques <code>≤260 Nm</code> · FOC <code>Iq_pk 47.4 A</code> · <code>48 V 15S4P</code> bus <strong><code>44.5–48.01 V</code></strong> / <code>I_bus_pk 63.0 A</code> / <code>SVPWM 64.0%</code> / <strong><code>521 W · 1.88 h</code></strong>). Caught real undersized-winding bottleneck (<code>qdd_9p75: 3,738 W · 102 A · 151.5% SVPWM · 37.5 V</code> → fixed with <code>clinical_24_1</code> <code>24:1/20:1, 0.14/0.18 Ω</code>, <a href="assets/motor_voltage_current_torque_135kg.png"><strong>12-Joint Voltage/Current/Torque Report PNG</strong></a>).</sub>
+</p>
+
+<p align="center">
   <img src="assets/demo_motor_actuator_driver.gif" alt="Real OpenCASCADE B-Rep ASM-200A Hollow-Shaft QDD Actuator (108 Solids), Crossed Roller Bearing, Planetary Gears & FOC Driver" width="840" />
 </p>
 <p align="center">

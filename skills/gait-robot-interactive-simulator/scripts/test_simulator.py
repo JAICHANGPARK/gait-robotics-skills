@@ -126,6 +126,50 @@ class TestGaitInteractiveSimulator(unittest.TestCase):
         )
         self.assertTrue(bws_ok["passed"], f"Unexpected failures: {bws_ok['failed_checks']}")
 
+    def test_electromechanical_motor_telemetry_gate(self) -> None:
+        # 1. Undersized qdd_9p75_baseline fails under 135.3 kg peak knee torque (260 Nm)
+        el_bad = mj_sim.compute_pmsm_foc_bus_telemetry(
+            {"left_knee_pitch": 260.0, "right_knee_pitch": 260.0},
+            {"left_knee_pitch": 0.4, "right_knee_pitch": 0.4},
+            drive_spec="qdd_9p75_baseline",
+        )
+        res_bad = mj_sim.audit_electromechanical_motor_telemetry(
+            v_bus_min_v=el_bad["v_bus_v"],
+            v_bus_max_v=47.2,
+            max_svpwm_mod_pct=el_bad["svpwm_mod_max_pct"],
+            peak_iq_a=el_bad["peak_iq_a"],
+            track_rms_deg=2.87,
+            fell=False,
+        )
+        self.assertFalse(res_bad["passed"])
+        self.assertIn("svpwm_linear_ok", res_bad["failed_checks"])
+        self.assertIn("iq_driver_rating_ok", res_bad["failed_checks"])
+
+        # 2. Properly sized clinical_24_1 passes cleanly with SVPWM headroom & bus stability
+        el_good = mj_sim.compute_pmsm_foc_bus_telemetry(
+            {"left_knee_pitch": 260.0, "left_hip_pitch": 176.0, "left_ankle_pitch": 180.0},
+            {"left_knee_pitch": 0.4, "left_hip_pitch": 0.2, "left_ankle_pitch": 0.1},
+            drive_spec="clinical_24_1",
+        )
+        res_good = mj_sim.audit_electromechanical_motor_telemetry(
+            v_bus_min_v=el_good["v_bus_v"],
+            v_bus_max_v=48.01,
+            max_svpwm_mod_pct=el_good["svpwm_mod_max_pct"],
+            peak_iq_a=el_good["peak_iq_a"],
+            track_rms_deg=2.87,
+            fell=False,
+        )
+        self.assertTrue(res_good["passed"], f"Unexpected failures: {res_good['failed_checks']}")
+
+        # 3. Regen rises bus voltage slightly above V_oc = 48.0 V
+        el_reg = mj_sim.compute_pmsm_foc_bus_telemetry(
+            {"left_knee_pitch": 180.0},
+            {"left_knee_pitch": -1.8},
+            drive_spec="clinical_24_1",
+        )
+        self.assertLess(el_reg["i_bus_a"], 0.0)
+        self.assertGreater(el_reg["v_bus_v"], 48.0)
+
 
 if __name__ == "__main__":
     unittest.main()
