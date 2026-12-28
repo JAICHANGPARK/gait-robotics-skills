@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/version-v1.49.0-06B6D4?style=flat-square" alt="버전 v1.49.0" />
   <img src="https://img.shields.io/badge/skills-28%20Full--Stack-0EA5E9?style=flat-square" alt="28종 풀스택 스킬" />
   <img src="https://img.shields.io/badge/tests-545%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="545 Python + 6 TS 테스트" />
-  <img src="https://img.shields.io/badge/PCBs-7%20Boards%20%C2%B7%201%2C004%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="7종 PCB 1,004 FPs 0 DRC" />
+  <img src="https://img.shields.io/badge/PCBs-7%20Boards%20%C2%B7%201%2C034%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="7종 PCB 1,034 FPs 0 DRC" />
   <img src="https://img.shields.io/badge/connectors-47%2F47%20Outward-14B8A6?style=flat-square" alt="47/47 외곽 커넥터" />
   <img src="https://img.shields.io/badge/3D%20Print-201%20Unique%20STLs%20%C2%B7%2029%203MF-F97316?style=flat-square" alt="201 고유 STL / 29 3MF 플레이트" />
   <img src="https://img.shields.io/badge/docs-26%20Guides%20%2B%20arXiv%20PDF-EC4899?style=flat-square" alt="26 딥리서치 + arXiv 논문 PDF" />
@@ -45,7 +45,7 @@
 | :--- | :--- | :--- |
 | **기구 CAD & IP54 케이스** | `ASM-100..500` 실물 OpenCASCADE B-Rep `.step`/`.stl`, 듀얼존 루버, IP54 `USB-C/microSD` 도어, `58.4 V` 충전독, 요추 `TMP117` 프로브 ([설계서](./docs/CAD_DESIGN_SPECIFICATION.ko.md)) | `234×92×36 mm` 단일 출력 `LW_104` 케이스, `LW_110B` IP54 TPU 플랩, 마이크로 루버, 플러시 `TMP117` ([설계서](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)) |
 | **전 파츠 3D 프린트 팩 (`.stl`/`.3mf`)** | **고유 `120`종 / `125` STL · `.3MF` `22`판** (COTS `241`개 제외) ([출력 가이드](./samples/exo-12dof-sci-rehab/hardware/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) | **고유 `81`종 / `81` STL · `.3MF` `7`판** (COTS `114`개 제외) ([출력 가이드](./samples/gaitlite-w1-daily-wearable/cad/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) |
-| **KiCad 10 + Kelvin PCB (`1,004 FPs` · `Rev 4.7`)** | **5종 (`676 FPs`)**: `PelvicHub-8L`(`225`, `LAN9252 DS00001909` + `H7 HSE/LSE`) · `JointRing-6L`(`140`, `DRV8353RS SLVSES1` + `SDO` PU) · `Exo-BMS-Charger-4L`(`151`, `BQ76952 SLUSDU1`) · `FootGRF-4L`(`101`, `ADS1256 SBAS288`) · `CrutchUI-2L`(`59`) — **`0/0 DRC · 7/7 ERC 0 · 5/5 발주 ZIP 완료`** | **2종 (`328 FPs`)**: `GaitLite-4L`(`273`, `+R_OSC_EXT` + `2ch FOC CSA` + `J_HMI_PANEL`) · `GaitLite-BMS-6S-4L`(`55`, `BQ76942 VC10-VC9`) — **`0/0 DRC · 7/7 ERC 0 · 2/2 발주 ZIP 완료`** |
+| **KiCad 10 + Kelvin PCB (`1,034 FPs` · `Rev 6.3`)** | **5종 (`703 FPs`)**: `PelvicHub-8L`(`239`, `LAN9252 DS00001909` + `H7 HSE/LSE` + `J_CUFF_FIT`) · `JointRing-6L`(`145`, `DRV8353RS SLVSES1` + `SDO` PU) · `Exo-BMS-Charger-4L`(`155`, `BQ76952 SLUSDU1`) · `FootGRF-4L`(`105`, `ADS1256 SBAS288` + `J_HEEL_CUP`) · `CrutchUI-2L`(`59`) — **`0/0 DRC · 7/7 ERC 0 · 5/5 발주 ZIP 완료`** | **2종 (`331 FPs`)**: `GaitLite-4L`(`275`, `+R_OSC_EXT` + `2ch FOC CSA` + `J_HMI_PANEL`) · `GaitLite-BMS-6S-4L`(`56`, `BQ76942 VC10-VC9`) — **`0/0 DRC · 7/7 ERC 0 · 2/2 발주 ZIP 완료`** |
 | **버튼·리모콘 CAD & 실물 MuJoCo×C99 HIL (`Rev 5.4`)** | **`EXO-HMI-701`** 실물 B-Rep `.STEP`/`.STL`/JIS A1 ([도면](./assets/exo_hmi_remote_buttons_sheet.png)) · **[실물 MuJoCo 4.2.0 × C99 HIL GIF](./assets/demo_mujoco_c99_real_hil_closed_loop.gif)** (`91.2° 전도 → 2.97° 직립`, `3,211건` 차단, **`6/6` (`0x3F`) 게이트**, **`4,800/4,800` CRC-16**) · [`docs/27` 436B 취합+6게이트](./docs/27-unified-realtime-telemetry-and-control-room.ko.md) · *단위테스트 보조 UI:* [`algorithm_simulation_lab.html`](./samples/exo-12dof-sci-rehab/sim/algorithm_simulation_lab.html) | **`GW1-HMI-701`** 실물 B-Rep `.STEP`/`.STL`/JIS A1 ([도면](./assets/gw1_hmi_remote_buttons_sheet.png)) · [`112B` 허브](./samples/gaitlite-w1-daily-wearable/firmware_control/gait_telemetry_hub.h) + [`6게이트 C99`](./samples/gaitlite-w1-daily-wearable/firmware_control/gait_sensor_health_gate.h) |
 | **레고식 0→완성 매뉴얼 (2종 에디션)** | [**하이브리드 PDF**](./samples/exo-12dof-sci-rehab/hardware/assembly_guide/EXO12DOF_LEGO_Manual_Hybrid.pdf) · [**순수 CAD PDF**](./samples/exo-12dof-sci-rehab/hardware/assembly_guide/EXO12DOF_LEGO_Manual_Engineering.pdf) · [**플립북 HTML**](./samples/exo-12dof-sci-rehab/hardware/assembly_guide/EXO12DOF_LEGO_Manual_Flipbook.html) (`14` 스텝 / `9` 백) | [**하이브리드 PDF**](./samples/gaitlite-w1-daily-wearable/cad/assembly_guide/GaitLite_W1_LEGO_Manual_Hybrid.pdf) · [**순수 CAD PDF**](./samples/gaitlite-w1-daily-wearable/cad/assembly_guide/GaitLite_W1_LEGO_Manual_Engineering.pdf) · [**플립북 HTML**](./samples/gaitlite-w1-daily-wearable/cad/assembly_guide/GaitLite_W1_LEGO_Manual_Flipbook.html) (`12` 스텝 / `8` 백) |
 | **케이블 · 커넥터 · 전압 흐름도** | `48 V 15S4P LiFePO4`, 8-레일 Power Tree, 실물 3D B-Rep 전압/전류 배선도, `JST-GH`/`XT60`/`CAT6A`/`TC2030` BOM ([`docs/26`](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)) | `21.6 V 6S1P 21700`(`97.2 Wh`), 6-레일 Power Tree, 실물 3D B-Rep 전압/전류 배선도, `XT30`/`Phoenix`/`JST-GH` BOM ([`docs/26`](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)) |
@@ -187,10 +187,10 @@
   <img src="assets/100kg_sci_torque_envelope_dashboard.png" alt="100 kg 완전마비 토크 한계 4패널 대시보드" width="840" /><br/>
   <img src="assets/demo_100kg_sci_torque_envelope_stress_test.gif" alt="100 kg 완전마비 3패널 토크 한계 테스트: NO ROBOT vs 165/130 M5 vs 200/180 M6" width="840" /><br/>
   <img src="assets/myosuite_80m_cuff_tightness_sweep_dashboard.png" alt="80근육 커프 밀착도 5단계 스윕 대시보드" width="840" /><br/>
-  <img src="assets/demo_myosuite_80m_tight_vs_loose_cuff.gif" alt="80근육 3패널 커프 밀착 테스트: NO ROBOT vs 헐거운 커프 vs 밀착 커프(Boa)" width="840" />
+  <img src="assets/demo_myosuite_80m_tight_vs_loose_cuff.gif" alt="80근육 3패널 커프 밀착 테스트: NO ROBOT vs 헐거운 커프 vs 밀착 커프(캠-래칫)" width="840" />
 </p>
 
-<sub><strong>3-패널 재검증 결과 (<code>docs/31</code>):</strong> 두 GIF 모두 <strong>왼쪽(1번)이 <code>NO ROBOT</code>(미착용)</strong>입니다. 실제 Rev 6.1 B-Rep CAD(<code>135.30 kg</code>) 기준 평지 보행·<code>8°</code> 경사로(<code>20% BWS</code>)는 양 체급 모두 <strong>PASS</strong>(<code>165 M5 SF 1.54</code> / <code>200 M6 SF 2.03</code>), 무보조 기립·<code>16 cm</code> 계단은 <code>200/180/110 (M6)</code>만 <strong>PASS</strong>하며 <code>165/130/85 (M5)</code>는 <code>+25%</code> 목발 / <code>+30%</code> 난간 보조 시 <strong>PASS</strong>합니다. 칼라 구속 커프 스윕(<code>14.6–90.9 mm</code> 슬립, 공중 분리 제거): <code>TIGHT_CLINICAL (Boa® 100%)</code>만 <strong>PASS</strong>(<code>9.8 cm, 14.6 mm, pelZ 0.929 m</code>)하며 느슨해지면 골반이 <code>0.856 m</code>로 처지고 GRF가 <code>67.4%→31.4% BW</code>로 급감합니다.</sub>
+<sub><strong>3-패널 재검증 결과 (<code>docs/31</code>):</strong> 두 GIF 모두 <strong>왼쪽(1번)이 <code>NO ROBOT</code>(미착용)</strong>입니다. 실제 Rev 6.1 B-Rep CAD(<code>135.30 kg</code>) 기준 평지 보행·<code>8°</code> 경사로(<code>20% BWS</code>)는 양 체급 모두 <strong>PASS</strong>(<code>165 M5 SF 1.54</code> / <code>200 M6 SF 2.03</code>), 무보조 기립·<code>16 cm</code> 계단은 <code>200/180/110 (M6)</code>만 <strong>PASS</strong>하며 <code>165/130/85 (M5)</code>는 <code>+25%</code> 목발 / <code>+30%</code> 난간 보조 시 <strong>PASS</strong>합니다. 칼라 구속 커프 스윕(<code>14.6–90.9 mm</code> 슬립, 공중 분리 제거): <code>TIGHT_CLINICAL (캠-래칫 100%)</code>만 <strong>PASS</strong>(<code>9.8 cm, 14.6 mm, pelZ 0.929 m</code>)하며 느슨해지면 골반이 <code>0.856 m</code>로 처지고 GRF가 <code>67.4%→31.4% BW</code>로 급감합니다.</sub>
 
 </details>
 
@@ -282,7 +282,7 @@
   <img src="assets/pcb_layer_by_layer_breakdown.png" alt="전 4종 보드 20-레이어 구리 아트워크 상세 분해도 (PelvicHub-8L · JointRing-6L · FootGRF-4L · CrutchUI-2L)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>[KiCad 10.0.9 + Kelvin v0.2.6 Rev 4.7 공식 실리콘 핀아웃 & 양산 발주 감사 완료 — 7종 보드 / <code>1,004</code> FPs · <code>47/47</code> 외곽 커넥터 · <code>7/7</code> 발주 ZIP 최신화]</strong> <code>GaitLite-4L</code>(273 FPs) · <code>GaitLite-BMS-6S</code>(55 FPs) · <code>PelvicHub-8L</code>(225 FPs, 1,931 trk) · <code>Exo-BMS-Charger-4L</code>(151 FPs, 1,630 trk) · <code>JointRing-6L</code>(140 FPs, 999 trk) · <code>FootGRF-4L</code>(101 FPs, 765 trk) · <code>CrutchUI-2L</code>(59 FPs, 353 trk) — <strong>전 7종 DRC <code>0/0</code> · 7/7 15구역 <code>.kicad_sch</code> ERC <code>0</code> · 미매핑 BOM <code>0</code>건 · 단일핀 넷 <code>0</code>건</strong> (<a href="./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md">종합 감사 보고서</a> · <a href="./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md">케이블 BOM</a>).</sub>
+  <sub><strong>[KiCad 10.0.9 + Kelvin v0.2.6 Rev 6.3 공식 실리콘 핀아웃 & 양산 발주 감사 완료 — 7종 보드 / <code>1,034</code> FPs · <code>47/47</code> 외곽 커넥터 · <code>7/7</code> 발주 ZIP 최신화]</strong> <code>GaitLite-4L</code>(275 FPs) · <code>GaitLite-BMS-6S</code>(56 FPs) · <code>PelvicHub-8L</code>(239 FPs, 2,079 trk) · <code>Exo-BMS-Charger-4L</code>(155 FPs, 1,436 trk) · <code>JointRing-6L</code>(145 FPs, 1,260 trk) · <code>FootGRF-4L</code>(105 FPs, 807 trk) · <code>CrutchUI-2L</code>(59 FPs, 337 trk) — <strong>전 7종 DRC <code>0/0</code> · 7/7 15구역 <code>.kicad_sch</code> ERC <code>0</code> · 미매핑 BOM <code>0</code>건 · 단일핀 넷 <code>0</code>건</strong> (<a href="./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md">종합 감사 보고서</a> · <a href="./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md">케이블 BOM</a>).</sub>
 </p>
 
 <p align="center">
@@ -355,7 +355,7 @@
   <img src="assets/mcu_clock_crystal_circuits_rev46.png" alt="Rev 4.6/4.7 MCU 및 IC 크리스탈·클럭 회로 확대도 (공식 데이터시트 핀 & IEEE |[]| 심볼)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>Rev 4.7 공식 데이터시트 핀아웃 교정 &amp; 양산 발주 패키지 전면 갱신 (KiCad 10 <code>.kicad_sch</code> · IEEE <code>|[]|</code> 심볼 · <code>7/7 DRC 0/0 · 7/7 ERC 0 · 7/7 ZIP 최신화</code>)</strong>: <strong><code>LAN9252</code></strong>(<code>DS00001909</code>: <code>OSCI/O 1/2</code>, <code>TX/RX 52–55</code>, <code>RBIAS 57</code>), <strong><code>BQ76952PFBR</code></strong>(<code>SLUSDU1</code>/KiCad 10 공식 48-TQFP: <code>SRN 20, REG18 24, SCL/SDA 26/27, PCHG 40, DSG 43, CHG 45, CP1 46, BAT 47</code>), <strong><code>DRV8353RS</code></strong>(<code>SLVSES1</code> RGZ-48 + <code>R_DRV_SDO 10k</code> 풀업), <strong><code>ADS1256</code></strong>(<code>SBAS288</code> SSOP-28: <code>XTAL 19/20</code>) 전수 교정 및 7종 <code>ORDERING_PACKAGE.zip</code>(<strong><code>1,004 FPs</code> · 미매핑 BOM <code>0</code>건</strong>) 리패키징 완료.</sub>
+  <sub><strong>Rev 6.3 공식 데이터시트 핀아웃 교정 &amp; 양산 발주 패키지 전면 갱신 (KiCad 10 <code>.kicad_sch</code> · IEEE <code>|[]|</code> 심볼 · <code>7/7 DRC 0/0 · 7/7 ERC 0 · 7/7 ZIP 최신화</code>)</strong>: <strong><code>LAN9252</code></strong>(<code>DS00001909</code>: <code>OSCI/O 1/2</code>, <code>TX/RX 52–55</code>, <code>RBIAS 57</code>), <strong><code>BQ76952PFBR</code></strong>(<code>SLUSDU1</code>/KiCad 10 공식 48-TQFP: <code>SRN 20, REG18 24, SCL/SDA 26/27, PCHG 40, DSG 43, CHG 45, CP1 46, BAT 47</code>), <strong><code>DRV8353RS</code></strong>(<code>SLVSES1</code> RGZ-48 + <code>R_DRV_SDO 10k</code> 풀업), <strong><code>ADS1256</code></strong>(<code>SBAS288</code> SSOP-28: <code>XTAL 19/20</code>) 전수 교정 및 7종 <code>ORDERING_PACKAGE.zip</code>(<strong><code>1,034 FPs</code> · 미매핑 BOM <code>0</code>건</strong>) 리패키징 완료.</sub>
 </p>
 <p align="center">
   <sub><strong><code>12-DOF Exo</code> 4종 보드 회로도 (Rev 3.3 · <code>ERC Errors = 0</code>)</strong>: <code>PelvicHub-8L</code>(<code>171 FPs</code>, <code>58V_MED_DOCK</code>+<code>BLE_WAKE</code>+<code>SW_ARM</code>+<code>STO_CHG_LOCK</code>+<code>5×ICT</code>) · <code>JointRing-6L</code>(<code>106 FPs</code>, <code>LM5164 48→5V</code>) · <code>FootGRF-4L</code>(<code>72 FPs</code>, <code>5VA+REF5025</code>) · <code>CrutchUI-2L</code>(<code>54 FPs</code>, 직렬 <code>330R</code> LED 수정).</sub>
@@ -463,7 +463,7 @@
 <summary><strong>펼치기: 케이블 Nailboard · 전압 흐름도 · 모터/다리 결합 · 개별 제작도 · 커버 · 3D 컷어웨이 (1/2)</strong></summary>
 
 <p align="center">
-  <img src="assets/gaitlite_length_adjuster_detail_drawing.png" alt="GaitLite-W1 ISO 128 Sheet 7 허벅지·허리·AP 조절부 및 Fidlock 스트랩 상세설계도 (GW1-ADJ-701)" width="880" />
+  <img src="assets/gaitlite_length_adjuster_detail_drawing.png" alt="GaitLite-W1 ISO 128 Sheet 7 허벅지·허리·AP 조절부 및 퀵릴리즈 버클 스트랩 상세설계도 (GW1-ADJ-701)" width="880" />
 </p>
 <p align="center">
   <img src="assets/gaitlite_cable_harness_assembly.png" alt="GaitLite-W1 3D 케이블 하네스 & Nailboard 조립도 (W1–W7 · GW1-HAR-001)" width="880" />
@@ -561,7 +561,7 @@
   <img src="assets/demo_leg_joint_adjuster_detail.gif" alt="실제 B-Rep 기반 골반·허벅지/종아리·관절 PCD52·신발/발목 4막 매크로 조절부 디테일 GIF" width="840" />
 </p>
 <p align="center">
-  <sub><strong>4막 매크로 길이·폭·높이 조절부 디테일 (실제 무간섭 B-Rep STL · Blender 5.3.1 PBR)</strong>: ① <code>ASM-100</code> 골반 듀얼 레일(<code>310↔430 mm</code>, <code>5 mm</code> 래크) · ② <code>ASM-300</code> 허벅지 <code>Ø6 17-4PH</code> 핀·<code>G10/GFRP</code> 절연 슬리브 · ③ <code>ASM-300↔200A</code> <code>PCD 52</code> 체결+커프/<code>Boa®</code> · ④ <strong><code>ASM-500</code> Rev 4.0 임상 신발 크래들</strong>(해부학적 윤곽·<code>15°</code> 로커 아웃솔·동일 평면 데크·매립형 4-pt <code>GRF</code>·모놀리식 <code>Ti-6Al-4V</code> L-요크·<code>45° BOA®</code> 스트랩).</sub>
+  <sub><strong>4막 매크로 길이·폭·높이 조절부 디테일 (실제 무간섭 B-Rep STL · Blender 5.3.1 PBR)</strong>: ① <code>ASM-100</code> 골반 듀얼 레일(<code>310↔430 mm</code>, <code>5 mm</code> 래크) · ② <code>ASM-300</code> 허벅지 <code>Ø6 17-4PH</code> 핀·<code>G10/GFRP</code> 절연 슬리브 · ③ <code>ASM-300↔200A</code> <code>PCD 52</code> 체결+커프/캠-래칫 · ④ <strong><code>ASM-500</code> Rev 4.0 임상 신발 크래들</strong>(해부학적 윤곽·<code>15°</code> 로커 아웃솔·동일 평면 데크·매립형 4-pt <code>GRF</code>·모놀리식 <code>Ti-6Al-4V</code> L-요크·<code>45° 캠-래칫</code> 스트랩).</sub>
 </p>
 
 <p align="center">
@@ -825,7 +825,7 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 | [23-per-board-temperature-sensing-and-thermal-telemetry.md](./docs/23-per-board-temperature-sensing-and-thermal-telemetry.md) | **보드별 온도센서 (`TMP117`/`TMP1075`/`103AT` NTC), `ALERT→STO` & 8바이트 CAN-FD 열 텔레메트리** |
 | [24-pelvic-driven-gait-and-multi-imu-sensor-fusion.md](./docs/24-pelvic-driven-gait-and-multi-imu-sensor-fusion.md) | **골반 추진 보행 의도 · Hip-Hiking 자동 보상 · 15-IMU 분산 관절 융합** |
 | [25-clinical-gait-speed-credibility-and-realtime-validation.md](./docs/25-clinical-gait-speed-credibility-and-realtime-validation.md) | **임상 보행 속도 신뢰성 기준 (`0.258 m/s`, Louie 2015) & `1.00×` 실시간 GIF 검증** |
-| [26-pcb-connector-orientation-and-mating-cable-bom.ko.md](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) | **PCB 커넥터 방향(`47/47`) · Rev 4.7 공식 실리콘 핀아웃·발주 ZIP 감사(`1,004 FPs`, `7/7 ERC 0`, 15구역 회로도) · 케이블 BOM** |
+| [26-pcb-connector-orientation-and-mating-cable-bom.ko.md](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) | **PCB 커넥터 방향(`47/47`) · Rev 6.3 공식 실리콘 핀아웃·발주 ZIP 감사(`1,034 FPs`, `7/7 ERC 0`, 15구역 회로도) · 케이블 BOM** |
 | [27-unified-realtime-telemetry-and-control-room.ko.md](./docs/27-unified-realtime-telemetry-and-control-room.ko.md) | **BLE 완전 배제 · 무부하 실시간 관제(`CAN-FD` 0% 스니퍼 / `LAN9252` DMA / `RTT` / `microSD`) · 열 시뮬 검증** |
 
 ### 신규 — 레고식 0→완성 조립 매뉴얼 & 통합 실시간 관제 / 모터 발열 검증

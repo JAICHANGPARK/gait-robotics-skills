@@ -1,6 +1,6 @@
 # Shift-Left Cross-Domain Verification Architecture (`Rev 6.4` · `docs/36`)
 
-This document defines the **Shift-Left (`Design-Time → Pre-Route → Pre-Commit → CI`)** verification architecture for `gait-robotics-skills`. Instead of discovering `2×MOPP` keepout collisions after 45 s of autorouting, gear-ratio drift during release review, or hardcoded local paths after pushing to GitHub Actions, **9 deterministic cross-domain contract gates (`SL-1`..`SL-9`)** fail fast in **~1 second**.
+This document defines the **Shift-Left (`Design-Time → Pre-Route → Pre-Commit → CI`)** verification architecture for `gait-robotics-skills`. Instead of discovering `2×MOPP` keepout collisions after 45 s of autorouting, gear-ratio drift during release review, or hardcoded local paths after pushing to GitHub Actions, **10 deterministic cross-domain contract gates (`SL-1`..`SL-10`)** fail fast in **~3 seconds**.
 
 ---
 
@@ -15,7 +15,7 @@ This document defines the **Shift-Left (`Design-Time → Pre-Route → Pre-Commi
 
 ---
 
-## 2. The 9 Contract Gates (`SL-1` .. `SL-9`)
+## 2. The 10 Contract Gates (`SL-1` .. `SL-10`)
 
 Implemented in pure Python 3 stdlib: [`shift_left_contract_gate.py`](../skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py) (tested by [`test_shift_left_contract_gate.py`](../skills/gait-robot-master-orchestrator/scripts/test_shift_left_contract_gate.py)).
 
@@ -30,6 +30,7 @@ Implemented in pure Python 3 stdlib: [`shift_left_contract_gate.py`](../skills/g
 | **`SL-7`** | **Portable Repo-Relative Paths** | Scans tracked non-binary files (excluding `.github/workflows/ci.yml` and `samples/_archive/`) for hardcoded local home or OS temp-folder paths. |
 | **`SL-8`** | **Markdown Link Integrity** | Verifies all relative Markdown hyperlinks across tracked `*.md` files resolve on disk. |
 | **`SL-9`** | **Skill Python AST Bug Hygiene** | Scans all `skills/**/*.py` for `SyntaxWarning`/`SyntaxError`, duplicate top-level `def`/`class`, duplicate dict keys, mutable default arguments, bare `except:`, and undefined names. |
+| **`SL-10`** | **Biomechanical Gait Motion Quality** | Audits all 6 gait profiles (`healthy_normal`, `complete_sci_exo`, `incomplete_sci_aan`, `stroke_hemiparesis`, `parkinsons_fog`, `cp_crouch`): `0.00 mm` stance-IK slip, `0` ROM violations, `C¹` loop, pelvis↔thorax counter-rot, VOR head stab, and shoulder→elbow→wrist follow-through lag ([`docs/37`](37-biomechanical-gait-naturalness-ik-fk-and-motion-audit.md)). |
 
 ---
 
@@ -54,4 +55,4 @@ bash scripts/install_shift_left_hooks.sh
 uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py
 ```
 
-> **Verification Boundary:** Passing `SL-1..SL-9` guarantees fast, repeatable digital contract integrity across CAD, eBOM, PCB, firmware, simulation, IP hygiene, and CI portability. Physical FEA, dynamometer HIL, `IEC 60601-1 / 80601-2-78` lab testing, `ISO 10993`, `ISO 14971`, and formal patent-attorney FTO remain separate mandatory gates prior to clinical or commercial deployment.
+> **Verification Boundary:** Passing `SL-1..SL-10` guarantees fast, repeatable digital contract integrity across CAD, eBOM, PCB, firmware, simulation, IP hygiene, and CI portability. Physical FEA, dynamometer HIL, `IEC 60601-1 / 80601-2-78` lab testing, `ISO 10993`, `ISO 14971`, and formal patent-attorney FTO remain separate mandatory gates prior to clinical or commercial deployment.

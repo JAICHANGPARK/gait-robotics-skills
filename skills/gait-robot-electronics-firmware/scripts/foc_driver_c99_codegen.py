@@ -8,6 +8,7 @@ Generated header compiles cleanly with: clang -std=c99 -Wall -Wextra -Werror
 from __future__ import annotations
 
 import argparse
+import tempfile
 from pathlib import Path
 
 
@@ -208,7 +209,7 @@ def _parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = _parse_args()
-    out_dir = args.out_dir or "."
+    out_dir = args.out_dir or (str(Path(tempfile.gettempdir()) / "foc_driver_demo") if args.demo else ".")
     hp = export_foc_c99_header(out_dir, v_bus_nom_v=args.v_bus, i_max_a=args.i_max)
     print(f"Wrote C99 FOC motor-driver header to {hp}")
 

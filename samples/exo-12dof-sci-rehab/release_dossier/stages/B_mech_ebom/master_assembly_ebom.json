@@ -8,24 +8,24 @@
   "reference_body_mass_kg": 95.0,
   "summary": {
     "major_modules": 7,
-    "unique_part_numbers": 160,
-    "total_physical_part_instances": 1993,
+    "unique_part_numbers": 168,
+    "total_physical_part_instances": 2017,
     "total_iso_fastener_and_hardware_instances": 1012,
-    "total_assembly_mass_kg": 35.3,
+    "total_assembly_mass_kg": 35.86,
     "rom_hard_stop_pins": 24,
     "raw_cfrp_al_galvanic_delta_v_sce": 1.0,
     "mitigated_cfrp_al_galvanic_risk": "ISOLATED_WITH_G10_GFRP_BARRIER"
   },
   "module_totals": {
     "ASM-100": {
-      "unique_lines": 41,
-      "total_parts": 219,
-      "mass_kg": 7.658
+      "unique_lines": 44,
+      "total_parts": 223,
+      "mass_kg": 7.768
     },
     "ASM-200A": {
-      "unique_lines": 45,
-      "total_parts": 1098,
-      "mass_kg": 14.664
+      "unique_lines": 46,
+      "total_parts": 1104,
+      "mass_kg": 15.0
     },
     "ASM-200B": {
       "unique_lines": 16,
@@ -33,19 +33,19 @@
       "mass_kg": 6.055
     },
     "ASM-300": {
-      "unique_lines": 21,
-      "total_parts": 106,
-      "mass_kg": 2.348
+      "unique_lines": 22,
+      "total_parts": 108,
+      "mass_kg": 2.376
     },
     "ASM-400": {
-      "unique_lines": 17,
-      "total_parts": 84,
-      "mass_kg": 1.821
+      "unique_lines": 18,
+      "total_parts": 86,
+      "mass_kg": 1.845
     },
     "ASM-500": {
-      "unique_lines": 11,
-      "total_parts": 82,
-      "mass_kg": 1.335
+      "unique_lines": 13,
+      "total_parts": 92,
+      "mass_kg": 1.396
     },
     "ASM-600": {
       "unique_lines": 9,
@@ -62,12 +62,12 @@
     "powertrain_bearing": {
       "unique_lines": 16,
       "total_parts": 342,
-      "mass_kg": 10.153
+      "mass_kg": 10.333
     },
     "safety_compliance": {
-      "unique_lines": 9,
-      "total_parts": 37,
-      "mass_kg": 0.741
+      "unique_lines": 13,
+      "total_parts": 53,
+      "mass_kg": 0.943
     },
     "molded_shell": {
       "unique_lines": 12,
@@ -75,19 +75,19 @@
       "mass_kg": 1.955
     },
     "seal_elastomer": {
-      "unique_lines": 14,
-      "total_parts": 78,
-      "mass_kg": 0.889
+      "unique_lines": 15,
+      "total_parts": 80,
+      "mass_kg": 0.925
     },
     "electronics_em": {
-      "unique_lines": 19,
-      "total_parts": 351,
-      "mass_kg": 9.22
+      "unique_lines": 22,
+      "total_parts": 357,
+      "mass_kg": 9.289
     },
     "iso_fastener": {
       "unique_lines": 61,
       "total_parts": 1012,
-      "mass_kg": 1.221
+      "mass_kg": 1.293
     },
     "composite_link": {
       "unique_lines": 7,
@@ -99,35 +99,35 @@
     {
       "joint_id": "J-PEL-HIP",
       "module_pair": "ASM-100 ↔ ASM-200A (Hip)",
-      "size": "M5",
+      "size": "M6",
       "grade": "12.9",
       "qty": 12,
       "substrate": "Al 7075-T651",
-      "thread_engagement_mm": 10.5,
-      "engagement_ratio_d": 2.1,
-      "torque_nm": 9.8,
-      "preload_n": 9800.0,
-      "proof_utilization": 0.711,
-      "tool_radial_clr_mm": 19.5,
-      "min_tool_clr_mm": 18.7,
-      "retention": "Nord-Lock X5 + Loctite 243",
+      "thread_engagement_mm": 12.0,
+      "engagement_ratio_d": 2.0,
+      "torque_nm": 16.6,
+      "preload_n": 13833.0,
+      "proof_utilization": 0.71,
+      "tool_radial_clr_mm": 23.0,
+      "min_tool_clr_mm": 22.0,
+      "retention": "Nord-Lock X6 + Loctite 243",
       "ok": true
     },
     {
       "joint_id": "J-QDD-OUT",
       "module_pair": "ASM-200A ↔ ASM-300 (Hip/Knee)",
-      "size": "M5",
+      "size": "M6",
       "grade": "12.9",
       "qty": 36,
       "substrate": "Al 7075-T651",
-      "thread_engagement_mm": 10.0,
+      "thread_engagement_mm": 12.0,
       "engagement_ratio_d": 2.0,
-      "torque_nm": 9.8,
-      "preload_n": 9800.0,
-      "proof_utilization": 0.711,
-      "tool_radial_clr_mm": 19.5,
-      "min_tool_clr_mm": 18.7,
-      "retention": "Nord-Lock X5 + 2× Ø4 Dowel",
+      "torque_nm": 16.6,
+      "preload_n": 13833.0,
+      "proof_utilization": 0.71,
+      "tool_radial_clr_mm": 23.0,
+      "min_tool_clr_mm": 22.0,
+      "retention": "Nord-Lock X6 + 2× Ø4 Dowel",
       "ok": true
     },
     {
@@ -1088,55 +1088,55 @@
     {
       "part_no": "QDD-210",
       "module_id": "ASM-200A",
-      "sub_assembly": "Planetary 2-Stage 9.75:1",
-      "name": "Internal Ring Gear S1 Z=60 m=1.0 / S2 Z=54 m=1.15",
+      "sub_assembly": "Compound Planetary 23.0:1",
+      "name": "Ring Gear S1 Z=72 / Output Ring S2 Z=69 m=0.85",
       "category": "powertrain_bearing",
       "material_or_std": "42CrMo4 Nitride HRC58",
       "qty_per_module": 1,
       "module_qty": 6,
-      "unit_mass_g": 112.0,
+      "unit_mass_g": 128.0,
       "process": "Wire EDM / Shaping",
       "supplier_ref": "Custom",
-      "notes": "S1 3.00:1 × S2 3.25:1 = 9.75:1",
+      "notes": "Wolfrom 23.00:1 clinical (200 Nm peak)",
       "total_qty": 6,
-      "total_mass_g": 672.0
+      "total_mass_g": 768.0
     },
     {
       "part_no": "QDD-211",
       "module_id": "ASM-200A",
-      "sub_assembly": "Planetary 2-Stage 9.75:1",
-      "name": "Sun Gear S1 Z=30 m=1.0 / S2 Z=24 m=1.15 (Hollow Bore)",
+      "sub_assembly": "Compound Planetary 23.0:1",
+      "name": "Sun Gear S1 Z=36 m=0.85 (Ø26 Hollow Bore)",
       "category": "powertrain_bearing",
       "material_or_std": "20MnCr5 Case-Hardened",
       "qty_per_module": 1,
       "module_qty": 6,
-      "unit_mass_g": 46.0,
+      "unit_mass_g": 48.0,
       "process": "CNC Hob + Grind",
       "supplier_ref": "Custom",
-      "notes": "Keyed to rotor bell",
+      "notes": "R_s1=15.3 mm clears Ø26 hollow shaft",
       "total_qty": 6,
-      "total_mass_g": 276.0
+      "total_mass_g": 288.0
     },
     {
       "part_no": "QDD-212",
       "module_id": "ASM-200A",
-      "sub_assembly": "Planetary 2-Stage 9.75:1",
-      "name": "Planet Gear S1 Z=15 m=1.0 / S2 Z=15 m=1.15",
+      "sub_assembly": "Compound Planetary 23.0:1",
+      "name": "Stepped Planet Gear S1 Z=18 / S2 Z=15 m=0.85",
       "category": "powertrain_bearing",
       "material_or_std": "20MnCr5 Case-Hardened",
       "qty_per_module": 3,
       "module_qty": 6,
-      "unit_mass_g": 24.5,
+      "unit_mass_g": 28.5,
       "process": "CNC Hob + Grind",
       "supplier_ref": "Custom",
-      "notes": "Equal 120° load share",
+      "notes": "Equal 120° load share, R_P=22.95 mm",
       "total_qty": 18,
-      "total_mass_g": 441.0
+      "total_mass_g": 513.0
     },
     {
       "part_no": "QDD-213",
       "module_id": "ASM-200A",
-      "sub_assembly": "Planetary 2-Stage 9.75:1",
+      "sub_assembly": "Compound Planetary 23.0:1",
       "name": "Hardened Planet Carrier Pin Ø6×12",
       "category": "powertrain_bearing",
       "material_or_std": "100Cr6 HRC60",
@@ -1152,7 +1152,7 @@
     {
       "part_no": "QDD-214",
       "module_id": "ASM-200A",
-      "sub_assembly": "Planetary 2-Stage 9.75:1",
+      "sub_assembly": "Compound Planetary 23.0:1",
       "name": "Needle Roller Cage K6×9×8",
       "category": "powertrain_bearing",
       "material_or_std": "52100 + PA66 Cage",
@@ -1168,7 +1168,7 @@
     {
       "part_no": "QDD-215",
       "module_id": "ASM-200A",
-      "sub_assembly": "Planetary 2-Stage 9.75:1",
+      "sub_assembly": "Compound Planetary 23.0:1",
       "name": "Machined 3-Arm Planet Carrier Plate",
       "category": "cnc_structural",
       "material_or_std": "Al 7075-T651",
@@ -1177,14 +1177,14 @@
       "unit_mass_g": 62.0,
       "process": "5-Axis CNC",
       "supplier_ref": "Custom",
-      "notes": "Drives output flange",
+      "notes": "Drives output ring coupling",
       "total_qty": 6,
       "total_mass_g": 372.0
     },
     {
       "part_no": "QDD-216",
       "module_id": "ASM-200A",
-      "sub_assembly": "Planetary 2-Stage 9.75:1",
+      "sub_assembly": "Compound Planetary 23.0:1",
       "name": "Bronze Thrust Washer Ø6×Ø12×0.5",
       "category": "powertrain_bearing",
       "material_or_std": "CuSn8 Phosphor Bronze",
@@ -1342,6 +1342,22 @@
       "total_mass_g": 19.8
     },
     {
+      "part_no": "QDD-225B",
+      "module_id": "ASM-200A",
+      "sub_assembly": "Holding Brake",
+      "name": "Manual Power-Off Brake Release Cam Lever (Red)",
+      "category": "safety_compliance",
+      "material_or_std": "Al 7075-T651 Red Anod.",
+      "qty_per_module": 1,
+      "module_qty": 6,
+      "unit_mass_g": 14.0,
+      "process": "CNC Mill",
+      "supplier_ref": "Custom",
+      "notes": "<3 s tool-free emergency doffing release",
+      "total_qty": 6,
+      "total_mass_g": 84.0
+    },
+    {
       "part_no": "QDD-226",
       "module_id": "ASM-200A",
       "sub_assembly": "Driver & Cover",
@@ -1385,7 +1401,7 @@
       "unit_mass_g": 48.0,
       "process": "Injection Mold",
       "supplier_ref": "Custom",
-      "notes": "Angel/WalkON flush profile",
+      "notes": "Original stepped-chamfer low-stack shroud (<=48 mm)",
       "total_qty": 6,
       "total_mass_g": 288.0
     },
@@ -1441,17 +1457,17 @@
       "part_no": "FST-Q01",
       "module_id": "ASM-200A",
       "sub_assembly": "Fasteners",
-      "name": "ISO 4762 M5×16 Gr 12.9 SHCS (Output PCD 52)",
+      "name": "ISO 4762 M6×18 Gr 12.9 SHCS (Output PCD 52)",
       "category": "iso_fastener",
       "material_or_std": "ISO 4762 Gr 12.9",
       "qty_per_module": 6,
       "module_qty": 6,
-      "unit_mass_g": 3.8,
+      "unit_mass_g": 5.8,
       "process": "Cold Forged",
       "supplier_ref": "McMaster (gemcad-cots)",
-      "notes": "Output flange to clevis",
+      "notes": "200 Nm slip-safe flange to clevis",
       "total_qty": 36,
-      "total_mass_g": 136.8
+      "total_mass_g": 208.8
     },
     {
       "part_no": "FST-Q02",
@@ -1953,14 +1969,14 @@
       "part_no": "THG-312",
       "module_id": "ASM-300",
       "sub_assembly": "Ergonomic Cuff",
-      "name": "Boa-Style Ratchet Dial + Coated Lace",
+      "name": "Cam-Lever Micro-Ratchet Ladder Strap",
       "category": "safety_compliance",
       "material_or_std": "PA + SS Wire",
       "qty_per_module": 1,
       "module_qty": 2,
       "unit_mass_g": 26.0,
       "process": "COTS",
-      "supplier_ref": "BOA / Li2",
+      "supplier_ref": "COTS Generic Orthotic",
       "notes": "Uniform circumferential tension",
       "total_qty": 2,
       "total_mass_g": 52.0
@@ -2860,6 +2876,118 @@
       "notes": "Internal harness dress",
       "total_qty": 16,
       "total_mass_g": 11.2
+    },
+    {
+      "part_no": "PEL-127",
+      "module_id": "ASM-100",
+      "sub_assembly": "IP54 Thermal",
+      "name": "IP54 Splash-Labyrinth Baffle + ePTFE Vent",
+      "category": "seal_elastomer",
+      "material_or_std": "Al 6061 + ePTFE Membrane",
+      "qty_per_module": 2,
+      "module_qty": 1,
+      "unit_mass_g": 18.0,
+      "process": "CNC + Die-Cut",
+      "supplier_ref": "Gore / Custom",
+      "notes": "Passes IEC 60529 IP54 louver spray",
+      "total_qty": 2,
+      "total_mass_g": 36.0
+    },
+    {
+      "part_no": "PEL-128",
+      "module_id": "ASM-100",
+      "sub_assembly": "Battery Safety",
+      "name": "Battery-to-Lumbar Ceramic-Mica Thermal Barrier",
+      "category": "safety_compliance",
+      "material_or_std": "1.5 mm Mica Composite",
+      "qty_per_module": 1,
+      "module_qty": 1,
+      "unit_mass_g": 62.0,
+      "process": "Waterjet",
+      "supplier_ref": "Custom",
+      "notes": "IEC 62133-2 thermal shielding",
+      "total_qty": 1,
+      "total_mass_g": 62.0
+    },
+    {
+      "part_no": "PEL-129",
+      "module_id": "ASM-100",
+      "sub_assembly": "Battery Safety",
+      "name": "Directed Rear-Bottom Pressure-Relief Vent Cap",
+      "category": "safety_compliance",
+      "material_or_std": "EPDM + Al 6061",
+      "qty_per_module": 1,
+      "module_qty": 1,
+      "unit_mass_g": 12.0,
+      "process": "CNC + Mold",
+      "supplier_ref": "Custom",
+      "notes": "Vents away from patient spine",
+      "total_qty": 1,
+      "total_mass_g": 12.0
+    },
+    {
+      "part_no": "THG-313",
+      "module_id": "ASM-300",
+      "sub_assembly": "Cuff Sensing",
+      "name": "In-Cuff FSR Preload Pad + Buckle Microswitch",
+      "category": "electronics_em",
+      "material_or_std": "Silicone + PCB + Sw",
+      "qty_per_module": 1,
+      "module_qty": 2,
+      "unit_mass_g": 14.0,
+      "process": "Assembly",
+      "supplier_ref": "Custom",
+      "notes": "docs/32 2.5-4.2 kPa static gate",
+      "total_qty": 2,
+      "total_mass_g": 28.0
+    },
+    {
+      "part_no": "SHK-411",
+      "module_id": "ASM-400",
+      "sub_assembly": "Cuff Sensing",
+      "name": "In-Cuff FSR Preload Pad + Buckle Microswitch",
+      "category": "electronics_em",
+      "material_or_std": "Silicone + PCB + Sw",
+      "qty_per_module": 1,
+      "module_qty": 2,
+      "unit_mass_g": 12.0,
+      "process": "Assembly",
+      "supplier_ref": "Custom",
+      "notes": "docs/32 2.5-4.2 kPa static gate",
+      "total_qty": 2,
+      "total_mass_g": 24.0
+    },
+    {
+      "part_no": "FT-504B",
+      "module_id": "ASM-500",
+      "sub_assembly": "GRF Protection",
+      "name": "Ti-6Al-4V Load-Cell Overload Stopper Ring (0.25 mm)",
+      "category": "safety_compliance",
+      "material_or_std": "Ti-6Al-4V Grade 5",
+      "qty_per_module": 4,
+      "module_qty": 2,
+      "unit_mass_g": 5.5,
+      "process": "CNC Turn",
+      "supplier_ref": "Custom",
+      "notes": "Bypass 150% overload to deck",
+      "total_qty": 8,
+      "total_mass_g": 44.0
+    },
+    {
+      "part_no": "FT-512",
+      "module_id": "ASM-500",
+      "sub_assembly": "Foot Sensing",
+      "name": "In-Shoe Heel-Cup Seated Pressure Sensor (1.5 kPa)",
+      "category": "electronics_em",
+      "material_or_std": "Silicone FSR Pod",
+      "qty_per_module": 1,
+      "module_qty": 2,
+      "unit_mass_g": 8.5,
+      "process": "Assembly",
+      "supplier_ref": "Custom",
+      "notes": "docs/33 in-shoe heel-lift detect",
+      "total_qty": 2,
+      "total_mass_g": 17.0
     },
     {
       "part_no": "FST-T09",

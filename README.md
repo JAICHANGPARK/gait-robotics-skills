@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/version-v1.49.0-06B6D4?style=flat-square" alt="Version v1.49.0" />
   <img src="https://img.shields.io/badge/skills-28%20Full--Stack-0EA5E9?style=flat-square" alt="28 Full-Stack Skills" />
   <img src="https://img.shields.io/badge/tests-545%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="545 Python + 6 TS Tests" />
-  <img src="https://img.shields.io/badge/PCBs-7%20Boards%20%C2%B7%201%2C004%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="7 PCBs 1,004 FPs 0 DRC" />
+  <img src="https://img.shields.io/badge/PCBs-7%20Boards%20%C2%B7%201%2C034%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="7 PCBs 1,034 FPs 0 DRC" />
   <img src="https://img.shields.io/badge/connectors-47%2F47%20Outward-14B8A6?style=flat-square" alt="47/47 Outward Connectors" />
   <img src="https://img.shields.io/badge/3D%20Print-201%20Unique%20STLs%20%C2%B7%2029%203MF-F97316?style=flat-square" alt="201 Unique STLs and 29 3MF Plates" />
   <img src="https://img.shields.io/badge/docs-26%20Guides%20%2B%20arXiv%20PDF-EC4899?style=flat-square" alt="26 Docs + arXiv PDF" />
@@ -45,7 +45,7 @@
 | :--- | :--- | :--- |
 | **Mechanical CAD & IP54 Cases** | `ASM-100..500` real OpenCASCADE B-Rep `.step`/`.stl`, dual-zone chimney louvers, IP54 `USB-C/microSD` door, `58.4 V` dock, dual `TMP117` lumbar probes ([Spec](./docs/CAD_DESIGN_SPECIFICATION.ko.md)) | Single-piece `234×92×36 mm` `LW_104` case (`< 250 mm` bed), `LW_110B` IP54 TPU flap, micro-louvers, flush `LW_101B` `TMP117` probe ([Spec](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)) |
 | **3D-Printable Packs (`.stl`/`.3mf`)** | **`120` unique / `125` watertight STLs** · **`22` `.3MF` build plates** (`241` COTS excluded) ([Guide](./samples/exo-12dof-sci-rehab/hardware/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) | **`81` unique / `81` watertight STLs** · **`7` `.3MF` build plates** (`114` COTS excluded) ([Guide](./samples/gaitlite-w1-daily-wearable/cad/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) |
-| **KiCad 10 + Kelvin PCBs (`1,004 FPs` · `Rev 4.7`)** | **5 boards (`676 FPs`)**: `PelvicHub-8L` (`225`, `LAN9252 DS00001909` + `H7 HSE/LSE`) · `JointRing-6L` (`140`, `DRV8353RS SLVSES1` + `SDO` PU) · `Exo-BMS-Charger-4L` (`151`, `BQ76952 SLUSDU1`) · `FootGRF-4L` (`101`, `ADS1256 SBAS288`) · `CrutchUI-2L` (`59`) — **`0/0 DRC · 7/7 ERC 0 · 5/5 ZIPs ready`** | **2 boards (`328 FPs`)**: `GaitLite-4L` (`273`, `+R_OSC_EXT` + `2-ch FOC CSA` + `J_HMI_PANEL`) · `GaitLite-BMS-6S-4L` (`55`, `BQ76942 VC10-VC9`) — **`0/0 DRC · 7/7 ERC 0 · 2/2 ZIPs ready`** |
+| **KiCad 10 + Kelvin PCBs (`1,034 FPs` · `Rev 6.3`)** | **5 boards (`703 FPs`)**: `PelvicHub-8L` (`239`, `LAN9252 DS00001909` + `H7 HSE/LSE` + `J_CUFF_FIT`) · `JointRing-6L` (`145`, `DRV8353RS SLVSES1` + `SDO` PU) · `Exo-BMS-Charger-4L` (`155`, `BQ76952 SLUSDU1`) · `FootGRF-4L` (`105`, `ADS1256 SBAS288` + `J_HEEL_CUP`) · `CrutchUI-2L` (`59`) — **`0/0 DRC · 7/7 ERC 0 · 5/5 ZIPs ready`** | **2 boards (`331 FPs`)**: `GaitLite-4L` (`275`, `+R_OSC_EXT` + `2-ch FOC CSA` + `J_HMI_PANEL`) · `GaitLite-BMS-6S-4L` (`56`, `BQ76942 VC10-VC9`) — **`0/0 DRC · 7/7 ERC 0 · 2/2 ZIPs ready`** |
 | **HMI / Remote / Button CAD & Real MuJoCo×C99 HIL (`Rev 5.4`)** | **`EXO-HMI-701`** real B-Rep `.STEP`/`.STL`/JIS A1 ([sheet](./assets/exo_hmi_remote_buttons_sheet.png)) · **[Real MuJoCo 4.2.0 × C99 HIL GIF](./assets/demo_mujoco_c99_real_hil_closed_loop.gif)** (`91.2° fall → 2.97° upright`, `3,211` blocked, **`6/6` (`0x3F`) gates**, **`4,800/4,800` CRC-16**) · [`docs/27` 436 B Hub + 6-Gate](./docs/27-unified-realtime-telemetry-and-control-room.ko.md) · *Unit-test proxy HTML:* [`algorithm_simulation_lab.html`](./samples/exo-12dof-sci-rehab/sim/algorithm_simulation_lab.html) | **`GW1-HMI-701`** real B-Rep `.STEP`/`.STL`/JIS A1 ([sheet](./assets/gw1_hmi_remote_buttons_sheet.png)) · [`112 B` Hub](./samples/gaitlite-w1-daily-wearable/firmware_control/gait_telemetry_hub.h) + [`6-Gate C99`](./samples/gaitlite-w1-daily-wearable/firmware_control/gait_sensor_health_gate.h) |
 | **LEGO 0→Finish Manuals (Both Editions)** | [**Hybrid PDF**](./samples/exo-12dof-sci-rehab/hardware/assembly_guide/EXO12DOF_LEGO_Manual_Hybrid.pdf) · [**Pure Eng PDF**](./samples/exo-12dof-sci-rehab/hardware/assembly_guide/EXO12DOF_LEGO_Manual_Engineering.pdf) · [**Flipbook**](./samples/exo-12dof-sci-rehab/hardware/assembly_guide/EXO12DOF_LEGO_Manual_Flipbook.html) (`14` steps / `9` bags) | [**Hybrid PDF**](./samples/gaitlite-w1-daily-wearable/cad/assembly_guide/GaitLite_W1_LEGO_Manual_Hybrid.pdf) · [**Pure Eng PDF**](./samples/gaitlite-w1-daily-wearable/cad/assembly_guide/GaitLite_W1_LEGO_Manual_Engineering.pdf) · [**Flipbook**](./samples/gaitlite-w1-daily-wearable/cad/assembly_guide/GaitLite_W1_LEGO_Manual_Flipbook.html) (`12` steps / `8` bags) |
 | **Cable / Connector & Power Tree** | `48 V 15S4P LiFePO4`, 8-rail Power Tree, 3D B-Rep voltage/current map, `JST-GH`/`XT60`/`CAT6A`/`TC2030` BOM ([`docs/26`](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)) | `21.6 V 6S1P 21700` (`97.2 Wh`), 6-rail Power Tree, 3D B-Rep voltage/current map, `XT30`/`Phoenix`/`JST-GH` BOM ([`docs/26`](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)) |
@@ -187,10 +187,10 @@
   <img src="assets/100kg_sci_torque_envelope_dashboard.png" alt="100 kg Complete SCI Torque Envelope Dashboard" width="840" /><br/>
   <img src="assets/demo_100kg_sci_torque_envelope_stress_test.gif" alt="100 kg Complete SCI 3-Panel Torque Stress Test: NO ROBOT vs 165/130 (M5) vs 200/180 (M6)" width="840" /><br/>
   <img src="assets/myosuite_80m_cuff_tightness_sweep_dashboard.png" alt="MyoLegs 80-Muscle Cuff Tightness Sweep Dashboard" width="840" /><br/>
-  <img src="assets/demo_myosuite_80m_tight_vs_loose_cuff.gif" alt="MyoLegs 80-Muscle 3-Panel Cuff Fit Test: NO ROBOT vs Loose Cuff vs Tight Fitted (Boa)" width="840" />
+  <img src="assets/demo_myosuite_80m_tight_vs_loose_cuff.gif" alt="MyoLegs 80-Muscle 3-Panel Cuff Fit Test: NO ROBOT vs Loose Cuff vs Tight Fitted (Cam-Ratchet)" width="840" />
 </p>
 
-<sub><strong>3-Panel Verified Limits (<code>docs/31</code>):</strong> Both GIFs show <strong><code>1. NO ROBOT</code></strong> on the left. With real Rev 6.1 B-Rep CAD at <code>135.30 kg</code>: Level Walk (<code>20% BWS</code>) &amp; <code>8°</code> Ramp <strong>PASS</strong> on both tiers (<code>165 M5 SF 1.54</code> / <code>200 M6 SF 2.03</code>); unassisted <code>Sit-to-Stand</code> &amp; <code>16 cm Stair</code> <strong>PASS</strong> on <code>200/180/110 (M6)</code> while <code>165/130/85 (M5)</code> requires <code>+25%</code> crutch / <code>+30%</code> handrail assist. Collared cuff sweep (<code>14.6–90.9 mm</code> slip, zero mid-air detachment): only <code>TIGHT_CLINICAL (Boa® 100%)</code> passes (<code>9.8 cm, 14.6 mm, pelZ 0.929 m</code>); loose cuffs sag to <code>0.856 m</code> &amp; drop GRF <code>67.4%→31.4% BW</code>.</sub>
+<sub><strong>3-Panel Verified Limits (<code>docs/31</code>):</strong> Both GIFs show <strong><code>1. NO ROBOT</code></strong> on the left. With real Rev 6.1 B-Rep CAD at <code>135.30 kg</code>: Level Walk (<code>20% BWS</code>) &amp; <code>8°</code> Ramp <strong>PASS</strong> on both tiers (<code>165 M5 SF 1.54</code> / <code>200 M6 SF 2.03</code>); unassisted <code>Sit-to-Stand</code> &amp; <code>16 cm Stair</code> <strong>PASS</strong> on <code>200/180/110 (M6)</code> while <code>165/130/85 (M5)</code> requires <code>+25%</code> crutch / <code>+30%</code> handrail assist. Collared cuff sweep (<code>14.6–90.9 mm</code> slip, zero mid-air detachment): only <code>TIGHT_CLINICAL (cam-ratchet 100%)</code> passes (<code>9.8 cm, 14.6 mm, pelZ 0.929 m</code>); loose cuffs sag to <code>0.856 m</code> &amp; drop GRF <code>67.4%→31.4% BW</code>.</sub>
 
 </details>
 
@@ -282,7 +282,7 @@
   <img src="assets/pcb_layer_by_layer_breakdown.png" alt="Complete 20-Layer PCB Copper Artwork Breakdown across All 4 Boards" width="880" />
 </p>
 <p align="center">
-  <sub><strong>[Verified Real KiCad 10.0.9 + Kelvin v0.2.6 Rev 5.0 Full Datasheet Remediation — 7 Boards / <code>1,026</code> FPs · Min Via <code>0.20 mm</code> · <code>7/7</code> Ordering ZIPs]</strong> <code>GaitLite-4L</code> (275 FPs) · <code>GaitLite-BMS-6S</code> (56 FPs) · <code>PelvicHub-8L</code> (235 FPs, 1,785 trk) · <code>Exo-BMS-Charger-4L</code> (155 FPs, 1,436 trk) · <code>JointRing-6L</code> (145 FPs, 1,260 trk) · <code>FootGRF-4L</code> (101 FPs, 725 trk) · <code>CrutchUI-2L</code> (59 FPs, 337 trk) — <strong>ALL 7 DRC <code>0/0</code> · 8/8 <code>.kicad_sch</code> ERC <code>0</code> (<code>0</code> MNN/LMW) · <code>0</code> Unmapped BOM Parts · Real Copper/FR-4 Stackup</strong> (<a href="./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md">Release Audit</a> · <a href="./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md">Cable BOM</a>).</sub>
+  <sub><strong>[Verified Real KiCad 10.0.9 + Kelvin v0.2.6 Rev 6.3 Full Datasheet Remediation — 7 Boards / <code>1,034</code> FPs · Min Via <code>0.20 mm</code> · <code>7/7</code> Ordering ZIPs]</strong> <code>GaitLite-4L</code> (275 FPs) · <code>GaitLite-BMS-6S</code> (56 FPs) · <code>PelvicHub-8L</code> (239 FPs, 2,079 trk) · <code>Exo-BMS-Charger-4L</code> (155 FPs, 1,436 trk) · <code>JointRing-6L</code> (145 FPs, 1,260 trk) · <code>FootGRF-4L</code> (105 FPs, 807 trk) · <code>CrutchUI-2L</code> (59 FPs, 337 trk) — <strong>ALL 7 DRC <code>0/0</code> · 7/7 <code>.kicad_sch</code> ERC <code>0</code> · <code>0</code> Unmapped BOM Parts · Real Copper/FR-4 Stackup</strong> (<a href="./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md">Release Audit</a> · <a href="./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md">Cable BOM</a>).</sub>
 </p>
 
 <p align="center">
@@ -314,7 +314,7 @@
   <img src="assets/exo_all_boards_3d_gallery.png" alt="4-Board Macro 3D Studio Gallery (Exo-BMS-Charger-4L, GaitLite-BMS-6S-4L, FootGRF-4L, CrutchUI-2L)" width="880" />
 </p>
 <p align="center">
-  <sub><strong>Remaining 4-Board Macro 3D Studio Gallery (Rev 5.0 · <code>1,026 Total FPs</code>)</strong>: <code>Exo-BMS-Charger-4L</code> (<code>155 FPs</code>) · <code>GaitLite-BMS-6S-4L</code> (<code>56 FPs</code>) · <code>FootGRF-4L</code> (<code>101 FPs</code>) · <code>CrutchUI-2L</code> (<code>59 FPs</code>) — <strong>7/7 real raytraced 3D PCBs shown!</strong></sub>
+  <sub><strong>Remaining 4-Board Macro 3D Studio Gallery (Rev 6.3 · <code>1,034 Total FPs</code>)</strong>: <code>Exo-BMS-Charger-4L</code> (<code>155 FPs</code>) · <code>GaitLite-BMS-6S-4L</code> (<code>56 FPs</code>) · <code>FootGRF-4L</code> (<code>105 FPs</code>) · <code>CrutchUI-2L</code> (<code>59 FPs</code>) — <strong>7/7 real raytraced 3D PCBs shown!</strong></sub>
 </p>
 
 <p align="center">
@@ -358,7 +358,7 @@
   <sub><strong>Rev 5.0 Official Silicon Pinouts &amp; Turnkey Fab Release (KiCad 10 <code>.kicad_sch</code> · <code>7/7 DRC 0/0 · 8/8 ERC 0 · 0 MNN · 7/7 ZIPs Ready</code>)</strong>: Fixed <strong><code>LAN9252</code></strong> (<code>TQFP-64-1EP</code>, <code>OSCI/O 1/2</code>, <code>TX/RX 52–55</code>, <code>RBIAS 57</code>), <strong><code>BQ76952PFBR</code> / <code>BQ76942PFBR</code></strong> (<code>TQFP-48</code>, no EPAD), <strong><code>DRV8353RS</code></strong> (<code>RGZ-48</code>), <strong><code>ADS1256IDBR</code></strong> (<code>SSOP-28</code>: <code>XTAL 18/19</code>, <code>CS/DRDY/SPI 20–24</code>), <strong><code>STM32H743/G474/G431/G031</code></strong>, &amp; <strong><code>LM5164DDAR</code></strong> (<code>SOIC-8-1EP</code>); repackaged all 7 <code>ORDERING_PACKAGE.zip</code> archives (<strong><code>1,026 FPs</code> · <code>0</code> unmapped BOM lines</strong>).</sub>
 </p>
 <p align="center">
-  <sub><strong><code>12-DOF Exo</code> 4-Board Schematics (Rev 5.0 · <code>ERC 0 Errors / 0 MNN</code>)</strong>: <code>PelvicHub-8L</code> (<code>235 FPs</code>, <code>TPS563201</code>+<code>SS34</code>+<code>BSC070N10LS5</code>+<code>TLV431DBZ</code>) · <code>JointRing-6L</code> (<code>145 FPs</code>, <code>6× ISC036N10NM6</code>+<code>BAT54A STO</code>) · <code>FootGRF-4L</code> (<code>101 FPs</code>, <code>ADS1256 SSOP-28</code>) · <code>CrutchUI-2L</code> (<code>59 FPs</code>, <code>STM32G031G8U6</code>).</sub>
+  <sub><strong><code>12-DOF Exo</code> 4-Board Schematics (Rev 6.3 · <code>ERC 0 Errors / 0 MNN</code>)</strong>: <code>PelvicHub-8L</code> (<code>239 FPs</code>, <code>TPS563201</code>+<code>SS34</code>+<code>BSC070N10LS5</code>+<code>TLV431DBZ</code>) · <code>JointRing-6L</code> (<code>145 FPs</code>, <code>6× ISC036N10NM6</code>+<code>BAT54A STO</code>) · <code>FootGRF-4L</code> (<code>105 FPs</code>, <code>ADS1256 SSOP-28</code>) · <code>CrutchUI-2L</code> (<code>59 FPs</code>, <code>STM32G031G8U6</code>).</sub>
 </p>
 
 <p align="center">
@@ -463,7 +463,7 @@
 <summary><strong>Expand: Cable Nailboards, Power Trees, Motor/Leg Couplings, Part Fab Sheets, Covers & 3D Cutaways (1/2)</strong></summary>
 
 <p align="center">
-  <img src="assets/gaitlite_length_adjuster_detail_drawing.png" alt="GaitLite-W1 ISO 128 Sheet 7 Thigh/Waist/AP Adjusters & Fidlock Threading (GW1-ADJ-701)" width="880" />
+  <img src="assets/gaitlite_length_adjuster_detail_drawing.png" alt="GaitLite-W1 ISO 128 Sheet 7 Thigh/Waist/AP Adjusters & Quick-Release Buckle Threading (GW1-ADJ-701)" width="880" />
 </p>
 <p align="center">
   <img src="assets/gaitlite_cable_harness_assembly.png" alt="GaitLite-W1 3D Cable Harness & Nailboard Assembly (W1–W7 · GW1-HAR-001)" width="880" />
@@ -561,7 +561,7 @@
   <img src="assets/demo_leg_joint_adjuster_detail.gif" alt="4-Act Macro Adjuster & Joint Detail GIF from Zero-Collision B-Rep STLs" width="840" />
 </p>
 <p align="center">
-  <sub><strong>4-Act Macro Adjuster &amp; Joint Detail (Real Zero-Collision B-Rep STLs · Blender 5.3.1 PBR)</strong>: (1) <code>ASM-100</code> dual-rail pelvis (<code>310↔430 mm</code>) · (2) <code>ASM-300</code> thigh <code>Ø6 17-4PH</code> pin &amp; <code>G10/GFRP</code> sleeves · (3) <code>ASM-300↔200A</code> <code>PCD 52</code> mating + cuff/<code>Boa®</code> · (4) <strong><code>ASM-500</code> Rev 4.0 clinical shoe cradle</strong> (anatomical outline, <code>15°</code> rocker outsole, coplanar flush deck, sub-deck 4-pt <code>GRF</code>, monolithic <code>Ti-6Al-4V</code> L-yoke &amp; <code>45° BOA®</code> strap).</sub>
+  <sub><strong>4-Act Macro Adjuster &amp; Joint Detail (Real Zero-Collision B-Rep STLs · Blender 5.3.1 PBR)</strong>: (1) <code>ASM-100</code> dual-rail pelvis (<code>310↔430 mm</code>) · (2) <code>ASM-300</code> thigh <code>Ø6 17-4PH</code> pin &amp; <code>G10/GFRP</code> sleeves · (3) <code>ASM-300↔200A</code> <code>PCD 52</code> mating + cuff/cam-ratchet · (4) <strong><code>ASM-500</code> Rev 4.0 clinical shoe cradle</strong> (anatomical outline, <code>15°</code> rocker outsole, coplanar flush deck, sub-deck 4-pt <code>GRF</code>, monolithic <code>Ti-6Al-4V</code> L-yoke &amp; <code>45° cam-ratchet</code> strap).</sub>
 </p>
 
 <p align="center">

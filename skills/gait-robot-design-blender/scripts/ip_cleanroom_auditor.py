@@ -126,6 +126,29 @@ def scan_repo(repo_root: pathlib.Path) -> Tuple[List[Dict[str, Any]], int]:
             text = fp.read_text(encoding="utf-8", errors="replace")
             findings.extend(scan_text(text, rel))
 
+    # Extended trademark-closure guard on public READMEs & active sample assembly plans
+    extra_trademark_targets = (
+        repo_root / "README.md",
+        repo_root / "README.ko.md",
+        repo_root / "samples" / "exo-12dof-sci-rehab" / "hardware" / "assembly_guide" / "assembly_plan.json",
+        repo_root / "samples" / "exo-12dof-sci-rehab" / "release_dossier" / "stages" / "B_assembly_guide" / "assembly_plan.json",
+    )
+    for fp in extra_trademark_targets:
+        if not fp.is_file():
+            continue
+        rel = fp.relative_to(repo_root).as_posix()
+        files_scanned += 1
+        text = fp.read_text(encoding="utf-8", errors="replace")
+        for lineno, line in enumerate(text.splitlines(), start=1):
+            for m in TRADEMARK_CLOSURE_PATTERN.finditer(line):
+                findings.append({
+                    "category": "TRADEMARK_CLOSURE_LOCKIN",
+                    "term": m.group(0),
+                    "path": rel,
+                    "line": lineno,
+                    "snippet": line.strip()[:160],
+                })
+
     findings.extend(check_cleanroom_policies(repo_root))
     return findings, files_scanned
 

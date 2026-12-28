@@ -6,15 +6,15 @@
     "doc_id": "WI-EXO12-ASM-001",
     "revision": "Rev 2.0",
     "lang": "ko",
-    "generated_date": "2026-12-27",
+    "generated_date": "2026-12-28",
     "standard": "ISO 13485:2016 Work Instruction / IEC 80601-2-78 / ANSI/ESD S20.20",
-    "target_mass_spec": "35.3 kg (7 modules)",
+    "target_mass_spec": "35.86 kg (7 modules)",
     "ebom_summary": {
       "major_modules": 7,
-      "unique_part_numbers": 160,
-      "total_physical_part_instances": 1993,
+      "unique_part_numbers": 168,
+      "total_physical_part_instances": 2017,
       "total_iso_fastener_and_hardware_instances": 1012,
-      "total_assembly_mass_kg": 35.3,
+      "total_assembly_mass_kg": 35.86,
       "rom_hard_stop_pins": 24,
       "raw_cfrp_al_galvanic_delta_v_sce": 1.0,
       "mitigated_cfrp_al_galvanic_risk": "ISOLATED_WITH_G10_GFRP_BARRIER"
@@ -376,6 +376,18 @@
           {
             "part_no": "PEL-123",
             "qty": 4
+          },
+          {
+            "part_no": "PEL-127",
+            "qty": 2
+          },
+          {
+            "part_no": "PEL-128",
+            "qty": 1
+          },
+          {
+            "part_no": "PEL-129",
+            "qty": 1
           }
         ],
         "tools": [
@@ -523,6 +535,10 @@
           {
             "part_no": "QDD-225",
             "qty": 36
+          },
+          {
+            "part_no": "QDD-225B",
+            "qty": 6
           }
         ],
         "tools": [
@@ -852,7 +868,7 @@
       {
         "step_id": "EX-11",
         "module": "ASM-300",
-        "title": "허벅지 텔레스코프 CFRP 스트럿·스플릿 클램프·Boa 커프 조립",
+        "title": "허벅지 텔레스코프 CFRP 스트럿·스플릿 클램프·캠-래칫 커프 조립",
         "depends_on": [
           "EX-07",
           "EX-10"
@@ -936,6 +952,10 @@
             "qty": 8
           },
           {
+            "part_no": "THG-313",
+            "qty": 2
+          },
+          {
             "part_no": "FST-T09",
             "qty": 8
           }
@@ -957,7 +977,7 @@
         "safety_warnings": [
           "절연 슬리브 누락 시 즉시 분해 후 EX-10 재실시."
         ],
-        "qc_check": "Boa 다이얼(THG-312) 장력 체결/해제 원활, 케이블 레이스웨이 커버(THG-306) 단차 없음.",
+        "qc_check": "캠-래칫 스트랩(THG-312) 장력 체결/해제 원활, 케이블 레이스웨이 커버(THG-306) 단차 없음.",
         "esd_required": false,
         "is_pcba_step": false,
         "is_galvanic_step": false,
@@ -1036,6 +1056,10 @@
             "qty": 8
           },
           {
+            "part_no": "SHK-411",
+            "qty": 2
+          },
+          {
             "part_no": "FST-S07",
             "qty": 4
           }
@@ -1109,6 +1133,14 @@
           {
             "part_no": "FT-510",
             "qty": 4
+          },
+          {
+            "part_no": "FT-504B",
+            "qty": 8
+          },
+          {
+            "part_no": "FT-512",
+            "qty": 2
           },
           {
             "part_no": "FT-511",
@@ -1258,9 +1290,9 @@
       "EX-14",
       "EX-15"
     ],
-    "bom_unique_pns": 160,
-    "bom_total_instances": 1993,
-    "plan_total_instances": 1993,
+    "bom_unique_pns": 168,
+    "bom_total_instances": 2017,
+    "plan_total_instances": 2017,
     "bom_coverage_pct": 100.0,
     "missing_parts": [],
     "unknown_parts": [],

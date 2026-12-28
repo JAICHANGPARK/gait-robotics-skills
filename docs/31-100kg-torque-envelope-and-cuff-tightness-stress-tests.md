@@ -36,7 +36,7 @@
 ## Part B. `MyoSuite/MyoLegs` 80-근육 커프 밀착도 5단계 스윕 (`NO ROBOT | LOOSE | TIGHT`)
 
 - **스크립트:** [`render_myosuite_cuff_tightness_stress_test.py`](../skills/gait-robot-interactive-simulator/scripts/render_myosuite_cuff_tightness_stress_test.py) (`test_myosuite_cuff_tightness_stress_test.py` `3/3 PASS`)
-- **산출물:** [`demo_myosuite_80m_tight_vs_loose_cuff.gif`](../assets/demo_myosuite_80m_tight_vs_loose_cuff.gif) (`3.8 MB`, 3-패널 `NO ROBOT | LOOSE 25% | TIGHT Boa® 100%`) · [`myosuite_80m_cuff_tightness_sweep_dashboard.png`](../assets/myosuite_80m_cuff_tightness_sweep_dashboard.png) · [`myosuite_80m_cuff_tightness_report.json`](../samples/exo-12dof-sci-rehab/sim/myosuite_80m_cuff_tightness_report.json)
+- **산출물:** [`demo_myosuite_80m_tight_vs_loose_cuff.gif`](../assets/demo_myosuite_80m_tight_vs_loose_cuff.gif) (`3.8 MB`, 3-패널 `NO ROBOT | LOOSE 25% | TIGHT Cam-Ratchet 100%`) · [`myosuite_80m_cuff_tightness_sweep_dashboard.png`](../assets/myosuite_80m_cuff_tightness_sweep_dashboard.png) · [`myosuite_80m_cuff_tightness_report.json`](../samples/exo-12dof-sci-rehab/sim/myosuite_80m_cuff_tightness_report.json)
 
 <p align="center">
   <img src="../assets/myosuite_80m_cuff_tightness_sweep_dashboard.png" alt="MyoLegs 80-Muscle Cuff Tightness Sweep Dashboard" width="840" />
@@ -46,13 +46,13 @@
 | 조건 (`eq_solref / solimp / torque_eff`) | 거리 (`m`) | 평균 골반고 (`m`) | 최대 발 들림 (`≥5 cm`) | 중간스윙 끌림 (`<1.5 cm`) | 최대 커프 슬립 (`≤15 mm`) | `GRF` (`%BW`) | 판정 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`NO_ROBOT_BARE_SCI`** (미착용 기준) | `1.76` | **`0.592`** | **`3.2 cm`** | **`100.0%`** | `—` | `9.5%` | **BASE** |
-| **`TIGHT_CLINICAL`** (`0.012 / 0.92 / 100%`, `Boa® 4–6 kPa`) | **`2.07`** | **`0.929`** | **`9.8 cm`** | **`23.5%`** | **`14.6 mm`** | **`67.4%`** | **PASS** |
+| **`TIGHT_CLINICAL`** (`0.012 / 0.92 / 100%`, `캠-래칫 정적 2.5–4.2 kPa`) | **`2.07`** | **`0.929`** | **`9.8 cm`** | **`23.5%`** | **`14.6 mm`** | **`67.4%`** | **PASS** |
 | `SLIGHT_LOOSE` (`0.018 / 0.88 / 78%`) | `1.76` | `0.921` | `7.9 cm` | `20.5%` | `29.5 mm` | `63.7%` | **FAIL** |
 | `MODERATE_LOOSE` (`0.024 / 0.84 / 58%`) | `1.35` | `0.913` | `4.9 cm` | `52.6%` | `66.3 mm` | `59.7%` | **FAIL** |
 | `LOOSE_DRAG` (`0.030 / 0.78 / 40%`) | `1.20` | `0.897` | `8.9 cm` | `57.3%` | `72.1 mm` | `52.0%` | **FAIL** |
 | `VERY_LOOSE_SLIP` (`0.036 / 0.72 / 25%`) | `1.30` | **`0.856`** | `7.7 cm` | `32.1%` | **`90.9 mm`** | **`31.4%`** | **FAIL** |
 
-- **핵심 결론:** 모터 토크(`165/130/85 Nm`)가 동일하더라도 커프가 느슨해지면(`SLIGHT_LOOSE` 단계부터) 원위 커프 슬립이 `29.5 mm`로 안전 한계(`15 mm`)를 즉시 초과하고, `VERY_LOOSE_SLIP`에서는 **골반 높이가 `0.929 → 0.856 m`로 주저앉고 지면반력(`GRF`)이 `67.4% → 31.4% BW`로 반감**하며 슬립이 `90.9 mm`까지 벌어집니다. 실제 임상 착용 시 **`Boa®` `4–6 kPa` 예압 확인 + 고마찰 실리콘 라이너 + `45°` 발등 스트랩 체결 체크**가 필수입니다.
+- **핵심 결론:** 모터 토크(`165/130/85 Nm`)가 동일하더라도 커프가 느슨해지면(`SLIGHT_LOOSE` 단계부터) 원위 커프 슬립이 `29.5 mm`로 안전 한계(`15 mm`)를 즉시 초과하고, `VERY_LOOSE_SLIP`에서는 **골반 높이가 `0.929 → 0.856 m`로 주저앉고 지면반력(`GRF`)이 `67.4% → 31.4% BW`로 반감**하며 슬립이 `90.9 mm`까지 벌어집니다. 실제 임상 착용 시 **`캠-래칫` 정적 `2.5–4.2 kPa` (`≤ 32 mmHg` Landis 모세혈관 한계, `docs/35`) 예압 확인 + 고마찰 실리콘 라이너 + `45°` 발등 스트랩 체결 체크**가 필수입니다.
 
 ---
 
