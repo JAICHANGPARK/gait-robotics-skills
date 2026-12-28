@@ -26,7 +26,7 @@ Top-level orchestration and engineering trust layer unifying all **28 skills** a
 | **3. ASME V&V 40 16-Corner Sweep** | `{hot_cu_105c, eol_pack_esr_1p25, gear_eff_drop_0p92, patient_mass_1p10}` + cuff misalignment (`±5 mm`), fabric friction (`±25%`), MAS 3 impulse | Verifies `Iq`, `SVPWM ≤ 92%`, `V_bus_min`, `T_skin ≤ 41.0°C`, `P_skin ≤ 35 kPa`, `SF_static ≥ 2.0` on all 16/16 corners |
 | **4. Physical HIL Protocol & Residuals** | Emits 8-test dynamometer bench protocol (`hil_bench_protocol.json`, `hil_bench_template.csv`) + Sim-vs-HIL RMSE comparator | `Torque/Current RMSE ≤ 5%`, `V_bus error ≤ 3%`, `E-Stop STO ≤ 5.0 ms`, `T_skin ≤ 41.0°C` |
 | **5. Cross-Domain & Human Sign-Off** | 10 hard cross-domain consistency gates + SHA-256 checksums for every artifact | `robot_ssot_manifest.json`, `ORCHESTRATION_SUMMARY.md`, `PRE_ORDER_HUMAN_SIGNOFF_CHECKLIST.md` |
-| **6. Repo-Wide 28-Skill Certification** | `verify_all_skills_reliability.py` wired directly into `.github/workflows/ci.yml` | Frontmatter, `py_compile`, stdlib isolation, manifest parity, live dual-flagship runs, **Rules 1–16**, **7/7 production PCB datasheet/connector/`PCB↔SCH` parity**, **11/11 real B-Rep dossier SVGs**, **9/9 Shift-Left contract gate** |
+| **6. Repo-Wide 28-Skill Certification** | `verify_all_skills_reliability.py` wired directly into `.github/workflows/ci.yml` | Frontmatter, `py_compile`, stdlib isolation, manifest parity, live dual-flagship runs, **Rules 1–16**, **7/7 production PCB datasheet/connector/`PCB↔SCH` parity**, **11/11 real B-Rep dossier SVGs**, **10/10 Shift-Left contract gate** |
 
 ## 2. Quick-Start CLI (`uv`-First, Pure Python 3 Stdlib)
 

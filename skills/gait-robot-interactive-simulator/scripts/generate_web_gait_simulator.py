@@ -741,6 +741,38 @@ el("btnExport").addEventListener("click", () => {{
   a.click();
 }});
 
+function solveLegIK2D(hx, hy, ax, ay, lT, lS) {{
+  const dx = ax - hx, dy = ay - hy;
+  const dMax = 0.992 * (lT + lS), dMin = Math.abs(lT - lS) + 0.5;
+  const d = Math.max(dMin, Math.min(dMax, Math.hypot(dx, dy)));
+  const cosK = Math.max(-1, Math.min(1, (lT * lT + lS * lS - d * d) / (2 * lT * lS)));
+  const qk = Math.PI - Math.acos(cosK);
+  const alpha = Math.atan2(dx, dy);
+  const cosB = Math.max(-1, Math.min(1, (lT * lT + d * d - lS * lS) / (2 * lT * d)));
+  const qh = alpha + Math.acos(cosB);
+  return [qh * 180 / Math.PI, qk * 180 / Math.PI];
+}}
+
+function drawArmFollowThrough(ctx, sx, sy, upperPx, forePx, handPx, phiArm, color, width) {{
+  // Anatomical ROM + hierarchical phase lags: shoulder 0°, elbow +22°, wrist +42°
+  const w = phiArm * Math.PI * 2;
+  const shDeg = Math.max(-55, Math.min(170, 20 * Math.cos(w)));
+  const elDeg = Math.max(0, Math.min(145, 26 + 13 * Math.cos(w - 22 * Math.PI / 180)));
+  const wrDeg = Math.max(-70, Math.min(75, 11 * Math.cos(w - 42 * Math.PI / 180)));
+  const shR = shDeg * Math.PI / 180;
+  const elR = (shDeg + elDeg) * Math.PI / 180;
+  const wrR = (shDeg + elDeg + wrDeg) * Math.PI / 180;
+  const ex = sx + upperPx * Math.sin(shR), ey = sy + upperPx * Math.cos(shR);
+  const wx = ex + forePx * Math.sin(elR), wy = ey + forePx * Math.cos(elR);
+  const hx = wx + handPx * Math.sin(wrR), hy = wy + handPx * Math.cos(wrR);
+  ctx.save();
+  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.lineTo(wx, wy); ctx.lineTo(hx, hy); ctx.stroke();
+  ctx.fillStyle = "#38bdf8";
+  [[ex, ey, 3.2], [wx, wy, 2.8]].forEach(([x, y, r]) => {{ ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }});
+  ctx.restore();
+}}
+
 function drawStickLeg(ctx, hx, hy, thighPx, shankPx, footPx, qhDeg, qkDeg, qaDeg, color, width, glowTauRatio, dashed) {{
   const qh = qhDeg * Math.PI / 180;
   const qk = qkDeg * Math.PI / 180;
@@ -1071,13 +1103,33 @@ function stepAndRender() {{
   // Right (back) leg
   const tauRatio = tauCmd / Math.max(p.torqueLim, 1);
   drawStickLeg(ctx, hipX, hipY, thighPx, shankPx, footPx, actH_R, actK_R, actA_R, "#475569", 7, tauRatio * 0.5, false);
-  // Trunk + Head
+  // Trunk + Counter-Rotated Thorax + VOR-Stabilized Head + 3-Segment Follow-Through Arms
+  const shX = hipX + state.comX * 90, shY = hipY - trunkPx;
+  const pelvisYawLive = 5.5 * Math.cos(state.phase * Math.PI * 2);
+  const thoraxYawLive = -6.0 * Math.cos(state.phase * Math.PI * 2 + 0.14);
+  const headYawLive = thoraxYawLive * 0.16; // 84% VOR stabilization
+  // Back (right) arm contralateral to left leg
+  drawArmFollowThrough(ctx, shX, shY + 6, trunkPx * 0.42, trunkPx * 0.36, trunkPx * 0.14, (state.phase + 0.5) % 1.0, "#475569", 5.5);
   ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 10; ctx.lineCap = "round";
-  ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(hipX + state.comX * 90, hipY - trunkPx); ctx.stroke();
-  ctx.beginPath(); ctx.arc(hipX + state.comX * 90, hipY - trunkPx - 18, 16, 0, Math.PI * 2);
+  ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(shX, shY); ctx.stroke();
+  // Head + horizontal VOR gaze stabilization bar
+  ctx.beginPath(); ctx.arc(shX, shY - 18, 16, 0, Math.PI * 2);
   ctx.fillStyle = "#1e293b"; ctx.fill(); ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 2; ctx.stroke();
+  ctx.strokeStyle = "#10b981"; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(shX + 4, shY - 20); ctx.lineTo(shX + 26, shY - 20 + Math.sin(headYawLive * Math.PI / 180) * 6); ctx.stroke();
+  // Hybrid stance-IK pin demo for front (left) leg when in stance
+  let drawH = actH, drawK = actK;
+  if (lStance && state.robotMode === "WALK" && !state.estop) {{
+    const stU = Math.min(1, state.phase / 0.60);
+    const pinAx = hipX + (0.5 - stU) * footPx * 1.4;
+    const ikPair = solveLegIK2D(hipX, hipY, pinAx, groundY - 4, thighPx, shankPx);
+    drawH = 0.35 * actH + 0.65 * ikPair[0];
+    drawK = 0.35 * actK + 0.65 * ikPair[1];
+  }}
   // Left (front active) leg
-  drawStickLeg(ctx, hipX, hipY, thighPx, shankPx, footPx, actH, actK, actA, "#e2e8f0", 8, tauRatio, false);
+  drawStickLeg(ctx, hipX, hipY, thighPx, shankPx, footPx, drawH, drawK, actA, "#e2e8f0", 8, tauRatio, false);
+  // Front (left) arm with shoulder -> elbow (+22°) -> wrist (+42°) lag
+  drawArmFollowThrough(ctx, shX, shY + 6, trunkPx * 0.42, trunkPx * 0.36, trunkPx * 0.14, state.phase % 1.0, "#cbd5e1", 6);
 
   // Hardware Backpack / Waist Control Panel Pod + Live LEDs
   const bpW = 22, bpH = Math.min(54, trunkPx * 0.56);
@@ -1128,6 +1180,8 @@ function stepAndRender() {{
   ctx.fillStyle = Math.abs(state.zmpX) > p.foot * 0.4 ? "#ef4444" : "#22d3ee"; ctx.fill();
   ctx.fillStyle = "#94a3b8"; ctx.font = "11px sans-serif";
   ctx.fillText("Cyan dashed = Healthy Ref | Emerald = Left (BASE/EE) | Slate = Right | Ring glow = Torque %", 18, 22);
+  ctx.fillStyle = "#38bdf8"; ctx.font = "bold 10px ui-monospace, monospace";
+  ctx.fillText(`7P BIO | Pel:${{pelvisYawLive.toFixed(1)}}° Thx:${{thoraxYawLive.toFixed(1)}}° Head:${{headYawLive.toFixed(1)}}° | ArmLag:+22°/+42° | Stance-IK/Swing-FK | ROM OK`, 18, 38);
   // Inverted-manipulator BASE / EE ground foot labels
   ctx.font = "bold 10px ui-monospace, monospace";
   ctx.fillStyle = lStance ? "#10b981" : "#22d3ee";

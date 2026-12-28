@@ -359,23 +359,35 @@ def generate_anatomical_human_exo_mjcf(
           <joint name="thorax_yaw" type="hinge" axis="0 0 1" range="-0.45 0.45" stiffness="380" damping="38"/>
           <geom type="capsule" fromto="0 0 0 0 0 0.24" size="0.115" mass="{0.206 * m:.3f}" rgba="0.28 0.32 0.38 1"/>
           <body name="human_head" pos="0 0 0.28">
-            <joint name="neck_pitch" type="hinge" axis="0 1 0" range="-0.50 0.50" stiffness="90" damping="12"/>
+            <joint name="neck_pitch" type="hinge" axis="0 1 0" range="-0.61 0.79" stiffness="90" damping="12"/>
+            <joint name="neck_yaw" type="hinge" axis="0 0 1" range="-1.13 1.13" stiffness="75" damping="10"/>
+            <joint name="neck_roll" type="hinge" axis="1 0 0" range="-0.61 0.61" stiffness="80" damping="11"/>
             <geom type="sphere" pos="0 0 0.09" size="0.092" mass="{0.080 * m:.3f}" rgba="0.82 0.78 0.75 1"/>
           </body>
           <body name="left_upper_arm" pos="0 0.20 0.19">
-            <joint name="left_shoulder_pitch" type="hinge" axis="0 -1 0" range="-0.9 1.6" damping="3"/>
+            <joint name="left_shoulder_pitch" type="hinge" axis="0 -1 0" range="-0.96 2.96" damping="3"/>
             <geom type="capsule" fromto="0 0 0 0 0 -0.28" size="0.042" mass="{0.028 * m:.3f}" rgba="0.34 0.38 0.44 1"/>
             <body name="left_forearm" pos="0 0 -0.28">
-              <joint name="left_elbow_pitch" type="hinge" axis="0 -1 0" range="0.0 2.35" damping="1.8"/>
-              <geom type="capsule" fromto="0 0 0 0 0 -0.25" size="0.032" mass="{0.022 * m:.3f}" rgba="0.78 0.74 0.71 1"/>
+              <joint name="left_elbow_pitch" type="hinge" axis="0 -1 0" range="0.0 2.53" damping="1.8"/>
+              <geom type="capsule" fromto="0 0 0 0 0 -0.25" size="0.032" mass="{0.020 * m:.3f}" rgba="0.78 0.74 0.71 1"/>
+              <body name="left_hand" pos="0 0 -0.25">
+                <joint name="left_wrist_flex" type="hinge" axis="0 -1 0" range="-1.22 1.31" stiffness="6.0" damping="0.8"/>
+                <joint name="left_wrist_dev" type="hinge" axis="1 0 0" range="-0.35 0.61" stiffness="6.0" damping="0.8"/>
+                <geom type="ellipsoid" pos="0 0 -0.045" size="0.020 0.036 0.050" mass="{0.002 * m:.3f}" rgba="0.78 0.74 0.71 1"/>
+              </body>
             </body>
           </body>
           <body name="right_upper_arm" pos="0 -0.20 0.19">
-            <joint name="right_shoulder_pitch" type="hinge" axis="0 -1 0" range="-0.9 1.6" damping="3"/>
+            <joint name="right_shoulder_pitch" type="hinge" axis="0 -1 0" range="-0.96 2.96" damping="3"/>
             <geom type="capsule" fromto="0 0 0 0 0 -0.28" size="0.042" mass="{0.028 * m:.3f}" rgba="0.34 0.38 0.44 1"/>
             <body name="right_forearm" pos="0 0 -0.28">
-              <joint name="right_elbow_pitch" type="hinge" axis="0 -1 0" range="0.0 2.35" damping="1.8"/>
-              <geom type="capsule" fromto="0 0 0 0 0 -0.25" size="0.032" mass="{0.022 * m:.3f}" rgba="0.78 0.74 0.71 1"/>
+              <joint name="right_elbow_pitch" type="hinge" axis="0 -1 0" range="0.0 2.53" damping="1.8"/>
+              <geom type="capsule" fromto="0 0 0 0 0 -0.25" size="0.032" mass="{0.020 * m:.3f}" rgba="0.78 0.74 0.71 1"/>
+              <body name="right_hand" pos="0 0 -0.25">
+                <joint name="right_wrist_flex" type="hinge" axis="0 -1 0" range="-1.22 1.31" stiffness="6.0" damping="0.8"/>
+                <joint name="right_wrist_dev" type="hinge" axis="1 0 0" range="-0.35 0.61" stiffness="6.0" damping="0.8"/>
+                <geom type="ellipsoid" pos="0 0 -0.045" size="0.020 0.036 0.050" mass="{0.002 * m:.3f}" rgba="0.78 0.74 0.71 1"/>
+              </body>
             </body>
           </body>
         </body>
@@ -643,12 +655,19 @@ def _apply_clothed_human_apparel(spec, visual_style: str = "clothed") -> dict:
         # Athletic shirt hem & cyan collar trim
         _add_wrap_ring(b_torso, [0.022, -0.055, 0.0], 0.098, "local_y", 0.012, c_jersey_trim, n_seg=14, mass=0.0, ry=0.145)
         _add_wrap_ring(b_torso, [0.016, 0.432, 0.0], 0.068, "local_y", 0.014, c_jersey_trim, n_seg=12, mass=0.0)
+        # 7-Principle Biomechanics: Thorax axial counter-rotation joint (opposite to pelvis yaw)
+        b_torso.add_joint(
+            name="human_thorax_yaw", type=mujoco.mjtJoint.mjJNT_HINGE,
+            axis=[0.0, 1.0, 0.0], range=[-0.40, 0.40],
+            stiffness=180.0, damping=18.0, armature=0.05,
+        )
+        arm_joint_map["arm_swing_thorax_yaw"] = "human_thorax_yaw"
 
         for side, zs in (("r", 1.0), ("l", -1.0)):
             b_ua = b_torso.add_body(name=f"human_upper_arm_{side}", pos=[0.020, 0.355, zs * 0.214])
             b_ua.add_joint(
                 name=f"human_shoulder_pitch_{side}", type=mujoco.mjtJoint.mjJNT_HINGE,
-                axis=[0.0, 0.0, 1.0], range=[-0.65, 0.65], stiffness=10.0, damping=3.2, armature=0.02,
+                axis=[0.0, 0.0, 1.0], range=[-0.96, 1.60], stiffness=12.0, damping=3.2, armature=0.02,
             )
             b_ua.add_geom(
                 type=mujoco.mjtGeom.mjGEOM_SPHERE, pos=[0.0, 0.0, zs * 0.012],
@@ -667,20 +686,34 @@ def _apply_clothed_human_apparel(spec, visual_style: str = "clothed") -> dict:
             b_fa = b_ua.add_body(name=f"human_forearm_{side}", pos=[0.0, -0.285, zs * 0.054])
             b_fa.add_joint(
                 name=f"human_elbow_pitch_{side}", type=mujoco.mjtJoint.mjJNT_HINGE,
-                axis=[0.0, 0.0, 1.0], range=[0.12, 1.35],
-                springref=0.38, stiffness=14.0, damping=2.2, armature=0.01,
+                axis=[0.0, 0.0, 1.0], range=[0.0, 2.53],
+                springref=0.42, stiffness=14.0, damping=2.2, armature=0.01,
             )
             b_fa.add_geom(
                 type=mujoco.mjtGeom.mjGEOM_CAPSULE,
                 fromto=[0.0, 0.0, 0.0, 0.0, -0.240, zs * 0.012],
                 size=[0.031, 0.0, 0.0], mass=0.95, rgba=c_skin, contype=0, conaffinity=0,
             )
-            b_fa.add_geom(
+            b_hand = b_fa.add_body(name=f"human_hand_{side}", pos=[0.0, -0.240, zs * 0.012])
+            b_hand.add_joint(
+                name=f"human_wrist_flex_{side}", type=mujoco.mjtJoint.mjJNT_HINGE,
+                axis=[0.0, 0.0, 1.0], range=[-1.22, 1.31],
+                stiffness=6.0, damping=0.8, armature=0.004,
+            )
+            b_hand.add_joint(
+                name=f"human_wrist_dev_{side}", type=mujoco.mjtJoint.mjJNT_HINGE,
+                axis=[1.0, 0.0, 0.0], range=[-0.35, 0.61],
+                stiffness=6.0, damping=0.8, armature=0.004,
+            )
+            b_hand.add_geom(
                 type=mujoco.mjtGeom.mjGEOM_ELLIPSOID,
-                pos=[0.008, -0.285, zs * 0.012], size=[0.022, 0.052, 0.036],
+                pos=[0.008, -0.045, 0.0], size=[0.022, 0.052, 0.036],
                 mass=0.25, rgba=c_skin, contype=0, conaffinity=0,
             )
             arm_joint_map[f"arm_swing_{side}"] = f"human_shoulder_pitch_{side}"
+            arm_joint_map[f"arm_swing_elbow_{side}"] = f"human_elbow_pitch_{side}"
+            arm_joint_map[f"arm_swing_wrist_flex_{side}"] = f"human_wrist_flex_{side}"
+            arm_joint_map[f"arm_swing_wrist_dev_{side}"] = f"human_wrist_dev_{side}"
 
     b_neck = _find_body(spec.worldbody, "neck")
     if b_neck is not None:
@@ -691,6 +724,19 @@ def _apply_clothed_human_apparel(spec, visual_style: str = "clothed") -> dict:
         )
     b_head = _find_body(spec.worldbody, "head")
     if b_head is not None:
+        # 7-Principle Biomechanics: VOR-stabilized neck yaw & pitch joints
+        b_head.add_joint(
+            name="human_neck_yaw", type=mujoco.mjtJoint.mjJNT_HINGE,
+            axis=[0.0, 1.0, 0.0], range=[-0.80, 0.80],
+            stiffness=25.0, damping=4.0, armature=0.01,
+        )
+        b_head.add_joint(
+            name="human_neck_pitch", type=mujoco.mjtJoint.mjJNT_HINGE,
+            axis=[0.0, 0.0, 1.0], range=[-0.52, 0.52],
+            stiffness=25.0, damping=4.0, armature=0.01,
+        )
+        arm_joint_map["arm_swing_neck_yaw"] = "human_neck_yaw"
+        arm_joint_map["arm_swing_neck_pitch"] = "human_neck_pitch"
         b_head.add_geom(
             type=mujoco.mjtGeom.mjGEOM_ELLIPSOID,
             pos=[0.008, 0.078, 0.0], size=[0.088, 0.102, 0.078],
@@ -1243,15 +1289,38 @@ _WINTER_KNEE_DEG = [(0.00, 4.0), (0.12, 12.0), (0.38, 4.0), (0.54, 28.0), (0.72,
 _WINTER_ANKLE_DEG = [(0.00, 5.0), (0.10, -4.0), (0.42, 10.0), (0.58, -14.0), (0.76, 15.0), (0.92, 9.0), (1.00, 5.0)]
 
 
-def _gait_targets(t: float, freq_hz: float = 0.34) -> dict[str, float]:
+def _gait_targets(t: float, freq_hz: float = 0.34, biomechanical: bool = True) -> dict[str, float]:
     ramp = 0.5 * (1.0 - math.cos(math.pi * min(1.0, t / 0.20)))
     out = {}
+    w0 = 2.0 * math.pi * ((freq_hz * t) % 1.0)
+    elb_lag = math.radians(22.0)
+    wri_lag = math.radians(42.0)
+    thx_lag = math.radians(8.0)
     for side, p_off in (("r", 0.0), ("l", 0.5)):
         phi = (freq_hz * t + p_off) % 1.0
+        w = 2.0 * math.pi * phi
         out[f"rev61_act_hip_{side}"] = ramp * math.radians(_interp_periodic(phi, _WINTER_HIP_DEG))
         out[f"rev61_act_knee_{side}"] = ramp * math.radians(_interp_periodic(phi, _WINTER_KNEE_DEG))
         out[f"rev61_act_ankle_{side}"] = ramp * math.radians(_interp_periodic(phi, _WINTER_ANKLE_DEG))
-        out[f"arm_swing_{side}"] = -ramp * math.radians(18.0 * math.cos(2.0 * math.pi * phi))
+        # Contralateral arm swing: shoulder (0 deg lag) -> elbow (+22 deg lag) -> wrist (+42 deg lag)
+        out[f"arm_swing_{side}"] = -ramp * math.radians(18.0 * math.cos(w))
+        if biomechanical:
+            out[f"arm_swing_elbow_{side}"] = ramp * math.radians(max(0.0, min(145.0, 26.0 - 11.0 * math.cos(w - elb_lag))))
+            out[f"arm_swing_wrist_flex_{side}"] = -ramp * math.radians(max(-70.0, min(75.0, 10.5 * math.cos(w - wri_lag))))
+            out[f"arm_swing_wrist_dev_{side}"] = ramp * math.radians(max(-20.0, min(35.0, 5.0 - 4.5 * math.cos(w - wri_lag))))
+        else:
+            out[f"arm_swing_elbow_{side}"] = math.radians(22.0)
+            out[f"arm_swing_wrist_flex_{side}"] = 0.0
+            out[f"arm_swing_wrist_dev_{side}"] = 0.0
+    if biomechanical:
+        thx_yaw = -6.0 * math.cos(w0 + thx_lag)
+        out["arm_swing_thorax_yaw"] = ramp * math.radians(thx_yaw)
+        out["arm_swing_neck_yaw"] = ramp * math.radians(-0.82 * thx_yaw)
+        out["arm_swing_neck_pitch"] = ramp * math.radians(-1.2 * math.sin(2.0 * w0))
+    else:
+        out["arm_swing_thorax_yaw"] = 0.0
+        out["arm_swing_neck_yaw"] = 0.0
+        out["arm_swing_neck_pitch"] = 0.0
     return out
 
 

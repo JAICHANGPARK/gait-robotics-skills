@@ -233,7 +233,19 @@
 
 </details>
 
-> **Shift-Left Engineering Gate (`Rev 6.4` · [`docs/36`](docs/36-shift-left-cross-domain-verification-architecture.md)):** Run `uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py` (or install `.git/hooks/pre-commit` via `bash scripts/install_shift_left_hooks.sh`) for `~1 s` **9-gate cross-domain checks** (`CAD↔eBOM↔3DP`, `Firmware↔PCB` & DRC, `2×MOPP` keepout pad clearance, clinical cuff limits `≤ 4.27 kPa`, C99 `-Werror`, IP clean-room, portable paths, Markdown link integrity, and Python AST bug hygiene) — enforced at Design-Time, Pre-Route, Pre-Commit, and CI.
+> **Shift-Left Engineering Gate (`Rev 6.5` · [`docs/36`](docs/36-shift-left-cross-domain-verification-architecture.md)):** Run `uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py` (or install `.git/hooks/pre-commit` via `bash scripts/install_shift_left_hooks.sh`) for `~3 s` **10-gate cross-domain checks** (`CAD↔eBOM↔3DP`, `Firmware↔PCB` & DRC, `2×MOPP` keepout pad clearance, clinical cuff limits `≤ 4.27 kPa`, C99 `-Werror`, IP clean-room, portable paths, Markdown link integrity, Python AST bug hygiene, and **7-principle biomechanical gait motion quality**) — enforced at Design-Time, Pre-Route, Pre-Commit, and CI.
+
+<details>
+<summary><strong>NEW: 7-Principle Biomechanical Gait Naturalness — Hybrid IK/FK, Counter-Rotation &amp; 3-Seg Arm Follow-Through (<code>docs/37</code>)</strong></summary>
+
+<p align="center">
+  <img src="assets/myosuite_80m_natural_gait_biomechanics_dashboard.png" alt="MyoLegs 80-Muscle 7-Principle Biomechanical Gait Naturalness Dashboard" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_natural_gait_biomechanics.gif" alt="MyoLegs 80-Muscle Legacy vs 7-Principle Biomechanical Gait GIF" width="840" />
+</p>
+
+<sub><strong>7-Principle Motion Realism (<code>docs/37</code> · <code>SL-10</code> Gate):</strong> Literature contract (6 refs, Rancho 8 phases) + 6 per-disorder gait profiles + 16-joint anatomical ROM (<code>elbow 0–145°</code>, <code>wrist -70..75° / -20..35°</code>) + Hybrid Stance-IK / Swing-FK (<code>C¹</code> Hermite) + Pelvis↔Thorax counter-rotation &amp; VOR head stabilization + Shoulder→Elbow→Wrist follow-through. <strong>Legacy FK:</strong> <code>455.5 mm</code> foot slip, <code>r=+1.000</code>, <code>0°/0°</code> arm lag (FAIL 4/7). <strong>7-Principle (<code>6/6</code> profiles PASS):</strong> <strong><code>0.00 mm</code> slip / <code>0</code> ROM violations / <code>r = -0.988</code> / head RMS <code>0.38–0.70°</code> / lag <code>21° / 36–42°</code> / loop gap <code>≤ 0.204°</code></strong>. Real MuJoCo <code>3.17.0 × MyoLegs</code> (<code>1.00×</code>, <code>pelZ = 0.932 m</code>): neck VOR <code>0.04° → 4.13°</code>, elbow <code>1.71° → 8.87°</code>, wrist <code>0.13° → 15.02°</code>.</sub>
+
+</details>
 
 ### Real MuJoCo 4.2.0 × Native Compiled C99 Binary Closed-Loop HIL (`Rev 5.4`)
 

@@ -1,0 +1,102 @@
+{
+  "physics": {
+    "engine": "MuJoCo 3.17.0 x MyoLegs 80-muscle clothed Rev 6.3 CAD",
+    "realtime_ratio": 1.0,
+    "freq_hz": 0.36
+  },
+  "mujoco_rollouts": {
+    "legacy": {
+      "mode": "LEGACY_RIGID_UPPER_BODY",
+      "mean_pelvis_z_m": 0.932,
+      "distance_m": 1.87,
+      "thorax_yaw_range_deg": 0.31,
+      "neck_yaw_comp_range_deg": 0.04,
+      "shoulder_range_deg": 21.57,
+      "elbow_range_deg": 1.71,
+      "wrist_flex_range_deg": 0.13,
+      "n_arm_actuators": 11
+    },
+    "biomechanical_7p": {
+      "mode": "BIOMECHANICAL_7PRINCIPLE",
+      "mean_pelvis_z_m": 0.932,
+      "distance_m": 1.87,
+      "thorax_yaw_range_deg": 1.42,
+      "neck_yaw_comp_range_deg": 4.13,
+      "shoulder_range_deg": 21.33,
+      "elbow_range_deg": 8.87,
+      "wrist_flex_range_deg": 15.02,
+      "n_arm_actuators": 11
+    }
+  },
+  "kinematic_audit": {
+    "legacy": {
+      "passed": false,
+      "mode": "LEGACY_NAIVE_FK",
+      "profile": "incomplete_sci_aan",
+      "checks": {
+        "stance_foot_slip_ok": false,
+        "rom_limits_ok": true,
+        "no_joint_pop_ok": true,
+        "loop_continuity_ok": true,
+        "pelvis_thorax_counter_rot_ok": false,
+        "head_stabilization_ok": false,
+        "arm_follow_through_lag_ok": false
+      },
+      "failed_checks": [
+        "stance_foot_slip_ok",
+        "pelvis_thorax_counter_rot_ok",
+        "head_stabilization_ok",
+        "arm_follow_through_lag_ok"
+      ],
+      "metrics": {
+        "max_stance_foot_slip_mm": 455.4681,
+        "rom_violation_count": 0,
+        "max_joint_pop_deg_per_frame": 1.256,
+        "max_joint_pop_at": "hip_flex_deg_l@30",
+        "loop_pos_gap_deg": 0.0657,
+        "loop_vel_gap_deg_s": 3.815,
+        "pelvis_thorax_counter_corr": 1.0,
+        "head_world_yaw_rms_deg": 2.8284,
+        "elbow_lag_deg": 0.0,
+        "wrist_lag_deg": 0.0
+      },
+      "rom_violations_sample": []
+    },
+    "biomechanical_7p": {
+      "passed": true,
+      "mode": "BIOMECHANICAL_7PRINCIPLE",
+      "profile": "incomplete_sci_aan",
+      "checks": {
+        "stance_foot_slip_ok": true,
+        "rom_limits_ok": true,
+        "no_joint_pop_ok": true,
+        "loop_continuity_ok": true,
+        "pelvis_thorax_counter_rot_ok": true,
+        "head_stabilization_ok": true,
+        "arm_follow_through_lag_ok": true
+      },
+      "failed_checks": [],
+      "metrics": {
+        "max_stance_foot_slip_mm": 0.0,
+        "rom_violation_count": 0,
+        "max_joint_pop_deg_per_frame": 2.012,
+        "max_joint_pop_at": "hip_flex_deg_r@102",
+        "loop_pos_gap_deg": 0.1986,
+        "loop_vel_gap_deg_s": 11.519,
+        "pelvis_thorax_counter_corr": -0.9877,
+        "head_world_yaw_rms_deg": 0.7,
+        "elbow_lag_deg": 21.0,
+        "wrist_lag_deg": 42.0
+      },
+      "rom_violations_sample": []
+    }
+  },
+  "gif": {
+    "path": "assets/demo_myosuite_80m_natural_gait_biomechanics.gif",
+    "sheet_path": "check_myosuite_natural_gait_biomechanics.png",
+    "frames": 50,
+    "duration_ms": 120,
+    "size_kb": 3068.8
+  },
+  "dashboard_path": "assets/myosuite_80m_natural_gait_biomechanics_dashboard.png"
+}

@@ -14,6 +14,7 @@ Gates:
   SL-7  Portable Paths Gate (0 hardcoded local home or temp-folder paths in tracked files)
   SL-8  Markdown Documentation Link Integrity Gate (0 broken relative links)
   SL-9  Skill Python AST Bug Hygiene Gate (SyntaxWarning, dup def/dict key, mutable default, bare except, undef name)
+  SL-10 Biomechanical Gait Motion Quality Gate (6/6 profiles: slip, ROM, pop, C1 loop, counter-rot, VOR head, arm lag)
 
 Usage:
   uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py
@@ -542,8 +543,29 @@ def _check_sl9_skill_ast_hygiene(repo_root: pathlib.Path) -> Dict[str, Any]:
     return {"passed": not errors, "files_scanned": scanned, "errors": errors[:25]}
 
 
+def _check_sl10_biomechanical_gait(repo_root: pathlib.Path) -> Dict[str, Any]:
+    mod_p = repo_root / "skills/gait-robot-interactive-simulator/scripts/biomechanical_gait_motion_engine.py"
+    if not mod_p.exists():
+        return {"passed": False, "errors": ["Missing biomechanical_gait_motion_engine.py"]}
+    spec = importlib.util.spec_from_file_location("biomechanical_gait_motion_engine", mod_p)
+    if spec is None or spec.loader is None:
+        return {"passed": False, "errors": ["Failed to load biomechanical_gait_motion_engine.py"]}
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    errors: List[str] = []
+    passed_cnt = 0
+    profiles = sorted(mod.GAIT_BIOMECHANICAL_PROFILES)
+    for pname in profiles:
+        rep = mod.audit_gait_motion_quality(mod.synthesize_hybrid_ik_fk_gait_cycle(pname, n_frames=120))
+        if rep["passed"]:
+            passed_cnt += 1
+        else:
+            errors.append(f"{pname}: failed {rep['failed_checks']} ({rep['metrics']})")
+    return {"passed": not errors, "profiles_passed": f"{passed_cnt}/{len(profiles)}", "errors": errors}
+
+
 def run_shift_left_gate(repo_root: pathlib.Path, fast: bool = False) -> Dict[str, Any]:
-    """Execute all 9 Shift-Left cross-domain contract gates."""
+    """Execute all 10 Shift-Left cross-domain contract gates."""
     t0 = time.perf_counter()
     gates: Dict[str, Dict[str, Any]] = {
         "sl1_cad_ebom_3dp_ssot_parity": _check_sl1_cad_ebom_3dp(repo_root),
@@ -557,6 +579,7 @@ def run_shift_left_gate(repo_root: pathlib.Path, fast: bool = False) -> Dict[str
         if fast
         else _check_sl8_markdown_links(repo_root),
         "sl9_skill_ast_bug_hygiene": _check_sl9_skill_ast_hygiene(repo_root),
+        "sl10_biomechanical_gait_motion_quality": _check_sl10_biomechanical_gait(repo_root),
     }
     elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
     failed = [k for k, v in gates.items() if not v.get("passed")]
@@ -571,7 +594,7 @@ def run_shift_left_gate(repo_root: pathlib.Path, fast: bool = False) -> Dict[str
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Shift-Left 9-Gate Cross-Domain Contract Checker")
+    parser = argparse.ArgumentParser(description="Shift-Left 10-Gate Cross-Domain Contract Checker")
     parser.add_argument("--fast", action="store_true", help="Skip full Markdown link scan for ultra-fast checks")
     parser.add_argument("--json-out", type=str, default=None, help="Optional JSON report path")
     args = parser.parse_args(argv)

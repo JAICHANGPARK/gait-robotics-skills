@@ -47,6 +47,7 @@ Interactive visual simulation and 3D contact-physics verification runbook connec
 - [references/01-interactive-web-and-kinematic-simulation.md](./references/01-interactive-web-and-kinematic-simulation.md) — 60 FPS HTML5 Canvas architecture, Rancho 8-phase curves, 6 disorder models, CoM/ZMP polygon, and fault injection.
 - [references/02-mujoco-gazebo-3d-contact-simulation.md](./references/02-mujoco-gazebo-3d-contact-simulation.md) — MuJoCo 3D launch commands, official Robotics Simulation (MuJoCo) plugin workflow, Gazebo `gz_ros2_control` bridge, and 4 standard test scenarios.
 - [references/03-claude-3d-builds-cad-try-build-workflow.md](./references/03-claude-3d-builds-cad-try-build-workflow.md) — Full **Claude 3D Builds** parity matrix (**Design It · Try It · Build It**): shaded solid 3D CAD, X/Y/Z section-plane slicing, Click-to-Measure, Click-to-Pin Change requests, Parts Tree, Try It physics, and `.STL`/`.3MF`/`.STEP`/`.OBJ`/template/BOM exports.
+- [references/04-biomechanical-gait-naturalness-7-principles.md](./references/04-biomechanical-gait-naturalness-7-principles.md) — **7-Principle Biomechanical Gait Naturalness** (`docs/37`): literature contract, per-motion params, full-body ROM (`elbow 0–145°`, `wrist -70..75° / -20..35°`), hybrid stance-IK / swing-FK, pelvis↔thorax counter-rotation, VOR head stabilization, shoulder→elbow→wrist follow-through lag & `SL-10` audit.
 
 ## 4. Executable Scripts
 
@@ -85,6 +86,8 @@ All scripts use **Python 3 standard library only** (`mujoco` is imported strictl
 | [scripts/test_mujoco_c99_closed_loop_hil.py](./scripts/test_mujoco_c99_closed_loop_hil.py) | Pure-stdlib + `clang` CI unit test compiling & executing the real C99 HIL bridge library (`436 B` frame assert, `POST`, CRC-fault hold) | `uv run python -m unittest -v scripts/test_mujoco_c99_closed_loop_hil.py` |
 | [scripts/sensor_mcu_ingestion_hil.py](./scripts/sensor_mcu_ingestion_hil.py) | **Wired Sensor-to-MCU Ingestion, 6-Fault Health Gate & Bench Verifier** (`gait_sensor_health_gate.h` C99 + `POST`, `COBS+CRC16` loopback verifier & offline educational HTML5 UI) | `uv run python scripts/sensor_mcu_ingestion_hil.py --profile exo_12dof --verify-loopback --emit-c ./gait_sensor_health_gate.h` |
 | [scripts/test_sensor_mcu_ingestion_hil.py](./scripts/test_sensor_mcu_ingestion_hil.py) | 4 unit tests: `6/6` fault isolation, COBS+CRC16 loopback & fault inject, offline HTML/JS syntax, and live `clang -std=c99 -Werror` compile+run of `gait_sensor_health_gate.h` | `uv run python -m unittest -v scripts/test_sensor_mcu_ingestion_hil.py` |
+| [scripts/biomechanical_gait_motion_engine.py](./scripts/biomechanical_gait_motion_engine.py) | **NEW 7-Principle Biomechanical Gait Synthesizer & `SL-10` Auditor** (literature contract, 6 profiles, 16-joint ROM, hybrid stance-IK / swing-FK `C¹` Hermite, counter-rot, VOR head stab, shoulder→elbow→wrist lag, `docs/37`) | `uv run python scripts/biomechanical_gait_motion_engine.py --demo` |
+| [scripts/render_myosuite_natural_gait_biomechanics.py](./scripts/render_myosuite_natural_gait_biomechanics.py) | **NEW Real MuJoCo `3.17.0` × 80-Muscle `MyoLegs` Before-vs-After Natural Gait Renderer** (rigid upper body vs counter-rot/VOR head/3-seg arm follow-through GIF + dashboard) | `~/.venvs/myosuite/bin/python scripts/render_myosuite_natural_gait_biomechanics.py` |
 
 ## 5. Simulation Fidelity & Safety Disclaimer
 
@@ -118,6 +121,10 @@ All scripts use **Python 3 standard library only** (`mujoco` is imported strictl
 ### 5.6 Mandatory Clinical Gait-Speed & `1.00×` Real-Time GIF Rule (`docs/25`)
 - **NEVER** demo pathological gait at healthy-adult speeds (`> 0.8 m/s`) or ship hidden fast-forward GIFs (`playback_ratio > 1.05`).
 - Always run `audit_clinical_speed_and_realtime_credibility(disorder, speed_mps, cadence_spm, ds_ratio_pct, sim_dt_per_frame_ms, gif_duration_ms)` before publishing simulation GIFs or claims, citing **Louie et al. (2015)** (`complete_sci`: `0.10–0.45 m/s`, mean `0.26 m/s`), **Perry et al. (1995)** (`stroke`: `< 0.40 m/s` household), and **Studenski et al. (2011)** (`frailty`: `< 0.80 m/s`).
+
+### 5.7 7-Principle Biomechanical Gait Naturalness & `SL-10` Motion Quality Gate (`docs/37`)
+- Every simulation animation and `MyoLegs` digital twin follows all 7 principles via [biomechanical_gait_motion_engine.py](./scripts/biomechanical_gait_motion_engine.py) (`6/6` profiles PASS `SL-10`: `0.00 mm` stance slip via analytical 2-link IK, `0` ROM violations across 16 joints, `C¹` Hermite swing-FK loop gap `≤ 0.204°`, pelvis↔thorax counter-rotation `r ≤ -0.98`, VOR head yaw RMS `≤ 0.70°`, and ordered shoulder→elbow→wrist follow-through `21° / 36–42°`).
+- Both Rajagopal 18-muscle MJCF and clothed 80-muscle `MyoLegs` bridge expose articulated `human_thorax_yaw`, `human_neck_yaw/pitch`, and `human_hand_{l,r}` (`wrist_flex`, `wrist_dev`) DOFs (`11` upper-body actuators).
 - Stamp every clinical GIF frame header with **`1.0x REAL-TIME`** and live speed (`m/s`).
 
 ### 5.7 Zero-BLE Real-Time Control-Room Telemetry Boundary (`docs/27`)

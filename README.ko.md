@@ -233,7 +233,19 @@
 
 </details>
 
-> **Shift-Left 엔지니어링 게이트 (`Rev 6.4` · [`docs/36`](docs/36-shift-left-cross-domain-verification-architecture.md)):** `uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py` 또는 `bash scripts/install_shift_left_hooks.sh` (`.git/hooks/pre-commit` 자동 실행)로 `~1 s` 내 **9개 교차 도메인 계약 게이트**(`CAD↔eBOM↔3DP`, `Firmware↔PCB`·DRC, `2×MOPP` keepout 패드 여유, 임상 커프 압력 한계 `≤ 4.27 kPa`, C99 `-Werror`, IP 클린룸, 상대 경로 이식성, Markdown 링크 무결성, Python AST 버그 위생)를 설계·라우팅 전·커밋 전·CI 단계에서 즉시 차단합니다.
+> **Shift-Left 엔지니어링 게이트 (`Rev 6.5` · [`docs/36`](docs/36-shift-left-cross-domain-verification-architecture.md)):** `uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py` 또는 `bash scripts/install_shift_left_hooks.sh` (`.git/hooks/pre-commit` 자동 실행)로 `~3 s` 내 **10개 교차 도메인 계약 게이트**(`CAD↔eBOM↔3DP`, `Firmware↔PCB`·DRC, `2×MOPP` keepout 패드 여유, 임상 커프 압력 한계 `≤ 4.27 kPa`, C99 `-Werror`, IP 클린룸, 상대 경로 이식성, Markdown 링크 무결성, Python AST 버그 위생, **7원칙 보행 생체역학 자연스러움**)를 설계·라우팅 전·커밋 전·CI 단계에서 즉시 차단합니다.
+
+<details>
+<summary><strong>신규: 보행 동작 자연스러움 7원칙 — Hybrid IK/FK·역회전·3분절 팔 후속 움직임 (<code>docs/37</code>)</strong></summary>
+
+<p align="center">
+  <img src="assets/myosuite_80m_natural_gait_biomechanics_dashboard.png" alt="80근육 MyoLegs 7원칙 보행 자연스러움 대시보드" width="840" /><br/>
+  <img src="assets/demo_myosuite_80m_natural_gait_biomechanics.gif" alt="80근육 MyoLegs 기존 동작 vs 7원칙 생체역학 보행 GIF" width="840" />
+</p>
+
+<sub><strong>7원칙 보행 리얼리즘 (<code>docs/37</code> · <code>SL-10</code> 게이트):</strong> 문헌 조사 계약(6편, Rancho 8단계) + 6종 보행 프로필 + 16관절 해부학적 ROM(<code>팔꿈치 0–145°</code>, <code>손목 -70..75° / -20..35°</code>) + Stance-IK / Swing-FK(<code>C¹</code> Hermite) + 골반↔몸통 역회전·VOR 머리 안정화 + 어깨→팔꿈치→손목 위상차. <strong>기존 FK:</strong> 발 미끄러짐 <code>455.5 mm</code>, 역회전 <code>r=+1.000</code>, 팔 지연 <code>0°/0°</code> (FAIL 4/7). <strong>7원칙(<code>6/6</code> 프로필 PASS):</strong> <strong>미끄러짐 <code>0.00 mm</code> / ROM 위반 <code>0</code> / <code>r = -0.988</code> / 머리 RMS <code>0.38–0.70°</code> / 팔 지연 <code>21° / 36–42°</code> / 루프 오차 <code>≤ 0.204°</code></strong>. 실물 MuJoCo <code>3.17.0 × MyoLegs</code> (<code>1.00×</code>, <code>pelZ = 0.932 m</code>): 목 VOR 보상 <code>0.04° → 4.13°</code>, 팔꿈치 <code>1.71° → 8.87°</code>, 손목 굴곡 <code>0.13° → 15.02°</code>.</sub>
+
+</details>
 
 ### 실물 MuJoCo 4.2.0 × 네이티브 컴파일 C99 바이너리 폐루프 HIL (`Rev 5.4`)
 
