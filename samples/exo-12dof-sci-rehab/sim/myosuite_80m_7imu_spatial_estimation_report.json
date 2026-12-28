@@ -10,10 +10,10 @@
     "r_ankle"
   ],
   "fusion_hz": 100,
-  "gt_final_dist_m": 1.985,
-  "est_final_dist_m": 2.0,
-  "odom_rmse_cm": 1.38,
-  "r_knee_rmse_deg": 1.12,
+  "gt_final_dist_m": 1.994,
+  "est_final_dist_m": 2.009,
+  "odom_rmse_cm": 1.59,
+  "r_knee_rmse_deg": 1.11,
   "bmm350_accepted_samples": 518,
   "bmm350_emi_rejected_samples": 190,
   "final_yaw_uncertainty_deg": 2.87,
@@ -22,6 +22,6 @@
     "sheet_path": "check_myosuite_7imu_spatial.png",
     "frames": 58,
     "duration_ms": 120,
-    "size_kb": 2624.3
+    "size_kb": 2625.4
   }
 }

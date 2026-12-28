@@ -23,24 +23,24 @@
       "detect_latency_ms": null,
       "final_state": null,
       "max_torque_scale_applied": 1.0,
-      "mean_pelvis_z_m": 0.898,
-      "post_fault_min_pelvis_z_m": 0.864,
-      "post_fault_max_drift_mm": 88.9,
-      "post_fault_mean_drift_mm": 45.9,
+      "mean_pelvis_z_m": 0.899,
+      "post_fault_min_pelvis_z_m": 0.86,
+      "post_fault_max_drift_mm": 86.2,
+      "post_fault_mean_drift_mm": 45.4,
       "post_fault_max_ang_slip_deg": 2.2,
       "hmi_alert_active": false
     },
     {
       "mode": "INTERLOCK_ON",
       "fault_time_s": 3.6,
-      "detect_time_s": 3.796,
-      "detect_latency_ms": 196.0,
+      "detect_time_s": 3.81,
+      "detect_latency_ms": 210.0,
       "final_state": 3,
       "max_torque_scale_applied": 1.0,
-      "mean_pelvis_z_m": 0.903,
-      "post_fault_min_pelvis_z_m": 0.869,
-      "post_fault_max_drift_mm": 84.5,
-      "post_fault_mean_drift_mm": 51.0,
+      "mean_pelvis_z_m": 0.904,
+      "post_fault_min_pelvis_z_m": 0.87,
+      "post_fault_max_drift_mm": 82.6,
+      "post_fault_mean_drift_mm": 48.8,
       "post_fault_max_ang_slip_deg": 1.2,
       "hmi_alert_active": true
     }
@@ -50,6 +50,6 @@
     "sheet_path": "check_myosuite_cuff_slip_interlock.png",
     "frames": 58,
     "duration_ms": 120,
-    "size_kb": 3856.4
+    "size_kb": 3887.7
   }
 }

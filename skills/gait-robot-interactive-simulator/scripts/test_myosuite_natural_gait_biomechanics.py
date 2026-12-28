@@ -26,7 +26,7 @@ class TestRenderMyoSuiteNaturalGaitBiomechanics(unittest.TestCase):
     def test_cli_help_works_without_heavy_deps(self) -> None:
         proc = subprocess.run([sys.executable, str(TARGET), "--help"], capture_output=True, text=True, check=False)
         self.assertEqual(proc.returncode, 0, proc.stderr)
-        self.assertIn("7-Principle", proc.stdout)
+        self.assertIn("7-principle", proc.stdout.lower())
 
 
 if __name__ == "__main__":

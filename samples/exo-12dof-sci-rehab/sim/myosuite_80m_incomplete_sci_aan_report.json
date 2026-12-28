@@ -6,10 +6,10 @@
       "distance_m": 3.14,
       "avg_speed_ms": 0.349,
       "mean_pelvis_z_m": 0.656,
-      "max_r_foot_clr_cm": 34.9,
-      "toe_drag_swing_pct": 38.7,
+      "max_r_foot_clr_cm": 34.8,
+      "toe_drag_swing_pct": 38.5,
       "mean_grf_pct_bw": 12.2,
-      "mean_human_power_w": 243.7,
+      "mean_human_power_w": 243.5,
       "mean_exo_power_w": 0.0,
       "exo_j_per_m": 0.0,
       "human_work_share_pct": 100.0,
@@ -18,16 +18,16 @@
     },
     {
       "mode": "STIFF_100PCT",
-      "distance_m": 1.02,
-      "avg_speed_ms": 0.113,
-      "mean_pelvis_z_m": 0.928,
-      "max_r_foot_clr_cm": 13.4,
-      "toe_drag_swing_pct": 1.8,
-      "mean_grf_pct_bw": 67.2,
-      "mean_human_power_w": 168.9,
-      "mean_exo_power_w": 216.5,
-      "exo_j_per_m": 1908.4,
-      "human_work_share_pct": 43.8,
+      "distance_m": 1.28,
+      "avg_speed_ms": 0.142,
+      "mean_pelvis_z_m": 0.922,
+      "max_r_foot_clr_cm": 13.5,
+      "toe_drag_swing_pct": 2.0,
+      "mean_grf_pct_bw": 64.5,
+      "mean_human_power_w": 172.8,
+      "mean_exo_power_w": 212.1,
+      "exo_j_per_m": 1493.3,
+      "human_work_share_pct": 44.9,
       "mean_aan_scale": 1.0,
       "peak_exo_torque_nm": 165.0
     },
@@ -39,10 +39,10 @@
       "max_r_foot_clr_cm": 15.9,
       "toe_drag_swing_pct": 0.0,
       "mean_grf_pct_bw": 32.6,
-      "mean_human_power_w": 254.5,
-      "mean_exo_power_w": 196.2,
-      "exo_j_per_m": 810.5,
-      "human_work_share_pct": 56.5,
+      "mean_human_power_w": 254.6,
+      "mean_exo_power_w": 196.5,
+      "exo_j_per_m": 811.6,
+      "human_work_share_pct": 56.4,
       "mean_aan_scale": 0.448,
       "peak_exo_torque_nm": 102.3
     }
@@ -64,6 +64,6 @@
     "sheet_path": "check_myosuite_incomplete_sci_aan.png",
     "frames": 58,
     "duration_ms": 120,
-    "size_kb": 3956.7
+    "size_kb": 3935.9
   }
 }

@@ -4,13 +4,18 @@ Implements all **7 biomechanical motion-realism principles** across the reusable
 
 ---
 
-## 1. Real MuJoCo `3.17.0` × 80-Muscle `MyoLegs` Before-vs-After Verification
+## 1. Real MuJoCo `3.17.0` × 80-Muscle `MyoLegs` 3-Panel Verification (`NO ROBOT` vs `+EXO LEGACY` vs `+EXO 7-PRINCIPLE`)
 
-Clothed 80-muscle `MyoLegs` wearing Rev 6.3 CAD exoskeleton (`1.00×` real-time, `0.36 Hz`, `mean_pelvis_z = 0.932 m`, `1.87 m` travel, `11` articulated upper-body DOFs):
+Clothed 80-muscle `MyoLegs` (`1.00×` real-time, `0.36 Hz`, `11` articulated upper-body DOFs):
+- **`1. NO ROBOT (Bare SCI)`:** `mean_pelvis_z = 0.650 m`, `distance = 1.34 m` (unassisted collapse on knees, `0 Nm` exo torque)
+- **`2. +EXO LEGACY (Rigid Upper)`:** `mean_pelvis_z = 0.932 m`, `distance = 1.87 m`, thorax `0.31°`, neck VOR `0.04°`, elbow `1.71°`, wrist `0.13°`
+- **`3. +EXO 7-PRINCIPLE (Natural)`:** `mean_pelvis_z = 0.932 m`, `distance = 1.87 m`, thorax **`1.42°`**, neck VOR **`4.13°`**, elbow **`8.87°`**, wrist **`15.02°`**
+
+**All `15/15` `assets/demo_myosuite_*.gif` animations** (Complete SCI, Stroke, CP Crouch, Parkinson's FOG, Sarcopenia Foot-Drop, Incomplete SCI AAN, 3 Hospital Rehab tiers, Cuff Tightness, Cuff Slip Interlock, Paralytic Shoe, Foot-Cable Snap Fallback, 7-IMU Spatial Pose, and 3-Panel Natural Gait) were regenerated with the `Rev 6.5` 7-principle biomechanics bridge.
 
 <p align="center">
-  <img src="../assets/myosuite_80m_natural_gait_biomechanics_dashboard.png" alt="MyoLegs 80-Muscle 7-Principle Biomechanical Gait Naturalness Dashboard" width="840" /><br/>
-  <img src="../assets/demo_myosuite_80m_natural_gait_biomechanics.gif" alt="MyoLegs 80-Muscle Legacy vs 7-Principle Biomechanical Gait GIF" width="840" />
+  <img src="../assets/myosuite_80m_natural_gait_biomechanics_dashboard.png" alt="MyoLegs 80-Muscle NO ROBOT vs +EXO LEGACY vs +EXO 7-PRINCIPLE Dashboard" width="840" /><br/>
+  <img src="../assets/demo_myosuite_80m_natural_gait_biomechanics.gif" alt="MyoLegs 80-Muscle 3-Panel: NO ROBOT vs +EXO LEGACY vs +EXO 7-PRINCIPLE GIF" width="840" />
 </p>
 
 Report JSON: [`myosuite_80m_natural_gait_biomechanics_report.json`](../samples/exo-12dof-sci-rehab/sim/myosuite_80m_natural_gait_biomechanics_report.json).

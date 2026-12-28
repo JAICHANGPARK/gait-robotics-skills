@@ -11,21 +11,21 @@
     "mean_skin_kpa": 0.0,
     "peak_skin_kpa": 0.0,
     "mean_bws_pct_bw": 92.2,
-    "peak_virtual_rot_nm": 35.3
+    "peak_virtual_rot_nm": 35.1
   },
   "rev61_with_exo": {
     "muscle_act_scale": 0.12,
     "total_mass_kg": 93.36,
-    "distance_m": 1.99,
-    "avg_speed_ms": 0.221,
+    "distance_m": 2.0,
+    "avg_speed_ms": 0.222,
     "mean_pelvis_z_m": 0.926,
     "max_foot_clr_cm": 8.7,
     "max_knee_deg": 68.1,
     "mean_grf_pct_bw": 65.8,
-    "mean_skin_kpa": 11.2,
+    "mean_skin_kpa": 10.9,
     "peak_skin_kpa": 18.9,
-    "mean_bws_pct_bw": 34.4,
-    "peak_virtual_rot_nm": 215.8,
+    "mean_bws_pct_bw": 34.3,
+    "peak_virtual_rot_nm": 217.7,
     "structural_reaction_audit": {
       "passed": true,
       "motor_caps_nm": {
@@ -35,36 +35,36 @@
       },
       "peak_torque_nm": {
         "hip": 165.0,
-        "knee": 93.3,
-        "ankle": 57.6
+        "knee": 91.6,
+        "ankle": 57.7
       },
       "motor_saturation_pct": {
         "hip": 100.0,
-        "knee": 71.7,
-        "ankle": 67.8
+        "knee": 70.4,
+        "ankle": 67.9
       },
       "motor_within_rating": true,
       "cfrc_int_peak": {
-        "thigh_moment_nm": 195.4,
-        "thigh_force_n": 570.0,
-        "shank_moment_nm": 102.2,
-        "shank_force_n": 359.4
+        "thigh_moment_nm": 208.1,
+        "thigh_force_n": 600.0,
+        "shank_moment_nm": 102.6,
+        "shank_force_n": 341.9
       },
       "sf_bolt_slip_mat02": 1.54,
-      "sf_bolt_slip_mat04": 2.73,
+      "sf_bolt_slip_mat04": 2.78,
       "sf_bolt_slip_mat06": 2.23,
       "sf_bolt_slip_min": 1.54,
       "sf_dowel_shear_min": 3.33,
-      "thigh_cfrp_stress_mpa": 80.1,
-      "sf_cfrp_thigh_static": 7.49,
-      "sf_cfrp_thigh_fatigue_1e7": 3.0,
-      "shank_cfrp_stress_mpa": 56.7,
-      "sf_cfrp_shank_static": 10.58,
-      "sf_cfrp_shank_fatigue_1e7": 4.23,
-      "sf_detent_pin": 68.5,
+      "thigh_cfrp_stress_mpa": 85.2,
+      "sf_cfrp_thigh_static": 7.04,
+      "sf_cfrp_thigh_fatigue_1e7": 2.82,
+      "shank_cfrp_stress_mpa": 56.9,
+      "sf_cfrp_shank_static": 10.55,
+      "sf_cfrp_shank_fatigue_1e7": 4.22,
+      "sf_detent_pin": 65.0,
       "virtual_support_disclosure": {
-        "bws_z_mean_pct_bw": 34.4,
-        "virtual_pelvis_rot_nm_pk": 215.8,
+        "bws_z_mean_pct_bw": 34.3,
+        "virtual_pelvis_rot_nm_pk": 217.7,
         "note": "Overhead BWS harness + virtual trunk/crutch stabilization proxy (no physical crutches attached in MyoLegs scene)"
       },
       "checks": {
@@ -86,6 +86,6 @@
     "path": "assets/demo_myosuite_80muscle_cosim.gif",
     "frames": 58,
     "duration_ms": 120,
-    "size_kb": 3395.5
+    "size_kb": 3386.2
   }
 }

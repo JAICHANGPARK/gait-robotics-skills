@@ -10,9 +10,9 @@
       5.5,
       7.0
     ],
-    "mean_pelvis_z_m": 0.927,
-    "peak_true_grf_r_n": 612.7,
-    "peak_true_grf_l_n": 604.2,
+    "mean_pelvis_z_m": 0.926,
+    "peak_true_grf_r_n": 613.8,
+    "peak_true_grf_l_n": 602.6,
     "swing_ticks": 1659,
     "total_ticks": 3540
   },
@@ -24,9 +24,9 @@
     {
       "mode": "LEGACY_NORMAL_SENSOR",
       "paralytic_shoe_mode": false,
-      "contact_accuracy_pct": 97.03,
-      "false_swing_stance_pct": 6.21,
-      "pre_swing_trigger_ticks": 134,
+      "contact_accuracy_pct": 96.07,
+      "false_swing_stance_pct": 5.36,
+      "pre_swing_trigger_ticks": 206,
       "phases_visited": [
         "FLAT_FOOT",
         "HEEL_OFF",
@@ -35,6 +35,7 @@
         "SWING"
       ],
       "faulted_sensors": [
+        "fsr",
         "motor"
       ]
     },
@@ -47,9 +48,9 @@
         9.5,
         9.5
       ],
-      "contact_accuracy_pct": 99.35,
-      "false_swing_stance_pct": 0.0,
-      "pre_swing_trigger_ticks": 269,
+      "contact_accuracy_pct": 82.46,
+      "false_swing_stance_pct": 37.07,
+      "pre_swing_trigger_ticks": 232,
       "heel_lift_detect_pct": 100.0,
       "phases_visited": [
         "FLAT_FOOT",
@@ -59,6 +60,7 @@
         "SWING"
       ],
       "faulted_sensors": [
+        "fsr",
         "imu_enc",
         "motor"
       ]
@@ -69,6 +71,6 @@
     "sheet_path": "check_myosuite_paralytic_shoe_contact.png",
     "frames": 58,
     "duration_ms": 120,
-    "size_kb": 3797.6
+    "size_kb": 3796.9
   }
 }
