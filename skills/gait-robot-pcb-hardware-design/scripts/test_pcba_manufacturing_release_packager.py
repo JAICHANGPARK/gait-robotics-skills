@@ -23,6 +23,14 @@ class TestPcbaPackager(unittest.TestCase):
         self.assertEqual(pk.resolve_part("R_BIAS", "12.4k_1%", "R_0402")[0], "Yageo")
         self.assertEqual(pk.resolve_part("C_VCAP1", "4.7uF", "C_0603")[0], "Murata")
         self.assertEqual(pk.resolve_part("D_BTST1", "BAT54WS", "D_SOD-323")[1], "BAT54WS,115")
+        self.assertEqual(
+            pk.resolve_part("J_CUFF_FIT", "CUFF_FIT_5P", "JST_GH_SM05B-GHS-TB_1x05-1MP_P1.25mm_Horizontal"),
+            ("JST", "SM05B-GHS-TB(LF)(SN)", "C189625"),
+        )
+        self.assertEqual(
+            pk.resolve_part("J_HEEL_CUP", "HEEL_CUP_2P", "JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal"),
+            ("JST", "SM02B-GHS-TB(LF)(SN)", "C189622"),
+        )
 
     def test_02_packages_zip_and_gates_errors(self) -> None:
         with tempfile.TemporaryDirectory() as td:

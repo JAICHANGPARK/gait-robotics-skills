@@ -3,13 +3,13 @@
   "profile": "pelvic_hub_8l",
   "all_checks_ok": true,
   "counts": {
-    "total_footprints": 235,
-    "resistors": 88,
-    "capacitors": 70,
+    "total_footprints": 239,
+    "resistors": 89,
+    "capacitors": 71,
     "mosfets": 2,
     "fuses": 5,
     "ferrites": 2,
-    "tvs_esd": 10,
+    "tvs_esd": 11,
     "bulk_caps": 2,
     "switches": 3,
     "leds": 3
@@ -65,33 +65,10 @@
   "connector_orientation_audit": {
     "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l.kicad_pcb",
     "board_shape": "rect",
-    "checked_count": 12,
+    "checked_count": 13,
     "failed_count": 0,
     "all_outward_ok": true,
     "connectors": [
-      {
-        "ref": "J_ETH1",
-        "value": "ECAT_IN",
-        "footprint": "RJ45_Abracon_ARJP11A-MA_Horizontal",
-        "xy": [
-          21.2,
-          65.5
-        ],
-        "rot_deg": -90.0,
-        "nearest_edge": "LEFT(-X)",
-        "edge_dist_mm": 0.0,
-        "entry_vec": [
-          -1.0,
-          0.0
-        ],
-        "outward_vec": [
-          -1.0,
-          0.0
-        ],
-        "dot": 1.0,
-        "ok": true,
-        "recommended_rot_deg": -90.0
-      },
       {
         "ref": "J_CHG_DOCK",
         "value": "58V_MED_DOCK",
@@ -114,29 +91,6 @@
         "dot": 1.0,
         "ok": true,
         "recommended_rot_deg": 90.0
-      },
-      {
-        "ref": "J_MSD",
-        "value": "MICROSD_PRIMARY",
-        "footprint": "microSD_HC_Hirose_DM3AT-SF-PEJM5",
-        "xy": [
-          10.4,
-          49.0
-        ],
-        "rot_deg": -90.0,
-        "nearest_edge": "LEFT(-X)",
-        "edge_dist_mm": 3.3,
-        "entry_vec": [
-          -1.0,
-          0.0
-        ],
-        "outward_vec": [
-          -1.0,
-          0.0
-        ],
-        "dot": 1.0,
-        "ok": true,
-        "recommended_rot_deg": -90.0
       },
       {
         "ref": "J_CRUTCH",
@@ -162,16 +116,39 @@
         "recommended_rot_deg": 0.0
       },
       {
-        "ref": "J_CAN_L",
-        "value": "CANFD_L",
-        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "ref": "J_HMI_PANEL",
+        "value": "BACKPACK_HMI_8P",
+        "footprint": "JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal",
         "xy": [
-          80.5,
-          4.2
+          82.0,
+          91.5
+        ],
+        "rot_deg": 0.0,
+        "nearest_edge": "BOT(+Y)",
+        "edge_dist_mm": 0.6,
+        "entry_vec": [
+          0.0,
+          1.0
+        ],
+        "outward_vec": [
+          0.0,
+          1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 0.0
+      },
+      {
+        "ref": "J_CHG_OUT",
+        "value": "58V_TO_BMS",
+        "footprint": "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+        "xy": [
+          112.0,
+          8.8
         ],
         "rot_deg": 180.0,
         "nearest_edge": "TOP(-Y)",
-        "edge_dist_mm": 0.3,
+        "edge_dist_mm": 3.1,
         "entry_vec": [
           0.0,
           -1.0
@@ -208,29 +185,6 @@
         "recommended_rot_deg": 180.0
       },
       {
-        "ref": "J_CAN_R",
-        "value": "CANFD_R",
-        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
-        "xy": [
-          92.0,
-          4.2
-        ],
-        "rot_deg": 180.0,
-        "nearest_edge": "TOP(-Y)",
-        "edge_dist_mm": 0.3,
-        "entry_vec": [
-          0.0,
-          -1.0
-        ],
-        "outward_vec": [
-          0.0,
-          -1.0
-        ],
-        "dot": 1.0,
-        "ok": true,
-        "recommended_rot_deg": 180.0
-      },
-      {
         "ref": "J_ESTOP",
         "value": "DUAL_NC_STO",
         "footprint": "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",
@@ -254,16 +208,16 @@
         "recommended_rot_deg": 0.0
       },
       {
-        "ref": "J_USBC",
-        "value": "USB_C_DIAG",
-        "footprint": "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+        "ref": "J_MSD",
+        "value": "MICROSD_PRIMARY",
+        "footprint": "microSD_HC_Hirose_DM3AT-SF-PEJM5",
         "xy": [
-          3.8,
-          35.2
+          10.4,
+          49.0
         ],
         "rot_deg": -90.0,
         "nearest_edge": "LEFT(-X)",
-        "edge_dist_mm": 1.2,
+        "edge_dist_mm": 3.3,
         "entry_vec": [
           -1.0,
           0.0
@@ -275,29 +229,6 @@
         "dot": 1.0,
         "ok": true,
         "recommended_rot_deg": -90.0
-      },
-      {
-        "ref": "J_CHG_OUT",
-        "value": "58V_TO_BMS",
-        "footprint": "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
-        "xy": [
-          112.0,
-          8.8
-        ],
-        "rot_deg": 180.0,
-        "nearest_edge": "TOP(-Y)",
-        "edge_dist_mm": 3.1,
-        "entry_vec": [
-          0.0,
-          -1.0
-        ],
-        "outward_vec": [
-          0.0,
-          -1.0
-        ],
-        "dot": 1.0,
-        "ok": true,
-        "recommended_rot_deg": 180.0
       },
       {
         "ref": "J_TEMP_SKIN",
@@ -323,27 +254,119 @@
         "recommended_rot_deg": 180.0
       },
       {
-        "ref": "J_HMI_PANEL",
-        "value": "BACKPACK_HMI_8P",
-        "footprint": "JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal",
+        "ref": "J_ETH1",
+        "value": "ECAT_IN",
+        "footprint": "RJ45_Abracon_ARJP11A-MA_Horizontal",
         "xy": [
-          82.0,
-          91.5
+          21.2,
+          65.5
         ],
-        "rot_deg": 0.0,
-        "nearest_edge": "BOT(+Y)",
-        "edge_dist_mm": 0.6,
+        "rot_deg": -90.0,
+        "nearest_edge": "LEFT(-X)",
+        "edge_dist_mm": 0.0,
         "entry_vec": [
-          0.0,
-          1.0
+          -1.0,
+          0.0
         ],
         "outward_vec": [
-          0.0,
-          1.0
+          -1.0,
+          0.0
         ],
         "dot": 1.0,
         "ok": true,
-        "recommended_rot_deg": 0.0
+        "recommended_rot_deg": -90.0
+      },
+      {
+        "ref": "J_USBC",
+        "value": "USB_C_DIAG",
+        "footprint": "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+        "xy": [
+          3.8,
+          35.2
+        ],
+        "rot_deg": -90.0,
+        "nearest_edge": "LEFT(-X)",
+        "edge_dist_mm": 1.2,
+        "entry_vec": [
+          -1.0,
+          0.0
+        ],
+        "outward_vec": [
+          -1.0,
+          0.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": -90.0
+      },
+      {
+        "ref": "J_CUFF_FIT",
+        "value": "CUFF_FIT_5P",
+        "footprint": "JST_GH_SM05B-GHS-TB_1x05-1MP_P1.25mm_Horizontal",
+        "xy": [
+          68.2,
+          4.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 0.3,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
+      {
+        "ref": "J_CAN_R",
+        "value": "CANFD_R",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          92.0,
+          4.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 0.3,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
+      {
+        "ref": "J_CAN_L",
+        "value": "CANFD_L",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          80.5,
+          4.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 0.3,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
       }
     ],
     "failures": []
