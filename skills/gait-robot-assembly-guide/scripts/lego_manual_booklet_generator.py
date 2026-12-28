@@ -767,10 +767,16 @@ render();
 
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="LEGO-Style 0-to-Finish Assembly Manual Planner & Flipbook Builder")
-    ap.add_argument("--profile", choices=["gaitlite_w1", "exo_12dof"], required=True)
+    ap.add_argument("--profile", choices=["gaitlite_w1", "exo_12dof"], default=None)
     ap.add_argument("--out-json", type=Path)
     ap.add_argument("--demo", action="store_true")
     args = ap.parse_args(argv)
+
+    if args.profile is None:
+        if args.demo:
+            args.profile = "gaitlite_w1"
+        else:
+            ap.error("--profile is required unless --demo is specified")
 
     plan = build_manual_plan(args.profile)
     audit = validate_manual_plan(plan)

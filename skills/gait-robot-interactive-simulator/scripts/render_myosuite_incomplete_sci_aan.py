@@ -424,10 +424,9 @@ def render_dashboard(summaries: List[Dict[str, Any]], gate: Dict[str, Any], out_
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    from PIL import Image, ImageDraw
-
     ap = argparse.ArgumentParser()
     ap.parse_args(argv)
+    from PIL import Image, ImageDraw
     sys.path.insert(0, str(SCRIPT_DIR))
     import render_myosuite_disorders_suite as dis_mod  # noqa: E402
 

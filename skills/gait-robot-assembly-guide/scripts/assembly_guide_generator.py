@@ -20,6 +20,7 @@ import csv
 import datetime as _dt
 import json
 import sys
+import tempfile
 from collections import deque
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -1383,13 +1384,21 @@ def write_exports(
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="ISO 13485 Gait Robot Assembly Guide Generator")
-    parser.add_argument("--profile", choices=["gaitlite_w1", "exo_12dof_sci"], required=True)
+    parser.add_argument("--profile", choices=["gaitlite_w1", "exo_12dof_sci"], default=None)
     parser.add_argument("--bom-csv", type=Path, help="Path to manufacturing_bom.csv (for gaitlite_w1)")
     parser.add_argument("--ebom-json", type=Path, help="Path to master_assembly_ebom.json (for exo_12dof_sci)")
     parser.add_argument("--lang", choices=["ko", "en"], default="ko")
-    parser.add_argument("--out-dir", type=Path, required=True)
+    parser.add_argument("--out-dir", type=Path, default=None)
     parser.add_argument("--demo", action="store_true", help="Run with compact built-in demo BOM")
     args = parser.parse_args(argv)
+
+    if args.demo:
+        if args.profile is None:
+            args.profile = "gaitlite_w1"
+        if args.out_dir is None:
+            args.out_dir = Path(tempfile.gettempdir()) / "assembly_guide_demo"
+    if args.profile is None or args.out_dir is None:
+        parser.error("--profile and --out-dir are required unless --demo is specified")
 
     if args.profile == "gaitlite_w1":
         if args.demo or not args.bom_csv:

@@ -16,11 +16,11 @@ import shift_left_contract_gate as sl  # noqa: E402
 
 
 class TestShiftLeftContractGate(unittest.TestCase):
-    def test_live_repo_all_8_gates_pass_fast(self) -> None:
+    def test_live_repo_all_9_gates_pass_fast(self) -> None:
         res = sl.run_shift_left_gate(REPO_ROOT)
         self.assertTrue(res["passed"], f"Shift-left gate failed: {res['failed_gates']} -> {res['gates']}")
-        self.assertEqual(res["gates_passed"], 8)
-        self.assertEqual(res["gates_total"], 8)
+        self.assertEqual(res["gates_passed"], 9)
+        self.assertEqual(res["gates_total"], 9)
         self.assertLess(res["elapsed_ms"], 10000.0)
 
     def test_sl3_catches_pad_inside_2xmopp_keepout(self) -> None:
@@ -132,6 +132,30 @@ class TestShiftLeftContractGate(unittest.TestCase):
             res = sl._check_sl7_portable_paths(root)
             self.assertFalse(res["passed"])
             self.assertTrue(any("bad_report.json" in e for e in res["errors"]), res["errors"])
+
+    def test_sl9_catches_dup_dict_key_undef_name_and_mutable_default(self) -> None:
+        bad_src = (
+            "def f(x=[]):\n"
+            "    d = {'a': 1, 'a': 2}\n"
+            "    try:\n"
+            "        return missing_var + d['a']\n"
+            "    except:\n"
+            "        return 0\n"
+        )
+        hits = sl.scan_python_ast_hygiene(bad_src, "bad.py")
+        joined = "\n".join(hits)
+        self.assertIn("MUTABLE_DEFAULT", joined)
+        self.assertIn("DUP_DICT_KEY", joined)
+        self.assertIn("BARE_EXCEPT", joined)
+        self.assertIn("UNDEF_NAME", joined)
+
+    def test_sl9_allows_clean_python(self) -> None:
+        clean_src = (
+            "import math\n"
+            "def f(x=None):\n"
+            "    return math.sqrt(4.0) if x is None else float(x)\n"
+        )
+        self.assertEqual(sl.scan_python_ast_hygiene(clean_src, "clean.py"), [])
 
 
 if __name__ == "__main__":

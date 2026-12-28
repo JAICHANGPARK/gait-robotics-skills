@@ -233,7 +233,7 @@
 
 </details>
 
-> **Shift-Left Engineering Gate (`Rev 6.4` · [`docs/36`](docs/36-shift-left-cross-domain-verification-architecture.md)):** Run `uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py` (or install `.git/hooks/pre-commit` via `bash scripts/install_shift_left_hooks.sh`) for `< 1 s` **8-gate cross-domain checks** (`CAD↔eBOM↔3DP`, `Firmware↔PCB` & DRC, `2×MOPP` keepout pad clearance, clinical cuff limits `≤ 4.27 kPa`, C99 `-Werror`, IP clean-room, portable paths, and Markdown link integrity) — enforced at Design-Time, Pre-Route, Pre-Commit, and CI.
+> **Shift-Left Engineering Gate (`Rev 6.4` · [`docs/36`](docs/36-shift-left-cross-domain-verification-architecture.md)):** Run `uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py` (or install `.git/hooks/pre-commit` via `bash scripts/install_shift_left_hooks.sh`) for `~1 s` **9-gate cross-domain checks** (`CAD↔eBOM↔3DP`, `Firmware↔PCB` & DRC, `2×MOPP` keepout pad clearance, clinical cuff limits `≤ 4.27 kPa`, C99 `-Werror`, IP clean-room, portable paths, Markdown link integrity, and Python AST bug hygiene) — enforced at Design-Time, Pre-Route, Pre-Commit, and CI.
 
 ### Real MuJoCo 4.2.0 × Native Compiled C99 Binary Closed-Loop HIL (`Rev 5.4`)
 

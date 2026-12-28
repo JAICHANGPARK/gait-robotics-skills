@@ -1,6 +1,6 @@
 # Shift-Left Cross-Domain Verification Architecture (`Rev 6.4` · `docs/36`)
 
-This document defines the **Shift-Left (`Design-Time → Pre-Route → Pre-Commit → CI`)** verification architecture for `gait-robotics-skills`. Instead of discovering `2×MOPP` keepout collisions after 45 s of autorouting, gear-ratio drift during release review, or hardcoded local paths after pushing to GitHub Actions, **8 deterministic cross-domain contract gates (`SL-1`..`SL-8`)** fail fast in **under 1 second**.
+This document defines the **Shift-Left (`Design-Time → Pre-Route → Pre-Commit → CI`)** verification architecture for `gait-robotics-skills`. Instead of discovering `2×MOPP` keepout collisions after 45 s of autorouting, gear-ratio drift during release review, or hardcoded local paths after pushing to GitHub Actions, **9 deterministic cross-domain contract gates (`SL-1`..`SL-9`)** fail fast in **~1 second**.
 
 ---
 
@@ -15,7 +15,7 @@ This document defines the **Shift-Left (`Design-Time → Pre-Route → Pre-Commi
 
 ---
 
-## 2. The 8 Contract Gates (`SL-1` .. `SL-8`)
+## 2. The 9 Contract Gates (`SL-1` .. `SL-9`)
 
 Implemented in pure Python 3 stdlib: [`shift_left_contract_gate.py`](../skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py) (tested by [`test_shift_left_contract_gate.py`](../skills/gait-robot-master-orchestrator/scripts/test_shift_left_contract_gate.py)).
 
@@ -29,6 +29,7 @@ Implemented in pure Python 3 stdlib: [`shift_left_contract_gate.py`](../skills/g
 | **`SL-6`** | **Clean-Room Originality & IP Hygiene** | Calls [`ip_cleanroom_auditor.py`](../skills/gait-robot-design-blender/scripts/ip_cleanroom_auditor.py) (`scan_repo` + `check_cleanroom_policies`), enforcing `0` competitor imitation or trademark closure lock-in violations. |
 | **`SL-7`** | **Portable Repo-Relative Paths** | Scans tracked non-binary files (excluding `.github/workflows/ci.yml` and `samples/_archive/`) for hardcoded local home or OS temp-folder paths. |
 | **`SL-8`** | **Markdown Link Integrity** | Verifies all relative Markdown hyperlinks across tracked `*.md` files resolve on disk. |
+| **`SL-9`** | **Skill Python AST Bug Hygiene** | Scans all `skills/**/*.py` for `SyntaxWarning`/`SyntaxError`, duplicate top-level `def`/`class`, duplicate dict keys, mutable default arguments, bare `except:`, and undefined names. |
 
 ---
 
@@ -36,6 +37,10 @@ Implemented in pure Python 3 stdlib: [`shift_left_contract_gate.py`](../skills/g
 
 1. **9 Simulation JSON Reports With Hardcoded Local Paths (CI Break):** All 9 reports under `samples/exo-12dof-sci-rehab/sim/` contained machine-specific absolute paths (`assets/...` and temp contact-sheet paths). All 9 JSONs were converted to portable repo-relative POSIX paths, and all **9 MuJoCo render scripts** under `skills/gait-robot-interactive-simulator/scripts/` were updated to emit relative paths permanently.
 2. **`2×MOPP` Keepout Pre-Route Guard (`PelvicHub-8L` Class of Bug):** Prevents placing any SMD/TH pad inside a `tracks not_allowed` rule area before invoking Kelvin autorouting (the exact root cause of the earlier `D_CUFF_ESD` `unc=1` routing stall in `Rev 6.3`).
+3. **12 Bugs Eliminated Across All 28 Skills (`SL-9` AST & CLI Audit):**
+   - **3 AST/silent bugs fixed:** shadowed duplicate `'mech_fatigue'` key in `medical_cert_gap_auditor.py`, missing `import math` in `ai_pcb_artwork_planner.py`, and stale undefined `qpos_a` reference in `render_myosuite_foot_sensor_failure_fallback.py`.
+   - **6 CLI `--help` crashes fixed:** moved `argparse.parse_args()` before `from PIL import ...` in 6 `render_*.py` scripts under `skills/gait-robot-interactive-simulator/scripts/`.
+   - **3 CLI `--demo` failures fixed:** made `--demo` runnable standalone with safe defaults (`tempfile` output dirs) in `assembly_guide_generator.py`, `lego_manual_booklet_generator.py`, and `iso_drawing_engine.py`.
 
 ---
 
@@ -49,4 +54,4 @@ bash scripts/install_shift_left_hooks.sh
 uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py
 ```
 
-> **Verification Boundary:** Passing `SL-1..SL-8` guarantees fast, repeatable digital contract integrity across CAD, eBOM, PCB, firmware, simulation, IP hygiene, and CI portability. Physical FEA, dynamometer HIL, `IEC 60601-1 / 80601-2-78` lab testing, `ISO 10993`, `ISO 14971`, and formal patent-attorney FTO remain separate mandatory gates prior to clinical or commercial deployment.
+> **Verification Boundary:** Passing `SL-1..SL-9` guarantees fast, repeatable digital contract integrity across CAD, eBOM, PCB, firmware, simulation, IP hygiene, and CI portability. Physical FEA, dynamometer HIL, `IEC 60601-1 / 80601-2-78` lab testing, `ISO 10993`, `ISO 14971`, and formal patent-attorney FTO remain separate mandatory gates prior to clinical or commercial deployment.

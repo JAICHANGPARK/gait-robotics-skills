@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import pathlib
 from typing import Any, Dict, List
 
@@ -43,7 +44,7 @@ def build_ai_artwork_plan(profile: str = "complete_sci_12dof", n_vias_per_fet: i
         ignore_classes.append("Patient_TypeBF_Iso")
 
     # Thermal via stitching grid (4x4 for 16 vias beneath exposed PQFN/LFPAK pad)
-    grid_n = max(2, int(round(math.sqrt(n_vias_per_fet)))) if "math" in globals() else int(round(n_vias_per_fet ** 0.5))
+    grid_n = max(2, int(round(math.sqrt(n_vias_per_fet))))
     pitch_mm = 1.0
     offset = 0.5 * (grid_n - 1) * pitch_mm
     via_coords_mm = [

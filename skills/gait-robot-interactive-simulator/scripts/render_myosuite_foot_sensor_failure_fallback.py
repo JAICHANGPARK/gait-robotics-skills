@@ -280,7 +280,7 @@ def _run_exo_failure_rollout(
         vz = float(ft_cvel[5])
         az = 9.81 + max(0.0, (vz - prev_vz) / max(dt, 1e-6))
         prev_vz = vz
-        aq = float(data.qpos[qpos_a]) if "qpos_a" in locals() else float(data.qpos[qp_a])
+        aq = float(data.qpos[qp_a])
         aqd = float(data.qvel[qv_a])
         aqdd = max(-20.0, min(20.0, (aqd - prev_qd) / max(dt, 1e-6)))
         prev_qd = aqd
@@ -444,10 +444,9 @@ def render_dashboard(s_bare: Dict[str, Any], s_leg: Dict[str, Any], s_fb: Dict[s
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    from PIL import Image, ImageDraw
-
     ap = argparse.ArgumentParser()
     ap.parse_args(argv)
+    from PIL import Image, ImageDraw
     sys.path.insert(0, str(SCRIPT_DIR))
     import render_myosuite_disorders_suite as dis_mod  # noqa: E402
 

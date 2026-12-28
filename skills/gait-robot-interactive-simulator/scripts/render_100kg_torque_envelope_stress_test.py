@@ -681,10 +681,9 @@ def render_dashboard(report: Dict[str, Any], out_png: pathlib.Path) -> None:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    from PIL import Image, ImageDraw
-
     ap = argparse.ArgumentParser()
     ap.parse_args(argv)
+    from PIL import Image, ImageDraw
 
     tasks_meta = [
         ("level_walk_100kg", "ACT 1/4: 100kg LEVEL WALK (20% BWS)", 20.0, 2400),

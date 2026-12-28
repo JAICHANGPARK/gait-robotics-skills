@@ -16,6 +16,7 @@ import argparse
 import html
 import json
 import math
+import tempfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
@@ -414,8 +415,14 @@ def main() -> int:
     p = argparse.ArgumentParser(description="ISO 128/5457/7200 vector SVG drawing engine (stdlib only).")
     p.add_argument("--demo", action="store_true")
     p.add_argument("--spec-json", type=Path, default=None)
-    p.add_argument("--out-svg", type=Path, required=True)
+    p.add_argument("--out-svg", type=Path, default=None)
     args = p.parse_args()
+
+    if args.out_svg is None:
+        if args.demo:
+            args.out_svg = Path(tempfile.gettempdir()) / "iso_drawing_demo.svg"
+        else:
+            p.error("--out-svg is required unless --demo is specified")
 
     if args.spec_json is not None:
         spec = json.loads(args.spec_json.read_text(encoding="utf-8"))

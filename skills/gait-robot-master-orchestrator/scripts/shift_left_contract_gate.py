@@ -13,6 +13,7 @@ Gates:
   SL-6  Clean-Room Originality & IP Hygiene Gate (0 competitor / trademark violations)
   SL-7  Portable Paths Gate (0 hardcoded local home or temp-folder paths in tracked files)
   SL-8  Markdown Documentation Link Integrity Gate (0 broken relative links)
+  SL-9  Skill Python AST Bug Hygiene Gate (SyntaxWarning, dup def/dict key, mutable default, bare except, undef name)
 
 Usage:
   uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py
@@ -21,6 +22,8 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import ast
+import builtins
 import importlib.util
 import json
 import math
@@ -30,6 +33,7 @@ import shutil
 import subprocess
 import sys
 import time
+import warnings
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 PRODUCTION_PCBS: Tuple[str, ...] = (
@@ -458,8 +462,88 @@ def _check_sl8_markdown_links(repo_root: pathlib.Path) -> Dict[str, Any]:
     return {"passed": not errors, "links_checked": checked, "errors": errors[:20]}
 
 
+def _collect_assigned_names(tree: ast.AST) -> set[str]:
+    names: set[str] = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Name) and isinstance(n.ctx, (ast.Store, ast.Del)):
+            names.add(n.id)
+        elif isinstance(n, ast.arg):
+            names.add(n.arg)
+        elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            names.add(n.name)
+        elif isinstance(n, ast.Import):
+            for a in n.names:
+                names.add((a.asname or a.name).split(".")[0])
+        elif isinstance(n, ast.ImportFrom):
+            for a in n.names:
+                if a.name != "*":
+                    names.add(a.asname or a.name)
+        elif isinstance(n, ast.ExceptHandler) and n.name:
+            names.add(n.name)
+    return names
+
+
+def scan_python_ast_hygiene(src: str, rel_label: str = "<string>") -> List[str]:
+    """Static AST bug detector across skill Python modules (pure stdlib)."""
+    issues: List[str] = []
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", SyntaxWarning)
+            compile(src, rel_label, "exec")
+    except (SyntaxWarning, SyntaxError) as exc:
+        issues.append(f"SYNTAX {rel_label}: {exc}")
+        return issues
+
+    tree = ast.parse(src, filename=rel_label)
+    seen_defs: Dict[str, int] = {}
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            if node.name in seen_defs:
+                issues.append(f"DUPLICATE_DEF {rel_label}:{node.lineno} '{node.name}' (first at L{seen_defs[node.name]})")
+            seen_defs[node.name] = node.lineno
+
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            for d in list(node.args.defaults) + [x for x in node.args.kw_defaults if x is not None]:
+                if isinstance(d, (ast.List, ast.Dict, ast.Set)):
+                    issues.append(f"MUTABLE_DEFAULT {rel_label}:{node.lineno} in {node.name}()")
+        elif isinstance(node, ast.ExceptHandler) and node.type is None:
+            issues.append(f"BARE_EXCEPT {rel_label}:{node.lineno}")
+        elif isinstance(node, ast.Dict):
+            seen_keys = set()
+            for k in node.keys:
+                if isinstance(k, ast.Constant) and isinstance(k.value, (str, int, float)):
+                    if k.value in seen_keys:
+                        issues.append(f"DUP_DICT_KEY {rel_label}:{k.lineno} key={k.value!r}")
+                    seen_keys.add(k.value)
+
+    has_star_import = any(
+        isinstance(n, ast.ImportFrom) and any(a.name == "*" for a in n.names)
+        for n in ast.walk(tree)
+    )
+    if not has_star_import:
+        builtin_names = set(dir(builtins)) | {"__file__", "__name__", "__doc__", "__package__", "__spec__", "__annotations__"}
+        all_defined = _collect_assigned_names(tree) | builtin_names
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load) and n.id not in all_defined:
+                issues.append(f"UNDEF_NAME {rel_label}:{n.lineno} '{n.id}'")
+    return issues
+
+
+def _check_sl9_skill_ast_hygiene(repo_root: pathlib.Path) -> Dict[str, Any]:
+    errors: List[str] = []
+    scanned = 0
+    for pf in sorted((repo_root / "skills").rglob("*.py")):
+        if "__pycache__" in pf.parts or ".venv" in pf.parts:
+            continue
+        scanned += 1
+        rel = pf.relative_to(repo_root).as_posix()
+        errors.extend(scan_python_ast_hygiene(pf.read_text(encoding="utf-8"), rel))
+    return {"passed": not errors, "files_scanned": scanned, "errors": errors[:25]}
+
+
 def run_shift_left_gate(repo_root: pathlib.Path, fast: bool = False) -> Dict[str, Any]:
-    """Execute all 8 Shift-Left cross-domain contract gates."""
+    """Execute all 9 Shift-Left cross-domain contract gates."""
     t0 = time.perf_counter()
     gates: Dict[str, Dict[str, Any]] = {
         "sl1_cad_ebom_3dp_ssot_parity": _check_sl1_cad_ebom_3dp(repo_root),
@@ -472,6 +556,7 @@ def run_shift_left_gate(repo_root: pathlib.Path, fast: bool = False) -> Dict[str
         "sl8_markdown_links_zero_broken": {"passed": True, "skipped": True, "links_checked": 0, "errors": []}
         if fast
         else _check_sl8_markdown_links(repo_root),
+        "sl9_skill_ast_bug_hygiene": _check_sl9_skill_ast_hygiene(repo_root),
     }
     elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
     failed = [k for k, v in gates.items() if not v.get("passed")]
@@ -486,7 +571,7 @@ def run_shift_left_gate(repo_root: pathlib.Path, fast: bool = False) -> Dict[str
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Shift-Left 8-Gate Cross-Domain Contract Checker")
+    parser = argparse.ArgumentParser(description="Shift-Left 9-Gate Cross-Domain Contract Checker")
     parser.add_argument("--fast", action="store_true", help="Skip full Markdown link scan for ultra-fast checks")
     parser.add_argument("--json-out", type=str, default=None, help="Optional JSON report path")
     args = parser.parse_args(argv)

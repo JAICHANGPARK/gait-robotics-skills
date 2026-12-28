@@ -922,11 +922,6 @@ def _demo_profiles() -> dict[str, Any]:
             "emission_class": "Class B",
             "ul94_v0_certified": True,
         },
-        "mech_fatigue": {
-            "cycles_completed": 1_200_000,
-            "mechanical_hard_stops_verified": True,
-            "manual_egress_time_s": 22.0,
-        },
         "iec62304": {
             "sdp_complete": True,
             "traceability_matrix_complete": True,
