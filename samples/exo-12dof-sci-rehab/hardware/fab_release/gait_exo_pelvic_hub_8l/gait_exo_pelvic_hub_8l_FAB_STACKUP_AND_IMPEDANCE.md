@@ -10,7 +10,7 @@
 | Impedance Control | 100Ω EtherCAT; 120Ω dual CAN-FD + RS-485; 50Ω BLE 6.0; 58V medical dock (no bare 220V) (±10%) |
 | Min Track / Space | 0.10 mm / 0.10 mm (Power 0.35–0.55 mm) |
 | Min Drill / Via | 0.15 mm (0.35 mm pad) · Via-in-pad resin plugged & capped for QFN/LGA EP |
-| Total Footprints / BOM Lines | **239 FPs / 101 unique BOM lines** (Unmapped: `0`) |
+| Total Footprints / BOM Lines | **242 FPs / 101 unique BOM lines** (Unmapped: `0`) |
 | KiCad 10 Official DRC | **`0` Errors · `0` Unconnected** |
 | KiCad 10 Official ERC | **`0` Errors** |
 | Datasheet/Safety Audit | **`all_checks_ok = True`** |

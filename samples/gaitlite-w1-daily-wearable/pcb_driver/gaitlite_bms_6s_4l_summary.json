@@ -5,15 +5,16 @@
   "copper_layers": 4,
   "footprints": 56,
   "nets": 43,
-  "tracks": 545,
-  "vias": 75,
+  "tracks": 476,
+  "vias": 122,
   "zones": 9,
   "drc": {
     "errors": 0,
-    "warnings": 77,
+    "warnings": 28,
     "unconnected": 0,
+    "via_dangling": 0,
     "sample_errors": [],
-    "sample_unc": []
+    "sample_unconnected": []
   },
   "passed": true
 }

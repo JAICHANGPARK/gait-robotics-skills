@@ -571,6 +571,19 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
         )
         if _has_ref(ref_set, "U_RF"):
             swd_ok = swd_ok and _has_ref(ref_set, "J_SWD_RF") and ("RF_SWDIO" in net_counts) and ("RF_SWCLK" in net_counts)
+            # Raytac MDBT50Q-1MV2 (nRF52840) official pinout: P0.18/nRESET = Pin 40 (NOT Pin 43 / P0.21!)
+            rf_pins = _parse_fp_pin_nets(pcb_path).get("U_RF", {})
+            checks["nrf52840_mdbt50q_pin40_reset_and_swd_esd"] = (
+                "RST" in rf_pins.get("40", "").upper()
+                and "RST" not in rf_pins.get("43", "").upper()
+                and "SWDIO" in rf_pins.get("51", "").upper()
+                and "SWCLK" in rf_pins.get("53", "").upper()
+                and _has_ref(ref_set, "D_RF_SWD_ESD")
+                and _has_ref(ref_set, "R_RF_SWDIO")
+                and _has_ref(ref_set, "R_RF_SWCLK")
+                and _has_ref(ref_set, "R_RF_RST")
+                and _has_ref(ref_set, "C_RF_RST")
+            )
     else:
         swd_ok = True
     checks["has_dedicated_swd_and_boot0"] = swd_ok

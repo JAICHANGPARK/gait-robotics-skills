@@ -162,6 +162,7 @@ _EXACT_VALUE_CATALOG: Dict[str, Tuple[str, str, str]] = {
     "U.FL": ("Hirose", "U.FL-R-SMT-1(10)", "C88374"),
     "ARM_SWD_10P": ("Samtec", "FTSH-105-01-F-DV-K", "C2897103"),
     "TC2030_NRF54": ("Tag-Connect", "TC2030-IDC-NL (PCB Pad)", "DNP-PCB-PAD"),
+    "TC2030_NRF52": ("Tag-Connect", "TC2030-IDC-NL (PCB Pad)", "DNP-PCB-PAD"),
     "BOOT0_DFU": ("Wurth", "61300211121 (1x02 2.54mm)", "C124375"),
     "ENC_L_6P": ("JST", "SM06B-GHS-TB(LF)(SN)", "C189626"),
     "ENC_R_6P": ("JST", "SM06B-GHS-TB(LF)(SN)", "C189626"),

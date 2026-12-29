@@ -262,6 +262,8 @@ def _infer_pin_elec_type(ref: str, val: str, pnum: str, nname: str) -> str:
             return "power_in"
         if nu in ("I2C_SCL", "I2C_MAG_SCL", "CHG_CE_N", "CHG_TS", "CHG_FB", "CHG_ACUV"):
             return "input"
+        if nu in ("PACK_FUSED", "VBAT_21V6", "V48_OUT", "VBAT_OUT"):
+            return "power_out"
         return "bidirectional"
     if "DRV83" in vu:
         if "DRV8316" in vu and pnum == "36":
@@ -398,15 +400,16 @@ _POWER_RAILS = {
 }
 
 
-def _order_block_clustered(bcomps: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+def _order_block_clustered(bcomps: List[Dict[str, Any]], global_rails: Optional[set] = None) -> List[Dict[str, Any]]:
     """Order block components so ICs/connectors come adjacent to passives sharing local signal nets."""
     if len(bcomps) <= 2:
         return list(bcomps)
+    rails = _POWER_RAILS if global_rails is None else global_rails
     by_ref = {c["ref"]: c for c in bcomps}
     net_to_refs: Dict[str, List[str]] = defaultdict(list)
     for c in bcomps:
         for nn in set(c["pins"].values()):
-            if nn and nn not in _POWER_RAILS:
+            if nn and nn not in rails:
                 net_to_refs[nn].append(c["ref"])
     # Start from highest-pin-count anchor (usually IC), BFS over shared local nets
     remaining = set(by_ref.keys())
@@ -423,7 +426,7 @@ def _order_block_clustered(bcomps: List[Dict[str, Any]]) -> List[Dict[str, Any]]
             ordered.append(by_ref[cur])
             nbrs = []
             for nn in set(by_ref[cur]["pins"].values()):
-                if nn and nn not in _POWER_RAILS:
+                if nn and nn not in rails:
                     for nr in net_to_refs.get(nn, []):
                         if nr in remaining:
                             nbrs.append(nr)
@@ -463,6 +466,7 @@ def generate_kicad_sch(pcb_path: Path, out_sch: Path, title: str = "") -> Dict[s
             elif etype == "power_out":
                 rail_has_pwr_out.add(nn)
     pwr_flags_needed = sorted(rail_has_pin - rail_has_pwr_out)
+    global_rails = set(_POWER_RAILS) | set(pwr_flags_needed)
     if pwr_flags_needed:
         lib_defs.append(_pwr_flag_lib_symbol())
 
@@ -496,7 +500,7 @@ def generate_kicad_sch(pcb_path: Path, out_sch: Path, title: str = "") -> Dict[s
     body_elems: List[str] = []
     wired_local_nets = 0
     for bkey in block_order:
-        bcomps = _order_block_clustered(blocks.get(bkey, []))
+        bcomps = _order_block_clustered(blocks.get(bkey, []), global_rails)
         if not bcomps:
             continue
         ci = min(range(len(col_y)), key=lambda i: col_y[i])
@@ -508,7 +512,7 @@ def generate_kicad_sch(pcb_path: Path, out_sch: Path, title: str = "") -> Dict[s
         block_net_refs_all: Dict[str, List[str]] = defaultdict(list)
         for c in bcomps:
             for nn in set(c["pins"].values()):
-                if nn and nn not in _POWER_RAILS:
+                if nn and nn not in global_rails:
                     block_net_refs_all[nn].append(c["ref"])
         est_gutters = sum(1 for nn, refs in block_net_refs_all.items() if 2 <= len(refs) <= 4)
         gutter_reserve = min(38.0, max(10.0, est_gutters * 1.9 + 6.0))
@@ -541,7 +545,7 @@ def generate_kicad_sch(pcb_path: Path, out_sch: Path, title: str = "") -> Dict[s
         for c in bcomps:
             ridx = ref_to_row[c["ref"]]
             for pnum, nn in c["pins"].items():
-                if nn and nn not in _POWER_RAILS:
+                if nn and nn not in global_rails:
                     local_net_candidates[nn].append((c["ref"], ridx))
         for nn, items in local_net_candidates.items():
             if 2 <= len(items) <= 4:
@@ -607,7 +611,7 @@ def generate_kicad_sch(pcb_path: Path, out_sch: Path, title: str = "") -> Dict[s
         # Strict collision tracking prevents ANY label_multiple_wires / multiple_net_names short!
         local_wired_nets = {
             nn for nn, pts in block_net_pins.items()
-            if nn not in _POWER_RAILS and 2 <= len(pts) <= 4
+            if nn not in global_rails and 2 <= len(pts) <= 4
         }
         row_lane_idx: Dict[int, int] = defaultdict(int)
         side_gutter_idx = 0
@@ -780,7 +784,7 @@ def generate_kicad_sch(pcb_path: Path, out_sch: Path, title: str = "") -> Dict[s
                 just = "left" if side == "R" else "right"
                 ang = 0 if side == "R" else 180
                 _wire(wx1, wy1, wx2, wy1)
-                if nn in _POWER_RAILS:
+                if nn in global_rails:
                     shape = "input" if nn in ("GND", "PGND", "AGND", "PE_GND") else "bidirectional"
                     body_elems.append(
                         f'  (global_label "{_esc(nn)}" (shape {shape}) (at {wx2:.2f} {wy1:.2f} {ang})'

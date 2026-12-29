@@ -53,16 +53,16 @@
     "all_outward_ok": true,
     "connectors": [
       {
-        "ref": "J_NTC",
-        "value": "NTC_103AT_3X",
-        "footprint": "JST_GH_SM05B-GHS-TB_1x05-1MP_P1.25mm_Horizontal",
+        "ref": "J_BAL_A",
+        "value": "BAL_15S_LO",
+        "footprint": "JST_XH_S8B-XH-A_1x08_P2.50mm_Horizontal",
         "xy": [
-          109.2,
-          4.2
+          75.0,
+          6.2
         ],
         "rot_deg": 180.0,
         "nearest_edge": "TOP(-Y)",
-        "edge_dist_mm": 0.3,
+        "edge_dist_mm": 4.2,
         "entry_vec": [
           0.0,
           -1.0
@@ -76,16 +76,39 @@
         "recommended_rot_deg": 180.0
       },
       {
-        "ref": "J_BAL_A",
-        "value": "BAL_15S_LO",
+        "ref": "J_BAL_B",
+        "value": "BAL_15S_HI",
         "footprint": "JST_XH_S8B-XH-A_1x08_P2.50mm_Horizontal",
         "xy": [
-          75.0,
+          99.8,
           6.2
         ],
         "rot_deg": 180.0,
         "nearest_edge": "TOP(-Y)",
         "edge_dist_mm": 4.2,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
+      {
+        "ref": "J_NTC",
+        "value": "NTC_103AT_3X",
+        "footprint": "JST_GH_SM05B-GHS-TB_1x05-1MP_P1.25mm_Horizontal",
+        "xy": [
+          109.2,
+          4.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 0.3,
         "entry_vec": [
           0.0,
           -1.0
@@ -120,29 +143,6 @@
         "dot": 1.0,
         "ok": true,
         "recommended_rot_deg": 0.0
-      },
-      {
-        "ref": "J_BAL_B",
-        "value": "BAL_15S_HI",
-        "footprint": "JST_XH_S8B-XH-A_1x08_P2.50mm_Horizontal",
-        "xy": [
-          99.8,
-          6.2
-        ],
-        "rot_deg": 180.0,
-        "nearest_edge": "TOP(-Y)",
-        "edge_dist_mm": 4.2,
-        "entry_vec": [
-          0.0,
-          -1.0
-        ],
-        "outward_vec": [
-          0.0,
-          -1.0
-        ],
-        "dot": 1.0,
-        "ok": true,
-        "recommended_rot_deg": 180.0
       }
     ],
     "failures": []

@@ -64,6 +64,23 @@
         "via_diameter": 0.5,
         "via_drill": 0.25,
         "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.15,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.15,
+        "line_style": 0,
+        "microvia_diameter": 0.25,
+        "microvia_drill": 0.1,
+        "name": "DiffPair",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.15,
+        "via_diameter": 0.4,
+        "via_drill": 0.2,
+        "wire_width": 6
       }
     ],
     "meta": {
@@ -87,7 +104,13 @@
       "ML_W": "Phase",
       "MR_U": "Phase",
       "MR_V": "Phase",
-      "MR_W": "Phase"
+      "MR_W": "Phase",
+      "USB_DP": "DiffPair",
+      "USB_DM": "DiffPair",
+      "CANH": "DiffPair",
+      "CANL": "DiffPair",
+      "CANH_EXT": "DiffPair",
+      "CANL_EXT": "DiffPair"
     }
   },
   "meta": {

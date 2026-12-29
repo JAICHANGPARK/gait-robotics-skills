@@ -648,6 +648,50 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
         self.assertTrue(rep_jr_ok["checks"]["highside_rgs_tied_to_phase_not_gnd"])
         self.assertTrue(rep_jr_ok["checks"]["bulk_caps_ge_2"])
 
+    def test_18_mdbt50q_pin40_reset_and_rf_swd_esd(self) -> None:
+        # Wrong old nRF52832 reset pin 43 (P0.21) without ESD/damping must FAIL
+        bad_pcb = (
+            '(kicad_pcb (version 20260101)\n'
+            '\t(footprint "RF_Module:Raytac_MDBT50Q" (layer "F.Cu")\n'
+            '\t\t(property "Reference" "U_RF")\n'
+            '\t\t(property "Value" "MDBT50Q-1MV2")\n'
+            '\t\t(pad "43" smd rect (net "RF_NRST"))\n'
+            '\t\t(pad "51" smd rect (net "RF_SWDIO"))\n'
+            '\t\t(pad "53" smd rect (net "RF_SWCLK"))\n'
+            '\t)\n'
+            '\t(footprint "Package_QFP:LQFP-100" (layer "F.Cu")\n'
+            '\t\t(property "Reference" "U_H7")\n'
+            '\t\t(property "Value" "STM32H743VIT6")\n'
+            '\t)\n'
+            ')'
+        )
+        rep_bad = self._audit_tmp(bad_pcb, "pelvic_hub_8l")
+        self.assertFalse(rep_bad["checks"]["nrf52840_mdbt50q_pin40_reset_and_swd_esd"])
+
+        # Correct nRF52840 Pin 40 (P0.18) + D_RF_SWD_ESD + 33R damping + RC reset must PASS
+        ok_pcb = (
+            '(kicad_pcb (version 20260101)\n'
+            '\t(footprint "RF_Module:Raytac_MDBT50Q" (layer "F.Cu")\n'
+            '\t\t(property "Reference" "U_RF")\n'
+            '\t\t(property "Value" "MDBT50Q-1MV2")\n'
+            '\t\t(pad "40" smd rect (net "RF_NRST"))\n'
+            '\t\t(pad "51" smd rect (net "RF_SWDIO"))\n'
+            '\t\t(pad "53" smd rect (net "RF_SWCLK"))\n'
+            '\t)\n'
+            '\t(footprint "Package_QFP:LQFP-100" (layer "F.Cu")\n'
+            '\t\t(property "Reference" "U_H7")\n'
+            '\t\t(property "Value" "STM32H743VIT6")\n'
+            '\t)\n'
+            '\t(footprint "Package_TO_SOT_SMD:SOT-23-6" (layer "F.Cu") (property "Reference" "D_RF_SWD_ESD") (property "Value" "USBLC6-4SC6"))\n'
+            '\t(footprint "Resistor_SMD:R_0402" (layer "F.Cu") (property "Reference" "R_RF_SWDIO") (property "Value" "33R"))\n'
+            '\t(footprint "Resistor_SMD:R_0402" (layer "F.Cu") (property "Reference" "R_RF_SWCLK") (property "Value" "33R"))\n'
+            '\t(footprint "Resistor_SMD:R_0402" (layer "F.Cu") (property "Reference" "R_RF_RST") (property "Value" "10k"))\n'
+            '\t(footprint "Capacitor_SMD:C_0402" (layer "F.Cu") (property "Reference" "C_RF_RST") (property "Value" "100nF"))\n'
+            ')'
+        )
+        rep_ok = self._audit_tmp(ok_pcb, "pelvic_hub_8l")
+        self.assertTrue(rep_ok["checks"]["nrf52840_mdbt50q_pin40_reset_and_swd_esd"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,15 +1,15 @@
 {
   "robot": "12-DOF Clinical Exoskeleton (100 kg SCI Rehab)",
   "all_boards_ready_to_order": true,
-  "total_footprints": 703,
+  "total_footprints": 706,
   "boards": [
     {
       "board": "gait_exo_pelvic_hub_8l",
       "layers": 8,
       "copper_oz": "2oz/1ozx6/2oz",
-      "footprints": 239,
+      "footprints": 242,
       "unique_bom_lines": 101,
-      "cpl_rows": 229,
+      "cpl_rows": 232,
       "gerber_and_drill_files": 33,
       "unmapped_parts": [],
       "drc_errors": 0,
@@ -17,7 +17,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/exo-12dof-sci-rehab/hardware/fab_release/gait_exo_pelvic_hub_8l/gait_exo_pelvic_hub_8l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 630.2,
+      "ordering_zip_kb": 665.5,
       "ready_to_order": true
     },
     {
@@ -34,7 +34,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/exo-12dof-sci-rehab/hardware/fab_release/gait_exo_bms_charger_4l/gait_exo_bms_charger_4l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 413.0,
+      "ordering_zip_kb": 432.1,
       "ready_to_order": true
     },
     {
@@ -51,7 +51,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/exo-12dof-sci-rehab/hardware/fab_release/gait_exo_joint_ring_6l/gait_exo_joint_ring_6l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 435.2,
+      "ordering_zip_kb": 480.8,
       "ready_to_order": true
     },
     {
@@ -68,7 +68,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/exo-12dof-sci-rehab/hardware/fab_release/gait_exo_foot_grf_4l/gait_exo_foot_grf_4l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 199.8,
+      "ordering_zip_kb": 225.2,
       "ready_to_order": true
     },
     {
@@ -85,7 +85,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/exo-12dof-sci-rehab/hardware/fab_release/gait_exo_crutch_ui_2l/gait_exo_crutch_ui_2l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 94.0,
+      "ordering_zip_kb": 92.5,
       "ready_to_order": true
     }
   ]

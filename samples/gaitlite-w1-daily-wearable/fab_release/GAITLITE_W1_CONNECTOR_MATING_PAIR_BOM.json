@@ -1,0 +1,94 @@
+{
+  "robot": "gaitlite_w1",
+  "label": "GaitLite-W1 Daily Wearable Hip Exoskeleton",
+  "total_connector_lines": 20,
+  "total_mated_pairs_per_robot": 20,
+  "total_crimp_contacts_plus15pct": 71,
+  "unknown_connectors": [],
+  "family_summary": {
+    "PHOENIX_MKDS_3_2P": {
+      "family": "Phoenix MKDS 3 / 5.08mm",
+      "board_mpn": "Phoenix 1711026 (MKDS 3/2-5.08)",
+      "cable_mpn": "Phoenix AI 2,5-8 BU (ferrule x2)",
+      "total_pairs": 1,
+      "total_crimp_plus15": 3
+    },
+    "JST_GH_4P": {
+      "family": "JST-GH 1.25mm",
+      "board_mpn": "JST SM04B-GHS-TB(LF)(SN)",
+      "cable_mpn": "JST GHR-04V-S",
+      "total_pairs": 6,
+      "total_crimp_plus15": 30
+    },
+    "BOOT0_2P": {
+      "family": "2.54mm 1x2 Boot Jumper",
+      "board_mpn": "Wurth 61300211121 (1x02 2.54mm)",
+      "cable_mpn": "Wurth 60900213421 (2.54mm jumper shunt)",
+      "total_pairs": 1,
+      "total_crimp_plus15": 0
+    },
+    "JST_GH_6P": {
+      "family": "JST-GH 1.25mm",
+      "board_mpn": "JST SM06B-GHS-TB(LF)(SN)",
+      "cable_mpn": "JST GHR-06V-S",
+      "total_pairs": 3,
+      "total_crimp_plus15": 21
+    },
+    "PHOENIX_MKDS_15_3P": {
+      "family": "Phoenix MKDS 1.5 / 5.08mm",
+      "board_mpn": "Phoenix 1715035 (MKDS 1.5/3-5.08)",
+      "cable_mpn": "Phoenix AI 1,5-8 BK (ferrule x3)",
+      "total_pairs": 2,
+      "total_crimp_plus15": 8
+    },
+    "MICROSD": {
+      "family": "microSD Push-Push Slot",
+      "board_mpn": "Hirose DM3AT-SF-PEJM5",
+      "cable_mpn": "Industrial 32-64 GB SLC/pSLC microSDHC/XC",
+      "total_pairs": 1,
+      "total_crimp_plus15": 0
+    },
+    "ARM_SWD_10P": {
+      "family": "ARM Cortex-M SWD 2x5 1.27mm",
+      "board_mpn": "Samtec FTSH-105-01-F-DV-K",
+      "cable_mpn": "Samtec FFSD-05-D-06.00-01-N",
+      "total_pairs": 1,
+      "total_crimp_plus15": 0
+    },
+    "TC2030_6P": {
+      "family": "Tag-Connect TC2030-IDC-NL (nRF52840)",
+      "board_mpn": "Tag-Connect TC2030-IDC-NL (PCB Pad)",
+      "cable_mpn": "Tag-Connect TC2030-CTX-NL (+ TC2030-CLIP)",
+      "total_pairs": 1,
+      "total_crimp_plus15": 0
+    },
+    "USB_C": {
+      "family": "USB Type-C 16P",
+      "board_mpn": "GCT USB4105-GF-A",
+      "cable_mpn": "USB-C 2.0/PD 5A Certified Male Plug",
+      "total_pairs": 1,
+      "total_crimp_plus15": 0
+    },
+    "JST_GH_7P": {
+      "family": "JST-GH 1.25mm",
+      "board_mpn": "JST SM07B-GHS-TB(LF)(SN)",
+      "cable_mpn": "JST GHR-07V-S",
+      "total_pairs": 1,
+      "total_crimp_plus15": 9
+    },
+    "AMASS_XT30": {
+      "family": "AMASS XT30 (Gold Bullet)",
+      "board_mpn": "AMASS XT30PW-M",
+      "cable_mpn": "AMASS XT30U-F",
+      "total_pairs": 2,
+      "total_crimp_plus15": 0
+    }
+  },
+  "programming_jigs": [
+    "JIG_STM32_SWD",
+    "JIG_NRF52_POGO",
+    "JIG_TI_EV2400",
+    "JIG_USBC_PD100"
+  ],
+  "csv_out": "samples/gaitlite-w1-daily-wearable/fab_release/GAITLITE_W1_CONNECTOR_MATING_PAIR_BOM.csv"
+}

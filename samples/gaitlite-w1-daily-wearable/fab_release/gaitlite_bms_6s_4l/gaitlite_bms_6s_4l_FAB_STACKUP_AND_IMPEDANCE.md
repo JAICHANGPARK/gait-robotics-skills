@@ -7,7 +7,7 @@
 | Board Thickness | **1.6 mm ±10%** (FR-4 Tg170, S1000-2M / IT-180A) |
 | Surface Finish | **ENIG (Immersion Gold, 1–2 u" Au over 120–200 u" Ni)** |
 | Solder Mask / Silk | Matte Green / White (IPC-SM-840 Class H) |
-| Impedance Control | 50Ω RF; 90Ω USB; 100Ω EtherCAT; 120Ω CAN-FD/RS-485 (±10%) |
+| Impedance Control | 6S1P Molicel P45B (97.2 Wh <100Wh UN38.3); BQ76942 + BQ34Z100-R2 Kelvin shunt (±10%) |
 | Min Track / Space | 0.10 mm / 0.10 mm (Power 0.35–0.55 mm) |
 | Min Drill / Via | 0.15 mm (0.35 mm pad) · Via-in-pad resin plugged & capped for QFN/LGA EP |
 | Total Footprints / BOM Lines | **56 FPs / 27 unique BOM lines** (Unmapped: `0`) |

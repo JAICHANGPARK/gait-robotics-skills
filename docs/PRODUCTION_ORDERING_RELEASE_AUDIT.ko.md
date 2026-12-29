@@ -1,18 +1,18 @@
-# 보행보조 로봇 발주 준비(Ready-to-Order) 종합 감사 보고서 — Rev 6.3 Sync
+# 보행보조 로봇 발주 준비(Ready-to-Order) 종합 감사 보고서 — Rev 6.4
 
-> **Rev 6.3 최신 최종 집계 (전수 데이터시트/핀맵/DFM 결함 해소 + `J_CUFF_FIT` / `J_HEEL_CUP` BOM·CPL·ZIP 동기화):** **7종 생산 PCB = `1,034 FPs` (EXO `703` + GaitLite `331`) · 전 보드 `DRC 0/0` · `7/7 ERC 0` · 최소 비아 `0.20 mm` · 실제 다층 구리/FR-4 스택업 · `0` Unmapped BOM · `7/7` Turnkey ZIPs (`all_boards_ready_to_order: true`)**
+> **Rev 6.4 최신 최종 집계 (전 7종 Option A 고전류 비아 스티칭 · `optimize-tracks` · `MDBT50Q` Pin 40 `nRESET` 교정 · `J_SWD_RF` ESD/33Ω · ERC 경고 `same_local_global_label`/`pin_to_pin` 0건 · 암수 커넥터 페어링 BOM & 3D STEP 카탈로그):** **7종 생산 PCB = `1,040 FPs` (EXO `706` + GaitLite `334`) · 전 보드 `DRC 0/0` (`0 via_dangling`) · `7/7 ERC 0` (`0 same_lbl / 0 pin_to_pin`) · `0` Unmapped BOM · `7/7` Turnkey ZIPs (`all_boards_ready_to_order: true`)**
 >
-> | 보드 | 층수 | FPs | Tracks / Vias | DRC (`err/unc`) | ERC (`err/mnn`) | Unmapped | Turnkey ZIP |
+> | 보드 | 층수 | FPs | Tracks / Vias | DRC (`err/unc/dng`) | ERC (`err/lbl/p2p`) | Unmapped | Turnkey ZIP |
 > | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-> | `gaitlite_4l_mainboard` | 4L | `275` | `3,293 / 486` | `0 / 0` | `0 / 0` | `0` | `643.8 KB` |
-> | `gaitlite_bms_6s_4l` | 4L | `56` | `545 / 75` | `0 / 0` | `0 / 0` | `0` | `161.3 KB` |
-> | `gait_exo_pelvic_hub_8l` | 8L | `239` | `1,785 / 328` | `0 / 0` | `0 / 0` | `0` | `630.2 KB` |
-> | `gait_exo_bms_charger_4l` | 4L | `155` | `1,436 / 278` | `0 / 0` | `0 / 0` | `0` | `413.0 KB` |
-> | `gait_exo_joint_ring_6l` | 6L | `145` | `1,260 / 213` | `0 / 0` | `0 / 0` | `0` | `435.2 KB` |
-> | `gait_exo_foot_grf_4l` | 4L | `105` | `725 / 92` | `0 / 0` | `0 / 0` | `0` | `199.8 KB` |
-> | `gait_exo_crutch_ui_2l` | 2L | `59` | `337 / 32` | `0 / 0` | `0 / 0` | `0` | `94.0 KB` |
+> | `gaitlite_4l_mainboard` | 4L | `278` | `2,686 / 552` | `0 / 0 / 0` | `0 / 0 / 0` | `0` | `661.2 KB` |
+> | `gaitlite_bms_6s_4l` | 4L | `56` | `476 / 122` | `0 / 0 / 0` | `0 / 0 / 0` | `0` | `161.1 KB` |
+> | `gait_exo_pelvic_hub_8l` | 8L | `242` | `1,859 / 368` | `0 / 0 / 0` | `0 / 0 / 0` | `0` | `665.5 KB` |
+> | `gait_exo_bms_charger_4l` | 4L | `155` | `1,227 / 346` | `0 / 0 / 0` | `0 / 0 / 0` | `0` | `432.1 KB` |
+> | `gait_exo_joint_ring_6l` | 6L | `145` | `1,200 / 286` | `0 / 0 / 0` | `0 / 0 / 0` | `0` | `480.8 KB` |
+> | `gait_exo_foot_grf_4l` | 4L | `105` | `704 / 99` | `0 / 0 / 0` | `0 / 0 / 0` | `0` | `225.2 KB` |
+> | `gait_exo_crutch_ui_2l` | 2L | `59` | `302 / 31` | `0 / 0 / 0` | `0 / 0 / 0` | `0` | `92.5 KB` |
 >
-> - **Rev 6.3 BOM 매핑 추가:** `J_CUFF_FIT` (`CUFF_FIT_5P` → JST `SM05B-GHS-TB(LF)(SN)`, LCSC `C189625`), `J_HEEL_CUP` (`HEEL_CUP_2P` → JST `SM02B-GHS-TB(LF)(SN)`, LCSC `C189622`).
+> - **Rev 6.4 핵심 보강:** `U_RF` (`MDBT50Q-1MV2`, nRF52840) **`RF_NRST` Pin `43 → 40` (`P0.18/nRESET`)** 교정 + `J_SWD_RF` **`USBLC6-4SC6` ESD / `33 Ω` 댐핑**(`PelvicHub-8L`, `GaitLite-4L`), `FootGRF-4L` `C_VDDA2` 이격(`J_SWD_MCU` shrouded 여유 확보), **Option A 고전류 비아 스티칭(`PH_A/B/C`, `ML/MR`, `CELL_48V`, `FET_MID`, `V48_OUT`, `V58_IN`, `VBAT_21V6`)**, **`J_CUFF_FIT` (`C189625`) / `J_HEEL_CUP` (`C189622`)** 매핑, 조립공정용 **암수 커넥터 페어링 BOM CSV** 및 **Build123d 체결 3D CAD STEP 10종**.
 >
 > *(아래 Rev 3.1~4.0 이력은 이전 변경 기록으로 보존됩니다.)*
 

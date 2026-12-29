@@ -30,6 +30,7 @@ import os
 _TOOLS_DIR = os.environ.get("KICAD_TOOLS_DIR", str(Path(__file__).resolve().parents[3] / "_archive/tools"))
 sys.path.insert(0, _TOOLS_DIR)
 import kicad10_board_builder as kb
+import power_via_stitcher as pvs
 import pcbnew
 
 OUT_DIR = Path("samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro")
@@ -112,7 +113,34 @@ def _assert_no_pads_in_keepouts(board: pcbnew.BOARD, stem: str) -> list[str]:
     return violations
 
 
-def _finalize(board: pcbnew.BOARD, stem: str, layers: list[str], ncls: dict, nassign: dict, preroute_only: bool) -> dict:
+def _kelvin_route_and_polish(
+    pcb: Path,
+    stem: str,
+    n_layers: int,
+    cu_outer: float,
+    cu_inner: float,
+    priority_nets: list[str],
+    stitch_nets: list[str],
+    drc_json: Path,
+) -> dict:
+    """Global shove+retry route (DiffPair netclass respected) -> optimize-tracks -> Option A safe power via stitch."""
+    r_k = subprocess.run([KELVIN, "pcb", "autoroute", "--shove", "--retry", "--force", str(pcb)], capture_output=True, text=True, check=False)
+    print(f"[{stem}] Kelvin autoroute RC={r_k.returncode}")
+    if r_k.stdout:
+        print("   " + r_k.stdout.strip().replace("\n", " | ")[:220])
+    r_o = subprocess.run([KELVIN, "pcb", "optimize-tracks", "--effort", "full", "--force", str(pcb)], capture_output=True, text=True, check=False)
+    print(f"[{stem}] Kelvin optimize-tracks RC={r_o.returncode}")
+    if r_o.stdout:
+        print("   " + r_o.stdout.strip().replace("\n", " | ")[:220])
+    r_fix = subprocess.run([KELVIN, "pcb", "autoroute", "--shove", "--retry", "--force", str(pcb)], capture_output=True, text=True, check=False)
+    if r_fix.returncode != 0:
+        print(f"[{stem}] Kelvin post-opt top-up RC={r_fix.returncode}")
+    post = pvs.stitch_power_vias_safe(pcb, stitch_nets, n_layers, cu_outer, cu_inner, drc_json)
+    print(f"[{stem}] After stitch-safe: err={post['errors']} warn={post['warnings']} unc={post['unconnected']} dangling={post['via_dangling']}")
+    return post
+
+
+def _finalize(board: pcbnew.BOARD, stem: str, layers: list[str], ncls: dict, nassign: dict, preroute_only: bool, priority_nets: list[str] | None = None, stitch_nets: list[str] | None = None) -> dict:
     _assert_no_pads_in_keepouts(board, stem)
     unr = _save_with_pro(board, f"{stem}_unrouted", ncls, nassign)
     pre = _run_drc(unr, OUT_DIR / f"{stem}_preroute_drc.json")
@@ -130,18 +158,12 @@ def _finalize(board: pcbnew.BOARD, stem: str, layers: list[str], ncls: dict, nas
         if layer_set.Contains(pcbnew.F_Cu) or layer_set.Contains(pcbnew.B_Cu):
             z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
     pcbnew.SaveBoard(str(pcb), rb_pre)
-    r_k = subprocess.run([KELVIN, "pcb", "autoroute", "--force", str(pcb)], capture_output=True, text=True, check=False)
-    print(f"[{stem}] Kelvin RC={r_k.returncode}")
+    drc_json = OUT_DIR / f"{stem}_drc.json"
+    post = _kelvin_route_and_polish(
+        pcb, stem, len(layers), 2.0, 1.0,
+        priority_nets or [], stitch_nets or [], drc_json,
+    )
     rb = pcbnew.LoadBoard(str(pcb))
-    kb.apply_apple_finish_and_hygiene(rb)
-    for z in rb.Zones():
-        layer_set = z.GetLayerSet()
-        if layer_set.Contains(pcbnew.F_Cu) or layer_set.Contains(pcbnew.B_Cu):
-            z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
-    pcbnew.ZONE_FILLER(rb).Fill(rb.Zones())
-    pcbnew.SaveBoard(str(pcb), rb)
-    kb.patch_apple_stackup_file(pcb, n_copper=len(layers), copper_oz_outer=2.0, copper_oz_inner=1.0)
-    post = _run_drc(pcb, OUT_DIR / f"{stem}_drc.json")
     kb.write_production_bom(rb, OUT_DIR / f"{stem}_bom.csv")
 
     gdir = OUT_DIR / "fab_gerbers" / stem
@@ -313,11 +335,17 @@ def build_pelvic_hub_8l():
                 "U_RF", "MDBT50Q-1MV2", 15.8, 14.5, pad_nets={
                     "1": "GND", "2": "GND", "15": "GND", "33": "GND", "55": "GND",
                     "28": "3V3_RF", "30": "3V3_RF", "17": "BLE_WAKE", "18": "BLE_TX_R", "19": "BLE_RX_R", "20": "BLE_RTS", "21": "BLE_CTS",
-                    "43": "RF_NRST", "51": "RF_SWDIO", "53": "RF_SWCLK",
+                    "40": "RF_NRST", "51": "RF_SWDIO", "53": "RF_SWCLK",
                 })
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_RF_RST", "10k", 24.5, 24.5, pad_nets={"1": "3V3_RF", "2": "RF_NRST"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_RF_RST", "100nF", 24.5, 26.3, pad_nets={"1": "RF_NRST", "2": "GND"})
-    kb.place_fp(board, nm, "Connector.pretty", "Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical", "J_SWD_RF", "TC2030_NRF54", 26.0, 14.5, pad_nets={"1": "3V3_RF", "2": "RF_SWDIO", "3": "RF_NRST", "4": "RF_SWCLK", "5": "GND", "6": "NC"})
+    kb.place_fp(board, nm, "Connector.pretty", "Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical", "J_SWD_RF", "TC2030_NRF52", 26.0, 14.5, pad_nets={"1": "3V3_RF", "2": "RF_SWDIO_HDR", "3": "RF_NRST", "4": "RF_SWCLK_HDR", "5": "GND", "6": "NC"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_RF_SWDIO", "33R", 26.0, 19.5, pad_nets={"1": "RF_SWDIO_HDR", "2": "RF_SWDIO"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_RF_SWCLK", "33R", 26.0, 21.3, pad_nets={"1": "RF_SWCLK_HDR", "2": "RF_SWCLK"})
+    kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "SOT-23-6", "D_RF_SWD_ESD", "USBLC6-4SC6", 30.5, 19.5, pad_nets={
+        "1": "RF_SWDIO_HDR", "2": "GND", "3": "RF_SWCLK_HDR",
+        "4": "RF_NRST", "5": "3V3_RF", "6": "RF_NRST",
+    })
     kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "SOT-23-5", "U_RFLDO", "TPS7A2033", 14.0, 27.0, pad_nets={"1": "5V", "2": "GND", "3": "5V", "4": "NC", "5": "3V3_RF"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0603_1608Metric", "C_RF1", "1uF", 9.6, 27.0, rot_deg=90.0, pad_nets={"1": "5V", "2": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0603_1608Metric", "C_RF2", "1uF", 18.4, 27.0, rot_deg=90.0, pad_nets={"1": "3V3_RF", "2": "GND"})
@@ -354,14 +382,14 @@ def build_pelvic_hub_8l():
     kb.place_fp(board, nm, "Inductor_SMD.pretty", "L_0603_1608Metric", "FB_VDDA", "600R", 65.5, 42.0, pad_nets={"1": "3V3_DIG", "2": "VDDA"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_VDDA1", "1uF", 65.5, 44.2, pad_nets={"1": "VDDA", "2": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_VDDA2", "100nF", 65.5, 46.0, pad_nets={"1": "VDDA", "2": "GND"})
-    kb.place_fp(board, nm, "Crystal.pretty", "Crystal_SMD_3225-4Pin_3.2x2.5mm", "Y1", "25MHz", 54.0, 31.2, pad_nets={"1": "OSC_IN", "2": "GND", "3": "OSC_OUT", "4": "GND"})
-    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_X1", "18pF", 49.6, 30.2, pad_nets={"1": "OSC_IN", "2": "GND"})
-    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_X2", "18pF", 49.6, 32.2, pad_nets={"1": "OSC_OUT", "2": "GND"})
+    kb.place_fp(board, nm, "Crystal.pretty", "Crystal_SMD_3225-4Pin_3.2x2.5mm", "Y1", "25MHz", 55.5, 33.0, pad_nets={"1": "OSC_IN", "2": "GND", "3": "OSC_OUT", "4": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_X1", "18pF", 54.5, 29.8, pad_nets={"1": "OSC_IN", "2": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_X2", "18pF", 57.8, 29.8, pad_nets={"1": "OSC_OUT", "2": "GND"})
     # ST AN2867 HSE drive-limiting damping resistor (OSC_OUT) + 32.768 kHz LSE RTC crystal (DS12110 Pins 8/9)
-    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_OSC_EXT", "220R", 58.5, 31.2, pad_nets={"1": "OSC_OUT_MCU", "2": "OSC_OUT"})
-    kb.place_fp(board, nm, "Crystal.pretty", "Crystal_SMD_3215-2Pin_3.2x1.5mm", "Y_LSE", "32.768kHz", 54.0, 26.2, pad_nets={"1": "OSC32_IN", "2": "OSC32_OUT"})
-    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_LSE1", "12pF", 49.6, 25.4, pad_nets={"1": "OSC32_IN", "2": "GND"})
-    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_LSE2", "12pF", 49.6, 27.2, pad_nets={"1": "OSC32_OUT", "2": "GND"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_OSC_EXT", "220R", 59.5, 33.0, pad_nets={"1": "OSC_OUT_MCU", "2": "OSC_OUT"})
+    kb.place_fp(board, nm, "Crystal.pretty", "Crystal_SMD_3215-2Pin_3.2x1.5mm", "Y_LSE", "32.768kHz", 49.5, 32.8, pad_nets={"1": "OSC32_IN", "2": "OSC32_OUT"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_LSE1", "12pF", 48.0, 29.8, pad_nets={"1": "OSC32_IN", "2": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_LSE2", "12pF", 51.2, 29.8, pad_nets={"1": "OSC32_OUT", "2": "GND"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_NRST", "10k", 44.0, 34.5, pad_nets={"1": "3V3_DIG", "2": "NRST"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_NRST", "100nF", 44.0, 36.3, pad_nets={"1": "NRST", "2": "GND"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_BOOT0", "10k", 63.5, 34.5, pad_nets={"1": "BOOT0", "2": "GND"})
@@ -405,10 +433,10 @@ def build_pelvic_hub_8l():
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_ETH1", "100nF", 27.5, 72.0, pad_nets={"1": "3V3_DIG", "2": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_ETH2", "100nF", 32.0, 72.0, pad_nets={"1": "3V3_DIG", "2": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_ETH_CT", "100nF", 36.2, 72.0, pad_nets={"1": "3V3_DIG", "2": "GND"})
-    kb.place_fp(board, nm, "Crystal.pretty", "Crystal_SMD_3225-4Pin_3.2x2.5mm", "Y_ECAT", "25MHz", 26.0, 48.0, pad_nets={"1": "EXI", "2": "GND", "3": "EXO", "4": "GND"})
-    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_EX1", "18pF", 21.8, 47.0, pad_nets={"1": "EXI", "2": "GND"})
-    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_EX2", "18pF", 21.8, 49.0, pad_nets={"1": "EXO", "2": "GND"})
-    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_EX_EXT", "220R", 30.5, 48.5, pad_nets={"1": "EXO_IC", "2": "EXO"})
+    kb.place_fp(board, nm, "Crystal.pretty", "Crystal_SMD_3225-4Pin_3.2x2.5mm", "Y_ECAT", "25MHz", 27.5, 50.5, pad_nets={"1": "EXI", "2": "GND", "3": "EXO", "4": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_EX1", "18pF", 25.8, 47.6, pad_nets={"1": "EXI", "2": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_EX2", "18pF", 29.2, 47.6, pad_nets={"1": "EXO", "2": "GND"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_EX_EXT", "220R", 31.8, 50.5, pad_nets={"1": "EXO_IC", "2": "EXO"})
 
     # SWD & ECAT/BLE series damping resistors (signal integrity + clear of C_H1/C_H3/U_ECAT)
     for idx, (n1, n2, x, y) in enumerate([
@@ -589,7 +617,21 @@ def build_pelvic_hub_8l():
     for vy in range(10, int(H) - 10, 6):
         kb.add_via(board, nm, 97.0, vy, "GND", 0.42, 0.22)
     kb.apply_apple_finish_and_hygiene(board)
-    return board, "gait_exo_pelvic_hub_8l", layers, {"Power": {"clearance": 0.18, "track_width": 0.55, "via_diameter": 0.55, "via_drill": 0.28}}, {"V48_BUS": "Power", "V48_RAW": "Power", "V58_CHG_DOCK": "Power", "V58_CHG_FUSED": "Power", "BRK_SW": "Power", "5V": "Power", "5V_RAW": "Power"}
+    pelvic_ncls = {
+        "Power": {"clearance": 0.18, "track_width": 0.55, "via_diameter": 0.55, "via_drill": 0.28},
+        "DiffPair": {"clearance": 0.15, "track_width": 0.15, "via_diameter": 0.40, "via_drill": 0.20},
+    }
+    pelvic_nassign = {
+        "V48_BUS": "Power", "V48_RAW": "Power", "V58_CHG_DOCK": "Power",
+        "V58_CHG_FUSED": "Power", "BRK_SW": "Power", "5V": "Power", "5V_RAW": "Power",
+        "VBUS_USB_IN": "Power",
+        "ETH_TXP": "DiffPair", "ETH_TXN": "DiffPair", "ETH_RXP": "DiffPair", "ETH_RXN": "DiffPair",
+        "USB_DP": "DiffPair", "USB_DM": "DiffPair",
+        "CANL_H": "DiffPair", "CANL_L": "DiffPair", "CANL_HX": "DiffPair", "CANL_LX": "DiffPair",
+        "CANR_H": "DiffPair", "CANR_L": "DiffPair", "CANR_HX": "DiffPair", "CANR_LX": "DiffPair",
+        "RS485_A": "DiffPair", "RS485_B": "DiffPair",
+    }
+    return board, "gait_exo_pelvic_hub_8l", layers, pelvic_ncls, pelvic_nassign
 
 
 def build_joint_ring_6l():
@@ -619,12 +661,12 @@ def build_joint_ring_6l():
                     "42": "TEMP_ADC", "43": "STATOR_NTC_ADC", "46": "BOOT0", "48": "3V3_DIG", "49": "GND",
                 })
     kb.add_thermal_via_array(board, nm, CX, CY - 27.0, nx=3, ny=3, pitch_mm=1.0, net_name="GND", size_mm=0.45, drill_mm=0.22)
-    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_M1", "100nF", CX - 5.4, CY - 27.0, rot_deg=90.0, pad_nets={"1": "3V3_DIG", "2": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_M1", "100nF", CX - 3.8, CY - 32.2, rot_deg=0.0, pad_nets={"1": "3V3_DIG", "2": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_M2", "100nF", CX + 5.4, CY - 27.0, rot_deg=90.0, pad_nets={"1": "3V3_DIG", "2": "GND"})
-    kb.place_fp(board, nm, "Crystal.pretty", "Crystal_SMD_3225-4Pin_3.2x2.5mm", "Y_8MHz", "8MHz", CX - 12.0, CY - 26.5, pad_nets={"1": "OSC_IN", "2": "GND", "3": "OSC_OUT", "4": "GND"})
-    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_X1", "18pF", CX - 16.5, CY - 27.5, pad_nets={"1": "OSC_IN", "2": "GND"})
-    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_X2", "18pF", CX - 16.5, CY - 25.5, pad_nets={"1": "OSC_OUT", "2": "GND"})
-    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_OSC_EXT", "220R", CX - 12.0, CY - 23.4, pad_nets={"1": "OSC_OUT_MCU", "2": "OSC_OUT"})
+    kb.place_fp(board, nm, "Crystal.pretty", "Crystal_SMD_3225-4Pin_3.2x2.5mm", "Y_8MHz", "8MHz", CX - 7.5, CY - 27.0, pad_nets={"1": "OSC_IN", "2": "GND", "3": "OSC_OUT", "4": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_X1", "18pF", CX - 11.5, CY - 28.0, pad_nets={"1": "OSC_IN", "2": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_X2", "18pF", CX - 11.5, CY - 26.0, pad_nets={"1": "OSC_OUT", "2": "GND"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_OSC_EXT", "220R", CX - 7.5, CY - 24.0, pad_nets={"1": "OSC_OUT_MCU", "2": "OSC_OUT"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_NRST", "10k", CX - 10.5, CY - 31.6, pad_nets={"1": "3V3_DIG", "2": "NRST"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_NRST", "100nF", CX - 10.5, CY - 33.4, pad_nets={"1": "NRST", "2": "GND"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_BOOT0", "10k", CX + 10.5, CY - 32.0, pad_nets={"1": "BOOT0", "2": "GND"})
@@ -847,18 +889,20 @@ def build_joint_ring_6l():
     kb.add_rect_zone(board, nm, "B.Cu", "SH_B", CX - 24.5, CY + 30.5, CX - 16.5, CY + 36.0, priority=2, clearance_mm=0.22)
     kb.add_rect_zone(board, nm, "B.Cu", "SH_C", CX + 16.5, CY + 30.5, CX + 24.5, CY + 36.0, priority=2, clearance_mm=0.22)
     kb.add_rect_zone(board, nm, "B.Cu", "V48_RAW", CX - 42.0, CY - 12.0, CX - 30.0, CY + 4.0, priority=2, clearance_mm=0.22)
-    # Stitching vias on high-current phase & 48V pours
-    for vx, vy, vn in [
-        (CX - 14.5, CY + 22.5, "PH_A"), (CX - 12.0, CY + 22.5, "PH_A"),
-        (CX - 22.0, CY + 22.5, "PH_B"), (CX - 24.0, CY + 19.0, "PH_B"),
-        (CX + 14.5, CY + 22.5, "PH_C"), (CX + 22.0, CY + 22.5, "PH_C"),
-        (CX - 34.0, CY - 6.0, "V48_RAW"), (CX - 34.0, CY - 2.0, "V48_RAW"),
-    ]:
-        kb.add_via(board, nm, vx, vy, vn, 0.45, 0.22)
+    # High-current phase & 48V stitching vias are placed automatically post-route by Kelvin (--along area)
     for k in range(16):
         ar = 2 * math.pi * k / 16
         kb.add_via(board, nm, CX + 44.5 * math.cos(ar), CY + 44.5 * math.sin(ar), "GND", 0.45, 0.22)
-    return board, "gait_exo_joint_ring_6l", layers, {"Power": {"clearance": 0.16, "track_width": 0.55, "via_diameter": 0.55, "via_drill": 0.28}}, {"V48_BUS": "Power", "V48_RAW": "Power", "BRK_SW": "Power", "5V": "Power", "5V_RAW": "Power", "PH_A": "Power", "PH_B": "Power", "PH_C": "Power"}
+    joint_ncls = {
+        "Power": {"clearance": 0.16, "track_width": 0.55, "via_diameter": 0.55, "via_drill": 0.28},
+        "DiffPair": {"clearance": 0.15, "track_width": 0.15, "via_diameter": 0.40, "via_drill": 0.20},
+    }
+    joint_nassign = {
+        "V48_BUS": "Power", "V48_RAW": "Power", "BRK_SW": "Power", "5V": "Power", "5V_RAW": "Power",
+        "PH_A": "Power", "PH_B": "Power", "PH_C": "Power",
+        "CANH": "DiffPair", "CANL": "DiffPair", "CANH_EXT": "DiffPair", "CANL_EXT": "DiffPair",
+    }
+    return board, "gait_exo_joint_ring_6l", layers, joint_ncls, joint_nassign
 
 
 def build_foot_grf_4l():
@@ -936,17 +980,17 @@ def build_foot_grf_4l():
                 })
     kb.place_fp(board, nm, "Inductor_SMD.pretty", "L_0603_1608Metric", "FB_VDDA", "600R", 54.0, 34.0, pad_nets={"1": "3V3_DIG", "2": "VDDA"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_VDDA", "1uF", 54.0, 36.2, pad_nets={"1": "VDDA", "2": "GND"})
-    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_VDDA2", "100nF", 54.0, 38.0, pad_nets={"1": "VDDA", "2": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_VDDA2", "100nF", 57.8, 38.0, pad_nets={"1": "VDDA", "2": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_MCU1", "100nF", 43.2, 31.0, pad_nets={"1": "3V3_DIG", "2": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_MCU2", "100nF", 53.8, 31.0, pad_nets={"1": "3V3_DIG", "2": "GND"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_NRST", "10k", 43.2, 28.8, pad_nets={"1": "3V3_DIG", "2": "NRST"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_NRST", "100nF", 43.2, 27.0, pad_nets={"1": "NRST", "2": "GND"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_BOOT0", "10k", 53.8, 28.8, pad_nets={"1": "BOOT0", "2": "GND"})
-    # Mandatory HSE 8 MHz +/-20 ppm crystal for ISO 11898-1 CAN-FD 5 Mbps timing
-    kb.place_fp(board, nm, "Crystal.pretty", "Crystal_SMD_3225-4Pin_3.2x2.5mm", "Y_MCU", "8MHz", 44.2, 39.2, pad_nets={"1": "MCU_OSC_IN", "2": "GND", "3": "MCU_OSC_OUT", "4": "GND"})
-    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_MX1", "18pF", 40.0, 38.2, pad_nets={"1": "MCU_OSC_IN", "2": "GND"})
-    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_MX2", "18pF", 40.0, 40.0, pad_nets={"1": "MCU_OSC_OUT", "2": "GND"})
-    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_MX_EXT", "220R", 44.2, 42.0, pad_nets={"1": "MCU_OSC_OUT_IC", "2": "MCU_OSC_OUT"})
+    # Mandatory HSE 8 MHz +/-20 ppm crystal for ISO 11898-1 CAN-FD 5 Mbps timing (clear of left-edge SPI/NRST escape)
+    kb.place_fp(board, nm, "Crystal.pretty", "Crystal_SMD_3225-4Pin_3.2x2.5mm", "Y_MCU", "8MHz", 44.2, 38.0, pad_nets={"1": "MCU_OSC_IN", "2": "GND", "3": "MCU_OSC_OUT", "4": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_MX1", "18pF", 40.0, 37.2, pad_nets={"1": "MCU_OSC_IN", "2": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric", "C_MX2", "18pF", 40.0, 39.0, pad_nets={"1": "MCU_OSC_OUT", "2": "GND"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_MX_EXT", "220R", 44.2, 40.8, pad_nets={"1": "MCU_OSC_OUT_IC", "2": "MCU_OSC_OUT"})
 
     # CAN-FD 5 Mbps Transceiver + Split 60.4+60.4R + 4.7nF (End of Leg Trunk) + ACM2012 + PESD2CAN + STB pulldown
     kb.place_fp(board, nm, "Package_SO.pretty", "SOIC-8_3.9x4.9mm_P1.27mm", "U_CAN", "TCAN1044VDRQ1", 16.0, 35.0, pad_nets={
@@ -1012,7 +1056,19 @@ def build_foot_grf_4l():
         ls = z.GetLayerSet()
         if ls.Contains(pcbnew.F_Cu) or ls.Contains(pcbnew.B_Cu):
             z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
-    return board, "gait_exo_foot_grf_4l", layers, {"Power": {"clearance": 0.16, "track_width": 0.45, "via_diameter": 0.50, "via_drill": 0.25}}, {"V48_BUS": "Power", "V48_RAW": "Power", "5V": "Power"}
+    foot_ncls = {
+        "Power": {"clearance": 0.16, "track_width": 0.45, "via_diameter": 0.50, "via_drill": 0.25},
+        "DiffPair": {"clearance": 0.15, "track_width": 0.15, "via_diameter": 0.40, "via_drill": 0.20},
+    }
+    foot_nassign = {
+        "V48_BUS": "Power", "V48_RAW": "Power", "5V": "Power",
+        "CANH": "DiffPair", "CANL": "DiffPair", "CANH_EXT": "DiffPair", "CANL_EXT": "DiffPair",
+        "LC1_P": "DiffPair", "LC1_N": "DiffPair", "LC1_PR": "DiffPair", "LC1_NR": "DiffPair",
+        "LC2_P": "DiffPair", "LC2_N": "DiffPair", "LC2_PR": "DiffPair", "LC2_NR": "DiffPair",
+        "LC3_P": "DiffPair", "LC3_N": "DiffPair", "LC3_PR": "DiffPair", "LC3_NR": "DiffPair",
+        "LC4_P": "DiffPair", "LC4_N": "DiffPair", "LC4_PR": "DiffPair", "LC4_NR": "DiffPair",
+    }
+    return board, "gait_exo_foot_grf_4l", layers, foot_ncls, foot_nassign
 
 
 def build_crutch_ui_2l():
@@ -1095,7 +1151,9 @@ def build_crutch_ui_2l():
         if ls.Contains(pcbnew.F_Cu) or ls.Contains(pcbnew.B_Cu):
             z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
     kb.apply_apple_finish_and_hygiene(board)
-    return board, "gait_exo_crutch_ui_2l", layers, {}, {}
+    crutch_ncls = {"DiffPair": {"clearance": 0.15, "track_width": 0.15, "via_diameter": 0.40, "via_drill": 0.20}}
+    crutch_nassign = {"RS485_A": "DiffPair", "RS485_B": "DiffPair"}
+    return board, "gait_exo_crutch_ui_2l", layers, crutch_ncls, crutch_nassign
 
 
 def main() -> int:
@@ -1104,6 +1162,33 @@ def main() -> int:
     ap.add_argument("--only", choices=["crutch", "foot", "joint", "pelvic"], help="Rebuild only one board")
     args = ap.parse_args()
     results = []
+    priority_map = {
+        "crutch": ["RS485_A", "RS485_B"],
+        "foot": [
+            "MCU_OSC_IN", "MCU_OSC_OUT", "MCU_OSC_OUT_IC",
+            "CANH", "CANL", "CANH_EXT", "CANL_EXT",
+            "LC1_P", "LC1_N", "LC1_PR", "LC1_NR",
+            "LC2_P", "LC2_N", "LC2_PR", "LC2_NR",
+            "LC3_P", "LC3_N", "LC3_PR", "LC3_NR",
+            "LC4_P", "LC4_N", "LC4_PR", "LC4_NR",
+        ],
+        "joint": ["OSC_IN", "OSC_OUT", "OSC_OUT_MCU", "CANH", "CANL", "CANH_EXT", "CANL_EXT"],
+        "pelvic": [
+            "OSC_IN", "OSC_OUT", "OSC_OUT_MCU", "OSC32_IN", "OSC32_OUT",
+            "EXI", "EXO", "EXO_IC",
+            "ETH_TXP", "ETH_TXN", "ETH_RXP", "ETH_RXN",
+            "USB_DP", "USB_DM",
+            "CANL_H", "CANL_L", "CANL_HX", "CANL_LX",
+            "CANR_H", "CANR_L", "CANR_HX", "CANR_LX",
+            "RS485_A", "RS485_B",
+        ],
+    }
+    stitch_map = {
+        "crutch": [],
+        "foot": [],
+        "joint": ["PH_A", "PH_B", "PH_C", "SH_A", "SH_B", "SH_C", "V48_RAW", "V48_BUS"],
+        "pelvic": ["V48_RAW", "V48_BUS", "V58_CHG_DOCK", "V58_CHG_FUSED", "BRK_SW"],
+    }
     targets = [
         ("crutch", build_crutch_ui_2l),
         ("foot", build_foot_grf_4l),
@@ -1114,7 +1199,7 @@ def main() -> int:
         if args.only and key != args.only:
             continue
         b, stem, layers, ncls, nassign = fn()
-        results.append(_finalize(b, stem, layers, ncls, nassign, args.preroute_only))
+        results.append(_finalize(b, stem, layers, ncls, nassign, args.preroute_only, priority_map[key], stitch_map[key]))
     if not args.preroute_only and not args.only:
         (OUT_DIR / "exo12dof_kicad_suite_summary.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     return 0

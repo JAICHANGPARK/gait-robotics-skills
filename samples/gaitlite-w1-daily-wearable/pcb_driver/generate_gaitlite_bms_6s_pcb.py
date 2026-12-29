@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -30,6 +31,7 @@ _TOOLS_DIR = os.environ.get(
 )
 sys.path.insert(0, _TOOLS_DIR)
 import kicad10_board_builder as kb
+import power_via_stitcher as pvs
 import pcbnew
 
 OUT_DIR = Path("samples/gaitlite-w1-daily-wearable/pcb_driver")
@@ -198,13 +200,7 @@ def build_board() -> pcbnew.BOARD:
     for z in board.Zones():
         if z.GetLayerName() in ("F.Cu", "B.Cu"):
             z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
-    # Power stitching vias (0.55 / 0.28 mm) for 20A current sharing
-    for px, py in [(20.5, 34.5), (21.5, 35.5)]:
-        kb.add_via(board, nm, px, py, "CELL_POS", 0.55, 0.28)
-    for px, py in [(34.0, 37.5), (36.0, 37.5), (44.0, 37.5), (46.0, 37.5)]:
-        kb.add_via(board, nm, px, py, "FET_MID", 0.55, 0.28)
-    for px, py in [(49.0, 35.0), (50.5, 35.0), (52.0, 35.0)]:
-        kb.add_via(board, nm, px, py, "VBAT_OUT", 0.55, 0.28)
+    # High-current power stitching vias are placed automatically post-route by Kelvin (--along area)
     for vx in range(8, int(W) - 6, 8):
         if not (10 <= vx <= 70):
             kb.add_via(board, nm, vx, 1.2, "GND", 0.45, 0.25)
@@ -226,13 +222,15 @@ def main() -> int:
         return 0 if pre["errors"] == 0 else 1
 
     pcb = _save_with_pro(board, STEM)
-    r_k = subprocess.run([KELVIN, "pcb", "autoroute", "--force", str(pcb)], capture_output=True, text=True, check=False)
+    r_k = subprocess.run([KELVIN, "pcb", "autoroute", "--shove", "--retry", "--force", str(pcb)], capture_output=True, text=True, check=False)
     print(f"[{STEM}] Kelvin RC={r_k.returncode}")
+    r_o = subprocess.run([KELVIN, "pcb", "optimize-tracks", "--effort", "full", "--force", str(pcb)], capture_output=True, text=True, check=False)
+    print(f"[{STEM}] optimize-tracks RC={r_o.returncode}")
+    subprocess.run([KELVIN, "pcb", "autoroute", "--shove", "--retry", "--force", str(pcb)], capture_output=True, text=True, check=False)
+    stitch_nets = ["CELL_POS", "FET_MID", "VBAT_OUT", "PACK_FUSED", "SHUNT_P"]
+    drc_json = OUT_DIR / f"{STEM}_drc.json"
+    post = pvs.stitch_power_vias_safe(pcb, stitch_nets, 4, 2.0, 1.0, drc_json)
     rb = pcbnew.LoadBoard(str(pcb))
-    pcbnew.ZONE_FILLER(rb).Fill(rb.Zones())
-    pcbnew.SaveBoard(str(pcb), rb)
-    kb.patch_apple_stackup_file(pcb, n_copper=4, copper_oz_outer=2.0, copper_oz_inner=1.0)
-    post = _run_drc(pcb, OUT_DIR / f"{STEM}_drc.json")
     gdir = OUT_DIR / "fab_gerbers" / STEM
     gdir.mkdir(parents=True, exist_ok=True)
     subprocess.run([kb.KICAD_CLI, "pcb", "export", "gerbers", "--output", str(gdir) + "/", str(pcb)], check=False)

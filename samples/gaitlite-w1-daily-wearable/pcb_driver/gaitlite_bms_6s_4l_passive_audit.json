@@ -96,6 +96,29 @@
         "recommended_rot_deg": 90.0
       },
       {
+        "ref": "J_PACK_OUT",
+        "value": "XT30_21V6",
+        "footprint": "AMASS_XT30PW-M_1x02_P2.50mm_Horizontal",
+        "xy": [
+          64.5,
+          28.7
+        ],
+        "rot_deg": -90.0,
+        "nearest_edge": "RIGHT(+X)",
+        "edge_dist_mm": 1.0,
+        "entry_vec": [
+          1.0,
+          -0.0
+        ],
+        "outward_vec": [
+          1.0,
+          0.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": -90.0
+      },
+      {
         "ref": "J_BMS_HOST",
         "value": "BMS_HOST_4P",
         "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
@@ -140,29 +163,6 @@
         "dot": 1.0,
         "ok": true,
         "recommended_rot_deg": 180.0
-      },
-      {
-        "ref": "J_PACK_OUT",
-        "value": "XT30_21V6",
-        "footprint": "AMASS_XT30PW-M_1x02_P2.50mm_Horizontal",
-        "xy": [
-          64.5,
-          28.7
-        ],
-        "rot_deg": -90.0,
-        "nearest_edge": "RIGHT(+X)",
-        "edge_dist_mm": 1.0,
-        "entry_vec": [
-          1.0,
-          -0.0
-        ],
-        "outward_vec": [
-          1.0,
-          0.0
-        ],
-        "dot": 1.0,
-        "ok": true,
-        "recommended_rot_deg": -90.0
       }
     ],
     "failures": []

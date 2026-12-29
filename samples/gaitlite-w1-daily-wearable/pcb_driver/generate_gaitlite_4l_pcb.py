@@ -33,6 +33,7 @@ _TOOLS_DIR = os.environ.get(
 )
 sys.path.insert(0, _TOOLS_DIR)
 import kicad10_board_builder as kb
+import power_via_stitcher as pvs
 import pcbnew
 
 OUT_DIR = Path("samples/gaitlite-w1-daily-wearable/pcb_driver")
@@ -258,7 +259,7 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
                     "10": "FET_L_NTC", "11": "FET_R_NTC", "12": "STATOR_L_NTC", "13": "STATOR_R_NTC", "14": "TEMP_ALERT_N",
                     "28": "3V3_RF", "30": "3V3_RF",
                     "17": "BLE_TX_RF", "18": "BLE_RX_RF",
-                    "43": "RF_NRST", "51": "RF_SWDIO", "53": "RF_SWCLK",
+                    "40": "RF_NRST", "51": "RF_SWDIO", "53": "RF_SWCLK",
                 })
     kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "SOT-23-5",
                 "U_RFLDO", "TPS7A2033", 12.5, 24.0, pad_nets={
@@ -275,8 +276,17 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric",
                 "C_RF_RST", "100nF", 22.8, 19.3, pad_nets={"1": "RF_NRST", "2": "GND"})
     kb.place_fp(board, nm, "Connector.pretty", "Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical",
-                "J_SWD_RF", "TC2030_NRF54", 25.0, 23.5, pad_nets={
-                    "1": "3V3_RF", "2": "RF_SWDIO", "3": "RF_NRST", "4": "RF_SWCLK", "5": "GND", "6": "NC",
+                "J_SWD_RF", "TC2030_NRF52", 25.0, 23.5, pad_nets={
+                    "1": "3V3_RF", "2": "RF_SWDIO_HDR", "3": "RF_NRST", "4": "RF_SWCLK_HDR", "5": "GND", "6": "NC",
+                })
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric",
+                "R_RF_SWDIO", "33R", 29.8, 22.0, pad_nets={"1": "RF_SWDIO_HDR", "2": "RF_SWDIO"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric",
+                "R_RF_SWCLK", "33R", 29.8, 23.8, pad_nets={"1": "RF_SWCLK_HDR", "2": "RF_SWCLK"})
+    kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "SOT-23-6",
+                "D_RF_SWD_ESD", "USBLC6-4SC6", 29.8, 18.2, pad_nets={
+                    "1": "RF_SWDIO_HDR", "2": "GND", "3": "RF_SWCLK_HDR",
+                    "4": "RF_NRST", "5": "3V3_RF", "6": "RF_NRST",
                 })
 
     # =========================================================================
@@ -586,7 +596,7 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
 
     # 4x VDD decoupling + VDDA ferrite + caps + Crystal + NRST + BOOT0 + Series damping
     for ref, x, y, rot, net in [
-        ("C_MCU1", 45.2, 22.8, 90.0, "3V3_DIG"),
+        ("C_MCU1", 49.5, 17.5, 0.0, "3V3_DIG"),
         ("C_MCU2", 61.8, 22.8, 90.0, "3V3_DIG"),
         ("C_MCU3", 51.0, 33.4, 0.0, "3V3_DIG"),
         ("C_MCU4", 56.0, 17.5, 0.0, "3V3_DIG"),
@@ -600,14 +610,14 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric",
                 "C_VDDA2", "100nF", 65.2, 26.0, pad_nets={"1": "VDDA", "2": "GND"})
     kb.place_fp(board, nm, "Crystal.pretty", "Crystal_SMD_3225-4Pin_3.2x2.5mm",
-                "Y1", "8MHz", 41.2, 20.5, pad_nets={"1": "OSC_IN", "2": "GND", "3": "OSC_OUT", "4": "GND"})
+                "Y1", "8MHz", 44.5, 21.5, pad_nets={"1": "OSC_IN", "2": "GND", "3": "OSC_OUT", "4": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric",
-                "C_X1", "18pF", 37.0, 19.5, pad_nets={"1": "OSC_IN", "2": "GND"})
+                "C_X1", "18pF", 40.5, 20.5, pad_nets={"1": "OSC_IN", "2": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric",
-                "C_X2", "18pF", 37.0, 21.5, pad_nets={"1": "OSC_OUT", "2": "GND"})
+                "C_X2", "18pF", 40.5, 22.5, pad_nets={"1": "OSC_OUT", "2": "GND"})
     # ST AN2867 HSE drive-limiting damping resistor (all 64 pins used -> RTC uses HSE/32 prescaler from Y1 8 MHz ±20 ppm)
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric",
-                "R_OSC_EXT", "220R", 41.2, 23.0, pad_nets={"1": "OSC_OUT_MCU", "2": "OSC_OUT"})
+                "R_OSC_EXT", "220R", 44.5, 24.2, pad_nets={"1": "OSC_OUT_MCU", "2": "OSC_OUT"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric",
                 "R_NRST", "10k", 44.6, 28.0, pad_nets={"1": "3V3_DIG", "2": "NRST"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0402_1005Metric",
@@ -857,6 +867,7 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
     net_classes = {
         "Power": {"clearance": 0.14, "track_width": 0.45, "via_diameter": 0.50, "via_drill": 0.25},
         "Phase": {"clearance": 0.14, "track_width": 0.35, "via_diameter": 0.50, "via_drill": 0.25},
+        "DiffPair": {"clearance": 0.15, "track_width": 0.15, "via_diameter": 0.40, "via_drill": 0.20},
     }
     net_assign = {
         "VBAT_21V6": "Power", "VBAT_RAW": "Power", "VBAT_SNS": "Power",
@@ -865,6 +876,8 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
         "CHG_SW1": "Power", "CHG_SW2": "Power",
         "ML_U": "Phase", "ML_V": "Phase", "ML_W": "Phase",
         "MR_U": "Phase", "MR_V": "Phase", "MR_W": "Phase",
+        "USB_DP": "DiffPair", "USB_DM": "DiffPair",
+        "CANH": "DiffPair", "CANL": "DiffPair", "CANH_EXT": "DiffPair", "CANL_EXT": "DiffPair",
     }
     return board, net_classes, net_assign
 
@@ -908,22 +921,21 @@ def main() -> int:
         if z.GetLayerName() in ("F.Cu", "B.Cu"):
             z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
     routed_pcb = _write_pro_and_save(board, OUT_DIR, STEM, ncls, nassign)
-    res = subprocess.run([KELVIN, "pcb", "autoroute", "--force", str(routed_pcb)], capture_output=True, text=True, check=False)
+    res = subprocess.run([KELVIN, "pcb", "autoroute", "--shove", "--retry", "--force", str(routed_pcb)], capture_output=True, text=True, check=False)
     print("KELVIN AUTOROUTE RC:", res.returncode)
     if res.stdout:
         print(res.stdout[-600:])
     if res.stderr:
         print(res.stderr[-400:])
+    r_opt = subprocess.run([KELVIN, "pcb", "optimize-tracks", "--effort", "full", "--force", str(routed_pcb)], capture_output=True, text=True, check=False)
+    print("KELVIN OPTIMIZE-TRACKS RC:", r_opt.returncode)
+    subprocess.run([KELVIN, "pcb", "autoroute", "--shove", "--retry", "--force", str(routed_pcb)], capture_output=True, text=True, check=False)
 
-    # Refill zones cleanly in KiCad 10, apply Matte Black + ENIG stackup, and run official DRC
+    stitch_nets = ["ML_U", "ML_V", "ML_W", "MR_U", "MR_V", "MR_W", "VBAT_RAW", "VBAT_21V6", "VBUS_USBC", "BRK_SW", "CHG_SW1", "CHG_SW2"]
+    drc_json = OUT_DIR / f"{STEM}_drc.json"
+    post = pvs.stitch_power_vias_safe(routed_pcb, stitch_nets, 4, 2.0, 1.0, drc_json)
     rb = pcbnew.LoadBoard(str(routed_pcb))
-    kb.apply_apple_finish_and_hygiene(rb)
-    filler = pcbnew.ZONE_FILLER(rb)
-    filler.Fill(rb.Zones())
-    pcbnew.SaveBoard(str(routed_pcb), rb)
-    kb.patch_apple_stackup_file(routed_pcb, n_copper=4, copper_oz_outer=2.0, copper_oz_inner=1.0)
-    post = run_drc(routed_pcb, OUT_DIR / f"{STEM}_drc.json")
-    print(f"POST-ROUTE DRC: errors={post['errors']}, warnings={post['warnings']}, unconnected={post['unconnected']}")
+    print(f"POST-ROUTE DRC: errors={post['errors']}, warnings={post['warnings']}, unconnected={post['unconnected']}, dangling={post['via_dangling']}")
     for t, d in post["sample_errors"]:
         print(f"  ERR [{t}]: {d}")
     for u in post["sample_unconnected"]:

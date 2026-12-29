@@ -3,6 +3,14 @@
 > **작성 기준:** 2026-12-27 · KiCad `10.0.9` + Kelvin `v0.2.6` + 순수 Python 표준 라이브러리 자동 감사기(`audit_kicad_connector_orientations()`)  
 > **적용 범위:** 양산형 7종 전체 PCB (`EXO-12DOF` 5종 `676 FPs` + `GaitLite-W1` 2종 `328 FPs`, 총 **`1,004 FPs`** / 전자소자 **`963`**, 수평 엣지 커넥터 **`47`개**)  
 > **핵심 결과 (`Rev 4.7`):** 수평 엣지 커넥터 **`47/47 (100%)` 외곽 정상**, 공식 데이터시트 핀아웃 교정(`LAN9252 DS00001909`, `BQ76952PFBR SLUSDU1`, `DRV8353RS SLVSES1` + `SDO 10k` 풀업, `ADS1256 SBAS288`, `STM32H743 HSE+LSE`), **7/7 보드 DRC `0 ERR / 0 UNC`**, **7/7 `.kicad_sch` ERC `0 Errors`**, **7/7 `ORDERING_PACKAGE.zip` 리패키징(`0` 미매핑 BOM)**을 달성했습니다.
+>
+> **Rev 6.4 조립공정 산출물 추가:**
+> - **암수 커넥터 페어링 BOM CSV (자동 생성기 [connector_mating_bom_generator.py](../skills/gait-robot-pcb-hardware-design/scripts/connector_mating_bom_generator.py)):**
+>   - 12-DOF EXO (`154` 쌍/대, 크림프·페룰 `+15%` 여유분 `470`개, `J_CUFF_FIT`/`J_HEEL_CUP` 포함): [EXO12DOF_CONNECTOR_MATING_PAIR_BOM.csv](../samples/exo-12dof-sci-rehab/hardware/fab_release/EXO12DOF_CONNECTOR_MATING_PAIR_BOM.csv)
+>   - GaitLite-W1 (`20` 쌍/대, 크림프·페룰 `+15%` 여유분 `71`개, `TI EV2400` 지그 포함): [GAITLITE_W1_CONNECTOR_MATING_PAIR_BOM.csv](../samples/gaitlite-w1-daily-wearable/fab_release/GAITLITE_W1_CONNECTOR_MATING_PAIR_BOM.csv)
+> - **Build123d 체결 3D CAD `.step` 10종 & 조립 스펙 시트:** [connectors_mated_cad/](../samples/exo-12dof-sci-rehab/hardware/connectors_mated_cad/) (`CONN_01..CONN_10.step`, [CONNECTOR_MATING_SPEC_AND_ENVELOPE_SHEET.svg](../samples/exo-12dof-sci-rehab/hardware/connectors_mated_cad/CONNECTOR_MATING_SPEC_AND_ENVELOPE_SHEET.svg))
+> - **프로그래밍 커넥터 교정 (`Rev 6.4`):** `U_RF` (`MDBT50Q-1MV2`, nRF52840) `RF_NRST` **Pin `43 → 40` (`P0.18/nRESET`)** 교정 + `J_SWD_RF` (`TC2030_NRF52`) **`USBLC6-4SC6` ESD / `33 Ω` 댐핑** 추가 (`PelvicHub-8L`, `GaitLite-4L`).
+> - **Rev 6.3 신규 커넥터:** `PelvicHub-8L` **`J_CUFF_FIT`** (`SM05B-GHS-TB` ↔ `GHR-05V-S`, `C189625`), `FootGRF-4L` **`J_HEEL_CUP`** (`SM02B-GHS-TB` ↔ `GHR-02V-S`, `C189622`).
 
 ---
 

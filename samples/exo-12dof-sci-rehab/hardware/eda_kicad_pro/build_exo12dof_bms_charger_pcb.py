@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -32,6 +33,7 @@ _TOOLS_DIR = os.environ.get(
 )
 sys.path.insert(0, _TOOLS_DIR)
 import kicad10_board_builder as kb
+import power_via_stitcher as pvs
 import pcbnew
 
 OUT_DIR = Path("samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro")
@@ -372,14 +374,17 @@ def main() -> int:
         return 0 if pre["errors"] == 0 else 1
 
     pcb = _save_with_pro(board, STEM)
-    r_k = subprocess.run([KELVIN, "pcb", "autoroute", "--force", str(pcb)], capture_output=True, text=True, check=False)
+    r_k = subprocess.run([KELVIN, "pcb", "autoroute", "--shove", "--retry", "--force", str(pcb)], capture_output=True, text=True, check=False)
     print(f"[{STEM}] Kelvin RC={r_k.returncode}")
+    if r_k.stdout:
+        print("   " + r_k.stdout.strip().replace("\n", " | ")[:220])
+    r_o = subprocess.run([KELVIN, "pcb", "optimize-tracks", "--effort", "full", "--force", str(pcb)], capture_output=True, text=True, check=False)
+    print(f"[{STEM}] optimize-tracks RC={r_o.returncode}")
+    subprocess.run([KELVIN, "pcb", "autoroute", "--shove", "--retry", "--force", str(pcb)], capture_output=True, text=True, check=False)
+    stitch_nets = ["CELL_48V", "FET_MID", "V48_OUT", "V58_IN", "PACK_FUSED", "SHUNT_P", "CHG_SW1", "CHG_SW2"]
+    drc_json = OUT_DIR / f"{STEM}_drc.json"
+    post = pvs.stitch_power_vias_safe(pcb, stitch_nets, 4, 2.0, 1.0, drc_json)
     rb = pcbnew.LoadBoard(str(pcb))
-    kb.apply_apple_finish_and_hygiene(rb)
-    pcbnew.ZONE_FILLER(rb).Fill(rb.Zones())
-    pcbnew.SaveBoard(str(pcb), rb)
-    kb.patch_apple_stackup_file(pcb, n_copper=4, copper_oz_outer=2.0, copper_oz_inner=1.0)
-    post = _run_drc(pcb, OUT_DIR / f"{STEM}_drc.json")
     gdir = OUT_DIR / "fab_gerbers" / STEM
     gdir.mkdir(parents=True, exist_ok=True)
     subprocess.run([kb.KICAD_CLI, "pcb", "export", "gerbers", "--output", str(gdir) + "/", str(pcb)], check=False)

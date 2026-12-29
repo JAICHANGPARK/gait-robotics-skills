@@ -1,0 +1,143 @@
+{
+  "robot": "exo_12dof",
+  "label": "12-DOF Clinical Exoskeleton (100 kg SCI Rehab)",
+  "total_connector_lines": 46,
+  "total_mated_pairs_per_robot": 154,
+  "total_crimp_contacts_plus15pct": 470,
+  "unknown_connectors": [],
+  "family_summary": {
+    "AMASS_XT60": {
+      "family": "AMASS XT60 (Gold Bullet)",
+      "board_mpn": "AMASS XT60-M",
+      "cable_mpn": "AMASS XT60H-F",
+      "total_pairs": 4,
+      "total_crimp_plus15": 0
+    },
+    "BOOT0_2P": {
+      "family": "2.54mm 1x2 Boot Jumper",
+      "board_mpn": "Wurth 61300211121 (1x02 2.54mm)",
+      "cable_mpn": "Wurth 60900213421 (2.54mm jumper shunt)",
+      "total_pairs": 16,
+      "total_crimp_plus15": 0
+    },
+    "PHOENIX_MKDS_15_2P": {
+      "family": "Phoenix MKDS 1.5 / 5.08mm",
+      "board_mpn": "Phoenix 1715022 (MKDS 1.5/2-5.08)",
+      "cable_mpn": "Phoenix AI 1,5-8 BK (ferrule x2)",
+      "total_pairs": 4,
+      "total_crimp_plus15": 11
+    },
+    "JST_GH_4P": {
+      "family": "JST-GH 1.25mm",
+      "board_mpn": "JST SM04B-GHS-TB(LF)(SN)",
+      "cable_mpn": "JST GHR-04V-S",
+      "total_pairs": 40,
+      "total_crimp_plus15": 192
+    },
+    "PHOENIX_MKDS_15_3P": {
+      "family": "Phoenix MKDS 1.5 / 5.08mm",
+      "board_mpn": "Phoenix 1715035 (MKDS 1.5/3-5.08)",
+      "cable_mpn": "Phoenix AI 1,5-8 BK (ferrule x3)",
+      "total_pairs": 1,
+      "total_crimp_plus15": 4
+    },
+    "JST_GH_5P": {
+      "family": "JST-GH 1.25mm",
+      "board_mpn": "JST SM05B-GHS-TB(LF)(SN)",
+      "cable_mpn": "JST GHR-05V-S",
+      "total_pairs": 2,
+      "total_crimp_plus15": 12
+    },
+    "JST_GH_6P": {
+      "family": "JST-GH 1.25mm",
+      "board_mpn": "JST SM06B-GHS-TB(LF)(SN)",
+      "cable_mpn": "JST GHR-06V-S",
+      "total_pairs": 13,
+      "total_crimp_plus15": 90
+    },
+    "RJ45_ETH": {
+      "family": "RJ45 8P8C MagJack (EtherCAT)",
+      "board_mpn": "Abracon ARJP11A-MA-B-A-EMU2",
+      "cable_mpn": "Standard Shielded RJ45 T568B (CAT6A)",
+      "total_pairs": 1,
+      "total_crimp_plus15": 0
+    },
+    "JST_GH_8P": {
+      "family": "JST-GH 1.25mm",
+      "board_mpn": "JST SM08B-GHS-TB(LF)(SN)",
+      "cable_mpn": "JST GHR-08V-S",
+      "total_pairs": 1,
+      "total_crimp_plus15": 10
+    },
+    "MICROSD": {
+      "family": "microSD Push-Push Slot",
+      "board_mpn": "Hirose DM3AT-SF-PEJM5",
+      "cable_mpn": "Industrial 32-64 GB SLC/pSLC microSDHC/XC",
+      "total_pairs": 1,
+      "total_crimp_plus15": 0
+    },
+    "ARM_SWD_10P": {
+      "family": "ARM Cortex-M SWD 2x5 1.27mm",
+      "board_mpn": "Samtec FTSH-105-01-F-DV-K",
+      "cable_mpn": "Samtec FFSD-05-D-06.00-01-N",
+      "total_pairs": 17,
+      "total_crimp_plus15": 0
+    },
+    "TC2030_6P": {
+      "family": "Tag-Connect TC2030-IDC-NL (nRF52840)",
+      "board_mpn": "Tag-Connect TC2030-IDC-NL (PCB Pad)",
+      "cable_mpn": "Tag-Connect TC2030-CTX-NL (+ TC2030-CLIP)",
+      "total_pairs": 1,
+      "total_crimp_plus15": 0
+    },
+    "USB_C": {
+      "family": "USB Type-C 16P",
+      "board_mpn": "GCT USB4105-GF-A",
+      "cable_mpn": "USB-C 2.0/PD 5A Certified Male Plug",
+      "total_pairs": 1,
+      "total_crimp_plus15": 0
+    },
+    "JST_XH_8P": {
+      "family": "JST-XH 2.50mm",
+      "board_mpn": "JST S8B-XH-A(LF)(SN)",
+      "cable_mpn": "JST XHP-8",
+      "total_pairs": 2,
+      "total_crimp_plus15": 20
+    },
+    "JST_XH_2P": {
+      "family": "JST-XH 2.50mm",
+      "board_mpn": "JST S2B-XH-A(LF)(SN)",
+      "cable_mpn": "JST XHP-2",
+      "total_pairs": 12,
+      "total_crimp_plus15": 28
+    },
+    "PHOENIX_MKDS_3_3P": {
+      "family": "Phoenix MKDS 3 / 5.08mm",
+      "board_mpn": "Phoenix 1711039 (MKDS 3/3-5.08)",
+      "cable_mpn": "Phoenix AI 2,5-8 BU (ferrule x3)",
+      "total_pairs": 12,
+      "total_crimp_plus15": 42
+    },
+    "PHOENIX_MKDS_3_2P": {
+      "family": "Phoenix MKDS 3 / 5.08mm",
+      "board_mpn": "Phoenix 1711026 (MKDS 3/2-5.08)",
+      "cable_mpn": "Phoenix AI 2,5-8 BU (ferrule x2)",
+      "total_pairs": 12,
+      "total_crimp_plus15": 28
+    },
+    "JST_GH_2P": {
+      "family": "JST-GH 1.25mm",
+      "board_mpn": "JST SM02B-GHS-TB(LF)(SN)",
+      "cable_mpn": "JST GHR-02V-S",
+      "total_pairs": 14,
+      "total_crimp_plus15": 33
+    }
+  },
+  "programming_jigs": [
+    "JIG_STM32_SWD",
+    "JIG_NRF52_POGO",
+    "JIG_USBC_DIAG",
+    "JIG_ETH_CAT6A"
+  ],
+  "csv_out": "samples/exo-12dof-sci-rehab/hardware/fab_release/EXO12DOF_CONNECTOR_MATING_PAIR_BOM.csv"
+}
