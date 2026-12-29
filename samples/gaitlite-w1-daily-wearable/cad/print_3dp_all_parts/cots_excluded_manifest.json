@@ -1,6 +1,6 @@
 {
   "robot": "GW1",
-  "count": 114,
+  "count": 122,
   "items": [
     {
       "module": "GW1_Complete",
@@ -67,13 +67,6 @@
     },
     {
       "module": "GW1_Complete",
-      "part_name": "LW_103_nRF54L15_BLE6",
-      "qty_module": 1,
-      "qty_robot": 1,
-      "reason": "Electronic PCB / IC / capacitor (see KiCad 10 PCB & Gerber packages)"
-    },
-    {
-      "module": "GW1_Complete",
       "part_name": "LW_103_BQ25792_USBC",
       "qty_module": 1,
       "qty_robot": 1,
@@ -116,17 +109,10 @@
     },
     {
       "module": "GW1_Complete",
-      "part_name": "LW_108B_Pogo_Power_Dock",
+      "part_name": "LW_108C_GaitLite_BMS_6S_4L_PCB",
       "qty_module": 1,
       "qty_robot": 1,
-      "reason": "Elastomer O-ring / electrical connector / IC sensor (COTS)"
-    },
-    {
-      "module": "GW1_Complete",
-      "part_name": "LW_110_USBC_PD_Port",
-      "qty_module": 1,
-      "qty_robot": 1,
-      "reason": "Elastomer O-ring / electrical connector / IC sensor (COTS)"
+      "reason": "Electronic PCB / IC / capacitor (see KiCad 10 PCB & Gerber packages)"
     },
     {
       "module": "GW1_Complete",
@@ -236,6 +222,20 @@
     {
       "module": "GW1_Complete",
       "part_name": "FST_LW_QDD_Mount_M3_L_6",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_QDD_Dowel_L_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_QDD_Dowel_L_2",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
@@ -361,20 +361,6 @@
     },
     {
       "module": "GW1_Complete",
-      "part_name": "LW_209_RU42_Outer_Race_L",
-      "qty_module": 1,
-      "qty_robot": 1,
-      "reason": "Rolling-element bearing / race / roller (COTS hardened steel)"
-    },
-    {
-      "module": "GW1_Complete",
-      "part_name": "LW_209B_RU42_Inner_Race_L",
-      "qty_module": 1,
-      "qty_robot": 1,
-      "reason": "Rolling-element bearing / race / roller (COTS hardened steel)"
-    },
-    {
-      "module": "GW1_Complete",
       "part_name": "FST_LW_Cap_M3_L_1",
       "qty_module": 1,
       "qty_robot": 1,
@@ -453,6 +439,20 @@
     {
       "module": "GW1_Complete",
       "part_name": "FST_LW_QDD_Mount_M3_R_6",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_QDD_Dowel_R_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_QDD_Dowel_R_2",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
@@ -578,20 +578,6 @@
     },
     {
       "module": "GW1_Complete",
-      "part_name": "LW_209_RU42_Outer_Race_R",
-      "qty_module": 1,
-      "qty_robot": 1,
-      "reason": "Rolling-element bearing / race / roller (COTS hardened steel)"
-    },
-    {
-      "module": "GW1_Complete",
-      "part_name": "LW_209B_RU42_Inner_Race_R",
-      "qty_module": 1,
-      "qty_robot": 1,
-      "reason": "Rolling-element bearing / race / roller (COTS hardened steel)"
-    },
-    {
-      "module": "GW1_Complete",
       "part_name": "FST_LW_Cap_M3_R_1",
       "qty_module": 1,
       "qty_robot": 1,
@@ -676,7 +662,28 @@
     },
     {
       "module": "GW1_Complete",
+      "part_name": "FST_LW_Arm_Dowel_L_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Arm_Dowel_L_2",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
       "part_name": "FST_LW_Collar_M4_L",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Collar_Nyloc_M4_L",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
@@ -704,7 +711,21 @@
     },
     {
       "module": "GW1_Complete",
+      "part_name": "FST_LW_Paddle_BackNut_M4_L_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
       "part_name": "FST_LW_Paddle_M4_L_2",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Paddle_BackNut_M4_L_2",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
@@ -760,7 +781,28 @@
     },
     {
       "module": "GW1_Complete",
+      "part_name": "FST_LW_Arm_Dowel_R_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Arm_Dowel_R_2",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
       "part_name": "FST_LW_Collar_M4_R",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Collar_Nyloc_M4_R",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
@@ -788,7 +830,21 @@
     },
     {
       "module": "GW1_Complete",
+      "part_name": "FST_LW_Paddle_BackNut_M4_R_1",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
       "part_name": "FST_LW_Paddle_M4_R_2",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "GW1_Complete",
+      "part_name": "FST_LW_Paddle_BackNut_M4_R_2",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"

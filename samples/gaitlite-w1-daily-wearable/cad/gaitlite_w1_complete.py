@@ -173,103 +173,115 @@ with BuildPart() as tprobe:
         Cylinder(5.8, 8.6, rotation=(90, 0, 0), align=(Align.CENTER, Align.CENTER, Align.CENTER))
 add_part(tprobe.part, "LW_101B_TMP117_Skin_Probe", C_CYAN)
 
-# LW_102 CNC Al 7075 Spine Arch (Y = -74.0 .. -68.0) + 4 integral PCB standoffs to Y = -77.0
+# LW_102 CNC Al 7075 Spine Arch (236 mm wide: X=-118..+118, Y=-74..-68)
+# Overlaps LW_111 wings at X=±95..±118 (clear of LW_101 |X|<=94 & LW_104 Y<=-74!)
+# Integral PCB standoffs at exact KiCad gaitlite_4l_mainboard H1..H4: ±63.5 × ±29.5 (127×59 mm)
 with BuildPart() as spine:
     with BuildSketch(Plane.XZ.offset(74.0)):
         with Locations((0.0, 26.0)):
-            RectangleRounded(208.0, 66.0, radius=14.0)
+            RectangleRounded(236.0, 66.0, radius=14.0)
             for sx in (-1.0, 1.0):
-                with Locations((sx * 68.0, 0.0)):
-                    RectangleRounded(26.0, 28.0, radius=5.0, mode=Mode.SUBTRACT)
+                with Locations((sx * 28.0, 0.0)):
+                    RectangleRounded(28.0, 28.0, radius=5.0, mode=Mode.SUBTRACT)
     extrude(amount=-6.0)
-    # 4× integral rear PCB standoffs reaching Y = -77.0 (flush w/ PCB)
+    # 4× integral rear PCB standoffs reaching Y = -77.0 at EXACT KiCad 127×59 mm pitch!
     for sx in (-1.0, 1.0):
         for sz in (-1.0, 1.0):
             with BuildSketch(Plane.XZ.offset(74.0)):
-                with Locations((sx * 38.0, 26.0 + sz * 17.0)):
-                    Circle(radius=3.0)
+                with Locations((sx * 63.5, 26.0 + sz * 29.5)):
+                    Circle(radius=2.9)
                     Circle(radius=1.25, mode=Mode.SUBTRACT)
             extrude(amount=3.0)
-    # 4× perimeter M3 mounting boss holes matching LW_104
+    # 4× perimeter M3 mounting holes matching LW_104 & FST_LW_Shell_M3 EXACTLY at (±106, 26±26)
     for sx in (-1.0, 1.0):
         for sz in (-1.0, 1.0):
             with BuildSketch(Plane.XZ.offset(74.0)):
-                with Locations((sx * 96.0, 26.0 + sz * 22.0)):
+                with Locations((sx * 106.0, 26.0 + sz * 26.0)):
                     Circle(radius=1.35)
+            extrude(amount=-6.0, mode=Mode.SUBTRACT)
+    # 4× M4 tapped holes for LW_111 waist wing structural overlap clamp at X=±100, ±112, Z=26
+    for sx in (-1.0, 1.0):
+        for ix in (100.0, 112.0):
+            with BuildSketch(Plane.XZ.offset(74.0)):
+                with Locations((sx * ix, 26.0)):
+                    Circle(radius=1.8)
             extrude(amount=-6.0, mode=Mode.SUBTRACT)
 add_part(spine.part, "LW_102_CNC_Al7075_Spine_Arch", C_CHAMP)
 
-# LW_103 GaitLite-4L 4-Layer Mainboard PCB (EXACT 134×66×1.6 mm matching upgraded KiCad 10 gaitlite_4l_mainboard.kicad_pcb!)
+# LW_103 GaitLite-4L 4-Layer Mainboard PCB (EXACT 134×66×1.6 mm matching KiCad 10 gaitlite_4l_mainboard.kicad_pcb!)
+# Mounting holes H1..H4 at EXACT ±63.5 × ±29.5 mm (127×59 mm pitch)
 with BuildPart() as mpcb:
     with BuildSketch(Plane.XZ.offset(77.0)):
         with Locations((0.0, 26.0)):
             RectangleRounded(134.0, 66.0, radius=3.0)
             for sx in (-1.0, 1.0):
                 for sz in (-1.0, 1.0):
-                    with Locations((sx * 62.0, sz * 28.0)):
+                    with Locations((sx * 63.5, sz * 29.5)):
                         Circle(radius=1.35, mode=Mode.SUBTRACT)
     extrude(amount=1.6)
 add_part(mpcb.part, "LW_103_GaitLite_4L_Mainboard_PCB", C_PCB)
 
-# 4× M2.5 SHCS fastening PCB to Spine standoffs (head underside flush at Y=-78.6!)
+# 4× M2.5 SHCS fastening PCB to Spine standoffs at EXACT ±63.5 × ±29.5 mm!
 for sx in (-1.0, 1.0):
     for sz in (-1.0, 1.0):
         scr = make_shcs(2.2, 4.0, 4.5, 1.6, 2.0)
-        scr = scr.rotate(Axis.X, 90.0).moved(Location((sx * 38.0, -78.6, 26.0 + sz * 17.0)))
+        scr = scr.rotate(Axis.X, 90.0).moved(Location((sx * 63.5, -78.6, 26.0 + sz * 29.5)))
         add_part(scr, f"FST_LW_PCB_M25_{'L' if sx<0 else 'R'}{'B' if sz<0 else 'T'}", C_BOLT)
 
-# 5 Mainboard ICs seated flush on Y = -78.6 .. -80.4 (clear inside LW_104 cavity floor Y=-80.5)
-for nm, ox, oz, bw, bh, col in [
-    ("STM32G474_FOC", -18.0, 26.0, 10.0, 10.0, C_BOLT),
-    ("DRV8316_L", -28.0, 14.0, 7.0, 7.0, C_BOLT),
-    ("DRV8316_R", -8.0, 14.0, 7.0, 7.0, C_BOLT),
-    ("nRF54L15_BLE6", 24.0, 36.0, 14.0, 10.0, C_CHROME),
-    ("BQ25792_USBC", 6.0, 14.0, 8.0, 8.0, C_BOLT),
+# Key ICs & Tallest Connectors seated on Y = -78.6 (real Phoenix MKDS 3 = 16.0 mm fits inside 21 mm cavity!)
+# U_RF MDBT50Q-1MV2 (nRF52840) aligned to real KiCad -X edge (X = -52.0, Z = 46.4)
+for nm, ox, oz, bw, bh, depth, col in [
+    ("STM32G474_FOC", -13.5, 33.5, 10.0, 10.0, 1.7, C_BOLT),
+    ("DRV8316_L", -28.0, 14.0, 7.0, 7.0, 1.7, C_BOLT),
+    ("DRV8316_R", -8.0, 14.0, 7.0, 7.0, 1.7, C_BOLT),
+    ("MDBT50Q_nRF52840", -52.0, 46.4, 15.5, 10.5, 2.2, C_CHROME),
+    ("BQ25792_USBC", 6.0, 14.0, 8.0, 8.0, 1.7, C_BOLT),
+    ("J_BAT_MKDS3", 60.6, 9.0, 10.2, 11.2, 16.0, C_TEAL),
+    ("J_USBC_MSD_East", 63.0, 39.5, 8.0, 26.0, 4.5, C_CHROME),
 ]:
     with BuildPart() as ic:
         with BuildSketch(Plane.XZ.offset(78.6)):
             with Locations((ox, oz)):
                 Rectangle(bw, bh)
-        extrude(amount=1.7)
+        extrude(amount=depth)
     add_part(ic.part, f"LW_103_{nm}", col)
 
-# LW_104 Hollowed 2.5 mm Wall PC/ABS Rear Clamshell (234x92x36 mm < 250 mm single-piece 3DP! Fits 134x66 mm PCB + USB-C/microSD IP54 flap + cooling louvers!)
+# LW_104 Hollowed PC/ABS Rear Clamshell (234×92×58 mm: Y=-74.0..-132.0, 21 mm PCB cavity clears 16 mm MKDS 3!)
 with BuildPart() as shell:
     with BuildSketch(Plane.XZ.offset(74.0)):
         with Locations((0.0, 26.0)):
             RectangleRounded(234.0, 92.0, radius=20.0)
-    extrude(amount=36.0)  # Y = -74.0 .. -110.0
-    # Hollow inner PCB cavity (2.5 mm perimeter wall, depth 6.5 mm -> floor at Y=-80.5)
+    extrude(amount=58.0)  # Y = -74.0 .. -132.0
+    # Hollow inner PCB cavity: depth 21.0 mm (Y=-74.0..-95.0, clears 16 mm Phoenix MKDS 3 + 2 mm margin!)
     with BuildSketch(Plane.XZ.offset(74.0)):
         with Locations((0.0, 26.0)):
             RectangleRounded(224.0, 82.0, radius=15.0)
-            # Keep 4 corner fastener boss pillars solid
             for sx in (-1.0, 1.0):
                 for sz in (-1.0, 1.0):
-                    with Locations((sx * 103.0, sz * 30.0)):
+                    with Locations((sx * 106.0, sz * 26.0)):
                         Circle(radius=5.2, mode=Mode.SUBTRACT)
-    extrude(amount=6.5, mode=Mode.SUBTRACT)
-    # Recessed rear battery dock bay (142×80 mm, Y=-110.0..-83.0 -> leaves 2.5 mm solid floor + 2.0 mm radial gap!)
-    with BuildSketch(Plane.XZ.offset(110.0)):
+    extrude(amount=21.0, mode=Mode.SUBTRACT)
+    # Recessed rear battery dock bay (142×80 mm, Y=-132.0..-97.5 -> 34.5 mm deep + 2.5 mm solid floor!)
+    with BuildSketch(Plane.XZ.offset(132.0)):
         with Locations((0.0, 26.0)):
             RectangleRounded(142.0, 80.0, radius=10.5)
-    extrude(amount=-27.0, mode=Mode.SUBTRACT)
-    # East-edge quick-access USB-C PD 65W + microSD service bay cutout (+X wall)
+    extrude(amount=-34.5, mode=Mode.SUBTRACT)
+    # East-edge quick-access USB-C PD 65W + microSD service bay cutout (+X side -> matches LW_103 +X edge X=+67!)
     with BuildSketch(Plane.YZ.offset(117.0)):
-        with Locations((-88.0, 26.0)):
-            RectangleRounded(20.0, 44.0, radius=4.0)
-    extrude(amount=-8.0, mode=Mode.SUBTRACT)
-    # Micro-louver thermal exhaust slots on rear side shoulders (over Dual DRV8316 / BQ25756 heat zone)
+        with Locations((-82.5, 39.5)):
+            RectangleRounded(14.0, 32.0, radius=3.5)
+    extrude(amount=-50.0, mode=Mode.SUBTRACT)
+    # Micro-louver thermal exhaust slots on rear side shoulders (clear of battery bay)
     for sx in (-1.0, 1.0):
-        with BuildSketch(Plane.XZ.offset(110.0)):
+        with BuildSketch(Plane.XZ.offset(132.0)):
             for k in range(3):
                 with Locations((sx * 86.0, 6.0 + k * 7.0)):
                     SlotCenterToCenter(20.0, 2.8)
         extrude(amount=-4.5, mode=Mode.SUBTRACT)
-    # Blind-mate pogo connector port slot through 2.5 mm battery floor (Y=-83.0..-80.5)
-    with BuildSketch(Plane.XZ.offset(83.0)):
-        with Locations((0.0, 12.0)):
-            RectangleRounded(24.0, 8.0, radius=2.0)
+    # Internal XT30 cable pass-through slot through 2.5 mm floor (Y=-97.5..-95.0)
+    with BuildSketch(Plane.XZ.offset(97.5)):
+        with Locations((52.0, 12.0)):
+            RectangleRounded(18.0, 10.0, radius=2.0)
     extrude(amount=-2.5, mode=Mode.SUBTRACT)
     # IP54 O-ring perimeter gland groove on front mating face (Y=-74.0..-75.3)
     with BuildSketch(Plane.XZ.offset(74.0)):
@@ -277,25 +289,29 @@ with BuildPart() as shell:
             RectangleRounded(231.2, 89.5, radius=18.6)
             RectangleRounded(228.0, 85.7, radius=17.0, mode=Mode.SUBTRACT)
     extrude(amount=1.3, mode=Mode.SUBTRACT)
-    # RF-transparent BLE 6.0 window recess on upper right rear face
-    with BuildSketch(Plane.XZ.offset(110.0)):
-        with Locations((86.0, 42.0)):
+    # RF-transparent BLE window recess aligned OVER U_RF (-X edge, X=-52, Z=46.4) — clear of battery pack X=-70? Put side window!
+    with BuildSketch(Plane.XZ.offset(132.0)):
+        with Locations((-86.0, 44.0)):
             RectangleRounded(24.0, 18.0, radius=4.0)
     extrude(amount=-3.5, mode=Mode.SUBTRACT)
-    # 4× M3 rear through-holes at (±103, 26±30)
+    # 4× M3 counterbored access wells + through-holes at EXACT (±106, 26±26) engaging LW_102!
     for sx in (-1.0, 1.0):
         for sz in (-1.0, 1.0):
-            with BuildSketch(Plane.XZ.offset(110.0)):
-                with Locations((sx * 103.0, 26.0 + sz * 30.0)):
+            with BuildSketch(Plane.XZ.offset(132.0)):
+                with Locations((sx * 106.0, 26.0 + sz * 26.0)):
+                    Circle(radius=3.4)
+            extrude(amount=-52.0, mode=Mode.SUBTRACT)
+            with BuildSketch(Plane.XZ.offset(80.0)):
+                with Locations((sx * 106.0, 26.0 + sz * 26.0)):
                     Circle(radius=1.7)
-            extrude(amount=-36.0, mode=Mode.SUBTRACT)
+            extrude(amount=-6.0, mode=Mode.SUBTRACT)
 add_part(shell.part, "LW_104_PCABS_Rear_Clamshell", C_PEARL)
 
-# LW_110B Captive TPU 95A IP54 Silicone Flap for East-edge USB-C PD 65W + microSD bay (tool-free swap!)
+# LW_110B Captive TPU 95A IP54 Silicone Flap for East-edge USB-C PD 65W + microSD bay (ONLY USB-C port!)
 with BuildPart() as io_flap:
     with BuildSketch(Plane.YZ.offset(117.1)):
-        with Locations((-88.0, 26.0)):
-            RectangleRounded(22.0, 46.0, radius=4.5)
+        with Locations((-82.5, 39.5)):
+            RectangleRounded(16.0, 34.0, radius=4.0)
     extrude(amount=2.8)
 add_part(io_flap.part, "LW_110B_IP54_USBC_mSD_Flap", C_TPU)
 
@@ -308,25 +324,25 @@ with BuildPart() as oring:
     extrude(amount=1.3)
 add_part(oring.part, "LW_104B_IP54_ORing", C_ORING)
 
-# 4× M3 Shell SHCS seated flush at Y = -110.0
+# 4× M3×12 Shell SHCS seated flush at Y = -80.0 counterbore shelf, threading 5.5 mm straight into LW_102!
 for sx in (-1.0, 1.0):
     for sz in (-1.0, 1.0):
-        scr = make_shcs(2.7, 6.0, 5.5, 2.2, 2.5)
-        scr = scr.rotate(Axis.X, 90.0).moved(Location((sx * 96.0, -110.0, 26.0 + sz * 30.0)))
+        scr = make_shcs(2.7, 11.5, 5.5, 2.2, 2.5)
+        scr = scr.rotate(Axis.X, 90.0).moved(Location((sx * 106.0, -80.0, 26.0 + sz * 26.0)))
         add_part(scr, f"FST_LW_Shell_M3_{'L' if sx<0 else 'R'}{'B' if sz<0 else 'T'}", C_BOLT)
 
-# LW_105 BLE 6.0 RF Window seated flush inside recess (Y = -110.0 .. -106.5)
+# LW_105 BLE RF-Transparent Window (-X side aligned to MDBT50Q-1MV2 U_RF side!)
 with BuildPart() as rfwin:
-    with BuildSketch(Plane.XZ.offset(110.0)):
-        with Locations((84.0, 38.0)):
+    with BuildSketch(Plane.XZ.offset(132.0)):
+        with Locations((-86.0, 44.0)):
             RectangleRounded(23.8, 17.8, radius=3.9)
     extrude(amount=-3.5)
 add_part(rfwin.part, "LW_105_BLE6_RF_Window", C_RFWIN)
 
-# LW_106 Cyan LED Status Ring seated flush at Y = -110.0
+# LW_106 Cyan LED Status Ring seated flush at Y = -132.0
 with BuildPart() as ledr:
-    with BuildSketch(Plane.XZ.offset(110.0)):
-        with Locations((-82.0, 26.0)):
+    with BuildSketch(Plane.XZ.offset(132.0)):
+        with Locations((84.0, 26.0)):
             Circle(radius=11.0)
             Circle(radius=7.5, mode=Mode.SUBTRACT)
     extrude(amount=1.4)
@@ -335,7 +351,7 @@ add_part(ledr.part, "LW_106_Cyan_LED_Ring", C_CYAN)
 # LW_107 24-Flute Knurled Mode/Assist Dial seated flush on top of LW_104 (Z = +72.0)
 with BuildPart() as dial:
     with BuildSketch(Plane.XY.offset(72.0)):
-        with Locations((0.0, -93.0)):
+        with Locations((0.0, -110.0)):
             Circle(radius=12.2)
             for k in range(24):
                 a = math.radians(k * 15.0)
@@ -344,67 +360,77 @@ with BuildPart() as dial:
     extrude(amount=7.0)
 add_part(dial.part, "LW_107_Knurled_Mode_Dial", C_TEAL)
 
-# LW_108 Quick-Swap 21.6V 5Ah (6S1P 21700!) Battery Cassette (real 138×76×25 mm fits 6× Ø21.2×70.2 mm cells!)
+# LW_108 Quick-Swap 21.6V 5Ah (6S1P 21700 + GaitLite-BMS-6S-4L 80×42!) Battery Cassette (140×80×34 mm)
 with BuildPart() as bat:
-    with BuildSketch(Plane.XZ.offset(83.2)):
+    with BuildSketch(Plane.XZ.offset(97.7)):
         with Locations((0.0, 26.0)):
-            RectangleRounded(138.0, 76.0, radius=9.2)
-    extrude(amount=25.0)  # Y = -83.2 .. -108.2 (fully recessed inside Y=-83..-110 bay!)
+            RectangleRounded(140.0, 76.0, radius=9.2)
+    extrude(amount=34.0)  # Y = -97.7 .. -131.7 (fully recessed inside Y=-97.5..-132.0 bay!)
+    # Hollow interior recess for GaitLite-BMS-6S-4L PCB (80×42×1.6 mm -> Y=-122.8..-124.8, 0.2 mm clear!)
+    with BuildSketch(Plane.XZ.offset(122.8)):
+        with Locations((0.0, 26.0)):
+            RectangleRounded(80.6, 42.6, radius=2.8)
+    extrude(amount=2.0, mode=Mode.SUBTRACT)
 add_part(bat.part, "LW_108_Battery_21V6_Cassette", C_BAT)
 
-# LW_108B Blind-Mate 4-Pin Brass Pogo Power Dock bridging Y=-83.0..-80.5 (flush!)
-with BuildPart() as pogo:
-    with BuildSketch(Plane.XZ.offset(83.0)):
-        with Locations((0.0, 12.0)):
-            RectangleRounded(23.6, 7.6, radius=1.8)
-    extrude(amount=-2.5)
-add_part(pogo.part, "LW_108B_Pogo_Power_Dock", C_BRASS)
+# LW_108C GaitLite-BMS-6S-4L PCB (80×42×1.6 mm) seated cleanly inside cassette recess (Y=-123.0..-124.6)
+with BuildPart() as bms_pcb:
+    with BuildSketch(Plane.XZ.offset(123.0)):
+        with Locations((0.0, 26.0)):
+            RectangleRounded(80.0, 42.0, radius=2.5)
+    extrude(amount=1.6)
+add_part(bms_pcb.part, "LW_108C_GaitLite_BMS_6S_4L_PCB", C_PCB)
 
-# LW_109 Battery Spring Latch & LW_110 USB-C PD Port seated flush on bottom of LW_104 (Z=-20.0)
+# LW_108B XT30 Cable Pass-Through Grommet bridging Y=-97.5..-95.0 (matches J_PACK_OUT XT30PW-M <-> J_BAT MKDS 3!)
+with BuildPart() as xt30_pt:
+    with BuildSketch(Plane.XZ.offset(97.5)):
+        with Locations((52.0, 12.0)):
+            RectangleRounded(17.6, 9.6, radius=1.8)
+    extrude(amount=-2.5)
+add_part(xt30_pt.part, "LW_108B_XT30_PassThrough", C_BRASS)
+
+# LW_109 Battery Spring Latch seated flush on bottom of LW_104 (Z=-20.0)
 with BuildPart() as latch:
-    with Locations((0.0, -94.0, -20.0)):
+    with Locations((0.0, -112.0, -20.0)):
         Box(28.0, 14.0, 4.0, align=(Align.CENTER, Align.CENTER, Align.MAX))
 add_part(latch.part, "LW_109_Spring_Latch", C_ORANGE)
-
-with BuildPart() as usbc:
-    with BuildSketch(Plane.XY.offset(-20.0)):
-        with Locations((42.0, -94.0)):
-            SlotOverall(11.0, 4.2)
-    extrude(amount=-3.6)
-add_part(usbc.part, "LW_110_USBC_PD_Port", C_BRASS)
 
 # Bilateral CNC Waist Wings w/ Ø66 mm Hip Flanges + M4 Clamp Blocks + Bolted 38 mm Waist Belt
 for sx in (-1.0, 1.0):
     side = "L" if sx < 0 else "R"
 
-    # LW_111 CNC Al 7075 Waist Wing — Rev 6.0 ANSUR II Adult Hip Breadth (inner X=±185 -> 370 mm nominal, 330-420 adj!)
+    # LW_111 CNC Al 7075 Waist Wing — overlaps LW_102 anteriorly (X=±95..±118, Y=-68..-62, clear of LW_101 |X|<=94 & LW_104 Y<=-74!)
     with BuildPart() as wwing:
         with BuildSketch(Plane.XY.offset(13.0)):
             Polygon(
-                (sx * 104.0, -74.0), (sx * 186.0, -68.0),
+                (sx * 95.0, -68.0), (sx * 186.0, -68.0),
                 (sx * 191.0, -8.0), (sx * 191.0, 24.0),
                 (sx * 185.0, 24.0), (sx * 185.0, -8.0),
-                (sx * 179.0, -61.0), (sx * 104.0, -68.0),
+                (sx * 179.0, -61.0), (sx * 95.0, -61.0),
                 align=None,
             )
         extrude(amount=26.0)  # Z = 13..39
-        # Reinforced vertical bridge web (22 mm Y x 9.5 mm X, inward to X=187.5..197.0 -> SF_bump=5.04, SF_sag=21.41!)
+        # Reinforced vertical bridge web (22 mm Y x 9.5 mm X, inward to X=187.5..197.0)
         with BuildSketch(Plane.YZ.offset(sx * 197.0)):
             with Locations((0.0, 0.0)):
                 Circle(radius=33.0)
             with Locations((0.0, 14.0)):
                 Rectangle(22.0, 26.0)
-            Circle(radius=10.5, mode=Mode.SUBTRACT)
+            Circle(radius=12.2, mode=Mode.SUBTRACT)  # clears LW_204F encoder ring OD=11.8!
             for k in range(6):
                 a = math.radians(k * 60.0)
                 with Locations((30.0 * math.cos(a), 30.0 * math.sin(a))):
                     Circle(radius=1.7, mode=Mode.SUBTRACT)
+            for a_d in (90.0, 270.0):
+                a = math.radians(a_d)
+                with Locations((30.0 * math.cos(a), 30.0 * math.sin(a))):
+                    Circle(radius=1.55, mode=Mode.SUBTRACT)
         extrude(amount=-sx * 9.5)
-        for ix in (116.0, 127.0):
-            with BuildSketch(Plane.XY.offset(39.0)):
-                with Locations((sx * ix, -70.5)):
-                    Circle(radius=1.8)
-            extrude(amount=-6.0, mode=Mode.SUBTRACT)
+        for ix in (100.0, 112.0):
+            with BuildSketch(Plane.XZ.offset(61.0)):
+                with Locations((sx * ix, 26.0)):
+                    Circle(radius=2.2)
+            extrude(amount=7.0, mode=Mode.SUBTRACT)  # extrude +7 along -Y (Y=-61..-68!)
         # Wrench spotface clearances through wing bar along -sx*X so k=1,2 QDD mount bolt heads sit in open air!
         for k in (1, 2):
             a = math.radians(k * 60.0)
@@ -447,20 +473,21 @@ for sx in (-1.0, 1.0):
                     Cylinder(2.1, 2.2, align=(Align.CENTER, Align.CENTER, Align.MIN))
             add_part(hbtn.part, f"LW_107C_Btn_{nm_b}_R", col_b)
 
-    # LW_112 Waist Clamp Block seated flush on top of LW_111 at Z=39.0 (X=sx*110.5..132.5, clear of LW_104!) + 2× M4 SHCS
+    # LW_112 Waist Clamp Block seated flush on anterior overlap of LW_111 (Y=-61..-57, X=±95..±117, Z=19..33)
+    # 2× M4 SHCS clamp LW_112 -> LW_111 -> LW_102 spine straight through at X=±100, ±112, Z=26!
     with BuildPart() as wblk:
-        with Locations((sx * 121.5, -70.5, 39.0)):
-            Box(22.0, 8.0, 5.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
-        for ix in (116.0, 127.0):
-            with BuildSketch(Plane.XY.offset(44.0)):
-                with Locations((sx * ix, -70.5)):
+        with Locations((sx * 106.0, -59.0, 26.0)):
+            Box(22.0, 4.0, 14.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
+        for ix in (100.0, 112.0):
+            with BuildSketch(Plane.XZ.offset(57.0)):
+                with Locations((sx * ix, 26.0)):
                     Circle(radius=2.2)
-            extrude(amount=-5.0, mode=Mode.SUBTRACT)
+            extrude(amount=4.0, mode=Mode.SUBTRACT)
     add_part(wblk.part, f"LW_112_Waist_Clamp_Block_{side}", C_TEAL)
 
-    for j, ix in enumerate((116.0, 127.0), start=1):
-        scr = make_shcs(3.3, 6.0, 6.8, 3.0, 3.0)
-        scr = scr.moved(Location((sx * ix, -70.5, 44.0)))
+    for j, ix in enumerate((100.0, 112.0), start=1):
+        scr = make_shcs(3.3, 14.0, 6.8, 3.0, 3.0)
+        scr = scr.rotate(Axis.X, -90.0).moved(Location((sx * ix, -57.0, 26.0)))
         add_part(scr, f"FST_LW_Wing_M4_{side}_{j}", C_BOLT)
 
     # LW_113 38 mm Curved Waist Belt Strap (ANSUR II wide hip span X=±185 -> ±14)
@@ -474,9 +501,13 @@ for sx in (-1.0, 1.0):
                 align=None,
             )
         extrude(amount=38.0)
-    add_part(belt.part, f"LW_113_Waist_Belt_Strap_{side}", C_TPU)
+    belt_solid = belt.part
+    for az in (17.0, 35.0):
+        hc = Solid.make_cylinder(1.7, 14.0).moved(Location((0.0, 0.0, -7.0))).rotate(Axis.Y, -sx * 90.0).rotate(Axis.Z, sx * 9.73).moved(Location((sx * 176.8, 31.0, az)))
+        belt_solid = belt_solid.cut(hc)
+    add_part(belt_solid, f"LW_113_Waist_Belt_Strap_{side}", C_TPU)
 
-    # LW_113B Bolted Belt Anchor Plate seated flush on inner face of LW_113
+    # LW_113B Bolted Belt Anchor Plate seated flush on inner face of LW_113 (drilled for M3×8!)
     with BuildPart() as anch:
         with BuildSketch(Plane.XY.offset(11.0)):
             Polygon(
@@ -485,9 +516,13 @@ for sx in (-1.0, 1.0):
                 align=None,
             )
         extrude(amount=30.0)
-    add_part(anch.part, f"LW_113B_Belt_Anchor_Plate_{side}", C_ALU)
+    anch_solid = anch.part
+    for az in (17.0, 35.0):
+        hc = Solid.make_cylinder(1.7, 12.0).moved(Location((0.0, 0.0, -6.0))).rotate(Axis.Y, -sx * 90.0).rotate(Axis.Z, sx * 9.73).moved(Location((sx * 176.8, 31.0, az)))
+        anch_solid = anch_solid.cut(hc)
+    add_part(anch_solid, f"LW_113B_Belt_Anchor_Plate_{side}", C_ALU)
     for j, az in enumerate((17.0, 35.0), start=1):
-        scr = make_shcs(2.4, 0.0, 4.8, 2.0, 2.0)
+        scr = make_shcs(2.7, 7.5, 4.8, 2.0, 2.0)  # REAL M3×8 shank (replaces 0.0 mm stub!)
         scr = scr.rotate(Axis.Y, -sx * 90.0).rotate(Axis.Z, sx * 9.73).moved(Location((sx * 176.8, 31.0, az)))
         add_part(scr, f"FST_LW_Belt_M3_{side}_{j}", C_BOLT)
 
@@ -520,7 +555,7 @@ def build_hip_qdd(sx):
     side = "L" if sx < 0 else "R"
     x0 = sx * 197.0  # +37 mm ANSUR II adult hip breadth (370 mm inner nominal!)
 
-    # LW_201 Finned CNC Al 7075 Housing (x0 .. x0+sx*20.0, OD 66/70 fins, bore Ø54 H7)
+    # LW_201 Finned CNC Al 7075 Housing (x0 .. x0+sx*26.0, extended for real THK RB3510 W=10 mm!)
     with BuildPart() as hs:
         with BuildSketch(Plane.YZ.offset(x0)):
             Circle(radius=33.0)
@@ -529,22 +564,26 @@ def build_hip_qdd(sx):
                 a = math.radians(k * 60.0)
                 with Locations((30.0 * math.cos(a), 30.0 * math.sin(a))):
                     Circle(radius=1.7, mode=Mode.SUBTRACT)
+            for a_d in (90.0, 270.0):
+                a = math.radians(a_d)
+                with Locations((30.0 * math.cos(a), 30.0 * math.sin(a))):
+                    Circle(radius=1.55, mode=Mode.SUBTRACT)
         extrude(amount=sx * 2.5)
         with BuildSketch(Plane.YZ.offset(x0 + sx * 2.5)):
             Circle(radius=33.0)
-            Circle(radius=27.0, mode=Mode.SUBTRACT)
+            Circle(radius=27.5, mode=Mode.SUBTRACT)  # fits THK RB3510 OD=55.0!
             for k in range(6):
                 a = math.radians(k * 60.0 + 30.0)
                 with Locations((30.0 * math.cos(a), 30.0 * math.sin(a))):
                     Circle(radius=1.4, mode=Mode.SUBTRACT)
-        extrude(amount=sx * 17.5)
+        extrude(amount=sx * 23.5)  # total housing barrel = 26.0 mm
         # 24 radial cooling fins between bolt bosses
         for k in range(24):
             a = k * 15.0
             with BuildSketch(Plane.YZ.offset(x0 + sx * 3.0)):
                 with Locations((33.8 * math.cos(math.radians(a)), 33.8 * math.sin(math.radians(a)))):
                     Rectangle(2.0, 1.4, rotation=a)
-            extrude(amount=sx * 14.0)
+            extrude(amount=sx * 20.0)
     add_part(hs.part, f"LW_201_QDD_Finned_Housing_{side}", C_ALU_DARK)
 
     # 6× Rear M3 SHCS bolting LW_201 flush to LW_111 flange (head underside at X=sx*154.0!)
@@ -554,6 +593,12 @@ def build_hip_qdd(sx):
         scr = make_shcs(2.7, 11.0, 5.2, 2.4, 2.5)
         scr = scr.rotate(Axis.Y, -sx * 90.0).moved(Location((sx * 187.5, by, bz)))
         add_part(scr, f"FST_LW_QDD_Mount_M3_{side}_{k+1}", C_BOLT)
+    # 2× ISO 2338 Ø3×6 Dowel Pins (MAT-GW02 PCD 60, angles 90°/270° — 1:1 w/ eBOM!)
+    for j, a_d in enumerate((90.0, 270.0), start=1):
+        a = math.radians(a_d)
+        by, bz = 30.0 * math.cos(a), 30.0 * math.sin(a)
+        dw = Solid.make_cylinder(1.48, 6.0).moved(Location((0.0, 0.0, -3.0))).rotate(Axis.Y, 90.0).moved(Location((sx * 196.4, by, bz)))
+        add_part(dw, f"FST_LW_QDD_Dowel_{side}_{j}", C_CHROME)
 
     # LW_202 12-Slot Laminated Stator (x0+sx*2.5..x0+sx*10.5, OD 54.0 flush in LW_201 bore, ID 34.0)
     with BuildPart() as st:
@@ -585,13 +630,13 @@ def build_hip_qdd(sx):
         extrude(amount=sx * 5.0)
     add_part(brg.part, f"LW_204C_6802ZZ_Bearing_{side}", C_CHROME)
 
-    # LW_204 CNC Steel Rotor Bell & Integral Shaft (shaft Ø15 flush in 6802ZZ, steps to Ø12 for sun gear!)
+    # LW_204 CNC Steel Rotor Bell & Integral Shaft (Ø15 in 6802ZZ, steps to Ø6.0 for Z=12 sun gear — ZERO interference!)
     with BuildPart() as rotor:
         with BuildSketch(Plane.YZ.offset(x0 + sx * 1.5)):
             Circle(radius=7.5)
         extrude(amount=sx * 9.0)  # shaft through 6802ZZ to x0+sx*10.5
         with BuildSketch(Plane.YZ.offset(x0 + sx * 10.5)):
-            Circle(radius=6.0)
+            Circle(radius=3.0)  # EXACT Ø6.0 mm sun-gear journal (fits inside Z=12 R_root=4.18 mm!)
         extrude(amount=sx * 5.5)  # sun gear journal to x0+sx*16.0
         # Rotor bell outer web (connects shaft to cup at x0+sx*9.2..x0+sx*10.5)
         with BuildSketch(Plane.YZ.offset(x0 + sx * 9.2)):
@@ -615,35 +660,42 @@ def build_hip_qdd(sx):
             extrude(amount=sx * 6.0)
         add_part(mg.part, f"LW_204B_N52SH_Magnet_{side}_{k+1:02d}", C_MAGNET)
 
-    # LW_204D AS5047P Encoder PCB (Ø20.4 mm, flush at x0 on LW_201 rear face) + LW_204E Magnet (flush at x0+sx*1.5)
+    # LW_204D AS5047P Encoder PCB (1.0 mm AXIAL AIR-GAP clear of rotating LW_204E magnet!) + Mounting Ring
     with BuildPart() as enc_pcb:
-        with BuildSketch(Plane.YZ.offset(x0)):
+        with BuildSketch(Plane.YZ.offset(x0 - sx * 1.0)):
             Circle(radius=10.2)
         extrude(amount=-sx * 1.2)
     add_part(enc_pcb.part, f"LW_204D_AS5047P_Encoder_PCB_{side}", C_PCB)
 
+    with BuildPart() as enc_ring:
+        with BuildSketch(Plane.YZ.offset(x0)):
+            Circle(radius=11.8)
+            Circle(radius=10.24, mode=Mode.SUBTRACT)  # 0.04 mm radial clearance to PCB OD 10.2!
+        extrude(amount=-sx * 1.2)
+    add_part(enc_ring.part, f"LW_204F_Encoder_Mount_Ring_{side}", C_ALU_DARK)
+
     with BuildPart() as enc_mag:
         with BuildSketch(Plane.YZ.offset(x0 + sx * 1.5)):
             Circle(radius=3.0)
-        extrude(amount=-sx * 1.5)  # ends at x0 (flush to PCB face -> 0.000 gap for optical/hall datum!)
+        extrude(amount=-sx * 1.5)  # ends at x0 (1.0 mm gap to AS5047P PCB at x0 - sx*1.0!)
     add_part(enc_mag.part, f"LW_204E_Encoder_Magnet_{side}", C_CHROME)
 
     # m=0.85 EXACT 6.00:1 Planetary Stage (Z_s=12, Z_p=24, Z_r=60 -> 12+2*24=60, N=1+60/12=6.00:1!)
     m_g = 0.85
     z_s, z_p, z_r = 12, 24, 60
-    r_pc = 0.5 * m_g * (z_s + z_p)  # 15.30 mm, rp_ring = 25.50 mm < 27.0 mm bore!
+    r_pc = 0.5 * m_g * (z_s + z_p)  # 15.30 mm, rp_ring = 25.50 mm < 27.5 mm bore!
 
     with BuildPart() as rg:
         with BuildSketch(Plane.YZ.offset(x0 + sx * 11.0)):
-            Circle(radius=27.0)  # flush in LW_201 bore!
-            Polygon(*gear_pts(z_r, m_g, internal=True), align=None, mode=Mode.SUBTRACT)
+            Circle(radius=27.5)  # flush in LW_201 Ø55 bore!
+            Polygon(*gear_pts(z_r, m_g, internal=True, backlash_frac=0.08), align=None, mode=Mode.SUBTRACT)
         extrude(amount=sx * 5.0)
     add_part(rg.part, f"LW_205_Ring_Gear_Z60_{side}", C_STEEL)
 
     with BuildPart() as sg:
         with BuildSketch(Plane.YZ.offset(x0 + sx * 11.0)):
-            Polygon(*gear_pts(z_s, m_g, internal=False), align=None)
-            Circle(radius=3.0, mode=Mode.SUBTRACT)  # fits inside Z=12 root radius 4.18 mm!
+            Polygon(*gear_pts(z_s, m_g, internal=False, backlash_frac=0.10), align=None)
+            Circle(radius=3.0, mode=Mode.SUBTRACT)  # mates EXACT Ø6.0 mm LW_204 journal!
         extrude(amount=sx * 5.0)
     add_part(sg.part, f"LW_206_Sun_Gear_Z12_{side}", C_ALU)
 
@@ -653,12 +705,13 @@ def build_hip_qdd(sx):
         cz = r_pc * math.sin(math.radians(a))
         with BuildPart() as pg:
             with BuildSketch(Plane.YZ.offset(x0 + sx * 11.2)):
-                Polygon(*gear_pts(z_p, m_g, internal=False), align=None)
+                Polygon(*gear_pts(z_p, m_g, internal=False, backlash_frac=0.10), align=None)
                 Circle(radius=3.0, mode=Mode.SUBTRACT)  # flush on Ø6 carrier pin!
             extrude(amount=sx * 4.6)
-        add_part(pg.part.rotate(Axis.X, a + 15.0).moved(Location((0.0, cy, cz))), f"LW_207_Planet_Z12_{side}_{k+1}", C_STEEL)
+        # Exact tooth-mesh phase for Z_p=24 (pitch=15°) engaging Z_s=12 & Z_r=60: half-pitch 7.5°!
+        add_part(pg.part.rotate(Axis.X, a + 7.5).moved(Location((0.0, cy, cz))), f"LW_207_Planet_Z24_{side}_{k+1}", C_STEEL)
 
-    # LW_208 CNC Planet Carrier w/ 3× integral Ø6 pins + Ø38.4 RU42 journal + Ø44 output flange at x_out=sx*186.5!
+    # LW_208 CNC Planet Carrier w/ 3× integral Ø6 pins + Ø35 RB3510 journal + Ø44 output flange at x_out=sx*229.5!
     with BuildPart() as carr:
         for k in range(3):
             a = math.radians(k * 120.0)
@@ -667,35 +720,39 @@ def build_hip_qdd(sx):
                     Circle(radius=3.0)
             extrude(amount=sx * 4.8)
         with BuildSketch(Plane.YZ.offset(x0 + sx * 16.0)):
-            Circle(radius=19.2)  # flush inside RU42 inner race!
-        extrude(amount=sx * 4.0)
-        with BuildSketch(Plane.YZ.offset(x0 + sx * 20.0)):
-            Circle(radius=22.0)  # steps out past LW_210 cover & cap bolt heads (x0+sx*26.0) to x_out = sx*186.5!
+            Circle(radius=17.5)  # EXACT ID 35.0 mm inside THK RB3510!
+        extrude(amount=sx * 10.0)  # full 10.0 mm bearing width!
+        with BuildSketch(Plane.YZ.offset(x0 + sx * 26.0)):
+            Circle(radius=22.0)  # steps out past LW_210 cover & cap bolt heads to x_out = sx*229.5!
             for k in range(6):
                 a = math.radians(k * 60.0)
                 with Locations((17.5 * math.cos(a), 17.5 * math.sin(a))):
                     Circle(radius=1.4, mode=Mode.SUBTRACT)
+            for a_d in (90.0, 270.0):
+                a = math.radians(a_d)
+                with Locations((17.5 * math.cos(a), 17.5 * math.sin(a))):
+                    Circle(radius=1.55, mode=Mode.SUBTRACT)
         extrude(amount=sx * 6.5)
     add_part(carr.part, f"LW_208_CNC_Planet_Carrier_{side}", C_CHAMP)
 
-    # LW_209 / LW_209B 2-Race RU42 Crossed Roller Bearing (x0+sx*16..x0+sx*20, R=19.2..27.0)
+    # LW_209 / LW_209B Real Catalog THK RB3510 Crossed Roller Bearing (ID 35 / OD 55 / W 10.0 mm!)
     with BuildPart() as crb_o:
         with BuildSketch(Plane.YZ.offset(x0 + sx * 16.0)):
-            Circle(radius=27.0)
-            Circle(radius=23.1, mode=Mode.SUBTRACT)
-        extrude(amount=sx * 4.0)
-    add_part(crb_o.part, f"LW_209_RU42_Outer_Race_{side}", C_CHROME)
+            Circle(radius=27.5)
+            Circle(radius=22.5, mode=Mode.SUBTRACT)
+        extrude(amount=sx * 10.0)
+    add_part(crb_o.part, f"LW_209_RB3510_Outer_Race_{side}", C_CHROME)
 
     with BuildPart() as crb_i:
         with BuildSketch(Plane.YZ.offset(x0 + sx * 16.0)):
-            Circle(radius=23.1)
-            Circle(radius=19.2, mode=Mode.SUBTRACT)
-        extrude(amount=sx * 4.0)
-    add_part(crb_i.part, f"LW_209B_RU42_Inner_Race_{side}", C_CHROME)
+            Circle(radius=22.5)
+            Circle(radius=17.5, mode=Mode.SUBTRACT)
+        extrude(amount=sx * 10.0)
+    add_part(crb_i.part, f"LW_209B_RB3510_Inner_Race_{side}", C_CHROME)
 
-    # LW_210 Domed Cover (x0+sx*20.0..x0+sx*24.0, flush on LW_201, Ø46 rotary clearance bore!)
+    # LW_210 Domed Cover (x0+sx*26.0..x0+sx*30.0, flush on LW_201, Ø46 rotary clearance bore!)
     with BuildPart() as cap:
-        with BuildSketch(Plane.YZ.offset(x0 + sx * 20.0)):
+        with BuildSketch(Plane.YZ.offset(x0 + sx * 26.0)):
             Circle(radius=33.0)
             Circle(radius=23.0, mode=Mode.SUBTRACT)
             for k in range(6):
@@ -706,7 +763,7 @@ def build_hip_qdd(sx):
     add_part(cap.part, f"LW_210_Domed_Cover_{side}", C_PEARL)
 
     with BuildPart() as trim:
-        with BuildSketch(Plane.YZ.offset(x0 + sx * 24.0)):
+        with BuildSketch(Plane.YZ.offset(x0 + sx * 30.0)):
             Circle(radius=26.8)
             Circle(radius=24.2, mode=Mode.SUBTRACT)
         extrude(amount=sx * 0.8)
@@ -716,15 +773,15 @@ def build_hip_qdd(sx):
         a = math.radians(k * 60.0 + 30.0)
         by, bz = 30.0 * math.cos(a), 30.0 * math.sin(a)
         scr = make_shcs(2.4, 5.5, 5.0, 2.0, 2.5)
-        scr = scr.rotate(Axis.Y, sx * 90.0).moved(Location((x0 + sx * 24.0, by, bz)))
+        scr = scr.rotate(Axis.Y, sx * 90.0).moved(Location((x0 + sx * 30.0, by, bz)))
         add_part(scr, f"FST_LW_Cap_M3_{side}_{k+1}", C_BOLT)
 
-    # LW_201B Mechanical ROM Hard-Stop Pins (-20° ext / +115° flex from vertical -90°, R=26.2 mm clear of cap bolts & LW_301!)
+    # LW_201B Mechanical ROM Hard-Stop Pins (-20° ext / +115° flex)
     for idx_s, ang_deg in enumerate((-135.0, 15.0), 1):
         ar = math.radians(ang_deg)
         sy_s, sz_s = 26.2 * math.cos(ar), 26.2 * math.sin(ar)
         with BuildPart() as rstop:
-            with Locations((x0 + sx * 24.85, sy_s, sz_s)):
+            with Locations((x0 + sx * 30.85, sy_s, sz_s)):
                 Cylinder(2.1, 3.2, rotation=(0, sx * 90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
         add_part(rstop.part, f"LW_201B_ROM_HardStop_{side}_{idx_s}", C_ORANGE)
 
@@ -736,77 +793,91 @@ def build_hip_qdd(sx):
 
 def build_thigh_blade(sx):
     side = "L" if sx < 0 else "R"
-    x_out = sx * 223.5  # exact flush face of LW_208 planet carrier output flange (+37 mm ANSUR II!)
-    bx = sx * 226.0     # centerline of thigh blade
+    x_out = sx * 229.5  # exact flush face of LW_208 planet carrier output flange (updated for RB3510 W=10 mm!)
+    bx = sx * 232.0     # centerline of thigh blade
 
-    # LW_301 CNC Hip Output Arm (flange flush at x_out=sx*186.5, stops at Z=-62.0 above lower CFRP socket!)
+    # LW_301A Upper Hip Output Flange Tang (single-piece bossed tang thick in X around Y-axis Ø6 pivot pin!)
     with BuildPart() as uarm:
         with BuildSketch(Plane.YZ.offset(x_out)):
             Circle(radius=22.0)
-            with Locations((0.0, -31.0)):
-                RectangleRounded(26.0, 62.0, radius=8.0)  # Z = -62.0 .. 0.0
+            with Locations((0.0, -30.0)):
+                RectangleRounded(26.0, 60.0, radius=8.0)  # Z = -60.0 .. 0.0
             for k in range(6):
                 a = math.radians(k * 60.0)
                 with Locations((17.5 * math.cos(a), 17.5 * math.sin(a))):
                     Circle(radius=1.7, mode=Mode.SUBTRACT)
-        extrude(amount=sx * 5.0)  # X = sx*186.5 .. sx*191.5
-        # True through-bored Ø6.1 pivot hole for articulating coronal abduction hinge (±12°!)
+            for a_d in (90.0, 270.0):
+                a = math.radians(a_d)
+                with Locations((17.5 * math.cos(a), 17.5 * math.sin(a))):
+                    Circle(radius=1.55, mode=Mode.SUBTRACT)
+        extrude(amount=sx * 5.0)
+        # Machined clevis tang boss (12 mm in X, 26 mm in Y, Z=-60..-46) so Ø6 Y-pin leaves solid 3 mm wall each side!
+        with Locations((bx, 0.0, -53.0)):
+            Box(12.0, 26.0, 14.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
         with BuildSketch(Plane.XZ.offset(-16.0)):
             with Locations((bx, -54.0)):
-                Circle(radius=3.05)
+                Circle(radius=3.02)
         extrude(amount=32.0, mode=Mode.SUBTRACT)
-        # Lower socket collar (Z=-62..-76) enveloping reinforced GFRP sleeve (SlotOverall 25×15)
-        with BuildSketch(Plane.XY.offset(-62.0)):
+    add_part(uarm.part, f"LW_301A_Upper_Hip_Tang_{side}", C_ALU)
+
+    # LW_301B Lower Abduction Clevis Socket Fork (0.4 mm axial gap from LW_301A tang -> REAL ±12° PIVOT!)
+    with BuildPart() as abd_fork:
+        # Twin fork ears flanking tang (Y=±13.4..±17.4, leaving 0.4 mm gap from Y=±13.0 tang)
+        for sy_e in (-1.0, 1.0):
+            with Locations((bx, sy_e * 15.4, -56.0)):
+                Box(12.0, 4.0, 14.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
+        # Cross bridge below tang (Z=-62.4..-60.4, 0.4 mm clear below LW_301A bottom Z=-60.0!)
+        with BuildSketch(Plane.XY.offset(-60.4)):
+            with Locations((bx, 0.0)):
+                SlotOverall(34.8, 12.0, rotation=90.0)
+        extrude(amount=-2.2)
+        # Lower socket collar (Z=-62.6..-76) enveloping reinforced GFRP sleeve (SlotOverall 25×15)
+        with BuildSketch(Plane.XY.offset(-62.6)):
             with Locations((bx, 0.0)):
                 SlotOverall(28.0, 18.0, rotation=90.0)
                 SlotOverall(25.0, 15.0, rotation=90.0, mode=Mode.SUBTRACT)
-        extrude(amount=-14.0)
-        # Top overlap web bridging flange bottom (Z=-62..-59.5) solidly to socket rim
-        with BuildSketch(Plane.XY.offset(-59.5)):
-            with Locations((bx, 0.0)):
-                SlotOverall(28.0, 18.0, rotation=90.0)
-        extrude(amount=-2.5)
-    add_part(uarm.part, f"LW_301_CNC_Hip_Output_Arm_{side}", C_ALU)
-
-    # LW_301B Real Articulating Hip Abduction/Adduction Clevis Fork (±12° Coronal Pivot + continuous Ø6 17-4PH pin!)
-    with BuildPart() as abd_ear:
-        for sy_e in (-1.0, 1.0):
-            with Locations((bx, sy_e * 16.2, -54.0)):
-                Box(10.0, 4.0, 12.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
+        extrude(amount=-13.4)
         with BuildSketch(Plane.XZ.offset(-20.0)):
             with Locations((bx, -54.0)):
-                Circle(radius=3.05)
+                Circle(radius=3.02)
         extrude(amount=40.0, mode=Mode.SUBTRACT)
-    add_part(abd_ear.part, f"LW_301B_Abduction_Clevis_{side}", C_TEAL)
+    add_part(abd_fork.part, f"LW_301B_Lower_Abduction_Clevis_{side}", C_TEAL)
+
     with BuildPart() as abd_pin:
-        with Locations((bx, -18.6, -54.0)):
-            Cylinder(2.98, 37.2, rotation=(-90, 0, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
+        with Locations((bx, -18.2, -54.0)):
+            Cylinder(3.0, 36.4, rotation=(-90, 0, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
     add_part(abd_pin.part, f"LW_301C_Abduction_Pivot_Pin_{side}", C_CHROME)
 
-    # 6× M3 SHCS bolting LW_301 flush to LW_208 planet carrier output flange!
+    # 6× M3 SHCS bolting LW_301A flush to LW_208 planet carrier output flange!
     for k in range(6):
         a = math.radians(k * 60.0)
         by, bz = 17.5 * math.cos(a), 17.5 * math.sin(a)
         scr = make_shcs(2.4, 7.0, 4.8, 2.0, 2.5)
         scr = scr.rotate(Axis.Y, sx * 90.0).moved(Location((x_out + sx * 5.0, by, bz)))
         add_part(scr, f"FST_LW_Arm_M3_{side}_{k+1}", C_BOLT)
+    # 2× ISO 2338 Ø3×6 Dowel Pins (MAT-GW03 PCD 35, angles 90°/270° — 1:1 w/ eBOM!)
+    for j, a_d in enumerate((90.0, 270.0), start=1):
+        a = math.radians(a_d)
+        by, bz = 17.5 * math.cos(a), 17.5 * math.sin(a)
+        dw = Solid.make_cylinder(1.48, 6.0).moved(Location((0.0, 0.0, -3.0))).rotate(Axis.Y, 90.0).moved(Location((x_out + sx * 1.0, by, bz)))
+        add_part(dw, f"FST_LW_Arm_Dowel_{side}_{j}", C_CHROME)
 
-    # LW_302 0.5 mm G10/GFRP Galvanic Isolation Sleeve (reinforced 25x15 mm!)
+    # LW_302 0.5 mm G10/GFRP Galvanic Isolation Sleeve (starts cleanly at Z=-62.65 below LW_301B cross bridge!)
     with BuildPart() as gfrp:
-        with BuildSketch(Plane.XY.offset(-62.0)):
+        with BuildSketch(Plane.XY.offset(-62.65)):
             with Locations((bx, 0.0)):
                 SlotOverall(25.0, 15.0, rotation=90.0)
                 SlotOverall(24.0, 14.0, rotation=90.0, mode=Mode.SUBTRACT)
-        extrude(amount=-14.0)
+        extrude(amount=-13.35)
     add_part(gfrp.part, f"LW_302_GFRP_Galvanic_Sleeve_{side}", C_GFRP)
 
-    # LW_303 Reinforced Aero-Oval CFRP T700 Thigh Blade (24x14 mm, wall 2.5 mm, Z=-62..-196!)
+    # LW_303 Reinforced Aero-Oval CFRP T700 Thigh Blade (starts cleanly at Z=-62.65 below LW_301B bridge!)
     with BuildPart() as blade:
-        with BuildSketch(Plane.XY.offset(-62.0)):
+        with BuildSketch(Plane.XY.offset(-62.65)):
             with Locations((bx, 0.0)):
                 SlotOverall(24.0, 14.0, rotation=90.0)
                 SlotOverall(19.0, 9.0, rotation=90.0, mode=Mode.SUBTRACT)
-        extrude(amount=-134.0)
+        extrude(amount=-133.35)
         with BuildSketch(Plane.YZ.offset(bx - sx * 8.0)):
             with Locations((0.0, -184.0)):
                 Circle(radius=2.6)
@@ -834,10 +905,17 @@ def build_thigh_blade(sx):
         extrude(amount=20.0, mode=Mode.SUBTRACT)
     add_part(collar.part, f"LW_304_Split_Clamp_Collar_{side}", C_TEAL)
 
-    # FST_LW_Collar_M4 horizontal pinch bolt seated flush on outer ear face!
-    cbolt = make_shcs(3.8, 12.0, 7.0, 3.0, 3.0)
+    # FST_LW_Collar_M4×16 horizontal pinch bolt + DIN 985 M4 Nylock nut seated flush on opposite ear face!
+    cbolt = make_shcs(3.8, 15.0, 7.0, 3.0, 3.0)
     cbolt = cbolt.rotate(Axis.Y, sx * 90.0).moved(Location((bx + sx * 7.0, -17.5, -185.0)))
     add_part(cbolt, f"FST_LW_Collar_M4_{side}", C_BOLT)
+    with BuildPart() as cnut:
+        with BuildSketch(Plane.YZ.offset(bx - sx * 7.05)):
+            with Locations((-17.5, -185.0)):
+                RegularPolygon(3.9, 6)
+                Circle(radius=2.0, mode=Mode.SUBTRACT)
+        extrude(amount=-sx * 4.0)
+    add_part(cnut.part, f"FST_LW_Collar_Nyloc_M4_{side}", C_CHROME)
 
     # LW_305 Spring Detent Plunger (single solid, shaft overlaps knob, seated flush on collar!)
     with BuildPart() as qpin:
@@ -867,11 +945,13 @@ def build_thigh_blade(sx):
 
     # LW_307 Bolted Clevis Paddle Yoke: exact concentric CNC arc hugging R=57.42..63.0 outside enlarged ergonomic LW_308!
     angles_deg = [float(a) for a in range(0, 74, 2)]
-    arc_outer = [(sx * (169.0 + 63.0 * math.cos(math.radians(a))), 12.0 + 63.0 * math.sin(math.radians(a)))
+    arc_outer = [(sx * (175.0 + 63.0 * math.cos(math.radians(a))), 12.0 + 63.0 * math.sin(math.radians(a)))
                  for a in angles_deg]
-    arc_inner = [(sx * (169.0 + 57.42 * math.cos(math.radians(a))), 12.0 + 57.42 * math.sin(math.radians(a)))
+    arc_inner = [(sx * (175.0 + 57.42 * math.cos(math.radians(a))), 12.0 + 57.42 * math.sin(math.radians(a)))
                  for a in reversed(angles_deg) if a >= 4.0]
-    yoke_pts = [(bx - sx * 4.5, -8.0), (bx + sx * 4.5, -8.0), (bx + sx * 4.5, 12.0)] + arc_outer + arc_inner + [(sx * 226.42, 15.99), (sx * 226.42, 9.75), (bx - sx * 4.5, 9.75)]
+    yoke_pts = [(bx - sx * 4.5, -8.0), (bx + sx * 4.5, -8.0), (bx + sx * 4.5, 12.0)] + arc_outer + arc_inner + [(sx * 232.42, 15.99), (sx * 232.42, 9.75), (bx - sx * 4.5, 9.75)]
+    pa_x = sx * (175.0 + 63.0 * math.cos(math.radians(66.0)))
+    pa_y = 12.0 + 63.0 * math.sin(math.radians(66.0))
     with BuildPart() as yoke:
         with BuildSketch(Plane.XY.offset(-272.0)):
             Polygon(*yoke_pts, align=None)
@@ -885,23 +965,27 @@ def build_thigh_blade(sx):
                 with Locations((0.0, bz_y)):
                     Circle(radius=2.2)
             extrude(amount=-sx * 3.5, mode=Mode.SUBTRACT)
-    add_part(yoke.part, f"LW_307_Clevis_Paddle_Yoke_{side}", C_PEARL)
+    yoke_solid = yoke.part
+    for pz in (-277.0, -289.0):
+        hc = Solid.make_cylinder(2.2, 18.0).moved(Location((0.0, 0.0, -9.0))).rotate(Axis.X, -90.0).rotate(Axis.Z, -sx * 24.0).moved(Location((pa_x, pa_y, pz)))
+        yoke_solid = yoke_solid.cut(hc)
+    add_part(yoke_solid, f"LW_307_Clevis_Paddle_Yoke_{side}", C_PEARL)
 
     for j, bz_y in enumerate((-254.0, -264.0), start=1):
-        scr = make_shcs(3.6, 5.5, 6.8, 2.8, 3.0)
+        scr = make_shcs(3.6, 11.5, 6.8, 2.8, 3.0)  # REAL M4×12 (engages 8.0 mm into LW_306 slider!)
         scr = scr.rotate(Axis.Y, sx * 90.0).moved(Location((bx + sx * 8.0, 0.0, bz_y)))
         add_part(scr, f"FST_LW_Yoke_M4_{side}_{j}", C_BOLT)
 
-    # LW_308 PA12-CF30 Enlarged Ergonomic Thigh Paddle (R_in=52.0, H=76.0 mm -> A=124 cm², p_cyc=5.4 kPa, p_pk=8.1 kPa!)
+    # LW_308 PA12-CF30 Enlarged Ergonomic Thigh Paddle (R_in=52.0, H=76.0 mm -> A=124 cm²)
     with BuildPart() as paddle:
         with BuildSketch(Plane.XY.offset(-244.0)):
-            with Locations((sx * 169.0, 12.0)):
+            with Locations((sx * 175.0, 12.0)):
                 Circle(radius=57.4)
                 Circle(radius=52.0, mode=Mode.SUBTRACT)
                 with Locations((0.0, -35.0)):
                     Rectangle(128.0, 70.0, mode=Mode.SUBTRACT)
         extrude(amount=-76.0)  # Z = -244 .. -320
-        for ex in (114.3, 223.7):
+        for ex in (120.3, 229.7):
             with BuildSketch(Plane.XY.offset(-264.0)):
                 with Locations((sx * ex, 12.8)):
                     Rectangle(5.4, 6.0)
@@ -910,30 +994,47 @@ def build_thigh_blade(sx):
                 with Locations((sx * ex, 11.2)):
                     Rectangle(4.0, 2.8)
             extrude(amount=-34.0, mode=Mode.SUBTRACT)
-    add_part(paddle.part, f"LW_308_PA12CF_Thigh_Paddle_{side}", C_PEARL)
+    paddle_solid = paddle.part
+    for pz in (-277.0, -289.0):
+        hc = Solid.make_cylinder(2.2, 24.0).moved(Location((0.0, 0.0, -12.0))).rotate(Axis.X, -90.0).rotate(Axis.Z, -sx * 24.0).moved(Location((pa_x, pa_y, pz)))
+        paddle_solid = paddle_solid.cut(hc)
+    add_part(paddle_solid, f"LW_308_PA12CF_Thigh_Paddle_{side}", C_PEARL)
 
-    pa_x = sx * (169.0 + 63.0 * math.cos(math.radians(66.0)))
-    pa_y = 12.0 + 63.0 * math.sin(math.radians(66.0))
     for j, pz in enumerate((-277.0, -289.0), start=1):
-        scr = make_shcs(3.4, 0.0, 6.4, 2.6, 3.0)
+        scr = make_shcs(3.4, 11.8, 6.4, 2.6, 3.0)  # REAL M4×12 through LW_307+LW_308 -> recessed Nylock!
         scr = scr.rotate(Axis.X, -90.0).rotate(Axis.Z, -sx * 24.0).moved(Location((pa_x, pa_y, pz)))
         add_part(scr, f"FST_LW_Paddle_M4_{side}_{j}", C_BOLT)
+        nx = sx * (175.0 + 51.9 * math.cos(math.radians(66.0)))
+        ny = 12.0 + 51.9 * math.sin(math.radians(66.0))
+        with BuildPart() as pnut:
+            with BuildSketch(Plane.XY):
+                RegularPolygon(3.9, 6)
+                Circle(radius=1.85, mode=Mode.SUBTRACT)
+            extrude(amount=-3.2)
+        pnut_s = pnut.part.rotate(Axis.X, -90.0).rotate(Axis.Z, -sx * 24.0).moved(Location((nx, ny, pz)))
+        add_part(pnut_s, f"FST_LW_Paddle_BackNut_M4_{side}_{j}", C_CHROME)
 
-    # LW_309 ISO 10993 Washable Thigh Cushion (R=47.0..52.0, H=72.0 mm)
+    # LW_309 ISO 10993 Washable Thigh Cushion (R=47.0..52.0, H=72.0 mm, recessed nut clearance pockets!)
     with BuildPart() as tpad:
         with BuildSketch(Plane.XY.offset(-246.0)):
-            with Locations((sx * 169.0, 12.0)):
+            with Locations((sx * 175.0, 12.0)):
                 Circle(radius=52.0)
                 Circle(radius=47.0, mode=Mode.SUBTRACT)
                 with Locations((0.0, -35.0)):
                     Rectangle(128.0, 70.0, mode=Mode.SUBTRACT)
         extrude(amount=-72.0)
-    add_part(tpad.part, f"LW_309_ISO10993_Thigh_Pad_{side}", C_TPU)
+    tpad_s = tpad.part
+    for pz in (-277.0, -289.0):
+        nx = sx * (175.0 + 52.0 * math.cos(math.radians(66.0)))
+        ny = 12.0 + 52.0 * math.sin(math.radians(66.0))
+        hc = Solid.make_cylinder(4.4, 8.0).moved(Location((0.0, 0.0, -4.0))).rotate(Axis.X, -90.0).rotate(Axis.Z, -sx * 24.0).moved(Location((nx, ny, pz)))
+        tpad_s = tpad_s.cut(hc)
+    add_part(tpad_s, f"LW_309_ISO10993_Thigh_Pad_{side}", C_TPU)
 
     # LW_310 32 mm Thigh Wrap Belt Strap
     with BuildPart() as twrap:
         with BuildSketch(Plane.XY.offset(-266.0)):
-            with Locations((sx * 169.0, 12.0)):
+            with Locations((sx * 175.0, 12.0)):
                 Circle(radius=52.0)
                 Circle(radius=48.0, mode=Mode.SUBTRACT)
                 with Locations((0.0, 35.0)):
@@ -943,21 +1044,21 @@ def build_thigh_blade(sx):
 
     for part_nm, is_m in (("A_Male", True), ("B_Female", False)):
         ang_m = math.radians(35.0)
-        bx_m = sx * (169.0 + 52.0 * math.cos(ang_m))
+        bx_m = sx * (175.0 + 52.0 * math.cos(ang_m))
         by_m = 12.0 - 52.0 * math.sin(ang_m)
         mb = make_mag_buckle_part(strap_w=32.0, thickness=5.2, half_len=11.0, is_male=is_m)
         mb = mb.rotate(Axis.Z, -sx * 125.0).moved(Location((bx_m, by_m, -282.0)))
         add_part(mb, f"LW_311{part_nm}_Thigh_MagBuckle_{side}", C_TEAL)
 
     ang_l = math.radians(58.0)
-    bx_l = sx * (169.0 - 52.0 * math.cos(ang_l))
+    bx_l = sx * (175.0 - 52.0 * math.cos(ang_l))
     by_l = 12.0 - 52.0 * math.sin(ang_l)
     tll = make_ladder_lock(strap_w=32.0, thickness=4.6, bar_w=3.8)
     tll = tll.rotate(Axis.Z, sx * 148.0).moved(Location((bx_l, by_l, -282.0)))
     add_part(tll, f"LW_312_Thigh_3Bar_LadderLock_{side}", C_TEAL)
 
     ang_v = math.radians(32.0)
-    bx_v = sx * (169.0 - 52.0 * math.cos(ang_v))
+    bx_v = sx * (175.0 - 52.0 * math.cos(ang_v))
     by_v = 12.0 - 52.0 * math.sin(ang_v)
     with BuildPart() as tvt:
         with Locations((0.0, 1.5, 0.0)):

@@ -45,18 +45,18 @@ with BuildPart() as up_clevis:
             Circle(radius=13.0, mode=Mode.SUBTRACT)
     extrude(amount=10.0)
     with BuildSketch(Plane.YZ.offset(-10.0)):
-        Polygon((-22.0, 392.0), (22.0, 392.0), (17.0, 344.0), (-17.0, 344.0), align=None)
-        Polygon((-10.0, 380.0), (10.0, 380.0), (7.0, 356.0), (-7.0, 356.0), align=None, mode=Mode.SUBTRACT)
+        Polygon((-22.0, 392.0), (22.0, 392.0), (17.0, 352.1), (-17.0, 352.1), align=None)
+        Polygon((-10.0, 380.0), (10.0, 380.0), (7.0, 360.0), (-7.0, 360.0), align=None, mode=Mode.SUBTRACT)
     extrude(amount=10.0)
-    with BuildSketch(Plane.XY.offset(336.0)):
+    with BuildSketch(Plane.XY.offset(328.0)):
         SlotOverall(36.0, 29.0)
         SlotOverall(32.2, 25.2, mode=Mode.SUBTRACT)
-    extrude(amount=16.0)
+    extrude(amount=24.0)
     for k in range(6):
         a = k * 60.0
         with BuildSketch(Plane.YZ.offset(-10.2)):
             with Locations((26.0 * math.cos(math.radians(a)), 400.0 + 26.0 * math.sin(math.radians(a)))):
-                Circle(radius=2.75)
+                Circle(radius=3.3)
         extrude(amount=10.5, mode=Mode.SUBTRACT)
     for a in (90.0, 270.0):
         with BuildSketch(Plane.YZ.offset(-10.2)):
@@ -71,10 +71,10 @@ for k in range(6):
     bz = 400.0 + 26.0 * math.sin(math.radians(a))
     with BuildPart() as b:
         with Locations((-10.05, by, bz)):
-            Cylinder(4.25, 4.8, rotation=(0, -90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
+            Cylinder(5.0, 5.8, rotation=(0, -90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
         with Locations((-10.0, by, bz)):
-            Cylinder(2.45, 9.9, rotation=(0, 90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
-    add_part(b.part, f"FST_S01_Knee_M5_{k+1}", C_BOLT)
+            Cylinder(2.95, 25.0, rotation=(0, 90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
+    add_part(b.part, f"FST_S01_Knee_M6_{k+1}", C_BOLT)
 
 for idx, a in enumerate((90.0, 270.0)):
     dy = 19.0 * math.cos(math.radians(a))
@@ -84,36 +84,34 @@ for idx, a in enumerate((90.0, 270.0)):
             Cylinder(1.98, 9.8, rotation=(0, 90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
     add_part(d.part, f"FST_S04_Knee_Dowel_{idx+1}", C_TI)
 
-# 2. Upper G10/GFRP Galvanic Isolation Sleeve (0.5 mm barrier, ends cleanly below truss neck!)
+# 2. Upper G10/GFRP Galvanic Isolation Sleeve (0.5 mm barrier, 24 mm overlap INSIDE SHK_401 socket!)
 with BuildPart() as gfrp_up:
-    with BuildSketch(Plane.XY.offset(330.1)):
-        SlotOverall(32.05, 25.05)
+    with BuildSketch(Plane.XY.offset(328.0)):
+        SlotOverall(32.1, 25.1)
         SlotOverall(30.6, 23.6, mode=Mode.SUBTRACT)
-    extrude(amount=13.6)
+    extrude(amount=24.0)
 add_part(gfrp_up.part, "SHK_403_GFRP_Galvanic_Sleeve_Upper", C_GFRP)
 
-# 3. Aero-Oval CFRP T700 Outer Strut (32x25 mm, w=3.0 mm, Z=172 .. 329.9)
+# 3. Aero-Oval CFRP T700 Outer Strut (Z=172..352 -> INSERTS 24 mm DEEP into upper clevis socket, ZERO gap!)
 with BuildPart() as cfrp:
     with BuildSketch(Plane.XY.offset(172.0)):
-        SlotOverall(32.0, 25.0)
+        SlotOverall(30.5, 23.5)
         SlotOverall(26.0, 19.0, mode=Mode.SUBTRACT)
-    extrude(amount=157.9)
-    with BuildSketch(Plane.XZ.offset(12.5)):
-        with Locations((0.0, 250.0)):
-            Rectangle(7.0, 120.0)
-    extrude(amount=-1.2, mode=Mode.SUBTRACT)
-    # Detent cross-hole BORED ALONG Y (coronal neutral axis!) so L/R lean has ZERO extreme-fiber notch penalty!
+    extrude(amount=180.0)
     with BuildSketch(Plane.XZ.offset(-18.0)):
         with Locations((0.0, 186.0)):
             Circle(radius=3.15)
     extrude(amount=36.0, mode=Mode.SUBTRACT)
 add_part(cfrp.part, "SHK_404_CFRP_T700_Shank_Tube", C_CFRP)
 
+# External Clip-On Dorsal Cable Conduit Channel (14×12 mm outer -> REAL 10×10 mm harness corridor!)
 with BuildPart() as rcover:
-    with BuildSketch(Plane.XZ.offset(12.4)):
-        with Locations((0.0, 250.0)):
-            Rectangle(6.6, 118.0)
-    extrude(amount=-0.9)
+    with BuildSketch(Plane.XY.offset(196.0)):
+        with Locations((0.0, 17.8)):
+            RectangleRounded(14.0, 12.0, radius=2.0)
+        with Locations((0.0, 17.8)):
+            Rectangle(10.0, 9.2, mode=Mode.SUBTRACT)
+    extrude(amount=122.0)
 add_part(rcover.part, "SHK_410_Cable_Raceway_Cover", C_WHITE)
 
 # 4. Lower G10/GFRP Galvanic Isolation Sleeve (drilled along Y for Ø6 detent pin)
@@ -156,8 +154,15 @@ for idx, bz in enumerate((177.5, 189.0)):
         with Locations((24.5, -6.6, bz)):
             Cylinder(4.25, 4.6, rotation=(-90, 0, 0), align=(Align.CENTER, Align.CENTER, Align.MAX))
         with Locations((24.5, -6.4, bz)):
-            Cylinder(2.45, 12.8, rotation=(-90, 0, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
+            Cylinder(2.45, 18.0, rotation=(-90, 0, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
     add_part(pb.part, f"FST_S02_M5_Pinch_{idx+1}", C_BOLT)
+    with BuildPart() as ny:
+        with BuildSketch(Plane.XZ.offset(-6.6)):
+            with Locations((24.5, bz)):
+                RegularPolygon(4.6, 6)
+                Circle(radius=2.55, mode=Mode.SUBTRACT)
+        extrude(amount=-5.0)
+    add_part(ny.part, f"FST_S07_M5_Nylock_{idx+1}", C_TI)
 
 # Ø6 mm 17-4PH Quick-Release Detent Pin aligned along Y (coronal neutral axis! knob on posterior -Y)
 with BuildPart() as qpin:
@@ -173,13 +178,12 @@ with BuildPart() as cam:
     extrude(amount=4.6)
 add_part(cam.part, "SHK_406_Cam_Lock_Lever", C_ORANGE)
 
-# 6. Keyed Ti-6Al-4V Grade 5 Inner Telescoping Slider (3.5 mm wall, 12x Ø6.05 holes ALONG Y = coronal neutral axis!)
-#    Dual-axis verified: Sagittal 10^7 SF_fat=1.97 / Coronal 10^7 SF_fat=3.22 (was 0.93 FAIL when holes were on X!)
+# 6. Keyed Ti-6Al-4V Grade 5 Inner Slider (3.5 mm wall, Z=30.2..278 -> INSERTS 24 mm DEEP into lower socket, clears R=30 boss!)
 with BuildPart() as slider:
-    with BuildSketch(Plane.XY.offset(48.0)):
+    with BuildSketch(Plane.XY.offset(30.2)):
         SlotOverall(25.4, 18.4)
         SlotOverall(18.4, 11.4, mode=Mode.SUBTRACT)
-    extrude(amount=230.0)
+    extrude(amount=247.8)
     for k in range(12):
         dz = 126.0 + k * 10.0
         with BuildSketch(Plane.XZ.offset(-15.0)):
@@ -235,15 +239,15 @@ with BuildPart() as scfsr:
         Box(1.4, 20.0, 28.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
 add_part(scfsr.part, "SHK_411_Cuff_FSR_Buckle_Sensor", C_TEAL)
 
-# 8. Lower CNC Al 7075 Ankle Stirrup Clevis Yoke (PCD 42 mm + 6x M4 + 2x Ø3 dowels)
+# 8. Lower CNC Al 7075 Ankle Stirrup Clevis Yoke (PCD 42 mm, 24 mm deep slider socket + 6x M4 + 2x Ø3 dowels)
 with BuildPart() as low_clevis:
-    with BuildSketch(Plane.XY.offset(32.0)):
+    with BuildSketch(Plane.XY.offset(30.2)):
         SlotOverall(32.0, 25.0)
         SlotOverall(25.6, 18.6, mode=Mode.SUBTRACT)
-    extrude(amount=16.0)
+    extrude(amount=24.0)
     with BuildSketch(Plane.YZ.offset(-10.0)):
-        Polygon((-18.0, 40.0), (18.0, 40.0), (26.0, 12.0), (-26.0, 12.0), align=None)
-        Polygon((-9.0, 32.0), (9.0, 32.0), (12.0, 18.0), (-12.0, 18.0), align=None, mode=Mode.SUBTRACT)
+        Polygon((-18.0, 30.1), (18.0, 30.1), (26.0, 12.0), (-26.0, 12.0), align=None)
+        Polygon((-9.0, 26.0), (9.0, 26.0), (12.0, 16.0), (-12.0, 16.0), align=None, mode=Mode.SUBTRACT)
     extrude(amount=10.0)
     with BuildSketch(Plane.YZ.offset(-10.0)):
         with Locations((0.0, 0.0)):
@@ -271,7 +275,7 @@ for k in range(6):
         with Locations((-10.05, by, bz)):
             Cylinder(3.5, 3.8, rotation=(0, -90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
         with Locations((-10.0, by, bz)):
-            Cylinder(1.95, 9.9, rotation=(0, 90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
+            Cylinder(1.95, 16.0, rotation=(0, 90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
     add_part(ab.part, f"FST_S05_Ankle_M4_{k+1}", C_BOLT)
 
 for idx, a in enumerate((90.0, 270.0)):

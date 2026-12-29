@@ -43,8 +43,8 @@
       "length_m": 0.18,
       "crosses_moving_joint": false,
       "shielded": false,
-      "connector_a": "XT30-M",
-      "connector_b": "XT30-F",
+      "connector_a": "XT30PW-M",
+      "connector_b": "Phoenix-MKDS3-2P",
       "min_awg_floor": 16,
       "sizing": {
         "awg": 16,
@@ -69,7 +69,7 @@
       "length_m": 0.22,
       "crosses_moving_joint": true,
       "shielded": false,
-      "connector_a": "MicroFit-3P",
+      "connector_a": "Phoenix-MKDS1.5-3P",
       "connector_b": "Solder-Pad",
       "min_awg_floor": 16,
       "sizing": {
@@ -95,7 +95,7 @@
       "length_m": 0.22,
       "crosses_moving_joint": true,
       "shielded": false,
-      "connector_a": "MicroFit-3P",
+      "connector_a": "Phoenix-MKDS1.5-3P",
       "connector_b": "Solder-Pad",
       "min_awg_floor": 16,
       "sizing": {

@@ -133,12 +133,12 @@ for sx in (-1, 1):
                 Rectangle(18.4, 102.0, mode=Mode.SUBTRACT)
         extrude(amount=16.4)
     add_part(col.part, f"PEL_106_Split_Collar_{side}", C_TEAL)
-    # Cam-lock handle mounted cleanly above top collar jaw (Z=60.2..67.0)
+    # Cam-lock handle mounted cleanly above top collar jaw (Z=60.2..68.5, clear of PEL_125B tiebar X=±132..141!)
     with BuildPart() as wcam:
         with BuildSketch(Plane.XZ.offset(38.0)):
             Polygon(
-                (sx * 116.0, 60.2), (sx * 144.0, 63.5),
-                (sx * 142.0, 68.5), (sx * 116.0, 64.5),
+                (sx * 106.0, 60.2), (sx * 129.0, 63.5),
+                (sx * 127.0, 68.5), (sx * 106.0, 64.5),
                 align=None
             )
         extrude(amount=10.2)
@@ -168,20 +168,22 @@ for sx in (-1, 1):
                 with Locations((oy_slot, 0.0)):
                     RectangleRounded(26.0, 20.0, radius=6.0, mode=Mode.SUBTRACT)
         extrude(amount=sx * 16.0)
-        # 6x M5 clearance holes on PCD 68 mm matching PEL_103 flange
+        # 6x M6 clearance holes on PCD 68 mm matching PEL_103 flange (MAT-01 unified!)
         for k in range(6):
             a = k * 60.0
             with BuildSketch(Plane.YZ.offset(sx * 167.8)):
                 with Locations((y_hip + 34.0 * math.cos(math.radians(a)), 34.0 * math.sin(math.radians(a)))):
-                    Circle(radius=2.75)
+                    Circle(radius=3.3)
             extrude(amount=sx * 16.6, mode=Mode.SUBTRACT)
     add_part(carch.part, f"PEL_102B_Forward_Hip_CArch_{side}", C_ALU)
 
-    # 2x M6 Gr 12.9 Elbow Coupling Bolts tying PEL_102 rear face -> PEL_102B C-Arch
+    # 2x M6×25 Gr 12.9 Geomet Elbow Coupling Bolts tying PEL_102 rear face -> PEL_102B C-Arch
     for bi, bz_e in enumerate((-18.0, 18.0), 1):
         with BuildPart() as eb:
             with Locations((sx * 176.0, -52.8, bz_e)):
                 Cylinder(5.0, 6.0, rotation=(90, 0, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
+            with Locations((sx * 176.0, -52.8, bz_e)):
+                Cylinder(2.95, 25.0, rotation=(-90, 0, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
         add_part(eb.part, f"FST_P16_CArch_Elbow_M6_{side}_{bi}", C_BOLT)
 
     # Hip Actuator Mounting Flange coaxial with Greater Trochanter (Y=+116.6 mm, X=sx*184.1 mm)
@@ -191,12 +193,17 @@ for sx in (-1, 1):
                 Circle(radius=43.0)
                 Circle(radius=16.0, mode=Mode.SUBTRACT)
         extrude(amount=sx * 10.0)
-        # 6x M5 clearance holes PCD 68 mm
+        # 6x M6 clearance holes PCD 68 mm (MAT-01 unified!) + 2x Ø4 dowel holes
         for k in range(6):
             a = k * 60.0
             with BuildSketch(Plane.YZ.offset(sx * 183.9)):
                 with Locations((y_hip + 34.0 * math.cos(math.radians(a)), 34.0 * math.sin(math.radians(a)))):
-                    Circle(radius=2.75)
+                    Circle(radius=3.3)
+            extrude(amount=sx * 10.6, mode=Mode.SUBTRACT)
+        for a in (90.0, 270.0):
+            with BuildSketch(Plane.YZ.offset(sx * 183.9)):
+                with Locations((y_hip + 26.0 * math.cos(math.radians(a)), 26.0 * math.sin(math.radians(a)))):
+                    Circle(radius=2.05)
             extrude(amount=sx * 10.6, mode=Mode.SUBTRACT)
     add_part(hfl.part, f"PEL_103_Hip_Flange_PCD68_{side}", C_ALU_DARK)
 
@@ -223,55 +230,76 @@ for sx in (-1, 1):
         bz = 34.0 * math.sin(math.radians(a))
         with BuildPart() as hb:
             with Locations((sx * 194.2, by, bz)):
-                Cylinder(4.25, 4.8, rotation=(0, sx * 90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
-        add_part(hb.part, f"FST_P01_Hip_M5_{side}_{k+1}", C_BOLT)
+                Cylinder(5.0, 5.8, rotation=(0, sx * 90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
+            with Locations((sx * 194.2, by, bz)):
+                Cylinder(2.95, 25.0, rotation=(0, -sx * 90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
+        add_part(hb.part, f"FST_P01_Hip_M6_{side}_{k+1}", C_BOLT)
 
-# 4. Internal Electronics: PelvicHub-8L PCB (136 x 96 mm real KiCad 10 envelope, Y=-55..-57.2) + 6x Standoffs + 48V 15S4P Pack
+# 4. Internal Electronics:
+#    - Enlarged Quick-Swap 48V 15S4P Cassette (138×214×94 mm) + Exo-BMS-Charger-4L (124×76 mm)
+#    - PelvicHub-8L PCB (136×96 mm) on 4× M3 standoffs (126×86 mm exact KiCad pitch!) BEHIND arm sweep (Y=-58..-60.2)
+#    - 48V Busbar Power Distribution Block (dual 30A Midi fuses)
 with BuildPart() as bat:
-    with BuildSketch(Plane.XZ.offset(54.0)):
-        with Locations((-68.0, 0.0)):
-            RectangleRounded(126.0, 198.0, radius=10.0)
-    extrude(amount=76.0)
+    with BuildSketch(Plane.XZ.offset(56.0)):
+        with Locations((-66.0, 0.0)):
+            RectangleRounded(128.0, 196.0, radius=10.0)
+    extrude(amount=62.0)  # X=-130..-2, Y=-56..-118, Z=-98..+98 (clears TieBars, BMS, Baffle & Shell!)
 add_part(bat.part, "PEL_115_Battery_48V_15S4P_Cassette", C_BAT)
 
-# Ergonomic top grab handle on battery cassette (clears Z=99.0 battery top & Z=111.0 inner ceiling)
+# PEL_114B Exo-BMS-Charger-4L PCB (124×76×1.6 mm real KiCad 10 envelope) mounted cleanly behind cassette (Y=-120..-121.6)!
+with BuildPart() as bms15:
+    with BuildSketch(Plane.XZ.offset(120.0)):
+        with Locations((-66.0, 48.0)):
+            Rectangle(124.0, 76.0)
+    extrude(amount=1.6)
+add_part(bms15.part, "PEL_114B_Exo_BMS_Charger_4L_PCB", C_PCB)
+
+# PEL_114C 48V Busbar Power Distribution Block (clears battery X<=-2, PCB Z>=-48, shell floor Z>=-111)
+with BuildPart() as pdb48:
+    with Locations((32.0, -82.0, -72.0)):
+        Box(42.0, 18.0, 26.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
+add_part(pdb48.part, "PEL_114C_48V_Busbar_PDB", C_BRASS)
+
+# Ergonomic top grab handle on battery cassette (Z=98.5..105.5, clears shell ceiling Z=111!)
 with BuildPart() as handle:
-    with BuildSketch(Plane.XY.offset(99.5)):
-        with Locations((-68.0, -92.0)):
+    with BuildSketch(Plane.XY.offset(98.5)):
+        with Locations((-66.0, -88.0)):
             RectangleRounded(64.0, 14.0, radius=4.0)
             RectangleRounded(48.0, 7.0, radius=2.0, mode=Mode.SUBTRACT)
-    extrude(amount=9.0)
+    extrude(amount=7.0)
 add_part(handle.part, "PEL_115_Battery_Grab_Handle", C_TEAL)
 
+# PEL_114 PelvicHub-8L PCB (136×96 mm) centered at X=+72, Y=-58..-60.2 (CLEAR of PEL_102 width-arm sweep Y=-36.6..-52.6!)
 with BuildPart() as pcb:
-    with BuildSketch(Plane.XZ.offset(55.0)):
-        with Locations((68.0, 0.0)):
+    with BuildSketch(Plane.XZ.offset(58.0)):
+        with Locations((72.0, 0.0)):
             Rectangle(136.0, 96.0)
     extrude(amount=2.2)
 add_part(pcb.part, "PEL_114_PelvicHub_8L_PCB", C_PCB)
 
-# Major IC / USB-C / microSD / TMP1075 / nRF54L15 blocks on PelvicHub-8L (Y=-57.3..-60.3)
+# Major IC / USB-C / microSD / TMP1075 / MDBT50Q (nRF52840) blocks — USB-C & microSD aligned at Y=-61.7, Z=0 (+X edge X=+138)!
 for nm, ox, oz, sx_b, sz_b, col in [
-    ("STM32H743", 52.0, 16.0, 22.0, 22.0, C_BOLT),
-    ("nRF54L15_Shield", 92.0, 26.0, 14.0, 18.0, C_STEEL),
-    ("PMIC_Buck", 44.0, -24.0, 26.0, 20.0, C_BOLT),
-    ("EtherCAT_LAN", 86.0, -22.0, 18.0, 18.0, C_BOLT),
-    ("USB_C_USB4105", 130.0, 12.0, 9.0, 9.0, C_STEEL),
-    ("microSD_DM3AT", 128.0, -6.0, 15.0, 16.0, C_STEEL),
-    ("TMP1075_Hub", 68.0, 24.0, 5.0, 5.0, C_CHARCOAL),
+    ("STM32H743", 56.0, 16.0, 22.0, 22.0, C_BOLT),
+    ("MDBT50Q_nRF52840", 96.0, 26.0, 15.5, 10.5, C_STEEL),
+    ("PMIC_Buck", 48.0, -24.0, 26.0, 20.0, C_BOLT),
+    ("EtherCAT_LAN", 90.0, -22.0, 18.0, 18.0, C_BOLT),
+    ("USB_C_USB4105", 135.5, 12.0, 9.0, 9.0, C_STEEL),
+    ("microSD_DM3AT", 132.5, -6.0, 15.0, 16.0, C_STEEL),
+    ("TMP1075_Hub", 72.0, 24.0, 5.0, 5.0, C_CHARCOAL),
 ]:
     with BuildPart() as chip:
-        with Locations((ox, -57.3 - 1.5, oz)):
+        with Locations((ox, -60.3 - 1.5, oz)):
             Box(sx_b, 3.0, sz_b, align=(Align.CENTER, Align.CENTER, Align.CENTER))
     add_part(chip.part, f"PEL_114_{nm}", col)
 
-# 6x Brass Standoffs connecting PelvicHub-8L (Y=-54.9) cleanly to spine (Y=-12.0), clear of arm_R (X>=76)!
-for ox in (14.0, 42.0, 70.0):
-    for oz in (-32.0, 32.0):
+# 4× M3 Brass Standoffs at EXACT KiCad PelvicHub-8L hole pitch (126×86 mm: X=9, 135; Z=±43 mm)
+# Cleanly behind PEL_102 width-arm sweep (Y=-36.6..-52.6)!
+for ox in (9.0, 135.0):
+    for oz in (-43.0, 43.0):
         with BuildPart() as so:
-            with Locations((ox, -33.5, oz)):
-                Cylinder(2.5, 42.6, rotation=(90, 0, 0), align=(Align.CENTER, Align.CENTER, Align.CENTER))
-        add_part(so.part, f"FST_P10_Standoff_{int(ox)}_{int(oz)}", C_BRASS)
+            with Locations((ox, -55.4, oz)):
+                Cylinder(2.5, 4.9, rotation=(90, 0, 0), align=(Align.CENTER, Align.CENTER, Align.CENTER))
+        add_part(so.part, f"FST_P10_Standoff_M3_{int(ox)}_{int(oz)}", C_BRASS)
 
 # 5. Contoured Lumbar Inner Shell + ISO 10993 Pad + Dual TMP117 Skin-Temp Probes (IEC 60601-1 39.5/41.0°C!)
 with BuildPart() as lumbar:
@@ -315,11 +343,16 @@ with BuildPart() as rear_shell:
             with Locations((-44.6, 0.0)):
                 RectangleRounded(24.0, 136.0, radius=4.0)
         extrude(amount=sx * 8.0, mode=Mode.SUBTRACT)
-    # Tool-free Quick-Access Side Service Bay for USB-C + microSD (+X side, rear of arm slot -> Y=-94, Z=2)
+    # Tool-free Quick-Access Side Service Bay for USB-C + microSD (+X side, ALIGNED at Y=-66.0, Z=2, clear of PEL_102!)
     with BuildSketch(Plane.YZ.offset(144.0)):
-        with Locations((-94.0, 2.0)):
-            RectangleRounded(30.0, 52.0, radius=4.0)
+        with Locations((-66.0, 2.0)):
+            RectangleRounded(26.0, 46.0, radius=4.0)
     extrude(amount=9.0, mode=Mode.SUBTRACT)
+    # Real Quick-Swap Battery Bay Hatch opening on rear wall (-X bay)
+    with BuildSketch(Plane.XZ.offset(139.0)):
+        with Locations((-68.0, 0.0)):
+            RectangleRounded(112.0, 168.0, radius=10.0)
+    extrude(amount=6.0, mode=Mode.SUBTRACT)
     # Dual-zone chimney intake/exhaust cooling louvers over PelvicHub-8L (X=+56) & Battery/Regen (X=-56)
     with BuildSketch(Plane.XZ.offset(134.0)):
         RectangleRounded(300.0, 230.0, radius=28.0)
@@ -359,20 +392,28 @@ with BuildPart() as rear_shell:
         extrude(amount=3.5, mode=Mode.SUBTRACT)
 add_part(rear_shell.part, "PEL_108_PCABS_White_Backpack_Shell", C_WHITE)
 
-# PEL_119 TPU 95A Captive IP54 Quick-Access Door (USB-C + microSD service bay, tool-free swap!)
+# PEL_108B Tool-Free Quick-Swap Battery Bay Hatch Door (closes rear bay opening cleanly!)
+with BuildPart() as bat_hatch:
+    with BuildSketch(Plane.XZ.offset(142.2)):
+        with Locations((-68.0, 0.0)):
+            RectangleRounded(116.0, 172.0, radius=11.0)
+    extrude(amount=3.2)
+add_part(bat_hatch.part, "PEL_108B_Battery_QuickSwap_Hatch", C_WHITE)
+
+# PEL_119 TPU 95A Captive IP54 Quick-Access Door (external to X=150 shell wall, aligned at Y=-66.0, Z=2!)
 with BuildPart() as io_door:
-    with BuildSketch(Plane.YZ.offset(147.8)):
-        with Locations((-94.0, 2.0)):
-            RectangleRounded(33.0, 55.0, radius=5.0)
-    extrude(amount=3.4)
+    with BuildSketch(Plane.YZ.offset(150.2)):
+        with Locations((-66.0, 2.0)):
+            RectangleRounded(24.0, 44.0, radius=5.0)
+    extrude(amount=3.2)
 add_part(io_door.part, "PEL_119_IP54_USBC_microSD_Door", C_TPU)
 
-# PEL_120 Recessed 58.4V 2xMOPP Charge Dock Bezel & Dust Cap (-X side)
+# PEL_120 Recessed 58.4V 2xMOPP Charge Dock Bezel & Dust Cap (-X side, external to X=-150 shell wall!)
 with BuildPart() as chg_bz:
-    with BuildSketch(Plane.YZ.offset(-147.8)):
+    with BuildSketch(Plane.YZ.offset(-150.2)):
         with Locations((-94.0, 2.0)):
             RectangleRounded(27.0, 35.0, radius=5.0)
-    extrude(amount=-3.4)
+    extrude(amount=-3.2)
 add_part(chg_bz.part, "PEL_120_Charge_Dock_58V_Port", C_YELLOW)
 
 # BLE 6.0 RF-Transparent Top Window + Cyan LED Status Light Bar
@@ -385,8 +426,8 @@ add_part(rf_win.part, "PEL_110_BLE6_RF_Window", C_RFWIN)
 
 with BuildPart() as led_bar:
     with BuildSketch(Plane.XZ.offset(142.1)):
-        with Locations((0.0, 56.0)):
-            SlotCenterToCenter(98.0, 7.0)
+        with Locations((56.0, 56.0)):
+            SlotCenterToCenter(60.0, 7.0)
     extrude(amount=1.8)
 add_part(led_bar.part, "PEL_111_Cyan_LED_Status_Bar", C_CYAN)
 
@@ -398,12 +439,14 @@ with BuildPart() as p_oring:
     extrude(amount=1.2)
 add_part(p_oring.part, "PEL_112_Perimeter_EPDM_ORing", C_EPDM)
 
-# 8x M3 A4-80 SHCS Shell Perimeter Fasteners + 8x Brass Heat-Set Inserts
+# 8x M3×12 A4-80 SHCS Shell Perimeter Fasteners + 8x Brass Heat-Set Inserts (exact 1:1 w/ eBOM!)
 bolt_coords = [(-132, -96), (-44, -96), (44, -96), (132, -96), (-132, 96), (-44, 96), (44, 96), (132, 96)]
 for idx, (bx, bz) in enumerate(bolt_coords):
     with BuildPart() as sh:
         with Locations((bx, -142.15, bz)):
             Cylinder(2.75, 2.6, rotation=(90, 0, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
+        with Locations((bx, -142.15, bz)):
+            Cylinder(1.45, 12.0, rotation=(-90, 0, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
     add_part(sh.part, f"FST_P08_M3_Shell_{idx+1}", C_BOLT)
     with BuildPart() as hi:
         with BuildSketch(Plane.XZ.offset(134.1)):
@@ -463,9 +506,9 @@ for sx in (-1, 1):
             with Locations((hx, -152.8, sz_e)):
                 Box(12.0, 21.0, 12.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
         add_part(hbrk.part, f"PEL_125_Grab_Bracket_{side}_{zi}", C_ALU)
-        # Internal Ti-6Al-4V tie-bar directly linking bracket -> PEL_101 spine (X=±136.5, Z=±73.5 clear of cam lever Z<=68.5 & battery X=-131!)
+        # Internal Ti-6Al-4V tie-bar COAXIAL at Z=±60.0 directly linking bracket -> PEL_101 spine!
         with BuildPart() as htie:
-            with Locations((sx * 136.5, -73.0, math.copysign(73.5, sz_e))):
+            with Locations((sx * 136.5, -73.0, sz_e)):
                 Box(9.0, 121.6, 8.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
         add_part(htie.part, f"PEL_125B_Internal_TieBar_{side}_{zi}", C_STEEL)
     # Ergonomic vertical TPU-overmolded Ti-6Al-4V grip bar (Ø22 mm, Z=-66..+66 mm)

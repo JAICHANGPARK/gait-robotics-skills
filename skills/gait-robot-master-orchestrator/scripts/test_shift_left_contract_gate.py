@@ -16,11 +16,11 @@ import shift_left_contract_gate as sl  # noqa: E402
 
 
 class TestShiftLeftContractGate(unittest.TestCase):
-    def test_live_repo_all_10_gates_pass_fast(self) -> None:
+    def test_live_repo_all_12_gates_pass_fast(self) -> None:
         res = sl.run_shift_left_gate(REPO_ROOT)
         self.assertTrue(res["passed"], f"Shift-left gate failed: {res['failed_gates']} -> {res['gates']}")
-        self.assertEqual(res["gates_passed"], 10)
-        self.assertEqual(res["gates_total"], 10)
+        self.assertEqual(res["gates_passed"], 12)
+        self.assertEqual(res["gates_total"], 12)
         self.assertLess(res["elapsed_ms"], 10000.0)
 
     def test_sl3_catches_pad_inside_2xmopp_keepout(self) -> None:
@@ -91,7 +91,7 @@ class TestShiftLeftContractGate(unittest.TestCase):
             )
             bom_p = root / "skills/gait-robot-design-blender/scripts/mechanical_assembly_bom_cad.py"
             bom_p.parent.mkdir(parents=True)
-            bom_p.write_text("23.0:1 QDD-225B PEL-127 PEL-128 PEL-129 M6×18 Gr 12.9\n", encoding="utf-8")
+            bom_p.write_text("23.0:1 QDD-225B PEL-127 PEL-128 PEL-129 M6×25 Gr 12.9\n", encoding="utf-8")
             man_p = root / "samples/exo-12dof-sci-rehab/hardware/print_3dp_all_parts/PRINT_3DP_MANIFEST.json"
             man_p.parent.mkdir(parents=True)
             man_p.write_text('{"exported_stl_files": 1, "watertight_count": 1, "fits_250mm_count": 1, "parts": []}', encoding="utf-8")
@@ -156,6 +156,56 @@ class TestShiftLeftContractGate(unittest.TestCase):
             "    return math.sqrt(4.0) if x is None else float(x)\n"
         )
         self.assertEqual(sl.scan_python_ast_hygiene(clean_src, "clean.py"), [])
+
+    def test_sl11_catches_phantom_connectors_cross_contam_and_collisions(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            # Minimal GaitLite eBOM contaminated with EXO PN
+            gw_ebom = root / "samples/gaitlite-w1-daily-wearable/release_dossier/stages/B_mech_ebom/master_assembly_ebom.json"
+            gw_ebom.parent.mkdir(parents=True)
+            gw_ebom.write_text(
+                '{"all_checks_ok": true, "profile": "gaitlite_w1", "ebom": [{"pn": "PEL-101"}]}',
+                encoding="utf-8",
+            )
+            # Audit with colliding pair
+            exo_aud = root / "samples/exo-12dof-sci-rehab/hardware/brep_assemblies/exo12dof_full_assembly_audit.json"
+            exo_aud.parent.mkdir(parents=True)
+            exo_aud.write_text(
+                '{"colliding_pair_count": 2, "all_12_dofs_present": true}',
+                encoding="utf-8",
+            )
+            # Wire harness cutlist with phantom XT90 & MegaFit
+            cut = root / "samples/exo-12dof-sci-rehab/release_dossier/stages/C_electrical_harness/wire_harness_cutlist.csv"
+            cut.parent.mkdir(parents=True)
+            cut.write_text("W1,BAT,HUB,power,2,10,0.3,0.35,0.2,40,30,False,XT90-M,MegaFit-2P\n", encoding="utf-8")
+
+            res = sl._check_sl11_part_module_full_assembly_parity(root)
+            self.assertFalse(res["passed"])
+            joined = "\n".join(res["errors"])
+            self.assertIn("PEL-101", joined)
+            self.assertIn("colliding_pair_count=2", joined)
+            self.assertIn("XT90", joined)
+            self.assertIn("MegaFit", joined)
+
+    def test_sl12_catches_short_engagement_black_ox_and_plastic_nordlock(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            exo_ebom = root / "samples/exo-12dof-sci-rehab/release_dossier/stages/B_mech_ebom/master_assembly_ebom.json"
+            exo_ebom.parent.mkdir(parents=True)
+            exo_ebom.write_text(
+                '{"fastener_audit": ['
+                '{"joint_id": "J-TEST-SHORT", "size": "M6", "substrate": "Al 7075-T651", "bolt_length_mm": 18.0, "clamp_stack_mm": 10.0, "washer_thickness_mm": 2.2, "effective_engagement_mm": 5.8, "retention": "Dry Nord-Lock X6", "ok": false},'
+                '{"joint_id": "J-TEST-CUFF", "size": "M4", "substrate": "DIN 985 Nylock (PA12-CF)", "bolt_length_mm": 14.0, "clamp_stack_mm": 7.5, "washer_thickness_mm": 1.6, "effective_engagement_mm": 4.9, "retention": "Nord-Lock X4", "ok": true}'
+                '], "parts": [{"part_no": "FST-BAD", "name": "M6x18", "material_or_std": "ISO 4762 Gr 12.9 Black Ox"}]}',
+                encoding="utf-8",
+            )
+            res = sl._check_sl12_fastener_stackup_and_hardware_parity(root)
+            self.assertFalse(res["passed"])
+            joined = "\n".join(res["errors"])
+            self.assertIn("short engagement", joined)
+            self.assertIn("Nord-Lock forbidden on plastic cuff", joined)
+            self.assertIn("DIN 9021", joined)
+            self.assertIn("Black Ox forbidden", joined)
 
 
 if __name__ == "__main__":

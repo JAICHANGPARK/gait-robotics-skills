@@ -1,0 +1,387 @@
+{
+  "schema": "exo12dof_full_assembly_audit_v1",
+  "total_subassemblies": 25,
+  "actuated_dof_count": 12,
+  "actuated_dofs": [
+    "Hip_Abd_L",
+    "Hip_Yaw_L",
+    "Hip_Flex_L",
+    "Knee_Flex_L",
+    "Ankle_DF_L",
+    "Ankle_InvEv_L",
+    "Hip_Abd_R",
+    "Hip_Yaw_R",
+    "Hip_Flex_R",
+    "Knee_Flex_R",
+    "Ankle_DF_R",
+    "Ankle_InvEv_R"
+  ],
+  "gimbal_bracket_count": 6,
+  "midline_lr_clearance_mm": 242.6,
+  "colliding_pair_count": 0,
+  "colliding_pairs": [],
+  "all_12_dofs_present": true,
+  "mating_interfaces_covered": [
+    "MAT-01",
+    "MAT-02",
+    "MAT-03",
+    "MAT-04",
+    "MAT-05",
+    "MAT-06",
+    "MAT-07",
+    "MAT-08",
+    "MAT-09"
+  ],
+  "subassemblies": [
+    {
+      "name": "MOD_ASM100_Pelvis",
+      "module_group": "ASM-100",
+      "bbox_min": [
+        -200.0,
+        -188.5,
+        -115.0
+      ],
+      "bbox_max": [
+        200.0,
+        159.6,
+        149.4
+      ]
+    },
+    {
+      "name": "DOF_HipAbd_ASM200A_L",
+      "module_group": "ASM-200A",
+      "bbox_min": [
+        -279.4,
+        47.1,
+        10.6
+      ],
+      "bbox_max": [
+        -156.6,
+        145.7,
+        143.8
+      ]
+    },
+    {
+      "name": "GMB_271_HipAbd_Yaw_L",
+      "module_group": "GIMBAL",
+      "bbox_min": [
+        -218.0,
+        97.6,
+        60.0
+      ],
+      "bbox_max": [
+        -164.0,
+        135.6,
+        122.0
+      ]
+    },
+    {
+      "name": "DOF_HipYaw_ASM200B_L",
+      "module_group": "ASM-200B",
+      "bbox_min": [
+        -306.0,
+        62.6,
+        27.2
+      ],
+      "bbox_max": [
+        -198.0,
+        170.6,
+        84.5
+      ]
+    },
+    {
+      "name": "GMB_272_HipYaw_Flex_L",
+      "module_group": "GIMBAL",
+      "bbox_min": [
+        -252.0,
+        97.6,
+        -30.0
+      ],
+      "bbox_max": [
+        -204.0,
+        135.6,
+        28.0
+      ]
+    },
+    {
+      "name": "DOF_HipFlex_ASM200A_L",
+      "module_group": "ASM-200A",
+      "bbox_min": [
+        -321.1,
+        44.8,
+        -61.4
+      ],
+      "bbox_max": [
+        -222.5,
+        178.0,
+        61.4
+      ]
+    },
+    {
+      "name": "MOD_ASM300_Thigh_L",
+      "module_group": "ASM-300",
+      "bbox_min": [
+        -477.2,
+        48.6,
+        -463.0
+      ],
+      "bbox_max": [
+        -272.9,
+        159.6,
+        34.0
+      ]
+    },
+    {
+      "name": "DOF_KneeFlex_ASM200A_L",
+      "module_group": "ASM-200A",
+      "bbox_min": [
+        -321.1,
+        44.8,
+        -481.4
+      ],
+      "bbox_max": [
+        -222.5,
+        178.0,
+        -358.6
+      ]
+    },
+    {
+      "name": "MOD_ASM400_Shank_L",
+      "module_group": "ASM-400",
+      "bbox_min": [
+        -441.7,
+        65.1,
+        -850.0
+      ],
+      "bbox_max": [
+        -274.9,
+        149.6,
+        -387.0
+      ]
+    },
+    {
+      "name": "DOF_AnkleDF_ASM200B_L",
+      "module_group": "ASM-200B",
+      "bbox_min": [
+        -298.6,
+        62.6,
+        -874.0
+      ],
+      "bbox_max": [
+        -241.2,
+        170.6,
+        -766.0
+      ]
+    },
+    {
+      "name": "GMB_273_AnkleDF_InvEv_L",
+      "module_group": "GIMBAL",
+      "bbox_min": [
+        -230.0,
+        64.6,
+        -825.0
+      ],
+      "bbox_max": [
+        -181.0,
+        96.6,
+        -776.0
+      ]
+    },
+    {
+      "name": "DOF_AnkleInvEv_ASM200B_L",
+      "module_group": "ASM-200B",
+      "bbox_min": [
+        -274.0,
+        53.8,
+        -874.0
+      ],
+      "bbox_max": [
+        -166.0,
+        111.1,
+        -766.0
+      ]
+    },
+    {
+      "name": "MOD_ASM500_Foot_L",
+      "module_group": "ASM-500",
+      "bbox_min": [
+        -247.6,
+        -0.4,
+        -900.0
+      ],
+      "bbox_max": [
+        -111.8,
+        326.7,
+        -791.0
+      ]
+    },
+    {
+      "name": "DOF_HipAbd_ASM200A_R",
+      "module_group": "ASM-200A",
+      "bbox_min": [
+        156.6,
+        47.1,
+        10.6
+      ],
+      "bbox_max": [
+        279.4,
+        145.7,
+        143.8
+      ]
+    },
+    {
+      "name": "GMB_271_HipAbd_Yaw_R",
+      "module_group": "GIMBAL",
+      "bbox_min": [
+        218.0,
+        97.6,
+        60.0
+      ],
+      "bbox_max": [
+        272.0,
+        135.6,
+        122.0
+      ]
+    },
+    {
+      "name": "DOF_HipYaw_ASM200B_R",
+      "module_group": "ASM-200B",
+      "bbox_min": [
+        198.0,
+        62.6,
+        27.2
+      ],
+      "bbox_max": [
+        306.0,
+        170.6,
+        84.5
+      ]
+    },
+    {
+      "name": "GMB_272_HipYaw_Flex_R",
+      "module_group": "GIMBAL",
+      "bbox_min": [
+        252.0,
+        97.6,
+        -30.0
+      ],
+      "bbox_max": [
+        300.0,
+        135.6,
+        28.0
+      ]
+    },
+    {
+      "name": "DOF_HipFlex_ASM200A_R",
+      "module_group": "ASM-200A",
+      "bbox_min": [
+        222.6,
+        44.8,
+        -61.4
+      ],
+      "bbox_max": [
+        321.1,
+        178.0,
+        61.4
+      ]
+    },
+    {
+      "name": "MOD_ASM300_Thigh_R",
+      "module_group": "ASM-300",
+      "bbox_min": [
+        130.8,
+        48.6,
+        -463.0
+      ],
+      "bbox_max": [
+        335.1,
+        159.6,
+        34.0
+      ]
+    },
+    {
+      "name": "DOF_KneeFlex_ASM200A_R",
+      "module_group": "ASM-200A",
+      "bbox_min": [
+        222.6,
+        44.8,
+        -481.4
+      ],
+      "bbox_max": [
+        321.1,
+        178.0,
+        -358.6
+      ]
+    },
+    {
+      "name": "MOD_ASM400_Shank_R",
+      "module_group": "ASM-400",
+      "bbox_min": [
+        166.3,
+        65.1,
+        -850.0
+      ],
+      "bbox_max": [
+        333.1,
+        149.6,
+        -387.0
+      ]
+    },
+    {
+      "name": "DOF_AnkleDF_ASM200B_R",
+      "module_group": "ASM-200B",
+      "bbox_min": [
+        241.2,
+        62.6,
+        -874.0
+      ],
+      "bbox_max": [
+        298.6,
+        170.6,
+        -766.0
+      ]
+    },
+    {
+      "name": "GMB_273_AnkleDF_InvEv_R",
+      "module_group": "GIMBAL",
+      "bbox_min": [
+        230.0,
+        64.6,
+        -825.0
+      ],
+      "bbox_max": [
+        279.0,
+        96.6,
+        -776.0
+      ]
+    },
+    {
+      "name": "DOF_AnkleInvEv_ASM200B_R",
+      "module_group": "ASM-200B",
+      "bbox_min": [
+        166.0,
+        53.8,
+        -874.0
+      ],
+      "bbox_max": [
+        274.0,
+        111.1,
+        -766.0
+      ]
+    },
+    {
+      "name": "MOD_ASM500_Foot_R",
+      "module_group": "ASM-500",
+      "bbox_min": [
+        148.4,
+        -0.4,
+        -900.0
+      ],
+      "bbox_max": [
+        284.2,
+        326.7,
+        -791.0
+      ]
+    }
+  ]
+}

@@ -1,15 +1,14 @@
 # Master Assembly Fastener Torque & Engagement Schedule
 
-> Total physical parts: **2017** | ISO fasteners & retaining hardware: **1012**
+> Total physical parts: **187** | ISO fasteners & retaining hardware: **94**
 
 | Joint ID | Module Pair | Size | Grade | Qty | Substrate | Engagement (×D) | Torque (Nm) | Preload (N) | Proof Util | Tool Clr (mm) | Retention | Status |
 | :--- | :--- | :---: | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
-| `J-PEL-HIP` | ASM-100 ↔ ASM-200A (Hip) | `M6` | `12.9` | 12 | Al 7075-T651 | `2.00D` | `16.60` | `13833` | `0.71` | `23.0` | Nord-Lock X6 + Loctite 243 | **PASS** |
-| `J-QDD-OUT` | ASM-200A ↔ ASM-300 (Hip/Knee) | `M6` | `12.9` | 36 | Al 7075-T651 | `2.00D` | `16.60` | `13833` | `0.71` | `23.0` | Nord-Lock X6 + 2× Ø4 Dowel | **PASS** |
-| `J-QDD-CRB` | ASM-200A CRB Retainer | `M4` | `12.9` | 48 | Al 7075-T651 | `1.95D` | `4.90` | `6125` | `0.72` | `16.0` | Loctite 243 | **PASS** |
-| `J-QDD-COV` | ASM-200A Outer Shroud | `M3` | `A4-80` | 36 | Brass Heat-Set M3 | `2.07D` | `0.70` | `1167` | `0.46` | `12.8` | Brass insert + EPDM preload | **PASS** |
-| `J-PEL-SHL` | ASM-100 IP54 Shell | `M3` | `A4-80` | 12 | Brass Heat-Set M3 | `2.07D` | `0.70` | `1167` | `0.46` | `12.8` | Brass insert + EPDM O-ring | **PASS** |
-| `J-THG-COL` | ASM-300 Split Collar Pinch | `M5` | `12.9` | 4 | DIN 985 Nylock | `1.80D` | `9.80` | `9800` | `0.71` | `19.5` | Nylock + Ø6 17-4PH Detent | **PASS** |
-| `J-SHK-COL` | ASM-400 Split Collar Pinch | `M5` | `12.9` | 4 | DIN 985 Nylock | `1.80D` | `9.80` | `9800` | `0.71` | `19.5` | Nylock + Ø6 17-4PH Detent | **PASS** |
-| `J-FT-ANK` | ASM-200B ↔ ASM-500 Stirrup | `M4` | `12.9` | 12 | Ti-6Al-4V Grade 5 | `2.00D` | `4.90` | `6125` | `0.72` | `16.0` | Nord-Lock X4 + 2× Ø3 Dowel | **PASS** |
-| `J-PEL-RAIL` | ASM-100 HGR15R Rails | `M4` | `12.9` | 16 | Al 7075-T651 | `2.00D` | `4.90` | `6125` | `0.72` | `16.0` | Nord-Lock X4 | **PASS** |
+| `J-GW-WING` | LW-102 Spine ↔ LW-111 Waist Wing | `M4` | `12.9` | 4 | Al 7075-T6 | `1.55D` | `3.00` | `3750` | `0.44` | `16.0` | Loctite 243 + DIN 125 M4 (X=±100, ±112) | **PASS** |
+| `J-GW-PCB` | LW-102 Standoffs ↔ LW-103 PCB (127×59) | `M2.5` | `A4-80` | 4 | Al 7075-T6 | `1.76D` | `0.50` | `1000` | `0.58` | `10.5` | Loctite 222 (4.4 mm Al tap) | **PASS** |
+| `J-GW-SHL` | LW-104 Clamshell ↔ LW-102 Spine | `M3` | `A4-80` | 4 | Al 7075-T6 (LW-102 Tap + DIN 125 M3) | `1.83D` | `0.85` | `1417` | `0.56` | `12.8` | DIN 125 M3 + EPDM O-ring (5.5 mm Al tap) | **PASS** |
+| `J-GW-QDD` | LW-111 Flange ↔ LW-201 QDD Housing | `M3` | `12.9` | 12 | Al 7075-T6 | `1.67D` | `2.15` | `3583` | `0.73` | `12.5` | Loctite 243 + 2× Ø3 Dowel (MAT-GW02) | **PASS** |
+| `J-GW-ARM` | LW-208 Carrier ↔ LW-301A Hip Tang | `M3` | `12.9` | 12 | Al 7075-T6 | `1.67D` | `2.15` | `3583` | `0.73` | `12.5` | Loctite 243 + 2× Ø3 Dowel (MAT-GW03) | **PASS** |
+| `J-GW-COL` | LW-304 Split Collar Pinch | `M4` | `12.9` | 2 | DIN 985 Nylock | `1.25D` | `3.00` | `3750` | `0.44` | `16.0` | DIN 985 M4 Nylock + DIN 125 M4 (Dry) | **PASS** |
+| `J-GW-YOK` | LW-307 Yoke ↔ LW-306 Al Slider | `M4` | `12.9` | 4 | Al 7075-T6 | `2.00D` | `3.00` | `3750` | `0.44` | `16.0` | Loctite 243 (8.0 mm Al tap, 2.0D) | **PASS** |
+| `J-GW-PAD` | LW-307 Yoke ↔ LW-308 PA12-CF Thigh Paddle | `M4` | `A4-80` | 4 | DIN 985 Nylock (PA12-CF) | `1.23D` | `1.80` | `2250` | `0.51` | `16.0` | DIN 9021 Wide Fender + DIN 985 Nylock (Dry, NO Loctite, NO Nord-Lock) | **PASS** |

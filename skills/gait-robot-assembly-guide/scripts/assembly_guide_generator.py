@@ -31,8 +31,8 @@ ISO_TORQUE_LIMITS_NM: Dict[str, float] = {
     "M2.5": 0.8,
     "M3": 2.2,
     "M4": 5.0,
-    "M5": 9.5,
-    "M6": 16.0,
+    "M5": 9.8,
+    "M6": 17.0,
 }
 
 
@@ -397,16 +397,18 @@ def build_gaitlite_plan(bom_parts: List[Dict[str, Any]], lang: str = "ko") -> Di
             "depends_on": ["GL-01"],
             "duration_min": 15,
             "parts": pick(["LW-101", "LW-102", "LW-111", "LW-112", "LW-113", "LW-113B", "LW-114", "LW-115", "LW-116"])
-            + ([{"part_no": "FST-M4", "qty": 4}] if "FST-M4" in qty_map else [])
-            + ([{"part_no": "FST-M3A", "qty": 4}] if "FST-M3A" in qty_map else []),
+            + ([{"part_no": "FST-M4A", "qty": 4}] if "FST-M4A" in qty_map else [])
+            + ([{"part_no": "FST-M3C", "qty": 4}] if "FST-M3C" in qty_map else [])
+            + ([{"part_no": "FST-W4S", "qty": 4}] if "FST-W4S" in qty_map else [])
+            + ([{"part_no": "FST-W3", "qty": 4}] if "FST-W3" in qty_map else []),
             "tools": [
                 t("토크 드라이버 M3 (1.2 N·m) / M4 (3.0 N·m)", "Torque Driver M3 (1.2 N·m) / M4 (3.0 N·m)"),
                 t("Loctite 243 (중강도 블루)", "Loctite 243 (Medium Blue)"),
                 t("토크 마킹 펜 (노란색)", "Torque Seal Witness Paint"),
             ],
             "torques": [
-                {"joint": "Waist Wing → Spine Arch", "thread": "M4", "qty": 4, "torque_nm": 3.0, "retention": "Loctite 243"},
-                {"joint": "Belt Anchor Plate (LW-113B)", "thread": "M3", "qty": 4, "torque_nm": 1.2, "retention": "A4-80 / Passivated"},
+                {"joint": "Waist Wing → Spine Arch (M4×16 Geomet)", "thread": "M4", "qty": 4, "torque_nm": 3.0, "retention": "Loctite 243 + DIN 125 M4"},
+                {"joint": "Belt Anchor Plate (LW-113B, M3×8)", "thread": "M3", "qty": 4, "torque_nm": 1.2, "retention": "A4-80 + DIN 125 M3"},
             ],
             "poka_yoke": t(
                 "좌/우 CNC 허리 윙(LW-111)의 Ø66 mm 고관절 플랜지가 앞쪽으로 향하도록 L/R 각인 확인 후 체결.",
@@ -425,10 +427,10 @@ def build_gaitlite_plan(bom_parts: List[Dict[str, Any]], lang: str = "ko") -> Di
         {
             "step_id": "GL-03",
             "module": "SPINE-BELT",
-            "title": t("GaitLite-4L 메인보드 PCBA 장착 및 Pogo 전원 독 연결 (ESD 필수)", "GaitLite-4L Mainboard PCBA & Pogo Dock Install (ESD)"),
+            "title": t("GaitLite-4L 메인보드 PCBA(134×66 mm) 장착 (ESD 필수)", "GaitLite-4L Mainboard PCBA (134×66 mm) Install (ESD)"),
             "depends_on": ["GL-02"],
             "duration_min": 14,
-            "parts": pick(["LW-103", "LW-108B", "FST-M25"]),
+            "parts": pick(["LW-103", "LW-108B", "LW-108C", "LW-110B", "FST-M25"]),
             "tools": [
                 t("ESD 접지 손목 스트랩 (매일 저항 테스트 0.75–35 MΩ)", "ESD Wrist Strap (tested 0.75–35 MΩ)"),
                 t("이오나이저 송풍기", "Ionized Bench Blower"),
@@ -436,11 +438,11 @@ def build_gaitlite_plan(bom_parts: List[Dict[str, Any]], lang: str = "ko") -> Di
                 t("디지털 멀티미터(DMM)", "Digital Multimeter (DMM)"),
             ],
             "torques": [
-                {"joint": "Mainboard PCBA → Spine Standoffs", "thread": "M2.5", "qty": 4, "torque_nm": 0.5, "retention": "A4-80 / Dry or Loctite 222"},
+                {"joint": "Mainboard PCBA → Spine Standoffs (127×59)", "thread": "M2.5", "qty": 4, "torque_nm": 0.5, "retention": "A4-80 / Dry or Loctite 222"},
             ],
             "poka_yoke": t(
-                "nRF54L15 BLE 6.0 안테나 킵아웃(4층 무동박 구역)이 RF 투명창(LW-105) 바로 아래에 위치하도록 방향 확인.",
-                "Orient nRF54L15 BLE 6.0 4-layer RF keepout directly beneath RF-clear window (LW-105).",
+                "MDBT50Q-1MV2 (nRF52840) 안테나 킵아웃이 -X측 RF 투명창(LW-105) 바로 아래에 위치하도록 방향 확인.",
+                "Orient MDBT50Q-1MV2 (nRF52840) RF keepout directly beneath -X RF-clear window (LW-105).",
             ),
             "safety_warnings": [
                 t("ANSI/ESD S20.20 필수: ESD 매트 접지 + 손목 스트랩 착용, 기판 모서리만 파지.", "ANSI/ESD S20.20 mandatory: grounded ESD mat + wrist strap; handle PCBA strictly by edges."),
@@ -485,11 +487,12 @@ def build_gaitlite_plan(bom_parts: List[Dict[str, Any]], lang: str = "ko") -> Di
         {
             "step_id": "GL-05",
             "module": "QDD-HIP",
-            "title": t("유성감속기(Z=42/18/12)·RU42 교차롤러 베어링·AS5047P 엔코더 조립", "Planetary Gearset, RU42 Crossed-Roller Bearing & AS5047P Encoder"),
+            "title": t("유성감속기(Z=60/24/12, 6.00:1)·THK RB3510 베어링·AS5047P 엔코더 조립", "6.00:1 Planetary (Z=60/24/12), THK RB3510 & AS5047P Encoder"),
             "depends_on": ["GL-04"],
             "duration_min": 25,
-            "parts": pick(["LW-204D", "LW-205", "LW-206", "LW-207", "LW-208", "LW-209", "LW-210"])
-            + ([{"part_no": "FST-M3B", "qty": 24}] if "FST-M3B" in qty_map else []),
+            "parts": pick(["LW-201B", "LW-204D", "LW-205", "LW-206", "LW-207", "LW-208", "LW-209", "LW-210"])
+            + ([{"part_no": "FST-M3B", "qty": 24}] if "FST-M3B" in qty_map else [])
+            + ([{"part_no": "FST-D3", "qty": 4}] if "FST-D3" in qty_map else []),
             "tools": [
                 t("ESD 접지 손목 스트랩 (AS5047P 취급)", "ESD Wrist Strap (AS5047P handling)"),
                 t("MoS2 합성 구리스 (치면 도포 0.3 g/조)", "MoS2 Synthetic Grease (0.3 g/mesh)"),
@@ -500,14 +503,14 @@ def build_gaitlite_plan(bom_parts: List[Dict[str, Any]], lang: str = "ko") -> Di
                 {"joint": "QDD Stator Mount / Cap / CRB Retainer", "thread": "M3", "qty": 24, "torque_nm": 1.5, "retention": "Loctite 243 (12.9)"},
             ],
             "poka_yoke": t(
-                "AS5047P 14비트 엔코더 PCB(LW-204D)는 Ø6×2.5 mm 자석과 동심도 ±0.10 mm 이내로 정렬 후 고정.",
-                "Center AS5047P 14-bit encoder PCB (LW-204D) within ±0.10 mm concentricity to Ø6×2.5 mm magnet.",
+                "AS5047P 14비트 엔코더 PCB(LW-204D)는 Ø6×2.5 mm 자석(LW-204E)과 축방향 에어갭 1.0 mm, 동심도 ±0.10 mm 이내로 정렬.",
+                "Center AS5047P 14-bit encoder PCB (LW-204D) with 1.0 mm axial airgap & ±0.10 mm concentricity to magnet (LW-204E).",
             ),
             "safety_warnings": [
                 t("ANSI/ESD S20.20 필수: AS5047P 엔코더 PCB 장착 시 ESD 스트랩 착용.", "ANSI/ESD S20.20 required while handling AS5047P encoder PCB."),
                 t("구리스 과도포 금지(엔코더 PCB 오염 및 브레이크 슬립 방지).", "Do not over-grease gears to prevent encoder contamination."),
             ],
-            "qc_check": t("출력 플랜지를 손으로 3회전 이상 돌렸을 때 걸림·이음 없이 부드럽고, RU42 런아웃 < 0.005 mm.", "Rotate output 3 full turns smoothly with zero binding; RU42 runout < 0.005 mm."),
+            "qc_check": t("출력 플랜지를 손으로 3회전 이상 돌렸을 때 걸림·이음 없이 부드럽고, THK RB3510 (ID35/OD55/W10) 런아웃 < 0.005 mm.", "Rotate output 3 full turns smoothly with zero binding; THK RB3510 runout < 0.005 mm."),
             "esd_required": True,
             "is_pcba_step": True,
             "is_galvanic_step": False,
@@ -546,16 +549,22 @@ def build_gaitlite_plan(bom_parts: List[Dict[str, Any]], lang: str = "ko") -> Di
             "title": t("CFRP 허벅지 블레이드·길이조절 슬라이더·요크·패들/스트랩 조립", "CFRP Thigh Blade, Length Slider, Yoke & Cuff Strap Assembly"),
             "depends_on": ["GL-05", "GL-06"],
             "duration_min": 20,
-            "parts": pick(["LW-301", "LW-303", "LW-304", "LW-305", "LW-306", "LW-307", "LW-308", "LW-309", "LW-310", "LW-311", "LW-312", "LW-313"])
+            "parts": pick(["LW-301", "LW-301A", "LW-301B", "LW-301C", "LW-303", "LW-304", "LW-305", "LW-306", "LW-307", "LW-308", "LW-309", "LW-310", "LW-311", "LW-312", "LW-313"])
             + ([{"part_no": "FST-M3B", "qty": 12}] if "FST-M3B" in qty_map else [])
-            + ([{"part_no": "FST-M4", "qty": 10}] if "FST-M4" in qty_map else []),
+            + ([{"part_no": "FST-D3", "qty": 4}] if "FST-D3" in qty_map else [])
+            + ([{"part_no": "FST-M4A", "qty": 2}] if "FST-M4A" in qty_map else [])
+            + ([{"part_no": "FST-M4B", "qty": 8}] if "FST-M4B" in qty_map else [])
+            + ([{"part_no": "FST-N4", "qty": 6}] if "FST-N4" in qty_map else [])
+            + ([{"part_no": "FST-W4", "qty": 4}] if "FST-W4" in qty_map else [])
+            + ([{"part_no": "FST-W4S", "qty": 2}] if "FST-W4S" in qty_map else []),
             "tools": [
-                t("토크 드라이버 M3 (1.5 N·m) / M4 (3.0 N·m)", "Torque Driver M3 (1.5 N·m) / M4 (3.0 N·m)"),
-                t("Loctite 243 + 토크 마킹 펜", "Loctite 243 + Torque Seal Paint"),
+                t("토크 드라이버 M3 (1.5 N·m) / M4 (1.8·3.0 N·m)", "Torque Driver M3 (1.5 N·m) / M4 (1.8·3.0 N·m)"),
+                t("Loctite 243 (금속만) + 토크 마킹 펜", "Loctite 243 (metal only) + Torque Seal Paint"),
             ],
             "torques": [
-                {"joint": "Hip Output Arm (6-Bolt Flange, PCD 35)", "thread": "M3", "qty": 12, "torque_nm": 1.5, "retention": "Loctite 243 (star pattern)"},
-                {"joint": "Split Collar / Yoke / Thigh Paddle", "thread": "M4", "qty": 10, "torque_nm": 3.0, "retention": "Loctite 243 (12.9)"},
+                {"joint": "Hip Output Arm (M3×10 Geomet, PCD 35)", "thread": "M3", "qty": 12, "torque_nm": 1.5, "retention": "Loctite 243 + 2× Ø3 Dowel"},
+                {"joint": "Split Collar / Yoke (M4×16/12 Geomet)", "thread": "M4", "qty": 6, "torque_nm": 3.0, "retention": "DIN 985 Nylock (collar) / Loctite 243 (yoke)"},
+                {"joint": "PA12-CF Thigh Paddle (M4×12, Dry)", "thread": "M4", "qty": 4, "torque_nm": 1.8, "retention": "DIN 9021 Wide Fender + DIN 985 Nylock (NO Loctite/Nord-Lock)"},
             ],
             "poka_yoke": t(
                 "키형 길이조절 슬라이더(LW-306) 6단 Ø5.1 디텐트 홀이 스프링 플런저(LW-305)와 정직선 정렬되는지 딸깍음으로 검수.",
@@ -578,15 +587,16 @@ def build_gaitlite_plan(bom_parts: List[Dict[str, Any]], lang: str = "ko") -> Di
             "depends_on": ["GL-03", "GL-07"],
             "duration_min": 16,
             "parts": pick(["HAR-01", "LW-104B"])
-            + ([{"part_no": "FST-M3A", "qty": 4}] if "FST-M3A" in qty_map else []),
+            + ([{"part_no": "FST-M3A", "qty": 4}] if "FST-M3A" in qty_map else [])
+            + ([{"part_no": "FST-W3", "qty": 4}] if "FST-W3" in qty_map else []),
             "tools": [
                 t("Dow Corning 111 실리콘 구리스 (극박막)", "Dow Corning 111 Silicone O-Ring Lube"),
                 t("ESD 손목 스트랩 (하네스 커넥터 삽입)", "ESD Wrist Strap"),
-                t("토크 드라이버 M3 (1.2 N·m)", "Torque Driver M3 (1.2 N·m)"),
+                t("토크 드라이버 M3 (0.85 N·m)", "Torque Driver M3 (0.85 N·m)"),
                 t("디지털 멀티미터 (DMM)", "DMM"),
             ],
             "torques": [
-                {"joint": "IP54 Rear Clamshell Perimeter", "thread": "M3", "qty": 4, "torque_nm": 1.2, "retention": "A4-80 / EPDM O-ring preload"},
+                {"joint": "IP54 Rear Clamshell Perimeter (M3×12 → Al 7075)", "thread": "M3", "qty": 4, "torque_nm": 0.85, "retention": "A4-80 + DIN 125 M3 + EPDM O-ring"},
             ],
             "poka_yoke": t(
                 "EPDM O-링(LW-104B)에 Dow Corning 111을 광택 수준으로 얇게 도포하고 꼬임 없이 홈에 안착(20% 압축).",
@@ -611,21 +621,21 @@ def build_gaitlite_plan(bom_parts: List[Dict[str, Any]], lang: str = "ko") -> Di
             "duration_min": 18,
             "parts": pick(["LW-108"]),
             "tools": [
-                t("SWD / 포고핀 플래셔 (STM32G474 + nRF54L15)", "SWD / Pogo-Pin Flasher"),
-                t("BLE 6.0 테스트 스마트폰 앱", "BLE 6.0 Test Mobile App"),
-                t("정밀 전자저울 (0.1 g, ≤ 2.0 kg 검증)", "Digital Scale (verify ≤ 2.0 kg)"),
+                t("SWD / 포고핀 플래셔 (STM32G474 + MDBT50Q-1MV2 nRF52840)", "SWD / Pogo-Pin Flasher (STM32G474 + nRF52840)"),
+                t("BLE 모바일 앱 (nRF52840)", "BLE Test Mobile App"),
+                t("정밀 전자저울 (0.1 g, ≤ 2.5 kg 검증)", "Digital Scale (verify ≤ 2.5 kg)"),
                 t("적외선 열화상/온도계", "IR Thermometer (< 45 °C check)"),
             ],
             "torques": [],
             "poka_yoke": t(
-                "21.6 V 5.0 Ah 배터리(LW-108)를 블라인드메이트 Pogo 독에 수직 슬라이드하여 주황색 래치(LW-109) 이중 잠금 클릭 확인.",
-                "Slide 21.6 V 5.0 Ah pack (LW-108) onto Pogo dock until safety-orange latch (LW-109) locks audibly.",
+                "21.6 V 5.0 Ah 배터리(LW-108, 내장 GaitLite-BMS-6S-4L 80×42 mm)를 XT30 관통 하네스(LW-108B)로 연결 후 주황색 래치(LW-109) 이중 잠금 확인.",
+                "Connect 21.6 V 5.0 Ah pack (LW-108 incl. GaitLite-BMS-6S-4L) via XT30 pass-through (LW-108B) until orange latch (LW-109) locks.",
             ),
             "safety_warnings": [
                 t("BATTERY-LAST 원칙: GL-08 무단락 DMM 판정 서명 전 절대 배터리 장착 금지.", "BATTERY-LAST RULE: Never dock pack before GL-08 DMM no-short sign-off."),
                 t("30분 열부하 시 피부 접촉면 온도 < 45 °C 초과 시 즉시 차단.", "Abort immediately if patient-facing shell exceeds 45 °C during 30-min soak."),
             ],
-            "qc_check": t("펌웨어 부팅, 9축 IMU 자체진단 PASS, BLE 6.0 RSSI > -65 dBm, AS5047P 영점 < 0.10°, 총질량 ≤ 2,000 g.", "Boot OK, 9-axis IMU PASS, BLE 6.0 RSSI > -65 dBm, encoder zero < 0.10°, total mass ≤ 2,000 g."),
+            "qc_check": t("펌웨어 부팅, 9축 IMU 자체진단 PASS, BLE RSSI > -65 dBm, AS5047P 영점 < 0.10°, 총질량 ≤ 2,500 g.", "Boot OK, 9-axis IMU PASS, BLE RSSI > -65 dBm, encoder zero < 0.10°, total mass ≤ 2,500 g."),
             "esd_required": False,
             "is_pcba_step": False,
             "is_galvanic_step": False,
@@ -643,7 +653,7 @@ def build_gaitlite_plan(bom_parts: List[Dict[str, Any]], lang: str = "ko") -> Di
         "lang": lang,
         "generated_date": _dt.date.today().isoformat(),
         "standard": "ISO 13485:2016 Work Instruction / IEC 80601-2-78 / ANSI/ESD S20.20",
-        "target_mass_spec": "1,922.2 g (<= 2.0 kg)",
+        "target_mass_spec": "2,348 g (1.89 kg dry + 0.46 kg pack, <= 2.5 kg)",
         "steps": steps,
     }
 
@@ -694,18 +704,18 @@ def build_exo12dof_plan(
         lambda p: p["module_id"] == "ASM-200A"
         and p["sub_assembly"] in ("Housing", "Safety", "Crossed Roller Bearing", "Shims & Seals")
     )
-    # Step 6: ASM-200A Planetary 10:1 + EM Motor & Halbach Rotor + Holding Brake
+    # Step 6: ASM-200A Wolfrom 23.0:1 + EM Motor & Halbach Rotor + Holding Brake
     s6_parts = take_pns(
         lambda p: p["module_id"] == "ASM-200A"
-        and p["sub_assembly"] in ("Planetary 10:1", "EM Motor & Rotor", "Holding Brake")
+        and p["sub_assembly"] in ("Compound Planetary 23.0:1", "Planetary 10:1", "EM Motor & Rotor", "Holding Brake")
     )
     # Step 7: ASM-200A JointRing-6L FOC Driver PCBA, Encoders, Shroud & Fasteners
     s7_parts = take_pns(lambda p: p["module_id"] == "ASM-200A")
 
-    # Step 8: ASM-200B Compact QDD (Ankle/Secondary) Mechanical + Motor
+    # Step 8: ASM-200B Compact QDD (Ankle/Secondary) Mechanical + Motor + 12-DOF Gimbals
     s8_parts = take_pns(
         lambda p: p["module_id"] == "ASM-200B"
-        and p["sub_assembly"] in ("Housing", "Bearing", "Gear Train", "EM Motor", "Safety", "Shims & Seals")
+        and p["sub_assembly"] in ("Housing", "Bearing", "Gear Train", "EM Motor", "Safety", "Shims & Seals", "12-DOF Gimbal")
     )
     # Step 9: ASM-200B JointRing-6L Compact FOC Driver PCBA, Shroud & Fasteners
     s9_parts = take_pns(lambda p: p["module_id"] == "ASM-200B")
@@ -736,21 +746,21 @@ def build_exo12dof_plan(
         {
             "step_id": "EX-01",
             "module": "ASM-100",
-            "title": t("골반 척추 메인 프레임 및 MGN12H 폭조절 리니어 레일 조립", "Pelvic Spine Main Frame & MGN12H Width Adjuster Rails"),
+            "title": t("골반 척추 메인 프레임 및 HGR15R 폭조절 리니어 레일 조립", "Pelvic Spine Main Frame & HGR15R Width Adjuster Rails"),
             "depends_on": [],
             "duration_min": 35,
             "parts": s1_parts,
             "tools": [
-                t("토크 렌치 M3 (2.15 N·m) / M5 (9.5 N·m)", "Torque Wrench M3 (2.15 N·m) / M5 (9.5 N·m)"),
-                t("Nord-Lock X3/X5 와셔 & Loctite 243", "Nord-Lock X3/X5 & Loctite 243"),
+                t("토크 렌치 M4 (4.90 N·m) / M6 (16.60 N·m)", "Torque Wrench M4 (4.90 N·m) / M6 (16.60 N·m)"),
+                t("Nord-Lock X4/X6 와셔 & Loctite 243", "Nord-Lock X4/X6 & Loctite 243"),
                 t("다이얼 게이지 (평행도 0.03 mm)", "Dial Indicator (0.03 mm parallelism)"),
             ],
             "torques": [
-                {"joint": "J-PEL-RAIL (MGN12H Rails)", "thread": "M3", "qty": 16, "torque_nm": 2.15, "retention": "Nord-Lock X3"},
-                {"joint": "J-PEL-HIP (Width Arm Flange)", "thread": "M5", "qty": 12, "torque_nm": 9.5, "retention": "Nord-Lock X5 + Loctite 243 (audit max 9.8 N·m)"},
+                {"joint": "J-PEL-RAIL (HGR15R Rails, M4×12 Geomet)", "thread": "M4", "qty": 16, "torque_nm": 4.90, "retention": "Dry Nord-Lock X4"},
+                {"joint": "J-PEL-HIP (Width Arm Flange PCD 68, M6×25 Geomet)", "thread": "M6", "qty": 12, "torque_nm": 16.60, "retention": "Dry Nord-Lock X6 (no wet Loctite over-torque)"},
             ],
-            "poka_yoke": t("좌/우 MGN12H 레일(PEL-104)의 기준면 마킹을 척추 프레임(PEL-101) 홈에 밀착 후 2개 블록 슬라이드 유격 확인.", "Seat MGN12H rail datum edges into truss pockets; verify bind-free travel of 4 carriage blocks."),
-            "safety_warnings": [t("M5 12.9 볼트 체결 시 30%→70%→100% 대각선 체결 및 토크 페인트 마킹 필수.", "Star-torque M5 12.9 bolts (30→70→100%) and apply witness paint.")],
+            "poka_yoke": t("좌/우 HGR15R 레일(PEL-104)의 기준면 마킹을 척추 프레임(PEL-101) 홈에 밀착 후 4개 HGW15CC 블록 슬라이드 유격 확인.", "Seat HGR15R rail datum edges into truss pockets; verify bind-free travel of 4 HGW15CC carriage blocks."),
+            "safety_warnings": [t("M6 12.9 볼트 체결 시 30%→70%→100% 대각선 체결 및 토크 페인트 마킹 필수.", "Star-torque M6 12.9 bolts (30→70→100%) and apply witness paint.")],
             "qc_check": t("폭조절 스프링 플런저(PEL-107) 전 구간 걸림·해제 및 155–190 cm 호환 스트로크 확인.", "Detent plunger (PEL-107) clicks cleanly across full patient-fit range."),
             "esd_required": False,
             "is_pcba_step": False,
@@ -818,7 +828,7 @@ def build_exo12dof_plan(
                 t("토크 페인트 마킹 펜", "Torque Seal Paint"),
             ],
             "torques": [
-                {"joint": "J-PEL-SHL (IP54 Shell)", "thread": "M3", "qty": 12, "torque_nm": 0.7, "retention": "Brass insert + EPDM O-ring"},
+                {"joint": "J-PEL-SHL (IP54 Shell, M3×12)", "thread": "M3", "qty": 8, "torque_nm": 0.7, "retention": "Brass insert (front flange) + DIN 125 M3"},
             ],
             "poka_yoke": t("17종 골반 체결구 키트 전량 수량 대조 및 여분 0개 원칙 확인.", "Reconcile all 17 pelvis fastener line items against kitting tray (zero leftovers)."),
             "safety_warnings": [t("브라스 인서트 파손 방지를 위해 0.7 N·m 초과 체결 금지.", "Do not exceed 0.7 N·m in brass heat-set inserts.")],
@@ -842,7 +852,7 @@ def build_exo12dof_plan(
                 t("99% IPA & MoS2 / 합성 구리스", "99% IPA & Synthetic Grease"),
             ],
             "torques": [
-                {"joint": "J-QDD-CRB (CRB Retainer ×6)", "thread": "M4", "qty": 48, "torque_nm": 4.9, "retention": "Loctite 243 (star pattern)"},
+                {"joint": "J-QDD-CRB (CRB Retainer ×6, M4×12 Geomet)", "thread": "M4", "qty": 48, "torque_nm": 4.9, "retention": "Dry Nord-Lock X4 (star pattern)"},
             ],
             "poka_yoke": t("IEC 80601 ROM 기계식 하드스톱 핀(QDD-204, Ø6×14) 12개 모두 전량 장착 확인.", "Verify all 12 IEC 80601 ROM hard-stop pins (QDD-204, Ø6×14) are seated."),
             "safety_warnings": [t("립씰(QDD-209, Ø78×Ø90×5) 장착 시 샤프트 엣지에 립이 뒤집히지 않도록 가이드 콘 사용.", "Use guide cone so NBR lip seal (QDD-209) never rolls during installation.")],
@@ -856,19 +866,19 @@ def build_exo12dof_plan(
         {
             "step_id": "EX-06",
             "module": "ASM-200A",
-            "title": t("QDD 10:1 유성감속기·18슬롯 스테이터·Halbach N52SH 로터·전자브레이크", "QDD 10:1 Planetary, 18-Slot Stator, Halbach Rotor & Brake"),
+            "title": t("QDD Wolfrom 23.0:1 복합 유성감속기·18슬롯 스테이터·Halbach 로터·48V/PWM 브레이크", "QDD Wolfrom 23.0:1 Planetary, 18-Slot Stator, Halbach Rotor & 48V/PWM Brake"),
             "depends_on": ["EX-05"],
             "duration_min": 60,
             "parts": s6_parts,
             "tools": [
                 t("비자성 Halbach 자석 조립 지그", "Non-Magnetic Halbach Magnet Jig"),
                 t("내절단 장갑 & 보안경", "Cut-Resistant Gloves & Eye Protection"),
-                t("LCR 미터 & 24 V 브레이크 시험기", "LCR Meter & 24 V Brake Tester"),
+                t("LCR 미터 & 48 V / 24V-eq PWM 브레이크 시험기", "LCR Meter & 48 V / 24V-eq PWM Brake Tester"),
             ],
             "torques": [],
-            "poka_yoke": t("Halbach 자석(QDD-219, 120개) 극성 화살표 검수 및 24 V 전자 브레이크(QDD-223) 코일 에어갭 검수.", "Check Halbach magnet orientation arrows & 24 V brake stator airgap."),
+            "poka_yoke": t("Halbach 자석(QDD-219, 120개) 극성 화살표 검수 및 48V 풀인 / 50% PWM 24V-eq 홀딩 브레이크(QDD-223) 코일 에어갭 검수.", "Check Halbach magnet orientation arrows & 48V/24V-eq PWM brake stator airgap."),
             "safety_warnings": [t("N52SH 고자력 협착 위험! 강자성 공구 30 cm 이격 및 보호장구 착용 필수.", "High-strength N52SH pinch hazard! Keep ferrous tools > 30 cm away.")],
-            "qc_check": t("3상 저항 균형(±5%), 무전원 시 전자 브레이크 즉시 잠김 및 24 V 인가 시 원활 해제.", "3-phase R balanced ±5%; failsafe brake locks unpowered & releases at 24 V."),
+            "qc_check": t("3상 저항 균형(±5%), 무전원 시 전자 브레이크 즉시 잠김 및 48V 80ms 풀인 후 PWM 홀딩 해제.", "3-phase R balanced ±5%; failsafe brake locks unpowered & releases cleanly on 48V/PWM."),
             "esd_required": False,
             "is_pcba_step": False,
             "is_galvanic_step": False,
@@ -884,14 +894,14 @@ def build_exo12dof_plan(
             "parts": s7_parts,
             "tools": [
                 t("ESD 접지 매트 & 손목 스트랩", "ESD Mat & Wrist Strap"),
-                t("토크 드라이버 M3 (0.7 N·m) / M5 (9.5 N·m)", "Torque Driver M3 (0.7 N·m) / M5 (9.5 N·m)"),
+                t("토크 드라이버 M3 (0.7 N·m) / M6 (16.60 N·m)", "Torque Driver M3 (0.7 N·m) / M6 (16.60 N·m)"),
                 t("DMM (MOSFET/전원 단락 체크)", "DMM"),
             ],
             "torques": [
-                {"joint": "J-QDD-COV (Outer Shroud ×6)", "thread": "M3", "qty": 36, "torque_nm": 0.7, "retention": "Brass insert + EPDM preload"},
-                {"joint": "J-QDD-OUT (Output Flange ×6)", "thread": "M5", "qty": 36, "torque_nm": 9.5, "retention": "Nord-Lock X5 + 2× Ø4 Dowel (audit max 9.8 N·m)"},
+                {"joint": "J-QDD-COV (Outer Shroud ×6, M3×14 → Al 7075)", "thread": "M3", "qty": 36, "torque_nm": 0.85, "retention": "DIN 125 M3 + EPDM preload (direct Al tap)"},
+                {"joint": "J-QDD-OUT (Output Flange ×6, M6×25 Geomet)", "thread": "M6", "qty": 36, "torque_nm": 16.60, "retention": "Dry Nord-Lock X6 + 2× Ø4 Dowel"},
             ],
-            "poka_yoke": t("관통 중공 실리콘 그로밋(QDD-236, Ø26)을 먼저 끼워 링형 PCB 내경(ID 26) 손상 방지.", "Seat through-bore grommet (QDD-236, Ø26) first to protect annular PCB ID."),
+            "poka_yoke": t("관통 중공 실리콘 그로밋(QDD-236, Ø26)을 먼저 끼우고 Ø94 JointRing-6L PCB를 M3 스탠드오프(PCD 84)에 정렬.", "Seat Ø26 grommet (QDD-236) first; mount Ø94 JointRing-6L on 4× M3 standoffs (PCD 84)."),
             "safety_warnings": [t("ANSI/ESD S20.20 필수: 6층 JointRing-6L FOC 보드(QDD-226) 장착 시 ESD 제어 필수.", "ANSI/ESD S20.20 mandatory for 6-layer JointRing-6L FOC PCBA.")],
             "qc_check": t("듀얼 오프축 엔코더(QDD-227) 동심도 확인 및 DMM 48V↔GND 단락 없음.", "Dual off-axis encoder gap checked; DMM zero 48V-to-GND short."),
             "esd_required": True,
@@ -933,8 +943,8 @@ def build_exo12dof_plan(
                 t("토크 드라이버 M3 (0.7 N·m) / M4 (4.9 N·m)", "Torque Driver M3 (0.7 N·m) / M4 (4.9 N·m)"),
             ],
             "torques": [
-                {"joint": "Compact QDC Shroud", "thread": "M3", "qty": 36, "torque_nm": 0.7, "retention": "EPDM O-ring preload"},
-                {"joint": "Compact QDC Flange", "thread": "M4", "qty": 12, "torque_nm": 4.9, "retention": "Loctite 243"},
+                {"joint": "Compact QDC Shroud (M3×10, Hex 2.5)", "thread": "M3", "qty": 36, "torque_nm": 0.7, "retention": "EPDM O-ring preload"},
+                {"joint": "Compact QDC Flange (M4×16 Geomet)", "thread": "M4", "qty": 12, "torque_nm": 4.9, "retention": "Dry Nord-Lock X4 + 2× Ø3 Dowel"},
             ],
             "poka_yoke": t("Ø22 관통 배선 경로가 엔코더/MOSFET 엣지에 간섭되지 않도록 실리콘 그로밋으로 중심 유지.", "Route Ø22 through-bore harness clear of MOSFET heatsinks."),
             "safety_warnings": [t("ANSI/ESD S20.20 필수: JointRing-6L 소형 FOC 보드(QDC-256) ESD 보호.", "ANSI/ESD S20.20 mandatory for compact JointRing-6L PCBA.")],
@@ -1250,7 +1260,8 @@ def render_markdown_guide(
     lines.append(t("| **빨강** | `Loctite 263` | 고강도 (영구 고정) | `Ti-6Al-4V` ROM 하드스톱 핀, 영구 스터드 | `10 min / 24 h` | 분해 시 `~250°C` 가열 필요(정비 볼트 금지) |", "| **Red** | `Loctite 263` | High (Permanent) | `Ti-6Al-4V` ROM hard-stop pins, permanent studs | `10 min / 24 h` | Requires `~250°C` heat (never service bolts) |"))
     lines.append(t("| **초록** | `Loctite 609` | 리테이닝 (원통) | `6802ZZ` / `RB8016` / `RB3510` 베어링 시트, 다웰 허브 | `10 min / 24 h` | 극박막 도포(전동체/씰 유입 금지) |", "| **Green** | `Loctite 609` | Retaining (Cyl.) | `6802ZZ` / `RB8016` / `RB3510` bearing races, dowel hubs | `10 min / 24 h` | Thin film only (keep off rollers/seals) |"))
     lines.append(t("| **프라이머** | `Loctite SF 7649` | 활성제 | `Ti-6Al-4V`, `SS304/A4-80`, 경질 아노다이징 Al 등 부동태 금속 | `3–5 min` 건조 | 부동태 금속에 222/243/263 **도포 전 필수** |", "| **Primer** | `Loctite SF 7649` | Activator | Passive metals (`Ti-6Al-4V`, `SS304/A4-80`, Hard-Anod. Al) | Flash `3–5 min` | **Required** before 222/243/263 on passive metals |"))
-    lines.append(t("| **금지** | **혐기성 금지** | 플라스틱 크래킹 | `PC/ABS` 커버, `PA12-CF30` 커프/패들, `POM` 버클 | **사용 금지** | 황동 인서트·`Nyloc`·스틸 백플레이트·`Loctite 425` 사용 |", "| **BANNED** | **NO ANAEROBIC** | Plastic Crazing | `PC/ABS` shells, `PA12-CF30` cuffs/paddles, `POM` buckles | **DO NOT USE** | Use dry brass inserts, `Nyloc`, steel backing or `425` |"))
+    lines.append(t("| **금지** | **혐기성/쐐기 금지** | 플라스틱 크래킹/파임 | `PC/ABS` 커버, `PA12-CF30` 커프/패들, `POM` 버클 | **사용 금지** | `DIN 9021` 대형 평와셔 + `DIN 985 Nylock`(건식), 황동 인서트 사용 (`Nord-Lock`/`Loctite 243` 금지) |", "| **BANNED** | **NO ANAEROBIC / NORD-LOCK** | Plastic Crazing/Dig-in | `PC/ABS` shells, `PA12-CF30` cuffs/paddles, `POM` buckles | **DO NOT USE** | Use dry `DIN 9021` wide fender washer + `DIN 985 Nylock` or brass inserts |"))
+    lines.append(t("| **건식 원칙** | **Geomet + Dry Nord-Lock** | 땀/IPA 부식·과토크 방지 | `M4×16`/`M6×25` Gr 12.9 구조 플랜지 (Hex 2.5/3/4/5 mm 4종 통일) | 건식 조립 | `Nord-Lock` 쐐기와 `Loctite 243` 동시 도포 시 축력 +15–20% 과상승 주의 |", "| **DRY RULE** | **Geomet + Dry Nord-Lock** | Sweat/IPA & Over-Torque | `M4×16`/`M6×25` Gr 12.9 structural flanges (4-hex-key set: 2.5/3/4/5 mm) | Dry torque | Never combine wet `Loctite 243` under `Nord-Lock` (+15–20% preload spike) |"))
     lines.append(t("| **점검** | `Dykem Cross-Check` | 토크 증표 페인트 | 최종 토크 완료된 전 구조 볼트 헤드 + 하우징 | 지촉건조 `5 min` | 풀림·미체결 육안 즉시 판별 |", "| **Inspect** | `Dykem Cross-Check` | Witness Paint | Every final-torqued structural bolt head + housing | Touch dry `5 min` | Instant tamper / loosening visual check |"))
     lines.append("")
 

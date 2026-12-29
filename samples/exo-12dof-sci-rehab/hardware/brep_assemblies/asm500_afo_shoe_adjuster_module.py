@@ -308,16 +308,25 @@ def build_asm500():
         Cylinder(2.3, 26.0, rotation=(0, 90, 0),
                  align=(Align.CENTER, Align.CENTER, Align.MIN)).moved(Location((21.0, 70.0, 10.5)))
     )
+    # Real Ø6.4 clearance holes + recessed hex-nut pockets for 4× FST_F_Yoke_M6!
+    for bx, by in [(-18.0, -11.0), (-18.0, 7.0), (14.0, -11.0), (14.0, 7.0)]:
+        heel_chassis = _cut(
+            heel_chassis,
+            Cylinder(3.2, 6.0, align=(Align.CENTER, Align.CENTER, Align.MIN)).moved(Location((bx, by, 12.0)))
+        )
     add_part(heel_chassis, "FT_501A_CFRP_Heel_Chassis", C_CFRP)
 
-    # 3. Sealed IP67 FootGRF-4L Electronics Pod + PCB + Flush Service Cover (ZERO upward exposure)
-    svc_cover = Box(27.2, 54.0, 0.7, align=(Align.CENTER, Align.MIN, Align.MIN)).moved(Location((0.5, 19.6, 6.0)))
-    add_part(svc_cover, "FT_505B_IP67_Service_Cover", C_ALU_DARK)
-
-    pod = Box(25.6, 52.0, 5.0, align=(Align.CENTER, Align.MIN, Align.MIN)).moved(Location((0.5, 20.0, 6.9)))
+    # 3. External IP67 Sealed Lateral-Heel FootGRF-4L Aluminum Pod (96×56×16 mm)
+    #    Positioned posteriorly at Y=-69.0 (Y=-117..-21) to clear FT_502B/C ankle clevis (Y=-19..+19) & heel counter (X<=±35)!
+    pod = Box(16.0, 96.0, 56.0, align=(Align.MIN, Align.CENTER, Align.MIN)).moved(Location((55.0, -69.0, 12.0)))
+    pod = _cut(pod, Box(11.0, 90.0, 50.0, align=(Align.MIN, Align.CENTER, Align.MIN)).moved(Location((57.0, -69.0, 15.0))))
     add_part(pod, "FT_505_FootGRF_4L_IP67_Pod", C_ALU_DARK)
 
-    fpcb = Box(22.4, 46.0, 1.2, align=(Align.CENTER, Align.MIN, Align.MIN)).moved(Location((0.5, 23.0, 12.1)))
+    svc_cover = Box(2.0, 96.0, 56.0, align=(Align.MIN, Align.CENTER, Align.MIN)).moved(Location((71.2, -69.0, 12.0)))
+    add_part(svc_cover, "FT_505B_IP67_Service_Cover", C_ALU_DARK)
+
+    # Real 88.0×48.0×1.6 mm FootGRF-4L PCB seated cleanly inside external lateral-heel pod!
+    fpcb = Box(1.6, 88.0, 48.0, align=(Align.MIN, Align.CENTER, Align.MIN)).moved(Location((58.5, -69.0, 16.0)))
     add_part(fpcb, "FT_505_FootGRF_4L_PCB", C_PCB)
 
     # 4. Dual CNC Al 7075 Guide Rails (horizontal 16× Ø4.1 @ 5 mm detent holes) + G10 Shims
@@ -335,12 +344,10 @@ def build_asm500():
                              align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)
         add_part(rail_bp.part, f"FT_501C_Al7075_Length_Rail_{side}", C_ALU)
 
-    # Lateral spring-loaded quick-release orange index pin (side-access at right arch border!)
+    # Lateral spring-loaded quick-release orange index pin — shaft X=18.0..41.2 FULLY PIERCING right rail (X=17.7..25.3)!
     with BuildPart() as pin_bp:
-        # Shaft entering through lateral wall to right rail detent hole (k=8 -> Y=70.0)
-        with Locations((25.8, 70.0, RAIL_Z0 + RAIL_H * 0.5)):
-            Cylinder(1.9, 13.0, rotation=(0, 90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
-        # Ergonomic knurled pull knob just outside right edge of heel chassis (X ~ 39.2)
+        with Locations((18.0, 70.0, RAIL_Z0 + RAIL_H * 0.5)):
+            Cylinder(1.9, 23.2, rotation=(0, 90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
         with Locations((41.2, 70.0, RAIL_Z0 + RAIL_H * 0.5)):
             Cylinder(5.4, 7.6, rotation=(0, 90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
     add_part(pin_bp.part, "FT_501D_Lateral_Index_Pin", C_ORANGE)
@@ -364,14 +371,22 @@ def build_asm500():
             forefoot_chassis,
             Cylinder(9.6, 7.0, align=(Align.CENTER, Align.CENTER, Align.MIN)).moved(Location((lx, ly, lz_bot - 0.2)))
         )
+    for rx in (RAIL_L_X, RAIL_R_X):
+        for hy in (102.0, 122.0):
+            forefoot_chassis = _cut(
+                forefoot_chassis,
+                Cylinder(2.15, 6.0, align=(Align.CENTER, Align.CENTER, Align.MIN)).moved(Location((rx, hy, 5.8)))
+            )
     add_part(forefoot_chassis, "FT_501B_CFRP_Forefoot_Chassis", C_CFRP)
 
-    # 4× flush countersunk underside rail clamp bolts (Z = 6.1..8.0 — ZERO upward protrusion!)
+    # 4× flush countersunk underside M4×10 rail clamp bolts (real 9.4 mm shank, ZERO protrusion above deck!)
     for side, rx in (("L", RAIL_L_X), ("R", RAIL_R_X)):
         for idx, hy in enumerate((102.0, 122.0)):
             with BuildPart() as mb:
                 with Locations((rx, hy, 6.1)):
                     Cylinder(3.1, 1.4, align=(Align.CENTER, Align.CENTER, Align.MIN))
+                with Locations((rx, hy, 6.1)):
+                    Cylinder(1.95, 9.4, align=(Align.CENTER, Align.CENTER, Align.MIN))
             add_part(mb.part, f"FST_F_Rail_M4_{side}_{idx+1}", C_BOLT)
 
     # 6. 4× 17-4PH Recessed GRF Shear-Beam Load-Cell Pucks (ALL sub-surface!)
@@ -411,6 +426,8 @@ def build_asm500():
     #    + Slotted Ankle Clevis (38x12.5mm -> net 31.4x12.5mm, 2x M6 @ 28mm) -> SF >= 3.34 @ 20° 212.5 Nm!
     # ------------------------------------------------------------------
     gfrp_stir = Box(56.0, 38.0, 0.25, align=(Align.MIN, Align.CENTER, Align.MIN)).moved(Location((-26.0, -1.0, 12.05)))
+    for bx, by in [(-18.0, -11.0), (-18.0, 7.0), (14.0, -11.0), (14.0, 7.0)]:
+        gfrp_stir = _cut(gfrp_stir, Cylinder(3.2, 1.0, align=(Align.CENTER, Align.CENTER, Align.MIN)).moved(Location((bx, by, 11.7))))
     add_part(gfrp_stir, "FT_503_GFRP_Stirrup_Shim", C_GFRP)
 
     # FT_502A: Under-sole saddle (X=-28..+54.5, Y=-21..+19, Z=1.0..12.0, 11.0mm thick!) + 12x34mm lateral mast
@@ -426,15 +443,28 @@ def build_asm500():
         extrude(amount=34.0)
         for hz in (36.0, 64.0):
             with Locations((42.3, 0.0, hz)):
-                Cylinder(2.55, 12.6, rotation=(0, 90, 0),
+                Cylinder(3.0, 12.6, rotation=(0, 90, 0),  # M6 nominal clear bore in CAD
                          align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)
+        for bx, by in [(-18.0, -11.0), (-18.0, 7.0), (14.0, -11.0), (14.0, 7.0)]:
+            with Locations((bx, by, 0.8)):
+                Cylinder(3.2, 11.6, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)
     add_part(yoke_bp.part, "FT_502A_Ti64_Lower_L_Yoke", C_TI)
 
+    # Real M6×20 bolts threading through drilled FT_502A + FT_503 + FT_501A heel chassis (with M6 Nylock nuts!)
     for idx, (bx, by) in enumerate([(-18.0, -11.0), (-18.0, 7.0), (14.0, -11.0), (14.0, 7.0)]):
         with BuildPart() as yb:
-            with Locations((bx, by, 0.4)):
-                Cylinder(4.2, 0.55, align=(Align.CENTER, Align.CENTER, Align.MIN))
+            with Locations((bx, by, 1.0)):
+                Cylinder(5.0, 2.2, align=(Align.CENTER, Align.CENTER, Align.MIN))
+            with Locations((bx, by, 1.0)):
+                Cylinder(2.95, 19.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
         add_part(yb.part, f"FST_F_Yoke_M6_{idx+1}", C_BOLT)
+        with BuildPart() as ynut:
+            with BuildSketch(Plane.XY.offset(17.0)):
+                with Locations((bx, by)):
+                    RegularPolygon(5.2, 6)
+                    Circle(radius=3.0, mode=Mode.SUBTRACT)
+            extrude(amount=4.2)
+        add_part(ynut.part, f"FST_F02_Yoke_M6_Nylock_{idx+1}", C_TI)
 
     # FT_502B: Upper Telescoping Ankle Clevis (12.5x38mm slotted plate, net Y=31.4mm -> 212.5 Nm SF = 3.39!)
     with BuildPart() as clevis_bp:
@@ -472,9 +502,9 @@ def build_asm500():
     for idx, hz in enumerate((36.0, 64.0)):
         with BuildPart() as hb:
             with Locations((71.5, 0.0, hz)):
-                Cylinder(4.9, 2.8, rotation=(0, 90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
-            with Locations((43.0, 0.0, hz)):
-                Cylinder(2.5, 28.4, rotation=(0, 90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
+                Cylinder(5.0, 5.8, rotation=(0, 90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
+            with Locations((41.4, 0.0, hz)):
+                Cylinder(2.95, 30.0, rotation=(0, 90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))  # TRUE M6×30!
         add_part(hb.part, f"FST_F09_Height_M6_{idx+1}", C_BOLT)
 
     for k in range(6):
@@ -484,8 +514,8 @@ def build_asm500():
         with BuildPart() as ab:
             with Locations((82.6, by, bz)):
                 Cylinder(3.4, 3.6, rotation=(0, 90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
-            with Locations((74.7, by, bz)):
-                Cylinder(1.95, 7.8, rotation=(0, 90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
+            with Locations((66.6, by, bz)):
+                Cylinder(1.95, 16.0, rotation=(0, 90, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))  # TRUE M4×16!
         add_part(ab.part, f"FST_F09_Stirrup_PCD42_M4_{k+1}", C_BOLT)
 
     # 9. Clinical Shoe Cradle (+1.8 mm deck shift to stay flush on Z=16.8!)

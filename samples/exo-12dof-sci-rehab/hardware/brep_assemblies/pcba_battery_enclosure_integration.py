@@ -140,10 +140,10 @@ def build_station_a_pelvic() -> list[tuple[str, object]]:
         extrude(amount=10.0)
     solids.append(("A05_Battery_Grab_Handle", handle.part))
 
-    # Z=140..146: Exo-BMS-Charger-4L PCB mounted cleanly ABOVE full-height 65 mm cells
+    # Z=140..146: Exo-BMS-Charger-4L PCB (EXACT 124×76×1.6 mm real KiCad 10!) mounted cleanly above cells
     with BuildPart() as bms:
         with Locations((-70.0, -10.0, 140.8)):
-            Box(102.0, 52.0, 1.6)
+            Box(124.0, 76.0, 1.6)
         for ox, oy, sx, sy, sz in [
             (-98.0, -10.0, 14.0, 14.0, 2.2),
             (-72.0, -10.0, 14.0, 14.0, 2.2),
@@ -158,10 +158,10 @@ def build_station_a_pelvic() -> list[tuple[str, object]]:
                     Cylinder(radius=2.2, height=3.0)
     solids.append(("A06_Exo_BMS_Charger_4L_PCBA", bms.part))
 
-    # Z=60..69: RIGHT BAY — PelvicHub-8L 8L ENIG Mainboard + ICs + Connectors + 6x M3 Torx
+    # Z=60..69: RIGHT BAY — PelvicHub-8L 8L ENIG Mainboard (EXACT 136×96×1.6 mm!) + ICs + Connectors
     with BuildPart() as hub:
         with Locations((72.0, 0.0, 60.8)):
-            Box(132.0, 94.0, 1.6)
+            Box(136.0, 96.0, 1.6)
         for ox, oy, sx, sy, sz in [
             (38.0, 0.0, 28.0, 42.0, 2.6),    # MOSFET stage
             (78.0, 0.0, 34.0, 34.0, 4.4),    # 4.7R 100W regen dump resistor
@@ -341,10 +341,10 @@ def build_station_c_gaitlite_waist() -> list[tuple[str, object]]:
                     Cylinder(radius=3.0, height=5.0)
     solids.append(("C02_LW102_Al7075_Spine_Standoffs", spine.part))
 
-    # Z=58..64: LW_103 GaitLite-4L Mainboard PCB (EXACT 118×64 mm matching KiCad 10!)
+    # Z=58..64: LW_103 GaitLite-4L Mainboard PCB (EXACT 134×66 mm matching KiCad 10!)
     with BuildPart() as glpcb:
         with BuildSketch(Plane.XY.offset(58.0)):
-            RectangleRounded(118.0, 64.0, radius=3.5)
+            RectangleRounded(134.0, 66.0, radius=3.5)
         extrude(amount=1.6)
         for ox, oy, sx, sy, sz in [
             (-24.0, 0.0, 12.0, 12.0, 2.2),  # STM32G474
@@ -411,10 +411,10 @@ def build_station_c_gaitlite_waist() -> list[tuple[str, object]]:
     tabs6 = [Pos(-53.5 + k * 21.4, -35.4, 183.0) * Box(10.0, 1.0, 10.0) for k in range(6)]
     solids.append(("C07_Six_21700_Cells_Busbars", Compound(children=cells6 + tabs6)))
 
-    # GaitLite-BMS-6S-4L PCB riding atop the 6S1P pack
+    # GaitLite-BMS-6S-4L PCB (EXACT 80×42 mm!) riding atop the 6S1P pack
     with BuildPart() as bms6:
         with Locations((0.0, -18.0, 200.8)):
-            Box(80.0, 36.0, 1.4)
+            Box(80.0, 42.0, 1.6)
         with Locations((-18.0, -18.0, 202.5)):
             Box(12.0, 10.0, 2.0)
         with Locations((18.0, -18.0, 202.5)):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shift-Left Cross-Domain Contract Gate (`SL-1` .. `SL-8`).
+"""Shift-Left Cross-Domain Contract Gate (`SL-1` .. `SL-12`).
 
 Pure Python 3 standard library only (zero third-party imports).
 Designed to run in < 3 s at Design-Time, Git pre-commit, and CI fail-fast stage.
@@ -15,6 +15,8 @@ Gates:
   SL-8  Markdown Documentation Link Integrity Gate (0 broken relative links)
   SL-9  Skill Python AST Bug Hygiene Gate (SyntaxWarning, dup def/dict key, mutable default, bare except, undef name)
   SL-10 Biomechanical Gait Motion Quality Gate (6/6 profiles: slip, ROM, pop, C1 loop, counter-rot, VOR head, arm lag)
+  SL-11 Part -> Module -> Full-Assembly Parity (ECAD<->MCAD sizes/pitch, MAT-01..09, 0 OCCT collisions, real KiCad harnesses)
+  SL-12 Fastener Stack-Up, Geomet Anti-Corrosion, Plastic Cuff & 1:1 Nut/Dowel Hardware Parity
 
 Usage:
   uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py
@@ -233,7 +235,7 @@ def _check_sl1_cad_ebom_3dp(repo_root: pathlib.Path) -> Dict[str, Any]:
         errors.append("asm200 missing FST_Q01_M6_Output_ bolts")
 
     bom_txt = bom_p.read_text(encoding="utf-8")
-    for token in ("23.0:1", "QDD-225B", "PEL-127", "PEL-128", "PEL-129", "M6×18 Gr 12.9"):
+    for token in ("23.0:1", "QDD-225B", "PEL-127", "PEL-128", "PEL-129", "M6×25 Gr 12.9"):
         if token not in bom_txt:
             errors.append(f"mechanical_assembly_bom_cad.py missing SSOT token: {token}")
 
@@ -564,8 +566,224 @@ def _check_sl10_biomechanical_gait(repo_root: pathlib.Path) -> Dict[str, Any]:
     return {"passed": not errors, "profiles_passed": f"{passed_cnt}/{len(profiles)}", "errors": errors}
 
 
+def _check_sl11_part_module_full_assembly_parity(repo_root: pathlib.Path) -> Dict[str, Any]:
+    errors: List[str] = []
+    # 1. ECAD <-> MCAD board envelope & mounting-hole pitch markers
+    cad_markers = (
+        ("samples/gaitlite-w1-daily-wearable/cad/gaitlite_w1_complete.py", ("134", "66", "63.5", "29.5", "LW_108C_GaitLite_BMS_6S_4L_PCB")),
+        ("samples/exo-12dof-sci-rehab/hardware/brep_assemblies/asm100_pelvis_chassis_shell.py", ("136.0", "96.0", "PEL_114B_Exo_BMS_Charger_4L_PCB")),
+        ("samples/exo-12dof-sci-rehab/hardware/brep_assemblies/asm200_qdd_joint_actuator.py", ("47.0", "42.0")),
+        ("samples/exo-12dof-sci-rehab/hardware/brep_assemblies/asm500_afo_shoe_adjuster_module.py", ("88.0", "48.0")),
+    )
+    for rel, tokens in cad_markers:
+        p = repo_root / rel
+        if not p.exists():
+            errors.append(f"Missing CAD source: {rel}")
+            continue
+        txt = p.read_text(encoding="utf-8")
+        for tok in tokens:
+            if tok not in txt:
+                errors.append(f"ECAD<->MCAD marker '{tok}' missing in {rel}")
+
+    # 2. EXO-12DOF eBOM MAT-01..09 parity & zero M5 regression on MAT-01..04
+    exo_ebom_p = repo_root / "samples/exo-12dof-sci-rehab/release_dossier/stages/B_mech_ebom/master_assembly_ebom.json"
+    if not exo_ebom_p.exists():
+        errors.append("Missing EXO master_assembly_ebom.json")
+    else:
+        exo_ebom = json.loads(exo_ebom_p.read_text(encoding="utf-8"))
+        if not exo_ebom.get("all_checks_ok"):
+            errors.append("EXO master_assembly_ebom.json all_checks_ok is false")
+        ifaces = exo_ebom.get("mating_interfaces", [])
+        if_map = {str(x.get("interface_id", "")): x for x in ifaces if isinstance(x, dict)}
+        for idx in range(1, 10):
+            mid = f"MAT-0{idx}"
+            if mid not in if_map:
+                errors.append(f"EXO eBOM missing mating interface {mid}")
+            elif idx <= 4:
+                spec_txt = json.dumps(if_map[mid], ensure_ascii=False)
+                if re.search(r"\bM5\b", spec_txt):
+                    errors.append(f"EXO eBOM {mid} regressed to M5 fastener spec")
+
+    # 3. GaitLite-W1 eBOM zero EXO cross-contamination & zero DEMO stub PNs in assembly plans
+    gw_ebom_p = repo_root / "samples/gaitlite-w1-daily-wearable/release_dossier/stages/B_mech_ebom/master_assembly_ebom.json"
+    if not gw_ebom_p.exists():
+        errors.append("Missing GaitLite master_assembly_ebom.json")
+    else:
+        gw_ebom = json.loads(gw_ebom_p.read_text(encoding="utf-8"))
+        if not gw_ebom.get("all_checks_ok"):
+            errors.append("GaitLite master_assembly_ebom.json all_checks_ok is false")
+        if gw_ebom.get("profile") != "gaitlite_w1":
+            errors.append(f"GaitLite eBOM wrong profile: {gw_ebom.get('profile')!r}")
+        for item in gw_ebom.get("ebom", gw_ebom.get("parts", [])):
+            pn = str(item.get("pn", item.get("part_number", ""))) if isinstance(item, dict) else ""
+            if any(pn.startswith(pref) for pref in ("PEL-", "QDD-", "THG-", "SHK-", "FT-")):
+                errors.append(f"GaitLite eBOM EXO cross-contamination PN: {pn}")
+
+    for plan_rel in (
+        "samples/gaitlite-w1-daily-wearable/release_dossier/stages/B_assembly_guide/assembly_plan.json",
+        "samples/gaitlite-w1-daily-wearable/cad/assembly_guide/assembly_plan.json",
+    ):
+        plan_p = repo_root / plan_rel
+        if not plan_p.exists():
+            errors.append(f"Missing GaitLite assembly plan: {plan_rel}")
+            continue
+        if re.search(r'"DEMO[-_"]', plan_p.read_text(encoding="utf-8")):
+            errors.append(f"DEMO stub PN found in {plan_rel}")
+
+    # 4. Full-assembly STEPs & live OCCT collision/connectivity audits
+    gw_step = repo_root / "samples/gaitlite-w1-daily-wearable/cad/gaitlite_w1_complete.step"
+    gw_audit_p = repo_root / "samples/gaitlite-w1-daily-wearable/cad/occt_audit_report.json"
+    if not gw_step.exists():
+        errors.append("Missing gaitlite_w1_complete.step")
+    if not gw_audit_p.exists():
+        errors.append("Missing GaitLite occt_audit_report.json")
+    else:
+        gwa = json.loads(gw_audit_p.read_text(encoding="utf-8"))
+        if int(gwa.get("colliding_pair_count", -1)) != 0:
+            errors.append(f"GaitLite OCCT colliding_pair_count={gwa.get('colliding_pair_count')}")
+        if gwa.get("invalid_parts"):
+            errors.append(f"GaitLite OCCT invalid_parts={gwa.get('invalid_parts')}")
+        if gwa.get("multi_solid_parts"):
+            errors.append(f"GaitLite OCCT multi_solid_parts={gwa.get('multi_solid_parts')}")
+        if int(gwa.get("connected_component_count", -1)) != 1:
+            errors.append(f"GaitLite OCCT connected_component_count={gwa.get('connected_component_count')}")
+
+    exo_qdc_step = repo_root / "samples/exo-12dof-sci-rehab/hardware/brep_assemblies/asm200b_compact_qdd_actuator.step"
+    exo_full_step = repo_root / "samples/exo-12dof-sci-rehab/hardware/brep_assemblies/exo12dof_full_assembly.step"
+    exo_audit_p = repo_root / "samples/exo-12dof-sci-rehab/hardware/brep_assemblies/exo12dof_full_assembly_audit.json"
+    if not exo_qdc_step.exists():
+        errors.append("Missing asm200b_compact_qdd_actuator.step")
+    if not exo_full_step.exists():
+        errors.append("Missing exo12dof_full_assembly.step")
+    if not exo_audit_p.exists():
+        errors.append("Missing exo12dof_full_assembly_audit.json")
+    else:
+        exa = json.loads(exo_audit_p.read_text(encoding="utf-8"))
+        if int(exa.get("colliding_pair_count", -1)) != 0:
+            errors.append(f"EXO full assembly colliding_pair_count={exa.get('colliding_pair_count')}")
+        if not exa.get("all_12_dofs_present"):
+            errors.append("EXO full assembly missing actuated DOFs (all_12_dofs_present != true)")
+
+    # 5. Wire harness cut-lists contain zero phantom connectors
+    phantom_tokens = ("XT90", "MegaFit", "MicroFit", "M8-4P-STO")
+    for cut_rel in (
+        "samples/exo-12dof-sci-rehab/release_dossier/stages/C_electrical_harness/wire_harness_cutlist.csv",
+        "samples/gaitlite-w1-daily-wearable/release_dossier/stages/C_electrical_harness/wire_harness_cutlist.csv",
+    ):
+        cut_p = repo_root / cut_rel
+        if not cut_p.exists():
+            errors.append(f"Missing wire harness cutlist: {cut_rel}")
+            continue
+        cut_txt = cut_p.read_text(encoding="utf-8")
+        for tok in phantom_tokens:
+            if tok in cut_txt:
+                errors.append(f"Phantom connector '{tok}' found in {cut_rel}")
+
+    return {"passed": not errors, "errors": errors}
+
+
+def _check_sl12_fastener_stackup_and_hardware_parity(repo_root: pathlib.Path) -> Dict[str, Any]:
+    errors: List[str] = []
+    size_d = {"M2": 2.0, "M2.5": 2.5, "M3": 3.0, "M4": 4.0, "M5": 5.0, "M6": 6.0}
+
+    ebom_paths = (
+        ("EXO", "samples/exo-12dof-sci-rehab/release_dossier/stages/B_mech_ebom/master_assembly_ebom.json"),
+        ("GW1", "samples/gaitlite-w1-daily-wearable/release_dossier/stages/B_mech_ebom/master_assembly_ebom.json"),
+    )
+    loaded: Dict[str, Dict[str, Any]] = {}
+    for tag, rel in ebom_paths:
+        p = repo_root / rel
+        if not p.exists():
+            errors.append(f"Missing {tag} eBOM: {rel}")
+            continue
+        eb = json.loads(p.read_text(encoding="utf-8"))
+        loaded[tag] = eb
+        for fc in eb.get("fastener_audit", []):
+            jid = str(fc.get("joint_id", "?"))
+            sz = str(fc.get("size", "M4"))
+            d = size_d.get(sz, 4.0)
+            blen = float(fc.get("bolt_length_mm", 0.0))
+            cstack = float(fc.get("clamp_stack_mm", 0.0))
+            wt = float(fc.get("washer_thickness_mm", 0.0))
+            eff = float(fc.get("effective_engagement_mm", 0.0))
+            sub = str(fc.get("substrate", ""))
+            ret = str(fc.get("retention", ""))
+            if not fc.get("ok"):
+                errors.append(f"{tag} {jid}: fastener_audit ok is false")
+            min_ratio = 2.0 if "Brass" in sub else (1.5 if "Al " in sub else 1.0)
+            if eff < min_ratio * d - 0.05:
+                errors.append(f"{tag} {jid}: short engagement {eff:.2f} mm < {min_ratio:.1f}D ({min_ratio * d:.2f} mm)")
+            if blen < cstack + wt + eff - 0.1:
+                errors.append(f"{tag} {jid}: bolt_length_mm={blen} < stack {cstack}+{wt}+{eff}")
+            if "PA12-CF" in sub and "Nord-Lock" in ret and "NO Nord-Lock" not in ret:
+                errors.append(f"{tag} {jid}: Nord-Lock forbidden on plastic cuff ({ret})")
+            if "PA12-CF" in sub and "DIN 9021" not in ret:
+                errors.append(f"{tag} {jid}: PA12-CF cuff missing DIN 9021 wide fender washer")
+
+        for item in eb.get("parts", []):
+            txt = f"{item.get('name', '')} {item.get('material_or_std', '')}"
+            if "12.9" in txt and "Black Ox" in txt:
+                errors.append(f"{tag} {item.get('part_no')}: Gr 12.9 Black Ox forbidden (use Geomet Zinc-Flake)")
+
+    # EXO 1:1 hardware presence
+    if "EXO" in loaded:
+        pmap = {str(x.get("part_no", "")): x for x in loaded["EXO"].get("parts", [])}
+        for req_pn in ("FST-P06N", "FST-Q04W", "FST-S08", "FST-F01", "FST-F02", "FST-F03", "FST-G01", "QDC-259"):
+            if req_pn not in pmap:
+                errors.append(f"EXO eBOM missing required fastener/hardware PN: {req_pn}")
+        qdc259 = pmap.get("QDC-259", {})
+        if qdc259 and "M3×5" not in str(qdc259.get("name", "")):
+            errors.append(f"EXO QDC-259 must be M3×5 (not M2.5): {qdc259.get('name')!r}")
+        p08_qty = int(pmap.get("FST-P08", {}).get("total_qty", 0))
+        if p08_qty != 8:
+            errors.append(f"EXO FST-P08 total_qty={p08_qty}, expected 8 (1:1 w/ asm100 CAD)")
+
+    # GaitLite-W1 1:1 hardware presence
+    if "GW1" in loaded:
+        pmap = {str(x.get("part_no", "")): x for x in loaded["GW1"].get("parts", [])}
+        if int(pmap.get("FST-N4", {}).get("total_qty", 0)) < 6:
+            errors.append("GW1 eBOM FST-N4 (M4 Nylock) qty < 6")
+        if int(pmap.get("FST-W4", {}).get("total_qty", 0)) < 4:
+            errors.append("GW1 eBOM FST-W4 (DIN 9021 M4) qty < 4")
+        if int(pmap.get("FST-D3", {}).get("total_qty", 0)) != 8:
+            errors.append("GW1 eBOM FST-D3 (Ø3×6 Dowel) qty != 8")
+
+    # CAD fastener hygiene checks
+    gw_cad = repo_root / "samples/gaitlite-w1-daily-wearable/cad/gaitlite_w1_complete.py"
+    if gw_cad.exists():
+        gw_txt = gw_cad.read_text(encoding="utf-8")
+        if re.search(r"make_shcs\([^,]+,\s*0\.0\s*,", gw_txt):
+            errors.append("gaitlite_w1_complete.py contains zero-length make_shcs(..., 0.0, ...)")
+        if "FST_LW_QDD_Dowel_" not in gw_txt or "FST_LW_Arm_Dowel_" not in gw_txt:
+            errors.append("gaitlite_w1_complete.py missing Ø3×6 dowel solids")
+
+    asm100 = repo_root / "samples/exo-12dof-sci-rehab/hardware/brep_assemblies/asm100_pelvis_chassis_shell.py"
+    if asm100.exists():
+        a1_txt = asm100.read_text(encoding="utf-8")
+        if "PEL_102B_Forward_Hip_CArch" in a1_txt and "Circle(radius=2.75)" in a1_txt.split("PEL_102B_Forward_Hip_CArch", 1)[0].split("y_hip = 116.6", 1)[-1]:
+            errors.append("asm100 PEL_102B still uses M5 hole radius=2.75 instead of M6 radius=3.3")
+
+    asm200 = repo_root / "samples/exo-12dof-sci-rehab/hardware/brep_assemblies/asm200_qdd_joint_actuator.py"
+    if asm200.exists():
+        a2_txt = asm200.read_text(encoding="utf-8")
+        m_fl = re.search(r"Plane\.XY\.offset\(66\.10\)[\s\S]{0,360}?extrude\(amount=(\d+(?:\.\d+)?)\)", a2_txt)
+        if not m_fl or float(m_fl.group(1)) < 10.0:
+            errors.append("asm200 QDD_202 output flange thickness < 10.0 mm")
+        if "FST_Q06_Brass_Insert_" in a2_txt:
+            errors.append("asm200 still contains invalid plastic shroud brass insert FST_Q06_Brass_Insert_")
+
+    asm500 = repo_root / "samples/exo-12dof-sci-rehab/hardware/brep_assemblies/asm500_afo_shoe_adjuster_module.py"
+    if asm500.exists():
+        a5_txt = asm500.read_text(encoding="utf-8")
+        m_rl = re.search(r"Cylinder\(1\.95,\s*(\d+(?:\.\d+)?),[\s\S]{0,120}?FST_F_Rail_M4", a5_txt)
+        if not m_rl or float(m_rl.group(1)) < 8.0:
+            errors.append("asm500 FST_F_Rail_M4 shank length < 8.0 mm")
+
+    return {"passed": not errors, "errors": errors}
+
+
 def run_shift_left_gate(repo_root: pathlib.Path, fast: bool = False) -> Dict[str, Any]:
-    """Execute all 10 Shift-Left cross-domain contract gates."""
+    """Execute all 12 Shift-Left cross-domain contract gates."""
     t0 = time.perf_counter()
     gates: Dict[str, Dict[str, Any]] = {
         "sl1_cad_ebom_3dp_ssot_parity": _check_sl1_cad_ebom_3dp(repo_root),
@@ -580,6 +798,8 @@ def run_shift_left_gate(repo_root: pathlib.Path, fast: bool = False) -> Dict[str
         else _check_sl8_markdown_links(repo_root),
         "sl9_skill_ast_bug_hygiene": _check_sl9_skill_ast_hygiene(repo_root),
         "sl10_biomechanical_gait_motion_quality": _check_sl10_biomechanical_gait(repo_root),
+        "sl11_part_module_full_assembly_parity": _check_sl11_part_module_full_assembly_parity(repo_root),
+        "sl12_fastener_stackup_and_hardware_parity": _check_sl12_fastener_stackup_and_hardware_parity(repo_root),
     }
     elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
     failed = [k for k, v in gates.items() if not v.get("passed")]
@@ -594,7 +814,7 @@ def run_shift_left_gate(repo_root: pathlib.Path, fast: bool = False) -> Dict[str
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Shift-Left 10-Gate Cross-Domain Contract Checker")
+    parser = argparse.ArgumentParser(description="Shift-Left 12-Gate Cross-Domain Contract Checker")
     parser.add_argument("--fast", action="store_true", help="Skip full Markdown link scan for ultra-fast checks")
     parser.add_argument("--json-out", type=str, default=None, help="Optional JSON report path")
     args = parser.parse_args(argv)

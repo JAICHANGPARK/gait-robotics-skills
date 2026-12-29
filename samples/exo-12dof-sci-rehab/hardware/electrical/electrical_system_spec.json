@@ -3,26 +3,26 @@
   "title": "12-DOF Complete-SCI Whole-Body Exoskeleton (Waist/Pelvis/Hip/Knee/Ankle)",
   "regulatory_track": "IEC 80601-2-78 / IEC 60601-1 (2xMOPP Charger Isolation)",
   "ip_rating": "IP54",
-  "bus_type": "EtherCAT (100 Mbps, 1–4 kHz)",
+  "bus_type": "EtherCAT (100 Mbps, 1\u20134 kHz)",
   "battery_pack": {
     "chemistry": "lifepo4_32700",
-    "config": "15S4P",
+    "config": "15S2P",
     "series_s": 15,
-    "parallel_p": 4,
+    "parallel_p": 2,
     "v_nom_v": 48.0,
     "v_max_v": 54.8,
     "v_min_v": 37.5,
-    "capacity_ah": 24.0,
-    "energy_wh": 1152.0,
-    "usable_energy_wh": 979.2,
-    "est_runtime_h": 5.02,
-    "target_runtime_h": 4.8,
+    "capacity_ah": 12.0,
+    "energy_wh": 576.0,
+    "usable_energy_wh": 489.6,
+    "est_runtime_h": 2.51,
+    "target_runtime_h": 2.5,
     "i_pack_cont_a": 4.06,
     "i_pack_peak_a": 33.33,
-    "c_rate_cont": 0.17,
-    "c_rate_peak": 1.39,
+    "c_rate_cont": 0.34,
+    "c_rate_peak": 2.78,
     "recommended_main_fuse_a": 15,
-    "pack_mass_g": 10053.6,
+    "pack_mass_g": 5026.8,
     "iec_standard": "IEC 62133-2 + Smart BMS (OV/UV/OC/OT/Balance)",
     "checks": {
       "runtime_ok": true,
@@ -43,8 +43,8 @@
       "length_m": 0.28,
       "crosses_moving_joint": false,
       "shielded": false,
-      "connector_a": "XT90-M",
-      "connector_b": "XT90-F",
+      "connector_a": "XT60-M",
+      "connector_b": "XT60H-F",
       "min_awg_floor": 10,
       "sizing": {
         "awg": 10,
@@ -56,9 +56,7 @@
         "bundle_od_mm": 8.2,
         "min_bend_radius_mm": 32.7,
         "ok": true
-      },
-      "cable_spec": "ul3135_silicone_200c",
-      "has_abrasion_sleeve": true
+      }
     },
     {
       "id": "W2",
@@ -71,8 +69,8 @@
       "length_m": 1.25,
       "crosses_moving_joint": true,
       "shielded": false,
-      "connector_a": "MegaFit-2P",
-      "connector_b": "MegaFit-2P",
+      "connector_a": "XT60-M",
+      "connector_b": "Phoenix-MKDS3-2P",
       "min_awg_floor": 12,
       "sizing": {
         "awg": 12,
@@ -84,9 +82,7 @@
         "bundle_od_mm": 6.7,
         "min_bend_radius_mm": 53.5,
         "ok": true
-      },
-      "cable_spec": "ul3135_silicone_200c",
-      "has_abrasion_sleeve": true
+      }
     },
     {
       "id": "W3",
@@ -99,8 +95,8 @@
       "length_m": 1.25,
       "crosses_moving_joint": true,
       "shielded": false,
-      "connector_a": "MegaFit-2P",
-      "connector_b": "MegaFit-2P",
+      "connector_a": "XT60-M",
+      "connector_b": "Phoenix-MKDS3-2P",
       "min_awg_floor": 12,
       "sizing": {
         "awg": 12,
@@ -112,9 +108,7 @@
         "bundle_od_mm": 6.7,
         "min_bend_radius_mm": 53.5,
         "ok": true
-      },
-      "cable_spec": "ul3135_silicone_200c",
-      "has_abrasion_sleeve": true
+      }
     },
     {
       "id": "W4",
@@ -127,23 +121,20 @@
       "length_m": 1.2,
       "crosses_moving_joint": true,
       "shielded": false,
-      "connector_a": "MicroFit-BRK-2P",
-      "connector_b": "MicroFit-BRK-2P",
-      "min_awg_floor": 18,
+      "connector_a": "JST-XH-2P",
+      "connector_b": "JST-XH-2P",
+      "min_awg_floor": 16,
       "sizing": {
-        "awg": 18,
-        "area_mm2": 0.82,
-        "derated_ampacity_a": 8.2,
-        "vdrop_v": 0.12,
-        "vdrop_pct": 0.5,
-        "wire_mass_g": 28.8,
-        "bundle_od_mm": 3.4,
-        "min_bend_radius_mm": 27.3,
+        "awg": 16,
+        "area_mm2": 1.31,
+        "derated_ampacity_a": 12.3,
+        "vdrop_v": 0.076,
+        "vdrop_pct": 0.32,
+        "wire_mass_g": 43.2,
+        "bundle_od_mm": 4.5,
+        "min_bend_radius_mm": 35.6,
         "ok": true
-      },
-      "cable_spec": "ul3135_silicone_200c",
-      "has_abrasion_sleeve": true,
-      "local_fuse_a": 5
+      }
     },
     {
       "id": "W5",
@@ -156,23 +147,20 @@
       "length_m": 1.2,
       "crosses_moving_joint": true,
       "shielded": false,
-      "connector_a": "MicroFit-BRK-2P",
-      "connector_b": "MicroFit-BRK-2P",
-      "min_awg_floor": 18,
+      "connector_a": "JST-XH-2P",
+      "connector_b": "JST-XH-2P",
+      "min_awg_floor": 16,
       "sizing": {
-        "awg": 18,
-        "area_mm2": 0.82,
-        "derated_ampacity_a": 8.2,
-        "vdrop_v": 0.12,
-        "vdrop_pct": 0.5,
-        "wire_mass_g": 28.8,
-        "bundle_od_mm": 3.4,
-        "min_bend_radius_mm": 27.3,
+        "awg": 16,
+        "area_mm2": 1.31,
+        "derated_ampacity_a": 12.3,
+        "vdrop_v": 0.076,
+        "vdrop_pct": 0.32,
+        "wire_mass_g": 43.2,
+        "bundle_od_mm": 4.5,
+        "min_bend_radius_mm": 35.6,
         "ok": true
-      },
-      "cable_spec": "ul3135_silicone_200c",
-      "has_abrasion_sleeve": true,
-      "local_fuse_a": 5
+      }
     },
     {
       "id": "W6",
@@ -185,8 +173,8 @@
       "length_m": 1.35,
       "crosses_moving_joint": true,
       "shielded": true,
-      "connector_a": "M12-D-4P",
-      "connector_b": "M12-D-4P",
+      "connector_a": "RJ45-CAT6A",
+      "connector_b": "JST-GH-4P",
       "min_awg_floor": 24,
       "sizing": {
         "awg": 24,
@@ -198,9 +186,7 @@
         "bundle_od_mm": 3.4,
         "min_bend_radius_mm": 27.6,
         "ok": true
-      },
-      "cable_spec": "pur_chainflex_shielded",
-      "has_abrasion_sleeve": false
+      }
     },
     {
       "id": "W7",
@@ -213,8 +199,8 @@
       "length_m": 1.35,
       "crosses_moving_joint": true,
       "shielded": true,
-      "connector_a": "M12-D-4P",
-      "connector_b": "M12-D-4P",
+      "connector_a": "RJ45-CAT6A",
+      "connector_b": "JST-GH-4P",
       "min_awg_floor": 24,
       "sizing": {
         "awg": 24,
@@ -226,9 +212,7 @@
         "bundle_od_mm": 3.4,
         "min_bend_radius_mm": 27.6,
         "ok": true
-      },
-      "cable_spec": "pur_chainflex_shielded",
-      "has_abrasion_sleeve": false
+      }
     },
     {
       "id": "W8",
@@ -241,8 +225,8 @@
       "length_m": 0.32,
       "crosses_moving_joint": true,
       "shielded": true,
-      "connector_a": "JST-GH-6P",
-      "connector_b": "FPC-6P",
+      "connector_a": "JST-GH-4P",
+      "connector_b": "JST-GH-4P",
       "min_awg_floor": 26,
       "sizing": {
         "awg": 26,
@@ -254,9 +238,7 @@
         "bundle_od_mm": 3.7,
         "min_bend_radius_mm": 29.3,
         "ok": true
-      },
-      "cable_spec": "pur_chainflex_shielded",
-      "has_abrasion_sleeve": false
+      }
     },
     {
       "id": "W9",
@@ -269,8 +251,8 @@
       "length_m": 0.32,
       "crosses_moving_joint": true,
       "shielded": true,
-      "connector_a": "JST-GH-6P",
-      "connector_b": "FPC-6P",
+      "connector_a": "JST-GH-4P",
+      "connector_b": "JST-GH-4P",
       "min_awg_floor": 26,
       "sizing": {
         "awg": 26,
@@ -282,9 +264,7 @@
         "bundle_od_mm": 3.7,
         "min_bend_radius_mm": 29.3,
         "ok": true
-      },
-      "cable_spec": "pur_chainflex_shielded",
-      "has_abrasion_sleeve": false
+      }
     },
     {
       "id": "W10",
@@ -297,8 +277,8 @@
       "length_m": 1.6,
       "crosses_moving_joint": false,
       "shielded": true,
-      "connector_a": "M8-4P-STO",
-      "connector_b": "M8-4P-STO",
+      "connector_a": "JST-GH-6P",
+      "connector_b": "JST-GH-6P",
       "min_awg_floor": 22,
       "sizing": {
         "awg": 22,
@@ -310,16 +290,15 @@
         "bundle_od_mm": 3.9,
         "min_bend_radius_mm": 15.6,
         "ok": true
-      },
-      "cable_spec": "ul1332_ptfe_200c"
+      }
     }
   ],
   "summary": {
     "num_harness_runs": 10,
-    "max_power_vdrop_pct": 0.5,
-    "total_harness_mass_g": 389.0,
+    "max_power_vdrop_pct": 0.32,
+    "total_harness_mass_g": 417.8,
     "enclosure_mass_g": 720.0,
-    "total_electrical_system_mass_g": 11162.6
+    "total_electrical_system_mass_g": 6164.6
   },
   "safety_chain": {
     "estop_topology": "Dual-channel NC (ISO 13849-1 concept) -> Hardware STO",
@@ -327,16 +306,7 @@
     "ac_charger_interlock": "Hardware motion-disable interlock when mains plugged in",
     "holding_brake_24v_rail": true,
     "type_bf_isolated_emg": false,
-    "emi_segregation": "3-zone: Zone1 PWM/Power | Zone2 Digital Bus | Zone3 Analog",
-    "charger_interlock": true,
-    "chassis_48v_pdb": "XT90 60A MIDI main fuse -> W2/W3 AWG12 35A direct to JointRing J_PWR_48V & FootGRF J_PWR_48V + XT60 15A hub branch to PelvicHub J_BAT",
-    "foot_grf_local_power": "48V tap (J_PWR_48V) -> 1A_63V fuse -> LM5164DDAR 5.48V buck -> TPS7A2050 (5.0V AVDD) + TPS7A2033 (3.3V DIG)",
-    "crutch_ui_dual_mode": "PelvicHub J_CRUTCH (5V/GND/RS485_A/B) supports (A) clip-on Smart Crutch pod (CrutchUI-2L), (B) handheld pendant, or (C) unplugged w/ IP54 cap + plain passive crutches (470R fail-safe bias)"
+    "emi_segregation": "3-zone: Zone1 PWM/Power | Zone2 Digital Bus | Zone3 Analog"
   },
-  "all_checks_ok": true,
-  "enclosure_ul94_v0": true,
-  "precharge_circuit": {
-    "total_dclink_uf": 2200.0,
-    "r_precharge_ohm": 20.0
-  }
+  "all_checks_ok": true
 }

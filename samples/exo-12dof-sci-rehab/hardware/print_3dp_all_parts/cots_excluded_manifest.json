@@ -1,6 +1,6 @@
 {
   "robot": "EXO",
-  "count": 245,
+  "count": 252,
   "items": [
     {
       "module": "ASM100_Pelvis",
@@ -172,42 +172,42 @@
     },
     {
       "module": "ASM100_Pelvis",
-      "part_name": "FST_P01_Hip_M5_L_1",
+      "part_name": "FST_P01_Hip_M6_L_1",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM100_Pelvis",
-      "part_name": "FST_P01_Hip_M5_L_2",
+      "part_name": "FST_P01_Hip_M6_L_2",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM100_Pelvis",
-      "part_name": "FST_P01_Hip_M5_L_3",
+      "part_name": "FST_P01_Hip_M6_L_3",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM100_Pelvis",
-      "part_name": "FST_P01_Hip_M5_L_4",
+      "part_name": "FST_P01_Hip_M6_L_4",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM100_Pelvis",
-      "part_name": "FST_P01_Hip_M5_L_5",
+      "part_name": "FST_P01_Hip_M6_L_5",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM100_Pelvis",
-      "part_name": "FST_P01_Hip_M5_L_6",
+      "part_name": "FST_P01_Hip_M6_L_6",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
@@ -228,45 +228,52 @@
     },
     {
       "module": "ASM100_Pelvis",
-      "part_name": "FST_P01_Hip_M5_R_1",
+      "part_name": "FST_P01_Hip_M6_R_1",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM100_Pelvis",
-      "part_name": "FST_P01_Hip_M5_R_2",
+      "part_name": "FST_P01_Hip_M6_R_2",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM100_Pelvis",
-      "part_name": "FST_P01_Hip_M5_R_3",
+      "part_name": "FST_P01_Hip_M6_R_3",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM100_Pelvis",
-      "part_name": "FST_P01_Hip_M5_R_4",
+      "part_name": "FST_P01_Hip_M6_R_4",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM100_Pelvis",
-      "part_name": "FST_P01_Hip_M5_R_5",
+      "part_name": "FST_P01_Hip_M6_R_5",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM100_Pelvis",
-      "part_name": "FST_P01_Hip_M5_R_6",
+      "part_name": "FST_P01_Hip_M6_R_6",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "ASM100_Pelvis",
+      "part_name": "PEL_114B_Exo_BMS_Charger_4L_PCB",
+      "qty_module": 1,
+      "qty_robot": 1,
+      "reason": "Electronic PCB / IC / capacitor (see KiCad 10 PCB & Gerber packages)"
     },
     {
       "module": "ASM100_Pelvis",
@@ -278,13 +285,6 @@
     {
       "module": "ASM100_Pelvis",
       "part_name": "PEL_114_STM32H743",
-      "qty_module": 1,
-      "qty_robot": 1,
-      "reason": "Electronic PCB / IC / capacitor (see KiCad 10 PCB & Gerber packages)"
-    },
-    {
-      "module": "ASM100_Pelvis",
-      "part_name": "PEL_114_nRF54L15_Shield",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Electronic PCB / IC / capacitor (see KiCad 10 PCB & Gerber packages)"
@@ -326,42 +326,28 @@
     },
     {
       "module": "ASM100_Pelvis",
-      "part_name": "FST_P10_Standoff_14_-32",
+      "part_name": "FST_P10_Standoff_M3_9_-43",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM100_Pelvis",
-      "part_name": "FST_P10_Standoff_14_32",
+      "part_name": "FST_P10_Standoff_M3_9_43",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM100_Pelvis",
-      "part_name": "FST_P10_Standoff_42_-32",
+      "part_name": "FST_P10_Standoff_M3_135_-43",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM100_Pelvis",
-      "part_name": "FST_P10_Standoff_42_32",
-      "qty_module": 1,
-      "qty_robot": 1,
-      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
-    },
-    {
-      "module": "ASM100_Pelvis",
-      "part_name": "FST_P10_Standoff_70_-32",
-      "qty_module": 1,
-      "qty_robot": 1,
-      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
-    },
-    {
-      "module": "ASM100_Pelvis",
-      "part_name": "FST_P10_Standoff_70_32",
+      "part_name": "FST_P10_Standoff_M3_135_43",
       "qty_module": 1,
       "qty_robot": 1,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
@@ -529,13 +515,6 @@
     },
     {
       "module": "ASM200_QDD",
-      "part_name": "QDD_223_Brake_24V_Stator",
-      "qty_module": 1,
-      "qty_robot": 6,
-      "reason": "Electromagnetic motor/brake coil, core, magnet, or friction disc (COTS/wound)"
-    },
-    {
-      "module": "ASM200_QDD",
       "part_name": "QDD_223_Brake_Copper_Coil",
       "qty_module": 1,
       "qty_robot": 6,
@@ -690,14 +669,14 @@
     },
     {
       "module": "ASM200_QDD",
-      "part_name": "QDD_205_CRB_RB6013_Outer_Race",
+      "part_name": "QDD_205_CRB_RB8016_Outer_Race",
       "qty_module": 1,
       "qty_robot": 6,
       "reason": "Rolling-element bearing / race / roller (COTS hardened steel)"
     },
     {
       "module": "ASM200_QDD",
-      "part_name": "QDD_206_CRB_RB6013_Inner_Race",
+      "part_name": "QDD_206_CRB_RB8016_Inner_Race",
       "qty_module": 1,
       "qty_robot": 6,
       "reason": "Rolling-element bearing / race / roller (COTS hardened steel)"
@@ -1012,28 +991,28 @@
     },
     {
       "module": "ASM200_QDD",
-      "part_name": "FST_Q07_M25_Standoff_1",
+      "part_name": "FST_Q07_M3_Standoff_1",
       "qty_module": 1,
       "qty_robot": 6,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM200_QDD",
-      "part_name": "FST_Q07_M25_Standoff_2",
+      "part_name": "FST_Q07_M3_Standoff_2",
       "qty_module": 1,
       "qty_robot": 6,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM200_QDD",
-      "part_name": "FST_Q07_M25_Standoff_3",
+      "part_name": "FST_Q07_M3_Standoff_3",
       "qty_module": 1,
       "qty_robot": 6,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM200_QDD",
-      "part_name": "FST_Q07_M25_Standoff_4",
+      "part_name": "FST_Q07_M3_Standoff_4",
       "qty_module": 1,
       "qty_robot": 6,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
@@ -1054,7 +1033,7 @@
     },
     {
       "module": "ASM200_QDD",
-      "part_name": "FST_Q06_Brass_Insert_1",
+      "part_name": "FST_Q06W_M3_Washer_1",
       "qty_module": 1,
       "qty_robot": 6,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
@@ -1068,7 +1047,7 @@
     },
     {
       "module": "ASM200_QDD",
-      "part_name": "FST_Q06_Brass_Insert_2",
+      "part_name": "FST_Q06W_M3_Washer_2",
       "qty_module": 1,
       "qty_robot": 6,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
@@ -1082,7 +1061,7 @@
     },
     {
       "module": "ASM200_QDD",
-      "part_name": "FST_Q06_Brass_Insert_3",
+      "part_name": "FST_Q06W_M3_Washer_3",
       "qty_module": 1,
       "qty_robot": 6,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
@@ -1096,7 +1075,7 @@
     },
     {
       "module": "ASM200_QDD",
-      "part_name": "FST_Q06_Brass_Insert_4",
+      "part_name": "FST_Q06W_M3_Washer_4",
       "qty_module": 1,
       "qty_robot": 6,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
@@ -1110,7 +1089,7 @@
     },
     {
       "module": "ASM200_QDD",
-      "part_name": "FST_Q06_Brass_Insert_5",
+      "part_name": "FST_Q06W_M3_Washer_5",
       "qty_module": 1,
       "qty_robot": 6,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
@@ -1124,91 +1103,91 @@
     },
     {
       "module": "ASM200_QDD",
-      "part_name": "FST_Q06_Brass_Insert_6",
+      "part_name": "FST_Q06W_M3_Washer_6",
       "qty_module": 1,
       "qty_robot": 6,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T_Hip_M5_1_1",
+      "part_name": "FST_T_Hip_M6_1_1",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T_Hip_M5_1_2",
+      "part_name": "FST_T_Hip_M6_1_2",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T_Hip_M5_2_1",
+      "part_name": "FST_T_Hip_M6_2_1",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T_Hip_M5_2_2",
+      "part_name": "FST_T_Hip_M6_2_2",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T_Hip_M5_3_1",
+      "part_name": "FST_T_Hip_M6_3_1",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T_Hip_M5_3_2",
+      "part_name": "FST_T_Hip_M6_3_2",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T_Hip_M5_4_1",
+      "part_name": "FST_T_Hip_M6_4_1",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T_Hip_M5_4_2",
+      "part_name": "FST_T_Hip_M6_4_2",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T_Hip_M5_5_1",
+      "part_name": "FST_T_Hip_M6_5_1",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T_Hip_M5_5_2",
+      "part_name": "FST_T_Hip_M6_5_2",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T_Hip_M5_6_1",
+      "part_name": "FST_T_Hip_M6_6_1",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T_Hip_M5_6_2",
+      "part_name": "FST_T_Hip_M6_6_2",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
@@ -1243,6 +1222,13 @@
     },
     {
       "module": "ASM300_Thigh",
+      "part_name": "FST_T02_M5_Nylock_1",
+      "qty_module": 1,
+      "qty_robot": 2,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "ASM300_Thigh",
       "part_name": "FST_T01_M5_Pinch_2_1",
       "qty_module": 1,
       "qty_robot": 2,
@@ -1257,168 +1243,189 @@
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T03_Knee_M4_1_1",
+      "part_name": "FST_T02_M5_Nylock_2",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T03_Knee_M4_1_2",
+      "part_name": "FST_T03_Knee_M6_1_1",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T03_Knee_M4_2_1",
+      "part_name": "FST_T03_Knee_M6_1_2",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T03_Knee_M4_2_2",
+      "part_name": "FST_T03_Knee_M6_2_1",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T03_Knee_M4_3_1",
+      "part_name": "FST_T03_Knee_M6_2_2",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T03_Knee_M4_3_2",
+      "part_name": "FST_T03_Knee_M6_3_1",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T03_Knee_M4_4_1",
+      "part_name": "FST_T03_Knee_M6_3_2",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T03_Knee_M4_4_2",
+      "part_name": "FST_T03_Knee_M6_4_1",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T03_Knee_M4_5_1",
+      "part_name": "FST_T03_Knee_M6_4_2",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T03_Knee_M4_5_2",
+      "part_name": "FST_T03_Knee_M6_5_1",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T03_Knee_M4_6_1",
+      "part_name": "FST_T03_Knee_M6_5_2",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM300_Thigh",
-      "part_name": "FST_T03_Knee_M4_6_2",
+      "part_name": "FST_T03_Knee_M6_6_1",
+      "qty_module": 1,
+      "qty_robot": 2,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "ASM300_Thigh",
+      "part_name": "FST_T03_Knee_M6_6_2",
+      "qty_module": 1,
+      "qty_robot": 2,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "ASM300_Thigh",
+      "part_name": "FST_T04_Knee_Dowel_1",
+      "qty_module": 1,
+      "qty_robot": 2,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "ASM300_Thigh",
+      "part_name": "FST_T04_Knee_Dowel_2",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM400_Shank",
-      "part_name": "FST_S01_Knee_M5_1_1",
+      "part_name": "FST_S01_Knee_M6_1_1",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM400_Shank",
-      "part_name": "FST_S01_Knee_M5_1_2",
+      "part_name": "FST_S01_Knee_M6_1_2",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM400_Shank",
-      "part_name": "FST_S01_Knee_M5_2_1",
+      "part_name": "FST_S01_Knee_M6_2_1",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM400_Shank",
-      "part_name": "FST_S01_Knee_M5_2_2",
+      "part_name": "FST_S01_Knee_M6_2_2",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM400_Shank",
-      "part_name": "FST_S01_Knee_M5_3_1",
+      "part_name": "FST_S01_Knee_M6_3_1",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM400_Shank",
-      "part_name": "FST_S01_Knee_M5_3_2",
+      "part_name": "FST_S01_Knee_M6_3_2",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM400_Shank",
-      "part_name": "FST_S01_Knee_M5_4_1",
+      "part_name": "FST_S01_Knee_M6_4_1",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM400_Shank",
-      "part_name": "FST_S01_Knee_M5_4_2",
+      "part_name": "FST_S01_Knee_M6_4_2",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM400_Shank",
-      "part_name": "FST_S01_Knee_M5_5_1",
+      "part_name": "FST_S01_Knee_M6_5_1",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM400_Shank",
-      "part_name": "FST_S01_Knee_M5_5_2",
+      "part_name": "FST_S01_Knee_M6_5_2",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM400_Shank",
-      "part_name": "FST_S01_Knee_M5_6_1",
+      "part_name": "FST_S01_Knee_M6_6_1",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
     },
     {
       "module": "ASM400_Shank",
-      "part_name": "FST_S01_Knee_M5_6_2",
+      "part_name": "FST_S01_Knee_M6_6_2",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
@@ -1453,6 +1460,13 @@
     },
     {
       "module": "ASM400_Shank",
+      "part_name": "FST_S07_M5_Nylock_1",
+      "qty_module": 1,
+      "qty_robot": 2,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "ASM400_Shank",
       "part_name": "FST_S02_M5_Pinch_2_1",
       "qty_module": 1,
       "qty_robot": 2,
@@ -1461,6 +1475,13 @@
     {
       "module": "ASM400_Shank",
       "part_name": "FST_S02_M5_Pinch_2_2",
+      "qty_module": 1,
+      "qty_robot": 2,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "ASM400_Shank",
+      "part_name": "FST_S07_M5_Nylock_2",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
@@ -1635,7 +1656,21 @@
     },
     {
       "module": "ASM500_Foot",
+      "part_name": "FST_F02_Yoke_M6_Nylock_1",
+      "qty_module": 1,
+      "qty_robot": 2,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "ASM500_Foot",
       "part_name": "FST_F_Yoke_M6_2",
+      "qty_module": 1,
+      "qty_robot": 2,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "ASM500_Foot",
+      "part_name": "FST_F02_Yoke_M6_Nylock_2",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
@@ -1649,7 +1684,21 @@
     },
     {
       "module": "ASM500_Foot",
+      "part_name": "FST_F02_Yoke_M6_Nylock_3",
+      "qty_module": 1,
+      "qty_robot": 2,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "ASM500_Foot",
       "part_name": "FST_F_Yoke_M6_4",
+      "qty_module": 1,
+      "qty_robot": 2,
+      "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"
+    },
+    {
+      "module": "ASM500_Foot",
+      "part_name": "FST_F02_Yoke_M6_Nylock_4",
       "qty_module": 1,
       "qty_robot": 2,
       "reason": "Standard fastener / dowel / brass insert / hex standoff (COTS ISO/DIN)"

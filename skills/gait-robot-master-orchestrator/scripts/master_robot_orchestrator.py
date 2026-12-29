@@ -507,6 +507,7 @@ def run_full_orchestration(
             "mech_ebom",
             [
                 py, str(repo_root / "skills/gait-robot-design-blender/scripts/mechanical_assembly_bom_cad.py"),
+                "--profile", "gaitlite_w1" if ssot["is_lightweight"] else "exo_12dof_sci",
                 "--height-cm", str(a["height_cm"]),
                 "--mass-kg", str(a["mass_kg"]),
                 "--out-dir", str(st / "B_mech_ebom"),
@@ -524,10 +525,19 @@ def run_full_orchestration(
                     "--out-dir", str(st / "B_assembly_guide"),
                 ]
                 if ssot["asm_profile"] == "exo_12dof_sci"
-                else [
-                    py, str(repo_root / "skills/gait-robot-assembly-guide/scripts/assembly_guide_generator.py"),
-                    "--profile", ssot["asm_profile"], "--demo", "--out-dir", str(st / "B_assembly_guide"),
-                ]
+                else (
+                    [
+                        py, str(repo_root / "skills/gait-robot-assembly-guide/scripts/assembly_guide_generator.py"),
+                        "--profile", ssot["asm_profile"],
+                        "--bom-csv", str(repo_root / "samples/gaitlite-w1-daily-wearable/cad/manufacturing_bom.csv"),
+                        "--out-dir", str(st / "B_assembly_guide"),
+                    ]
+                    if (repo_root / "samples/gaitlite-w1-daily-wearable/cad/manufacturing_bom.csv").exists()
+                    else [
+                        py, str(repo_root / "skills/gait-robot-assembly-guide/scripts/assembly_guide_generator.py"),
+                        "--profile", ssot["asm_profile"], "--demo", "--out-dir", str(st / "B_assembly_guide"),
+                    ]
+                )
             ),
             st / "B_assembly_guide" / "stage.log",
         ),

@@ -6,28 +6,28 @@
     250.0,
     250.0
   ],
-  "unique_printable_parts": 81,
-  "exported_stl_files": 81,
+  "unique_printable_parts": 91,
+  "exported_stl_files": 91,
   "oversized_auto_split_count": 0,
   "oversized_parts": [],
-  "cots_excluded_instances": 114,
-  "plates_3mf_count": 7,
-  "watertight_count": 81,
-  "fits_250mm_count": 81,
+  "cots_excluded_instances": 122,
+  "plates_3mf_count": 8,
+  "watertight_count": 91,
+  "fits_250mm_count": 91,
   "tier_counts": {
-    "TIER1_METAL_LPBF_OR_PA12CF_PROTO": 45,
+    "TIER1_METAL_LPBF_OR_PA12CF_PROTO": 55,
     "TIER2_PA12CF_SLS_OR_FDM_DIRECT": 32,
     "TIER3_TPU_95A_85A_DIRECT": 4
   },
-  "total_stl_mb": 2.28,
-  "total_3mf_mb": 0.38,
+  "total_stl_mb": 2.84,
+  "total_3mf_mb": 0.5,
   "total_oversized_mb": 0.0,
   "plates": [
     {
       "plate_name": "GW1_Plate_01_T1_LPBF_PA12CF",
       "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
       "file_rel": "plates_3mf/GW1_Plate_01_T1_LPBF_PA12CF.3mf",
-      "size_kb": 83.8,
+      "size_kb": 94.4,
       "part_count": 4,
       "parts": [
         "LW_111_Waist_Width_Wing_L",
@@ -40,49 +40,68 @@
       "plate_name": "GW1_Plate_02_T1_LPBF_PA12CF",
       "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
       "file_rel": "plates_3mf/GW1_Plate_02_T1_LPBF_PA12CF.3mf",
-      "size_kb": 94.7,
-      "part_count": 11,
+      "size_kb": 65.8,
+      "part_count": 8,
       "parts": [
         "LW_102_CNC_Al7075_Spine_Arch",
-        "LW_202_Stator_Laminations_L",
-        "LW_202_Stator_Laminations_R",
         "LW_205_Ring_Gear_Z60_L",
         "LW_205_Ring_Gear_Z60_R",
-        "LW_307_Clevis_Paddle_Yoke_L",
-        "LW_307_Clevis_Paddle_Yoke_R",
-        "LW_208_CNC_Planet_Carrier_L",
-        "LW_208_CNC_Planet_Carrier_R",
-        "LW_204_Rotor_Bell_Shaft_L",
-        "LW_204_Rotor_Bell_Shaft_R"
+        "LW_209_RB3510_Outer_Race_L",
+        "LW_209_RB3510_Outer_Race_R",
+        "LW_202_Stator_Laminations_L",
+        "LW_202_Stator_Laminations_R",
+        "LW_307_Clevis_Paddle_Yoke_L"
       ]
     },
     {
       "plate_name": "GW1_Plate_03_T1_LPBF_PA12CF",
       "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
       "file_rel": "plates_3mf/GW1_Plate_03_T1_LPBF_PA12CF.3mf",
-      "size_kb": 81.2,
-      "part_count": 30,
+      "size_kb": 135.3,
+      "part_count": 18,
       "parts": [
+        "LW_307_Clevis_Paddle_Yoke_R",
+        "LW_209B_RB3510_Inner_Race_L",
+        "LW_209B_RB3510_Inner_Race_R",
+        "LW_208_CNC_Planet_Carrier_L",
+        "LW_208_CNC_Planet_Carrier_R",
+        "LW_301A_Upper_Hip_Tang_L",
+        "LW_301A_Upper_Hip_Tang_R",
+        "LW_204_Rotor_Bell_Shaft_L",
+        "LW_204_Rotor_Bell_Shaft_R",
+        "LW_301B_Lower_Abduction_Clevis_L",
+        "LW_301B_Lower_Abduction_Clevis_R",
         "LW_303_CFRP_Aero_Thigh_Blade_L",
         "LW_303_CFRP_Aero_Thigh_Blade_R",
-        "LW_207_Planet_Z12_L",
-        "LW_207_Planet_Z12_R",
-        "LW_301_CNC_Hip_Output_Arm_L",
-        "LW_301_CNC_Hip_Output_Arm_R",
-        "LW_306_Al7075_Length_Slider_L",
+        "LW_204F_Encoder_Mount_Ring_L",
+        "LW_204F_Encoder_Mount_Ring_R",
+        "LW_207_Planet_Z24_L",
+        "LW_207_Planet_Z24_R",
+        "LW_306_Al7075_Length_Slider_L"
+      ]
+    },
+    {
+      "plate_name": "GW1_Plate_04_T1_LPBF_PA12CF",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "file_rel": "plates_3mf/GW1_Plate_04_T1_LPBF_PA12CF.3mf",
+      "size_kb": 51.9,
+      "part_count": 25,
+      "parts": [
         "LW_306_Al7075_Length_Slider_R",
         "LW_302_GFRP_Galvanic_Sleeve_L",
         "LW_302_GFRP_Galvanic_Sleeve_R",
         "LW_113B_Belt_Anchor_Plate_L",
         "LW_113B_Belt_Anchor_Plate_R",
-        "LW_206_Sun_Gear_Z12_L",
-        "LW_206_Sun_Gear_Z12_R",
-        "LW_305_Spring_Detent_Plunger_L",
-        "LW_305_Spring_Detent_Plunger_R",
-        "LW_301B_Abduction_Clevis_L",
-        "LW_301B_Abduction_Clevis_R",
         "LW_112_Waist_Clamp_Block_L",
         "LW_112_Waist_Clamp_Block_R",
+        "LW_206_Sun_Gear_Z12_L",
+        "LW_206_Sun_Gear_Z12_R",
+        "LW_103_J_BAT_MKDS3",
+        "LW_103_MDBT50Q_nRF52840",
+        "LW_305_Spring_Detent_Plunger_L",
+        "LW_305_Spring_Detent_Plunger_R",
+        "LW_108B_XT30_PassThrough",
+        "LW_103_J_USBC_MSD_East",
         "LW_203_Copper_Coil_L",
         "LW_203_Copper_Coil_R",
         "LW_301C_Abduction_Pivot_Pin_L",
@@ -96,10 +115,10 @@
       ]
     },
     {
-      "plate_name": "GW1_Plate_04_T2_PA12CF_SLS",
+      "plate_name": "GW1_Plate_05_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
-      "file_rel": "plates_3mf/GW1_Plate_04_T2_PA12CF_SLS.3mf",
-      "size_kb": 31.6,
+      "file_rel": "plates_3mf/GW1_Plate_05_T2_PA12CF_SLS.3mf",
+      "size_kb": 41.3,
       "part_count": 2,
       "parts": [
         "LW_104_PCABS_Rear_Clamshell",
@@ -107,10 +126,10 @@
       ]
     },
     {
-      "plate_name": "GW1_Plate_05_T2_PA12CF_SLS",
+      "plate_name": "GW1_Plate_06_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
-      "file_rel": "plates_3mf/GW1_Plate_05_T2_PA12CF_SLS.3mf",
-      "size_kb": 66.2,
+      "file_rel": "plates_3mf/GW1_Plate_06_T2_PA12CF_SLS.3mf",
+      "size_kb": 76.0,
       "part_count": 15,
       "parts": [
         "LW_308_PA12CF_Thigh_Paddle_L",
@@ -131,9 +150,9 @@
       ]
     },
     {
-      "plate_name": "GW1_Plate_06_T2_PA12CF_SLS",
+      "plate_name": "GW1_Plate_07_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
-      "file_rel": "plates_3mf/GW1_Plate_06_T2_PA12CF_SLS.3mf",
+      "file_rel": "plates_3mf/GW1_Plate_07_T2_PA12CF_SLS.3mf",
       "size_kb": 22.4,
       "part_count": 15,
       "parts": [
@@ -155,10 +174,10 @@
       ]
     },
     {
-      "plate_name": "GW1_Plate_07_T3_TPU",
+      "plate_name": "GW1_Plate_08_T3_TPU",
       "tier": "TIER3_TPU_95A_85A_DIRECT",
-      "file_rel": "plates_3mf/GW1_Plate_07_T3_TPU.3mf",
-      "size_kb": 12.5,
+      "file_rel": "plates_3mf/GW1_Plate_08_T3_TPU.3mf",
+      "size_kb": 21.2,
       "part_count": 4,
       "parts": [
         "LW_309_ISO10993_Thigh_Pad_L",
@@ -199,17 +218,80 @@
       "is_split": false,
       "stl_rel": "parts_stl/LW_102_CNC_Al7075_Spine_Arch.stl",
       "bbox_mm": [
-        208.0,
+        236.0,
         66.0,
         9.0
       ],
-      "z_min_mm": 0.0,
-      "triangles": 2228,
-      "volume_cm3": 73.01,
+      "z_min_mm": -0.0,
+      "triangles": 2820,
+      "volume_cm3": 83.16,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 108.9
+      "stl_kb": 137.8
+    },
+    {
+      "name": "LW_103_J_BAT_MKDS3",
+      "source_part": "LW_103_J_BAT_MKDS3",
+      "module": "GW1_Complete",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "qty_robot": 1,
+      "is_split": false,
+      "stl_rel": "parts_stl/LW_103_J_BAT_MKDS3.stl",
+      "bbox_mm": [
+        16.0,
+        11.2,
+        10.2
+      ],
+      "z_min_mm": 0.0,
+      "triangles": 12,
+      "volume_cm3": 1.83,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 0.7
+    },
+    {
+      "name": "LW_103_J_USBC_MSD_East",
+      "source_part": "LW_103_J_USBC_MSD_East",
+      "module": "GW1_Complete",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "qty_robot": 1,
+      "is_split": false,
+      "stl_rel": "parts_stl/LW_103_J_USBC_MSD_East.stl",
+      "bbox_mm": [
+        26.0,
+        8.0,
+        4.5
+      ],
+      "z_min_mm": 0.0,
+      "triangles": 12,
+      "volume_cm3": 0.94,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 0.7
+    },
+    {
+      "name": "LW_103_MDBT50Q_nRF52840",
+      "source_part": "LW_103_MDBT50Q_nRF52840",
+      "module": "GW1_Complete",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "qty_robot": 1,
+      "is_split": false,
+      "stl_rel": "parts_stl/LW_103_MDBT50Q_nRF52840.stl",
+      "bbox_mm": [
+        15.5,
+        10.5,
+        2.2
+      ],
+      "z_min_mm": 0.0,
+      "triangles": 12,
+      "volume_cm3": 0.36,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 0.7
     },
     {
       "name": "LW_104_PCABS_Rear_Clamshell",
@@ -222,15 +304,15 @@
       "bbox_mm": [
         234.0,
         92.0,
-        36.0
+        58.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 3372,
-      "volume_cm3": 329.42,
+      "triangles": 4196,
+      "volume_cm3": 449.68,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 164.7
+      "stl_kb": 205.0
     },
     {
       "name": "LW_105_BLE6_RF_Window",
@@ -380,6 +462,27 @@
       "stl_kb": 84.3
     },
     {
+      "name": "LW_108B_XT30_PassThrough",
+      "source_part": "LW_108B_XT30_PassThrough",
+      "module": "GW1_Complete",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "qty_robot": 1,
+      "is_split": false,
+      "stl_rel": "parts_stl/LW_108B_XT30_PassThrough.stl",
+      "bbox_mm": [
+        17.6,
+        9.6,
+        2.5
+      ],
+      "z_min_mm": 0.0,
+      "triangles": 156,
+      "volume_cm3": 0.42,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 7.7
+    },
+    {
       "name": "LW_108_Battery_21V6_Cassette",
       "source_part": "LW_108_Battery_21V6_Cassette",
       "module": "GW1_Complete",
@@ -388,17 +491,17 @@
       "is_split": false,
       "stl_rel": "parts_stl/LW_108_Battery_21V6_Cassette.stl",
       "bbox_mm": [
-        138.0,
+        140.0,
         76.0,
-        25.0
+        34.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 156,
-      "volume_cm3": 260.35,
+      "triangles": 312,
+      "volume_cm3": 352.39,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 7.7
+      "stl_kb": 15.3
     },
     {
       "name": "LW_109_Spring_Latch",
@@ -430,13 +533,13 @@
       "is_split": false,
       "stl_rel": "parts_stl/LW_110B_IP54_USBC_mSD_Flap.stl",
       "bbox_mm": [
-        46.0,
-        22.0,
+        34.0,
+        16.0,
         2.8
       ],
       "z_min_mm": 0.0,
       "triangles": 156,
-      "volume_cm3": 2.78,
+      "volume_cm3": 1.48,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -535,17 +638,17 @@
       "is_split": false,
       "stl_rel": "parts_stl/LW_111_Waist_Width_Wing_L.stl",
       "bbox_mm": [
-        107.0,
-        93.0,
+        102.0,
+        101.0,
         72.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 1818,
-      "volume_cm3": 54.23,
+      "triangles": 2118,
+      "volume_cm3": 54.95,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 88.9
+      "stl_kb": 103.5
     },
     {
       "name": "LW_111_Waist_Width_Wing_R",
@@ -556,17 +659,17 @@
       "is_split": false,
       "stl_rel": "parts_stl/LW_111_Waist_Width_Wing_R.stl",
       "bbox_mm": [
-        107.0,
-        93.0,
+        102.0,
+        101.0,
         72.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 1818,
-      "volume_cm3": 54.23,
+      "triangles": 2118,
+      "volume_cm3": 54.95,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 88.9
+      "stl_kb": 103.5
     },
     {
       "name": "LW_112_Waist_Clamp_Block_L",
@@ -578,12 +681,12 @@
       "stl_rel": "parts_stl/LW_112_Waist_Clamp_Block_L.stl",
       "bbox_mm": [
         22.0,
-        8.0,
-        5.0
+        14.0,
+        4.0
       ],
-      "z_min_mm": 0.0,
+      "z_min_mm": -0.0,
       "triangles": 308,
-      "volume_cm3": 0.73,
+      "volume_cm3": 1.11,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -599,12 +702,12 @@
       "stl_rel": "parts_stl/LW_112_Waist_Clamp_Block_R.stl",
       "bbox_mm": [
         22.0,
-        8.0,
-        5.0
+        14.0,
+        4.0
       ],
-      "z_min_mm": 0.0,
+      "z_min_mm": -0.0,
       "triangles": 308,
-      "volume_cm3": 0.73,
+      "volume_cm3": 1.11,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -624,12 +727,12 @@
         5.4
       ],
       "z_min_mm": 0.0,
-      "triangles": 12,
-      "volume_cm3": 1.26,
+      "triangles": 316,
+      "volume_cm3": 1.21,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 0.7
+      "stl_kb": 15.5
     },
     {
       "name": "LW_113B_Belt_Anchor_Plate_R",
@@ -645,12 +748,12 @@
         5.4
       ],
       "z_min_mm": 0.0,
-      "triangles": 12,
-      "volume_cm3": 1.26,
+      "triangles": 316,
+      "volume_cm3": 1.21,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 0.7
+      "stl_kb": 15.5
     },
     {
       "name": "LW_114A_Fidlock_Male",
@@ -831,15 +934,15 @@
       "bbox_mm": [
         69.6,
         69.6,
-        20.0
+        26.0
       ],
       "z_min_mm": -0.0,
-      "triangles": 2748,
-      "volume_cm3": 27.07,
+      "triangles": 3044,
+      "volume_cm3": 31.89,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 134.3
+      "stl_kb": 148.7
     },
     {
       "name": "LW_201_QDD_Finned_Housing_R",
@@ -852,15 +955,15 @@
       "bbox_mm": [
         69.6,
         69.6,
-        20.0
+        26.0
       ],
       "z_min_mm": -0.0,
-      "triangles": 2748,
-      "volume_cm3": 27.07,
+      "triangles": 3044,
+      "volume_cm3": 31.89,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 134.3
+      "stl_kb": 148.7
     },
     {
       "name": "LW_202_Stator_Laminations_L",
@@ -947,6 +1050,48 @@
       "stl_kb": 0.7
     },
     {
+      "name": "LW_204F_Encoder_Mount_Ring_L",
+      "source_part": "LW_204F_Encoder_Mount_Ring_L",
+      "module": "GW1_Complete",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "qty_robot": 1,
+      "is_split": false,
+      "stl_rel": "parts_stl/LW_204F_Encoder_Mount_Ring_L.stl",
+      "bbox_mm": [
+        23.6,
+        23.6,
+        1.2
+      ],
+      "z_min_mm": 0.0,
+      "triangles": 288,
+      "volume_cm3": 0.13,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 14.1
+    },
+    {
+      "name": "LW_204F_Encoder_Mount_Ring_R",
+      "source_part": "LW_204F_Encoder_Mount_Ring_R",
+      "module": "GW1_Complete",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "qty_robot": 1,
+      "is_split": false,
+      "stl_rel": "parts_stl/LW_204F_Encoder_Mount_Ring_R.stl",
+      "bbox_mm": [
+        23.6,
+        23.6,
+        1.2
+      ],
+      "z_min_mm": 0.0,
+      "triangles": 288,
+      "volume_cm3": 0.13,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 14.1
+    },
+    {
       "name": "LW_204_Rotor_Bell_Shaft_L",
       "source_part": "LW_204_Rotor_Bell_Shaft_L",
       "module": "GW1_Complete",
@@ -961,7 +1106,7 @@
       ],
       "z_min_mm": 0.0,
       "triangles": 572,
-      "volume_cm3": 3.94,
+      "volume_cm3": 3.48,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -982,7 +1127,7 @@
       ],
       "z_min_mm": 0.0,
       "triangles": 572,
-      "volume_cm3": 3.94,
+      "volume_cm3": 3.48,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -997,13 +1142,13 @@
       "is_split": false,
       "stl_rel": "parts_stl/LW_205_Ring_Gear_Z60_L.stl",
       "bbox_mm": [
-        54.0,
-        54.0,
+        55.0,
+        55.0,
         5.0
       ],
       "z_min_mm": 0.0,
       "triangles": 1104,
-      "volume_cm3": 1.07,
+      "volume_cm3": 1.47,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -1018,13 +1163,13 @@
       "is_split": false,
       "stl_rel": "parts_stl/LW_205_Ring_Gear_Z60_R.stl",
       "bbox_mm": [
-        54.0,
-        54.0,
+        55.0,
+        55.0,
         5.0
       ],
       "z_min_mm": 0.0,
       "triangles": 1104,
-      "volume_cm3": 1.07,
+      "volume_cm3": 1.47,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -1039,8 +1184,8 @@
       "is_split": false,
       "stl_rel": "parts_stl/LW_206_Sun_Gear_Z12_L.stl",
       "bbox_mm": [
-        11.21,
-        11.21,
+        11.22,
+        11.22,
         5.0
       ],
       "z_min_mm": 0.0,
@@ -1060,8 +1205,8 @@
       "is_split": false,
       "stl_rel": "parts_stl/LW_206_Sun_Gear_Z12_R.stl",
       "bbox_mm": [
-        11.21,
-        11.21,
+        11.22,
+        11.22,
         5.0
       ],
       "z_min_mm": 0.0,
@@ -1073,42 +1218,42 @@
       "stl_kb": 16.5
     },
     {
-      "name": "LW_207_Planet_Z12_L",
-      "source_part": "LW_207_Planet_Z12_L",
+      "name": "LW_207_Planet_Z24_L",
+      "source_part": "LW_207_Planet_Z24_L",
       "module": "GW1_Complete",
       "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
       "qty_robot": 3,
       "is_split": false,
-      "stl_rel": "parts_stl/LW_207_Planet_Z12_L.stl",
+      "stl_rel": "parts_stl/LW_207_Planet_Z24_L.stl",
       "bbox_mm": [
-        21.43,
-        21.43,
+        21.36,
+        21.36,
         4.6
       ],
       "z_min_mm": 0.0,
       "triangles": 528,
-      "volume_cm3": 1.31,
+      "volume_cm3": 1.29,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
       "stl_kb": 25.9
     },
     {
-      "name": "LW_207_Planet_Z12_R",
-      "source_part": "LW_207_Planet_Z12_R",
+      "name": "LW_207_Planet_Z24_R",
+      "source_part": "LW_207_Planet_Z24_R",
       "module": "GW1_Complete",
       "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
       "qty_robot": 3,
       "is_split": false,
-      "stl_rel": "parts_stl/LW_207_Planet_Z12_R.stl",
+      "stl_rel": "parts_stl/LW_207_Planet_Z24_R.stl",
       "bbox_mm": [
-        21.43,
-        21.43,
+        21.36,
+        21.36,
         4.6
       ],
       "z_min_mm": 0.0,
       "triangles": 528,
-      "volume_cm3": 1.31,
+      "volume_cm3": 1.29,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -1125,15 +1270,15 @@
       "bbox_mm": [
         44.0,
         44.0,
-        15.3
+        21.3
       ],
       "z_min_mm": 0.0,
-      "triangles": 1580,
-      "volume_cm3": 14.61,
+      "triangles": 1972,
+      "volume_cm3": 19.5,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 77.2
+      "stl_kb": 96.4
     },
     {
       "name": "LW_208_CNC_Planet_Carrier_R",
@@ -1146,15 +1291,99 @@
       "bbox_mm": [
         44.0,
         44.0,
-        15.3
+        21.3
       ],
       "z_min_mm": -0.0,
-      "triangles": 1580,
-      "volume_cm3": 14.61,
+      "triangles": 1972,
+      "volume_cm3": 19.5,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 77.2
+      "stl_kb": 96.4
+    },
+    {
+      "name": "LW_209B_RB3510_Inner_Race_L",
+      "source_part": "LW_209B_RB3510_Inner_Race_L",
+      "module": "GW1_Complete",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "qty_robot": 1,
+      "is_split": false,
+      "stl_rel": "parts_stl/LW_209B_RB3510_Inner_Race_L.stl",
+      "bbox_mm": [
+        45.0,
+        45.0,
+        10.0
+      ],
+      "z_min_mm": 0.0,
+      "triangles": 288,
+      "volume_cm3": 6.25,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 14.1
+    },
+    {
+      "name": "LW_209B_RB3510_Inner_Race_R",
+      "source_part": "LW_209B_RB3510_Inner_Race_R",
+      "module": "GW1_Complete",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "qty_robot": 1,
+      "is_split": false,
+      "stl_rel": "parts_stl/LW_209B_RB3510_Inner_Race_R.stl",
+      "bbox_mm": [
+        45.0,
+        45.0,
+        10.0
+      ],
+      "z_min_mm": 0.0,
+      "triangles": 288,
+      "volume_cm3": 6.25,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 14.1
+    },
+    {
+      "name": "LW_209_RB3510_Outer_Race_L",
+      "source_part": "LW_209_RB3510_Outer_Race_L",
+      "module": "GW1_Complete",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "qty_robot": 1,
+      "is_split": false,
+      "stl_rel": "parts_stl/LW_209_RB3510_Outer_Race_L.stl",
+      "bbox_mm": [
+        55.0,
+        55.0,
+        10.0
+      ],
+      "z_min_mm": 0.0,
+      "triangles": 288,
+      "volume_cm3": 7.81,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 14.1
+    },
+    {
+      "name": "LW_209_RB3510_Outer_Race_R",
+      "source_part": "LW_209_RB3510_Outer_Race_R",
+      "module": "GW1_Complete",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "qty_robot": 1,
+      "is_split": false,
+      "stl_rel": "parts_stl/LW_209_RB3510_Outer_Race_R.stl",
+      "bbox_mm": [
+        55.0,
+        55.0,
+        10.0
+      ],
+      "z_min_mm": 0.0,
+      "triangles": 288,
+      "volume_cm3": 7.81,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 14.1
     },
     {
       "name": "LW_210B_Cyan_Trim_L",
@@ -1241,46 +1470,88 @@
       "stl_kb": 57.5
     },
     {
-      "name": "LW_301B_Abduction_Clevis_L",
-      "source_part": "LW_301B_Abduction_Clevis_L",
+      "name": "LW_301A_Upper_Hip_Tang_L",
+      "source_part": "LW_301A_Upper_Hip_Tang_L",
       "module": "GW1_Complete",
       "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
-      "qty_robot": 2,
+      "qty_robot": 1,
       "is_split": false,
-      "stl_rel": "parts_stl/LW_301B_Abduction_Clevis_L.stl",
+      "stl_rel": "parts_stl/LW_301A_Upper_Hip_Tang_L.stl",
       "bbox_mm": [
-        12.0,
-        10.0,
-        4.0
+        81.92,
+        43.88,
+        12.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 160,
-      "volume_cm3": 0.36,
+      "triangles": 1472,
+      "volume_cm3": 14.15,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 7.9
+      "stl_kb": 72.0
     },
     {
-      "name": "LW_301B_Abduction_Clevis_R",
-      "source_part": "LW_301B_Abduction_Clevis_R",
+      "name": "LW_301A_Upper_Hip_Tang_R",
+      "source_part": "LW_301A_Upper_Hip_Tang_R",
       "module": "GW1_Complete",
       "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
-      "qty_robot": 2,
+      "qty_robot": 1,
       "is_split": false,
-      "stl_rel": "parts_stl/LW_301B_Abduction_Clevis_R.stl",
+      "stl_rel": "parts_stl/LW_301A_Upper_Hip_Tang_R.stl",
       "bbox_mm": [
-        12.0,
-        10.0,
-        4.0
+        81.92,
+        43.88,
+        12.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 160,
-      "volume_cm3": 0.36,
+      "triangles": 1472,
+      "volume_cm3": 14.15,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 7.9
+      "stl_kb": 72.0
+    },
+    {
+      "name": "LW_301B_Lower_Abduction_Clevis_L",
+      "source_part": "LW_301B_Lower_Abduction_Clevis_L",
+      "module": "GW1_Complete",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "qty_robot": 1,
+      "is_split": false,
+      "stl_rel": "parts_stl/LW_301B_Lower_Abduction_Clevis_L.stl",
+      "bbox_mm": [
+        34.8,
+        27.0,
+        18.0
+      ],
+      "z_min_mm": -0.0,
+      "triangles": 748,
+      "volume_cm3": 3.26,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 36.6
+    },
+    {
+      "name": "LW_301B_Lower_Abduction_Clevis_R",
+      "source_part": "LW_301B_Lower_Abduction_Clevis_R",
+      "module": "GW1_Complete",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "qty_robot": 1,
+      "is_split": false,
+      "stl_rel": "parts_stl/LW_301B_Lower_Abduction_Clevis_R.stl",
+      "bbox_mm": [
+        34.8,
+        27.0,
+        18.0
+      ],
+      "z_min_mm": -0.0,
+      "triangles": 748,
+      "volume_cm3": 3.26,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 36.6
     },
     {
       "name": "LW_301C_Abduction_Pivot_Pin_L",
@@ -1291,13 +1562,13 @@
       "is_split": false,
       "stl_rel": "parts_stl/LW_301C_Abduction_Pivot_Pin_L.stl",
       "bbox_mm": [
-        37.2,
-        5.96,
-        5.96
+        36.4,
+        6.0,
+        6.0
       ],
-      "z_min_mm": -0.0,
+      "z_min_mm": 0.0,
       "triangles": 140,
-      "volume_cm3": 1.03,
+      "volume_cm3": 1.02,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -1312,59 +1583,17 @@
       "is_split": false,
       "stl_rel": "parts_stl/LW_301C_Abduction_Pivot_Pin_R.stl",
       "bbox_mm": [
-        37.2,
-        5.96,
-        5.96
+        36.4,
+        6.0,
+        6.0
       ],
-      "z_min_mm": -0.0,
+      "z_min_mm": 0.0,
       "triangles": 140,
-      "volume_cm3": 1.03,
+      "volume_cm3": 1.02,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
       "stl_kb": 6.9
-    },
-    {
-      "name": "LW_301_CNC_Hip_Output_Arm_L",
-      "source_part": "LW_301_CNC_Hip_Output_Arm_L",
-      "module": "GW1_Complete",
-      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
-      "qty_robot": 2,
-      "is_split": false,
-      "stl_rel": "parts_stl/LW_301_CNC_Hip_Output_Arm_L.stl",
-      "bbox_mm": [
-        28.0,
-        20.25,
-        18.0
-      ],
-      "z_min_mm": 0.0,
-      "triangles": 392,
-      "volume_cm3": 2.92,
-      "is_watertight": true,
-      "repaired": false,
-      "fits_250mm": true,
-      "stl_kb": 19.2
-    },
-    {
-      "name": "LW_301_CNC_Hip_Output_Arm_R",
-      "source_part": "LW_301_CNC_Hip_Output_Arm_R",
-      "module": "GW1_Complete",
-      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
-      "qty_robot": 2,
-      "is_split": false,
-      "stl_rel": "parts_stl/LW_301_CNC_Hip_Output_Arm_R.stl",
-      "bbox_mm": [
-        28.0,
-        20.25,
-        18.0
-      ],
-      "z_min_mm": 0.0,
-      "triangles": 392,
-      "volume_cm3": 2.92,
-      "is_watertight": true,
-      "repaired": false,
-      "fits_250mm": true,
-      "stl_kb": 19.2
     },
     {
       "name": "LW_302_GFRP_Galvanic_Sleeve_L",
@@ -1377,11 +1606,11 @@
       "bbox_mm": [
         25.0,
         15.0,
-        14.0
+        13.35
       ],
       "z_min_mm": 0.0,
       "triangles": 304,
-      "volume_cm3": 0.46,
+      "volume_cm3": 0.44,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -1398,11 +1627,11 @@
       "bbox_mm": [
         25.0,
         15.0,
-        14.0
+        13.35
       ],
       "z_min_mm": 0.0,
       "triangles": 304,
-      "volume_cm3": 0.46,
+      "volume_cm3": 0.44,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -1417,13 +1646,13 @@
       "is_split": false,
       "stl_rel": "parts_stl/LW_303_CFRP_Aero_Thigh_Blade_L.stl",
       "bbox_mm": [
-        134.0,
+        133.35,
         24.0,
         14.0
       ],
       "z_min_mm": -0.0,
       "triangles": 600,
-      "volume_cm3": 18.64,
+      "volume_cm3": 18.55,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -1438,13 +1667,13 @@
       "is_split": false,
       "stl_rel": "parts_stl/LW_303_CFRP_Aero_Thigh_Blade_R.stl",
       "bbox_mm": [
-        134.0,
+        133.35,
         24.0,
         14.0
       ],
       "z_min_mm": -0.0,
       "triangles": 600,
-      "volume_cm3": 18.64,
+      "volume_cm3": 18.55,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -1590,12 +1819,12 @@
         46.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 624,
-      "volume_cm3": 14.59,
+      "triangles": 1000,
+      "volume_cm3": 14.42,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 30.6
+      "stl_kb": 48.9
     },
     {
       "name": "LW_307_Clevis_Paddle_Yoke_R",
@@ -1611,12 +1840,12 @@
         46.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 624,
-      "volume_cm3": 14.59,
+      "triangles": 1000,
+      "volume_cm3": 14.42,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 30.6
+      "stl_kb": 48.9
     },
     {
       "name": "LW_308_PA12CF_Thigh_Paddle_L",
@@ -1632,12 +1861,12 @@
         59.6
       ],
       "z_min_mm": 0.0,
-      "triangles": 244,
-      "volume_cm3": 70.41,
+      "triangles": 636,
+      "volume_cm3": 70.21,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 12.0
+      "stl_kb": 31.1
     },
     {
       "name": "LW_308_PA12CF_Thigh_Paddle_R",
@@ -1653,12 +1882,12 @@
         59.6
       ],
       "z_min_mm": 0.0,
-      "triangles": 244,
-      "volume_cm3": 70.41,
+      "triangles": 636,
+      "volume_cm3": 70.21,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 12.0
+      "stl_kb": 31.1
     },
     {
       "name": "LW_309_ISO10993_Thigh_Pad_L",
@@ -1674,12 +1903,12 @@
         52.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 148,
-      "volume_cm3": 55.7,
+      "triangles": 484,
+      "volume_cm3": 55.27,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 7.3
+      "stl_kb": 23.7
     },
     {
       "name": "LW_309_ISO10993_Thigh_Pad_R",
@@ -1695,12 +1924,12 @@
         52.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 148,
-      "volume_cm3": 55.7,
+      "triangles": 484,
+      "volume_cm3": 55.27,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 7.3
+      "stl_kb": 23.7
     },
     {
       "name": "LW_311A_Male_Thigh_MagBuckle_L",

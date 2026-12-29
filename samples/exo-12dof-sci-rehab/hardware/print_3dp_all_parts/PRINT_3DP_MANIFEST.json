@@ -6,8 +6,8 @@
     250.0,
     250.0
   ],
-  "unique_printable_parts": 134,
-  "exported_stl_files": 139,
+  "unique_printable_parts": 140,
+  "exported_stl_files": 145,
   "oversized_auto_split_count": 5,
   "oversized_parts": [
     "PEL_101_CNC_Al7075_Pelvic_Spine (276×152×11 mm)",
@@ -16,17 +16,17 @@
     "EXO_ID_01_Pelvis_Aero_Cowl (360×168×70 mm)",
     "EXO_ID_04_Shank_Shin_Guard (250×78×36 mm)"
   ],
-  "cots_excluded_instances": 245,
-  "plates_3mf_count": 24,
-  "watertight_count": 139,
-  "fits_250mm_count": 139,
+  "cots_excluded_instances": 252,
+  "plates_3mf_count": 28,
+  "watertight_count": 145,
+  "fits_250mm_count": 145,
   "tier_counts": {
-    "TIER1_METAL_LPBF_OR_PA12CF_PROTO": 82,
+    "TIER1_METAL_LPBF_OR_PA12CF_PROTO": 88,
     "TIER2_PA12CF_SLS_OR_FDM_DIRECT": 41,
     "TIER3_TPU_95A_85A_DIRECT": 16
   },
-  "total_stl_mb": 3.47,
-  "total_3mf_mb": 0.62,
+  "total_stl_mb": 3.66,
+  "total_3mf_mb": 0.66,
   "total_oversized_mb": 0.52,
   "plates": [
     {
@@ -53,115 +53,146 @@
       "plate_name": "EXO_Plate_03_T1_LPBF_PA12CF",
       "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
       "file_rel": "plates_3mf/EXO_Plate_03_T1_LPBF_PA12CF.3mf",
-      "size_kb": 3.9,
-      "part_count": 3,
+      "size_kb": 40.3,
+      "part_count": 1,
       "parts": [
-        "PEL_128_Battery_Lumbar_Thermal_Barrier",
-        "PEL_102_Width_Arm_L",
-        "PEL_102_Width_Arm_R"
+        "QDD_201_Finned_Al7075_Housing"
       ]
     },
     {
       "plate_name": "EXO_Plate_04_T1_LPBF_PA12CF",
       "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
       "file_rel": "plates_3mf/EXO_Plate_04_T1_LPBF_PA12CF.3mf",
-      "size_kb": 47.5,
-      "part_count": 3,
+      "size_kb": 1.2,
+      "part_count": 1,
       "parts": [
-        "FT_501B_CFRP_Forefoot_Chassis",
-        "QDD_201_Finned_Al7075_Housing",
-        "QDD_203_CRB_Retainer_Ring"
+        "PEL_128_Battery_Lumbar_Thermal_Barrier"
       ]
     },
     {
       "plate_name": "EXO_Plate_05_T1_LPBF_PA12CF",
       "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
       "file_rel": "plates_3mf/EXO_Plate_05_T1_LPBF_PA12CF.3mf",
-      "size_kb": 27.5,
-      "part_count": 2,
+      "size_kb": 12.8,
+      "part_count": 1,
       "parts": [
-        "PEL_102B_Forward_Hip_CArch_L",
-        "PEL_102B_Forward_Hip_CArch_R"
+        "QDD_203_CRB_Retainer_Ring"
       ]
     },
     {
       "plate_name": "EXO_Plate_06_T1_LPBF_PA12CF",
       "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
       "file_rel": "plates_3mf/EXO_Plate_06_T1_LPBF_PA12CF.3mf",
-      "size_kb": 44.5,
-      "part_count": 4,
+      "size_kb": 5.0,
+      "part_count": 3,
       "parts": [
-        "PEL_103_Hip_Flange_PCD68_L",
-        "PEL_103_Hip_Flange_PCD68_R",
-        "THG_302_Lower_Knee_Clevis_PCD68",
-        "QDD_210A_Ring_Gear_S1_Z72"
+        "PEL_108B_Battery_QuickSwap_Hatch",
+        "PEL_102_Width_Arm_L",
+        "PEL_102_Width_Arm_R"
       ]
     },
     {
       "plate_name": "EXO_Plate_07_T1_LPBF_PA12CF",
       "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
       "file_rel": "plates_3mf/EXO_Plate_07_T1_LPBF_PA12CF.3mf",
-      "size_kb": 43.7,
-      "part_count": 6,
+      "size_kb": 38.7,
+      "part_count": 3,
       "parts": [
-        "QDD_210B_Ring_Gear_S2_Z69_Out",
-        "QDD_220_Hollow_Rotor_Bell",
-        "FT_501A_CFRP_Heel_Chassis",
-        "FT_502A_Ti64_Lower_L_Yoke",
-        "THG_301_Upper_Hip_Clevis_PCD52",
-        "PEL_127_IP54_Baffle_ePTFE_Vent_L"
+        "FT_501B_CFRP_Forefoot_Chassis",
+        "QDD_202_Output_Flange_PCD52",
+        "PEL_102B_Forward_Hip_CArch_L"
       ]
     },
     {
       "plate_name": "EXO_Plate_08_T1_LPBF_PA12CF",
       "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
       "file_rel": "plates_3mf/EXO_Plate_08_T1_LPBF_PA12CF.3mf",
-      "size_kb": 74.5,
-      "part_count": 8,
+      "size_kb": 38.9,
+      "part_count": 3,
       "parts": [
-        "QDD_202_Output_Flange_PCD52",
-        "SHK_401_Upper_Knee_Clevis_PCD52",
-        "SHK_402_Lower_Ankle_Clevis_PCD42",
-        "FT_502B_Ti64_Upper_Ankle_Clevis",
-        "QDD_215_Planet_Carrier_Plate",
-        "PEL_127_IP54_Baffle_ePTFE_Vent_R",
-        "FT_503_GFRP_Stirrup_Shim",
-        "THG_304_CFRP_T700_Aero_Oval_Tube"
+        "PEL_102B_Forward_Hip_CArch_R",
+        "PEL_103_Hip_Flange_PCD68_L",
+        "PEL_103_Hip_Flange_PCD68_R"
       ]
     },
     {
       "plate_name": "EXO_Plate_09_T1_LPBF_PA12CF",
       "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
       "file_rel": "plates_3mf/EXO_Plate_09_T1_LPBF_PA12CF.3mf",
-      "size_kb": 99.1,
-      "part_count": 17,
+      "size_kb": 40.8,
+      "part_count": 4,
       "parts": [
-        "SHK_404_CFRP_T700_Shank_Tube",
-        "QDD_211A_Sun_Gear_S1_Z36",
-        "FT_502C_Teal_Serrated_Height_Lock",
-        "PEL_126_BWS_Harness_DRing_L",
-        "PEL_126_BWS_Harness_DRing_R",
-        "THG_310B_Passive_ICR_Slider",
-        "THG_305_Ti64_Keyed_Inner_Slider",
-        "THG_303_GFRP_Galvanic_Sleeve_Lower",
-        "QDD_211B_Hollow_Spacer_Sleeve",
-        "THG_303_GFRP_Galvanic_Sleeve_Upper",
-        "SHK_408B_Passive_ICR_Slider",
-        "SHK_403_GFRP_Galvanic_Sleeve_Lower",
-        "FT_501E_Width_Wing_L",
-        "FT_501E_Width_Wing_R",
-        "SHK_405_Ti64_Keyed_Inner_Slider",
-        "SHK_403_GFRP_Galvanic_Sleeve_Upper",
-        "PEL_125_Therapist_Grab_Handle_L"
+        "THG_302_Lower_Knee_Clevis_PCD68",
+        "QDD_210B_Ring_Gear_S2_Z69_Out",
+        "QDD_210C_Wolfrom_Output_Coupling_Ring",
+        "QDD_210A_Ring_Gear_S1_Z72"
       ]
     },
     {
       "plate_name": "EXO_Plate_10_T1_LPBF_PA12CF",
       "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
       "file_rel": "plates_3mf/EXO_Plate_10_T1_LPBF_PA12CF.3mf",
-      "size_kb": 80.5,
-      "part_count": 37,
+      "size_kb": 55.6,
+      "part_count": 7,
       "parts": [
+        "QDD_220_Hollow_Rotor_Bell",
+        "FT_501A_CFRP_Heel_Chassis",
+        "FT_502A_Ti64_Lower_L_Yoke",
+        "QDD_223_Brake_48V_PWM_Stator",
+        "PEL_127_IP54_Baffle_ePTFE_Vent_L",
+        "SHK_402_Lower_Ankle_Clevis_PCD42",
+        "FT_502B_Ti64_Upper_Ankle_Clevis"
+      ]
+    },
+    {
+      "plate_name": "EXO_Plate_11_T1_LPBF_PA12CF",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "file_rel": "plates_3mf/EXO_Plate_11_T1_LPBF_PA12CF.3mf",
+      "size_kb": 68.5,
+      "part_count": 12,
+      "parts": [
+        "QDD_215_Planet_Carrier_Plate",
+        "PEL_127_IP54_Baffle_ePTFE_Vent_R",
+        "FT_503_GFRP_Stirrup_Shim",
+        "THG_304_CFRP_T700_Aero_Oval_Tube",
+        "THG_301_Upper_Hip_Clevis_PCD52",
+        "QDD_211A_Sun_Gear_S1_Z36",
+        "SHK_404_CFRP_T700_Shank_Tube",
+        "FT_502C_Teal_Serrated_Height_Lock",
+        "PEL_126_BWS_Harness_DRing_L",
+        "PEL_126_BWS_Harness_DRing_R",
+        "THG_310B_Passive_ICR_Slider",
+        "THG_305_Ti64_Keyed_Inner_Slider"
+      ]
+    },
+    {
+      "plate_name": "EXO_Plate_12_T1_LPBF_PA12CF",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "file_rel": "plates_3mf/EXO_Plate_12_T1_LPBF_PA12CF.3mf",
+      "size_kb": 32.7,
+      "part_count": 1,
+      "parts": [
+        "SHK_405_Ti64_Keyed_Inner_Slider"
+      ]
+    },
+    {
+      "plate_name": "EXO_Plate_13_T1_LPBF_PA12CF",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "file_rel": "plates_3mf/EXO_Plate_13_T1_LPBF_PA12CF.3mf",
+      "size_kb": 62.5,
+      "part_count": 42,
+      "parts": [
+        "THG_303_GFRP_Galvanic_Sleeve_Lower",
+        "QDD_211B_Hollow_Spacer_Sleeve",
+        "SHK_401_Upper_Knee_Clevis_PCD52",
+        "THG_303_GFRP_Galvanic_Sleeve_Upper",
+        "SHK_408B_Passive_ICR_Slider",
+        "SHK_403_GFRP_Galvanic_Sleeve_Lower",
+        "PEL_114C_48V_Busbar_PDB",
+        "FT_501E_Width_Wing_L",
+        "FT_501E_Width_Wing_R",
+        "SHK_403_GFRP_Galvanic_Sleeve_Upper",
+        "PEL_125_Therapist_Grab_Handle_L",
         "PEL_125_Therapist_Grab_Handle_R",
         "THG_310B_Passive_ICR_Rail",
         "SHK_408B_Passive_ICR_Rail",
@@ -187,24 +218,35 @@
         "PEL_125_Grab_Bracket_L",
         "PEL_125_Grab_Bracket_R",
         "FT_501D_Lateral_Index_Pin",
+        "PEL_114_MDBT50Q_nRF52840",
         "QDD_225B_Manual_Brake_Release_Cam",
         "PEL_125B_Internal_TieBar_L",
         "PEL_125B_Internal_TieBar_R",
         "PEL_103C_Abd_Clevis_L",
-        "PEL_103C_Abd_Clevis_R",
+        "PEL_103C_Abd_Clevis_R"
+      ]
+    },
+    {
+      "plate_name": "EXO_Plate_14_T1_LPBF_PA12CF",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "file_rel": "plates_3mf/EXO_Plate_14_T1_LPBF_PA12CF.3mf",
+      "size_kb": 43.1,
+      "part_count": 8,
+      "parts": [
         "FT_501C_Al7075_Length_Rail_L",
         "FT_501C_Al7075_Length_Rail_R",
         "FT_503_GFRP_Rail_Shim_L",
         "FT_503_GFRP_Rail_Shim_R",
-        "QDD_204_Ti64_ROM_HardStop",
         "QDD_213_Planet_Pin",
-        "PEL_107_Detent_Scale_Rack_5mm"
+        "PEL_107_Detent_Scale_Rack_5mm",
+        "QDD_204_Ti64_ROM_HardStop",
+        "QDD_210K_S1_Ring_DowelKey"
       ]
     },
     {
-      "plate_name": "EXO_Plate_11_T2_PA12CF_SLS",
+      "plate_name": "EXO_Plate_15_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
-      "file_rel": "plates_3mf/EXO_Plate_11_T2_PA12CF_SLS.3mf",
+      "file_rel": "plates_3mf/EXO_Plate_15_T2_PA12CF_SLS.3mf",
       "size_kb": 9.6,
       "part_count": 1,
       "parts": [
@@ -212,9 +254,9 @@
       ]
     },
     {
-      "plate_name": "EXO_Plate_12_T2_PA12CF_SLS",
+      "plate_name": "EXO_Plate_16_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
-      "file_rel": "plates_3mf/EXO_Plate_12_T2_PA12CF_SLS.3mf",
+      "file_rel": "plates_3mf/EXO_Plate_16_T2_PA12CF_SLS.3mf",
       "size_kb": 13.3,
       "part_count": 1,
       "parts": [
@@ -222,9 +264,9 @@
       ]
     },
     {
-      "plate_name": "EXO_Plate_13_T2_PA12CF_SLS",
+      "plate_name": "EXO_Plate_17_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
-      "file_rel": "plates_3mf/EXO_Plate_13_T2_PA12CF_SLS.3mf",
+      "file_rel": "plates_3mf/EXO_Plate_17_T2_PA12CF_SLS.3mf",
       "size_kb": 29.5,
       "part_count": 1,
       "parts": [
@@ -232,19 +274,19 @@
       ]
     },
     {
-      "plate_name": "EXO_Plate_14_T2_PA12CF_SLS",
+      "plate_name": "EXO_Plate_18_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
-      "file_rel": "plates_3mf/EXO_Plate_14_T2_PA12CF_SLS.3mf",
-      "size_kb": 29.2,
+      "file_rel": "plates_3mf/EXO_Plate_18_T2_PA12CF_SLS.3mf",
+      "size_kb": 28.7,
       "part_count": 1,
       "parts": [
         "PEL_108_PCABS_White_Backpack_Shell_SplitB_250mm"
       ]
     },
     {
-      "plate_name": "EXO_Plate_15_T2_PA12CF_SLS",
+      "plate_name": "EXO_Plate_19_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
-      "file_rel": "plates_3mf/EXO_Plate_15_T2_PA12CF_SLS.3mf",
+      "file_rel": "plates_3mf/EXO_Plate_19_T2_PA12CF_SLS.3mf",
       "size_kb": 2.9,
       "part_count": 1,
       "parts": [
@@ -252,9 +294,9 @@
       ]
     },
     {
-      "plate_name": "EXO_Plate_16_T2_PA12CF_SLS",
+      "plate_name": "EXO_Plate_20_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
-      "file_rel": "plates_3mf/EXO_Plate_16_T2_PA12CF_SLS.3mf",
+      "file_rel": "plates_3mf/EXO_Plate_20_T2_PA12CF_SLS.3mf",
       "size_kb": 3.0,
       "part_count": 1,
       "parts": [
@@ -262,9 +304,9 @@
       ]
     },
     {
-      "plate_name": "EXO_Plate_17_T2_PA12CF_SLS",
+      "plate_name": "EXO_Plate_21_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
-      "file_rel": "plates_3mf/EXO_Plate_17_T2_PA12CF_SLS.3mf",
+      "file_rel": "plates_3mf/EXO_Plate_21_T2_PA12CF_SLS.3mf",
       "size_kb": 2.3,
       "part_count": 1,
       "parts": [
@@ -272,57 +314,57 @@
       ]
     },
     {
-      "plate_name": "EXO_Plate_18_T2_PA12CF_SLS",
+      "plate_name": "EXO_Plate_22_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
-      "file_rel": "plates_3mf/EXO_Plate_18_T2_PA12CF_SLS.3mf",
-      "size_kb": 3.9,
-      "part_count": 2,
+      "file_rel": "plates_3mf/EXO_Plate_22_T2_PA12CF_SLS.3mf",
+      "size_kb": 31.4,
+      "part_count": 3,
       "parts": [
         "THG_310_PA12CF_Thigh_Cuff_Shell",
+        "QDD_228_PCABS_White_Shroud",
         "SHK_408_PA12CF_Tibia_Cuff_Shell"
       ]
     },
     {
-      "plate_name": "EXO_Plate_19_T2_PA12CF_SLS",
+      "plate_name": "EXO_Plate_23_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
-      "file_rel": "plates_3mf/EXO_Plate_19_T2_PA12CF_SLS.3mf",
-      "size_kb": 18.8,
-      "part_count": 3,
+      "file_rel": "plates_3mf/EXO_Plate_23_T2_PA12CF_SLS.3mf",
+      "size_kb": 6.3,
+      "part_count": 2,
       "parts": [
         "PEL_COOL_DUCT",
-        "QDD_228_PCABS_White_Shroud",
         "EXO_ID_04_Shank_Shin_Guard_SplitA_250mm"
       ]
     },
     {
-      "plate_name": "EXO_Plate_20_T2_PA12CF_SLS",
+      "plate_name": "EXO_Plate_24_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
-      "file_rel": "plates_3mf/EXO_Plate_20_T2_PA12CF_SLS.3mf",
-      "size_kb": 42.6,
-      "part_count": 12,
+      "file_rel": "plates_3mf/EXO_Plate_24_T2_PA12CF_SLS.3mf",
+      "size_kb": 41.0,
+      "part_count": 11,
       "parts": [
         "EXO_ID_04_Shank_Shin_Guard_SplitB_250mm",
         "QDD_229_Cyan_Anod_Bezel",
+        "FT_505B_IP67_Service_Cover",
+        "FT_505_FootGRF_4L_IP67_Pod",
         "FT_509_PA12_Heel_Counter",
         "FT_511A_Instep_Strap_Arch",
         "PEL_116_EStop_Mushroom_Button",
         "THG_307_Teal_Split_Clamp_Collar",
         "SHK_406_Teal_Split_Clamp_Collar",
         "PEL_116_EStop_Yellow_Collar",
-        "PEL_110_BLE6_RF_Window",
-        "FT_511B_Forefoot_Strap_Arch",
-        "FT_505B_IP67_Service_Cover",
-        "PEL_120_Charge_Dock_58V_Port"
+        "PEL_110_BLE6_RF_Window"
       ]
     },
     {
-      "plate_name": "EXO_Plate_21_T2_PA12CF_SLS",
+      "plate_name": "EXO_Plate_25_T2_PA12CF_SLS",
       "tier": "TIER2_PA12CF_SLS_OR_FDM_DIRECT",
-      "file_rel": "plates_3mf/EXO_Plate_21_T2_PA12CF_SLS.3mf",
-      "size_kb": 8.7,
-      "part_count": 17,
+      "file_rel": "plates_3mf/EXO_Plate_25_T2_PA12CF_SLS.3mf",
+      "size_kb": 12.5,
+      "part_count": 18,
       "parts": [
-        "FT_505_FootGRF_4L_IP67_Pod",
+        "FT_511B_Forefoot_Strap_Arch",
+        "PEL_120_Charge_Dock_58V_Port",
         "THG_313_Cuff_FSR_Buckle_Sensor",
         "SHK_411_Cuff_FSR_Buckle_Sensor",
         "FT_501F_Instep_Boa_Dial",
@@ -330,21 +372,21 @@
         "PEL_106_Split_Collar_R",
         "PEL_116B_Power_Button",
         "PEL_116C_Mode_BLE_Button",
+        "THG_306_Cable_Raceway_Cover",
+        "SHK_410_Cable_Raceway_Cover",
         "THG_309_Cam_Lock_Lever",
         "SHK_406_Cam_Lock_Lever",
         "PEL_107_Width_Cam_Lever_L",
         "PEL_107_Width_Cam_Lever_R",
         "EXO_ID_03_Thigh_Fairing_Shell",
         "EXO_ID_02_QDD_Joint_Shroud",
-        "THG_306_Cable_Raceway_Cover",
-        "PEL_111_Cyan_LED_Status_Bar",
-        "SHK_410_Cable_Raceway_Cover"
+        "PEL_111_Cyan_LED_Status_Bar"
       ]
     },
     {
-      "plate_name": "EXO_Plate_22_T3_TPU",
+      "plate_name": "EXO_Plate_26_T3_TPU",
       "tier": "TIER3_TPU_95A_85A_DIRECT",
-      "file_rel": "plates_3mf/EXO_Plate_22_T3_TPU.3mf",
+      "file_rel": "plates_3mf/EXO_Plate_26_T3_TPU.3mf",
       "size_kb": 9.9,
       "part_count": 2,
       "parts": [
@@ -353,9 +395,9 @@
       ]
     },
     {
-      "plate_name": "EXO_Plate_23_T3_TPU",
+      "plate_name": "EXO_Plate_27_T3_TPU",
       "tier": "TIER3_TPU_95A_85A_DIRECT",
-      "file_rel": "plates_3mf/EXO_Plate_23_T3_TPU.3mf",
+      "file_rel": "plates_3mf/EXO_Plate_27_T3_TPU.3mf",
       "size_kb": 6.3,
       "part_count": 3,
       "parts": [
@@ -365,19 +407,19 @@
       ]
     },
     {
-      "plate_name": "EXO_Plate_24_T3_TPU",
+      "plate_name": "EXO_Plate_28_T3_TPU",
       "tier": "TIER3_TPU_95A_85A_DIRECT",
-      "file_rel": "plates_3mf/EXO_Plate_24_T3_TPU.3mf",
+      "file_rel": "plates_3mf/EXO_Plate_28_T3_TPU.3mf",
       "size_kb": 21.1,
       "part_count": 11,
       "parts": [
         "FT_507A_EPDM_Outsole_Heel",
         "FT_508A_EVA_Poron_Footbed_Heel",
         "FT_509B_EVA_Heel_Pad",
-        "PEL_119_IP54_USBC_microSD_Door",
         "FT_511D_Instep_Pad",
         "EXO_ID_01B_IP54_IO_Flap",
         "FT_510_TPU_Toe_Bumper",
+        "PEL_119_IP54_USBC_microSD_Door",
         "PEL_116B_Power_Button_Guard",
         "PEL_116C_Mode_BLE_Button_Guard",
         "PEL_126_BWS_Pad_L",
@@ -443,7 +485,7 @@
       ],
       "z_min_mm": 0.0,
       "triangles": 1492,
-      "volume_cm3": 166.0,
+      "volume_cm3": 165.0,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -464,7 +506,7 @@
       ],
       "z_min_mm": 0.0,
       "triangles": 1492,
-      "volume_cm3": 166.0,
+      "volume_cm3": 165.0,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -610,12 +652,12 @@
         10.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 1176,
-      "volume_cm3": 48.37,
+      "triangles": 1472,
+      "volume_cm3": 47.49,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 57.5
+      "stl_kb": 72.0
     },
     {
       "name": "PEL_103_Hip_Flange_PCD68_R",
@@ -631,12 +673,12 @@
         10.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 1176,
-      "volume_cm3": 48.37,
+      "triangles": 1472,
+      "volume_cm3": 47.49,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 57.5
+      "stl_kb": 72.0
     },
     {
       "name": "PEL_106_Split_Collar_L",
@@ -710,13 +752,13 @@
       "is_split": false,
       "stl_rel": "parts_stl/PEL_107_Width_Cam_Lever_L.stl",
       "bbox_mm": [
-        28.0,
+        23.0,
         10.2,
         8.3
       ],
       "z_min_mm": 0.0,
       "triangles": 12,
-      "volume_cm3": 1.32,
+      "volume_cm3": 1.08,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -731,17 +773,38 @@
       "is_split": false,
       "stl_rel": "parts_stl/PEL_107_Width_Cam_Lever_R.stl",
       "bbox_mm": [
-        28.0,
+        23.0,
         10.2,
         8.3
       ],
       "z_min_mm": 0.0,
       "triangles": 12,
-      "volume_cm3": 1.32,
+      "volume_cm3": 1.08,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
       "stl_kb": 0.7
+    },
+    {
+      "name": "PEL_108B_Battery_QuickSwap_Hatch",
+      "source_part": "PEL_108B_Battery_QuickSwap_Hatch",
+      "module": "ASM100_Pelvis",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "qty_robot": 1,
+      "is_split": false,
+      "stl_rel": "parts_stl/PEL_108B_Battery_QuickSwap_Hatch.stl",
+      "bbox_mm": [
+        172.0,
+        116.0,
+        3.2
+      ],
+      "z_min_mm": 0.0,
+      "triangles": 156,
+      "volume_cm3": 63.51,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 7.7
     },
     {
       "name": "PEL_108_PCABS_White_Backpack_Shell_SplitA_250mm",
@@ -778,12 +841,12 @@
         118.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 3152,
-      "volume_cm3": 446.37,
+      "triangles": 3100,
+      "volume_cm3": 448.46,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 154.0
+      "stl_kb": 151.4
     },
     {
       "name": "PEL_109_Lumbar_Inner_Shell_SplitA_250mm",
@@ -857,13 +920,13 @@
       "is_split": false,
       "stl_rel": "parts_stl/PEL_111_Cyan_LED_Status_Bar.stl",
       "bbox_mm": [
-        105.0,
+        67.0,
         7.0,
         1.8
       ],
       "z_min_mm": 0.0,
       "triangles": 148,
-      "volume_cm3": 1.3,
+      "volume_cm3": 0.82,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -891,6 +954,48 @@
       "stl_kb": 45.0
     },
     {
+      "name": "PEL_114C_48V_Busbar_PDB",
+      "source_part": "PEL_114C_48V_Busbar_PDB",
+      "module": "ASM100_Pelvis",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "qty_robot": 1,
+      "is_split": false,
+      "stl_rel": "parts_stl/PEL_114C_48V_Busbar_PDB.stl",
+      "bbox_mm": [
+        42.0,
+        26.0,
+        18.0
+      ],
+      "z_min_mm": -0.0,
+      "triangles": 12,
+      "volume_cm3": 19.66,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 0.7
+    },
+    {
+      "name": "PEL_114_MDBT50Q_nRF52840",
+      "source_part": "PEL_114_MDBT50Q_nRF52840",
+      "module": "ASM100_Pelvis",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "qty_robot": 1,
+      "is_split": false,
+      "stl_rel": "parts_stl/PEL_114_MDBT50Q_nRF52840.stl",
+      "bbox_mm": [
+        15.5,
+        10.5,
+        3.0
+      ],
+      "z_min_mm": -0.0,
+      "triangles": 12,
+      "volume_cm3": 0.49,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 0.7
+    },
+    {
       "name": "PEL_115_Battery_48V_15S4P_Cassette",
       "source_part": "PEL_115_Battery_48V_15S4P_Cassette",
       "module": "ASM100_Pelvis",
@@ -899,13 +1004,13 @@
       "is_split": false,
       "stl_rel": "parts_stl/PEL_115_Battery_48V_15S4P_Cassette.stl",
       "bbox_mm": [
-        198.0,
-        126.0,
-        76.0
+        196.0,
+        128.0,
+        62.0
       ],
       "z_min_mm": 0.0,
       "triangles": 156,
-      "volume_cm3": 1889.4,
+      "volume_cm3": 1550.04,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -922,11 +1027,11 @@
       "bbox_mm": [
         64.0,
         14.0,
-        9.0
+        7.0
       ],
       "z_min_mm": 0.0,
       "triangles": 320,
-      "volume_cm3": 4.95,
+      "volume_cm3": 3.85,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -1067,13 +1172,13 @@
       "is_split": false,
       "stl_rel": "parts_stl/PEL_119_IP54_USBC_microSD_Door.stl",
       "bbox_mm": [
-        55.0,
-        33.0,
-        3.4
+        44.0,
+        24.0,
+        3.2
       ],
       "z_min_mm": 0.0,
       "triangles": 156,
-      "volume_cm3": 6.1,
+      "volume_cm3": 3.31,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -1090,11 +1195,11 @@
       "bbox_mm": [
         35.0,
         27.0,
-        3.4
+        3.2
       ],
       "z_min_mm": 0.0,
       "triangles": 156,
-      "volume_cm3": 3.14,
+      "volume_cm3": 2.95,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -1445,17 +1550,17 @@
       "is_split": false,
       "stl_rel": "parts_stl/QDD_201_Finned_Al7075_Housing.stl",
       "bbox_mm": [
-        93.6,
-        93.6,
-        25.5
+        122.8,
+        122.8,
+        54.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 3264,
-      "volume_cm3": 42.86,
+      "triangles": 4584,
+      "volume_cm3": 320.05,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 159.5
+      "stl_kb": 223.9
     },
     {
       "name": "QDD_202_Output_Flange_PCD52",
@@ -1466,13 +1571,13 @@
       "is_split": false,
       "stl_rel": "parts_stl/QDD_202_Output_Flange_PCD52.stl",
       "bbox_mm": [
-        68.0,
-        68.0,
-        4.0
+        89.0,
+        89.0,
+        12.0
       ],
       "z_min_mm": 0.0,
       "triangles": 1472,
-      "volume_cm3": 11.42,
+      "volume_cm3": 65.17,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -1487,13 +1592,13 @@
       "is_split": false,
       "stl_rel": "parts_stl/QDD_203_CRB_Retainer_Ring.stl",
       "bbox_mm": [
-        86.75,
-        86.75,
+        117.65,
+        117.65,
         2.15
       ],
       "z_min_mm": 0.0,
       "triangles": 1392,
-      "volume_cm3": 3.8,
+      "volume_cm3": 5.37,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -1508,13 +1613,13 @@
       "is_split": false,
       "stl_rel": "parts_stl/QDD_204_Ti64_ROM_HardStop.stl",
       "bbox_mm": [
-        6.0,
-        6.0,
+        5.2,
+        5.2,
         3.4
       ],
       "z_min_mm": 0.0,
       "triangles": 140,
-      "volume_cm3": 0.1,
+      "volume_cm3": 0.07,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -1529,17 +1634,17 @@
       "is_split": false,
       "stl_rel": "parts_stl/QDD_210A_Ring_Gear_S1_Z72.stl",
       "bbox_mm": [
-        77.6,
-        77.6,
+        77.58,
+        77.57,
         3.2
       ],
       "z_min_mm": 0.0,
-      "triangles": 1296,
-      "volume_cm3": 5.59,
+      "triangles": 1500,
+      "volume_cm3": 5.57,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 63.4
+      "stl_kb": 73.3
     },
     {
       "name": "QDD_210B_Ring_Gear_S2_Z69_Out",
@@ -1561,6 +1666,48 @@
       "repaired": false,
       "fits_250mm": true,
       "stl_kb": 61.0
+    },
+    {
+      "name": "QDD_210C_Wolfrom_Output_Coupling_Ring",
+      "source_part": "QDD_210C_Wolfrom_Output_Coupling_Ring",
+      "module": "ASM200_QDD",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "qty_robot": 6,
+      "is_split": false,
+      "stl_rel": "parts_stl/QDD_210C_Wolfrom_Output_Coupling_Ring.stl",
+      "bbox_mm": [
+        77.6,
+        77.6,
+        17.2
+      ],
+      "z_min_mm": 0.0,
+      "triangles": 288,
+      "volume_cm3": 24.15,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 14.1
+    },
+    {
+      "name": "QDD_210K_S1_Ring_DowelKey",
+      "source_part": "QDD_210K_S1_Ring_DowelKey",
+      "module": "ASM200_QDD",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "qty_robot": 18,
+      "is_split": false,
+      "stl_rel": "parts_stl/QDD_210K_S1_Ring_DowelKey.stl",
+      "bbox_mm": [
+        3.2,
+        3.2,
+        2.8
+      ],
+      "z_min_mm": 0.0,
+      "triangles": 140,
+      "volume_cm3": 0.02,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 6.9
     },
     {
       "name": "QDD_211A_Sun_Gear_S1_Z36",
@@ -1710,6 +1857,27 @@
       "stl_kb": 28.2
     },
     {
+      "name": "QDD_223_Brake_48V_PWM_Stator",
+      "source_part": "QDD_223_Brake_48V_PWM_Stator",
+      "module": "ASM200_QDD",
+      "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
+      "qty_robot": 6,
+      "is_split": false,
+      "stl_rel": "parts_stl/QDD_223_Brake_48V_PWM_Stator.stl",
+      "bbox_mm": [
+        75.0,
+        75.0,
+        3.2
+      ],
+      "z_min_mm": 0.0,
+      "triangles": 288,
+      "volume_cm3": 11.34,
+      "is_watertight": true,
+      "repaired": false,
+      "fits_250mm": true,
+      "stl_kb": 14.1
+    },
+    {
       "name": "QDD_225B_Manual_Brake_Release_Cam",
       "source_part": "QDD_225B_Manual_Brake_Release_Cam",
       "module": "ASM200_QDD",
@@ -1739,17 +1907,17 @@
       "is_split": false,
       "stl_rel": "parts_stl/QDD_228_PCABS_White_Shroud.stl",
       "bbox_mm": [
-        93.0,
-        93.0,
-        10.2
+        112.97,
+        110.0,
+        12.15
       ],
       "z_min_mm": 0.0,
-      "triangles": 1464,
-      "volume_cm3": 21.63,
+      "triangles": 3024,
+      "volume_cm3": 35.65,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 71.6
+      "stl_kb": 147.7
     },
     {
       "name": "QDD_229_Cyan_Anod_Bezel",
@@ -1760,13 +1928,13 @@
       "is_split": false,
       "stl_rel": "parts_stl/QDD_229_Cyan_Anod_Bezel.stl",
       "bbox_mm": [
-        67.0,
-        67.0,
+        77.0,
+        77.0,
         0.65
       ],
       "z_min_mm": 0.0,
       "triangles": 288,
-      "volume_cm3": 0.59,
+      "volume_cm3": 0.69,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -1777,42 +1945,42 @@
       "source_part": "THG_301_Upper_Hip_Clevis_PCD52",
       "module": "ASM300_Thigh",
       "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
-      "qty_robot": 2,
+      "qty_robot": 4,
       "is_split": false,
       "stl_rel": "parts_stl/THG_301_Upper_Hip_Clevis_PCD52.stl",
       "bbox_mm": [
-        100.0,
-        68.0,
-        40.0
+        40.0,
+        32.0,
+        24.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 1790,
-      "volume_cm3": 41.87,
+      "triangles": 304,
+      "volume_cm3": 5.02,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 87.5
+      "stl_kb": 14.9
     },
     {
       "name": "THG_302_Lower_Knee_Clevis_PCD68",
       "source_part": "THG_302_Lower_Knee_Clevis_PCD68",
       "module": "ASM300_Thigh",
       "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
-      "qty_robot": 2,
+      "qty_robot": 4,
       "is_split": false,
       "stl_rel": "parts_stl/THG_302_Lower_Knee_Clevis_PCD68.stl",
       "bbox_mm": [
-        99.0,
-        81.91,
-        36.0
+        85.94,
+        85.78,
+        10.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 1470,
-      "volume_cm3": 51.16,
+      "triangles": 1452,
+      "volume_cm3": 46.18,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 71.9
+      "stl_kb": 71.0
     },
     {
       "name": "THG_303_GFRP_Galvanic_Sleeve_Lower",
@@ -1844,13 +2012,13 @@
       "is_split": false,
       "stl_rel": "parts_stl/THG_303_GFRP_Galvanic_Sleeve_Upper.stl",
       "bbox_mm": [
-        36.05,
-        28.05,
-        13.6
+        36.1,
+        28.1,
+        24.0
       ],
       "z_min_mm": 0.0,
       "triangles": 304,
-      "volume_cm3": 1.0,
+      "volume_cm3": 1.83,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -1865,17 +2033,17 @@
       "is_split": false,
       "stl_rel": "parts_stl/THG_304_CFRP_T700_Aero_Oval_Tube.stl",
       "bbox_mm": [
-        165.9,
-        36.0,
-        28.0
+        188.0,
+        34.5,
+        26.5
       ],
       "z_min_mm": 0.0,
-      "triangles": 616,
-      "volume_cm3": 48.01,
+      "triangles": 600,
+      "volume_cm3": 41.84,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 30.2
+      "stl_kb": 29.4
     },
     {
       "name": "THG_305_Ti64_Keyed_Inner_Slider",
@@ -1886,13 +2054,13 @@
       "is_split": false,
       "stl_rel": "parts_stl/THG_305_Ti64_Keyed_Inner_Slider.stl",
       "bbox_mm": [
-        222.0,
+        234.8,
         29.2,
         21.2
       ],
       "z_min_mm": 0.0,
       "triangles": 3264,
-      "volume_cm3": 53.38,
+      "volume_cm3": 56.58,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -1907,17 +2075,17 @@
       "is_split": false,
       "stl_rel": "parts_stl/THG_306_Cable_Raceway_Cover.stl",
       "bbox_mm": [
-        126.0,
-        7.6,
-        1.0
+        134.0,
+        14.0,
+        12.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 12,
-      "volume_cm3": 0.96,
+      "triangles": 176,
+      "volume_cm3": 9.72,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 0.7
+      "stl_kb": 8.7
     },
     {
       "name": "THG_307_Teal_Split_Clamp_Collar",
@@ -2113,42 +2281,42 @@
       "source_part": "SHK_401_Upper_Knee_Clevis_PCD52",
       "module": "ASM400_Shank",
       "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
-      "qty_robot": 2,
+      "qty_robot": 4,
       "is_split": false,
       "stl_rel": "parts_stl/SHK_401_Upper_Knee_Clevis_PCD52.stl",
       "bbox_mm": [
-        96.88,
-        65.89,
-        36.0
+        36.0,
+        29.0,
+        24.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 1790,
-      "volume_cm3": 37.94,
+      "triangles": 304,
+      "volume_cm3": 4.5,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 87.5
+      "stl_kb": 14.9
     },
     {
       "name": "SHK_402_Lower_Ankle_Clevis_PCD42",
       "source_part": "SHK_402_Lower_Ankle_Clevis_PCD42",
       "module": "ASM400_Shank",
       "tier": "TIER1_METAL_LPBF_OR_PA12CF_PROTO",
-      "qty_robot": 2,
+      "qty_robot": 4,
       "is_split": false,
       "stl_rel": "parts_stl/SHK_402_Lower_Ankle_Clevis_PCD42.stl",
       "bbox_mm": [
-        78.0,
-        59.91,
-        32.0
+        59.99,
+        59.95,
+        10.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 1800,
-      "volume_cm3": 29.61,
+      "triangles": 1428,
+      "volume_cm3": 22.13,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 88.0
+      "stl_kb": 69.8
     },
     {
       "name": "SHK_403_GFRP_Galvanic_Sleeve_Lower",
@@ -2180,13 +2348,13 @@
       "is_split": false,
       "stl_rel": "parts_stl/SHK_403_GFRP_Galvanic_Sleeve_Upper.stl",
       "bbox_mm": [
-        32.05,
-        25.05,
-        13.6
+        32.1,
+        25.1,
+        24.0
       ],
       "z_min_mm": 0.0,
       "triangles": 304,
-      "volume_cm3": 0.89,
+      "volume_cm3": 1.62,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -2201,17 +2369,17 @@
       "is_split": false,
       "stl_rel": "parts_stl/SHK_404_CFRP_T700_Shank_Tube.stl",
       "bbox_mm": [
-        157.9,
-        32.0,
-        25.0
+        180.0,
+        30.5,
+        23.5
       ],
       "z_min_mm": 0.0,
-      "triangles": 616,
-      "volume_cm3": 38.01,
+      "triangles": 600,
+      "volume_cm3": 32.43,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 30.2
+      "stl_kb": 29.4
     },
     {
       "name": "SHK_405_Ti64_Keyed_Inner_Slider",
@@ -2222,13 +2390,13 @@
       "is_split": false,
       "stl_rel": "parts_stl/SHK_405_Ti64_Keyed_Inner_Slider.stl",
       "bbox_mm": [
-        230.0,
+        247.8,
         25.4,
         18.4
       ],
       "z_min_mm": 0.0,
       "triangles": 3856,
-      "volume_cm3": 46.32,
+      "volume_cm3": 50.09,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -2411,17 +2579,17 @@
       "is_split": false,
       "stl_rel": "parts_stl/SHK_410_Cable_Raceway_Cover.stl",
       "bbox_mm": [
-        118.0,
-        6.6,
-        0.9
+        122.0,
+        14.0,
+        12.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 12,
-      "volume_cm3": 0.7,
+      "triangles": 176,
+      "volume_cm3": 8.85,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 0.7
+      "stl_kb": 8.7
     },
     {
       "name": "SHK_411_Cuff_FSR_Buckle_Sensor",
@@ -2458,12 +2626,12 @@
         10.8
       ],
       "z_min_mm": 0.0,
-      "triangles": 802,
-      "volume_cm3": 64.18,
+      "triangles": 1394,
+      "volume_cm3": 63.61,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 39.2
+      "stl_kb": 68.1
     },
     {
       "name": "FT_501B_CFRP_Forefoot_Chassis",
@@ -2479,12 +2647,12 @@
         18.88
       ],
       "z_min_mm": 0.0,
-      "triangles": 710,
-      "volume_cm3": 90.08,
+      "triangles": 1302,
+      "volume_cm3": 90.01,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 34.8
+      "stl_kb": 63.7
     },
     {
       "name": "FT_501C_Al7075_Length_Rail_L",
@@ -2537,17 +2705,17 @@
       "is_split": false,
       "stl_rel": "parts_stl/FT_501D_Lateral_Index_Pin.stl",
       "bbox_mm": [
+        30.8,
         10.8,
-        10.8,
-        7.6
+        10.8
       ],
-      "z_min_mm": -0.0,
-      "triangles": 140,
-      "volume_cm3": 0.69,
+      "z_min_mm": 0.0,
+      "triangles": 284,
+      "volume_cm3": 0.95,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 6.9
+      "stl_kb": 13.9
     },
     {
       "name": "FT_501E_Width_Wing_L",
@@ -2626,12 +2794,12 @@
         40.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 328,
-      "volume_cm3": 62.57,
+      "triangles": 920,
+      "volume_cm3": 60.97,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 16.1
+      "stl_kb": 45.0
     },
     {
       "name": "FT_502B_Ti64_Upper_Ankle_Clevis",
@@ -2731,12 +2899,12 @@
         0.25
       ],
       "z_min_mm": 0.0,
-      "triangles": 12,
-      "volume_cm3": 0.53,
+      "triangles": 604,
+      "volume_cm3": 0.5,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 0.7
+      "stl_kb": 29.6
     },
     {
       "name": "FT_504B_Overload_Stop_HEEL",
@@ -2831,13 +2999,13 @@
       "is_split": false,
       "stl_rel": "parts_stl/FT_505B_IP67_Service_Cover.stl",
       "bbox_mm": [
-        54.0,
-        27.2,
-        0.7
+        96.0,
+        56.0,
+        2.0
       ],
       "z_min_mm": 0.0,
       "triangles": 12,
-      "volume_cm3": 1.03,
+      "volume_cm3": 10.75,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
@@ -2852,17 +3020,17 @@
       "is_split": false,
       "stl_rel": "parts_stl/FT_505_FootGRF_4L_IP67_Pod.stl",
       "bbox_mm": [
-        52.0,
-        25.6,
-        5.0
+        96.0,
+        56.0,
+        16.0
       ],
       "z_min_mm": 0.0,
-      "triangles": 12,
-      "volume_cm3": 6.66,
+      "triangles": 24,
+      "volume_cm3": 36.52,
       "is_watertight": true,
       "repaired": false,
       "fits_250mm": true,
-      "stl_kb": 0.7
+      "stl_kb": 1.3
     },
     {
       "name": "FT_507A_EPDM_Outsole_Heel",
