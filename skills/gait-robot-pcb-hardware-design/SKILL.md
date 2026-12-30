@@ -176,6 +176,17 @@ All three core KiCad 10 boards wire real multi-point thermal sensors verified by
 | **CAN-FD `5 Mbps` & `BQ76942` `6S`** | FDCAN MCU (`STM32G431/G474/H7`, **NEVER `G031`**!) + external **`±20–50 ppm` HSE crystal**. `BQ76942` `6S`: top cell on **`VC10–VC9`** (`VC6_TOP`, TI `SLUSDE9`). |
 | **Motor-Driver, `F_PANEL` & **15-Zone** Modularity** | Joint drivers: outward `J_PHASE_UVW`, `J_BRAKE` (+ `Q_BRK`/`D_BRK_FW`), `J_ENC_EXT` (+ ESD). Mainboards: `J_HMI_PANEL` + `5 V J_CRUTCH`. **15 modular schematic/PCB zones** (`0` non-`J_` parts in `CONNECTORS`). |
 
+### 5.5 Optional 2.4 GHz RF/Antenna 3D FDTD Workflow (`Copperweft v0.7.1`)
+- **Scope:** Standalone small `2.4 GHz` BLE/Wi-Fi PCB-antenna boards (e.g., wireless remote controller, therapist BLE dongle, wireless IMU node) using external **Copperweft CLI** (`copperweft-app`, `GPL-3.0-or-later` — invoke as an optional external CLI tool only; do **not** embed its GPL app code into this repository).
+- **Workflow:**
+  1. Generate antenna pattern & full-layer ground strip keepout: `copperweft-app do <proj.cwft> board antenna antenna.json` (`inverted_f` / `inverted_l` / `folded_monopole`).
+  2. Preview 3D FDTD mesh budget & frame count: `copperweft-app do <proj.cwft> board fdtd grid fdtd.json`.
+  3. Run converged 3D FDTD + far-field radiation pattern: `copperweft-app do <proj.cwft> board fdtd fdtd.json` (`band_ghz: [2.0, 3.0]`, `radiation_ghz: 2.44`, `loss_tangent: 0.02`, `double_decay: true`, `extended: true`, `duration: 2`). Pass criteria: **`provisional: false`**, **`S11 <= -10 dB`** across target band, **`power_balance_error < 3%`**, and verified E/H wave launch over the antenna strip.
+  4. Auto-tune element length before fab: `copperweft-app do <proj.cwft> board antenna tune tune.json` (sweeps `±1, ±2 step_mm` and flags board-edge overhang).
+- **Explicit Boundaries (Verified Locally on `v0.7.1`):**
+  - **NOT for 48 V / 80 A motor drivers** (`20–40 kHz` PWM switching, DC-link ripple, thermal, copper busbars).
+  - **NOT a replacement for KiCad 10 + Kelvin production boards:** `import-kicad` (even with `--allow-loss`) currently hard-blocks KiCad 10 PCBs containing `pad_prop_heatsink`, `pad_prop_bga`, `pad_prop_fiducial_glob`, `pad_prop_mechanical`, standalone MOSFET aperture pads, footprint zones/edges, or `B.Mask` `gr_rect` busbar windows. Keep KiCad 10 + Kelvin as the main production backbone.
+
 ## 6. Hard Hardware & PCB Fabrication Checklist
 
 - [ ] **DC-Link Hybrid Polymer, Backside DNP MLCC Windows & Reverse-Polarity Rule:** Enforce `no_undersized_hv_electrolytic_fp` (zero `CP_Elec_6.3x9.9` on `≥47 µF / 80–100 V`), zero `50 V` BOM downgrades on `48 V` buses, `≥ 6× 100 µF / 100 V` Hybrid Polymer + `≥ 3× 1210` `4.7 µF / 100 V` phase MLCCs + `≥ 3` backside `B.Mask` `DNP` escape pads on Heavy `Joint 6L`, and unidirectional `SMDJ58A` crowbar-to-fuse (or high-side `LM74700`) instead of low-side `GND` reverse-polarity switches on shared-`GND` CAN-FD robots.

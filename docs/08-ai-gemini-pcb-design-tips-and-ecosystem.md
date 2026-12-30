@@ -86,6 +86,9 @@
 - [`tscircuit`](https://tscircuit.com) — React/TypeScript JSX 기반 코드-퍼스트 회로/PCB/2D·3D 프리뷰
 - [`devbisme/skidl`](https://github.com/devbisme/skidl) — Python 회로 코드 → KiCad 넷리스트
 - **Kelvin** (`trykelvin.app`, GPL-3.0) — Rust/`wgpu` 네이티브 KiCad 10 AI-MCP EDA
+- [**Copperweft** (`tdaira/copperweft`, `v0.7.1`)](https://github.com/tdaira/copperweft) — Rust (`eframe/egui_glow` + `copperweft-solid`), **단일 넷리스트 SSOT**(`Schematic ↔ Layout` 불일치 원천 차단), 원자적 저장/롤백(`.cwft-previous.json`), **내장 CPU 3D FDTD 전자기파 솔버(`0.1–12 GHz`) + 원거리 방사 패턴 + IFA/모노폴 안테나 자동 튜닝**. *(이중 라이선스: 코어 크레이트 `MIT OR Apache-2.0`, 실행 바이너리 `copperweft-app` **`GPL-3.0-or-later`** — 외부 선택적 CLI 도구로만 호출하고 코드 직접 임베딩 금지.)*
+  - **로컬 실측 벤치마크 (`nrf54l15-flash-ifa` 4L BLE):** `cargo --profile ci` 빌드 `72.9 s` · 전체 보드 생성/라우팅 `3.68 s` (`0/0` DRC) · 3D FDTD(`313,500` 셀, 방사 패턴+파동 프레임) `24.75 s` (`S11 -20.83 dB @ 2.46 GHz`, `X=0 @ 2.449 GHz`, 방사 효율 `61.6%`, Gain `0.42 dBi`, 에너지 보존 오차 `1.08%`, `residual 0.0009`) · 5단계 자동 튜닝 `108.1 s`
+  - **실측 KiCad 10 임포트 한계 (`v0.7.1`):** `import-kicad`는 `--allow-loss` 옵션을 주더라도 `pad_prop_heatsink`, `pad_prop_bga`, `pad_prop_fiducial_glob`, `pad_prop_mechanical`, MOSFET standalone aperture pad, 풋프린트 내부 존/엣지, `B.Mask` `gr_rect` 버스바 창이 포함된 양산 보드(`gaitlite_4l_kelvin`, `titanstride_h48_hub_8l`, `titanstride_h48_joint_6l`)를 현재 하드 차단함 → **메인 양산 백본은 KiCad 10 + Kelvin으로 유지**하고, **독립형 소형 2.4 GHz BLE/Wi-Fi PCB 패턴 안테나 보드**(무선 리모컨·치료사 동글·무선 IMU 노드) 전용 보조 EM 검증 도구로 활용
 - **OpenPE** (`open-power-electronics.github.io`) — UC Berkeley/MIT/UCLA 등, KiCad 10 네이티브 전력전자·SPICE·열·기생성분·EMC AI 워크벤치
 - **Backplane Works**, **Quilter**, **Flux.ai**, **DeepPCB**, **JITX**
 
