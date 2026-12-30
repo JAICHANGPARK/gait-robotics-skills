@@ -551,26 +551,26 @@ def _build_leg(side: str, s: float) -> Tuple[List[Tuple[Solid, Dict]], List[Dict
     ifaces.append({"a": f"DOF_AnkleInvEv_{side}", "b": f"AIE_{side}_CRB", "kind": "MATE", "max_gap_mm": 0.05})
     ifaces.append({"a": f"AIE_{side}_CRB", "b": f"AIE_{side}_Carrier", "kind": "RUB", "bearing_element": "THK RB4010 CRB", "min_gap_mm": 0.0, "max_gap_mm": 0.05})
 
-    # --- Coaxial EU 44 Clinical Foot (ASM-500 Rev 7.1: EPDM Rocker, 4x GRF + Ti Overload Stops, EVA Footbed, Heel FSR, Wings, FootGRF Pod) ---
-    fx0, fx1 = xb(76.0, 182.0)
+    # --- Coaxial EU 44-45 Athletic-Shoe Clinical Foot (ASM-500 Rev 7.3: 124x300 mm, 112 mm wing clearance, Ø94 heel cup) ---
+    fx0, fx1 = xb(68.0, 192.0)
     bx0, bx1 = xb(102.0, 158.0)
 
     # 1. Ground-contact EPDM 65A Rocker Outsole (Z=0..6, 15° heel bevel & 12° forefoot rocker)
-    outsole = _ext_xy_rrect(x_leg, 64.0, 106.0, 280.0, 0.0, 6.0, 24.0)
-    heel_cut = _ext_yz_poly([(-78.0, -1.0), (-44.0, -1.0), (-78.0, 5.2)], fx0 - 2.0, fx1 + 2.0)
-    toe_cut = _ext_yz_poly([(136.0, -1.0), (206.0, -1.0), (206.0, 5.5)], fx0 - 2.0, fx1 + 2.0)
+    outsole = _ext_xy_rrect(x_leg, 68.0, 124.0, 300.0, 0.0, 6.0, 26.0)
+    heel_cut = _ext_yz_poly([(-84.0, -1.0), (-50.0, -1.0), (-84.0, 5.2)], fx0 - 2.0, fx1 + 2.0)
+    toe_cut = _ext_yz_poly([(148.0, -1.0), (220.0, -1.0), (220.0, 5.5)], fx0 - 2.0, fx1 + 2.0)
     outsole = outsole - heel_cut - toe_cut
     parts.append(_tag(outsole, f"FT_500_EPDM_RockerOutsole_{side}", "EPDM_65A_Rubber", RHO_TPU, "outsole"))
 
-    # Wait: RHO_AL7075=2.81e-6, thin-wall pockets on FT_501 underside (Z=6..10) to match real CNC footplate mass
-    fp = _ext_xy_rrect(x_leg, 64.0, 106.0, 280.0, 6.0, 18.0, 24.0)
-    for py0, py1 in ((-52.0, 12.0), (24.0, 82.0), (108.0, 150.0)):
-        fp = fp - _box(x_leg - 32.0, x_leg + 32.0, py0, py1, 5.9, 10.0)
+    # CNC footplate (124 x 300 mm) w/ underside pockets
+    fp = _ext_xy_rrect(x_leg, 68.0, 124.0, 300.0, 6.0, 18.0, 26.0)
+    for py0, py1 in ((-52.0, 12.0), (24.0, 82.0), (108.0, 158.0)):
+        fp = fp - _box(x_leg - 36.0, x_leg + 36.0, py0, py1, 5.9, 10.0)
     grf_sites = [
-        ("HEEL", x_leg, -34.0),
-        ("MET1", x_leg - 26.0 * s, 96.0),
-        ("MET5", x_leg + 26.0 * s, 92.0),
-        ("TOE",  x_leg, 162.0),
+        ("HEEL", x_leg, -38.0),
+        ("MET1", x_leg - 30.0 * s, 100.0),
+        ("MET5", x_leg + 30.0 * s, 96.0),
+        ("TOE",  x_leg, 174.0),
     ]
     for _nm, gx, gy in grf_sites:
         fp = fp - _z_cyl(gx, gy, 10.0, 19.0, 12.5)
@@ -586,24 +586,24 @@ def _build_leg(side: str, s: float) -> Tuple[List[Tuple[Solid, Dict]], List[Dict
         ring = _z_cyl(gx, gy, 10.25, 17.75, 12.2) - _z_cyl(gx, gy, 9.5, 18.5, 9.5)
         parts.append(_tag(ring, f"FT_504B_OverloadStop_{nm}_{side}", "Ti-6Al-4V_Cardan", RHO_TI64, "titanium"))
 
-    # 4. Full-length ISO 10993 EVA/Poron Footbed (Z=18..24, smooth ulcer-safe deck over GRF cells)
-    footbed = _ext_xy_rrect(x_leg, 68.0, 98.0, 260.0, 18.0, 24.0, 20.0)
+    # 4. Full-length ISO 10993 EVA/Poron Footbed (116 x 280 mm, Z=18..24, rear edge Y=-62 clears boss & pod!)
+    footbed = _ext_xy_rrect(x_leg, 78.0, 116.0, 280.0, 18.0, 24.0, 22.0)
     parts.append(_tag(footbed, f"FT_508_EVA_Poron_Footbed_{side}", "TPU_Soft_ISO10993", RHO_TPU, "orthotics"))
 
-    # 5. Forward-Open Heel Counter + In-Shoe Heel-Cup Seated FSR (1.5 kPa; clears FST_AIEOut bolts by 3 mm)
-    heel = _curved_z_shell(x_leg, -12.0, 24.0, 64.0, 38.0, 44.0, 200.0, 340.0, flare_mm=2.0, flare_h=5.0)
+    # 5. Forward-Open Heel Counter (Ø94 mm ID for athletic shoe heel; rear edge Y=-57 clears FST_AIEOut bolts!)
+    heel = _curved_z_shell(x_leg, -4.0, 24.0, 66.0, 47.0, 53.0, 200.0, 340.0, flare_mm=2.0, flare_h=5.0)
     parts.append(_tag(heel, f"FT_502_HeelCup_{side}", "PA12-CF", RHO_PA12CF, "orthotics"))
     fsr = _z_cyl(x_leg, -14.0, 24.0, 26.0, 17.0)
     parts.append(_tag(fsr, f"FT_512_HeelCup_Seated_FSR_{side}", "PA12-CF_Amber", RHO_PA12CF, "sensors"))
 
-    # 6. Adjustable Forefoot Shoe-Retention Width Wings w/ Strap Slots
+    # 6. Adjustable Forefoot Shoe-Retention Width Wings (112 mm inner shoe clearance: ±56..±62 mm)
     for wtag, ws in (("Med", -1.0), ("Lat", 1.0)):
-        wx0, wx1 = min(x_leg + ws * 40.0, x_leg + ws * 48.0), max(x_leg + ws * 40.0, x_leg + ws * 48.0)
-        wing = _box(wx0, wx1, 68.0, 124.0, 24.0, 52.0) - _box(wx0 - 1.0, wx1 + 1.0, 84.0, 108.0, 32.0, 42.0)
+        wx0, wx1 = min(x_leg + ws * 56.0, x_leg + ws * 62.0), max(x_leg + ws * 56.0, x_leg + ws * 62.0)
+        wing = _box(wx0, wx1, 68.0, 128.0, 24.0, 54.0) - _box(wx0 - 1.0, wx1 + 1.0, 84.0, 112.0, 32.0, 44.0)
         parts.append(_tag(wing, f"FT_509_ForefootWing_{wtag}_{side}", "PA12-CF", RHO_PA12CF, "orthotics"))
 
     # 7. External IP54 FootGRF-4L Sensor Pod (mounted flush on medial face of subtalar boss, clears footbed & midline)
-    px0, px1 = xb(76.0, 102.0)
+    px0, px1 = xb(68.0, 102.0)
     pod = _box(px0, px1, -76.0, -62.0, 18.0, 62.0)
     parts.append(_tag(pod, f"FT_510_FootGRF_4L_Pod_{side}", "PA12-CF", RHO_PA12CF, "sensors"))
 
@@ -690,7 +690,7 @@ def build_full_assembly():
     ]
     audit = {
         "schema": "exo12dof_full_assembly_audit_v4",
-        "revision": "Rev 7.2",
+        "revision": "Rev 7.3",
         "clean_sheet_redesign": True,
         "leg_centerline_x_mm": 130.0,
         "hip_yaw_rcm_center_x_mm": 130.0,
@@ -738,7 +738,7 @@ def main() -> int:
     wolfrom_res = aud.verify_wolfrom_kinematics_960_frames(36, 18, 15, 72, 69)
     if_rep = {
         "robot": "EXO-12DOF",
-        "revision": "Rev 7.2",
+        "revision": "Rev 7.3",
         "source": "samples/exo-12dof-sci-rehab/hardware/brep_assemblies/exo12dof_full_assembly.step",
         "solid_count": audit["solid_count"],
         "actuated_dofs": 12,

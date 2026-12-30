@@ -1,6 +1,6 @@
 {
   "robot": "EXO-12DOF",
-  "revision": "Rev 7.2",
+  "revision": "Rev 7.3",
   "source": "samples/exo-12dof-sci-rehab/hardware/brep_assemblies/exo12dof_full_assembly.step",
   "solid_count": 266,
   "actuated_dofs": 12,
@@ -8,7 +8,7 @@
   "connected_component_count": 1,
   "midline_lr_clearance_mm": 27.88,
   "pairwise_brep_audit": true,
-  "solid_intersections_tested": 284,
+  "solid_intersections_tested": 286,
   "interfaces": {
     "ok": true,
     "checked_pairs": 36,

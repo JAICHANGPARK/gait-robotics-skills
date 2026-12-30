@@ -1,6 +1,6 @@
 {
   "schema": "exo12dof_full_assembly_audit_v4",
-  "revision": "Rev 7.2",
+  "revision": "Rev 7.3",
   "clean_sheet_redesign": true,
   "leg_centerline_x_mm": 130.0,
   "hip_yaw_rcm_center_x_mm": 130.0,
@@ -13,7 +13,7 @@
   "connected_component_count": 1,
   "disconnected_components": [],
   "pairwise_brep_audit": true,
-  "solid_intersections_tested": 284,
+  "solid_intersections_tested": 286,
   "colliding_pair_count": 0,
   "colliding_pairs": [],
   "total_subassemblies": 266,
@@ -34,6 +34,6 @@
   ],
   "all_12_dofs_present": true,
   "midline_lr_clearance_mm": 27.88,
-  "estimated_cad_mass_kg": 43.729,
-  "step_mb": 10.487
+  "estimated_cad_mass_kg": 44.283,
+  "step_mb": 10.479
 }

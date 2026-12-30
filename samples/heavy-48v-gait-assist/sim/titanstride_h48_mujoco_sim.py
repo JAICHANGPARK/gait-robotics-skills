@@ -63,35 +63,35 @@ MJCF_XML = """
       <geom name="payload_box" type="box" pos="-0.16 0 0.52" size="0.10 0.14 0.11" mass="30.0" rgba="0.85 0.47 0.02 0.9"/>
 
       <!-- Left Leg (right-handed +Y axis: hip <0 = flexion fwd, knee >0 = flexion back) -->
-      <body name="thigh_l" pos="0 0.22 0">
+      <body name="thigh_l" pos="0 0.216 0">
         <joint name="hip_l" type="hinge" axis="0 1 0" range="-1.6 1.4" damping="4.0"/>
-        <geom name="hip_qdd_l" type="cylinder" pos="0 0.02 0" euler="90 0 0" size="0.063 0.031" mass="2.3" material="exo_qdd"/>
-        <geom name="thigh_bar_l" type="capsule" fromto="0 0.05 0 0 0.05 -0.42" size="0.026" mass="7.9" material="exo_al"/>
+        <geom name="hip_qdd_l" type="cylinder" pos="0 0.02 0" euler="90 0 0" size="0.063 0.030" mass="2.3" material="exo_qdd"/>
+        <geom name="thigh_bar_l" type="capsule" fromto="0 0.05 0 0 0.05 -0.42" size="0.026" mass="9.1" material="exo_al"/>
         <body name="shank_l" pos="0 0 -0.42">
           <joint name="knee_l" type="hinge" axis="0 1 0" range="-0.08 2.1" damping="3.5"/>
-          <geom name="knee_qdd_l" type="cylinder" pos="0 0.02 0" euler="90 0 0" size="0.063 0.031" mass="2.3" material="exo_qdd"/>
-          <geom name="shank_bar_l" type="capsule" fromto="0 -0.02 0 0 -0.02 -0.40" size="0.023" mass="4.4" material="exo_al"/>
+          <geom name="knee_qdd_l" type="cylinder" pos="0 0.02 0" euler="90 0 0" size="0.063 0.027" mass="2.3" material="exo_qdd"/>
+          <geom name="shank_bar_l" type="capsule" fromto="0 -0.02 0 0 -0.02 -0.40" size="0.023" mass="5.4" material="exo_al"/>
           <body name="foot_l" pos="0 0 -0.40">
             <joint name="ankle_l" type="hinge" axis="0 1 0" range="-0.65 0.65" damping="2.0"/>
-            <geom name="ankle_qdd_l" type="cylinder" pos="0 0.01 0" euler="90 0 0" size="0.052 0.026" mass="1.3" material="exo_qdd"/>
-            <geom name="sole_l" type="box" pos="0.065 0 -0.04" size="0.145 0.078 0.018" mass="1.2" material="exo_al" friction="1.4 0.05 0.01"/>
+            <geom name="ankle_qdd_l" type="cylinder" pos="0 0.01 0" euler="90 0 0" size="0.052 0.023" mass="1.3" material="exo_qdd"/>
+            <geom name="sole_l" type="box" pos="0.0775 -0.081 -0.04" size="0.1625 0.065 0.011" mass="1.4" material="exo_al" friction="1.4 0.05 0.01"/>
           </body>
         </body>
       </body>
 
       <!-- Right Leg -->
-      <body name="thigh_r" pos="0 -0.22 0">
+      <body name="thigh_r" pos="0 -0.216 0">
         <joint name="hip_r" type="hinge" axis="0 1 0" range="-1.6 1.4" damping="4.0"/>
-        <geom name="hip_qdd_r" type="cylinder" pos="0 -0.02 0" euler="90 0 0" size="0.063 0.031" mass="2.3" material="exo_qdd"/>
-        <geom name="thigh_bar_r" type="capsule" fromto="0 -0.05 0 0 -0.05 -0.42" size="0.026" mass="7.9" material="exo_al"/>
+        <geom name="hip_qdd_r" type="cylinder" pos="0 -0.02 0" euler="90 0 0" size="0.063 0.030" mass="2.3" material="exo_qdd"/>
+        <geom name="thigh_bar_r" type="capsule" fromto="0 -0.05 0 0 -0.05 -0.42" size="0.026" mass="9.1" material="exo_al"/>
         <body name="shank_r" pos="0 0 -0.42">
           <joint name="knee_r" type="hinge" axis="0 1 0" range="-0.08 2.1" damping="3.5"/>
-          <geom name="knee_qdd_r" type="cylinder" pos="0 -0.02 0" euler="90 0 0" size="0.063 0.031" mass="2.3" material="exo_qdd"/>
-          <geom name="shank_bar_r" type="capsule" fromto="0 0.02 0 0 0.02 -0.40" size="0.023" mass="4.4" material="exo_al"/>
+          <geom name="knee_qdd_r" type="cylinder" pos="0 -0.02 0" euler="90 0 0" size="0.063 0.027" mass="2.3" material="exo_qdd"/>
+          <geom name="shank_bar_r" type="capsule" fromto="0 0.02 0 0 0.02 -0.40" size="0.023" mass="5.4" material="exo_al"/>
           <body name="foot_r" pos="0 0 -0.40">
             <joint name="ankle_r" type="hinge" axis="0 1 0" range="-0.65 0.65" damping="2.0"/>
-            <geom name="ankle_qdd_r" type="cylinder" pos="0 -0.01 0" euler="90 0 0" size="0.052 0.026" mass="1.3" material="exo_qdd"/>
-            <geom name="sole_r" type="box" pos="0.065 0 -0.04" size="0.145 0.078 0.018" mass="1.2" material="exo_al" friction="1.4 0.05 0.01"/>
+            <geom name="ankle_qdd_r" type="cylinder" pos="0 -0.01 0" euler="90 0 0" size="0.052 0.023" mass="1.3" material="exo_qdd"/>
+            <geom name="sole_r" type="box" pos="0.0775 0.081 -0.04" size="0.1625 0.065 0.011" mass="1.4" material="exo_al" friction="1.4 0.05 0.01"/>
           </body>
         </body>
       </body>

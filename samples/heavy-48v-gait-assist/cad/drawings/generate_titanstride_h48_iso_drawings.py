@@ -82,9 +82,9 @@ def _ext_dim_v(sh: jis.JisSheet, y1: float, y2: float, x_obj: float, x_dim: floa
 def _build_sheet1_ga(parts: Sequence[Tuple[Solid, Dict]], audit: Dict, out_png: pathlib.Path, out_svg: pathlib.Path) -> None:
     t0 = time.time()
     sh = jis.JisSheet(
-        "TITANSTRIDE-H48 REV 2.6 — GENERAL ARRANGEMENT (6-DOF, 150 kg LOAD)",
-        "Real OpenCASCADE HLRBRep Projections · JIS B 0001 / ISO 128 Monochrome · 5-Axis CNC Ribbed Truss · LSO/KAFO/AFO",
-        "TS-H48-GA-101", PROJECT, rev="2.6", sheet_idx="1 / 6", scale="1:5 (A1)",
+        "TITANSTRIDE-H48 REV 2.8 — GENERAL ARRANGEMENT (6-DOF, 150 kg FLAT / 130 kg ADA)",
+        "Real OpenCASCADE HLRBRep Projections · JIS B 0001 / ISO 128 · Inboard Ankle (69mm Arm) · 130x325 Shoe Foot + 8mm EPDM",
+        "TS-H48-GA-101", PROJECT, rev="2.8", sheet_idx="1 / 6", scale="1:5 (A1)",
     )
     # Use structural + housing + orthotic solids (exclude tiny 68 duplicate bolt heads, hidden internal fans, and enclosed CRB rings for clean GA HLR lineweight)
     ga_solids = [
@@ -167,11 +167,11 @@ def _build_sheet1_ga(parts: Sequence[Tuple[Solid, Dict]], audit: Dict, out_png: 
         sh.ix + 6, by_tbl, [54, 114, 54], "PRINCIPAL PARTICULARS",
         ["Item", "Value", "Standard"],
         [
-            ["Rated Load", "120 kg user + 30 kg = 150 kg", "MuJoCo 185.65 kg"],
+            ["Rated Load", "150 kg flat / 130 kg ADA ramp", "MuJoCo / V&V40"],
             ["CAD Mass / Envelope", f"{audit['estimated_cad_mass_kg']:.2f} kg | {D:.0f}x{W:.0f}x{H:.0f} mm", "OCCT Exact"],
-            ["Actuators (6-DOF)", "4x O126 24-Fin / 2x O104 20-Fin QDD", "27:1 / 23:1 Wolfrom (180/125 Nm)"],
-            ["CNC Truss Frame", "Pelvis 60x80 | Thigh 74x36 | Shank 66x34", "Al7075-T6 (4.8x Iy)"],
-            ["Battery Pack", "15S4P 32700 · 1152 Wh · Grab Handle", "IEC 62133-2"],
+            ["Actuators (6-DOF)", "4x O126 24-Fin / 2x O104 20-Fin QDD", "27:1/23:1 (180/125 Nm)"],
+            ["CNC Truss Frame", "Pelvis 60x80 | Thigh 74x28 | Shank 66x28", "Al7075-T6 (no_batt=1)"],
+            ["Shoe Foot / Ankle", "130x325mm + 8mm EPDM | 69mm arm", "O100 Heel Cup"],
             ["Electronics / Regen", "3 oz PCBs · 50mm IP54 · 16-Fin 200W", "IPC-6012 Cl.3"],
             ["Orthotic Interface", "Vented LSO/KAFO/AFO + 12mm Liner", "ISO 10993 / 13854"],
             ["ESD / Frame Bond", "H4 CHASSIS_PE (1M || 1nF 2kV || TVS)", "IEC 61000-4-2"],
@@ -226,13 +226,13 @@ def _build_sheet1_ga(parts: Sequence[Tuple[Solid, Dict]], audit: Dict, out_png: 
 def _build_sheet2_sections(parts: Sequence[Tuple[Solid, Dict]], spec: Dict, out_png: pathlib.Path, out_svg: pathlib.Path) -> None:
     t0 = time.time()
     sh = jis.JisSheet(
-        "TITANSTRIDE-H48 REV 2.6 — REAL B-REP CROSS-SECTIONS & ORTHOTIC INTERFACES",
+        "TITANSTRIDE-H48 REV 2.8 — REAL B-REP CROSS-SECTIONS & ORTHOTIC INTERFACES",
         "True OpenCASCADE Planar section() Cuts w/ Monochrome JIS B 0001 Material Hatching (Al //// · Steel \\\\\\\\ · PA12-CF \\\\ · Soft Liner ..)",
-        "TS-H48-SEC-102", PROJECT, rev="2.6", sheet_idx="2 / 6", scale="1:2 / 1:4",
+        "TS-H48-SEC-102", PROJECT, rev="2.8", sheet_idx="2 / 6", scale="1:2 / 1:4",
     )
     lso_solids = _by_prefix(parts, "TS_101", "TS_110")
-    thigh_solids = _by_prefix(parts, "TS_301_ThighFrame_L", "TS_302", "FST_ThighDock_OuterM5_L")
-    shank_solids = _by_prefix(parts, "TS_401_ShankFrame_L", "TS_402", "FST_ShankDock_OuterM5_L")
+    thigh_solids = _by_prefix(parts, "TS_301A_Thigh_UpperSleeve_L", "TS_301B_Thigh_LowerSlideSpar_L", "TS_302", "FST_ThighDock_OuterM5_L")
+    shank_solids = _by_prefix(parts, "TS_401A_Shank_UpperSleeve_L", "TS_401B_Shank_LowerSlideSpar_L", "TS_402", "FST_ShankDock_OuterM5_L")
     rear_solids = _by_prefix(parts, "TS_101", "TS_104", "TS_105", "TS_106", "TS_107", "TS_108", "TS_109")
 
     # Panel A-A: LSO Pelvic Corset @ Z=1000 mm
@@ -350,9 +350,9 @@ def _build_fab_sheets(parts: Sequence[Tuple[Solid, Dict]]) -> List[pathlib.Path]
             {"pn": "TS-201", "name": "24-Fin Hip/Knee QDD O126", "mat": "Al 7075 + PMSM", "proc": "Turn-Mill 27:1", "gdt": "◎ 0.015 [A]", "ra": "Ra 0.8", "fit": "O32 Bore · PCD O106", "note": "24 radial fins, 180 Nm pk / 75 Nm cont, O114 PCB.", "shapes": [_pick(parts, "TS_201_Hip_QDD_O126_L")]},
             {"pn": "TS-201C", "name": "Stepped Output Carrier O84/76", "mat": "Steel 4140", "proc": "CNC Turn + Grind", "gdt": "⊥ 0.015 [A]", "ra": "Ra 0.8", "fit": "O32 Bore · PCD O58", "note": "Clears M6 heads on R53; 8xM6 + 2xO5 m6 dowels.", "shapes": [_pick(parts, "TS_201_HipCarrier_L")]},
             {"pn": "TS-203", "name": "20-Fin Ankle QDD O104", "mat": "Al 7075 + PMSM", "proc": "Turn-Mill 23:1", "gdt": "◎ 0.015 [A]", "ra": "Ra 0.8", "fit": "O26 Bore · PCD O86", "note": "20 radial fins, 125 Nm pk / 55 Nm cont, O64 carrier.", "shapes": [_pick(parts, "TS_203_Ankle_QDD_O104_L")]},
-            {"pn": "TS-301", "name": "Thigh CNC I-Box Truss 74x36", "mat": "Al 7075-T6", "proc": "5-Axis CNC Truss", "gdt": "∥ 0.03 [A]", "ra": "Ra 1.6", "fit": "O96/O126 Int. Flange", "note": "5 dual-sided truss pockets (4.87x Iy, SF 30.2 dyn).", "shapes": [_pick(parts, "TS_301_ThighFrame_L")]},
-            {"pn": "TS-401", "name": "Shank CNC I-Box Truss 66x34", "mat": "Al 7075-T6", "proc": "5-Axis CNC Truss", "gdt": "∥ 0.03 [A]", "ra": "Ra 1.6", "fit": "O96/O108 Int. Flange", "note": "5 dual-sided truss pockets (4.79x Iy, SF 23.6 dyn).", "shapes": [_pick(parts, "TS_401_ShankFrame_L")]},
-            {"pn": "TS-502", "name": "Contoured Waffle FootPlate", "mat": "Al 7075-T6", "proc": "5-Axis CNC", "gdt": "□ 0.05 [A]", "ra": "Ra 1.6", "fit": "22/14 mm + 4x GRF", "note": "4 underside waffle pockets, strap slots, 185.65 kg.", "shapes": [_pick(parts, "TS_502_FootPlate_L")]},
+            {"pn": "TS-301", "name": "Thigh Telescoping Spar 74x28", "mat": "Al 7075-T6", "proc": "5-Axis CNC", "gdt": "∥ 0.03 [A]", "ra": "Ra 1.6", "fit": "+70mm Split Collar", "note": "2-piece telescoping + 2x M6 pinch + O8 17-4PH pin.", "shapes": [_pick(parts, "TS_301A_Thigh_UpperSleeve_L")]},
+            {"pn": "TS-401", "name": "Shank Telescoping Spar 66x28", "mat": "Al 7075-T6", "proc": "5-Axis CNC", "gdt": "∥ 0.03 [A]", "ra": "Ra 1.6", "fit": "+70mm Split Collar", "note": "Inboard ankle bore O32 + flange cuff bolts.", "shapes": [_pick(parts, "TS_401A_Shank_UpperSleeve_L")]},
+            {"pn": "TS-502", "name": "Shoe FootPlate 130x325", "mat": "Al 7075-T6", "proc": "5-Axis CNC", "gdt": "□ 0.05 [A]", "ra": "Ra 1.6", "fit": "14mm + 8mm EPDM", "note": "10mm curbs, strap slots, 69mm ankle lever arm.", "shapes": [_pick(parts, "TS_502_FootPlate_L")]},
         ],
         [
             "1. Flange fasteners: Hip/Knee 8x M6x25 Gr12.9 Geomet (14.5 Nm) + 2x O5x12 m6 shear dowels.",
@@ -396,16 +396,16 @@ def _build_sheet6_coupling(parts: Sequence[Tuple[Solid, Dict]], out_png: pathlib
     t0 = time.time()
     sh = jis.JisSheet(
         "TITANSTRIDE-H48 — HIP MOTOR <-> FRAME COUPLING, EXPLODED HLR & LOCTITE SCHEDULE",
-        "Real Mated OCCT B-Rep Stack (TS-103 C-Arm -> TS-201 24-Fin -> 8xM6+2xO5 -> TS-201C -> TS-301 74x36 I-Box)",
-        "TS-ASM-201", PROJECT, rev="2.6", sheet_idx="6 / 6", scale="1:2 / 1:1",
+        "Real Mated OCCT B-Rep Stack (TS-103 Monolithic -> TS-201 24-Fin -> 8xM6+2xO5 -> TS-201C -> TS-301A Telescoping)",
+        "TS-ASM-201", PROJECT, rev="2.8", sheet_idx="6 / 6", scale="1:2 / 1:1",
     )
-    # Build real exploded sub-assembly along Y axis around Hip (0, 207..315, 920)
+    # Build real exploded sub-assembly along Y axis around Hip (0, 216..346, 920)
     s_brg = jis.move_shapes([_pick(parts, "TS_103_HipBridge_L")], dy=-52.0)
     s_qdd = jis.move_shapes([_pick(parts, "TS_201_Hip_QDD_O126_L")], dy=0.0)
     s_grd = jis.move_shapes([_pick(parts, "TS_204_Hip_PinchGuard_ISO13854_L")], dz=40.0)
     s_fst = jis.move_shapes(_by_prefix(parts, "FST_Hip_L_"), dy=34.0)
     s_car = jis.move_shapes([_pick(parts, "TS_201_HipCarrier_L")], dy=64.0)
-    s_thg = jis.move_shapes([_pick(parts, "TS_301_ThighFrame_L")], dy=100.0)
+    s_thg = jis.move_shapes([_pick(parts, "TS_301A_Thigh_UpperSleeve_L")], dy=100.0)
 
     exp_all = s_brg + s_qdd + s_grd + s_fst + s_car + s_thg
     bb_e = Compound(children=exp_all).bounding_box()
