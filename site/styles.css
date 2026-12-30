@@ -336,34 +336,130 @@ a {
 .beat-hero-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(3.2rem, 6.2vw, 5.6rem);
+  font-size: clamp(2.4rem, 4.4vw, 4.0rem);
   font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+  line-height: 1.04;
+  letter-spacing: -0.036em;
+  text-wrap: balance;
   color: var(--text);
 }
 
 .beat-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  font-size: clamp(1.8rem, 3.2vw, 2.75rem);
   font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.032em;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
   color: var(--text);
 }
 
 .beat-body {
-  margin: 1.15rem 0 0;
+  margin: 1rem 0 0;
   font-size: var(--text-body);
-  line-height: 1.65;
+  line-height: 1.62;
   color: #b8c5d6;
   max-width: 44ch;
 }
 
 .beat-actions {
-  margin-top: 1.75rem;
+  margin-top: 1.55rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.35rem;
   pointer-events: auto;
+}
+
+.beat-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  padding-bottom: 0.12rem;
+  border-bottom: 1px solid rgba(45, 212, 191, 0.45);
+  transition: color 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+.beat-link:hover,
+.beat-link:focus-visible {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+.beat-skills {
+  margin-top: 1.35rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(49, 67, 93, 0.72);
+  pointer-events: auto;
+}
+
+.beat-skills-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.beat-skills-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
+}
+
+.beat-skill-link {
+  appearance: none;
+  border: 0;
+  padding: 0.12rem 0;
+  background: transparent;
+  color: #d6e2f0;
+  font-family: var(--font-code);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  transition: color 160ms var(--ease), transform 160ms var(--ease);
+}
+
+.beat-skill-link::after {
+  content: "\2192";
+  color: var(--accent);
+  opacity: 0.7;
+  transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+}
+
+.beat-skill-link:hover,
+.beat-skill-link:focus-visible {
+  color: var(--accent);
+  outline: none;
+}
+
+.beat-skill-link:hover::after,
+.beat-skill-link:focus-visible::after {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+[dir="rtl"] .beat-skills-list {
+  align-items: flex-end;
+}
+
+[dir="rtl"] .beat-skill-link {
+  text-align: right;
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .beat-skill-link::after {
+  content: "\2190";
 }
 
 /* Minimal Bottom Studio Model Dock */
@@ -1104,6 +1200,94 @@ a {
   color: var(--text-muted);
 }
 
+/* Skills Quickstart & Example Prompts */
+.skills-quickstart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 2.5rem 3rem;
+  align-items: start;
+  padding-bottom: 3rem;
+  margin-bottom: 2.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.quickstart-col,
+.prompts-col,
+.archive-col {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.quickstart-col h3,
+.prompts-col h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.prompts-col p {
+  margin: 0.65rem 0 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.prompt-list {
+  margin-top: 1.15rem;
+  border-top: 1px solid var(--border);
+}
+
+.prompt-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0.2rem;
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+
+.prompt-text {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: #d6e2f0;
+  max-width: 58ch;
+  overflow-wrap: break-word;
+}
+
+.prompt-copy-btn {
+  flex-shrink: 0;
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
+}
+
+.prompt-copy-btn:hover,
+.prompt-copy-btn:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.doc-links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.5rem;
+}
+
 /* Quick Start & Docs Archive */
 .split-grid {
   display: grid;
@@ -1445,7 +1629,12 @@ a {
   .robot-showcase,
   .sim-layout,
   .thermal-detail,
-  .split-grid {
+  .split-grid,
+  .skills-quickstart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doc-links-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1504,27 +1693,51 @@ a {
   .beat-panel::before {
     content: "";
     position: absolute;
-    inset: -2.4rem -1.5rem -1.6rem;
+    inset: -3.2rem -8vw -7.4rem;
     z-index: -1;
-    background: radial-gradient(closest-side, rgba(7, 10, 15, 0.9), rgba(7, 10, 15, 0.55) 68%, transparent 100%);
+    background: linear-gradient(to top, rgba(7, 10, 15, 0.96) 0%, rgba(7, 10, 15, 0.88) 58%, rgba(7, 10, 15, 0.42) 84%, transparent 100%);
     pointer-events: none;
   }
 
   .beat-hero-title {
-    font-size: clamp(2.6rem, 11.5vw, 3.8rem);
+    font-size: clamp(1.85rem, 7.6vw, 2.5rem);
+    line-height: 1.08;
   }
 
   .beat-title {
-    font-size: clamp(1.65rem, 7vw, 2.3rem);
+    font-size: clamp(1.5rem, 6.4vw, 2.05rem);
   }
 
   .beat-body {
-    margin: 0.7rem auto 0;
-    font-size: 0.95rem;
+    margin: 0.6rem auto 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
   }
 
   .beat-actions {
-    margin-top: 1.15rem;
+    margin-top: 0.95rem;
+    justify-content: center;
+  }
+
+  .beat-skills {
+    margin-top: 0.85rem;
+    padding-top: 0.65rem;
+  }
+
+  .beat-skills-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 0.9rem;
+  }
+
+  .beat-skill-link {
+    font-size: 0.75rem;
+  }
+
+  .prompt-row {
+    flex-direction: column;
+    gap: 0.55rem;
   }
 }
 

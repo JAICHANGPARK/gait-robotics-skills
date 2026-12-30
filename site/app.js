@@ -602,6 +602,13 @@
     uv: "git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git\ncd gait-robotics-skills\nuv run python skills/gait-robotics-algorithms/scripts/imu_spatial_pose_and_motion_estimator.py --demo"
   };
 
+  const EXAMPLE_PROMPTS = [
+    "Generate a complete 12-DOF SCI software bundle with custom pelvis width, thigh/shank lengths, foot size, ROS 2, and URDF/MJCF",
+    "Run a coupled X/Y 3D-LIPM complete-paralysis walk simulation comparing 52 kg vs 95 kg patients and inspect 12-DOF joint torques",
+    "Generate a normal-gait correction bundle for stroke hemiparesis, foot drop, Parkinson's FOG, or CP crouch gait",
+    "Orchestrate an end-to-end complete SCI 12-DOF or lightweight daily wearable robot package with SSOT SHA-256 manifest, ASME V&V 40 16-corner sweep, and HIL bench protocol"
+  ];
+
   const DOC_LINKS = [
     ["docs/29-multi-imu-3d-spatial-frame-and-motion-estimation.md", "Multi-IMU 3D spatial frame, Markley SO(3) and VIO", "docs/29"],
     ["docs/28-agentic-robotics-closed-loop-debug-and-sim-to-human-gate.md", "Agentic closed-loop debug and 3-stage gate", "docs/28"],
@@ -1104,12 +1111,42 @@
     setActive(document.getElementById("skillGroupTabs"), "data-group", state.skillGroup);
   }
 
+  function renderExamplePrompts() {
+    const container = document.getElementById("promptList");
+    if (!container) return;
+    container.innerHTML = "";
+    EXAMPLE_PROMPTS.forEach((prompt) => {
+      const row = document.createElement("div");
+      row.className = "prompt-row";
+      const p = document.createElement("p");
+      p.className = "prompt-text";
+      p.textContent = prompt;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "prompt-copy-btn";
+      btn.textContent = t("prompts.copy");
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(prompt);
+          btn.textContent = t("qs.copied");
+          setTimeout(() => { btn.textContent = t("prompts.copy"); }, 1500);
+        } catch (_err) {
+          btn.textContent = t("prompts.copy");
+        }
+      });
+      row.append(p, btn);
+      container.appendChild(row);
+    });
+  }
+
   function renderInstallAndDocs() {
     const cmd = INSTALL_CMDS[state.platform];
     document.getElementById("installCmd").textContent = cmd;
     document.getElementById("modalInstallCmd").textContent = cmd;
     setActive(document.getElementById("platformTabs"), "data-platform", state.platform);
     setActive(document.getElementById("modalPlatformTabs"), "data-platform", state.platform);
+
+    renderExamplePrompts();
 
     const ul = document.getElementById("docLinksList");
     if (!ul.children.length) {
@@ -1149,6 +1186,23 @@
     if (!installDialog.open) installDialog.showModal();
   };
   document.getElementById("openInstallBtn").addEventListener("click", openInstall);
+  document.querySelectorAll("[data-open-install]").forEach((btn) => {
+    btn.addEventListener("click", openInstall);
+  });
+  document.querySelectorAll("[data-jump-group]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const grp = btn.getAttribute("data-jump-group") || "ALL";
+      state.skillGroup = grp;
+      state.skillQuery = "";
+      const searchEl = document.getElementById("skillSearchInput");
+      if (searchEl) searchEl.value = "";
+      renderSkills();
+      const target = document.getElementById("skills");
+      if (target) {
+        target.scrollIntoView({ behavior: isReducedMotion() ? "auto" : "smooth", block: "start" });
+      }
+    });
+  });
   document.getElementById("installCloseBtn").addEventListener("click", () => installDialog.close());
   installDialog.addEventListener("click", (e) => {
     if (e.target === e.currentTarget) installDialog.close();
