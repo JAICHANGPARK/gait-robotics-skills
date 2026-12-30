@@ -430,6 +430,79 @@ def verify_wolfrom_kinematics_960_frames(
     }
 
 
+def verify_planetary_kinematics_960_frames(
+    z_sun: int,
+    z_planet: int,
+    z_ring: int,
+    n_frames: int = 960,
+    n_planets: int = 3,
+    omega_in_rad_s: float = 10.0,
+) -> Dict[str, Any]:
+    """Exact symbolic/rational Willis derivation + 960-frame angular-velocity verification
+    for a single-stage planetary reducer (sun input, fixed ring R, carrier output).
+
+    Exact closed-form ratio:
+      omega_c / omega_s = z_sun / (z_sun + z_ring)
+      reduction_ratio   = 1 + z_ring / z_sun
+    """
+    issues: List[str] = []
+    if any(int(z) <= 0 for z in (z_sun, z_planet, z_ring)) or n_planets <= 0:
+        return {"ok": False, "issues": ["non_positive_tooth_or_planet_count"]}
+    if z_ring != z_sun + 2 * z_planet:
+        issues.append(f"center_distance_mismatch:z_ring={z_ring}!=z_sun+2*z_planet={z_sun + 2 * z_planet}")
+    if (z_sun + z_ring) % n_planets != 0:
+        issues.append(f"assembly_condition_fail:({z_sun}+{z_ring})%{n_planets}!=0")
+
+    wc_frac = Fraction(z_sun, z_sun + z_ring)
+    total_ratio_frac = Fraction(1, 1) / wc_frac
+    omega_out_exact = float(wc_frac) * omega_in_rad_s
+
+    max_err = 0.0
+    wc = float(wc_frac)
+    wp_rel = -(z_ring / float(z_planet)) * wc
+    for k in range(n_frames):
+        omega_s = omega_in_rad_s * (1.0 + 0.5 * (k / max(n_frames - 1, 1)))
+        c_vel = omega_s * wc
+        p_vel_rel = omega_s * wp_rel
+        # Sun-planet mesh closure in carrier frame: (omega_s - omega_c)*z_sun + omega_p_rel*z_planet == 0
+        v_sun_err = abs((omega_s - c_vel) * z_sun + p_vel_rel * z_planet)
+        # Ring-planet mesh closure (fixed ring): omega_c*z_ring + omega_p_rel*z_planet == 0
+        v_ring_err = abs(c_vel * z_ring + p_vel_rel * z_planet)
+        max_err = max(max_err, v_sun_err, v_ring_err)
+
+    sympy_checked = False
+    try:
+        import sympy as sp
+
+        ws, wc_s, wp_s = sp.symbols("ws wc wp")
+        sol = sp.solve([
+            sp.Eq((ws - wc_s) * z_sun + wp_s * z_planet, 0),
+            sp.Eq(wc_s * z_ring + wp_s * z_planet, 0),
+        ], [wc_s, wp_s])
+        ratio_sym = sp.simplify(sol[wc_s] / ws)
+        if abs(float(ratio_sym) - float(wc_frac)) > 1e-12:
+            issues.append(f"sympy_mismatch:{ratio_sym}!={wc_frac}")
+        sympy_checked = True
+    except ImportError:
+        pass
+
+    if max_err > 1e-9:
+        issues.append(f"frame_velocity_residual:{max_err:.3e}")
+
+    return {
+        "ok": len(issues) == 0,
+        "frames_verified": n_frames,
+        "sympy_cross_checked": sympy_checked,
+        "teeth": {"z_sun": z_sun, "z_planet": z_planet, "z_ring": z_ring, "n_planets": n_planets},
+        "output_over_input_exact": str(wc_frac),
+        "reduction_ratio": round(abs(float(total_ratio_frac)), 4),
+        "output_direction": "same",
+        "omega_out_at_input": round(omega_out_exact, 6),
+        "max_velocity_error_rad_s": float(f"{max_err:.3e}"),
+        "issues": issues,
+    }
+
+
 def _demo_contract() -> Dict[str, Any]:
     return {
         "name": "Demo_QDD_Actuator_Rev1",

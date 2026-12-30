@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate Genuine JIS B 0001 / ISO 128 / ISO 5457 / ISO 7200 Monochrome A1 Production Drawings
-for TitanStride-H48 Rev 2.1 using the official repo OpenCASCADE HLR engine
+for TitanStride-H48 Rev 2.6 using the official repo OpenCASCADE HLR engine
 (`skills/gait-robot-technical-drawings/scripts/occt_jis_assembly_and_fab_drawings.py`).
 
 STRICTLY REAL 3D B-REP HLR GEOMETRY — ZERO Matplotlib axes, ticks, grids, or colored fills!
@@ -82,12 +82,17 @@ def _ext_dim_v(sh: jis.JisSheet, y1: float, y2: float, x_obj: float, x_dim: floa
 def _build_sheet1_ga(parts: Sequence[Tuple[Solid, Dict]], audit: Dict, out_png: pathlib.Path, out_svg: pathlib.Path) -> None:
     t0 = time.time()
     sh = jis.JisSheet(
-        "TITANSTRIDE-H48 REV 2.2 — GENERAL ARRANGEMENT (6-DOF, 150 kg LOAD)",
+        "TITANSTRIDE-H48 REV 2.6 — GENERAL ARRANGEMENT (6-DOF, 150 kg LOAD)",
         "Real OpenCASCADE HLRBRep Projections · JIS B 0001 / ISO 128 Monochrome · 5-Axis CNC Ribbed Truss · LSO/KAFO/AFO",
-        "TS-H48-GA-101", PROJECT, rev="2.2", sheet_idx="1 / 6", scale="1:5 (A1)",
+        "TS-H48-GA-101", PROJECT, rev="2.6", sheet_idx="1 / 6", scale="1:5 (A1)",
     )
-    # Use structural + housing + orthotic solids (exclude tiny 68 duplicate bolt heads for clean GA HLR lineweight)
-    ga_solids = [s for s, m in parts if not m["name"].startswith("FST_")]
+    # Use structural + housing + orthotic solids (exclude tiny 68 duplicate bolt heads, hidden internal fans, and enclosed CRB rings for clean GA HLR lineweight)
+    ga_solids = [
+        s for s, m in parts
+        if not m["name"].startswith("FST_")
+        and not m["name"].startswith("TS_107C")
+        and "_CRB_" not in m["name"]
+    ]
     comp_bb = Compound(children=ga_solids).bounding_box()
     cx, cy, cz = float(comp_bb.center().X), float(comp_bb.center().Y), float(comp_bb.center().Z)
     origin = (cx, cy, cz)
@@ -136,9 +141,24 @@ def _build_sheet1_ga(parts: Sequence[Tuple[Solid, Dict]], audit: Dict, out_png: 
     _ext_dim_h(sh, tx_t((txmin, tymax))[0], tx_t((txmax, tymax))[0], tx_t((txmin, tymax))[1] - 2, tx_t((txmin, tymax))[1] - 9, f"{W:.1f} W")
     _ext_dim_v(sh, tx_t((txmax, tymax))[1], tx_t((txmax, tymin))[1], tx_t((txmax, tymax))[0] + 2, tx_t((txmax, tymax))[0] + 12, f"{D:.1f} D")
 
-    # Panel 4: Isometric 3D HLR
+    # Panel 4: Isometric 3D HLR (grouped into L / Center / R to avoid O(N^2) oblique occlusion stall)
     b_i = sh.panel_box(sh.ix + 472, sh.iy + 224, 333, 184, "ISOMETRIC 3D HLR", f"{audit['solid_count']} Valid Solids · {audit['colliding_pair_count']} Overlaps · {audit['connected_component_count']} Component")
-    iv, _ = jis.hlr_project(ga_solids, (1.15, -1.35, 0.72), (0.0, 0.0, 1.0), include_hidden=False, origin_shift=origin)
+    iso_base = [
+        (s, m) for s, m in parts
+        if not m["name"].startswith("FST_")
+        and not m["name"].startswith("TS_107C")
+        and "_CRB_" not in m["name"]
+    ]
+    iso_groups = [
+        [s for s, m in iso_base if m["name"].endswith("_R")],
+        [s for s, m in iso_base if not m["name"].endswith("_L") and not m["name"].endswith("_R")],
+        [s for s, m in iso_base if m["name"].endswith("_L")],
+    ]
+    iv = []
+    for grp in iso_groups:
+        if grp:
+            gv, _ = jis.hlr_project(grp, (1.15, -1.35, 0.72), (0.0, 0.0, 1.0), include_hidden=False, origin_shift=origin)
+            iv.extend(gv)
     sh.draw_hlr_in_box(b_i, iv, pad_frac=0.14, vis_lw=0.52)
 
     # Bottom band: Principal Particulars + QA Gate + Sheet Index + Title Block
@@ -149,7 +169,7 @@ def _build_sheet1_ga(parts: Sequence[Tuple[Solid, Dict]], audit: Dict, out_png: 
         [
             ["Rated Load", "120 kg user + 30 kg = 150 kg", "MuJoCo 185.65 kg"],
             ["CAD Mass / Envelope", f"{audit['estimated_cad_mass_kg']:.2f} kg | {D:.0f}x{W:.0f}x{H:.0f} mm", "OCCT Exact"],
-            ["Actuators (6-DOF)", "4x O126 24-Fin / 2x O104 20-Fin QDD", "28:1 / 24:1 Wolfrom"],
+            ["Actuators (6-DOF)", "4x O126 24-Fin / 2x O104 20-Fin QDD", "27:1 / 23:1 Wolfrom (180/125 Nm)"],
             ["CNC Truss Frame", "Pelvis 60x80 | Thigh 74x36 | Shank 66x34", "Al7075-T6 (4.8x Iy)"],
             ["Battery Pack", "15S4P 32700 · 1152 Wh · Grab Handle", "IEC 62133-2"],
             ["Electronics / Regen", "3 oz PCBs · 50mm IP54 · 16-Fin 200W", "IPC-6012 Cl.3"],
@@ -206,9 +226,9 @@ def _build_sheet1_ga(parts: Sequence[Tuple[Solid, Dict]], audit: Dict, out_png: 
 def _build_sheet2_sections(parts: Sequence[Tuple[Solid, Dict]], spec: Dict, out_png: pathlib.Path, out_svg: pathlib.Path) -> None:
     t0 = time.time()
     sh = jis.JisSheet(
-        "TITANSTRIDE-H48 REV 2.2 — REAL B-REP CROSS-SECTIONS & ORTHOTIC INTERFACES",
+        "TITANSTRIDE-H48 REV 2.6 — REAL B-REP CROSS-SECTIONS & ORTHOTIC INTERFACES",
         "True OpenCASCADE Planar section() Cuts w/ Monochrome JIS B 0001 Material Hatching (Al //// · Steel \\\\\\\\ · PA12-CF \\\\ · Soft Liner ..)",
-        "TS-H48-SEC-102", PROJECT, rev="2.2", sheet_idx="2 / 6", scale="1:2 / 1:4",
+        "TS-H48-SEC-102", PROJECT, rev="2.6", sheet_idx="2 / 6", scale="1:2 / 1:4",
     )
     lso_solids = _by_prefix(parts, "TS_101", "TS_110")
     thigh_solids = _by_prefix(parts, "TS_301_ThighFrame_L", "TS_302", "FST_ThighDock_OuterM5_L")
@@ -262,7 +282,7 @@ def _build_sheet2_sections(parts: Sequence[Tuple[Solid, Dict]], spec: Dict, out_
         row_h=7.2, fs=4.1,
     )
     sh.draw_table(
-        sh.ix + 424, sh.iy + 332, [96, 68, 62, 42], "CLINICAL ORTHOTIC SAFETY AUDIT (REV 2.1)",
+        sh.ix + 424, sh.iy + 332, [96, 68, 62, 42], "CLINICAL ORTHOTIC SAFETY AUDIT (REV 2.6)",
         ["Criterion", "Design Value", "Limit / Std", "Status"],
         [
             ["Static Interface Pressure", "3.9 kPa", "<= 4.27 kPa", "PASS"],
@@ -327,9 +347,9 @@ def _build_fab_sheets(parts: Sequence[Tuple[Solid, Dict]]) -> List[pathlib.Path]
         "Actual OpenCASCADE HLR Projections (Front / Side / Isometric) · PCD O106 (8xM6+2xO5) & PCD O86 (8xM5+2xO4)",
         "TS-FAB-02", PROJECT, "4 / 6 (FAB)",
         [
-            {"pn": "TS-201", "name": "24-Fin Hip/Knee QDD O126", "mat": "Al 7075 + PMSM", "proc": "Turn-Mill 28:1", "gdt": "◎ 0.015 [A]", "ra": "Ra 0.8", "fit": "O32 Bore · PCD O106", "note": "24 radial fins, 280 Nm pk / 125 Nm cont, O114 PCB.", "shapes": [_pick(parts, "TS_201_Hip_QDD_O126_L")]},
+            {"pn": "TS-201", "name": "24-Fin Hip/Knee QDD O126", "mat": "Al 7075 + PMSM", "proc": "Turn-Mill 27:1", "gdt": "◎ 0.015 [A]", "ra": "Ra 0.8", "fit": "O32 Bore · PCD O106", "note": "24 radial fins, 180 Nm pk / 75 Nm cont, O114 PCB.", "shapes": [_pick(parts, "TS_201_Hip_QDD_O126_L")]},
             {"pn": "TS-201C", "name": "Stepped Output Carrier O84/76", "mat": "Steel 4140", "proc": "CNC Turn + Grind", "gdt": "⊥ 0.015 [A]", "ra": "Ra 0.8", "fit": "O32 Bore · PCD O58", "note": "Clears M6 heads on R53; 8xM6 + 2xO5 m6 dowels.", "shapes": [_pick(parts, "TS_201_HipCarrier_L")]},
-            {"pn": "TS-203", "name": "20-Fin Ankle QDD O104", "mat": "Al 7075 + PMSM", "proc": "Turn-Mill 24:1", "gdt": "◎ 0.015 [A]", "ra": "Ra 0.8", "fit": "O26 Bore · PCD O86", "note": "20 radial fins, 170 Nm pk / 75 Nm cont, O64 carrier.", "shapes": [_pick(parts, "TS_203_Ankle_QDD_O104_L")]},
+            {"pn": "TS-203", "name": "20-Fin Ankle QDD O104", "mat": "Al 7075 + PMSM", "proc": "Turn-Mill 23:1", "gdt": "◎ 0.015 [A]", "ra": "Ra 0.8", "fit": "O26 Bore · PCD O86", "note": "20 radial fins, 125 Nm pk / 55 Nm cont, O64 carrier.", "shapes": [_pick(parts, "TS_203_Ankle_QDD_O104_L")]},
             {"pn": "TS-301", "name": "Thigh CNC I-Box Truss 74x36", "mat": "Al 7075-T6", "proc": "5-Axis CNC Truss", "gdt": "∥ 0.03 [A]", "ra": "Ra 1.6", "fit": "O96/O126 Int. Flange", "note": "5 dual-sided truss pockets (4.87x Iy, SF 30.2 dyn).", "shapes": [_pick(parts, "TS_301_ThighFrame_L")]},
             {"pn": "TS-401", "name": "Shank CNC I-Box Truss 66x34", "mat": "Al 7075-T6", "proc": "5-Axis CNC Truss", "gdt": "∥ 0.03 [A]", "ra": "Ra 1.6", "fit": "O96/O108 Int. Flange", "note": "5 dual-sided truss pockets (4.79x Iy, SF 23.6 dyn).", "shapes": [_pick(parts, "TS_401_ShankFrame_L")]},
             {"pn": "TS-502", "name": "Contoured Waffle FootPlate", "mat": "Al 7075-T6", "proc": "5-Axis CNC", "gdt": "□ 0.05 [A]", "ra": "Ra 1.6", "fit": "22/14 mm + 4x GRF", "note": "4 underside waffle pockets, strap slots, 185.65 kg.", "shapes": [_pick(parts, "TS_502_FootPlate_L")]},
@@ -377,7 +397,7 @@ def _build_sheet6_coupling(parts: Sequence[Tuple[Solid, Dict]], out_png: pathlib
     sh = jis.JisSheet(
         "TITANSTRIDE-H48 — HIP MOTOR <-> FRAME COUPLING, EXPLODED HLR & LOCTITE SCHEDULE",
         "Real Mated OCCT B-Rep Stack (TS-103 C-Arm -> TS-201 24-Fin -> 8xM6+2xO5 -> TS-201C -> TS-301 74x36 I-Box)",
-        "TS-ASM-201", PROJECT, rev="2.2", sheet_idx="6 / 6", scale="1:2 / 1:1",
+        "TS-ASM-201", PROJECT, rev="2.6", sheet_idx="6 / 6", scale="1:2 / 1:1",
     )
     # Build real exploded sub-assembly along Y axis around Hip (0, 207..315, 920)
     s_brg = jis.move_shapes([_pick(parts, "TS_103_HipBridge_L")], dy=-52.0)
@@ -434,7 +454,7 @@ def _build_sheet6_coupling(parts: Sequence[Tuple[Solid, Dict]], out_png: pathlib
         ["No.", "Part No.", "Description / Qty", "Material", "Torque / Primer"],
         [
             ["1", "TS-103", "Gusseted Hip C-Arm 32x130", "Al 7075-T6", "M6 -> 14.5 Nm"],
-            ["2", "TS-201", "24-Fin Hip QDD O126 (280 Nm)", "Al7075+PMSM", "M6 -> 14.5 Nm"],
+            ["2", "TS-201", "24-Fin Hip QDD O126 (180 Nm)", "Al7075+PMSM", "M6 -> 14.5 Nm"],
             ["3", "TS-204", "ISO 13854 Pinch Guard (4 mm)", "PA12-CF", "M4 insert 2.1 Nm"],
             ["4", "FST-Hip", "8x M6x25 Gr12.9 + 2x O5x12 m6", "Geomet 12.9", "SF 7649 + Loctite 243"],
             ["5", "TS-201C", "Stepped Carrier O84/76 (O32)", "Steel 4140", "Press + Loctite 609"],

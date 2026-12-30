@@ -16,11 +16,14 @@
     "bilateral_mech_power_peak_w": 345.57
   },
   "actuation": {
-    "topology": "Backdrivable QDD 9:1",
-    "gear_ratio": 9.0,
-    "motor_kt_nm_a": 0.14,
-    "i_phase_cont_a": 17.01,
-    "i_phase_peak_a": 42.54,
+    "topology": "Backdrivable Planetary 6.00:1 (Z_s=12, Z_p=24, Z_r=60, m=0.85)",
+    "gear_ratio": 6.0,
+    "motor_kt_nm_a": 0.155,
+    "rated_hip_torque_peak_nm": 6.42,
+    "rated_hip_torque_cont_nm": 4.5,
+    "i_phase_cont_a": 5.26,
+    "i_phase_peak_a": 7.5,
+    "driver_ic": "TI DRV8316CR (8 A peak limit)",
     "holding_brake_min_nm": 0.0,
     "heavy_duty_class": false
   },

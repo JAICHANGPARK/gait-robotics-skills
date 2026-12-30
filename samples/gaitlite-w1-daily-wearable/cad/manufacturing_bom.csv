@@ -7,7 +7,7 @@ item_no,part_no,description,qty,category,material_spec,manufacturing_process,tol
 6,LW-105,BLE RF-Transparent Window (MDBT50Q nRF52840),1,Enclosure,Polycarbonate (RF-clear),Injection Mold / Snap-in,±0.10 mm,Clear Satin,0.0,4.0,4.0,Custom
 7,LW-106,Cyan LED Status Light-Pipe Ring,1,Enclosure,PMMA Frosted Diffuser,CNC / Injection Mold,±0.10 mm,Bead-Blasted Diffuser,0.0,2.0,2.0,Custom
 8,LW-107,24-Flute Knurled Mode/Assist Dial,1,CustomCNC,Al 6061-T6,CNC Lathe + Indexing,±0.05 mm · Ra 1.6,Teal Anodize,0.0,9.0,9.0,Custom
-9,LW-108,21.6V 5.0Ah (6S1P 21700) Swap Cassette (140×80×34),1,Power,6S1P 21700 (414g) + PC/ABS Case,Spot-Weld + PC/ABS Case,UN 38.3 / IEC 62133-2,Sealed Matte Slate,0.0,455.0,455.0,COTS/Custom Pack
+9,LW-108,21.6V 4.5Ah 97.2Wh (6S1P P45B <100Wh UN38.3) Swap Cassette (140×80×34),1,Power,6S1P INR-21700-P45B (414g) + PC/ABS Case,Spot-Weld + PC/ABS Case,UN 38.3 / IEC 62133-2,Sealed Matte Slate,0.0,455.0,455.0,COTS/Custom Pack
 10,LW-108B,XT30 Pass-Through Grommet Harness,1,Connector,AMASS XT30U-F + 14 AWG Silicone,COTS Harness,15 A cont / 30 A peak,Au over Ni,0.0,12.0,12.0,AMASS
 11,LW-108C,GaitLite-BMS-6S-4L PCB (80×42 mm),1,Electronics,FR-4 4L 2oz + BQ76942 + BQ34Z100,SMT Reflow + Coat,IPC-A-610 Class 2,Conformal Coat,0.0,26.0,26.0,gaitlite_bms_6s_4l.kicad_pcb
 12,LW-109,Battery Spring Release Latch,1,Mechanism,PA12-GF30 + SS304 Spring,SLS / Injection Mold,±0.10 mm,Safety Orange,0.0,6.0,6.0,Custom

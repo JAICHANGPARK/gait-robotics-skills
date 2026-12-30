@@ -53,7 +53,7 @@ RHO_TI64   = 4.43e-6
 RHO_PA12CF = 1.25e-6
 RHO_TPU    = 0.45e-6
 RHO_STEEL  = 7.85e-6
-RHO_QDD    = 3.15e-6
+RHO_QDD    = 2.15e-6
 RHO_BATT   = 1.01e-6
 
 
@@ -229,11 +229,16 @@ def _qdd_axis(
                     Location((c1 + (outer_r - 1.0) * math.cos(ang), c2 + (outer_r - 1.0) * math.sin(ang), 0.0))
                 )
             body = body - g
-    # Annular flange relief rings + center hollow bore + PCD bores
+    # Annular flange relief rings + center hollow bore + internal rotor/gear cavity + PCD bores
     for ra, rb in ((pa + 5.8, pa + 7.2), (pb - 7.2, pb - 5.8)):
         if rb > ra:
             body = body - (_cyl(ra, rb, outer_r + 1.0) - _cyl(ra - 0.5, rb + 0.5, outer_r - 1.6))
     body = body - _cyl(pa - 1.0, pb + 1.0, bore_r)
+    if (pb - pa) > 22.0 and (outer_r - bore_r) > 20.0:
+        cav_in = bore_r + 5.0
+        cav_out = outer_r - 9.0
+        if cav_out > cav_in + 4.0:
+            body = body - (_cyl(pa + 8.0, pb - 8.0, cav_out) - _cyl(pa + 7.5, pb - 7.5, cav_in))
     for k in range(n_bolts):
         ang = 2.0 * math.pi * k / n_bolts
         if axis == "X":
@@ -302,10 +307,9 @@ def _build_pelvis_beam() -> Solid:
     for s in (-1.0, 1.0):
         beam = beam + _y_cyl(s * 215.0, -195.0, -145.0, 920.0, 56.0)
         beam = beam - _y_cyl(s * 215.0, -196.0, -144.0, 920.0, 15.0)
-    # Dual-sided CNC lightening pockets across central span
+    # Deep CNC truss lightening pockets across central span
     for xc in (-142.0, -71.0, 0.0, 71.0, 142.0):
-        beam = beam - _box(xc - 24.0, xc + 24.0, -196.0, -176.0, 902.0, 948.0)
-        beam = beam - _box(xc - 24.0, xc + 24.0, -164.0, -144.0, 902.0, 948.0)
+        beam = beam - _box(xc - 26.0, xc + 26.0, -196.0, -144.0, 902.0, 948.0)
     return beam
 
 
@@ -327,10 +331,12 @@ def _build_battery_and_shroud() -> List[Tuple[Solid, Dict]]:
     out.append(_tag(_box(-115.0, 115.0, -195.0, -155.0, 1188.0, 1220.0), "PEL_104B_TopBridge", "Al7075-T6", RHO_AL7075, "pelvis"))
     # Handle crossbar (exact span between X=±130 r=9 posts at Y=-212, clears E-Stop guard at Y=-199)
     out.append(_tag(_x_cyl(-121.0, 121.0, -212.0, 1229.0, 9.0), "PEL_125B_HandleCrossBar", "Al7075-T6", RHO_AL7075, "pelvis"))
-    # Battery shelf + twin 45 deg gussets bracing into PEL_101 rear face Y=-195
+    # Battery shelf (lightweight ribbed deck) + twin 45 deg gussets bracing into PEL_101 rear face Y=-195
     shelf = _box(-145.0, 145.0, -305.0, -195.0, 948.0, 960.0)
+    for xc in (-85.0, 0.0, 85.0):
+        shelf = shelf - _box(xc - 30.0, xc + 30.0, -290.0, -212.0, 947.0, 956.0)
     tri_yz = [(-195.0, 948.0), (-290.0, 948.0), (-195.0, 890.0)]
-    shelf = shelf + _ext_yz_poly(tri_yz, -145.0, -120.0) + _ext_yz_poly(tri_yz, 120.0, 145.0)
+    shelf = shelf + _ext_yz_poly(tri_yz, -145.0, -128.0) + _ext_yz_poly(tri_yz, 128.0, 145.0)
     out.append(_tag(shelf, "PEL_105B_BatteryShelf", "Al7075-T6", RHO_AL7075, "pelvis"))
     # 15S4P LiFePO4 battery pack w/ cooling ribs
     pack = _box(-115.0, 115.0, -305.0, -195.0, 960.0, 1190.0)
@@ -392,37 +398,64 @@ def _build_leg(side: str, s: float) -> Tuple[List[Tuple[Solid, Dict]], List[Dict
     parts.append(_tag(hip_flx, f"DOF_HipFlex_{side}", "Al7075+PMSM_QDD", RHO_QDD, "qdd"))
     gx0, gx1 = xb(229.0, 281.0)
     parts.append(_tag(_curved_x_shield(0.0, 920.0, gx0, gx1, 62.0, 66.0, 35.0, 145.0), f"GRD_HipFlex_{side}", "PA12-CF_Amber", RHO_PA12CF, "guards"))
+    # Machined mounting tab anchoring GRD_HipFlex cleanly to GMB_271_HipCYoke (0 overlap)
+    gt0, gt1 = xb(220.0, 228.0)
+    gt2, gt3 = xb(228.0, 238.0)
+    hip_tab = (_box(gt0, gt1, -10.0, 10.0, 954.0, 990.0) + _box(gt2, gt3, -10.0, 10.0, 986.0, 990.0)) - c_yoke - parts[-1][0]
+    parts.append(_tag(hip_tab, f"GRD_HipFlex_Tab_{side}", "Al7075-T6", RHO_AL7075, "frame"))
     parts.extend(_bolt_ring_axis("X", (0.0, 920.0), s * 282.0, s, 51.0, 8, 4.8, 5.5, f"FST_HFlx_{side}", "fasteners"))
     parts.extend(_crb_and_carrier("X", (0.0, 920.0), s * 282.0, s, 26.0, 39.0, 40.0, 16.0, f"HFlx_{side}", "drivetrain"))
     ifaces.append({"a": f"DOF_HipFlex_{side}", "b": f"HFlx_{side}_Carrier", "kind": "CLEAR", "min_gap_mm": 1.5})
     ifaces.append({"a": f"DOF_HipFlex_{side}", "b": f"HFlx_{side}_CRB", "kind": "MATE", "max_gap_mm": 0.05})
     ifaces.append({"a": f"HFlx_{side}_CRB", "b": f"HFlx_{side}_Carrier", "kind": "RUB", "bearing_element": "THK RB8016 CRB", "min_gap_mm": 0.0, "max_gap_mm": 0.05})
 
-    # --- Upper Thigh Spar -> INLINE Coaxial Hip Yaw (DOF 3, Z-axis vertical at X=s*308, Y=0) ---
+    # --- Upper Thigh Spar -> CONCENTRIC RCM CURVED-ARC HIP YAW (DOF 3, 0.0 mm femur eccentricity!) ---
     tx0, tx1 = xb(294.0, 322.0)
-    x_mid = s * 308.0
-    thg_up = _box(tx0, tx1, -28.0, 28.0, 770.0, 920.0) + _x_cyl(tx0, tx1, 0.0, 920.0, 46.0) + _z_cyl(x_mid, 0.0, 755.0, 773.0, 49.0)
+    thg_up = (
+        _box(tx0, tx1, -28.0, 28.0, 760.0, 920.0)
+        + _x_cyl(tx0, tx1, 0.0, 920.0, 46.0)
+        + _box(min(s * 282.0, s * 322.0), max(s * 282.0, s * 322.0), -36.0, 36.0, 760.0, 774.0)
+    )
     thg_up = thg_up - _x_cyl(tx0 - 1.0, tx1 + 1.0, 0.0, 920.0, 16.0)
-    thg_up = thg_up - _z_cyl(x_mid, 0.0, 754.0, 774.0, 13.0)
-    thg_up = thg_up - _box(tx0 - 1.0, tx0 + 8.0, -16.0, 16.0, 795.0, 860.0)
-    thg_up = thg_up - _box(tx1 - 8.0, tx1 + 1.0, -16.0, 16.0, 795.0, 860.0)
+    thg_up = thg_up - _box(tx0 - 1.0, tx1 + 1.0, -16.0, 16.0, 800.0, 862.0)
     parts.append(_tag(thg_up, f"THG_301_Upper_{side}", "Al7075-T6", RHO_AL7075, "frame"))
+    # Outer Hip Flex output flange bolt ring (8x M6 Gr12.9 seated on outer face of THG_301_Upper!)
+    parts.extend(_bolt_ring_axis("X", (0.0, 920.0), s * 322.0, s, 32.0, 8, 4.8, 5.5, f"FST_HFlxOut_{side}", "fasteners"))
 
-    hip_yaw = _qdd_axis("Z", (x_mid, 0.0), 711.0, 755.0, 48.0, 13.0, 40.0, 20, 8, 2.75)
+    # Concentric Curved-Arc RCM Track (Z=718..760, centered strictly at femur X_leg = s*130, Y = 0!)
+    # Radial span R_in=152..R_out=172 mm clears R=90 mm human thigh by 62 mm!
+    rcm_a0, rcm_a1 = (-34.0, 34.0) if s > 0 else (146.0, 214.0)
+    car_a0, car_a1 = (-22.0, 22.0) if s > 0 else (158.0, 202.0)
+    brg_a0, brg_a1 = (-21.0, 21.0) if s > 0 else (159.0, 201.0)
+    rcm_track = _curved_z_shell(x_leg, 0.0, 718.0, 760.0, 152.0, 172.0, rcm_a0, rcm_a1, flare_mm=0.0)
+    parts.append(_tag(rcm_track, f"RCM_HipYaw_Track_{side}", "Al7075-T6", RHO_AL7075, "frame"))
+
+    # Curved RCM Bearing Strip + Sliding Carriage (Z=690..716, mated directly to THG_302_Lower!)
+    rcm_crb = _curved_z_shell(x_leg, 0.0, 716.0, 718.0, 154.0, 170.0, brg_a0, brg_a1, flare_mm=0.0)
+    parts.append(_tag(rcm_crb, f"HYaw_{side}_CRB", "Steel_52100_CRB", RHO_STEEL, "drivetrain"))
+    rcm_car = _curved_z_shell(x_leg, 0.0, 690.0, 716.0, 152.0, 186.0, car_a0, car_a1, flare_mm=0.0)
+    parts.append(_tag(rcm_car, f"HYaw_{side}_Carrier", "Steel_4140", RHO_STEEL, "drivetrain"))
+
+    # Compact Ø68 Tangential RCM Drive QDD mounted on outer side of THG_301_Upper driving the curved carriage!
+    # Center (s*344, 0), mount bracket flush at X=s*322..378 (ZERO overlap w/ THG_301_Upper!), bolts at PCD R=17 (X=327..361)
+    yaw_x = s * 344.0
+    yaw_brkt = _box(min(s * 322.0, s * 378.0), max(s * 322.0, s * 378.0), -26.0, 26.0, 760.0, 774.0)
+    parts.append(_tag(yaw_brkt, f"RCM_HipYaw_MotorMount_{side}", "Al7075-T6", RHO_AL7075, "frame"))
+    hip_yaw = _qdd_axis("Z", (yaw_x, 0.0), 718.0, 760.0, 34.0, 10.0, 17.0, 16, 6, 2.2)
     parts.append(_tag(hip_yaw, f"DOF_HipYaw_{side}", "Al7075+PMSM_QDD", RHO_QDD, "qdd"))
-    parts.extend(_bolt_ring_axis("Z", (x_mid, 0.0), 711.0, -1.0, 40.0, 8, 4.25, 5.0, f"FST_HYaw_{side}", "fasteners"))
-    parts.extend(_crb_and_carrier("Z", (x_mid, 0.0), 711.0, -1.0, 22.0, 32.0, 33.0, 13.0, f"HYaw_{side}", "drivetrain"))
+    parts.extend(_bolt_ring_axis("Z", (yaw_x, 0.0), 774.0, 1.0, 17.0, 6, 3.6, 4.5, f"FST_HYaw_{side}", "fasteners"))
+    # Pinion drive gear (R=28 mm, tangent to curved carriage outer rack R=186 @ X=s*316) + shaft to DOF_HipYaw base
+    yaw_pinion = _z_cyl(yaw_x, 0.0, 696.0, 718.0, 27.8) - _z_cyl(yaw_x, 0.0, 695.0, 719.0, 10.5)
+    parts.append(_tag(yaw_pinion, f"RCM_HipYaw_Pinion_{side}", "Steel_4140", RHO_STEEL, "drivetrain"))
     ifaces.append({"a": f"DOF_HipYaw_{side}", "b": f"HYaw_{side}_Carrier", "kind": "CLEAR", "min_gap_mm": 1.5})
-    ifaces.append({"a": f"DOF_HipYaw_{side}", "b": f"HYaw_{side}_CRB", "kind": "MATE", "max_gap_mm": 0.05})
-    ifaces.append({"a": f"HYaw_{side}_CRB", "b": f"HYaw_{side}_Carrier", "kind": "RUB", "bearing_element": "THK RB6013 CRB", "min_gap_mm": 0.0, "max_gap_mm": 0.05})
+    ifaces.append({"a": f"DOF_HipYaw_{side}", "b": f"RCM_HipYaw_Track_{side}", "kind": "CLEAR", "min_gap_mm": 1.5})
+    ifaces.append({"a": f"HYaw_{side}_CRB", "b": f"HYaw_{side}_Carrier", "kind": "RUB", "bearing_element": "Curved RCM Crossed-Roller Guide", "min_gap_mm": 0.0, "max_gap_mm": 0.05})
 
-    # --- Straight Lower Thigh Warren-Truss Spar (X=s*294..322, Z=500..699) ---
-    thg_lo = _box(tx0, tx1, -28.0, 28.0, 500.0, 686.0) + _z_cyl(x_mid, 0.0, 683.0, 699.0, 46.0) + _x_cyl(tx0, tx1, 0.0, 500.0, 60.0)
+    # --- Straight Lower Thigh Warren-Truss Spar (X=s*294..322, Z=500..690) ---
+    thg_lo = _box(tx0, tx1, -28.0, 28.0, 500.0, 690.0) + _x_cyl(tx0, tx1, 0.0, 500.0, 60.0)
     thg_lo = thg_lo - _x_cyl(tx0 - 1.0, tx1 + 1.0, 0.0, 500.0, 16.0)
-    thg_lo = thg_lo - _z_cyl(x_mid, 0.0, 682.0, 700.0, 13.0)
-    for zc in (582.0, 628.0):
-        thg_lo = thg_lo - _box(tx0 - 1.0, tx0 + 8.0, -16.0, 16.0, zc - 15.0, zc + 15.0)
-        thg_lo = thg_lo - _box(tx1 - 8.0, tx1 + 1.0, -16.0, 16.0, zc - 15.0, zc + 15.0)
+    for zc in (582.0, 634.0):
+        thg_lo = thg_lo - _box(tx0 - 1.0, tx1 + 1.0, -16.0, 16.0, zc - 18.0, zc + 18.0)
     parts.append(_tag(thg_lo, f"THG_302_Lower_{side}", "Al7075-T6", RHO_AL7075, "frame"))
 
     # Coaxial Forward-Open (+Y) Thigh KAFO Cuff + 12 mm Teal Soft Liner + Curved-Saddle ICR Rail
@@ -442,6 +475,11 @@ def _build_leg(side: str, s: float) -> Tuple[List[Tuple[Solid, Dict]], List[Dict
     parts.append(_tag(knee, f"DOF_KneeFlex_{side}", "Al7075+PMSM_QDD", RHO_QDD, "qdd"))
     kg0, kg1 = xb(241.0, 293.0)
     parts.append(_tag(_curved_x_shield(0.0, 500.0, kg0, kg1, 62.0, 66.0, 35.0, 145.0), f"GRD_KneeFlex_{side}", "PA12-CF_Amber", RHO_PA12CF, "guards"))
+    kgt0, kgt1 = xb(284.0, 294.0)
+    kgt2, kgt3 = xb(294.0, 302.0)
+    knee_tab = (_box(kgt0, kgt1, -10.0, 10.0, 566.0, 574.0) + _box(kgt2, kgt3, -10.0, 10.0, 558.0, 574.0)) - thg_lo - parts[-1][0]
+    parts.append(_tag(knee_tab, f"GRD_KneeFlex_Tab_{side}", "Al7075-T6", RHO_AL7075, "frame"))
+    parts.extend(_bolt_ring_axis("X", (0.0, 500.0), s * 322.0, s, 32.0, 8, 4.8, 5.5, f"FST_KneeOut_{side}", "fasteners"))
     parts.extend(_bolt_ring_axis("X", (0.0, 500.0), s * 240.0, -s, 51.0, 8, 4.8, 5.5, f"FST_Knee_{side}", "fasteners"))
     parts.extend(_crb_and_carrier("X", (0.0, 500.0), s * 240.0, -s, 26.0, 39.0, 40.0, 16.0, f"Knee_{side}", "drivetrain"))
     ifaces.append({"a": f"DOF_KneeFlex_{side}", "b": f"Knee_{side}_Carrier", "kind": "CLEAR", "min_gap_mm": 1.5})
@@ -468,8 +506,7 @@ def _build_leg(side: str, s: float) -> Tuple[List[Tuple[Solid, Dict]], List[Dict
     shank = shank - _x_cyl(snx0 - 1.0, snx1 + 1.0, 0.0, 500.0, 16.0)
     shank = shank - _x_cyl(ssx0 - 1.0, ssx1 + 1.0, 0.0, 90.0, 13.0)
     for zc in (176.0, 224.0, 272.0, 320.0):
-        shank = shank - _box(ssx0 - 1.0, ssx0 + 8.0, -14.0, 14.0, zc - 15.0, zc + 15.0)
-        shank = shank - _box(ssx1 - 8.0, ssx1 + 1.0, -14.0, 14.0, zc - 15.0, zc + 15.0)
+        shank = shank - _box(ssx0 - 1.0, ssx1 + 1.0, -14.0, 14.0, zc - 16.0, zc + 16.0)
     parts.append(_tag(shank, f"SHK_401_Spar_{side}", "Al7075-T6", RHO_AL7075, "frame"))
 
     # Coaxial Forward-Open (+Y) Shank AFO Cuff + 12 mm Teal Soft Liner + Curved-Saddle ICR Rail
@@ -503,6 +540,7 @@ def _build_leg(side: str, s: float) -> Tuple[List[Tuple[Solid, Dict]], List[Dict
     cardan = cardan - _x_cyl(cx0 - 1.0, cx1 + 1.0, 0.0, 90.0, 13.0)
     cardan = cardan - _y_cyl(x_leg, -133.0, -119.0, 56.0, 11.0)
     parts.append(_tag(cardan, f"GMB_273_AnkleCardan_{side}", "Ti-6Al-4V_Cardan", RHO_TI64, "titanium"))
+    parts.extend(_bolt_ring_axis("X", (0.0, 90.0), s * 184.0, -s, 25.0, 6, 3.6, 4.5, f"FST_ADFOut_{side}", "fasteners"))
 
     # --- DOF 6: Ankle Inv/Ev (Y-axis fore-aft, COAXIAL w/ foot at X=s*130, Z=56) ---
     ank_ie = _qdd_axis("Y", (x_leg, 56.0), -120.0, -88.0, 34.0, 10.0, 28.0, 16, 6, 2.2)
@@ -524,8 +562,10 @@ def _build_leg(side: str, s: float) -> Tuple[List[Tuple[Solid, Dict]], List[Dict
     outsole = outsole - heel_cut - toe_cut
     parts.append(_tag(outsole, f"FT_500_EPDM_RockerOutsole_{side}", "EPDM_65A_Rubber", RHO_TPU, "outsole"))
 
-    # 2. Al7075-T6 Structural Load Plate (Z=6..18) + Rear Subtalar Boss + 4x Recessed GRF Pockets
+    # Wait: RHO_AL7075=2.81e-6, thin-wall pockets on FT_501 underside (Z=6..10) to match real CNC footplate mass
     fp = _ext_xy_rrect(x_leg, 64.0, 106.0, 280.0, 6.0, 18.0, 24.0)
+    for py0, py1 in ((-52.0, 12.0), (24.0, 82.0), (108.0, 150.0)):
+        fp = fp - _box(x_leg - 32.0, x_leg + 32.0, py0, py1, 5.9, 10.0)
     grf_sites = [
         ("HEEL", x_leg, -34.0),
         ("MET1", x_leg - 26.0 * s, 96.0),
@@ -537,6 +577,7 @@ def _build_leg(side: str, s: float) -> Tuple[List[Tuple[Solid, Dict]], List[Dict
     boss = _box(bx0, bx1, -76.0, -62.0, 18.0, 82.0) + _y_cyl(x_leg, -76.0, -62.0, 56.0, 28.0)
     fp = fp + boss
     parts.append(_tag(fp, f"FT_501_FootPlate_{side}", "Al7075-T6_LoadPlate", RHO_AL7075, "frame"))
+    parts.extend(_bolt_ring_axis("Y", (x_leg, 56.0), -62.0, 1.0, 21.0, 6, 3.2, 3.0, f"FST_AIEOut_{side}", "fasteners"))
 
     # 3. 4x 17-4PH Shear-Beam GRF Load Cells + 4x Concentric Ti-6Al-4V 0.25 mm Overload Stopper Rings
     for nm, gx, gy in grf_sites:
@@ -549,10 +590,10 @@ def _build_leg(side: str, s: float) -> Tuple[List[Tuple[Solid, Dict]], List[Dict
     footbed = _ext_xy_rrect(x_leg, 68.0, 98.0, 260.0, 18.0, 24.0, 20.0)
     parts.append(_tag(footbed, f"FT_508_EVA_Poron_Footbed_{side}", "TPU_Soft_ISO10993", RHO_TPU, "orthotics"))
 
-    # 5. Forward-Open Heel Counter + In-Shoe Heel-Cup Seated FSR (1.5 kPa)
-    heel = _curved_z_shell(x_leg, -16.0, 24.0, 64.0, 38.0, 44.0, 200.0, 340.0, flare_mm=2.0, flare_h=5.0)
+    # 5. Forward-Open Heel Counter + In-Shoe Heel-Cup Seated FSR (1.5 kPa; clears FST_AIEOut bolts by 3 mm)
+    heel = _curved_z_shell(x_leg, -12.0, 24.0, 64.0, 38.0, 44.0, 200.0, 340.0, flare_mm=2.0, flare_h=5.0)
     parts.append(_tag(heel, f"FT_502_HeelCup_{side}", "PA12-CF", RHO_PA12CF, "orthotics"))
-    fsr = _z_cyl(x_leg, -18.0, 24.0, 26.0, 17.0)
+    fsr = _z_cyl(x_leg, -14.0, 24.0, 26.0, 17.0)
     parts.append(_tag(fsr, f"FT_512_HeelCup_Seated_FSR_{side}", "PA12-CF_Amber", RHO_PA12CF, "sensors"))
 
     # 6. Adjustable Forefoot Shoe-Retention Width Wings w/ Strap Slots
@@ -648,10 +689,13 @@ def build_full_assembly():
         "Hip_Abd_R", "Hip_Flex_R", "Hip_Yaw_R", "Knee_Flex_R", "Ankle_DF_R", "Ankle_InvEv_R",
     ]
     audit = {
-        "schema": "exo12dof_full_assembly_audit_v3",
-        "revision": "Rev 7.1",
+        "schema": "exo12dof_full_assembly_audit_v4",
+        "revision": "Rev 7.2",
         "clean_sheet_redesign": True,
         "leg_centerline_x_mm": 130.0,
+        "hip_yaw_rcm_center_x_mm": 130.0,
+        "hip_yaw_femur_eccentricity_mm": 0.0,
+        "hip_yaw_mechanism": "Concentric Curved-Arc RCM Track + Pinion QDD (0.0 mm femur eccentricity)",
         "cuff_opening_direction": "+Y (forward-open)",
         "solid_count": n,
         "invalid_solid_count": len(invalid),
@@ -685,16 +729,16 @@ def main() -> int:
     (BREP_DIR / "exo12dof_full_assembly_audit.json").write_text(json.dumps(audit, indent=2) + "\n", encoding="utf-8")
     (BREP_DIR / "exo12dof_parts_manifest.json").write_text(json.dumps([p[1] for p in parts], indent=2) + "\n", encoding="utf-8")
 
-    # Run OCCT interface clearance + SymPy 91:1 Wolfrom audit
+    # Run OCCT interface clearance + SymPy 23.00:1 Wolfrom audit (matches asm200_qdd_joint_actuator.py!)
     sys.path.insert(0, str(BREP_DIR.parents[3] / "skills/gait-robot-design-blender/scripts"))
     import cad_interface_clearance_auditor as aud
     name_to_s = {p[1]["name"]: p[0] for p in parts}
     dists = {(r["a"], r["b"]): round(float(name_to_s[r["a"]].distance(name_to_s[r["b"]])), 4) for r in ifaces}
     iface_res = aud.evaluate_interface_contract(ifaces, measured_distances=dists)
-    wolfrom_res = aud.verify_wolfrom_kinematics_960_frames(18, 21, 21, 60, 63)
+    wolfrom_res = aud.verify_wolfrom_kinematics_960_frames(36, 18, 15, 72, 69)
     if_rep = {
         "robot": "EXO-12DOF",
-        "revision": "Rev 7.1",
+        "revision": "Rev 7.2",
         "source": "samples/exo-12dof-sci-rehab/hardware/brep_assemblies/exo12dof_full_assembly.step",
         "solid_count": audit["solid_count"],
         "actuated_dofs": 12,

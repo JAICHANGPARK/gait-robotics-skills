@@ -14,11 +14,11 @@
   "assisted_h48": {
     "assisted": true,
     "total_mjcf_mass_kg": 185.65,
-    "min_pelvis_z_m": 0.874,
-    "max_forward_x_m": 0.062,
-    "peak_hip_nm": 280.0,
-    "peak_knee_nm": 280.0,
-    "peak_ankle_nm": 170.0,
+    "min_pelvis_z_m": 0.873,
+    "max_forward_x_m": 0.067,
+    "peak_hip_nm": 180.0,
+    "peak_knee_nm": 180.0,
+    "peak_ankle_nm": 125.0,
     "collapsed": false
   },
   "regen_back_emf_48v": {

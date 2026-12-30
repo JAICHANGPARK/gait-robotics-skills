@@ -3,8 +3,8 @@
     "name": "PEL_101_CrossBeam",
     "material": "Al7075-T6",
     "group": "pelvis",
-    "volume_mm3": 1637286.4,
-    "mass_kg": 4.6008,
+    "volume_mm3": 1458806.4,
+    "mass_kg": 4.0992,
     "bbox_min": [
       -271.0,
       -195.0,
@@ -210,8 +210,8 @@
     "name": "PEL_105B_BatteryShelf",
     "material": "Al7075-T6",
     "group": "pelvis",
-    "volume_mm3": 520550.0,
-    "mass_kg": 1.4627,
+    "volume_mm3": 364150.0,
+    "mass_kg": 1.0233,
     "bbox_min": [
       -145.0,
       -305.0,
@@ -417,8 +417,8 @@
     "name": "DOF_HipAbd_L",
     "material": "Al7075+PMSM_QDD",
     "group": "qdd",
-    "volume_mm3": 427286.4,
-    "mass_kg": 1.346,
+    "volume_mm3": 238284.7,
+    "mass_kg": 0.5123,
     "bbox_min": [
       -269.0,
       -145.0,
@@ -693,8 +693,8 @@
     "name": "DOF_HipFlex_L",
     "material": "Al7075+PMSM_QDD",
     "group": "qdd",
-    "volume_mm3": 538063.3,
-    "mass_kg": 1.6949,
+    "volume_mm3": 285330.2,
+    "mass_kg": 0.6135,
     "bbox_min": [
       -282.0,
       -60.0,
@@ -732,6 +732,29 @@
       52.0,
       108.13,
       30.44
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "GRD_HipFlex_Tab_L",
+    "material": "Al7075-T6",
+    "group": "frame",
+    "volume_mm3": 2444.6,
+    "mass_kg": 0.0069,
+    "bbox_min": [
+      -238.0,
+      -10.0,
+      979.16
+    ],
+    "bbox_max": [
+      -220.0,
+      10.0,
+      990.0
+    ],
+    "dims_mm": [
+      18.0,
+      20.0,
+      10.84
     ],
     "is_valid": true
   },
@@ -969,229 +992,229 @@
     "name": "THG_301_Upper_L",
     "material": "Al7075-T6",
     "group": "frame",
-    "volume_mm3": 419129.7,
-    "mass_kg": 1.1778,
+    "volume_mm3": 309924.0,
+    "mass_kg": 0.8709,
     "bbox_min": [
-      -357.0,
-      -49.0,
-      755.0
+      -322.0,
+      -46.0,
+      760.0
     ],
     "bbox_max": [
-      -259.0,
-      49.0,
+      -282.0,
+      46.0,
       966.0
     ],
     "dims_mm": [
-      98.0,
-      98.0,
-      211.0
+      40.0,
+      92.0,
+      206.0
     ],
     "is_valid": true
   },
   {
-    "name": "DOF_HipYaw_L",
-    "material": "Al7075+PMSM_QDD",
-    "group": "qdd",
-    "volume_mm3": 277586.3,
-    "mass_kg": 0.8744,
-    "bbox_min": [
-      -356.0,
-      -48.0,
-      711.0
-    ],
-    "bbox_max": [
-      -260.0,
-      48.0,
-      755.0
-    ],
-    "dims_mm": [
-      96.0,
-      96.0,
-      44.0
-    ],
-    "is_valid": true
-  },
-  {
-    "name": "FST_HYaw_L_Bolt_1",
+    "name": "FST_HFlxOut_L_Bolt_1",
     "material": "Steel_12.9_Geomet",
     "group": "fasteners",
-    "volume_mm3": 283.7,
-    "mass_kg": 0.0022,
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
     "bbox_min": [
-      -272.25,
-      -4.25,
-      706.0
+      -327.5,
+      27.2,
+      915.2
     ],
     "bbox_max": [
-      -263.75,
-      4.25,
-      711.0
+      -322.0,
+      36.8,
+      924.8
     ],
     "dims_mm": [
-      8.5,
-      8.5,
-      5.0
+      5.5,
+      9.6,
+      9.6
     ],
     "is_valid": true
   },
   {
-    "name": "FST_HYaw_L_Bolt_2",
+    "name": "FST_HFlxOut_L_Bolt_2",
     "material": "Steel_12.9_Geomet",
     "group": "fasteners",
-    "volume_mm3": 283.7,
-    "mass_kg": 0.0022,
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
     "bbox_min": [
-      -283.97,
-      24.03,
-      706.0
+      -327.5,
+      17.83,
+      937.83
     ],
     "bbox_max": [
-      -275.47,
-      32.53,
-      711.0
+      -322.0,
+      27.43,
+      947.43
     ],
     "dims_mm": [
-      8.5,
-      8.5,
-      5.0
+      5.5,
+      9.6,
+      9.6
     ],
     "is_valid": true
   },
   {
-    "name": "FST_HYaw_L_Bolt_3",
+    "name": "FST_HFlxOut_L_Bolt_3",
     "material": "Steel_12.9_Geomet",
     "group": "fasteners",
-    "volume_mm3": 283.7,
-    "mass_kg": 0.0022,
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
     "bbox_min": [
-      -312.25,
-      35.75,
-      706.0
+      -327.5,
+      -4.8,
+      947.2
     ],
     "bbox_max": [
-      -303.75,
-      44.25,
-      711.0
+      -322.0,
+      4.8,
+      956.8
     ],
     "dims_mm": [
-      8.5,
-      8.5,
-      5.0
+      5.5,
+      9.6,
+      9.6
     ],
     "is_valid": true
   },
   {
-    "name": "FST_HYaw_L_Bolt_4",
+    "name": "FST_HFlxOut_L_Bolt_4",
     "material": "Steel_12.9_Geomet",
     "group": "fasteners",
-    "volume_mm3": 283.7,
-    "mass_kg": 0.0022,
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
     "bbox_min": [
-      -340.53,
-      24.03,
-      706.0
+      -327.5,
+      -27.43,
+      937.83
     ],
     "bbox_max": [
-      -332.03,
-      32.53,
-      711.0
+      -322.0,
+      -17.83,
+      947.43
     ],
     "dims_mm": [
-      8.5,
-      8.5,
-      5.0
+      5.5,
+      9.6,
+      9.6
     ],
     "is_valid": true
   },
   {
-    "name": "FST_HYaw_L_Bolt_5",
+    "name": "FST_HFlxOut_L_Bolt_5",
     "material": "Steel_12.9_Geomet",
     "group": "fasteners",
-    "volume_mm3": 283.7,
-    "mass_kg": 0.0022,
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
     "bbox_min": [
-      -352.25,
-      -4.25,
-      706.0
+      -327.5,
+      -36.8,
+      915.2
     ],
     "bbox_max": [
-      -343.75,
-      4.25,
-      711.0
+      -322.0,
+      -27.2,
+      924.8
     ],
     "dims_mm": [
-      8.5,
-      8.5,
-      5.0
+      5.5,
+      9.6,
+      9.6
     ],
     "is_valid": true
   },
   {
-    "name": "FST_HYaw_L_Bolt_6",
+    "name": "FST_HFlxOut_L_Bolt_6",
     "material": "Steel_12.9_Geomet",
     "group": "fasteners",
-    "volume_mm3": 283.7,
-    "mass_kg": 0.0022,
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
     "bbox_min": [
-      -340.53,
-      -32.53,
-      706.0
+      -327.5,
+      -27.43,
+      892.57
     ],
     "bbox_max": [
-      -332.03,
-      -24.03,
-      711.0
+      -322.0,
+      -17.83,
+      902.17
     ],
     "dims_mm": [
-      8.5,
-      8.5,
-      5.0
+      5.5,
+      9.6,
+      9.6
     ],
     "is_valid": true
   },
   {
-    "name": "FST_HYaw_L_Bolt_7",
+    "name": "FST_HFlxOut_L_Bolt_7",
     "material": "Steel_12.9_Geomet",
     "group": "fasteners",
-    "volume_mm3": 283.7,
-    "mass_kg": 0.0022,
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
     "bbox_min": [
-      -312.25,
-      -44.25,
-      706.0
+      -327.5,
+      -4.8,
+      883.2
     ],
     "bbox_max": [
-      -303.75,
-      -35.75,
-      711.0
+      -322.0,
+      4.8,
+      892.8
     ],
     "dims_mm": [
-      8.5,
-      8.5,
-      5.0
+      5.5,
+      9.6,
+      9.6
     ],
     "is_valid": true
   },
   {
-    "name": "FST_HYaw_L_Bolt_8",
+    "name": "FST_HFlxOut_L_Bolt_8",
     "material": "Steel_12.9_Geomet",
     "group": "fasteners",
-    "volume_mm3": 283.7,
-    "mass_kg": 0.0022,
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
     "bbox_min": [
-      -283.97,
-      -32.53,
-      706.0
+      -327.5,
+      17.83,
+      892.57
     ],
     "bbox_max": [
-      -275.47,
-      -24.03,
-      711.0
+      -322.0,
+      27.43,
+      902.17
     ],
     "dims_mm": [
-      8.5,
-      8.5,
-      5.0
+      5.5,
+      9.6,
+      9.6
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "RCM_HipYaw_Track_L",
+    "material": "Al7075-T6",
+    "group": "frame",
+    "volume_mm3": 161503.0,
+    "mass_kg": 0.4538,
+    "bbox_min": [
+      -302.0,
+      -96.18,
+      718.0
+    ],
+    "bbox_max": [
+      -256.01,
+      96.18,
+      760.0
+    ],
+    "dims_mm": [
+      45.99,
+      192.36,
+      42.0
     ],
     "is_valid": true
   },
@@ -1199,21 +1222,21 @@
     "name": "HYaw_L_CRB",
     "material": "Steel_52100_CRB",
     "group": "drivetrain",
-    "volume_mm3": 3392.9,
-    "mass_kg": 0.0266,
+    "volume_mm3": 3800.1,
+    "mass_kg": 0.0298,
     "bbox_min": [
-      -340.0,
-      -32.0,
-      709.0
+      -300.0,
+      -60.92,
+      716.0
     ],
     "bbox_max": [
-      -276.0,
-      32.0,
-      711.0
+      -273.77,
+      60.92,
+      718.0
     ],
     "dims_mm": [
-      64.0,
-      64.0,
+      26.23,
+      121.85,
       2.0
     ],
     "is_valid": true
@@ -1222,22 +1245,229 @@
     "name": "HYaw_L_Carrier",
     "material": "Steel_4140",
     "group": "drivetrain",
-    "volume_mm3": 24779.3,
-    "mass_kg": 0.1945,
+    "volume_mm3": 114727.9,
+    "mass_kg": 0.9006,
     "bbox_min": [
-      -341.0,
-      -33.0,
-      699.0
+      -316.0,
+      -69.68,
+      690.0
     ],
     "bbox_max": [
-      -275.0,
-      33.0,
-      709.0
+      -270.93,
+      69.68,
+      716.0
     ],
     "dims_mm": [
-      66.0,
-      66.0,
-      10.0
+      45.07,
+      139.35,
+      26.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "RCM_HipYaw_MotorMount_L",
+    "material": "Al7075-T6",
+    "group": "frame",
+    "volume_mm3": 40768.0,
+    "mass_kg": 0.1146,
+    "bbox_min": [
+      -378.0,
+      -26.0,
+      760.0
+    ],
+    "bbox_max": [
+      -322.0,
+      26.0,
+      774.0
+    ],
+    "dims_mm": [
+      56.0,
+      52.0,
+      14.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "DOF_HipYaw_L",
+    "material": "Al7075+PMSM_QDD",
+    "group": "qdd",
+    "volume_mm3": 98419.2,
+    "mass_kg": 0.2116,
+    "bbox_min": [
+      -378.0,
+      -34.0,
+      718.0
+    ],
+    "bbox_max": [
+      -310.0,
+      34.0,
+      760.0
+    ],
+    "dims_mm": [
+      68.0,
+      68.0,
+      42.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_HYaw_L_Bolt_1",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      -330.6,
+      -3.6,
+      774.0
+    ],
+    "bbox_max": [
+      -323.4,
+      3.6,
+      778.5
+    ],
+    "dims_mm": [
+      7.2,
+      7.2,
+      4.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_HYaw_L_Bolt_2",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      -339.1,
+      11.12,
+      774.0
+    ],
+    "bbox_max": [
+      -331.9,
+      18.32,
+      778.5
+    ],
+    "dims_mm": [
+      7.2,
+      7.2,
+      4.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_HYaw_L_Bolt_3",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      -356.1,
+      11.12,
+      774.0
+    ],
+    "bbox_max": [
+      -348.9,
+      18.32,
+      778.5
+    ],
+    "dims_mm": [
+      7.2,
+      7.2,
+      4.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_HYaw_L_Bolt_4",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      -364.6,
+      -3.6,
+      774.0
+    ],
+    "bbox_max": [
+      -357.4,
+      3.6,
+      778.5
+    ],
+    "dims_mm": [
+      7.2,
+      7.2,
+      4.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_HYaw_L_Bolt_5",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      -356.1,
+      -18.32,
+      774.0
+    ],
+    "bbox_max": [
+      -348.9,
+      -11.12,
+      778.5
+    ],
+    "dims_mm": [
+      7.2,
+      7.2,
+      4.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_HYaw_L_Bolt_6",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      -339.1,
+      -18.32,
+      774.0
+    ],
+    "bbox_max": [
+      -331.9,
+      -11.12,
+      778.5
+    ],
+    "dims_mm": [
+      7.2,
+      7.2,
+      4.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "RCM_HipYaw_Pinion_L",
+    "material": "Steel_4140",
+    "group": "drivetrain",
+    "volume_mm3": 45794.9,
+    "mass_kg": 0.3595,
+    "bbox_min": [
+      -371.8,
+      -27.8,
+      696.0
+    ],
+    "bbox_max": [
+      -316.2,
+      27.8,
+      718.0
+    ],
+    "dims_mm": [
+      55.6,
+      55.6,
+      22.0
     ],
     "is_valid": true
   },
@@ -1245,22 +1475,22 @@
     "name": "THG_302_Lower_L",
     "material": "Al7075-T6",
     "group": "frame",
-    "volume_mm3": 557169.6,
-    "mass_kg": 1.5656,
+    "volume_mm3": 437017.6,
+    "mass_kg": 1.228,
     "bbox_min": [
-      -354.0,
+      -322.0,
       -60.0,
       440.0
     ],
     "bbox_max": [
-      -262.0,
+      -294.0,
       60.0,
-      699.0
+      690.0
     ],
     "dims_mm": [
-      92.0,
+      28.0,
       120.0,
-      259.0
+      250.0
     ],
     "is_valid": true
   },
@@ -1337,8 +1567,8 @@
     "name": "DOF_KneeFlex_L",
     "material": "Al7075+PMSM_QDD",
     "group": "qdd",
-    "volume_mm3": 538063.3,
-    "mass_kg": 1.6949,
+    "volume_mm3": 285330.2,
+    "mass_kg": 0.6135,
     "bbox_min": [
       -294.0,
       -60.0,
@@ -1376,6 +1606,213 @@
       52.0,
       108.13,
       30.44
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "GRD_KneeFlex_Tab_L",
+    "material": "Al7075-T6",
+    "group": "frame",
+    "volume_mm3": 3200.0,
+    "mass_kg": 0.009,
+    "bbox_min": [
+      -302.0,
+      -10.0,
+      564.0
+    ],
+    "bbox_max": [
+      -284.0,
+      10.0,
+      574.0
+    ],
+    "dims_mm": [
+      18.0,
+      20.0,
+      10.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_KneeOut_L_Bolt_1",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -327.5,
+      27.2,
+      495.2
+    ],
+    "bbox_max": [
+      -322.0,
+      36.8,
+      504.8
+    ],
+    "dims_mm": [
+      5.5,
+      9.6,
+      9.6
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_KneeOut_L_Bolt_2",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -327.5,
+      17.83,
+      517.83
+    ],
+    "bbox_max": [
+      -322.0,
+      27.43,
+      527.43
+    ],
+    "dims_mm": [
+      5.5,
+      9.6,
+      9.6
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_KneeOut_L_Bolt_3",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -327.5,
+      -4.8,
+      527.2
+    ],
+    "bbox_max": [
+      -322.0,
+      4.8,
+      536.8
+    ],
+    "dims_mm": [
+      5.5,
+      9.6,
+      9.6
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_KneeOut_L_Bolt_4",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -327.5,
+      -27.43,
+      517.83
+    ],
+    "bbox_max": [
+      -322.0,
+      -17.83,
+      527.43
+    ],
+    "dims_mm": [
+      5.5,
+      9.6,
+      9.6
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_KneeOut_L_Bolt_5",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -327.5,
+      -36.8,
+      495.2
+    ],
+    "bbox_max": [
+      -322.0,
+      -27.2,
+      504.8
+    ],
+    "dims_mm": [
+      5.5,
+      9.6,
+      9.6
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_KneeOut_L_Bolt_6",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -327.5,
+      -27.43,
+      472.57
+    ],
+    "bbox_max": [
+      -322.0,
+      -17.83,
+      482.17
+    ],
+    "dims_mm": [
+      5.5,
+      9.6,
+      9.6
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_KneeOut_L_Bolt_7",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -327.5,
+      -4.8,
+      463.2
+    ],
+    "bbox_max": [
+      -322.0,
+      4.8,
+      472.8
+    ],
+    "dims_mm": [
+      5.5,
+      9.6,
+      9.6
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_KneeOut_L_Bolt_8",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -327.5,
+      17.83,
+      472.57
+    ],
+    "bbox_max": [
+      -322.0,
+      27.43,
+      482.17
+    ],
+    "dims_mm": [
+      5.5,
+      9.6,
+      9.6
     ],
     "is_valid": true
   },
@@ -1613,8 +2050,8 @@
     "name": "SHK_401_Spar_L",
     "material": "Al7075-T6",
     "group": "frame",
-    "volume_mm3": 694306.0,
-    "mass_kg": 1.951,
+    "volume_mm3": 647714.0,
+    "mass_kg": 1.8201,
     "bbox_min": [
       -280.0,
       -48.0,
@@ -1705,8 +2142,8 @@
     "name": "DOF_AnkleDF_L",
     "material": "Al7075+PMSM_QDD",
     "group": "qdd",
-    "volume_mm3": 277586.3,
-    "mass_kg": 0.8744,
+    "volume_mm3": 173717.7,
+    "mass_kg": 0.3735,
     "bbox_min": [
       -252.0,
       -48.0,
@@ -1978,11 +2415,149 @@
     "is_valid": true
   },
   {
+    "name": "FST_ADFOut_L_Bolt_1",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      -184.0,
+      21.4,
+      86.4
+    ],
+    "bbox_max": [
+      -179.5,
+      28.6,
+      93.6
+    ],
+    "dims_mm": [
+      4.5,
+      7.2,
+      7.2
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_ADFOut_L_Bolt_2",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      -184.0,
+      8.9,
+      108.05
+    ],
+    "bbox_max": [
+      -179.5,
+      16.1,
+      115.25
+    ],
+    "dims_mm": [
+      4.5,
+      7.2,
+      7.2
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_ADFOut_L_Bolt_3",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      -184.0,
+      -16.1,
+      108.05
+    ],
+    "bbox_max": [
+      -179.5,
+      -8.9,
+      115.25
+    ],
+    "dims_mm": [
+      4.5,
+      7.2,
+      7.2
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_ADFOut_L_Bolt_4",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      -184.0,
+      -28.6,
+      86.4
+    ],
+    "bbox_max": [
+      -179.5,
+      -21.4,
+      93.6
+    ],
+    "dims_mm": [
+      4.5,
+      7.2,
+      7.2
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_ADFOut_L_Bolt_5",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      -184.0,
+      -16.1,
+      64.75
+    ],
+    "bbox_max": [
+      -179.5,
+      -8.9,
+      71.95
+    ],
+    "dims_mm": [
+      4.5,
+      7.2,
+      7.2
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_ADFOut_L_Bolt_6",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      -184.0,
+      8.9,
+      64.75
+    ],
+    "bbox_max": [
+      -179.5,
+      16.1,
+      71.95
+    ],
+    "dims_mm": [
+      4.5,
+      7.2,
+      7.2
+    ],
+    "is_valid": true
+  },
+  {
     "name": "DOF_AnkleInvEv_L",
     "material": "Al7075+PMSM_QDD",
     "group": "qdd",
-    "volume_mm3": 98729.0,
-    "mass_kg": 0.311,
+    "volume_mm3": 78622.8,
+    "mass_kg": 0.169,
     "bbox_min": [
       -164.0,
       -120.0,
@@ -2211,8 +2786,8 @@
     "name": "FT_501_FootPlate_L",
     "material": "Al7075-T6_LoadPlate",
     "group": "frame",
-    "volume_mm3": 385085.6,
-    "mass_kg": 1.0821,
+    "volume_mm3": 343101.6,
+    "mass_kg": 0.9641,
     "bbox_min": [
       -183.0,
       -76.0,
@@ -2227,6 +2802,144 @@
       106.0,
       280.0,
       78.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_AIEOut_L_Bolt_1",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 96.5,
+    "mass_kg": 0.0008,
+    "bbox_min": [
+      -112.2,
+      -62.0,
+      52.8
+    ],
+    "bbox_max": [
+      -105.8,
+      -59.0,
+      59.2
+    ],
+    "dims_mm": [
+      6.4,
+      3.0,
+      6.4
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_AIEOut_L_Bolt_2",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 96.5,
+    "mass_kg": 0.0008,
+    "bbox_min": [
+      -122.7,
+      -62.0,
+      70.99
+    ],
+    "bbox_max": [
+      -116.3,
+      -59.0,
+      77.39
+    ],
+    "dims_mm": [
+      6.4,
+      3.0,
+      6.4
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_AIEOut_L_Bolt_3",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 96.5,
+    "mass_kg": 0.0008,
+    "bbox_min": [
+      -143.7,
+      -62.0,
+      70.99
+    ],
+    "bbox_max": [
+      -137.3,
+      -59.0,
+      77.39
+    ],
+    "dims_mm": [
+      6.4,
+      3.0,
+      6.4
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_AIEOut_L_Bolt_4",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 96.5,
+    "mass_kg": 0.0008,
+    "bbox_min": [
+      -154.2,
+      -62.0,
+      52.8
+    ],
+    "bbox_max": [
+      -147.8,
+      -59.0,
+      59.2
+    ],
+    "dims_mm": [
+      6.4,
+      3.0,
+      6.4
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_AIEOut_L_Bolt_5",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 96.5,
+    "mass_kg": 0.0008,
+    "bbox_min": [
+      -143.7,
+      -62.0,
+      34.61
+    ],
+    "bbox_max": [
+      -137.3,
+      -59.0,
+      41.01
+    ],
+    "dims_mm": [
+      6.4,
+      3.0,
+      6.4
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_AIEOut_L_Bolt_6",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 96.5,
+    "mass_kg": 0.0008,
+    "bbox_min": [
+      -122.7,
+      -62.0,
+      34.61
+    ],
+    "bbox_max": [
+      -116.3,
+      -59.0,
+      41.01
+    ],
+    "dims_mm": [
+      6.4,
+      3.0,
+      6.4
     ],
     "is_valid": true
   },
@@ -2445,12 +3158,12 @@
     "mass_kg": 0.0328,
     "bbox_min": [
       -173.23,
-      -62.0,
+      -58.0,
       24.0
     ],
     "bbox_max": [
       -86.77,
-      -29.0,
+      -25.0,
       64.0
     ],
     "dims_mm": [
@@ -2468,12 +3181,12 @@
     "mass_kg": 0.0023,
     "bbox_min": [
       -147.0,
-      -35.0,
+      -31.0,
       24.0
     ],
     "bbox_max": [
       -113.0,
-      -1.0,
+      3.0,
       26.0
     ],
     "dims_mm": [
@@ -2556,8 +3269,8 @@
     "name": "DOF_HipAbd_R",
     "material": "Al7075+PMSM_QDD",
     "group": "qdd",
-    "volume_mm3": 427286.4,
-    "mass_kg": 1.346,
+    "volume_mm3": 238284.7,
+    "mass_kg": 0.5123,
     "bbox_min": [
       161.0,
       -145.0,
@@ -2832,8 +3545,8 @@
     "name": "DOF_HipFlex_R",
     "material": "Al7075+PMSM_QDD",
     "group": "qdd",
-    "volume_mm3": 538063.3,
-    "mass_kg": 1.6949,
+    "volume_mm3": 285330.2,
+    "mass_kg": 0.6135,
     "bbox_min": [
       228.0,
       -60.0,
@@ -2871,6 +3584,29 @@
       52.0,
       108.13,
       30.44
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "GRD_HipFlex_Tab_R",
+    "material": "Al7075-T6",
+    "group": "frame",
+    "volume_mm3": 2444.6,
+    "mass_kg": 0.0069,
+    "bbox_min": [
+      220.0,
+      -10.0,
+      979.16
+    ],
+    "bbox_max": [
+      238.0,
+      10.0,
+      990.0
+    ],
+    "dims_mm": [
+      18.0,
+      20.0,
+      10.84
     ],
     "is_valid": true
   },
@@ -3108,229 +3844,229 @@
     "name": "THG_301_Upper_R",
     "material": "Al7075-T6",
     "group": "frame",
-    "volume_mm3": 419129.7,
-    "mass_kg": 1.1778,
+    "volume_mm3": 309924.0,
+    "mass_kg": 0.8709,
     "bbox_min": [
-      259.0,
-      -49.0,
-      755.0
+      282.0,
+      -46.0,
+      760.0
     ],
     "bbox_max": [
-      357.0,
-      49.0,
+      322.0,
+      46.0,
       966.0
     ],
     "dims_mm": [
-      98.0,
-      98.0,
-      211.0
+      40.0,
+      92.0,
+      206.0
     ],
     "is_valid": true
   },
   {
-    "name": "DOF_HipYaw_R",
-    "material": "Al7075+PMSM_QDD",
-    "group": "qdd",
-    "volume_mm3": 277586.3,
-    "mass_kg": 0.8744,
-    "bbox_min": [
-      260.0,
-      -48.0,
-      711.0
-    ],
-    "bbox_max": [
-      356.0,
-      48.0,
-      755.0
-    ],
-    "dims_mm": [
-      96.0,
-      96.0,
-      44.0
-    ],
-    "is_valid": true
-  },
-  {
-    "name": "FST_HYaw_R_Bolt_1",
+    "name": "FST_HFlxOut_R_Bolt_1",
     "material": "Steel_12.9_Geomet",
     "group": "fasteners",
-    "volume_mm3": 283.7,
-    "mass_kg": 0.0022,
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
     "bbox_min": [
-      343.75,
-      -4.25,
-      706.0
+      322.0,
+      27.2,
+      915.2
     ],
     "bbox_max": [
-      352.25,
-      4.25,
-      711.0
+      327.5,
+      36.8,
+      924.8
     ],
     "dims_mm": [
-      8.5,
-      8.5,
-      5.0
+      5.5,
+      9.6,
+      9.6
     ],
     "is_valid": true
   },
   {
-    "name": "FST_HYaw_R_Bolt_2",
+    "name": "FST_HFlxOut_R_Bolt_2",
     "material": "Steel_12.9_Geomet",
     "group": "fasteners",
-    "volume_mm3": 283.7,
-    "mass_kg": 0.0022,
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
     "bbox_min": [
-      332.03,
-      24.03,
-      706.0
+      322.0,
+      17.83,
+      937.83
     ],
     "bbox_max": [
-      340.53,
-      32.53,
-      711.0
+      327.5,
+      27.43,
+      947.43
     ],
     "dims_mm": [
-      8.5,
-      8.5,
-      5.0
+      5.5,
+      9.6,
+      9.6
     ],
     "is_valid": true
   },
   {
-    "name": "FST_HYaw_R_Bolt_3",
+    "name": "FST_HFlxOut_R_Bolt_3",
     "material": "Steel_12.9_Geomet",
     "group": "fasteners",
-    "volume_mm3": 283.7,
-    "mass_kg": 0.0022,
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
     "bbox_min": [
-      303.75,
-      35.75,
-      706.0
+      322.0,
+      -4.8,
+      947.2
     ],
     "bbox_max": [
-      312.25,
-      44.25,
-      711.0
+      327.5,
+      4.8,
+      956.8
     ],
     "dims_mm": [
-      8.5,
-      8.5,
-      5.0
+      5.5,
+      9.6,
+      9.6
     ],
     "is_valid": true
   },
   {
-    "name": "FST_HYaw_R_Bolt_4",
+    "name": "FST_HFlxOut_R_Bolt_4",
     "material": "Steel_12.9_Geomet",
     "group": "fasteners",
-    "volume_mm3": 283.7,
-    "mass_kg": 0.0022,
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
     "bbox_min": [
-      275.47,
-      24.03,
-      706.0
+      322.0,
+      -27.43,
+      937.83
     ],
     "bbox_max": [
-      283.97,
-      32.53,
-      711.0
+      327.5,
+      -17.83,
+      947.43
     ],
     "dims_mm": [
-      8.5,
-      8.5,
-      5.0
+      5.5,
+      9.6,
+      9.6
     ],
     "is_valid": true
   },
   {
-    "name": "FST_HYaw_R_Bolt_5",
+    "name": "FST_HFlxOut_R_Bolt_5",
     "material": "Steel_12.9_Geomet",
     "group": "fasteners",
-    "volume_mm3": 283.7,
-    "mass_kg": 0.0022,
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
     "bbox_min": [
-      263.75,
-      -4.25,
-      706.0
+      322.0,
+      -36.8,
+      915.2
     ],
     "bbox_max": [
-      272.25,
-      4.25,
-      711.0
+      327.5,
+      -27.2,
+      924.8
     ],
     "dims_mm": [
-      8.5,
-      8.5,
-      5.0
+      5.5,
+      9.6,
+      9.6
     ],
     "is_valid": true
   },
   {
-    "name": "FST_HYaw_R_Bolt_6",
+    "name": "FST_HFlxOut_R_Bolt_6",
     "material": "Steel_12.9_Geomet",
     "group": "fasteners",
-    "volume_mm3": 283.7,
-    "mass_kg": 0.0022,
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
     "bbox_min": [
-      275.47,
-      -32.53,
-      706.0
+      322.0,
+      -27.43,
+      892.57
     ],
     "bbox_max": [
-      283.97,
-      -24.03,
-      711.0
+      327.5,
+      -17.83,
+      902.17
     ],
     "dims_mm": [
-      8.5,
-      8.5,
-      5.0
+      5.5,
+      9.6,
+      9.6
     ],
     "is_valid": true
   },
   {
-    "name": "FST_HYaw_R_Bolt_7",
+    "name": "FST_HFlxOut_R_Bolt_7",
     "material": "Steel_12.9_Geomet",
     "group": "fasteners",
-    "volume_mm3": 283.7,
-    "mass_kg": 0.0022,
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
     "bbox_min": [
-      303.75,
-      -44.25,
-      706.0
+      322.0,
+      -4.8,
+      883.2
     ],
     "bbox_max": [
-      312.25,
-      -35.75,
-      711.0
+      327.5,
+      4.8,
+      892.8
     ],
     "dims_mm": [
-      8.5,
-      8.5,
-      5.0
+      5.5,
+      9.6,
+      9.6
     ],
     "is_valid": true
   },
   {
-    "name": "FST_HYaw_R_Bolt_8",
+    "name": "FST_HFlxOut_R_Bolt_8",
     "material": "Steel_12.9_Geomet",
     "group": "fasteners",
-    "volume_mm3": 283.7,
-    "mass_kg": 0.0022,
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
     "bbox_min": [
-      332.03,
-      -32.53,
-      706.0
+      322.0,
+      17.83,
+      892.57
     ],
     "bbox_max": [
-      340.53,
-      -24.03,
-      711.0
+      327.5,
+      27.43,
+      902.17
     ],
     "dims_mm": [
-      8.5,
-      8.5,
-      5.0
+      5.5,
+      9.6,
+      9.6
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "RCM_HipYaw_Track_R",
+    "material": "Al7075-T6",
+    "group": "frame",
+    "volume_mm3": 161503.0,
+    "mass_kg": 0.4538,
+    "bbox_min": [
+      256.01,
+      -96.18,
+      718.0
+    ],
+    "bbox_max": [
+      302.0,
+      96.18,
+      760.0
+    ],
+    "dims_mm": [
+      45.99,
+      192.36,
+      42.0
     ],
     "is_valid": true
   },
@@ -3338,21 +4074,21 @@
     "name": "HYaw_R_CRB",
     "material": "Steel_52100_CRB",
     "group": "drivetrain",
-    "volume_mm3": 3392.9,
-    "mass_kg": 0.0266,
+    "volume_mm3": 3800.1,
+    "mass_kg": 0.0298,
     "bbox_min": [
-      276.0,
-      -32.0,
-      709.0
+      273.77,
+      -60.92,
+      716.0
     ],
     "bbox_max": [
-      340.0,
-      32.0,
-      711.0
+      300.0,
+      60.92,
+      718.0
     ],
     "dims_mm": [
-      64.0,
-      64.0,
+      26.23,
+      121.85,
       2.0
     ],
     "is_valid": true
@@ -3361,22 +4097,229 @@
     "name": "HYaw_R_Carrier",
     "material": "Steel_4140",
     "group": "drivetrain",
-    "volume_mm3": 24779.3,
-    "mass_kg": 0.1945,
+    "volume_mm3": 114727.9,
+    "mass_kg": 0.9006,
     "bbox_min": [
-      275.0,
-      -33.0,
-      699.0
+      270.93,
+      -69.68,
+      690.0
     ],
     "bbox_max": [
-      341.0,
-      33.0,
-      709.0
+      316.0,
+      69.68,
+      716.0
     ],
     "dims_mm": [
-      66.0,
-      66.0,
-      10.0
+      45.07,
+      139.35,
+      26.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "RCM_HipYaw_MotorMount_R",
+    "material": "Al7075-T6",
+    "group": "frame",
+    "volume_mm3": 40768.0,
+    "mass_kg": 0.1146,
+    "bbox_min": [
+      322.0,
+      -26.0,
+      760.0
+    ],
+    "bbox_max": [
+      378.0,
+      26.0,
+      774.0
+    ],
+    "dims_mm": [
+      56.0,
+      52.0,
+      14.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "DOF_HipYaw_R",
+    "material": "Al7075+PMSM_QDD",
+    "group": "qdd",
+    "volume_mm3": 98419.2,
+    "mass_kg": 0.2116,
+    "bbox_min": [
+      310.0,
+      -34.0,
+      718.0
+    ],
+    "bbox_max": [
+      378.0,
+      34.0,
+      760.0
+    ],
+    "dims_mm": [
+      68.0,
+      68.0,
+      42.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_HYaw_R_Bolt_1",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      357.4,
+      -3.6,
+      774.0
+    ],
+    "bbox_max": [
+      364.6,
+      3.6,
+      778.5
+    ],
+    "dims_mm": [
+      7.2,
+      7.2,
+      4.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_HYaw_R_Bolt_2",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      348.9,
+      11.12,
+      774.0
+    ],
+    "bbox_max": [
+      356.1,
+      18.32,
+      778.5
+    ],
+    "dims_mm": [
+      7.2,
+      7.2,
+      4.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_HYaw_R_Bolt_3",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      331.9,
+      11.12,
+      774.0
+    ],
+    "bbox_max": [
+      339.1,
+      18.32,
+      778.5
+    ],
+    "dims_mm": [
+      7.2,
+      7.2,
+      4.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_HYaw_R_Bolt_4",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      323.4,
+      -3.6,
+      774.0
+    ],
+    "bbox_max": [
+      330.6,
+      3.6,
+      778.5
+    ],
+    "dims_mm": [
+      7.2,
+      7.2,
+      4.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_HYaw_R_Bolt_5",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      331.9,
+      -18.32,
+      774.0
+    ],
+    "bbox_max": [
+      339.1,
+      -11.12,
+      778.5
+    ],
+    "dims_mm": [
+      7.2,
+      7.2,
+      4.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_HYaw_R_Bolt_6",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      348.9,
+      -18.32,
+      774.0
+    ],
+    "bbox_max": [
+      356.1,
+      -11.12,
+      778.5
+    ],
+    "dims_mm": [
+      7.2,
+      7.2,
+      4.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "RCM_HipYaw_Pinion_R",
+    "material": "Steel_4140",
+    "group": "drivetrain",
+    "volume_mm3": 45794.9,
+    "mass_kg": 0.3595,
+    "bbox_min": [
+      316.2,
+      -27.8,
+      696.0
+    ],
+    "bbox_max": [
+      371.8,
+      27.8,
+      718.0
+    ],
+    "dims_mm": [
+      55.6,
+      55.6,
+      22.0
     ],
     "is_valid": true
   },
@@ -3384,22 +4327,22 @@
     "name": "THG_302_Lower_R",
     "material": "Al7075-T6",
     "group": "frame",
-    "volume_mm3": 557169.6,
-    "mass_kg": 1.5656,
+    "volume_mm3": 437017.6,
+    "mass_kg": 1.228,
     "bbox_min": [
-      262.0,
+      294.0,
       -60.0,
       440.0
     ],
     "bbox_max": [
-      354.0,
+      322.0,
       60.0,
-      699.0
+      690.0
     ],
     "dims_mm": [
-      92.0,
+      28.0,
       120.0,
-      259.0
+      250.0
     ],
     "is_valid": true
   },
@@ -3476,8 +4419,8 @@
     "name": "DOF_KneeFlex_R",
     "material": "Al7075+PMSM_QDD",
     "group": "qdd",
-    "volume_mm3": 538063.3,
-    "mass_kg": 1.6949,
+    "volume_mm3": 285330.2,
+    "mass_kg": 0.6135,
     "bbox_min": [
       240.0,
       -60.0,
@@ -3515,6 +4458,213 @@
       52.0,
       108.13,
       30.44
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "GRD_KneeFlex_Tab_R",
+    "material": "Al7075-T6",
+    "group": "frame",
+    "volume_mm3": 3200.0,
+    "mass_kg": 0.009,
+    "bbox_min": [
+      284.0,
+      -10.0,
+      564.0
+    ],
+    "bbox_max": [
+      302.0,
+      10.0,
+      574.0
+    ],
+    "dims_mm": [
+      18.0,
+      20.0,
+      10.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_KneeOut_R_Bolt_1",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      322.0,
+      27.2,
+      495.2
+    ],
+    "bbox_max": [
+      327.5,
+      36.8,
+      504.8
+    ],
+    "dims_mm": [
+      5.5,
+      9.6,
+      9.6
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_KneeOut_R_Bolt_2",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      322.0,
+      17.83,
+      517.83
+    ],
+    "bbox_max": [
+      327.5,
+      27.43,
+      527.43
+    ],
+    "dims_mm": [
+      5.5,
+      9.6,
+      9.6
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_KneeOut_R_Bolt_3",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      322.0,
+      -4.8,
+      527.2
+    ],
+    "bbox_max": [
+      327.5,
+      4.8,
+      536.8
+    ],
+    "dims_mm": [
+      5.5,
+      9.6,
+      9.6
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_KneeOut_R_Bolt_4",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      322.0,
+      -27.43,
+      517.83
+    ],
+    "bbox_max": [
+      327.5,
+      -17.83,
+      527.43
+    ],
+    "dims_mm": [
+      5.5,
+      9.6,
+      9.6
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_KneeOut_R_Bolt_5",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      322.0,
+      -36.8,
+      495.2
+    ],
+    "bbox_max": [
+      327.5,
+      -27.2,
+      504.8
+    ],
+    "dims_mm": [
+      5.5,
+      9.6,
+      9.6
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_KneeOut_R_Bolt_6",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      322.0,
+      -27.43,
+      472.57
+    ],
+    "bbox_max": [
+      327.5,
+      -17.83,
+      482.17
+    ],
+    "dims_mm": [
+      5.5,
+      9.6,
+      9.6
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_KneeOut_R_Bolt_7",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      322.0,
+      -4.8,
+      463.2
+    ],
+    "bbox_max": [
+      327.5,
+      4.8,
+      472.8
+    ],
+    "dims_mm": [
+      5.5,
+      9.6,
+      9.6
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_KneeOut_R_Bolt_8",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 398.1,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      322.0,
+      17.83,
+      472.57
+    ],
+    "bbox_max": [
+      327.5,
+      27.43,
+      482.17
+    ],
+    "dims_mm": [
+      5.5,
+      9.6,
+      9.6
     ],
     "is_valid": true
   },
@@ -3752,8 +4902,8 @@
     "name": "SHK_401_Spar_R",
     "material": "Al7075-T6",
     "group": "frame",
-    "volume_mm3": 694306.0,
-    "mass_kg": 1.951,
+    "volume_mm3": 647714.0,
+    "mass_kg": 1.8201,
     "bbox_min": [
       206.0,
       -48.0,
@@ -3844,8 +4994,8 @@
     "name": "DOF_AnkleDF_R",
     "material": "Al7075+PMSM_QDD",
     "group": "qdd",
-    "volume_mm3": 277586.3,
-    "mass_kg": 0.8744,
+    "volume_mm3": 173717.7,
+    "mass_kg": 0.3735,
     "bbox_min": [
       208.0,
       -48.0,
@@ -4117,11 +5267,149 @@
     "is_valid": true
   },
   {
+    "name": "FST_ADFOut_R_Bolt_1",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      179.5,
+      21.4,
+      86.4
+    ],
+    "bbox_max": [
+      184.0,
+      28.6,
+      93.6
+    ],
+    "dims_mm": [
+      4.5,
+      7.2,
+      7.2
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_ADFOut_R_Bolt_2",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      179.5,
+      8.9,
+      108.05
+    ],
+    "bbox_max": [
+      184.0,
+      16.1,
+      115.25
+    ],
+    "dims_mm": [
+      4.5,
+      7.2,
+      7.2
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_ADFOut_R_Bolt_3",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      179.5,
+      -16.1,
+      108.05
+    ],
+    "bbox_max": [
+      184.0,
+      -8.9,
+      115.25
+    ],
+    "dims_mm": [
+      4.5,
+      7.2,
+      7.2
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_ADFOut_R_Bolt_4",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      179.5,
+      -28.6,
+      86.4
+    ],
+    "bbox_max": [
+      184.0,
+      -21.4,
+      93.6
+    ],
+    "dims_mm": [
+      4.5,
+      7.2,
+      7.2
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_ADFOut_R_Bolt_5",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      179.5,
+      -16.1,
+      64.75
+    ],
+    "bbox_max": [
+      184.0,
+      -8.9,
+      71.95
+    ],
+    "dims_mm": [
+      4.5,
+      7.2,
+      7.2
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_ADFOut_R_Bolt_6",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 183.2,
+    "mass_kg": 0.0014,
+    "bbox_min": [
+      179.5,
+      8.9,
+      64.75
+    ],
+    "bbox_max": [
+      184.0,
+      16.1,
+      71.95
+    ],
+    "dims_mm": [
+      4.5,
+      7.2,
+      7.2
+    ],
+    "is_valid": true
+  },
+  {
     "name": "DOF_AnkleInvEv_R",
     "material": "Al7075+PMSM_QDD",
     "group": "qdd",
-    "volume_mm3": 98729.0,
-    "mass_kg": 0.311,
+    "volume_mm3": 78622.8,
+    "mass_kg": 0.169,
     "bbox_min": [
       96.0,
       -120.0,
@@ -4350,8 +5638,8 @@
     "name": "FT_501_FootPlate_R",
     "material": "Al7075-T6_LoadPlate",
     "group": "frame",
-    "volume_mm3": 385085.6,
-    "mass_kg": 1.0821,
+    "volume_mm3": 343101.6,
+    "mass_kg": 0.9641,
     "bbox_min": [
       77.0,
       -76.0,
@@ -4366,6 +5654,144 @@
       106.0,
       280.0,
       78.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_AIEOut_R_Bolt_1",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 96.5,
+    "mass_kg": 0.0008,
+    "bbox_min": [
+      147.8,
+      -62.0,
+      52.8
+    ],
+    "bbox_max": [
+      154.2,
+      -59.0,
+      59.2
+    ],
+    "dims_mm": [
+      6.4,
+      3.0,
+      6.4
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_AIEOut_R_Bolt_2",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 96.5,
+    "mass_kg": 0.0008,
+    "bbox_min": [
+      137.3,
+      -62.0,
+      70.99
+    ],
+    "bbox_max": [
+      143.7,
+      -59.0,
+      77.39
+    ],
+    "dims_mm": [
+      6.4,
+      3.0,
+      6.4
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_AIEOut_R_Bolt_3",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 96.5,
+    "mass_kg": 0.0008,
+    "bbox_min": [
+      116.3,
+      -62.0,
+      70.99
+    ],
+    "bbox_max": [
+      122.7,
+      -59.0,
+      77.39
+    ],
+    "dims_mm": [
+      6.4,
+      3.0,
+      6.4
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_AIEOut_R_Bolt_4",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 96.5,
+    "mass_kg": 0.0008,
+    "bbox_min": [
+      105.8,
+      -62.0,
+      52.8
+    ],
+    "bbox_max": [
+      112.2,
+      -59.0,
+      59.2
+    ],
+    "dims_mm": [
+      6.4,
+      3.0,
+      6.4
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_AIEOut_R_Bolt_5",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 96.5,
+    "mass_kg": 0.0008,
+    "bbox_min": [
+      116.3,
+      -62.0,
+      34.61
+    ],
+    "bbox_max": [
+      122.7,
+      -59.0,
+      41.01
+    ],
+    "dims_mm": [
+      6.4,
+      3.0,
+      6.4
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FST_AIEOut_R_Bolt_6",
+    "material": "Steel_12.9_Geomet",
+    "group": "fasteners",
+    "volume_mm3": 96.5,
+    "mass_kg": 0.0008,
+    "bbox_min": [
+      137.3,
+      -62.0,
+      34.61
+    ],
+    "bbox_max": [
+      143.7,
+      -59.0,
+      41.01
+    ],
+    "dims_mm": [
+      6.4,
+      3.0,
+      6.4
     ],
     "is_valid": true
   },
@@ -4584,12 +6010,12 @@
     "mass_kg": 0.0328,
     "bbox_min": [
       86.77,
-      -62.0,
+      -58.0,
       24.0
     ],
     "bbox_max": [
       173.23,
-      -29.0,
+      -25.0,
       64.0
     ],
     "dims_mm": [
@@ -4607,12 +6033,12 @@
     "mass_kg": 0.0023,
     "bbox_min": [
       113.0,
-      -35.0,
+      -31.0,
       24.0
     ],
     "bbox_max": [
       147.0,
-      -1.0,
+      3.0,
       26.0
     ],
     "dims_mm": [

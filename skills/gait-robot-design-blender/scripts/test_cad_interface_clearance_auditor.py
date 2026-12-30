@@ -104,6 +104,26 @@ class TestCadInterfaceClearanceAuditor(unittest.TestCase):
         self.assertFalse(bad_res["ok"])
         self.assertIn("stage1_center_mismatch", " | ".join(bad_res["issues"]))
 
+    def test_08_planetary_exact_kinematics_960_frames(self) -> None:
+        ok_res = aud.verify_planetary_kinematics_960_frames(
+            z_sun=12, z_planet=24, z_ring=60, n_frames=960, n_planets=3
+        )
+        self.assertTrue(ok_res["ok"], ok_res)
+        self.assertEqual(ok_res["frames_verified"], 960)
+        self.assertEqual(ok_res["reduction_ratio"], 6.0)
+        self.assertEqual(ok_res["output_over_input_exact"], "1/6")
+        self.assertLess(ok_res["max_velocity_error_rad_s"], 1e-10)
+        bad_res = aud.verify_planetary_kinematics_960_frames(
+            z_sun=18, z_planet=12, z_ring=42, n_frames=960, n_planets=3
+        )
+        self.assertTrue(bad_res["ok"])
+        self.assertAlmostEqual(bad_res["reduction_ratio"], 3.3333, places=3)
+        bad_geo = aud.verify_planetary_kinematics_960_frames(
+            z_sun=12, z_planet=20, z_ring=60, n_frames=960, n_planets=3
+        )
+        self.assertFalse(bad_geo["ok"])
+        self.assertIn("center_distance_mismatch", " | ".join(bad_geo["issues"]))
+
 
 if __name__ == "__main__":
     unittest.main()

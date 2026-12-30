@@ -8,11 +8,11 @@ mechanically_connected=True, connected_component_count=1, zero floating parts):
     24-flute knurled Mode/Assist dial, CNC waist wings w/ Ø66 mm hip flanges & M4 clamps,
     38 mm waist belt w/ bolted anchor plates, 2-part Fidlock-style magnetic quick-buckle,
     real 3-bar slotted ladder-locks & folded orange pull-tabs.
-  - ASM-LW200 (L/R): Complete Ø68×26 mm pancake hip QDD actuator — finned Al 7075 housing
+  - ASM-LW200 (L/R): Complete Ø68×32 mm pancake hip QDD actuator — finned Al 7075 housing
     + 6× rear M3 mount SHCS, 12-slot laminated stator + 12 Cu coils, 6802ZZ rotor bearing,
     CNC steel rotor bell & shaft + 14 N52SH magnets (0.6 mm air gap), AS5047P encoder PCB
-    + diametric magnet, m=0.90 6:1 planetary stage (Z_s=18, Z_p=12, Z_r=42 exact),
-    CNC 3-pin planet carrier w/ Ø44 mm output flange, 2-race RU42 crossed-roller bearing,
+    + diametric magnet, m=0.85 exact 6.00:1 planetary stage (Z_s=12, Z_p=24, Z_r=60),
+    CNC 3-pin planet carrier w/ Ø44 mm output flange, 2-race THK RB3510 crossed-roller bearing,
     domed cover + cyan trim + 6× front M3 SHCS.
   - ASM-LW300 (L/R): Bolted CNC hip output arm (+ 6× M3 SHCS), G10/GFRP galvanic sleeve,
     aero-oval CFRP thigh blade, real split clamp collar w/ 2 mm pinch slit + M4 clamp SHCS

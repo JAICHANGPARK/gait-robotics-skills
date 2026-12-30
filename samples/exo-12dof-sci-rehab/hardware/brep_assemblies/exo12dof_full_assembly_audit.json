@@ -1,19 +1,22 @@
 {
-  "schema": "exo12dof_full_assembly_audit_v3",
-  "revision": "Rev 7.1",
+  "schema": "exo12dof_full_assembly_audit_v4",
+  "revision": "Rev 7.2",
   "clean_sheet_redesign": true,
   "leg_centerline_x_mm": 130.0,
+  "hip_yaw_rcm_center_x_mm": 130.0,
+  "hip_yaw_femur_eccentricity_mm": 0.0,
+  "hip_yaw_mechanism": "Concentric Curved-Arc RCM Track + Pinion QDD (0.0 mm femur eccentricity)",
   "cuff_opening_direction": "+Y (forward-open)",
-  "solid_count": 204,
+  "solid_count": 266,
   "invalid_solid_count": 0,
   "invalid_solids": [],
   "connected_component_count": 1,
   "disconnected_components": [],
   "pairwise_brep_audit": true,
-  "solid_intersections_tested": 266,
+  "solid_intersections_tested": 284,
   "colliding_pair_count": 0,
   "colliding_pairs": [],
-  "total_subassemblies": 204,
+  "total_subassemblies": 266,
   "actuated_dof_count": 12,
   "actuated_dofs": [
     "Hip_Abd_L",
@@ -31,6 +34,6 @@
   ],
   "all_12_dofs_present": true,
   "midline_lr_clearance_mm": 27.88,
-  "estimated_cad_mass_kg": 51.648,
-  "step_mb": 9.337
+  "estimated_cad_mass_kg": 43.729,
+  "step_mb": 10.487
 }

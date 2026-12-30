@@ -6,7 +6,7 @@ Runs via:
 
 Produces:
   - titanstride_h48_sim_report.json
-  - demo_titanstride_h48_heavy_gait.gif (side-by-side: Unassisted 150 kg vs TitanStride-H48 Rev 2.0 280/280/170 Nm)
+  - demo_titanstride_h48_heavy_gait.gif (side-by-side: Unassisted 150 kg vs TitanStride-H48 Rev 2.6 180/180/125 Nm)
   - titanstride_h48_regen_bus_trace.png (No Chopper surge vs 2.2R/200W Dual-Chopper clamped <= 57.5 V)
 """
 from __future__ import annotations
@@ -98,12 +98,12 @@ MJCF_XML = """
     </body>
   </worldbody>
   <actuator>
-    <motor name="act_hip_l" joint="hip_l" ctrlrange="-280 280" ctrllimited="true"/>
-    <motor name="act_knee_l" joint="knee_l" ctrlrange="-280 280" ctrllimited="true"/>
-    <motor name="act_ankle_l" joint="ankle_l" ctrlrange="-170 170" ctrllimited="true"/>
-    <motor name="act_hip_r" joint="hip_r" ctrlrange="-280 280" ctrllimited="true"/>
-    <motor name="act_knee_r" joint="knee_r" ctrlrange="-280 280" ctrllimited="true"/>
-    <motor name="act_ankle_r" joint="ankle_r" ctrlrange="-170 170" ctrllimited="true"/>
+    <motor name="act_hip_l" joint="hip_l" ctrlrange="-180 180" ctrllimited="true"/>
+    <motor name="act_knee_l" joint="knee_l" ctrlrange="-180 180" ctrllimited="true"/>
+    <motor name="act_ankle_l" joint="ankle_l" ctrlrange="-125 125" ctrllimited="true"/>
+    <motor name="act_hip_r" joint="hip_r" ctrlrange="-180 180" ctrllimited="true"/>
+    <motor name="act_knee_r" joint="knee_r" ctrlrange="-180 180" ctrllimited="true"/>
+    <motor name="act_ankle_r" joint="ankle_r" ctrlrange="-125 125" ctrllimited="true"/>
   </actuator>
 </mujoco>
 """
@@ -155,7 +155,7 @@ def _run_case(assisted: bool, dur_s: float = 4.0) -> dict:
             data.qfrc_applied[rp_dof] = -1800.0 * data.qpos[rp_id] - 240.0 * data.qvel[rp_id]
             for k in range(6):
                 u = kp[k] * (tgt[k] - data.qpos[j_qpos[k]]) - kd[k] * data.qvel[j_qvel[k]]
-                lim = 170.0 if k in (2, 5) else 280.0
+                lim = 125.0 if k in (2, 5) else 180.0
                 data.ctrl[k] = float(np.clip(u, -lim, lim))
         else:
             # Bare 150 kg fatigued/overloaded case: only 45 Nm max per joint (no exo assist!)
@@ -176,7 +176,7 @@ def _run_case(assisted: bool, dur_s: float = 4.0) -> dict:
             renderer.update_scene(data, camera=cam)
             img = Image.fromarray(renderer.render())
             draw = ImageDraw.Draw(img)
-            lbl = "TitanStride-H48 Rev 2.0 ASSISTED (280/280/170 Nm)" if assisted else "UNASSISTED 150 kg OVERLOAD (45 Nm max)"
+            lbl = "TitanStride-H48 Rev 2.6 ASSISTED (180/180/125 Nm)" if assisted else "UNASSISTED 150 kg OVERLOAD (45 Nm max)"
             col = (5, 150, 105) if assisted else (220, 38, 38)
             draw.rectangle([(8, 8), (472, 34)], fill=(15, 23, 42))
             draw.text((14, 14), f"{lbl} | z={pel_z:.2f}m", fill=col)
@@ -244,9 +244,9 @@ def main() -> int:
         "all_checks_ok": bool(
             res_no["collapsed"]
             and not res_yes["collapsed"]
-            and res_yes["peak_hip_nm"] <= 280.0
-            and res_yes["peak_knee_nm"] <= 280.0
-            and res_yes["peak_ankle_nm"] <= 170.0
+            and res_yes["peak_hip_nm"] <= 180.0
+            and res_yes["peak_knee_nm"] <= 180.0
+            and res_yes["peak_ankle_nm"] <= 125.0
             and yes_tr["within_abs_max"]
         ),
     }

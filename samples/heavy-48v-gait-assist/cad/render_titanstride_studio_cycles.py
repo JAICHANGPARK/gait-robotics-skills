@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Blender 5.3.1 Cycles (Intel Embree CPU) PBR Studio Showcase & GLB Exporter
-for TitanStride-H48 Rev 2.5 (coaxial 120 kg human-leg fit + forward-open cuffs
+for TitanStride-H48 Rev 2.6 (coaxial 120 kg human-leg fit + forward-open cuffs
 + shrouded twin IP68 PWM fan-cooled 200 W regen heatsink).
 
 Stage 1 (build123d env): export smooth grouped STL meshes from real

@@ -531,8 +531,8 @@
   {
     "name": "TS_201_Hip_QDD_O126_L",
     "material": "Al7075+PMSM_28to1",
-    "volume_mm3": 660340.0,
-    "mass_kg": 2.0801,
+    "volume_mm3": 368913.2,
+    "mass_kg": 0.7563,
     "bbox_min": [
       -63.0,
       252.0,
@@ -616,6 +616,52 @@
       12.0,
       20.0,
       8.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipGrd_M4_L_25",
+    "material": "Steel_12.9",
+    "volume_mm3": 74.3,
+    "mass_kg": 0.0006,
+    "bbox_min": [
+      -0.1,
+      249.4,
+      995.0
+    ],
+    "bbox_max": [
+      5.1,
+      254.6,
+      998.5
+    ],
+    "dims_mm": [
+      5.2,
+      5.2,
+      3.5
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipGrd_M4_L_95",
+    "material": "Steel_12.9",
+    "volume_mm3": 74.3,
+    "mass_kg": 0.0006,
+    "bbox_min": [
+      6.9,
+      249.4,
+      995.0
+    ],
+    "bbox_max": [
+      12.1,
+      254.6,
+      998.5
+    ],
+    "dims_mm": [
+      5.2,
+      5.2,
+      3.5
     ],
     "is_valid": true,
     "printable_3dp": false
@@ -876,8 +922,8 @@
   {
     "name": "TS_301_ThighFrame_L",
     "material": "Al7075-T6",
-    "volume_mm3": 1257498.7,
-    "mass_kg": 3.5336,
+    "volume_mm3": 1189488.9,
+    "mass_kg": 3.3425,
     "bbox_min": [
       -63.0,
       324.0,
@@ -892,6 +938,466 @@
       126.0,
       36.0,
       531.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipOut_L_M6_Geomet_1",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      23.2,
+      360.0,
+      914.2
+    ],
+    "bbox_max": [
+      34.8,
+      365.5,
+      925.8
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipOut_L_M6_Geomet_2",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      14.71,
+      360.0,
+      934.71
+    ],
+    "bbox_max": [
+      26.31,
+      365.5,
+      946.31
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipOut_L_M6_Geomet_3",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -5.8,
+      360.0,
+      943.2
+    ],
+    "bbox_max": [
+      5.8,
+      365.5,
+      954.8
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipOut_L_M6_Geomet_4",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -26.31,
+      360.0,
+      934.71
+    ],
+    "bbox_max": [
+      -14.71,
+      365.5,
+      946.31
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipOut_L_M6_Geomet_5",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -34.8,
+      360.0,
+      914.2
+    ],
+    "bbox_max": [
+      -23.2,
+      365.5,
+      925.8
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipOut_L_M6_Geomet_6",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -26.31,
+      360.0,
+      893.69
+    ],
+    "bbox_max": [
+      -14.71,
+      365.5,
+      905.29
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipOut_L_M6_Geomet_7",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -5.8,
+      360.0,
+      885.2
+    ],
+    "bbox_max": [
+      5.8,
+      365.5,
+      896.8
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipOut_L_M6_Geomet_8",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      14.71,
+      360.0,
+      893.69
+    ],
+    "bbox_max": [
+      26.31,
+      365.5,
+      905.29
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipOut_L_Dowel_m6_1",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 108.0,
+    "mass_kg": 0.0008,
+    "bbox_min": [
+      24.29,
+      360.0,
+      928.6
+    ],
+    "bbox_max": [
+      29.29,
+      365.5,
+      933.6
+    ],
+    "dims_mm": [
+      5.0,
+      5.5,
+      5.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipOut_L_Dowel_m6_2",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 108.0,
+    "mass_kg": 0.0008,
+    "bbox_min": [
+      -29.29,
+      360.0,
+      906.4
+    ],
+    "bbox_max": [
+      -24.29,
+      365.5,
+      911.4
+    ],
+    "dims_mm": [
+      5.0,
+      5.5,
+      5.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeOut_L_M6_Geomet_1",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      47.2,
+      360.0,
+      494.2
+    ],
+    "bbox_max": [
+      58.8,
+      365.5,
+      505.8
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeOut_L_M6_Geomet_2",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      31.68,
+      360.0,
+      531.68
+    ],
+    "bbox_max": [
+      43.28,
+      365.5,
+      543.28
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeOut_L_M6_Geomet_3",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -5.8,
+      360.0,
+      547.2
+    ],
+    "bbox_max": [
+      5.8,
+      365.5,
+      558.8
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeOut_L_M6_Geomet_4",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -43.28,
+      360.0,
+      531.68
+    ],
+    "bbox_max": [
+      -31.68,
+      365.5,
+      543.28
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeOut_L_M6_Geomet_5",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -58.8,
+      360.0,
+      494.2
+    ],
+    "bbox_max": [
+      -47.2,
+      365.5,
+      505.8
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeOut_L_M6_Geomet_6",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -43.28,
+      360.0,
+      456.72
+    ],
+    "bbox_max": [
+      -31.68,
+      365.5,
+      468.32
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeOut_L_M6_Geomet_7",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -5.8,
+      360.0,
+      441.2
+    ],
+    "bbox_max": [
+      5.8,
+      365.5,
+      452.8
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeOut_L_M6_Geomet_8",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      31.68,
+      360.0,
+      456.72
+    ],
+    "bbox_max": [
+      43.28,
+      365.5,
+      468.32
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeOut_L_Dowel_m6_1",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 108.0,
+    "mass_kg": 0.0008,
+    "bbox_min": [
+      46.47,
+      360.0,
+      517.78
+    ],
+    "bbox_max": [
+      51.47,
+      365.5,
+      522.78
+    ],
+    "dims_mm": [
+      5.0,
+      5.5,
+      5.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeOut_L_Dowel_m6_2",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 108.0,
+    "mass_kg": 0.0008,
+    "bbox_min": [
+      -51.47,
+      360.0,
+      477.22
+    ],
+    "bbox_max": [
+      -46.47,
+      365.5,
+      482.22
+    ],
+    "dims_mm": [
+      5.0,
+      5.5,
+      5.0
     ],
     "is_valid": true,
     "printable_3dp": false
@@ -1014,8 +1520,8 @@
   {
     "name": "TS_202_Knee_QDD_O126_L",
     "material": "Al7075+PMSM_28to1",
-    "volume_mm3": 594892.3,
-    "mass_kg": 1.8739,
+    "volume_mm3": 347179.4,
+    "mass_kg": 0.7117,
     "bbox_min": [
       -63.0,
       270.0,
@@ -1099,6 +1605,52 @@
       20.0,
       10.0,
       7.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeGrd_M4_L_5",
+    "material": "Steel_12.9",
+    "volume_mm3": 112.6,
+    "mass_kg": 0.0009,
+    "bbox_min": [
+      -8.2,
+      315.8,
+      576.0
+    ],
+    "bbox_max": [
+      -1.8,
+      322.2,
+      579.5
+    ],
+    "dims_mm": [
+      6.4,
+      6.4,
+      3.5
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeGrd_M4_L_15",
+    "material": "Steel_12.9",
+    "volume_mm3": 112.6,
+    "mass_kg": 0.0009,
+    "bbox_min": [
+      1.8,
+      315.8,
+      576.0
+    ],
+    "bbox_max": [
+      8.2,
+      322.2,
+      579.5
+    ],
+    "dims_mm": [
+      6.4,
+      6.4,
+      3.5
     ],
     "is_valid": true,
     "printable_3dp": false
@@ -1359,8 +1911,8 @@
   {
     "name": "TS_401_ShankFrame_L",
     "material": "Al7075-T6",
-    "volume_mm3": 909261.0,
-    "mass_kg": 2.555,
+    "volume_mm3": 862243.9,
+    "mass_kg": 2.4229,
     "bbox_min": [
       -54.0,
       228.0,
@@ -1375,6 +1927,236 @@
       108.0,
       30.0,
       502.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleIn_L_M6_Geomet_1",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      38.07,
+      223.0,
+      95.07
+    ],
+    "bbox_max": [
+      47.93,
+      228.0,
+      104.93
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleIn_L_M6_Geomet_2",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      25.48,
+      223.0,
+      125.48
+    ],
+    "bbox_max": [
+      35.34,
+      228.0,
+      135.34
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleIn_L_M6_Geomet_3",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      -4.93,
+      223.0,
+      138.07
+    ],
+    "bbox_max": [
+      4.93,
+      228.0,
+      147.93
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleIn_L_M6_Geomet_4",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      -35.34,
+      223.0,
+      125.48
+    ],
+    "bbox_max": [
+      -25.48,
+      228.0,
+      135.34
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleIn_L_M6_Geomet_5",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      -47.93,
+      223.0,
+      95.07
+    ],
+    "bbox_max": [
+      -38.07,
+      228.0,
+      104.93
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleIn_L_M6_Geomet_6",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      -35.34,
+      223.0,
+      64.66
+    ],
+    "bbox_max": [
+      -25.48,
+      228.0,
+      74.52
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleIn_L_M6_Geomet_7",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      -4.93,
+      223.0,
+      52.07
+    ],
+    "bbox_max": [
+      4.93,
+      228.0,
+      61.93
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleIn_L_M6_Geomet_8",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      25.48,
+      223.0,
+      64.66
+    ],
+    "bbox_max": [
+      35.34,
+      228.0,
+      74.52
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleIn_L_Dowel_m6_1",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 62.8,
+    "mass_kg": 0.0005,
+    "bbox_min": [
+      37.73,
+      223.0,
+      114.46
+    ],
+    "bbox_max": [
+      41.73,
+      228.0,
+      118.46
+    ],
+    "dims_mm": [
+      4.0,
+      5.0,
+      4.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleIn_L_Dowel_m6_2",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 62.8,
+    "mass_kg": 0.0005,
+    "bbox_min": [
+      -41.73,
+      223.0,
+      81.54
+    ],
+    "bbox_max": [
+      -37.73,
+      228.0,
+      85.54
+    ],
+    "dims_mm": [
+      4.0,
+      5.0,
+      4.0
     ],
     "is_valid": true,
     "printable_3dp": false
@@ -1497,8 +2279,8 @@
   {
     "name": "TS_203_Ankle_QDD_O104_L",
     "material": "Al7075+PMSM_24to1",
-    "volume_mm3": 358916.5,
-    "mass_kg": 1.1306,
+    "volume_mm3": 234037.4,
+    "mass_kg": 0.4798,
     "bbox_min": [
       -52.0,
       258.0,
@@ -1817,10 +2599,240 @@
     "printable_3dp": false
   },
   {
+    "name": "FST_AnkleOut_L_M6_Geomet_1",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      19.07,
+      340.0,
+      95.07
+    ],
+    "bbox_max": [
+      28.93,
+      345.0,
+      104.93
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleOut_L_M6_Geomet_2",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      12.04,
+      340.0,
+      112.04
+    ],
+    "bbox_max": [
+      21.9,
+      345.0,
+      121.9
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleOut_L_M6_Geomet_3",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      -4.93,
+      340.0,
+      119.07
+    ],
+    "bbox_max": [
+      4.93,
+      345.0,
+      128.93
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleOut_L_M6_Geomet_4",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      -21.9,
+      340.0,
+      112.04
+    ],
+    "bbox_max": [
+      -12.04,
+      345.0,
+      121.9
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleOut_L_M6_Geomet_5",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      -28.93,
+      340.0,
+      95.07
+    ],
+    "bbox_max": [
+      -19.07,
+      345.0,
+      104.93
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleOut_L_M6_Geomet_6",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      -21.9,
+      340.0,
+      78.1
+    ],
+    "bbox_max": [
+      -12.04,
+      345.0,
+      87.96
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleOut_L_M6_Geomet_7",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      -4.93,
+      340.0,
+      71.07
+    ],
+    "bbox_max": [
+      4.93,
+      345.0,
+      80.93
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleOut_L_M6_Geomet_8",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      12.04,
+      340.0,
+      78.1
+    ],
+    "bbox_max": [
+      21.9,
+      345.0,
+      87.96
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleOut_L_Dowel_m6_1",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 62.8,
+    "mass_kg": 0.0005,
+    "bbox_min": [
+      20.17,
+      340.0,
+      107.18
+    ],
+    "bbox_max": [
+      24.17,
+      345.0,
+      111.18
+    ],
+    "dims_mm": [
+      4.0,
+      5.0,
+      4.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleOut_L_Dowel_m6_2",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 62.8,
+    "mass_kg": 0.0005,
+    "bbox_min": [
+      -24.17,
+      340.0,
+      88.82
+    ],
+    "bbox_max": [
+      -20.17,
+      345.0,
+      92.82
+    ],
+    "dims_mm": [
+      4.0,
+      5.0,
+      4.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
     "name": "TS_502_FootPlate_L",
     "material": "Al7075-T6_LoadPlate",
-    "volume_mm3": 1307602.3,
-    "mass_kg": 3.6744,
+    "volume_mm3": 897412.4,
+    "mass_kg": 2.5217,
     "bbox_min": [
       -74.0,
       78.0,
@@ -1911,8 +2923,8 @@
   {
     "name": "TS_201_Hip_QDD_O126_R",
     "material": "Al7075+PMSM_28to1",
-    "volume_mm3": 660340.0,
-    "mass_kg": 2.0801,
+    "volume_mm3": 368913.2,
+    "mass_kg": 0.7563,
     "bbox_min": [
       -63.0,
       -312.0,
@@ -1996,6 +3008,52 @@
       12.0,
       20.0,
       8.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipGrd_M4_R_25",
+    "material": "Steel_12.9",
+    "volume_mm3": 74.3,
+    "mass_kg": 0.0006,
+    "bbox_min": [
+      -0.1,
+      -254.6,
+      995.0
+    ],
+    "bbox_max": [
+      5.1,
+      -249.4,
+      998.5
+    ],
+    "dims_mm": [
+      5.2,
+      5.2,
+      3.5
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipGrd_M4_R_95",
+    "material": "Steel_12.9",
+    "volume_mm3": 74.3,
+    "mass_kg": 0.0006,
+    "bbox_min": [
+      6.9,
+      -254.6,
+      995.0
+    ],
+    "bbox_max": [
+      12.1,
+      -249.4,
+      998.5
+    ],
+    "dims_mm": [
+      5.2,
+      5.2,
+      3.5
     ],
     "is_valid": true,
     "printable_3dp": false
@@ -2256,8 +3314,8 @@
   {
     "name": "TS_301_ThighFrame_R",
     "material": "Al7075-T6",
-    "volume_mm3": 1257498.7,
-    "mass_kg": 3.5336,
+    "volume_mm3": 1189488.9,
+    "mass_kg": 3.3425,
     "bbox_min": [
       -63.0,
       -360.0,
@@ -2272,6 +3330,466 @@
       126.0,
       36.0,
       531.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipOut_R_M6_Geomet_1",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      23.2,
+      -365.5,
+      914.2
+    ],
+    "bbox_max": [
+      34.8,
+      -360.0,
+      925.8
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipOut_R_M6_Geomet_2",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      14.71,
+      -365.5,
+      934.71
+    ],
+    "bbox_max": [
+      26.31,
+      -360.0,
+      946.31
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipOut_R_M6_Geomet_3",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -5.8,
+      -365.5,
+      943.2
+    ],
+    "bbox_max": [
+      5.8,
+      -360.0,
+      954.8
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipOut_R_M6_Geomet_4",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -26.31,
+      -365.5,
+      934.71
+    ],
+    "bbox_max": [
+      -14.71,
+      -360.0,
+      946.31
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipOut_R_M6_Geomet_5",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -34.8,
+      -365.5,
+      914.2
+    ],
+    "bbox_max": [
+      -23.2,
+      -360.0,
+      925.8
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipOut_R_M6_Geomet_6",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -26.31,
+      -365.5,
+      893.69
+    ],
+    "bbox_max": [
+      -14.71,
+      -360.0,
+      905.29
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipOut_R_M6_Geomet_7",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -5.8,
+      -365.5,
+      885.2
+    ],
+    "bbox_max": [
+      5.8,
+      -360.0,
+      896.8
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipOut_R_M6_Geomet_8",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      14.71,
+      -365.5,
+      893.69
+    ],
+    "bbox_max": [
+      26.31,
+      -360.0,
+      905.29
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipOut_R_Dowel_m6_1",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 108.0,
+    "mass_kg": 0.0008,
+    "bbox_min": [
+      24.29,
+      -365.5,
+      928.6
+    ],
+    "bbox_max": [
+      29.29,
+      -360.0,
+      933.6
+    ],
+    "dims_mm": [
+      5.0,
+      5.5,
+      5.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_HipOut_R_Dowel_m6_2",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 108.0,
+    "mass_kg": 0.0008,
+    "bbox_min": [
+      -29.29,
+      -365.5,
+      906.4
+    ],
+    "bbox_max": [
+      -24.29,
+      -360.0,
+      911.4
+    ],
+    "dims_mm": [
+      5.0,
+      5.5,
+      5.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeOut_R_M6_Geomet_1",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      47.2,
+      -365.5,
+      494.2
+    ],
+    "bbox_max": [
+      58.8,
+      -360.0,
+      505.8
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeOut_R_M6_Geomet_2",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      31.68,
+      -365.5,
+      531.68
+    ],
+    "bbox_max": [
+      43.28,
+      -360.0,
+      543.28
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeOut_R_M6_Geomet_3",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -5.8,
+      -365.5,
+      547.2
+    ],
+    "bbox_max": [
+      5.8,
+      -360.0,
+      558.8
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeOut_R_M6_Geomet_4",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -43.28,
+      -365.5,
+      531.68
+    ],
+    "bbox_max": [
+      -31.68,
+      -360.0,
+      543.28
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeOut_R_M6_Geomet_5",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -58.8,
+      -365.5,
+      494.2
+    ],
+    "bbox_max": [
+      -47.2,
+      -360.0,
+      505.8
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeOut_R_M6_Geomet_6",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -43.28,
+      -365.5,
+      456.72
+    ],
+    "bbox_max": [
+      -31.68,
+      -360.0,
+      468.32
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeOut_R_M6_Geomet_7",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      -5.8,
+      -365.5,
+      441.2
+    ],
+    "bbox_max": [
+      5.8,
+      -360.0,
+      452.8
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeOut_R_M6_Geomet_8",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 400.2,
+    "mass_kg": 0.0031,
+    "bbox_min": [
+      31.68,
+      -365.5,
+      456.72
+    ],
+    "bbox_max": [
+      43.28,
+      -360.0,
+      468.32
+    ],
+    "dims_mm": [
+      11.6,
+      5.5,
+      11.6
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeOut_R_Dowel_m6_1",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 108.0,
+    "mass_kg": 0.0008,
+    "bbox_min": [
+      46.47,
+      -365.5,
+      517.78
+    ],
+    "bbox_max": [
+      51.47,
+      -360.0,
+      522.78
+    ],
+    "dims_mm": [
+      5.0,
+      5.5,
+      5.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeOut_R_Dowel_m6_2",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 108.0,
+    "mass_kg": 0.0008,
+    "bbox_min": [
+      -51.47,
+      -365.5,
+      477.22
+    ],
+    "bbox_max": [
+      -46.47,
+      -360.0,
+      482.22
+    ],
+    "dims_mm": [
+      5.0,
+      5.5,
+      5.0
     ],
     "is_valid": true,
     "printable_3dp": false
@@ -2394,8 +3912,8 @@
   {
     "name": "TS_202_Knee_QDD_O126_R",
     "material": "Al7075+PMSM_28to1",
-    "volume_mm3": 594892.3,
-    "mass_kg": 1.8739,
+    "volume_mm3": 347179.4,
+    "mass_kg": 0.7117,
     "bbox_min": [
       -63.0,
       -324.0,
@@ -2479,6 +3997,52 @@
       20.0,
       10.0,
       7.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeGrd_M4_R_5",
+    "material": "Steel_12.9",
+    "volume_mm3": 112.6,
+    "mass_kg": 0.0009,
+    "bbox_min": [
+      -8.2,
+      -322.2,
+      576.0
+    ],
+    "bbox_max": [
+      -1.8,
+      -315.8,
+      579.5
+    ],
+    "dims_mm": [
+      6.4,
+      6.4,
+      3.5
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_KneeGrd_M4_R_15",
+    "material": "Steel_12.9",
+    "volume_mm3": 112.6,
+    "mass_kg": 0.0009,
+    "bbox_min": [
+      1.8,
+      -322.2,
+      576.0
+    ],
+    "bbox_max": [
+      8.2,
+      -315.8,
+      579.5
+    ],
+    "dims_mm": [
+      6.4,
+      6.4,
+      3.5
     ],
     "is_valid": true,
     "printable_3dp": false
@@ -2739,8 +4303,8 @@
   {
     "name": "TS_401_ShankFrame_R",
     "material": "Al7075-T6",
-    "volume_mm3": 909261.0,
-    "mass_kg": 2.555,
+    "volume_mm3": 862243.9,
+    "mass_kg": 2.4229,
     "bbox_min": [
       -54.0,
       -258.0,
@@ -2755,6 +4319,236 @@
       108.0,
       30.0,
       502.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleIn_R_M6_Geomet_1",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      38.07,
+      -228.0,
+      95.07
+    ],
+    "bbox_max": [
+      47.93,
+      -223.0,
+      104.93
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleIn_R_M6_Geomet_2",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      25.48,
+      -228.0,
+      125.48
+    ],
+    "bbox_max": [
+      35.34,
+      -223.0,
+      135.34
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleIn_R_M6_Geomet_3",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      -4.93,
+      -228.0,
+      138.07
+    ],
+    "bbox_max": [
+      4.93,
+      -223.0,
+      147.93
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleIn_R_M6_Geomet_4",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      -35.34,
+      -228.0,
+      125.48
+    ],
+    "bbox_max": [
+      -25.48,
+      -223.0,
+      135.34
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleIn_R_M6_Geomet_5",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      -47.93,
+      -228.0,
+      95.07
+    ],
+    "bbox_max": [
+      -38.07,
+      -223.0,
+      104.93
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleIn_R_M6_Geomet_6",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      -35.34,
+      -228.0,
+      64.66
+    ],
+    "bbox_max": [
+      -25.48,
+      -223.0,
+      74.52
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleIn_R_M6_Geomet_7",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      -4.93,
+      -228.0,
+      52.07
+    ],
+    "bbox_max": [
+      4.93,
+      -223.0,
+      61.93
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleIn_R_M6_Geomet_8",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      25.48,
+      -228.0,
+      64.66
+    ],
+    "bbox_max": [
+      35.34,
+      -223.0,
+      74.52
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleIn_R_Dowel_m6_1",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 62.8,
+    "mass_kg": 0.0005,
+    "bbox_min": [
+      37.73,
+      -228.0,
+      114.46
+    ],
+    "bbox_max": [
+      41.73,
+      -223.0,
+      118.46
+    ],
+    "dims_mm": [
+      4.0,
+      5.0,
+      4.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleIn_R_Dowel_m6_2",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 62.8,
+    "mass_kg": 0.0005,
+    "bbox_min": [
+      -41.73,
+      -228.0,
+      81.54
+    ],
+    "bbox_max": [
+      -37.73,
+      -223.0,
+      85.54
+    ],
+    "dims_mm": [
+      4.0,
+      5.0,
+      4.0
     ],
     "is_valid": true,
     "printable_3dp": false
@@ -2877,8 +4671,8 @@
   {
     "name": "TS_203_Ankle_QDD_O104_R",
     "material": "Al7075+PMSM_24to1",
-    "volume_mm3": 358916.5,
-    "mass_kg": 1.1306,
+    "volume_mm3": 234037.4,
+    "mass_kg": 0.4798,
     "bbox_min": [
       -52.0,
       -306.0,
@@ -3197,10 +4991,240 @@
     "printable_3dp": false
   },
   {
+    "name": "FST_AnkleOut_R_M6_Geomet_1",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      19.07,
+      -345.0,
+      95.07
+    ],
+    "bbox_max": [
+      28.93,
+      -340.0,
+      104.93
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleOut_R_M6_Geomet_2",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      12.04,
+      -345.0,
+      112.04
+    ],
+    "bbox_max": [
+      21.9,
+      -340.0,
+      121.9
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleOut_R_M6_Geomet_3",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      -4.93,
+      -345.0,
+      119.07
+    ],
+    "bbox_max": [
+      4.93,
+      -340.0,
+      128.93
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleOut_R_M6_Geomet_4",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      -21.9,
+      -345.0,
+      112.04
+    ],
+    "bbox_max": [
+      -12.04,
+      -340.0,
+      121.9
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleOut_R_M6_Geomet_5",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      -28.93,
+      -345.0,
+      95.07
+    ],
+    "bbox_max": [
+      -19.07,
+      -340.0,
+      104.93
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleOut_R_M6_Geomet_6",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      -21.9,
+      -345.0,
+      78.1
+    ],
+    "bbox_max": [
+      -12.04,
+      -340.0,
+      87.96
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleOut_R_M6_Geomet_7",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      -4.93,
+      -345.0,
+      71.07
+    ],
+    "bbox_max": [
+      4.93,
+      -340.0,
+      80.93
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleOut_R_M6_Geomet_8",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 264.8,
+    "mass_kg": 0.0021,
+    "bbox_min": [
+      12.04,
+      -345.0,
+      78.1
+    ],
+    "bbox_max": [
+      21.9,
+      -340.0,
+      87.96
+    ],
+    "dims_mm": [
+      9.86,
+      5.0,
+      9.86
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleOut_R_Dowel_m6_1",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 62.8,
+    "mass_kg": 0.0005,
+    "bbox_min": [
+      20.17,
+      -345.0,
+      107.18
+    ],
+    "bbox_max": [
+      24.17,
+      -340.0,
+      111.18
+    ],
+    "dims_mm": [
+      4.0,
+      5.0,
+      4.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_AnkleOut_R_Dowel_m6_2",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 62.8,
+    "mass_kg": 0.0005,
+    "bbox_min": [
+      -24.17,
+      -345.0,
+      88.82
+    ],
+    "bbox_max": [
+      -20.17,
+      -340.0,
+      92.82
+    ],
+    "dims_mm": [
+      4.0,
+      5.0,
+      4.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
     "name": "TS_502_FootPlate_R",
     "material": "Al7075-T6_LoadPlate",
-    "volume_mm3": 1307602.3,
-    "mass_kg": 3.6744,
+    "volume_mm3": 897412.4,
+    "mass_kg": 2.5217,
     "bbox_min": [
       -74.0,
       -340.0,

@@ -25,7 +25,7 @@
         "issues": [],
         "measured_dist_mm": 0.5,
         "interference_mm3": 0.0,
-        "bearing_element": "6806-2RS Deep-Groove Ball Bearing"
+        "bearing_element": "6802ZZ Deep-Groove Rotor Bearing"
       },
       {
         "a": "LW_201_QDD_Finned_Housing_R",
@@ -84,16 +84,21 @@
       }
     ]
   },
-  "wolfrom_960frame_proof": {
+  "planetary_960frame_proof": {
     "ok": true,
     "frames_verified": 960,
     "sympy_cross_checked": true,
-    "carrier_ratio_exact": "3/13",
-    "output_over_input_exact": "3/133",
-    "reduction_ratio": 44.3333,
+    "teeth": {
+      "z_sun": 12,
+      "z_planet": 24,
+      "z_ring": 60,
+      "n_planets": 3
+    },
+    "output_over_input_exact": "1/6",
+    "reduction_ratio": 6.0,
     "output_direction": "same",
-    "omega_out_at_input": 0.225564,
-    "max_velocity_error_rad_s": 5.684e-14,
+    "omega_out_at_input": 1.666667,
+    "max_velocity_error_rad_s": 2.842e-14,
     "issues": []
   }
 }

@@ -779,9 +779,9 @@ def build_joint_ring_6l():
         kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", f"R_G{tag}", "10R", rx, CY + 28.4, rot_deg=0.0, pad_nets={"1": f"G{tag}_D", "2": f"G_{tag}"})
         kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", f"R_GS{tag}", "10k", rx, CY + 30.2, rot_deg=0.0, pad_nets={"1": f"G_{tag}", "2": gs_ret[tag]})
 
-    # Rev 4.4: Outward 3-Phase Motor Stator Output Terminal (upgrade spec to 45A lug/busbar; MKDS-3 footprint retained pending mech envelope)
+    # Honest Phoenix Contact MKDS 3/3-5.08 rating: 24 A continuous / 35 A peak (400 V)
     kb.place_fp(board, nm, "TerminalBlock_Phoenix.pretty", "TerminalBlock_Phoenix_MKDS-3-3-5.08_1x03_P5.08mm_Horizontal",
-                "J_PHASE_UVW", "MOTOR_UVW_45A", CX - 5.08, CY + 39.0, rot_deg=0.0, pad_nets={"1": "PH_A", "2": "PH_B", "3": "PH_C"})
+                "J_PHASE_UVW", "MOTOR_UVW_24A", CX - 5.08, CY + 39.0, rot_deg=0.0, pad_nets={"1": "PH_A", "2": "PH_B", "3": "PH_C"})
 
     # 3x 1mOhm shunts + 6x 100R + 3x 1nF Kelvin filters (clear of J_PHASE_UVW, J_ENC_EXT & H1/H2!)
     for idx, (ph, sx, sy) in enumerate([("A", CX - 33.0, CY + 11.5), ("B", CX - 20.5, CY + 33.2), ("C", CX + 20.5, CY + 33.2)]):
@@ -835,14 +835,17 @@ def build_joint_ring_6l():
         "1": "ENC_CLK", "2": "GND", "3": "ENC_MISO", "4": "ENC_MOSI", "5": "3V3_DIG", "6": "ENC_EXT_CS",
     })
 
-    # West: Outward 48V input terminal (upgrade spec to 45A lug/busbar) + F_48V (45A) + TVS + 2x 100uF/80V polymer bulk + 4x 10uF/100V + 2x 100nF/100V
+    # West: Outward 48V input terminal (Phoenix MKDS 3/2-5.08: 24 A cont / 35 A pk) + F_48V (40A 72VDC Littelfuse 0456040.DR) + TVS + 4x 100uF/100V double-sided bulk + 4x 10uF/100V + 2x 100nF/100V
     kb.place_fp(board, nm, "TerminalBlock_Phoenix.pretty", "TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal",
-                "J_PWR_48V", "48V_IN_45A", CX - 40.0, CY - 0.5, rot_deg=-90.0, pad_nets={"1": "V48_RAW", "2": "GND"})
+                "J_PWR_48V", "48V_IN_24A", CX - 40.0, CY - 0.5, rot_deg=-90.0, pad_nets={"1": "V48_RAW", "2": "GND"})
     kb.place_fp(board, nm, "Fuse.pretty", "Fuse_Littelfuse-NANO2-451_453", "F_48V", "40A_72VDC_0456", CX - 30.5, CY - 11.5, rot_deg=90.0, pad_nets={"1": "V48_RAW", "2": "V48_BUS"})
     kb.place_fp(board, nm, "Diode_SMD.pretty", "D_SMC", "D_TVS48", "SMDJ58CA", CX - 29.2, CY - 0.5, rot_deg=90.0, pad_nets={"1": "V48_BUS", "2": "GND"})
-    # Rev 6.7: 2x 47uF/100V low-ESR hybrid polymer bulk caps (full 100V coordination w/ SMDJ58CA & ISC036N10NM6!)
-    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "CP_Elec_6.3x9.9", "C_48_BULK1", "47uF_100V", 10.0, 32.0, rot_deg=90.0, pad_nets={"1": "V48_BUS", "2": "GND"})
-    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "CP_Elec_6.3x9.9", "C_48_BULK2", "47uF_100V", 13.0, 67.0, rot_deg=0.0, pad_nets={"1": "V48_BUS", "2": "GND"})
+    # Rev 7.2: 4x 100uF/100V low-ESR hybrid polymer bulk caps (2x F.Cu + 2x B.Cu = 400 uF + 40 uF MLCC = 440 uF total!)
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "CP_Elec_8x10.5", "C_48_BULK1", "100uF_100V", 10.0, 32.0, rot_deg=90.0, pad_nets={"1": "V48_BUS", "2": "GND"})
+    kb.place_fp(board, nm, "Capacitor_SMD.pretty", "CP_Elec_8x10.5", "C_48_BULK2", "100uF_100V", 13.0, 67.0, rot_deg=0.0, pad_nets={"1": "V48_BUS", "2": "GND"})
+    for _bref, _bx, _by, _brot in (("C_48_BULK3", 10.0, 32.0, 90.0), ("C_48_BULK4", 13.0, 67.0, 0.0)):
+        _bfp = kb.place_fp(board, nm, "Capacitor_SMD.pretty", "CP_Elec_8x10.5", _bref, "100uF_100V", _bx, _by, rot_deg=_brot, pad_nets={"1": "V48_BUS", "2": "GND"})
+        _bfp.Flip(_bfp.GetPosition(), False)
     for idx, (cx_, cy_) in enumerate([(CX - 23.0, CY - 10.0), (CX - 23.0, CY - 4.0), (CX - 23.0, CY + 2.0), (CX - 23.0, CY + 8.0)], 1):
         kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_1206_3216Metric", f"C_48_{idx}", "10uF_100V", cx_, cy_, pad_nets={"1": "V48_BUS", "2": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_0603_1608Metric", "C_48_HF1", "100nF_100V", CX - 26.8, CY - 12.2, rot_deg=90.0, pad_nets={"1": "V48_BUS", "2": "GND"})

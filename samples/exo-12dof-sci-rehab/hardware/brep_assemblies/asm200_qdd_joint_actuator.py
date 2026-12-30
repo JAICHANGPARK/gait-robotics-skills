@@ -1,15 +1,15 @@
 """ASM-200A Hollow-Shaft QDD Joint Actuator — Real Multi-Part Build123d B-Rep Assembly.
 
 Dimensions & topology match master_assembly_ebom.json (ASM-200A):
-  - Finned CNC Al 7075-T651 housing (OD 94 mm, 24 cooling fins, bore Ø26 mm)
+  - Finned CNC Al 7075-T651 housing (Ø120 mm fin class, 24 cooling fins, bore Ø26 mm)
   - 2x Ti-6Al-4V IEC 80601-2-78 mechanical ROM hard-stop pins
-  - Internal Ring Gear Z_r=48 (m=1.2), Sun Gear Z_s=12, 3x Planet Gears Z_p=18 (exact meshing!)
+  - 2-Stage Compound Planetary (Wolfrom) 23.00:1 exact (m=0.85: S1 Z_s=36, 3x Z_p1=18, Z_r1=72; S2 3x Z_p2=15, Z_r2=69)
   - Hardened carrier pins, machined 3-arm carrier plate, sculpted output flange (PCD 52 mm)
-  - 6x M5 ISO 4762 SHCS output bolts + 2x Ø4 ISO 2338 dowel pins
-  - RB9016 Crossed Roller Bearing (outer/inner rings + 16 alternating ±45° rollers + retainer + 8x M4)
+  - 6x M6 ISO 4762 SHCS output bolts + 2x Ø4 ISO 2338 dowel pins
+  - RB8016 Crossed Roller Bearing (outer/inner rings + 16 alternating ±45° rollers + retainer + 8x M4)
   - 18-slot laminated stator core + copper coils + hollow Halbach rotor bell + 6806-2RS bearing
-  - 24V holding brake stator + slotted friction disc
-  - Annular JointRing-6L PCB (Ø84/Ø28) + SMD IC/MOSFET/cap blocks + 4x M2.5 standoffs
+  - 48V holding brake stator + slotted friction disc + manual release cam (QDD-225B)
+  - Annular JointRing-6L PCB (Ø94/Ø26) + SMD IC/MOSFET/cap blocks + 4x M3 standoffs
   - Slim sculpted UL 94 V-0 PC/ABS medical-white shroud + cyan anodized bezel + EPDM O-ring + 6x M3 CSK
 """
 
@@ -116,15 +116,13 @@ def make_shcs(r_head, h_head, r_shank, h_shank, z_seat, x, y, direction=1):
 #   Let's build bottom=rear electronics (Z=0) -> top=output flange (Z=47)
 #   0.0..5.2   : Rear PC/ABS Shroud Shell (dome lip to Z=13.5, O-ring @ Z=12.5)
 #   6.5..10.5  : M2.5 Standoffs (Z=6.5..10.5)
-#   10.5..12.1 : JointRing-6L Annular PCB (Ø84/Ø28)
+#   10.5..12.1 : JointRing-6L Annular PCB (Ø94/Ø26)
 #   12.1..14.5 : Stator Back Mount Plate / Thermal Bridge (Al 7075)
-#   12.5..39.0 : Finned Main Al 7075 Stator Housing (OD 94 mm, 24 fins)
-#     14.5..20.5 : 24V Brake Stator + Slotted Friction Disc
-#     20.5..30.0 : 18-Slot Stator Core + Coils + Rotor Bell + 6806-2RS
-#     30.0..38.0 : Planetary Gear Stage (m=1.2, Zs=12, Zp=18, Zr=48)
-#   38.0..43.0 : RB9016 Crossed Roller Bearing (outer/inner + 16 rollers)
-#   38.0..43.0 : CRB Retainer Ring + 8x M4 SHCS
-#   43.0..47.0 : Sculpted Output Flange (PCD 52) + 6x M5 SHCS + 2x Ø4 Dowels
+#   14.0..50.0 : Finned Main Al 7075 Stator Housing (Ø120 mm fin class, 24 fins)
+#     26.5..32.3 : 48V Holding Brake Stator + Slotted Friction Disc + Manual Release Cam
+#     32.5..41.5 : 18-Slot Stator Core + Coils + 20-Pole Rotor Bell + 6806-2RS
+#     42.0..50.0 : 2-Stage Wolfrom 23.00:1 (m=0.85, S1: 36/18/72, S2: 15/69)
+#   50.0..66.0 : RB8016 Crossed Roller Bearing (outer/inner + 16 rollers) + Retainer + Output Flange
 # ============================================================================
 
 # 1. Finned Main CNC Al 7075 Stator Housing (Ø120 mm fin class! Z=12.0..66.0, 14.5 mm rear bulkhead + RB8016 seat)

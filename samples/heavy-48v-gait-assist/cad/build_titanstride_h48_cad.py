@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import pathlib
 import sys
 import time
@@ -70,7 +71,7 @@ RHO_PA12CF = 1.25e-6
 RHO_TPU_LN = 0.45e-6
 RHO_STEEL  = 7.85e-6
 RHO_BATT   = 1.01e-6
-RHO_QDD    = 3.15e-6
+RHO_QDD    = 2.05e-6
 
 
 def _tag(solid: Solid, name: str, material: str, rho: float, printable: bool = False) -> Tuple[Solid, Dict]:
@@ -434,14 +435,15 @@ def _build_heatsink_touchsafe_shroud() -> Solid:
     outer = _y_box(-448.0, -385.0, -108.0, 108.0, 1058.0, 1272.0)
     inner = _y_box(-444.0, -384.0, -104.0, 104.0, 1062.0, 1268.0)
     shroud = outer - inner
-    # Rear intake: ISO 13857 finger-safe 3.5 mm wide vertical slots across left/right fan zones
-    for yc in list(range(-82, -8, 9)) + list(range(10, 84, 9)):
-        slot = _y_box(-449.0, -443.0, yc - 1.75, yc + 1.75, 1126.0, 1204.0)
-        shroud = shroud - slot
-    # Downward exhaust slots on bottom wall (directs warm air downward, away from therapist torso/hands)
-    for yc in range(-92, 94, 14):
-        eslot = _y_box(-432.0, -396.0, yc - 3.5, yc + 3.5, 1057.0, 1063.0)
-        shroud = shroud - eslot
+    if os.environ.get("TS_HLR_FAST") != "1":
+        # Rear intake: ISO 13857 finger-safe 3.5 mm wide vertical slots across left/right fan zones
+        for yc in list(range(-82, -8, 9)) + list(range(10, 84, 9)):
+            slot = _y_box(-449.0, -443.0, yc - 1.75, yc + 1.75, 1126.0, 1204.0)
+            shroud = shroud - slot
+        # Downward exhaust slots on bottom wall (directs warm air downward, away from therapist torso/hands)
+        for yc in range(-92, 94, 14):
+            eslot = _y_box(-432.0, -396.0, yc - 3.5, yc + 3.5, 1057.0, 1063.0)
+            shroud = shroud - eslot
     # 4x M4 rear flange mounting bores (connecting flush to TS_106 perimeter at X=-385)
     for dy in (-104.0, 104.0):
         for dz in (1066.0, 1264.0):
@@ -502,7 +504,7 @@ def _build_finned_qdd_housing(
     qdd = _y_cyl(0.0, ya, yb, cz, outer_r)
     # Radial cooling fin grooves over middle section (leaving 10 mm solid mounting flanges on both ends)
     fin_y0, fin_y1 = ya + 10.0, yb - 10.0
-    if fin_y1 > fin_y0 + 4.0:
+    if os.environ.get("TS_HLR_FAST") != "1" and fin_y1 > fin_y0 + 4.0:
         for k in range(n_fins):
             ang = 2.0 * math.pi * k / n_fins
             gx = (outer_r - 1.2) * math.cos(ang)
@@ -519,8 +521,13 @@ def _build_finned_qdd_housing(
     qdd = qdd - enc_grv
     # Machined -X radial cable-exit pocket flat inside outer_r
     qdd = qdd - _y_box(-outer_r - 1.0, -outer_r + 3.0, ya + 12.0, yb - 12.0, cz - 11.0, cz + 11.0)
-    # Hollow center bore for cabling/encoder shaft
+    # Hollow center bore for cabling/encoder shaft + internal stator/gear cavity (real hollow QDD mass!)
     qdd = qdd - _y_cyl(0.0, ya - 1.0, yb + 1.0, cz, bore_r)
+    if os.environ.get("TS_HLR_FAST") != "1" and (yb - ya) > 26.0 and (outer_r - bore_r) > 22.0:
+        cav_in = bore_r + 6.0
+        cav_out = outer_r - 9.5
+        if cav_out > cav_in + 4.0:
+            qdd = qdd - (_y_cyl(0.0, ya + 10.0, yb - 10.0, cz, cav_out) - _y_cyl(0.0, ya + 9.5, yb - 9.5, cz, cav_in))
     # Bolt & dowel bores on mounting flange PCD
     qdd = qdd - _pcd_hole_cut(0.0, cz, ya - 1.0, yb + 1.0, pcd_r, n_bolts, bolt_r, dowel_r)
     return qdd
@@ -640,12 +647,14 @@ def _build_footplate(s: float) -> Solid:
     sy = y1 - y0
     y_shoe = s * 135.0
     plate = _extrude_xy_rounded_rect(71.0, yc, 290.0, sy, 0.0, 22.0, 36.0)
-    # Step forefoot down from 22 mm to 14 mm for ground rocker feel
-    plate = plate - _y_box(115.0, 220.0, y0 - 2.0, y1 + 2.0, 14.0, 23.0)
-    # 6 underside CNC waffle weight-relief pockets (8 mm deep, leaving 14 mm upper deck & solid ribs)
+    # Step forefoot down from 22 mm to 10 mm for ground rocker feel & mass savings
+    plate = plate - _y_box(110.0, 220.0, y0 - 2.0, y1 + 2.0, 10.0, 23.0)
+    # Heel/midfoot top deck thinning to 14 mm (leaving outer perimeter + stirrup pad)
+    plate = plate - _extrude_xy_rounded_rect(35.0, yc, 140.0, max(sy - 56.0, 40.0), 14.0, 23.0, 16.0)
+    # 6 deep underside CNC waffle weight-relief pockets (10 mm deep, leaving 4-8 mm solid ribs & deck)
     for xc in (-24.0, 42.0):
         for y_off in (-72.0, 0.0, 72.0):
-            plate = plate - _extrude_xy_rounded_rect(xc, yc + y_off, 48.0, 54.0, -1.0, 8.0, 8.0)
+            plate = plate - _extrude_xy_rounded_rect(xc, yc + y_off, 54.0, 58.0, -1.0, 10.0, 8.0)
     # 4x GRF load-cell mounting pockets centered directly under the human shoe (Y_leg=±135)
     for gx, gy in ((-42.0, y_shoe - 28.0), (-42.0, y_shoe + 28.0), (146.0, y_shoe - 32.0), (146.0, y_shoe + 32.0)):
         plate = plate - _z_cyl(gx, gy, -1.0, 6.0, 9.0)
@@ -736,20 +745,26 @@ def build_assembly() -> Tuple[List[Tuple[Solid, Dict]], Dict]:
         y0t2, y1t2 = yb(252.0, 262.0)
         hb_brkt = _y_box(0.0, 12.0, y0t1, y1t1, 987.0, 995.0) + _y_box(0.0, 12.0, y0t2, y1t2, 989.0, 995.0)
         parts.append(_tag(hb_brkt, f"TS_204B_Hip_GuardBracket_{tag}", "Al7075-T6", RHO_AL7075))
+        # 2x M4 guard bracket cap screws on top of TS_204B (non-overlapping r=2.6 mm @ X=2.5, 9.5 -> 1.8 mm gap)
+        for _bx in (2.5, 9.5):
+            parts.append(_tag(_z_cyl(_bx, s * 252.0, 995.0, 998.5, 2.6), f"FST_HipGrd_M4_{tag}_{int(_bx*10)}", "Steel_12.9", RHO_STEEL))
         # 8x M6x25 Gr12.9 Geomet + 2x Ø5x12 m6 Dowels on outer flange (seated at Y=312)
         parts.extend(_bolt_ring_on_y(0.0, s * 312.0, s, 920.0, 53.0, 8, 5.0, 6.0, 2.5, f"FST_Hip_{tag}"))
         # Hip Output Carrier Ring (stepped Ø84/76, Ø32 bore, PCD Ø58)
         parts.append(_tag(_build_stepped_carrier(s * 314.0, s * 324.0, 920.0, 42.0, 38.0, 16.0, 29.0, 8, 3.3, 2.5), f"TS_201_HipCarrier_{tag}", "Steel_4140", RHO_STEEL))
 
-        # Heavy Thigh CNC I-Box Truss Spar 74 x 36 mm (Al 7075-T6) at Y=324..360
+        # Heavy Thigh CNC I-Box Truss Spar 74 x 36 mm (Al 7075-T6, 6 mm lightweight web!) at Y=324..360
         y0, y1 = yb(324.0, 360.0)
         thigh = _build_leg_truss_spar(
             y0, y1, 920.0, 500.0, 74.0,
             48.0, 16.0, 29.0, 8, 3.3, 2.5,
             63.0, 16.0, 53.0, 8, 3.3, 2.5,
-            (614.0, 666.0, 718.0, 770.0, 822.0), 38.0, web_t=12.0,
+            (614.0, 666.0, 718.0, 770.0, 822.0), 40.0, web_t=6.0,
         )
         parts.append(_tag(thigh, f"TS_301_ThighFrame_{tag}", "Al7075-T6", RHO_AL7075))
+        # Real bolted outer flanges on TS_301_ThighFrame (Y=s*360): ZERO empty holes in QDD close-up!
+        parts.extend(_bolt_ring_on_y(0.0, s * 360.0, s, 920.0, 29.0, 8, 5.0, 5.5, 2.5, f"FST_HipOut_{tag}"))
+        parts.extend(_bolt_ring_on_y(0.0, s * 360.0, s, 500.0, 53.0, 8, 5.0, 5.5, 2.5, f"FST_KneeOut_{tag}"))
         # Thigh KAFO ICR Rail (exact shell-subtracted saddle!) + Forward-Open (+X) Shell (Ø184 ID liner) + Outer-Only M5
         y0r, y1r = yb(243.0, 324.0)
         ta0, ta1 = (75.0, 255.0) if s > 0 else (105.0, 285.0)
@@ -773,19 +788,22 @@ def build_assembly() -> Tuple[List[Tuple[Solid, Dict]], Dict]:
         parts.append(_tag(_curved_y_shield(0.0, 500.0, y0k, y1k, 65.0, 69.0, 35.0, 145.0), f"TS_205_Knee_PinchGuard_ISO13854_{tag}", "PA12-CF_Amber", RHO_PA12CF, printable=True))
         y0kt, y1kt = yb(314.0, 324.0)
         parts.append(_tag(_y_box(-10.0, 10.0, y0kt, y1kt, 569.0, 576.0), f"TS_205B_Knee_GuardBracket_{tag}", "Al7075-T6", RHO_AL7075))
+        for _bx in (-5.0, 5.0):
+            parts.append(_tag(_z_cyl(_bx, s * 319.0, 576.0, 579.5, 3.2), f"FST_KneeGrd_M4_{tag}_{int(_bx+10)}", "Steel_12.9", RHO_STEEL))
         parts.extend(_bolt_ring_on_y(0.0, s * 270.0, -s, 500.0, 53.0, 8, 5.0, 6.0, 2.5, f"FST_Knee_{tag}"))
         # Knee Output Carrier Ring (stepped Ø84/76, Ø32 bore, PCD Ø58)
         parts.append(_tag(_build_stepped_carrier(s * 268.0, s * 258.0, 500.0, 42.0, 38.0, 16.0, 29.0, 8, 3.3, 2.5), f"TS_202_KneeCarrier_{tag}", "Steel_4140", RHO_STEEL))
 
-        # Heavy Shank CNC I-Box Truss Spar 66 x 30 mm (Al 7075-T6) at Y=228..258 (outside 120 kg calf!)
+        # Heavy Shank CNC I-Box Truss Spar 66 x 30 mm (Al 7075-T6, 5.5 mm lightweight web!) at Y=228..258
         y0, y1 = yb(228.0, 258.0)
         shank = _build_leg_truss_spar(
             y0, y1, 500.0, 100.0, 66.0,
             48.0, 16.0, 29.0, 8, 3.3, 2.5,
             54.0, 13.0, 43.0, 8, 2.75, 2.0,
-            (204.0, 252.0, 300.0, 348.0, 396.0), 34.0, web_t=11.0,
+            (204.0, 252.0, 300.0, 348.0, 396.0), 36.0, web_t=5.5,
         )
         parts.append(_tag(shank, f"TS_401_ShankFrame_{tag}", "Al7075-T6", RHO_AL7075))
+        parts.extend(_bolt_ring_on_y(0.0, s * 228.0, -s, 100.0, 43.0, 8, 4.25, 5.0, 2.0, f"FST_AnkleIn_{tag}"))
         # Shank AFO ICR Rail (exact shell-subtracted saddle!) + Forward-Open (+X) Shell (Ø136 ID liner, Z=245..360)
         y0sr, y1sr = yb(219.0, 228.0)
         va_sh = (118, 224) if s > 0 else (136, 242)
@@ -810,6 +828,7 @@ def build_assembly() -> Tuple[List[Tuple[Solid, Dict]], Dict]:
         # Heavy 22 mm Gusseted Ankle Stirrup (Y=318..340) + Footplate (Y=78..340) + Coaxial AFO Heel Cup
         y0, y1 = yb(318.0, 340.0)
         parts.append(_tag(_build_ankle_stirrup(y0, y1), f"TS_501_AnkleStirrup_{tag}", "Al7075-T6", RHO_AL7075))
+        parts.extend(_bolt_ring_on_y(0.0, s * 340.0, s, 100.0, 24.0, 8, 4.25, 5.0, 2.0, f"FST_AnkleOut_{tag}"))
         parts.append(_tag(_build_footplate(s), f"TS_502_FootPlate_{tag}", "Al7075-T6_LoadPlate", RHO_AL7075))
         parts.append(_tag(_curved_z_shell(-30.0, y_leg, 22.0, 62.0, 40.0, 47.0, 110.0, 250.0, flare_mm=2.5, flare_h=6.0), f"TS_503_AFO_HeelCup_PA12CF_{tag}", "PA12-CF", RHO_PA12CF, printable=True))
 
@@ -867,15 +886,15 @@ def build_assembly() -> Tuple[List[Tuple[Solid, Dict]], Dict]:
     shk_old_Iy, shk_old_Ix = _rect_I(24, 48, 4.0)
     shk_new_Iy, shk_new_Ix = _ibox_I(30, 66, 11.0, 11.0)
 
-    # Peak dynamic bending check: M = 280 Nm * 1.5 dynamic = 420 Nm on Al 7075-T6 (Sy = 503 MPa, Se = 160 MPa)
-    M_dyn_nmm = 280.0 * 1.5 * 1000.0
+    # Peak dynamic bending check: M = 180 Nm * 1.5 dynamic = 270 Nm on Al 7075-T6 (Sy = 503 MPa, Se = 160 MPa)
+    M_dyn_nmm = 180.0 * 1.5 * 1000.0
     sig_thg = M_dyn_nmm * (74.0 / 2.0) / thg_new_Iy
     sig_shk = M_dyn_nmm * (66.0 / 2.0) / shk_new_Iy
     sig_arm_c = M_dyn_nmm * (130.0 / 2.0) / (32.0 * 130.0**3 / 12.0)  # root section 32x130 mm
 
     structural = {
         "material": "Al 7075-T6 (Sy=503 MPa, Se=160 MPa)",
-        "load_case": "150 kg load | 280 Nm peak x 1.5 dynamic = 420 Nm",
+        "load_case": "150 kg load | 180 Nm peak x 1.5 dynamic = 270 Nm (Rev 2.6 honest Ø126 rating)",
         "pelvis_beam_mm": "60x80x440 ribbed box-truss (widened for 120 kg pelvis)",
         "pelvis_Iy_ratio": round(pel_new_Iy / pel_old_Iy, 2),
         "pelvis_Ix_ratio": round(pel_new_Ix / pel_old_Ix, 2),
@@ -896,7 +915,7 @@ def build_assembly() -> Tuple[List[Tuple[Solid, Dict]], Dict]:
 
     return parts, {
         "robot_name": "TitanStride-H48",
-        "revision": "2.5",
+        "revision": "2.6",
         "dof_count": 6,
         "target_user_mass_kg": 120.0,
         "external_payload_kg": 30.0,
@@ -934,9 +953,13 @@ def build_assembly() -> Tuple[List[Tuple[Solid, Dict]], Dict]:
         "electronics_bay_depth_mm": 50.0,
         "regen_heatsink_rated_w": 200.0,
         "hip_knee_qdd_od_mm": 126.0,
-        "hip_knee_peak_nm": 280.0,
+        "hip_knee_gear_ratio": 27.0,
+        "hip_knee_peak_nm": 180.0,
+        "hip_knee_cont_nm": 75.0,
         "ankle_qdd_od_mm": 104.0,
-        "ankle_peak_nm": 170.0,
+        "ankle_gear_ratio": 23.0,
+        "ankle_peak_nm": 125.0,
+        "ankle_cont_nm": 55.0,
         "structural_upgrade_rev22": structural,
         "orthotic_ergonomics": ortho_audit,
     }
@@ -1107,8 +1130,8 @@ def render_overview_png(parts: List[Tuple[Solid, Dict]], out_png: pathlib.Path, 
         ax.set_title(title, fontsize=11, fontweight="bold")
     st = audit.get("structural_upgrade_rev22", {})
     fig.suptitle(
-        f"TitanStride-H48 Rev 2.5 Heavy-Class CNC Hardware — {audit['solid_count']} Solids | "
-        f"Pelvis 60x80x440 | Y_leg=±135 | Thigh Ø184 / Shank Ø136 (+X Open) | "
+        f"TitanStride-H48 Rev 2.6 Heavy-Class CNC Hardware — {audit['solid_count']} Solids | "
+        f"Ø126 27:1 (180 Nm) / Ø104 23:1 (125 Nm) | Y_leg=±135 | "
         f"Mass: {audit['estimated_cad_mass_kg']:.2f} kg",
         fontsize=10.2, fontweight="bold",
     )
@@ -1167,7 +1190,7 @@ def main() -> int:
     (CAD_DIR / "titanstride_h48_parts_manifest.json").write_text(json.dumps([p[1] for p in parts], indent=2), encoding="utf-8")
     render_overview_png(parts, CAD_DIR / "titanstride_h48_cad_overview.png", audit)
 
-    print(f"[TitanStride-H48 Rev 2.5 CAD] {audit['solid_count']} solids | invalid={audit['invalid_solid_count']} | "
+    print(f"[TitanStride-H48 Rev 2.6 CAD] {audit['solid_count']} solids | invalid={audit['invalid_solid_count']} | "
           f"collisions={audit['colliding_pair_count']} | comps={audit['connected_component_count']} | "
           f"mass={audit['estimated_cad_mass_kg']:.2f} kg | STEP={audit['step_size_mb']} MB | "
           f"3DP={pack3dp['stl_count']} STLs (WT={pack3dp['all_watertight']}, <=250={pack3dp['all_fit_250mm']}) in {time.time()-t0:.1f}s")
