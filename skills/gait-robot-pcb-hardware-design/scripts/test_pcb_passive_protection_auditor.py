@@ -785,9 +785,28 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
             '  (gr_circle (center 60 60) (end 117 60) (layer "Edge.Cuts"))\n'
             + "\n".join(heavy_fps) + "\n)\n"
         )
+        # Under-via'd / no-F.Cu-pour board must be CAUGHT by IPC-2152 gate
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "undervia_joint.kicad_pcb"
+            p.write_text(ok_joint, encoding="utf-8")
+            r = aud.audit_heavy_48v_class_scaling(p, "heavy_joint")
+        self.assertFalse(r["all_heavy_ok"])
+        self.assertFalse(r["checks"]["hc_via_ampacity_ok"])
+        self.assertFalse(r["checks"]["hc_fcu_copper_pours_ok"])
+
+        # True Heavy-Class 3 oz Ø114 mm 12-FET joint driver WITH F.Cu pours & stitching vias PASSES
+        via_lines = []
+        for net, cnt in (("V48_RAW", 20), ("V48_BUS", 30), ("PH_A", 20), ("PH_B", 20), ("PH_C", 20), ("GND", 40)):
+            for k in range(cnt):
+                via_lines.append(f'\t(via (at {k} 0) (size 0.7) (drill 0.35) (layers "F.Cu" "B.Cu") (net "{net}"))')
+        zone_lines = [
+            f'\n\t(zone (net 1) (net_name "{zn}") (layer "F.Cu") (fill yes))'
+            for zn in ("V48_RAW", "V48_BUS", "PH_A", "PH_B", "PH_C")
+        ]
+        ok_joint_full = ok_joint[:-2] + "\n" + "\n".join(via_lines) + "\n" + "\n".join(zone_lines) + "\n)\n"
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "ok_joint.kicad_pcb"
-            p.write_text(ok_joint, encoding="utf-8")
+            p.write_text(ok_joint_full, encoding="utf-8")
             r = aud.audit_heavy_48v_class_scaling(p, "heavy_joint")
         self.assertTrue(r["all_heavy_ok"], f"Unexpected fail: {r}")
 

@@ -17,7 +17,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/heavy-48v-gait-assist/fab_release/titanstride_h48_hub_8l/titanstride_h48_hub_8l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 530.5,
+      "ordering_zip_kb": 679.6,
       "ready_to_order": true
     },
     {
@@ -34,7 +34,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/heavy-48v-gait-assist/fab_release/titanstride_h48_joint_6l/titanstride_h48_joint_6l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 383.3,
+      "ordering_zip_kb": 584.0,
       "ready_to_order": true
     },
     {
@@ -51,7 +51,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/heavy-48v-gait-assist/fab_release/titanstride_h48_bms_4l/titanstride_h48_bms_4l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 256.8,
+      "ordering_zip_kb": 384.9,
       "ready_to_order": true
     }
   ]

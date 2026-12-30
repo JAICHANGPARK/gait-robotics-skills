@@ -250,6 +250,11 @@ def _run_kelvin_and_checks(dst_pcb: pathlib.Path, dst_pro: pathlib.Path, dst_sch
     pcbnew.SaveBoard(str(dst_pcb), b)
     _patch_stackup_3oz(dst_pcb, b.GetCopperLayerCount())
 
+    # Post-route F.Cu high-current solid 3 oz copper pours + IPC-2152 stitching via arrays
+    import reinforce_heavy_current_copper as rhc  # noqa: E402
+    rhc.reinforce_board(dst_pcb.stem, dst_pcb)
+    b = pcbnew.LoadBoard(str(dst_pcb))
+
     # Official KiCad 10 DRC
     subprocess.run([KICAD_CLI, "pcb", "drc", "--severity-all", "--refill-zones", "--format", "json", "--output", str(dst_drc), str(dst_pcb)], check=False, capture_output=True)
     drc_d = json.loads(dst_drc.read_text(encoding="utf-8"))

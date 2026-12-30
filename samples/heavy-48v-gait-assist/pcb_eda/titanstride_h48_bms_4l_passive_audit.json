@@ -200,8 +200,36 @@
       "pack_fuse_80a_midi": true,
       "xt90_and_m6_pack_lugs": true,
       "chg_bulk_100v_ge_2": true,
-      "chg_fuse_15a_100v": true
+      "chg_fuse_15a_100v": true,
+      "hc_via_ampacity_ok": true,
+      "hc_fcu_copper_pours_ok": true
     },
-    "failed_checks": []
+    "failed_checks": [],
+    "high_current_via_counts": {
+      "PACK_FUSED": 40,
+      "FET_MID": 36,
+      "V48_OUT": 36,
+      "SHUNT_P": 26,
+      "CELL_48V": 24,
+      "V58_IN": 18,
+      "GND": 70
+    },
+    "high_current_via_targets": {
+      "PACK_FUSED": 24,
+      "FET_MID": 24,
+      "V48_OUT": 24,
+      "SHUNT_P": 20,
+      "CELL_48V": 16,
+      "V58_IN": 12,
+      "GND": 40
+    },
+    "high_current_fcu_zones": [
+      "CELL_48V",
+      "FET_MID",
+      "PACK_FUSED",
+      "SHUNT_P",
+      "V48_OUT",
+      "V58_IN"
+    ]
   }
 }

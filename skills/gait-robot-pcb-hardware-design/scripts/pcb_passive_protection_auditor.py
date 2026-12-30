@@ -1327,10 +1327,40 @@ def _has_3oz_outer_copper(pcb_path: Path) -> bool:
     return bool(m_f and float(m_f.group(1)) >= 0.100 and m_b and float(m_b.group(1)) >= 0.100)
 
 
-def audit_heavy_48v_class_scaling(pcb_path: Path, role: str) -> Dict[str, Any]:
-    """Enforce real Heavy-Class 48 V (>=60A peak / >=250Nm) PCB size, 3 oz Cu, parallel FETs & lugs.
+def _parse_via_and_zone_counts(pcb_path: Path) -> Dict[str, Any]:
+    """Pure-stdlib parser supporting both KiCad 10 string nets and legacy numeric net IDs."""
+    text = pcb_path.read_text(encoding="utf-8", errors="ignore")
+    net_map: Dict[str, str] = {}
+    for m in re.finditer(r'\(net\s+(\d+)\s+"([^"]*)"\)', text):
+        if m.group(2):
+            net_map[m.group(1)] = m.group(2)
 
-    Blocks cloning smaller 2 oz EXO-12DOF boards into Heavy-Class robots.
+    via_counts: Dict[str, int] = {}
+    for m in re.finditer(r'\(via\b[\s\S]{0,420}?\(net\s+(?:"([^"]+)"|(\d+))\)', text):
+        nname = m.group(1) if m.group(1) else net_map.get(m.group(2), "")
+        if nname:
+            via_counts[nname] = via_counts.get(nname, 0) + 1
+
+    fcu_zones: set = set()
+    for m in re.finditer(r'\n\t\(zone\b[\s\S]{0,520}?\(fill\b', text):
+        blk = m.group(0)
+        if "(keepout" in blk:
+            continue
+        ml = re.search(r'\(layer\s+"([^"]+)"\)', blk)
+        if not ml or ml.group(1) != "F.Cu":
+            continue
+        mn = re.search(r'\(net_name\s+"([^"]+)"\)', blk)
+        if not mn:
+            mn = re.search(r'\(net\s+"([^"]+)"\)', blk)
+        if mn and mn.group(1):
+            fcu_zones.add(mn.group(1))
+    return {"via_counts": via_counts, "fcu_zone_nets": sorted(fcu_zones)}
+
+
+def audit_heavy_48v_class_scaling(pcb_path: Path, role: str) -> Dict[str, Any]:
+    """Enforce real Heavy-Class 48 V (>=60A peak / >=250Nm) PCB size, 3 oz Cu, parallel FETs, lugs & IPC-2152 vias.
+
+    Blocks cloning smaller 2 oz EXO-12DOF boards or under-via'd autorouter links into Heavy-Class robots.
     """
     parsed = parse_kicad_pcb(pcb_path)
     fps = parsed["footprints"]
@@ -1338,8 +1368,12 @@ def audit_heavy_48v_class_scaling(pcb_path: Path, role: str) -> Dict[str, Any]:
     refs = list(by_ref.keys())
     geom = _parse_edge_cuts_geometry(pcb_path)
     cu_3oz = _has_3oz_outer_copper(pcb_path)
+    vz = _parse_via_and_zone_counts(pcb_path)
+    vc = vz["via_counts"]
+    fcu_nets = set(vz["fcu_zone_nets"])
     checks: Dict[str, bool] = {"outer_copper_3oz": cu_3oz}
 
+    hc_via_req: Dict[str, int] = {}
     if role == "heavy_hub":
         checks["envelope_ge_155x105mm"] = (
             max(geom["width_mm"], geom["height_mm"]) >= 155.0
@@ -1356,6 +1390,8 @@ def audit_heavy_48v_class_scaling(pcb_path: Path, role: str) -> Dict[str, Any]:
             f for f in fps if f["ref"].startswith("C_48_BULK") and "100V" in f["value"].upper()
         ]) >= 4
         checks["regen_dump_200w_port"] = "200W" in by_ref.get("J_BRK_DUMP", {}).get("value", "").upper()
+        hc_via_req = {"V48_RAW": 16, "V48_BUS": 28, "BRK_SW": 16, "V58_CHG_DOCK": 10, "V58_CHG_FUSED": 10, "GND": 60}
+        hc_fcu_min = 4
 
     elif role == "heavy_joint":
         checks["outer_diam_ge_110mm"] = geom["outer_diam_mm"] >= 110.0
@@ -1372,6 +1408,8 @@ def audit_heavy_48v_class_scaling(pcb_path: Path, role: str) -> Dict[str, Any]:
             ("F_48V" in by_ref and "F_48V_2" in by_ref)
             or ("80A" in by_ref.get("F_48V", {}).get("value", "").upper())
         )
+        hc_via_req = {"V48_RAW": 20, "V48_BUS": 30, "PH_A": 20, "PH_B": 20, "PH_C": 20, "GND": 40}
+        hc_fcu_min = 4
 
     elif role == "heavy_bms":
         checks["envelope_ge_155x95mm"] = (
@@ -1392,8 +1430,13 @@ def audit_heavy_48v_class_scaling(pcb_path: Path, role: str) -> Dict[str, Any]:
             f for f in fps if f["ref"].startswith("C_IN_BLK") and "100V" in f["value"].upper()
         ]) >= 2
         checks["chg_fuse_15a_100v"] = "15A" in by_ref.get("F_CHG_IN", {}).get("value", "").upper() and "100V" in by_ref.get("F_CHG_IN", {}).get("value", "").upper()
+        hc_via_req = {"PACK_FUSED": 24, "FET_MID": 24, "V48_OUT": 24, "SHUNT_P": 20, "CELL_48V": 16, "V58_IN": 12, "GND": 40}
+        hc_fcu_min = 4
     else:
         raise ValueError(f"Unknown heavy role: {role}")
+
+    checks["hc_via_ampacity_ok"] = all(vc.get(n, 0) >= req for n, req in hc_via_req.items())
+    checks["hc_fcu_copper_pours_ok"] = len(fcu_nets) >= hc_fcu_min
 
     return {
         "board": str(pcb_path),
@@ -1402,6 +1445,9 @@ def audit_heavy_48v_class_scaling(pcb_path: Path, role: str) -> Dict[str, Any]:
         "all_heavy_ok": all(checks.values()),
         "checks": checks,
         "failed_checks": [k for k, v in checks.items() if not v],
+        "high_current_via_counts": {n: vc.get(n, 0) for n in hc_via_req},
+        "high_current_via_targets": hc_via_req,
+        "high_current_fcu_zones": sorted(fcu_nets),
     }
 
 

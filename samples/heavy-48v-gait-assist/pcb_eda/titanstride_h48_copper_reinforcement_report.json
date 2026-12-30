@@ -1,0 +1,197 @@
+[
+  {
+    "board": "titanstride_h48_bms_4l",
+    "drc_errors": 0,
+    "drc_unconnected": 0,
+    "pruned_vias": 0,
+    "rows": [
+      {
+        "net": "CELL_48V",
+        "vias_before": 24,
+        "vias_after": 24,
+        "target": 24,
+        "amp_before_30c_a": 33.2,
+        "amp_after_30c_a": 33.2,
+        "fcu_area_mm2": 1468.2
+      },
+      {
+        "net": "SHUNT_P",
+        "vias_before": 26,
+        "vias_after": 26,
+        "target": 26,
+        "amp_before_30c_a": 36.0,
+        "amp_after_30c_a": 36.0,
+        "fcu_area_mm2": 611.6
+      },
+      {
+        "net": "V48_OUT",
+        "vias_before": 36,
+        "vias_after": 36,
+        "target": 36,
+        "amp_before_30c_a": 49.8,
+        "amp_after_30c_a": 49.8,
+        "fcu_area_mm2": 2304.1
+      },
+      {
+        "net": "FET_MID",
+        "vias_before": 36,
+        "vias_after": 36,
+        "target": 36,
+        "amp_before_30c_a": 49.8,
+        "amp_after_30c_a": 49.8,
+        "fcu_area_mm2": 798.6
+      },
+      {
+        "net": "PACK_FUSED",
+        "vias_before": 40,
+        "vias_after": 40,
+        "target": 40,
+        "amp_before_30c_a": 55.3,
+        "amp_after_30c_a": 55.3,
+        "fcu_area_mm2": 2606.5
+      },
+      {
+        "net": "V58_IN",
+        "vias_before": 18,
+        "vias_after": 18,
+        "target": 18,
+        "amp_before_30c_a": 26.4,
+        "amp_after_30c_a": 26.4,
+        "fcu_area_mm2": 1365.5
+      },
+      {
+        "net": "GND",
+        "vias_before": 70,
+        "vias_after": 70,
+        "target": 70,
+        "amp_before_30c_a": 96.8,
+        "amp_after_30c_a": 96.8,
+        "fcu_area_mm2": 0.0
+      }
+    ]
+  },
+  {
+    "board": "titanstride_h48_joint_6l",
+    "drc_errors": 0,
+    "drc_unconnected": 0,
+    "pruned_vias": 6,
+    "rows": [
+      {
+        "net": "V48_RAW",
+        "vias_before": 24,
+        "vias_after": 24,
+        "target": 24,
+        "amp_before_30c_a": 33.2,
+        "amp_after_30c_a": 33.2,
+        "fcu_area_mm2": 618.7
+      },
+      {
+        "net": "PH_A",
+        "vias_before": 24,
+        "vias_after": 24,
+        "target": 24,
+        "amp_before_30c_a": 33.2,
+        "amp_after_30c_a": 33.2,
+        "fcu_area_mm2": 429.8
+      },
+      {
+        "net": "PH_B",
+        "vias_before": 24,
+        "vias_after": 24,
+        "target": 30,
+        "amp_before_30c_a": 33.2,
+        "amp_after_30c_a": 33.2,
+        "fcu_area_mm2": 296.2
+      },
+      {
+        "net": "PH_C",
+        "vias_before": 24,
+        "vias_after": 24,
+        "target": 24,
+        "amp_before_30c_a": 33.2,
+        "amp_after_30c_a": 33.2,
+        "fcu_area_mm2": 449.3
+      },
+      {
+        "net": "V48_BUS",
+        "vias_before": 44,
+        "vias_after": 44,
+        "target": 44,
+        "amp_before_30c_a": 60.9,
+        "amp_after_30c_a": 60.9,
+        "fcu_area_mm2": 2899.5
+      },
+      {
+        "net": "GND",
+        "vias_before": 60,
+        "vias_after": 60,
+        "target": 60,
+        "amp_before_30c_a": 83.0,
+        "amp_after_30c_a": 83.0,
+        "fcu_area_mm2": 0.0
+      }
+    ]
+  },
+  {
+    "board": "titanstride_h48_hub_8l",
+    "drc_errors": 0,
+    "drc_unconnected": 0,
+    "pruned_vias": 0,
+    "rows": [
+      {
+        "net": "V58_CHG_FUSED",
+        "vias_before": 14,
+        "vias_after": 14,
+        "target": 14,
+        "amp_before_30c_a": 20.5,
+        "amp_after_30c_a": 20.5,
+        "fcu_area_mm2": 428.3
+      },
+      {
+        "net": "V58_CHG_DOCK",
+        "vias_before": 14,
+        "vias_after": 14,
+        "target": 14,
+        "amp_before_30c_a": 20.5,
+        "amp_after_30c_a": 20.5,
+        "fcu_area_mm2": 748.7
+      },
+      {
+        "net": "V48_RAW",
+        "vias_before": 24,
+        "vias_after": 24,
+        "target": 24,
+        "amp_before_30c_a": 33.2,
+        "amp_after_30c_a": 33.2,
+        "fcu_area_mm2": 1153.2
+      },
+      {
+        "net": "BRK_SW",
+        "vias_before": 24,
+        "vias_after": 24,
+        "target": 24,
+        "amp_before_30c_a": 33.2,
+        "amp_after_30c_a": 33.2,
+        "fcu_area_mm2": 2053.0
+      },
+      {
+        "net": "V48_BUS",
+        "vias_before": 40,
+        "vias_after": 40,
+        "target": 40,
+        "amp_before_30c_a": 55.3,
+        "amp_after_30c_a": 55.3,
+        "fcu_area_mm2": 1410.3
+      },
+      {
+        "net": "GND",
+        "vias_before": 90,
+        "vias_after": 90,
+        "target": 90,
+        "amp_before_30c_a": 124.5,
+        "amp_after_30c_a": 124.5,
+        "fcu_area_mm2": 0.0
+      }
+    ]
+  }
+]

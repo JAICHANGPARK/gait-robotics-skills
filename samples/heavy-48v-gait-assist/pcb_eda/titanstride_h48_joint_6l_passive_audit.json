@@ -261,8 +261,33 @@
       "parallel_12x_inverter_fets_and_gates": true,
       "bulk_100v_ge_4": true,
       "m5_bolt_down_power_and_phase_lugs": true,
-      "hv_fuse_ge_80a": true
+      "hv_fuse_ge_80a": true,
+      "hc_via_ampacity_ok": true,
+      "hc_fcu_copper_pours_ok": true
     },
-    "failed_checks": []
+    "failed_checks": [],
+    "high_current_via_counts": {
+      "V48_RAW": 24,
+      "V48_BUS": 44,
+      "PH_A": 24,
+      "PH_B": 24,
+      "PH_C": 24,
+      "GND": 60
+    },
+    "high_current_via_targets": {
+      "V48_RAW": 20,
+      "V48_BUS": 30,
+      "PH_A": 20,
+      "PH_B": 20,
+      "PH_C": 20,
+      "GND": 40
+    },
+    "high_current_fcu_zones": [
+      "PH_A",
+      "PH_B",
+      "PH_C",
+      "V48_BUS",
+      "V48_RAW"
+    ]
   }
 }

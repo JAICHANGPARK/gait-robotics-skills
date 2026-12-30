@@ -424,8 +424,33 @@
       "xt90_or_m6_bus_input": true,
       "dual_parallel_regen_chopper": true,
       "bulk_100v_ge_4": true,
-      "regen_dump_200w_port": true
+      "regen_dump_200w_port": true,
+      "hc_via_ampacity_ok": true,
+      "hc_fcu_copper_pours_ok": true
     },
-    "failed_checks": []
+    "failed_checks": [],
+    "high_current_via_counts": {
+      "V48_RAW": 24,
+      "V48_BUS": 40,
+      "BRK_SW": 24,
+      "V58_CHG_DOCK": 14,
+      "V58_CHG_FUSED": 14,
+      "GND": 90
+    },
+    "high_current_via_targets": {
+      "V48_RAW": 16,
+      "V48_BUS": 28,
+      "BRK_SW": 16,
+      "V58_CHG_DOCK": 10,
+      "V58_CHG_FUSED": 10,
+      "GND": 60
+    },
+    "high_current_fcu_zones": [
+      "BRK_SW",
+      "V48_BUS",
+      "V48_RAW",
+      "V58_CHG_DOCK",
+      "V58_CHG_FUSED"
+    ]
   }
 }
