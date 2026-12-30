@@ -223,6 +223,54 @@ _MATING_SPECS: Dict[str, Dict[str, Any]] = {
         "bend_clearance_mm": 26.0,
         "cad_step": "CONN_03_Phoenix_MKDS_2P_3P_mated.step",
     },
+    "AMASS_XT90": {
+        "family": "AMASS XT90S Anti-Spark (Gold Bullet)",
+        "board_gender": "Male Shrouded Plug (Horizontal THT)",
+        "board_mpn": "AMASS XT90PW-M",
+        "board_lcsc": "C5142848",
+        "cable_gender": "Female Anti-Spark Socket",
+        "cable_mpn": "AMASS XT90S-F",
+        "crimp_or_ferrule": "Solder cup + 6.0 mm adhesive heat-shrink",
+        "precrimp_lead": "Pre-soldered 8-10 AWG silicone XT90S-F pigtail",
+        "pins_per_conn": 0,
+        "wire_awg": "8-10 AWG silicone (200C)",
+        "rating": "500 V DC · 90 A cont / 120 A peak",
+        "mated_length_mm": 38.0,
+        "bend_clearance_mm": 42.0,
+        "cad_step": "N/A (Heavy-Class XT90S)",
+    },
+    "BOLT_LUG_M6": {
+        "family": "Heavy M6 Bolt-Down Busbar Ring Lug",
+        "board_gender": "Plated M6 Pad (Top+Bottom 3 oz)",
+        "board_mpn": "M6x12 Flange Bolt + DIN 127 + Locknut",
+        "board_lcsc": "STD-M6-LUG",
+        "cable_gender": "Crimp Ring Lug (M6, 8 AWG)",
+        "cable_mpn": "TE/Panduit LCD8-14A / R8-6 (M6 Ring)",
+        "crimp_or_ferrule": "Hydraulic hex crimp + heat-shrink (5.5 Nm)",
+        "precrimp_lead": "8 AWG UL 3135 silicone + M6 copper lug",
+        "pins_per_conn": 0,
+        "wire_awg": "6-8 AWG silicone (200C)",
+        "rating": "600 V · 120 A cont",
+        "mated_length_mm": 18.0,
+        "bend_clearance_mm": 28.0,
+        "cad_step": "N/A (M6 Busbar Lug)",
+    },
+    "BOLT_LUG_M5": {
+        "family": "Heavy M5 Bolt-Down Phase/Power Ring Lug",
+        "board_gender": "Plated M5 Pad (Top+Bottom 3 oz)",
+        "board_mpn": "M5x10 Flange Bolt + Nord-Lock NL5",
+        "board_lcsc": "STD-M5-LUG",
+        "cable_gender": "Crimp Ring Lug (M5, 10 AWG)",
+        "cable_mpn": "JST/Panduit R5.5-5 / LCD10-10A (M5 Ring)",
+        "crimp_or_ferrule": "Ratchet hex crimp + heat-shrink (3.2 Nm)",
+        "precrimp_lead": "10 AWG UL 3135 silicone + M5 copper lug",
+        "pins_per_conn": 0,
+        "wire_awg": "10 AWG silicone (200C)",
+        "rating": "600 V · 80 A cont",
+        "mated_length_mm": 15.0,
+        "bend_clearance_mm": 24.0,
+        "cad_step": "N/A (M5 Phase Lug)",
+    },
     "AMASS_XT60": {
         "family": "AMASS XT60 (Gold Bullet)",
         "board_gender": "Male Shrouded Plug (Vertical THT)",
@@ -397,6 +445,12 @@ def classify_connector(ref: str, value: str, footprint: str) -> str:
         return "PHOENIX_MKDS_3_2P"
     if "MKDS-3-3" in fu:
         return "PHOENIX_MKDS_3_3P"
+    if "XT90" in fu or "XT90" in vu:
+        return "AMASS_XT90"
+    if "MOUNTINGHOLE_6.4MM_M6" in fu or ("M6" in vu and "LUG" in ref.upper()):
+        return "BOLT_LUG_M6"
+    if "MOUNTINGHOLE_5.3MM_M5" in fu or ("M5" in vu and "LUG" in ref.upper()):
+        return "BOLT_LUG_M5"
     if "XT60" in fu or "XT60" in vu:
         return "AMASS_XT60"
     if "XT30" in fu or "XT30" in vu:
@@ -433,6 +487,19 @@ _ROBOT_CONFIGS: Dict[str, Dict[str, Any]] = {
             ("JIG_NRF52_POGO", "Factory nRF52840 Pogo Programmer", "Tag-Connect TC2030-CTX-NL + TC2030-CLIP (6P Male Pogo)", 1, "Programs MDBT50Q-1MV2 (Pin 40 nRESET) via J_SWD_RF"),
             ("JIG_USBC_DIAG", "Diagnostic USB-C Data Cable", "USB-C Male to USB-A/C Data Cable (5V/3A)", 1, "Connects to J_USBC telemetry console"),
             ("JIG_ETH_CAT6A", "EtherCAT Host Patch Cable", "CAT6A S/FTP Shielded RJ45 Male-Male (2 m)", 1, "Connects to J_ETH1 100BASE-TX EtherCAT"),
+        ],
+    },
+    "titanstride_h48": {
+        "label": "TitanStride-H48 Rev 2.0 Heavy-Duty 48 V Exoskeleton (150 kg load, 280/280/170 Nm)",
+        "boards": [
+            ("titanstride_h48_hub_8l", "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_hub_8l.kicad_pcb", 1),
+            ("titanstride_h48_bms_4l", "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_bms_4l.kicad_pcb", 1),
+            ("titanstride_h48_joint_6l", "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_joint_6l.kicad_pcb", 6),
+        ],
+        "jigs": [
+            ("JIG_STM32_SWD", "Factory STM32 SWD Programmer", "ST-LINK/V3SET + Samtec FFSD-05-D-06.00-01-N (10P 1.27mm IDC Female)", 1, "Programs H743, G474, G431 via J_SWD_MCU/J_SWD_BMS"),
+            ("JIG_NRF52_POGO", "Factory nRF52840 Pogo Programmer", "Tag-Connect TC2030-CTX-NL + TC2030-CLIP (6P Male Pogo)", 1, "Programs MDBT50Q-1MV2 via J_SWD_RF"),
+            ("JIG_MIDI_TORQUE", "MIDI 80A & M5/M6 Lug Torque Driver", "Calibrated 3.2 Nm (M5) / 5.5 Nm (M6) torque wrench", 1, "Torques F_PACK 80A MIDI & J_LUG_* ring lugs"),
         ],
     },
     "gaitlite_w1": {
@@ -514,7 +581,11 @@ def generate_mating_bom(robot: str, out_dir: Path, repo_root: Path) -> Dict[str,
             ft["total_pairs"] += board_qty
             ft["total_crimp_plus15"] += crimp_spare
 
-    prefix = "EXO12DOF" if robot == "exo_12dof" else "GAITLITE_W1"
+    prefix = (
+        "EXO12DOF" if robot == "exo_12dof"
+        else "TITANSTRIDE_H48" if robot == "titanstride_h48"
+        else "GAITLITE_W1"
+    )
     csv_path = out_dir / f"{prefix}_CONNECTOR_MATING_PAIR_BOM.csv"
     fieldnames = list(rows[0].keys()) if rows else []
     with csv_path.open("w", newline="", encoding="utf-8") as fh:

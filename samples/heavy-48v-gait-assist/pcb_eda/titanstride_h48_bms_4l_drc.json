@@ -1,0 +1,1161 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-30T13:33:39",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.9",
+    "schematic_parity": [],
+    "source": "titanstride_h48_bms_4l.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 176.0,
+                        "y": 3.0
+                    },
+                    "uuid": "62482c06-6706-41cb-ab21-30bc06910e15"
+                },
+                {
+                    "description": "세그먼트 of J_PACK_48V on F.Silkscreen",
+                    "pos": {
+                        "x": 181.15,
+                        "y": 71.0
+                    },
+                    "uuid": "fd3457ec-1138-4579-9a4f-6c6b6ec38f17"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 176.0,
+                        "y": 3.0
+                    },
+                    "uuid": "62482c06-6706-41cb-ab21-30bc06910e15"
+                },
+                {
+                    "description": "세그먼트 of J_PACK_48V on F.Silkscreen",
+                    "pos": {
+                        "x": 181.15,
+                        "y": 91.9
+                    },
+                    "uuid": "ba91da44-e9a8-4d70-9cd2-f26b6c5b626d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "세그먼트 of J_BAL_B on F.Silkscreen",
+                    "pos": {
+                        "x": 79.74,
+                        "y": -3.11
+                    },
+                    "uuid": "e0d1b3ad-52c8-4615-a92b-dd934820ac63"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "세그먼트 of J_BAL_B on F.Silkscreen",
+                    "pos": {
+                        "x": 102.36,
+                        "y": -3.11
+                    },
+                    "uuid": "ddedb573-9172-49fc-8645-e0e10b5ff9e4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "직사각형 of J_BAL_B on F.Silkscreen",
+                    "pos": {
+                        "x": 82.55,
+                        "y": 3.0
+                    },
+                    "uuid": "9d52265d-00c0-4954-8e1c-3163f8a1fe29"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "직사각형 of J_BAL_B on F.Silkscreen",
+                    "pos": {
+                        "x": 85.05,
+                        "y": 3.0
+                    },
+                    "uuid": "a45e2af8-d695-4cbf-b588-3ce92b7f5f30"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "직사각형 of J_BAL_B on F.Silkscreen",
+                    "pos": {
+                        "x": 87.55,
+                        "y": 3.0
+                    },
+                    "uuid": "59675c36-6a7f-46d6-9525-b9c6e48898fb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "직사각형 of J_BAL_B on F.Silkscreen",
+                    "pos": {
+                        "x": 90.05,
+                        "y": 3.0
+                    },
+                    "uuid": "ac7c774a-c23a-45a8-9f75-f117d933e489"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "직사각형 of J_BAL_B on F.Silkscreen",
+                    "pos": {
+                        "x": 92.55,
+                        "y": 3.0
+                    },
+                    "uuid": "68246f44-291c-4fc7-8bc7-d82334463a41"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "직사각형 of J_BAL_B on F.Silkscreen",
+                    "pos": {
+                        "x": 95.05,
+                        "y": 3.0
+                    },
+                    "uuid": "e0c7d473-5603-42b7-a510-4467d959886e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "직사각형 of J_BAL_B on F.Silkscreen",
+                    "pos": {
+                        "x": 97.55,
+                        "y": 3.0
+                    },
+                    "uuid": "1a87f0ee-579d-43a2-ace9-51a81c78f193"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "직사각형 of J_BAL_B on F.Silkscreen",
+                    "pos": {
+                        "x": 100.05,
+                        "y": 3.0
+                    },
+                    "uuid": "49941e09-4a43-461e-970b-6bfea0b47ede"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "H2 의 참조 필드",
+                    "pos": {
+                        "x": 119.5,
+                        "y": 0.35
+                    },
+                    "uuid": "0b6e5d6d-47b3-4241-91bc-e530a9d5262a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "세그먼트 of J_BAL_A on F.Silkscreen",
+                    "pos": {
+                        "x": 54.94,
+                        "y": -3.11
+                    },
+                    "uuid": "46e41dc8-8234-4bd2-860b-2875f806f90b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "세그먼트 of J_BAL_A on F.Silkscreen",
+                    "pos": {
+                        "x": 77.56,
+                        "y": -3.11
+                    },
+                    "uuid": "ba7160ba-f86c-4be9-befd-9423d24f6b82"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "직사각형 of J_BAL_A on F.Silkscreen",
+                    "pos": {
+                        "x": 57.75,
+                        "y": 3.0
+                    },
+                    "uuid": "63a1d453-e24d-43a5-a9f8-13a16e575fc2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "직사각형 of J_BAL_A on F.Silkscreen",
+                    "pos": {
+                        "x": 60.25,
+                        "y": 3.0
+                    },
+                    "uuid": "80b71e68-a072-46aa-81b2-1def213bbf0b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "직사각형 of J_BAL_A on F.Silkscreen",
+                    "pos": {
+                        "x": 62.75,
+                        "y": 3.0
+                    },
+                    "uuid": "6f418965-14b4-46e8-b9cb-916475729830"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "직사각형 of J_BAL_A on F.Silkscreen",
+                    "pos": {
+                        "x": 65.25,
+                        "y": 3.0
+                    },
+                    "uuid": "3645cca8-5be9-4fe5-899e-a108e7f005ad"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "직사각형 of J_BAL_A on F.Silkscreen",
+                    "pos": {
+                        "x": 67.75,
+                        "y": 3.0
+                    },
+                    "uuid": "f28b53dd-f051-4d5b-9b32-6603cc134ee3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "직사각형 of J_BAL_A on F.Silkscreen",
+                    "pos": {
+                        "x": 70.25,
+                        "y": 3.0
+                    },
+                    "uuid": "eb71252d-cf71-49a7-bb4e-723abd7cf820"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "직사각형 of J_BAL_A on F.Silkscreen",
+                    "pos": {
+                        "x": 72.75,
+                        "y": 3.0
+                    },
+                    "uuid": "02697870-fec3-4aee-86ee-119a26f0bae6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "직사각형 of J_BAL_A on F.Silkscreen",
+                    "pos": {
+                        "x": 75.25,
+                        "y": 3.0
+                    },
+                    "uuid": "04769ad1-721f-44cb-966e-73909bfbfeed"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 0.0
+                    },
+                    "uuid": "f778be71-b3b1-44f4-bd20-eb95d95f6e0d"
+                },
+                {
+                    "description": "H1 의 참조 필드",
+                    "pos": {
+                        "x": 4.5,
+                        "y": 0.35
+                    },
+                    "uuid": "800d357d-c840-44e4-9739-a2432299821c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 176.0,
+                        "y": 3.0
+                    },
+                    "uuid": "62482c06-6706-41cb-ab21-30bc06910e15"
+                },
+                {
+                    "description": "세그먼트 of J_CELL_48V on F.Silkscreen",
+                    "pos": {
+                        "x": 163.6,
+                        "y": 30.15
+                    },
+                    "uuid": "d0aa2a04-a725-4e80-b578-57fab8a66f80"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "세그먼트 (Edge.Cuts)",
+                    "pos": {
+                        "x": 176.0,
+                        "y": 3.0
+                    },
+                    "uuid": "62482c06-6706-41cb-ab21-30bc06910e15"
+                },
+                {
+                    "description": "세그먼트 of J_CELL_48V on F.Silkscreen",
+                    "pos": {
+                        "x": 176.45,
+                        "y": 21.85
+                    },
+                    "uuid": "122e9bc1-42d8-4eb4-9a7a-f2101b208742"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "현재 구성에 풋프린트 라이브러리 'Fuse_Heavy'이(가) 포함되어 있지 않습니다",
+            "items": [
+                {
+                    "description": "풋프린트 F_PACK",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 26.0
+                    },
+                    "uuid": "417ba889-8087-4a76-8a74-854a12b98816"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.7500 mm)",
+            "items": [
+                {
+                    "description": "J_PACK_48V 의 참조 필드",
+                    "pos": {
+                        "x": 174.0,
+                        "y": 81.449999
+                    },
+                    "uuid": "51b33952-892d-4526-9689-d2bd275745ce"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.7500 mm)",
+            "items": [
+                {
+                    "description": "R_G_DSG3 의 참조 필드",
+                    "pos": {
+                        "x": 70.0,
+                        "y": 90.43
+                    },
+                    "uuid": "707e1144-dd08-4bc0-b52e-1e3f64a155be"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "J_BAL_B 의 참조 필드",
+                    "pos": {
+                        "x": 91.05,
+                        "y": 9.71
+                    },
+                    "uuid": "8a06230d-6bae-4eb6-b78e-55f6c3ba9df3"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "H2 의 참조 필드",
+                    "pos": {
+                        "x": 119.5,
+                        "y": 0.35
+                    },
+                    "uuid": "0b6e5d6d-47b3-4241-91bc-e530a9d5262a"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "J_NTC 의 참조 필드",
+                    "pos": {
+                        "x": 109.2,
+                        "y": 8.1
+                    },
+                    "uuid": "089e1c29-f0ed-45b6-b401-c0ab4365b4e0"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.7500 mm)",
+            "items": [
+                {
+                    "description": "R_G_DSG4 의 참조 필드",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 90.43
+                    },
+                    "uuid": "cde5940f-e249-4e41-a222-ce8c931f562d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "J_CHG_58V 의 참조 필드",
+                    "pos": {
+                        "x": 15.1,
+                        "y": 9.7
+                    },
+                    "uuid": "db536fd5-4c11-4d2d-a831-1a16b8711a55"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.7500 mm)",
+            "items": [
+                {
+                    "description": "Q_CHG4 의 참조 필드",
+                    "pos": {
+                        "x": 58.0,
+                        "y": 82.5
+                    },
+                    "uuid": "018e6d0b-d8e8-48e5-82e5-5c35f2230b9b"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.7500 mm)",
+            "items": [
+                {
+                    "description": "Q_DSG3 의 참조 필드",
+                    "pos": {
+                        "x": 70.0,
+                        "y": 82.5
+                    },
+                    "uuid": "e530daef-b273-426c-bfee-29ea29303288"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "U_GAUGE 의 참조 필드",
+                    "pos": {
+                        "x": 62.0,
+                        "y": 22.55
+                    },
+                    "uuid": "aab1d83d-53fc-4c2e-810e-56cadd8334f1"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "J_BAL_A 의 참조 필드",
+                    "pos": {
+                        "x": 66.25,
+                        "y": 9.71
+                    },
+                    "uuid": "c90dbe51-9019-40fe-bdb5-ce00dac8335b"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "H3 의 참조 필드",
+                    "pos": {
+                        "x": 4.5,
+                        "y": 67.35
+                    },
+                    "uuid": "39f3accf-eaea-4759-999b-8315fc57841d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "U_MCU 의 참조 필드",
+                    "pos": {
+                        "x": 62.0,
+                        "y": 58.17
+                    },
+                    "uuid": "ae6da2ea-7098-45f7-a18d-17101baddd51"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.7500 mm)",
+            "items": [
+                {
+                    "description": "Q_DSG4 의 참조 필드",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 82.5
+                    },
+                    "uuid": "6de79d86-6526-4284-bb78-1a9d5ae72b0a"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "J_CAN_BMS 의 참조 필드",
+                    "pos": {
+                        "x": 108.0,
+                        "y": 91.3
+                    },
+                    "uuid": "63d2c468-4b88-4213-af02-658a23f24d6d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.7500 mm)",
+            "items": [
+                {
+                    "description": "J_CELL_POS 의 참조 필드",
+                    "pos": {
+                        "x": 165.0,
+                        "y": 4.65
+                    },
+                    "uuid": "8c48f8a0-5b6f-4a9d-8487-845f7a6b819a"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "U_CHG 의 참조 필드",
+                    "pos": {
+                        "x": 46.5,
+                        "y": 14.67
+                    },
+                    "uuid": "24c70fb5-b592-4f99-bf30-5276bf9459c7"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "J_SWD_BMS 의 참조 필드",
+                    "pos": {
+                        "x": 74.0,
+                        "y": 59.715
+                    },
+                    "uuid": "bd35673f-0969-454c-a96d-447f0c6fa020"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "H1 의 참조 필드",
+                    "pos": {
+                        "x": 4.5,
+                        "y": 0.35
+                    },
+                    "uuid": "800d357d-c840-44e4-9739-a2432299821c"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "H4 의 참조 필드",
+                    "pos": {
+                        "x": 119.5,
+                        "y": 67.35
+                    },
+                    "uuid": "3e8ec18c-5acc-4dde-8369-fdcb894958e7"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "U_BMS 의 참조 필드",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 20.65
+                    },
+                    "uuid": "50795043-d988-44de-8b08-e4b15b2dc1b0"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "J_CELL_48V 의 참조 필드",
+                    "pos": {
+                        "x": 168.6,
+                        "y": 20.7
+                    },
+                    "uuid": "a3a6511c-2e2d-4446-bb91-4d038c553476"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "J_BOOT0 의 참조 필드",
+                    "pos": {
+                        "x": 54.12,
+                        "y": 69.5
+                    },
+                    "uuid": "6261d1b1-520a-4e10-8fbd-b9c3e193180d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "U_5V 의 참조 필드",
+                    "pos": {
+                        "x": 15.5,
+                        "y": 61.6
+                    },
+                    "uuid": "bf10040a-aff5-494d-ae80-8e7fef171f06"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.7500 mm)",
+            "items": [
+                {
+                    "description": "R_BMS_SHUNT2 의 참조 필드",
+                    "pos": {
+                        "x": 152.5,
+                        "y": 40.37
+                    },
+                    "uuid": "ee7c1e5a-ee9f-4f9a-a28f-2b3acdd96f7f"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.7500 mm)",
+            "items": [
+                {
+                    "description": "R_G_CHG4 의 참조 필드",
+                    "pos": {
+                        "x": 58.0,
+                        "y": 90.43
+                    },
+                    "uuid": "8c7d64d3-bb92-4ef0-96f6-a47f7f90c705"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.7500 mm)",
+            "items": [
+                {
+                    "description": "R_G_CHG3 의 참조 필드",
+                    "pos": {
+                        "x": 46.0,
+                        "y": 90.43
+                    },
+                    "uuid": "5a0b1106-b2c6-4872-b42f-399c53ddc215"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "U_3V3 의 참조 필드",
+                    "pos": {
+                        "x": 43.0,
+                        "y": 66.1
+                    },
+                    "uuid": "eabee580-5281-4096-8984-40c51399e8f9"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "items": [
+                {
+                    "description": "U_CAN 의 참조 필드",
+                    "pos": {
+                        "x": 86.0,
+                        "y": 56.6
+                    },
+                    "uuid": "b921af5e-3f1f-49a1-9ce7-69f8680b92ea"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.7500 mm)",
+            "items": [
+                {
+                    "description": "Q_CHG3 의 참조 필드",
+                    "pos": {
+                        "x": 46.0,
+                        "y": 82.5
+                    },
+                    "uuid": "0ec05d30-c724-47bc-9982-13e039fa1765"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.7500 mm)",
+            "items": [
+                {
+                    "description": "J_OUT_NEG 의 참조 필드",
+                    "pos": {
+                        "x": 140.0,
+                        "y": 83.65
+                    },
+                    "uuid": "65f5bc57-9bb8-4ede-ad7d-9c5632713beb"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.7500 mm)",
+            "items": [
+                {
+                    "description": "J_OUT_POS 의 참조 필드",
+                    "pos": {
+                        "x": 165.0,
+                        "y": 48.65
+                    },
+                    "uuid": "4feb4dfb-4886-4b6c-ab55-5b36cef00e4b"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.7500 mm)",
+            "items": [
+                {
+                    "description": "C_IN_BLK2 의 참조 필드",
+                    "pos": {
+                        "x": 18.0,
+                        "y": 79.7
+                    },
+                    "uuid": "2faa81f6-a435-4b2f-8ed8-cce7afcdb954"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.7500 mm)",
+            "items": [
+                {
+                    "description": "J_CELL_NEG 의 참조 필드",
+                    "pos": {
+                        "x": 165.0,
+                        "y": 32.65
+                    },
+                    "uuid": "b9d31c3f-242c-481d-9115-f8265eb0a5da"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        }
+    ]
+}

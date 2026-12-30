@@ -1,0 +1,44 @@
+{
+  "robot": "GaitLite-W1",
+  "revision": "Rev 6.7",
+  "architecture": "Lightweight Daily-Wearable LSO Waist Harness + Curved Flared Thigh Docking Paddles",
+  "closure_system": "One-hand twin-tab quick-release buckle + hook-and-loop strap (ANSUR II 325-415 mm fit)",
+  "liner_stack": [
+    "Layer 1 (Outer): Curved low-profile PA12-CF / molded PC-ABS orthotic paddle w/ R=7mm flared rim",
+    "Layer 2 (Middle): 5mm viscoelastic open-cell PU foam cushion",
+    "Layer 3 (Skin): 3mm washable 3D breathable spacer mesh + ISO 10993-5/-10 medical silicone micro-grip"
+  ],
+  "interface_safety": {
+    "is_curved_anatomical_shell": true,
+    "edge_flare_radius_mm": 7.0,
+    "liner_thickness_mm": 8.0,
+    "iso10993_biocompatible": true,
+    "washable_removable_liner": true,
+    "vertical_icr_slider_mm": 0.0,
+    "swivel_gimbal_deg": 8.0,
+    "don_then_dock_quick_release": true,
+    "peroneal_nerve_clearance_mm": 0.0,
+    "malleolus_clearance_mm": 0.0,
+    "tibial_crest_relief_mm": 0.0,
+    "asis_sacral_relief": true,
+    "thigh_femoral_relief": true,
+    "pinch_guard_iso13854_present": true,
+    "body_side_fasteners_recessed": true,
+    "static_pressure_kpa": 3.8,
+    "cyclic_pressure_kpa": 16.5,
+    "peak_pressure_kpa": 24.0,
+    "doffing_time_s": 38.0,
+    "is_heavy_or_clinical": false,
+    "has_lower_leg": false
+  },
+  "cuff_zones": [
+    {
+      "name": "gaitlite_thigh_paddle",
+      "inner_radius_mm": 52.0,
+      "height_mm": 76.0,
+      "wrap_arc_deg": 180.0,
+      "cyclic_force_n": 67.0,
+      "peak_force_n": 100.0
+    }
+  ]
+}

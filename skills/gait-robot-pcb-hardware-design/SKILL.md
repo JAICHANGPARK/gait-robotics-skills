@@ -26,6 +26,9 @@ Hardware engineering runbook beneath [gait-robot-electronics-firmware](../gait-r
 | **`stroke_afo_ankle`** (Unilateral AFO) | `24 V`, `10 A` cont / `28 A` peak, `25 kHz` | 4/6-layer, `2 oz` Cu | 1× Joint Driver + 1× Compact BMS/STO + 1× Foot FSR/IMU + 1× Type-BF sEMG AFE | Minimized ankle distal mass |
 | **`clinical_6dof_incomplete`** (6-DOF Rehab) | `48 V`, `14 A` cont / `35 A` peak, `25 kHz` | 6-layer, `2 oz` / `3 oz` Cu | 6× Annular Joint Drivers + 1× Central `3 oz` Power/STO Backplane + 1× Type-BF sEMG AFE + 2× Foot FSR/IMU | Distributed joint modules |
 | **`complete_sci_12dof`** (12-DOF Complete SCI) | `48 V`, `18 A` cont / `50 A` peak, `20 kHz` | 6-layer, `3 oz` Cu | 12× Annular Joint Drivers + 1× Central `3 oz` Power/BMS/STO/Holding-Brake Backplane + 2× Foot Load/IMU | Full-body distributed harness |
+| **`heavy_48v_150kg_titanstride`** (`150 kg`, `280/280/170 Nm`) | `48 V`, `60 A` cont / `120 A` peak bus (`80 A` phase) | 4L/6L/8L, **`3 oz` outer / `2 oz` inner Cu** | `160×110` 8L Hub (`XT90S` + dual `200 W` regen chopper) + `Ø114/32` 6L Joint (`12×` `2P` FETs + `M5` lugs + dual `40 A` fuse) + `160×100` 4L BMS (`4P+4P` FETs + `2× 1 mΩ` + `80 A` MIDI) | Never clone `2 oz` EXO boards! |
+
+> **Heavy-Class 48 V (`≥ 60 A` peak / `≥ 250 Nm`) PCB Scaling Rule:** Cloning a smaller `2 oz` robot's PCB (`XT60`, `6×` joint FETs, `4×` BMS FETs, `40 A` NANO²) is strictly forbidden. Every Heavy-Class board must pass `pcb_passive_protection_auditor.py --heavy-role {heavy_hub,heavy_joint,heavy_bms}` (`3 oz` outer Cu `0.105 mm`, expanded board envelope, `≥ 2P` parallel inverter FETs, `4P+4P` BMS FETs, `XT90S` / `M5–M6` bolt-down lugs, `80 A` MIDI or dual-`40 A` fusing, and dual parallel active regen chopper).
 
 ## 2. Five-Step Electronic Circuit & PCB Fabrication Workflow
 
@@ -91,6 +94,9 @@ All scripts use **Python 3 standard library only**.
 | [scripts/test_apple_pcb_layout_hygiene.py](./scripts/test_apple_pcb_layout_hygiene.py) | Unit tests for Apple Matte-Black/ENIG stackup patching, clean board pass & dirty silkscreen/fiducial/keepout detection | `uv run python -m unittest -v scripts/test_apple_pcb_layout_hygiene.py` |
 | [scripts/motor_emf_regen_and_emi_analyzer.py](./scripts/motor_emf_regen_and_emi_analyzer.py) | **Faraday Back-EMF, BMS CHG-FET open regen surge, active brake chopper sizing, 3-phase RC snubber (`f0`, `Rs`, `Cs`) & `dV/dt`/`dI/dt` EMI Pi-filter attenuation analyzer** | `uv run python scripts/motor_emf_regen_and_emi_analyzer.py --demo` |
 | [scripts/test_motor_emf_regen_and_emi_analyzer.py](./scripts/test_motor_emf_regen_and_emi_analyzer.py) | 6 unit tests covering GaitLite `21.6 V` & Exo `48 V` chopper clamping, exact energy balance, `0603` snubber loss & `-60 dB` Pi-filter attenuation | `uv run python -m unittest -v scripts/test_motor_emf_regen_and_emi_analyzer.py` |
+| [scripts/connector_mating_bom_generator.py](./scripts/connector_mating_bom_generator.py) | **Male/Female Connector Mating BOM & Crimp Spec Generator** parsing `.kicad_pcb` board-mounted receptacles into matching harness plug housings, contacts, wire gauges & keying specs | `uv run python scripts/connector_mating_bom_generator.py --help` |
+| [scripts/octilinear_astar_router.py](./scripts/octilinear_astar_router.py) | **Octilinear 45° A\* Copper Trace Router** (pure stdlib) for programmatic KiCad PCB routing, clearance enforcement & layer-transition via placement | `uv run python scripts/octilinear_astar_router.py --help` |
+| [scripts/pcba_manufacturing_release_packager.py](./scripts/pcba_manufacturing_release_packager.py) | **Turnkey PCBA Manufacturing Release Packager** bundling Gerbers, Excellon drill, CPL pick-and-place, ordering BOM & checksums into fab-ready ordering ZIPs | `uv run python scripts/pcba_manufacturing_release_packager.py --help` |
 
 ## 5. USB-C / Charge Port 3D Footprint Hygiene & Per-User Patient Training Data Storage
 
@@ -113,7 +119,7 @@ Gait telemetry at `500 Hz` (12-DOF IMU + encoders + phase currents + GRF + torqu
 | :--- | :--- | :--- | :--- | :--- |
 | **Removable `microSD` (`Hirose DM3AT`)** | **POPULATED (Primary)** | `32–64 GB` industrial SLC/pSLC card | **`~$1.20` socket** (`+$5–8` card) | Both robots: lowest BOM cost, tool-free hospital/researcher log export behind IP54 TPU flap |
 | **Optional `2 Mbit SPI FRAM`** (`MB85RS2MT`, `SOIC-8`) | **`DNP` Spare Pad** | `256 KB` / `10^13` cycles | **`$0` base** (`~$2.20` opt) | Both robots: zero-respin upgrade for E-Stop/brownout black-box metadata |
-| **Optional `1 Gbit QSPI SLC NAND`** (`W25N01GV`, `WSON-8`) | **`DNP` Spare Pad** | `128 MB` / `100k P/E` (~30+ h compressed) | **`$0` base** (`~$1.80` opt) | `GaitLite-W1` (`< 2 kg`): zero-respin upgrade when vibration-proof internal backup is required |
+| **Optional `1 Gbit QSPI SLC NAND`** (`W25N01GV`, `WSON-8`) | **`DNP` Spare Pad** | `128 MB` / `100k P/E` (~30+ h compressed) | **`$0` base** (`~$1.80` opt) | `GaitLite-W1` (`2.364 kg ≤ 2.50 kg`): zero-respin upgrade when vibration-proof internal backup is required |
 | **`16 GB Industrial eMMC 5.1`** (`LFBGA-100`) | **Removed from base BOM** | `16 GB` / `3k–10k P/E` | Saved **`~$5.50+`** & X-ray | Reserved for custom multi-patient encrypted clinical SKUs only |
 
 - **Per-User Data Safety:** Partition logs by `/patients/<patient_uuid>/<session_ts>.bin`, commit via **`LittleFS` / CRC32 atomic blocks** with **`47–100 µF` power-loss holdup capacitor**, encrypt at rest with **`AES-256-GCM`** (HIPAA / 개인정보보호법), and **offload storage I/O off the `20 kHz` FOC MCU** (dedicated DMA on `STM32H743` or co-processor `nRF54L15` SPI bus on `GaitLite-4L`) so flash erases never inject motor-control jitter.

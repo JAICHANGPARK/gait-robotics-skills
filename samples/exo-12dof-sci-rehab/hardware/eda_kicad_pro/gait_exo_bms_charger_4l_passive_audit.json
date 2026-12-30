@@ -3,8 +3,8 @@
   "profile": "exo_bms_charger_4l",
   "all_checks_ok": true,
   "counts": {
-    "total_footprints": 155,
-    "resistors": 64,
+    "total_footprints": 158,
+    "resistors": 66,
     "capacitors": 43,
     "mosfets": 11,
     "fuses": 2,
@@ -53,29 +53,6 @@
     "all_outward_ok": true,
     "connectors": [
       {
-        "ref": "J_BAL_A",
-        "value": "BAL_15S_LO",
-        "footprint": "JST_XH_S8B-XH-A_1x08_P2.50mm_Horizontal",
-        "xy": [
-          75.0,
-          6.2
-        ],
-        "rot_deg": 180.0,
-        "nearest_edge": "TOP(-Y)",
-        "edge_dist_mm": 4.2,
-        "entry_vec": [
-          0.0,
-          -1.0
-        ],
-        "outward_vec": [
-          0.0,
-          -1.0
-        ],
-        "dot": 1.0,
-        "ok": true,
-        "recommended_rot_deg": 180.0
-      },
-      {
         "ref": "J_BAL_B",
         "value": "BAL_15S_HI",
         "footprint": "JST_XH_S8B-XH-A_1x08_P2.50mm_Horizontal",
@@ -122,6 +99,29 @@
         "recommended_rot_deg": 180.0
       },
       {
+        "ref": "J_BAL_A",
+        "value": "BAL_15S_LO",
+        "footprint": "JST_XH_S8B-XH-A_1x08_P2.50mm_Horizontal",
+        "xy": [
+          75.0,
+          6.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 4.2,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
+      {
         "ref": "J_CAN_BMS",
         "value": "CANFD_4P",
         "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
@@ -147,5 +147,16 @@
     ],
     "failures": []
   },
-  "details": {}
+  "details": {},
+  "rev67_power_safety": {
+    "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_bms_charger_4l.kicad_pcb",
+    "profile": "exo_bms_charger_4l",
+    "all_rev67_ok": true,
+    "checks": {
+      "hv48_no_32v_fuse_2512": true,
+      "hv48_bulk_caps_100v_rated": true,
+      "bq76952_pch_precharge_safe": true
+    },
+    "failed_checks": []
+  }
 }

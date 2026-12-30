@@ -1,0 +1,9 @@
+Connector_Code,Family,Pin,Signal,Notes
+J_PWR,XT60 / XT30PW / Phoenix MKDS-3,1,+V_BUS,"Red, main power positive"
+J_PWR,XT60 / XT30PW / Phoenix MKDS-3,2,PGND,"Black, power return"
+J_STO,JST-GH 4P/6P,1-2,STO_A+ / STO_A-,Channel A NC E-Stop loop
+J_STO,JST-GH 4P/6P,3-4,STO_B+ / STO_B-,Channel B NC E-Stop loop
+J_BUS,RJ45 CAT6A / JST-GH 4P,1-4,CAN_H/L or ECAT TX/RX,120 ohm / 100 ohm twisted shielded
+J_MOT,Phoenix MKDS-3/1.5 3P,1-3,PHASE_U / V / W,"Zone 1 PWM, short high-flex"
+J_ENC,JST-GH 6P,1-6,3V3/GND/SCK/MISO/CS1/CS2,Dual rotor + joint absolute SPI
+J_BRK,JST-XH 2P,1-2,BRK_24V / BRK_RTN,"Dedicated key, flyback protected"

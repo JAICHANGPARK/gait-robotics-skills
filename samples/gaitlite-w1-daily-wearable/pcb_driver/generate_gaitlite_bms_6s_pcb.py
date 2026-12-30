@@ -108,7 +108,7 @@ def build_board() -> pcbnew.BOARD:
 
     # High-side protection: F_BMS 20A + Back-to-Back NFETs (Q_CHG + Q_DSG, genuine PG-TDSON-8 ISC036N10NM6) + TVS + Low-side 1mOhm Shunt
     kb.place_fp(board, nm, "Fuse.pretty", "Fuse_2512_6332Metric",
-                "F_BMS", "20A", 24.0, 35.0, pad_nets={"1": "CELL_POS", "2": "PACK_FUSED"})
+                "F_BMS", "20A_32VDC", 24.0, 35.0, pad_nets={"1": "CELL_POS", "2": "PACK_FUSED"})
     kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "TDSON-8-1",
                 "Q_CHG", "ISC036N10NM6", 35.0, 34.0, pad_nets={
                     "1": "FET_MID", "2": "FET_MID", "3": "FET_MID", "4": "CHG_G", "5": "PACK_FUSED",

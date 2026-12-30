@@ -15,8 +15,8 @@ import electrical_system_harness_designer as esh  # noqa: E402
 
 
 class TestElectricalSystemHarness(unittest.TestCase):
-    def test_all_four_profiles_pass_checks(self) -> None:
-        self.assertEqual(len(esh.ELECTRICAL_SYSTEM_PROFILES), 4)
+    def test_all_profiles_pass_checks(self) -> None:
+        self.assertEqual(len(esh.ELECTRICAL_SYSTEM_PROFILES), 5)
         for name in esh.ELECTRICAL_SYSTEM_PROFILES:
             spec = esh.design_electrical_system(name)
             self.assertTrue(spec["all_checks_ok"], f"Failed profile: {name}")
@@ -24,6 +24,11 @@ class TestElectricalSystemHarness(unittest.TestCase):
             bat = spec["battery_pack"]
             self.assertGreaterEqual(bat["est_runtime_h"], bat["target_runtime_h"])
             self.assertGreaterEqual(bat["recommended_main_fuse_a"], bat["i_pack_cont_a"])
+            self.assertGreater(bat["pack_volume_l"], 0.2)
+            self.assertTrue(bat["checks"]["volumetric_density_realistic_ok"])
+        hv = esh.design_electrical_system("heavy_48v_150kg_titanstride")["battery_pack"]
+        self.assertGreaterEqual(hv["pack_volume_l"], 10.0)
+        self.assertEqual(hv["min_enclosure_mm"], [160, 240, 290])
 
     def test_awg_monotonicity_current_and_length(self) -> None:
         low_i = esh.select_awg_for_run(i_cont_a=3.0, length_m=0.5, v_bus_v=48.0, min_awg_floor=24)

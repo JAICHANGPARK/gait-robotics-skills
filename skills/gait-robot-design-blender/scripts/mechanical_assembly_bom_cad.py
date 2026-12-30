@@ -781,7 +781,7 @@ def export_assembly_package(ebom: dict[str, Any], out_dir: Path) -> list[str]:
     # DFA Sequence
     if ebom.get("profile") == "gaitlite_w1":
         dfa = [
-            "# GaitLite-W1 (<2 kg) Factory Assembly (DFA) Sequence",
+            "# GaitLite-W1 (2.364 kg ≤ 2.50 kg) Factory Assembly (DFA) Sequence",
             "",
             "1. **Station 1 — `ASM-LW200` Compact Hip QDD Sub-Assembly (×2)**",
             "   - Press `6802ZZ` bearing (`15×24×5 mm`) into `LW-201` housing; seat 12-slot stator + 14-pole N52SH rotor (`Ø6 mm` sun journal).",

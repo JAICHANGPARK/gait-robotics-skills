@@ -95,12 +95,12 @@ def build_board() -> pcbnew.BOARD:
     # =========================================================================
     kb.place_fp(board, nm, "Connector_AMASS.pretty", "AMASS_XT60-M_1x02_P7.20mm_Vertical",
                 "J_CHG_58V", "XT60_58V_IN", 11.5, 15.0, pad_nets={"1": "V58_RAW", "2": "GND"})
-    kb.place_fp(board, nm, "Fuse.pretty", "Fuse_2512_6332Metric",
-                "F_CHG_IN", "10A", 27.5, 8.5, pad_nets={"1": "V58_RAW", "2": "V58_IN"})
+    kb.place_fp(board, nm, "Fuse.pretty", "Fuse_Littelfuse-NANO2-451_453",
+                "F_CHG_IN", "10A_100VDC_0463", 27.5, 8.5, pad_nets={"1": "V58_RAW", "2": "V58_IN"})
     kb.place_fp(board, nm, "Diode_SMD.pretty", "D_SMC",
                 "D_TVS_IN", "SMDJ64CA", 25.5, 24.0, pad_nets={"1": "V58_IN", "2": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "CP_Elec_10x10.5",
-                "C_IN_BLK", "100uF_63V", 12.5, 34.0, pad_nets={"1": "V58_IN", "2": "GND"})
+                "C_IN_BLK", "100uF_100V", 12.5, 34.0, pad_nets={"1": "V58_IN", "2": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_1206_3216Metric",
                 "C_IN1", "10uF_100V", 25.5, 30.8, pad_nets={"1": "V58_IN", "2": "GND"})
     kb.place_fp(board, nm, "Capacitor_SMD.pretty", "C_1206_3216Metric",
@@ -222,8 +222,8 @@ def build_board() -> pcbnew.BOARD:
                 "J_CELL_48V", "XT60_48V_CELL", 111.5, 24.0, pad_nets={"1": "CELL_48V", "2": "SHUNT_P"})
     kb.place_fp(board, nm, "Connector_AMASS.pretty", "AMASS_XT60-M_1x02_P7.20mm_Vertical",
                 "J_PACK_48V", "XT60_48V_OUT", 111.5, 56.0, pad_nets={"1": "V48_OUT", "2": "GND"})
-    kb.place_fp(board, nm, "Fuse.pretty", "Fuse_2512_6332Metric",
-                "F_PACK", "30A", 99.0, 26.0, pad_nets={"1": "CELL_48V", "2": "PACK_FUSED"})
+    kb.place_fp(board, nm, "Fuse.pretty", "Fuse_Littelfuse-NANO2-451_453",
+                "F_PACK", "30A_125VDC_0456", 99.0, 26.0, pad_nets={"1": "CELL_48V", "2": "PACK_FUSED"})
     kb.place_fp(board, nm, "Diode_SMD.pretty", "D_SMC",
                 "D_TVS_48V", "SMDJ58CA", 99.0, 56.0, pad_nets={"1": "V48_OUT", "2": "GND"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_2512_6332Metric",
@@ -246,8 +246,18 @@ def build_board() -> pcbnew.BOARD:
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric", "R_G_DSG", "10R", 90.5, 38.5, pad_nets={"1": "BMS_DSG", "2": "DSG_G"})
     kb.place_fp(board, nm, "Diode_SMD.pretty", "D_SOD-123", "D_Z_CHG", "BZT52C15", 72.5, 36.2, pad_nets={"1": "CHG_G", "2": "FET_MID"})
     kb.place_fp(board, nm, "Diode_SMD.pretty", "D_SOD-123", "D_Z_DSG", "BZT52C15", 94.8, 38.2, pad_nets={"1": "DSG_G", "2": "FET_MID"})
-    kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "SOT-23", "Q_PCHG", "BSS123", 104.0, 42.0, pad_nets={"1": "BMS_PCHG", "2": "PCHG_MID", "3": "PACK_FUSED"})
-    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_2512_6332Metric", "R_PCHG", "20R_5W", 111.5, 42.0, pad_nets={"1": "PCHG_MID", "2": "V48_OUT"})
+    # Rev 6.7 Back-EMF/Precharge Fix: High-side -100V P-Ch DMP10H400SE (SOT-223: 1=G, 2/Tab=D, 3=S)
+    # per TI BQ76952 SLUSDU1/SLUAA84 + 1M pull-up + BZT52C15 VGS clamp + 100R pulse-rated pre-charge
+    kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "SOT-223-3_TabPin2",
+                "Q_PCHG", "DMP10H400SE", 108.5, 35.5, pad_nets={"1": "PCHG_G", "2": "PCHG_MID", "3": "PACK_FUSED"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric",
+                "R_G_PCHG", "10k", 103.5, 46.2, pad_nets={"1": "BMS_PCHG", "2": "PCHG_G"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric",
+                "R_PCHG_PU", "1M", 107.0, 46.2, pad_nets={"1": "PACK_FUSED", "2": "PCHG_G"})
+    kb.place_fp(board, nm, "Diode_SMD.pretty", "D_SOD-123",
+                "D_Z_PCHG", "BZT52C15", 106.5, 42.2, pad_nets={"1": "PACK_FUSED", "2": "PCHG_G"})
+    kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_2512_6332Metric",
+                "R_PCHG", "100R_2512_PULSE", 118.2, 34.0, pad_nets={"1": "PCHG_MID", "2": "V48_OUT"})
 
     # =========================================================================
     # 3. BOTTOM ZONE — Fuel Gauge + STM32G031 + SWD + CAN-FD + LM5164/3V3
@@ -342,8 +352,8 @@ def build_board() -> pcbnew.BOARD:
     kb.add_rect_zone(board, nm, "B.Cu", "V58_IN", 6.0, 6.0, 32.0, 32.0, priority=2, clearance_mm=0.24)
     kb.add_rect_zone(board, nm, "B.Cu", "V58_SNS", 12.0, 34.0, 36.0, 46.0, priority=2, clearance_mm=0.24)
     kb.add_rect_zone(board, nm, "B.Cu", "CHG_SW1", 12.0, 44.0, 30.0, 62.0, priority=2, clearance_mm=0.24)
-    kb.add_rect_zone(board, nm, "B.Cu", "CHG_SW2", 31.0, 44.0, 47.0, 62.0, priority=2, clearance_mm=0.24)
-    kb.add_rect_zone(board, nm, "B.Cu", "V48_SNS", 38.0, 47.0, 50.0, 61.0, priority=2, clearance_mm=0.24)
+    kb.add_rect_zone(board, nm, "B.Cu", "CHG_SW2", 31.0, 44.0, 43.8, 60.0, priority=2, clearance_mm=0.24)
+    kb.add_rect_zone(board, nm, "B.Cu", "V48_SNS", 44.2, 48.0, 50.0, 61.0, priority=2, clearance_mm=0.24)
     kb.add_rect_zone(board, nm, "B.Cu", "CELL_48V", 96.0, 20.0, 118.0, 31.0, priority=2, clearance_mm=0.24)
     kb.add_rect_zone(board, nm, "B.Cu", "FET_MID", 64.0, 38.0, 99.0, 48.0, priority=2, clearance_mm=0.24)
     kb.add_rect_zone(board, nm, "B.Cu", "V48_OUT", 84.0, 48.0, 116.0, 60.0, priority=2, clearance_mm=0.24)
@@ -353,6 +363,10 @@ def build_board() -> pcbnew.BOARD:
     for z in board.Zones():
         if z.GetLayerName() in ("F.Cu", "B.Cu"):
             z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+    # Extra GND stitching vias around Q_PCHG / R_PCHG to prevent isolated copper islands
+    kb.add_via(board, nm, 102.0, 49.0, "GND", 0.45, 0.22)
+    kb.add_via(board, nm, 117.5, 47.0, "GND", 0.45, 0.22)
+    kb.add_via(board, nm, 112.0, 49.5, "GND", 0.45, 0.22)
     for vx in range(10, int(W) - 8, 10):
         if not (54 <= vx <= 116):
             kb.add_via(board, nm, vx, 1.5, "GND", 0.45, 0.22)

@@ -221,14 +221,18 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
                 "D_STO_OR", "BAT54C", 28.6, 54.6, pad_nets={"1": "STO_KILL", "2": "DRVOFF_MCU", "3": "DRVOFF_SAFE"})
     kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",
                 "J_ENC_L", "ENC_L_6P", 32.0, 4.2, rot_deg=180.0, pad_nets={
-                    "1": "3V3_DIG", "2": "GND", "3": "ENC_L_SCK_P", "4": "ENC_L_MISO_P",
+                    "1": "3V3_ENCL_F", "2": "GND", "3": "ENC_L_SCK_P", "4": "ENC_L_MISO_P",
                     "5": "ENC_L_MOSI_P", "6": "ENC_L_CS_P", "MP": "GND",
                 })
+    kb.place_fp(board, nm, "Fuse.pretty", "Fuse_0805_2012Metric",
+                "F_PTC_ENCL", "200mA_PTC", 40.5, 10.0, pad_nets={"1": "3V3_DIG", "2": "3V3_ENCL_F"})
     kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",
                 "J_ENC_R", "ENC_R_6P", 74.0, 4.2, rot_deg=180.0, pad_nets={
-                    "1": "3V3_DIG", "2": "GND", "3": "ENC_R_SCK_P", "4": "ENC_R_MISO_P",
+                    "1": "3V3_ENCR_F", "2": "GND", "3": "ENC_R_SCK_P", "4": "ENC_R_MISO_P",
                     "5": "ENC_R_MOSI_P", "6": "ENC_R_CS_P", "MP": "GND",
                 })
+    kb.place_fp(board, nm, "Fuse.pretty", "Fuse_0805_2012Metric",
+                "F_PTC_ENCR", "200mA_PTC", 69.0, 13.0, pad_nets={"1": "3V3_DIG", "2": "3V3_ENCR_F"})
     # 47R source-series damping + ESD protection on both short (<=0.32m) hip encoder SPI cables
     # Rev 3.2: Share DRV_SPI_SCK/MISO/MOSI with encoders (dedicated ENC_L_CS/ENC_R_CS) to free MCU pins 2/3/4
     for side, x0, sck_m, miso_m, mosi_m, cs_m in [
@@ -498,9 +502,11 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
     # Wired parallel to onboard SW_PWR/MODE/UP/DN protection channels (D_SW_ESD + 10k PU + 100nF + 1k SR -> U_MCU 59/9/58/28)
     kb.place_fp(board, nm, "Connector_JST.pretty", "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",
                 "J_HMI_PANEL", "WAIST_HMI_6P", 116.5, 61.5, rot_deg=0.0, pad_nets={
-                    "1": "3V3_DIG", "2": "GND", "3": "SW_PWR_R",
+                    "1": "3V3_HMI_F", "2": "GND", "3": "SW_PWR_R",
                     "4": "SW_MODE_R", "5": "SW_UP_R", "6": "SW_DN_R", "MP": "GND",
                 })
+    kb.place_fp(board, nm, "Fuse.pretty", "Fuse_0805_2012Metric",
+                "F_PTC_HMI", "500mA_PTC", 124.5, 55.0, pad_nets={"1": "3V3_DIG", "2": "3V3_HMI_F"})
 
     # =========================================================================
     # 5. DUAL TI DRV8316CR + 220uF ELECTROLYTICS + SAFE-BOOT & SENSE RC
@@ -775,13 +781,13 @@ def build_board_object() -> tuple[pcbnew.BOARD, dict, dict]:
     # 8. APPLE-GRADE FIDUCIALS, ICT TEST-POINT COLUMN, COPPER PLANES & EMI VIA FENCE
     # =========================================================================
     # Rev 5.1: Hardware-Autonomous 21.6 V Active Regen Brake Chopper (26.91 V ON / 25.89 V OFF > 25.2 V 6S full charge)
-    # Genuine 60V Infineon BSC016N06NS + D_SMA SS34 + CORRECT TI TLV431DBZ pinout (1=REF, 2=CATHODE, 3=ANODE=GND!)
+    # Rev 6.7 Back-EMF Fix: Logic-level 60V Infineon BSC030N06LS5 (Rds(on) @ 4.5V!) + 6.8R pulse dump + D_SMB SS56 (5A/60V)
     kb.place_fp(board, nm, "Package_TO_SOT_SMD.pretty", "TDSON-8-1",
-                "Q_BRK", "BSC016N06NS", 104.5, 36.2, pad_nets={"1": "GND", "2": "GND", "3": "GND", "4": "BRK_G", "5": "BRK_SW"})
+                "Q_BRK", "BSC030N06LS5", 104.5, 36.2, pad_nets={"1": "GND", "2": "GND", "3": "GND", "4": "BRK_G", "5": "BRK_SW"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_2512_6332Metric",
-                "R_BRK_DUMP", "2.2R_5W", 90.0, 58.8, rot_deg=90.0, pad_nets={"1": "VBAT_21V6", "2": "BRK_SW"})
-    kb.place_fp(board, nm, "Diode_SMD.pretty", "D_SMA",
-                "D_BRK_FW", "SS34", 94.8, 58.8, rot_deg=90.0, pad_nets={"1": "VBAT_21V6", "2": "BRK_SW"})
+                "R_BRK_DUMP", "6.8R_2512_PULSE", 90.0, 58.8, rot_deg=90.0, pad_nets={"1": "VBAT_21V6", "2": "BRK_SW"})
+    kb.place_fp(board, nm, "Diode_SMD.pretty", "D_SMB",
+                "D_BRK_FW", "SS56", 94.8, 58.8, rot_deg=90.0, pad_nets={"1": "VBAT_21V6", "2": "BRK_SW"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric",
                 "R_BRK_G", "10R", 102.5, 32.8, pad_nets={"1": "BRK_DRV", "2": "BRK_G"})
     kb.place_fp(board, nm, "Resistor_SMD.pretty", "R_0402_1005Metric",

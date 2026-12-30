@@ -46,6 +46,22 @@ Complete, CI-verified reference outputs generated with the **Gait Robotics Full-
 
 ---
 
+## 3. [`heavy-48v-gait-assist/`](./heavy-48v-gait-assist/) — `TitanStride-H48` Rev 2.1 Heavy-Class 48 V Exoskeleton (`150 kg` Load · Curved `LSO/KAFO/AFO` · `3 oz` PCBs)
+
+- **Target User / Load:** Heavy-duty clinical & industrial load-bearing / stair-assist (`120 kg` user + `30 kg` payload = **`150 kg`**, `42.19 kg` exo, `185.65 kg` sim total, `6-DOF` bilateral **`Ø126 mm` `28:1` `280 Nm` pk** + **`Ø104 mm` `24:1` `170 Nm` pk**, real **`15S4P 32700` `11.14 L / 11.25 kg` `24 Ah / 1,152 Wh`**, `50 mm` deep bay)
+- **Built to Heavy-Class & Orthotic Scale (`SL-13`):** Curved flared `LSO/KAFO/AFO` + `12 mm ISO 10993` soft liners + `ISO 13854` pinch guards (all 3 robots carry audited `orthotic_interface_spec.json`!), `2.2 Ω / 200 W` finned dual-chopper regen (`355.37 V → 56.41 V`), `80 A / 70 V` MIDI fuse, dual `40 A` joint fuses, `XT90PW-M / XT90S-F`, `M5/M6` ring lugs, `3 oz` outer / `2 oz` inner PCBs, and `16/16` ASME V&V 40 corners PASS.
+
+| Category | Path | Highlights |
+| :--- | :--- | :--- |
+| Overview | [`README.md`](./heavy-48v-gait-assist/README.md) | Full-stack Rev 2.1 summary & verification table |
+| 3D B-Rep CAD & 3DP | [`cad/titanstride_h48_complete.step`](./heavy-48v-gait-assist/cad/titanstride_h48_complete.step) · [`cad/occt_audit_report.json`](./heavy-48v-gait-assist/cad/occt_audit_report.json) · [`cad/titanstride_h48_cad_overview.png`](./heavy-48v-gait-assist/cad/titanstride_h48_cad_overview.png) · [`cad/titanstride_h48_orthotic_closeup.png`](./heavy-48v-gait-assist/cad/titanstride_h48_orthotic_closeup.png) · [`cad/print_3dp_all_parts/`](./heavy-48v-gait-assist/cad/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md) | `131` solids, **`0` collisions, `0` invalid, `1` component**, `42.19 kg`, `1.84 MB` STEP, **`21/21` watertight `<= 250 mm` STLs** |
+| KiCad 10 Heavy `3 oz` PCB Suite | [`pcb_eda/`](./heavy-48v-gait-assist/pcb_eda/) | `3/3` boards (`176×110` 8L Hub, `Ø114/32` 6L Joint `12×` FETs, `176×100` 4L BMS `8×` FETs + `80 A` MIDI), **`0/0` DRC, `0` ERC, `SL-13` Heavy PASS**, `46` mating lines (`0` unknown) |
+| BOM, Harness & Guide | [`hardware/`](./heavy-48v-gait-assist/hardware/) · [`TitanStride_H48_Power_Tree.png`](./heavy-48v-gait-assist/hardware/electrical_harness/TitanStride_H48_Power_Tree.png) · [`ASSEMBLY_GUIDE.ko.md`](./heavy-48v-gait-assist/hardware/assembly_guide/ASSEMBLY_GUIDE.ko.md) | `8 AWG` trunk, `XT90S`, `M5/M6` lugs, `M6×25 Gr12.9 Geomet`, `DIN 9021 / DIN 985`, `30/30` BOM coverage |
+| MuJoCo & Regen Sim | [`sim/demo_titanstride_h48_heavy_gait.gif`](./heavy-48v-gait-assist/sim/demo_titanstride_h48_heavy_gait.gif) · [`sim/titanstride_h48_regen_bus_trace.png`](./heavy-48v-gait-assist/sim/titanstride_h48_regen_bus_trace.png) · [`sim/titanstride_h48_sim_report.json`](./heavy-48v-gait-assist/sim/titanstride_h48_sim_report.json) | `185.65 kg` pure-GRF: Unassisted `0.309 m` collapse vs Assisted `0.874 m` upright (`280/280/170 Nm`) · Regen `355.37 V → 56.41 V` |
+| Release Dossier | [`release_dossier/`](./heavy-48v-gait-assist/release_dossier/) | **`16/16` ASME V&V 40 PASS**, `robot_ssot_manifest.json`, `ORCHESTRATION_SUMMARY.md`, human sign-off checklist |
+
+---
+
 ## Curation Policy / 정리 기준
 
 To keep the Git repository fast, clean, and well under GitHub file-size limits (largest single file in `samples/` is `gaitlite_w1_complete.step` at `~13.8 MB`; **zero** files ≥ `20 MB`):

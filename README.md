@@ -233,7 +233,7 @@
 
 </details>
 
-> **Shift-Left Engineering Gate (`Rev 6.5` · [`docs/36`](docs/36-shift-left-cross-domain-verification-architecture.md)):** Run `uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py` (or install `.git/hooks/pre-commit` via `bash scripts/install_shift_left_hooks.sh`) for `~3 s` **10-gate cross-domain checks** (`CAD↔eBOM↔3DP`, `Firmware↔PCB` & DRC, `2×MOPP` keepout pad clearance, clinical cuff limits `≤ 4.27 kPa`, C99 `-Werror`, IP clean-room, portable paths, Markdown link integrity, Python AST bug hygiene, and **7-principle biomechanical gait motion quality**) — enforced at Design-Time, Pre-Route, Pre-Commit, and CI.
+> **Shift-Left Engineering Gate (`Rev 6.7` · [`docs/36`](docs/36-shift-left-cross-domain-verification-architecture.md)):** Run `uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py` (or install `.git/hooks/pre-commit` via `bash scripts/install_shift_left_hooks.sh`) for `~4 s` **13-gate cross-domain checks** (`SL-1..SL-13`: `CAD↔eBOM↔3DP`, `Firmware↔PCB` & DRC, `2×MOPP` keepout pad clearance, clinical cuff limits `≤ 4.27 kPa`, C99 `-Werror`, IP clean-room, portable paths, Markdown link integrity, Python AST bug hygiene, 7-principle gait realism, Part→Module→Full-Assembly parity, fastener stack-up, and **Rev 6.7 Back-EMF/HV-fuse/100V-cap/P-Ch precharge/PTC safety across all 10 PCBs**) — enforced at Design-Time, Pre-Route, Pre-Commit, and CI.
 
 <details>
 <summary><strong>NEW: 7-Principle Biomechanical Gait Naturalness — Hybrid IK/FK, Counter-Rotation &amp; 3-Seg Arm Follow-Through (<code>docs/37</code>)</strong></summary>

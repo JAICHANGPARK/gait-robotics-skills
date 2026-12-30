@@ -30,21 +30,25 @@ SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-import build123d as b3d
-from build123d import (
-    Align,
-    Box,
-    Compound,
-    Cylinder,
-    Location,
-    Plane,
-    Solid,
-    export_step,
-    export_stl,
-    fillet,
-)
+_MISSING_DEP: ImportError | None = None
+try:
+    import build123d as b3d
+    from build123d import (
+        Align,
+        Box,
+        Compound,
+        Cylinder,
+        Location,
+        Plane,
+        Solid,
+        export_step,
+        export_stl,
+        fillet,
+    )
 
-import occt_jis_assembly_and_fab_drawings as jis
+    import occt_jis_assembly_and_fab_drawings as jis
+except ImportError as _exc:
+    _MISSING_DEP = _exc
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[3]
 ASSETS_DIR = REPO_ROOT / "assets"
@@ -497,6 +501,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Generate real 3D B-Rep HMI / Remote / Button CAD & JIS B 0001 sheets")
     ap.add_argument("--preset", choices=["exo", "gaitlite", "all"], default="all")
     args = ap.parse_args()
+    if _MISSING_DEP is not None:
+        print(f"ERROR: Optional CAD dependency missing ({_MISSING_DEP}). Run with: uv run --with build123d --with shapely --with matplotlib --with pillow python {pathlib.Path(__file__).name}", file=sys.stderr)
+        return 2
     if args.preset in ("exo", "all"):
         build_exo_hmi_sheet()
     if args.preset in ("gaitlite", "all"):

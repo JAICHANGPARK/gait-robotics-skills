@@ -92,7 +92,7 @@ def _presets(preset: str) -> Dict[str, Any]:
             "drawing_no": "GW1-PWR-TREE-001",
             "title": "GAITLITE-W1 — SYSTEM-WIDE VOLTAGE & POWER TREE FLOW DIAGRAM",
             "subtitle": "USB-C PD 65 W (BQ25756) + 21.6 V 6S1P 21700 (108 Wh) → _UNSW / _MOTOR_SW (HW E-Stop) → 6 Regulated Rails → Power-Up / E-Stop Sequence",
-            "project": "GAITLITE-W1 DAILY WALKING-ASSIST HIP EXOSKELETON (< 2 kg)",
+            "project": "GAITLITE-W1 DAILY WALKING-ASSIST HIP EXOSKELETON (2.364 kg ≤ 2.50 kg)",
             "pack_energy_wh": 108.0,
             "usable_dod": 0.85,
             "bus_nom_v": 21.6,
@@ -104,7 +104,7 @@ def _presets(preset: str) -> Dict[str, Any]:
             "avg_bus_power_w": 36.0,
             "sources": [
                 {"title": "USB-C PD 3.1 CHARGER", "color": "#ECEFF1", "stroke": "#263238", "lines": ["5–20 V / 65 W (TPS25751)", "BQ25756 Buck-Boost Charger", "25.2 V / 2.5 A CC-CV + JEITA", "IPX7 Gasketed Port (LW-110)"]},
-                {"title": "21.6 V 6S1P 21700 PACK", "color": "#FFEBEE", "stroke": "#B71C1C", "lines": ["Nom 21.6 V (18.0–25.2 V)", "5.0 Ah · 108 Wh (Molicel P50B)", "4-Pin Gold Pogo Dock (LW-108B)", "IEC 62133-2 / UN 38.3"]},
+                {"title": "21.6 V 6S1P 21700 PACK", "color": "#FFEBEE", "stroke": "#B71C1C", "lines": ["Nom 21.6 V (18.0–25.2 V)", "5.0 Ah · 108 Wh (Molicel P50B)", "XT30 Pass-Through (LW-108B)", "IEC 62133-2 / UN 38.3"]},
             ],
             "bms": {
                 "title": "BMS, FUSE & E-STOP SPLIT",

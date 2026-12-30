@@ -1,0 +1,60 @@
+{
+  "robot": "TitanStride-H48",
+  "revision": "Rev 2.1",
+  "architecture": "Modular Don-then-Dock LSO + KAFO + AFO Orthotic Interface",
+  "closure_system": "Torque-limiting cam-ratchet ladder strap + twin-tab quick-release buckle + hook-and-loop strap",
+  "liner_stack": [
+    "Layer 1 (Outer): Semi-rigid curved PA12-CF anatomical shell w/ R=8mm outward flared rim lips",
+    "Layer 2 (Middle): 8mm viscoelastic open-cell PU foam pressure-redistribution core",
+    "Layer 3 (Skin): 4mm washable 3D breathable spacer mesh + ISO 10993-5/-10 medical silicone micro-grip"
+  ],
+  "interface_safety": {
+    "is_curved_anatomical_shell": true,
+    "edge_flare_radius_mm": 8.0,
+    "liner_thickness_mm": 12.0,
+    "iso10993_biocompatible": true,
+    "washable_removable_liner": true,
+    "vertical_icr_slider_mm": 15.0,
+    "swivel_gimbal_deg": 8.0,
+    "don_then_dock_quick_release": true,
+    "peroneal_nerve_clearance_mm": 45.0,
+    "malleolus_clearance_mm": 15.0,
+    "tibial_crest_relief_mm": 8.0,
+    "asis_sacral_relief": true,
+    "thigh_femoral_relief": true,
+    "pinch_guard_iso13854_present": true,
+    "body_side_fasteners_recessed": true,
+    "static_pressure_kpa": 3.9,
+    "cyclic_pressure_kpa": 18.2,
+    "peak_pressure_kpa": 28.0,
+    "doffing_time_s": 22.0,
+    "is_heavy_or_clinical": true,
+    "has_lower_leg": true
+  },
+  "cuff_zones": [
+    {
+      "name": "lso_pelvic_shell",
+      "inner_radius_mm": 115.0,
+      "height_mm": 105.0,
+      "wrap_arc_deg": 116.0,
+      "cyclic_force_n": 360.0,
+      "peak_force_n": 540.0
+    },
+    {
+      "name": "thigh_kafo_shell",
+      "inner_radius_mm": 72.0,
+      "height_mm": 120.0,
+      "wrap_arc_deg": 165.0,
+      "cyclic_force_n": 444.0,
+      "peak_force_n": 667.0
+    },
+    {
+      "name": "shank_afo_shell",
+      "inner_radius_mm": 48.0,
+      "height_mm": 115.0,
+      "wrap_arc_deg": 165.0,
+      "cyclic_force_n": 361.0,
+      "peak_force_n": 556.0
+    }
+  ]
+}

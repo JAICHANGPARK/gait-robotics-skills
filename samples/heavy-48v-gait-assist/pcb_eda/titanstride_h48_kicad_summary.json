@@ -1,0 +1,77 @@
+[
+  {
+    "board": "titanstride_h48_hub_8l",
+    "profile": "pelvic_hub_8l",
+    "heavy_role": "heavy_hub",
+    "copper_layers": 8,
+    "outer_cu_oz": 3,
+    "inner_cu_oz": 2,
+    "footprints": 254,
+    "drc_errors": 0,
+    "drc_unconnected": 0,
+    "erc_errors": 0,
+    "passive_ok": true,
+    "rev67_ok": true,
+    "heavy_scaling_ok": true,
+    "heavy_failed": [],
+    "passive_failed": [],
+    "connectors_outward_ok": true,
+    "kelvin_time_s": 20.5,
+    "geometry": {
+      "shape": "rect",
+      "outer_diam_mm": 0.0,
+      "width_mm": 176.0,
+      "height_mm": 110.0
+    }
+  },
+  {
+    "board": "titanstride_h48_joint_6l",
+    "profile": "joint_ring_6l",
+    "heavy_role": "heavy_joint",
+    "copper_layers": 6,
+    "outer_cu_oz": 3,
+    "inner_cu_oz": 2,
+    "footprints": 168,
+    "drc_errors": 0,
+    "drc_unconnected": 0,
+    "erc_errors": 0,
+    "passive_ok": true,
+    "rev67_ok": true,
+    "heavy_scaling_ok": true,
+    "heavy_failed": [],
+    "passive_failed": [],
+    "connectors_outward_ok": true,
+    "kelvin_time_s": 32.7,
+    "geometry": {
+      "shape": "annular",
+      "outer_diam_mm": 114.0,
+      "width_mm": 114.0,
+      "height_mm": 114.0
+    }
+  },
+  {
+    "board": "titanstride_h48_bms_4l",
+    "profile": "exo_bms_charger_4l",
+    "heavy_role": "heavy_bms",
+    "copper_layers": 4,
+    "outer_cu_oz": 3,
+    "inner_cu_oz": 2,
+    "footprints": 172,
+    "drc_errors": 0,
+    "drc_unconnected": 0,
+    "erc_errors": 0,
+    "passive_ok": true,
+    "rev67_ok": true,
+    "heavy_scaling_ok": true,
+    "heavy_failed": [],
+    "passive_failed": [],
+    "connectors_outward_ok": true,
+    "kelvin_time_s": 6.4,
+    "geometry": {
+      "shape": "rect",
+      "outer_diam_mm": 0.0,
+      "width_mm": 176.0,
+      "height_mm": 100.0
+    }
+  }
+]

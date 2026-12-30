@@ -180,6 +180,122 @@ def audit_electrical_patient_safety(
     }
 
 
+def audit_orthotic_interface_safety(
+    *,
+    is_curved_anatomical_shell: bool,
+    edge_flare_radius_mm: float,
+    liner_thickness_mm: float,
+    iso10993_biocompatible: bool,
+    washable_removable_liner: bool,
+    vertical_icr_slider_mm: float,
+    swivel_gimbal_deg: float,
+    don_then_dock_quick_release: bool,
+    peroneal_nerve_clearance_mm: float,
+    malleolus_clearance_mm: float,
+    tibial_crest_relief_mm: float,
+    asis_sacral_relief: bool,
+    thigh_femoral_relief: bool,
+    pinch_guard_iso13854_present: bool,
+    body_side_fasteners_recessed: bool,
+    static_pressure_kpa: float,
+    cyclic_pressure_kpa: float,
+    peak_pressure_kpa: float,
+    doffing_time_s: float,
+    is_heavy_or_clinical: bool = True,
+    has_lower_leg: bool = True,
+) -> Dict[str, Any]:
+    """Validate Don-then-Dock modular orthotic shell (LSO/KAFO/AFO) & skin-injury prevention.
+
+    Blocks sharp 90-deg box cuffs, unpadded shells, non-recessed body-side hardware,
+    missing ISO 13854 pinch guards, capillary-closing static pressure (> 4.27 kPa / 32 mmHg),
+    and missing passive misalignment sliders on multi-joint exoskeletons.
+    """
+    min_liner = 10.0 if is_heavy_or_clinical else 6.0
+    max_doff = 30.0 if is_heavy_or_clinical else 60.0
+    if has_lower_leg:
+        anat_ok = (
+            peroneal_nerve_clearance_mm >= 35.0
+            and malleolus_clearance_mm >= 12.0
+            and tibial_crest_relief_mm >= 6.0
+            and bool(asis_sacral_relief)
+            and bool(thigh_femoral_relief)
+        )
+    else:
+        anat_ok = bool(asis_sacral_relief) and bool(thigh_femoral_relief)
+
+    checks = {
+        "curved_anatomical_shell_ok": bool(is_curved_anatomical_shell),
+        "edge_flare_relief_ok": edge_flare_radius_mm >= 6.0,
+        "soft_liner_3layer_ok": (
+            liner_thickness_mm >= min_liner
+            and bool(iso10993_biocompatible)
+            and bool(washable_removable_liner)
+        ),
+        "passive_compliance_dock_ok": (
+            (vertical_icr_slider_mm >= 15.0 if has_lower_leg else True)
+            and swivel_gimbal_deg >= 6.0
+            and bool(don_then_dock_quick_release)
+        ),
+        "anatomical_relief_ok": anat_ok,
+        "iso13854_pinch_and_recessed_ok": (
+            bool(pinch_guard_iso13854_present) and bool(body_side_fasteners_recessed)
+        ),
+        "skin_pressure_all_tiers_ok": (
+            static_pressure_kpa <= 4.27
+            and cyclic_pressure_kpa <= 25.0
+            and peak_pressure_kpa <= 35.0
+        ),
+        "emergency_doffing_ok": doffing_time_s <= max_doff,
+    }
+    return {
+        "gate": "orthotic_interface_safety",
+        "edge_flare_radius_mm": round(edge_flare_radius_mm, 1),
+        "liner_thickness_mm": round(liner_thickness_mm, 1),
+        "vertical_icr_slider_mm": round(vertical_icr_slider_mm, 1),
+        "swivel_gimbal_deg": round(swivel_gimbal_deg, 1),
+        "static_pressure_kpa": round(static_pressure_kpa, 2),
+        "cyclic_pressure_kpa": round(cyclic_pressure_kpa, 1),
+        "peak_pressure_kpa": round(peak_pressure_kpa, 1),
+        "doffing_time_s": round(doffing_time_s, 1),
+        "checks": checks,
+        "failed_checks": [k for k, v in checks.items() if not v],
+        "passed": all(checks.values()),
+    }
+
+
+def audit_orthotic_spec_file(spec_path: Any) -> Dict[str, Any]:
+    """Load an orthotic_interface_spec.json file and audit interface + every cuff zone."""
+    import pathlib
+
+    data = json.loads(pathlib.Path(spec_path).read_text(encoding="utf-8"))
+    iface = audit_orthotic_interface_safety(**data["interface_safety"])
+    zones = []
+    for z in data.get("cuff_zones", []):
+        zr = audit_cuff_skin_pressure(
+            name=z["name"],
+            inner_radius_mm=float(z["inner_radius_mm"]),
+            height_mm=float(z["height_mm"]),
+            wrap_arc_deg=float(z["wrap_arc_deg"]),
+            cyclic_force_n=float(z["cyclic_force_n"]),
+            peak_force_n=float(z["peak_force_n"]),
+        )
+        zones.append(zr)
+    all_ok = iface["passed"] and all(z["passed"] for z in zones)
+    failed = list(iface["failed_checks"])
+    for z in zones:
+        if not z["passed"]:
+            failed.append(f"{z['gate']}:{','.join(z['failed_checks'])}")
+    return {
+        "robot": data.get("robot", "unknown"),
+        "revision": data.get("revision", ""),
+        "spec_path": str(spec_path),
+        "interface_safety": iface,
+        "zones": zones,
+        "failed_checks": failed,
+        "all_passed": all_ok,
+    }
+
+
 def run_demo() -> Dict[str, Any]:
     """Compare BEFORE (Rev 5.0 ergonomics) vs AFTER (Rev 6.0 multidisciplinary)."""
     before = {
@@ -190,6 +306,27 @@ def run_demo() -> Dict[str, Any]:
         "gaitlite_hip_fit": audit_anthropometry_ansur2(296.0, 296.0),
         "gaitlite_paddle": audit_cuff_skin_pressure("gaitlite_thigh", 45.6, 50.0, 180.0, 67.0, 100.0),
         "gaitlite_ee": audit_electrical_patient_safety(True, True, has_non_wb_contraindication_label=False, is_weight_bearing=False),
+        "sharp_box_cuff_orthosis": audit_orthotic_interface_safety(
+            is_curved_anatomical_shell=False,
+            edge_flare_radius_mm=0.0,
+            liner_thickness_mm=0.0,
+            iso10993_biocompatible=False,
+            washable_removable_liner=False,
+            vertical_icr_slider_mm=0.0,
+            swivel_gimbal_deg=0.0,
+            don_then_dock_quick_release=False,
+            peroneal_nerve_clearance_mm=22.0,
+            malleolus_clearance_mm=10.0,
+            tibial_crest_relief_mm=0.0,
+            asis_sacral_relief=False,
+            thigh_femoral_relief=False,
+            pinch_guard_iso13854_present=False,
+            body_side_fasteners_recessed=False,
+            static_pressure_kpa=6.5,
+            cyclic_pressure_kpa=38.3,
+            peak_pressure_kpa=52.0,
+            doffing_time_s=48.0,
+        ),
     }
     after = {
         "exo_hip_fit": audit_anthropometry_ansur2(310.0, 430.0),
@@ -203,6 +340,27 @@ def run_demo() -> Dict[str, Any]:
         "gaitlite_paddle": audit_cuff_skin_pressure("gaitlite_thigh", 52.0, 76.0, 180.0, 67.0, 100.0),
         "gaitlite_physics": audit_physics_metabolic_and_thermal(1.85, 0.59, 0.0, 0.0, 38.4, 38.0, is_daily_assist=True),
         "gaitlite_ee": audit_electrical_patient_safety(True, True, has_non_wb_contraindication_label=True, is_weight_bearing=False),
+        "orthotic_dock_safety": audit_orthotic_interface_safety(
+            is_curved_anatomical_shell=True,
+            edge_flare_radius_mm=8.0,
+            liner_thickness_mm=12.0,
+            iso10993_biocompatible=True,
+            washable_removable_liner=True,
+            vertical_icr_slider_mm=15.0,
+            swivel_gimbal_deg=8.0,
+            don_then_dock_quick_release=True,
+            peroneal_nerve_clearance_mm=45.0,
+            malleolus_clearance_mm=15.0,
+            tibial_crest_relief_mm=8.0,
+            asis_sacral_relief=True,
+            thigh_femoral_relief=True,
+            pinch_guard_iso13854_present=True,
+            body_side_fasteners_recessed=True,
+            static_pressure_kpa=3.9,
+            cyclic_pressure_kpa=18.2,
+            peak_pressure_kpa=28.0,
+            doffing_time_s=22.0,
+        ),
     }
     return {
         "before_all_ok": all(v["passed"] for v in before.values()),
@@ -215,8 +373,17 @@ def run_demo() -> Dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Multidisciplinary biomechanics, ergonomics, physics & EE auditor")
     parser.add_argument("--demo", action="store_true")
+    parser.add_argument("--audit-orthotic-spec", default="", help="Path to orthotic_interface_spec.json to audit")
     parser.add_argument("--json-out", default="")
     args = parser.parse_args()
+    if args.audit_orthotic_spec:
+        payload = audit_orthotic_spec_file(args.audit_orthotic_spec)
+        text = json.dumps(payload, indent=2)
+        if args.json_out:
+            with open(args.json_out, "w", encoding="utf-8") as f:
+                f.write(text + "\n")
+        print(text)
+        raise SystemExit(0 if payload["all_passed"] else 1)
     if args.demo or args.json_out:
         payload = run_demo()
         text = json.dumps(payload, indent=2)

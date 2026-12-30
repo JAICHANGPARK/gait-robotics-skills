@@ -24,25 +24,29 @@ import shutil
 import sys
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.backends.backend_pdf import PdfPages
-from matplotlib.collections import LineCollection
-from matplotlib.patches import Circle, Polygon as MplPoly, Rectangle
-import numpy as np
+_MISSING_DEP: Optional[ImportError] = None
+try:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.backends.backend_pdf import PdfPages
+    from matplotlib.collections import LineCollection
+    from matplotlib.patches import Circle, Polygon as MplPoly, Rectangle
+    import numpy as np
 
-from build123d import Compound, Location, Plane, Solid, import_step, section
-from OCP.BRepAdaptor import BRepAdaptor_Curve
-from OCP.GCPnts import GCPnts_UniformDeflection
-from OCP.gp import gp_Ax2, gp_Dir, gp_Pnt
-from OCP.HLRAlgo import HLRAlgo_Projector
-from OCP.HLRBRep import HLRBRep_Algo, HLRBRep_HLRToShape
-from OCP.TopAbs import TopAbs_EDGE
-from OCP.TopExp import TopExp_Explorer
-from OCP.TopoDS import TopoDS
-from shapely.ops import polygonize, unary_union
-from shapely.geometry import LineString
+    from build123d import Compound, Location, Plane, Solid, import_step, section
+    from OCP.BRepAdaptor import BRepAdaptor_Curve
+    from OCP.GCPnts import GCPnts_UniformDeflection
+    from OCP.gp import gp_Ax2, gp_Dir, gp_Pnt
+    from OCP.HLRAlgo import HLRAlgo_Projector
+    from OCP.HLRBRep import HLRBRep_Algo, HLRBRep_HLRToShape
+    from OCP.TopAbs import TopAbs_EDGE
+    from OCP.TopExp import TopExp_Explorer
+    from OCP.TopoDS import TopoDS
+    from shapely.ops import polygonize, unary_union
+    from shapely.geometry import LineString
+except ImportError as _exc:
+    _MISSING_DEP = _exc
 
 THIS_DIR = pathlib.Path(__file__).resolve().parent
 if str(THIS_DIR) not in sys.path:
@@ -770,7 +774,7 @@ def generate_gaitlite_pack() -> None:
             callouts=[
                 {"xy": (-108, -74.6), "xytext": (-124, -56), "text": "IP54 O-Ring (20% sqz)"},
                 {"xy": (0, -78), "xytext": (-54, -56), "text": "GaitLite-4L PCB (M2.5)"},
-                {"xy": (0, -93), "xytext": (32, -56), "text": "21.6V Pack + Pogo Dock"},
+                {"xy": (0, -93), "xytext": (32, -56), "text": "21.6V Pack + XT30 (LW-108B)"},
                 {"xy": (108, -88), "xytext": (72, -102), "text": "2.5 mm PC/ABS Wall"},
                 {"xy": (-96, -104), "xytext": (-120, -101), "text": "4× M3 SHCS 1.2 N·m"},
             ],
@@ -1113,6 +1117,9 @@ def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--mode", choices=("gaitlite", "exo_qdd", "all"), default="all")
     args = p.parse_args()
+    if _MISSING_DEP is not None:
+        print(f"ERROR: Optional CAD dependency missing ({_MISSING_DEP}). Run with: uv run --with build123d --with shapely --with matplotlib --with pillow python {pathlib.Path(__file__).name}", file=sys.stderr)
+        return 2
     if args.mode in ("gaitlite", "all"):
         generate_gaitlite_pack()
     if args.mode in ("exo_qdd", "all"):

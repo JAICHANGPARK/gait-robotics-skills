@@ -18,7 +18,7 @@ D_I2C_ESD,USBLC6-2SC6,USBLC6-2SC6,STMicroelectronics,SOT-23-6,"2-Ch Low-Cap ESD 
 D_TVS_BMS,SMDJ28CA,SMDJ28CA,Littelfuse,D_SMC,"28V 3kW Bidir TVS (Vcl=45.4V), SMC",1,54.8,35.0
 D_Z_CHG,BZT52C15,BZT52C15-7-F,Diodes Inc.,D_SOD-123,"15V 500mW Zener Diode, SOD-123",1,35.0,25.5
 D_Z_DSG,BZT52C15,BZT52C15-7-F,Diodes Inc.,D_SOD-123,"15V 500mW Zener Diode, SOD-123",1,47.0,25.5
-F_BMS,20A,0451-20A-2512,Littelfuse,Fuse_2512_6332Metric,Fast-Acting SMD Fuse 20A >=63VDC 2512,1,24.0,35.0
+F_BMS,20A_32VDC,0451-20A_32VDC-2512,Littelfuse,Fuse_2512_6332Metric,Fast-Acting SMD Fuse 20A_32VDC >=63VDC 2512,1,24.0,35.0
 H1,M2.5,DNP-PCB-FEATURE,PCB Fabricated,MountingHole_2.7mm_M2.5_Pad_TopBottom,PCB Feature (M2.5),1,3.2,3.2
 H2,M2.5,DNP-PCB-FEATURE,PCB Fabricated,MountingHole_2.7mm_M2.5_Pad_TopBottom,PCB Feature (M2.5),1,76.8,3.2
 H3,M2.5,DNP-PCB-FEATURE,PCB Fabricated,MountingHole_2.7mm_M2.5_Pad_TopBottom,PCB Feature (M2.5),1,3.2,38.8

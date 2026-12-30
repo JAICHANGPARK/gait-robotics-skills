@@ -1,0 +1,140 @@
+{
+  "robot": "TitanStride-H48",
+  "revision": "Rev 2.0",
+  "standard": "ASME V&V 40-2018 (16-Corner Risk-Informed Verification)",
+  "hip_knee_peak_limit_nm": 280.0,
+  "ankle_peak_limit_nm": 170.0,
+  "corners_passed": 16,
+  "corners_total": 16,
+  "failed_corners": [],
+  "corners": [
+    {
+      "total_load_kg": 90.0,
+      "slope_deg": 0.0,
+      "req_hip_nm": 101.5,
+      "req_knee_nm": 92.7,
+      "limit_nm": 280.0,
+      "passed": true
+    },
+    {
+      "total_load_kg": 90.0,
+      "slope_deg": 5.0,
+      "req_hip_nm": 123.0,
+      "req_knee_nm": 113.7,
+      "limit_nm": 280.0,
+      "passed": true
+    },
+    {
+      "total_load_kg": 90.0,
+      "slope_deg": 8.0,
+      "req_hip_nm": 135.8,
+      "req_knee_nm": 126.2,
+      "limit_nm": 280.0,
+      "passed": true
+    },
+    {
+      "total_load_kg": 90.0,
+      "slope_deg": 12.0,
+      "req_hip_nm": 152.7,
+      "req_knee_nm": 142.7,
+      "limit_nm": 280.0,
+      "passed": true
+    },
+    {
+      "total_load_kg": 120.0,
+      "slope_deg": 0.0,
+      "req_hip_nm": 135.4,
+      "req_knee_nm": 123.6,
+      "limit_nm": 280.0,
+      "passed": true
+    },
+    {
+      "total_load_kg": 120.0,
+      "slope_deg": 5.0,
+      "req_hip_nm": 164.0,
+      "req_knee_nm": 151.6,
+      "limit_nm": 280.0,
+      "passed": true
+    },
+    {
+      "total_load_kg": 120.0,
+      "slope_deg": 8.0,
+      "req_hip_nm": 181.0,
+      "req_knee_nm": 168.3,
+      "limit_nm": 280.0,
+      "passed": true
+    },
+    {
+      "total_load_kg": 120.0,
+      "slope_deg": 12.0,
+      "req_hip_nm": 203.6,
+      "req_knee_nm": 190.3,
+      "limit_nm": 280.0,
+      "passed": true
+    },
+    {
+      "total_load_kg": 135.0,
+      "slope_deg": 0.0,
+      "req_hip_nm": 152.3,
+      "req_knee_nm": 139.1,
+      "limit_nm": 280.0,
+      "passed": true
+    },
+    {
+      "total_load_kg": 135.0,
+      "slope_deg": 5.0,
+      "req_hip_nm": 184.5,
+      "req_knee_nm": 170.5,
+      "limit_nm": 280.0,
+      "passed": true
+    },
+    {
+      "total_load_kg": 135.0,
+      "slope_deg": 8.0,
+      "req_hip_nm": 203.7,
+      "req_knee_nm": 189.3,
+      "limit_nm": 280.0,
+      "passed": true
+    },
+    {
+      "total_load_kg": 135.0,
+      "slope_deg": 12.0,
+      "req_hip_nm": 229.1,
+      "req_knee_nm": 214.1,
+      "limit_nm": 280.0,
+      "passed": true
+    },
+    {
+      "total_load_kg": 150.0,
+      "slope_deg": 0.0,
+      "req_hip_nm": 169.2,
+      "req_knee_nm": 154.5,
+      "limit_nm": 280.0,
+      "passed": true
+    },
+    {
+      "total_load_kg": 150.0,
+      "slope_deg": 5.0,
+      "req_hip_nm": 205.0,
+      "req_knee_nm": 189.5,
+      "limit_nm": 280.0,
+      "passed": true
+    },
+    {
+      "total_load_kg": 150.0,
+      "slope_deg": 8.0,
+      "req_hip_nm": 226.3,
+      "req_knee_nm": 210.3,
+      "limit_nm": 280.0,
+      "passed": true
+    },
+    {
+      "total_load_kg": 150.0,
+      "slope_deg": 12.0,
+      "req_hip_nm": 254.5,
+      "req_knee_nm": 237.9,
+      "limit_nm": 280.0,
+      "passed": true
+    }
+  ]
+}

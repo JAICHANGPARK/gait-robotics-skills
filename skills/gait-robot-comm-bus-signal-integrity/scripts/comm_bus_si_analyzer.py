@@ -270,7 +270,7 @@ def robot_harness_preset(robot: str) -> Dict[str, Any]:
                 "si": analyze_link("i2c", 0.03, 400_000, cable_pf_per_m=100.0, r_pullup_ohm=4700.0, num_nodes=2, motor_emi_amp_a=2.0, shielded=True, name="On-Board BMM350 I2C"),
             },
         ]
-        return {"robot": "gaitlite_w1", "title": "GaitLite-W1 (<2 kg Hip Exo)", "links": links, "all_pass": all(l["si"]["status"] == "PASS" for l in links)}
+        return {"robot": "gaitlite_w1", "title": "GaitLite-W1 (2.364 kg ≤ 2.50 kg Hip Exo)", "links": links, "all_pass": all(l["si"]["status"] == "PASS" for l in links)}
 
     if robot == "exo_12dof":
         links = [

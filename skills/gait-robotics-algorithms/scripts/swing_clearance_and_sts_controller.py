@@ -292,7 +292,7 @@ def analyze_sit_to_stand(
     margin_knee = exo_peak_torque_nm / max(tau_knee_nm, 1e-6)
     margin_hip = exo_peak_torque_nm / max(tau_hip_nm, 1e-6)
     undersized_60_margin = 60.0 / max(tau_knee_nm, 1e-6)
-    # GaitLite-W1 is a <2 kg partial hip-assist robot (user supplies >= 70% knee/hip force)
+    # GaitLite-W1 is a 2.364 kg (<= 2.50 kg) partial hip-assist robot (user supplies >= 70% knee/hip force)
     gaitlite_assist_pct = min(100.0, (gaitlite_peak_torque_nm / max(tau_hip_nm, 1e-6)) * 100.0)
 
     return {

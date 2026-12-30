@@ -3,11 +3,11 @@
   "profile": "foot_grf_4l",
   "all_checks_ok": true,
   "counts": {
-    "total_footprints": 105,
+    "total_footprints": 108,
     "resistors": 35,
-    "capacitors": 34,
+    "capacitors": 35,
     "mosfets": 0,
-    "fuses": 1,
+    "fuses": 2,
     "ferrites": 2,
     "tvs_esd": 8,
     "bulk_caps": 0,
@@ -55,6 +55,29 @@
     "all_outward_ok": true,
     "connectors": [
       {
+        "ref": "J_HEEL_CUP",
+        "value": "HEEL_CUP_2P",
+        "footprint": "JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal",
+        "xy": [
+          77.5,
+          4.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 0.3,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
+      {
         "ref": "J_LC4",
         "value": "GRF_CH4",
         "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
@@ -76,6 +99,29 @@
         "dot": 1.0,
         "ok": true,
         "recommended_rot_deg": 180.0
+      },
+      {
+        "ref": "J_BUS",
+        "value": "CANFD_4P",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          32.0,
+          44.0
+        ],
+        "rot_deg": 0.0,
+        "nearest_edge": "BOT(+Y)",
+        "edge_dist_mm": 0.1,
+        "entry_vec": [
+          0.0,
+          1.0
+        ],
+        "outward_vec": [
+          0.0,
+          1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 0.0
       },
       {
         "ref": "J_LC2",
@@ -124,11 +170,11 @@
         "recommended_rot_deg": 180.0
       },
       {
-        "ref": "J_HEEL_CUP",
-        "value": "HEEL_CUP_2P",
-        "footprint": "JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal",
+        "ref": "J_LC1",
+        "value": "GRF_CH1",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
         "xy": [
-          77.5,
+          15.0,
           4.2
         ],
         "rot_deg": 180.0,
@@ -145,29 +191,6 @@
         "dot": 1.0,
         "ok": true,
         "recommended_rot_deg": 180.0
-      },
-      {
-        "ref": "J_BUS",
-        "value": "CANFD_4P",
-        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
-        "xy": [
-          32.0,
-          44.0
-        ],
-        "rot_deg": 0.0,
-        "nearest_edge": "BOT(+Y)",
-        "edge_dist_mm": 0.1,
-        "entry_vec": [
-          0.0,
-          1.0
-        ],
-        "outward_vec": [
-          0.0,
-          1.0
-        ],
-        "dot": 1.0,
-        "ok": true,
-        "recommended_rot_deg": 0.0
       },
       {
         "ref": "J_PWR_48V",
@@ -191,32 +214,19 @@
         "dot": 1.0,
         "ok": true,
         "recommended_rot_deg": 0.0
-      },
-      {
-        "ref": "J_LC1",
-        "value": "GRF_CH1",
-        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
-        "xy": [
-          15.0,
-          4.2
-        ],
-        "rot_deg": 180.0,
-        "nearest_edge": "TOP(-Y)",
-        "edge_dist_mm": 0.3,
-        "entry_vec": [
-          0.0,
-          -1.0
-        ],
-        "outward_vec": [
-          0.0,
-          -1.0
-        ],
-        "dot": 1.0,
-        "ok": true,
-        "recommended_rot_deg": 180.0
       }
     ],
     "failures": []
   },
-  "details": {}
+  "details": {},
+  "rev67_power_safety": {
+    "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_foot_grf_4l.kicad_pcb",
+    "profile": "foot_grf_4l",
+    "all_rev67_ok": true,
+    "checks": {
+      "hv48_no_32v_fuse_2512": true,
+      "foot_rev_polarity_and_ptc": true
+    },
+    "failed_checks": []
+  }
 }

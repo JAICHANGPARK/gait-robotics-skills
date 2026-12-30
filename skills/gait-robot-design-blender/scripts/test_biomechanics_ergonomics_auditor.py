@@ -66,6 +66,93 @@ class TestBiomechanicsErgonomicsAuditor(unittest.TestCase):
         self.assertFalse(d["before_all_ok"])
         self.assertTrue(d["after_all_ok"])
 
+    def test_orthotic_interface_safety_blocks_sharp_box_and_passes_don_then_dock(self) -> None:
+        bad = bio.audit_orthotic_interface_safety(
+            is_curved_anatomical_shell=False,
+            edge_flare_radius_mm=0.0,
+            liner_thickness_mm=0.0,
+            iso10993_biocompatible=False,
+            washable_removable_liner=False,
+            vertical_icr_slider_mm=0.0,
+            swivel_gimbal_deg=0.0,
+            don_then_dock_quick_release=False,
+            peroneal_nerve_clearance_mm=20.0,
+            malleolus_clearance_mm=8.0,
+            tibial_crest_relief_mm=0.0,
+            asis_sacral_relief=False,
+            thigh_femoral_relief=False,
+            pinch_guard_iso13854_present=False,
+            body_side_fasteners_recessed=False,
+            static_pressure_kpa=6.2,
+            cyclic_pressure_kpa=38.0,
+            peak_pressure_kpa=49.0,
+            doffing_time_s=45.0,
+            is_heavy_or_clinical=True,
+            has_lower_leg=True,
+        )
+        self.assertFalse(bad["passed"])
+        for key in (
+            "curved_anatomical_shell_ok",
+            "edge_flare_relief_ok",
+            "soft_liner_3layer_ok",
+            "passive_compliance_dock_ok",
+            "anatomical_relief_ok",
+            "iso13854_pinch_and_recessed_ok",
+            "skin_pressure_all_tiers_ok",
+            "emergency_doffing_ok",
+        ):
+            self.assertFalse(bad["checks"][key], f"Expected {key} to fail")
+
+        good_heavy = bio.audit_orthotic_interface_safety(
+            is_curved_anatomical_shell=True,
+            edge_flare_radius_mm=8.0,
+            liner_thickness_mm=12.0,
+            iso10993_biocompatible=True,
+            washable_removable_liner=True,
+            vertical_icr_slider_mm=15.0,
+            swivel_gimbal_deg=8.0,
+            don_then_dock_quick_release=True,
+            peroneal_nerve_clearance_mm=45.0,
+            malleolus_clearance_mm=15.0,
+            tibial_crest_relief_mm=8.0,
+            asis_sacral_relief=True,
+            thigh_femoral_relief=True,
+            pinch_guard_iso13854_present=True,
+            body_side_fasteners_recessed=True,
+            static_pressure_kpa=3.9,
+            cyclic_pressure_kpa=18.2,
+            peak_pressure_kpa=28.0,
+            doffing_time_s=22.0,
+            is_heavy_or_clinical=True,
+            has_lower_leg=True,
+        )
+        self.assertTrue(good_heavy["passed"], good_heavy["failed_checks"])
+
+        good_hip_daily = bio.audit_orthotic_interface_safety(
+            is_curved_anatomical_shell=True,
+            edge_flare_radius_mm=7.0,
+            liner_thickness_mm=8.0,
+            iso10993_biocompatible=True,
+            washable_removable_liner=True,
+            vertical_icr_slider_mm=0.0,
+            swivel_gimbal_deg=8.0,
+            don_then_dock_quick_release=True,
+            peroneal_nerve_clearance_mm=0.0,
+            malleolus_clearance_mm=0.0,
+            tibial_crest_relief_mm=0.0,
+            asis_sacral_relief=True,
+            thigh_femoral_relief=True,
+            pinch_guard_iso13854_present=True,
+            body_side_fasteners_recessed=True,
+            static_pressure_kpa=3.8,
+            cyclic_pressure_kpa=16.5,
+            peak_pressure_kpa=24.0,
+            doffing_time_s=38.0,
+            is_heavy_or_clinical=False,
+            has_lower_leg=False,
+        )
+        self.assertTrue(good_hip_daily["passed"], good_hip_daily["failed_checks"])
+
 
 if __name__ == "__main__":
     unittest.main()

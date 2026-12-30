@@ -27,6 +27,9 @@ System-level electrical integration runbook bridging [gait-robot-pcb-hardware-de
 | **`stroke_afo_ankle`** (Unilateral AFO) | `7S1P` `21700` Li-ion (`25.2 V`, `4.5 Ah`, waist/calf pack) | Main fuse, BMS, compact STO + `2×MOPP` Type-BF sEMG drop | High-flex silicone power + shielded sEMG/FSR calf drop | `IP44` sealed calf/waist pods, charger motion interlock |
 | **`clinical_6dof_incomplete`** (6-DOF Rehab) | `13S2P` `21700` Li-ion (`46.8 V`, `9.0 Ah`, pelvic bay) | Main fuse, contactor/pre-charge, brake chopper, dual-bus trunk | 6-joint trunk harness (`hip/knee/ankle`), hinge loops `≥ 8× OD` | `IP54` pelvic backpack, dual-channel NC E-Stop + therapist pendant |
 | **`complete_sci_12dof`** (12-DOF Complete SCI) | `15S2P` `32700` LiFePO4 (`48.0 V`, `12.0 Ah`, rear pelvic bay) | Main fuse, Smart BMS, pre-charge, `24 V` holding-brake rail | 12-joint EtherCAT/48 V daisy-chain + holding-brake harness | `IP54` rugged pelvic bay, dual-channel NC E-Stop + dead-man + charger interlock |
+| **`heavy_48v_150kg_titanstride`** (Heavy `150 kg`, `280/280/170 Nm`) | `15S4P` `32700` LiFePO4 (`48.0 V`, `24.0 Ah`, **`11.1 L / ~11.2 kg`**, `160×240×290 mm`) | `80 A` MIDI bolt-down fuse, `XT90S` / `M6` lugs, `200 W` finned regen dump | `8 AWG` trunk, `10 AWG` leg trunks, `M5` lugs, `28:1`/`24:1` Wolfrom QDDs | `≥ 50 mm` deep `IP54` electronics/PDB bay + dual-NC E-Stop + dead-man |
+
+> **Heavy-Class 48 V Battery Volumetric & Cell-Packing Rule:** Never pack `> 140 Wh/L` into a cylindrical LiFePO4 battery bay (`15S4P 32700` = `60 × Ø32.5×70.5 mm` cells → **`11.1 L` minimum, `160×240×290 mm`, `~11.2 kg`**), and always allocate **`≥ 50 mm` electronics/PDB bay depth** for `XT90S`, `80 A` MIDI fuse, and wire bend clearance. Enforced automatically by `size_battery_pack()` (`volumetric_density_realistic_ok`).
 
 ## 2. Five-Step Electrical System (전장부) Design Workflow
 

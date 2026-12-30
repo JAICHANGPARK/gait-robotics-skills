@@ -3,7 +3,7 @@
   "profile": "crutch_ui_2l",
   "all_checks_ok": true,
   "counts": {
-    "total_footprints": 59,
+    "total_footprints": 60,
     "resistors": 20,
     "capacitors": 13,
     "mosfets": 0,
@@ -77,5 +77,14 @@
     ],
     "failures": []
   },
-  "details": {}
+  "details": {},
+  "rev67_power_safety": {
+    "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_crutch_ui_2l.kicad_pcb",
+    "profile": "crutch_ui_2l",
+    "all_rev67_ok": true,
+    "checks": {
+      "crutch_rev_polarity_5v": true
+    },
+    "failed_checks": []
+  }
 }

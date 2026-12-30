@@ -45,16 +45,20 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.collections import LineCollection
-from matplotlib.path import Path as MplPath
-from matplotlib.patches import Circle, PathPatch, Polygon as MplPoly, Rectangle
-import numpy as np
+_MISSING_DEP: Optional[ImportError] = None
+try:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.collections import LineCollection
+    from matplotlib.path import Path as MplPath
+    from matplotlib.patches import Circle, PathPatch, Polygon as MplPoly, Rectangle
+    import numpy as np
 
-import build123d as b3d
-from build123d import Compound, GeomType, Location, Plane, Solid, section
+    import build123d as b3d
+    from build123d import Compound, GeomType, Location, Plane, Solid, section
+except ImportError as _exc:
+    _MISSING_DEP = _exc
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[3]
 ASSETS_DIR = REPO_ROOT / "assets"
@@ -1028,7 +1032,7 @@ def build_all_gaitlite(sheets_filter: Optional[set[str]]) -> None:
     t0 = time.time()
     sg = load_cad_solids(GW1_CAD_DIR / "gaitlite_w1_complete.py")
     print(f"Loaded GaitLite solids in {time.time()-t0:.1f}s: GW1={len(sg)}")
-    proj = "GAITLITE-W1 DAILY WALKING-ASSIST HIP EXOSKELETON (< 2 kg)"
+    proj = "GAITLITE-W1 DAILY WALKING-ASSIST HIP EXOSKELETON (2.364 kg ≤ 2.50 kg)"
 
     def want(k: str) -> bool:
         return sheets_filter is None or k in sheets_filter
@@ -1261,6 +1265,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--preset", choices=["exo12dof", "gaitlite", "all"], default="all")
     ap.add_argument("--sheets", default="", help="Comma-separated filter (e.g. exo_legs,gw1_legs)")
     args = ap.parse_args(argv)
+    if _MISSING_DEP is not None:
+        print(f"ERROR: Optional CAD dependency missing ({_MISSING_DEP}). Run with: uv run --with build123d --with shapely --with matplotlib --with pillow python {pathlib.Path(__file__).name}", file=sys.stderr)
+        return 2
     filt = {x.strip() for x in args.sheets.split(",") if x.strip()} or None
     t_start = time.time()
     if args.preset in ("exo12dof", "all"):

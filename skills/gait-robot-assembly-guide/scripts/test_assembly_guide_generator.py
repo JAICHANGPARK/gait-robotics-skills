@@ -16,17 +16,16 @@ if str(SCRIPT_DIR) not in sys.path:
 import assembly_guide_generator as agg  # noqa: E402
 
 
-SCRATCH_ROOT = Path.home() / ".gemini" / "antigravity" / "scratch"
-GAITLITE_BOM = SCRATCH_ROOT / "lightweight-daily-hip-robot/cad/manufacturing_bom.csv"
-EXO12_EBOM = SCRATCH_ROOT / "heavy-sci-100kg-robot/hardware/master_assembly_cad/master_assembly_ebom.json"
+REPO_ROOT = Path(__file__).resolve().parents[3]
+GAITLITE_BOM = REPO_ROOT / "samples/gaitlite-w1-daily-wearable/cad/manufacturing_bom.csv"
+EXO12_EBOM = REPO_ROOT / "samples/exo-12dof-sci-rehab/hardware/master_assembly_cad/master_assembly_ebom.json"
 
 
 class TestAssemblyGuideGenerator(unittest.TestCase):
     def test_01_real_gaitlite_bom_100pct_pass(self) -> None:
-        if not GAITLITE_BOM.exists():
-            self.skipTest("Local GaitLite BOM absent")
+        self.assertTrue(GAITLITE_BOM.exists(), f"Missing repo sample BOM: {GAITLITE_BOM}")
         bom = agg.load_gaitlite_bom_csv(GAITLITE_BOM)
-        self.assertEqual(len(bom), 51)
+        self.assertEqual(len(bom), 62)
         plan = agg.build_gaitlite_plan(bom, lang="ko")
         res = agg.validate_assembly_plan(plan, bom)
         self.assertTrue(res["all_checks_ok"], f"Failed: {res}")
@@ -34,13 +33,12 @@ class TestAssemblyGuideGenerator(unittest.TestCase):
         self.assertEqual(res["missing_parts"], [])
         self.assertEqual(res["unknown_parts"], [])
         self.assertEqual(res["qty_mismatches"], [])
-        self.assertEqual(res["bom_total_instances"], 146)
+        self.assertEqual(res["bom_total_instances"], 187)
 
     def test_02_real_exo12dof_ebom_100pct_pass(self) -> None:
-        if not EXO12_EBOM.exists():
-            self.skipTest("Local Exo12DOF eBOM absent")
+        self.assertTrue(EXO12_EBOM.exists(), f"Missing repo sample eBOM: {EXO12_EBOM}")
         bom, meta = agg.load_exo12dof_ebom_json(EXO12_EBOM)
-        self.assertEqual(len(bom), 160)
+        self.assertEqual(len(bom), 168)
         plan = agg.build_exo12dof_plan(bom, ebom_meta=meta, lang="ko")
         res = agg.validate_assembly_plan(plan, bom)
         self.assertTrue(res["all_checks_ok"], f"Failed: {res}")
@@ -48,7 +46,7 @@ class TestAssemblyGuideGenerator(unittest.TestCase):
         self.assertEqual(res["missing_parts"], [])
         self.assertEqual(res["unknown_parts"], [])
         self.assertEqual(res["qty_mismatches"], [])
-        self.assertEqual(res["bom_total_instances"], 1993)
+        self.assertEqual(res["bom_total_instances"], 2017)
 
     def test_03_cycle_detection(self) -> None:
         bom = agg._demo_gaitlite_bom()

@@ -3,11 +3,11 @@
   "profile": "joint_ring_6l",
   "all_checks_ok": true,
   "counts": {
-    "total_footprints": 145,
+    "total_footprints": 148,
     "resistors": 57,
-    "capacitors": 47,
+    "capacitors": 48,
     "mosfets": 7,
-    "fuses": 1,
+    "fuses": 2,
     "ferrites": 2,
     "tvs_esd": 5,
     "bulk_caps": 2,
@@ -69,52 +69,6 @@
     "all_outward_ok": true,
     "connectors": [
       {
-        "ref": "J_ENC_EXT",
-        "value": "ENC_OUT_6P",
-        "footprint": "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",
-        "xy": [
-          84.5,
-          57.5
-        ],
-        "rot_deg": 90.0,
-        "nearest_edge": "OUTER_RIM",
-        "edge_dist_mm": 4.29,
-        "entry_vec": [
-          1.0,
-          0.0
-        ],
-        "outward_vec": [
-          0.963,
-          0.27
-        ],
-        "dot": 0.963,
-        "ok": true,
-        "recommended_rot_deg": 90.0
-      },
-      {
-        "ref": "J_STATOR_NTC",
-        "value": "RT_STATOR_103AT",
-        "footprint": "JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal",
-        "xy": [
-          28.5,
-          13.0
-        ],
-        "rot_deg": 180.0,
-        "nearest_edge": "OUTER_RIM",
-        "edge_dist_mm": 4.83,
-        "entry_vec": [
-          0.0,
-          -1.0
-        ],
-        "outward_vec": [
-          -0.478,
-          -0.878
-        ],
-        "dot": 0.878,
-        "ok": true,
-        "recommended_rot_deg": 180.0
-      },
-      {
         "ref": "J_PWR_48V",
         "value": "48V_IN_45A",
         "footprint": "TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal",
@@ -161,6 +115,29 @@
         "recommended_rot_deg": 90.0
       },
       {
+        "ref": "J_ENC_EXT",
+        "value": "ENC_OUT_6P",
+        "footprint": "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",
+        "xy": [
+          84.5,
+          57.5
+        ],
+        "rot_deg": 90.0,
+        "nearest_edge": "OUTER_RIM",
+        "edge_dist_mm": 4.29,
+        "entry_vec": [
+          1.0,
+          0.0
+        ],
+        "outward_vec": [
+          0.963,
+          0.27
+        ],
+        "dot": 0.963,
+        "ok": true,
+        "recommended_rot_deg": 90.0
+      },
+      {
         "ref": "J_PHASE_UVW",
         "value": "MOTOR_UVW_45A",
         "footprint": "TerminalBlock_Phoenix_MKDS-3-3-5.08_1x03_P5.08mm_Horizontal",
@@ -182,6 +159,29 @@
         "dot": 0.992,
         "ok": true,
         "recommended_rot_deg": 0.0
+      },
+      {
+        "ref": "J_BRAKE",
+        "value": "BRAKE_48V_2P",
+        "footprint": "JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal",
+        "xy": [
+          66.2,
+          15.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "OUTER_RIM",
+        "edge_dist_mm": 0.64,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.517,
+          -0.856
+        ],
+        "dot": 0.856,
+        "ok": true,
+        "recommended_rot_deg": 180.0
       },
       {
         "ref": "J_BUS_IN",
@@ -207,30 +207,42 @@
         "recommended_rot_deg": 90.0
       },
       {
-        "ref": "J_BRAKE",
-        "value": "BRAKE_48V_2P",
-        "footprint": "JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal",
+        "ref": "J_STATOR_NTC",
+        "value": "RT_STATOR_103AT",
+        "footprint": "JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal",
         "xy": [
-          66.2,
-          15.2
+          28.5,
+          13.0
         ],
         "rot_deg": 180.0,
         "nearest_edge": "OUTER_RIM",
-        "edge_dist_mm": 0.64,
+        "edge_dist_mm": 4.83,
         "entry_vec": [
           0.0,
           -1.0
         ],
         "outward_vec": [
-          0.517,
-          -0.856
+          -0.478,
+          -0.878
         ],
-        "dot": 0.856,
+        "dot": 0.878,
         "ok": true,
         "recommended_rot_deg": 180.0
       }
     ],
     "failures": []
   },
-  "details": {}
+  "details": {},
+  "rev67_power_safety": {
+    "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_joint_ring_6l.kicad_pcb",
+    "profile": "joint_ring_6l",
+    "all_rev67_ok": true,
+    "checks": {
+      "hv48_no_32v_fuse_2512": true,
+      "hv48_bulk_caps_100v_rated": true,
+      "joint_brake_5v_level_shift": true,
+      "external_port_ptc_polyfuses": true
+    },
+    "failed_checks": []
+  }
 }

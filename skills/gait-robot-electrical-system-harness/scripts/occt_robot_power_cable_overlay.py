@@ -36,15 +36,19 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.collections import LineCollection, PolyCollection
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Polygon as MplPoly, Rectangle
-import numpy as np
+_MISSING_DEP: Optional[ImportError] = None
+try:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.collections import LineCollection, PolyCollection
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Polygon as MplPoly, Rectangle
+    import numpy as np
 
-import build123d as b3d
-from build123d import Compound, GeomType, Location, Rotation
+    import build123d as b3d
+    from build123d import Compound, GeomType, Location, Rotation
+except ImportError as _exc:
+    _MISSING_DEP = _exc
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[3]
 ASSETS_DIR = REPO_ROOT / "assets"
@@ -753,7 +757,7 @@ def generate_gw1_overlay() -> None:
     _setup_sheet_chrome(
         fig,
         dwg_no="GW1-PWR-ROUTE-002",
-        title="GAITLITE-W1 (< 2 kg) — 3D ROBOT VOLTAGE, CURRENT & CABLE ROUTING BLUEPRINT",
+        title="GAITLITE-W1 (2.364 kg ≤ 2.50 kg) — 3D ROBOT VOLTAGE, CURRENT & CABLE ROUTING BLUEPRINT",
         subtitle="Real OpenCASCADE B-Rep HLR Projection (gaitlite_w1_complete.step) + Lumbar PCB / USB-C PD 65W / QSPI NAND / microSD / Hip QDD Cable Overlay  |  Complements GW1-PWR-TREE-001",
         rev="2.0",
         project="GAITLITE-W1 Daily Wearable Hip Exoskeleton",
@@ -875,6 +879,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--preset", choices=["exo", "gaitlite", "all"], default="all")
     args = ap.parse_args()
+    if _MISSING_DEP is not None:
+        import sys
+        print(f"ERROR: Optional CAD dependency missing ({_MISSING_DEP}). Run with: uv run --with build123d --with shapely --with matplotlib --with pillow python {pathlib.Path(__file__).name}", file=sys.stderr)
+        return 2
     if args.preset in ("exo", "all"):
         generate_exo_overlay()
     if args.preset in ("gaitlite", "all"):

@@ -17,6 +17,7 @@ Gates:
   SL-10 Biomechanical Gait Motion Quality Gate (6/6 profiles: slip, ROM, pop, C1 loop, counter-rot, VOR head, arm lag)
   SL-11 Part -> Module -> Full-Assembly Parity (ECAD<->MCAD sizes/pitch, MAT-01..09, 0 OCCT collisions, real KiCad harnesses)
   SL-12 Fastener Stack-Up, Geomet Anti-Corrosion, Plastic Cuff & 1:1 Nut/Dowel Hardware Parity
+  SL-13 Back-EMF, Power-Stage Voltage Derating, HV DC Fuse Breaking Rating, PTC Protection & TitanStride-H48 Parity
 
 Usage:
   uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py
@@ -782,8 +783,103 @@ def _check_sl12_fastener_stackup_and_hardware_parity(repo_root: pathlib.Path) ->
     return {"passed": not errors, "errors": errors}
 
 
+def _check_sl13_back_emf_power_and_titanstride(repo_root: pathlib.Path) -> Dict[str, Any]:
+    """SL-13: Back-EMF, HV DC fuse rating, 100V bulk cap, P-Ch precharge, PTC protection (10 PCBs) & TitanStride-H48 parity."""
+    errors: List[str] = []
+    pcb_aud_dir = str(repo_root / "skills/gait-robot-pcb-hardware-design/scripts")
+    if pcb_aud_dir not in sys.path:
+        sys.path.insert(0, pcb_aud_dir)
+    import pcb_passive_protection_auditor as ppa  # noqa: E402
+
+    boards = [
+        ("samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l.kicad_pcb", "pelvic_hub_8l"),
+        ("samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_joint_ring_6l.kicad_pcb", "joint_ring_6l"),
+        ("samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_foot_grf_4l.kicad_pcb", "foot_grf_4l"),
+        ("samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_crutch_ui_2l.kicad_pcb", "crutch_ui_2l"),
+        ("samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_bms_charger_4l.kicad_pcb", "exo_bms_charger_4l"),
+        ("samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_4l_mainboard.kicad_pcb", "gaitlite_4l"),
+        ("samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_bms_6s_4l.kicad_pcb", "gaitlite_bms_6s"),
+        ("samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_hub_8l.kicad_pcb", "pelvic_hub_8l"),
+        ("samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_joint_6l.kicad_pcb", "joint_ring_6l"),
+        ("samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_bms_4l.kicad_pcb", "exo_bms_charger_4l"),
+    ]
+    checked = 0
+    for rel, prof in boards:
+        p = repo_root / rel
+        if not p.exists():
+            errors.append(f"SL-13 missing board: {rel}")
+            continue
+        r = ppa.audit_rev67_back_emf_power_safety(p, prof)
+        checked += 1
+        if not r["all_rev67_ok"]:
+            errors.append(f"SL-13 Rev6.7 fail {rel}: {r['failed_checks']}")
+
+    ts_cad = repo_root / "samples/heavy-48v-gait-assist/cad/occt_audit_report.json"
+    if not ts_cad.exists():
+        errors.append("SL-13 missing TitanStride-H48 CAD audit report")
+    else:
+        cd = json.loads(ts_cad.read_text(encoding="utf-8"))
+        if not cd.get("all_checks_ok") or cd.get("colliding_pair_count") != 0 or cd.get("connected_component_count") != 1:
+            errors.append(f"SL-13 TitanStride-H48 CAD failed: {cd}")
+        if float(cd.get("battery_volume_l", 0.0)) < 10.0:
+            errors.append(f"SL-13 TitanStride-H48 battery_volume_l < 10.0 L: {cd.get('battery_volume_l')}")
+        if float(cd.get("electronics_bay_depth_mm", 0.0)) < 45.0:
+            errors.append(f"SL-13 TitanStride-H48 electronics_bay_depth_mm < 45.0 mm: {cd.get('electronics_bay_depth_mm')}")
+        if float(cd.get("hip_knee_qdd_od_mm", 0.0)) < 124.0:
+            errors.append(f"SL-13 TitanStride-H48 hip_knee_qdd_od_mm < 124.0 mm: {cd.get('hip_knee_qdd_od_mm')}")
+        if not cd.get("orthotic_ergonomics", {}).get("passed", False):
+            errors.append(f"SL-13 TitanStride-H48 orthotic_ergonomics failed: {cd.get('orthotic_ergonomics')}")
+
+    bio_dir = str(repo_root / "skills/gait-robot-design-blender/scripts")
+    if bio_dir not in sys.path:
+        sys.path.insert(0, bio_dir)
+    import biomechanics_ergonomics_auditor as bio  # noqa: E402
+    for ortho_rel in (
+        "samples/heavy-48v-gait-assist/hardware/orthotic_interface_spec.json",
+        "samples/exo-12dof-sci-rehab/hardware/orthotic_interface_spec.json",
+        "samples/gaitlite-w1-daily-wearable/hardware/orthotic_interface_spec.json",
+    ):
+        op = repo_root / ortho_rel
+        if not op.exists():
+            errors.append(f"SL-13 missing orthotic spec: {ortho_rel}")
+        else:
+            ores = bio.audit_orthotic_spec_file(op)
+            if not ores["all_passed"]:
+                errors.append(f"SL-13 orthotic spec fail {ortho_rel}: {ores['failed_checks']}")
+
+    heavy_boards = [
+        ("samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_hub_8l.kicad_pcb", "heavy_hub"),
+        ("samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_joint_6l.kicad_pcb", "heavy_joint"),
+        ("samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_bms_4l.kicad_pcb", "heavy_bms"),
+    ]
+    for rel, role in heavy_boards:
+        hp = repo_root / rel
+        if hp.exists():
+            hr = ppa.audit_heavy_48v_class_scaling(hp, role)
+            if not hr["all_heavy_ok"]:
+                errors.append(f"SL-13 Heavy scaling fail {rel}: {hr['failed_checks']}")
+
+    ts_vv40 = repo_root / "samples/heavy-48v-gait-assist/release_dossier/asme_vv40_16corner_report.json"
+    if not ts_vv40.exists():
+        errors.append("SL-13 missing TitanStride-H48 ASME V&V 40 report")
+    else:
+        vd = json.loads(ts_vv40.read_text(encoding="utf-8"))
+        if vd.get("corners_passed") != 16 or vd.get("corners_total") != 16:
+            errors.append(f"SL-13 TitanStride-H48 ASME V&V 40 != 16/16: {vd.get('corners_passed')}/{vd.get('corners_total')}")
+
+    ts_sim = repo_root / "samples/heavy-48v-gait-assist/sim/titanstride_h48_sim_report.json"
+    if not ts_sim.exists():
+        errors.append("SL-13 missing TitanStride-H48 MuJoCo sim report")
+    else:
+        sd = json.loads(ts_sim.read_text(encoding="utf-8"))
+        if not sd.get("all_checks_ok"):
+            errors.append(f"SL-13 TitanStride-H48 MuJoCo failed: {sd}")
+
+    return {"passed": not errors, "boards_checked": checked, "errors": errors}
+
+
 def run_shift_left_gate(repo_root: pathlib.Path, fast: bool = False) -> Dict[str, Any]:
-    """Execute all 12 Shift-Left cross-domain contract gates."""
+    """Execute all 13 Shift-Left cross-domain contract gates."""
     t0 = time.perf_counter()
     gates: Dict[str, Dict[str, Any]] = {
         "sl1_cad_ebom_3dp_ssot_parity": _check_sl1_cad_ebom_3dp(repo_root),
@@ -800,6 +896,7 @@ def run_shift_left_gate(repo_root: pathlib.Path, fast: bool = False) -> Dict[str
         "sl10_biomechanical_gait_motion_quality": _check_sl10_biomechanical_gait(repo_root),
         "sl11_part_module_full_assembly_parity": _check_sl11_part_module_full_assembly_parity(repo_root),
         "sl12_fastener_stackup_and_hardware_parity": _check_sl12_fastener_stackup_and_hardware_parity(repo_root),
+        "sl13_back_emf_power_stage_and_ptc_protection": _check_sl13_back_emf_power_and_titanstride(repo_root),
     }
     elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
     failed = [k for k, v in gates.items() if not v.get("passed")]
@@ -814,7 +911,7 @@ def run_shift_left_gate(repo_root: pathlib.Path, fast: bool = False) -> Dict[str
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Shift-Left 12-Gate Cross-Domain Contract Checker")
+    parser = argparse.ArgumentParser(description="Shift-Left 13-Gate Cross-Domain Contract Checker")
     parser.add_argument("--fast", action="store_true", help="Skip full Markdown link scan for ultra-fast checks")
     parser.add_argument("--json-out", type=str, default=None, help="Optional JSON report path")
     args = parser.parse_args(argv)

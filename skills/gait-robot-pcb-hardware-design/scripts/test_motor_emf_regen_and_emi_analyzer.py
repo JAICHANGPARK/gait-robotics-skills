@@ -52,11 +52,19 @@ class TestMotorEmfRegenAndEmi(unittest.TestCase):
         self.assertGreater(len(tr["t_s"]), 20)
 
     def test_energy_balance_matches_regen_energy(self):
-        for key in ("gaitlite_w1_21v6", "exo12dof_48v"):
+        for key in ("gaitlite_w1_21v6", "exo12dof_48v", "heavy_48v_titanstride"):
             rep = em.analyze_profile(key)
             e_regen = rep["faraday_back_emf_and_regen"]["e_regen_total_j"]
             e_dump = rep["active_brake_chopper"]["with_chopper"]["energy_dumped_j"]
             self.assertLessEqual(abs(e_dump - e_regen), 2.0, f"{key}: dump={e_dump} vs regen={e_regen}")
+
+    def test_titanstride_48v_heavy_chopper_clamps_under_100v(self):
+        rep = em.analyze_profile("heavy_48v_titanstride")
+        chop = rep["active_brake_chopper"]
+        self.assertGreater(rep["faraday_back_emf_and_regen"]["v_unclamped_analytic_v"], 180.0)
+        self.assertFalse(chop["without_chopper"]["within_abs_max"])
+        self.assertTrue(chop["with_chopper"]["within_abs_max"])
+        self.assertLess(chop["with_chopper"]["v_peak_v"], 58.0)
 
 
 if __name__ == "__main__":

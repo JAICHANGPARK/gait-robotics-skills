@@ -16,11 +16,11 @@ import shift_left_contract_gate as sl  # noqa: E402
 
 
 class TestShiftLeftContractGate(unittest.TestCase):
-    def test_live_repo_all_12_gates_pass_fast(self) -> None:
+    def test_live_repo_all_13_gates_pass_fast(self) -> None:
         res = sl.run_shift_left_gate(REPO_ROOT)
         self.assertTrue(res["passed"], f"Shift-left gate failed: {res['failed_gates']} -> {res['gates']}")
-        self.assertEqual(res["gates_passed"], 12)
-        self.assertEqual(res["gates_total"], 12)
+        self.assertEqual(res["gates_passed"], 13)
+        self.assertEqual(res["gates_total"], 13)
         self.assertLess(res["elapsed_ms"], 10000.0)
 
     def test_sl3_catches_pad_inside_2xmopp_keepout(self) -> None:

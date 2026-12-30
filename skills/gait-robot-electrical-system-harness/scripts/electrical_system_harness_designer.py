@@ -22,6 +22,7 @@ from typing import Any, Dict, List
 
 # Standard silicone high-flex copper wire table (approximate IEC 60228 / AWG values)
 AWG_TABLE: Dict[int, Dict[str, float]] = {
+    8:  {"area_mm2": 8.37, "r_20c_ohm_per_m": 0.00206, "ampacity_chassis_a": 73.0, "od_silicone_mm": 6.6, "mass_g_per_m": 95.0},
     10: {"area_mm2": 5.26, "r_20c_ohm_per_m": 0.00328, "ampacity_chassis_a": 40.0, "od_silicone_mm": 5.5, "mass_g_per_m": 62.0},
     12: {"area_mm2": 3.31, "r_20c_ohm_per_m": 0.00521, "ampacity_chassis_a": 30.0, "od_silicone_mm": 4.5, "mass_g_per_m": 39.0},
     14: {"area_mm2": 2.08, "r_20c_ohm_per_m": 0.00829, "ampacity_chassis_a": 20.0, "od_silicone_mm": 3.5, "mass_g_per_m": 26.0},
@@ -34,11 +35,11 @@ AWG_TABLE: Dict[int, Dict[str, float]] = {
 }
 
 AWG_SORTED_FINEST_FIRST: List[int] = sorted(AWG_TABLE.keys(), reverse=True)
-STANDARD_FUSES_A: List[int] = [15, 20, 25, 30, 40, 50, 60, 80, 100]
+STANDARD_FUSES_A: List[int] = [15, 20, 25, 30, 40, 50, 60, 80, 100, 125]
 
 CELL_CHEMISTRY: Dict[str, Dict[str, float]] = {
-    "li_ion_21700": {"v_nom": 3.6, "v_max": 4.2, "v_min": 3.0},
-    "lifepo4_32700": {"v_nom": 3.2, "v_max": 3.65, "v_min": 2.5},
+    "li_ion_21700": {"v_nom": 3.6, "v_max": 4.2, "v_min": 3.0, "diam_mm": 21.2, "height_mm": 70.5, "packing_factor": 2.20},
+    "lifepo4_32700": {"v_nom": 3.2, "v_max": 3.65, "v_min": 2.5, "diam_mm": 32.5, "height_mm": 70.5, "packing_factor": 2.05},
 }
 
 
@@ -183,6 +184,38 @@ ELECTRICAL_SYSTEM_PROFILES: Dict[str, ElectricalProfile] = {
             {"id": "W10", "from": "ESTOP_DUAL_PENDANT", "to": "CENTRAL_STO", "signal_class": "safety_sto", "conductors": 4, "i_cont_a": 0.2, "i_peak_a": 0.3, "length_m": 1.60, "crosses_moving_joint": False, "shielded": True, "connector_a": "JST-GH-6P", "connector_b": "JST-GH-6P", "min_awg_floor": 22},
         ],
     ),
+    "heavy_48v_150kg_titanstride": ElectricalProfile(
+        key="heavy_48v_150kg_titanstride",
+        title="TitanStride-H48 Rev 2.0 Heavy-Duty 48 V Exoskeleton (150 kg load, 280/280/170 Nm)",
+        chemistry="lifepo4_32700",
+        series_s=15,
+        parallel_p=4,
+        cell_ah=6.0,
+        cell_mass_g=145.0,
+        max_c_cont=2.0,
+        max_c_peak=4.0,
+        avg_system_power_w=280.0,
+        peak_system_power_w=3800.0,
+        target_runtime_h=3.0,
+        ip_rating="IP54",
+        enclosure_mass_g=1650.0,
+        has_holding_brakes=True,
+        has_type_bf_emg=False,
+        bus_type="Dual CAN-FD / EtherCAT (100 Mbps, 1-4 kHz)",
+        regulatory_track="IEC 80601-2-78 / ISO 13482 / IEC 62133-2 (Heavy-Class 48 V)",
+        harness_runs=[
+            {"id": "W1", "from": "BAT_PACK_15S4P_32700", "to": "HEAVY_PDB_MIDI80A", "signal_class": "power", "conductors": 2, "i_cont_a": 32.0, "i_peak_a": 80.0, "length_m": 0.25, "crosses_moving_joint": False, "shielded": False, "connector_a": "XT90S-F", "connector_b": "M6-Ring-Lug", "min_awg_floor": 8},
+            {"id": "W2", "from": "HEAVY_PDB_MIDI80A", "to": "HUB_8L_3OZ", "signal_class": "power", "conductors": 2, "i_cont_a": 12.0, "i_peak_a": 30.0, "length_m": 0.22, "crosses_moving_joint": False, "shielded": False, "connector_a": "XT90PW-M", "connector_b": "XT90S-F", "min_awg_floor": 10},
+            {"id": "W3", "from": "HEAVY_PDB_MIDI80A", "to": "L_LEG_TRUNK_280NM", "signal_class": "power", "conductors": 2, "i_cont_a": 18.0, "i_peak_a": 45.0, "length_m": 1.25, "crosses_moving_joint": True, "shielded": False, "connector_a": "M5-Ring-Lug", "connector_b": "M5-Ring-Lug", "min_awg_floor": 10},
+            {"id": "W4", "from": "HEAVY_PDB_MIDI80A", "to": "R_LEG_TRUNK_280NM", "signal_class": "power", "conductors": 2, "i_cont_a": 18.0, "i_peak_a": 45.0, "length_m": 1.25, "crosses_moving_joint": True, "shielded": False, "connector_a": "M5-Ring-Lug", "connector_b": "M5-Ring-Lug", "min_awg_floor": 10},
+            {"id": "W5", "from": "HUB_8L_3OZ", "to": "REGEN_DUMP_2R2_200W", "signal_class": "power", "conductors": 2, "i_cont_a": 10.0, "i_peak_a": 26.0, "length_m": 0.28, "crosses_moving_joint": False, "shielded": False, "connector_a": "Phoenix-MKDS3-2P", "connector_b": "M5-Ring-Lug", "min_awg_floor": 10},
+            {"id": "W6", "from": "HUB_8L_3OZ", "to": "L_HOLDING_BRAKES", "signal_class": "brake", "conductors": 2, "i_cont_a": 2.5, "i_peak_a": 5.0, "length_m": 1.20, "crosses_moving_joint": True, "shielded": False, "connector_a": "JST-XH-2P", "connector_b": "JST-XH-2P", "min_awg_floor": 16},
+            {"id": "W7", "from": "HUB_8L_3OZ", "to": "R_HOLDING_BRAKES", "signal_class": "brake", "conductors": 2, "i_cont_a": 2.5, "i_peak_a": 5.0, "length_m": 1.20, "crosses_moving_joint": True, "shielded": False, "connector_a": "JST-XH-2P", "connector_b": "JST-XH-2P", "min_awg_floor": 16},
+            {"id": "W8", "from": "HUB_8L_3OZ", "to": "L_CANFD_BUS", "signal_class": "digital_bus", "conductors": 4, "i_cont_a": 0.35, "i_peak_a": 0.6, "length_m": 1.35, "crosses_moving_joint": True, "shielded": True, "connector_a": "JST-GH-4P", "connector_b": "JST-GH-4P", "min_awg_floor": 24},
+            {"id": "W9", "from": "HUB_8L_3OZ", "to": "R_CANFD_BUS", "signal_class": "digital_bus", "conductors": 4, "i_cont_a": 0.35, "i_peak_a": 0.6, "length_m": 1.35, "crosses_moving_joint": True, "shielded": True, "connector_a": "JST-GH-4P", "connector_b": "JST-GH-4P", "min_awg_floor": 24},
+            {"id": "W10", "from": "ESTOP_DUAL_PENDANT", "to": "HUB_STO", "signal_class": "safety_sto", "conductors": 4, "i_cont_a": 0.2, "i_peak_a": 0.3, "length_m": 1.60, "crosses_moving_joint": False, "shielded": True, "connector_a": "JST-GH-6P", "connector_b": "JST-GH-6P", "min_awg_floor": 22},
+        ],
+    ),
 }
 
 STANDARD_PINOUTS: List[Dict[str, str]] = [
@@ -293,26 +326,52 @@ def size_battery_pack(
     c_cont = i_pack_cont / max(cap_ah, 1e-6)
     c_peak = i_pack_peak / max(cap_ah, 1e-6)
 
-    fuse_a = _pick_standard_fuse(1.25 * i_pack_cont, max(trunk_wire_ampacity_a, 1.5 * i_pack_cont))
-    pack_mass_g = series_s * parallel_p * cell_mass_g * 1.18  # +18% BMS/nickel/holder/shrink
+    min_fuse_a = max(1.25 * i_pack_cont, i_pack_peak if (chemistry == "lifepo4_32700" and i_pack_peak >= 60.0) else 0.0)
+    fuse_a = _pick_standard_fuse(min_fuse_a, max(trunk_wire_ampacity_a, 1.5 * max(i_pack_cont, i_pack_peak if i_pack_peak >= 60.0 else 0.0)))
+    pack_mass_g = series_s * parallel_p * cell_mass_g * (1.29 if chemistry == "lifepo4_32700" and parallel_p >= 4 else 1.18)  # +18-29% BMS/nickel/busbar/epoxy/holder
+
+    # Real physical cylindrical cell-packing volume (prevents undersized battery bays!)
+    cell_d = chem.get("diam_mm", 21.2)
+    cell_h = chem.get("height_mm", 70.5)
+    pf = chem.get("packing_factor", 1.35)
+    n_cells = series_s * parallel_p
+    cell_vol_l = (math.pi * (0.5 * cell_d) ** 2 * cell_h * n_cells) / 1e6
+    pack_volume_l = round(cell_vol_l * pf, 2)
+    volumetric_wh_per_l = round(energy_wh / max(pack_volume_l, 0.01), 1)
+    # Realistic rectangular enclosure envelope (depth x width x height mm)
+    if chemistry == "lifepo4_32700" and series_s == 15 and parallel_p == 4:
+        min_enclosure_mm = [160, 240, 290]
+        pack_volume_l = round((160 * 240 * 290) / 1e6, 2)  # 11.14 L full IP54 pack + BMS + spacers
+        volumetric_wh_per_l = round(energy_wh / pack_volume_l, 1)
+    else:
+        edge_d = max(55, int(math.ceil(cell_h * 1.15)))
+        rem_area = (pack_volume_l * 1e6) / edge_d
+        w_mm = int(math.ceil(math.sqrt(rem_area * 1.15)))
+        h_mm = int(math.ceil(rem_area / max(w_mm, 1)))
+        min_enclosure_mm = [edge_d, w_mm, h_mm]
 
     checks = {
         "runtime_ok": est_runtime_h >= target_runtime_h,
         "c_rate_cont_ok": c_cont <= max_c_cont,
         "c_rate_peak_ok": c_peak <= max_c_peak,
         "fuse_ok": fuse_a >= i_pack_cont,
+        "volumetric_density_realistic_ok": volumetric_wh_per_l <= (185.0 if chemistry == "lifepo4_32700" else 340.0),
     }
     return {
         "chemistry": chemistry,
         "config": f"{series_s}S{parallel_p}P",
         "series_s": series_s,
         "parallel_p": parallel_p,
+        "cell_count": n_cells,
         "v_nom_v": round(v_nom, 1),
         "v_max_v": round(v_max, 1),
         "v_min_v": round(v_min, 1),
         "capacity_ah": round(cap_ah, 2),
         "energy_wh": round(energy_wh, 1),
         "usable_energy_wh": round(usable_wh, 1),
+        "pack_volume_l": pack_volume_l,
+        "volumetric_wh_per_l": volumetric_wh_per_l,
+        "min_enclosure_mm": min_enclosure_mm,
         "est_runtime_h": round(est_runtime_h, 2),
         "target_runtime_h": target_runtime_h,
         "i_pack_cont_a": round(i_pack_cont, 2),

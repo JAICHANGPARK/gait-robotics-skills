@@ -41,15 +41,19 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.patches import Polygon as MplPoly, Rectangle
-import numpy as np
-import trimesh
+_MISSING_DEP: Optional[ImportError] = None
+try:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Polygon as MplPoly, Rectangle
+    import numpy as np
+    import trimesh
 
-import build123d as b3d
-from build123d import Box, Location, Rotation
+    import build123d as b3d
+    from build123d import Box, Location, Rotation
+except ImportError as _exc:
+    _MISSING_DEP = _exc
 
 SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[2]
@@ -708,7 +712,7 @@ def run_gw1() -> Dict[str, Any]:
     ]
     return process_robot(
         "GW1",
-        "GaitLite-W1 Daily Wearable Hip Exoskeleton (< 2 kg)",
+        "GaitLite-W1 Daily Wearable Hip Exoskeleton (2.364 kg ≤ 2.50 kg)",
         groups,
         gw1_cad / "print_3dp_all_parts",
         ASSETS_DIR / "GW1_AllParts_3DP_BuildPlates.png",
@@ -719,6 +723,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--preset", choices=["exo", "gaitlite", "all"], default="all")
     args = ap.parse_args()
+    if _MISSING_DEP is not None:
+        print(f"ERROR: Optional CAD dependency missing ({_MISSING_DEP}). Run with: uv run --with build123d --with trimesh --with matplotlib --with pillow python {pathlib.Path(__file__).name}", file=sys.stderr)
+        return 2
     if args.preset in ("exo", "all"):
         run_exo()
     if args.preset in ("gaitlite", "all"):

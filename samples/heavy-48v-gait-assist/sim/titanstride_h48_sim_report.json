@@ -1,0 +1,32 @@
+{
+  "robot": "TitanStride-H48",
+  "mujoco_version": "3.17.0",
+  "unassisted_150kg": {
+    "assisted": false,
+    "total_mjcf_mass_kg": 185.65,
+    "min_pelvis_z_m": 0.309,
+    "max_forward_x_m": 0.011,
+    "peak_hip_nm": 45.0,
+    "peak_knee_nm": 45.0,
+    "peak_ankle_nm": 45.0,
+    "collapsed": true
+  },
+  "assisted_h48": {
+    "assisted": true,
+    "total_mjcf_mass_kg": 185.65,
+    "min_pelvis_z_m": 0.874,
+    "max_forward_x_m": 0.062,
+    "peak_hip_nm": 280.0,
+    "peak_knee_nm": 280.0,
+    "peak_ankle_nm": 170.0,
+    "collapsed": false
+  },
+  "regen_back_emf_48v": {
+    "v_unclamped_analytic_v": 355.37,
+    "no_chopper_peak_v": 355.37,
+    "with_chopper_peak_v": 56.41,
+    "energy_dumped_j": 258.85,
+    "within_100v_abs_max": true
+  },
+  "all_checks_ok": true
+}

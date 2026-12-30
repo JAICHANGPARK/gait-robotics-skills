@@ -151,7 +151,7 @@ def _coupling_spec(preset: str) -> Dict[str, Any]:
             "interfaces": [
                 ("MAT-01", "PEL-103 ↔ QDD-201 (Hip)", "Ø68 / Ø74 H7/g6", "2× Ø4×12 m6", "6×M5 Gr12.9 · 2.0D", "9.8 Nm + NL-X5", "Loctite 243 (Blue)", "DTI < 0.01 mm"),
                 ("MAT-02", "QDD-202 ↔ THG-301 (Thigh)", "Ø52 / Ø42 H7/g6", "2× Ø4×10 m6", "6×M5 Gr12.9 · 2.0D", "9.8 Nm + NL-X5", "Loctite 243 (Blue)", "Witness Stripe"),
-                ("MAT-03", "THG-302 ↔ QDD-201 (Knee)", "Ø68 / Ø74 H7/g6", "2× Ø3×10 m6", "6×M4 Gr12.9 · 2.0D", "4.9 Nm + NL-X4", "Loctite 243 (Blue)", "24V Brake ≥120 Nm"),
+                ("MAT-03", "THG-302 ↔ QDD-201 (Knee)", "Ø68 / Ø74 H7/g6", "2× Ø3×10 m6", "6×M6×25 Gr12.9 Geomet", "9.8 Nm + DIN 125", "Loctite 243 (Blue)", "48V/24V-eq PWM Brake ≥120 Nm"),
                 ("MAT-04", "QDD-202 ↔ SHK-401 (Shank)", "Ø52 / Ø42 H7/g6", "2× Ø4×10 m6", "6×M5 Gr12.9 · 2.0D", "9.8 Nm + NL-X5", "Loctite 243 (Blue)", "1,000 N Pull"),
                 ("MAT-05", "SHK-402 ↔ QDD-200B (Ankle)", "Ø42 / Ø34 H7/g6", "2× Ø3×8 m6", "6×M4 Gr12.9 · 1.9D", "4.9 Nm + NL-X4", "Loctite 243 (Blue)", "0 Pinch Full ROM"),
                 ("MAT-06", "QDD-200B ↔ FT-502B (Ti-6Al-4V)", "Ø42 / Ø34 H7/g6", "2× Ø3×8 m6", "6×M4 Gr12.9 · 2.0D", "4.9 Nm + NL-X4", "SF7649 + Loctite 243", "Passive Metal OK"),
@@ -163,7 +163,7 @@ def _coupling_spec(preset: str) -> Dict[str, Any]:
         "drawing_no": "GW1-CPL-202",
         "title": "GAITLITE-W1 — MOTOR-TO-FRAME COUPLING, DOWEL LOAD PATH & LOCTITE STANDARD",
         "subtitle": "2:1 Hatched Axial Stack: LW-111 Waist Wing ↔ LW-201 Hip QDD (THK RB3510) ↔ LW-301 Output Arm · Star-Pattern Torque & Loctite 222/243/263/609",
-        "project": "GAITLITE-W1 DAILY WALKING-ASSIST HIP EXOSKELETON (< 2 kg)",
+        "project": "GAITLITE-W1 DAILY WALKING-ASSIST HIP EXOSKELETON (2.364 kg ≤ 2.50 kg)",
         "prox": "LW-111 Waist Wing",
         "prox_sub": "Al 7075-T6 · Ø54 H7 Pilot",
         "stator": "LW-201 QDD Pod",
@@ -183,7 +183,7 @@ def _coupling_spec(preset: str) -> Dict[str, Any]:
             ("GW-03", "LW-208 Carrier ↔ LW-301 Arm", "Ø35 / Ø38.4 g6", "2× Ø3×8 m6", "6×M3 Gr12.9 · 2.0D", "1.50 Nm + 243", "Loctite 243 (Blue)", "Backdrive <0.25 Nm"),
             ("GW-04", "LW-304 Collar ↔ LW-302/303", "24.2×14.2 H7/g6", "Ø4.6 Detent", "1×M4 Gr12.9 · 2.0D", "3.00 Nm + 243", "G10 + 243 Metal Only", "Pull ≥ 400 N"),
             ("GW-05", "LW-201/204 Bearing Seats", "Ø24/Ø55 H7", "—", "Press Fit + Film", "Arbor Press", "Loctite 609 (Green)", "Zero Race Leak"),
-            ("GW-06", "LW-104/308 PC/ABS & PA12-CF", "M3 Brass Insert", "Key Rib", "4×M3 A4-80", "0.70–0.80 Nm", "NO LOCTITE (Dry!)", "No Stress Crack"),
+            ("GW-06", "LW-104/308 PC/ABS & Al 7075", "Al 7075 Direct Tap", "Key Rib", "4×M3×12 + DIN 125", "0.70–0.80 Nm", "NO LOCTITE on Plastic!", "No Stress Crack"),
         ],
         "dfa_note": "DFA Consolidation: Total 62 machine screws consolidated to 3 metric hex keys (M2.5=4, M3=44, M4=14). Zero loose nuts on daily-wearable outer frame.",
     }
@@ -497,7 +497,7 @@ def _leg_spec(preset: str) -> Dict[str, Any]:
         "drawing_no": "GW1-LEG-301",
         "title": "GAITLITE-W1 — THIGH ARM, ABDUCTION HINGE & CUFF EXPLODED ASSEMBLY",
         "subtitle": "Rev 4.0 Full Exploded Stack (12 Balloons) · Ø6 Passive Abduction Hinge (±12°) · 0.5 mm G10 Sleeve · Tool-Free 60 mm Slider · L1–L6",
-        "project": "GAITLITE-W1 DAILY WALKING-ASSIST HIP EXOSKELETON (< 2 kg)",
+        "project": "GAITLITE-W1 DAILY WALKING-ASSIST HIP EXOSKELETON (2.364 kg ≤ 2.50 kg)",
         "balloons": [
             ("1", "LW-208 Planet Carrier Output Flange (PCD Ø35)"),
             ("2", "2× ISO 2338 Ø3×8 m6 Shear Dowel Pins"),

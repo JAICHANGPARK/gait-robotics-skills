@@ -227,6 +227,8 @@ def _connector_local_entry_spec(fp_name: str) -> Optional[Tuple[float, float, fl
         return (0.0, 1.0, 21.2)
     if "AMASS_XT30PW-M" in u and "HORIZONTAL" in u:
         return (0.0, -1.0, 14.5)
+    if "AMASS_XT90PW-M" in u and "HORIZONTAL" in u:
+        return (0.0, -1.0, 19.5)
     return None
 
 
@@ -1183,6 +1185,226 @@ def _parse_fp_pin_nets(pcb_path: Path) -> Dict[str, Dict[str, str]]:
     return out
 
 
+def audit_rev67_back_emf_power_safety(pcb_path: Path, profile: str) -> Dict[str, Any]:
+    """Rev 6.7 datasheet-level Back-EMF, HV DC fuse, 100V bulk cap, P-Ch precharge & PTC checks."""
+    parsed = parse_kicad_pcb(pcb_path)
+    fps = parsed["footprints"]
+    by_ref = {f["ref"]: f for f in fps}
+    pin_nets = _parse_fp_pin_nets(pcb_path)
+    checks: Dict[str, bool] = {}
+
+    is_48v = profile in ("pelvic_hub_8l", "joint_ring_6l", "exo_bms_charger_4l", "foot_grf_4l")
+    # 1. No 24-32V Fuse_2512 on >=48V rails
+    if is_48v:
+        bad_fuses = [
+            f["ref"] for f in fps
+            if f["ref"].startswith("F_")
+            and "PTC" not in f["ref"].upper()
+            and "FUSE_2512" in f["footprint"].upper()
+        ]
+        checks["hv48_no_32v_fuse_2512"] = len(bad_fuses) == 0
+
+    # 2. All 48V/58.4V bulk electrolytics rated 100V (coordinated w/ SMDJ58CA/64CA)
+    if profile in ("pelvic_hub_8l", "joint_ring_6l", "exo_bms_charger_4l"):
+        bulk_caps = [
+            f for f in fps
+            if f["ref"].startswith("C_")
+            and ("BULK" in f["ref"].upper() or f["ref"].upper() == "C_IN_BLK")
+            and "CP_ELEC" in f["footprint"].upper()
+        ]
+        checks["hv48_bulk_caps_100v_rated"] = bool(bulk_caps) and all("100V" in f["value"].upper() for f in bulk_caps)
+
+    # 3. BQ76952 P-Ch -100V precharge FET + pull-up + Zener + >=50R pulse resistor
+    if profile == "exo_bms_charger_4l":
+        qp = by_ref.get("Q_PCHG", {})
+        rp = by_ref.get("R_PCHG", {})
+        r_val_m = re.search(r"(\d+(?:\.\d+)?)R", rp.get("value", "").upper())
+        r_ohm = float(r_val_m.group(1)) if r_val_m else 0.0
+        checks["bq76952_pch_precharge_safe"] = (
+            "DMP10H400" in qp.get("value", "").upper()
+            and "BSS123" not in qp.get("value", "").upper()
+            and "SOT-223" in qp.get("footprint", "").upper()
+            and "R_PCHG_PU" in by_ref
+            and "R_G_PCHG" in by_ref
+            and "D_Z_PCHG" in by_ref
+            and r_ohm >= 50.0
+        )
+
+    # 4. PelvicHub regen freewheel diode >= 5A / 100V (D_SMB SS510) + external PTCs
+    if profile == "pelvic_hub_8l":
+        dfw = by_ref.get("D_BRK_FW", {})
+        checks["pelvic_regen_diode_ss510"] = "SS510" in dfw.get("value", "").upper() and "D_SMB" in dfw.get("footprint", "").upper()
+        checks["external_port_ptc_polyfuses"] = all(r in by_ref for r in ("F_PTC_CRUTCH", "F_PTC_HMI", "F_PTC_CUFF", "F_PTC_TSKIN"))
+
+    # 5. JointRing 5V level-shifter for DMN10H220L holding brake + encoder PTC
+    if profile == "joint_ring_6l":
+        rg_nets = pin_nets.get("R_BRK_G", {})
+        checks["joint_brake_5v_level_shift"] = (
+            "U_BRK_DRV" in by_ref
+            and "AHCT1G125" in by_ref["U_BRK_DRV"]["value"].upper()
+            and "5V" in rg_nets.get("1", "").upper()
+        )
+        checks["external_port_ptc_polyfuses"] = "F_PTC_ENC" in by_ref
+
+    # 6. FootGRF reverse-polarity Schottky + 100V input cap + heel-cup PTC
+    if profile == "foot_grf_4l":
+        checks["foot_rev_polarity_and_ptc"] = (
+            "D_REV48" in by_ref
+            and "SS210" in by_ref["D_REV48"]["value"].upper()
+            and "C_5V5_BLK" in by_ref
+            and "100V" in by_ref["C_5V5_BLK"]["value"].upper()
+            and "F_PTC_HEEL" in by_ref
+        )
+
+    # 7. CrutchUI reverse-polarity Schottky on 5V cable input
+    if profile == "crutch_ui_2l":
+        checks["crutch_rev_polarity_5v"] = "D_REV5V" in by_ref and "SS34" in by_ref["D_REV5V"]["value"].upper()
+
+    # 8. GaitLite-4L logic-level 60V Q_BRK + >=5R dump + D_SMB SS56 + external PTCs
+    if profile == "gaitlite_4l":
+        qb = by_ref.get("Q_BRK", {})
+        rb = by_ref.get("R_BRK_DUMP", {})
+        dfw = by_ref.get("D_BRK_FW", {})
+        rm = re.search(r"(\d+(?:\.\d+)?)R", rb.get("value", "").upper())
+        r_ohm = float(rm.group(1)) if rm else 0.0
+        checks["gaitlite_regen_logic_level_and_soa"] = (
+            "LS" in qb.get("value", "").upper()
+            and "BSC016N06NS" not in qb.get("value", "").upper()
+            and r_ohm >= 5.0
+            and "SS56" in dfw.get("value", "").upper()
+            and "D_SMB" in dfw.get("footprint", "").upper()
+        )
+        checks["external_port_ptc_polyfuses"] = all(r in by_ref for r in ("F_PTC_ENCL", "F_PTC_ENCR", "F_PTC_HMI"))
+
+    # 9. GaitLite BMS 6S fuse rating explicitly labeled >=25.2V (32VDC)
+    if profile == "gaitlite_bms_6s":
+        fb = by_ref.get("F_BMS", {})
+        checks["bms_6s_fuse_voltage_labeled"] = "32VDC" in fb.get("value", "").upper()
+
+    return {
+        "board": str(pcb_path),
+        "profile": profile,
+        "all_rev67_ok": all(checks.values()),
+        "checks": checks,
+        "failed_checks": [k for k, v in checks.items() if not v],
+    }
+
+
+def _parse_edge_cuts_geometry(pcb_path: Path) -> Dict[str, Any]:
+    """Return rectangular width/height or circular outer diameter from Edge.Cuts."""
+    text = pcb_path.read_text(encoding="utf-8", errors="ignore")
+    edge_blocks = _extract_top_level_gr_edge_cuts(text)
+    circles: List[float] = []
+    xs: List[float] = []
+    ys: List[float] = []
+    for blk in edge_blocks:
+        if _matches_sexpr_head(blk, 0, "gr_circle"):
+            pts = [(float(m.group(1)), float(m.group(2))) for m in _XY_TAG_RE.finditer(blk)]
+            if len(pts) >= 2:
+                circles.append(math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]) * 2.0)
+        else:
+            for m in _XY_TAG_RE.finditer(blk):
+                xs.append(float(m.group(1)))
+                ys.append(float(m.group(2)))
+    if circles:
+        od = max(circles)
+        return {"shape": "annular", "outer_diam_mm": round(od, 2), "width_mm": round(od, 2), "height_mm": round(od, 2)}
+    if xs and ys:
+        return {
+            "shape": "rect",
+            "outer_diam_mm": 0.0,
+            "width_mm": round(max(xs) - min(xs), 2),
+            "height_mm": round(max(ys) - min(ys), 2),
+        }
+    return {"shape": "unknown", "outer_diam_mm": 0.0, "width_mm": 0.0, "height_mm": 0.0}
+
+
+def _has_3oz_outer_copper(pcb_path: Path) -> bool:
+    """Verify F.Cu & B.Cu stackup thickness is >= 0.105 mm (3 oz copper)."""
+    text = pcb_path.read_text(encoding="utf-8", errors="ignore")
+    m_f = re.search(r'\(layer\s+"F\.Cu"[\s\S]{0,180}?\(thickness\s+([0-9.]+)\)', text)
+    m_b = re.search(r'\(layer\s+"B\.Cu"[\s\S]{0,180}?\(thickness\s+([0-9.]+)\)', text)
+    return bool(m_f and float(m_f.group(1)) >= 0.100 and m_b and float(m_b.group(1)) >= 0.100)
+
+
+def audit_heavy_48v_class_scaling(pcb_path: Path, role: str) -> Dict[str, Any]:
+    """Enforce real Heavy-Class 48 V (>=60A peak / >=250Nm) PCB size, 3 oz Cu, parallel FETs & lugs.
+
+    Blocks cloning smaller 2 oz EXO-12DOF boards into Heavy-Class robots.
+    """
+    parsed = parse_kicad_pcb(pcb_path)
+    fps = parsed["footprints"]
+    by_ref = {f["ref"]: f for f in fps}
+    refs = list(by_ref.keys())
+    geom = _parse_edge_cuts_geometry(pcb_path)
+    cu_3oz = _has_3oz_outer_copper(pcb_path)
+    checks: Dict[str, bool] = {"outer_copper_3oz": cu_3oz}
+
+    if role == "heavy_hub":
+        checks["envelope_ge_155x105mm"] = (
+            max(geom["width_mm"], geom["height_mm"]) >= 155.0
+            and min(geom["width_mm"], geom["height_mm"]) >= 105.0
+        )
+        checks["xt90_or_m6_bus_input"] = (
+            any("XT90" in f["footprint"].upper() or "XT90" in f["value"].upper() for f in fps)
+            and any("M6" in f["footprint"].upper() for f in fps if f["ref"].startswith("J_"))
+        )
+        checks["dual_parallel_regen_chopper"] = (
+            "Q_BRK" in by_ref and "Q_BRK2" in by_ref and "D_BRK_FW" in by_ref and "D_BRK_FW2" in by_ref
+        )
+        checks["bulk_100v_ge_4"] = len([
+            f for f in fps if f["ref"].startswith("C_48_BULK") and "100V" in f["value"].upper()
+        ]) >= 4
+        checks["regen_dump_200w_port"] = "200W" in by_ref.get("J_BRK_DUMP", {}).get("value", "").upper()
+
+    elif role == "heavy_joint":
+        checks["outer_diam_ge_110mm"] = geom["outer_diam_mm"] >= 110.0
+        n_q_inv = len([r for r in refs if re.match(r"^Q_[HL][ABC]2?$", r)])
+        n_rg = len([r for r in refs if re.match(r"^R_G[HL][ABC]2?$", r)])
+        checks["parallel_12x_inverter_fets_and_gates"] = n_q_inv >= 12 and n_rg >= 12
+        checks["bulk_100v_ge_4"] = len([
+            f for f in fps if f["ref"].startswith("C_48_BULK") and "100V" in f["value"].upper()
+        ]) >= 4
+        checks["m5_bolt_down_power_and_phase_lugs"] = all(
+            r in by_ref for r in ("J_LUG_48V_P", "J_LUG_48V_N", "J_LUG_PH_A", "J_LUG_PH_B", "J_LUG_PH_C")
+        )
+        checks["hv_fuse_ge_80a"] = (
+            ("F_48V" in by_ref and "F_48V_2" in by_ref)
+            or ("80A" in by_ref.get("F_48V", {}).get("value", "").upper())
+        )
+
+    elif role == "heavy_bms":
+        checks["envelope_ge_155x95mm"] = (
+            max(geom["width_mm"], geom["height_mm"]) >= 155.0
+            and min(geom["width_mm"], geom["height_mm"]) >= 95.0
+        )
+        n_chg = len([r for r in refs if re.match(r"^Q_CHG\d+$", r)])
+        n_dsg = len([r for r in refs if re.match(r"^Q_DSG\d+$", r)])
+        checks["parallel_4p_chg_4p_dsg_fets"] = n_chg >= 4 and n_dsg >= 4
+        checks["parallel_dual_shunts"] = len([r for r in refs if re.match(r"^R_(?:BMS_)?SHUNT\d*$", r)]) >= 2
+        fpk_val = by_ref.get("F_PACK", {}).get("value", "").upper()
+        checks["pack_fuse_80a_midi"] = "80A" in fpk_val and "MIDI" in fpk_val
+        checks["xt90_and_m6_pack_lugs"] = (
+            any("XT90" in f["footprint"].upper() or "XT90" in f["value"].upper() for f in fps)
+            and any("M6" in f["footprint"].upper() for f in fps if f["ref"].startswith("J_"))
+        )
+        checks["chg_bulk_100v_ge_2"] = len([
+            f for f in fps if f["ref"].startswith("C_IN_BLK") and "100V" in f["value"].upper()
+        ]) >= 2
+        checks["chg_fuse_15a_100v"] = "15A" in by_ref.get("F_CHG_IN", {}).get("value", "").upper() and "100V" in by_ref.get("F_CHG_IN", {}).get("value", "").upper()
+    else:
+        raise ValueError(f"Unknown heavy role: {role}")
+
+    return {
+        "board": str(pcb_path),
+        "role": role,
+        "geometry": geom,
+        "all_heavy_ok": all(checks.values()),
+        "checks": checks,
+        "failed_checks": [k for k, v in checks.items() if not v],
+    }
+
+
 def audit_exo_interboard_power_parity(eda_dir: Path) -> Dict[str, Any]:
     """Verify inter-board power & connector pinout parity across the 4 EXO-12DOF PCBs."""
     pelvic_p = eda_dir / "gait_exo_pelvic_hub_8l.kicad_pcb"
@@ -1197,8 +1419,8 @@ def audit_exo_interboard_power_parity(eda_dir: Path) -> Dict[str, Any]:
 
     checks = {
         "pelvic_crutch_5v_matches_crutch_ui_5v_in": (
-            pelvic.get("J_CRUTCH", {}).get("1") == "5V"
-            and crutch.get("J_UI", {}).get("1") == "5V_IN"
+            pelvic.get("J_CRUTCH", {}).get("1") in ("5V", "5V_CRUTCH_F")
+            and crutch.get("J_UI", {}).get("1") in ("5V_IN", "5V_RAW")
             and pelvic.get("J_CRUTCH", {}).get("2") == "GND"
             and crutch.get("J_UI", {}).get("2") == "GND"
         ),
@@ -1253,6 +1475,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         required=False,
     )
     parser.add_argument("--check-connectors-only", action="store_true")
+    parser.add_argument("--strict-rev67", action="store_true", help="Enforce Rev 6.7 Back-EMF, HV DC fuse, 100V bulk cap, P-Ch precharge & PTC checks")
+    parser.add_argument("--heavy-role", choices=["heavy_hub", "heavy_joint", "heavy_bms"], required=False, help="Enforce Heavy-Class 48V (>=60A / >=250Nm) PCB size, 3oz Cu, parallel FETs & lugs")
     parser.add_argument("--out-json", type=Path)
     args = parser.parse_args(argv)
 
@@ -1263,7 +1487,13 @@ def main(argv: Optional[List[str]] = None) -> int:
         if not args.profile:
             parser.error("--profile is required unless --check-connectors-only is set")
         rep = audit_board(args.pcb, args.profile)
-        ok = rep["all_checks_ok"]
+        rev67 = audit_rev67_back_emf_power_safety(args.pcb, args.profile)
+        rep["rev67_power_safety"] = rev67
+        ok = rep["all_checks_ok"] and (rev67["all_rev67_ok"] if args.strict_rev67 else True)
+        if args.heavy_role:
+            heavy = audit_heavy_48v_class_scaling(args.pcb, args.heavy_role)
+            rep["heavy_48v_scaling"] = heavy
+            ok = ok and heavy["all_heavy_ok"]
     txt = json.dumps(rep, indent=2, ensure_ascii=False)
     if args.out_json:
         args.out_json.parent.mkdir(parents=True, exist_ok=True)

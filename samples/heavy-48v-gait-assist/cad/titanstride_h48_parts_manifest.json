@@ -1,0 +1,3015 @@
+[
+  {
+    "name": "TS_101_Pelvis_CrossBeam",
+    "material": "Al7075-T6",
+    "volume_mm3": 339000.0,
+    "mass_kg": 0.9526,
+    "bbox_min": [
+      -165.0,
+      -180.0,
+      960.0
+    ],
+    "bbox_max": [
+      -125.0,
+      180.0,
+      1020.0
+    ],
+    "dims_mm": [
+      40.0,
+      360.0,
+      60.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_104_SpineRail_L",
+    "material": "Al7075-T6",
+    "volume_mm3": 168512.0,
+    "mass_kg": 0.4735,
+    "bbox_min": [
+      -165.0,
+      120.0,
+      1020.0
+    ],
+    "bbox_max": [
+      -125.0,
+      145.0,
+      1380.0
+    ],
+    "dims_mm": [
+      40.0,
+      25.0,
+      360.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_104_SpineRail_R",
+    "material": "Al7075-T6",
+    "volume_mm3": 168512.0,
+    "mass_kg": 0.4735,
+    "bbox_min": [
+      -165.0,
+      -145.0,
+      1020.0
+    ],
+    "bbox_max": [
+      -125.0,
+      -120.0,
+      1380.0
+    ],
+    "dims_mm": [
+      40.0,
+      25.0,
+      360.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_104B_Top_Bridge",
+    "material": "Al7075-T6",
+    "volume_mm3": 124672.0,
+    "mass_kg": 0.3503,
+    "bbox_min": [
+      -165.0,
+      -120.0,
+      1350.0
+    ],
+    "bbox_max": [
+      -125.0,
+      120.0,
+      1380.0
+    ],
+    "dims_mm": [
+      40.0,
+      240.0,
+      30.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_105B_Battery_Cradle_Shelf",
+    "material": "Al7075-T6",
+    "volume_mm3": 371200.0,
+    "mass_kg": 1.0431,
+    "bbox_min": [
+      -325.0,
+      -145.0,
+      1020.0
+    ],
+    "bbox_max": [
+      -165.0,
+      145.0,
+      1028.0
+    ],
+    "dims_mm": [
+      160.0,
+      290.0,
+      8.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_105_Battery_15S4P_32700",
+    "material": "LiFePO4_Pack",
+    "volume_mm3": 11136000.0,
+    "mass_kg": 11.2474,
+    "bbox_min": [
+      -325.0,
+      -120.0,
+      1028.0
+    ],
+    "bbox_max": [
+      -165.0,
+      120.0,
+      1318.0
+    ],
+    "dims_mm": [
+      160.0,
+      240.0,
+      290.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_106_Rear_Hub_Electronics_Bay",
+    "material": "PA12-CF",
+    "volume_mm3": 554428.0,
+    "mass_kg": 0.693,
+    "bbox_min": [
+      -375.0,
+      -115.0,
+      1040.0
+    ],
+    "bbox_max": [
+      -325.0,
+      115.0,
+      1295.0
+    ],
+    "dims_mm": [
+      50.0,
+      230.0,
+      255.0
+    ],
+    "is_valid": true,
+    "printable_3dp": true
+  },
+  {
+    "name": "TS_107_Regen_Dump_Heatsink_200W",
+    "material": "Al6061-T6_Anod",
+    "volume_mm3": 369152.0,
+    "mass_kg": 1.0373,
+    "bbox_min": [
+      -410.0,
+      -95.0,
+      1070.0
+    ],
+    "bbox_max": [
+      -375.0,
+      95.0,
+      1260.0
+    ],
+    "dims_mm": [
+      35.0,
+      190.0,
+      190.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_108_HandlePost_L",
+    "material": "Al7075-T6",
+    "volume_mm3": 16338.0,
+    "mass_kg": 0.0459,
+    "bbox_min": [
+      -165.0,
+      120.0,
+      1380.0
+    ],
+    "bbox_max": [
+      -125.0,
+      145.0,
+      1410.0
+    ],
+    "dims_mm": [
+      40.0,
+      25.0,
+      30.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_108_HandlePost_R",
+    "material": "Al7075-T6",
+    "volume_mm3": 16338.0,
+    "mass_kg": 0.0459,
+    "bbox_min": [
+      -165.0,
+      -145.0,
+      1380.0
+    ],
+    "bbox_max": [
+      -125.0,
+      -120.0,
+      1410.0
+    ],
+    "dims_mm": [
+      40.0,
+      25.0,
+      30.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_108B_Operator_HandleBar",
+    "material": "Al7075-T6",
+    "volume_mm3": 71334.0,
+    "mass_kg": 0.2004,
+    "bbox_min": [
+      -188.0,
+      -145.0,
+      1385.0
+    ],
+    "bbox_max": [
+      -165.0,
+      145.0,
+      1408.0
+    ],
+    "dims_mm": [
+      23.0,
+      290.0,
+      23.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_109_EStop_Guard_O56",
+    "material": "PA12-CF_Yellow",
+    "volume_mm3": 54186.2,
+    "mass_kg": 0.0677,
+    "bbox_min": [
+      -173.0,
+      -160.0,
+      1410.0
+    ],
+    "bbox_max": [
+      -117.0,
+      -104.0,
+      1432.0
+    ],
+    "dims_mm": [
+      56.0,
+      56.0,
+      22.0
+    ],
+    "is_valid": true,
+    "printable_3dp": true
+  },
+  {
+    "name": "TS_109B_EStop_Mushroom_O40",
+    "material": "PA12_Red",
+    "volume_mm3": 25132.7,
+    "mass_kg": 0.0314,
+    "bbox_min": [
+      -165.0,
+      -152.0,
+      1432.0
+    ],
+    "bbox_max": [
+      -125.0,
+      -112.0,
+      1452.0
+    ],
+    "dims_mm": [
+      40.0,
+      40.0,
+      20.0
+    ],
+    "is_valid": true,
+    "printable_3dp": true
+  },
+  {
+    "name": "TS_110C_LSO_QuickDock_Plate",
+    "material": "Al7075-T6",
+    "volume_mm3": 80960.0,
+    "mass_kg": 0.2275,
+    "bbox_min": [
+      -125.0,
+      -110.0,
+      968.0
+    ],
+    "bbox_max": [
+      -117.0,
+      110.0,
+      1014.0
+    ],
+    "dims_mm": [
+      8.0,
+      220.0,
+      46.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_110_LSO_Pelvic_Shell_PA12CF",
+    "material": "PA12-CF",
+    "volume_mm3": 235203.1,
+    "mass_kg": 0.294,
+    "bbox_min": [
+      -117.0,
+      -118.3,
+      950.0
+    ],
+    "bbox_max": [
+      -49.3,
+      118.3,
+      1055.0
+    ],
+    "dims_mm": [
+      67.7,
+      236.61,
+      105.0
+    ],
+    "is_valid": true,
+    "printable_3dp": true
+  },
+  {
+    "name": "TS_110B_LSO_SoftLiner_12mm_L",
+    "material": "TPU_Soft_ISO10993",
+    "volume_mm3": 122909.6,
+    "mass_kg": 0.0553,
+    "bbox_min": [
+      -108.3,
+      12.02,
+      954.0
+    ],
+    "bbox_max": [
+      -46.31,
+      105.29,
+      1051.0
+    ],
+    "dims_mm": [
+      62.0,
+      93.27,
+      97.0
+    ],
+    "is_valid": true,
+    "printable_3dp": true
+  },
+  {
+    "name": "TS_110B_LSO_SoftLiner_12mm_R",
+    "material": "TPU_Soft_ISO10993",
+    "volume_mm3": 122909.6,
+    "mass_kg": 0.0553,
+    "bbox_min": [
+      -108.3,
+      -105.29,
+      954.0
+    ],
+    "bbox_max": [
+      -46.31,
+      -12.02,
+      1051.0
+    ],
+    "dims_mm": [
+      62.0,
+      93.27,
+      97.0
+    ],
+    "is_valid": true,
+    "printable_3dp": true
+  },
+  {
+    "name": "TS_102_HipColumn_L",
+    "material": "Al7075-T6",
+    "volume_mm3": 62739.0,
+    "mass_kg": 0.1763,
+    "bbox_min": [
+      -165.0,
+      180.0,
+      890.0
+    ],
+    "bbox_max": [
+      -125.0,
+      200.0,
+      1020.0
+    ],
+    "dims_mm": [
+      40.0,
+      20.0,
+      130.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_103_HipBridge_L",
+    "material": "Al7075-T6",
+    "volume_mm3": 109206.0,
+    "mass_kg": 0.3069,
+    "bbox_min": [
+      -125.0,
+      180.0,
+      890.0
+    ],
+    "bbox_max": [
+      38.0,
+      200.0,
+      950.0
+    ],
+    "dims_mm": [
+      163.0,
+      20.0,
+      60.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_201_Hip_QDD_O126_L",
+    "material": "Al7075+PMSM_28to1",
+    "volume_mm3": 773076.8,
+    "mass_kg": 2.2806,
+    "bbox_min": [
+      -63.0,
+      200.0,
+      857.0
+    ],
+    "bbox_max": [
+      63.0,
+      262.0,
+      983.0
+    ],
+    "dims_mm": [
+      126.0,
+      62.0,
+      126.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_204_Hip_PinchGuard_ISO13854_L",
+    "material": "PA12-CF_Amber",
+    "volume_mm3": 30410.6,
+    "mass_kg": 0.038,
+    "bbox_min": [
+      -55.7,
+      200.0,
+      956.71
+    ],
+    "bbox_max": [
+      55.7,
+      260.0,
+      988.0
+    ],
+    "dims_mm": [
+      111.4,
+      60.0,
+      31.29
+    ],
+    "is_valid": true,
+    "printable_3dp": true
+  },
+  {
+    "name": "TS_204B_Hip_GuardBracket_L",
+    "material": "Al7075-T6",
+    "volume_mm3": 4200.0,
+    "mass_kg": 0.0118,
+    "bbox_min": [
+      -10.0,
+      194.0,
+      950.0
+    ],
+    "bbox_max": [
+      10.0,
+      200.0,
+      985.0
+    ],
+    "dims_mm": [
+      20.0,
+      6.0,
+      35.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Hip_L_M6_Geomet_1",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      48.0,
+      262.0,
+      915.0
+    ],
+    "bbox_max": [
+      58.0,
+      268.0,
+      925.0
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Hip_L_M6_Geomet_2",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      32.48,
+      262.0,
+      952.48
+    ],
+    "bbox_max": [
+      42.48,
+      268.0,
+      962.48
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Hip_L_M6_Geomet_3",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      -5.0,
+      262.0,
+      968.0
+    ],
+    "bbox_max": [
+      5.0,
+      268.0,
+      978.0
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Hip_L_M6_Geomet_4",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      -42.48,
+      262.0,
+      952.48
+    ],
+    "bbox_max": [
+      -32.48,
+      268.0,
+      962.48
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Hip_L_M6_Geomet_5",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      -58.0,
+      262.0,
+      915.0
+    ],
+    "bbox_max": [
+      -48.0,
+      268.0,
+      925.0
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Hip_L_M6_Geomet_6",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      -42.48,
+      262.0,
+      877.52
+    ],
+    "bbox_max": [
+      -32.48,
+      268.0,
+      887.52
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Hip_L_M6_Geomet_7",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      -5.0,
+      262.0,
+      862.0
+    ],
+    "bbox_max": [
+      5.0,
+      268.0,
+      872.0
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Hip_L_M6_Geomet_8",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      32.48,
+      262.0,
+      877.52
+    ],
+    "bbox_max": [
+      42.48,
+      268.0,
+      887.52
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Hip_L_Dowel_4x10_1",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 117.8,
+    "mass_kg": 0.0009,
+    "bbox_min": [
+      46.47,
+      262.0,
+      937.78
+    ],
+    "bbox_max": [
+      51.47,
+      268.0,
+      942.78
+    ],
+    "dims_mm": [
+      5.0,
+      6.0,
+      5.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Hip_L_Dowel_4x10_2",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 117.8,
+    "mass_kg": 0.0009,
+    "bbox_min": [
+      -51.47,
+      262.0,
+      897.22
+    ],
+    "bbox_max": [
+      -46.47,
+      268.0,
+      902.22
+    ],
+    "dims_mm": [
+      5.0,
+      6.0,
+      5.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_201_HipCarrier_L",
+    "material": "Steel_4140",
+    "volume_mm3": 36291.7,
+    "mass_kg": 0.2849,
+    "bbox_min": [
+      -38.0,
+      262.0,
+      882.0
+    ],
+    "bbox_max": [
+      38.0,
+      270.0,
+      958.0
+    ],
+    "dims_mm": [
+      76.0,
+      8.0,
+      76.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_301_ThighFrame_L",
+    "material": "Al7075-T6",
+    "volume_mm3": 299691.0,
+    "mass_kg": 0.8421,
+    "bbox_min": [
+      -26.0,
+      270.0,
+      474.0
+    ],
+    "bbox_max": [
+      26.0,
+      296.0,
+      946.0
+    ],
+    "dims_mm": [
+      52.0,
+      26.0,
+      472.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_302C_Thigh_ICR_DockRail_L",
+    "material": "Al7075-T6",
+    "volume_mm3": 73920.0,
+    "mass_kg": 0.2077,
+    "bbox_min": [
+      -22.0,
+      256.0,
+      650.0
+    ],
+    "bbox_max": [
+      22.0,
+      270.0,
+      770.0
+    ],
+    "dims_mm": [
+      44.0,
+      14.0,
+      120.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_302_Thigh_KAFO_Shell_L",
+    "material": "PA12-CF",
+    "volume_mm3": 256409.8,
+    "mass_kg": 0.3205,
+    "bbox_min": [
+      -95.18,
+      174.96,
+      650.0
+    ],
+    "bbox_max": [
+      95.18,
+      256.0,
+      770.0
+    ],
+    "dims_mm": [
+      190.36,
+      81.04,
+      120.0
+    ],
+    "is_valid": true,
+    "printable_3dp": true
+  },
+  {
+    "name": "TS_302B_Thigh_SoftLiner_12mm_L",
+    "material": "TPU_Soft_ISO10993",
+    "volume_mm3": 294575.8,
+    "mass_kg": 0.1326,
+    "bbox_min": [
+      -82.85,
+      175.88,
+      654.0
+    ],
+    "bbox_max": [
+      82.85,
+      248.0,
+      766.0
+    ],
+    "dims_mm": [
+      165.7,
+      72.12,
+      112.0
+    ],
+    "is_valid": true,
+    "printable_3dp": true
+  },
+  {
+    "name": "FST_ThighDock_OuterM5_L_1",
+    "material": "A4-80_SS",
+    "volume_mm3": 804.2,
+    "mass_kg": 0.0063,
+    "bbox_min": [
+      -8.0,
+      296.0,
+      734.0
+    ],
+    "bbox_max": [
+      8.0,
+      300.0,
+      750.0
+    ],
+    "dims_mm": [
+      16.0,
+      4.0,
+      16.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_ThighDock_OuterM5_L_2",
+    "material": "A4-80_SS",
+    "volume_mm3": 804.2,
+    "mass_kg": 0.0063,
+    "bbox_min": [
+      -8.0,
+      296.0,
+      670.0
+    ],
+    "bbox_max": [
+      8.0,
+      300.0,
+      686.0
+    ],
+    "dims_mm": [
+      16.0,
+      4.0,
+      16.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_202_Knee_QDD_O126_L",
+    "material": "Al7075+PMSM_28to1",
+    "volume_mm3": 773076.8,
+    "mass_kg": 2.2806,
+    "bbox_min": [
+      -63.0,
+      208.0,
+      437.0
+    ],
+    "bbox_max": [
+      63.0,
+      270.0,
+      563.0
+    ],
+    "dims_mm": [
+      126.0,
+      62.0,
+      126.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_205_Knee_PinchGuard_ISO13854_L",
+    "material": "PA12-CF_Amber",
+    "volume_mm3": 30410.6,
+    "mass_kg": 0.038,
+    "bbox_min": [
+      -55.7,
+      210.0,
+      536.71
+    ],
+    "bbox_max": [
+      55.7,
+      270.0,
+      568.0
+    ],
+    "dims_mm": [
+      111.4,
+      60.0,
+      31.29
+    ],
+    "is_valid": true,
+    "printable_3dp": true
+  },
+  {
+    "name": "TS_205B_Knee_GuardBracket_L",
+    "material": "Al7075-T6",
+    "volume_mm3": 960.0,
+    "mass_kg": 0.0027,
+    "bbox_min": [
+      -10.0,
+      262.0,
+      568.0
+    ],
+    "bbox_max": [
+      10.0,
+      270.0,
+      574.0
+    ],
+    "dims_mm": [
+      20.0,
+      8.0,
+      6.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Knee_L_M6_Geomet_1",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      48.0,
+      202.0,
+      495.0
+    ],
+    "bbox_max": [
+      58.0,
+      208.0,
+      505.0
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Knee_L_M6_Geomet_2",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      32.48,
+      202.0,
+      532.48
+    ],
+    "bbox_max": [
+      42.48,
+      208.0,
+      542.48
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Knee_L_M6_Geomet_3",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      -5.0,
+      202.0,
+      548.0
+    ],
+    "bbox_max": [
+      5.0,
+      208.0,
+      558.0
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Knee_L_M6_Geomet_4",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      -42.48,
+      202.0,
+      532.48
+    ],
+    "bbox_max": [
+      -32.48,
+      208.0,
+      542.48
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Knee_L_M6_Geomet_5",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      -58.0,
+      202.0,
+      495.0
+    ],
+    "bbox_max": [
+      -48.0,
+      208.0,
+      505.0
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Knee_L_M6_Geomet_6",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      -42.48,
+      202.0,
+      457.52
+    ],
+    "bbox_max": [
+      -32.48,
+      208.0,
+      467.52
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Knee_L_M6_Geomet_7",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      -5.0,
+      202.0,
+      442.0
+    ],
+    "bbox_max": [
+      5.0,
+      208.0,
+      452.0
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Knee_L_M6_Geomet_8",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      32.48,
+      202.0,
+      457.52
+    ],
+    "bbox_max": [
+      42.48,
+      208.0,
+      467.52
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Knee_L_Dowel_4x10_1",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 117.8,
+    "mass_kg": 0.0009,
+    "bbox_min": [
+      46.47,
+      202.0,
+      517.78
+    ],
+    "bbox_max": [
+      51.47,
+      208.0,
+      522.78
+    ],
+    "dims_mm": [
+      5.0,
+      6.0,
+      5.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Knee_L_Dowel_4x10_2",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 117.8,
+    "mass_kg": 0.0009,
+    "bbox_min": [
+      -51.47,
+      202.0,
+      477.22
+    ],
+    "bbox_max": [
+      -46.47,
+      208.0,
+      482.22
+    ],
+    "dims_mm": [
+      5.0,
+      6.0,
+      5.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_202_KneeCarrier_L",
+    "material": "Steel_4140",
+    "volume_mm3": 36291.7,
+    "mass_kg": 0.2849,
+    "bbox_min": [
+      -38.0,
+      200.0,
+      462.0
+    ],
+    "bbox_max": [
+      38.0,
+      208.0,
+      538.0
+    ],
+    "dims_mm": [
+      76.0,
+      8.0,
+      76.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_401_ShankFrame_L",
+    "material": "Al7075-T6",
+    "volume_mm3": 234496.0,
+    "mass_kg": 0.6589,
+    "bbox_min": [
+      -24.0,
+      176.0,
+      76.0
+    ],
+    "bbox_max": [
+      24.0,
+      200.0,
+      524.0
+    ],
+    "dims_mm": [
+      48.0,
+      24.0,
+      448.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_402C_Shank_ICR_DockRail_L",
+    "material": "Al7075-T6",
+    "volume_mm3": 64400.0,
+    "mass_kg": 0.181,
+    "bbox_min": [
+      -20.0,
+      162.0,
+      245.0
+    ],
+    "bbox_max": [
+      20.0,
+      176.0,
+      360.0
+    ],
+    "dims_mm": [
+      40.0,
+      14.0,
+      115.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_402_Shank_AFO_Shell_L",
+    "material": "PA12-CF",
+    "volume_mm3": 176780.0,
+    "mass_kg": 0.221,
+    "bbox_min": [
+      -70.89,
+      101.83,
+      245.0
+    ],
+    "bbox_max": [
+      70.89,
+      162.0,
+      360.0
+    ],
+    "dims_mm": [
+      141.78,
+      60.17,
+      115.0
+    ],
+    "is_valid": true,
+    "printable_3dp": true
+  },
+  {
+    "name": "TS_402B_Shank_SoftLiner_12mm_L",
+    "material": "TPU_Soft_ISO10993",
+    "volume_mm3": 194832.8,
+    "mass_kg": 0.0877,
+    "bbox_min": [
+      -59.18,
+      101.92,
+      249.0
+    ],
+    "bbox_max": [
+      59.18,
+      154.0,
+      356.0
+    ],
+    "dims_mm": [
+      118.35,
+      52.08,
+      107.0
+    ],
+    "is_valid": true,
+    "printable_3dp": true
+  },
+  {
+    "name": "FST_ShankDock_OuterM5_L_1",
+    "material": "A4-80_SS",
+    "volume_mm3": 706.9,
+    "mass_kg": 0.0055,
+    "bbox_min": [
+      -7.5,
+      200.0,
+      326.5
+    ],
+    "bbox_max": [
+      7.5,
+      204.0,
+      341.5
+    ],
+    "dims_mm": [
+      15.0,
+      4.0,
+      15.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_ShankDock_OuterM5_L_2",
+    "material": "A4-80_SS",
+    "volume_mm3": 706.9,
+    "mass_kg": 0.0055,
+    "bbox_min": [
+      -7.5,
+      200.0,
+      263.5
+    ],
+    "bbox_max": [
+      7.5,
+      204.0,
+      278.5
+    ],
+    "dims_mm": [
+      15.0,
+      4.0,
+      15.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_203_Ankle_QDD_O104_L",
+    "material": "Al7075+PMSM_24to1",
+    "volume_mm3": 441733.1,
+    "mass_kg": 1.3031,
+    "bbox_min": [
+      -52.0,
+      200.0,
+      48.0
+    ],
+    "bbox_max": [
+      52.0,
+      252.0,
+      152.0
+    ],
+    "dims_mm": [
+      104.0,
+      52.0,
+      104.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Ankle_L_M6_Geomet_1",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 312.1,
+    "mass_kg": 0.0024,
+    "bbox_min": [
+      38.75,
+      252.0,
+      95.75
+    ],
+    "bbox_max": [
+      47.25,
+      257.5,
+      104.25
+    ],
+    "dims_mm": [
+      8.5,
+      5.5,
+      8.5
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Ankle_L_M6_Geomet_2",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 312.1,
+    "mass_kg": 0.0024,
+    "bbox_min": [
+      26.16,
+      252.0,
+      126.16
+    ],
+    "bbox_max": [
+      34.66,
+      257.5,
+      134.66
+    ],
+    "dims_mm": [
+      8.5,
+      5.5,
+      8.5
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Ankle_L_M6_Geomet_3",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 312.1,
+    "mass_kg": 0.0024,
+    "bbox_min": [
+      -4.25,
+      252.0,
+      138.75
+    ],
+    "bbox_max": [
+      4.25,
+      257.5,
+      147.25
+    ],
+    "dims_mm": [
+      8.5,
+      5.5,
+      8.5
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Ankle_L_M6_Geomet_4",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 312.1,
+    "mass_kg": 0.0024,
+    "bbox_min": [
+      -34.66,
+      252.0,
+      126.16
+    ],
+    "bbox_max": [
+      -26.16,
+      257.5,
+      134.66
+    ],
+    "dims_mm": [
+      8.5,
+      5.5,
+      8.5
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Ankle_L_M6_Geomet_5",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 312.1,
+    "mass_kg": 0.0024,
+    "bbox_min": [
+      -47.25,
+      252.0,
+      95.75
+    ],
+    "bbox_max": [
+      -38.75,
+      257.5,
+      104.25
+    ],
+    "dims_mm": [
+      8.5,
+      5.5,
+      8.5
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Ankle_L_M6_Geomet_6",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 312.1,
+    "mass_kg": 0.0024,
+    "bbox_min": [
+      -34.66,
+      252.0,
+      65.34
+    ],
+    "bbox_max": [
+      -26.16,
+      257.5,
+      73.84
+    ],
+    "dims_mm": [
+      8.5,
+      5.5,
+      8.5
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Ankle_L_M6_Geomet_7",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 312.1,
+    "mass_kg": 0.0024,
+    "bbox_min": [
+      -4.25,
+      252.0,
+      52.75
+    ],
+    "bbox_max": [
+      4.25,
+      257.5,
+      61.25
+    ],
+    "dims_mm": [
+      8.5,
+      5.5,
+      8.5
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Ankle_L_M6_Geomet_8",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 312.1,
+    "mass_kg": 0.0024,
+    "bbox_min": [
+      26.16,
+      252.0,
+      65.34
+    ],
+    "bbox_max": [
+      34.66,
+      257.5,
+      73.84
+    ],
+    "dims_mm": [
+      8.5,
+      5.5,
+      8.5
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Ankle_L_Dowel_4x10_1",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 69.1,
+    "mass_kg": 0.0005,
+    "bbox_min": [
+      37.73,
+      252.0,
+      114.46
+    ],
+    "bbox_max": [
+      41.73,
+      257.5,
+      118.46
+    ],
+    "dims_mm": [
+      4.0,
+      5.5,
+      4.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Ankle_L_Dowel_4x10_2",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 69.1,
+    "mass_kg": 0.0005,
+    "bbox_min": [
+      -41.73,
+      252.0,
+      81.54
+    ],
+    "bbox_max": [
+      -37.73,
+      257.5,
+      85.54
+    ],
+    "dims_mm": [
+      4.0,
+      5.5,
+      4.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_203_AnkleCarrier_L",
+    "material": "Steel_4140",
+    "volume_mm3": 25735.9,
+    "mass_kg": 0.202,
+    "bbox_min": [
+      -32.0,
+      252.0,
+      68.0
+    ],
+    "bbox_max": [
+      32.0,
+      260.0,
+      132.0
+    ],
+    "dims_mm": [
+      64.0,
+      8.0,
+      64.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_501_AnkleStirrup_L",
+    "material": "Al7075-T6",
+    "volume_mm3": 65296.0,
+    "mass_kg": 0.1835,
+    "bbox_min": [
+      -22.0,
+      260.0,
+      18.0
+    ],
+    "bbox_max": [
+      22.0,
+      274.0,
+      124.0
+    ],
+    "dims_mm": [
+      44.0,
+      14.0,
+      106.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_502_FootPlate_L",
+    "material": "Al7075-T6_LoadPlate",
+    "volume_mm3": 807084.0,
+    "mass_kg": 2.2679,
+    "bbox_min": [
+      -70.0,
+      115.0,
+      0.0
+    ],
+    "bbox_max": [
+      212.0,
+      274.0,
+      18.0
+    ],
+    "dims_mm": [
+      282.0,
+      159.0,
+      18.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_503_AFO_HeelCup_PA12CF_L",
+    "material": "PA12-CF",
+    "volume_mm3": 23546.2,
+    "mass_kg": 0.0294,
+    "bbox_min": [
+      -69.5,
+      120.33,
+      18.0
+    ],
+    "bbox_max": [
+      -43.0,
+      195.67,
+      56.0
+    ],
+    "dims_mm": [
+      26.5,
+      75.34,
+      38.0
+    ],
+    "is_valid": true,
+    "printable_3dp": true
+  },
+  {
+    "name": "TS_102_HipColumn_R",
+    "material": "Al7075-T6",
+    "volume_mm3": 62739.0,
+    "mass_kg": 0.1763,
+    "bbox_min": [
+      -165.0,
+      -200.0,
+      890.0
+    ],
+    "bbox_max": [
+      -125.0,
+      -180.0,
+      1020.0
+    ],
+    "dims_mm": [
+      40.0,
+      20.0,
+      130.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_103_HipBridge_R",
+    "material": "Al7075-T6",
+    "volume_mm3": 109206.0,
+    "mass_kg": 0.3069,
+    "bbox_min": [
+      -125.0,
+      -200.0,
+      890.0
+    ],
+    "bbox_max": [
+      38.0,
+      -180.0,
+      950.0
+    ],
+    "dims_mm": [
+      163.0,
+      20.0,
+      60.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_201_Hip_QDD_O126_R",
+    "material": "Al7075+PMSM_28to1",
+    "volume_mm3": 773076.8,
+    "mass_kg": 2.2806,
+    "bbox_min": [
+      -63.0,
+      -262.0,
+      857.0
+    ],
+    "bbox_max": [
+      63.0,
+      -200.0,
+      983.0
+    ],
+    "dims_mm": [
+      126.0,
+      62.0,
+      126.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_204_Hip_PinchGuard_ISO13854_R",
+    "material": "PA12-CF_Amber",
+    "volume_mm3": 30410.6,
+    "mass_kg": 0.038,
+    "bbox_min": [
+      -55.7,
+      -260.0,
+      956.71
+    ],
+    "bbox_max": [
+      55.7,
+      -200.0,
+      988.0
+    ],
+    "dims_mm": [
+      111.4,
+      60.0,
+      31.29
+    ],
+    "is_valid": true,
+    "printable_3dp": true
+  },
+  {
+    "name": "TS_204B_Hip_GuardBracket_R",
+    "material": "Al7075-T6",
+    "volume_mm3": 4200.0,
+    "mass_kg": 0.0118,
+    "bbox_min": [
+      -10.0,
+      -200.0,
+      950.0
+    ],
+    "bbox_max": [
+      10.0,
+      -194.0,
+      985.0
+    ],
+    "dims_mm": [
+      20.0,
+      6.0,
+      35.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Hip_R_M6_Geomet_1",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      48.0,
+      -268.0,
+      915.0
+    ],
+    "bbox_max": [
+      58.0,
+      -262.0,
+      925.0
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Hip_R_M6_Geomet_2",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      32.48,
+      -268.0,
+      952.48
+    ],
+    "bbox_max": [
+      42.48,
+      -262.0,
+      962.48
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Hip_R_M6_Geomet_3",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      -5.0,
+      -268.0,
+      968.0
+    ],
+    "bbox_max": [
+      5.0,
+      -262.0,
+      978.0
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Hip_R_M6_Geomet_4",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      -42.48,
+      -268.0,
+      952.48
+    ],
+    "bbox_max": [
+      -32.48,
+      -262.0,
+      962.48
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Hip_R_M6_Geomet_5",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      -58.0,
+      -268.0,
+      915.0
+    ],
+    "bbox_max": [
+      -48.0,
+      -262.0,
+      925.0
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Hip_R_M6_Geomet_6",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      -42.48,
+      -268.0,
+      877.52
+    ],
+    "bbox_max": [
+      -32.48,
+      -262.0,
+      887.52
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Hip_R_M6_Geomet_7",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      -5.0,
+      -268.0,
+      862.0
+    ],
+    "bbox_max": [
+      5.0,
+      -262.0,
+      872.0
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Hip_R_M6_Geomet_8",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      32.48,
+      -268.0,
+      877.52
+    ],
+    "bbox_max": [
+      42.48,
+      -262.0,
+      887.52
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Hip_R_Dowel_4x10_1",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 117.8,
+    "mass_kg": 0.0009,
+    "bbox_min": [
+      46.47,
+      -268.0,
+      937.78
+    ],
+    "bbox_max": [
+      51.47,
+      -262.0,
+      942.78
+    ],
+    "dims_mm": [
+      5.0,
+      6.0,
+      5.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Hip_R_Dowel_4x10_2",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 117.8,
+    "mass_kg": 0.0009,
+    "bbox_min": [
+      -51.47,
+      -268.0,
+      897.22
+    ],
+    "bbox_max": [
+      -46.47,
+      -262.0,
+      902.22
+    ],
+    "dims_mm": [
+      5.0,
+      6.0,
+      5.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_201_HipCarrier_R",
+    "material": "Steel_4140",
+    "volume_mm3": 36291.7,
+    "mass_kg": 0.2849,
+    "bbox_min": [
+      -38.0,
+      -270.0,
+      882.0
+    ],
+    "bbox_max": [
+      38.0,
+      -262.0,
+      958.0
+    ],
+    "dims_mm": [
+      76.0,
+      8.0,
+      76.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_301_ThighFrame_R",
+    "material": "Al7075-T6",
+    "volume_mm3": 299691.0,
+    "mass_kg": 0.8421,
+    "bbox_min": [
+      -26.0,
+      -296.0,
+      474.0
+    ],
+    "bbox_max": [
+      26.0,
+      -270.0,
+      946.0
+    ],
+    "dims_mm": [
+      52.0,
+      26.0,
+      472.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_302C_Thigh_ICR_DockRail_R",
+    "material": "Al7075-T6",
+    "volume_mm3": 73920.0,
+    "mass_kg": 0.2077,
+    "bbox_min": [
+      -22.0,
+      -270.0,
+      650.0
+    ],
+    "bbox_max": [
+      22.0,
+      -256.0,
+      770.0
+    ],
+    "dims_mm": [
+      44.0,
+      14.0,
+      120.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_302_Thigh_KAFO_Shell_R",
+    "material": "PA12-CF",
+    "volume_mm3": 256409.8,
+    "mass_kg": 0.3205,
+    "bbox_min": [
+      -95.18,
+      -256.0,
+      650.0
+    ],
+    "bbox_max": [
+      95.18,
+      -174.96,
+      770.0
+    ],
+    "dims_mm": [
+      190.36,
+      81.04,
+      120.0
+    ],
+    "is_valid": true,
+    "printable_3dp": true
+  },
+  {
+    "name": "TS_302B_Thigh_SoftLiner_12mm_R",
+    "material": "TPU_Soft_ISO10993",
+    "volume_mm3": 294575.8,
+    "mass_kg": 0.1326,
+    "bbox_min": [
+      -82.85,
+      -248.0,
+      654.0
+    ],
+    "bbox_max": [
+      82.85,
+      -175.88,
+      766.0
+    ],
+    "dims_mm": [
+      165.7,
+      72.12,
+      112.0
+    ],
+    "is_valid": true,
+    "printable_3dp": true
+  },
+  {
+    "name": "FST_ThighDock_OuterM5_R_1",
+    "material": "A4-80_SS",
+    "volume_mm3": 804.2,
+    "mass_kg": 0.0063,
+    "bbox_min": [
+      -8.0,
+      -300.0,
+      734.0
+    ],
+    "bbox_max": [
+      8.0,
+      -296.0,
+      750.0
+    ],
+    "dims_mm": [
+      16.0,
+      4.0,
+      16.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_ThighDock_OuterM5_R_2",
+    "material": "A4-80_SS",
+    "volume_mm3": 804.2,
+    "mass_kg": 0.0063,
+    "bbox_min": [
+      -8.0,
+      -300.0,
+      670.0
+    ],
+    "bbox_max": [
+      8.0,
+      -296.0,
+      686.0
+    ],
+    "dims_mm": [
+      16.0,
+      4.0,
+      16.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_202_Knee_QDD_O126_R",
+    "material": "Al7075+PMSM_28to1",
+    "volume_mm3": 773076.8,
+    "mass_kg": 2.2806,
+    "bbox_min": [
+      -63.0,
+      -270.0,
+      437.0
+    ],
+    "bbox_max": [
+      63.0,
+      -208.0,
+      563.0
+    ],
+    "dims_mm": [
+      126.0,
+      62.0,
+      126.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_205_Knee_PinchGuard_ISO13854_R",
+    "material": "PA12-CF_Amber",
+    "volume_mm3": 30410.6,
+    "mass_kg": 0.038,
+    "bbox_min": [
+      -55.7,
+      -270.0,
+      536.71
+    ],
+    "bbox_max": [
+      55.7,
+      -210.0,
+      568.0
+    ],
+    "dims_mm": [
+      111.4,
+      60.0,
+      31.29
+    ],
+    "is_valid": true,
+    "printable_3dp": true
+  },
+  {
+    "name": "TS_205B_Knee_GuardBracket_R",
+    "material": "Al7075-T6",
+    "volume_mm3": 960.0,
+    "mass_kg": 0.0027,
+    "bbox_min": [
+      -10.0,
+      -270.0,
+      568.0
+    ],
+    "bbox_max": [
+      10.0,
+      -262.0,
+      574.0
+    ],
+    "dims_mm": [
+      20.0,
+      8.0,
+      6.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Knee_R_M6_Geomet_1",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      48.0,
+      -208.0,
+      495.0
+    ],
+    "bbox_max": [
+      58.0,
+      -202.0,
+      505.0
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Knee_R_M6_Geomet_2",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      32.48,
+      -208.0,
+      532.48
+    ],
+    "bbox_max": [
+      42.48,
+      -202.0,
+      542.48
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Knee_R_M6_Geomet_3",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      -5.0,
+      -208.0,
+      548.0
+    ],
+    "bbox_max": [
+      5.0,
+      -202.0,
+      558.0
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Knee_R_M6_Geomet_4",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      -42.48,
+      -208.0,
+      532.48
+    ],
+    "bbox_max": [
+      -32.48,
+      -202.0,
+      542.48
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Knee_R_M6_Geomet_5",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      -58.0,
+      -208.0,
+      495.0
+    ],
+    "bbox_max": [
+      -48.0,
+      -202.0,
+      505.0
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Knee_R_M6_Geomet_6",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      -42.48,
+      -208.0,
+      457.52
+    ],
+    "bbox_max": [
+      -32.48,
+      -202.0,
+      467.52
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Knee_R_M6_Geomet_7",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      -5.0,
+      -208.0,
+      442.0
+    ],
+    "bbox_max": [
+      5.0,
+      -202.0,
+      452.0
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Knee_R_M6_Geomet_8",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 471.2,
+    "mass_kg": 0.0037,
+    "bbox_min": [
+      32.48,
+      -208.0,
+      457.52
+    ],
+    "bbox_max": [
+      42.48,
+      -202.0,
+      467.52
+    ],
+    "dims_mm": [
+      10.0,
+      6.0,
+      10.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Knee_R_Dowel_4x10_1",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 117.8,
+    "mass_kg": 0.0009,
+    "bbox_min": [
+      46.47,
+      -208.0,
+      517.78
+    ],
+    "bbox_max": [
+      51.47,
+      -202.0,
+      522.78
+    ],
+    "dims_mm": [
+      5.0,
+      6.0,
+      5.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Knee_R_Dowel_4x10_2",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 117.8,
+    "mass_kg": 0.0009,
+    "bbox_min": [
+      -51.47,
+      -208.0,
+      477.22
+    ],
+    "bbox_max": [
+      -46.47,
+      -202.0,
+      482.22
+    ],
+    "dims_mm": [
+      5.0,
+      6.0,
+      5.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_202_KneeCarrier_R",
+    "material": "Steel_4140",
+    "volume_mm3": 36291.7,
+    "mass_kg": 0.2849,
+    "bbox_min": [
+      -38.0,
+      -208.0,
+      462.0
+    ],
+    "bbox_max": [
+      38.0,
+      -200.0,
+      538.0
+    ],
+    "dims_mm": [
+      76.0,
+      8.0,
+      76.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_401_ShankFrame_R",
+    "material": "Al7075-T6",
+    "volume_mm3": 234496.0,
+    "mass_kg": 0.6589,
+    "bbox_min": [
+      -24.0,
+      -200.0,
+      76.0
+    ],
+    "bbox_max": [
+      24.0,
+      -176.0,
+      524.0
+    ],
+    "dims_mm": [
+      48.0,
+      24.0,
+      448.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_402C_Shank_ICR_DockRail_R",
+    "material": "Al7075-T6",
+    "volume_mm3": 64400.0,
+    "mass_kg": 0.181,
+    "bbox_min": [
+      -20.0,
+      -176.0,
+      245.0
+    ],
+    "bbox_max": [
+      20.0,
+      -162.0,
+      360.0
+    ],
+    "dims_mm": [
+      40.0,
+      14.0,
+      115.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_402_Shank_AFO_Shell_R",
+    "material": "PA12-CF",
+    "volume_mm3": 176780.0,
+    "mass_kg": 0.221,
+    "bbox_min": [
+      -70.89,
+      -162.0,
+      245.0
+    ],
+    "bbox_max": [
+      70.89,
+      -101.83,
+      360.0
+    ],
+    "dims_mm": [
+      141.78,
+      60.17,
+      115.0
+    ],
+    "is_valid": true,
+    "printable_3dp": true
+  },
+  {
+    "name": "TS_402B_Shank_SoftLiner_12mm_R",
+    "material": "TPU_Soft_ISO10993",
+    "volume_mm3": 194832.8,
+    "mass_kg": 0.0877,
+    "bbox_min": [
+      -59.18,
+      -154.0,
+      249.0
+    ],
+    "bbox_max": [
+      59.18,
+      -101.92,
+      356.0
+    ],
+    "dims_mm": [
+      118.35,
+      52.08,
+      107.0
+    ],
+    "is_valid": true,
+    "printable_3dp": true
+  },
+  {
+    "name": "FST_ShankDock_OuterM5_R_1",
+    "material": "A4-80_SS",
+    "volume_mm3": 706.9,
+    "mass_kg": 0.0055,
+    "bbox_min": [
+      -7.5,
+      -204.0,
+      326.5
+    ],
+    "bbox_max": [
+      7.5,
+      -200.0,
+      341.5
+    ],
+    "dims_mm": [
+      15.0,
+      4.0,
+      15.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_ShankDock_OuterM5_R_2",
+    "material": "A4-80_SS",
+    "volume_mm3": 706.9,
+    "mass_kg": 0.0055,
+    "bbox_min": [
+      -7.5,
+      -204.0,
+      263.5
+    ],
+    "bbox_max": [
+      7.5,
+      -200.0,
+      278.5
+    ],
+    "dims_mm": [
+      15.0,
+      4.0,
+      15.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_203_Ankle_QDD_O104_R",
+    "material": "Al7075+PMSM_24to1",
+    "volume_mm3": 441733.1,
+    "mass_kg": 1.3031,
+    "bbox_min": [
+      -52.0,
+      -252.0,
+      48.0
+    ],
+    "bbox_max": [
+      52.0,
+      -200.0,
+      152.0
+    ],
+    "dims_mm": [
+      104.0,
+      52.0,
+      104.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Ankle_R_M6_Geomet_1",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 312.1,
+    "mass_kg": 0.0024,
+    "bbox_min": [
+      38.75,
+      -257.5,
+      95.75
+    ],
+    "bbox_max": [
+      47.25,
+      -252.0,
+      104.25
+    ],
+    "dims_mm": [
+      8.5,
+      5.5,
+      8.5
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Ankle_R_M6_Geomet_2",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 312.1,
+    "mass_kg": 0.0024,
+    "bbox_min": [
+      26.16,
+      -257.5,
+      126.16
+    ],
+    "bbox_max": [
+      34.66,
+      -252.0,
+      134.66
+    ],
+    "dims_mm": [
+      8.5,
+      5.5,
+      8.5
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Ankle_R_M6_Geomet_3",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 312.1,
+    "mass_kg": 0.0024,
+    "bbox_min": [
+      -4.25,
+      -257.5,
+      138.75
+    ],
+    "bbox_max": [
+      4.25,
+      -252.0,
+      147.25
+    ],
+    "dims_mm": [
+      8.5,
+      5.5,
+      8.5
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Ankle_R_M6_Geomet_4",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 312.1,
+    "mass_kg": 0.0024,
+    "bbox_min": [
+      -34.66,
+      -257.5,
+      126.16
+    ],
+    "bbox_max": [
+      -26.16,
+      -252.0,
+      134.66
+    ],
+    "dims_mm": [
+      8.5,
+      5.5,
+      8.5
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Ankle_R_M6_Geomet_5",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 312.1,
+    "mass_kg": 0.0024,
+    "bbox_min": [
+      -47.25,
+      -257.5,
+      95.75
+    ],
+    "bbox_max": [
+      -38.75,
+      -252.0,
+      104.25
+    ],
+    "dims_mm": [
+      8.5,
+      5.5,
+      8.5
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Ankle_R_M6_Geomet_6",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 312.1,
+    "mass_kg": 0.0024,
+    "bbox_min": [
+      -34.66,
+      -257.5,
+      65.34
+    ],
+    "bbox_max": [
+      -26.16,
+      -252.0,
+      73.84
+    ],
+    "dims_mm": [
+      8.5,
+      5.5,
+      8.5
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Ankle_R_M6_Geomet_7",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 312.1,
+    "mass_kg": 0.0024,
+    "bbox_min": [
+      -4.25,
+      -257.5,
+      52.75
+    ],
+    "bbox_max": [
+      4.25,
+      -252.0,
+      61.25
+    ],
+    "dims_mm": [
+      8.5,
+      5.5,
+      8.5
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Ankle_R_M6_Geomet_8",
+    "material": "Steel_12.9_Geomet",
+    "volume_mm3": 312.1,
+    "mass_kg": 0.0024,
+    "bbox_min": [
+      26.16,
+      -257.5,
+      65.34
+    ],
+    "bbox_max": [
+      34.66,
+      -252.0,
+      73.84
+    ],
+    "dims_mm": [
+      8.5,
+      5.5,
+      8.5
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Ankle_R_Dowel_4x10_1",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 69.1,
+    "mass_kg": 0.0005,
+    "bbox_min": [
+      37.73,
+      -257.5,
+      114.46
+    ],
+    "bbox_max": [
+      41.73,
+      -252.0,
+      118.46
+    ],
+    "dims_mm": [
+      4.0,
+      5.5,
+      4.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "FST_Ankle_R_Dowel_4x10_2",
+    "material": "Steel_Hardened_m6",
+    "volume_mm3": 69.1,
+    "mass_kg": 0.0005,
+    "bbox_min": [
+      -41.73,
+      -257.5,
+      81.54
+    ],
+    "bbox_max": [
+      -37.73,
+      -252.0,
+      85.54
+    ],
+    "dims_mm": [
+      4.0,
+      5.5,
+      4.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_203_AnkleCarrier_R",
+    "material": "Steel_4140",
+    "volume_mm3": 25735.9,
+    "mass_kg": 0.202,
+    "bbox_min": [
+      -32.0,
+      -260.0,
+      68.0
+    ],
+    "bbox_max": [
+      32.0,
+      -252.0,
+      132.0
+    ],
+    "dims_mm": [
+      64.0,
+      8.0,
+      64.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_501_AnkleStirrup_R",
+    "material": "Al7075-T6",
+    "volume_mm3": 65296.0,
+    "mass_kg": 0.1835,
+    "bbox_min": [
+      -22.0,
+      -274.0,
+      18.0
+    ],
+    "bbox_max": [
+      22.0,
+      -260.0,
+      124.0
+    ],
+    "dims_mm": [
+      44.0,
+      14.0,
+      106.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_502_FootPlate_R",
+    "material": "Al7075-T6_LoadPlate",
+    "volume_mm3": 807084.0,
+    "mass_kg": 2.2679,
+    "bbox_min": [
+      -70.0,
+      -274.0,
+      0.0
+    ],
+    "bbox_max": [
+      212.0,
+      -115.0,
+      18.0
+    ],
+    "dims_mm": [
+      282.0,
+      159.0,
+      18.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_503_AFO_HeelCup_PA12CF_R",
+    "material": "PA12-CF",
+    "volume_mm3": 23546.2,
+    "mass_kg": 0.0294,
+    "bbox_min": [
+      -69.5,
+      -195.67,
+      18.0
+    ],
+    "bbox_max": [
+      -43.0,
+      -120.33,
+      56.0
+    ],
+    "dims_mm": [
+      26.5,
+      75.34,
+      38.0
+    ],
+    "is_valid": true,
+    "printable_3dp": true
+  }
+]

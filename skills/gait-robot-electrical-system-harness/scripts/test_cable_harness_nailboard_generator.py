@@ -27,9 +27,8 @@ class TestCableHarnessNailboardGenerator(unittest.TestCase):
                 self.assertGreaterEqual(man["wire_count"], min_wires)
 
     def test_02_reads_real_cutlist_csv(self) -> None:
-        csv_p = Path.home() / ".gemini" / "antigravity" / "scratch" / "lightweight-daily-hip-robot/electrical_harness/wire_harness_cutlist.csv"
-        if not csv_p.exists():
-            self.skipTest("Sample CSV absent")
+        csv_p = Path(__file__).resolve().parents[3] / "samples/gaitlite-w1-daily-wearable/electrical_harness/wire_harness_cutlist.csv"
+        self.assertTrue(csv_p.exists(), f"Missing repo sample cutlist: {csv_p}")
         wires = ng.load_cutlist(csv_p)
         self.assertGreaterEqual(len(wires), 5)
 

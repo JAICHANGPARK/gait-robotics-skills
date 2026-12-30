@@ -33,7 +33,7 @@ class TestPCBEnclosureAssemblySheet(unittest.TestCase):
             out = Path(tmp) / "all_pcba.svg"
             gen.generate_pcb_enclosure_assembly_svg("all", out)
             svg = out.read_text(encoding="utf-8")
-            for kw in ("TIM", "Poka-Yoke", "Star-GND", "Torque", "Radial Blower", "AS5047P", "BLE 6.0 RF Window", "Aerogel", "XT60", "15S4P", "LiFePO4", "6S1P", "21700", "Pogo", "BMS"):
+            for kw in ("TIM", "Poka-Yoke", "Star-GND", "Torque", "Radial Blower", "AS5047P", "BLE 6.0 RF Window", "Aerogel", "XT60", "15S4P", "LiFePO4", "6S1P", "21700", "XT30", "BMS"):
                 self.assertIn(kw, svg, f"Missing required assembly annotation: {kw}")
 
     def test_preset_exo12dof_only_has_two_stations(self) -> None:

@@ -1,0 +1,57 @@
+{
+  "solid_count": 131,
+  "invalid_solid_count": 0,
+  "invalid_solids": [],
+  "colliding_pair_count": 0,
+  "colliding_pairs": [],
+  "connected_component_count": 1,
+  "estimated_cad_mass_kg": 42.191,
+  "all_checks_ok": true,
+  "robot_name": "TitanStride-H48",
+  "revision": "2.1",
+  "dof_count": 6,
+  "target_user_mass_kg": 120.0,
+  "external_payload_kg": 30.0,
+  "total_system_load_kg": 150.0,
+  "battery_dims_mm": [
+    160.0,
+    240.0,
+    290.0
+  ],
+  "battery_volume_l": 11.136,
+  "electronics_bay_depth_mm": 50.0,
+  "regen_heatsink_rated_w": 200.0,
+  "hip_knee_qdd_od_mm": 126.0,
+  "hip_knee_peak_nm": 280.0,
+  "ankle_qdd_od_mm": 104.0,
+  "ankle_peak_nm": 170.0,
+  "orthotic_ergonomics": {
+    "gate": "orthotic_interface_safety",
+    "edge_flare_radius_mm": 8.0,
+    "liner_thickness_mm": 12.0,
+    "vertical_icr_slider_mm": 15.0,
+    "swivel_gimbal_deg": 8.0,
+    "static_pressure_kpa": 3.9,
+    "cyclic_pressure_kpa": 18.2,
+    "peak_pressure_kpa": 28.0,
+    "doffing_time_s": 22.0,
+    "checks": {
+      "curved_anatomical_shell_ok": true,
+      "edge_flare_relief_ok": true,
+      "soft_liner_3layer_ok": true,
+      "passive_compliance_dock_ok": true,
+      "anatomical_relief_ok": true,
+      "iso13854_pinch_and_recessed_ok": true,
+      "skin_pressure_all_tiers_ok": true,
+      "emergency_doffing_ok": true
+    },
+    "failed_checks": [],
+    "passed": true
+  },
+  "step_size_mb": 1.84,
+  "print_3dp_pack": {
+    "stl_count": 21,
+    "all_watertight": true,
+    "all_fit_250mm": true
+  }
+}

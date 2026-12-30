@@ -50,11 +50,11 @@
     "all_outward_ok": true,
     "connectors": [
       {
-        "ref": "J_BAL_7P",
-        "value": "BAL_6S_7P",
-        "footprint": "JST_GH_SM07B-GHS-TB_1x07-1MP_P1.25mm_Horizontal",
+        "ref": "J_NTC",
+        "value": "NTC_103AT_2X",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
         "xy": [
-          20.0,
+          45.0,
           4.2
         ],
         "rot_deg": 180.0,
@@ -71,29 +71,6 @@
         "dot": 1.0,
         "ok": true,
         "recommended_rot_deg": 180.0
-      },
-      {
-        "ref": "J_CELL",
-        "value": "XT30_21V6",
-        "footprint": "AMASS_XT30PW-M_1x02_P2.50mm_Horizontal",
-        "xy": [
-          15.5,
-          22.0
-        ],
-        "rot_deg": 90.0,
-        "nearest_edge": "LEFT(-X)",
-        "edge_dist_mm": 1.0,
-        "entry_vec": [
-          -1.0,
-          -0.0
-        ],
-        "outward_vec": [
-          -1.0,
-          0.0
-        ],
-        "dot": 1.0,
-        "ok": true,
-        "recommended_rot_deg": 90.0
       },
       {
         "ref": "J_PACK_OUT",
@@ -142,11 +119,11 @@
         "recommended_rot_deg": 180.0
       },
       {
-        "ref": "J_NTC",
-        "value": "NTC_103AT_2X",
-        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "ref": "J_BAL_7P",
+        "value": "BAL_6S_7P",
+        "footprint": "JST_GH_SM07B-GHS-TB_1x07-1MP_P1.25mm_Horizontal",
         "xy": [
-          45.0,
+          20.0,
           4.2
         ],
         "rot_deg": 180.0,
@@ -163,9 +140,41 @@
         "dot": 1.0,
         "ok": true,
         "recommended_rot_deg": 180.0
+      },
+      {
+        "ref": "J_CELL",
+        "value": "XT30_21V6",
+        "footprint": "AMASS_XT30PW-M_1x02_P2.50mm_Horizontal",
+        "xy": [
+          15.5,
+          22.0
+        ],
+        "rot_deg": 90.0,
+        "nearest_edge": "LEFT(-X)",
+        "edge_dist_mm": 1.0,
+        "entry_vec": [
+          -1.0,
+          -0.0
+        ],
+        "outward_vec": [
+          -1.0,
+          0.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 90.0
       }
     ],
     "failures": []
   },
-  "details": {}
+  "details": {},
+  "rev67_power_safety": {
+    "board": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_bms_6s_4l.kicad_pcb",
+    "profile": "gaitlite_bms_6s",
+    "all_rev67_ok": true,
+    "checks": {
+      "bms_6s_fuse_voltage_labeled": true
+    },
+    "failed_checks": []
+  }
 }

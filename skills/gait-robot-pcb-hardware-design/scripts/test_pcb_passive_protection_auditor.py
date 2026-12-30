@@ -692,6 +692,105 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
         rep_ok = self._audit_tmp(ok_pcb, "pelvic_hub_8l")
         self.assertTrue(rep_ok["checks"]["nrf52840_mdbt50q_pin40_reset_and_swd_esd"])
 
+    def test_20_rev67_back_emf_power_safety(self) -> None:
+        # Bad 48V BMS: 32V Fuse_2512, 63V bulk cap, BSS123 N-ch precharge w/ 20R
+        bad_bms = (
+            '(kicad_pcb (version 20260101)\n'
+            '  (footprint "Fuse:Fuse_2512_6332Metric" (property "Reference" "F_PACK") (property "Value" "30A"))\n'
+            '  (footprint "Capacitor_SMD:CP_Elec_10x10.5" (property "Reference" "C_IN_BLK") (property "Value" "100uF_63V"))\n'
+            '  (footprint "Package_TO_SOT_SMD:SOT-23" (property "Reference" "Q_PCHG") (property "Value" "BSS123"))\n'
+            '  (footprint "Resistor_SMD:R_2512_6332Metric" (property "Reference" "R_PCHG") (property "Value" "20R_5W"))\n'
+            ')'
+        )
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "bad_bms.kicad_pcb"
+            p.write_text(bad_bms, encoding="utf-8")
+            r = aud.audit_rev67_back_emf_power_safety(p, "exo_bms_charger_4l")
+        self.assertFalse(r["all_rev67_ok"])
+        self.assertFalse(r["checks"]["hv48_no_32v_fuse_2512"])
+        self.assertFalse(r["checks"]["hv48_bulk_caps_100v_rated"])
+        self.assertFalse(r["checks"]["bq76952_pch_precharge_safe"])
+
+        # Bad GaitLite-4L: non-logic-level BSC016N06NS, 2.2R dump, SMA SS34, missing PTCs
+        bad_gw = (
+            '(kicad_pcb (version 20260101)\n'
+            '  (footprint "Package_TO_SOT_SMD:TDSON-8-1" (property "Reference" "Q_BRK") (property "Value" "BSC016N06NS"))\n'
+            '  (footprint "Resistor_SMD:R_2512_6332Metric" (property "Reference" "R_BRK_DUMP") (property "Value" "2.2R_5W"))\n'
+            '  (footprint "Diode_SMD:D_SMA" (property "Reference" "D_BRK_FW") (property "Value" "SS34"))\n'
+            ')'
+        )
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "bad_gw.kicad_pcb"
+            p.write_text(bad_gw, encoding="utf-8")
+            r = aud.audit_rev67_back_emf_power_safety(p, "gaitlite_4l")
+        self.assertFalse(r["all_rev67_ok"])
+        self.assertFalse(r["checks"]["gaitlite_regen_logic_level_and_soa"])
+        self.assertFalse(r["checks"]["external_port_ptc_polyfuses"])
+
+        # Good 48V BMS passes all Rev 6.7 checks
+        ok_bms = (
+            '(kicad_pcb (version 20260101)\n'
+            '  (footprint "Fuse:Fuse_Littelfuse-NANO2-451_453" (property "Reference" "F_PACK") (property "Value" "30A_125VDC_0456"))\n'
+            '  (footprint "Capacitor_SMD:CP_Elec_10x10.5" (property "Reference" "C_IN_BLK") (property "Value" "100uF_100V"))\n'
+            '  (footprint "Package_TO_SOT_SMD:SOT-223-3_TabPin2" (property "Reference" "Q_PCHG") (property "Value" "DMP10H400SE"))\n'
+            '  (footprint "Resistor_SMD:R_0402_1005Metric" (property "Reference" "R_G_PCHG") (property "Value" "10k"))\n'
+            '  (footprint "Resistor_SMD:R_0402_1005Metric" (property "Reference" "R_PCHG_PU") (property "Value" "1M"))\n'
+            '  (footprint "Diode_SMD:D_SOD-123" (property "Reference" "D_Z_PCHG") (property "Value" "BZT52C15"))\n'
+            '  (footprint "Resistor_SMD:R_2512_6332Metric" (property "Reference" "R_PCHG") (property "Value" "100R_2512_PULSE"))\n'
+            ')'
+        )
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "ok_bms.kicad_pcb"
+            p.write_text(ok_bms, encoding="utf-8")
+            r = aud.audit_rev67_back_emf_power_safety(p, "exo_bms_charger_4l")
+        self.assertTrue(r["all_rev67_ok"], f"Unexpected fail: {r}")
+
+    def test_21_heavy_48v_class_scaling(self) -> None:
+        # Cloned small 2 oz EXO joint board MUST fail heavy_joint scaling gate
+        small_joint = (
+            '(kicad_pcb (version 20260101)\n'
+            '  (setup (stackup (layer "F.Cu" (type "copper") (thickness 0.07)) (layer "B.Cu" (type "copper") (thickness 0.07))))\n'
+            '  (gr_circle (center 50 50) (end 97 50) (layer "Edge.Cuts"))\n'
+            '  (footprint "Package_TO_SOT_SMD:TDSON-8-1" (property "Reference" "Q_HA") (property "Value" "ISC036N10NM6"))\n'
+            '  (footprint "Fuse:Fuse_Littelfuse-NANO2-451_453" (property "Reference" "F_48V") (property "Value" "40A_72VDC_0456"))\n'
+            ')\n'
+        )
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "small_joint.kicad_pcb"
+            p.write_text(small_joint, encoding="utf-8")
+            r = aud.audit_heavy_48v_class_scaling(p, "heavy_joint")
+        self.assertFalse(r["all_heavy_ok"])
+        self.assertFalse(r["checks"]["outer_copper_3oz"])
+        self.assertFalse(r["checks"]["outer_diam_ge_110mm"])
+        self.assertFalse(r["checks"]["parallel_12x_inverter_fets_and_gates"])
+        self.assertFalse(r["checks"]["hv_fuse_ge_80a"])
+
+        # True Heavy-Class 3 oz Ø114 mm 12-FET joint driver PASSES
+        heavy_fps = [
+            '(footprint "Fuse:Fuse_Littelfuse-NANO2-451_453" (property "Reference" "F_48V") (property "Value" "40A_72VDC_0456"))',
+            '(footprint "Fuse:Fuse_Littelfuse-NANO2-451_453" (property "Reference" "F_48V_2") (property "Value" "40A_72VDC_0456"))',
+        ]
+        for ref in ("J_LUG_48V_P", "J_LUG_48V_N", "J_LUG_PH_A", "J_LUG_PH_B", "J_LUG_PH_C"):
+            heavy_fps.append(f'(footprint "MountingHole:MountingHole_5.3mm_M5_Pad_TopBottom" (property "Reference" "{ref}") (property "Value" "M5_LUG"))')
+        for i in range(1, 5):
+            heavy_fps.append(f'(footprint "Capacitor_SMD:CP_Elec_10x10.5" (property "Reference" "C_48_BULK{i}") (property "Value" "100uF_100V"))')
+        for ph in ("A", "B", "C"):
+            for side in ("H", "L"):
+                for suf in ("", "2"):
+                    heavy_fps.append(f'(footprint "Package_TO_SOT_SMD:TDSON-8-1" (property "Reference" "Q_{side}{ph}{suf}") (property "Value" "ISC036N10NM6"))')
+                    heavy_fps.append(f'(footprint "Resistor_SMD:R_0603" (property "Reference" "R_G{side}{ph}{suf}") (property "Value" "10R"))')
+        ok_joint = (
+            '(kicad_pcb (version 20260101)\n'
+            '  (setup (stackup (layer "F.Cu" (type "copper") (thickness 0.105)) (layer "B.Cu" (type "copper") (thickness 0.105))))\n'
+            '  (gr_circle (center 60 60) (end 117 60) (layer "Edge.Cuts"))\n'
+            + "\n".join(heavy_fps) + "\n)\n"
+        )
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "ok_joint.kicad_pcb"
+            p.write_text(ok_joint, encoding="utf-8")
+            r = aud.audit_heavy_48v_class_scaling(p, "heavy_joint")
+        self.assertTrue(r["all_heavy_ok"], f"Unexpected fail: {r}")
+
 
 if __name__ == "__main__":
     unittest.main()

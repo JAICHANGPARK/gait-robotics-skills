@@ -1,0 +1,207 @@
+{
+  "board": "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_bms_4l.kicad_pcb",
+  "profile": "exo_bms_charger_4l",
+  "all_checks_ok": true,
+  "counts": {
+    "total_footprints": 172,
+    "resistors": 71,
+    "capacitors": 44,
+    "mosfets": 15,
+    "fuses": 2,
+    "ferrites": 1,
+    "tvs_esd": 4,
+    "bulk_caps": 2,
+    "switches": 0,
+    "leds": 2
+  },
+  "checks": {
+    "no_floating_ctrl_nets": true,
+    "connectors_face_outward": true,
+    "no_single_pad_signal_nets": true,
+    "no_usblc6_2sc6_misuse_or_hv_vbus": true,
+    "no_package_mismatch_or_generic_mpn": true,
+    "pcb_stackup_defined": true,
+    "no_overvoltage_ldo_on_48v": true,
+    "canfd_board_has_hse_crystal_and_fdcan_mcu": true,
+    "has_dedicated_swd_and_boot0": true,
+    "swd_debugger_protection_and_conditioning": true,
+    "vdda_dual_cap_decoupling": true,
+    "led_series_current_limit_no_mcu_short": true,
+    "bq25756_15s_charger_stage": true,
+    "bq76952_15s_bms_and_precharge": true,
+    "bq76952_official_tqfp48_pins": true,
+    "bq25756_official_qfn36_pins": true,
+    "bq34z100_official_tssop14_pins": true,
+    "fuel_gauge_mcu_can_and_hv_buck": true
+  },
+  "failed_checks": [],
+  "thermal_sensor_coverage": {
+    "present_refs": [],
+    "recommended_sensors": [
+      "RT_CELL_1..4",
+      "RT_REGEN",
+      "U_TEMP_BMS (TMP1075)"
+    ],
+    "has_any_thermal_sensor": false,
+    "has_digital_alert_sensor": false
+  },
+  "connector_orientation_audit": {
+    "board": "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_bms_4l.kicad_pcb",
+    "board_shape": "rect",
+    "checked_count": 5,
+    "failed_count": 0,
+    "all_outward_ok": true,
+    "connectors": [
+      {
+        "ref": "J_PACK_48V",
+        "value": "XT90S_PACK_OUT_90A",
+        "footprint": "AMASS_XT90PW-M_1x02_P10.90mm_Horizontal",
+        "xy": [
+          156.5,
+          76.0
+        ],
+        "rot_deg": -90.0,
+        "nearest_edge": "RIGHT(+X)",
+        "edge_dist_mm": 0.0,
+        "entry_vec": [
+          1.0,
+          -0.0
+        ],
+        "outward_vec": [
+          1.0,
+          0.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": -90.0
+      },
+      {
+        "ref": "J_BAL_B",
+        "value": "BAL_15S_HI",
+        "footprint": "JST_XH_S8B-XH-A_1x08_P2.50mm_Horizontal",
+        "xy": [
+          99.8,
+          6.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 4.2,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
+      {
+        "ref": "J_NTC",
+        "value": "NTC_103AT_3X",
+        "footprint": "JST_GH_SM05B-GHS-TB_1x05-1MP_P1.25mm_Horizontal",
+        "xy": [
+          109.2,
+          4.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 0.3,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
+      {
+        "ref": "J_BAL_A",
+        "value": "BAL_15S_LO",
+        "footprint": "JST_XH_S8B-XH-A_1x08_P2.50mm_Horizontal",
+        "xy": [
+          75.0,
+          6.2
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "TOP(-Y)",
+        "edge_dist_mm": 4.2,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.0,
+          -1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
+      {
+        "ref": "J_CAN_BMS",
+        "value": "CANFD_4P",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          108.0,
+          95.2
+        ],
+        "rot_deg": 0.0,
+        "nearest_edge": "BOT(+Y)",
+        "edge_dist_mm": 0.9,
+        "entry_vec": [
+          0.0,
+          1.0
+        ],
+        "outward_vec": [
+          0.0,
+          1.0
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": 0.0
+      }
+    ],
+    "failures": []
+  },
+  "details": {},
+  "rev67_power_safety": {
+    "board": "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_bms_4l.kicad_pcb",
+    "profile": "exo_bms_charger_4l",
+    "all_rev67_ok": true,
+    "checks": {
+      "hv48_no_32v_fuse_2512": true,
+      "hv48_bulk_caps_100v_rated": true,
+      "bq76952_pch_precharge_safe": true
+    },
+    "failed_checks": []
+  },
+  "heavy_48v_scaling": {
+    "board": "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_bms_4l.kicad_pcb",
+    "role": "heavy_bms",
+    "geometry": {
+      "shape": "rect",
+      "outer_diam_mm": 0.0,
+      "width_mm": 176.0,
+      "height_mm": 100.0
+    },
+    "all_heavy_ok": true,
+    "checks": {
+      "outer_copper_3oz": true,
+      "envelope_ge_155x95mm": true,
+      "parallel_4p_chg_4p_dsg_fets": true,
+      "parallel_dual_shunts": true,
+      "pack_fuse_80a_midi": true,
+      "xt90_and_m6_pack_lugs": true,
+      "chg_bulk_100v_ge_2": true,
+      "chg_fuse_15a_100v": true
+    },
+    "failed_checks": []
+  }
+}

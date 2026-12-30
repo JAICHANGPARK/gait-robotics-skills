@@ -1,0 +1,40 @@
+Part_No,Name,Material,Qty,Unit_Mass_g,Total_Mass_g,Fastener_And_Torque
+TS-101,Reinforced Pelvis Hollow Cross-Beam (40x60x5t),Al 7075-T6,1,953,953,4x M6x25 Gr12.9 Geomet
+TS-102,Hip Vertical Side Column (L/R),Al 7075-T6,2,385,770,4x M6x25 Gr12.9 Geomet
+TS-103,Forward Hip Bridge Arm (L/R),Al 7075-T6,2,495,990,4x M6x25 Gr12.9 Geomet
+TS-104,Spine Twin Rail (360 mm) & Top Bridge,Al 7075-T6,3,473,1419,6x M6x25 Gr12.9 Geomet
+TS-105,"15S4P 32700 LiFePO4 Quick-Swap Pack (160x240x290 mm, 11.14 L, 24 Ah)",LiFePO4 60x 32700 + BMS,1,11247,11247,4x M6 Captive Latch
+TS-105B,Heavy Battery Cradle Shelf (160x290x8t),Al 7075-T6,1,1043,1043,4x M6x20 Gr12.9 Geomet
+TS-106,Deep 50 mm IP54 Rear Hub/BMS/PDB Bay (50x230x255 mm),PA12-CF SLS/FDM,1,693,693,4x M4x12 + DIN 9021
+TS-107,200 W Finned Regen Dump Heatsink + 2.2R Resistor (35x190x190 mm),Al 6061-T6 Anodized,1,1037,1037,4x M5x16 A4-80
+TS-108,Rear Operator Handle Posts & Bar,Al 7075-T6,3,210,630,4x M5x20 Gr12.9 Geomet
+TS-109,E-Stop Ø40 Mushroom + Ø56 Guard (Dual-NC STO),PA12 + Contact Block,1,150,150,Ø22 Panel Nut
+TS-110,Curved LSO Pelvic/Iliac-Crest Orthotic Shell (Flared R8 Lip),PA12-CF,1,420,420,Quick-Dock Plate TS-110C
+TS-110B,"LSO 12mm 3-Layer Soft Liner (Split Sacral Relief, L/R)",ISO 10993 PU Foam + 3D Mesh + Silicone,2,125,250,Hook-and-Loop Removable
+TS-110C,LSO Quick-Release Docking Plate,Al 7075-T6,1,280,280,4x M5x14 Recessed
+TS-204,Hip ISO 13854 Curved Anti-Pinch Guard + Bracket (L/R),PA12-CF Amber + Al 7075,2,95,190,2x M4x10 Outer Side
+TS-205,Knee ISO 13854 Curved Anti-Pinch Guard + Bracket (L/R),PA12-CF Amber + Al 7075,2,88,176,2x M4x10 Outer Side
+TS-302,Curved Thigh KAFO Orthotic Shell 165deg Flared (L/R),PA12-CF,2,340,680,Don-then-Dock Rail TS-302C
+TS-302B,Thigh KAFO 12mm 3-Layer Soft Liner (L/R),ISO 10993 PU Foam + 3D Mesh + Silicone,2,145,290,Hook-and-Loop Removable
+TS-302C,Thigh Passive ±15mm ICR Compliance Dock Rail (L/R),Al 7075-T6,2,185,370,2x M5 Outer Recessed
+TS-402,Curved Shank AFO Orthotic Shell 165deg Flared (L/R),PA12-CF,2,265,530,Don-then-Dock Rail TS-402C
+TS-402B,Shank AFO 12mm 3-Layer Soft Liner (L/R),ISO 10993 PU Foam + 3D Mesh + Silicone,2,115,230,Hook-and-Loop Removable
+TS-402C,Shank Passive ±15mm ICR Compliance Dock Rail (L/R),Al 7075-T6,2,165,330,2x M5 Outer Recessed
+TS-503,Curved AFO Heel Cradle w/ Malleolus Relief (L/R),PA12-CF,2,110,220,2x M4 Countersunk
+TS-201,"Hip/Knee Ø126 mm 28:1 Wolfrom QDD (280 Nm pk / 125 Nm cont, 60 Nm Brake)",Al 7075 + 4140 + PMSM,4,2281,9124,8x M6x25 Gr12.9 Geomet + 2x Ø5x12 m6
+TS-203,Ankle Ø104 mm 24:1 Wolfrom QDD (170 Nm pk / 75 Nm cont),Al 7075 + 4140 + PMSM,2,1303,2606,8x M5x20 Gr12.9 Geomet + 2x Ø4x10 m6
+TS-301,Reinforced Thigh Hollow Box Frame 52x26x4.5t (L/R),Al 7075-T6,2,842,1684,8x M6x25 Gr12.9 Geomet
+TS-401,Reinforced Shank Hollow Box Frame 48x24x4.0t (L/R),Al 7075-T6,2,659,1318,8x M5x20 Gr12.9 Geomet
+TS-501,Reinforced Ankle Output Stirrup (L/R),Al 7075-T6,2,260,520,4x M6x25 Gr12.9 Geomet
+TS-502,Load-Bearing Solid Footplate 282x159x18t (L/R),Al 7075-T6,2,2268,4536,4x M6x20 Gr12.9 Geomet
+FST-M6-25G,SHCS M6x25 Grade 12.9 Geomet (ISO 4762),Steel 12.9 Geomet,56,9.8,548.8000000000001,"Loctite 243, 14.5 Nm"
+FST-M5-20G,SHCS M5x20 Grade 12.9 Geomet (Ankle/Lugs),Steel 12.9 Geomet,24,5.4,129.60000000000002,"Loctite 243, 8.2 Nm"
+FST-D5-12,Hardened Shear Dowel Pin Ø5x12 m6 (Hip/Knee),100Cr6 Hardened,8,1.8,14.4,Press Fit H7/m6
+FST-D4-10,Hardened Shear Dowel Pin Ø4x10 m6 (Ankle),100Cr6 Hardened,4,1.0,4.0,Press Fit H7/m6
+FST-W5-9021,Wide Fender Washer DIN 9021 M5 (PA12-CF Cuffs),A4-80 Stainless,16,2.4,38.4,Under Bolt Head + Nut
+FST-N5-985,Nylock Prevailing-Torque Nut DIN 985 M5,A4-80 Stainless,8,1.8,14.4,DRY (No Loctite on Nylon!)
+PCB-TS-HUB,"TitanStride-H48 Heavy Hub 8L 3oz/2oz (176x110 mm, XT90S + 200W Dual Chopper)",FR4 8L 3oz ENIG,1,295,295,4x M3x8 + DIN 125
+PCB-TS-JNT,"TitanStride-H48 Heavy Joint Driver 6L 3oz/2oz (Ø114/32, 12x FET + 5x M5 Lugs)",FR4 6L 3oz ENIG,6,82,492,4x M2.5x6 + Standoffs
+PCB-TS-BMS,"TitanStride-H48 Heavy BMS/Chg 4L 3oz/2oz (176x100 mm, 8x FET + 80A MIDI)",FR4 4L 3oz ENIG,1,195,195,4x M3x8 + Thermal Pad
+EL-MIDI-80A,Littelfuse MIDI 498 Bolt-Down Fuse 80A / 70V DC + M5 Holder,Ceramic/Tin-Cu,1,38,38,2x M5 (3.2 Nm)
+EL-XT90S,AMASS XT90PW-M / XT90S-F Anti-Spark Connector Pair (90A cont),PA66 / Gold-Cu,2,32,64,Solder + 6mm Heat-Shrink

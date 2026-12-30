@@ -9,7 +9,7 @@ cat > "${HOOK_PATH}" <<'EOF'
 set -euo pipefail
 
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-echo "[shift-left] Running 10-gate cross-domain contract check..."
+echo "[shift-left] Running 13-gate cross-domain contract check..."
 if command -v uv >/dev/null 2>&1; then
   uv run python "${REPO_ROOT}/skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py"
 else

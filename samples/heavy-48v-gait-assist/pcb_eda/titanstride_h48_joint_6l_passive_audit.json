@@ -1,0 +1,268 @@
+{
+  "board": "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_joint_6l.kicad_pcb",
+  "profile": "joint_ring_6l",
+  "all_checks_ok": true,
+  "counts": {
+    "total_footprints": 168,
+    "resistors": 63,
+    "capacitors": 50,
+    "mosfets": 13,
+    "fuses": 3,
+    "ferrites": 2,
+    "tvs_esd": 5,
+    "bulk_caps": 4,
+    "switches": 0,
+    "leds": 0
+  },
+  "checks": {
+    "no_floating_ctrl_nets": true,
+    "connectors_face_outward": true,
+    "no_single_pad_signal_nets": true,
+    "no_usblc6_2sc6_misuse_or_hv_vbus": true,
+    "no_package_mismatch_or_generic_mpn": true,
+    "pcb_stackup_defined": true,
+    "no_overvoltage_ldo_on_48v": true,
+    "canfd_board_has_hse_crystal_and_fdcan_mcu": true,
+    "has_dedicated_swd_and_boot0": true,
+    "swd_debugger_protection_and_conditioning": true,
+    "vdda_dual_cap_decoupling": true,
+    "led_series_current_limit_no_mcu_short": true,
+    "has_fuse_48v_and_tvs": true,
+    "has_48v_power_input_connector": true,
+    "has_3phase_motor_output_port": true,
+    "has_failsafe_brake_driver_and_port": true,
+    "has_external_output_encoder_port": true,
+    "six_mosfets_3phase": true,
+    "six_gate_resistors": true,
+    "six_gs_pulldowns": true,
+    "three_shunts_and_kelvin": true,
+    "drv8353_has_phase_feedback_vref_and_3ch_csa": true,
+    "drv8353_official_rgz48_pins_and_sdo_pullup": true,
+    "drv_cp_vcp_vgls_caps": true,
+    "hv_buck_5v_and_enc_3v3": true,
+    "resistor_count_ge_18": true,
+    "bulk_bus_caps_ge_4": true,
+    "bulk_caps_ge_2": true,
+    "highside_rgs_tied_to_phase_not_gnd": true,
+    "diff_canfd_phy_daisy_chain": true,
+    "phase_rc_snubbers_and_5v_pi_filter": true
+  },
+  "failed_checks": [],
+  "thermal_sensor_coverage": {
+    "present_refs": [
+      "RT_FET",
+      "U_TEMP_BRD"
+    ],
+    "recommended_sensors": [
+      "RT_FET",
+      "RT_STATOR",
+      "U_TEMP_BRD (TMP1075)"
+    ],
+    "has_any_thermal_sensor": true,
+    "has_digital_alert_sensor": true
+  },
+  "connector_orientation_audit": {
+    "board": "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_joint_6l.kicad_pcb",
+    "board_shape": "circle",
+    "checked_count": 7,
+    "failed_count": 0,
+    "all_outward_ok": true,
+    "connectors": [
+      {
+        "ref": "J_PWR_48V",
+        "value": "48V_IN_80A_M5_BUS",
+        "footprint": "TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal",
+        "xy": [
+          10.0,
+          59.38
+        ],
+        "rot_deg": -90.0,
+        "nearest_edge": "OUTER_RIM",
+        "edge_dist_mm": 1.3,
+        "entry_vec": [
+          -1.0,
+          0.0
+        ],
+        "outward_vec": [
+          -1.0,
+          -0.012
+        ],
+        "dot": 1.0,
+        "ok": true,
+        "recommended_rot_deg": -90.0
+      },
+      {
+        "ref": "J_BUS_OUT",
+        "value": "CANFD_OUT",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          107.49,
+          58.1
+        ],
+        "rot_deg": 90.0,
+        "nearest_edge": "OUTER_RIM",
+        "edge_dist_mm": 5.57,
+        "entry_vec": [
+          1.0,
+          0.0
+        ],
+        "outward_vec": [
+          0.999,
+          -0.04
+        ],
+        "dot": 0.999,
+        "ok": true,
+        "recommended_rot_deg": 90.0
+      },
+      {
+        "ref": "J_ENC_EXT",
+        "value": "ENC_OUT_6P",
+        "footprint": "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",
+        "xy": [
+          107.13,
+          73.2
+        ],
+        "rot_deg": 90.0,
+        "nearest_edge": "OUTER_RIM",
+        "edge_dist_mm": 4.29,
+        "entry_vec": [
+          1.0,
+          0.0
+        ],
+        "outward_vec": [
+          0.963,
+          0.27
+        ],
+        "dot": 0.963,
+        "ok": true,
+        "recommended_rot_deg": 90.0
+      },
+      {
+        "ref": "J_PHASE_UVW",
+        "value": "MOTOR_UVW_80A_M5_BUS",
+        "footprint": "TerminalBlock_Phoenix_MKDS-3-3-5.08_1x03_P5.08mm_Horizontal",
+        "xy": [
+          53.63,
+          108.92
+        ],
+        "rot_deg": 0.0,
+        "nearest_edge": "OUTER_RIM",
+        "edge_dist_mm": 2.01,
+        "entry_vec": [
+          0.0,
+          1.0
+        ],
+        "outward_vec": [
+          -0.129,
+          0.992
+        ],
+        "dot": 0.992,
+        "ok": true,
+        "recommended_rot_deg": 0.0
+      },
+      {
+        "ref": "J_BRAKE",
+        "value": "BRAKE_48V_2P",
+        "footprint": "JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal",
+        "xy": [
+          84.37,
+          19.64
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "OUTER_RIM",
+        "edge_dist_mm": 0.69,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          0.517,
+          -0.856
+        ],
+        "dot": 0.856,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      },
+      {
+        "ref": "J_BUS_IN",
+        "value": "CANFD_IN",
+        "footprint": "JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+        "xy": [
+          107.04,
+          45.2
+        ],
+        "rot_deg": 90.0,
+        "nearest_edge": "OUTER_RIM",
+        "edge_dist_mm": 3.95,
+        "entry_vec": [
+          1.0,
+          0.0
+        ],
+        "outward_vec": [
+          0.954,
+          -0.3
+        ],
+        "dot": 0.954,
+        "ok": true,
+        "recommended_rot_deg": 90.0
+      },
+      {
+        "ref": "J_STATOR_NTC",
+        "value": "RT_STATOR_103AT",
+        "footprint": "JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal",
+        "xy": [
+          36.72,
+          17.22
+        ],
+        "rot_deg": 180.0,
+        "nearest_edge": "OUTER_RIM",
+        "edge_dist_mm": 4.83,
+        "entry_vec": [
+          0.0,
+          -1.0
+        ],
+        "outward_vec": [
+          -0.478,
+          -0.878
+        ],
+        "dot": 0.878,
+        "ok": true,
+        "recommended_rot_deg": 180.0
+      }
+    ],
+    "failures": []
+  },
+  "details": {},
+  "rev67_power_safety": {
+    "board": "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_joint_6l.kicad_pcb",
+    "profile": "joint_ring_6l",
+    "all_rev67_ok": true,
+    "checks": {
+      "hv48_no_32v_fuse_2512": true,
+      "hv48_bulk_caps_100v_rated": true,
+      "joint_brake_5v_level_shift": true,
+      "external_port_ptc_polyfuses": true
+    },
+    "failed_checks": []
+  },
+  "heavy_48v_scaling": {
+    "board": "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_joint_6l.kicad_pcb",
+    "role": "heavy_joint",
+    "geometry": {
+      "shape": "annular",
+      "outer_diam_mm": 114.0,
+      "width_mm": 114.0,
+      "height_mm": 114.0
+    },
+    "all_heavy_ok": true,
+    "checks": {
+      "outer_copper_3oz": true,
+      "outer_diam_ge_110mm": true,
+      "parallel_12x_inverter_fets_and_gates": true,
+      "bulk_100v_ge_4": true,
+      "m5_bolt_down_power_and_phase_lugs": true,
+      "hv_fuse_ge_80a": true
+    },
+    "failed_checks": []
+  }
+}

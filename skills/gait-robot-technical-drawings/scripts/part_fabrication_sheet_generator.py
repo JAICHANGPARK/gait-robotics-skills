@@ -645,8 +645,8 @@ def _build_sheets(preset: str) -> List[Dict[str, Any]]:
             "filename": "GW1_FAB01_Spine_Wings_QDD_Parts.svg",
             "drawing_no": "GW1-FAB-01",
             "title": "GAITLITE-W1 — PART FABRICATION SHEET 1: SPINE, WINGS & QDD MOTOR PARTS",
-            "subtitle": "Ultra-Lightweight (< 2 kg) Individual CNC Fabrication Details · Exact ISO 286 Fits · 6.00:1 Planetary Pod",
-            "project": "GAITLITE-W1 DAILY WALKING-ASSIST HIP EXOSKELETON (< 2 kg)",
+            "subtitle": "Lightweight (2.364 kg ≤ 2.50 kg) Individual CNC Fabrication Details · Exact ISO 286 Fits · 6.00:1 Planetary Pod",
+            "project": "GAITLITE-W1 DAILY WALKING-ASSIST HIP EXOSKELETON (2.364 kg ≤ 2.50 kg)",
             "sheet_idx": "1 of 2 (FAB)",
             "parts": [
                 {
@@ -692,7 +692,7 @@ def _build_sheets(preset: str) -> List[Dict[str, Any]]:
             "drawing_no": "GW1-FAB-02",
             "title": "GAITLITE-W1 — PART FABRICATION SHEET 2: LEG ARM, SLIDER & MOLDED SHELLS",
             "subtitle": "Hip Output Arm + Passive Abd. Hinge, CFRP Blade, G10 Sleeve, Clamp Collar, Slider, Paddle & Clamshell",
-            "project": "GAITLITE-W1 DAILY WALKING-ASSIST HIP EXOSKELETON (< 2 kg)",
+            "project": "GAITLITE-W1 DAILY WALKING-ASSIST HIP EXOSKELETON (2.364 kg ≤ 2.50 kg)",
             "sheet_idx": "2 of 2 (FAB)",
             "parts": [
                 {
