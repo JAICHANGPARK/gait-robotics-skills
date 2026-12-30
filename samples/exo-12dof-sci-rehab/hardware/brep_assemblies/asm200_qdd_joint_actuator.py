@@ -133,13 +133,13 @@ with BuildPart() as housing:
         Circle(radius=59.0)
         Circle(radius=39.2, mode=Mode.SUBTRACT)
     extrude(amount=36.0)  # Z = 14.0 .. 50.0
-    # 24 axial cooling fins around outer barrel
+    # 24 axial cooling fins around outer barrel (terminate cleanly at rear of front mounting flange Z=52.5!)
     for k in range(24):
         ang = k * 15.0
         with BuildSketch(Plane.XY.offset(15.5)):
             with Locations((60.0 * math.cos(math.radians(ang)), 60.0 * math.sin(math.radians(ang)))):
                 Rectangle(2.8, 2.2, rotation=ang)
-        extrude(amount=48.0)
+        extrude(amount=37.0)
     # THICK 14.5 mm Rear Mounting Bulkhead (Z=12.0..26.5, accommodates 13.0 mm M6×25 blind tap!)
     with BuildSketch(Plane.XY.offset(12.0)):
         Circle(radius=59.0)
@@ -164,11 +164,15 @@ with BuildPart() as housing:
             with Locations((52.5 * math.cos(math.radians(a)), 52.5 * math.sin(math.radians(a)))):
                 Circle(radius=1.25)
         extrude(amount=6.0, mode=Mode.SUBTRACT)
-    # Outer housing bore seat for THK RB8016 (ID 80 / OD 110 / W 16 -> seat ID R=55.05, OD R=59.0, Z=50.0..66.0)
+    # Outer housing bore seat for THK RB8016 (ID 80 / OD 110 / W 16 -> inner barrel Z=50..52.5 + solid R=63.0 front flange Z=52..66!)
     with BuildSketch(Plane.XY.offset(50.0)):
         Circle(radius=59.0)
         Circle(radius=55.05, mode=Mode.SUBTRACT)
-    extrude(amount=16.0)
+    extrude(amount=2.5)
+    with BuildSketch(Plane.XY.offset(52.0)):
+        Circle(radius=63.0)
+        Circle(radius=55.05, mode=Mode.SUBTRACT)
+    extrude(amount=14.0)
     # 3× Ø3.25 axial dowel keyway holes at R=39.0 (housing side of S1 ring anti-rotation pin)
     for a_deg in (0.0, 120.0, 240.0):
         kx, ky = 39.0 * math.cos(math.radians(a_deg)), 39.0 * math.sin(math.radians(a_deg))
@@ -176,13 +180,13 @@ with BuildPart() as housing:
             with Locations((kx, ky)):
                 Circle(radius=1.65)
         extrude(amount=3.5, mode=Mode.SUBTRACT)
-    # 8× M4 tapped bolt holes for CRB retainer at R=57.0 mm (clear inside 55.05..59.0 seat!)
+    # 8× M4 tapped bolt holes for CRB retainer at R=59.0 mm (4.0 mm solid edge distance inside 55.05..63.0 flange!)
     for k in range(8):
         a = k * 45.0 + 22.5
-        with BuildSketch(Plane.XY.offset(54.0)):
-            with Locations((57.0 * math.cos(math.radians(a)), 57.0 * math.sin(math.radians(a)))):
+        with BuildSketch(Plane.XY.offset(53.5)):
+            with Locations((59.0 * math.cos(math.radians(a)), 59.0 * math.sin(math.radians(a)))):
                 Circle(radius=1.7)
-        extrude(amount=12.5, mode=Mode.SUBTRACT)
+        extrude(amount=13.0, mode=Mode.SUBTRACT)
 add_part(housing.part, "QDD_201_Finned_Al7075_Housing", C_ALU_DARK)
 
 # 2. Ti-6Al-4V IEC 80601-2-78 ROM Hard-Stop Pins (×2, clear between QDD_202 R<=44.5 & QDD_203 R>=51.5!)
@@ -397,25 +401,30 @@ for k in range(16):
     r_solid = rlr.part.rotate(Axis.X, tilt).rotate(Axis.Z, a_deg).moved(Location((rx, ry, 58.05)))
     add_part(r_solid, f"QDD_207_CRB_Roller_{k+1:02d}", C_ALU)
 
-# CRB Outer Bearing Retainer Ring + 8x M4 SHCS (Z=66.1 .. 68.25, cleanly ABOVE RB8016 outer race!)
+# CRB Outer Bearing Retainer Ring + 8x M4 SHCS (OD 63.0 flush with QDD_201 flange, Z=66.1..69.6, counterbored!)
 with BuildPart() as ret_ring:
     with BuildSketch(Plane.XY.offset(66.1)):
-        Circle(radius=59.0)
+        Circle(radius=63.0)
         Circle(radius=51.5, mode=Mode.SUBTRACT)
-    extrude(amount=2.15)
+    extrude(amount=3.5)
     for k in range(8):
         a = k * 45.0 + 22.5
+        rx, ry = 59.0 * math.cos(math.radians(a)), 59.0 * math.sin(math.radians(a))
         with BuildSketch(Plane.XY.offset(65.9)):
-            with Locations((57.0 * math.cos(math.radians(a)), 57.0 * math.sin(math.radians(a)))):
-                Circle(radius=2.05)
-        extrude(amount=2.5, mode=Mode.SUBTRACT)
+            with Locations((rx, ry)):
+                Circle(radius=2.15)
+        extrude(amount=3.9, mode=Mode.SUBTRACT)
+        with BuildSketch(Plane.XY.offset(68.1)):
+            with Locations((rx, ry)):
+                Circle(radius=3.7)
+        extrude(amount=1.6, mode=Mode.SUBTRACT)
 add_part(ret_ring.part, "QDD_203_CRB_Retainer_Ring", C_ALU_DARK)
 
 for k in range(8):
     a = k * 45.0 + 22.5
-    bx = 57.0 * math.cos(math.radians(a))
-    by = 57.0 * math.sin(math.radians(a))
-    add_part(make_shcs(3.1, 3.0, 1.9, 12.0, 68.3, bx, by, direction=1), f"FST_Q04_M4_Retainer_{k+1}", C_BOLT)
+    bx = 59.0 * math.cos(math.radians(a))
+    by = 59.0 * math.sin(math.radians(a))
+    add_part(make_shcs(3.1, 3.0, 1.9, 14.0, 68.2, bx, by, direction=1), f"FST_Q04_M4_Retainer_{k+1}", C_BOLT)
 
 # 7. Thickened 12.0 mm Output Flange (PCD 52 mm, 6× M6×25 Gr 12.9 Geomet + 2× Ø4 Dowels, Z=66.10..78.10!)
 with BuildPart() as flange:

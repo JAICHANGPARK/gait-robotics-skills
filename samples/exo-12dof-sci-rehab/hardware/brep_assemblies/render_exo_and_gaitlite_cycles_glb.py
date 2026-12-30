@@ -12,8 +12,9 @@ from __future__ import annotations
 import pathlib
 import sys
 
+import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 
 def _parse_args():
@@ -57,14 +58,19 @@ def _make_pbr(name: str, rgba, metallic: float, roughness: float, coat: float = 
 
 PALETTES = {
     "exo12dof": {
-        "pelvis_chassis":  ((0.46, 0.50, 0.56, 1.0), 0.90, 0.28, 0.05),
-        "qdd_200a_high":   ((0.06, 0.14, 0.28, 1.0), 0.86, 0.25, 0.25),
-        "qdd_200b_comp":   ((0.08, 0.22, 0.36, 1.0), 0.86, 0.24, 0.25),
-        "gimbal_al_cyan":  ((0.05, 0.48, 0.62, 1.0), 0.88, 0.24, 0.18),
-        "gimbal_ti_ankle": ((0.64, 0.60, 0.54, 1.0), 0.94, 0.22, 0.05),
-        "thigh_module":    ((0.52, 0.55, 0.60, 1.0), 0.88, 0.28, 0.05),
-        "shank_module":    ((0.44, 0.47, 0.52, 1.0), 0.88, 0.28, 0.05),
-        "foot_afo_module": ((0.09, 0.11, 0.14, 1.0), 0.18, 0.48, 0.10),
+        "Al7075-T6":           ((0.50, 0.53, 0.58, 1.0), 0.90, 0.25, 0.05),
+        "Al7075-T6_LoadPlate": ((0.36, 0.39, 0.44, 1.0), 0.88, 0.28, 0.00),
+        "Al7075+PMSM_QDD":     ((0.06, 0.14, 0.28, 1.0), 0.86, 0.25, 0.25),
+        "Ti-6Al-4V_Cardan":    ((0.66, 0.62, 0.56, 1.0), 0.94, 0.22, 0.08),
+        "Steel_4140":          ((0.76, 0.78, 0.81, 1.0), 0.98, 0.16, 0.00),
+        "Steel_52100_CRB":     ((0.88, 0.90, 0.93, 1.0), 0.99, 0.10, 0.00),
+        "Steel_12.9_Geomet":   ((0.08, 0.09, 0.11, 1.0), 0.88, 0.30, 0.00),
+        "PA12-CF":             ((0.07, 0.08, 0.11, 1.0), 0.08, 0.50, 0.05),
+        "PA12-CF_Amber":       ((0.85, 0.42, 0.02, 1.0), 0.03, 0.30, 0.30),
+        "PA12-CF_Yellow":      ((0.90, 0.68, 0.03, 1.0), 0.03, 0.32, 0.20),
+        "PA12_Red":            ((0.72, 0.05, 0.04, 1.0), 0.03, 0.26, 0.40),
+        "TPU_Soft_ISO10993":   ((0.12, 0.38, 0.42, 1.0), 0.00, 0.78, 0.00),
+        "LiFePO4_Pack":        ((0.04, 0.26, 0.19, 1.0), 0.20, 0.38, 0.20),
     },
     "gaitlite": {
         "al7075_frame":    ((0.58, 0.61, 0.66, 1.0), 0.92, 0.24, 0.05),
@@ -93,6 +99,71 @@ def _add_area_light(name: str, loc, target, energy: float, size: float, color=(1
     bpy.context.collection.objects.link(lo)
     lo.location = Vector(loc)
     _look_at(lo, Vector(target))
+
+
+def _make_smooth_limb(name: str, cx: float, cy: float, z0: float, z1: float, r0: float, r1: float, mat, segs: int = 36):
+    mesh = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=segs, radius1=r0, radius2=r1, depth=z1 - z0)
+    bmesh.ops.transform(bm, matrix=Matrix.Translation((cx, cy, 0.5 * (z0 + z1))), verts=bm.verts)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(mat)
+    for p in obj.data.polygons:
+        p.use_smooth = True
+    return obj
+
+
+def _make_uv_sphere(name: str, center, scale_xyz, mat):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, radius=1.0, location=center)
+    obj = bpy.context.active_object
+    obj.name = name
+    obj.scale = scale_xyz
+    obj.data.materials.clear()
+    obj.data.materials.append(mat)
+    for p in obj.data.polygons:
+        p.use_smooth = True
+    return obj
+
+
+def _add_exo_100kg_mannequin(offset_x: float, offset_y: float, offset_z: float) -> list:
+    """Translucent 100 kg / 1.80 m human mannequin coaxial at X_leg = ±130 mm, Y = 0.0 (shifted by scene recenter)."""
+    m_skin = bpy.data.materials.new("Mat_ExoMannequin")
+    m_skin.use_nodes = True
+    bsdf = m_skin.node_tree.nodes.get("Principled BSDF")
+    bsdf.inputs["Base Color"].default_value = (0.48, 0.72, 0.88, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.36
+    if "Alpha" in bsdf.inputs:
+        bsdf.inputs["Alpha"].default_value = 0.32
+    if "Transmission Weight" in bsdf.inputs:
+        bsdf.inputs["Transmission Weight"].default_value = 0.25
+
+    m_shoe = bpy.data.materials.new("Mat_ExoShoe")
+    m_shoe.use_nodes = True
+    sb = m_shoe.node_tree.nodes.get("Principled BSDF")
+    sb.inputs["Base Color"].default_value = (0.20, 0.42, 0.62, 1.0)
+    sb.inputs["Roughness"].default_value = 0.55
+    if "Alpha" in sb.inputs:
+        sb.inputs["Alpha"].default_value = 0.42
+
+    def pt(x, y, z):
+        return (x - offset_x, y - offset_y, z + offset_z)
+
+    objs = []
+    objs.append(_make_uv_sphere("Mannequin_Pelvis", pt(0.0, 0.015, 0.960), (0.172, 0.105, 0.120), m_skin))
+    objs.append(_make_smooth_limb("Mannequin_Torso", -offset_x, 0.010 - offset_y, 0.990 + offset_z, 1.290 + offset_z, 0.148, 0.160, m_skin))
+    for tag, s in (("L", -1.0), ("R", 1.0)):
+        xl = s * 0.130
+        objs.append(_make_uv_sphere(f"Mannequin_Hip_{tag}", pt(xl, 0.0, 0.920), (0.082, 0.082, 0.082), m_skin))
+        objs.append(_make_smooth_limb(f"Mannequin_Thigh_{tag}", xl - offset_x, -offset_y, 0.500 + offset_z, 0.920 + offset_z, 0.061, 0.082, m_skin))
+        objs.append(_make_uv_sphere(f"Mannequin_Knee_{tag}", pt(xl, 0.0, 0.500), (0.060, 0.060, 0.060), m_skin))
+        objs.append(_make_smooth_limb(f"Mannequin_CalfU_{tag}", xl - offset_x, -offset_y, 0.295 + offset_z, 0.500 + offset_z, 0.060, 0.056, m_skin))
+        objs.append(_make_smooth_limb(f"Mannequin_CalfL_{tag}", xl - offset_x, -offset_y, 0.090 + offset_z, 0.295 + offset_z, 0.039, 0.060, m_skin))
+        objs.append(_make_uv_sphere(f"Mannequin_Ankle_{tag}", pt(xl, 0.0, 0.090), (0.039, 0.039, 0.039), m_skin))
+        objs.append(_make_uv_sphere(f"Mannequin_Shoe_{tag}", pt(xl, 0.062, 0.050), (0.044, 0.125, 0.032), m_shoe))
+    return objs
 
 
 def _scene_bbox(objs):
@@ -144,7 +215,7 @@ def main() -> None:
     imported = []
     mats = {}
     for stl_path in sorted(stl_dir.glob("*.stl")):
-        mat_key = stl_path.stem
+        mat_key = stl_path.stem.replace("__PLUS__", "+")
         bpy.ops.wm.stl_import(filepath=str(stl_path), global_scale=0.001)
         obj = bpy.context.selected_objects[0]
         obj.name = f"{preset}_{mat_key}"
@@ -184,6 +255,10 @@ def main() -> None:
     )
     print(f"EXPORTED GLB -> {glb_out} ({glb_out.stat().st_size / (1024*1024):.3f} MB)")
 
+    mannequin_objs = _add_exo_100kg_mannequin(cx, cy, dz) if preset == "exo12dof" else []
+    scene.cycles.transparent_max_bounces = 8
+    scene.cycles.transmission_bounces = 6
+
     # Studio floor + world + 3-point lighting scaled to robot bounding box
     floor_sz = max(size.x, size.y, size.z) * 10.0
     bpy.ops.mesh.primitive_plane_add(size=floor_sz, location=(0.0, 0.0, 0.0))
@@ -212,28 +287,33 @@ def main() -> None:
     scene.camera = cam_obj
 
     if preset == "exo12dof":
+        # Convert original world coords to recentered scene coords
+        def pt(x, y, z):
+            return Vector((x - cx, y - cy, z + dz))
         views = [
-            ("hero_iso",  (1.45 * d, 1.55 * d, 0.88 * d), center, 42.0),
-            ("front",     (0.00,     2.05 * d, center.z), center, 42.0),
-            ("detail",    (0.55 * d, 0.65 * d, center.z + 0.34 * size.z), Vector((0.18 * size.x, 0.0, center.z + 0.33 * size.z)), 52.0),
-            ("rear_iso",  (-1.35 * d, -1.45 * d, 0.92 * d), center, 42.0),
+            ("hero_iso",      pt(1.55, 1.85, 1.25), pt(0.00, -0.05, 0.64), 42.0, True),
+            ("front",         pt(0.00, 2.50, 0.68), pt(0.00, 0.00, 0.64),  42.0, True),
+            ("hip_closeup",   pt(0.68, 0.56, 0.94), pt(0.24, -0.04, 0.85), 54.0, False),
+            ("ankle_closeup", pt(0.56, -0.44, 0.24), pt(0.15, -0.05, 0.08), 54.0, False),
         ]
     else:
         views = [
-            ("hero_iso",  (1.55 * d, 1.55 * d, 1.05 * d), center, 42.0),
-            ("front",     (0.00,     2.15 * d, center.z), center, 42.0),
-            ("detail",    (0.85 * d, 0.55 * d, center.z + 0.12 * size.z), Vector((0.26 * size.x, 0.0, center.z + 0.14 * size.z)), 50.0),
-            ("rear_iso",  (-1.40 * d, -1.50 * d, 1.05 * d), center, 42.0),
+            ("hero_iso",  (1.55 * d, 1.55 * d, 1.05 * d), center, 42.0, False),
+            ("front",     (0.00,     2.15 * d, center.z), center, 42.0, False),
+            ("detail",    (0.85 * d, 0.55 * d, center.z + 0.12 * size.z), Vector((0.26 * size.x, 0.0, center.z + 0.14 * size.z)), 50.0, False),
+            ("rear_iso",  (-1.40 * d, -1.50 * d, 1.05 * d), center, 42.0, False),
         ]
 
-    for key, loc, tgt, lens in views:
+    for key, loc, tgt, lens, show_m in views:
+        for mo in mannequin_objs:
+            mo.hide_render = not show_m
         cam_obj.location = Vector(loc)
         cam_data.lens = lens
         _look_at(cam_obj, Vector(tgt))
         out_p = stl_dir / f"view_{key}.png"
         scene.render.filepath = str(out_p)
         bpy.ops.render.render(write_still=True)
-        print(f"RENDERED {preset}/{key} -> {out_p}")
+        print(f"RENDERED {preset}/{key} (mannequin={show_m}) -> {out_p}")
 
 
 if __name__ == "__main__":

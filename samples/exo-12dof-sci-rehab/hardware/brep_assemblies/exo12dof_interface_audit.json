@@ -1,58 +1,355 @@
 {
   "robot": "EXO-12DOF",
+  "revision": "Rev 7.0",
   "source": "samples/exo-12dof-sci-rehab/hardware/brep_assemblies/exo12dof_full_assembly.step",
-  "solid_count": 1599,
-  "subassembly_count": 29,
+  "solid_count": 176,
   "actuated_dofs": 12,
   "colliding_pair_count": 0,
-  "midline_lr_clearance_mm": 144.8,
-  "dual_side_axial_retention": {
+  "connected_component_count": 1,
+  "midline_lr_clearance_mm": 27.88,
+  "pairwise_brep_audit": true,
+  "solid_intersections_tested": 224,
+  "interfaces": {
     "ok": true,
-    "checked_members": 6,
-    "failed_members": 0,
+    "checked_pairs": 36,
+    "failed_pairs": 0,
     "failures": [],
     "results": [
       {
-        "member": "Hip_Flex_Wolfrom_Carrier_L",
+        "a": "DOF_HipAbd_L",
+        "b": "HAbd_L_Carrier",
+        "kind": "CLEAR",
         "ok": true,
-        "plus": "fixed:bolted_cap",
-        "minus": "fixed:crossed_roller_bearing",
-        "issues": []
+        "issues": [],
+        "measured_dist_mm": 2.0,
+        "interference_mm3": 0.0
       },
       {
-        "member": "Hip_Flex_Wolfrom_Carrier_R",
+        "a": "DOF_HipAbd_L",
+        "b": "HAbd_L_CRB",
+        "kind": "MATE",
         "ok": true,
-        "plus": "fixed:bolted_cap",
-        "minus": "fixed:crossed_roller_bearing",
-        "issues": []
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
       },
       {
-        "member": "Knee_Flex_Wolfrom_Carrier_L",
+        "a": "HAbd_L_CRB",
+        "b": "HAbd_L_Carrier",
+        "kind": "RUB",
         "ok": true,
-        "plus": "fixed:crossed_roller_bearing",
-        "minus": "fixed:bolted_cap",
-        "issues": []
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0,
+        "bearing_element": "THK RB6013 CRB"
       },
       {
-        "member": "Knee_Flex_Wolfrom_Carrier_R",
+        "a": "DOF_HipFlex_L",
+        "b": "HFlx_L_Carrier",
+        "kind": "CLEAR",
         "ok": true,
-        "plus": "fixed:crossed_roller_bearing",
-        "minus": "fixed:bolted_cap",
-        "issues": []
+        "issues": [],
+        "measured_dist_mm": 2.0,
+        "interference_mm3": 0.0
       },
       {
-        "member": "Ankle_DF_Wolfrom_Carrier_L",
+        "a": "DOF_HipFlex_L",
+        "b": "HFlx_L_CRB",
+        "kind": "MATE",
         "ok": true,
-        "plus": "fixed:bolted_cap",
-        "minus": "fixed:crossed_roller_bearing",
-        "issues": []
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
       },
       {
-        "member": "Ankle_DF_Wolfrom_Carrier_R",
+        "a": "HFlx_L_CRB",
+        "b": "HFlx_L_Carrier",
+        "kind": "RUB",
         "ok": true,
-        "plus": "fixed:bolted_cap",
-        "minus": "fixed:crossed_roller_bearing",
-        "issues": []
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0,
+        "bearing_element": "THK RB8016 CRB"
+      },
+      {
+        "a": "DOF_HipYaw_L",
+        "b": "HYaw_L_Carrier",
+        "kind": "CLEAR",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 2.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "DOF_HipYaw_L",
+        "b": "HYaw_L_CRB",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "HYaw_L_CRB",
+        "b": "HYaw_L_Carrier",
+        "kind": "RUB",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0,
+        "bearing_element": "THK RB6013 CRB"
+      },
+      {
+        "a": "DOF_KneeFlex_L",
+        "b": "Knee_L_Carrier",
+        "kind": "CLEAR",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 2.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "DOF_KneeFlex_L",
+        "b": "Knee_L_CRB",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "Knee_L_CRB",
+        "b": "Knee_L_Carrier",
+        "kind": "RUB",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0,
+        "bearing_element": "THK RB8016 CRB"
+      },
+      {
+        "a": "DOF_AnkleDF_L",
+        "b": "ADF_L_Carrier",
+        "kind": "CLEAR",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 2.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "DOF_AnkleDF_L",
+        "b": "ADF_L_CRB",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "ADF_L_CRB",
+        "b": "ADF_L_Carrier",
+        "kind": "RUB",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0,
+        "bearing_element": "THK RB6013 CRB"
+      },
+      {
+        "a": "DOF_AnkleInvEv_L",
+        "b": "AIE_L_Carrier",
+        "kind": "CLEAR",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 2.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "DOF_AnkleInvEv_L",
+        "b": "AIE_L_CRB",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "AIE_L_CRB",
+        "b": "AIE_L_Carrier",
+        "kind": "RUB",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0,
+        "bearing_element": "THK RB4010 CRB"
+      },
+      {
+        "a": "DOF_HipAbd_R",
+        "b": "HAbd_R_Carrier",
+        "kind": "CLEAR",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 2.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "DOF_HipAbd_R",
+        "b": "HAbd_R_CRB",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "HAbd_R_CRB",
+        "b": "HAbd_R_Carrier",
+        "kind": "RUB",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0,
+        "bearing_element": "THK RB6013 CRB"
+      },
+      {
+        "a": "DOF_HipFlex_R",
+        "b": "HFlx_R_Carrier",
+        "kind": "CLEAR",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 2.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "DOF_HipFlex_R",
+        "b": "HFlx_R_CRB",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "HFlx_R_CRB",
+        "b": "HFlx_R_Carrier",
+        "kind": "RUB",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0,
+        "bearing_element": "THK RB8016 CRB"
+      },
+      {
+        "a": "DOF_HipYaw_R",
+        "b": "HYaw_R_Carrier",
+        "kind": "CLEAR",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 2.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "DOF_HipYaw_R",
+        "b": "HYaw_R_CRB",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "HYaw_R_CRB",
+        "b": "HYaw_R_Carrier",
+        "kind": "RUB",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0,
+        "bearing_element": "THK RB6013 CRB"
+      },
+      {
+        "a": "DOF_KneeFlex_R",
+        "b": "Knee_R_Carrier",
+        "kind": "CLEAR",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 2.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "DOF_KneeFlex_R",
+        "b": "Knee_R_CRB",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "Knee_R_CRB",
+        "b": "Knee_R_Carrier",
+        "kind": "RUB",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0,
+        "bearing_element": "THK RB8016 CRB"
+      },
+      {
+        "a": "DOF_AnkleDF_R",
+        "b": "ADF_R_Carrier",
+        "kind": "CLEAR",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 2.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "DOF_AnkleDF_R",
+        "b": "ADF_R_CRB",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "ADF_R_CRB",
+        "b": "ADF_R_Carrier",
+        "kind": "RUB",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0,
+        "bearing_element": "THK RB6013 CRB"
+      },
+      {
+        "a": "DOF_AnkleInvEv_R",
+        "b": "AIE_R_Carrier",
+        "kind": "CLEAR",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 2.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "DOF_AnkleInvEv_R",
+        "b": "AIE_R_CRB",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "AIE_R_CRB",
+        "b": "AIE_R_Carrier",
+        "kind": "RUB",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0,
+        "bearing_element": "THK RB4010 CRB"
       }
     ]
   },
@@ -68,10 +365,5 @@
     "max_velocity_error_rad_s": 5.684e-14,
     "issues": []
   },
-  "all_checks_ok": true,
-  "revision": "Rev 6.6",
-  "gimbal_bracket_count": 10,
-  "pairwise_brep_audit": true,
-  "bbox_candidate_pairs": 32,
-  "solid_intersections_tested": 582
+  "all_checks_ok": true
 }

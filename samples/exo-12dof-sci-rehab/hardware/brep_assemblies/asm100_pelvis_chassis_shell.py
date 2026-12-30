@@ -59,16 +59,16 @@ with BuildPart() as spine:
     extrude(amount=-11.4)
 add_part(spine.part, "PEL_101_CNC_Al7075_Pelvic_Spine", C_ALU_DARK)
 
-# 2. Dual HIWIN HGR15R Heavy-Duty Linear Guide Rails (15x15 mm, C0=25.3 kN, Y=-12..-27, Z=±48 mm, L=244 mm) + 4x HGW15CC Blocks
+# 2. Dual HIWIN HGR15R Heavy-Duty Linear Guide Rails (15x15 mm, C0=25.3 kN, Y=-12..-27, Z=±48 mm, L=272 mm -> ±136 mm!)
 for idx, rz in enumerate((-48.0, 48.0)):
     with BuildPart() as rail:
         with BuildSketch(Plane.XZ.offset(27.0)):
             with Locations((0.0, rz)):
-                Rectangle(244.0, 15.0)
+                Rectangle(272.0, 15.0)
         extrude(amount=-15.0)
-        # Drill 8x M4 counterbore clearance holes (recesses head so HGW15CC carriages glide over!)
-        for k in range(8):
-            bx = -105.0 + k * 30.0
+        # Drill 9x M4 counterbore clearance holes (recesses head so HGW15CC carriages glide over!)
+        for k in range(9):
+            bx = -120.0 + k * 30.0
             with BuildSketch(Plane.XZ.offset(27.1)):
                 with Locations((bx, rz)):
                     Circle(radius=3.8)
@@ -78,9 +78,9 @@ for idx, rz in enumerate((-48.0, 48.0)):
                     Circle(radius=2.25)
             extrude(amount=-11.0, mode=Mode.SUBTRACT)
     add_part(rail.part, f"PEL_104_HGR15R_Rail_{idx+1}", C_STEEL)
-    # 8x M4 Gr 12.9 bolts recessed cleanly INSIDE HGR15R rail counterbores
-    for k in range(8):
-        bx = -105.0 + k * 30.0
+    # 9x M4 Gr 12.9 bolts recessed cleanly INSIDE HGR15R rail counterbores
+    for k in range(9):
+        bx = -120.0 + k * 30.0
         with BuildPart() as rb:
             with Locations((bx, -26.6, rz)):
                 Cylinder(3.4, 3.8, rotation=(-90, 0, 0), align=(Align.CENTER, Align.CENTER, Align.MIN))
@@ -99,50 +99,92 @@ with BuildPart() as rack:
     extrude(amount=-4.0)
 add_part(rack.part, "PEL_107_Detent_Scale_Rack_5mm", C_BRASS)
 
+# Synchronized LH/RH TR10x2 Lead-Screw + Center Miter Gearbox + Vertical Drive Shaft + External Top Dial Knob
+with BuildPart() as leadscrew:
+    with Locations((0.0, -28.0, 0.0)):
+        Cylinder(5.0, 252.0, rotation=(0, 90, 0), align=(Align.CENTER, Align.CENTER, Align.CENTER))
+    # Visible machined thread crests along both LH (-X) and RH (+X) active lead-screw zones
+    for x_t in list(range(-122, -16, 6)) + list(range(18, 124, 6)):
+        with Locations((float(x_t), -28.0, 0.0)):
+            Cylinder(5.8, 1.8, rotation=(0, 90, 0), align=(Align.CENTER, Align.CENTER, Align.CENTER))
+add_part(leadscrew.part, "PEL_107A_Sync_LeadScrew_LHRH", C_STEEL)
+
+with BuildPart() as cbox:
+    with Locations((0.0, -27.5, 0.0)):
+        Box(36.0, 19.0, 26.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
+    with Locations((0.0, -32.0, 13.0)):
+        Cylinder(7.5, 4.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
+add_part(cbox.part, "PEL_107B_Center_Bevel_Gearbox", C_ALU_DARK)
+
+with BuildPart() as vshaft:
+    with Locations((0.0, -32.0, 0.0)):
+        Cylinder(3.5, 116.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+add_part(vshaft.part, "PEL_107C_Vertical_Drive_Shaft", C_STEEL)
+
+with BuildPart() as wdial:
+    with Locations((0.0, -32.0, 115.2)):
+        Cylinder(13.0, 5.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    with Locations((0.0, -32.0, 120.2)):
+        Cylinder(16.5, 10.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    # Knurled grip scallops + index lobe for unmistakable external rotation
+    for k in range(12):
+        ang = math.radians(k * 30.0)
+        with Locations((16.2 * math.cos(ang), -32.0 + 16.2 * math.sin(ang), 120.0)):
+            Cylinder(1.6, 10.6, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    with Locations((0.0, -32.0, 130.2)):
+        Cylinder(6.5, 1.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
+add_part(wdial.part, "PEL_107C_External_Waist_Dial_Knob", C_EPDM)
+
 for sx in (-1, 1):
+    side = "L" if sx < 0 else "R"
     for rz in (-48.0, 48.0):
-        cx = sx * 92.0
+        cx = sx * 84.0
         with BuildPart() as blk:
             with BuildSketch(Plane.XZ.offset(36.5)):
                 with Locations((cx, rz)):
-                    RectangleRounded(42.0, 28.0, radius=3.0)
+                    RectangleRounded(38.0, 28.0, radius=3.0)
             extrude(amount=-9.4)
         add_part(blk.part, f"PEL_105_HGW15CC_Carriage_{sx}_{int(rz)}", C_TEAL)
+    # Bronze/brass split lead-screw nut rigidly linking TR10x2 screw -> PEL_102 width arm (Y=-36.6)
+    with BuildPart() as lnut:
+        with Locations((sx * 84.0, -28.5, 0.0)):
+            Box(22.0, 16.0, 18.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
+    add_part(lnut.part, f"PEL_107D_Brass_LeadNut_{side}", C_BRASS)
 
-# 3. L/R Reinforced Telescoping Pelvic Width Arms (16 mm thick Al7075, 56x16mm at hip -> SF_stat=9.46, SF_fat=2.61!)
+# 3. L/R Reinforced Telescoping Pelvic Width Arms (16 mm thick Al7075, X=±64..±184 -> 33 mm/side stroke on ±136 rail!)
 for sx in (-1, 1):
     side = "L" if sx < 0 else "R"
-    # Horizontal telescoping arm spanning carriage (sx*92) outward to hip (sx*184), Y=-36.6..-52.6
+    # Horizontal telescoping arm spanning carriage (sx*84) outward to hip (sx*184), Y=-36.6..-52.6
     with BuildPart() as arm:
         with BuildSketch(Plane.XZ.offset(36.6)):
             Polygon(
-                (sx * 76.0, -58.0), (sx * 168.0, -36.0),
+                (sx * 64.0, -58.0), (sx * 168.0, -36.0),
                 (sx * 184.0, -28.0), (sx * 184.0, 28.0),
-                (sx * 168.0, 36.0), (sx * 76.0, 58.0),
+                (sx * 168.0, 36.0), (sx * 64.0, 58.0),
                 align=None
             )
             with Locations((sx * 124.0, 0.0)):
                 RectangleRounded(40.0, 26.0, radius=6.0, mode=Mode.SUBTRACT)
         extrude(amount=16.0)
     add_part(arm.part, f"PEL_102_Width_Arm_{side}", C_ALU)
-    # Teal anodized locking collar wrapping cleanly around 16mm arm (0.2 mm clear in Z & Y!)
+    # Compact teal anodized guide collar wrapping cleanly around 16mm arm (Z=-58..+58 -> 14 mm clear of Z=±72 tie-bars!)
     with BuildPart() as col:
         with BuildSketch(Plane.XZ.offset(36.4)):
-            with Locations((sx * 122.0, 0.0)):
-                Rectangle(18.0, 120.0)
-                Rectangle(18.4, 102.0, mode=Mode.SUBTRACT)
+            with Locations((sx * 118.0, 0.0)):
+                Rectangle(18.0, 116.0)
+                Rectangle(18.4, 98.0, mode=Mode.SUBTRACT)
         extrude(amount=16.4)
     add_part(col.part, f"PEL_106_Split_Collar_{side}", C_TEAL)
-    # Cam-lock handle mounted cleanly above top collar jaw (Z=60.2..68.5, clear of PEL_125B tiebar X=±132..141!)
-    with BuildPart() as wcam:
-        with BuildSketch(Plane.XZ.offset(38.0)):
-            Polygon(
-                (sx * 106.0, 60.2), (sx * 129.0, 63.5),
-                (sx * 127.0, 68.5), (sx * 106.0, 64.5),
-                align=None
-            )
-        extrude(amount=10.2)
-    add_part(wcam.part, f"PEL_107_Width_Cam_Lever_{side}", C_EPDM)
+    # Pleated silicone IP54 accordion slide bellows bridging shell wall (X=±150.2) -> C-Arch (X=±167.8)
+    with BuildPart() as bel:
+        for ri in range(4):
+            bx_r = sx * (152.2 + ri * 4.4)
+            with BuildSketch(Plane.YZ.offset(bx_r)):
+                with Locations((-44.6, 0.0)):
+                    RectangleRounded(23.5 if ri % 2 == 0 else 19.5, 112.0 if ri % 2 == 0 else 104.0, radius=3.5)
+                    RectangleRounded(16.8, 76.0, radius=2.5, mode=Mode.SUBTRACT)
+            extrude(amount=sx * 2.3)
+    add_part(bel.part, f"PEL_106B_IP54_Slide_Bellows_{side}", C_CHARCOAL)
     # PEL_102B Forward Wrap-Around Pelvic C-Arch (Al 7075-T651, 56x16 mm iliac beam)
     # Bridges rear width arm (Y=-36.5 mm) anteriorly +95 mm past lumbar pad (Y=+21.6 mm)
     # directly to the patient Greater Trochanter hip axis (Y_HIP=+116.6 mm, Z=0.0 mm).
@@ -381,6 +423,11 @@ with BuildPart() as rear_shell:
         with Locations((-94.0, 2.0)):
             RectangleRounded(24.0, 32.0, radius=4.0)
     extrude(amount=-9.0, mode=Mode.SUBTRACT)
+    # Top roof Ø10.4 mm bore for synchronized waist-width vertical drive shaft (0, -32.0, 115.0)
+    with BuildSketch(Plane.XY.offset(110.0)):
+        with Locations((0.0, -32.0)):
+            Circle(radius=5.2)
+    extrude(amount=8.0, mode=Mode.SUBTRACT)
     for bx, bz in [(-132, -96), (-44, -96), (44, -96), (132, -96), (-132, 96), (-44, 96), (44, 96), (132, 96)]:
         with BuildSketch(Plane.XZ.offset(133.8)):
             with Locations((bx, bz)):
@@ -500,22 +547,22 @@ for idx, bx in enumerate((-68.0, 68.0)):
 for sx in (-1, 1):
     side = "L" if sx < 0 else "R"
     hx = sx * 134.0
-    # Upper & lower horizontal Ti-6Al-4V standoff arms (clear of louvers X=-88..-24, RF window X=60..108, bolts Z=±96)
-    for zi, sz_e in enumerate((-60.0, 60.0), 1):
+    # Upper & lower horizontal Ti-6Al-4V standoff arms relocated to Z=±72.0 mm (14 mm clear of PEL_102/106 sweep!)
+    for zi, sz_e in enumerate((-72.0, 72.0), 1):
         with BuildPart() as hbrk:
             with Locations((hx, -152.8, sz_e)):
                 Box(12.0, 21.0, 12.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
         add_part(hbrk.part, f"PEL_125_Grab_Bracket_{side}_{zi}", C_ALU)
-        # Internal Ti-6Al-4V tie-bar COAXIAL at Z=±60.0 directly linking bracket -> PEL_101 spine!
+        # Internal Ti-6Al-4V tie-bar COAXIAL at Z=±72.0 directly linking bracket -> PEL_101 spine!
         with BuildPart() as htie:
             with Locations((sx * 136.5, -73.0, sz_e)):
                 Box(9.0, 121.6, 8.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
         add_part(htie.part, f"PEL_125B_Internal_TieBar_{side}_{zi}", C_STEEL)
-    # Ergonomic vertical TPU-overmolded Ti-6Al-4V grip bar (Ø22 mm, Z=-66..+66 mm)
+    # Ergonomic vertical TPU-overmolded Ti-6Al-4V grip bar (Ø22 mm, Z=-78..+78 mm)
     with BuildPart() as hgrip:
         with Locations((hx, -176.0, 0.0)):
-            Cylinder(11.0, 132.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
-        for ez in (-66.0, 66.0):
+            Cylinder(11.0, 156.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
+        for ez in (-78.0, 78.0):
             with Locations((hx, -176.0, ez)):
                 Cylinder(12.5, 4.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
     add_part(hgrip.part, f"PEL_125_Therapist_Grab_Handle_{side}", C_TPU)
