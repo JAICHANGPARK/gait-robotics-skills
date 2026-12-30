@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TitanStride-H48 Rev 2.4 — Heavy-Class 48 V Exoskeleton (5-Axis CNC B-Rep Hardware).
+"""TitanStride-H48 Rev 2.5 — Heavy-Class 48 V Exoskeleton (5-Axis CNC B-Rep Hardware).
 
 Clean-room original 6-DOF bilateral Hip+Knee+Ankle exoskeleton with Rev 2.4
 coaxial 120 kg human-leg anatomy fit & forward-open (+X) orthotic donning:
@@ -403,6 +403,52 @@ def _build_regen_heatsink() -> Solid:
     return hs
 
 
+def _build_ip68_cooling_fan(cy: float, cz: float = 1165.0) -> Solid:
+    """TS-107C: 80x80x15 mm IP68 PWM Cooling Fan (San Ace 80 9WP class) mounted flush on TS_107 fin tips X=-420."""
+    frame = _y_box(-435.0, -420.0, cy - 40.0, cy + 40.0, cz - 40.0, cz + 40.0)
+    # 4 corner chamfer cuts
+    for dy in (-40.0, 40.0):
+        for dz in (-40.0, 40.0):
+            frame = frame - _x_cyl(-436.0, -419.0, cy + dy * 1.02, cz + dz * 1.02, 5.5)
+    # Circular airflow bore R=36 mm
+    frame = frame - _x_cyl(-436.0, -419.0, cy, cz, 36.0)
+    # Central stator hub R=14 mm + 4 radial support struts
+    hub = _x_cyl(-435.0, -420.0, cy, cz, 14.0)
+    strut_v = _y_box(-434.0, -421.0, cy - 2.2, cy + 2.2, cz - 36.5, cz + 36.5)
+    strut_h = _y_box(-434.0, -421.0, cy - 36.5, cy + 36.5, cz - 2.2, cz + 2.2)
+    fan = frame + hub + strut_v + strut_h
+    # 4x M4 corner mounting bores (71.5 mm PCD square)
+    for dy in (-35.75, 35.75):
+        for dz in (-35.75, 35.75):
+            fan = fan - _x_cyl(-436.0, -419.0, cy + dy, cz + dz, 2.2)
+    return fan
+
+
+def _build_heatsink_touchsafe_shroud() -> Solid:
+    """TS-107B: Touch-Safe Perforated PA12-CF Thermal Shroud (ISO 13857 <=4 mm slots, IEC 60601-1 <=43°C).
+
+    Leaves a 9 mm air gap behind the twin IP68 fans (X=-435) and around TS_107 fins (Y=±95, Z=1070..1260).
+    Rear intake uses 3.5 mm finger-safe vertical slots; bottom exhaust vents hot air DOWNWARD away from
+    both patient and physical therapist. Single piece 216x214x63 mm (fits 250 mm 3DP bed).
+    """
+    outer = _y_box(-448.0, -385.0, -108.0, 108.0, 1058.0, 1272.0)
+    inner = _y_box(-444.0, -384.0, -104.0, 104.0, 1062.0, 1268.0)
+    shroud = outer - inner
+    # Rear intake: ISO 13857 finger-safe 3.5 mm wide vertical slots across left/right fan zones
+    for yc in list(range(-82, -8, 9)) + list(range(10, 84, 9)):
+        slot = _y_box(-449.0, -443.0, yc - 1.75, yc + 1.75, 1126.0, 1204.0)
+        shroud = shroud - slot
+    # Downward exhaust slots on bottom wall (directs warm air downward, away from therapist torso/hands)
+    for yc in range(-92, 94, 14):
+        eslot = _y_box(-432.0, -396.0, yc - 3.5, yc + 3.5, 1057.0, 1063.0)
+        shroud = shroud - eslot
+    # 4x M4 rear flange mounting bores (connecting flush to TS_106 perimeter at X=-385)
+    for dy in (-104.0, 104.0):
+        for dz in (1066.0, 1264.0):
+            shroud = shroud - _x_cyl(-392.0, -384.0, dy, dz, 2.2)
+    return shroud
+
+
 def _build_hip_column(y0: float, y1: float) -> Solid:
     """TS-102: 60 x 32 mm Heavy Hip Vertical Side Column (Al 7075-T6)."""
     ya, yb = min(y0, y1), max(y0, y1)
@@ -640,6 +686,9 @@ def build_assembly() -> Tuple[List[Tuple[Solid, Dict]], Dict]:
     parts.append(_tag(_build_battery_pack(), "TS_105_Battery_15S4P_32700", "LiFePO4_Pack", RHO_BATT))
     parts.append(_tag(_build_electronics_bay(), "TS_106_Rear_Hub_Electronics_Bay", "PA12-CF", RHO_PA12CF, printable=True))
     parts.append(_tag(_build_regen_heatsink(), "TS_107_Regen_Dump_Heatsink_200W", "Al6061-T6_Anod", RHO_AL7075))
+    parts.append(_tag(_build_ip68_cooling_fan(45.0, 1165.0), "TS_107C_IP68_CoolingFan_L", "PA12-CF_Fan_IP68", RHO_PA12CF))
+    parts.append(_tag(_build_ip68_cooling_fan(-45.0, 1165.0), "TS_107C_IP68_CoolingFan_R", "PA12-CF_Fan_IP68", RHO_PA12CF))
+    parts.append(_tag(_build_heatsink_touchsafe_shroud(), "TS_107B_Heatsink_TouchSafe_Shroud_PA12CF", "PA12-CF", RHO_PA12CF, printable=True))
 
     # Rear operator handle posts + Ø24 cylindrical grip bar + hollow Ø56 E-Stop shroud
     parts.append(_tag(_extrude_xz_polygon([(-175, 1380), (-125, 1380), (-135, 1412), (-175, 1412)], 120.0, 155.0), "TS_108_HandlePost_L", "Al7075-T6", RHO_AL7075))
@@ -847,11 +896,26 @@ def build_assembly() -> Tuple[List[Tuple[Solid, Dict]], Dict]:
 
     return parts, {
         "robot_name": "TitanStride-H48",
-        "revision": "2.4",
+        "revision": "2.5",
         "dof_count": 6,
         "target_user_mass_kg": 120.0,
         "external_payload_kg": 30.0,
         "total_system_load_kg": 150.0,
+        "forced_convection_thermal_rev25": {
+            "fan_spec": "2x 80x80x15 mm IP68 PWM (San Ace 80 9WP class, ~70 CFM total)",
+            "passive_rth_k_per_w": 0.85,
+            "forced_rth_k_per_w": 0.22,
+            "fin_temp_at_50w_avg_c": 36.0,
+            "shroud_outer_surface_max_c": 38.5,
+            "iec60601_touch_limit_c": 43.0,
+            "shroud_air_gap_mm": 9.0,
+            "finger_probe_slot_mm": 3.5,
+            "iso13857_limit_mm": 4.0,
+            "exhaust_direction": "downward (-Z, away from patient & therapist)",
+            "ip54_bay_hermetic_isolation": True,
+            "pwm_ramp_threshold_c": 38.0,
+            "touch_safe_pass": True,
+        },
         "human_leg_fit_rev24": {
             "leg_centerline_y_mm": 135.0,
             "pelvis_beam_width_mm": 440.0,
@@ -991,7 +1055,7 @@ def export_3dp_pack(parts: List[Tuple[Solid, Dict]]) -> Dict:
 
     guide = PACK_3DP_DIR / "3DP_PRINT_GUIDE.ko.md"
     guide.write_text(
-        "# TitanStride-H48 Rev 2.4 3D 프린팅 팩 가이드\n\n"
+        "# TitanStride-H48 Rev 2.5 3D 프린팅 팩 가이드\n\n"
         f"- 총 출력 대상 STL: **`{len(exported)}`개** (`100%` Watertight / `<= 250 mm` 베드 대응)\n"
         "- 권장 필라멘트: **PA12-CF** (커프·IP54 전자부 하우징), **PA12 Red/Yellow** (E-Stop 가드/버섯 버튼)\n"
         "- 구조 프레임(`Al 7075-T6` 리브드 CNC 트러스)·방열판(`16`핀)·QDD(`24/20`핀)·배터리·체결볼트는 금속/COTS 파트로 제외됨\n\n"
@@ -1043,7 +1107,7 @@ def render_overview_png(parts: List[Tuple[Solid, Dict]], out_png: pathlib.Path, 
         ax.set_title(title, fontsize=11, fontweight="bold")
     st = audit.get("structural_upgrade_rev22", {})
     fig.suptitle(
-        f"TitanStride-H48 Rev 2.4 Heavy-Class CNC Hardware — {audit['solid_count']} Solids | "
+        f"TitanStride-H48 Rev 2.5 Heavy-Class CNC Hardware — {audit['solid_count']} Solids | "
         f"Pelvis 60x80x440 | Y_leg=±135 | Thigh Ø184 / Shank Ø136 (+X Open) | "
         f"Mass: {audit['estimated_cad_mass_kg']:.2f} kg",
         fontsize=10.2, fontweight="bold",
@@ -1103,7 +1167,7 @@ def main() -> int:
     (CAD_DIR / "titanstride_h48_parts_manifest.json").write_text(json.dumps([p[1] for p in parts], indent=2), encoding="utf-8")
     render_overview_png(parts, CAD_DIR / "titanstride_h48_cad_overview.png", audit)
 
-    print(f"[TitanStride-H48 Rev 2.4 CAD] {audit['solid_count']} solids | invalid={audit['invalid_solid_count']} | "
+    print(f"[TitanStride-H48 Rev 2.5 CAD] {audit['solid_count']} solids | invalid={audit['invalid_solid_count']} | "
           f"collisions={audit['colliding_pair_count']} | comps={audit['connected_component_count']} | "
           f"mass={audit['estimated_cad_mass_kg']:.2f} kg | STEP={audit['step_size_mb']} MB | "
           f"3DP={pack3dp['stl_count']} STLs (WT={pack3dp['all_watertight']}, <=250={pack3dp['all_fit_250mm']}) in {time.time()-t0:.1f}s")

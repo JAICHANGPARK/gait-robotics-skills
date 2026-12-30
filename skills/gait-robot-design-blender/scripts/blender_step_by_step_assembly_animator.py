@@ -34,42 +34,42 @@ from typing import Any, Dict, List, Optional, Tuple
 
 
 STAGES: List[Dict[str, Any]] = [
-    {"stage": 1, "name": "QDD Motor Core, 18 Stator Coils & Rotor", "start": 1, "end": 48},
-    {"stage": 2, "name": "QDD Wolfrom 2-Stage Gears & RB8016 CRB", "start": 49, "end": 96},
-    {"stage": 3, "name": "QDD Output Flange, JointRing-6L & Shroud", "start": 97, "end": 144},
-    {"stage": 4, "name": "ASM-100 Spine, Lumbar Shell & HIWIN Rails", "start": 145, "end": 184},
-    {"stage": 5, "name": "ASM-100 Carriages, C-Arches & Hip Flanges", "start": 185, "end": 224},
-    {"stage": 6, "name": "Battery, Tie-Bars, Gussets & Real PCBs", "start": 225, "end": 264},
-    {"stage": 7, "name": "Drilled IP54 Grommets & Internal Harnesses", "start": 265, "end": 312},
-    {"stage": 8, "name": "Shell, E-Stop, Grab Handles & BWS D-Rings", "start": 313, "end": 364},
-    {"stage": 9, "name": "ASM-300 Right Thigh (36 Real Parts)", "start": 365, "end": 412},
-    {"stage": 10, "name": "ASM-400 Right Shank (36 Real Parts)", "start": 413, "end": 460},
-    {"stage": 11, "name": "ASM-500 Foot & ASM-200B Ankle (96 Parts)", "start": 461, "end": 512},
-    {"stage": 12, "name": "Module-to-Module Full-Robot Integration", "start": 513, "end": 588},
-    {"stage": 13, "name": "PC-ABS Industrial Design Product Covers", "start": 589, "end": 644},
-    {"stage": 14, "name": "Live Sizing Demo & 360° Product Showcase", "start": 645, "end": 756},
+    {"stage": 1, "name": "BLDC 18N20P Motor: Stator, Coils & Magnets", "start": 1, "end": 72},
+    {"stage": 2, "name": "QDD Wolfrom 2-Stage Gears & RB8016 CRB", "start": 73, "end": 120},
+    {"stage": 3, "name": "QDD Output Flange, JointRing-6L & Shroud", "start": 121, "end": 168},
+    {"stage": 4, "name": "ASM-100 Spine, Lumbar Shell & HIWIN Rails", "start": 169, "end": 208},
+    {"stage": 5, "name": "ASM-100 Carriages, C-Arches & Hip Flanges", "start": 209, "end": 248},
+    {"stage": 6, "name": "Battery, Tie-Bars, Gussets & Real PCBs", "start": 249, "end": 288},
+    {"stage": 7, "name": "Drilled IP54 Grommets & Internal Harnesses", "start": 289, "end": 336},
+    {"stage": 8, "name": "Shell, E-Stop, Grab Handles & BWS D-Rings", "start": 337, "end": 388},
+    {"stage": 9, "name": "ASM-300 Right Thigh (36 Real Parts)", "start": 389, "end": 436},
+    {"stage": 10, "name": "ASM-400 Right Shank (36 Real Parts)", "start": 437, "end": 484},
+    {"stage": 11, "name": "ASM-500 Foot & ASM-200B Ankle (96 Parts)", "start": 485, "end": 536},
+    {"stage": 12, "name": "Module-to-Module Full-Robot Integration", "start": 537, "end": 612},
+    {"stage": 13, "name": "PC-ABS Industrial Design Product Covers", "start": 613, "end": 668},
+    {"stage": 14, "name": "Live Sizing Demo & 360° Product Showcase", "start": 669, "end": 780},
 ]
 
 STAGE_HUD_EVENTS: List[Dict[str, Any]] = [
-    {"start": 1, "end": 48, "text": "01 / 14  QDD Motor Core: Housing, Brake, 18 Copper Coils & Rotor"},
-    {"start": 49, "end": 96, "text": "02 / 14  QDD Wolfrom 2-Stage Gears, RB8016 CRB & 16 Rollers"},
-    {"start": 97, "end": 144, "text": "03 / 14  QDD Output Flange, JointRing-6L & Hollow-Bore Wiring"},
-    {"start": 145, "end": 184, "text": "04 / 14  ASM-100 Spine, Lumbar Shell & HIWIN Rails + 16x M4"},
-    {"start": 185, "end": 224, "text": "05 / 14  ASM-100 Carriages, C-Arches, Rear Nuts & Hip Flanges"},
-    {"start": 225, "end": 264, "text": "06 / 14  15S4P Battery, Tie-Bars & Real KiCad PCBs (Open H1-H4)"},
-    {"start": 265, "end": 312, "text": "07 / 14  Drilled IP54 Grommets & Internal Cavity Cable Routing"},
-    {"start": 313, "end": 364, "text": "08 / 14  Shell, Top E-Stop, Therapist Handles & BWS D-Rings"},
-    {"start": 365, "end": 412, "text": "09 / 14  ASM-300 Right Thigh Module (36 Parts + Raceway Cable)"},
-    {"start": 413, "end": 460, "text": "10 / 14  ASM-400 Right Shank Module (36 Parts + Raceway Cable)"},
-    {"start": 461, "end": 512, "text": "11 / 14  ASM-500 Foot & Coaxial ASM-200B Ankle DF (96 Parts)"},
-    {"start": 513, "end": 588, "text": "12 / 14  Module-to-Module Full Integration & Grommet Harnesses"},
-    {"start": 589, "end": 644, "text": "13 / 14  Real PC-ABS Industrial Design Product Covers"},
-    {"start": 645, "end": 680, "text": "14A / 14  Waist Width Adjustment: HIWIN Slide (+64 / -36 mm)"},
-    {"start": 681, "end": 708, "text": "14B / 14  Thigh (+50 mm) & Shank (+45 mm) Telescoping (Planted)"},
-    {"start": 709, "end": 756, "text": "14C / 14  Finished EXO-12DOF Product Showcase (360° Turntable)"},
+    {"start": 1, "end": 72, "text": "01 / 14  18N20P BLDC: 18 Coils (216 Turns) & 20 N/S Magnets"},
+    {"start": 73, "end": 120, "text": "02 / 14  QDD Wolfrom 2-Stage Gears, RB8016 CRB & 16 Rollers"},
+    {"start": 121, "end": 168, "text": "03 / 14  QDD Output Flange, JointRing-6L & Hollow-Bore Wiring"},
+    {"start": 169, "end": 208, "text": "04 / 14  ASM-100 Spine, Lumbar Shell & HIWIN Rails + 16x M4"},
+    {"start": 209, "end": 248, "text": "05 / 14  ASM-100 Carriages, C-Arches, Rear Nuts & Hip Flanges"},
+    {"start": 249, "end": 288, "text": "06 / 14  15S4P Battery, Tie-Bars & Real KiCad PCBs (Open H1-H4)"},
+    {"start": 289, "end": 336, "text": "07 / 14  Drilled IP54 Grommets & Internal Cavity Cable Routing"},
+    {"start": 337, "end": 388, "text": "08 / 14  Shell, Top E-Stop, Therapist Handles & BWS D-Rings"},
+    {"start": 389, "end": 436, "text": "09 / 14  ASM-300 Right Thigh Module (36 Parts + Raceway Cable)"},
+    {"start": 437, "end": 484, "text": "10 / 14  ASM-400 Right Shank Module (36 Parts + Raceway Cable)"},
+    {"start": 485, "end": 536, "text": "11 / 14  ASM-500 Foot & Coaxial ASM-200B Ankle DF (96 Parts)"},
+    {"start": 537, "end": 612, "text": "12 / 14  Module-to-Module Full Integration & Grommet Harnesses"},
+    {"start": 613, "end": 668, "text": "13 / 14  Real PC-ABS Industrial Design Product Covers"},
+    {"start": 669, "end": 704, "text": "14A / 14  Waist Width Adjustment: HIWIN Slide (+64 / -36 mm)"},
+    {"start": 705, "end": 732, "text": "14B / 14  Thigh (+50 mm) & Shank (+45 mm) Telescoping (Planted)"},
+    {"start": 733, "end": 780, "text": "14C / 14  Finished EXO-12DOF Product Showcase (360° Turntable)"},
 ]
 
-TOTAL_FRAMES = 756
+TOTAL_FRAMES = 780
 DEFAULT_FPS = 24
 FLOOR_Z_M = -0.900
 
@@ -130,9 +130,9 @@ CABLE_HARNESS_SPECS: List[Dict[str, Any]] = [
 ]
 
 SIZING_MOTIONS_SPEC: Dict[str, Any] = {
-    "waist_width_slide_mm": {"start": 645, "peak_wide": 659, "peak_narrow": 672, "reset": 680, "wide_each_side_mm": 32.0, "narrow_each_side_mm": -18.0},
-    "thigh_shank_telescope_mm": {"start": 681, "hold_start": 692, "hold_end": 700, "reset": 708, "thigh_ext_mm": 50.0, "shank_ext_mm": 45.0, "root_lift_mm": 95.0, "floor_z_mm": -900.0},
-    "turntable_360": {"start": 709, "end": 756},
+    "waist_width_slide_mm": {"start": 669, "peak_wide": 683, "peak_narrow": 696, "reset": 704, "wide_each_side_mm": 32.0, "narrow_each_side_mm": -18.0},
+    "thigh_shank_telescope_mm": {"start": 705, "hold_start": 716, "hold_end": 724, "reset": 732, "thigh_ext_mm": 50.0, "shank_ext_mm": 45.0, "root_lift_mm": 95.0, "floor_z_mm": -900.0},
+    "turntable_360": {"start": 733, "end": 780},
 }
 
 # Verified Zero-Collision Right-Leg Stackup (mm, Left leg is exact Plane.YZ mirror across X=0)
@@ -346,23 +346,27 @@ def _shank_is_lower(label: str) -> bool:
 def _classify_qdd_part(label: str) -> Tuple[int, str, str, int]:
     """Return (stage 1..3, role, screw_hint, sub_order 0..40) for Right Hip ASM-200A."""
     lb = label
-    # Stage 01: Motor Core
-    if "QDD_201_" in lb:
-        return 1, "part", "X_POS", 0
-    if "QDD_204_" in lb:
-        return 1, "part", "X_POS", 4
-    if "QDD_223_" in lb or "QDD_224_" in lb or "QDD_225B_" in lb:
-        return 1, "part", "X_POS", 8
+    # Stage 01 (1..72): OPEN-AIR 18N20P BLDC -> Stator & Bearing -> 18 Wound Coils -> Rotor+20 Magnets -> Housing/Brake LAST!
     if "QDD_217_" in lb:
-        return 1, "part", "X_POS", 13
+        return 1, "part", "X_POS", 0
+    if "QDD_221_" in lb:
+        return 1, "part", "X_POS", 2
     if "QDD_218_" in lb:
         m = re.search(r"(\d+)$", lb)
         idx = int(m.group(1)) if m else 1
-        return 1, "part", "X_POS", 16 + idx  # 18 coils staggered!
-    if "QDD_221_" in lb:
-        return 1, "part", "X_POS", 36
+        return 1, "part", "X_POS", 10 + idx
+    if "QDD_219_" in lb:
+        m = re.search(r"(\d+)$", lb)
+        idx = int(m.group(1)) if m else 1
+        return 1, "part", "X_POS", 26 + (idx % 10)
     if "QDD_220_" in lb:
-        return 1, "part", "X_POS", 40
+        return 1, "part", "X_POS", 24
+    if "QDD_201_" in lb:
+        return 1, "part", "X_NEG", 40
+    if "QDD_223_" in lb or "QDD_224_" in lb or "QDD_225B_" in lb:
+        return 1, "part", "X_NEG", 42
+    if "QDD_204_" in lb:
+        return 1, "part", "X_POS", 44
     # Stage 02: Wolfrom 2-stage gearbox + RB8016 CRB
     if "QDD_210A_" in lb or "QDD_210K_" in lb:
         return 2, "part", "X_POS", 0
@@ -718,9 +722,11 @@ def export_real_exo_brep_cache(brep_dir: pathlib.Path, cache_path: pathlib.Path,
     drilled_total = 0
     exported: List[Dict[str, Any]] = []
 
-    # Export Right Hip ASM-200A (105 individual solids -> Stages 01-03!)
+    # Export Right Hip ASM-200A (real stator, 20 N/S arc magnets, rotor; QDD_218 replaced by 216-turn Blender coils!)
     for s in asm200_r:
         lb = s.label
+        if lb.startswith("QDD_218_"):
+            continue
         holes = []
         if lb == "QDD_201_Finned_Al7075_Housing": holes = qdd_housing_holes
         elif lb == "QDD_202_Output_Flange_PCD52": holes = qdd_flange_holes
@@ -1135,6 +1141,12 @@ def generate_assembly_in_blender(
         "MOD_ShankLo_R": _make_empty("MOD_ShankLo_R", rigs["shank_ext_R"]),
         "MOD_Foot_R": _make_empty("MOD_Foot_R", rigs["shank_ext_R"]),
     }
+    # Concentric outrunner rotor sub-empty (parented to MOD_HipR; keyframes added after _set_interp)
+    rotor_sub = bpy.data.objects.new("MOD_Rotor_Sub", None)
+    rotor_sub.location = Vector((0.2317, 0.1166, 0.0))
+    rig_col.objects.link(rotor_sub)
+    rotor_sub.parent = mods["MOD_HipR"]
+    rotor_sub.rotation_mode = "QUATERNION"
 
     def _attach(obj, rig_key: str, mod_key: str = "root"):
         if mod_key in mods:
@@ -1162,6 +1174,22 @@ def generate_assembly_in_blender(
                 kp.interpolation = interp
                 if easing and hasattr(kp, "easing"):
                     kp.easing = easing
+
+    # Animate concentric 20-pole rotor bell + magnets: outboard (+0.075 m) -> glides over stator -> spins 360°!
+    rotor_sub.location = Vector((0.2317 + 0.075, 0.1166, 0.0))
+    rotor_sub.rotation_quaternion = Quaternion(Vector((1.0, 0.0, 0.0)), 0.0)
+    rotor_sub.keyframe_insert(data_path="location", frame=1)
+    rotor_sub.keyframe_insert(data_path="location", frame=49)
+    rotor_sub.keyframe_insert(data_path="rotation_quaternion", frame=1)
+    rotor_sub.keyframe_insert(data_path="rotation_quaternion", frame=50)
+    rotor_sub.location = Vector((0.2317, 0.1166, 0.0))
+    rotor_sub.keyframe_insert(data_path="location", frame=56)
+    rotor_sub.keyframe_insert(data_path="location", frame=TOTAL_FRAMES)
+    for k in range(1, 9):
+        rotor_sub.rotation_quaternion = Quaternion(Vector((1.0, 0.0, 0.0)), (k / 8.0) * 2.0 * math.pi)
+        rotor_sub.keyframe_insert(data_path="rotation_quaternion", frame=54 + k)
+    _set_interp(rotor_sub, "EXPO", "location", easing="EASE_OUT")
+    _set_interp(rotor_sub, "LINEAR", "rotation_quaternion")
 
     def _set_curve_interp(curve_data, interp: str, path_filter: Optional[str] = None):
         ad = curve_data.animation_data
@@ -1364,7 +1392,7 @@ def generate_assembly_in_blender(
         }.get(hint or "Y_NEG", Vector((0.0, -1.0, 0.0)))
 
     # Keep bench-built Right-Side modules cleanly separated until Stage 12 AND hide inactive modules during solo build!
-    def _set_module_solo_window(mobj, win_start: int, win_end: int, return_f: int = 513):
+    def _set_module_solo_window(mobj, win_start: int, win_end: int, return_f: int = 537):
         # Hide module children cleanly outside its solo window & before Stage 12 integration
         def _walk(obj):
             if not obj.name.startswith(("RIG_", "MOD_")):
@@ -1386,21 +1414,21 @@ def generate_assembly_in_blender(
 
     # Symmetrical Stage 12 exploded positions (NO pile-up!) + crisp EXPO EASE_OUT snap-lock
     mod_stage12_plan = {
-        "MOD_HipR": (514, 530, (0.14, 0.0, 0.0)),
-        "MOD_ThighUp_R": (526, 544, (0.22, 0.0, -0.04)),
-        "MOD_ThighLo_R": (526, 544, (0.22, 0.0, -0.04)),
-        "MOD_ShankUp_R": (544, 560, (0.22, 0.0, -0.08)),
-        "MOD_ShankLo_R": (544, 560, (0.22, 0.0, -0.08)),
-        "MOD_Foot_R": (552, 568, (0.18, 0.0, -0.06)),
+        "MOD_HipR": (538, 554, (0.14, 0.0, 0.0)),
+        "MOD_ThighUp_R": (550, 568, (0.22, 0.0, -0.04)),
+        "MOD_ThighLo_R": (550, 568, (0.22, 0.0, -0.04)),
+        "MOD_ShankUp_R": (568, 584, (0.22, 0.0, -0.08)),
+        "MOD_ShankLo_R": (568, 584, (0.22, 0.0, -0.08)),
+        "MOD_Foot_R": (576, 592, (0.18, 0.0, -0.06)),
     }
     for mk, off in MODULE_BENCH_OFFSETS_M.items():
         mobj = mods[mk]
         mate_s, mate_e, exp_off = mod_stage12_plan[mk]
         mobj.location = Vector(off)
         mobj.keyframe_insert(data_path="location", frame=1)
-        mobj.keyframe_insert(data_path="location", frame=512)
+        mobj.keyframe_insert(data_path="location", frame=536)
         mobj.location = Vector(exp_off)
-        mobj.keyframe_insert(data_path="location", frame=513)
+        mobj.keyframe_insert(data_path="location", frame=537)
         mobj.keyframe_insert(data_path="location", frame=mate_s)
         mobj.location = Vector((0.0, 0.0, 0.0))
         mobj.keyframe_insert(data_path="location", frame=mate_e)
@@ -1420,7 +1448,7 @@ def generate_assembly_in_blender(
             for fc in fcs:
                 for kp in fc.keyframe_points:
                     fr = kp.co[0]
-                    if fr <= 512:
+                    if fr <= 536:
                         kp.interpolation = "CONSTANT"
                     elif fr < mate_e:
                         kp.interpolation = "EXPO"
@@ -1537,15 +1565,15 @@ def generate_assembly_in_blender(
                 _attach(obj, rig_key, mod_key)
                 sx_s = -1.0 if ("_L" in lb or rig_key.endswith("_L")) else 1.0
                 if "HipFlex" in lb:
-                    ls, le, slide = 514, 530, Vector((sx_s * 0.14, 0.0, 0.0))
+                    ls, le, slide = 538, 554, Vector((sx_s * 0.14, 0.0, 0.0))
                 elif "Thigh" in lb:
-                    ls, le, slide = 526, 544, Vector((sx_s * 0.22, 0.0, -0.04))
+                    ls, le, slide = 550, 568, Vector((sx_s * 0.22, 0.0, -0.04))
                 elif "Knee" in lb:
-                    ls, le, slide = 536, 552, Vector((sx_s * 0.24, 0.0, 0.0))
+                    ls, le, slide = 560, 576, Vector((sx_s * 0.24, 0.0, 0.0))
                 elif "Shank" in lb:
-                    ls, le, slide = 544, 560, Vector((sx_s * 0.22, 0.0, -0.08))
+                    ls, le, slide = 568, 584, Vector((sx_s * 0.22, 0.0, -0.08))
                 else:  # AnkleDF & AFO Foot
-                    ls, le, slide = 552, 568, Vector((sx_s * 0.18, 0.0, -0.06))
+                    ls, le, slide = 576, 592, Vector((sx_s * 0.18, 0.0, -0.06))
                 _animate_slide(obj, ls, le, slide)
             else:
                 obj = _obj_from_sd(sd)
@@ -1559,9 +1587,32 @@ def generate_assembly_in_blender(
                     ax_v, slide_len = Vector((0.0, 0.0, 1.0)), 0.075
                 elif st_num == 8 and ("Grab_Bracket" in lb or "Grab_Handle" in lb):
                     ax_v, slide_len = Vector((0.0, -1.0, 0.0)), 0.065
-                # Add crisp 180 deg axial helical twist on concentric QDD rotor & gear parts (center pivot first!)
+                # Parent 20-pole rotor bell & curved N/S NdFeB magnets to concentric MOD_Rotor_Sub (live slide + 360° spin!)
+                if st_num == 1 and (lb.startswith("QDD_219_") or lb.startswith("QDD_220_")):
+                    piv = Vector((0.2317, 0.1166, 0.0))
+                    me = obj.data
+                    for vt in me.vertices:
+                        vt.co -= piv
+                    me.update()
+                    obj.parent = rotor_sub
+                    obj.location = Vector((0.0, 0.0, 0.0))
+                    rs = 34 if "QDD_220_" in lb else (36 + (int(re.search(r"(\d+)$", lb).group(1)) % 8))
+                    _animate_slide(obj, rs, min(46, rs + 5), Vector((-0.028, 0.0, 0.0)))
+                    continue
+                # Crisp timing override for open-air Stage 01 (stator f1..8 -> housing/brake f60..72 LAST!)
+                if st_num == 1:
+                    if "QDD_217_" in lb:
+                        bs, be, ax_v, slide_len = 1, 8, Vector((1.0, 0.0, 0.0)), 0.045
+                    elif "QDD_221_" in lb:
+                        bs, be, ax_v, slide_len = 3, 10, Vector((1.0, 0.0, 0.0)), 0.045
+                    elif "QDD_201_" in lb:
+                        bs, be, ax_v, slide_len = 60, 70, Vector((-1.0, 0.0, 0.0)), 0.070
+                    elif "QDD_223_" in lb or "QDD_224_" in lb or "QDD_225B_" in lb:
+                        bs, be, ax_v, slide_len = 62, 71, Vector((-1.0, 0.0, 0.0)), 0.060
+                    elif "QDD_204_" in lb:
+                        bs, be, ax_v, slide_len = 64, 72, Vector((1.0, 0.0, 0.0)), 0.040
                 tw_ax, tw_rad = None, 0.0
-                if st_num in (1, 2) and any(k in lb for k in ("QDD_220_Hollow_Rotor_Bell", "QDD_211A_Sun_Gear_S1_Z36", "QDD_215_Planet_Carrier_Plate")):
+                if st_num == 2 and any(k in lb for k in ("QDD_211A_Sun_Gear_S1_Z36", "QDD_215_Planet_Carrier_Plate")):
                     me = obj.data
                     ctr_v = Vector(((bmin.x + bmax.x) * 0.5, (bmin.y + bmax.y) * 0.5, (bmin.z + bmax.z) * 0.5))
                     for vt in me.vertices:
@@ -1582,7 +1633,7 @@ def generate_assembly_in_blender(
             b.rotation_quaternion = _align_z_to(Vector((0, -1, 0)))
             st6_col.objects.link(b)
             _attach(b, "root")
-            _animate_fastener_2phase(b, 240, 254, Vector((0, -1, 0)), approach_m=0.036, engage_m=0.005, turns=3.5)
+            _animate_fastener_2phase(b, 264, 278, Vector((0, -1, 0)), approach_m=0.036, engage_m=0.005, turns=3.5)
             bolt_anim_count += 1
         bg_b = _make_shcs_bolt(f"BOLT_BWS_GUSSET_{side}", 0.005, 0.016, pcb_mats["stainless"])
         bg_b.location = Vector((sx * 0.116, -0.016, 0.078))
@@ -1590,7 +1641,7 @@ def generate_assembly_in_blender(
         bg_b.rotation_quaternion = _align_z_to(Vector((0, -1, 0)))
         st6_col.objects.link(bg_b)
         _attach(bg_b, "root")
-        _animate_fastener_2phase(bg_b, 242, 256, Vector((0, -1, 0)), approach_m=0.036, engage_m=0.005, turns=3.5)
+        _animate_fastener_2phase(bg_b, 266, 280, Vector((0, -1, 0)), approach_m=0.036, engage_m=0.005, turns=3.5)
         bolt_anim_count += 1
 
         for z_i, z_tb in enumerate((-0.060, 0.060)):
@@ -1600,14 +1651,14 @@ def generate_assembly_in_blender(
             w.rotation_quaternion = _align_z_to(Vector((0, -1, 0)))
             st8_col.objects.link(w)
             _attach(w, "root")
-            _animate_slide(w, 336 + z_i, 342 + z_i, Vector((0, -0.042, 0)))
+            _animate_slide(w, 360 + z_i, 366 + z_i, Vector((0, -0.042, 0)))
             bm6 = _make_shcs_bolt(f"BOLT_GRAB_TIEBAR_M6_{side}_{z_i+1}", 0.006, 0.028, pcb_mats["stainless"])
             bm6.location = Vector((sx * 0.134, -0.1645, z_tb))
             bm6.rotation_mode = "QUATERNION"
             bm6.rotation_quaternion = _align_z_to(Vector((0, -1, 0)))
             st8_col.objects.link(bm6)
             _attach(bm6, "root")
-            _animate_fastener_2phase(bm6, 338 + z_i, 350 + z_i, Vector((0, -1, 0)), approach_m=0.048, engage_m=0.007, turns=4.0)
+            _animate_fastener_2phase(bm6, 362 + z_i, 374 + z_i, Vector((0, -1, 0)), approach_m=0.048, engage_m=0.007, turns=4.0)
             bolt_anim_count += 1
             bm5 = _make_shcs_bolt(f"BOLT_GRAB_GRIP_M5_{side}_{z_i+1}", 0.005, 0.020, pcb_mats["stainless"])
             bm5.location = Vector((sx * 0.146, -0.168, z_tb))
@@ -1615,7 +1666,7 @@ def generate_assembly_in_blender(
             bm5.rotation_quaternion = _align_z_to(Vector((sx, 0, 0)))
             st8_col.objects.link(bm5)
             _attach(bm5, "root")
-            _animate_fastener_2phase(bm5, 354 + z_i, 364, Vector((sx, 0, 0)), approach_m=0.040, engage_m=0.005, turns=3.5)
+            _animate_fastener_2phase(bm5, 378 + z_i, 388, Vector((sx, 0, 0)), approach_m=0.040, engage_m=0.005, turns=3.5)
             bolt_anim_count += 1
         for dy_i, dy in enumerate((-0.007, 0.007)):
             bbws = _make_shcs_bolt(f"BOLT_BWS_DRING_M6_{side}_{dy_i+1}", 0.006, 0.024, pcb_mats["stainless"])
@@ -1624,8 +1675,103 @@ def generate_assembly_in_blender(
             bbws.rotation_quaternion = _align_z_to(Vector((0, 0, 1)))
             st8_col.objects.link(bbws)
             _attach(bbws, "root")
-            _animate_fastener_2phase(bbws, 344 + dy_i, 356 + dy_i, Vector((0, 0, 1)), approach_m=0.044, engage_m=0.007, turns=4.0)
+            _animate_fastener_2phase(bbws, 368 + dy_i, 380 + dy_i, Vector((0, 0, 1)), approach_m=0.044, engage_m=0.007, turns=4.0)
             bolt_anim_count += 1
+
+    # ------------------------------------------------------------------
+    # 1B. Procedural REAL 18N20P Multi-Turn Enameled Copper Wire Coils (18x12 = 216 wire loops!),
+    #     18 White Nomex Slot-Liner Collars & 3-Phase Copper Star Bus Ring on Hero MOD_HipR!
+    # ------------------------------------------------------------------
+    copper_mat = get_rgba_mat("bldc_enameled_copper", (0.92, 0.42, 0.11, 1.0), metallic=0.96, rough=0.19)
+    nomex_mat = get_rgba_mat("bldc_nomex_liner", (0.94, 0.93, 0.88, 1.0), metallic=0.0, rough=0.58)
+    st1_col = stage_cols[1]
+    x_stator = 0.2317   # Z_mid = 36.8 mm -> 194.9 + 36.8 = 231.7 mm!
+    y_stator = 0.1166
+
+    def _build_coil_and_liner(tooth_idx: int, ang_deg: float):
+        ar = math.radians(ang_deg)
+        ca, sa = math.cos(ar), math.sin(ar)
+        # Tooth local frame: u = radial (+R), v = tangential, w = axial (+X)
+        def _lpt(u, v, w):
+            ry = u * ca - v * sa
+            rz = u * sa + v * ca
+            return (x_stator + w, y_stator + ry, rz)
+
+        # 1) White Nomex slot-liner collar around tooth shank (R=24.5..31.1, tw=3.45, axial=±4.3 mm)
+        bm_n = bmesh.new()
+        for du, dv, sx_n, sy_n, sz_n in (
+            (0.0278, 0.0020, 0.0086, 0.0066, 0.00055),
+            (0.0278, -0.0020, 0.0086, 0.0066, 0.00055),
+        ):
+            res = bmesh.ops.create_cube(bm_n, size=1.0)
+            for vt in res["verts"]:
+                vt.co = Vector(_lpt(du + vt.co.y * sy_n, dv + vt.co.z * sz_n, vt.co.x * sx_n))
+        liner_obj = _finish_bm(bm_n, f"BLDC_Nomex_Liner_{tooth_idx+1:02d}", nomex_mat, smooth=False)
+        st1_col.objects.link(liner_obj)
+        _attach(liner_obj, "pelvis_R", "MOD_HipR")
+        ls = 8 + (tooth_idx // 3)
+        _animate_slide(liner_obj, ls, ls + 6, Vector((0.032, 0.0, 0.0)))
+
+        # 2) REAL Multi-Turn Wound Enameled Copper Wire Loops encircling EACH tooth shank!
+        #    Tooth shank runs radially along u (24.0..31.4 mm), cross-section v=±1.6 mm, w=±4.0 mm.
+        #    2 layers x 6 turns stacked radially along u = 12 unmistakable gleaming loops per tooth (216 total!)
+        bm_c = bmesh.new()
+        wire_r = 0.00046
+        for layer_i in range(2):
+            half_t = 0.00225 + layer_i * 0.00078     # wraps clearly outside ±1.6 mm steel tooth!
+            half_w = 0.00445 + layer_i * 0.00055     # gleaming end-turns protrude clearly past ±4.0 mm iron stack!
+            for turn_i in range(6):
+                u_c = 0.0251 + turn_i * 0.00105
+                # Rounded rectangle in (v, w) encircling the tooth shank at radial station u_c
+                rc = 0.00085
+                corners = (
+                    (half_t - rc, half_w - rc, 0.0),
+                    (-half_t + rc, half_w - rc, 90.0),
+                    (-half_t + rc, -half_w + rc, 180.0),
+                    (half_t - rc, -half_w + rc, 270.0),
+                )
+                loop_pts = []
+                for cv, cw, a0 in corners:
+                    for s_i in range(3):
+                        aa = math.radians(a0 + s_i * 30.0)
+                        loop_pts.append((cv + rc * math.cos(aa), cw + rc * math.sin(aa)))
+                n_lp = len(loop_pts)
+                rings = []
+                for li in range(n_lp):
+                    cv, cw = loop_pts[li]
+                    nv, nw = loop_pts[(li + 1) % n_lp]
+                    dv, dw = nv - cv, nw - cw
+                    dl = math.hypot(dv, dw) or 1.0
+                    ov, ow = -dw / dl, dv / dl
+                    rings.append([
+                        bm_c.verts.new(_lpt(u_c + wire_r, cv, cw)),
+                        bm_c.verts.new(_lpt(u_c, cv + ov * wire_r, cw + ow * wire_r)),
+                        bm_c.verts.new(_lpt(u_c - wire_r, cv, cw)),
+                        bm_c.verts.new(_lpt(u_c, cv - ov * wire_r, cw - ow * wire_r)),
+                    ])
+                for li in range(n_lp):
+                    r0, r1 = rings[li], rings[(li + 1) % n_lp]
+                    for si in range(4):
+                        sn = (si + 1) % 4
+                        bm_c.faces.new((r0[si], r0[sn], r1[sn], r1[si]))
+        coil_obj = _finish_bm(bm_c, f"BLDC_Wound_Coil_{tooth_idx+1:02d}", copper_mat, smooth=True)
+        st1_col.objects.link(coil_obj)
+        _attach(coil_obj, "pelvis_R", "MOD_HipR")
+        # Stagger in true 3-phase U -> V -> W order (f 16..34)
+        phase_grp = tooth_idx % 3
+        cs = 16 + phase_grp * 5 + (tooth_idx // 3)
+        _animate_slide(coil_obj, cs, cs + 7, Vector((0.036 * ca * 0.0 + 0.036, 0.0, 0.0)))
+
+    for tk in range(18):
+        _build_coil_and_liner(tk, tk * 20.0)
+
+    # 3-phase copper star-point bus ring at stator inner end-turn (R = 22.8 mm, X = 0.2262)
+    bm_bus = bmesh.new()
+    _add_annular_ring(bm_bus, 0.0238, 0.0220, 0.0014, segs=36, center=(x_stator - 0.0056, y_stator, 0.0), axis="X")
+    bus_obj = _finish_bm(bm_bus, "BLDC_3Phase_Star_BusRing", copper_mat, smooth=True)
+    st1_col.objects.link(bus_obj)
+    _attach(bus_obj, "pelvis_R", "MOD_HipR")
+    _animate_slide(bus_obj, 32, 38, Vector((-0.030, 0.0, 0.0)))
 
     # ------------------------------------------------------------------
     # 2. Build ALL 3 REAL KiCad 10 .kicad_pcb boards (real open Ø3.2 mm H1-H4!)
@@ -1809,11 +1955,11 @@ def generate_assembly_in_blender(
         return go
 
     st7_col, st12_col = stage_cols[7], stage_cols[12]
-    _add_grommet("GRM_Hip_R", (0.150, -0.064, 0.068), "X", 0.0115, 0.0068, 0.007, 265, st7_col)
-    _add_grommet("GRM_Hip_L", (-0.150, -0.064, 0.068), "X", 0.0115, 0.0068, 0.007, 266, st7_col)
-    _add_grommet("GRM_Charge_58V", (-0.150, -0.094, 0.002), "X", 0.0105, 0.0058, 0.007, 267, st7_col)
-    _add_grommet("GRM_EStop", (0.0, -0.068, 0.115), "Z", 0.0088, 0.0046, 0.007, 268, st7_col)
-    _add_grommet("GRM_QDD_HipR", (0.2005, 0.1166, 0.052), "Z", 0.0092, 0.0052, 0.006, 120, stage_cols[3], "pelvis_R", "MOD_HipR")
+    _add_grommet("GRM_Hip_R", (0.150, -0.064, 0.068), "X", 0.0115, 0.0068, 0.007, 289, st7_col)
+    _add_grommet("GRM_Hip_L", (-0.150, -0.064, 0.068), "X", 0.0115, 0.0068, 0.007, 290, st7_col)
+    _add_grommet("GRM_Charge_58V", (-0.150, -0.094, 0.002), "X", 0.0105, 0.0058, 0.007, 291, st7_col)
+    _add_grommet("GRM_EStop", (0.0, -0.068, 0.115), "Z", 0.0088, 0.0046, 0.007, 292, st7_col)
+    _add_grommet("GRM_QDD_HipR", (0.2005, 0.1166, 0.052), "Z", 0.0092, 0.0052, 0.006, 144, stage_cols[3], "pelvis_R", "MOD_HipR")
 
     def _make_cable(name: str, pts: List[Tuple[float, float, float]], r_m: float, mat_key: str, sf: int, ef: int, col, rig_key: str = "root", mod_key: str = "root", plug_a: str = "none", plug_b: str = "none"):
         cd = bpy.data.curves.new(name=f"CRV_{name}", type="CURVE")
@@ -1857,9 +2003,9 @@ def generate_assembly_in_blender(
     j_phase = jc.get("J_PHASE_UVW", Vector((0.194, 0.111, -0.039)))
     j_brake = jc.get("J_BRAKE", Vector((0.194, 0.136, 0.032)))
     st3_col = stage_cols[3]
-    for nm, mk, dy, sf in (("CBL_HipR_Phase_U", "wire_red", -0.004, 122), ("CBL_HipR_Phase_V", "wire_yellow", 0.0, 124), ("CBL_HipR_Phase_W", "wire_blue", 0.004, 126)):
+    for nm, mk, dy, sf in (("CBL_HipR_Phase_U", "wire_red", -0.004, 146), ("CBL_HipR_Phase_V", "wire_yellow", 0.0, 148), ("CBL_HipR_Phase_W", "wire_blue", 0.004, 150)):
         _make_cable(nm, [_pt(j_phase, -0.001, dy, 0.0), (0.195, 0.1166 + dy, -0.006), (0.218, 0.1166 + dy, -0.004), (0.232, 0.1166 + dy, 0.006)], 0.0014, mk, sf, sf + 12, st3_col, "pelvis_R", "MOD_HipR", plug_a=("phoenix_green" if nm.endswith("_U") else "none"))
-    _make_cable("CBL_HipR_Brake_48V", [_pt(j_brake), (0.195, 0.119, 0.007), (0.214, 0.119, 0.007), (0.222, 0.119, 0.018)], 0.0011, "wire_orange", 128, 140, st3_col, "pelvis_R", "MOD_HipR", plug_a="jst_white")
+    _make_cable("CBL_HipR_Brake_48V", [_pt(j_brake), (0.195, 0.119, 0.007), (0.214, 0.119, 0.007), (0.222, 0.119, 0.018)], 0.0011, "wire_orange", 152, 164, st3_col, "pelvis_R", "MOD_HipR", plug_a="jst_white")
 
     # Stage 07: Internal pelvis harnesses routed through drilled grommets (ZERO wall clipping!)
     j_bat = hc.get("J_BAT", Vector((0.126, -0.068, -0.030)))
@@ -1874,52 +2020,52 @@ def generate_assembly_in_blender(
     j_chg_out = hc.get("J_CHG_OUT", Vector((0.116, -0.068, 0.039)))
 
     for nm, pts, r_m, mk, sf, pa, pb in (
-        ("CBL_48V_Main_Pos", [_pt(j_pack), _pt(j_pack, 0.028, -0.004, -0.020), (0.040, -0.112, -0.020), _pt(j_bat, 0.0, -0.008, 0.002), _pt(j_bat)], 0.0023, "wire_red", 270, "xt60_yellow", "xt60_yellow"),
-        ("CBL_48V_Main_Neg", [_pt(j_pack, 0.0, 0.0, -0.004), _pt(j_pack, 0.028, -0.004, -0.026), (0.040, -0.112, -0.028), _pt(j_bat, 0.0, -0.008, -0.003), _pt(j_bat, 0.0, 0.0, -0.003)], 0.0023, "wire_black", 272, "none", "none"),
-        ("CBL_58V_Charge_Pos", [(-0.150, -0.094, 0.004), (-0.142, -0.120, 0.032), (-0.132, -0.132, 0.064), _pt(j_chg, 0.0, -0.004, 0.002), _pt(j_chg)], 0.0019, "wire_orange", 275, "xt60_yellow", "phoenix_green"),
-        ("CBL_58V_Charge_Neg", [(-0.150, -0.094, -0.002), (-0.142, -0.120, 0.024), (-0.132, -0.132, 0.056), _pt(j_chg, 0.0, -0.004, -0.003), _pt(j_chg, 0.0, 0.0, -0.003)], 0.0019, "wire_black", 277, "none", "none"),
-        ("CBL_15S_Balance_A", [_pt(j_bal_a), _pt(j_bal_a, 0.0, -0.004, 0.014), (-0.053, -0.118, 0.099), (-0.053, -0.090, 0.095)], 0.0016, "wire_ribbon", 280, "jst_white", "none"),
-        ("CBL_15S_Balance_B", [_pt(j_bal_b), _pt(j_bal_b, 0.0, -0.004, 0.014), (-0.028, -0.118, 0.099), (-0.028, -0.090, 0.095)], 0.0016, "wire_ribbon", 282, "jst_white", "none"),
-        ("CBL_BMS_CAN_FD", [_pt(j_can_bms), (0.005, -0.124, 0.006), (0.024, -0.096, 0.006), (0.044, -0.072, 0.012)], 0.0014, "wire_teal", 286, "jst_white", "jst_white"),
-        ("CBL_EStop_STO", [_pt(j_estop), (0.030, -0.080, 0.030), (0.012, -0.072, 0.092), (0.0, -0.068, 0.115)], 0.0015, "wire_yellow", 290, "jst_white", "none"),
-        ("CBL_HMI_LED", [_pt(j_hmi), (0.094, -0.086, -0.030), (0.094, -0.124, 0.025), (0.060, -0.136, 0.052)], 0.0012, "wire_cyan", 294, "jst_white", "none"),
+        ("CBL_48V_Main_Pos", [_pt(j_pack), _pt(j_pack, 0.028, -0.004, -0.020), (0.040, -0.112, -0.020), _pt(j_bat, 0.0, -0.008, 0.002), _pt(j_bat)], 0.0023, "wire_red", 294, "xt60_yellow", "xt60_yellow"),
+        ("CBL_48V_Main_Neg", [_pt(j_pack, 0.0, 0.0, -0.004), _pt(j_pack, 0.028, -0.004, -0.026), (0.040, -0.112, -0.028), _pt(j_bat, 0.0, -0.008, -0.003), _pt(j_bat, 0.0, 0.0, -0.003)], 0.0023, "wire_black", 296, "none", "none"),
+        ("CBL_58V_Charge_Pos", [(-0.150, -0.094, 0.004), (-0.142, -0.120, 0.032), (-0.132, -0.132, 0.064), _pt(j_chg, 0.0, -0.004, 0.002), _pt(j_chg)], 0.0019, "wire_orange", 299, "xt60_yellow", "phoenix_green"),
+        ("CBL_58V_Charge_Neg", [(-0.150, -0.094, -0.002), (-0.142, -0.120, 0.024), (-0.132, -0.132, 0.056), _pt(j_chg, 0.0, -0.004, -0.003), _pt(j_chg, 0.0, 0.0, -0.003)], 0.0019, "wire_black", 301, "none", "none"),
+        ("CBL_15S_Balance_A", [_pt(j_bal_a), _pt(j_bal_a, 0.0, -0.004, 0.014), (-0.053, -0.118, 0.099), (-0.053, -0.090, 0.095)], 0.0016, "wire_ribbon", 304, "jst_white", "none"),
+        ("CBL_15S_Balance_B", [_pt(j_bal_b), _pt(j_bal_b, 0.0, -0.004, 0.014), (-0.028, -0.118, 0.099), (-0.028, -0.090, 0.095)], 0.0016, "wire_ribbon", 306, "jst_white", "none"),
+        ("CBL_BMS_CAN_FD", [_pt(j_can_bms), (0.005, -0.124, 0.006), (0.024, -0.096, 0.006), (0.044, -0.072, 0.012)], 0.0014, "wire_teal", 310, "jst_white", "jst_white"),
+        ("CBL_EStop_STO", [_pt(j_estop), (0.030, -0.080, 0.030), (0.012, -0.072, 0.092), (0.0, -0.068, 0.115)], 0.0015, "wire_yellow", 314, "jst_white", "none"),
+        ("CBL_HMI_LED", [_pt(j_hmi), (0.094, -0.086, -0.030), (0.094, -0.124, 0.025), (0.060, -0.136, 0.052)], 0.0012, "wire_cyan", 318, "jst_white", "none"),
     ):
-        _make_cable(nm, pts, r_m, mk, sf, min(312, sf + 18), st7_col, "root", "root", plug_a=pa, plug_b=pb)
+        _make_cable(nm, pts, r_m, mk, sf, min(336, sf + 18), st7_col, "root", "root", plug_a=pa, plug_b=pb)
 
     # Stages 09 & 10: Right Thigh & Shank internal raceway wires laid INSIDE channel BEFORE covers snap shut!
     sk = STACKUP_MM
     txr, sxr = sk["thigh_x_r"] * 0.001, sk["shank_x_r"] * 0.001
-    _make_cable("CBL_ThgR_Raceway_48V", [(txr - 0.002, 0.133, -0.050), (txr - 0.002, 0.133, -0.140), (txr - 0.002, 0.133, -0.220)], 0.0024, "wire_red", 392, 402, stage_cols[9], "pelvis_R", "MOD_ThighUp_R")
-    _make_cable("CBL_ThgR_Raceway_CAN", [(txr + 0.002, 0.133, -0.050), (txr + 0.002, 0.133, -0.140), (txr + 0.002, 0.133, -0.220)], 0.0018, "wire_teal", 394, 404, stage_cols[9], "pelvis_R", "MOD_ThighUp_R")
-    _make_cable("CBL_ShkR_Raceway_48V", [(sxr - 0.002, 0.132, -0.470), (sxr - 0.002, 0.132, -0.555), (sxr - 0.002, 0.132, -0.640)], 0.0024, "wire_red", 440, 450, stage_cols[10], "thigh_ext_R", "MOD_ShankUp_R")
-    _make_cable("CBL_ShkR_Raceway_CAN", [(sxr + 0.002, 0.132, -0.470), (sxr + 0.002, 0.132, -0.555), (sxr + 0.002, 0.132, -0.640)], 0.0018, "wire_teal", 442, 452, stage_cols[10], "thigh_ext_R", "MOD_ShankUp_R")
+    _make_cable("CBL_ThgR_Raceway_48V", [(txr - 0.002, 0.133, -0.050), (txr - 0.002, 0.133, -0.140), (txr - 0.002, 0.133, -0.220)], 0.0024, "wire_red", 416, 426, stage_cols[9], "pelvis_R", "MOD_ThighUp_R")
+    _make_cable("CBL_ThgR_Raceway_CAN", [(txr + 0.002, 0.133, -0.050), (txr + 0.002, 0.133, -0.140), (txr + 0.002, 0.133, -0.220)], 0.0018, "wire_teal", 418, 428, stage_cols[9], "pelvis_R", "MOD_ThighUp_R")
+    _make_cable("CBL_ShkR_Raceway_48V", [(sxr - 0.002, 0.132, -0.470), (sxr - 0.002, 0.132, -0.555), (sxr - 0.002, 0.132, -0.640)], 0.0024, "wire_red", 464, 474, stage_cols[10], "thigh_ext_R", "MOD_ShankUp_R")
+    _make_cable("CBL_ShkR_Raceway_CAN", [(sxr + 0.002, 0.132, -0.470), (sxr + 0.002, 0.132, -0.555), (sxr + 0.002, 0.132, -0.640)], 0.0018, "wire_teal", 466, 476, stage_cols[10], "thigh_ext_R", "MOD_ShankUp_R")
 
     # Stage 12: Inter-module harnesses exiting DRILLED grommets GRM_Hip_R/L at Z=+68 (ABOVE PEL_102 Z_max=58!)
-    _make_cable("CBL_HipR_48V_Pos", [_pt(j_chg_out), (0.128, -0.064, 0.068), (0.150, -0.064, 0.068), (0.180, -0.032, 0.068), (0.184, 0.072, 0.068), (0.2005, 0.1166, 0.052)], 0.0022, "wire_red", 560, 580, st12_col, "root", "root", plug_a="phoenix_green")
-    _make_cable("CBL_HipR_CAN_FD", [_pt(j_can_r), (0.120, -0.064, 0.064), (0.150, -0.064, 0.064), (0.186, -0.028, 0.064), (0.190, 0.078, 0.064), (0.2005, 0.1166, 0.052)], 0.0017, "wire_teal", 562, 582, st12_col, "root", "root", plug_a="jst_white")
-    _make_cable("CBL_HipL_48V_Pos", [(-0.080, -0.064, 0.068), (-0.150, -0.064, 0.068), (-0.180, -0.032, 0.068), (-0.184, 0.072, 0.068), (-0.2005, 0.1166, 0.052)], 0.0022, "wire_red", 564, 584, st12_col)
-    _make_cable("CBL_HipL_CAN_FD", [(-0.080, -0.064, 0.064), (-0.150, -0.064, 0.064), (-0.186, -0.028, 0.064), (-0.190, 0.078, 0.064), (-0.2005, 0.1166, 0.052)], 0.0017, "wire_teal", 566, 586, st12_col)
+    _make_cable("CBL_HipR_48V_Pos", [_pt(j_chg_out), (0.128, -0.064, 0.068), (0.150, -0.064, 0.068), (0.180, -0.032, 0.068), (0.184, 0.072, 0.068), (0.2005, 0.1166, 0.052)], 0.0022, "wire_red", 584, 604, st12_col, "root", "root", plug_a="phoenix_green")
+    _make_cable("CBL_HipR_CAN_FD", [_pt(j_can_r), (0.120, -0.064, 0.064), (0.150, -0.064, 0.064), (0.186, -0.028, 0.064), (0.190, 0.078, 0.064), (0.2005, 0.1166, 0.052)], 0.0017, "wire_teal", 586, 606, st12_col, "root", "root", plug_a="jst_white")
+    _make_cable("CBL_HipL_48V_Pos", [(-0.080, -0.064, 0.068), (-0.150, -0.064, 0.068), (-0.180, -0.032, 0.068), (-0.184, 0.072, 0.068), (-0.2005, 0.1166, 0.052)], 0.0022, "wire_red", 588, 608, st12_col)
+    _make_cable("CBL_HipL_CAN_FD", [(-0.080, -0.064, 0.064), (-0.150, -0.064, 0.064), (-0.186, -0.028, 0.064), (-0.190, 0.078, 0.064), (-0.2005, 0.1166, 0.052)], 0.0017, "wire_teal", 590, 610, st12_col)
 
     # Bilateral Knee & Ankle service loops + Left leg raceway harnesses (rigged to follow Stage 14 telescoping!)
     for side, sx, tx_m, sx_m in (("R", 1.0, txr, sxr), ("L", -1.0, -txr, -sxr)):
         if side == "L":
-            _make_cable("CBL_ThgL_48V", [(tx_m - 0.002, 0.133, -0.050), (tx_m - 0.002, 0.133, -0.220)], 0.0024, "wire_red", 568, 582, st12_col, "pelvis_L")
-            _make_cable("CBL_ShkL_48V", [(sx_m - 0.002, 0.132, -0.470), (sx_m - 0.002, 0.132, -0.640)], 0.0024, "wire_red", 570, 584, st12_col, "thigh_ext_L")
-        _make_cable(f"CBL_KneeLoop_48V_{side}", [(tx_m, 0.133, -0.210), (tx_m, 0.152, -0.320), (sx_m, 0.156, -0.420), (sx_m, 0.132, -0.485)], 0.0026, "wire_red", 572, 586, st12_col, f"thigh_ext_{side}")
-        _make_cable(f"CBL_KneeLoop_CAN_{side}", [(tx_m, 0.140, -0.210), (tx_m, 0.160, -0.320), (sx_m, 0.162, -0.420), (sx_m, 0.140, -0.485)], 0.0019, "wire_teal", 574, 586, st12_col, f"thigh_ext_{side}")
-        _make_cable(f"CBL_AnkleLoop_48V_{side}", [(sx_m, 0.132, -0.610), (sx_m, 0.148, -0.720), (sx * 0.236, 0.136, -0.820)], 0.0022, "wire_red", 576, 588, st12_col, f"shank_ext_{side}")
-        _make_cable(f"CBL_AnkleLoop_CAN_{side}", [(sx_m, 0.140, -0.610), (sx_m, 0.154, -0.720), (sx * 0.236, 0.144, -0.820)], 0.0016, "wire_teal", 578, 588, st12_col, f"shank_ext_{side}")
+            _make_cable("CBL_ThgL_48V", [(tx_m - 0.002, 0.133, -0.050), (tx_m - 0.002, 0.133, -0.220)], 0.0024, "wire_red", 592, 606, st12_col, "pelvis_L")
+            _make_cable("CBL_ShkL_48V", [(sx_m - 0.002, 0.132, -0.470), (sx_m - 0.002, 0.132, -0.640)], 0.0024, "wire_red", 594, 608, st12_col, "thigh_ext_L")
+        _make_cable(f"CBL_KneeLoop_48V_{side}", [(tx_m, 0.133, -0.210), (tx_m, 0.152, -0.320), (sx_m, 0.156, -0.420), (sx_m, 0.132, -0.485)], 0.0026, "wire_red", 596, 610, st12_col, f"thigh_ext_{side}")
+        _make_cable(f"CBL_KneeLoop_CAN_{side}", [(tx_m, 0.140, -0.210), (tx_m, 0.160, -0.320), (sx_m, 0.162, -0.420), (sx_m, 0.140, -0.485)], 0.0019, "wire_teal", 598, 610, st12_col, f"thigh_ext_{side}")
+        _make_cable(f"CBL_AnkleLoop_48V_{side}", [(sx_m, 0.132, -0.610), (sx_m, 0.148, -0.720), (sx * 0.236, 0.136, -0.820)], 0.0022, "wire_red", 600, 612, st12_col, f"shank_ext_{side}")
+        _make_cable(f"CBL_AnkleLoop_CAN_{side}", [(sx_m, 0.140, -0.610), (sx_m, 0.154, -0.720), (sx * 0.236, 0.144, -0.820)], 0.0016, "wire_teal", 602, 612, st12_col, f"shank_ext_{side}")
 
     # Solo-window visibility on MOD_* empties using scale=0 (doesn't clobber per-part hide_render keyframes!)
     for mk, w_end in (
-        ("MOD_HipR", 144),
-        ("MOD_ThighUp_R", 412),
-        ("MOD_ThighLo_R", 412),
-        ("MOD_ShankUp_R", 460),
-        ("MOD_ShankLo_R", 460),
-        ("MOD_Foot_R", 512),
+        ("MOD_HipR", 168),
+        ("MOD_ThighUp_R", 436),
+        ("MOD_ThighLo_R", 436),
+        ("MOD_ShankUp_R", 484),
+        ("MOD_ShankLo_R", 484),
+        ("MOD_Foot_R", 536),
     ):
-        _set_module_solo_window(mods[mk], 1, w_end, 513)
+        _set_module_solo_window(mods[mk], 1, w_end, 537)
 
     # Also hide Pelvis chassis during solo Thigh/Shank/Foot build (Stages 09-11), restoring at Stage 12!
     for ch in rig_root.children:
@@ -1927,12 +2073,12 @@ def generate_assembly_in_blender(
             continue
         ch.scale = (1.0, 1.0, 1.0)
         ch.keyframe_insert(data_path="scale", frame=1)
-        ch.keyframe_insert(data_path="scale", frame=364)
+        ch.keyframe_insert(data_path="scale", frame=388)
         ch.scale = (0.0001, 0.0001, 0.0001)
-        ch.keyframe_insert(data_path="scale", frame=365)
-        ch.keyframe_insert(data_path="scale", frame=512)
+        ch.keyframe_insert(data_path="scale", frame=389)
+        ch.keyframe_insert(data_path="scale", frame=536)
         ch.scale = (1.0, 1.0, 1.0)
-        ch.keyframe_insert(data_path="scale", frame=513)
+        ch.keyframe_insert(data_path="scale", frame=537)
         ch.keyframe_insert(data_path="scale", frame=TOTAL_FRAMES)
         _set_interp(ch, "CONSTANT", "scale")
     for rk in ("pelvis_L", "pelvis_R"):
@@ -1941,12 +2087,12 @@ def generate_assembly_in_blender(
                 continue
             ch.scale = (1.0, 1.0, 1.0)
             ch.keyframe_insert(data_path="scale", frame=1)
-            ch.keyframe_insert(data_path="scale", frame=364)
+            ch.keyframe_insert(data_path="scale", frame=388)
             ch.scale = (0.0001, 0.0001, 0.0001)
-            ch.keyframe_insert(data_path="scale", frame=365)
-            ch.keyframe_insert(data_path="scale", frame=512)
+            ch.keyframe_insert(data_path="scale", frame=389)
+            ch.keyframe_insert(data_path="scale", frame=536)
             ch.scale = (1.0, 1.0, 1.0)
-            ch.keyframe_insert(data_path="scale", frame=513)
+            ch.keyframe_insert(data_path="scale", frame=537)
             ch.keyframe_insert(data_path="scale", frame=TOTAL_FRAMES)
             _set_interp(ch, "CONSTANT", "scale")
 
@@ -1959,13 +2105,13 @@ def generate_assembly_in_blender(
             rig_obj.keyframe_insert(data_path="location", frame=f)
         _set_interp(rig_obj, "BEZIER", "location")
 
-    _key_rig(rigs["pelvis_L"], [(1, (0, 0, 0)), (645, (0, 0, 0)), (659, (-0.032, 0, 0)), (666, (-0.032, 0, 0)), (672, (0.018, 0, 0)), (680, (0, 0, 0)), (TOTAL_FRAMES, (0, 0, 0))])
-    _key_rig(rigs["pelvis_R"], [(1, (0, 0, 0)), (645, (0, 0, 0)), (659, (0.032, 0, 0)), (666, (0.032, 0, 0)), (672, (-0.018, 0, 0)), (680, (0, 0, 0)), (TOTAL_FRAMES, (0, 0, 0))])
-    _key_rig(rigs["thigh_ext_L"], [(1, (0, 0, 0)), (681, (0, 0, 0)), (692, (0, 0, -0.050)), (700, (0, 0, -0.050)), (708, (0, 0, 0)), (TOTAL_FRAMES, (0, 0, 0))])
-    _key_rig(rigs["thigh_ext_R"], [(1, (0, 0, 0)), (681, (0, 0, 0)), (692, (0, 0, -0.050)), (700, (0, 0, -0.050)), (708, (0, 0, 0)), (TOTAL_FRAMES, (0, 0, 0))])
-    _key_rig(rigs["shank_ext_L"], [(1, (0, 0, 0)), (681, (0, 0, 0)), (692, (0, 0, -0.045)), (700, (0, 0, -0.045)), (708, (0, 0, 0)), (TOTAL_FRAMES, (0, 0, 0))])
-    _key_rig(rigs["shank_ext_R"], [(1, (0, 0, 0)), (681, (0, 0, 0)), (692, (0, 0, -0.045)), (700, (0, 0, -0.045)), (708, (0, 0, 0)), (TOTAL_FRAMES, (0, 0, 0))])
-    _key_rig(rig_root, [(1, (0, 0, 0)), (681, (0, 0, 0)), (692, (0, 0, 0.095)), (700, (0, 0, 0.095)), (708, (0, 0, 0)), (TOTAL_FRAMES, (0, 0, 0))])
+    _key_rig(rigs["pelvis_L"], [(1, (0, 0, 0)), (669, (0, 0, 0)), (683, (-0.032, 0, 0)), (690, (-0.032, 0, 0)), (696, (0.018, 0, 0)), (704, (0, 0, 0)), (TOTAL_FRAMES, (0, 0, 0))])
+    _key_rig(rigs["pelvis_R"], [(1, (0, 0, 0)), (669, (0, 0, 0)), (683, (0.032, 0, 0)), (690, (0.032, 0, 0)), (696, (-0.018, 0, 0)), (704, (0, 0, 0)), (TOTAL_FRAMES, (0, 0, 0))])
+    _key_rig(rigs["thigh_ext_L"], [(1, (0, 0, 0)), (705, (0, 0, 0)), (716, (0, 0, -0.050)), (724, (0, 0, -0.050)), (732, (0, 0, 0)), (TOTAL_FRAMES, (0, 0, 0))])
+    _key_rig(rigs["thigh_ext_R"], [(1, (0, 0, 0)), (705, (0, 0, 0)), (716, (0, 0, -0.050)), (724, (0, 0, -0.050)), (732, (0, 0, 0)), (TOTAL_FRAMES, (0, 0, 0))])
+    _key_rig(rigs["shank_ext_L"], [(1, (0, 0, 0)), (705, (0, 0, 0)), (716, (0, 0, -0.045)), (724, (0, 0, -0.045)), (732, (0, 0, 0)), (TOTAL_FRAMES, (0, 0, 0))])
+    _key_rig(rigs["shank_ext_R"], [(1, (0, 0, 0)), (705, (0, 0, 0)), (716, (0, 0, -0.045)), (724, (0, 0, -0.045)), (732, (0, 0, 0)), (TOTAL_FRAMES, (0, 0, 0))])
+    _key_rig(rig_root, [(1, (0, 0, 0)), (705, (0, 0, 0)), (716, (0, 0, 0.095)), (724, (0, 0, 0.095)), (732, (0, 0, 0)), (TOTAL_FRAMES, (0, 0, 0))])
 
     # ------------------------------------------------------------------
     # 5. Seamless Studio Floor (Z=-0.900 m) + Lights + Camera Choreography + HUD
@@ -2000,28 +2146,30 @@ def generate_assembly_in_blender(
     trk.target, trk.track_axis, trk.up_axis = cam_target, "TRACK_NEGATIVE_Z", "UP_Y"
     scene.camera = cam_obj
 
-    # Full-frame orbital cameras + cinematic crane-in Product Cover reveal!
+    # Full-frame orbital cameras + OPEN-AIR 18N20P BLDC Hero Stage 01 + Crane-In Product Cover Reveal!
     target_keys = [
-        (1, 0.375, 0.117, 0.0),         # MOD_HipR bench center
-        (144, 0.375, 0.117, 0.0),
-        (145, 0.02, -0.02, 0.0),        # Pelvis spine & rails
-        (264, 0.00, -0.08, 0.01),       # Battery & PCBs
-        (312, 0.02, -0.05, 0.04),       # Grommets & internal harnesses
-        (364, 0.00, -0.10, 0.02),       # Shell, E-stop, handles & BWS
-        (365, 0.483, 0.117, 0.01),      # MOD_Thigh full 420 mm center
-        (412, 0.483, 0.117, 0.01),
-        (413, 0.472, 0.117, 0.00),      # MOD_Shank full 400 mm center
-        (460, 0.472, 0.117, 0.00),
-        (461, 0.34, 0.15, -0.03),       # MOD_Foot + ASM-200B Ankle bench
-        (512, 0.34, 0.15, -0.03),
-        (513, 0.0, 0.08, -0.455),       # Stage 12 symmetrical exploded -> mated
-        (588, 0.0, 0.08, -0.455),
-        (596, 0.0, -0.02, -0.04),       # Stage 13 crane-in: Pelvis cowl & Hip shrouds!
-        (618, 0.0, 0.08, -0.36),        # Stage 13 crane-down: Thighs & Knee shrouds!
-        (644, 0.0, 0.08, -0.455),       # Stage 13 hero pull-back
-        (680, 0.0, 0.02, -0.03),        # Stage 14A waist slide
-        (708, 0.0, 0.08, -0.43),        # Stage 14B tall fit
-        (756, 0.0, 0.08, -0.455),       # Stage 14C 360° hero crane turntable
+        (1, 0.372, 0.117, 0.0),         # Open-air stator core
+        (48, 0.405, 0.117, 0.0),        # Coils + outboard 20-pole magnet rotor side-by-side!
+        (72, 0.375, 0.117, 0.0),        # Rotor seated & housing closed
+        (168, 0.375, 0.117, 0.0),
+        (169, 0.02, -0.02, 0.0),        # Pelvis spine & rails
+        (288, 0.00, -0.08, 0.01),       # Battery & PCBs
+        (336, 0.02, -0.05, 0.04),       # Grommets & internal harnesses
+        (388, 0.00, -0.10, 0.02),       # Shell, E-stop, handles & BWS
+        (389, 0.483, 0.117, 0.01),      # MOD_Thigh full 420 mm center
+        (436, 0.483, 0.117, 0.01),
+        (437, 0.472, 0.117, 0.00),      # MOD_Shank full 400 mm center
+        (484, 0.472, 0.117, 0.00),
+        (485, 0.34, 0.15, -0.03),       # MOD_Foot + ASM-200B Ankle bench
+        (536, 0.34, 0.15, -0.03),
+        (537, 0.0, 0.08, -0.455),       # Stage 12 symmetrical exploded -> mated
+        (612, 0.0, 0.08, -0.455),
+        (620, 0.0, -0.02, -0.04),       # Stage 13 crane-in: Pelvis cowl & Hip shrouds
+        (642, 0.0, 0.08, -0.36),        # Stage 13 crane-down: Thighs & Knee shrouds
+        (668, 0.0, 0.08, -0.455),       # Stage 13 hero pull-back
+        (704, 0.0, 0.02, -0.03),        # Stage 14A waist slide
+        (732, 0.0, 0.08, -0.43),        # Stage 14B tall fit
+        (780, 0.0, 0.08, -0.455),       # Stage 14C 360° hero crane turntable
     ]
     for f, tx, ty, tz in target_keys:
         cam_target.location = (tx, ty, tz)
@@ -2029,37 +2177,41 @@ def generate_assembly_in_blender(
     _set_interp(cam_target, "BEZIER", "location")
 
     orbit_keys = [
-        (1, 0.64, -0.22, 0.10),         # QDD Stage 01 front-3/4 orbit
-        (78, 0.58, -0.26, 0.08),        # Wolfrom gears & RB8016 rollers close-up
-        (144, 0.10, -0.24, 0.10),       # Real JointRing-6L & hollow-bore wires
-        (145, 0.42, -0.78, 0.22),       # Pelvis spine & rails
-        (224, 0.58, -0.56, 0.20),
-        (264, 0.02, -0.64, 0.06),       # Real KiCad PCBs
-        (312, 0.48, -0.46, 0.24),       # Drilled grommets & internal cables
-        (364, -0.40, -0.66, 0.24),      # Handles & BWS D-rings
-        (365, 1.06, -0.56, 0.14),       # Thigh full-frame 0.88 m orbit!
-        (388, 1.12, 0.14, 0.10),
-        (412, 1.04, 0.68, 0.14),        # Raceway cover closing over cables!
-        (413, 1.04, -0.54, 0.14),       # Shank full-frame 0.86 m orbit!
-        (436, 1.10, 0.14, 0.10),
-        (460, 1.02, 0.66, 0.14),
-        (461, 0.76, -0.28, 0.12),       # Foot + Ankle full orbit!
-        (488, 0.72, -0.18, 0.04),
-        (512, 0.66, 0.34, 0.08),        # Coaxial Ankle close-up!
-        (513, 1.92, -2.18, -0.16),      # Stage 12 dynamic full-body sweep
-        (588, 1.78, -2.14, -0.22),
-        (596, 1.10, -1.28, 0.10),       # Stage 13 crane-in: Pelvis cowl & Hip shrouds
-        (618, 1.35, -1.55, -0.28),      # Stage 13 crane-down: Thighs & Knee shrouds
-        (644, 1.90, -2.18, -0.16),      # Stage 13 hero pull-back
-        (662, 0.62, -0.94, 0.12),       # 14A waist slide
-        (680, 0.54, -0.94, 0.12),
-        (696, 2.02, -2.30, -0.18),      # 14B tall fit (feet planted above HUD!)
-        (708, 1.96, -2.22, -0.18),
+        (1, 0.54, -0.14, 0.06),         # Stage 01 tight open-air stator core!
+        (30, 0.56, -0.12, 0.09),        # 18 gleaming multi-turn copper coils wrapping on!
+        (48, 0.28, -0.22, 0.08),        # Side-by-side: ALL 18 wound coils + OPEN rotor showing ALL 20 N/S magnets!
+        (60, 0.58, -0.16, 0.08),        # Rotor glides over stator (0.7 mm airgap) & spins 360°!
+        (72, 0.64, -0.22, 0.10),        # Housing + brake slide over motor core
+        (102, 0.58, -0.26, 0.08),       # Wolfrom gears & RB8016 rollers close-up
+        (168, 0.10, -0.24, 0.10),       # Real JointRing-6L & hollow-bore wires
+        (169, 0.42, -0.78, 0.22),       # Pelvis spine & rails
+        (248, 0.58, -0.56, 0.20),
+        (288, 0.02, -0.64, 0.06),       # Real KiCad PCBs
+        (336, 0.48, -0.46, 0.24),       # Drilled grommets & internal cables
+        (388, -0.40, -0.66, 0.24),      # Handles & BWS D-rings
+        (389, 1.06, -0.56, 0.14),       # Thigh full-frame 0.88 m orbit
+        (412, 1.12, 0.14, 0.10),
+        (436, 1.04, 0.68, 0.14),
+        (437, 1.04, -0.54, 0.14),       # Shank full-frame 0.86 m orbit
+        (460, 1.10, 0.14, 0.10),
+        (484, 1.02, 0.66, 0.14),
+        (485, 0.76, -0.28, 0.12),       # Foot + Ankle full orbit
+        (512, 0.72, -0.18, 0.04),
+        (536, 0.66, 0.34, 0.08),
+        (537, 1.92, -2.18, -0.16),      # Stage 12 dynamic full-body sweep
+        (612, 1.78, -2.14, -0.22),
+        (620, 1.10, -1.28, 0.10),       # Stage 13 crane-in: Pelvis cowl & Hip shrouds
+        (642, 1.35, -1.55, -0.28),      # Stage 13 crane-down: Thighs & Knee shrouds
+        (668, 1.90, -2.18, -0.16),      # Stage 13 hero pull-back
+        (686, 0.62, -0.94, 0.12),       # 14A waist slide
+        (704, 0.54, -0.94, 0.12),
+        (720, 2.02, -2.30, -0.18),      # 14B tall fit
+        (732, 1.96, -2.22, -0.18),
     ]
     for k in range(1, 13):
-        fk = 708 + int(round(k * (756 - 708) / 12.0))
+        fk = 732 + int(round(k * (780 - 732) / 12.0))
         ang = math.radians(-132.0 + k * 30.0)
-        z_arc = -0.18 + 0.28 * math.sin(math.pi * (k / 12.0))  # Smooth crane arc -0.18 -> +0.10 -> -0.18
+        z_arc = -0.18 + 0.28 * math.sin(math.pi * (k / 12.0))
         orbit_keys.append((fk, round(2.55 * math.cos(ang), 3), round(0.08 + 2.55 * math.sin(ang), 3), round(z_arc, 3)))
     for f, cx, cy, cz in orbit_keys:
         cam_obj.location = (cx, cy, cz)
@@ -2111,7 +2263,7 @@ def generate_assembly_in_blender(
 
     if save_blend:
         blend_path = out_dir / "gait_robot_step_assembly.blend"
-        scene.frame_set(644)
+        scene.frame_set(668)
         bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
         result["blend_path"] = str(blend_path)
 
@@ -2120,7 +2272,7 @@ def generate_assembly_in_blender(
         kf_dir.mkdir(parents=True, exist_ok=True)
         kp_list = []
         for st in STAGES:
-            scene.frame_set(int(st["end"]) if st["stage"] < 14 else 696)
+            scene.frame_set(int(st["end"]) if st["stage"] < 14 else 720)
             kp = kf_dir / f"stage_{st['stage']:02d}.png"
             scene.render.filepath = str(kp)
             bpy.ops.render.render(write_still=True)
@@ -2128,13 +2280,14 @@ def generate_assembly_in_blender(
 
         # ALL 7 dedicated QA close-ups (+ contact sheet = 8 required PNGs!)
         for fname, frame in (
-            ("keyframe_stage02_qdd_motor_build.png", 78),
-            ("keyframe_stage07_grommet_cables.png", 312),
-            ("keyframe_stage09_thigh_build.png", 408),
-            ("keyframe_stage11_ankle_closeup.png", 512),
-            ("keyframe_stage12_module_mate.png", 588),
-            ("keyframe_stage13_product_covers.png", 644),
-            ("keyframe_stage14_tall_fit.png", 696),
+            ("keyframe_stage01_bldc_coils_magnets.png", 48),
+            ("keyframe_stage02_qdd_motor_build.png", 102),
+            ("keyframe_stage07_grommet_cables.png", 336),
+            ("keyframe_stage09_thigh_build.png", 432),
+            ("keyframe_stage11_ankle_closeup.png", 536),
+            ("keyframe_stage12_module_mate.png", 612),
+            ("keyframe_stage13_product_covers.png", 668),
+            ("keyframe_stage14_tall_fit.png", 720),
         ):
             scene.frame_set(frame)
             op = out_dir / fname

@@ -1,6 +1,6 @@
-# TitanStride-H48 Rev 2.4 3D 프린팅 팩 가이드
+# TitanStride-H48 Rev 2.5 3D 프린팅 팩 가이드
 
-- 총 출력 대상 STL: **`22`개** (`100%` Watertight / `<= 250 mm` 베드 대응)
+- 총 출력 대상 STL: **`23`개** (`100%` Watertight / `<= 250 mm` 베드 대응)
 - 권장 필라멘트: **PA12-CF** (커프·IP54 전자부 하우징), **PA12 Red/Yellow** (E-Stop 가드/버섯 버튼)
 - 구조 프레임(`Al 7075-T6` 리브드 CNC 트러스)·방열판(`16`핀)·QDD(`24/20`핀)·배터리·체결볼트는 금속/COTS 파트로 제외됨
 
@@ -8,6 +8,7 @@
 | :--- | :--- | :---: | :---: |
 | `TS_106_Rear_Hub_Electronics_Bay_SplitA_250mm.stl` | `[50.0, 248.0, 138.0]` | PASS | PASS |
 | `TS_106_Rear_Hub_Electronics_Bay_SplitB_250mm.stl` | `[50.0, 248.0, 138.0]` | PASS | PASS |
+| `TS_107B_Heatsink_TouchSafe_Shroud_PA12CF.stl` | `[63.0, 216.0, 214.0]` | PASS | PASS |
 | `TS_109_EStop_Guard_O56.stl` | `[56.0, 56.0, 24.0]` | PASS | PASS |
 | `TS_109B_EStop_Mushroom_O40.stl` | `[40.0, 40.0, 44.0]` | PASS | PASS |
 | `TS_110_LSO_Pelvic_Shell_PA12CF_SplitA_250mm.stl` | `[74.11, 145.39, 105.0]` | PASS | PASS |

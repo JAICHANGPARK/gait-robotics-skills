@@ -45,22 +45,22 @@ class TestBlenderStepByStepAssembly(unittest.TestCase):
     def test_manifest_14_stages_covers_stackup_and_dry_run(self) -> None:
         m = asm.build_step_assembly_manifest(fps=24, pcb_dir=PCB_DIR)
         self.assertEqual(len(m["stages"]), 14)
-        self.assertEqual(m["total_frames"], 756)
-        self.assertAlmostEqual(m["duration_s"], 31.5, delta=0.05)
+        self.assertEqual(m["total_frames"], 780)
+        self.assertAlmostEqual(m["duration_s"], 32.5, delta=0.05)
 
         prev_end = 0
         for st in m["stages"]:
             self.assertEqual(st["start"], prev_end + 1)
             self.assertGreater(st["end"], st["start"])
             prev_end = st["end"]
-        self.assertEqual(prev_end, 756)
+        self.assertEqual(prev_end, 780)
 
         self.assertEqual(len(m["hud_events"]), 16)
         prev_h = 0
         for ev in m["hud_events"]:
             self.assertEqual(ev["start"], prev_h + 1)
             prev_h = ev["end"]
-        self.assertEqual(prev_h, 756)
+        self.assertEqual(prev_h, 780)
 
         # Verify exact zero-collision Ankle & Hip stackup invariants
         sk = m["stackup_mm"]

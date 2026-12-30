@@ -207,6 +207,75 @@
     "printable_3dp": false
   },
   {
+    "name": "TS_107C_IP68_CoolingFan_L",
+    "material": "PA12-CF_Fan_IP68",
+    "volume_mm3": 47413.2,
+    "mass_kg": 0.0593,
+    "bbox_min": [
+      -435.0,
+      5.0,
+      1125.0
+    ],
+    "bbox_max": [
+      -420.0,
+      85.0,
+      1205.0
+    ],
+    "dims_mm": [
+      15.0,
+      80.0,
+      80.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_107C_IP68_CoolingFan_R",
+    "material": "PA12-CF_Fan_IP68",
+    "volume_mm3": 47413.2,
+    "mass_kg": 0.0593,
+    "bbox_min": [
+      -435.0,
+      -85.0,
+      1125.0
+    ],
+    "bbox_max": [
+      -420.0,
+      -5.0,
+      1205.0
+    ],
+    "dims_mm": [
+      15.0,
+      80.0,
+      80.0
+    ],
+    "is_valid": true,
+    "printable_3dp": false
+  },
+  {
+    "name": "TS_107B_Heatsink_TouchSafe_Shroud_PA12CF",
+    "material": "PA12-CF",
+    "volume_mm3": 350099.1,
+    "mass_kg": 0.4376,
+    "bbox_min": [
+      -448.0,
+      -108.0,
+      1058.0
+    ],
+    "bbox_max": [
+      -385.0,
+      108.0,
+      1272.0
+    ],
+    "dims_mm": [
+      63.0,
+      216.0,
+      214.0
+    ],
+    "is_valid": true,
+    "printable_3dp": true
+  },
+  {
     "name": "TS_108_HandlePost_L",
     "material": "Al7075-T6",
     "volume_mm3": 50400.0,

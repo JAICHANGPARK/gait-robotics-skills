@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Blender 5.3.1 Cycles (Intel Embree CPU) PBR Studio Showcase & GLB Exporter
-for TitanStride-H48 Rev 2.4 (coaxial 120 kg human-leg fit + forward-open cuffs).
+for TitanStride-H48 Rev 2.5 (coaxial 120 kg human-leg fit + forward-open cuffs
++ shrouded twin IP68 PWM fan-cooled 200 W regen heatsink).
 
 Stage 1 (build123d env): export smooth grouped STL meshes from real
   `titanstride_h48_complete.step` into a temporary directory.
@@ -85,7 +86,8 @@ MATERIAL_PALETTE = {
     "Steel_12.9_Geomet":    ((0.08, 0.09, 0.11, 1.0), 0.88, 0.30, 0.0),
     "Steel_Hardened_m6":    ((0.64, 0.66, 0.70, 1.0), 0.96, 0.16, 0.0),
     "A4-80_SS":             ((0.78, 0.80, 0.83, 1.0), 0.96, 0.18, 0.0),
-    "PA12-CF":              ((0.05, 0.06, 0.08, 1.0), 0.06, 0.56, 0.0),
+    "PA12-CF":              ((0.08, 0.10, 0.13, 1.0), 0.08, 0.50, 0.05),
+    "PA12-CF_Fan_IP68":     ((0.12, 0.15, 0.20, 1.0), 0.22, 0.36, 0.15),
     "PA12-CF_Amber":        ((0.85, 0.42, 0.02, 1.0), 0.03, 0.30, 0.30),
     "PA12-CF_Yellow":       ((0.90, 0.68, 0.03, 1.0), 0.03, 0.32, 0.20),
     "PA12_Red":             ((0.72, 0.05, 0.04, 1.0), 0.03, 0.26, 0.40),
@@ -264,7 +266,7 @@ def main() -> None:
         ("hero_iso",      (2.35, 2.05, 1.30), (-0.06, 0.0, 0.72), 42.0, True),
         ("front_fit",     (2.75, 0.00, 0.72), (0.00, 0.00, 0.70), 42.0, True),
         ("qdd_closeup",   (0.42, 0.72, 0.96), (0.00, 0.29, 0.91), 58.0, False),
-        ("rear_backpack", (-1.55, 1.15, 1.32), (-0.18, 0.0, 1.05), 42.0, True),
+        ("rear_backpack", (-1.38, 0.92, 1.24), (-0.30, 0.0, 1.16), 44.0, True),
     ]
     out_paths = {}
     for key, loc, tgt, lens, show_mannequin in views:

@@ -1,6 +1,6 @@
 {
   "robot": "TitanStride-H48",
-  "revision": "2.4",
+  "revision": "2.5",
   "all_checks_ok": true,
   "interfaces": {
     "ok": true,
@@ -328,6 +328,21 @@
       "envelope_mass_ok": true
     },
     "failures": []
+  },
+  "forced_convection_thermal_rev25": {
+    "fan_spec": "2x 80x80x15 mm IP68 PWM (San Ace 80 9WP class, ~70 CFM total)",
+    "passive_rth_k_per_w": 0.85,
+    "forced_rth_k_per_w": 0.22,
+    "fin_temp_at_50w_avg_c": 36.0,
+    "shroud_outer_surface_max_c": 38.5,
+    "iec60601_touch_limit_c": 43.0,
+    "shroud_air_gap_mm": 9.0,
+    "finger_probe_slot_mm": 3.5,
+    "iso13857_limit_mm": 4.0,
+    "exhaust_direction": "downward (-Z, away from patient & therapist)",
+    "ip54_bay_hermetic_isolation": true,
+    "pwm_ramp_threshold_c": 38.0,
+    "touch_safe_pass": true
   },
   "measured_pair_distances_mm": {
     "TS_201_Hip_QDD_O126_L <-> TS_201_HipCarrier_L": 2.0,

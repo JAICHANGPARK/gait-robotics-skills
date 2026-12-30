@@ -1,5 +1,5 @@
 {
-  "name": "TitanStride-H48_Rev2.4_QDD_Interface_Contract",
+  "name": "TitanStride-H48_Rev2.5_QDD_Interface_Contract",
   "interfaces": [
     {
       "a": "TS_201_Hip_QDD_O126_L",
@@ -262,7 +262,7 @@
     "expected_envelope": {
       "mass_kg_min": 55.0,
       "mass_kg_max": 70.0,
-      "actual_mass_kg": 66.15
+      "actual_mass_kg": 66.71
     }
   }
 }

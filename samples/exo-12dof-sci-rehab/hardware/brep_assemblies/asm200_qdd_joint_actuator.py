@@ -229,37 +229,69 @@ with BuildPart() as brk_cam:
         Cylinder(3.2, 3.6, align=(Align.CENTER, Align.CENTER, Align.MIN))
 add_part(brk_cam.part, "QDD_225B_Manual_Brake_Release_Cam", C_RED if "C_RED" in globals() else (0.86, 0.16, 0.14, 1.0))
 
-# 4. 18-Slot Laminated Stator Core + Rotor Bell + 6806-2RS (Z=32.4..41.9)
+# 4. TRUE 18N20P Frameless BLDC Outrunner Motor (Z=32.4..41.96, 0.7 mm real electromagnetic airgap!)
+#    4a) 18-Tooth T-shaped Laminated Silicon-Steel Stator Core (inner yoke + 18 shanks + 18 pole shoes)
 with BuildPart() as stator_core:
-    with BuildSketch(Plane.XY.offset(32.4)):
-        Circle(radius=32.5)
+    with BuildSketch(Plane.XY.offset(32.8)):
+        Circle(radius=24.4)
         Circle(radius=21.2, mode=Mode.SUBTRACT)
         for k in range(18):
-            a = k * 20.0 + 10.0
-            with Locations((27.5 * math.cos(math.radians(a)), 27.5 * math.sin(math.radians(a)))):
-                Rectangle(6.6, 3.8, rotation=a, mode=Mode.SUBTRACT)
-    extrude(amount=8.8)
+            a = k * 20.0
+            ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+            # Radial tooth shank (R = 24.0 .. 31.4 mm, tangential width = 3.2 mm)
+            with Locations((27.7 * ca, 27.7 * sa)):
+                Rectangle(7.4, 3.2, rotation=a)
+            # Widened pole-shoe tip facing rotor magnets across 0.7 mm airgap (R = 31.2 .. 32.7 mm, width = 7.8 mm)
+            with Locations((31.95 * ca, 31.95 * sa)):
+                Rectangle(1.5, 7.8, rotation=a)
+    extrude(amount=8.0)  # Z = 32.8 .. 40.8 mm
 add_part(stator_core.part, "QDD_217_Stator_Core_18Slot", C_STEEL)
 
+#    4b) 18 Hollow Concentrated Winding Bobbins wrapped AROUND each tooth shank (protruding end-turns!)
 for k in range(18):
-    a = k * 20.0 + 10.0
+    a = k * 20.0
+    ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
     with BuildPart() as coil:
-        with BuildSketch(Plane.XY.offset(32.8)):
-            with Locations((27.5 * math.cos(math.radians(a)), 27.5 * math.sin(math.radians(a)))):
-                Rectangle(5.2, 2.6, rotation=a)
-        extrude(amount=8.0)
+        with BuildSketch(Plane.XY.offset(32.45)):
+            with Locations((27.8 * ca, 27.8 * sa)):
+                Rectangle(6.4, 7.2, rotation=a)
+                Rectangle(6.4, 3.5, rotation=a, mode=Mode.SUBTRACT)
+        extrude(amount=8.65)  # Z = 32.45 .. 41.10 mm (end-turns protrude clearly past iron stack!)
     add_part(coil.part, f"QDD_218_Stator_Coil_{k+1:02d}", C_COPPER)
 
+#    4c) Outer Rotor Back-Iron Flux Bell (R = 36.2 .. 38.4 mm) + Drive Web
 with BuildPart() as rotor_bell:
     with BuildSketch(Plane.XY.offset(32.4)):
         Circle(radius=38.4)
-        Circle(radius=34.2, mode=Mode.SUBTRACT)
+        Circle(radius=36.2, mode=Mode.SUBTRACT)
     extrude(amount=9.55)
     with BuildSketch(Plane.XY.offset(41.28)):
-        Circle(radius=34.25)
+        Circle(radius=36.25)
         Circle(radius=13.2, mode=Mode.SUBTRACT)
     extrude(amount=0.68)
 add_part(rotor_bell.part, "QDD_220_Hollow_Rotor_Bell", C_MAG)
+
+#    4d) 20 Curved Alternating N/S NdFeB Arc Magnets (R = 33.4 .. 36.15 mm -> 0.7 mm airgap to R = 32.7 stator!)
+C_MAG_N = (0.78, 0.20, 0.20, 1.0)
+C_MAG_S = (0.18, 0.42, 0.80, 1.0)
+_r_mi, _r_mo = 33.4, 36.15
+for k in range(20):
+    a_c = k * 18.0
+    a0, a1 = a_c - 7.5, a_c + 7.5  # 15 deg arc inside 18 deg pole pitch
+    pts_arc = []
+    for s in range(5):
+        ar = math.radians(a0 + (a1 - a0) * (s / 4.0))
+        pts_arc.append((_r_mo * math.cos(ar), _r_mo * math.sin(ar)))
+    for s in range(5):
+        ar = math.radians(a1 - (a1 - a0) * (s / 4.0))
+        pts_arc.append((_r_mi * math.cos(ar), _r_mi * math.sin(ar)))
+    with BuildPart() as mag:
+        with BuildSketch(Plane.XY.offset(32.5)):
+            Polygon(*pts_arc, align=None)
+        extrude(amount=8.65)  # Z = 32.5 .. 41.15 mm
+    is_n = (k % 2 == 0)
+    idx_p = (k // 2) + 1
+    add_part(mag.part, f"QDD_219_Rotor_Magnet_{'N' if is_n else 'S'}_{idx_p:02d}", C_MAG_N if is_n else C_MAG_S)
 
 with BuildPart() as brg_6806:
     with BuildSketch(Plane.XY.offset(32.8)):

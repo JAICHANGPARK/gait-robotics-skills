@@ -1,12 +1,12 @@
 {
-  "robot": "TitanStride-H48 Rev 2.4",
+  "robot": "TitanStride-H48 Rev 2.5",
   "modules": [
     {
       "file": "ASM100_Pelvis_Backpack_Battery_Bay.step",
-      "solid_count": 22,
-      "size_kb": 3920.8,
+      "solid_count": 25,
+      "size_kb": 4793.6,
       "dims_mm": [
-        487.0,
+        515.0,
         504.0,
         603.0
       ]
@@ -136,6 +136,18 @@
       ],
       "material": "Al6061-T6_Anod",
       "mass_kg": 1.7592
+    },
+    {
+      "file": "TS_107C_IP68_CoolingFan_L.step",
+      "solid_count": 1,
+      "size_kb": 141.0,
+      "dims_mm": [
+        15.0,
+        80.0,
+        80.0
+      ],
+      "material": "PA12-CF_Fan_IP68",
+      "mass_kg": 0.0593
     },
     {
       "file": "TS_108_HandlePost_L.step",

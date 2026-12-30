@@ -1,11 +1,11 @@
 {
   "robot": "EXO-12DOF",
   "source": "samples/exo-12dof-sci-rehab/hardware/brep_assemblies/exo12dof_full_assembly.step",
-  "solid_count": 1367,
-  "subassembly_count": 25,
+  "solid_count": 1599,
+  "subassembly_count": 29,
   "actuated_dofs": 12,
   "colliding_pair_count": 0,
-  "midline_lr_clearance_mm": 242.6,
+  "midline_lr_clearance_mm": 144.8,
   "dual_side_axial_retention": {
     "ok": true,
     "checked_members": 6,
@@ -68,5 +68,10 @@
     "max_velocity_error_rad_s": 5.684e-14,
     "issues": []
   },
-  "all_checks_ok": true
+  "all_checks_ok": true,
+  "revision": "Rev 6.6",
+  "gimbal_bracket_count": 10,
+  "pairwise_brep_audit": true,
+  "bbox_candidate_pairs": 32,
+  "solid_intersections_tested": 582
 }

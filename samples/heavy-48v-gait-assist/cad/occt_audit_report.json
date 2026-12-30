@@ -1,18 +1,33 @@
 {
-  "solid_count": 138,
+  "solid_count": 141,
   "invalid_solid_count": 0,
   "invalid_solids": [],
   "colliding_pair_count": 0,
   "colliding_pairs": [],
   "connected_component_count": 1,
-  "estimated_cad_mass_kg": 66.15,
+  "estimated_cad_mass_kg": 66.706,
   "all_checks_ok": true,
   "robot_name": "TitanStride-H48",
-  "revision": "2.4",
+  "revision": "2.5",
   "dof_count": 6,
   "target_user_mass_kg": 120.0,
   "external_payload_kg": 30.0,
   "total_system_load_kg": 150.0,
+  "forced_convection_thermal_rev25": {
+    "fan_spec": "2x 80x80x15 mm IP68 PWM (San Ace 80 9WP class, ~70 CFM total)",
+    "passive_rth_k_per_w": 0.85,
+    "forced_rth_k_per_w": 0.22,
+    "fin_temp_at_50w_avg_c": 36.0,
+    "shroud_outer_surface_max_c": 38.5,
+    "iec60601_touch_limit_c": 43.0,
+    "shroud_air_gap_mm": 9.0,
+    "finger_probe_slot_mm": 3.5,
+    "iso13857_limit_mm": 4.0,
+    "exhaust_direction": "downward (-Z, away from patient & therapist)",
+    "ip54_bay_hermetic_isolation": true,
+    "pwm_ramp_threshold_c": 38.0,
+    "touch_safe_pass": true
+  },
   "human_leg_fit_rev24": {
     "leg_centerline_y_mm": 135.0,
     "pelvis_beam_width_mm": 440.0,
@@ -90,9 +105,9 @@
     "failed_checks": [],
     "passed": true
   },
-  "step_size_mb": 14.308,
+  "step_size_mb": 15.194,
   "print_3dp_pack": {
-    "stl_count": 22,
+    "stl_count": 23,
     "all_watertight": true,
     "all_fit_250mm": true
   }

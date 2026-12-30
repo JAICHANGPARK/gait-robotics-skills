@@ -48,3 +48,8 @@ uv run --with mujoco --with pillow --with matplotlib python3 sim/render_showcase
 - **Clinical Anti-Foot-Drag & 100 kg STS Firmware (`software/{c,cpp}/swing_clearance_sts.{h,hpp}`, `-Wall -Wextra -Werror` PASS):**
   - Pre-swing unloading gate (`GRF_swing < 10% BW`), DOB spasticity boost (`-33.5 → +54.4 mm` clearance), MAS 4 safe spasm yield (`> 65 Nm, 120 ms`).
   - Verified `100 kg` STS seat-off margin: **`1.42×`** (25° lean + 15% crutch) / **`1.39×`** (30° lean unassisted) against `120 Nm` QDD peak.
+
+## Rev 6.6 Full-Assembly Zero-Collision Fix & Cycles PBR Showcase
+- **Fixed Hip 3-DOF & Ankle 2-DOF Serial Gimbal Layout (`GMB_270..274`):** Resolved `Rev 6.5` `34–83 mm` overlapping motor housings, piercing L-brackets, and unmirrored right-side `ASM-300`/`400`/`500` modules via exact `Plane.YZ` left/right mirroring (`144.8 mm` midline clearance).
+- **Real Pairwise Solid-Level 3D B-Rep Collision Audit:** Upgraded [`hardware/brep_assemblies/exo12dof_full_assembly.py`](./hardware/brep_assemblies/exo12dof_full_assembly.py) from midline-only checks to full pairwise solid intersection testing (`582` solid pairs tested across `29` subassemblies / `1,599` solids → **`0` collisions**).
+- **Visual & Web Viewer Artifacts:** [`hardware/brep_assemblies/exo12dof_studio_cycles_showcase.png`](./hardware/brep_assemblies/exo12dof_studio_cycles_showcase.png) (Blender 5.3.1 Cycles/Embree PBR) · [`hardware/brep_assemblies/exo12dof_web_viewer.glb`](./hardware/brep_assemblies/exo12dof_web_viewer.glb) (`13.965 MB`, `0 errors / 0 warnings`) · [`hardware/brep_assemblies/exo12dof_interface_audit.json`](./hardware/brep_assemblies/exo12dof_interface_audit.json) (`SymPy` `91:1` Wolfrom verified).
