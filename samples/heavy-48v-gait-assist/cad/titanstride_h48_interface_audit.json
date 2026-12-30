@@ -1,5 +1,6 @@
 {
-  "name": "TitanStride-H48_Rev2.2.1_QDD_Interface_Contract",
+  "robot": "TitanStride-H48",
+  "revision": "2.4",
   "all_checks_ok": true,
   "interfaces": {
     "ok": true,
@@ -317,7 +318,7 @@
       }
     ]
   },
-  "parameter_expectations": {
+  "expectations": {
     "ok": true,
     "checks": {
       "hip_knee_wolfrom_28to1_expected_planet_cd_mm": 19.5,
@@ -327,5 +328,35 @@
       "envelope_mass_ok": true
     },
     "failures": []
+  },
+  "measured_pair_distances_mm": {
+    "TS_201_Hip_QDD_O126_L <-> TS_201_HipCarrier_L": 2.0,
+    "TS_201_Hip_QDD_O126_R <-> TS_201_HipCarrier_R": 2.0,
+    "TS_202_Knee_QDD_O126_L <-> TS_202_KneeCarrier_L": 2.0,
+    "TS_202_Knee_QDD_O126_R <-> TS_202_KneeCarrier_R": 2.0,
+    "TS_203_Ankle_QDD_O104_L <-> TS_203_AnkleCarrier_L": 2.0,
+    "TS_203_Ankle_QDD_O104_R <-> TS_203_AnkleCarrier_R": 2.0,
+    "TS_201_Hip_QDD_O126_L <-> TS_201B_Hip_CRB_RB8016_L": 0.0,
+    "TS_201_Hip_QDD_O126_R <-> TS_201B_Hip_CRB_RB8016_R": 0.0,
+    "TS_202_Knee_QDD_O126_L <-> TS_202B_Knee_CRB_RB8016_L": 0.0,
+    "TS_202_Knee_QDD_O126_R <-> TS_202B_Knee_CRB_RB8016_R": 0.0,
+    "TS_203_Ankle_QDD_O104_L <-> TS_203B_Ankle_CRB_RB6013_L": 0.0,
+    "TS_203_Ankle_QDD_O104_R <-> TS_203B_Ankle_CRB_RB6013_R": 0.0,
+    "TS_201B_Hip_CRB_RB8016_L <-> TS_201_HipCarrier_L": 0.0,
+    "TS_201B_Hip_CRB_RB8016_R <-> TS_201_HipCarrier_R": 0.0,
+    "TS_202B_Knee_CRB_RB8016_L <-> TS_202_KneeCarrier_L": 0.0,
+    "TS_202B_Knee_CRB_RB8016_R <-> TS_202_KneeCarrier_R": 0.0,
+    "TS_203B_Ankle_CRB_RB6013_L <-> TS_203_AnkleCarrier_L": 0.0,
+    "TS_203B_Ankle_CRB_RB6013_R <-> TS_203_AnkleCarrier_R": 0.0,
+    "TS_201_HipCarrier_L <-> TS_301_ThighFrame_L": 0.0,
+    "TS_201_HipCarrier_R <-> TS_301_ThighFrame_R": 0.0,
+    "TS_202_KneeCarrier_L <-> TS_401_ShankFrame_L": 0.0,
+    "TS_202_KneeCarrier_R <-> TS_401_ShankFrame_R": 0.0,
+    "TS_203_AnkleCarrier_L <-> TS_501_AnkleStirrup_L": 0.0,
+    "TS_203_AnkleCarrier_R <-> TS_501_AnkleStirrup_R": 0.0,
+    "TS_204_Hip_PinchGuard_ISO13854_L <-> TS_201_HipCarrier_L": 23.1948,
+    "TS_204_Hip_PinchGuard_ISO13854_R <-> TS_201_HipCarrier_R": 23.1948,
+    "TS_205_Knee_PinchGuard_ISO13854_L <-> TS_202_KneeCarrier_L": 23.1948,
+    "TS_205_Knee_PinchGuard_ISO13854_R <-> TS_202_KneeCarrier_R": 23.1948
   }
 }

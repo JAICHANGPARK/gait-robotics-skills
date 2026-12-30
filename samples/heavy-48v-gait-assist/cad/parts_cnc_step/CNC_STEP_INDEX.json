@@ -1,53 +1,53 @@
 {
-  "robot": "TitanStride-H48 Rev 2.1",
+  "robot": "TitanStride-H48 Rev 2.4",
   "modules": [
     {
       "file": "ASM100_Pelvis_Backpack_Battery_Bay.step",
       "solid_count": 22,
-      "size_kb": 3763.7,
+      "size_kb": 3920.8,
       "dims_mm": [
         487.0,
-        414.0,
+        504.0,
         603.0
       ]
     },
     {
       "file": "ASM200_Drivetrain_QDD_Guards.step",
       "solid_count": 86,
-      "size_kb": 6830.4,
+      "size_kb": 6831.8,
       "dims_mm": [
         126.0,
-        558.0,
+        648.0,
         947.0
       ]
     },
     {
       "file": "ASM300_Thigh_Frame_KAFO_Orthosis.step",
       "solid_count": 12,
-      "size_kb": 1203.4,
+      "size_kb": 1239.0,
       "dims_mm": [
-        190.36,
-        638.0,
+        178.56,
+        728.0,
         531.0
       ]
     },
     {
       "file": "ASM400_Shank_Frame_AFO_Orthosis.step",
       "solid_count": 12,
-      "size_kb": 1138.3,
+      "size_kb": 1143.1,
       "dims_mm": [
-        141.78,
-        422.0,
+        144.82,
+        524.0,
         502.0
       ]
     },
     {
       "file": "ASM500_Ankle_Stirrup_Footplate_HeelCup.step",
       "solid_count": 6,
-      "size_kb": 978.8,
+      "size_kb": 1114.9,
       "dims_mm": [
-        290.0,
-        582.0,
+        295.5,
+        680.0,
         138.0
       ]
     }
@@ -56,14 +56,14 @@
     {
       "file": "TS_101_Pelvis_CrossBeam.step",
       "solid_count": 1,
-      "size_kb": 321.1,
+      "size_kb": 463.8,
       "dims_mm": [
         60.0,
-        350.0,
+        440.0,
         80.0
       ],
       "material": "Al7075-T6",
-      "mass_kg": 2.6007
+      "mass_kg": 3.3826
     },
     {
       "file": "TS_104_SpineRail_L.step",
@@ -164,14 +164,14 @@
     {
       "file": "TS_110C_LSO_QuickDock_Plate.step",
       "solid_count": 1,
-      "size_kb": 30.0,
+      "size_kb": 37.2,
       "dims_mm": [
-        10.0,
+        14.0,
         220.0,
         50.0
       ],
       "material": "Al7075-T6",
-      "mass_kg": 0.3064
+      "mass_kg": 0.4007
     },
     {
       "file": "TS_102_HipColumn_L.step",
@@ -260,26 +260,26 @@
     {
       "file": "TS_302C_Thigh_ICR_DockRail_L.step",
       "solid_count": 1,
-      "size_kb": 43.1,
+      "size_kb": 59.9,
       "dims_mm": [
         48.0,
-        16.0,
+        79.6,
         120.0
       ],
       "material": "Al7075-T6",
-      "mass_kg": 0.2279
+      "mass_kg": 1.2308
     },
     {
       "file": "TS_202_Knee_QDD_O126_L.step",
       "solid_count": 1,
-      "size_kb": 705.2,
+      "size_kb": 705.6,
       "dims_mm": [
         126.0,
-        60.0,
+        54.0,
         126.0
       ],
       "material": "Al7075+PMSM_28to1",
-      "mass_kg": 2.0801
+      "mass_kg": 1.8739
     },
     {
       "file": "TS_202B_Knee_CRB_RB8016_L.step",
@@ -323,35 +323,35 @@
       "size_kb": 380.9,
       "dims_mm": [
         108.0,
-        34.0,
+        30.0,
         502.0
       ],
       "material": "Al7075-T6",
-      "mass_kg": 2.869
+      "mass_kg": 2.555
     },
     {
       "file": "TS_402C_Shank_ICR_DockRail_L.step",
       "solid_count": 1,
-      "size_kb": 43.1,
+      "size_kb": 45.5,
       "dims_mm": [
         44.0,
-        14.0,
+        7.79,
         115.0
       ],
       "material": "Al7075-T6",
-      "mass_kg": 0.1697
+      "mass_kg": 0.0658
     },
     {
       "file": "TS_203_Ankle_QDD_O104_L.step",
       "solid_count": 1,
-      "size_kb": 605.4,
+      "size_kb": 605.7,
       "dims_mm": [
         104.0,
-        50.0,
+        48.0,
         104.0
       ],
       "material": "Al7075+PMSM_24to1",
-      "mass_kg": 1.177
+      "mass_kg": 1.1306
     },
     {
       "file": "TS_203B_Ankle_CRB_RB6013_L.step",
@@ -392,14 +392,14 @@
     {
       "file": "TS_502_FootPlate_L.step",
       "solid_count": 1,
-      "size_kb": 248.0,
+      "size_kb": 312.6,
       "dims_mm": [
         290.0,
-        173.0,
+        262.0,
         22.0
       ],
       "material": "Al7075-T6_LoadPlate",
-      "mass_kg": 2.3652
+      "mass_kg": 3.6744
     }
   ]
 }

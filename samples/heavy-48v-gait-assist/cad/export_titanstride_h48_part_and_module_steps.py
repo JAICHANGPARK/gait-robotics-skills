@@ -76,7 +76,7 @@ def main() -> int:
         cnc_index.append(info)
 
     summary = {
-        "robot": "TitanStride-H48 Rev 2.1",
+        "robot": "TitanStride-H48 Rev 2.4",
         "modules": mod_index,
         "cnc_parts": cnc_index,
     }

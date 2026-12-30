@@ -5,14 +5,36 @@
   "colliding_pair_count": 0,
   "colliding_pairs": [],
   "connected_component_count": 1,
-  "estimated_cad_mass_kg": 61.298,
+  "estimated_cad_mass_kg": 66.15,
   "all_checks_ok": true,
   "robot_name": "TitanStride-H48",
-  "revision": "2.2",
+  "revision": "2.4",
   "dof_count": 6,
   "target_user_mass_kg": 120.0,
   "external_payload_kg": 30.0,
   "total_system_load_kg": 150.0,
+  "human_leg_fit_rev24": {
+    "leg_centerline_y_mm": 135.0,
+    "pelvis_beam_width_mm": 440.0,
+    "lso_center_x_mm": 75.0,
+    "lso_liner_r_in_mm": 160.0,
+    "thigh_liner_id_mm": 184.0,
+    "calf_liner_id_mm": 136.0,
+    "cuff_opening_direction": "+X (forward-open donning)",
+    "shank_frame_y_mm": [
+      228.0,
+      258.0
+    ],
+    "thigh_frame_y_mm": [
+      324.0,
+      360.0
+    ],
+    "heel_cup_center_xy_mm": [
+      -30.0,
+      135.0
+    ],
+    "heel_cup_r_in_mm": 40.0
+  },
   "battery_dims_mm": [
     160.0,
     240.0,
@@ -28,22 +50,22 @@
   "structural_upgrade_rev22": {
     "material": "Al 7075-T6 (Sy=503 MPa, Se=160 MPa)",
     "load_case": "150 kg load | 280 Nm peak x 1.5 dynamic = 420 Nm",
-    "pelvis_beam_mm": "60x80 ribbed box-truss (was 40x60x5t)",
+    "pelvis_beam_mm": "60x80x440 ribbed box-truss (widened for 120 kg pelvis)",
     "pelvis_Iy_ratio": 4.34,
     "pelvis_Ix_ratio": 1.83,
     "hip_c_arm_mm": "32x130 triangulated gusseted w/ \u00d8134 flange (was 20x60x4.5t)",
     "hip_c_arm_sigma_mpa": 4.7,
     "hip_c_arm_static_sf": 107.95,
-    "thigh_spar_mm": "74x36 CNC I-box truss (was 52x26x4.5t)",
+    "thigh_spar_mm": "74x36 CNC I-box truss @ Y=324..360 (was 52x26x4.5t)",
     "thigh_Iy_ratio": 4.87,
     "thigh_Ix_ratio": 1.59,
     "thigh_sigma_dyn_mpa": 16.6,
     "thigh_static_sf": 30.25,
-    "shank_spar_mm": "66x34 CNC I-box truss (was 48x24x4.0t)",
-    "shank_Iy_ratio": 4.79,
-    "shank_Ix_ratio": 1.85,
-    "shank_sigma_dyn_mpa": 21.3,
-    "shank_static_sf": 23.64
+    "shank_spar_mm": "66x30 CNC I-box truss @ Y=228..258 (was 48x24x4.0t)",
+    "shank_Iy_ratio": 4.3,
+    "shank_Ix_ratio": 1.31,
+    "shank_sigma_dyn_mpa": 23.7,
+    "shank_static_sf": 21.19
   },
   "orthotic_ergonomics": {
     "gate": "orthotic_interface_safety",
@@ -68,9 +90,9 @@
     "failed_checks": [],
     "passed": true
   },
-  "step_size_mb": 13.967,
+  "step_size_mb": 14.308,
   "print_3dp_pack": {
-    "stl_count": 21,
+    "stl_count": 22,
     "all_watertight": true,
     "all_fit_250mm": true
   }
