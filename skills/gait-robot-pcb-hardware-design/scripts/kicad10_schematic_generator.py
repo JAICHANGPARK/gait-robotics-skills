@@ -470,373 +470,376 @@ def generate_kicad_sch(pcb_path: Path, out_sch: Path, title: str = "") -> Dict[s
     if pwr_flags_needed:
         lib_defs.append(_pwr_flag_lib_symbol())
 
-    # Use A0 landscape (1189 x 841 mm) for >=220 FP boards, A1 for dense, A2 for small
-    if len(comps) >= 220:
-        page_sz, pw, ph = "A0", 1189.0, 841.0
-        cols_x = [26.0, 412.0, 798.0]
-        col_w = 368.0
-    elif len(comps) >= 52:
-        page_sz, pw, ph = "A1", 841.0, 594.0
-        cols_x = [24.0, 294.0, 564.0]
-        col_w = 258.0
-    elif len(comps) >= 40:
-        page_sz, pw, ph = "A2", 594.0, 420.0
-        cols_x = [22.0, 212.0, 402.0]
-        col_w = 180.0
-    else:
-        page_sz, pw, ph = "A3", 420.0, 297.0
-        cols_x = [20.0, 152.0, 284.0]
-        col_w = 122.0
-
-    # Assign block columns greedily balancing height
-    col_y = [26.0, 26.0, 26.0]
-    block_order = [
-        "POWER_PROT", "REG_CHARGER", "REGEN_EMI", "BMS_MONITOR",
-        "MCU_CORE", "SWD_FLASH", "BLE_RF", "SENSORS",
-        "THERMAL_MON", "STORAGE_MEM", "MOTOR_DRV", "COMM_PHY",
-        "HMI_UI", "CONNECTORS", "MTG",
+    # Auto-promote sheet size (A3 -> A2 -> A1 -> A0) if any dense zone overflows title block
+    _sheet_specs = [
+        ("A3", 420.0, 297.0, [20.0, 152.0, 284.0], 122.0),
+        ("A2", 594.0, 420.0, [22.0, 212.0, 402.0], 180.0),
+        ("A1", 841.0, 594.0, [24.0, 294.0, 564.0], 258.0),
+        ("A0", 1189.0, 841.0, [26.0, 412.0, 798.0], 368.0),
     ]
+    if len(comps) >= 220:
+        _start_idx = 3
+    elif len(comps) >= 52:
+        _start_idx = 2
+    elif len(comps) >= 40:
+        _start_idx = 1
+    else:
+        _start_idx = 0
 
-    body_elems: List[str] = []
-    wired_local_nets = 0
-    for bkey in block_order:
-        bcomps = _order_block_clustered(blocks.get(bkey, []), global_rails)
-        if not bcomps:
-            continue
-        ci = min(range(len(col_y)), key=lambda i: col_y[i])
-        bx0 = cols_x[ci]
-        by0 = col_y[ci]
-
-        # Pre-count how many cross-row local non-power nets exist to reserve unique vertical gutter width
-        comp_row_trial: List[Tuple[Dict[str, Any], float, float, int]] = []
-        block_net_refs_all: Dict[str, List[str]] = defaultdict(list)
-        for c in bcomps:
-            for nn in set(c["pins"].values()):
-                if nn and nn not in global_rails:
-                    block_net_refs_all[nn].append(c["ref"])
-        est_gutters = sum(1 for nn, refs in block_net_refs_all.items() if 2 <= len(refs) <= 4)
-        gutter_reserve = min(38.0, max(10.0, est_gutters * 1.9 + 6.0))
-
-        # Pass 1: lay out components horizontally to find row membership
-        cur_x = bx0 + 18.0
-        row_h = 0.0
-        max_x = bx0 + col_w - 14.0 - gutter_reserve
-        row_idx = 0
-        row_lists: List[List[Tuple[Dict[str, Any], float, float]]] = [[]]
-        ref_to_row: Dict[str, int] = {}
-        for c in bcomps:
-            m = sym_meta[c["ref"]]
-            cw = (m["half_w"] + 13.0) * 2.0
-            ch = (m["half_h"] + 4.0) * 2.0
-            if cur_x + cw * 0.5 > max_x and cur_x > bx0 + 20.0:
-                row_idx += 1
-                row_lists.append([])
-                cur_x = bx0 + 18.0
-                row_h = 0.0
-            px = round((cur_x + cw * 0.5) / 1.27) * 1.27
-            row_lists[row_idx].append((c, px, ch))
-            ref_to_row[c["ref"]] = row_idx
-            cur_x += cw + 5.0
-            row_h = max(row_h, ch)
-
-        # Count exact unique horizontal lanes needed per row (NO modulo wrapping!)
-        row_lane_count: Dict[int, int] = defaultdict(int)
-        local_net_candidates = defaultdict(list)
-        for c in bcomps:
-            ridx = ref_to_row[c["ref"]]
-            for pnum, nn in c["pins"].items():
-                if nn and nn not in global_rails:
-                    local_net_candidates[nn].append((c["ref"], ridx))
-        for nn, items in local_net_candidates.items():
-            if 2 <= len(items) <= 4:
-                rows_u = sorted({it[1] for it in items})
-                if len(rows_u) == 1:
-                    row_lane_count[rows_u[0]] += 1
-                else:
-                    for _ref, r_i in items:
-                        row_lane_count[r_i] += 1
-
-        # Pass 2: assign exact vertical Y positions with non-overlapping 1.27 mm grid lanes per row
-        placed_positions: List[Tuple[Dict[str, Any], float, float, int]] = []
-        row_bottoms: Dict[int, float] = {}
-        cur_y = by0 + 14.0
-        for ridx, ritems in enumerate(row_lists):
-            rh = max((it[2] for it in ritems), default=12.0)
-            for c, px, _ch in ritems:
-                py = round((cur_y + rh * 0.5) / 1.27) * 1.27
-                placed_positions.append((c, px, py, ridx))
-            row_bottoms[ridx] = cur_y + rh
-            lane_gap = max(6.35, (row_lane_count.get(ridx, 0) + 1) * 1.27 + 2.54)
-            cur_y += rh + lane_gap
-
-        block_h = cur_y - by0 + 3.0
-        body_elems.append(
-            f'  (rectangle (start {bx0:.2f} {by0:.2f}) (end {bx0 + col_w:.2f} {by0 + block_h:.2f})'
-            f' (stroke (width 0.30) (type dash)) (fill (type none)) (uuid "{_uid()}"))'
-        )
-        body_elems.append(
-            f'  (text "{_esc(_BLOCK_TITLES.get(bkey, bkey))} ({len(bcomps)})"'
-            f' (at {bx0 + 3.0:.2f} {by0 + 5.0:.2f} 0)'
-            f' (effects (font (size 2.0 2.0) bold) (justify left)) (uuid "{_uid()}"))'
-        )
-
-        # Build endpoint map for same-block local non-power nets & emit explicit (no_connect ...) on NC/empty pins
-        block_net_pins: Dict[str, List[Tuple[float, float, float, str, int]]] = defaultdict(list)
-        for c, sx, sy, ridx in placed_positions:
-            m = sym_meta[c["ref"]]
-            sym_id = m["sym_name"]
-            body_elems.append(
-                f'  (symbol (lib_id "{sym_id}") (at {sx:.2f} {sy:.2f} 0) (unit 1)'
-                f' (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)'
-                f' (uuid "{_uid()}")'
-                f' (property "Reference" "{_esc(c["ref"])}" (at {sx:.2f} {sy - m["half_h"] - 2.0:.2f} 0) (effects (font (size 1.15 1.15) bold)))'
-                f' (property "Value" "{_esc(c["value"])}" (at {sx:.2f} {sy + m["half_h"] + 2.0:.2f} 0) (effects (font (size 1.0 1.0))))'
-                f' (property "Footprint" "{_esc(c["footprint"])}" (at {sx:.2f} {sy:.2f} 0) (effects (font (size 0.8 0.8)) (hide yes)))'
-                f' (property "Datasheet" "" (at {sx:.2f} {sy:.2f} 0) (effects (font (size 0.8 0.8)) (hide yes)))'
-                f' (instances (project "{_esc(out_sch.stem)}" (path "/{out_sch.stem}" (reference "{_esc(c["ref"])}") (unit 1))))'
-                f' )'
-            )
-            for pnum, (lx, ly, side) in m["pins"].items():
-                nname = c["pins"].get(pnum, "").strip()
-                wx1 = sx + lx
-                wy1 = sy - ly  # KiCad schematic +Y is DOWN, symbol local +Y is UP
-                if not nname or nname.upper() == "NC":
-                    body_elems.append(f'  (no_connect (at {wx1:.2f} {wy1:.2f}) (uuid "{_uid()}"))')
-                    continue
-                stub = 3.81 if side == "R" else -3.81
-                wx2 = wx1 + stub
-                block_net_pins[nname].append((wx1, wx2, wy1, side, ridx))
-
-        # Draw true orthogonal Manhattan wires for local non-power nets (2..4 pins in same block)
-        # Strict collision tracking prevents ANY label_multiple_wires / multiple_net_names short!
-        local_wired_nets = {
-            nn for nn, pts in block_net_pins.items()
-            if nn not in global_rails and 2 <= len(pts) <= 4
-        }
-        row_lane_idx: Dict[int, int] = defaultdict(int)
-        side_gutter_idx = 0
-        # Track every committed wire segment (net, x1, y1, x2, y2) and anchor point (net, x, y)
-        committed_segs: List[Tuple[str, float, float, float, float]] = []
-        committed_pts: List[Tuple[str, float, float]] = []
-        # Reserve every pin tip AND cross-block/power stub segment upfront
-        for _nn, _pts in block_net_pins.items():
-            for _wx1, _wx2, _wy1, _side, _ridx in _pts:
-                committed_pts.append((_nn, _wx1, _wy1))
-                if _nn not in local_wired_nets:
-                    committed_segs.append((_nn, min(_wx1, _wx2), _wy1, max(_wx1, _wx2), _wy1))
-                    committed_pts.append((_nn, _wx2, _wy1))
-
-        def _pt_collides(net: str, px: float, py: float, eps: float = 0.15) -> bool:
-            for onet, ox, oy in committed_pts:
-                if onet != net and abs(ox - px) <= eps and abs(oy - py) <= eps:
-                    return True
-            for onet, bx1, by1, bx2, by2 in committed_segs:
-                if onet != net and bx1 - eps <= px <= bx2 + eps and by1 - eps <= py <= by2 + eps:
-                    return True
-            return False
-
-        def _seg_collides(net: str, x1: float, y1: float, x2: float, y2: float) -> bool:
-            eps = 0.15
-            ax1, ax2 = min(x1, x2), max(x1, x2)
-            ay1, ay2 = min(y1, y2), max(y1, y2)
-            is_h = abs(ay1 - ay2) < 0.05
-            is_v = abs(ax1 - ax2) < 0.05
-            for onet, px, py in committed_pts:
-                if onet == net:
-                    continue
-                if ax1 - eps <= px <= ax2 + eps and ay1 - eps <= py <= ay2 + eps:
-                    return True
-            for onet, bx1, by1, bx2, by2 in committed_segs:
-                if onet == net:
-                    continue
-                oh = abs(by1 - by2) < 0.05
-                ov = abs(bx1 - bx2) < 0.05
-                # Collinear overlap
-                if is_h and oh and abs(ay1 - by1) < eps and not (ax2 < bx1 - eps or ax1 > bx2 + eps):
-                    return True
-                if is_v and ov and abs(ax1 - bx1) < eps and not (ay2 < by1 - eps or ay1 > by2 + eps):
-                    return True
-                # T-touch (either segment's endpoint lies on the other segment)
-                if is_h and ov:
-                    if (bx1 - eps <= ax1 <= bx1 + eps or bx1 - eps <= ax2 <= bx1 + eps) and (by1 - eps <= ay1 <= by2 + eps):
-                        return True
-                    if (ay1 - eps <= by1 <= ay1 + eps or ay1 - eps <= by2 <= ay1 + eps) and (ax1 - eps <= bx1 <= ax2 + eps):
-                        return True
-                if is_v and oh:
-                    if (by1 - eps <= ay1 <= by1 + eps or by1 - eps <= ay2 <= by1 + eps) and (bx1 - eps <= ax1 <= bx2 + eps):
-                        return True
-                    if (ax1 - eps <= bx1 <= ax1 + eps or ax1 - eps <= bx2 <= ax1 + eps) and (ay1 - eps <= by1 <= ay2 + eps):
-                        return True
-            return False
-
-        reserved_pts: List[Tuple[float, float]] = [
-            (wx2, wy1)
-            for nn, pts in block_net_pins.items()
-            if nn not in local_wired_nets
-            for _wx1, wx2, wy1, _side, _ridx in pts
+    for _s_idx in range(_start_idx, len(_sheet_specs)):
+        page_sz, pw, ph, cols_x, col_w = _sheet_specs[_s_idx]
+        # Assign block columns greedily balancing height
+        col_y = [26.0, 26.0, 26.0]
+        block_order = [
+            "POWER_PROT", "REG_CHARGER", "REGEN_EMI", "BMS_MONITOR",
+            "MCU_CORE", "SWD_FLASH", "BLE_RF", "SENSORS",
+            "THERMAL_MON", "STORAGE_MEM", "MOTOR_DRV", "COMM_PHY",
+            "HMI_UI", "CONNECTORS", "MTG",
         ]
-        used_drop_xs: Dict[int, set] = defaultdict(set)
 
-        def _pick_x_drop(base_x: float, side: str, ridx: int, wy1: float, y_lane: float) -> float:
-            sgn = 1.0 if side == "R" else -1.0
-            ymin, ymax = min(wy1, y_lane) - 0.1, max(wy1, y_lane) + 0.1
-            for k in range(1, 30):
-                cand = round((base_x + sgn * k * 1.27) / 1.27) * 1.27
-                if cand in used_drop_xs[ridx]:
-                    continue
-                if any(abs(rx - cand) < 0.2 and ymin <= ry <= ymax for rx, ry in reserved_pts):
-                    continue
-                used_drop_xs[ridx].add(cand)
-                return cand
-            return round((base_x + sgn * 1.27) / 1.27) * 1.27
-
-        def _wire(x1: float, y1: float, x2: float, y2: float) -> None:
-            if abs(x1 - x2) < 1e-4 and abs(y1 - y2) < 1e-4:
-                return
-            body_elems.append(
-                f'  (wire (pts (xy {x1:.2f} {y1:.2f}) (xy {x2:.2f} {y2:.2f}))'
-                f' (stroke (width 0.18) (type default)) (uuid "{_uid()}"))'
-            )
-
-        fallback_label_nets: set = set()
-        for nn in sorted(local_wired_nets):
-            pts = block_net_pins[nn]
-            rows_used = sorted({p[4] for p in pts})
-            cand_segs: List[Tuple[float, float, float, float]] = []
-            cand_juncs: List[Tuple[float, float]] = []
-            cand_lbl: Optional[Tuple[float, float, int]] = None
-            if len(rows_used) == 1:
-                ridx = rows_used[0]
-                lane = row_lane_idx[ridx]
-                y_lane = round((row_bottoms[ridx] + 2.54 + lane * 1.27) / 1.27) * 1.27
-                xs = []
-                for wx1, wx2, wy1, side, _r in pts:
-                    xd = _pick_x_drop(wx2, side, ridx, wy1, y_lane)
-                    cand_segs.append((wx1, wy1, xd, wy1))
-                    cand_segs.append((xd, wy1, xd, y_lane))
-                    xs.append(xd)
-                xs_u = sorted(set(xs))
-                if len(xs_u) >= 2:
-                    cand_segs.append((xs_u[0], y_lane, xs_u[-1], y_lane))
-                    cand_juncs = [(xm, y_lane) for xm in xs_u[1:-1]]
-                    cand_lbl = ((xs_u[0] + xs_u[-1]) / 2.0, y_lane, 0)
-                else:
-                    cand_lbl = (xs_u[0], y_lane, 0)
-                # Collision check before committing (also avoid placing label on any crossing wire!)
-                if any(_seg_collides(nn, *s) for s in cand_segs) or (cand_lbl and _pt_collides(nn, cand_lbl[0], cand_lbl[1], eps=0.35)):
-                    fallback_label_nets.add(nn)
-                    for wx1, wx2, wy1, _side, _r in pts:
-                        committed_segs.append((nn, min(wx1, wx2), wy1, max(wx1, wx2), wy1))
-                        committed_pts.append((nn, wx2, wy1))
-                    continue
-                row_lane_idx[ridx] += 1
-            else:
-                gx = round((bx0 + col_w - 3.81 - side_gutter_idx * 1.9) / 1.27) * 1.27
-                row_y_pts: List[float] = []
-                temp_lane_delta: Dict[int, int] = defaultdict(int)
-                for wx1, wx2, wy1, side, ridx in pts:
-                    lane = row_lane_idx[ridx] + temp_lane_delta[ridx]
-                    temp_lane_delta[ridx] += 1
-                    yl = round((row_bottoms[ridx] + 2.54 + lane * 1.27) / 1.27) * 1.27
-                    xd = _pick_x_drop(wx2, side, ridx, wy1, yl)
-                    cand_segs.append((wx1, wy1, xd, wy1))
-                    cand_segs.append((xd, wy1, xd, yl))
-                    cand_segs.append((xd, yl, gx, yl))
-                    row_y_pts.append(yl)
-                ys = sorted(set(row_y_pts))
-                if len(ys) >= 2:
-                    cand_segs.append((gx, ys[0], gx, ys[-1]))
-                    cand_juncs = [(gx, ym) for ym in ys[1:-1]]
-                    cand_lbl = (gx, (ys[0] + ys[-1]) / 2.0, 90)
-                else:
-                    cand_lbl = (gx, ys[0], 0)
-                if any(_seg_collides(nn, *s) for s in cand_segs) or (cand_lbl and _pt_collides(nn, cand_lbl[0], cand_lbl[1], eps=0.35)):
-                    fallback_label_nets.add(nn)
-                    for wx1, wx2, wy1, _side, _r in pts:
-                        committed_segs.append((nn, min(wx1, wx2), wy1, max(wx1, wx2), wy1))
-                        committed_pts.append((nn, wx2, wy1))
-                    continue
-                side_gutter_idx += 1
-                for r_k, d_v in temp_lane_delta.items():
-                    row_lane_idx[r_k] += d_v
-
-            # Commit collision-free local net
-            wired_local_nets += 1
-            for sx1, sy1, sx2, sy2 in cand_segs:
-                _wire(sx1, sy1, sx2, sy2)
-                committed_segs.append((nn, min(sx1, sx2), min(sy1, sy2), max(sx1, sx2), max(sy1, sy2)))
-                committed_pts.append((nn, sx1, sy1))
-                committed_pts.append((nn, sx2, sy2))
-            for jx, jy in cand_juncs:
-                body_elems.append(f'  (junction (at {jx:.2f} {jy:.2f}) (diameter 0.7) (color 0 0 0 0) (uuid "{_uid()}"))')
-            if cand_lbl:
-                body_elems.append(
-                    f'  (label "{_esc(nn)}" (at {cand_lbl[0]:.2f} {cand_lbl[1]:.2f} {cand_lbl[2]})'
-                    f' (effects (font (size 0.65 0.65)) (justify left bottom)) (uuid "{_uid()}"))'
-                )
-                committed_pts.append((nn, cand_lbl[0], cand_lbl[1]))
-
-        # Render power rails as global_label flags; cross-block & collision-avoided signals as stub + label
-        for nn, pts in block_net_pins.items():
-            if nn in local_wired_nets and nn not in fallback_label_nets:
+        body_elems: List[str] = []
+        wired_local_nets = 0
+        for bkey in block_order:
+            bcomps = _order_block_clustered(blocks.get(bkey, []), global_rails)
+            if not bcomps:
                 continue
-            for wx1, wx2, wy1, side, _ridx in pts:
-                just = "left" if side == "R" else "right"
-                ang = 0 if side == "R" else 180
-                _wire(wx1, wy1, wx2, wy1)
-                if nn in global_rails:
-                    shape = "input" if nn in ("GND", "PGND", "AGND", "PE_GND") else "bidirectional"
-                    body_elems.append(
-                        f'  (global_label "{_esc(nn)}" (shape {shape}) (at {wx2:.2f} {wy1:.2f} {ang})'
-                        f' (effects (font (size 0.72 0.72)) (justify {just})) (uuid "{_uid()}"))'
-                    )
+            ci = min(range(len(col_y)), key=lambda i: col_y[i])
+            bx0 = cols_x[ci]
+            by0 = col_y[ci]
+
+            # Pre-count how many cross-row local non-power nets exist to reserve unique vertical gutter width
+            comp_row_trial: List[Tuple[Dict[str, Any], float, float, int]] = []
+            block_net_refs_all: Dict[str, List[str]] = defaultdict(list)
+            for c in bcomps:
+                for nn in set(c["pins"].values()):
+                    if nn and nn not in global_rails:
+                        block_net_refs_all[nn].append(c["ref"])
+            est_gutters = sum(1 for nn, refs in block_net_refs_all.items() if 2 <= len(refs) <= 4)
+            gutter_reserve = min(38.0, max(10.0, est_gutters * 1.9 + 6.0))
+
+            # Pass 1: lay out components horizontally to find row membership
+            cur_x = bx0 + 18.0
+            row_h = 0.0
+            max_x = bx0 + col_w - 14.0 - gutter_reserve
+            row_idx = 0
+            row_lists: List[List[Tuple[Dict[str, Any], float, float]]] = [[]]
+            ref_to_row: Dict[str, int] = {}
+            for c in bcomps:
+                m = sym_meta[c["ref"]]
+                cw = (m["half_w"] + 13.0) * 2.0
+                ch = (m["half_h"] + 4.0) * 2.0
+                if cur_x + cw * 0.5 > max_x and cur_x > bx0 + 20.0:
+                    row_idx += 1
+                    row_lists.append([])
+                    cur_x = bx0 + 18.0
+                    row_h = 0.0
+                px = round((cur_x + cw * 0.5) / 1.27) * 1.27
+                row_lists[row_idx].append((c, px, ch))
+                ref_to_row[c["ref"]] = row_idx
+                cur_x += cw + 5.0
+                row_h = max(row_h, ch)
+
+            # Count exact unique horizontal lanes needed per row (NO modulo wrapping!)
+            row_lane_count: Dict[int, int] = defaultdict(int)
+            local_net_candidates = defaultdict(list)
+            for c in bcomps:
+                ridx = ref_to_row[c["ref"]]
+                for pnum, nn in c["pins"].items():
+                    if nn and nn not in global_rails:
+                        local_net_candidates[nn].append((c["ref"], ridx))
+            for nn, items in local_net_candidates.items():
+                if 2 <= len(items) <= 4:
+                    rows_u = sorted({it[1] for it in items})
+                    if len(rows_u) == 1:
+                        row_lane_count[rows_u[0]] += 1
+                    else:
+                        for _ref, r_i in items:
+                            row_lane_count[r_i] += 1
+
+            # Pass 2: assign exact vertical Y positions with non-overlapping 1.27 mm grid lanes per row
+            placed_positions: List[Tuple[Dict[str, Any], float, float, int]] = []
+            row_bottoms: Dict[int, float] = {}
+            cur_y = by0 + 14.0
+            for ridx, ritems in enumerate(row_lists):
+                rh = max((it[2] for it in ritems), default=12.0)
+                for c, px, _ch in ritems:
+                    py = round((cur_y + rh * 0.5) / 1.27) * 1.27
+                    placed_positions.append((c, px, py, ridx))
+                row_bottoms[ridx] = cur_y + rh
+                lane_gap = max(6.35, (row_lane_count.get(ridx, 0) + 1) * 1.27 + 2.54)
+                cur_y += rh + lane_gap
+
+            block_h = cur_y - by0 + 3.0
+            body_elems.append(
+                f'  (rectangle (start {bx0:.2f} {by0:.2f}) (end {bx0 + col_w:.2f} {by0 + block_h:.2f})'
+                f' (stroke (width 0.30) (type dash)) (fill (type none)) (uuid "{_uid()}"))'
+            )
+            body_elems.append(
+                f'  (text "{_esc(_BLOCK_TITLES.get(bkey, bkey))} ({len(bcomps)})"'
+                f' (at {bx0 + 3.0:.2f} {by0 + 5.0:.2f} 0)'
+                f' (effects (font (size 2.0 2.0) bold) (justify left)) (uuid "{_uid()}"))'
+            )
+
+            # Build endpoint map for same-block local non-power nets & emit explicit (no_connect ...) on NC/empty pins
+            block_net_pins: Dict[str, List[Tuple[float, float, float, str, int]]] = defaultdict(list)
+            for c, sx, sy, ridx in placed_positions:
+                m = sym_meta[c["ref"]]
+                sym_id = m["sym_name"]
+                body_elems.append(
+                    f'  (symbol (lib_id "{sym_id}") (at {sx:.2f} {sy:.2f} 0) (unit 1)'
+                    f' (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)'
+                    f' (uuid "{_uid()}")'
+                    f' (property "Reference" "{_esc(c["ref"])}" (at {sx:.2f} {sy - m["half_h"] - 2.0:.2f} 0) (effects (font (size 1.15 1.15) bold)))'
+                    f' (property "Value" "{_esc(c["value"])}" (at {sx:.2f} {sy + m["half_h"] + 2.0:.2f} 0) (effects (font (size 1.0 1.0))))'
+                    f' (property "Footprint" "{_esc(c["footprint"])}" (at {sx:.2f} {sy:.2f} 0) (effects (font (size 0.8 0.8)) (hide yes)))'
+                    f' (property "Datasheet" "" (at {sx:.2f} {sy:.2f} 0) (effects (font (size 0.8 0.8)) (hide yes)))'
+                    f' (instances (project "{_esc(out_sch.stem)}" (path "/{out_sch.stem}" (reference "{_esc(c["ref"])}") (unit 1))))'
+                    f' )'
+                )
+                for pnum, (lx, ly, side) in m["pins"].items():
+                    nname = c["pins"].get(pnum, "").strip()
+                    wx1 = sx + lx
+                    wy1 = sy - ly  # KiCad schematic +Y is DOWN, symbol local +Y is UP
+                    if not nname or nname.upper() == "NC":
+                        body_elems.append(f'  (no_connect (at {wx1:.2f} {wy1:.2f}) (uuid "{_uid()}"))')
+                        continue
+                    stub = 3.81 if side == "R" else -3.81
+                    wx2 = wx1 + stub
+                    block_net_pins[nname].append((wx1, wx2, wy1, side, ridx))
+
+            # Draw true orthogonal Manhattan wires for local non-power nets (2..4 pins in same block)
+            # Strict collision tracking prevents ANY label_multiple_wires / multiple_net_names short!
+            local_wired_nets = {
+                nn for nn, pts in block_net_pins.items()
+                if nn not in global_rails and 2 <= len(pts) <= 4
+            }
+            row_lane_idx: Dict[int, int] = defaultdict(int)
+            side_gutter_idx = 0
+            # Track every committed wire segment (net, x1, y1, x2, y2) and anchor point (net, x, y)
+            committed_segs: List[Tuple[str, float, float, float, float]] = []
+            committed_pts: List[Tuple[str, float, float]] = []
+            # Reserve every pin tip AND cross-block/power stub segment upfront
+            for _nn, _pts in block_net_pins.items():
+                for _wx1, _wx2, _wy1, _side, _ridx in _pts:
+                    committed_pts.append((_nn, _wx1, _wy1))
+                    if _nn not in local_wired_nets:
+                        committed_segs.append((_nn, min(_wx1, _wx2), _wy1, max(_wx1, _wx2), _wy1))
+                        committed_pts.append((_nn, _wx2, _wy1))
+
+            def _pt_collides(net: str, px: float, py: float, eps: float = 0.15) -> bool:
+                for onet, ox, oy in committed_pts:
+                    if onet != net and abs(ox - px) <= eps and abs(oy - py) <= eps:
+                        return True
+                for onet, bx1, by1, bx2, by2 in committed_segs:
+                    if onet != net and bx1 - eps <= px <= bx2 + eps and by1 - eps <= py <= by2 + eps:
+                        return True
+                return False
+
+            def _seg_collides(net: str, x1: float, y1: float, x2: float, y2: float) -> bool:
+                eps = 0.15
+                ax1, ax2 = min(x1, x2), max(x1, x2)
+                ay1, ay2 = min(y1, y2), max(y1, y2)
+                is_h = abs(ay1 - ay2) < 0.05
+                is_v = abs(ax1 - ax2) < 0.05
+                for onet, px, py in committed_pts:
+                    if onet == net:
+                        continue
+                    if ax1 - eps <= px <= ax2 + eps and ay1 - eps <= py <= ay2 + eps:
+                        return True
+                for onet, bx1, by1, bx2, by2 in committed_segs:
+                    if onet == net:
+                        continue
+                    oh = abs(by1 - by2) < 0.05
+                    ov = abs(bx1 - bx2) < 0.05
+                    # Collinear overlap
+                    if is_h and oh and abs(ay1 - by1) < eps and not (ax2 < bx1 - eps or ax1 > bx2 + eps):
+                        return True
+                    if is_v and ov and abs(ax1 - bx1) < eps and not (ay2 < by1 - eps or ay1 > by2 + eps):
+                        return True
+                    # T-touch (either segment's endpoint lies on the other segment)
+                    if is_h and ov:
+                        if (bx1 - eps <= ax1 <= bx1 + eps or bx1 - eps <= ax2 <= bx1 + eps) and (by1 - eps <= ay1 <= by2 + eps):
+                            return True
+                        if (ay1 - eps <= by1 <= ay1 + eps or ay1 - eps <= by2 <= ay1 + eps) and (ax1 - eps <= bx1 <= ax2 + eps):
+                            return True
+                    if is_v and oh:
+                        if (by1 - eps <= ay1 <= by1 + eps or by1 - eps <= ay2 <= by1 + eps) and (bx1 - eps <= ax1 <= bx2 + eps):
+                            return True
+                        if (ax1 - eps <= bx1 <= ax1 + eps or ax1 - eps <= bx2 <= ax1 + eps) and (ay1 - eps <= by1 <= ay2 + eps):
+                            return True
+                return False
+
+            reserved_pts: List[Tuple[float, float]] = [
+                (wx2, wy1)
+                for nn, pts in block_net_pins.items()
+                if nn not in local_wired_nets
+                for _wx1, wx2, wy1, _side, _ridx in pts
+            ]
+            used_drop_xs: Dict[int, set] = defaultdict(set)
+
+            def _pick_x_drop(base_x: float, side: str, ridx: int, wy1: float, y_lane: float) -> float:
+                sgn = 1.0 if side == "R" else -1.0
+                ymin, ymax = min(wy1, y_lane) - 0.1, max(wy1, y_lane) + 0.1
+                for k in range(1, 30):
+                    cand = round((base_x + sgn * k * 1.27) / 1.27) * 1.27
+                    if cand in used_drop_xs[ridx]:
+                        continue
+                    if any(abs(rx - cand) < 0.2 and ymin <= ry <= ymax for rx, ry in reserved_pts):
+                        continue
+                    used_drop_xs[ridx].add(cand)
+                    return cand
+                return round((base_x + sgn * 1.27) / 1.27) * 1.27
+
+            def _wire(x1: float, y1: float, x2: float, y2: float) -> None:
+                if abs(x1 - x2) < 1e-4 and abs(y1 - y2) < 1e-4:
+                    return
+                body_elems.append(
+                    f'  (wire (pts (xy {x1:.2f} {y1:.2f}) (xy {x2:.2f} {y2:.2f}))'
+                    f' (stroke (width 0.18) (type default)) (uuid "{_uid()}"))'
+                )
+
+            fallback_label_nets: set = set()
+            for nn in sorted(local_wired_nets):
+                pts = block_net_pins[nn]
+                rows_used = sorted({p[4] for p in pts})
+                cand_segs: List[Tuple[float, float, float, float]] = []
+                cand_juncs: List[Tuple[float, float]] = []
+                cand_lbl: Optional[Tuple[float, float, int]] = None
+                if len(rows_used) == 1:
+                    ridx = rows_used[0]
+                    lane = row_lane_idx[ridx]
+                    y_lane = round((row_bottoms[ridx] + 2.54 + lane * 1.27) / 1.27) * 1.27
+                    xs = []
+                    for wx1, wx2, wy1, side, _r in pts:
+                        xd = _pick_x_drop(wx2, side, ridx, wy1, y_lane)
+                        cand_segs.append((wx1, wy1, xd, wy1))
+                        cand_segs.append((xd, wy1, xd, y_lane))
+                        xs.append(xd)
+                    xs_u = sorted(set(xs))
+                    if len(xs_u) >= 2:
+                        cand_segs.append((xs_u[0], y_lane, xs_u[-1], y_lane))
+                        cand_juncs = [(xm, y_lane) for xm in xs_u[1:-1]]
+                        cand_lbl = ((xs_u[0] + xs_u[-1]) / 2.0, y_lane, 0)
+                    else:
+                        cand_lbl = (xs_u[0], y_lane, 0)
+                    # Collision check before committing (also avoid placing label on any crossing wire!)
+                    if any(_seg_collides(nn, *s) for s in cand_segs) or (cand_lbl and _pt_collides(nn, cand_lbl[0], cand_lbl[1], eps=0.35)):
+                        fallback_label_nets.add(nn)
+                        for wx1, wx2, wy1, _side, _r in pts:
+                            committed_segs.append((nn, min(wx1, wx2), wy1, max(wx1, wx2), wy1))
+                            committed_pts.append((nn, wx2, wy1))
+                        continue
+                    row_lane_idx[ridx] += 1
                 else:
+                    gx = round((bx0 + col_w - 3.81 - side_gutter_idx * 1.9) / 1.27) * 1.27
+                    row_y_pts: List[float] = []
+                    temp_lane_delta: Dict[int, int] = defaultdict(int)
+                    for wx1, wx2, wy1, side, ridx in pts:
+                        lane = row_lane_idx[ridx] + temp_lane_delta[ridx]
+                        temp_lane_delta[ridx] += 1
+                        yl = round((row_bottoms[ridx] + 2.54 + lane * 1.27) / 1.27) * 1.27
+                        xd = _pick_x_drop(wx2, side, ridx, wy1, yl)
+                        cand_segs.append((wx1, wy1, xd, wy1))
+                        cand_segs.append((xd, wy1, xd, yl))
+                        cand_segs.append((xd, yl, gx, yl))
+                        row_y_pts.append(yl)
+                    ys = sorted(set(row_y_pts))
+                    if len(ys) >= 2:
+                        cand_segs.append((gx, ys[0], gx, ys[-1]))
+                        cand_juncs = [(gx, ym) for ym in ys[1:-1]]
+                        cand_lbl = (gx, (ys[0] + ys[-1]) / 2.0, 90)
+                    else:
+                        cand_lbl = (gx, ys[0], 0)
+                    if any(_seg_collides(nn, *s) for s in cand_segs) or (cand_lbl and _pt_collides(nn, cand_lbl[0], cand_lbl[1], eps=0.35)):
+                        fallback_label_nets.add(nn)
+                        for wx1, wx2, wy1, _side, _r in pts:
+                            committed_segs.append((nn, min(wx1, wx2), wy1, max(wx1, wx2), wy1))
+                            committed_pts.append((nn, wx2, wy1))
+                        continue
+                    side_gutter_idx += 1
+                    for r_k, d_v in temp_lane_delta.items():
+                        row_lane_idx[r_k] += d_v
+
+                # Commit collision-free local net
+                wired_local_nets += 1
+                for sx1, sy1, sx2, sy2 in cand_segs:
+                    _wire(sx1, sy1, sx2, sy2)
+                    committed_segs.append((nn, min(sx1, sx2), min(sy1, sy2), max(sx1, sx2), max(sy1, sy2)))
+                    committed_pts.append((nn, sx1, sy1))
+                    committed_pts.append((nn, sx2, sy2))
+                for jx, jy in cand_juncs:
+                    body_elems.append(f'  (junction (at {jx:.2f} {jy:.2f}) (diameter 0.7) (color 0 0 0 0) (uuid "{_uid()}"))')
+                if cand_lbl:
                     body_elems.append(
-                        f'  (label "{_esc(nn)}" (at {wx2:.2f} {wy1:.2f} {ang})'
-                        f' (effects (font (size 0.76 0.76)) (justify {just} bottom)) (uuid "{_uid()}"))'
+                        f'  (label "{_esc(nn)}" (at {cand_lbl[0]:.2f} {cand_lbl[1]:.2f} {cand_lbl[2]})'
+                        f' (effects (font (size 0.65 0.65)) (justify left bottom)) (uuid "{_uid()}"))'
                     )
+                    committed_pts.append((nn, cand_lbl[0], cand_lbl[1]))
 
-        col_y[ci] = by0 + block_h + 10.0
+            # Render power rails as global_label flags; cross-block & collision-avoided signals as stub + label
+            for nn, pts in block_net_pins.items():
+                if nn in local_wired_nets and nn not in fallback_label_nets:
+                    continue
+                for wx1, wx2, wy1, side, _ridx in pts:
+                    just = "left" if side == "R" else "right"
+                    ang = 0 if side == "R" else 180
+                    _wire(wx1, wy1, wx2, wy1)
+                    if nn in global_rails:
+                        shape = "input" if nn in ("GND", "PGND", "AGND", "PE_GND") else "bidirectional"
+                        body_elems.append(
+                            f'  (global_label "{_esc(nn)}" (shape {shape}) (at {wx2:.2f} {wy1:.2f} {ang})'
+                            f' (effects (font (size 0.72 0.72)) (justify {just})) (uuid "{_uid()}"))'
+                        )
+                    else:
+                        body_elems.append(
+                            f'  (label "{_esc(nn)}" (at {wx2:.2f} {wy1:.2f} {ang})'
+                            f' (effects (font (size 0.76 0.76)) (justify {just} bottom)) (uuid "{_uid()}"))'
+                        )
 
-    # Emit PWR_FLAG strip for every power rail without an explicit power_out source
-    if pwr_flags_needed:
-        ci = min(range(len(col_y)), key=lambda i: col_y[i])
-        bx0 = cols_x[ci]
-        by0 = col_y[ci]
-        f_cols = max(1, min(6, len(pwr_flags_needed)))
-        f_rows = math.ceil(len(pwr_flags_needed) / f_cols)
-        block_h = 14.0 + f_rows * 10.16
-        body_elems.append(
-            f'  (rectangle (start {bx0:.2f} {by0:.2f}) (end {bx0 + col_w:.2f} {by0 + block_h:.2f})'
-            f' (stroke (width 0.30) (type dash)) (fill (type none)) (uuid "{_uid()}"))'
-        )
-        body_elems.append(
-            f'  (text "16. POWER FLAGS (ERC-DRIVEN RAILS)"'
-            f' (at {bx0 + 3.0:.2f} {by0 + 5.0:.2f} 0)'
-            f' (effects (font (size 2.0 2.0) bold) (justify left)) (uuid "{_uid()}"))'
-        )
-        step_x = (col_w - 20.0) / max(1, f_cols)
-        for idx, rname in enumerate(pwr_flags_needed):
-            r_i = idx // f_cols
-            c_i = idx % f_cols
-            fx = round((bx0 + 18.0 + c_i * step_x) / 1.27) * 1.27
-            fy = round((by0 + 12.7 + r_i * 10.16) / 1.27) * 1.27
-            fref = f"#FLG{idx + 1:02d}"
+            col_y[ci] = by0 + block_h + 10.0
+
+        # Emit PWR_FLAG strip for every power rail without an explicit power_out source
+        if pwr_flags_needed:
+            ci = min(range(len(col_y)), key=lambda i: col_y[i])
+            bx0 = cols_x[ci]
+            by0 = col_y[ci]
+            f_cols = max(1, min(6, len(pwr_flags_needed)))
+            f_rows = math.ceil(len(pwr_flags_needed) / f_cols)
+            block_h = 14.0 + f_rows * 10.16
             body_elems.append(
-                f'  (symbol (lib_id "power:PWR_FLAG") (at {fx:.2f} {fy:.2f} 0) (unit 1)'
-                f' (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)'
-                f' (uuid "{_uid()}")'
-                f' (property "Reference" "{fref}" (at {fx:.2f} {fy - 2.0:.2f} 0) (effects (font (size 0.8 0.8)) (hide yes)))'
-                f' (property "Value" "PWR_FLAG" (at {fx:.2f} {fy - 3.6:.2f} 0) (effects (font (size 0.7 0.7))))'
-                f' (instances (project "{_esc(out_sch.stem)}" (path "/{out_sch.stem}" (reference "{fref}") (unit 1))))'
-                f' )'
+                f'  (rectangle (start {bx0:.2f} {by0:.2f}) (end {bx0 + col_w:.2f} {by0 + block_h:.2f})'
+                f' (stroke (width 0.30) (type dash)) (fill (type none)) (uuid "{_uid()}"))'
             )
-            shape = "input" if rname in ("GND", "PGND", "AGND", "PE_GND") else "bidirectional"
             body_elems.append(
-                f'  (global_label "{_esc(rname)}" (shape {shape}) (at {fx:.2f} {fy:.2f} 180)'
-                f' (effects (font (size 0.72 0.72)) (justify right)) (uuid "{_uid()}"))'
+                f'  (text "16. POWER FLAGS (ERC-DRIVEN RAILS)"'
+                f' (at {bx0 + 3.0:.2f} {by0 + 5.0:.2f} 0)'
+                f' (effects (font (size 2.0 2.0) bold) (justify left)) (uuid "{_uid()}"))'
             )
-        col_y[ci] = by0 + block_h + 10.0
+            step_x = (col_w - 20.0) / max(1, f_cols)
+            for idx, rname in enumerate(pwr_flags_needed):
+                r_i = idx // f_cols
+                c_i = idx % f_cols
+                fx = round((bx0 + 18.0 + c_i * step_x) / 1.27) * 1.27
+                fy = round((by0 + 12.7 + r_i * 10.16) / 1.27) * 1.27
+                fref = f"#FLG{idx + 1:02d}"
+                body_elems.append(
+                    f'  (symbol (lib_id "power:PWR_FLAG") (at {fx:.2f} {fy:.2f} 0) (unit 1)'
+                    f' (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)'
+                    f' (uuid "{_uid()}")'
+                    f' (property "Reference" "{fref}" (at {fx:.2f} {fy - 2.0:.2f} 0) (effects (font (size 0.8 0.8)) (hide yes)))'
+                    f' (property "Value" "PWR_FLAG" (at {fx:.2f} {fy - 3.6:.2f} 0) (effects (font (size 0.7 0.7))))'
+                    f' (instances (project "{_esc(out_sch.stem)}" (path "/{out_sch.stem}" (reference "{fref}") (unit 1))))'
+                    f' )'
+                )
+                shape = "input" if rname in ("GND", "PGND", "AGND", "PE_GND") else "bidirectional"
+                body_elems.append(
+                    f'  (global_label "{_esc(rname)}" (shape {shape}) (at {fx:.2f} {fy:.2f} 180)'
+                    f' (effects (font (size 0.72 0.72)) (justify right)) (uuid "{_uid()}"))'
+                )
+            col_y[ci] = by0 + block_h + 10.0
+
+        if max(col_y) <= ph - 46.0 or _s_idx == len(_sheet_specs) - 1:
+            break
 
     sch_title = title or pcb_path.stem
     doc = [

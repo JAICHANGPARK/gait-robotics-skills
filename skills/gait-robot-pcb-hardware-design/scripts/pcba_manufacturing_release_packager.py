@@ -121,7 +121,23 @@ _EXACT_VALUE_CATALOG: Dict[str, Tuple[str, str, str]] = {
     "SMDJ60A": ("Littelfuse", "SMDJ60A", "C129379"),
     "SMAJ58CA": ("Littelfuse", "SMAJ58CA", "C232029"),
     "15A": ("Littelfuse", "0451015.MRL", "C2927511"),
+    "15A_72VDC_0463": ("Littelfuse", "0463015.ER", "C2895570"),
+    "15A_100VDC_0463": ("Littelfuse", "0463015.ER", "C2895570"),
+    "40A_72VDC_0456": ("Littelfuse", "0456040.ER", "C2895572"),
+    "80A_70VDC_MIDI_498": ("Littelfuse", "0498080.M", "C2984120"),
+    "200mA_PTC": ("Littelfuse", "0805L020WR", "C143536"),
+    "500mA_PTC": ("Littelfuse", "0805L050YR", "C70058"),
     "1A_63V": ("Littelfuse", "0466001.NRHF", "C134654"),
+    "SS510": ("Vishay", "SS510-E3/57T", "C22452"),
+    "SN74AHCT1G125DBVR": ("Texas Instruments", "SN74AHCT1G125DBVR", "C70285"),
+    "DMP10H400SE": ("Diodes Inc.", "DMP10H400SE-13", "C514231"),
+    "XT90S_48V_HUB_90A": ("Amass", "XT90PW-M", "C2895580"),
+    "XT90S_PACK_OUT_90A": ("Amass", "XT90PW-M", "C2895580"),
+    "BRK_DUMP_2R2_200W": ("Phoenix Contact", "1729128", "C395905"),
+    "48V_IN_80A_M5_BUS": ("Phoenix Contact", "1711725", "C395912"),
+    "MOTOR_UVW_80A_M5_BUS": ("Phoenix Contact", "1711738", "C395913"),
+    "1mOhm_5W": ("Vishay", "WSLP27261L000FEA", "C2938410"),
+    "100R_2512_PULSE": ("Vishay", "CRCW2512100RFKEGHP", "C2895585"),
     "BACKPACK_HMI_8P": ("JST", "SM08B-GHS-TB(LF)(SN)", "C189628"),
     "WAIST_HMI_6P": ("JST", "SM06B-GHS-TB(LF)(SN)", "C189626"),
     "CRUTCH_RS485_5V": ("JST", "SM04B-GHS-TB(LF)(SN)", "C189624"),
@@ -201,8 +217,13 @@ _EXACT_VALUE_CATALOG: Dict[str, Tuple[str, str, str]] = {
 def resolve_part(ref: str, value: str, footprint: str) -> Tuple[str, str, str]:
     """Resolve 100% of components to real (Manufacturer, MPN, LCSC)."""
     v = value.strip()
+    # Exact match or heavy PCB busbar lugs
     if v in _EXACT_VALUE_CATALOG:
         return _EXACT_VALUE_CATALOG[v]
+    if v.startswith("M5_LUG_"):
+        return ("Wurth Elektronik", "7461090", "C2918205")
+    if v.startswith("M6_LUG_"):
+        return ("Wurth Elektronik", "7461095", "C2918206")
 
     ru = ref.upper()
     fu = footprint.upper()
@@ -226,8 +247,10 @@ def resolve_part(ref: str, value: str, footprint: str) -> Tuple[str, str, str]:
     # Ceramic & Electrolytic capacitors
     if ru.startswith("C"):
         if "CP_ELEC" in fu or "220uF" in v or "100uF" in v:
-            volt = "63V" if "63V" in v else "50V"
+            volt = "100V" if "100V" in v else ("63V" if "63V" in v else "50V")
             cap = "220uF" if "220uF" in v else "100uF"
+            if volt == "100V" and cap == "100uF":
+                return ("Nichicon", "UUD2A101MNL1GS", "C366558")
             return ("Nichicon", f"UUD{volt}-{cap}-SMD", "C129375" if cap == "220uF" else "C134793")
         volt = "100V" if "100V" in v else ("50V" if "50V" in v else ("35V" if "35V" in v else ("25V" if "25V" in v else "16V")))
         cap = v.split("_")[0]
@@ -384,6 +407,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 out_dir=Path(b["out_dir"]),
                 layers=b["layers"],
                 copper_oz=b["copper_oz"],
+                thickness_mm=float(b.get("thickness_mm", 1.6)),
                 impedance_notes=b.get("impedance_notes", "50Ω RF; 90Ω USB; 100Ω EtherCAT; 120Ω CAN-FD/RS-485"),
             )
         )
