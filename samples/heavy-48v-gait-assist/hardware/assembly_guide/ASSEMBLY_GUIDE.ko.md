@@ -20,8 +20,22 @@
    - `TS-106` `50 mm` 심부 IP54 베이에 `Hub 8L (176×110 mm, 3 oz)`, `BMS 4L (176×100 mm, 3 oz)`, `80 A / 70 V DC MIDI 498` 퓨즈 홀더 장착 (`M5 = 3.2 Nm`, `M6 = 5.5 Nm`).
    - `TS-107` `2.2 Ω / 200 W` 회생제동 알루미늄 방열판(`35×190×190 mm`) 장착 (`W5` `10 AWG`).
 5. **`15S4P 32700` 배터리 최종 체결 및 전원 투입 체크:**
-   - `E-Stop` 누름 상태에서 `TS-105` (`160×240×290 mm`, `11.14 L / 11.25 kg`) 팩 안착 → **`XT90S`** 체결 → `DMP10H400SE -100 V` 프리차지 상승·`TMP117` 피부온도(`39.5/41.0°C`) 확인 후 해제.
+   - `E-Stop` 누름 상태에서 `TS-105` (`160×240×290 mm`, `11.14 L`) 팩 안착 → **`XT90S`** 체결 → `DMP10H400SE -100 V` 프리차지 상승·`TMP117` 피부온도(`39.5/41.0°C`) 확인 후 해제.
+   - **DIY 셀 단위 조립 및 기성품(COTS) 연동 상세 가이드 · 셀 스펙 · 단가(USD/KRW):** [`../battery_pack/BATTERY_SPEC_COST_AND_ASSEMBLY_GUIDE.ko.md`](../battery_pack/BATTERY_SPEC_COST_AND_ASSEMBLY_GUIDE.ko.md) · [`../battery_pack/TitanStride_H48_Battery_Assembly_and_Wiring_Guide.png`](../battery_pack/TitanStride_H48_Battery_Assembly_and_Wiring_Guide.png) · [`../battery_pack/battery_pack_spec_and_pricing.json`](../battery_pack/battery_pack_spec_and_pricing.json)
 
-## 2. BOM 커버리지 (`39/39` 파트 100% 반영)
+## 2. 하드웨어 프레임 접지 · 정전기(ESD) 방지 · 구리 버스바 (`Rev 2.1`)
+
+- **PCB 1점 섀시 접지 (`H4 = CHASSIS_PE`, `H1–H3` 절연):** 3개 보드 모두 **`H4` 장착 홀에만 M3 톱니 스타와셔 + 링러그로 `Al 7075-T6` 프레임에 체결**하고, 나머지 `H1–H3` 홀은 **나일론 절연 스탠드오프**를 사용하여 `30–80 A` 모터 귀환전류가 알루미늄 프레임을 타지 않도록 차단합니다.
+- **정전기 방전(ESD) 블리드 네트워크 (`IEC 61000-4-2 ±8 kV 접촉 / ±15 kV 기중`):** 전 보드 `H4 (CHASSIS_PE) ↔ GND` 사이에 **`R_PE_BLEED (1 MΩ 1206 HV)` || `C_PE_YCAP (1 nF / 2 kV 1206)` || `D_PE_TVS (SMBJ58CA)`** 를 내장했습니다.
+- **아노다이징 관절 본딩 스트랩:** 표면 절연 산화피막(아노다이징)으로 인한 프레임 단절을 막기 위해 고관절·무릎·발목 관절 양단에 **`4 mm²` 주석도금 구리 편조선** 본딩 스트랩을 연결하고, 조립 후 **프레임 전 구간 연속 저항 `≤ 0.1 Ω`** 을 멀티미터로 확인합니다.
+- **선택형 구리 버스바 (`B.Mask` 오픈 창):** `BMS 4L` 하면 `5`개 창(`CELL_48V`, `SHUNT_P`, `V48_OUT`, `FET_MID`, `GND`) 및 `Hub 8L` 하면 `2`개 창(`V48_RAW`, `GND`)에 주석도금 `C11000` 구리 바(`2.0 × 6.0 mm`)를 추가 납땜하면 **`100 A+` 연속**까지 확장됩니다. (의료 EMC 마진 추가 시 `BMS 6L` 옵션 가능)
+- **먼지·철가루·습기 쇼트 방지 4단계 후처리 (`IPC-CC-830C`):**
+  1. **컨포멀 코팅 (`25–75 µm`, UV 형광 블랙라이트 전수검사):** `Joint 6L`/`BMS 4L`은 **실리콘(SR, `HumiSeal 1C49/1C55`, `-55~+200°C`)**, `Hub 8L`은 **실리콘(SR) 또는 우레탄(UR, `HumiSeal 1A33`, 소독액 내화학성)** — 시제품 수리 빈번 시 아크릴(`AR 1B73`) 선택 가능.
+  2. **코팅 제외(마스킹 Keep-out):** `XT90PW-M`/`XT60`/`JST-GH`/`RJ45`/`USB-C`/`microSD`/`SWD 10P`/`BOOT0` 접점, 택트 스위치(`PWR`/`MODE`/`ARM`), `TMP117` 감지부, `H4 (CHASSIS_PE)` 접지 패드, `M5/M6` 러그 볼트 체결면(체결 후 오버코팅), `B.Mask` 구리 버스바 창(버스바 납땜 후 선택적 실리콘 포팅/절연 마감).
+  3. **2중 물리 절연 & 비아 텐팅:** 모든 `Ø0.35 mm` 스티칭 비아 **`IPC-4761 Type VII` 양면 텐팅/VIPPO** 지정, `BMS 4L`/`Hub 8L` 하면 ↔ 배터리/알루미늄 프레임 사이 **`0.5 mm UL 94 V-0` 폴리카보네이트(`Formex GK-17` / `Nomex`)** 절연 시트 삽입(`EL-INS-GK17`), `BMS` 하면 버스바 **선택적 실리콘 포팅**, `M5/M6` 러그·`80 A MIDI` 퓨즈 **`UL 94 V-0` 실리콘 절연부트** 장착(`EL-BOOT-SIL`), **`Joint 6L` QDD 내부 기어-PCB 격벽 + 샤프트 오일실(`EL-SEAL-QDD`)** 로 철분·그리스 물리 차단.
+  4. **기구 밀폐 & 전기적 다단 차단:** `TS-107` `200 W` 방열판 외부 분리 + `IP54` `EPDM` 가스켓/방진 글랜드 유지; `BQ76952` `<100 µs` HW SCD → `80 A MIDI` → `40 A × 2` 관절 퓨즈 → `15 A` 허브/충전 퓨즈 → 신호 포트 PTC 폴리퓨즈 연쇄 보호.
+
+## 3. BOM 커버리지 (`45/45` 파트 100% 반영, Rev 2.2 CNC 트러스)
 - 보장구/안전 가드: `TS-110/110B/110C`, `TS-204`, `TS-205`, `TS-302/302B/302C`, `TS-402/402B/402C`, `TS-503`
-- 구조/구동/전장: `TS-101..109`, `TS-201/203`, `TS-301/401/501/502`, `PCB-TS-HUB/JNT/BMS`, `EL-MIDI-80A`, `EL-XT90S`, `FST-*`
+- 구조/구동/전장: `TS-101..109` (`TS-104C` 스파인 크로스브레이스 포함), `TS-201/203`, `TS-301/401/501/502`, `PCB-TS-HUB/JNT/BMS`, `EL-MIDI-80A`, `EL-XT90S`, `FST-*`
+- 방진·쇼트 방지 후처리: `EL-INS-GK17`, `EL-BOOT-SIL`, `EL-COAT-SR`, `EL-COAT-UR`, `EL-SEAL-QDD`

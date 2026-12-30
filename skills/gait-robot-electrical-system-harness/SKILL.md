@@ -77,6 +77,7 @@ All scripts use **Python 3 standard library only**.
 
 ## 5. Hard Electrical-System Safety & Integration Checklist
 
+- [ ] **COTS vs DIY Battery Spec, Pricing & Dual-Path Assembly Guide:** Document exact cell datasheet specs (`32700 6 Ah` / `EVE 33140 15 Ah` / `A123` / `P45B`), real USD/KRW unit prices, itemized DIY build steps (`OCV/IR` matching, **`Cu-Ni` sandwich busbar** for `≥ 50 A`, sequential `B0..B15` tap check, `80 A MIDI` at `B15+`), AND COTS drop-in guide (**dual-BMS bypass**, spacer shims, and **`15S (56.4 V)` vs `16S (59.5 V)` regen chopper calibration**).
 - [ ] **Battery Pack & Main Fuse (`IEC 62133-2`):** Certified cell/pack BMS with cell-level OV/UV/OC/OT cutoff and main fuse sized below trunk wire ampacity.
 - [ ] **AC Charger Motion Interlock:** Hardware interlock disables actuator power whenever plugged into AC mains (unless formally certified `2×MOPP` on-body operation).
 - [ ] **Dual-Channel NC E-Stop → Hardware STO:** Both patient/frame E-Stop and therapist pendant open the STO loop independently of software/ROS 2.

@@ -1,0 +1,173 @@
+{
+  "schema": "gait_robot_real_cad_kicad_assembly_v2",
+  "coordinate_system": "REP-103 (meters, Z-up)",
+  "fps": 24,
+  "total_frames": 312,
+  "duration_s": 13.0,
+  "stages": [
+    {
+      "stage": 1,
+      "name": "CNC Spine, Lumbar Shell & Skin Probes",
+      "start": 1,
+      "end": 28
+    },
+    {
+      "stage": 2,
+      "name": "HIWIN HGR15R Rails & 16x M4 Bolts",
+      "start": 29,
+      "end": 58
+    },
+    {
+      "stage": 3,
+      "name": "Carriages, Width Arms, C-Arches & Nuts",
+      "start": 59,
+      "end": 88
+    },
+    {
+      "stage": 4,
+      "name": "Hip Flanges, AP Sliders & 12x M6 Bolts",
+      "start": 89,
+      "end": 116
+    },
+    {
+      "stage": 5,
+      "name": "QDD Actuator Core, Stator, Gears & CRB",
+      "start": 117,
+      "end": 148
+    },
+    {
+      "stage": 6,
+      "name": "Output Flange, Real JointRing-6L & Shroud",
+      "start": 149,
+      "end": 174
+    },
+    {
+      "stage": 7,
+      "name": "Thermal Barrier, 15S4P Battery & Standoffs",
+      "start": 175,
+      "end": 204
+    },
+    {
+      "stage": 8,
+      "name": "Real KiCad PelvicHub-8L & BMS-Charger-4L",
+      "start": 205,
+      "end": 236
+    },
+    {
+      "stage": 9,
+      "name": "Handles, BWS D-Rings, Duct, Vents & E-Stop",
+      "start": 237,
+      "end": 262
+    },
+    {
+      "stage": 10,
+      "name": "EPDM O-Ring, Sculpted Shell & M3 Bolts",
+      "start": 263,
+      "end": 288
+    }
+  ],
+  "fastener_kinematics": {
+    "m3_pcb": {
+      "axis_dir": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "approach_m": 0.046,
+      "engage_m": 0.0045,
+      "pitch_m": 0.0005,
+      "turns": 5.0,
+      "approach_frac": 0.42,
+      "rotation_mode": "QUATERNION"
+    },
+    "m4_rail": {
+      "axis_dir": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "approach_m": 0.046,
+      "engage_m": 0.0045,
+      "pitch_m": 0.0007,
+      "turns": 5.0,
+      "approach_frac": 0.42,
+      "rotation_mode": "QUATERNION"
+    },
+    "m6_structural": {
+      "axis_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "approach_m": 0.046,
+      "engage_m": 0.005,
+      "pitch_m": 0.001,
+      "turns": 5.0,
+      "approach_frac": 0.42,
+      "rotation_mode": "QUATERNION"
+    }
+  },
+  "real_kicad_pcbs": {
+    "pelvic_hub_8l": {
+      "file": "gait_exo_pelvic_hub_8l.kicad_pcb",
+      "outline": {
+        "shape": "rounded_rect",
+        "center_mm": [
+          68.0,
+          48.0
+        ],
+        "width_mm": 136.0,
+        "height_mm": 96.0,
+        "corner_r_mm": 3.0
+      },
+      "footprints": 246,
+      "traces_fcu": 1908,
+      "vias": 371,
+      "mounting_holes": 4
+    },
+    "joint_ring_6l": {
+      "file": "gait_exo_joint_ring_6l.kicad_pcb",
+      "outline": {
+        "shape": "annulus",
+        "center_mm": [
+          47.0,
+          47.0
+        ],
+        "r_inner_mm": 13.0,
+        "r_outer_mm": 47.0,
+        "width_mm": 94.0,
+        "height_mm": 94.0
+      },
+      "footprints": 148,
+      "traces_fcu": 1121,
+      "vias": 264,
+      "mounting_holes": 4
+    },
+    "bms_charger_4l": {
+      "file": "gait_exo_bms_charger_4l.kicad_pcb",
+      "outline": {
+        "shape": "rounded_rect",
+        "center_mm": [
+          62.0,
+          38.0
+        ],
+        "width_mm": 124.0,
+        "height_mm": 76.0,
+        "corner_r_mm": 3.0
+      },
+      "footprints": 158,
+      "traces_fcu": 949,
+      "vias": 360,
+      "mounting_holes": 4
+    }
+  },
+  "totals": {
+    "real_pcb_count": 3,
+    "real_pcb_footprints": 552,
+    "real_pcb_traces_fcu": 3978,
+    "real_pcb_vias": 995
+  },
+  "real_brep_solids": 221,
+  "animated_bolts_with_2phase_helical_spin": 52,
+  "animated_nuts_with_2phase_helical_spin": 4
+}

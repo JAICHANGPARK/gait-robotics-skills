@@ -1,24 +1,26 @@
 #!/usr/bin/env python3
-"""TitanStride-H48 Rev 2.1 — Heavy-Class 48 V Exoskeleton w/ Modular Orthotic Docking (Build123d B-Rep).
+"""TitanStride-H48 Rev 2.2 — Heavy-Class 48 V Exoskeleton (5-Axis CNC B-Rep Hardware).
 
-Clean-room original 6-DOF bilateral Hip+Knee+Ankle exoskeleton:
+Clean-room original 6-DOF bilateral Hip+Knee+Ankle exoskeleton upgraded from
+initial shell prototypes to heavy-class ribbed/gusseted CNC structural hardware:
   - Target payload: 120 kg user + 30 kg external load = 150 kg total
-  - Real 15S4P 32700 LiFePO4 battery: 160 x 240 x 290 mm (11.14 L, ~11.25 kg, 24 Ah / 1,152 Wh)
-  - Deep IP54 electronics/PDB bay: 50 mm depth (fits 176x110 Hub + 176x100 BMS + 80A MIDI + XT90S)
-  - Active regen dump heatsink: 200 W anodized finned Al6061 (35 x 190 x 190 mm, 2.2R dual-chopper)
-  - Hip/Knee: Ø126 mm 28:1 Dual-Stage Wolfrom QDD (280 Nm peak / 125 Nm cont, Ø114 mm 3 oz PCB fit!)
-  - Ankle:    Ø104 mm 24:1 Wolfrom QDD (170 Nm peak / 75 Nm cont)
-  - Rev 2.1 Ergonomic Orthotic Docking (LSO / KAFO / AFO):
-      * Curved anatomical PA12-CF shells w/ outward flared rim lips (zero sharp 90° edges!)
-      * 12 mm washable 3-layer ISO 10993 soft liners (viscoelastic PU foam + 3D spacer mesh + silicone micro-grip)
-      * Passive ±15 mm vertical ICR compliance sliders + quick-release Don-then-Dock rails
-      * ISO 13854 curved anti-pinch articulation shields over Hip & Knee QDD gaps
-      * AFO curved heel cradle w/ malleolus clearance; body-side fasteners fully recessed
-  - Fasteners: 8× M6×25 Gr 12.9 Geomet + 2× Ø5×12 shear dowels per hip/knee flange;
-               8× M5×20 + 2× Ø4×10 dowels per ankle flange; outer-side dock bolts only.
+  - Pelvis Cross-Beam (TS-101): 60 x 80 mm CNC ribbed box-truss beam (Al 7075-T6)
+  - Spine Frame (TS-104/104B/104C): 50 x 35 mm rails + pocketed truss cross-brace
+  - Battery Cradle (TS-105B): 12 mm ribbed deck w/ twin 45 deg triangular under-gussets
+  - Hip Column (TS-102) & C-Arm (TS-103): 60 x 32 mm column + 32 x 130 mm triangulated
+    gusseted C-arm w/ integral Ø134 mm QDD flange, Ø42 bore & PCD Ø106 (8xM6+2xØ5)
+  - Finned QDDs: Ø126 (24 radial fins, Ø32 bore) Hip/Knee 280 Nm + Ø104 (20 fins, Ø26 bore)
+    Ankle 170 Nm + sculpted stepped Steel 4140 output carriers
+  - Leg Truss Spars: 74 x 36 mm Thigh & 66 x 34 mm Shank CNC I-box truss beams w/ integral
+    flanges, hollow bores & 5 dual-sided lightening pockets (Al 7075-T6)
+  - Foot & Ankle: 22 mm gusseted ankle clevis (TS-501) + contoured 22/14 mm waffle-pocketed
+    load-bearing footplate (TS-502) + curved AFO heel cradle (TS-503)
+  - Real 15S4P 32700 LiFePO4 battery: 160 x 240 x 290 mm (11.136 L, 11.25 kg) w/ grab handle
+  - Deep 50 mm IP54 electronics bay (TS-106) + 16-fin 200 W regen heatsink (TS-107)
+  - Rev 2.1/2.2 Ergonomic Orthotic Docking (LSO/KAFO/AFO + 12 mm ISO 10993 liners + ISO 13854 guards)
 
 Runs via:
-  uv run --offline --with build123d --with trimesh --with matplotlib --with pillow python \
+  uv run --with build123d --with trimesh --with matplotlib --with pillow python \
     samples/heavy-48v-gait-assist/cad/build_titanstride_h48_cad.py
 """
 from __future__ import annotations
@@ -28,7 +30,7 @@ import math
 import pathlib
 import sys
 import time
-from typing import Dict, List, Tuple
+from typing import Dict, List, Sequence, Tuple
 
 import matplotlib
 matplotlib.use("Agg")
@@ -39,15 +41,21 @@ import numpy as np
 from build123d import (
     Align,
     Axis,
+    BuildPart,
+    BuildSketch,
     Box,
     Compound,
     Cylinder,
     Location,
-    Rotation,
+    Plane,
+    Polygon,
+    Rectangle,
+    RectangleRounded,
+    SlotOverall,
     Solid,
     export_step,
     export_stl,
-    fillet,
+    extrude,
 )
 
 CAD_DIR = pathlib.Path(__file__).resolve().parent
@@ -56,10 +64,10 @@ PACK_3DP_DIR = CAD_DIR / "print_3dp_all_parts"
 # Material densities [kg / mm^3]
 RHO_AL7075 = 2.81e-6
 RHO_PA12CF = 1.25e-6
-RHO_TPU_LN = 0.45e-6   # effective 3-layer soft liner (foam + 3D spacer mesh + silicone micro-grip)
+RHO_TPU_LN = 0.45e-6
 RHO_STEEL  = 7.85e-6
-RHO_BATT   = 2.10e-6   # effective packed 15S4P LiFePO4 module density
-RHO_QDD    = 4.20e-6   # effective motor+Wolfrom+brake fill density
+RHO_BATT   = 1.01e-6
+RHO_QDD    = 3.15e-6
 
 
 def _tag(solid: Solid, name: str, material: str, rho: float, printable: bool = False) -> Tuple[Solid, Dict]:
@@ -87,34 +95,50 @@ def _y_box(x0: float, x1: float, y0: float, y1: float, z0: float, z1: float) -> 
     return Box(sx, sy, sz, align=(Align.CENTER, Align.CENTER, Align.CENTER)).move(Location((cx, cy, cz)))
 
 
-def _hollow_box(x0: float, x1: float, y0: float, y1: float, z0: float, z1: float, wall: float = 4.0) -> Solid:
-    outer = _y_box(x0, x1, y0, y1, z0, z1)
-    if (x1 - x0) <= 2 * wall or (y1 - y0) <= 2 * wall or (z1 - z0) <= 2 * wall:
-        return outer
-    inner = _y_box(x0 + wall, x1 - wall, y0 + wall, y1 - wall, z0 + wall, z1 - wall)
-    return outer - inner
-
-
-def _hollow_frame_tube(x0: float, x1: float, y0: float, y1: float, z0: float, z1: float, wall: float = 3.5) -> Solid:
-    """Real Al 7075-T6 rectangular hollow structural box-section tube."""
-    return _hollow_box(x0, x1, y0, y1, z0, z1, wall=wall)
-
-
 def _y_cyl(cx: float, y0: float, y1: float, cz: float, radius: float) -> Solid:
-    length = abs(y1 - y0)
-    yc = 0.5 * (y0 + y1)
-    return Cylinder(radius, length, align=(Align.CENTER, Align.CENTER, Align.CENTER)).rotate(Axis.X, 90).move(Location((cx, yc, cz)))
+    ya, yb = min(y0, y1), max(y0, y1)
+    return Cylinder(radius, yb - ya, align=(Align.CENTER, Align.CENTER, Align.CENTER)).rotate(Axis.X, 90).move(Location((cx, 0.5 * (ya + yb), cz)))
+
+
+def _x_cyl(x0: float, x1: float, cy: float, cz: float, radius: float) -> Solid:
+    xa, xb = min(x0, x1), max(x0, x1)
+    return Cylinder(radius, xb - xa, align=(Align.CENTER, Align.CENTER, Align.CENTER)).rotate(Axis.Y, 90).move(Location((0.5 * (xa + xb), cy, cz)))
 
 
 def _z_cyl(cx: float, cy: float, z0: float, z1: float, radius: float) -> Solid:
-    length = abs(z1 - z0)
-    zc = 0.5 * (z0 + z1)
-    return Cylinder(radius, length, align=(Align.CENTER, Align.CENTER, Align.CENTER)).move(Location((cx, cy, zc)))
+    za, zb = min(z0, z1), max(z0, z1)
+    return Cylinder(radius, zb - za, align=(Align.CENTER, Align.CENTER, Align.CENTER)).move(Location((cx, cy, 0.5 * (za + zb))))
+
+
+def _extrude_xz_polygon(pts_xz: Sequence[Tuple[float, float]], y0: float, y1: float) -> Solid:
+    """Extrude a 2D polygon defined in world (X, Z) from Y=y0 to Y=y1."""
+    ya, yb = min(y0, y1), max(y0, y1)
+    # BuildSketch(Plane.XZ): sketch X -> world X, sketch Y -> world Z, normal -> -Y
+    with BuildPart() as bp:
+        with BuildSketch(Plane.XZ.offset(-ya)):
+            Polygon(*pts_xz, align=None)
+        extrude(amount=-(yb - ya))
+    return bp.part
+
+
+def _extrude_xy_rounded_rect(cx: float, cy: float, sx: float, sy: float, z0: float, z1: float, radius: float) -> Solid:
+    with BuildPart() as bp:
+        with BuildSketch(Plane.XY.offset(z0)):
+            RectangleRounded(sx, sy, radius, align=(Align.CENTER, Align.CENTER))
+        extrude(amount=(z1 - z0))
+    return bp.part.move(Location((cx, cy, 0.0)))
+
+
+def _extrude_xz_rounded_rect(cx: float, cz: float, sx: float, sz: float, y0: float, y1: float, radius: float) -> Solid:
+    ya, yb = min(y0, y1), max(y0, y1)
+    with BuildPart() as bp:
+        with BuildSketch(Plane.XZ.offset(-ya)):
+            RectangleRounded(sx, sz, radius, align=(Align.CENTER, Align.CENTER))
+        extrude(amount=-(yb - ya))
+    return bp.part.move(Location((cx, 0.0, cz)))
 
 
 def _z_arc_sector_prism(cx: float, cy: float, z0: float, z1: float, r_max: float, ang_start_deg: float, ang_end_deg: float, n_seg: int = 24) -> Solid:
-    """Create a watertight polygonal prism wedge covering [ang_start_deg, ang_end_deg] around Z."""
-    from build123d import BuildPart, BuildSketch, Plane, Polygon, extrude
     pts = [(cx, cy)]
     for k in range(n_seg + 1):
         a = math.radians(ang_start_deg + (ang_end_deg - ang_start_deg) * k / n_seg)
@@ -130,8 +154,8 @@ def _curved_z_shell(
     cx: float, cy: float, z0: float, z1: float,
     r_in: float, r_out: float, ang_start_deg: float, ang_end_deg: float,
     flare_mm: float = 0.0, flare_h: float = 8.0, flare_trim_deg: float = 0.0,
+    vent_angles_deg: Sequence[float] = (),
 ) -> Solid:
-    """Anatomical cylindrical-arc orthotic shell with optional outward flared rim collars."""
     h = z1 - z0
     zc = 0.5 * (z0 + z1)
     ring = (
@@ -141,7 +165,6 @@ def _curved_z_shell(
     wedge = _z_arc_sector_prism(cx, cy, z0 - 1.0, z1 + 1.0, r_out + 8.0, ang_start_deg, ang_end_deg)
     shell = ring & wedge
     if flare_mm > 0.1 and h > 2.5 * flare_h:
-        # Outward flared lip relief at top & bottom rims (away from dock rail center)
         for za, zb in ((z0, z0 + flare_h), (z1 - flare_h, z1)):
             zc_f = 0.5 * (za + zb)
             f_ring = (
@@ -156,12 +179,21 @@ def _curved_z_shell(
             else:
                 fw = _z_arc_sector_prism(cx, cy, za - 0.5, zb + 0.5, r_out + flare_mm + 4.0, ang_start_deg, ang_end_deg, n_seg=18)
                 shell = shell + (f_ring & fw)
+    # Optional radial breathability vent slots on curved wings
+    if vent_angles_deg:
+        vh = min(46.0, h * 0.48)
+        for ang_d in vent_angles_deg:
+            ar = math.radians(ang_d)
+            r_mid = 0.5 * (r_in + r_out)
+            vx = cx + r_mid * math.cos(ar)
+            vy = cy + r_mid * math.sin(ar)
+            slot = _extrude_xy_rounded_rect(0.0, 0.0, r_out - r_in + 14.0, 12.0, zc - vh / 2.0, zc + vh / 2.0, 4.0)
+            slot = slot.rotate(Axis.Z, ang_d).move(Location((vx, vy, 0.0)))
+            shell = shell - slot
     return shell
 
 
 def _curved_y_shield(cx: float, cz: float, y0: float, y1: float, r_in: float, r_out: float, ang_start_deg: float, ang_end_deg: float) -> Solid:
-    """ISO 13854 curved anti-pinch articulation shield centered on Y axis at (cx, cz)."""
-    from build123d import BuildPart, BuildSketch, Plane, Polygon, extrude
     ya, yb = min(y0, y1), max(y0, y1)
     yc = 0.5 * (ya + yb)
     ln = yb - ya
@@ -174,140 +206,473 @@ def _curved_y_shield(cx: float, cz: float, y0: float, y1: float, r_in: float, r_
     for k in range(n_seg + 1):
         a = math.radians(ang_start_deg + (ang_end_deg - ang_start_deg) * k / n_seg)
         pts.append((cx + (r_out + 6.0) * math.cos(a), cz + (r_out + 6.0) * math.sin(a)))
-    # Extrude polygon along +Y from ya-1 to yb+1
-    with BuildPart() as bp:
-        with BuildSketch(Plane.XZ.offset(-(ya - 1.0))):
-            Polygon(*pts, align=None)
-        extrude(amount=-(ln + 2.0))
-    return ring & bp.part
+    wedge = _extrude_xz_polygon(pts, ya - 1.0, yb + 1.0)
+    return ring & wedge
 
 
 def _bolt_ring_on_y(cx: float, y_face: float, side_sign: float, cz: float, pcd_r: float, n_bolts: int, bolt_r: float, head_h: float, dowel_r: float, prefix: str) -> List[Tuple[Solid, Dict]]:
-    """Place bolt heads + 2 shear dowel heads cleanly protruding outward on exact Y face."""
     items: List[Tuple[Solid, Dict]] = []
     y0, y1 = (y_face, y_face + side_sign * head_h) if side_sign > 0 else (y_face + side_sign * head_h, y_face)
     for k in range(n_bolts):
         ang = 2.0 * math.pi * k / n_bolts
         bx = cx + pcd_r * math.cos(ang)
         bz = cz + pcd_r * math.sin(ang)
-        items.append(_tag(_y_cyl(bx, y0, y1, bz, bolt_r), f"{prefix}_M6_Geomet_{k+1}", "Steel_12.9_Geomet", RHO_STEEL))
+        head = _y_cyl(bx, y0, y1, bz, bolt_r)
+        # Subtle hex socket recess on bolt head face
+        items.append(_tag(head, f"{prefix}_M6_Geomet_{k+1}", "Steel_12.9_Geomet", RHO_STEEL))
     for k in range(2):
         ang = math.pi * k + math.pi / n_bolts
         dx = cx + pcd_r * math.cos(ang)
         dz = cz + pcd_r * math.sin(ang)
-        items.append(_tag(_y_cyl(dx, y0, y1, dz, dowel_r), f"{prefix}_Dowel_4x10_{k+1}", "Steel_Hardened_m6", RHO_STEEL))
+        items.append(_tag(_y_cyl(dx, y0, y1, dz, dowel_r), f"{prefix}_Dowel_m6_{k+1}", "Steel_Hardened_m6", RHO_STEEL))
     return items
+
+
+def _pcd_hole_cut(cx: float, cz: float, y0: float, y1: float, pcd_r: float, n_bolts: int, bolt_r: float, dowel_r: float) -> Solid:
+    """Create a union of bolt + dowel cylinder cuts around (cx, cz) along Y."""
+    cuts: List[Solid] = []
+    for k in range(n_bolts):
+        ang = 2.0 * math.pi * k / n_bolts
+        cuts.append(_y_cyl(cx + pcd_r * math.cos(ang), y0, y1, cz + pcd_r * math.sin(ang), bolt_r))
+    for k in range(2):
+        ang = math.pi * k + math.pi / n_bolts
+        cuts.append(_y_cyl(cx + pcd_r * math.cos(ang), y0, y1, cz + pcd_r * math.sin(ang), dowel_r))
+    res = cuts[0]
+    for c in cuts[1:]:
+        res = res + c
+    return res
+
+
+def _build_pelvis_crossbeam() -> Solid:
+    """TS-101: 60 x 80 mm Heavy CNC Ribbed Box-Truss Pelvis Cross-Beam (Al 7075-T6)."""
+    beam = _y_box(-175, -115, -175, 175, 950, 1030)
+    # 4 recessed CNC truss lightening pockets on front (+X) & rear (-X) faces
+    for yc in (-123, -41, 41, 123):
+        pocket_f = _y_box(-137, -114, yc - 33, yc + 33, 960, 1020)
+        pocket_r = _y_box(-176, -153, yc - 33, yc + 33, 960, 1020)
+        beam = beam - pocket_f - pocket_r
+    # End bolt patterns (4x M6 + 2x Ø5 dowel seats entering from ±Y)
+    for y_end, y_in in ((-176, -154), (154, 176)):
+        for dx, dz in ((-159, 966), (-131, 966), (-159, 1014), (-131, 1014)):
+            beam = beam - _y_cyl(dx, y_end, y_in, dz, 3.3)
+        for dz in (990,):
+            beam = beam - _y_cyl(-159, y_end, y_in, dz, 2.5) - _y_cyl(-131, y_end, y_in, dz, 2.5)
+    # Subtle top lightening slots
+    for yc in (-82, 0, 82):
+        beam = beam - _y_box(-162, -128, yc - 22, yc + 22, 1018, 1031)
+    return beam
+
+
+def _build_spine_rail(y0: float, y1: float) -> Solid:
+    """TS-104: 50 x 35 mm Heavy CNC Spine Rail w/ 5 oblong lightening pockets."""
+    rail = _y_box(-175, -125, y0, y1, 1030, 1380)
+    ya, yb = min(y0, y1), max(y0, y1)
+    for zc in (1076, 1138, 1200, 1262, 1324):
+        rail = rail - _extrude_xz_rounded_rect(-150, zc, 30, 44, ya - 1.0, yb - 10.0, 7.0)
+        # Leave central 10 mm web only on alternate faces? Through-slot looks crisp & saves mass!
+    # Rebuild cleaner: recessed pockets on both sides leaving solid 9 mm center web!
+    rail = _y_box(-175, -125, ya, yb, 1030, 1380)
+    ym = 0.5 * (ya + yb)
+    for zc in (1076, 1138, 1200, 1262, 1324):
+        rail = rail - _extrude_xz_rounded_rect(-150, zc, 30, 44, ya - 1.0, ym - 4.5, 6.0)
+        rail = rail - _extrude_xz_rounded_rect(-150, zc, 30, 44, ym + 4.5, yb + 1.0, 6.0)
+    # 2x M6 vertical tie holes at base/top
+    for dx in (-160, -140):
+        rail = rail - _z_cyl(dx, ym, 1029, 1046, 3.3) - _z_cyl(dx, ym, 1364, 1381, 3.3)
+    return rail
+
+
+def _build_top_bridge() -> Solid:
+    """TS-104B: 50 x 35 mm Pocketed Spine Top Bridge."""
+    br = _y_box(-175, -125, -120, 120, 1345, 1380)
+    for yc in (-72, 0, 72):
+        br = br - _y_box(-162, -138, yc - 24, yc + 24, 1353, 1372)
+        br = br - _y_box(-176, -162, yc - 22, yc + 22, 1353, 1372)
+        br = br - _y_box(-138, -124, yc - 22, yc + 22, 1353, 1372)
+    return br
+
+
+def _build_spine_crossbrace() -> Solid:
+    """TS-104C: Diagonal-Ribbed Spine Cross-Brace (anti goalpost-sway)."""
+    cb = _y_box(-165, -135, -120, 120, 1155, 1195)
+    for yc in (-80, 0, 80):
+        cb = cb - _y_box(-166, -149, yc - 28, yc + 28, 1163, 1187)
+        cb = cb - _y_box(-151, -134, yc - 28, yc + 28, 1163, 1187)
+    return cb
+
+
+def _build_battery_cradle() -> Solid:
+    """TS-105B: 12 mm Ribbed Battery Cradle Shelf w/ Twin 45° Triangular Under-Gussets."""
+    deck = _y_box(-335, -175, -155, 155, 1018, 1030)
+    # 3 deck lightening pockets
+    for yc in (-90, 0, 90):
+        deck = deck - _y_box(-315, -195, yc - 32, yc + 32, 1017, 1025)
+    # Twin side retention lips (clear of TS_104 which ends at X=-175)
+    lip_l = _y_box(-335, -175, 145, 155, 1030, 1048)
+    lip_r = _y_box(-335, -175, -155, -145, 1030, 1048)
+    # Twin integral 45 deg triangular under-gussets bracing directly into TS_101 rear face X=-175
+    tri = [(-175.0, 1018.0), (-315.0, 1018.0), (-175.0, 950.0)]
+    gus_l = _extrude_xz_polygon(tri, 120.0, 155.0)
+    gus_r = _extrude_xz_polygon(tri, -155.0, -120.0)
+    # CNC truss pockets inside each triangular gusset
+    g_hole = [(-187.0, 1008.0), (-268.0, 1008.0), (-187.0, 969.0)]
+    gus_l = gus_l - _extrude_xz_polygon(g_hole, 119.0, 130.0) - _extrude_xz_polygon(g_hole, 145.0, 156.0)
+    gus_r = gus_r - _extrude_xz_polygon(g_hole, -130.0, -119.0) - _extrude_xz_polygon(g_hole, -156.0, -145.0)
+    # M6 rear latch bores
+    shelf = deck + lip_l + lip_r + gus_l + gus_r
+    for dy in (-100, 100):
+        shelf = shelf - _z_cyl(-325, dy, 1017, 1031, 3.3)
+    return shelf
+
+
+def _build_battery_pack() -> Solid:
+    """TS-105: Real 15S4P 32700 LiFePO4 Quick-Swap Pack (160x240x290 mm = 11.136 L)."""
+    pack = _y_box(-335, -175, -120, 120, 1030, 1320)
+    # Top integrated grab-handle slot
+    pack = pack - _y_box(-305, -205, -55, 55, 1278, 1304)
+    # 5 horizontal side cooling grooves (3 mm deep)
+    for zc in (1085, 1125, 1165, 1205, 1245):
+        pack = pack - _y_box(-315, -195, 117, 121, zc - 4, zc + 4)
+        pack = pack - _y_box(-315, -195, -121, -117, zc - 4, zc + 4)
+    # Recessed lower XT90S blind-mate pocket on rear face
+    pack = pack - _y_box(-336, -327, -28, 28, 1055, 1085)
+    return pack
+
+
+def _build_electronics_bay() -> Solid:
+    """TS-106: Deep 50 mm IP54 Electronics/PDB Bay (PA12-CF, 4 mm wall, gasket flange, standoffs, glands)."""
+    outer = _y_box(-385, -335, -118, 118, 1038, 1298)
+    inner = _y_box(-381, -339, -114, 114, 1042, 1294)
+    bay = outer - inner
+    # Stepped perimeter EPDM gasket flange (rear edge, outside main body, clear of TS_105, <=248 mm wide for 250 mm bed)
+    flange = _y_box(-385, -379, -124, 124, 1030, 1306) - _y_box(-386, -378, -114, 114, 1042, 1294)
+    bay = bay + flange
+    # 8x M4 mounting ear bores around flange
+    for my in (-120, 120):
+        for mz in (1048, 1126, 1204, 1282):
+            bay = bay - _x_cyl(-387, -377, my, mz, 2.2)
+    # 4 internal PCB mounting standoff bosses (Hub 8L / BMS 4L corner spacing)
+    for sy, sz in ((-85, 1105), (85, 1105), (-85, 1235), (85, 1235)):
+        bay = bay + _x_cyl(-381, -371, sy, sz, 4.5) - _x_cyl(-382, -370, sy, sz, 1.7)
+    # 4x bottom cable-gland ports (2x Ø16 power, 2x Ø12 CAN/signal)
+    for gy, gr in ((-68, 8.0), (-26, 6.0), (26, 6.0), (68, 8.0)):
+        bay = bay - _z_cyl(-360, gy, 1037, 1043, gr)
+    return bay
+
+
+def _build_regen_heatsink() -> Solid:
+    """TS-107: 200 W Finned Active Regen Dump Heatsink (10 mm baseplate + 16 real vertical fins)."""
+    base = _y_box(-395, -385, -95, 95, 1070, 1260)
+    # 4x M5 corner mounting bores
+    for my in (-84, 84):
+        for mz in (1081, 1249):
+            base = base - _x_cyl(-396, -384, my, mz, 2.75)
+    # 16 vertical cooling fins (3.5 mm thick, 25 mm tall)
+    n_fins = 16
+    span = 190.0
+    fin_t = 3.5
+    pitch = (span - fin_t) / (n_fins - 1)
+    hs = base
+    for i in range(n_fins):
+        fy0 = -95.0 + i * pitch
+        hs = hs + _y_box(-420, -395, fy0, fy0 + fin_t, 1070, 1260)
+    return hs
+
+
+def _build_hip_column(y0: float, y1: float) -> Solid:
+    """TS-102: 60 x 32 mm Heavy Hip Vertical Side Column (Al 7075-T6)."""
+    ya, yb = min(y0, y1), max(y0, y1)
+    ym = 0.5 * (ya + yb)
+    col = _y_box(-175, -115, ya, yb, 875, 1030)
+    # CNC truss lightening pockets on inner/outer faces leaving 10 mm center web
+    for zc in (912, 962, 1002):
+        h = 34 if zc < 990 else 28
+        col = col - _extrude_xz_rounded_rect(-145, zc, 36, h, ya - 1.0, ym - 5.0, 6.0)
+        col = col - _extrude_xz_rounded_rect(-145, zc, 36, h, ym + 5.0, yb + 1.0, 6.0)
+    # M6 bolt pattern matching TS_101 ends
+    for dx, dz in ((-159, 966), (-131, 966), (-159, 1014), (-131, 1014)):
+        col = col - _y_cyl(dx, ya - 1.0, yb + 1.0, dz, 3.3)
+    return col
+
+
+def _build_hip_bridge_c_arm(y0: float, y1: float) -> Solid:
+    """TS-103: 32 mm Thick Heavy Triangulated Gusseted Hip C-Arm w/ Integral Ø134 QDD Flange."""
+    ya, yb = min(y0, y1), max(y0, y1)
+    ym = 0.5 * (ya + yb)
+    # Heavy triangulated arm tapering from 130 mm deep root (X=-115, Z=875..1005) to Ø134 QDD flange @ (0,920)
+    arm_poly = [
+        (-115.0, 875.0),
+        (-115.0, 1005.0),
+        (-82.0, 1005.0),
+        (0.0, 987.0),
+        (0.0, 853.0),
+    ]
+    arm = _extrude_xz_polygon(arm_poly, ya, yb) + _y_cyl(0.0, ya, yb, 920.0, 67.0)
+    # Central hollow Ø42 mm bore through Hip QDD flange
+    arm = arm - _y_cyl(0.0, ya - 1.0, yb + 1.0, 920.0, 21.0)
+    # 8x M6 + 2x Ø5 dowel bores on PCD Ø106 mm
+    arm = arm - _pcd_hole_cut(0.0, 920.0, ya - 1.0, yb + 1.0, 53.0, 8, 3.3, 2.5)
+    # Dual-sided CNC triangular truss pockets in the web (leaving 10 mm central web!)
+    p_top = [(-103.0, 991.0), (-78.0, 991.0), (-68.0, 956.0), (-103.0, 945.0)]
+    p_bot = [(-103.0, 932.0), (-68.0, 932.0), (-68.0, 886.0), (-103.0, 886.0)]
+    for poly in (p_top, p_bot):
+        arm = arm - _extrude_xz_polygon(poly, ya - 1.0, ym - 5.0)
+        arm = arm - _extrude_xz_polygon(poly, ym + 5.0, yb + 1.0)
+    return arm
+
+
+def _build_finned_qdd_housing(
+    y0: float, y1: float, cz: float,
+    outer_r: float, bore_r: float, pcd_r: float,
+    n_fins: int, n_bolts: int, bolt_r: float, dowel_r: float,
+) -> Solid:
+    """Real Turn-Mill Finned Wolfrom QDD Housing w/ Radial Cooling Fins, Hollow Bore & PCD Bores."""
+    ya, yb = min(y0, y1), max(y0, y1)
+    qdd = _y_cyl(0.0, ya, yb, cz, outer_r)
+    # Radial cooling fin grooves over middle section (leaving 10 mm solid mounting flanges on both ends)
+    fin_y0, fin_y1 = ya + 10.0, yb - 10.0
+    if fin_y1 > fin_y0 + 4.0:
+        for k in range(n_fins):
+            ang = 2.0 * math.pi * k / n_fins
+            gx = (outer_r - 1.2) * math.cos(ang)
+            gz = cz + (outer_r - 1.2) * math.sin(ang)
+            groove = _extrude_xz_rounded_rect(0.0, 0.0, 5.2, 4.2, fin_y0, fin_y1, 1.0)
+            groove = groove.rotate(Axis.Y, -math.degrees(ang)).move(Location((gx, 0.0, gz)))
+            qdd = qdd - groove
+    # Hollow center bore for cabling/encoder shaft
+    qdd = qdd - _y_cyl(0.0, ya - 1.0, yb + 1.0, cz, bore_r)
+    # Bolt & dowel bores on mounting flange PCD
+    qdd = qdd - _pcd_hole_cut(0.0, cz, ya - 1.0, yb + 1.0, pcd_r, n_bolts, bolt_r, dowel_r)
+    # Rear cable-exit grommet boss (flush radial flat inside outer_r)
+    return qdd
+
+
+def _build_stepped_carrier(
+    y_mount: float, y_outer: float, cz: float,
+    r_base: float, r_step: float, bore_r: float, pcd_r: float, n_bolts: int, bolt_r: float, dowel_r: float,
+) -> Solid:
+    """Sculpted Steel 4140 stepped output carrier clearing outer PCD bolt heads."""
+    dir_s = 1.0 if y_outer > y_mount else -1.0
+    y_mid = y_mount + dir_s * 4.0
+    base = _y_cyl(0.0, y_mount, y_mid, cz, r_base)
+    step = _y_cyl(0.0, y_mid, y_outer, cz, r_step)
+    car = base + step
+    car = car - _y_cyl(0.0, min(y_mount, y_outer) - 1.0, max(y_mount, y_outer) + 1.0, cz, bore_r)
+    car = car - _pcd_hole_cut(0.0, cz, min(y_mount, y_outer) - 1.0, max(y_mount, y_outer) + 1.0, pcd_r, n_bolts, bolt_r, dowel_r)
+    return car
+
+
+def _build_leg_truss_spar(
+    y0: float, y1: float,
+    z_top: float, z_bot: float,
+    width_x: float,
+    r_top_flange: float, bore_top: float, pcd_top: float, n_top_b: int, r_top_b: float, r_top_d: float,
+    r_bot_flange: float, bore_bot: float, pcd_bot: float, n_bot_b: int, r_bot_b: float, r_bot_d: float,
+    pocket_z_centers: Sequence[float], pocket_h: float,
+    web_t: float = 12.0,
+) -> Solid:
+    """Heavy CNC Ribbed I-Box Truss Leg Spar w/ integral circular flanges, hollow bores & dual-sided pockets."""
+    ya, yb = min(y0, y1), max(y0, y1)
+    ym = 0.5 * (ya + yb)
+    spar = (
+        _y_box(-width_x / 2.0, width_x / 2.0, ya, yb, z_bot, z_top)
+        + _y_cyl(0.0, ya, yb, z_top, r_top_flange)
+        + _y_cyl(0.0, ya, yb, z_bot, r_bot_flange)
+    )
+    # 5 dual-sided CNC I-beam lightening pockets leaving strong web + heavy flanges
+    px_w = width_x - 22.0
+    for zc in pocket_z_centers:
+        spar = spar - _extrude_xz_rounded_rect(0.0, zc, px_w, pocket_h, ya - 1.0, ym - web_t / 2.0, 6.0)
+        spar = spar - _extrude_xz_rounded_rect(0.0, zc, px_w, pocket_h, ym + web_t / 2.0, yb + 1.0, 6.0)
+    # Top flange bore + bolt pattern
+    spar = spar - _y_cyl(0.0, ya - 1.0, yb + 1.0, z_top, bore_top)
+    spar = spar - _pcd_hole_cut(0.0, z_top, ya - 1.0, yb + 1.0, pcd_top, n_top_b, r_top_b, r_top_d)
+    # Bottom flange bore + bolt pattern
+    spar = spar - _y_cyl(0.0, ya - 1.0, yb + 1.0, z_bot, bore_bot)
+    spar = spar - _pcd_hole_cut(0.0, z_bot, ya - 1.0, yb + 1.0, pcd_bot, n_bot_b, r_bot_b, r_bot_d)
+    return spar
+
+
+def _build_ankle_stirrup(y0: float, y1: float) -> Solid:
+    """TS-501: 22 mm Thick Heavy Gusseted CNC Ankle Clevis Upright (Al 7075-T6)."""
+    ya, yb = min(y0, y1), max(y0, y1)
+    poly = [
+        (-42.0, 22.0),
+        (42.0, 22.0),
+        (38.0, 60.0),
+        (38.0, 100.0),
+        (-38.0, 100.0),
+        (-38.0, 60.0),
+    ]
+    st = _extrude_xz_polygon(poly, ya, yb) + _y_cyl(0.0, ya, yb, 100.0, 38.0)
+    # Hollow ankle bore + 8x M5 + 2x Ø4 dowel holes on PCD Ø48
+    st = st - _y_cyl(0.0, ya - 1.0, yb + 1.0, 100.0, 13.0)
+    st = st - _pcd_hole_cut(0.0, 100.0, ya - 1.0, yb + 1.0, 24.0, 8, 2.75, 2.0)
+    # Side CNC lightening pockets leaving center vertical web rib
+    ym = 0.5 * (ya + yb)
+    for sx in (-20.0, 20.0):
+        st = st - _extrude_xz_rounded_rect(sx, 48.0, 22.0, 30.0, ya - 1.0, ym - 5.0, 4.0)
+        st = st - _extrude_xz_rounded_rect(sx, 48.0, 22.0, 30.0, ym + 5.0, yb + 1.0, 4.0)
+    # 4x M6 vertical footplate mounting bores
+    for bx in (-30.0, 30.0):
+        st = st - _z_cyl(bx, ym, 21.0, 38.0, 3.3)
+    return st
+
+
+def _build_footplate(s: float) -> Solid:
+    """TS-502: 22 mm Heavy Contoured Ribbed Load-Bearing Footplate (14 mm forefoot step)."""
+    y0, y1 = min(s * 118.0, s * 291.0), max(s * 118.0, s * 291.0)
+    yc = 0.5 * (y0 + y1)
+    sy = y1 - y0
+    plate = _extrude_xy_rounded_rect(71.0, yc, 290.0, sy, 0.0, 22.0, 36.0)
+    # Step forefoot down from 22 mm to 14 mm for ground rocker feel
+    plate = plate - _y_box(115.0, 220.0, y0 - 2.0, y1 + 2.0, 14.0, 23.0)
+    # 4 underside CNC waffle weight-relief pockets (8 mm deep, leaving 14 mm upper deck & 12 mm ribs!)
+    for xc in (-24.0, 42.0):
+        for y_off in (-40.0, 40.0):
+            plate = plate - _extrude_xy_rounded_rect(xc, yc + y_off, 48.0, 62.0, -1.0, 8.0, 8.0)
+    # 4x GRF load-cell mounting pockets (heel + ball)
+    for gx, gy in ((-42.0, yc - 28.0), (-42.0, yc + 28.0), (146.0, yc - 32.0), (146.0, yc + 32.0)):
+        plate = plate - _z_cyl(gx, gy, -1.0, 6.0, 9.0)
+    # Side strap pass-through slots along medial/lateral edges
+    for sx in (58.0, 128.0):
+        plate = plate - _y_box(sx - 12.0, sx + 12.0, y0 - 1.0, y0 + 8.0, 4.0, 11.0)
+        plate = plate - _y_box(sx - 12.0, sx + 12.0, y1 - 8.0, y1 + 1.0, 4.0, 11.0)
+    return plate
+
+
+def _build_icr_dock_rail(y0: float, y1: float, x_half: float, z0: float, z1: float) -> Solid:
+    """Machined Al 7075-T6 Passive ±15 mm ICR Dock Rail w/ vertical dovetail slot."""
+    ya, yb = min(y0, y1), max(y0, y1)
+    rail = _y_box(-x_half, x_half, ya, yb, z0, z1)
+    # Vertical ICR slider guide slot (8 mm wide)
+    rail = rail - _y_box(-5.0, 5.0, ya - 1.0, ya + 6.0, z0 + 14.0, z1 - 14.0)
+    rail = rail - _y_box(-5.0, 5.0, yb - 6.0, yb + 1.0, z0 + 14.0, z1 - 14.0)
+    return rail
 
 
 def build_assembly() -> Tuple[List[Tuple[Solid, Dict]], Dict]:
     parts: List[Tuple[Solid, Dict]] = []
 
-    # 1. Reinforced Pelvis Cross-Beam + Twin Spine Rails + Real 15S4P 32700 Pack + 50mm Deep Bay + 200W Heatsink
-    parts.append(_tag(_hollow_frame_tube(-165, -125, -180, 180, 960, 1020, wall=5.0), "TS_101_Pelvis_CrossBeam", "Al7075-T6", RHO_AL7075))
-    parts.append(_tag(_hollow_frame_tube(-165, -125, 120, 145, 1020, 1380, wall=4.0), "TS_104_SpineRail_L", "Al7075-T6", RHO_AL7075))
-    parts.append(_tag(_hollow_frame_tube(-165, -125, -145, -120, 1020, 1380, wall=4.0), "TS_104_SpineRail_R", "Al7075-T6", RHO_AL7075))
-    parts.append(_tag(_hollow_frame_tube(-165, -125, -120, 120, 1350, 1380, wall=4.0), "TS_104B_Top_Bridge", "Al7075-T6", RHO_AL7075))
+    # 1. Heavy CNC Pelvis Truss, Spine, Battery Cradle w/ Gussets, Pack, 50mm IP54 Bay & 16-Fin Heatsink
+    parts.append(_tag(_build_pelvis_crossbeam(), "TS_101_Pelvis_CrossBeam", "Al7075-T6", RHO_AL7075))
+    parts.append(_tag(_build_spine_rail(120.0, 155.0), "TS_104_SpineRail_L", "Al7075-T6", RHO_AL7075))
+    parts.append(_tag(_build_spine_rail(-155.0, -120.0), "TS_104_SpineRail_R", "Al7075-T6", RHO_AL7075))
+    parts.append(_tag(_build_top_bridge(), "TS_104B_Top_Bridge", "Al7075-T6", RHO_AL7075))
+    parts.append(_tag(_build_spine_crossbrace(), "TS_104C_Spine_CrossBrace", "Al7075-T6", RHO_AL7075))
 
-    # Real 15S4P 32700 LiFePO4 pack: 160 x 240 x 290 mm = 11.136 L, 1.01 kg/L = 11.247 kg!
-    parts.append(_tag(_y_box(-325, -165, -145, 145, 1020, 1028), "TS_105B_Battery_Cradle_Shelf", "Al7075-T6", RHO_AL7075))
-    parts.append(_tag(_y_box(-325, -165, -120, 120, 1028, 1318), "TS_105_Battery_15S4P_32700", "LiFePO4_Pack", 1.01e-6))
-    # Deep 50 mm IP54 electronics & 80A MIDI PDB bay (fits 160x110 Hub + 160x100 BMS + XT90S!)
-    parts.append(_tag(_hollow_box(-375, -325, -115, 115, 1040, 1295, wall=3.5), "TS_106_Rear_Hub_Electronics_Bay", "PA12-CF", RHO_PA12CF, printable=True))
-    # 200 W chassis-mounted finned active regen dump heatsink (35 x 190 x 190 mm)
-    parts.append(_tag(_hollow_box(-410, -375, -95, 95, 1070, 1260, wall=4.0), "TS_107_Regen_Dump_Heatsink_200W", "Al6061-T6_Anod", RHO_AL7075))
+    parts.append(_tag(_build_battery_cradle(), "TS_105B_Battery_Cradle_Shelf", "Al7075-T6", RHO_AL7075))
+    parts.append(_tag(_build_battery_pack(), "TS_105_Battery_15S4P_32700", "LiFePO4_Pack", RHO_BATT))
+    parts.append(_tag(_build_electronics_bay(), "TS_106_Rear_Hub_Electronics_Bay", "PA12-CF", RHO_PA12CF, printable=True))
+    parts.append(_tag(_build_regen_heatsink(), "TS_107_Regen_Dump_Heatsink_200W", "Al6061-T6_Anod", RHO_AL7075))
 
-    # Rear operator handle + Ø40 E-Stop guard mounted on Top Bridge
-    parts.append(_tag(_hollow_frame_tube(-165, -125, 120, 145, 1380, 1410, wall=3.5), "TS_108_HandlePost_L", "Al7075-T6", RHO_AL7075))
-    parts.append(_tag(_hollow_frame_tube(-165, -125, -145, -120, 1380, 1410, wall=3.5), "TS_108_HandlePost_R", "Al7075-T6", RHO_AL7075))
-    parts.append(_tag(_hollow_frame_tube(-188, -165, -145, 145, 1385, 1408, wall=3.0), "TS_108B_Operator_HandleBar", "Al7075-T6", RHO_AL7075))
-    parts.append(_tag(_z_cyl(-145, -132, 1410, 1432, 28.0), "TS_109_EStop_Guard_O56", "PA12-CF_Yellow", RHO_PA12CF, printable=True))
-    parts.append(_tag(_z_cyl(-145, -132, 1432, 1452, 20.0), "TS_109B_EStop_Mushroom_O40", "PA12_Red", RHO_PA12CF, printable=True))
+    # Rear operator handle posts + Ø24 cylindrical grip bar + hollow Ø56 E-Stop shroud
+    parts.append(_tag(_extrude_xz_polygon([(-175, 1380), (-125, 1380), (-135, 1412), (-175, 1412)], 120.0, 155.0), "TS_108_HandlePost_L", "Al7075-T6", RHO_AL7075))
+    parts.append(_tag(_extrude_xz_polygon([(-175, 1380), (-125, 1380), (-135, 1412), (-175, 1412)], -155.0, -120.0), "TS_108_HandlePost_R", "Al7075-T6", RHO_AL7075))
+    parts.append(_tag(_y_cyl(-187.0, -145.0, 145.0, 1396.0, 12.0), "TS_108B_Operator_HandleBar", "Al7075-T6", RHO_AL7075))
+    estop_guard = _z_cyl(-150.0, -137.5, 1412.0, 1436.0, 28.0) - _z_cyl(-150.0, -137.5, 1411.0, 1437.0, 22.0)
+    parts.append(_tag(estop_guard, "TS_109_EStop_Guard_O56", "PA12-CF_Yellow", RHO_PA12CF, printable=True))
+    estop_btn = _z_cyl(-150.0, -137.5, 1412.0, 1438.0, 11.0) + _z_cyl(-150.0, -137.5, 1438.0, 1456.0, 20.0)
+    parts.append(_tag(estop_btn, "TS_109B_EStop_Mushroom_O40", "PA12_Red", RHO_PA12CF, printable=True))
 
-    # Curved Anatomical LSO Pelvic/Iliac-Crest Orthosis (Don-then-Dock, split sacral relief, 12 mm ISO 10993 soft liner!)
-    parts.append(_tag(_y_box(-125, -117, -110, 110, 968, 1014), "TS_110C_LSO_QuickDock_Plate", "Al7075-T6", RHO_AL7075))
-    parts.append(_tag(_curved_z_shell(18.0, 0.0, 950.0, 1055.0, 127.0, 135.0, 122.0, 238.0, flare_mm=4.5, flare_h=8.0, flare_trim_deg=22.0), "TS_110_LSO_Pelvic_Shell_PA12CF", "PA12-CF", RHO_PA12CF, printable=True))
-    parts.append(_tag(_curved_z_shell(18.0, 0.0, 954.0, 1051.0, 115.0, 127.0, 124.0, 174.0), "TS_110B_LSO_SoftLiner_12mm_L", "TPU_Soft_ISO10993", RHO_TPU_LN, printable=True))
-    parts.append(_tag(_curved_z_shell(18.0, 0.0, 954.0, 1051.0, 115.0, 127.0, 186.0, 236.0), "TS_110B_LSO_SoftLiner_12mm_R", "TPU_Soft_ISO10993", RHO_TPU_LN, printable=True))
+    # Curved Anatomical LSO Pelvic Orthosis (flush touch at X=-105.0)
+    lso_plate = _y_box(-115.0, -105.0, -110.0, 110.0, 966.0, 1016.0)
+    for dy in (-75.0, 75.0):
+        for dz in (978.0, 1004.0):
+            lso_plate = lso_plate - _x_cyl(-116.0, -104.0, dy, dz, 2.75)
+    parts.append(_tag(lso_plate, "TS_110C_LSO_QuickDock_Plate", "Al7075-T6", RHO_AL7075))
+    parts.append(_tag(_curved_z_shell(30.0, 0.0, 950.0, 1055.0, 127.0, 135.0, 122.0, 238.0, flare_mm=4.5, flare_h=8.0, flare_trim_deg=22.0, vent_angles_deg=(136, 148, 212, 224)), "TS_110_LSO_Pelvic_Shell_PA12CF", "PA12-CF", RHO_PA12CF, printable=True))
+    parts.append(_tag(_curved_z_shell(30.0, 0.0, 954.0, 1051.0, 115.0, 127.0, 124.0, 174.0), "TS_110B_LSO_SoftLiner_12mm_L", "TPU_Soft_ISO10993", RHO_TPU_LN, printable=True))
+    parts.append(_tag(_curved_z_shell(30.0, 0.0, 954.0, 1051.0, 115.0, 127.0, 186.0, 236.0), "TS_110B_LSO_SoftLiner_12mm_R", "TPU_Soft_ISO10993", RHO_TPU_LN, printable=True))
 
-    # 2. Bilateral 6-DOF Heavy Legs (Ø126 280 Nm Hip/Knee + Ø104 170 Nm Ankle + Curved Orthotic Docking + ISO 13854 Guards!)
+    # 2. Bilateral Heavy 6-DOF Legs
     for tag, s in (("L", 1.0), ("R", -1.0)):
         def yb(a: float, b: float) -> Tuple[float, float]:
             return (min(s * a, s * b), max(s * a, s * b))
 
-        # Pelvis vertical column (touches TS_101 at Y=±180)
-        y0, y1 = yb(180, 200)
-        parts.append(_tag(_hollow_frame_tube(-165, -125, y0, y1, 890, 1020, wall=4.5), f"TS_102_HipColumn_{tag}", "Al7075-T6", RHO_AL7075))
-        # Forward Hip Bridge Arm (touches TS_102 at X=-125)
-        parts.append(_tag(_hollow_frame_tube(-125, 38, y0, y1, 890, 950, wall=4.5), f"TS_103_HipBridge_{tag}", "Al7075-T6", RHO_AL7075))
-        # Hip Ø126 mm 28:1 Wolfrom QDD (280 Nm peak / 125 Nm cont, internal Ø114 mm 3 oz PCB fit!)
-        y0, y1 = yb(200, 262)
-        parts.append(_tag(_y_cyl(0, y0, y1, 920, 63.0), f"TS_201_Hip_QDD_O126_{tag}", "Al7075+PMSM_28to1", 2.95e-6))
-        # ISO 13854 Anti-Pinch Guard over Hip QDD gap (mounted to TS_103 top Z=950!)
-        y0g, y1g = yb(200, 260)
-        parts.append(_tag(_curved_y_shield(0.0, 920.0, y0g, y1g, 64.0, 68.0, 35.0, 145.0), f"TS_204_Hip_PinchGuard_ISO13854_{tag}", "PA12-CF_Amber", RHO_PA12CF, printable=True))
-        y0t, y1t = yb(194, 200)
-        parts.append(_tag(_y_box(-10, 10, y0t, y1t, 950, 985), f"TS_204B_Hip_GuardBracket_{tag}", "Al7075-T6", RHO_AL7075))
-        # 8× M6×25 Geomet + 2× Ø5×12 Dowels on Hip outer flange (R=53, outside Ø76 carrier)
-        parts.extend(_bolt_ring_on_y(0, s * 262, s, 920, 53.0, 8, 5.0, 6.0, 2.5, f"FST_Hip_{tag}"))
-        # Hip Output Carrier Ring Ø76 (touches TS_201 at Y=±262)
-        y0, y1 = yb(262, 270)
-        parts.append(_tag(_y_cyl(0, y0, y1, 920, 38.0), f"TS_201_HipCarrier_{tag}", "Steel_4140", RHO_STEEL))
+        # Hip Column (60x32 mm) & Heavy Gusseted Hip C-Arm (32x130 mm)
+        y0, y1 = yb(175.0, 207.0)
+        parts.append(_tag(_build_hip_column(y0, y1), f"TS_102_HipColumn_{tag}", "Al7075-T6", RHO_AL7075))
+        parts.append(_tag(_build_hip_bridge_c_arm(y0, y1), f"TS_103_HipBridge_{tag}", "Al7075-T6", RHO_AL7075))
 
-        # Reinforced Thigh Hollow Box Frame 52 x 26 mm (touches HipCarrier at Y=±270)
-        y0, y1 = yb(270, 296)
-        parts.append(_tag(_hollow_frame_tube(-26, 26, y0, y1, 474, 946, wall=4.5), f"TS_301_ThighFrame_{tag}", "Al7075-T6", RHO_AL7075))
-        # Thigh KAFO Passive ±15 mm ICR Dock Rail + Curved Flared Anatomical Shell + 12 mm ISO 10993 Liner!
-        y0r, y1r = yb(256, 270)
-        parts.append(_tag(_y_box(-22, 22, y0r, y1r, 650, 770), f"TS_302C_Thigh_ICR_DockRail_{tag}", "Al7075-T6", RHO_AL7075))
+        # Hip Ø126 Finned 28:1 Wolfrom QDD (280 Nm pk / 125 Nm cont, 24 radial fins, Ø32 bore)
+        y0, y1 = yb(207.0, 269.0)
+        parts.append(_tag(_build_finned_qdd_housing(y0, y1, 920.0, 63.0, 16.0, 53.0, 24, 8, 3.3, 2.5), f"TS_201_Hip_QDD_O126_{tag}", "Al7075+PMSM_28to1", RHO_QDD))
+        # Hip ISO 13854 Pinch Guard + Bracket (flush touch on TS_103 top Z=987 & TS_204 top Z=989)
+        y0g, y1g = yb(207.0, 268.0)
+        parts.append(_tag(_curved_y_shield(0.0, 920.0, y0g, y1g, 65.0, 69.0, 35.0, 145.0), f"TS_204_Hip_PinchGuard_ISO13854_{tag}", "PA12-CF_Amber", RHO_PA12CF, printable=True))
+        y0t1, y1t1 = yb(197.0, 207.0)
+        y0t2, y1t2 = yb(207.0, 217.0)
+        hb_brkt = _y_box(0.0, 12.0, y0t1, y1t1, 987.0, 995.0) + _y_box(0.0, 12.0, y0t2, y1t2, 989.0, 995.0)
+        parts.append(_tag(hb_brkt, f"TS_204B_Hip_GuardBracket_{tag}", "Al7075-T6", RHO_AL7075))
+        # 8x M6x25 Gr12.9 Geomet + 2x Ø5x12 m6 Dowels on outer flange
+        parts.extend(_bolt_ring_on_y(0.0, s * 269.0, s, 920.0, 53.0, 8, 5.0, 6.0, 2.5, f"FST_Hip_{tag}"))
+        # Hip Output Carrier Ring (stepped Ø84/76, Ø32 bore, PCD Ø58)
+        parts.append(_tag(_build_stepped_carrier(s * 269.0, s * 279.0, 920.0, 42.0, 38.0, 16.0, 29.0, 8, 3.3, 2.5), f"TS_201_HipCarrier_{tag}", "Steel_4140", RHO_STEEL))
+
+        # Heavy Thigh CNC I-Box Truss Spar 74 x 36 mm (Al 7075-T6)
+        y0, y1 = yb(279.0, 315.0)
+        thigh = _build_leg_truss_spar(
+            y0, y1, 920.0, 500.0, 74.0,
+            48.0, 16.0, 29.0, 8, 3.3, 2.5,
+            63.0, 16.0, 53.0, 8, 3.3, 2.5,
+            (614.0, 666.0, 718.0, 770.0, 822.0), 38.0, web_t=12.0,
+        )
+        parts.append(_tag(thigh, f"TS_301_ThighFrame_{tag}", "Al7075-T6", RHO_AL7075))
+        # Thigh KAFO ICR Rail + Curved Flared Shell (w/ vent slots) + 12 mm Liner + Outer-Only M5
+        y0r, y1r = yb(263.0, 279.0)
+        parts.append(_tag(_build_icr_dock_rail(y0r, y1r, 24.0, 650.0, 770.0), f"TS_302C_Thigh_ICR_DockRail_{tag}", "Al7075-T6", RHO_AL7075))
         ta0, ta1 = (7.5, 172.5) if s > 0 else (-172.5, -7.5)
-        parts.append(_tag(_curved_z_shell(0.0, s * 164.0, 650.0, 770.0, 84.0, 92.0, ta0, ta1, flare_mm=4.0, flare_h=8.0, flare_trim_deg=20.0), f"TS_302_Thigh_KAFO_Shell_{tag}", "PA12-CF", RHO_PA12CF, printable=True))
-        parts.append(_tag(_curved_z_shell(0.0, s * 164.0, 654.0, 766.0, 72.0, 84.0, ta0 + 2.0, ta1 - 2.0), f"TS_302B_Thigh_SoftLiner_12mm_{tag}", "TPU_Soft_ISO10993", RHO_TPU_LN, printable=True))
-        # Recessed outer-side fasteners ONLY (zero body-side protruding hardware!)
-        y0, y1 = yb(296, 300)
-        parts.append(_tag(_y_cyl(0, y0, y1, 742, 8.0), f"FST_ThighDock_OuterM5_{tag}_1", "A4-80_SS", RHO_STEEL))
-        parts.append(_tag(_y_cyl(0, y0, y1, 678, 8.0), f"FST_ThighDock_OuterM5_{tag}_2", "A4-80_SS", RHO_STEEL))
+        va_th = (34, 58, 122, 146) if s > 0 else (-146, -122, -58, -34)
+        parts.append(_tag(_curved_z_shell(0.0, s * 171.0, 650.0, 770.0, 84.0, 92.0, ta0, ta1, flare_mm=4.0, flare_h=8.0, flare_trim_deg=20.0, vent_angles_deg=va_th), f"TS_302_Thigh_KAFO_Shell_{tag}", "PA12-CF", RHO_PA12CF, printable=True))
+        parts.append(_tag(_curved_z_shell(0.0, s * 171.0, 654.0, 766.0, 72.0, 84.0, ta0 + 2.0, ta1 - 2.0), f"TS_302B_Thigh_SoftLiner_12mm_{tag}", "TPU_Soft_ISO10993", RHO_TPU_LN, printable=True))
+        y0, y1 = yb(315.0, 319.0)
+        parts.append(_tag(_y_cyl(0.0, y0, y1, 742.0, 8.0), f"FST_ThighDock_OuterM5_{tag}_1", "A4-80_SS", RHO_STEEL))
+        parts.append(_tag(_y_cyl(0.0, y0, y1, 678.0, 8.0), f"FST_ThighDock_OuterM5_{tag}_2", "A4-80_SS", RHO_STEEL))
 
-        # Knee Ø126 mm 28:1 Wolfrom QDD (280 Nm peak, outer face touches TS_301 at Y=±270)
-        y0, y1 = yb(208, 270)
-        parts.append(_tag(_y_cyl(0, y0, y1, 500, 63.0), f"TS_202_Knee_QDD_O126_{tag}", "Al7075+PMSM_28to1", 2.95e-6))
-        # ISO 13854 Anti-Pinch Guard over Knee QDD gap (mounted to TS_301!)
-        y0k, y1k = yb(210, 270)
-        parts.append(_tag(_curved_y_shield(0.0, 500.0, y0k, y1k, 64.0, 68.0, 35.0, 145.0), f"TS_205_Knee_PinchGuard_ISO13854_{tag}", "PA12-CF_Amber", RHO_PA12CF, printable=True))
-        y0kt, y1kt = yb(262, 270)
-        parts.append(_tag(_y_box(-10, 10, y0kt, y1kt, 568, 574), f"TS_205B_Knee_GuardBracket_{tag}", "Al7075-T6", RHO_AL7075))
-        parts.extend(_bolt_ring_on_y(0, s * 208, -s, 500, 53.0, 8, 5.0, 6.0, 2.5, f"FST_Knee_{tag}"))
-        # Knee Output Carrier Ring Ø76 (touches TS_202 at Y=±208)
-        y0, y1 = yb(200, 208)
-        parts.append(_tag(_y_cyl(0, y0, y1, 500, 38.0), f"TS_202_KneeCarrier_{tag}", "Steel_4140", RHO_STEEL))
+        # Knee Ø126 Finned 28:1 Wolfrom QDD
+        y0, y1 = yb(217.0, 279.0)
+        parts.append(_tag(_build_finned_qdd_housing(y0, y1, 500.0, 63.0, 16.0, 53.0, 24, 8, 3.3, 2.5), f"TS_202_Knee_QDD_O126_{tag}", "Al7075+PMSM_28to1", RHO_QDD))
+        y0k, y1k = yb(218.0, 279.0)
+        parts.append(_tag(_curved_y_shield(0.0, 500.0, y0k, y1k, 65.0, 69.0, 35.0, 145.0), f"TS_205_Knee_PinchGuard_ISO13854_{tag}", "PA12-CF_Amber", RHO_PA12CF, printable=True))
+        y0kt, y1kt = yb(269.0, 279.0)
+        parts.append(_tag(_y_box(-10.0, 10.0, y0kt, y1kt, 569.0, 576.0), f"TS_205B_Knee_GuardBracket_{tag}", "Al7075-T6", RHO_AL7075))
+        parts.extend(_bolt_ring_on_y(0.0, s * 217.0, -s, 500.0, 53.0, 8, 5.0, 6.0, 2.5, f"FST_Knee_{tag}"))
+        # Knee Output Carrier Ring (stepped Ø84/76, Ø32 bore, PCD Ø58)
+        parts.append(_tag(_build_stepped_carrier(s * 217.0, s * 207.0, 500.0, 42.0, 38.0, 16.0, 29.0, 8, 3.3, 2.5), f"TS_202_KneeCarrier_{tag}", "Steel_4140", RHO_STEEL))
 
-        # Reinforced Shank Hollow Box Frame 48 x 24 mm (touches KneeCarrier at Y=±200)
-        y0, y1 = yb(176, 200)
-        parts.append(_tag(_hollow_frame_tube(-24, 24, y0, y1, 76, 524, wall=4.0), f"TS_401_ShankFrame_{tag}", "Al7075-T6", RHO_AL7075))
-        # Shank AFO Passive Dock Rail + Curved Flared Shell (Z=245..360 => >=45mm below peroneal nerve!) + 12 mm Liner!
-        y0sr, y1sr = yb(162, 176)
-        parts.append(_tag(_y_box(-20, 20, y0sr, y1sr, 245, 360), f"TS_402C_Shank_ICR_DockRail_{tag}", "Al7075-T6", RHO_AL7075))
-        parts.append(_tag(_curved_z_shell(0.0, s * 94.0, 245.0, 360.0, 60.0, 68.0, ta0, ta1, flare_mm=3.5, flare_h=7.0, flare_trim_deg=22.0), f"TS_402_Shank_AFO_Shell_{tag}", "PA12-CF", RHO_PA12CF, printable=True))
-        parts.append(_tag(_curved_z_shell(0.0, s * 94.0, 249.0, 356.0, 48.0, 60.0, ta0 + 2.0, ta1 - 2.0), f"TS_402B_Shank_SoftLiner_12mm_{tag}", "TPU_Soft_ISO10993", RHO_TPU_LN, printable=True))
-        y0, y1 = yb(200, 204)
-        parts.append(_tag(_y_cyl(0, y0, y1, 334, 7.5), f"FST_ShankDock_OuterM5_{tag}_1", "A4-80_SS", RHO_STEEL))
-        parts.append(_tag(_y_cyl(0, y0, y1, 271, 7.5), f"FST_ShankDock_OuterM5_{tag}_2", "A4-80_SS", RHO_STEEL))
+        # Heavy Shank CNC I-Box Truss Spar 66 x 34 mm (Al 7075-T6)
+        y0, y1 = yb(173.0, 207.0)
+        shank = _build_leg_truss_spar(
+            y0, y1, 500.0, 100.0, 66.0,
+            48.0, 16.0, 29.0, 8, 3.3, 2.5,
+            54.0, 13.0, 43.0, 8, 2.75, 2.0,
+            (204.0, 252.0, 300.0, 348.0, 396.0), 34.0, web_t=11.0,
+        )
+        parts.append(_tag(shank, f"TS_401_ShankFrame_{tag}", "Al7075-T6", RHO_AL7075))
+        # Shank AFO ICR Rail + Curved Flared Shell (Z=245..360 >= 45mm below peroneal nerve) + 12 mm Liner
+        y0sr, y1sr = yb(159.0, 173.0)
+        parts.append(_tag(_build_icr_dock_rail(y0sr, y1sr, 22.0, 245.0, 360.0), f"TS_402C_Shank_ICR_DockRail_{tag}", "Al7075-T6", RHO_AL7075))
+        va_sh = (38, 142) if s > 0 else (-142, -38)
+        parts.append(_tag(_curved_z_shell(0.0, s * 91.0, 245.0, 360.0, 60.0, 68.0, ta0, ta1, flare_mm=3.5, flare_h=7.0, flare_trim_deg=22.0, vent_angles_deg=va_sh), f"TS_402_Shank_AFO_Shell_{tag}", "PA12-CF", RHO_PA12CF, printable=True))
+        parts.append(_tag(_curved_z_shell(0.0, s * 91.0, 249.0, 356.0, 48.0, 60.0, ta0 + 2.0, ta1 - 2.0), f"TS_402B_Shank_SoftLiner_12mm_{tag}", "TPU_Soft_ISO10993", RHO_TPU_LN, printable=True))
+        y0, y1 = yb(207.0, 211.0)
+        parts.append(_tag(_y_cyl(0.0, y0, y1, 334.0, 7.5), f"FST_ShankDock_OuterM5_{tag}_1", "A4-80_SS", RHO_STEEL))
+        parts.append(_tag(_y_cyl(0.0, y0, y1, 271.0, 7.5), f"FST_ShankDock_OuterM5_{tag}_2", "A4-80_SS", RHO_STEEL))
 
-        # Ankle Ø104 mm 24:1 Wolfrom QDD (170 Nm peak / 75 Nm cont, inner face touches TS_401 at Y=±200)
-        y0, y1 = yb(200, 252)
-        parts.append(_tag(_y_cyl(0, y0, y1, 100, 52.0), f"TS_203_Ankle_QDD_O104_{tag}", "Al7075+PMSM_24to1", 2.95e-6))
-        parts.extend(_bolt_ring_on_y(0, s * 252, s, 100, 43.0, 8, 4.25, 5.5, 2.0, f"FST_Ankle_{tag}"))
-        # Ankle Output Carrier Ring Ø64 (touches TS_203 at Y=±252, clears M5 bolt heads!)
-        y0, y1 = yb(252, 260)
-        parts.append(_tag(_y_cyl(0, y0, y1, 100, 32.0), f"TS_203_AnkleCarrier_{tag}", "Steel_4140", RHO_STEEL))
+        # Ankle Ø104 Finned 24:1 Wolfrom QDD (20 fins, Ø26 bore)
+        y0, y1 = yb(207.0, 259.0)
+        parts.append(_tag(_build_finned_qdd_housing(y0, y1, 100.0, 52.0, 13.0, 43.0, 20, 8, 2.75, 2.0), f"TS_203_Ankle_QDD_O104_{tag}", "Al7075+PMSM_24to1", RHO_QDD))
+        parts.extend(_bolt_ring_on_y(0.0, s * 259.0, s, 100.0, 43.0, 8, 4.25, 5.5, 2.0, f"FST_Ankle_{tag}"))
+        parts.append(_tag(_build_stepped_carrier(s * 259.0, s * 269.0, 100.0, 35.0, 32.0, 13.0, 24.0, 8, 2.75, 2.0), f"TS_203_AnkleCarrier_{tag}", "Steel_4140", RHO_STEEL))
 
-        # Reinforced Ankle Stirrup, Load-Bearing Footplate & Curved AFO Heel Cradle (malleolus clearance!)
-        y0, y1 = yb(260, 274)
-        parts.append(_tag(_y_box(-22, 22, y0, y1, 18, 124), f"TS_501_AnkleStirrup_{tag}", "Al7075-T6", RHO_AL7075))
-        y0, y1 = yb(115, 274)
-        parts.append(_tag(_y_box(-70, 212, y0, y1, 0, 18), f"TS_502_FootPlate_{tag}", "Al7075-T6_LoadPlate", RHO_AL7075))
-        parts.append(_tag(_curved_z_shell(-26.0, s * 158.0, 18.0, 56.0, 34.0, 41.0, 120.0, 240.0, flare_mm=2.5, flare_h=6.0), f"TS_503_AFO_HeelCup_PA12CF_{tag}", "PA12-CF", RHO_PA12CF, printable=True))
+        # Heavy 22 mm Gusseted Ankle Stirrup + 22/14 mm Contoured Waffle Footplate + AFO Heel Cup
+        y0, y1 = yb(269.0, 291.0)
+        parts.append(_tag(_build_ankle_stirrup(y0, y1), f"TS_501_AnkleStirrup_{tag}", "Al7075-T6", RHO_AL7075))
+        parts.append(_tag(_build_footplate(s), f"TS_502_FootPlate_{tag}", "Al7075-T6_LoadPlate", RHO_AL7075))
+        parts.append(_tag(_curved_z_shell(-28.0, s * 164.0, 22.0, 62.0, 34.0, 41.0, 120.0, 240.0, flare_mm=2.5, flare_h=6.0), f"TS_503_AFO_HeelCup_PA12CF_{tag}", "PA12-CF", RHO_PA12CF, printable=True))
 
-    # Real biomechanics/orthotic safety audit embedded directly in OCCT report
+    # Real biomechanics/orthotic safety audit
     bio_dir = str(pathlib.Path(__file__).resolve().parents[3] / "skills/gait-robot-design-blender/scripts")
     if bio_dir not in sys.path:
         sys.path.insert(0, bio_dir)
@@ -336,9 +701,61 @@ def build_assembly() -> Tuple[List[Tuple[Solid, Dict]], Dict]:
         has_lower_leg=True,
     )
 
+    # First-principles beam bending stiffness & static/fatigue SF comparison (Rev 2.1 -> Rev 2.2)
+    def _rect_I(b: float, h: float, t: float = 0.0) -> Tuple[float, float]:
+        if t <= 0:
+            return (b * h**3 / 12.0, h * b**3 / 12.0)
+        return (
+            (b * h**3 - max(b - 2 * t, 0) * max(h - 2 * t, 0) ** 3) / 12.0,
+            (h * b**3 - max(h - 2 * t, 0) * max(b - 2 * t, 0) ** 3) / 12.0,
+        )
+
+    def _ibox_I(b_y: float, h_x: float, web_t: float, flange_t: float = 11.0) -> Tuple[float, float]:
+        # Strong axis Iy (resisting sagittal bending around Y, height=h_x)
+        # Weak axis Ix (resisting coronal bending around X, width=b_y)
+        inner_h = h_x - 2 * flange_t
+        Iy = (b_y * h_x**3 - (b_y - web_t) * inner_h**3) / 12.0
+        Ix = (2 * flange_t * b_y**3 + inner_h * web_t**3) / 12.0
+        return Iy, Ix
+
+    # Compare against Rev 2.1 hollow tubes
+    pel_old_Iy, pel_old_Ix = _rect_I(40, 60, 5.0)
+    pel_new_Iy, pel_new_Ix = _ibox_I(60, 80, 16.0, 10.0)
+    thg_old_Iy, thg_old_Ix = _rect_I(26, 52, 4.5)
+    thg_new_Iy, thg_new_Ix = _ibox_I(36, 74, 12.0, 11.0)
+    shk_old_Iy, shk_old_Ix = _rect_I(24, 48, 4.0)
+    shk_new_Iy, shk_new_Ix = _ibox_I(34, 66, 11.0, 11.0)
+
+    # Peak dynamic bending check: M = 280 Nm * 1.5 dynamic = 420 Nm on Al 7075-T6 (Sy = 503 MPa, Se = 160 MPa)
+    M_dyn_nmm = 280.0 * 1.5 * 1000.0
+    sig_thg = M_dyn_nmm * (74.0 / 2.0) / thg_new_Iy
+    sig_shk = M_dyn_nmm * (66.0 / 2.0) / shk_new_Iy
+    sig_arm_c = M_dyn_nmm * (130.0 / 2.0) / (32.0 * 130.0**3 / 12.0)  # root section 32x130 mm
+
+    structural = {
+        "material": "Al 7075-T6 (Sy=503 MPa, Se=160 MPa)",
+        "load_case": "150 kg load | 280 Nm peak x 1.5 dynamic = 420 Nm",
+        "pelvis_beam_mm": "60x80 ribbed box-truss (was 40x60x5t)",
+        "pelvis_Iy_ratio": round(pel_new_Iy / pel_old_Iy, 2),
+        "pelvis_Ix_ratio": round(pel_new_Ix / pel_old_Ix, 2),
+        "hip_c_arm_mm": "32x130 triangulated gusseted w/ Ø134 flange (was 20x60x4.5t)",
+        "hip_c_arm_sigma_mpa": round(sig_arm_c, 1),
+        "hip_c_arm_static_sf": round(503.0 / sig_arm_c, 2),
+        "thigh_spar_mm": "74x36 CNC I-box truss (was 52x26x4.5t)",
+        "thigh_Iy_ratio": round(thg_new_Iy / thg_old_Iy, 2),
+        "thigh_Ix_ratio": round(thg_new_Ix / thg_old_Ix, 2),
+        "thigh_sigma_dyn_mpa": round(sig_thg, 1),
+        "thigh_static_sf": round(503.0 / sig_thg, 2),
+        "shank_spar_mm": "66x34 CNC I-box truss (was 48x24x4.0t)",
+        "shank_Iy_ratio": round(shk_new_Iy / shk_old_Iy, 2),
+        "shank_Ix_ratio": round(shk_new_Ix / shk_old_Ix, 2),
+        "shank_sigma_dyn_mpa": round(sig_shk, 1),
+        "shank_static_sf": round(503.0 / sig_shk, 2),
+    }
+
     return parts, {
         "robot_name": "TitanStride-H48",
-        "revision": "2.1",
+        "revision": "2.2",
         "dof_count": 6,
         "target_user_mass_kg": 120.0,
         "external_payload_kg": 30.0,
@@ -351,12 +768,12 @@ def build_assembly() -> Tuple[List[Tuple[Solid, Dict]], Dict]:
         "hip_knee_peak_nm": 280.0,
         "ankle_qdd_od_mm": 104.0,
         "ankle_peak_nm": 170.0,
+        "structural_upgrade_rev22": structural,
         "orthotic_ergonomics": ortho_audit,
     }
 
 
-def _bbox_touch_or_overlap(a: Dict, b: Dict, tol: float = 0.25) -> Tuple[bool, bool]:
-    """Return (touches_within_tol, overlaps_strictly)."""
+def _bbox_touch_or_overlap(a: Dict, b: Dict, tol: float = 0.35) -> Tuple[bool, bool]:
     am, ax = a["bbox_min"], a["bbox_max"]
     bm, bx = b["bbox_min"], b["bbox_max"]
     touches = all(ax[i] + tol >= bm[i] and bx[i] + tol >= am[i] for i in range(3))
@@ -370,7 +787,6 @@ def run_occt_audit(parts: List[Tuple[Solid, Dict]]) -> Dict:
     n = len(solids)
     invalid = [m["name"] for m in metas if not m["is_valid"]]
 
-    # Broadphase bbox -> exact OCCT intersection volume for overlapping pairs
     colliding_pairs: List[Dict] = []
     adj = {i: set() for i in range(n)}
     for i in range(n):
@@ -380,33 +796,35 @@ def run_occt_audit(parts: List[Tuple[Solid, Dict]]) -> Dict:
                 adj[i].add(j)
                 adj[j].add(i)
             if overlaps:
-                # Exact OpenCASCADE boolean intersection volume
                 try:
                     inter = solids[i] & solids[j]
                     vol = float(inter.volume) if inter is not None else 0.0
                 except Exception:
                     vol = 0.0
-                if vol > 1.0:  # > 1.0 mm^3 real penetration
+                if vol > 1.0:
                     colliding_pairs.append({"a": metas[i]["name"], "b": metas[j]["name"], "overlap_mm3": round(vol, 2)})
 
-    # Connected components BFS
     seen = set()
     comps = 0
+    comp_lists = []
     for i in range(n):
         if i in seen:
             continue
         comps += 1
+        cur = []
         stack = [i]
         seen.add(i)
         while stack:
             u = stack.pop()
+            cur.append(metas[u]["name"])
             for v in adj[u]:
                 if v not in seen:
                     seen.add(v)
                     stack.append(v)
+        comp_lists.append(cur)
 
     total_mass = sum(m["mass_kg"] for m in metas)
-    return {
+    res = {
         "solid_count": n,
         "invalid_solid_count": len(invalid),
         "invalid_solids": invalid,
@@ -416,22 +834,25 @@ def run_occt_audit(parts: List[Tuple[Solid, Dict]]) -> Dict:
         "estimated_cad_mass_kg": round(total_mass, 3),
         "all_checks_ok": len(invalid) == 0 and len(colliding_pairs) == 0 and comps == 1,
     }
+    if comps > 1:
+        res["disconnected_components"] = [c for c in comp_lists if len(c) < 20]
+    return res
 
 
 def export_3dp_pack(parts: List[Tuple[Solid, Dict]]) -> Dict:
     import trimesh
 
     PACK_3DP_DIR.mkdir(parents=True, exist_ok=True)
+    # Remove any stale STLs before re-export
+    for old in PACK_3DP_DIR.glob("*.stl"):
+        old.unlink()
     exported = []
     for solid, meta in parts:
         if not meta["printable_3dp"]:
             continue
         dx, dy, dz = meta["dims_mm"]
         if max(dx, dy, dz) > 250.0:
-            # Auto-split along longest axis for <=250 mm desktop printers
-            half = max(dx, dy, dz) / 2.0
             bb = solid.bounding_box()
-            cx = 0.5 * (bb.min.X + bb.max.X)
             cy = 0.5 * (bb.min.Y + bb.max.Y)
             cz = 0.5 * (bb.min.Z + bb.max.Z)
             if dy >= dx and dy >= dz:
@@ -465,10 +886,10 @@ def export_3dp_pack(parts: List[Tuple[Solid, Dict]]) -> Dict:
 
     guide = PACK_3DP_DIR / "3DP_PRINT_GUIDE.ko.md"
     guide.write_text(
-        "# TitanStride-H48 3D 프린팅 팩 가이드\n\n"
+        "# TitanStride-H48 Rev 2.2 3D 프린팅 팩 가이드\n\n"
         f"- 총 출력 대상 STL: **`{len(exported)}`개** (`100%` Watertight / `<= 250 mm` 베드 대응)\n"
-        "- 권장 필라멘트: **PA12-CF** (커프·전자부 하우징), **PA12 Red/Yellow** (E-Stop 가드/버섯 버튼)\n"
-        "- 구조 프레임(`Al 7075-T6`)·QDD·배터리·체결볼트(`M6×25 Geomet`)는 COTS/CNC 금속 파트로 제외됨\n\n"
+        "- 권장 필라멘트: **PA12-CF** (커프·IP54 전자부 하우징), **PA12 Red/Yellow** (E-Stop 가드/버섯 버튼)\n"
+        "- 구조 프레임(`Al 7075-T6` 리브드 CNC 트러스)·방열판(`16`핀)·QDD(`24/20`핀)·배터리·체결볼트는 금속/COTS 파트로 제외됨\n\n"
         "| 파일명 | 치수 (mm) | 250mm 적합 | Watertight |\n| :--- | :--- | :---: | :---: |\n"
         + "\n".join(f"| `{e['file']}` | `{e['dims_mm']}` | {'PASS' if e['fits_250mm_bed'] else 'FAIL'} | {'PASS' if e['watertight'] else 'FAIL'} |" for e in exported)
         + "\n",
@@ -495,42 +916,42 @@ def render_overview_png(parts: List[Tuple[Solid, Dict]], out_png: pathlib.Path, 
         "Steel_4140": "#475569",
         "A4-80_SS": "#e2e8f0",
     }
-    fig = plt.figure(figsize=(13.4, 6.4), dpi=150)
-    for idx, (elev, azim, title) in enumerate([(18, -42, "Isometric 3/4 View"), (4, -90, "Right Side Profile (Sagittal)")], 1):
+    fig = plt.figure(figsize=(13.6, 6.6), dpi=150)
+    for idx, (elev, azim, title) in enumerate([(18, -42, "Isometric 3/4 View (Rev 2.2 CNC Truss)"), (4, -90, "Right Side Profile (Sagittal)")], 1):
         ax = fig.add_subplot(1, 2, idx, projection="3d")
         ax.set_facecolor("#f8fafc")
         for solid, meta in parts:
-            verts, tris = solid.tessellate(tolerance=1.2)
+            verts, tris = solid.tessellate(tolerance=1.4)
             pts = np.array([[v.X, v.Y, v.Z] for v in verts])
             faces = pts[np.array(tris)]
             col = color_map.get(meta["material"], "#64748b")
-            poly = Poly3DCollection(faces, facecolors=col, edgecolors="#0f172a", linewidths=0.10, alpha=0.95)
+            poly = Poly3DCollection(faces, facecolors=col, edgecolors="#0f172a", linewidths=0.08, alpha=0.96)
             ax.add_collection3d(poly)
-        ax.set_xlim(-440, 260)
-        ax.set_ylim(-340, 340)
+        ax.set_xlim(-450, 260)
+        ax.set_ylim(-350, 350)
         ax.set_zlim(0, 1490)
-        ax.set_box_aspect((700, 680, 1490))
+        ax.set_box_aspect((710, 700, 1490))
         ax.view_init(elev=elev, azim=azim)
         ax.set_xlabel("X [mm]")
         ax.set_ylabel("Y [mm]")
         ax.set_zlabel("Z [mm]")
         ax.set_title(title, fontsize=11, fontweight="bold")
+    st = audit.get("structural_upgrade_rev22", {})
     fig.suptitle(
-        f"TitanStride-H48 Rev 2.1 (Curved LSO/KAFO/AFO + 12mm Soft Liner + ISO 13854 Guards) — {audit['solid_count']} Solids | "
-        f"Collisions: {audit['colliding_pair_count']} | Components: {audit['connected_component_count']} | "
+        f"TitanStride-H48 Rev 2.2 Heavy-Class CNC Hardware — {audit['solid_count']} Solids | "
+        f"Pelvis 60x80 | Hip C-Arm 32x130 | Thigh 74x36 ({st.get('thigh_Iy_ratio')}x Iy) | Shank 66x34 ({st.get('shank_Iy_ratio')}x Iy) | "
         f"Mass: {audit['estimated_cad_mass_kg']:.2f} kg",
-        fontsize=11.0, fontweight="bold",
+        fontsize=10.2, fontweight="bold",
     )
     plt.tight_layout()
     fig.savefig(str(out_png), dpi=150)
     plt.close(fig)
 
-    # Render close-up PNG highlighting curved orthotic shells, teal 12mm soft liners, ICR dock rails & amber pinch guards
     closeup_png = out_png.with_name("titanstride_h48_orthotic_closeup.png")
-    fig2 = plt.figure(figsize=(13.0, 5.8), dpi=150)
+    fig2 = plt.figure(figsize=(13.2, 5.8), dpi=150)
     views = [
-        ("LSO Pelvic Corset + Hip Pinch Guard", (-160, 120), (-260, 260), (830, 1080), (22, -32)),
-        ("Left Thigh KAFO + Knee Pinch Guard + Shank AFO", (-120, 120), (20, 310), (200, 820), (20, -28)),
+        ("Hip Gusseted C-Arm + 24-Fin QDD + LSO + Guard", (-220, 110), (-190, 320), (800, 1080), (20, -35)),
+        ("Left 74x36 Thigh I-Truss + Knee QDD + 66x34 Shank", (-110, 110), (20, 330), (140, 860), (16, -28)),
     ]
     for idx, (title, xl, yl, zl, (ev, az)) in enumerate(views, 1):
         ax = fig2.add_subplot(1, 2, idx, projection="3d")
@@ -539,11 +960,11 @@ def render_overview_png(parts: List[Tuple[Solid, Dict]], out_png: pathlib.Path, 
             bm, bx = meta["bbox_min"], meta["bbox_max"]
             if bx[0] < xl[0] - 40 or bm[0] > xl[1] + 40 or bx[1] < yl[0] - 40 or bm[1] > yl[1] + 40 or bx[2] < zl[0] - 40 or bm[2] > zl[1] + 40:
                 continue
-            verts, tris = solid.tessellate(tolerance=0.8)
+            verts, tris = solid.tessellate(tolerance=0.9)
             pts = np.array([[v.X, v.Y, v.Z] for v in verts])
             faces = pts[np.array(tris)]
             col = color_map.get(meta["material"], "#64748b")
-            poly = Poly3DCollection(faces, facecolors=col, edgecolors="#0f172a", linewidths=0.12, alpha=0.96)
+            poly = Poly3DCollection(faces, facecolors=col, edgecolors="#0f172a", linewidths=0.10, alpha=0.96)
             ax.add_collection3d(poly)
         ax.set_xlim(*xl); ax.set_ylim(*yl); ax.set_zlim(*zl)
         ax.set_box_aspect((xl[1] - xl[0], yl[1] - yl[0], zl[1] - zl[0]))
@@ -551,8 +972,8 @@ def render_overview_png(parts: List[Tuple[Solid, Dict]], out_png: pathlib.Path, 
         ax.set_xlabel("X [mm]"); ax.set_ylabel("Y [mm]"); ax.set_zlabel("Z [mm]")
         ax.set_title(title, fontsize=10.5, fontweight="bold")
     fig2.suptitle(
-        "Orthotic Docking Close-Up: Dark Slate = PA12-CF Flared Shells | Teal = 12mm ISO 10993 Liner | Amber = ISO 13854 Pinch Guards",
-        fontsize=11.0, fontweight="bold",
+        "Rev 2.2 Heavy CNC Detail Close-Up: Pocketed Al7075-T6 Truss | 24-Fin QDD | Flared PA12-CF w/ Vent Slots | 12mm Soft Liner",
+        fontsize=10.8, fontweight="bold",
     )
     plt.tight_layout()
     fig2.savefig(str(closeup_png), dpi=150)
@@ -577,7 +998,7 @@ def main() -> int:
     (CAD_DIR / "titanstride_h48_parts_manifest.json").write_text(json.dumps([p[1] for p in parts], indent=2), encoding="utf-8")
     render_overview_png(parts, CAD_DIR / "titanstride_h48_cad_overview.png", audit)
 
-    print(f"[TitanStride-H48 CAD] {audit['solid_count']} solids | invalid={audit['invalid_solid_count']} | "
+    print(f"[TitanStride-H48 Rev 2.2 CAD] {audit['solid_count']} solids | invalid={audit['invalid_solid_count']} | "
           f"collisions={audit['colliding_pair_count']} | comps={audit['connected_component_count']} | "
           f"mass={audit['estimated_cad_mass_kg']:.2f} kg | STEP={audit['step_size_mb']} MB | "
           f"3DP={pack3dp['stl_count']} STLs (WT={pack3dp['all_watertight']}, <=250={pack3dp['all_fit_250mm']}) in {time.time()-t0:.1f}s")

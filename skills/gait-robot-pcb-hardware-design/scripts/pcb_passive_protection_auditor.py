@@ -1438,6 +1438,18 @@ def audit_heavy_48v_class_scaling(pcb_path: Path, role: str) -> Dict[str, Any]:
     checks["hc_via_ampacity_ok"] = all(vc.get(n, 0) >= req for n, req in hc_via_req.items())
     checks["hc_fcu_copper_pours_ok"] = len(fcu_nets) >= hc_fcu_min
 
+    # IEC 61000-4-2 Chassis Grounding & ESD Bleed Network (CHASSIS_PE -> R 1M || C 1nF 2kV || TVS -> GND)
+    raw_txt = pcb_path.read_text(encoding="utf-8", errors="ignore")
+    checks["chassis_pe_esd_bleed_network_ok"] = (
+        ("R_PE_BLEED" in by_ref and "1M" in by_ref["R_PE_BLEED"]["value"].upper())
+        and ("C_PE_YCAP" in by_ref and "1NF" in by_ref["C_PE_YCAP"]["value"].upper() and "2KV" in by_ref["C_PE_YCAP"]["value"].upper())
+        and ("D_PE_TVS" in by_ref and "SMBJ" in by_ref["D_PE_TVS"]["value"].upper())
+        and ('"CHASSIS_PE"' in raw_txt)
+    )
+    bmask_rects = len(re.findall(r'\(gr_rect\b[\s\S]{0,220}?\(layer\s+"B\.Mask"\)', raw_txt))
+    if role == "heavy_bms":
+        checks["busbar_solder_mask_windows_ok"] = bmask_rects >= 4
+
     return {
         "board": str(pcb_path),
         "role": role,
@@ -1448,6 +1460,7 @@ def audit_heavy_48v_class_scaling(pcb_path: Path, role: str) -> Dict[str, Any]:
         "high_current_via_counts": {n: vc.get(n, 0) for n in hc_via_req},
         "high_current_via_targets": hc_via_req,
         "high_current_fcu_zones": sorted(fcu_nets),
+        "bmask_busbar_windows": bmask_rects,
     }
 
 

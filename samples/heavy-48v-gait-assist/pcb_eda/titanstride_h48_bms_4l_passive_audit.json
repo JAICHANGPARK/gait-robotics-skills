@@ -3,13 +3,13 @@
   "profile": "exo_bms_charger_4l",
   "all_checks_ok": true,
   "counts": {
-    "total_footprints": 172,
-    "resistors": 71,
-    "capacitors": 44,
+    "total_footprints": 175,
+    "resistors": 72,
+    "capacitors": 45,
     "mosfets": 15,
     "fuses": 2,
     "ferrites": 1,
-    "tvs_esd": 4,
+    "tvs_esd": 5,
     "bulk_caps": 2,
     "switches": 0,
     "leds": 2
@@ -202,7 +202,9 @@
       "chg_bulk_100v_ge_2": true,
       "chg_fuse_15a_100v": true,
       "hc_via_ampacity_ok": true,
-      "hc_fcu_copper_pours_ok": true
+      "hc_fcu_copper_pours_ok": true,
+      "chassis_pe_esd_bleed_network_ok": true,
+      "busbar_solder_mask_windows_ok": true
     },
     "failed_checks": [],
     "high_current_via_counts": {
@@ -212,7 +214,7 @@
       "SHUNT_P": 26,
       "CELL_48V": 24,
       "V58_IN": 18,
-      "GND": 70
+      "GND": 73
     },
     "high_current_via_targets": {
       "PACK_FUSED": 24,
@@ -230,6 +232,7 @@
       "SHUNT_P",
       "V48_OUT",
       "V58_IN"
-    ]
+    ],
+    "bmask_busbar_windows": 5
   }
 }

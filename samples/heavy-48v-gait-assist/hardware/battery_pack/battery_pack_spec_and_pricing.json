@@ -1,0 +1,147 @@
+{
+  "robot": "TitanStride-H48",
+  "revision": "Rev 2.2",
+  "fx_reference_krw_per_usd": 1400,
+  "price_research_date": "2026-12-30",
+  "price_disclaimer": "Estimated global retail/wholesale market prices (USD/KRW); exclude shipping, customs duties, UN38.3 hazmat freight, and certification testing.",
+  "cassette_envelope_mm": [160.0, 240.0, 290.0],
+  "cassette_volume_l": 11.136,
+  "target_bus": {
+    "nominal_v": 48.0,
+    "series_cells_lifepo4": 15,
+    "charge_cutoff_v": 54.75,
+    "discharge_cutoff_v": 37.5,
+    "recommended_cont_a": 60.0,
+    "recommended_peak_a": 80.0,
+    "regen_chopper_15s_on_off_v": [56.4, 54.9],
+    "regen_chopper_16s_on_off_v": [59.5, 58.0]
+  },
+  "cells": [
+    {
+      "model": "32700 3.2V 6000mAh LiFePO4 (FBTech / Lishen / EVE IFR32700)",
+      "chemistry": "LiFePO4",
+      "form_factor": "32700",
+      "dims_mm": [32.2, 70.5],
+      "mass_g": 145,
+      "nominal_v": 3.2,
+      "charge_max_v": 3.65,
+      "cutoff_v": 2.5,
+      "capacity_ah": 6.0,
+      "ac_ir_mohm": "8-15",
+      "cont_discharge_a": 18.0,
+      "peak_discharge_a": 30.0,
+      "cycle_life_80pct": 2000,
+      "price_usd_bulk": [3.5, 5.5],
+      "price_usd_retail": [3.5, 9.0],
+      "role": "Primary DIY 15S4P (60 cells -> 24 Ah / 1,152 Wh / 72 A cont / 120 A peak)"
+    },
+    {
+      "model": "EVE C33 / IFR33140 3.2V 15Ah LiFePO4",
+      "chemistry": "LiFePO4",
+      "form_factor": "33140",
+      "dims_mm": [33.3, 140.8],
+      "mass_g": 267,
+      "nominal_v": 3.2,
+      "charge_max_v": 3.65,
+      "cutoff_v": 2.5,
+      "capacity_ah": 15.0,
+      "ac_ir_mohm": "<=3.0",
+      "cont_discharge_a": 15.0,
+      "peak_discharge_a": 45.0,
+      "cycle_life_80pct": 2000,
+      "price_usd_bulk": [3.5, 5.5],
+      "price_usd_retail": [5.0, 9.0],
+      "role": "Best Drop-In DIY Alt 15S2P (30 cells -> 30 Ah / 1,440 Wh / 1/2 welds)"
+    },
+    {
+      "model": "A123 ANR26650M1B 3.3V 2.5Ah LiFePO4",
+      "chemistry": "LiFePO4 (Nanophosphate)",
+      "form_factor": "26650",
+      "dims_mm": [26.0, 65.0],
+      "mass_g": 76,
+      "nominal_v": 3.3,
+      "charge_max_v": 3.6,
+      "cutoff_v": 2.0,
+      "capacity_ah": 2.5,
+      "cont_discharge_a": 50.0,
+      "peak_discharge_a": 120.0,
+      "price_usd_retail": [5.5, 7.0],
+      "role": "Ultra-high C-rate industrial/medical reference"
+    },
+    {
+      "model": "Molicel INR21700-P45B 3.6V 4.5Ah NMC",
+      "chemistry": "Li-ion (NMC)",
+      "form_factor": "21700",
+      "dims_mm": [21.5, 70.1],
+      "mass_g": 70,
+      "nominal_v": 3.6,
+      "charge_max_v": 4.2,
+      "cutoff_v": 2.5,
+      "capacity_ah": 4.5,
+      "cont_discharge_a": 45.0,
+      "price_usd_retail": [5.5, 8.0],
+      "role": "Lightweight NMC reference (GaitLite-W1 class)"
+    }
+  ],
+  "cots_packs": [
+    {
+      "model": "Bioenno Power BLF-4820A",
+      "chemistry": "LiFePO4",
+      "energy_wh": 960,
+      "cont_discharge_a": 20.0,
+      "peak_discharge_a": 40.0,
+      "dims_mm": [262, 145, 145],
+      "mass_kg": 9.5,
+      "connector": "PP45 / Anderson SB50",
+      "price_usd": [446, 470],
+      "suitability": "BENCH / LIGHT TEST ONLY (trips OCP under 150 kg peak gait!)"
+    },
+    {
+      "model": "Amorge / Custom Industrial 48V 24Ah 80A LFP",
+      "chemistry": "LiFePO4 (15S/16S)",
+      "energy_wh": 1152,
+      "cont_discharge_a": 80.0,
+      "peak_discharge_a": 160.0,
+      "mass_kg": 11.0,
+      "bms_comms": "CAN / RS485 / BT",
+      "price_usd": [300, 650],
+      "suitability": "RECOMMENDED COTS (requires external 80A MIDI + bypass internal bms_4l)"
+    },
+    {
+      "model": "BatterySpace Industrial 48V 20Ah + Charger Bundle",
+      "chemistry": "LiFePO4",
+      "energy_wh": 960,
+      "cont_discharge_a": 40.0,
+      "mass_kg": 11.0,
+      "price_usd": [800, 950],
+      "suitability": "Commercial industrial turnkey w/ charger (verify >=60A peak BMS)"
+    },
+    {
+      "model": "UPP / EM3ev 48V 24Ah 60-80A (21700 Li-ion)",
+      "chemistry": "Li-ion (NMC)",
+      "energy_wh": 1152,
+      "cont_discharge_a": 80.0,
+      "dims_mm": [368, 95, 150],
+      "mass_kg": 5.85,
+      "price_usd": [380, 520],
+      "suitability": "PROTOTYPE ONLY (lighter, but NMC thermal risk & 500-800 cycles)"
+    }
+  ],
+  "diy_15s4p_32700_bom_usd": [
+    {"item": "60x 32700 3.2V 6000mAh LiFePO4 cells (Grade-A)", "qty": 60, "price_usd_low": 210.0, "price_usd_high": 330.0},
+    {"item": "120x 32700 ABS interlocking cell holders (top+bottom)", "qty": 120, "price_usd_low": 6.0, "price_usd_high": 12.0},
+    {"item": "0.2 mm Cu + 0.15 mm Pure Ni sandwich busbar (roll/pre-cut)", "qty": 1, "price_usd_low": 18.0, "price_usd_high": 30.0},
+    {"item": "Fish paper rings (100x) + 1.0 mm FR4/G10 + 50 mm Kapton tape", "qty": 1, "price_usd_low": 12.0, "price_usd_high": 24.0},
+    {"item": "BMS: Custom titanstride_h48_bms_4l (or Daly 100A / JK 100A CAN)", "qty": 1, "price_usd_low": 55.0, "price_usd_high": 125.0},
+    {"item": "Littelfuse MIDI 498 80A fuse (0498080.M) + bolt-down holder", "qty": 1, "price_usd_low": 9.5, "price_usd_high": 18.0},
+    {"item": "AMASS XT90S anti-spark pair + 8 AWG silicone wire + M5/M6 lugs", "qty": 1, "price_usd_low": 8.0, "price_usd_high": 13.0},
+    {"item": "0.5 mm Formex GK-17 sheet + 3x 103AT NTC + heat-shrink", "qty": 1, "price_usd_low": 8.0, "price_usd_high": 15.0}
+  ],
+  "totals_usd": {
+    "diy_15s4p_32700_pack_only": [326.5, 567.0],
+    "diy_15s4p_32700_with_charger": [376.5, 652.0],
+    "diy_15s2p_eve33140_pack_only": [250.0, 495.0],
+    "charger_54v75_10a_std": [50.0, 85.0],
+    "charger_54v75_10a_ip67": [90.0, 130.0]
+  }
+}

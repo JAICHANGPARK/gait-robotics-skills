@@ -794,7 +794,7 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
         self.assertFalse(r["checks"]["hc_via_ampacity_ok"])
         self.assertFalse(r["checks"]["hc_fcu_copper_pours_ok"])
 
-        # True Heavy-Class 3 oz Ø114 mm 12-FET joint driver WITH F.Cu pours & stitching vias PASSES
+        # True Heavy-Class 3 oz Ø114 mm 12-FET joint driver WITH F.Cu pours, stitching vias & CHASSIS_PE ESD PASSES
         via_lines = []
         for net, cnt in (("V48_RAW", 20), ("V48_BUS", 30), ("PH_A", 20), ("PH_B", 20), ("PH_C", 20), ("GND", 40)):
             for k in range(cnt):
@@ -803,12 +803,25 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
             f'\n\t(zone (net 1) (net_name "{zn}") (layer "F.Cu") (fill yes))'
             for zn in ("V48_RAW", "V48_BUS", "PH_A", "PH_B", "PH_C")
         ]
-        ok_joint_full = ok_joint[:-2] + "\n" + "\n".join(via_lines) + "\n" + "\n".join(zone_lines) + "\n)\n"
+        esd_lines = [
+            '(footprint "Resistor_SMD:R_1206_3216Metric" (property "Reference" "R_PE_BLEED") (property "Value" "1M_1206_HV") (pad "1" smd rect (net "CHASSIS_PE")))',
+            '(footprint "Capacitor_SMD:C_1206_3216Metric" (property "Reference" "C_PE_YCAP") (property "Value" "1nF_2kV_1206") (pad "1" smd rect (net "CHASSIS_PE")))',
+            '(footprint "Diode_SMD:D_SMB" (property "Reference" "D_PE_TVS") (property "Value" "SMBJ58CA") (pad "1" smd rect (net "CHASSIS_PE")))',
+        ]
+        ok_joint_full = ok_joint[:-2] + "\n" + "\n".join(esd_lines) + "\n" + "\n".join(via_lines) + "\n" + "\n".join(zone_lines) + "\n)\n"
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "ok_joint.kicad_pcb"
             p.write_text(ok_joint_full, encoding="utf-8")
             r = aud.audit_heavy_48v_class_scaling(p, "heavy_joint")
         self.assertTrue(r["all_heavy_ok"], f"Unexpected fail: {r}")
+
+        # Missing CHASSIS_PE ESD bleed network must be CAUGHT
+        ok_no_esd = ok_joint[:-2] + "\n" + "\n".join(via_lines) + "\n" + "\n".join(zone_lines) + "\n)\n"
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "no_esd_joint.kicad_pcb"
+            p.write_text(ok_no_esd, encoding="utf-8")
+            r = aud.audit_heavy_48v_class_scaling(p, "heavy_joint")
+        self.assertFalse(r["checks"]["chassis_pe_esd_bleed_network_ok"])
 
 
 if __name__ == "__main__":

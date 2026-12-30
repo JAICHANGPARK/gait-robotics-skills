@@ -308,6 +308,39 @@ def main() -> int:
             "copper_oz": b["copper_oz"],
             "thickness_mm": b["thickness_mm"],
             "impedance_notes": b["impedance_notes"],
+            "busbar_and_esd_notes": (
+                "- **Chassis Grounding & ESD (IEC 61000-4-2 ±8 kV contact / ±15 kV air):** "
+                "Mounting hole **`H4`** is isolated to net `CHASSIS_PE` (use M3 serrated star washer + ring lug to Al7075 frame); "
+                "`H1–H3` use nylon/insulating standoffs to avoid 30–80 A motor return loops through the frame. "
+                "Onboard parallel RC/TVS bleed network: **`R_PE_BLEED` (`1 MΩ` 1206 HV)** || **`C_PE_YCAP` (`1 nF / 2 kV` 1206)** || **`D_PE_TVS` (`SMBJ58CA`)** tied directly to solid `In1.Cu` `GND`.\n"
+                "- **Exposed ENIG Copper Busbar Windows (`B.Mask`):** "
+                + ("5× exposed ENIG strips (`CELL_48V`, `SHUNT_P`, `V48_OUT`, `FET_MID`, `GND`, 15–40 × 7 mm) — optional tin-plated `C11000` copper busbar (`2.0 × 6.0 mm`) solder reinforcement upgrades board from `32 A` cont / `80 A` peak to **`100 A+` continuous** while keeping 4L cost." if name == "titanstride_h48_bms_4l" else (
+                   "2× exposed ENIG strips (`V48_RAW`, `GND`, 40 × 7 mm) for optional `C11000` copper busbar reinforcement." if name == "titanstride_h48_hub_8l" else
+                   "Double-sided 6L `3 oz / 2 oz` annular stackup (`12× 2P` FETs + `5× M5` bolt-down lugs); no `B.Mask` busbar strip needed."))
+                + ("\n- **Optional Medical-EMC Stackup Upgrade (`BMS`):** For extra CISPR 11 / IEC 60601-1-2 margin, `titanstride_h48_bms_4l` may be expanded to **6L (`Sig/GND/PACK_FUSED/FET/GND/Sig`)** (~1.7–2.2× fab cost)." if name == "titanstride_h48_bms_4l" else "")
+            ),
+            "post_processing_notes": (
+                "- **Conformal Coating (`IPC-CC-830C`, `25–75 um`, UV tracer 100% blacklight check after ionic-clean flux wash):** "
+                "**Silicone (`SR`, `HumiSeal 1C49/1C55`)** or **Urethane (`UR`, `HumiSeal 1A33`)** for hospital disinfectant & moisture resistance (optional **Acrylic `AR 1B73`** for frequent prototype rework).\n"
+                "- **Mandatory Masking Keep-Outs:** All connector mating interiors (`XT90PW-M`, `XT60`, `JST-GH`, `RJ45`, `USB-C`, `microSD`, `SWD 10P`, `BOOT0`), tactile switches (`PWR`/`MODE`/`ARM`), `TMP117` sensing face, `H4 (CHASSIS_PE)` star-washer land, and `B.Mask` busbar strips (coat/pot AFTER busbar soldering).\n"
+                "- **Via Protection (`IPC-4761 Type VII`):** Both-sides tented soldermask / resin-plugged & capped (`VIPPO`) on all `0.35 mm` stitching vias (`>90%` exposed surface copper eliminated).\n"
+                "- **Physical Insulation & Enclosure Sealing:** Insert **`0.5 mm UL 94 V-0` polycarbonate sheet (`Formex GK-17` / `Nomex`)** beneath `Hub 8L` inside sealed **`IP54` bay (`EPDM` gasket + dust cable glands)** with external `TS-107` `200 W` finned heatsink isolated outside the PCB cavity; fit `UL 94 V-0` silicone terminal boots on high-current terminals.\n"
+                "- **Electrical Fault-Cutoff Chain:** `BQ76952` `<100 us` HW SCD -> `80 A MIDI` -> dual `40 A` joint fuses -> `15 A` hub/charge fuse -> external signal-port PTC polyfuses."
+                if name == "titanstride_h48_hub_8l" else
+                "- **Conformal Coating (`IPC-CC-830C`, `25–75 um`, UV tracer 100% blacklight check after ionic-clean flux wash):** "
+                "**Silicone (`SR`, `HumiSeal 1C49/1C55`, `-55~+200 C`)** for high thermal margin and gait-vibration flexibility.\n"
+                "- **Mandatory Masking Keep-Outs:** All connector mating interiors (`XT90PW-M`, `XT60`, `JST-GH`, `SWD 10P`, `BOOT0`), tactile switches, `TMP117` sensing face, `H4 (CHASSIS_PE)` star-washer land, `M5/M6` lug bolted faces (over-coat/cap AFTER torquing), and all `5x B.Mask` copper busbar strips (coat/pot AFTER busbar soldering).\n"
+                "- **Via Protection (`IPC-4761 Type VII`):** Both-sides tented soldermask / resin-plugged & capped (`VIPPO`) on all `0.35 mm` stitching vias (`>90%` exposed surface copper eliminated).\n"
+                "- **Dual Physical Insulation (`48 V / 80 A`):** Apply **selective silicone potting** or **`UL 94 V-0` silicone terminal boots/caps** over `BMS 4L` bottom busbars, **`80 A MIDI 498` fuse**, and `M5/M6` lugs; insert **`0.5 mm UL 94 V-0` polycarbonate sheet (`Formex GK-17` / `Nomex`)** between `BMS 4L` bottom and battery/Al7075 chassis.\n"
+                "- **Electrical Fault-Cutoff Chain:** `BQ76952` `<100 us` HW SCD -> `80 A MIDI` -> dual `40 A` joint fuses -> `15 A` hub/charge fuse -> signal-port PTC polyfuses."
+                if name == "titanstride_h48_bms_4l" else
+                "- **Conformal Coating (`IPC-CC-830C`, `25–75 um`, UV tracer 100% blacklight check after ionic-clean flux wash):** "
+                "**Silicone (`SR`, `HumiSeal 1C49/1C55`, `-55~+200 C`)** on BOTH sides for high thermal margin and gait-vibration flexibility.\n"
+                "- **Mandatory Masking Keep-Outs:** All connector mating interiors (`JST-GH`, `SWD 10P`, `BOOT0`), `H4 (CHASSIS_PE)` star-washer land, and `5x M5` lug bolted contact faces (over-coat/cap AFTER torquing).\n"
+                "- **Via Protection (`IPC-4761 Type VII`):** Both-sides tented soldermask / resin-plugged & capped (`VIPPO`) on all `0.35 mm` stitching vias (`>90%` exposed surface copper eliminated).\n"
+                "- **QDD Iron-Filing & Grease Isolation (`Joint 6L`):** Install **internal gear-to-PCB baffle + shaft oil seal** physically separating gear-wear iron filings & grease from the PCB cavity, and fit **`UL 94 V-0` silicone terminal boots** over all `5x M5` lugs.\n"
+                "- **Electrical Fault-Cutoff Chain:** `BQ76952` `<100 us` HW SCD -> `80 A MIDI` -> dual `40 A` joint fuses -> `15 A` hub/charge fuse -> signal-port PTC polyfuses."
+            ),
         })
 
     # 5. Run Turnkey PCBA Manufacturing Release Packager (relative paths!)

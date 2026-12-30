@@ -74,6 +74,49 @@ class TestPcbaPackager(unittest.TestCase):
                 self.assertIn("test_b_BOM_JLCPCB_Orderable.csv", names)
                 self.assertIn("test_b_CPL_JLCPCB.csv", names)
 
+    def test_03_auto_soldermask_and_post_processing_notes(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            t = Path(td)
+            pcb = t / "black_board.kicad_pcb"
+            pcb.write_text(
+                '(kicad_pcb (version 20260101)\n'
+                '\t(setup (stackup\n'
+                '\t\t(layer "F.Mask"\n'
+                '\t\t\t(type "Top Solder Mask")\n'
+                '\t\t\t(color "Black")\n'
+                '\t\t)\n'
+                '\t))\n'
+                '\t(footprint "Resistor_SMD:R_0402" (layer "F.Cu")\n'
+                '\t\t(property "Reference" "R1")\n'
+                '\t\t(property "Value" "10k")\n'
+                '\t\t(pad "1" smd rect (net "GND"))\n'
+                '\t)\n'
+                ')',
+                encoding="utf-8",
+            )
+            gdir = t / "gerbers"
+            gdir.mkdir()
+            (gdir / "b-F_Cu.gtl").write_text("G04*", encoding="utf-8")
+            pos = t / "b_pos.csv"
+            pos.write_text("Ref,Val,Package,PosX,PosY,Rot,Side\nR1,10k,R_0402,10,20,0,top\n", encoding="utf-8")
+            drc = t / "drc.json"
+            drc.write_text(json.dumps({"violations": [], "unconnected_items": []}), encoding="utf-8")
+            erc = t / "erc.json"
+            erc.write_text(json.dumps({"sheets": [{"violations": []}]}), encoding="utf-8")
+            aud = t / "audit.json"
+            aud.write_text(json.dumps({"all_checks_ok": True}), encoding="utf-8")
+
+            res = pk.package_board_release(
+                "black_b", pcb, gdir, pos, drc, erc, aud, t / "out", 4, "3 oz"
+            )
+            self.assertTrue(res["ready_to_order"])
+            with zipfile.ZipFile(res["ordering_zip"]) as zf:
+                fab_txt = zf.read("black_b_FAB_STACKUP_AND_IMPEDANCE.md").decode("utf-8")
+                self.assertIn("Matte Black", fab_txt)
+                self.assertIn("IPC-CC-830C", fab_txt)
+                self.assertIn("IPC-4761 Type VII", fab_txt)
+                self.assertIn("Formex GK-17", fab_txt)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -3,7 +3,86 @@
     "board": "titanstride_h48_bms_4l",
     "drc_errors": 0,
     "drc_unconnected": 0,
+    "erc_errors": 0,
     "pruned_vias": 0,
+    "chassis_pe_esd": {
+      "h4_xy": [
+        119.5,
+        71.5
+      ],
+      "cluster_xy": [
+        119.5,
+        61.5
+      ],
+      "side": "F.Cu"
+    },
+    "bmask_busbar_windows": [
+      {
+        "net": "CELL_48V",
+        "rect_mm": [
+          117.0,
+          17.5,
+          157.0,
+          24.5
+        ],
+        "size_mm": [
+          40.0,
+          7.0
+        ]
+      },
+      {
+        "net": "SHUNT_P",
+        "rect_mm": [
+          155.5,
+          38.0,
+          170.5,
+          45.0
+        ],
+        "size_mm": [
+          15.0,
+          7.0
+        ]
+      },
+      {
+        "net": "V48_OUT",
+        "rect_mm": [
+          124.5,
+          63.5,
+          163.5,
+          70.5
+        ],
+        "size_mm": [
+          39.0,
+          7.0
+        ]
+      },
+      {
+        "net": "FET_MID",
+        "rect_mm": [
+          44.5,
+          43.5,
+          70.5,
+          50.5
+        ],
+        "size_mm": [
+          26.0,
+          7.0
+        ]
+      },
+      {
+        "net": "GND",
+        "rect_mm": [
+          115.5,
+          88.0,
+          155.5,
+          95.0
+        ],
+        "size_mm": [
+          40.0,
+          7.0
+        ]
+      }
+    ],
     "rows": [
       {
         "net": "CELL_48V",
@@ -30,7 +109,7 @@
         "target": 36,
         "amp_before_30c_a": 49.8,
         "amp_after_30c_a": 49.8,
-        "fcu_area_mm2": 2304.1
+        "fcu_area_mm2": 2244.5
       },
       {
         "net": "FET_MID",
@@ -62,10 +141,10 @@
       {
         "net": "GND",
         "vias_before": 70,
-        "vias_after": 70,
+        "vias_after": 73,
         "target": 70,
         "amp_before_30c_a": 96.8,
-        "amp_after_30c_a": 96.8,
+        "amp_after_30c_a": 101.0,
         "fcu_area_mm2": 0.0
       }
     ]
@@ -74,7 +153,20 @@
     "board": "titanstride_h48_joint_6l",
     "drc_errors": 0,
     "drc_unconnected": 0,
-    "pruned_vias": 6,
+    "erc_errors": 0,
+    "pruned_vias": 7,
+    "chassis_pe_esd": {
+      "h4_xy": [
+        95.71,
+        24.29
+      ],
+      "cluster_xy": [
+        103.71,
+        56.29
+      ],
+      "side": "B.Cu"
+    },
+    "bmask_busbar_windows": [],
     "rows": [
       {
         "net": "V48_RAW",
@@ -124,10 +216,10 @@
       {
         "net": "GND",
         "vias_before": 60,
-        "vias_after": 60,
+        "vias_after": 62,
         "target": 60,
         "amp_before_30c_a": 83.0,
-        "amp_after_30c_a": 83.0,
+        "amp_after_30c_a": 85.8,
         "fcu_area_mm2": 0.0
       }
     ]
@@ -136,7 +228,47 @@
     "board": "titanstride_h48_hub_8l",
     "drc_errors": 0,
     "drc_unconnected": 0,
+    "erc_errors": 0,
     "pruned_vias": 0,
+    "chassis_pe_esd": {
+      "h4_xy": [
+        131.0,
+        91.0
+      ],
+      "cluster_xy": [
+        141.0,
+        91.0
+      ],
+      "side": "F.Cu"
+    },
+    "bmask_busbar_windows": [
+      {
+        "net": "V48_RAW",
+        "rect_mm": [
+          116.5,
+          77.5,
+          156.5,
+          84.5
+        ],
+        "size_mm": [
+          40.0,
+          7.0
+        ]
+      },
+      {
+        "net": "GND",
+        "rect_mm": [
+          34.5,
+          89.0,
+          74.5,
+          96.0
+        ],
+        "size_mm": [
+          40.0,
+          7.0
+        ]
+      }
+    ],
     "rows": [
       {
         "net": "V58_CHG_FUSED",
@@ -163,7 +295,7 @@
         "target": 24,
         "amp_before_30c_a": 33.2,
         "amp_after_30c_a": 33.2,
-        "fcu_area_mm2": 1153.2
+        "fcu_area_mm2": 1104.3
       },
       {
         "net": "BRK_SW",
@@ -186,10 +318,10 @@
       {
         "net": "GND",
         "vias_before": 90,
-        "vias_after": 90,
+        "vias_after": 93,
         "target": 90,
         "amp_before_30c_a": 124.5,
-        "amp_after_30c_a": 124.5,
+        "amp_after_30c_a": 128.7,
         "fcu_area_mm2": 0.0
       }
     ]

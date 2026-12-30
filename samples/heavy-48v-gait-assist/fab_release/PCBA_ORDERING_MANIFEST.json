@@ -1,15 +1,15 @@
 {
   "robot": "TitanStride-H48 Rev 2.1",
   "all_boards_ready_to_order": true,
-  "total_footprints": 594,
+  "total_footprints": 603,
   "boards": [
     {
       "board": "titanstride_h48_hub_8l",
       "layers": 8,
       "copper_oz": "3 oz outer / 2 oz inner",
-      "footprints": 254,
-      "unique_bom_lines": 105,
-      "cpl_rows": 242,
+      "footprints": 257,
+      "unique_bom_lines": 108,
+      "cpl_rows": 245,
       "gerber_and_drill_files": 19,
       "unmapped_parts": [],
       "drc_errors": 0,
@@ -17,16 +17,16 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/heavy-48v-gait-assist/fab_release/titanstride_h48_hub_8l/titanstride_h48_hub_8l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 679.6,
+      "ordering_zip_kb": 688.7,
       "ready_to_order": true
     },
     {
       "board": "titanstride_h48_joint_6l",
       "layers": 6,
       "copper_oz": "3 oz outer / 2 oz inner",
-      "footprints": 168,
-      "unique_bom_lines": 72,
-      "cpl_rows": 159,
+      "footprints": 171,
+      "unique_bom_lines": 75,
+      "cpl_rows": 162,
       "gerber_and_drill_files": 17,
       "unmapped_parts": [],
       "drc_errors": 0,
@@ -34,16 +34,16 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/heavy-48v-gait-assist/fab_release/titanstride_h48_joint_6l/titanstride_h48_joint_6l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 584.0,
+      "ordering_zip_kb": 581.6,
       "ready_to_order": true
     },
     {
       "board": "titanstride_h48_bms_4l",
       "layers": 4,
       "copper_oz": "3 oz outer / 2 oz inner",
-      "footprints": 172,
-      "unique_bom_lines": 79,
-      "cpl_rows": 164,
+      "footprints": 175,
+      "unique_bom_lines": 82,
+      "cpl_rows": 167,
       "gerber_and_drill_files": 15,
       "unmapped_parts": [],
       "drc_errors": 0,
@@ -51,7 +51,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/heavy-48v-gait-assist/fab_release/titanstride_h48_bms_4l/titanstride_h48_bms_4l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 384.9,
+      "ordering_zip_kb": 394.9,
       "ready_to_order": true
     }
   ]

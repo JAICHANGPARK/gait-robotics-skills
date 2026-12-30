@@ -3,13 +3,13 @@
   "profile": "joint_ring_6l",
   "all_checks_ok": true,
   "counts": {
-    "total_footprints": 168,
-    "resistors": 63,
-    "capacitors": 50,
+    "total_footprints": 171,
+    "resistors": 64,
+    "capacitors": 51,
     "mosfets": 13,
     "fuses": 3,
     "ferrites": 2,
-    "tvs_esd": 5,
+    "tvs_esd": 6,
     "bulk_caps": 4,
     "switches": 0,
     "leds": 0
@@ -263,7 +263,8 @@
       "m5_bolt_down_power_and_phase_lugs": true,
       "hv_fuse_ge_80a": true,
       "hc_via_ampacity_ok": true,
-      "hc_fcu_copper_pours_ok": true
+      "hc_fcu_copper_pours_ok": true,
+      "chassis_pe_esd_bleed_network_ok": true
     },
     "failed_checks": [],
     "high_current_via_counts": {
@@ -272,7 +273,7 @@
       "PH_A": 24,
       "PH_B": 24,
       "PH_C": 24,
-      "GND": 60
+      "GND": 62
     },
     "high_current_via_targets": {
       "V48_RAW": 20,
@@ -288,6 +289,7 @@
       "PH_C",
       "V48_BUS",
       "V48_RAW"
-    ]
+    ],
+    "bmask_busbar_windows": 0
   }
 }

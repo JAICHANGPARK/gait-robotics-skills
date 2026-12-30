@@ -1,34 +1,35 @@
 Part_No,Name,Material,Qty,Unit_Mass_g,Total_Mass_g,Fastener_And_Torque
-TS-101,Reinforced Pelvis Hollow Cross-Beam (40x60x5t),Al 7075-T6,1,953,953,4x M6x25 Gr12.9 Geomet
-TS-102,Hip Vertical Side Column (L/R),Al 7075-T6,2,385,770,4x M6x25 Gr12.9 Geomet
-TS-103,Forward Hip Bridge Arm (L/R),Al 7075-T6,2,495,990,4x M6x25 Gr12.9 Geomet
-TS-104,Spine Twin Rail (360 mm) & Top Bridge,Al 7075-T6,3,473,1419,6x M6x25 Gr12.9 Geomet
-TS-105,"15S4P 32700 LiFePO4 Quick-Swap Pack (160x240x290 mm, 11.14 L, 24 Ah)",LiFePO4 60x 32700 + BMS,1,11247,11247,4x M6 Captive Latch
-TS-105B,Heavy Battery Cradle Shelf (160x290x8t),Al 7075-T6,1,1043,1043,4x M6x20 Gr12.9 Geomet
-TS-106,Deep 50 mm IP54 Rear Hub/BMS/PDB Bay (50x230x255 mm),PA12-CF SLS/FDM,1,693,693,4x M4x12 + DIN 9021
-TS-107,200 W Finned Regen Dump Heatsink + 2.2R Resistor (35x190x190 mm),Al 6061-T6 Anodized,1,1037,1037,4x M5x16 A4-80
-TS-108,Rear Operator Handle Posts & Bar,Al 7075-T6,3,210,630,4x M5x20 Gr12.9 Geomet
-TS-109,E-Stop Ø40 Mushroom + Ø56 Guard (Dual-NC STO),PA12 + Contact Block,1,150,150,Ø22 Panel Nut
-TS-110,Curved LSO Pelvic/Iliac-Crest Orthotic Shell (Flared R8 Lip),PA12-CF,1,420,420,Quick-Dock Plate TS-110C
-TS-110B,"LSO 12mm 3-Layer Soft Liner (Split Sacral Relief, L/R)",ISO 10993 PU Foam + 3D Mesh + Silicone,2,125,250,Hook-and-Loop Removable
-TS-110C,LSO Quick-Release Docking Plate,Al 7075-T6,1,280,280,4x M5x14 Recessed
-TS-204,Hip ISO 13854 Curved Anti-Pinch Guard + Bracket (L/R),PA12-CF Amber + Al 7075,2,95,190,2x M4x10 Outer Side
-TS-205,Knee ISO 13854 Curved Anti-Pinch Guard + Bracket (L/R),PA12-CF Amber + Al 7075,2,88,176,2x M4x10 Outer Side
-TS-302,Curved Thigh KAFO Orthotic Shell 165deg Flared (L/R),PA12-CF,2,340,680,Don-then-Dock Rail TS-302C
-TS-302B,Thigh KAFO 12mm 3-Layer Soft Liner (L/R),ISO 10993 PU Foam + 3D Mesh + Silicone,2,145,290,Hook-and-Loop Removable
-TS-302C,Thigh Passive ±15mm ICR Compliance Dock Rail (L/R),Al 7075-T6,2,185,370,2x M5 Outer Recessed
-TS-402,Curved Shank AFO Orthotic Shell 165deg Flared (L/R),PA12-CF,2,265,530,Don-then-Dock Rail TS-402C
-TS-402B,Shank AFO 12mm 3-Layer Soft Liner (L/R),ISO 10993 PU Foam + 3D Mesh + Silicone,2,115,230,Hook-and-Loop Removable
-TS-402C,Shank Passive ±15mm ICR Compliance Dock Rail (L/R),Al 7075-T6,2,165,330,2x M5 Outer Recessed
-TS-503,Curved AFO Heel Cradle w/ Malleolus Relief (L/R),PA12-CF,2,110,220,2x M4 Countersunk
-TS-201,"Hip/Knee Ø126 mm 28:1 Wolfrom QDD (280 Nm pk / 125 Nm cont, 60 Nm Brake)",Al 7075 + 4140 + PMSM,4,2281,9124,8x M6x25 Gr12.9 Geomet + 2x Ø5x12 m6
-TS-203,Ankle Ø104 mm 24:1 Wolfrom QDD (170 Nm pk / 75 Nm cont),Al 7075 + 4140 + PMSM,2,1303,2606,8x M5x20 Gr12.9 Geomet + 2x Ø4x10 m6
-TS-301,Reinforced Thigh Hollow Box Frame 52x26x4.5t (L/R),Al 7075-T6,2,842,1684,8x M6x25 Gr12.9 Geomet
-TS-401,Reinforced Shank Hollow Box Frame 48x24x4.0t (L/R),Al 7075-T6,2,659,1318,8x M5x20 Gr12.9 Geomet
-TS-501,Reinforced Ankle Output Stirrup (L/R),Al 7075-T6,2,260,520,4x M6x25 Gr12.9 Geomet
-TS-502,Load-Bearing Solid Footplate 282x159x18t (L/R),Al 7075-T6,2,2268,4536,4x M6x20 Gr12.9 Geomet
-FST-M6-25G,SHCS M6x25 Grade 12.9 Geomet (ISO 4762),Steel 12.9 Geomet,56,9.8,548.8000000000001,"Loctite 243, 14.5 Nm"
-FST-M5-20G,SHCS M5x20 Grade 12.9 Geomet (Ankle/Lugs),Steel 12.9 Geomet,24,5.4,129.60000000000002,"Loctite 243, 8.2 Nm"
+TS-101,"CNC Ribbed Box-Truss Pelvis Cross-Beam (60x80x350 mm, 4x truss pockets)",Al 7075-T6,1,2601,2601,8x M6x25 Gr12.9 Geomet + 4x H7 Dowel
+TS-102,"Heavy Hip Vertical Side Column (60x32x155 mm, pocketed)",Al 7075-T6,2,623,1246,4x M6x25 Gr12.9 Geomet
+TS-103,"Triangulated Gusseted Hip C-Arm w/ Ø134 Flange (32x130 root, Ø42 bore)",Al 7075-T6,2,1699,3398,8x M6x25 Gr12.9 Geomet + 2x Ø5 m6
+TS-104,Pocketed Spine Twin Rail (50x35x350 mm) & Top Bridge (240 mm),Al 7075-T6,3,1100,3300,6x M6x25 Gr12.9 Geomet
+TS-104C,"Pocketed Spine Truss Cross-Brace (30x240x40 mm, anti goalpost-sway)",Al 7075-T6,1,469,469,4x M6x20 Gr12.9 Geomet
+TS-105,"15S4P 32700 LiFePO4 Quick-Swap Pack (160x240x290 mm, Grab Slot & Grooves)",LiFePO4 60x 32700 + BMS,1,10916,10916,4x M6 Captive Latch
+TS-105B,12 mm Ribbed Battery Cradle Shelf w/ Twin 45° Under-Gussets,Al 7075-T6,1,2138,2138,4x M6x20 Gr12.9 Geomet
+TS-106,"Deep 50 mm IP54 Rear Bay (EPDM Flange <=248 mm, Standoffs, 4x Glands)",PA12-CF SLS/FDM,1,870,870,8x M4x12 + DIN 9021
+TS-107,16-Fin 200 W Regen Dump Heatsink + 2.2R Resistor (35x190x190 mm),Al 6061-T6 Anodized,1,1759,1759,4x M5x16 A4-80
+TS-108,Gusseted Rear Operator Handle Posts & Ø24 Grip Bar,Al 7075-T6,3,217,651,4x M5x20 Gr12.9 Geomet
+TS-109,E-Stop Ø40 Stepped Mushroom + Hollow OD56/ID44 Collar Guard (Dual-NC STO),PA12 + Contact Block,1,69,69,Ø22 Panel Nut
+TS-110,Vented Curved LSO Pelvic/Iliac-Crest Orthotic Shell (Flared R8 Lip),PA12-CF,1,272,272,Quick-Dock Plate TS-110C
+TS-110B,"LSO 12mm 3-Layer Soft Liner (Split Sacral Relief, L/R)",ISO 10993 PU Foam + 3D Mesh + Silicone,2,55,110,Hook-and-Loop Removable
+TS-110C,LSO Quick-Release Docking Plate (4x M5),Al 7075-T6,1,306,306,4x M5x14 Recessed
+TS-204,Hip ISO 13854 Curved Anti-Pinch Guard + Bracket (L/R),PA12-CF Amber + Al 7075,2,44,88,2x M4x10 Outer Side
+TS-205,Knee ISO 13854 Curved Anti-Pinch Guard + Bracket (L/R),PA12-CF Amber + Al 7075,2,43,86,2x M4x10 Outer Side
+TS-302,Vented Curved Thigh KAFO Orthotic Shell 165deg Flared (L/R),PA12-CF,2,298,596,Don-then-Dock Rail TS-302C
+TS-302B,Thigh KAFO 12mm 3-Layer Soft Liner (L/R),ISO 10993 PU Foam + 3D Mesh + Silicone,2,133,266,Hook-and-Loop Removable
+TS-302C,Thigh Passive ±15mm ICR Dovetail Dock Rail (L/R),Al 7075-T6,2,228,456,2x M5 Outer Recessed
+TS-402,Vented Curved Shank AFO Orthotic Shell 165deg Flared (L/R),PA12-CF,2,210,420,Don-then-Dock Rail TS-402C
+TS-402B,Shank AFO 12mm 3-Layer Soft Liner (L/R),ISO 10993 PU Foam + 3D Mesh + Silicone,2,88,176,Hook-and-Loop Removable
+TS-402C,Shank Passive ±15mm ICR Dovetail Dock Rail (L/R),Al 7075-T6,2,170,340,2x M5 Outer Recessed
+TS-503,Curved AFO Heel Cradle w/ Malleolus Relief (L/R),PA12-CF,2,31,62,2x M4 Countersunk
+TS-201,"24-Fin Hip/Knee Ø126 mm 28:1 Wolfrom QDD (280/125 Nm, Ø32 bore + Stepped Carrier)",Al 7075 + 4140 + PMSM,4,2468,9872,8x M6x25 Gr12.9 Geomet + 2x Ø5x12 m6
+TS-203,"20-Fin Ankle Ø104 mm 24:1 Wolfrom QDD (170/75 Nm, Ø26 bore + Stepped Carrier)",Al 7075 + 4140 + PMSM,2,1452,2904,8x M5x20 Gr12.9 Geomet + 2x Ø4x10 m6
+TS-301,"Heavy Thigh CNC I-Box Truss Spar 74x36 (Ø96/Ø126 Flanges, 5x pockets, L/R)",Al 7075-T6,2,3493,6986,8x M6x25 Gr12.9 Geomet
+TS-401,"Heavy Shank CNC I-Box Truss Spar 66x34 (Ø96/Ø108 Flanges, 5x pockets, L/R)",Al 7075-T6,2,2843,5686,8x M5x20 Gr12.9 Geomet
+TS-501,22 mm Gusseted CNC Ankle Clevis Upright w/ Ø76 Flange (L/R),Al 7075-T6,2,423,846,4x M6x25 Gr12.9 Geomet
+TS-502,"22/14 mm Contoured Waffle-Pocketed Footplate (4x GRF, Strap Slots, L/R)",Al 7075-T6,2,2365,4730,4x M6x20 Gr12.9 Geomet
+FST-M6-25G,SHCS M6x25 Grade 12.9 Geomet (ISO 4762),Steel 12.9 Geomet,56,9.8,548.8,"Loctite 243, 14.5 Nm"
+FST-M5-20G,SHCS M5x20 Grade 12.9 Geomet (Ankle/Lugs),Steel 12.9 Geomet,24,5.4,129.6,"Loctite 243, 8.2 Nm"
 FST-D5-12,Hardened Shear Dowel Pin Ø5x12 m6 (Hip/Knee),100Cr6 Hardened,8,1.8,14.4,Press Fit H7/m6
 FST-D4-10,Hardened Shear Dowel Pin Ø4x10 m6 (Ankle),100Cr6 Hardened,4,1.0,4.0,Press Fit H7/m6
 FST-W5-9021,Wide Fender Washer DIN 9021 M5 (PA12-CF Cuffs),A4-80 Stainless,16,2.4,38.4,Under Bolt Head + Nut
@@ -38,3 +39,8 @@ PCB-TS-JNT,"TitanStride-H48 Heavy Joint Driver 6L 3oz/2oz (Ø114/32, 12x FET + 5
 PCB-TS-BMS,"TitanStride-H48 Heavy BMS/Chg 4L 3oz/2oz (176x100 mm, 8x FET + 80A MIDI)",FR4 4L 3oz ENIG,1,195,195,4x M3x8 + Thermal Pad
 EL-MIDI-80A,Littelfuse MIDI 498 Bolt-Down Fuse 80A / 70V DC + M5 Holder,Ceramic/Tin-Cu,1,38,38,2x M5 (3.2 Nm)
 EL-XT90S,AMASS XT90PW-M / XT90S-F Anti-Spark Connector Pair (90A cont),PA66 / Gold-Cu,2,32,64,Solder + 6mm Heat-Shrink
+EL-INS-GK17,"0.5 mm UL 94 V-0 Polycarbonate Insulation Sheet (Formex GK-17 / Nomex, 180x115 mm for Hub & BMS)",PC UL 94 V-0 / Nomex,2,14,28,Captive Under Standoffs
+EL-BOOT-SIL,UL 94 V-0 Silicone Terminal Insulating Boots/Caps (M5/M6 Lugs & 80A MIDI Fuse),Silicone UL 94 V-0,36,1.5,54,Snap-Fit After Torquing
+EL-COAT-SR,"IPC-CC-830C Silicone Conformal Coating (SR, HumiSeal 1C49/1C55 w/ UV Tracer, 25-75 um)",Silicone SR,8,3.0,24,Mask Keep-Outs + UV Check
+EL-COAT-UR,"IPC-CC-830C Urethane Conformal Coating (UR, HumiSeal 1A33 Disinfectant-Resistant, 25-75 um)",Urethane UR,1,4.0,4,Hub 8L Opt Disinfectant Coat
+EL-SEAL-QDD,QDD Internal Gear-to-PCB Baffle + Shaft Oil Seal Kit (Iron-Filing & Grease Isolation),PA12 + NBR/FKM Seal,6,12.0,72,Press-Fit Housing Groove

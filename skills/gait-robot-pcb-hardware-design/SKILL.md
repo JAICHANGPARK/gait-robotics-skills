@@ -124,6 +124,23 @@ Gait telemetry at `500 Hz` (12-DOF IMU + encoders + phase currents + GRF + torqu
 
 - **Per-User Data Safety:** Partition logs by `/patients/<patient_uuid>/<session_ts>.bin`, commit via **`LittleFS` / CRC32 atomic blocks** with **`47–100 µF` power-loss holdup capacitor**, encrypt at rest with **`AES-256-GCM`** (HIPAA / 개인정보보호법), and **offload storage I/O off the `20 kHz` FOC MCU** (dedicated DMA on `STM32H743` or co-processor `nRF54L15` SPI bus on `GaitLite-4L`) so flash erases never inject motor-control jitter.
 
+### 5.5 Anti-Short PCBA Post-Processing & 4-Stage Environmental Protection (Dust, Sweat & Metal Filings)
+
+In mass-produced gait robotics, dust, sweat, hospital disinfectants, and QDD gear-wear iron filings cause shorts across high-density `48 V` / `80 A` PCBAs. Apply all **4 defensive stages** together:
+
+1. **Conformal Coating (`IPC-CC-830C`, `25–75 µm`, UV tracer 100% blacklight check after ionic-clean flux wash):**
+   - **`Joint 6L` / `BMS 4L` (high temperature & vibration):** **Silicone (`SR`, e.g., `HumiSeal 1C49 / 1C55`)** — `-55~+200°C` rated, flexible so gait vibration does not crack the film.
+   - **`Hub 8L` (hospital disinfectant & moisture):** **Silicone (`SR`)** or **Urethane (`UR`, e.g., `HumiSeal 1A33`)** for alcohol/disinfectant resistance (use Acrylic `AR 1B73` only for easily reworked prototypes).
+   - **Mandatory Masking Keep-Out List:** All connector mating interiors (`XT90PW-M`, `XT60`, `JST-GH`, `RJ45`, `USB-C`, `microSD`, `SWD 10P`, `BOOT0`), tactile switches (`PWR`/`MODE`/`ARM`), `TMP117` skin-temperature sensing face, `H4 (CHASSIS_PE)` star-washer chassis-ground land, `M5/M6` lug bolted contact faces (over-coat/cap **AFTER** torquing), and `BMS 4L` `B.Mask` exposed copper busbar strips (coat/pot **AFTER** busbar soldering).
+2. **Dual Physical Insulation (`48 V / 80 A` Exposed Nodes & QDD Internals):**
+   - Apply **selective silicone potting** or **`UL 94 V-0` silicone terminal boots/caps** over `BMS 4L` bottom busbars, `80 A MIDI` fuse, and `M5/M6` lugs.
+   - Insert a **`0.5 mm UL 94 V-0` polycarbonate insulation sheet (`Formex GK-17` / `Nomex`)** between `BMS 4L` / `Hub 8L` bottom side and the battery / Al 7075 chassis.
+   - Inside `Joint 6L` QDD actuators: install an **internal gear-to-PCB baffle + shaft oil seal** to physically isolate gear-wear iron filings and grease, combined with double-sided `SR` coating.
+3. **PCB Fabrication Option — Via Tenting / VIPPO (`IPC-4761 Type VII`):**
+   - Specify **Both-Sides Tented** soldermask or **resin-plugged & capped (`VIPPO`, `IPC-4761 Type VII`)** on all `Ø0.35 mm` stitching vias so **`> 90%`** of exposed surface copper targets are eliminated.
+4. **Enclosure Sealing (`IP54/IP65`) & Multi-Stage Electrical Fault Cutoff:**
+   - Mount high-power regen heatsinks (e.g., `TS-107` `200 W`) outside the sealed `IP54` bay (`EPDM` gasket + dust cable glands) so cooling airflow never carries dust/filings across PCBs. Back up with `BQ76952` `<100 µs` hardware SCD → `80 A MIDI` → dual `40 A` joint fuses → `15 A` hub/charge fuse → signal-port PTC polyfuses.
+
 ### 5.3 Per-Board, Motor Stator, MOSFET & Skin Thermal Monitoring (`docs/23`)
 All three core KiCad 10 boards wire real multi-point thermal sensors verified by `pcb_passive_protection_auditor.py` (`has_any_thermal_sensor=True, has_digital_alert_sensor=True`) and aligned with redesigned IP54 backpack/waist cases:
 
@@ -148,6 +165,7 @@ All three core KiCad 10 boards wire real multi-point thermal sensors verified by
 
 ## 6. Hard Hardware & PCB Fabrication Checklist
 
+- [ ] **4-Stage Anti-Short PCBA Post-Processing (`IPC-CC-830C` & `IPC-4761 Type VII`):** Include conformal coating spec (`SR` `HumiSeal 1C49/1C55` for `Joint`/`BMS`, `SR`/`UR` `1A33` for `Hub`, `25–75 µm` + UV tracer 100% check), mandatory masking keep-out list (`XT90PW-M`/`XT60`/`JST-GH`/`RJ45`/`USB-C`/`microSD`/`SWD 10P`/`BOOT0`, tactile switches, `TMP117`, `H4`, `M5/M6` bolted faces, `B.Mask` busbars), `IPC-4761 Type VII` via tenting/VIPPO on `Ø0.35 mm` stitching vias, `0.5 mm Formex GK-17 / Nomex` bottom insulation sheet, `UL 94 V-0` silicone terminal boots/potting, and QDD gear-to-PCB baffle + shaft oil seal inside `*_FAB_STACKUP_AND_IMPEDANCE.md` and ordering BOMs.
 - [ ] **Web-Search-First Datasheet & SWD Debugger Gate (`Rev 4.7`):** Confirm official vendor datasheets via live web search before signing off; pass `pcb_passive_protection_auditor.py` across **all 7 boards** (`0` single-pin nets, `SWD` ESD/33R/PU-PD, dual-cap `VDDA`, `DS12110` `U_H7` pins & `2× 2.2 µF VCAP`, `DS00001909` `LAN9252` `1/2/11/52..55/57` & `12.1 kΩ` `R_BIAS`, `SLUSDU1` `BQ76952PFBR`, `SLVSES1` `DRV8353RS` + `SDO` 10k PU, `SBAS288` `ADS1256`), confirm `audit_exo_interboard_power_parity()`, regenerate **15-zone** `.kicad_sch` via `kicad10_schematic_generator.py` (`7/7 PCB↔SCH` 1:1 parity), pass `kicad-cli sch erc` (`0` errors) + `pcb drc --severity-all` (`0/0`), and repackage all 7 `ORDERING_PACKAGE.zip` archives (`0` unmapped BOM lines). See [references/10-pin-by-pin-silicon-datasheet-audit-checklist.md](./references/10-pin-by-pin-silicon-datasheet-audit-checklist.md).
 - [ ] **Physical Motor-Driver & `F_PANEL` HMI Ports:** Verify outward **`J_PHASE_UVW`**, **`J_BRAKE`** (+ `100 V` MOSFET & freewheel diode), and **`J_ENC_EXT`** (+ ESD) on every joint motor driver (`JointRing-6L`, `GaitLite-4L` dual `J_MOT_L/R`), plus **`J_HMI_PANEL`** external button breakout and `5 V` `J_CRUTCH` parity on mainboards.
 

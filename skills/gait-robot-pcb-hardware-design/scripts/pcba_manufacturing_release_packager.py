@@ -121,6 +121,9 @@ _EXACT_VALUE_CATALOG: Dict[str, Tuple[str, str, str]] = {
     "SMDJ60A": ("Littelfuse", "SMDJ60A", "C129379"),
     "SMAJ58CA": ("Littelfuse", "SMAJ58CA", "C232029"),
     "15A": ("Littelfuse", "0451015.MRL", "C2927511"),
+    "1M_1206_HV": ("Vishay", "CRCW12061M00FKEA", "C17902"),
+    "1nF_2kV_1206": ("KEMET", "C1206C102KGRACTU", "C91620"),
+    "SMBJ58CA": ("Littelfuse", "SMBJ58CA", "C260454"),
     "15A_72VDC_0463": ("Littelfuse", "0463015.ER", "C2895570"),
     "15A_100VDC_0463": ("Littelfuse", "0463015.ER", "C2895570"),
     "40A_72VDC_0456": ("Littelfuse", "0456040.ER", "C2895572"),
@@ -279,6 +282,33 @@ def _parse_pos_csv(pos_path: Path) -> List[Dict[str, str]]:
     return rows
 
 
+DEFAULT_POST_PROCESSING_NOTES = (
+    "- **Conformal Coating (`IPC-CC-830C`, `25-75 um`, UV tracer 100% blacklight check after ionic-clean wash):** "
+    "Silicone (`SR`, e.g., `HumiSeal 1C49 / 1C55`, `-55~+200 C`) for high-temp/vibration boards (`Joint` / `BMS`); "
+    "Silicone (`SR`) or Urethane (`UR`, e.g., `HumiSeal 1A33`) for disinfectant-exposed hubs (Acrylic `AR 1B73` optional for prototype rework).\n"
+    "- **Mandatory Masking Keep-Outs:** All connector mating interiors (`XT90PW-M`, `XT60`, `JST-GH`, `RJ45`, `USB-C`, `microSD`, `SWD 10P`, `BOOT0`), "
+    "tactile switches (`PWR`/`MODE`/`ARM`), `TMP117` skin-temp sensing face, `H4 (CHASSIS_PE)` star-washer land, "
+    "`M5/M6` lug bolted faces (over-coat/cap AFTER torquing), and `B.Mask` busbar strips (coat/pot AFTER busbar soldering).\n"
+    "- **Via Protection (`IPC-4761 Type VII`):** Both-sides tented soldermask or resin-plugged & capped (`VIPPO`) on all `0.35 mm` stitching & QFN/LGA EP vias (`>90%` exposed copper removed).\n"
+    "- **Dual Physical Insulation & Sealing:** Insert `0.5 mm UL 94 V-0` polycarbonate insulation sheet (`Formex GK-17` / `Nomex`) under high-voltage `Hub`/`BMS` PCBs; "
+    "apply selective silicone potting or `UL 94 V-0` silicone terminal boots over `M5/M6` lugs, busbars & `MIDI` fuse; "
+    "keep internal gear-to-PCB baffle + shaft oil seal inside QDD actuators and sealed `IP54` bay (`EPDM` gasket + external heatsink)."
+)
+
+
+def _detect_soldermask_color(pcb_path: Path) -> str:
+    """Detect soldermask finish color from KiCad stackup (e.g. Black vs Green)."""
+    if not pcb_path.exists():
+        return "Matte Green"
+    txt = pcb_path.read_text(encoding="utf-8", errors="ignore")
+    m = re.search(r'\(layer\s+"F\.Mask"[\s\S]{0,220}?\(color\s+"([^"]+)"\)', txt)
+    if m:
+        col = m.group(1).strip()
+        if col:
+            return col if col.lower().startswith("matte ") else f"Matte {col}"
+    return "Matte Green"
+
+
 def package_board_release(
     board_name: str,
     pcb_path: Path,
@@ -292,6 +322,8 @@ def package_board_release(
     copper_oz: str,
     thickness_mm: float = 1.6,
     impedance_notes: str = "50Ω RF microstrip; 90Ω USB-D±; 100Ω EtherCAT; 120Ω CAN-FD/RS-485",
+    busbar_and_esd_notes: str = "",
+    post_processing_notes: Optional[str] = None,
 ) -> Dict[str, Any]:
     out_dir.mkdir(parents=True, exist_ok=True)
     parsed = aud.parse_kicad_pcb(pcb_path)
@@ -335,6 +367,8 @@ def package_board_release(
     )
     audit_ok = bool(audit_data.get("all_checks_ok", False))
 
+    mask_finish = _detect_soldermask_color(pcb_path)
+    pp_notes = post_processing_notes if post_processing_notes is not None else DEFAULT_POST_PROCESSING_NOTES
     fab_md = out_dir / f"{board_name}_FAB_STACKUP_AND_IMPEDANCE.md"
     fab_md.write_text(
         f"# Fabrication Notes — `{board_name}`\n\n"
@@ -343,14 +377,16 @@ def package_board_release(
         f"| Copper Layers | **{layers}L** ({copper_oz}) |\n"
         f"| Board Thickness | **{thickness_mm:.1f} mm ±10%** (FR-4 Tg170, S1000-2M / IT-180A) |\n"
         f"| Surface Finish | **ENIG (Immersion Gold, 1–2 u\" Au over 120–200 u\" Ni)** |\n"
-        f"| Solder Mask / Silk | Matte Green / White (IPC-SM-840 Class H) |\n"
+        f"| Solder Mask / Silk | {mask_finish} / White (IPC-SM-840 Class H) |\n"
         f"| Impedance Control | {impedance_notes} (±10%) |\n"
         f"| Min Track / Space | 0.10 mm / 0.10 mm (Power 0.35–0.55 mm) |\n"
-        f"| Min Drill / Via | 0.15 mm (0.35 mm pad) · Via-in-pad resin plugged & capped for QFN/LGA EP |\n"
+        f"| Min Drill / Via | 0.15 mm (0.35 mm pad) · **IPC-4761 Type VII** both-sides tented / VIPPO (resin-plugged & capped) on stitching & QFN/LGA EP vias |\n"
         f"| Total Footprints / BOM Lines | **{len(fps)} FPs / {len(grouped)} unique BOM lines** (Unmapped: `{len(unmapped)}`) |\n"
         f"| KiCad 10 Official DRC | **`{drc_errs}` Errors · `{drc_unc}` Unconnected** |\n"
         f"| KiCad 10 Official ERC | **`{erc_errs}` Errors** |\n"
-        f"| Datasheet/Safety Audit | **`all_checks_ok = {audit_ok}`** |\n",
+        f"| Datasheet/Safety Audit | **`all_checks_ok = {audit_ok}`** |\n"
+        + (f"\n## High-Current Busbar, Stackup Option & Chassis ESD Grounding\n\n{busbar_and_esd_notes}\n" if busbar_and_esd_notes else "")
+        + (f"\n## Anti-Short PCBA Post-Processing (IPC-CC-830C & IPC-4761 Type VII)\n\n{pp_notes}\n" if pp_notes else ""),
         encoding="utf-8",
     )
 
@@ -409,6 +445,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                 copper_oz=b["copper_oz"],
                 thickness_mm=float(b.get("thickness_mm", 1.6)),
                 impedance_notes=b.get("impedance_notes", "50Ω RF; 90Ω USB; 100Ω EtherCAT; 120Ω CAN-FD/RS-485"),
+                busbar_and_esd_notes=b.get("busbar_and_esd_notes", ""),
+                post_processing_notes=b.get("post_processing_notes"),
             )
         )
     manifest = {
