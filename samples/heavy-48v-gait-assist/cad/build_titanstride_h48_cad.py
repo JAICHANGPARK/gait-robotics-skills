@@ -211,14 +211,22 @@ def _curved_y_shield(cx: float, cz: float, y0: float, y1: float, r_in: float, r_
 
 
 def _bolt_ring_on_y(cx: float, y_face: float, side_sign: float, cz: float, pcd_r: float, n_bolts: int, bolt_r: float, head_h: float, dowel_r: float, prefix: str) -> List[Tuple[Solid, Dict]]:
+    """Real ISO 4762 socket-head cap screws with Nord-Lock washer collar & 6-sided hex socket recess."""
     items: List[Tuple[Solid, Dict]] = []
     y0, y1 = (y_face, y_face + side_sign * head_h) if side_sign > 0 else (y_face + side_sign * head_h, y_face)
+    wy0, wy1 = (y_face, y_face + side_sign * 1.1) if side_sign > 0 else (y_face + side_sign * 1.1, y_face)
+    sock_r = bolt_r * 0.56
+    sock_d = head_h * 0.55
+    sy0, sy1 = (y1 - side_sign * sock_d, y1 + 0.5) if side_sign > 0 else (y0 - 0.5, y0 + sock_d)
+    hex_pts_local = [(sock_r * math.cos(math.pi * m / 3.0), sock_r * math.sin(math.pi * m / 3.0)) for m in range(6)]
     for k in range(n_bolts):
         ang = 2.0 * math.pi * k / n_bolts
         bx = cx + pcd_r * math.cos(ang)
         bz = cz + pcd_r * math.sin(ang)
-        head = _y_cyl(bx, y0, y1, bz, bolt_r)
-        # Subtle hex socket recess on bolt head face
+        washer = _y_cyl(bx, wy0, wy1, bz, bolt_r * 1.16)
+        head = _y_cyl(bx, y0, y1, bz, bolt_r) + washer
+        hex_cut = _extrude_xz_polygon([(bx + hx, bz + hz) for hx, hz in hex_pts_local], min(sy0, sy1), max(sy0, sy1))
+        head = head - hex_cut
         items.append(_tag(head, f"{prefix}_M6_Geomet_{k+1}", "Steel_12.9_Geomet", RHO_STEEL))
     for k in range(2):
         ang = math.pi * k + math.pi / n_bolts
@@ -326,27 +334,40 @@ def _build_battery_cradle() -> Solid:
 
 
 def _build_battery_pack() -> Solid:
-    """TS-105: Real 15S4P 32700 LiFePO4 Quick-Swap Pack (160x240x290 mm = 11.136 L)."""
+    """TS-105: Real 15S4P 32700 LiFePO4 Quick-Swap Pack (160x240x290 mm = 11.136 L) — Rev 2.3."""
     pack = _y_box(-335, -175, -120, 120, 1030, 1320)
-    # Top integrated grab-handle slot
-    pack = pack - _y_box(-305, -205, -55, 55, 1278, 1304)
-    # 5 horizontal side cooling grooves (3 mm deep)
-    for zc in (1085, 1125, 1165, 1205, 1245):
-        pack = pack - _y_box(-315, -195, 117, 121, zc - 4, zc + 4)
-        pack = pack - _y_box(-315, -195, -121, -117, zc - 4, zc + 4)
+    # 4 vertical corner chamfer bumper reliefs (recessed corner grip channels)
+    for cx in (-335.0, -175.0):
+        for cy in (-120.0, 120.0):
+            pack = pack - _z_cyl(cx, cy, 1029.0, 1321.0, 8.0)
+    # Top integrated grab-handle slot + chamfer lip pocket
+    pack = pack - _extrude_xy_rounded_rect(-255.0, 0.0, 100.0, 110.0, 1278.0, 1304.0, 12.0)
+    pack = pack - _extrude_xy_rounded_rect(-255.0, 0.0, 124.0, 136.0, 1300.0, 1321.0, 10.0)
+    # 6 horizontal side cooling grooves (3.5 mm deep)
+    for zc in (1065, 1105, 1145, 1185, 1225, 1265):
+        pack = pack - _extrude_xz_rounded_rect(-255.0, zc, 120.0, 9.0, 116.5, 121.0, 3.0)
+        pack = pack - _extrude_xz_rounded_rect(-255.0, zc, 120.0, 9.0, -121.0, -116.5, 3.0)
+    # Recessed 5-segment SoC LED indicator bezel on upper-left & upper-right side faces
+    for z_idx in range(5):
+        pack = pack - _y_box(-275.0 + z_idx * 10.0, -268.0 + z_idx * 10.0, 117.5, 121.0, 1286.0, 1302.0)
+        pack = pack - _y_box(-275.0 + z_idx * 10.0, -268.0 + z_idx * 10.0, -121.0, -117.5, 1286.0, 1302.0)
     # Recessed lower XT90S blind-mate pocket on rear face
     pack = pack - _y_box(-336, -327, -28, 28, 1055, 1085)
     return pack
 
 
 def _build_electronics_bay() -> Solid:
-    """TS-106: Deep 50 mm IP54 Electronics/PDB Bay (PA12-CF, 4 mm wall, gasket flange, standoffs, glands)."""
+    """TS-106: Deep 50 mm IP54 Electronics/PDB Bay (PA12-CF, 4 mm wall, gasket flange, stiffener ribs, standoffs, glands)."""
     outer = _y_box(-385, -335, -118, 118, 1038, 1298)
     inner = _y_box(-381, -339, -114, 114, 1042, 1294)
     bay = outer - inner
     # Stepped perimeter EPDM gasket flange (rear edge, outside main body, clear of TS_105, <=248 mm wide for 250 mm bed)
     flange = _y_box(-385, -379, -124, 124, 1030, 1306) - _y_box(-386, -378, -114, 114, 1042, 1294)
     bay = bay + flange
+    # Horizontal external stiffening grooves on left/right side walls (2 mm deep)
+    for zc in (1085, 1135, 1185, 1235):
+        bay = bay - _y_box(-375.0, -345.0, 116.0, 119.0, zc - 4.0, zc + 4.0)
+        bay = bay - _y_box(-375.0, -345.0, -119.0, -116.0, zc - 4.0, zc + 4.0)
     # 8x M4 mounting ear bores around flange
     for my in (-120, 120):
         for mz in (1048, 1126, 1204, 1282):
@@ -426,7 +447,8 @@ def _build_finned_qdd_housing(
     outer_r: float, bore_r: float, pcd_r: float,
     n_fins: int, n_bolts: int, bolt_r: float, dowel_r: float,
 ) -> Solid:
-    """Real Turn-Mill Finned Wolfrom QDD Housing w/ Radial Cooling Fins, Hollow Bore & PCD Bores."""
+    """Real Turn-Mill Finned Wolfrom QDD Housing w/ Radial Cooling Fins, Recessed Pilot Step,
+    Rear Encoder Groove, Radial Cable-Exit Flat, Hollow Bore & PCD Bores (Rev 2.3)."""
     ya, yb = min(y0, y1), max(y0, y1)
     qdd = _y_cyl(0.0, ya, yb, cz, outer_r)
     # Radial cooling fin grooves over middle section (leaving 10 mm solid mounting flanges on both ends)
@@ -436,27 +458,51 @@ def _build_finned_qdd_housing(
             ang = 2.0 * math.pi * k / n_fins
             gx = (outer_r - 1.2) * math.cos(ang)
             gz = cz + (outer_r - 1.2) * math.sin(ang)
-            groove = _extrude_xz_rounded_rect(0.0, 0.0, 5.2, 4.2, fin_y0, fin_y1, 1.0)
+            groove = _extrude_xz_rounded_rect(0.0, 0.0, 5.4, 4.4, fin_y0, fin_y1, 1.1)
             groove = groove.rotate(Axis.Y, -math.degrees(ang)).move(Location((gx, 0.0, gz)))
             qdd = qdd - groove
+    # Stepped chamfer relief ring on both flange rims (creates crisp turn-mill specular band)
+    for r_y0, r_y1 in ((ya + 7.5, ya + 9.2), (yb - 9.2, yb - 7.5)):
+        ring_cut = _y_cyl(0.0, r_y0, r_y1, cz, outer_r + 1.0) - _y_cyl(0.0, r_y0 - 0.5, r_y1 + 0.5, cz, outer_r - 1.8)
+        qdd = qdd - ring_cut
+    # Rear recessed encoder/motor cap ring groove (cosmetic precision step, zero envelope change)
+    enc_grv = _y_cyl(0.0, ya - 0.5, ya + 2.0, cz, bore_r + 11.0) - _y_cyl(0.0, ya - 1.0, ya + 2.5, cz, bore_r + 8.5)
+    qdd = qdd - enc_grv
+    # Machined -X radial cable-exit pocket flat inside outer_r
+    qdd = qdd - _y_box(-outer_r - 1.0, -outer_r + 3.0, ya + 12.0, yb - 12.0, cz - 11.0, cz + 11.0)
     # Hollow center bore for cabling/encoder shaft
     qdd = qdd - _y_cyl(0.0, ya - 1.0, yb + 1.0, cz, bore_r)
     # Bolt & dowel bores on mounting flange PCD
     qdd = qdd - _pcd_hole_cut(0.0, cz, ya - 1.0, yb + 1.0, pcd_r, n_bolts, bolt_r, dowel_r)
-    # Rear cable-exit grommet boss (flush radial flat inside outer_r)
     return qdd
+
+
+def _build_crb_ring(y0: float, y1: float, cz: float, r_in: float, r_out: float) -> Solid:
+    """Real Dual-Race THK Crossed-Roller Bearing Ring w/ machined outer/inner race split seam."""
+    ya, yb = min(y0, y1), max(y0, y1)
+    ring = _y_cyl(0.0, ya, yb, cz, r_out) - _y_cyl(0.0, ya - 1.0, yb + 1.0, cz, r_in)
+    r_mid = 0.5 * (r_in + r_out)
+    seam = _y_cyl(0.0, ya - 0.2, ya + 0.7, cz, r_mid + 0.45) - _y_cyl(0.0, ya - 0.5, ya + 1.0, cz, r_mid - 0.45)
+    seam2 = _y_cyl(0.0, yb - 0.7, yb + 0.2, cz, r_mid + 0.45) - _y_cyl(0.0, yb - 1.0, yb + 0.5, cz, r_mid - 0.45)
+    return ring - seam - seam2
 
 
 def _build_stepped_carrier(
     y_mount: float, y_outer: float, cz: float,
     r_base: float, r_step: float, bore_r: float, pcd_r: float, n_bolts: int, bolt_r: float, dowel_r: float,
 ) -> Solid:
-    """Sculpted Steel 4140 stepped output carrier clearing outer PCD bolt heads."""
+    """Sculpted Steel 4140 stepped output carrier clearing outer PCD bolt heads w/ counterbores (Rev 2.3)."""
     dir_s = 1.0 if y_outer > y_mount else -1.0
     y_mid = y_mount + dir_s * 4.0
     base = _y_cyl(0.0, y_mount, y_mid, cz, r_base)
     step = _y_cyl(0.0, y_mid, y_outer, cz, r_step)
     car = base + step
+    # Annular face relief groove + 8x shallow counterbored bolt-head seats on outer face
+    y_cb0 = min(y_outer - dir_s * 2.4, y_outer + dir_s * 0.5)
+    y_cb1 = max(y_outer - dir_s * 2.4, y_outer + dir_s * 0.5)
+    for k in range(n_bolts):
+        ang = 2.0 * math.pi * k / n_bolts
+        car = car - _y_cyl(pcd_r * math.cos(ang), y_cb0, y_cb1, cz + pcd_r * math.sin(ang), bolt_r * 1.48)
     car = car - _y_cyl(0.0, min(y_mount, y_outer) - 1.0, max(y_mount, y_outer) + 1.0, cz, bore_r)
     car = car - _pcd_hole_cut(0.0, cz, min(y_mount, y_outer) - 1.0, max(y_mount, y_outer) + 1.0, pcd_r, n_bolts, bolt_r, dowel_r)
     return car
@@ -471,7 +517,7 @@ def _build_leg_truss_spar(
     pocket_z_centers: Sequence[float], pocket_h: float,
     web_t: float = 12.0,
 ) -> Solid:
-    """Heavy CNC Ribbed I-Box Truss Leg Spar w/ integral circular flanges, hollow bores & dual-sided pockets."""
+    """Aerospace Warren-Truss CNC Leg Spar w/ alternating triangular ribs, integral circular flanges & hollow bores (Rev 2.3)."""
     ya, yb = min(y0, y1), max(y0, y1)
     ym = 0.5 * (ya + yb)
     spar = (
@@ -479,11 +525,26 @@ def _build_leg_truss_spar(
         + _y_cyl(0.0, ya, yb, z_top, r_top_flange)
         + _y_cyl(0.0, ya, yb, z_bot, r_bot_flange)
     )
-    # 5 dual-sided CNC I-beam lightening pockets leaving strong web + heavy flanges
-    px_w = width_x - 22.0
-    for zc in pocket_z_centers:
-        spar = spar - _extrude_xz_rounded_rect(0.0, zc, px_w, pocket_h, ya - 1.0, ym - web_t / 2.0, 6.0)
-        spar = spar - _extrude_xz_rounded_rect(0.0, zc, px_w, pocket_h, ym + web_t / 2.0, yb + 1.0, 6.0)
+    # Alternating diagonal Warren-truss triangular CNC pockets leaving continuous diagonal ribs + 12 mm center web!
+    hx = width_x / 2.0 - 9.5
+    hh = pocket_h * 0.52
+    for idx, zc in enumerate(pocket_z_centers):
+        if idx % 2 == 0:
+            tri_a = [(-hx, zc - hh), (hx, zc - hh), (-hx, zc + hh * 0.85)]
+            tri_b = [(hx, zc + hh), (-hx + 8.0, zc + hh), (hx, zc - hh * 0.70)]
+        else:
+            tri_a = [(hx, zc - hh), (-hx, zc - hh), (hx, zc + hh * 0.85)]
+            tri_b = [(-hx, zc + hh), (hx - 8.0, zc + hh), (-hx, zc - hh * 0.70)]
+        for poly in (tri_a, tri_b):
+            spar = spar - _extrude_xz_polygon(poly, ya - 1.0, ym - web_t / 2.0)
+            spar = spar - _extrude_xz_polygon(poly, ym + web_t / 2.0, yb + 1.0)
+    # Subtle annular bearing seat face relief rings on top & bottom flanges
+    for zc, rf, bf in ((z_top, r_top_flange, bore_top), (z_bot, r_bot_flange, bore_bot)):
+        r_gr = 0.5 * (rf + bf)
+        g1 = _y_cyl(0.0, ya - 0.5, ya + 1.4, zc, rf - 2.0) - _y_cyl(0.0, ya - 1.0, ya + 2.0, zc, rf - 4.0)
+        g2 = _y_cyl(0.0, yb - 1.4, yb + 0.5, zc, rf - 2.0) - _y_cyl(0.0, yb - 2.0, yb + 1.0, zc, rf - 4.0)
+        if r_gr > bf + 4.0:
+            spar = spar - g1 - g2
     # Top flange bore + bolt pattern
     spar = spar - _y_cyl(0.0, ya - 1.0, yb + 1.0, z_top, bore_top)
     spar = spar - _pcd_hole_cut(0.0, z_top, ya - 1.0, yb + 1.0, pcd_top, n_top_b, r_top_b, r_top_d)
@@ -596,17 +657,22 @@ def build_assembly() -> Tuple[List[Tuple[Solid, Dict]], Dict]:
         parts.append(_tag(_build_hip_bridge_c_arm(y0, y1), f"TS_103_HipBridge_{tag}", "Al7075-T6", RHO_AL7075))
 
         # Hip Ø126 Finned 28:1 Wolfrom QDD (280 Nm pk / 125 Nm cont, 24 radial fins, Ø32 bore)
-        y0, y1 = yb(207.0, 269.0)
+        # Rev 2.2.1: trimmed 2.0 mm on output face to guarantee 2.0 mm running clearance vs HipCarrier,
+        # bridged strictly through THK RB8016 Crossed-Roller Bearing ring (C0=42.1 kN).
+        y0, y1 = yb(207.0, 267.0)
         parts.append(_tag(_build_finned_qdd_housing(y0, y1, 920.0, 63.0, 16.0, 53.0, 24, 8, 3.3, 2.5), f"TS_201_Hip_QDD_O126_{tag}", "Al7075+PMSM_28to1", RHO_QDD))
+        y0b, y1b = yb(267.0, 269.0)
+        hip_crb = _build_crb_ring(y0b, y1b, 920.0, 26.0, 40.0)
+        parts.append(_tag(hip_crb, f"TS_201B_Hip_CRB_RB8016_{tag}", "Steel_52100_CRB", RHO_STEEL))
         # Hip ISO 13854 Pinch Guard + Bracket (flush touch on TS_103 top Z=987 & TS_204 top Z=989)
-        y0g, y1g = yb(207.0, 268.0)
+        y0g, y1g = yb(207.0, 266.0)
         parts.append(_tag(_curved_y_shield(0.0, 920.0, y0g, y1g, 65.0, 69.0, 35.0, 145.0), f"TS_204_Hip_PinchGuard_ISO13854_{tag}", "PA12-CF_Amber", RHO_PA12CF, printable=True))
         y0t1, y1t1 = yb(197.0, 207.0)
         y0t2, y1t2 = yb(207.0, 217.0)
         hb_brkt = _y_box(0.0, 12.0, y0t1, y1t1, 987.0, 995.0) + _y_box(0.0, 12.0, y0t2, y1t2, 989.0, 995.0)
         parts.append(_tag(hb_brkt, f"TS_204B_Hip_GuardBracket_{tag}", "Al7075-T6", RHO_AL7075))
-        # 8x M6x25 Gr12.9 Geomet + 2x Ø5x12 m6 Dowels on outer flange
-        parts.extend(_bolt_ring_on_y(0.0, s * 269.0, s, 920.0, 53.0, 8, 5.0, 6.0, 2.5, f"FST_Hip_{tag}"))
+        # 8x M6x25 Gr12.9 Geomet + 2x Ø5x12 m6 Dowels on outer flange (seated at Y=267)
+        parts.extend(_bolt_ring_on_y(0.0, s * 267.0, s, 920.0, 53.0, 8, 5.0, 6.0, 2.5, f"FST_Hip_{tag}"))
         # Hip Output Carrier Ring (stepped Ø84/76, Ø32 bore, PCD Ø58)
         parts.append(_tag(_build_stepped_carrier(s * 269.0, s * 279.0, 920.0, 42.0, 38.0, 16.0, 29.0, 8, 3.3, 2.5), f"TS_201_HipCarrier_{tag}", "Steel_4140", RHO_STEEL))
 
@@ -630,14 +696,17 @@ def build_assembly() -> Tuple[List[Tuple[Solid, Dict]], Dict]:
         parts.append(_tag(_y_cyl(0.0, y0, y1, 742.0, 8.0), f"FST_ThighDock_OuterM5_{tag}_1", "A4-80_SS", RHO_STEEL))
         parts.append(_tag(_y_cyl(0.0, y0, y1, 678.0, 8.0), f"FST_ThighDock_OuterM5_{tag}_2", "A4-80_SS", RHO_STEEL))
 
-        # Knee Ø126 Finned 28:1 Wolfrom QDD
-        y0, y1 = yb(217.0, 279.0)
+        # Knee Ø126 Finned 28:1 Wolfrom QDD (2.0 mm axial clearance + THK RB8016 CRB ring)
+        y0, y1 = yb(219.0, 279.0)
         parts.append(_tag(_build_finned_qdd_housing(y0, y1, 500.0, 63.0, 16.0, 53.0, 24, 8, 3.3, 2.5), f"TS_202_Knee_QDD_O126_{tag}", "Al7075+PMSM_28to1", RHO_QDD))
-        y0k, y1k = yb(218.0, 279.0)
+        y0kb, y1kb = yb(217.0, 219.0)
+        knee_crb = _build_crb_ring(y0kb, y1kb, 500.0, 26.0, 40.0)
+        parts.append(_tag(knee_crb, f"TS_202B_Knee_CRB_RB8016_{tag}", "Steel_52100_CRB", RHO_STEEL))
+        y0k, y1k = yb(220.0, 279.0)
         parts.append(_tag(_curved_y_shield(0.0, 500.0, y0k, y1k, 65.0, 69.0, 35.0, 145.0), f"TS_205_Knee_PinchGuard_ISO13854_{tag}", "PA12-CF_Amber", RHO_PA12CF, printable=True))
         y0kt, y1kt = yb(269.0, 279.0)
         parts.append(_tag(_y_box(-10.0, 10.0, y0kt, y1kt, 569.0, 576.0), f"TS_205B_Knee_GuardBracket_{tag}", "Al7075-T6", RHO_AL7075))
-        parts.extend(_bolt_ring_on_y(0.0, s * 217.0, -s, 500.0, 53.0, 8, 5.0, 6.0, 2.5, f"FST_Knee_{tag}"))
+        parts.extend(_bolt_ring_on_y(0.0, s * 219.0, -s, 500.0, 53.0, 8, 5.0, 6.0, 2.5, f"FST_Knee_{tag}"))
         # Knee Output Carrier Ring (stepped Ø84/76, Ø32 bore, PCD Ø58)
         parts.append(_tag(_build_stepped_carrier(s * 217.0, s * 207.0, 500.0, 42.0, 38.0, 16.0, 29.0, 8, 3.3, 2.5), f"TS_202_KneeCarrier_{tag}", "Steel_4140", RHO_STEEL))
 
@@ -660,10 +729,13 @@ def build_assembly() -> Tuple[List[Tuple[Solid, Dict]], Dict]:
         parts.append(_tag(_y_cyl(0.0, y0, y1, 334.0, 7.5), f"FST_ShankDock_OuterM5_{tag}_1", "A4-80_SS", RHO_STEEL))
         parts.append(_tag(_y_cyl(0.0, y0, y1, 271.0, 7.5), f"FST_ShankDock_OuterM5_{tag}_2", "A4-80_SS", RHO_STEEL))
 
-        # Ankle Ø104 Finned 24:1 Wolfrom QDD (20 fins, Ø26 bore)
-        y0, y1 = yb(207.0, 259.0)
+        # Ankle Ø104 Finned 24:1 Wolfrom QDD (20 fins, Ø26 bore; 2.0 mm clearance + THK RB6013 CRB)
+        y0, y1 = yb(207.0, 257.0)
         parts.append(_tag(_build_finned_qdd_housing(y0, y1, 100.0, 52.0, 13.0, 43.0, 20, 8, 2.75, 2.0), f"TS_203_Ankle_QDD_O104_{tag}", "Al7075+PMSM_24to1", RHO_QDD))
-        parts.extend(_bolt_ring_on_y(0.0, s * 259.0, s, 100.0, 43.0, 8, 4.25, 5.5, 2.0, f"FST_Ankle_{tag}"))
+        y0ab, y1ab = yb(257.0, 259.0)
+        ank_crb = _build_crb_ring(y0ab, y1ab, 100.0, 22.0, 33.0)
+        parts.append(_tag(ank_crb, f"TS_203B_Ankle_CRB_RB6013_{tag}", "Steel_52100_CRB", RHO_STEEL))
+        parts.extend(_bolt_ring_on_y(0.0, s * 257.0, s, 100.0, 43.0, 8, 4.25, 5.5, 2.0, f"FST_Ankle_{tag}"))
         parts.append(_tag(_build_stepped_carrier(s * 259.0, s * 269.0, 100.0, 35.0, 32.0, 13.0, 24.0, 8, 2.75, 2.0), f"TS_203_AnkleCarrier_{tag}", "Steel_4140", RHO_STEEL))
 
         # Heavy 22 mm Gusseted Ankle Stirrup + 22/14 mm Contoured Waffle Footplate + AFO Heel Cup

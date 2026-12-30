@@ -1,11 +1,11 @@
 {
-  "solid_count": 132,
+  "solid_count": 138,
   "invalid_solid_count": 0,
   "invalid_solids": [],
   "colliding_pair_count": 0,
   "colliding_pairs": [],
   "connected_component_count": 1,
-  "estimated_cad_mass_kg": 61.833,
+  "estimated_cad_mass_kg": 61.298,
   "all_checks_ok": true,
   "robot_name": "TitanStride-H48",
   "revision": "2.2",
@@ -68,7 +68,7 @@
     "failed_checks": [],
     "passed": true
   },
-  "step_size_mb": 11.351,
+  "step_size_mb": 13.967,
   "print_3dp_pack": {
     "stl_count": 21,
     "all_watertight": true,

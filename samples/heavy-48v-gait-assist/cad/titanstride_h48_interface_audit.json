@@ -1,0 +1,331 @@
+{
+  "name": "TitanStride-H48_Rev2.2.1_QDD_Interface_Contract",
+  "all_checks_ok": true,
+  "interfaces": {
+    "ok": true,
+    "checked_pairs": 28,
+    "failed_pairs": 0,
+    "failures": [],
+    "results": [
+      {
+        "a": "TS_201_Hip_QDD_O126_L",
+        "b": "TS_201_HipCarrier_L",
+        "kind": "CLEAR",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 2.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "TS_201_Hip_QDD_O126_R",
+        "b": "TS_201_HipCarrier_R",
+        "kind": "CLEAR",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 2.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "TS_202_Knee_QDD_O126_L",
+        "b": "TS_202_KneeCarrier_L",
+        "kind": "CLEAR",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 2.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "TS_202_Knee_QDD_O126_R",
+        "b": "TS_202_KneeCarrier_R",
+        "kind": "CLEAR",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 2.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "TS_203_Ankle_QDD_O104_L",
+        "b": "TS_203_AnkleCarrier_L",
+        "kind": "CLEAR",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 2.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "TS_203_Ankle_QDD_O104_R",
+        "b": "TS_203_AnkleCarrier_R",
+        "kind": "CLEAR",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 2.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "TS_201_Hip_QDD_O126_L",
+        "b": "TS_201B_Hip_CRB_RB8016_L",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "TS_201_Hip_QDD_O126_R",
+        "b": "TS_201B_Hip_CRB_RB8016_R",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "TS_202_Knee_QDD_O126_L",
+        "b": "TS_202B_Knee_CRB_RB8016_L",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "TS_202_Knee_QDD_O126_R",
+        "b": "TS_202B_Knee_CRB_RB8016_R",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "TS_203_Ankle_QDD_O104_L",
+        "b": "TS_203B_Ankle_CRB_RB6013_L",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "TS_203_Ankle_QDD_O104_R",
+        "b": "TS_203B_Ankle_CRB_RB6013_R",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "TS_201B_Hip_CRB_RB8016_L",
+        "b": "TS_201_HipCarrier_L",
+        "kind": "RUB",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0,
+        "bearing_element": "THK RB8016 Crossed-Roller Bearing (C0=42.1 kN)"
+      },
+      {
+        "a": "TS_201B_Hip_CRB_RB8016_R",
+        "b": "TS_201_HipCarrier_R",
+        "kind": "RUB",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0,
+        "bearing_element": "THK RB8016 Crossed-Roller Bearing (C0=42.1 kN)"
+      },
+      {
+        "a": "TS_202B_Knee_CRB_RB8016_L",
+        "b": "TS_202_KneeCarrier_L",
+        "kind": "RUB",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0,
+        "bearing_element": "THK RB8016 Crossed-Roller Bearing (C0=42.1 kN)"
+      },
+      {
+        "a": "TS_202B_Knee_CRB_RB8016_R",
+        "b": "TS_202_KneeCarrier_R",
+        "kind": "RUB",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0,
+        "bearing_element": "THK RB8016 Crossed-Roller Bearing (C0=42.1 kN)"
+      },
+      {
+        "a": "TS_203B_Ankle_CRB_RB6013_L",
+        "b": "TS_203_AnkleCarrier_L",
+        "kind": "RUB",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0,
+        "bearing_element": "THK RB6013 Crossed-Roller Bearing (C0=24.3 kN)"
+      },
+      {
+        "a": "TS_203B_Ankle_CRB_RB6013_R",
+        "b": "TS_203_AnkleCarrier_R",
+        "kind": "RUB",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0,
+        "bearing_element": "THK RB6013 Crossed-Roller Bearing (C0=24.3 kN)"
+      },
+      {
+        "a": "TS_201_HipCarrier_L",
+        "b": "TS_301_ThighFrame_L",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "TS_201_HipCarrier_R",
+        "b": "TS_301_ThighFrame_R",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "TS_202_KneeCarrier_L",
+        "b": "TS_401_ShankFrame_L",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "TS_202_KneeCarrier_R",
+        "b": "TS_401_ShankFrame_R",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "TS_203_AnkleCarrier_L",
+        "b": "TS_501_AnkleStirrup_L",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "TS_203_AnkleCarrier_R",
+        "b": "TS_501_AnkleStirrup_R",
+        "kind": "MATE",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 0.0,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "TS_204_Hip_PinchGuard_ISO13854_L",
+        "b": "TS_201_HipCarrier_L",
+        "kind": "CLEAR",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 23.1948,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "TS_204_Hip_PinchGuard_ISO13854_R",
+        "b": "TS_201_HipCarrier_R",
+        "kind": "CLEAR",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 23.1948,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "TS_205_Knee_PinchGuard_ISO13854_L",
+        "b": "TS_202_KneeCarrier_L",
+        "kind": "CLEAR",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 23.1948,
+        "interference_mm3": 0.0
+      },
+      {
+        "a": "TS_205_Knee_PinchGuard_ISO13854_R",
+        "b": "TS_202_KneeCarrier_R",
+        "kind": "CLEAR",
+        "ok": true,
+        "issues": [],
+        "measured_dist_mm": 23.1948,
+        "interference_mm3": 0.0
+      }
+    ]
+  },
+  "axial_retention": {
+    "ok": true,
+    "checked_members": 6,
+    "failed_members": 0,
+    "failures": [],
+    "results": [
+      {
+        "member": "TS_201_HipCarrier_L",
+        "ok": true,
+        "plus": "fixed:bolted_cap",
+        "minus": "fixed:crossed_roller_bearing",
+        "issues": []
+      },
+      {
+        "member": "TS_201_HipCarrier_R",
+        "ok": true,
+        "plus": "fixed:bolted_cap",
+        "minus": "fixed:crossed_roller_bearing",
+        "issues": []
+      },
+      {
+        "member": "TS_202_KneeCarrier_L",
+        "ok": true,
+        "plus": "fixed:crossed_roller_bearing",
+        "minus": "fixed:bolted_cap",
+        "issues": []
+      },
+      {
+        "member": "TS_202_KneeCarrier_R",
+        "ok": true,
+        "plus": "fixed:crossed_roller_bearing",
+        "minus": "fixed:bolted_cap",
+        "issues": []
+      },
+      {
+        "member": "TS_203_AnkleCarrier_L",
+        "ok": true,
+        "plus": "fixed:bolted_cap",
+        "minus": "fixed:crossed_roller_bearing",
+        "issues": []
+      },
+      {
+        "member": "TS_203_AnkleCarrier_R",
+        "ok": true,
+        "plus": "fixed:bolted_cap",
+        "minus": "fixed:crossed_roller_bearing",
+        "issues": []
+      }
+    ]
+  },
+  "parameter_expectations": {
+    "ok": true,
+    "checks": {
+      "hip_knee_wolfrom_28to1_expected_planet_cd_mm": 19.5,
+      "gear_hip_knee_wolfrom_28to1_ok": true,
+      "ankle_wolfrom_24to1_expected_planet_cd_mm": 18.0,
+      "gear_ankle_wolfrom_24to1_ok": true,
+      "envelope_mass_ok": true
+    },
+    "failures": []
+  }
+}
