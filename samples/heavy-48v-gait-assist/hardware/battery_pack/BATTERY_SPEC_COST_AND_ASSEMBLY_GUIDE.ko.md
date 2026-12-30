@@ -1,7 +1,8 @@
 # `TitanStride-H48` 배터리 셀 스펙 · 시장 단가 · 조립 가이드 (DIY 셀 조립 vs COTS 기성품)
 
 > **기준 환율:** `₩1,400 / USD` (2026년 12월 웹 리서치 기준 시장 참고가 · 운송/관세/UN38.3 위험물 물류비/인증비 별도)  
-> **시각 조립도:** [TitanStride_H48_Battery_Assembly_and_Wiring_Guide.png](./TitanStride_H48_Battery_Assembly_and_Wiring_Guide.png) · **기계 판독용 JSON:** [battery_pack_spec_and_pricing.json](./battery_pack_spec_and_pricing.json)
+> **JIS B 0001 / ISO 128 흑백 A1 실형상 B-Rep 도면팩 (`2장 통합 PDF`):** [**`TitanStride_H48_Battery_Drawing_Pack.pdf`**](./TitanStride_H48_Battery_Drawing_Pack.pdf) ([Sheet 1 `TS-BAT-101` DIY `15S4P`](./TitanStride_H48_Battery_Assembly_and_Wiring_Guide.png) · [Sheet 2 `TS-BAT-102` COTS / `EVE 33140`](./TS_BAT02_COTS_DropIn_And_Cost_Matrix.png))  
+> **실형상 3D `.step` 어셈블리:** [`TS_105_DIY_15S4P_BatteryPack.step`](./TS_105_DIY_15S4P_BatteryPack.step) · [`TS_105_DIY_15S2P_EVE33140_Alt.step`](./TS_105_DIY_15S2P_EVE33140_Alt.step) · [`TS_105_COTS_DropIn_Adapter.step`](./TS_105_COTS_DropIn_Adapter.step) · **기계 판독용 JSON:** [battery_pack_spec_and_pricing.json](./battery_pack_spec_and_pricing.json)
 
 ---
 

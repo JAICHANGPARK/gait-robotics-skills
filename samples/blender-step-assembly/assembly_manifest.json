@@ -1,9 +1,10 @@
 {
-  "schema": "gait_robot_real_cad_kicad_assembly_v2",
+  "schema": "gait_robot_real_cad_kicad_assembly_v3",
   "coordinate_system": "REP-103 (meters, Z-up)",
   "fps": 24,
-  "total_frames": 312,
-  "duration_s": 13.0,
+  "total_frames": 648,
+  "duration_s": 27.0,
+  "floor_z_m": -0.9,
   "stages": [
     {
       "stage": 1,
@@ -43,7 +44,7 @@
     },
     {
       "stage": 7,
-      "name": "Thermal Barrier, 15S4P Battery & Standoffs",
+      "name": "Battery, Tie-Bars, Gussets & Standoffs",
       "start": 175,
       "end": 204
     },
@@ -55,17 +56,282 @@
     },
     {
       "stage": 9,
-      "name": "Handles, BWS D-Rings, Duct, Vents & E-Stop",
+      "name": "Color-Coded 3D Cable Harnesses & Plugs",
       "start": 237,
-      "end": 262
+      "end": 288
     },
     {
       "stage": 10,
-      "name": "EPDM O-Ring, Sculpted Shell & M3 Bolts",
-      "start": 263,
-      "end": 288
+      "name": "EPDM O-Ring, Sculpted Shell & Top E-Stop",
+      "start": 289,
+      "end": 322
+    },
+    {
+      "stage": 11,
+      "name": "Grab Handles & BWS D-Rings (Close-Up)",
+      "start": 323,
+      "end": 376
+    },
+    {
+      "stage": 12,
+      "name": "Full Bilateral EXO-12DOF Lower Limbs",
+      "start": 377,
+      "end": 448
+    },
+    {
+      "stage": 13,
+      "name": "Live Sizing Demo & 360° Turntable",
+      "start": 449,
+      "end": 648
     }
   ],
+  "hud_events": [
+    {
+      "start": 1,
+      "end": 28,
+      "text": "01 / 13  CNC Al7075 Spine, Lumbar Shell & Skin Probes"
+    },
+    {
+      "start": 29,
+      "end": 58,
+      "text": "02 / 13  HIWIN HGR15R Dual Rails + 16x M4 Bolts (Drilled Holes)"
+    },
+    {
+      "start": 59,
+      "end": 88,
+      "text": "03 / 13  HGW15CC Carriages, Width Arms, C-Arches & Rear Hex Nuts"
+    },
+    {
+      "start": 89,
+      "end": 116,
+      "text": "04 / 13  Hip PCD68 Flanges, AP Sliders & 12x M6 Bolts"
+    },
+    {
+      "start": 117,
+      "end": 148,
+      "text": "05 / 13  Right Hip QDD Actuator: Stator, Wolfrom Gears & CRB"
+    },
+    {
+      "start": 149,
+      "end": 174,
+      "text": "06 / 13  Output Flange, Real JointRing-6L PCB & Shroud Bolts"
+    },
+    {
+      "start": 175,
+      "end": 204,
+      "text": "07 / 13  15S4P Battery, Internal Tie-Bars & BWS Gussets + Bolts"
+    },
+    {
+      "start": 205,
+      "end": 236,
+      "text": "08 / 13  Real KiCad PelvicHub-8L & BMS-Charger-4L (Open H1-H4)"
+    },
+    {
+      "start": 237,
+      "end": 288,
+      "text": "09 / 13  Color-Coded 3D Cable Harnesses & Snap-In Plugs"
+    },
+    {
+      "start": 289,
+      "end": 322,
+      "text": "10 / 13  Cooling Duct, LED Bar, Translucent Shell & E-Stop"
+    },
+    {
+      "start": 323,
+      "end": 376,
+      "text": "11 / 13  Therapist Grab Handles & BWS D-Rings (Close-Up)"
+    },
+    {
+      "start": 377,
+      "end": 448,
+      "text": "12 / 13  Full Bilateral EXO-12DOF Lower Limbs & Leg Cables"
+    },
+    {
+      "start": 449,
+      "end": 488,
+      "text": "13A / 13  Waist Width Adjustment: HIWIN Slide (+64 / -36 mm)"
+    },
+    {
+      "start": 489,
+      "end": 542,
+      "text": "13B / 13  Thigh (+50 mm) & Shank (+45 mm) Telescoping (Planted)"
+    },
+    {
+      "start": 543,
+      "end": 648,
+      "text": "13C / 13  Full EXO-12DOF Assembled Showcase (360° Turntable)"
+    }
+  ],
+  "cable_harnesses": [
+    {
+      "name": "CBL_48V_Main_Pos",
+      "color_key": "wire_red",
+      "radius_m": 0.0024,
+      "plug_a": "xt60_yellow",
+      "plug_b": "xt60_yellow",
+      "route": "bat_to_hub_pos",
+      "stage": 9
+    },
+    {
+      "name": "CBL_48V_Main_Neg",
+      "color_key": "wire_black",
+      "radius_m": 0.0024,
+      "plug_a": "none",
+      "plug_b": "none",
+      "route": "bat_to_hub_neg",
+      "stage": 9
+    },
+    {
+      "name": "CBL_58V_Charge_Pos",
+      "color_key": "wire_orange",
+      "radius_m": 0.002,
+      "plug_a": "xt60_yellow",
+      "plug_b": "phoenix_green",
+      "route": "chg_to_bms_pos",
+      "stage": 9
+    },
+    {
+      "name": "CBL_58V_Charge_Neg",
+      "color_key": "wire_black",
+      "radius_m": 0.002,
+      "plug_a": "none",
+      "plug_b": "none",
+      "route": "chg_to_bms_neg",
+      "stage": 9
+    },
+    {
+      "name": "CBL_15S_Balance_A",
+      "color_key": "wire_ribbon",
+      "radius_m": 0.0017,
+      "plug_a": "jst_white",
+      "plug_b": "none",
+      "route": "bal_a",
+      "stage": 9
+    },
+    {
+      "name": "CBL_15S_Balance_B",
+      "color_key": "wire_ribbon",
+      "radius_m": 0.0017,
+      "plug_a": "jst_white",
+      "plug_b": "none",
+      "route": "bal_b",
+      "stage": 9
+    },
+    {
+      "name": "CBL_BMS_CAN_FD",
+      "color_key": "wire_teal",
+      "radius_m": 0.0015,
+      "plug_a": "jst_white",
+      "plug_b": "jst_white",
+      "route": "bms_can",
+      "stage": 9
+    },
+    {
+      "name": "CBL_EStop_STO",
+      "color_key": "wire_yellow",
+      "radius_m": 0.0016,
+      "plug_a": "jst_white",
+      "plug_b": "none",
+      "route": "estop_sto",
+      "stage": 9
+    },
+    {
+      "name": "CBL_HMI_LED",
+      "color_key": "wire_cyan",
+      "radius_m": 0.0013,
+      "plug_a": "jst_white",
+      "plug_b": "none",
+      "route": "hmi_led",
+      "stage": 9
+    },
+    {
+      "name": "CBL_HipR_48V_Pos",
+      "color_key": "wire_red",
+      "radius_m": 0.0022,
+      "plug_a": "phoenix_green",
+      "plug_b": "none",
+      "route": "hipr_pwr_pos",
+      "stage": 9
+    },
+    {
+      "name": "CBL_HipR_48V_Neg",
+      "color_key": "wire_black",
+      "radius_m": 0.0022,
+      "plug_a": "none",
+      "plug_b": "none",
+      "route": "hipr_pwr_neg",
+      "stage": 9
+    },
+    {
+      "name": "CBL_HipR_CAN_FD",
+      "color_key": "wire_teal",
+      "radius_m": 0.0018,
+      "plug_a": "jst_white",
+      "plug_b": "jst_white",
+      "route": "hipr_can",
+      "stage": 9
+    },
+    {
+      "name": "CBL_HipR_Phase_U",
+      "color_key": "wire_red",
+      "radius_m": 0.0016,
+      "plug_a": "phoenix_green",
+      "plug_b": "none",
+      "route": "phase_u",
+      "stage": 9
+    },
+    {
+      "name": "CBL_HipR_Phase_V",
+      "color_key": "wire_yellow",
+      "radius_m": 0.0016,
+      "plug_a": "none",
+      "plug_b": "none",
+      "route": "phase_v",
+      "stage": 9
+    },
+    {
+      "name": "CBL_HipR_Phase_W",
+      "color_key": "wire_blue",
+      "radius_m": 0.0016,
+      "plug_a": "none",
+      "plug_b": "none",
+      "route": "phase_w",
+      "stage": 9
+    },
+    {
+      "name": "CBL_HipR_Brake_48V",
+      "color_key": "wire_orange",
+      "radius_m": 0.0012,
+      "plug_a": "jst_white",
+      "plug_b": "none",
+      "route": "brake_r",
+      "stage": 9
+    }
+  ],
+  "sizing_motions": {
+    "waist_width_slide_mm": {
+      "start": 449,
+      "peak_wide": 466,
+      "peak_narrow": 479,
+      "reset": 488,
+      "wide_each_side_mm": 32.0,
+      "narrow_each_side_mm": -18.0
+    },
+    "thigh_shank_telescope_mm": {
+      "start": 489,
+      "hold_start": 509,
+      "hold_end": 524,
+      "reset": 542,
+      "thigh_ext_mm": 50.0,
+      "shank_ext_mm": 45.0,
+      "root_lift_mm": 95.0,
+      "floor_z_mm": -900.0
+    },
+    "turntable_360": {
+      "start": 543,
+      "end": 648
+    }
+  },
   "fastener_kinematics": {
     "m3_pcb": {
       "axis_dir": [
@@ -165,9 +431,12 @@
     "real_pcb_count": 3,
     "real_pcb_footprints": 552,
     "real_pcb_traces_fcu": 3978,
-    "real_pcb_vias": 995
+    "real_pcb_vias": 995,
+    "cable_harness_count": 16
   },
-  "real_brep_solids": 221,
-  "animated_bolts_with_2phase_helical_spin": 52,
+  "real_brep_solids": 398,
+  "drilled_hole_count": 130,
+  "limb_batch_count": 177,
+  "animated_bolts_with_2phase_helical_spin": 82,
   "animated_nuts_with_2phase_helical_spin": 4
 }
