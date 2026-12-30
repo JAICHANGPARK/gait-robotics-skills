@@ -14,6 +14,6 @@
    - Slide keyed `Ti-6Al-4V` inner slider; install teal split collar (`M5×18` pinch bolts `9.80 Nm` + `Ø6` 17-4PH detent pin + cam lever), external dorsal cable conduit & `ISO 10993` cuffs.
    - Bolt external IP67 `FootGRF-4L` pod (`88×48 mm`, `4× M2.5 81×41`) to `FT-502A` lateral-heel bridge.
 4. **Station 4 — 12-DOF Gimbal & Full Robot Integration (`MAT-01..09`)**
-   - Mate `ASM-100 ↔ ASM-200A (MAT-01 M6) ↔ GMB-271 (MAT-07 M6) ↔ ASM-200B ↔ GMB-272 (MAT-08 M6) ↔ ASM-200A ↔ ASM-300 (MAT-02/03 M6) ↔ ASM-200A ↔ ASM-400 (MAT-04 M6) ↔ ASM-200B (MAT-05 M4) ↔ GMB-273 (MAT-09 M4) ↔ ASM-200B ↔ ASM-500 (MAT-06 M4)` via `ISO 2338` dowel pins + Grade 12.9 `PCD` bolt circles + Nord-Lock washers.
+   - Mate `ASM-100 ↔ ASM-200A Hip Abd (MAT-01 M6) ↔ GMB-271 C-Yoke (MAT-07 M6) ↔ ASM-200A Hip Flex ↔ ASM-300 Upper ↔ ASM-200B Inline Hip Yaw (MAT-08 M6) ↔ GMB-272 / ASM-300 Lower (MAT-02/03 M6) ↔ ASM-200A Knee ↔ ASM-400 (MAT-04 M6) ↔ ASM-200B Ankle DF (MAT-05 M4) ↔ GMB-273 Ti Cardan (MAT-09 M4) ↔ ASM-200C Subtalar Ø68 Inv/Ev ↔ ASM-500 Foot Boss (MAT-06 M4)` via `ISO 2338` dowel pins + Grade 12.9 `PCD` bolt circles + Nord-Lock washers.
    - Route silicone 48 V (`12AWG`/`XT60` + `MKDS 3`) + `CAN-FD/EtherCAT` trunks (`JST-GH`/`RJ45`) strictly through hollow-shaft bores & dorsal conduit (≥ `8× OD` bend radius).
    - Verify torque-witness paint, IP54 pressure-decay, dual-NC STO cut, `48V/24V-eq PWM` holding brake release, and `24× ROM hard-stop` sign-off.

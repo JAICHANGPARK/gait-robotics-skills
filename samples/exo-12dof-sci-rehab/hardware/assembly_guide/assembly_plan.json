@@ -6,15 +6,15 @@
     "doc_id": "WI-EXO12-ASM-001",
     "revision": "Rev 2.0",
     "lang": "ko",
-    "generated_date": "2026-12-29",
+    "generated_date": "2026-12-30",
     "standard": "ISO 13485:2016 Work Instruction / IEC 80601-2-78 / ANSI/ESD S20.20",
-    "target_mass_spec": "37.77 kg (7 modules)",
+    "target_mass_spec": "36.83 kg (7 modules)",
     "ebom_summary": {
-      "major_modules": 7,
-      "unique_part_numbers": 191,
-      "total_physical_part_instances": 2188,
-      "total_iso_fastener_and_hardware_instances": 1174,
-      "total_assembly_mass_kg": 37.77,
+      "major_modules": 8,
+      "unique_part_numbers": 203,
+      "total_physical_part_instances": 2164,
+      "total_iso_fastener_and_hardware_instances": 1154,
+      "total_assembly_mass_kg": 36.83,
       "rom_hard_stop_pins": 24,
       "raw_cfrp_al_galvanic_delta_v_sce": 1.0,
       "mitigated_cfrp_al_galvanic_risk": "ISOLATED_WITH_G10_GFRP_BARRIER"
@@ -92,8 +92,8 @@
       },
       {
         "interface_id": "MAT-06",
-        "module_a": "ASM-200B (Ankle Inv/Ev Output, Tap)",
-        "module_b": "ASM-500 (Foot Stirrup, Clear)",
+        "module_a": "ASM-200C (Subtalar Ø68 Inv/Ev Output, Tap)",
+        "module_b": "ASM-500 (FT-501 Rear Boss, Clear)",
         "bolt_circle_pcd_mm": 42.0,
         "bolt_size": "M4",
         "bolt_count": 6,
@@ -107,7 +107,7 @@
       {
         "interface_id": "MAT-07",
         "module_a": "ASM-200A (Hip Abd Output, Tap)",
-        "module_b": "GMB-271 (90° L-Bracket, Clear)",
+        "module_b": "GMB-271 (Curved C-Yoke → Hip Flex, Clear)",
         "bolt_circle_pcd_mm": 52.0,
         "bolt_size": "M6",
         "bolt_count": 6,
@@ -120,8 +120,8 @@
       },
       {
         "interface_id": "MAT-08",
-        "module_a": "ASM-200B (Hip Yaw, Tap)",
-        "module_b": "GMB-272 (90° L-Bracket, Clear)",
+        "module_a": "ASM-200B (Inline Hip Yaw, Tap)",
+        "module_b": "GMB-272 (Thigh Coupling Flange, Clear)",
         "bolt_circle_pcd_mm": 68.0,
         "bolt_size": "M6",
         "bolt_count": 6,
@@ -135,7 +135,7 @@
       {
         "interface_id": "MAT-09",
         "module_a": "ASM-200B (Ankle DF Output, Tap)",
-        "module_b": "GMB-273 (90° Gimbal, Clear)",
+        "module_b": "GMB-273 (Compact Ti Cardan → ASM-200C, Clear)",
         "bolt_circle_pcd_mm": 42.0,
         "bolt_size": "M4",
         "bolt_count": 6,
@@ -768,34 +768,34 @@
       },
       {
         "step_id": "EX-08",
-        "module": "ASM-200B",
+        "module": "ASM-200B / ASM-200C",
         "title": "발목/보조 QDC (6축) 하우징·베어링·감속기·모터 기계 조립",
         "depends_on": [],
         "duration_min": 35,
         "parts": [
           {
             "part_no": "QDC-251",
-            "qty": 6
+            "qty": 4
           },
           {
             "part_no": "QDC-252",
-            "qty": 6
+            "qty": 4
           },
           {
             "part_no": "QDC-253",
-            "qty": 6
+            "qty": 4
           },
           {
             "part_no": "QDC-254",
-            "qty": 6
+            "qty": 4
           },
           {
             "part_no": "QDC-255",
-            "qty": 6
+            "qty": 4
           },
           {
             "part_no": "QDC-258",
-            "qty": 12
+            "qty": 8
           },
           {
             "part_no": "GMB-271",
@@ -810,8 +810,32 @@
             "qty": 2
           },
           {
+            "part_no": "QDS-261",
+            "qty": 2
+          },
+          {
+            "part_no": "QDS-262",
+            "qty": 2
+          },
+          {
+            "part_no": "QDS-263",
+            "qty": 2
+          },
+          {
+            "part_no": "QDS-264",
+            "qty": 2
+          },
+          {
+            "part_no": "QDS-265",
+            "qty": 2
+          },
+          {
+            "part_no": "QDS-268",
+            "qty": 4
+          },
+          {
             "part_no": "QDC-262",
-            "qty": 12
+            "qty": 8
           }
         ],
         "tools": [
@@ -832,7 +856,7 @@
       },
       {
         "step_id": "EX-09",
-        "module": "ASM-200B",
+        "module": "ASM-200B / ASM-200C",
         "title": "JointRing-6L 소형 FOC PCBA·슈라우드·체결구 조립 (ESD 필수)",
         "depends_on": [
           "EX-08"
@@ -841,27 +865,27 @@
         "parts": [
           {
             "part_no": "QDC-256",
-            "qty": 6
+            "qty": 4
           },
           {
             "part_no": "QDC-257",
-            "qty": 6
+            "qty": 4
           },
           {
             "part_no": "FST-C01",
-            "qty": 36
+            "qty": 24
           },
           {
             "part_no": "FST-C02",
-            "qty": 12
+            "qty": 8
           },
           {
             "part_no": "FST-C03",
-            "qty": 36
+            "qty": 24
           },
           {
             "part_no": "FST-C04",
-            "qty": 36
+            "qty": 24
           },
           {
             "part_no": "FST-G01",
@@ -888,16 +912,40 @@
             "qty": 4
           },
           {
+            "part_no": "QDS-266",
+            "qty": 2
+          },
+          {
+            "part_no": "QDS-267",
+            "qty": 2
+          },
+          {
+            "part_no": "FST-U01",
+            "qty": 12
+          },
+          {
+            "part_no": "FST-U02",
+            "qty": 4
+          },
+          {
+            "part_no": "FST-U03",
+            "qty": 12
+          },
+          {
+            "part_no": "FST-U04",
+            "qty": 12
+          },
+          {
             "part_no": "QDC-259",
-            "qty": 24
+            "qty": 16
           },
           {
             "part_no": "QDC-260",
-            "qty": 24
+            "qty": 16
           },
           {
             "part_no": "QDC-261",
-            "qty": 12
+            "qty": 8
           }
         ],
         "tools": [
@@ -1424,9 +1472,9 @@
       "EX-14",
       "EX-15"
     ],
-    "bom_unique_pns": 191,
-    "bom_total_instances": 2188,
-    "plan_total_instances": 2188,
+    "bom_unique_pns": 203,
+    "bom_total_instances": 2164,
+    "plan_total_instances": 2164,
     "bom_coverage_pct": 100.0,
     "missing_parts": [],
     "unknown_parts": [],

@@ -1,19 +1,19 @@
 {
   "schema": "exo12dof_full_assembly_audit_v3",
-  "revision": "Rev 7.0",
+  "revision": "Rev 7.1",
   "clean_sheet_redesign": true,
   "leg_centerline_x_mm": 130.0,
   "cuff_opening_direction": "+Y (forward-open)",
-  "solid_count": 176,
+  "solid_count": 204,
   "invalid_solid_count": 0,
   "invalid_solids": [],
   "connected_component_count": 1,
   "disconnected_components": [],
   "pairwise_brep_audit": true,
-  "solid_intersections_tested": 224,
+  "solid_intersections_tested": 266,
   "colliding_pair_count": 0,
   "colliding_pairs": [],
-  "total_subassemblies": 176,
+  "total_subassemblies": 204,
   "actuated_dof_count": 12,
   "actuated_dofs": [
     "Hip_Abd_L",
@@ -31,6 +31,6 @@
   ],
   "all_12_dofs_present": true,
   "midline_lr_clearance_mm": 27.88,
-  "estimated_cad_mass_kg": 51.703,
-  "step_mb": 8.986
+  "estimated_cad_mass_kg": 51.648,
+  "step_mb": 9.337
 }

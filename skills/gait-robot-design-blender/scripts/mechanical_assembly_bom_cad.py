@@ -257,33 +257,51 @@ def _build_all_parts() -> list[PartLine]:
     add("FST-Q09", m, "Fasteners", "ISO 4762 M4×14 Gr 12.9 Geomet (Rear Brake Mount)", "iso_fastener", "ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake)", 4, nq, 2.1, "Cold Forged", "McMaster", "Secures brake stator")
 
     # =========================================================================
-    # ASM-200B: Compact Ankle / Hip-Rotation QDD Actuator (×6)
+    # ASM-200B: Compact Inline Hip-Yaw / Lateral Ankle-DF QDD Actuator (×4)
     # =========================================================================
     m = "ASM-200B"
-    nc = 6
-    add("QDC-251", m, "Housing", "Compact Finned Housing (Ø96/Ø26)", "cnc_structural", "Al 7075-T651", 1, nc, 238.0, "5-Axis CNC", "Custom", "Sized for RB6013 coronal load")
-    add("QDC-252", m, "Housing", "Compact Output Flange (PCD 42)", "cnc_structural", "Al 7075-T651", 1, nc, 58.0, "5-Axis CNC", "Custom", "Mates stirrup / hip yaw")
+    nc = 4
+    add("QDC-251", m, "Housing", "Compact Finned Housing (Ø96/Ø26)", "cnc_structural", "Al 7075-T651", 1, nc, 238.0, "5-Axis CNC", "Custom", "Sized for RB6013 coronal load (Hip Yaw x2 + Ankle DF x2)")
+    add("QDC-252", m, "Housing", "Compact Output Flange (PCD 42)", "cnc_structural", "Al 7075-T651", 1, nc, 58.0, "5-Axis CNC", "Custom", "Mates inline thigh / Ti Cardan ankle")
     add("QDC-253", m, "Bearing", "Crossed Roller Bearing RB6013 (ID60/OD90/W13)", "powertrain_bearing", "SUJ2 Steel", 1, nc, 300.0, "COTS", "THK / IKO", "C0=24.3 kN · 212.5 Nm collapse SF=2.98")
     add("QDC-254", m, "Gear Train", "Compact 2-Stage 8:1 Planetary Sub-Kit", "powertrain_bearing", "20MnCr5 / 42CrMo4", 1, nc, 118.0, "CNC Hob + Grind", "Custom", "Matched QDD backdrivability")
     add("QDC-255", m, "EM Motor", "Frameless Outrunner Stator+Rotor Pair", "electronics_em", "Si-Steel + Cu + N52SH", 1, nc, 195.0, "Assembly", "Custom", "12-slot concentrated")
     add("QDC-256", m, "Driver & Cover", "JointRing-6L Compact FOC PCB", "electronics_em", "6L FR-4 TG170 ENIG", 1, nc, 32.0, "SMT", "Custom EDA", "56 PDN caps, TC2030, IMU")
     add("QDC-257", m, "Driver & Cover", "Slim Compact PC/ABS Shroud + O-Ring", "molded_shell", "UL 94 V-0 PC/ABS + EPDM", 1, nc, 34.0, "Injection Mold", "Custom", "IP54 splash sealed")
     add("QDC-258", m, "Safety", "Compact ROM Hard-Stop Pin Ø5×10", "safety_compliance", "Ti-6Al-4V Grade 5", 2, nc, 2.0, "CNC Turn", "Custom", "IEC 80601-2-78 end-stop")
-    # 12-DOF Inter-Actuator 90° Gimbal L-Brackets (links ALL 12 DOFs into kinematic chain!)
-    add("GMB-271", m, "12-DOF Gimbal", "Hip Abd→Yaw 90° Gimbal L-Bracket (L/R)", "cnc_structural", "Al 7075-T651 Hard Anod.", 1, 2, 168.0, "5-Axis CNC", "Custom", "Links ASM-200A Hip Abd to Hip Yaw (MAT-07)")
-    add("GMB-272", m, "12-DOF Gimbal", "Hip Yaw→Flex 90° Gimbal L-Bracket (L/R)", "cnc_structural", "Al 7075-T651 Hard Anod.", 1, 2, 152.0, "5-Axis CNC", "Custom", "Links ASM-200B Hip Yaw to ASM-200A Hip Flex (MAT-08)")
-    add("GMB-273", m, "12-DOF Gimbal", "Ankle DF→Inv/Ev 90° Gimbal Bracket (L/R)", "cnc_structural", "Ti-6Al-4V Grade 5", 1, 2, 136.0, "5-Axis CNC", "Custom", "Links ASM-200B Ankle DF to Inv/Ev (MAT-09)")
+    # Rev 7.1 12-DOF Concentric Gimbal / Cardan Brackets
+    add("GMB-271", m, "12-DOF Gimbal", "Curved Hip Abd→Flex C-Yoke (L/R)", "cnc_structural", "Al 7075-T651 Hard Anod.", 1, 2, 168.0, "5-Axis CNC", "Custom", "Links ASM-200A Hip Abd to Hip Flex concentrically (MAT-07)")
+    add("GMB-272", m, "12-DOF Gimbal", "Inline Hip Yaw Thigh Coupling Flange (L/R)", "cnc_structural", "Al 7075-T651 Hard Anod.", 1, 2, 152.0, "5-Axis CNC", "Custom", "Links inline ASM-200B Hip Yaw to ASM-300 lower spar (MAT-08)")
+    add("GMB-273", m, "12-DOF Gimbal", "Compact Ankle DF→Inv/Ev Cardan L-Arm (L/R)", "cnc_structural", "Ti-6Al-4V Grade 5", 1, 2, 136.0, "5-Axis CNC", "Custom", "56 mm heel hug; links ASM-200B Ankle DF to ASM-200C Inv/Ev (MAT-09)")
     add("FST-C01", m, "Fasteners", "ISO 4762 M4×16 Gr 12.9 Geomet SHCS (Flange PCD 42)", "iso_fastener", "ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake)", 6, nc, 2.3, "Cold Forged", "McMaster", "Output PCD 42 (8+1.8+6.2 mm, 4.90 Nm)")
     add("FST-C02", m, "Fasteners", "ISO 2338 Dowel Pin Ø3×8 (Locate)", "iso_fastener", "100Cr6 Hardened", 2, nc, 0.44, "Ground", "MISUMI", "Zero backlash shear pin")
     add("FST-C03", m, "Fasteners", "ISO 4762 M3×10 A4-80 SHCS (Cover)", "iso_fastener", "ISO 4762 A4-80 SS", 6, nc, 0.72, "Cold Forged", "McMaster", "Hex 2.5 standardized shroud retention")
     add("FST-C04", m, "Fasteners", "Nord-Lock X4 Wedge Washer Pair (M4)", "iso_fastener", "DIN 25201", 6, nc, 0.62, "Stamped", "Nord-Lock", "Dry Nord-Lock X4 lock (MAT-05/06/09)")
     # Dedicated 12-DOF Gimbal Bracket Fastener Kits (GMB-271/272/273)
-    add("FST-G01", m, "12-DOF Gimbal Fasteners", "ISO 4762 M6×25 Gr 12.9 Geomet SHCS (GMB-271/272)", "iso_fastener", "ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake)", 6, 4, 7.1, "Cold Forged", "McMaster", "MAT-07/08 hip gimbal 90° bracket (16.60 Nm)")
+    add("FST-G01", m, "12-DOF Gimbal Fasteners", "ISO 4762 M6×25 Gr 12.9 Geomet SHCS (GMB-271/272)", "iso_fastener", "ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake)", 6, 4, 7.1, "Cold Forged", "McMaster", "MAT-07/08 hip gimbal/yaw flange (16.60 Nm)")
     add("FST-G02", m, "12-DOF Gimbal Fasteners", "Nord-Lock X6 Wedge Washer Pair (M6 Gimbal)", "iso_fastener", "DIN 25201", 6, 4, 1.3, "Stamped", "Nord-Lock", "Dry Nord-Lock X6 for GMB-271/272")
     add("FST-G03", m, "12-DOF Gimbal Fasteners", "ISO 2338 Dowel Pin Ø4×12 m6 (Hip Gimbal Locate)", "iso_fastener", "100Cr6 Hardened", 2, 4, 1.2, "Ground", "MISUMI", "2× per hip gimbal face")
-    add("FST-G04", m, "12-DOF Gimbal Fasteners", "ISO 4762 M4×16 Gr 12.9 Geomet SHCS (GMB-273 Ankle)", "iso_fastener", "ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake)", 6, 2, 2.3, "Cold Forged", "McMaster", "MAT-09 Ti ankle gimbal (4.90 Nm)")
+    add("FST-G04", m, "12-DOF Gimbal Fasteners", "ISO 4762 M4×16 Gr 12.9 Geomet SHCS (GMB-273 Ankle)", "iso_fastener", "ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake)", 6, 2, 2.3, "Cold Forged", "McMaster", "MAT-09 Ti Cardan ankle arm (4.90 Nm)")
     add("FST-G05", m, "12-DOF Gimbal Fasteners", "Nord-Lock X4 Wedge Washer Pair (M4 Ankle Gimbal)", "iso_fastener", "DIN 25201", 6, 2, 0.62, "Stamped", "Nord-Lock", "Dry Nord-Lock X4 for GMB-273")
     add("FST-G06", m, "12-DOF Gimbal Fasteners", "ISO 2338 Dowel Pin Ø3×8 m6 (Ankle Gimbal Locate)", "iso_fastener", "100Cr6 Hardened", 2, 2, 0.44, "Ground", "MISUMI", "2× per ankle gimbal face")
+
+    # =========================================================================
+    # ASM-200C: Subtalar Compact Ø68 QDD Actuator — Ankle Inv/Ev (×2, Rev 7.1)
+    # =========================================================================
+    m = "ASM-200C"
+    ns = 2
+    add("QDS-261", m, "Housing", "Subtalar 16-Fin Compact Housing (Ø68/Ø20)", "cnc_structural", "Al 7075-T651", 1, ns, 118.0, "5-Axis CNC", "Custom", "Coaxial w/ footplate rear boss (35 Nm rated)")
+    add("QDS-262", m, "Housing", "Subtalar Output Flange (PCD 42)", "cnc_structural", "Al 7075-T651", 1, ns, 36.0, "5-Axis CNC", "Custom", "Direct coaxial mate to FT-501 boss (MAT-06)")
+    add("QDS-263", m, "Bearing", "Crossed Roller Bearing RB4010 (ID40/OD65/W10)", "powertrain_bearing", "SUJ2 Steel", 1, ns, 145.0, "COTS", "THK / IKO", "C0=11.4 kN · coaxial subtalar Inv/Ev")
+    add("QDS-264", m, "Gear Train", "Subtalar 8:1 Planetary Sub-Kit", "powertrain_bearing", "20MnCr5 / 42CrMo4", 1, ns, 68.0, "CNC Hob + Grind", "Custom", "35 Nm Inv/Ev backdrivable")
+    add("QDS-265", m, "EM Motor", "Subtalar Frameless Outrunner Pair", "electronics_em", "Si-Steel + Cu + N52SH", 1, ns, 112.0, "Assembly", "Custom", "12-slot concentrated compact")
+    add("QDS-266", m, "Driver & Cover", "Compact Subtalar FOC PCB", "electronics_em", "6L FR-4 TG170 ENIG", 1, ns, 22.0, "SMT", "Custom EDA", "Integrated encoder + CAN-FD")
+    add("QDS-267", m, "Driver & Cover", "Subtalar PC/ABS Shroud + O-Ring", "molded_shell", "UL 94 V-0 PC/ABS + EPDM", 1, ns, 21.0, "Injection Mold", "Custom", "IP54 heel splash sealed")
+    add("QDS-268", m, "Safety", "Subtalar ROM Hard-Stop Pin Ø4×8", "safety_compliance", "Ti-6Al-4V Grade 5", 2, ns, 1.2, "CNC Turn", "Custom", "±14.3° mechanical Inv/Ev stop")
+    add("FST-U01", m, "Fasteners", "ISO 4762 M4×16 Gr 12.9 Geomet SHCS (Subtalar PCD 42)", "iso_fastener", "ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake)", 6, ns, 2.3, "Cold Forged", "McMaster", "Output PCD 42 (MAT-06, 4.90 Nm)")
+    add("FST-U02", m, "Fasteners", "ISO 2338 Dowel Pin Ø3×8 (Subtalar Locate)", "iso_fastener", "100Cr6 Hardened", 2, ns, 0.44, "Ground", "MISUMI", "Zero backlash subtalar shear pin")
+    add("FST-U03", m, "Fasteners", "ISO 4762 M3×10 A4-80 SHCS (Subtalar Cover)", "iso_fastener", "ISO 4762 A4-80 SS", 6, ns, 0.72, "Cold Forged", "McMaster", "Hex 2.5 shroud retention")
+    add("FST-U04", m, "Fasteners", "Nord-Lock X4 Wedge Washer Pair (M4 Subtalar)", "iso_fastener", "DIN 25201", 6, ns, 0.62, "Stamped", "Nord-Lock", "Dry Nord-Lock X4 lock (MAT-06)")
 
     # =========================================================================
     # ASM-300: Bilateral Thigh Telescoping Limbs & Contoured Cuffs (×2)
@@ -379,10 +397,10 @@ def _build_all_parts() -> list[PartLine]:
     add("QDD-234", "ASM-200A", "Fasteners", "Nord-Lock X3 Wedge Washer (M3)", "iso_fastener", "DIN 25201", 6, 6, 0.42, "Stamped", "Nord-Lock", "Dry stator vibration lock")
     add("QDD-235", "ASM-200A", "Shims & Seals", "Encoder Dust Shield Seal Ø30×Ø42×1.0", "seal_elastomer", "PTFE / FKM", 2, 6, 0.9, "Stamped", "Trelleborg", "Protects optical/mag disc")
     add("QDD-236", "ASM-200A", "Cable Mgmt", "Through-Bore Silicone Grommet Ø26", "seal_elastomer", "Silicone 50A", 2, 6, 1.8, "Molded", "Heyco", "Chafe-free hollow shaft wire")
-    add("QDC-259", "ASM-200B", "Fasteners", "M3×5 Brass Standoff (JointRing PCD 84)", "iso_fastener", "Brass Nickel", 4, 6, 1.2, "Turned", "Keystone", "Matches real JointRing-6L 4× M3 @ PCD 84")
-    add("QDC-260", "ASM-200B", "Fasteners", "ISO 7380 M3×6 Button Head (Compact PCB)", "iso_fastener", "A4 Stainless", 4, 6, 0.48, "Cold Forged", "McMaster", "Secures compact Ø94 JointRing-6L PCB")
-    add("QDC-261", "ASM-200B", "Fasteners", "DIN 471 External Snap Ring 24 mm", "iso_fastener", "65Mn Spring Steel", 2, 6, 1.3, "Stamped", "MISUMI", "Compact rotor lock")
-    add("QDC-262", "ASM-200B", "Shims & Seals", "Through-Bore Silicone Grommet Ø22", "seal_elastomer", "Silicone 50A", 2, 6, 1.4, "Molded", "Heyco", "Wire chafe guard")
+    add("QDC-259", "ASM-200B", "Fasteners", "M3×5 Brass Standoff (JointRing PCD 84)", "iso_fastener", "Brass Nickel", 4, 4, 1.2, "Turned", "Keystone", "Matches real JointRing-6L 4× M3 @ PCD 84")
+    add("QDC-260", "ASM-200B", "Fasteners", "ISO 7380 M3×6 Button Head (Compact PCB)", "iso_fastener", "A4 Stainless", 4, 4, 0.48, "Cold Forged", "McMaster", "Secures compact Ø94 JointRing-6L PCB")
+    add("QDC-261", "ASM-200B", "Fasteners", "DIN 471 External Snap Ring 24 mm", "iso_fastener", "65Mn Spring Steel", 2, 4, 1.3, "Stamped", "MISUMI", "Compact rotor lock")
+    add("QDC-262", "ASM-200B", "Shims & Seals", "Through-Bore Silicone Grommet Ø22", "seal_elastomer", "Silicone 50A", 2, 4, 1.4, "Molded", "Heyco", "Wire chafe guard")
     add("PEL-121", "ASM-100", "Fasteners", "ISO 4762 M4×10 Gr 12.9 Geomet (Battery Latch)", "iso_fastener", "ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake)", 8, 1, 1.7, "Cold Forged", "McMaster", "Quick-swap latch rails")
     add("PEL-122", "ASM-100", "Fasteners", "Nord-Lock X4 Wedge Washer (M4)", "iso_fastener", "DIN 25201", 8, 1, 0.62, "Stamped", "Nord-Lock", "Latch retention")
     add("PEL-123", "ASM-100", "Fasteners", "Captive Quarter-Turn Cam Fastener", "iso_fastener", "316 SS / Spring", 4, 1, 4.8, "COTS", "Southco", "Tool-less service lid")
@@ -469,10 +487,10 @@ def _build_mating_interfaces() -> list[ModuleMatingInterface]:
         ModuleMatingInterface("MAT-03", "ASM-300 (Thigh Lower Clevis, Clear)", "ASM-200A (Knee Rear, Tap)", 68.0, "M6", 6, "ISO 2338 Ø4×12", 2, "ISO 286 H7/g6", "G10/GFRP 0.5 mm sleeve", "Through-bore grommet Ø26", True),
         ModuleMatingInterface("MAT-04", "ASM-200A (Knee Output, Tap)", "ASM-400 (Shank Upper Clevis, Clear)", 52.0, "M6", 6, "ISO 2338 Ø4×10", 2, "ISO 286 H7/g6", "Al-to-Al (GFRP @ CFRP tube)", "NBR lip seal Ø78", True),
         ModuleMatingInterface("MAT-05", "ASM-400 (Shank Lower Clevis, Clear)", "ASM-200B (Ankle DF Rear, Tap)", 42.0, "M4", 6, "ISO 2338 Ø3×8", 2, "ISO 286 H7/g6", "G10/GFRP 0.5 mm sleeve", "Through-bore grommet Ø22", True),
-        ModuleMatingInterface("MAT-06", "ASM-200B (Ankle Inv/Ev Output, Tap)", "ASM-500 (Foot Stirrup, Clear)", 42.0, "M4", 6, "ISO 2338 Ø3×8", 2, "ISO 286 H7/g6", "Ti-6Al-4V / GFRP shim", "IP54 Foot pod seal", True),
-        ModuleMatingInterface("MAT-07", "ASM-200A (Hip Abd Output, Tap)", "GMB-271 (90° L-Bracket, Clear)", 52.0, "M6", 6, "ISO 2338 Ø4×10", 2, "ISO 286 H7/g6", "Al-to-Al hard anodized", "Lip seal", True),
-        ModuleMatingInterface("MAT-08", "ASM-200B (Hip Yaw, Tap)", "GMB-272 (90° L-Bracket, Clear)", 68.0, "M6", 6, "ISO 2338 Ø4×12", 2, "ISO 286 H7/g6", "Al-to-Al hard anodized", "Lip seal", True),
-        ModuleMatingInterface("MAT-09", "ASM-200B (Ankle DF Output, Tap)", "GMB-273 (90° Gimbal, Clear)", 42.0, "M4", 6, "ISO 2338 Ø3×8", 2, "ISO 286 H7/g6", "Ti-6Al-4V anodized", "IP54 grommet", True),
+        ModuleMatingInterface("MAT-06", "ASM-200C (Subtalar Ø68 Inv/Ev Output, Tap)", "ASM-500 (FT-501 Rear Boss, Clear)", 42.0, "M4", 6, "ISO 2338 Ø3×8", 2, "ISO 286 H7/g6", "Ti-6Al-4V / GFRP shim", "IP54 Foot pod seal", True),
+        ModuleMatingInterface("MAT-07", "ASM-200A (Hip Abd Output, Tap)", "GMB-271 (Curved C-Yoke → Hip Flex, Clear)", 52.0, "M6", 6, "ISO 2338 Ø4×10", 2, "ISO 286 H7/g6", "Al-to-Al hard anodized", "Lip seal", True),
+        ModuleMatingInterface("MAT-08", "ASM-200B (Inline Hip Yaw, Tap)", "GMB-272 (Thigh Coupling Flange, Clear)", 68.0, "M6", 6, "ISO 2338 Ø4×12", 2, "ISO 286 H7/g6", "Al-to-Al hard anodized", "Lip seal", True),
+        ModuleMatingInterface("MAT-09", "ASM-200B (Ankle DF Output, Tap)", "GMB-273 (Compact Ti Cardan → ASM-200C, Clear)", 42.0, "M4", 6, "ISO 2338 Ø3×8", 2, "ISO 286 H7/g6", "Ti-6Al-4V anodized", "IP54 grommet", True),
     ]
 
 
@@ -815,7 +833,7 @@ def export_assembly_package(ebom: dict[str, Any], out_dir: Path) -> list[str]:
             "   - Slide keyed `Ti-6Al-4V` inner slider; install teal split collar (`M5×18` pinch bolts `9.80 Nm` + `Ø6` 17-4PH detent pin + cam lever), external dorsal cable conduit & `ISO 10993` cuffs.",
             "   - Bolt external IP67 `FootGRF-4L` pod (`88×48 mm`, `4× M2.5 81×41`) to `FT-502A` lateral-heel bridge.",
             "4. **Station 4 — 12-DOF Gimbal & Full Robot Integration (`MAT-01..09`)**",
-            "   - Mate `ASM-100 ↔ ASM-200A (MAT-01 M6) ↔ GMB-271 (MAT-07 M6) ↔ ASM-200B ↔ GMB-272 (MAT-08 M6) ↔ ASM-200A ↔ ASM-300 (MAT-02/03 M6) ↔ ASM-200A ↔ ASM-400 (MAT-04 M6) ↔ ASM-200B (MAT-05 M4) ↔ GMB-273 (MAT-09 M4) ↔ ASM-200B ↔ ASM-500 (MAT-06 M4)` via `ISO 2338` dowel pins + Grade 12.9 `PCD` bolt circles + Nord-Lock washers.",
+            "   - Mate `ASM-100 ↔ ASM-200A Hip Abd (MAT-01 M6) ↔ GMB-271 C-Yoke (MAT-07 M6) ↔ ASM-200A Hip Flex ↔ ASM-300 Upper ↔ ASM-200B Inline Hip Yaw (MAT-08 M6) ↔ GMB-272 / ASM-300 Lower (MAT-02/03 M6) ↔ ASM-200A Knee ↔ ASM-400 (MAT-04 M6) ↔ ASM-200B Ankle DF (MAT-05 M4) ↔ GMB-273 Ti Cardan (MAT-09 M4) ↔ ASM-200C Subtalar Ø68 Inv/Ev ↔ ASM-500 Foot Boss (MAT-06 M4)` via `ISO 2338` dowel pins + Grade 12.9 `PCD` bolt circles + Nord-Lock washers.",
             "   - Route silicone 48 V (`12AWG`/`XT60` + `MKDS 3`) + `CAN-FD/EtherCAT` trunks (`JST-GH`/`RJ45`) strictly through hollow-shaft bores & dorsal conduit (≥ `8× OD` bend radius).",
             "   - Verify torque-witness paint, IP54 pressure-decay, dual-NC STO cut, `48V/24V-eq PWM` holding brake release, and `24× ROM hard-stop` sign-off.",
         ]

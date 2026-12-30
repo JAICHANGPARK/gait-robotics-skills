@@ -712,13 +712,13 @@ def build_exo12dof_plan(
     # Step 7: ASM-200A JointRing-6L FOC Driver PCBA, Encoders, Shroud & Fasteners
     s7_parts = take_pns(lambda p: p["module_id"] == "ASM-200A")
 
-    # Step 8: ASM-200B Compact QDD (Ankle/Secondary) Mechanical + Motor + 12-DOF Gimbals
+    # Step 8: ASM-200B/ASM-200C Compact QDD (Hip Yaw, Ankle DF & Subtalar Inv/Ev) Mechanical + Motor + 12-DOF Gimbals
     s8_parts = take_pns(
-        lambda p: p["module_id"] == "ASM-200B"
+        lambda p: p["module_id"] in ("ASM-200B", "ASM-200C")
         and p["sub_assembly"] in ("Housing", "Bearing", "Gear Train", "EM Motor", "Safety", "Shims & Seals", "12-DOF Gimbal")
     )
-    # Step 9: ASM-200B JointRing-6L Compact FOC Driver PCBA, Shroud & Fasteners
-    s9_parts = take_pns(lambda p: p["module_id"] == "ASM-200B")
+    # Step 9: ASM-200B/ASM-200C JointRing-6L Compact FOC Driver PCBA, Shroud & Fasteners
+    s9_parts = take_pns(lambda p: p["module_id"] in ("ASM-200B", "ASM-200C"))
 
     # Step 10: ASM-300 / ASM-400 / ASM-500 Galvanic Isolation Barriers (G10/GFRP)
     s10_parts = take_pns(
@@ -912,7 +912,7 @@ def build_exo12dof_plan(
         },
         {
             "step_id": "EX-08",
-            "module": "ASM-200B",
+            "module": "ASM-200B / ASM-200C",
             "title": t("발목/보조 QDC (6축) 하우징·베어링·감속기·모터 기계 조립", "Ankle/Compact QDC (×6) Housing, Bearing, Gear & Motor"),
             "depends_on": [],
             "duration_min": 35,
@@ -933,7 +933,7 @@ def build_exo12dof_plan(
         },
         {
             "step_id": "EX-09",
-            "module": "ASM-200B",
+            "module": "ASM-200B / ASM-200C",
             "title": t("JointRing-6L 소형 FOC PCBA·슈라우드·체결구 조립 (ESD 필수)", "Compact JointRing-6L FOC PCBA, Shroud & Fasteners (ESD)"),
             "depends_on": ["EX-08"],
             "duration_min": 28,

@@ -2185,15 +2185,38 @@
     "is_valid": true
   },
   {
-    "name": "FT_501_FootPlate_L",
-    "material": "Al7075-T6_LoadPlate",
-    "group": "frame",
-    "volume_mm3": 491734.9,
-    "mass_kg": 1.3818,
+    "name": "FT_500_EPDM_RockerOutsole_L",
+    "material": "EPDM_65A_Rubber",
+    "group": "outsole",
+    "volume_mm3": 154343.0,
+    "mass_kg": 0.0695,
     "bbox_min": [
       -183.0,
       -76.0,
-      0.0
+      -0.0
+    ],
+    "bbox_max": [
+      -77.0,
+      204.0,
+      6.0
+    ],
+    "dims_mm": [
+      106.0,
+      280.0,
+      6.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_501_FootPlate_L",
+    "material": "Al7075-T6_LoadPlate",
+    "group": "frame",
+    "volume_mm3": 385085.6,
+    "mass_kg": 1.0821,
+    "bbox_min": [
+      -183.0,
+      -76.0,
+      6.0
     ],
     "bbox_max": [
       -77.0,
@@ -2203,7 +2226,214 @@
     "dims_mm": [
       106.0,
       280.0,
-      84.0
+      78.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_504_GRF_LoadCell_HEEL_L",
+    "material": "Steel_17_4PH",
+    "group": "sensors",
+    "volume_mm3": 1908.5,
+    "mass_kg": 0.015,
+    "bbox_min": [
+      -139.0,
+      -43.0,
+      10.5
+    ],
+    "bbox_max": [
+      -121.0,
+      -25.0,
+      18.0
+    ],
+    "dims_mm": [
+      18.0,
+      18.0,
+      7.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_504B_OverloadStop_HEEL_L",
+    "material": "Ti-6Al-4V_Cardan",
+    "group": "titanium",
+    "volume_mm3": 1380.5,
+    "mass_kg": 0.0061,
+    "bbox_min": [
+      -142.2,
+      -46.2,
+      10.25
+    ],
+    "bbox_max": [
+      -117.8,
+      -21.8,
+      17.75
+    ],
+    "dims_mm": [
+      24.4,
+      24.4,
+      7.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_504_GRF_LoadCell_MET1_L",
+    "material": "Steel_17_4PH",
+    "group": "sensors",
+    "volume_mm3": 1908.5,
+    "mass_kg": 0.015,
+    "bbox_min": [
+      -113.0,
+      87.0,
+      10.5
+    ],
+    "bbox_max": [
+      -95.0,
+      105.0,
+      18.0
+    ],
+    "dims_mm": [
+      18.0,
+      18.0,
+      7.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_504B_OverloadStop_MET1_L",
+    "material": "Ti-6Al-4V_Cardan",
+    "group": "titanium",
+    "volume_mm3": 1380.5,
+    "mass_kg": 0.0061,
+    "bbox_min": [
+      -116.2,
+      83.8,
+      10.25
+    ],
+    "bbox_max": [
+      -91.8,
+      108.2,
+      17.75
+    ],
+    "dims_mm": [
+      24.4,
+      24.4,
+      7.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_504_GRF_LoadCell_MET5_L",
+    "material": "Steel_17_4PH",
+    "group": "sensors",
+    "volume_mm3": 1908.5,
+    "mass_kg": 0.015,
+    "bbox_min": [
+      -165.0,
+      83.0,
+      10.5
+    ],
+    "bbox_max": [
+      -147.0,
+      101.0,
+      18.0
+    ],
+    "dims_mm": [
+      18.0,
+      18.0,
+      7.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_504B_OverloadStop_MET5_L",
+    "material": "Ti-6Al-4V_Cardan",
+    "group": "titanium",
+    "volume_mm3": 1380.5,
+    "mass_kg": 0.0061,
+    "bbox_min": [
+      -168.2,
+      79.8,
+      10.25
+    ],
+    "bbox_max": [
+      -143.8,
+      104.2,
+      17.75
+    ],
+    "dims_mm": [
+      24.4,
+      24.4,
+      7.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_504_GRF_LoadCell_TOE_L",
+    "material": "Steel_17_4PH",
+    "group": "sensors",
+    "volume_mm3": 1908.5,
+    "mass_kg": 0.015,
+    "bbox_min": [
+      -139.0,
+      153.0,
+      10.5
+    ],
+    "bbox_max": [
+      -121.0,
+      171.0,
+      18.0
+    ],
+    "dims_mm": [
+      18.0,
+      18.0,
+      7.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_504B_OverloadStop_TOE_L",
+    "material": "Ti-6Al-4V_Cardan",
+    "group": "titanium",
+    "volume_mm3": 1380.5,
+    "mass_kg": 0.0061,
+    "bbox_min": [
+      -142.2,
+      149.8,
+      10.25
+    ],
+    "bbox_max": [
+      -117.8,
+      174.2,
+      17.75
+    ],
+    "dims_mm": [
+      24.4,
+      24.4,
+      7.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_508_EVA_Poron_Footbed_L",
+    "material": "TPU_Soft_ISO10993",
+    "group": "orthotics",
+    "volume_mm3": 150819.8,
+    "mass_kg": 0.0679,
+    "bbox_min": [
+      -179.0,
+      -62.0,
+      18.0
+    ],
+    "bbox_max": [
+      -81.0,
+      198.0,
+      24.0
+    ],
+    "dims_mm": [
+      98.0,
+      260.0,
+      6.0
     ],
     "is_valid": true
   },
@@ -2211,22 +2441,114 @@
     "name": "FT_502_HeelCup_L",
     "material": "PA12-CF",
     "group": "orthotics",
-    "volume_mm3": 25040.6,
-    "mass_kg": 0.0313,
+    "volume_mm3": 26242.8,
+    "mass_kg": 0.0328,
     "bbox_min": [
       -173.23,
       -62.0,
-      18.0
+      24.0
     ],
     "bbox_max": [
       -86.77,
       -29.0,
-      56.0
+      64.0
     ],
     "dims_mm": [
       86.45,
       33.0,
-      38.0
+      40.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_512_HeelCup_Seated_FSR_L",
+    "material": "PA12-CF_Amber",
+    "group": "sensors",
+    "volume_mm3": 1815.8,
+    "mass_kg": 0.0023,
+    "bbox_min": [
+      -147.0,
+      -35.0,
+      24.0
+    ],
+    "bbox_max": [
+      -113.0,
+      -1.0,
+      26.0
+    ],
+    "dims_mm": [
+      34.0,
+      34.0,
+      2.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_509_ForefootWing_Med_L",
+    "material": "PA12-CF",
+    "group": "orthotics",
+    "volume_mm3": 10624.0,
+    "mass_kg": 0.0133,
+    "bbox_min": [
+      -178.0,
+      68.0,
+      24.0
+    ],
+    "bbox_max": [
+      -170.0,
+      124.0,
+      52.0
+    ],
+    "dims_mm": [
+      8.0,
+      56.0,
+      28.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_509_ForefootWing_Lat_L",
+    "material": "PA12-CF",
+    "group": "orthotics",
+    "volume_mm3": 10624.0,
+    "mass_kg": 0.0133,
+    "bbox_min": [
+      -90.0,
+      68.0,
+      24.0
+    ],
+    "bbox_max": [
+      -82.0,
+      124.0,
+      52.0
+    ],
+    "dims_mm": [
+      8.0,
+      56.0,
+      28.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_510_FootGRF_4L_Pod_L",
+    "material": "PA12-CF",
+    "group": "sensors",
+    "volume_mm3": 16016.0,
+    "mass_kg": 0.02,
+    "bbox_min": [
+      -102.0,
+      -76.0,
+      18.0
+    ],
+    "bbox_max": [
+      -76.0,
+      -62.0,
+      62.0
+    ],
+    "dims_mm": [
+      26.0,
+      14.0,
+      44.0
     ],
     "is_valid": true
   },
@@ -4002,15 +4324,38 @@
     "is_valid": true
   },
   {
-    "name": "FT_501_FootPlate_R",
-    "material": "Al7075-T6_LoadPlate",
-    "group": "frame",
-    "volume_mm3": 491734.9,
-    "mass_kg": 1.3818,
+    "name": "FT_500_EPDM_RockerOutsole_R",
+    "material": "EPDM_65A_Rubber",
+    "group": "outsole",
+    "volume_mm3": 154343.0,
+    "mass_kg": 0.0695,
     "bbox_min": [
       77.0,
       -76.0,
-      0.0
+      -0.0
+    ],
+    "bbox_max": [
+      183.0,
+      204.0,
+      6.0
+    ],
+    "dims_mm": [
+      106.0,
+      280.0,
+      6.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_501_FootPlate_R",
+    "material": "Al7075-T6_LoadPlate",
+    "group": "frame",
+    "volume_mm3": 385085.6,
+    "mass_kg": 1.0821,
+    "bbox_min": [
+      77.0,
+      -76.0,
+      6.0
     ],
     "bbox_max": [
       183.0,
@@ -4020,7 +4365,214 @@
     "dims_mm": [
       106.0,
       280.0,
-      84.0
+      78.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_504_GRF_LoadCell_HEEL_R",
+    "material": "Steel_17_4PH",
+    "group": "sensors",
+    "volume_mm3": 1908.5,
+    "mass_kg": 0.015,
+    "bbox_min": [
+      121.0,
+      -43.0,
+      10.5
+    ],
+    "bbox_max": [
+      139.0,
+      -25.0,
+      18.0
+    ],
+    "dims_mm": [
+      18.0,
+      18.0,
+      7.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_504B_OverloadStop_HEEL_R",
+    "material": "Ti-6Al-4V_Cardan",
+    "group": "titanium",
+    "volume_mm3": 1380.5,
+    "mass_kg": 0.0061,
+    "bbox_min": [
+      117.8,
+      -46.2,
+      10.25
+    ],
+    "bbox_max": [
+      142.2,
+      -21.8,
+      17.75
+    ],
+    "dims_mm": [
+      24.4,
+      24.4,
+      7.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_504_GRF_LoadCell_MET1_R",
+    "material": "Steel_17_4PH",
+    "group": "sensors",
+    "volume_mm3": 1908.5,
+    "mass_kg": 0.015,
+    "bbox_min": [
+      95.0,
+      87.0,
+      10.5
+    ],
+    "bbox_max": [
+      113.0,
+      105.0,
+      18.0
+    ],
+    "dims_mm": [
+      18.0,
+      18.0,
+      7.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_504B_OverloadStop_MET1_R",
+    "material": "Ti-6Al-4V_Cardan",
+    "group": "titanium",
+    "volume_mm3": 1380.5,
+    "mass_kg": 0.0061,
+    "bbox_min": [
+      91.8,
+      83.8,
+      10.25
+    ],
+    "bbox_max": [
+      116.2,
+      108.2,
+      17.75
+    ],
+    "dims_mm": [
+      24.4,
+      24.4,
+      7.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_504_GRF_LoadCell_MET5_R",
+    "material": "Steel_17_4PH",
+    "group": "sensors",
+    "volume_mm3": 1908.5,
+    "mass_kg": 0.015,
+    "bbox_min": [
+      147.0,
+      83.0,
+      10.5
+    ],
+    "bbox_max": [
+      165.0,
+      101.0,
+      18.0
+    ],
+    "dims_mm": [
+      18.0,
+      18.0,
+      7.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_504B_OverloadStop_MET5_R",
+    "material": "Ti-6Al-4V_Cardan",
+    "group": "titanium",
+    "volume_mm3": 1380.5,
+    "mass_kg": 0.0061,
+    "bbox_min": [
+      143.8,
+      79.8,
+      10.25
+    ],
+    "bbox_max": [
+      168.2,
+      104.2,
+      17.75
+    ],
+    "dims_mm": [
+      24.4,
+      24.4,
+      7.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_504_GRF_LoadCell_TOE_R",
+    "material": "Steel_17_4PH",
+    "group": "sensors",
+    "volume_mm3": 1908.5,
+    "mass_kg": 0.015,
+    "bbox_min": [
+      121.0,
+      153.0,
+      10.5
+    ],
+    "bbox_max": [
+      139.0,
+      171.0,
+      18.0
+    ],
+    "dims_mm": [
+      18.0,
+      18.0,
+      7.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_504B_OverloadStop_TOE_R",
+    "material": "Ti-6Al-4V_Cardan",
+    "group": "titanium",
+    "volume_mm3": 1380.5,
+    "mass_kg": 0.0061,
+    "bbox_min": [
+      117.8,
+      149.8,
+      10.25
+    ],
+    "bbox_max": [
+      142.2,
+      174.2,
+      17.75
+    ],
+    "dims_mm": [
+      24.4,
+      24.4,
+      7.5
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_508_EVA_Poron_Footbed_R",
+    "material": "TPU_Soft_ISO10993",
+    "group": "orthotics",
+    "volume_mm3": 150819.8,
+    "mass_kg": 0.0679,
+    "bbox_min": [
+      81.0,
+      -62.0,
+      18.0
+    ],
+    "bbox_max": [
+      179.0,
+      198.0,
+      24.0
+    ],
+    "dims_mm": [
+      98.0,
+      260.0,
+      6.0
     ],
     "is_valid": true
   },
@@ -4028,22 +4580,114 @@
     "name": "FT_502_HeelCup_R",
     "material": "PA12-CF",
     "group": "orthotics",
-    "volume_mm3": 25040.6,
-    "mass_kg": 0.0313,
+    "volume_mm3": 26242.8,
+    "mass_kg": 0.0328,
     "bbox_min": [
       86.77,
       -62.0,
-      18.0
+      24.0
     ],
     "bbox_max": [
       173.23,
       -29.0,
-      56.0
+      64.0
     ],
     "dims_mm": [
       86.45,
       33.0,
-      38.0
+      40.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_512_HeelCup_Seated_FSR_R",
+    "material": "PA12-CF_Amber",
+    "group": "sensors",
+    "volume_mm3": 1815.8,
+    "mass_kg": 0.0023,
+    "bbox_min": [
+      113.0,
+      -35.0,
+      24.0
+    ],
+    "bbox_max": [
+      147.0,
+      -1.0,
+      26.0
+    ],
+    "dims_mm": [
+      34.0,
+      34.0,
+      2.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_509_ForefootWing_Med_R",
+    "material": "PA12-CF",
+    "group": "orthotics",
+    "volume_mm3": 10624.0,
+    "mass_kg": 0.0133,
+    "bbox_min": [
+      82.0,
+      68.0,
+      24.0
+    ],
+    "bbox_max": [
+      90.0,
+      124.0,
+      52.0
+    ],
+    "dims_mm": [
+      8.0,
+      56.0,
+      28.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_509_ForefootWing_Lat_R",
+    "material": "PA12-CF",
+    "group": "orthotics",
+    "volume_mm3": 10624.0,
+    "mass_kg": 0.0133,
+    "bbox_min": [
+      170.0,
+      68.0,
+      24.0
+    ],
+    "bbox_max": [
+      178.0,
+      124.0,
+      52.0
+    ],
+    "dims_mm": [
+      8.0,
+      56.0,
+      28.0
+    ],
+    "is_valid": true
+  },
+  {
+    "name": "FT_510_FootGRF_4L_Pod_R",
+    "material": "PA12-CF",
+    "group": "sensors",
+    "volume_mm3": 16016.0,
+    "mass_kg": 0.02,
+    "bbox_min": [
+      76.0,
+      -76.0,
+      18.0
+    ],
+    "bbox_max": [
+      102.0,
+      -62.0,
+      62.0
+    ],
+    "dims_mm": [
+      26.0,
+      14.0,
+      44.0
     ],
     "is_valid": true
   }

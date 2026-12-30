@@ -1,15 +1,15 @@
 # 12-DOF Clinical SCI Exoskeleton (100 kg급 임상 외골격) — 부품별 조립 가이드 (Work Instructions)
 
-> **문서번호:** `WI-EXO12-ASM-001` | **개정:** `Rev 2.0` | **발행일:** `2026-12-29`  
+> **문서번호:** `WI-EXO12-ASM-001` | **개정:** `Rev 2.0` | **발행일:** `2026-12-30`  
 > **적용 규격:** ISO 13485:2016 Work Instruction / IEC 80601-2-78 / ANSI/ESD S20.20  
-> **목표 총질량:** `37.77 kg (7 modules)` | **예상 조립 공수:** `454 min` (`7.57 h`, 15 단계)
+> **목표 총질량:** `36.83 kg (7 modules)` | **예상 조립 공수:** `454 min` (`7.57 h`, 15 단계)
 
 ## 1. 검증 요약 및 KPI
 
 | 항목 | 수치 / 판정 |
 | :--- | :--- |
 | **Overall Validation** | **PASS ✅** |
-| **BOM Unique PNs / Total Instances** | `191` PNs / `2,188` pcs |
+| **BOM Unique PNs / Total Instances** | `203` PNs / `2,164` pcs |
 | **BOM Reconciliation Coverage** | **`100.0%`** (`missing: 0`, `unknown: 0`, `qty_mismatch: 0`) |
 | **Sub-Assembly DAG Acyclic** | `PASS` |
 | **Galvanic Barrier Before CFRP** | `PASS` |
@@ -149,113 +149,125 @@ flowchart TD
 | 82 | `FST-Q07` | 24 | `ASM-200A` | M3×5 Brass Standoff (JointRing PCD 84) | Brass Nickel | Turned | ☐ |
 | 83 | `FST-Q08` | 24 | `ASM-200A` | ISO 7380 M3×6 Button Head (PCB Mount) | A4 Stainless | Cold Forged | ☐ |
 | 84 | `FST-Q09` | 24 | `ASM-200A` | ISO 4762 M4×14 Gr 12.9 Geomet (Rear Brake Mount) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
-| 85 | `QDC-251` | 6 | `ASM-200B` | Compact Finned Housing (Ø96/Ø26) | Al 7075-T651 | 5-Axis CNC | ☐ |
-| 86 | `QDC-252` | 6 | `ASM-200B` | Compact Output Flange (PCD 42) | Al 7075-T651 | 5-Axis CNC | ☐ |
-| 87 | `QDC-253` | 6 | `ASM-200B` | Crossed Roller Bearing RB6013 (ID60/OD90/W13) | SUJ2 Steel | COTS | ☐ |
-| 88 | `QDC-254` | 6 | `ASM-200B` | Compact 2-Stage 8:1 Planetary Sub-Kit | 20MnCr5 / 42CrMo4 | CNC Hob + Grind | ☐ |
-| 89 | `QDC-255` | 6 | `ASM-200B` | Frameless Outrunner Stator+Rotor Pair | Si-Steel + Cu + N52SH | Assembly | ☐ |
-| 90 | `QDC-256` | 6 | `ASM-200B` | JointRing-6L Compact FOC PCB | 6L FR-4 TG170 ENIG | SMT | ☐ |
-| 91 | `QDC-257` | 6 | `ASM-200B` | Slim Compact PC/ABS Shroud + O-Ring | UL 94 V-0 PC/ABS + EPDM | Injection Mold | ☐ |
-| 92 | `QDC-258` | 12 | `ASM-200B` | Compact ROM Hard-Stop Pin Ø5×10 | Ti-6Al-4V Grade 5 | CNC Turn | ☐ |
-| 93 | `GMB-271` | 2 | `ASM-200B` | Hip Abd→Yaw 90° Gimbal L-Bracket (L/R) | Al 7075-T651 Hard Anod. | 5-Axis CNC | ☐ |
-| 94 | `GMB-272` | 2 | `ASM-200B` | Hip Yaw→Flex 90° Gimbal L-Bracket (L/R) | Al 7075-T651 Hard Anod. | 5-Axis CNC | ☐ |
-| 95 | `GMB-273` | 2 | `ASM-200B` | Ankle DF→Inv/Ev 90° Gimbal Bracket (L/R) | Ti-6Al-4V Grade 5 | 5-Axis CNC | ☐ |
-| 96 | `FST-C01` | 36 | `ASM-200B` | ISO 4762 M4×16 Gr 12.9 Geomet SHCS (Flange PCD 42) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
-| 97 | `FST-C02` | 12 | `ASM-200B` | ISO 2338 Dowel Pin Ø3×8 (Locate) | 100Cr6 Hardened | Ground | ☐ |
-| 98 | `FST-C03` | 36 | `ASM-200B` | ISO 4762 M3×10 A4-80 SHCS (Cover) | ISO 4762 A4-80 SS | Cold Forged | ☐ |
-| 99 | `FST-C04` | 36 | `ASM-200B` | Nord-Lock X4 Wedge Washer Pair (M4) | DIN 25201 | Stamped | ☐ |
+| 85 | `QDC-251` | 4 | `ASM-200B` | Compact Finned Housing (Ø96/Ø26) | Al 7075-T651 | 5-Axis CNC | ☐ |
+| 86 | `QDC-252` | 4 | `ASM-200B` | Compact Output Flange (PCD 42) | Al 7075-T651 | 5-Axis CNC | ☐ |
+| 87 | `QDC-253` | 4 | `ASM-200B` | Crossed Roller Bearing RB6013 (ID60/OD90/W13) | SUJ2 Steel | COTS | ☐ |
+| 88 | `QDC-254` | 4 | `ASM-200B` | Compact 2-Stage 8:1 Planetary Sub-Kit | 20MnCr5 / 42CrMo4 | CNC Hob + Grind | ☐ |
+| 89 | `QDC-255` | 4 | `ASM-200B` | Frameless Outrunner Stator+Rotor Pair | Si-Steel + Cu + N52SH | Assembly | ☐ |
+| 90 | `QDC-256` | 4 | `ASM-200B` | JointRing-6L Compact FOC PCB | 6L FR-4 TG170 ENIG | SMT | ☐ |
+| 91 | `QDC-257` | 4 | `ASM-200B` | Slim Compact PC/ABS Shroud + O-Ring | UL 94 V-0 PC/ABS + EPDM | Injection Mold | ☐ |
+| 92 | `QDC-258` | 8 | `ASM-200B` | Compact ROM Hard-Stop Pin Ø5×10 | Ti-6Al-4V Grade 5 | CNC Turn | ☐ |
+| 93 | `GMB-271` | 2 | `ASM-200B` | Curved Hip Abd→Flex C-Yoke (L/R) | Al 7075-T651 Hard Anod. | 5-Axis CNC | ☐ |
+| 94 | `GMB-272` | 2 | `ASM-200B` | Inline Hip Yaw Thigh Coupling Flange (L/R) | Al 7075-T651 Hard Anod. | 5-Axis CNC | ☐ |
+| 95 | `GMB-273` | 2 | `ASM-200B` | Compact Ankle DF→Inv/Ev Cardan L-Arm (L/R) | Ti-6Al-4V Grade 5 | 5-Axis CNC | ☐ |
+| 96 | `FST-C01` | 24 | `ASM-200B` | ISO 4762 M4×16 Gr 12.9 Geomet SHCS (Flange PCD 42) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
+| 97 | `FST-C02` | 8 | `ASM-200B` | ISO 2338 Dowel Pin Ø3×8 (Locate) | 100Cr6 Hardened | Ground | ☐ |
+| 98 | `FST-C03` | 24 | `ASM-200B` | ISO 4762 M3×10 A4-80 SHCS (Cover) | ISO 4762 A4-80 SS | Cold Forged | ☐ |
+| 99 | `FST-C04` | 24 | `ASM-200B` | Nord-Lock X4 Wedge Washer Pair (M4) | DIN 25201 | Stamped | ☐ |
 | 100 | `FST-G01` | 24 | `ASM-200B` | ISO 4762 M6×25 Gr 12.9 Geomet SHCS (GMB-271/272) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
 | 101 | `FST-G02` | 24 | `ASM-200B` | Nord-Lock X6 Wedge Washer Pair (M6 Gimbal) | DIN 25201 | Stamped | ☐ |
 | 102 | `FST-G03` | 8 | `ASM-200B` | ISO 2338 Dowel Pin Ø4×12 m6 (Hip Gimbal Locate) | 100Cr6 Hardened | Ground | ☐ |
 | 103 | `FST-G04` | 12 | `ASM-200B` | ISO 4762 M4×16 Gr 12.9 Geomet SHCS (GMB-273 Ankle) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
 | 104 | `FST-G05` | 12 | `ASM-200B` | Nord-Lock X4 Wedge Washer Pair (M4 Ankle Gimbal) | DIN 25201 | Stamped | ☐ |
 | 105 | `FST-G06` | 4 | `ASM-200B` | ISO 2338 Dowel Pin Ø3×8 m6 (Ankle Gimbal Locate) | 100Cr6 Hardened | Ground | ☐ |
-| 106 | `THG-301` | 2 | `ASM-300` | CNC Hip-Mating Clevis Yoke (PCD 52) | Al 7075-T651 | 5-Axis CNC | ☐ |
-| 107 | `THG-302` | 2 | `ASM-300` | CNC Knee-Mating Clevis Yoke (PCD 68) | Al 7075-T651 | 5-Axis CNC | ☐ |
-| 108 | `THG-303` | 4 | `ASM-300` | G10/GFRP Galvanic Barrier Sleeve (0.5 mm) | FR-4 / G10 Epoxy-Glass | CNC Turn | ☐ |
-| 109 | `THG-304` | 2 | `ASM-300` | Aero-Oval Outer Tube (36×28, w=3.2) | CFRP T700/Epoxy QI | Autoclave Wrap | ☐ |
-| 110 | `THG-305` | 2 | `ASM-300` | Keyed Inner Slider (3.5 mm wall, Y-axis Holes) | Ti-6Al-4V Grade 5 | CNC Mill + Turn | ☐ |
-| 111 | `THG-306` | 2 | `ASM-300` | Flush Side Cable Raceway Cover Plate | UL 94 V-0 PC/ABS | Injection Mold | ☐ |
-| 112 | `THG-307` | 2 | `ASM-300` | Teal Anodized Split-Clamp Locking Collar | Al 7075-T651 Teal Anod. | 5-Axis CNC | ☐ |
-| 113 | `THG-308` | 2 | `ASM-300` | Quick-Release Spring Detent Pin Ø6 | 17-4PH H900 SS | COTS | ☐ |
-| 114 | `THG-309` | 2 | `ASM-300` | Ergonomic Cam-Lock Lever + Bushing | Al 6061-T6 + Brass Bush | CNC Mill | ☐ |
-| 115 | `THG-310` | 2 | `ASM-300` | Contoured Thigh Cuff Shell (H=120, 200°) + ±15mm ICR Slider | PA12-CF30 (UL 94 V-0) | Injection Mold | ☐ |
-| 116 | `THG-311` | 2 | `ASM-300` | Breathable Skin-Contact Liner Pad | USP Class VI TPU + Silicone | Compression Mold | ☐ |
-| 117 | `THG-312` | 2 | `ASM-300` | Cam-Lever Micro-Ratchet Ladder Strap | PA + SS Wire | COTS | ☐ |
-| 118 | `FST-T01` | 4 | `ASM-300` | ISO 4762 M5×18 Gr 12.9 Geomet Pinch Bolt (Collar) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
-| 119 | `FST-T02` | 4 | `ASM-300` | DIN 985 M5 Nylock Nut (Collar) | A4-80 + PA Insert | Cold Forged | ☐ |
-| 120 | `FST-T03` | 12 | `ASM-300` | ISO 4762 M6×25 Gr 12.9 Geomet (Knee Rear Clevis PCD 68) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
-| 121 | `FST-T03B` | 12 | `ASM-300` | Nord-Lock X6 Wedge Washer Pair (M6 Knee Clevis) | DIN 25201 | Stamped | ☐ |
-| 122 | `FST-T04` | 4 | `ASM-300` | ISO 2338 Dowel Pin Ø4×12 (Knee Locate) | 100Cr6 Hardened | Ground | ☐ |
-| 123 | `FST-T05` | 8 | `ASM-300` | ISO 4762 M4×14 A4-80 (Thigh Cuff Boss) | ISO 4762 A4-80 | Cold Forged | ☐ |
-| 124 | `FST-T06` | 12 | `ASM-300` | ISO 7380 M3×6 Button Head (Cable Cover) | A4 Stainless | Cold Forged | ☐ |
-| 125 | `FST-T07` | 8 | `ASM-300` | DIN 9021 M4 Wide Fender Washer A4-80 (PA12-CF Cuff) | A4 Stainless DIN 9021 | Stamped | ☐ |
-| 126 | `FST-T08` | 8 | `ASM-300` | DIN 125 M5 Washer Hardened | 300HV Steel Zinc-Flake | Stamped | ☐ |
-| 127 | `SHK-401` | 2 | `ASM-400` | CNC Knee-Mating Shank Clevis (PCD 52) | Al 7075-T651 | 5-Axis CNC | ☐ |
-| 128 | `SHK-402` | 2 | `ASM-400` | CNC Ankle Stirrup Clevis (PCD 42) | Al 7075-T651 | 5-Axis CNC | ☐ |
-| 129 | `SHK-403` | 4 | `ASM-400` | G10/GFRP Galvanic Barrier Sleeve (0.5 mm) | FR-4 / G10 Epoxy-Glass | CNC Turn | ☐ |
-| 130 | `SHK-404` | 2 | `ASM-400` | Oval Shank Outer Tube (32×25, w=3.0) | CFRP T700/Epoxy QI | Autoclave Wrap | ☐ |
-| 131 | `SHK-405` | 2 | `ASM-400` | Keyed Shank Inner Slider (3.5 mm wall, Y-axis Holes) | Ti-6Al-4V Grade 5 | CNC Mill + Turn | ☐ |
-| 132 | `SHK-406` | 2 | `ASM-400` | Teal Anodized Split-Clamp Collar + Cam | Al 7075-T651 Teal Anod. | 5-Axis CNC | ☐ |
-| 133 | `SHK-407` | 2 | `ASM-400` | Quick-Release Spring Detent Pin Ø6 | 17-4PH H900 SS | COTS | ☐ |
-| 134 | `SHK-408` | 2 | `ASM-400` | Contoured Tibia Cuff (H=115, 200°, 35mm CPN clr) + ±15mm ICR | PA12-CF30 (UL 94 V-0) | Injection Mold | ☐ |
-| 135 | `SHK-409` | 2 | `ASM-400` | Breathable Tibia Skin-Contact Pad | USP Class VI TPU + Silicone | Compression Mold | ☐ |
-| 136 | `SHK-410` | 8 | `ASM-400` | Snap-In Internal Cable Clip (PA66) | UL 94 V-0 PA66 | Injection Mold | ☐ |
-| 137 | `FST-S01` | 12 | `ASM-400` | ISO 4762 M6×25 Gr 12.9 Geomet (Knee Output / Gimbal PCD 52) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
-| 138 | `FST-S02` | 4 | `ASM-400` | ISO 4762 M5×18 Gr 12.9 Geomet (Split Collar) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
-| 139 | `FST-S03` | 8 | `ASM-400` | ISO 4762 M4×14 A4-80 (Tibia Cuff) | ISO 4762 A4-80 | Cold Forged | ☐ |
-| 140 | `FST-S04` | 4 | `ASM-400` | ISO 2338 Dowel Pin Ø4×10 (Upper Locate) | 100Cr6 Hardened | Ground | ☐ |
-| 141 | `FST-S05` | 12 | `ASM-400` | Nord-Lock X6 Wedge Washer Pair (M6 Knee/Gimbal) | DIN 25201 | Stamped | ☐ |
-| 142 | `FST-S06` | 8 | `ASM-400` | ISO 7380 M3×6 Button Head (Cable Clips) | A4 Stainless | Cold Forged | ☐ |
-| 143 | `FST-S08` | 8 | `ASM-400` | DIN 985 M4 Nylock Nut (Tibia Cuff) | A4-80 + PA Insert | Cold Forged | ☐ |
-| 144 | `FST-S09` | 8 | `ASM-400` | DIN 9021 M4 Wide Fender Washer A4-80 (Tibia Cuff) | A4 Stainless DIN 9021 | Stamped | ☐ |
-| 145 | `FT-501` | 2 | `ASM-500` | CFRP T700 Leaf-Spring AFO Sole (275×100) | CFRP T700/Epoxy | Autoclave Cure | ☐ |
-| 146 | `FT-502` | 2 | `ASM-500` | Ti-6Al-4V Coronal-Safe L-Yoke & Clevis (11/12/12.5 mm, 2×M6 @28) | Ti-6Al-4V Grade 5 | 5-Axis CNC | ☐ |
-| 147 | `FT-503` | 4 | `ASM-500` | G10/GFRP Galvanic Shim Plate | FR-4 / G10 | Waterjet | ☐ |
-| 148 | `FT-504` | 8 | `ASM-500` | Compact Shear-Beam Load-Cell Puck | 17-4PH + Strain Gauge | COTS | ☐ |
-| 149 | `FT-505` | 2 | `ASM-500` | Sealed FootGRF-4L External IP67 Pod + PCB (88×48 mm) | 4L FR-4 + Al 6061 Pod | SMT + CNC | ☐ |
-| 150 | `FT-506` | 2 | `ASM-500` | Rigid-Flex Sensor Strip to 4 Load Cells | Polyimide 2L Flex | Flex PCB | ☐ |
-| 151 | `FT-507` | 2 | `ASM-500` | Anti-Slip Molded Rubber Sole Tread | NBR/EPDM 65A | Compression Mold | ☐ |
-| 152 | `FT-508` | 16 | `ASM-500` | ISO 10642 M4×10 CSK Gr 10.9 Geomet (Load Cells) | ISO 10642 Gr 10.9 Geomet | Cold Forged | ☐ |
-| 153 | `FT-509` | 12 | `ASM-500` | ISO 4762 M4×16 Gr 12.9 Geomet (Stirrup PCD 42) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
-| 154 | `FT-510` | 4 | `ASM-500` | ISO 2338 Dowel Pin Ø3×8 (Stirrup Locate) | 100Cr6 Hardened | Ground | ☐ |
-| 155 | `FST-F01` | 8 | `ASM-500` | ISO 4762 M6×20 Gr 12.9 Geomet (L-Yoke → Heel Chassis) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
-| 156 | `FST-F02` | 8 | `ASM-500` | DIN 985 M6 Nylock Nut / Ti Backing Bar (Heel Yoke) | A4-80 + PA Insert | Cold Forged | ☐ |
-| 157 | `FST-F03` | 4 | `ASM-500` | ISO 4762 M6×30 Gr 12.9 Geomet (Height Adjuster) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
-| 158 | `FST-F03W` | 4 | `ASM-500` | Nord-Lock X6 Wedge Washer Pair (M6 Height Adjuster) | DIN 25201 | Stamped | ☐ |
-| 159 | `FST-F04` | 8 | `ASM-500` | ISO 10642 M4×10 CSK Gr 10.9 Geomet (Forefoot Rail) | ISO 10642 Gr 10.9 Geomet | Cold Forged | ☐ |
-| 160 | `CRU-601` | 2 | `ASM-600` | Carbon Crutch Telescoping Shaft | CFRP T700 | Pultruded | ☐ |
-| 161 | `CRU-602` | 2 | `ASM-600` | Ergonomic Molded Handle + CrutchUI-2L PCB | UL 94 V-0 PC/ABS + 2L PCB | Injection Mold | ☐ |
-| 162 | `CRU-603` | 2 | `ASM-600` | Rubber Anti-Slip Crutch Tip Ø22 | EPDM 70A | Molded | ☐ |
-| 163 | `HRN-604` | 12 | `ASM-600` | High-Flex Silicone 48V + EtherCAT Trunk | Silicone Shielded 200°C | Harness Cut/Crimp | ☐ |
-| 164 | `HRN-605` | 12 | `ASM-600` | IP67 Braided Cable Gland PG7/M12 | PA66 + EPDM | COTS | ☐ |
-| 165 | `HRN-606` | 48 | `ASM-600` | Shielded Ferrule / Heat-Shrink Boot Kit | Sn-Cu + Dual-Wall PO | COTS | ☐ |
-| 166 | `HRN-607` | 32 | `ASM-600` | Captive Tie-Mount & Spiral Wrap Clips | UL 94 V-0 PA66 | Injection Mold | ☐ |
-| 167 | `FST-M01` | 24 | `ASM-600` | Spare ISO 4762 M3/M4/M5/M6 Geomet + DIN 985 M4/M5/M6 Nylock Pack | Gr 12.9 Geomet & A4-80 Assort. | Kitted | ☐ |
-| 168 | `FST-M02` | 24 | `ASM-600` | Spare Nord-Lock X4/X6 Wedge Washer Assort. | DIN 25201 | Kitted | ☐ |
-| 169 | `QDD-232` | 24 | `ASM-200A` | Bearing Preload Shim Ø78×Ø84×0.1 | 304 Stainless Foil | Laser Cut | ☐ |
-| 170 | `QDD-233` | 36 | `ASM-200A` | ISO 4762 M3×8 Gr 12.9 Geomet (Stator Clamp) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
-| 171 | `QDD-234` | 36 | `ASM-200A` | Nord-Lock X3 Wedge Washer (M3) | DIN 25201 | Stamped | ☐ |
-| 172 | `QDD-235` | 12 | `ASM-200A` | Encoder Dust Shield Seal Ø30×Ø42×1.0 | PTFE / FKM | Stamped | ☐ |
-| 173 | `QDD-236` | 12 | `ASM-200A` | Through-Bore Silicone Grommet Ø26 | Silicone 50A | Molded | ☐ |
-| 174 | `QDC-259` | 24 | `ASM-200B` | M3×5 Brass Standoff (JointRing PCD 84) | Brass Nickel | Turned | ☐ |
-| 175 | `QDC-260` | 24 | `ASM-200B` | ISO 7380 M3×6 Button Head (Compact PCB) | A4 Stainless | Cold Forged | ☐ |
-| 176 | `QDC-261` | 12 | `ASM-200B` | DIN 471 External Snap Ring 24 mm | 65Mn Spring Steel | Stamped | ☐ |
-| 177 | `QDC-262` | 12 | `ASM-200B` | Through-Bore Silicone Grommet Ø22 | Silicone 50A | Molded | ☐ |
-| 178 | `PEL-121` | 8 | `ASM-100` | ISO 4762 M4×10 Gr 12.9 Geomet (Battery Latch) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
-| 179 | `PEL-122` | 8 | `ASM-100` | Nord-Lock X4 Wedge Washer (M4) | DIN 25201 | Stamped | ☐ |
-| 180 | `PEL-123` | 4 | `ASM-100` | Captive Quarter-Turn Cam Fastener | 316 SS / Spring | COTS | ☐ |
-| 181 | `PEL-124` | 16 | `ASM-100` | Adhesive Cable Anchor Tie Base | UL 94 V-0 PA66 | COTS | ☐ |
-| 182 | `PEL-127` | 2 | `ASM-100` | IP54 Splash-Labyrinth Baffle + ePTFE Vent | Al 6061 + ePTFE Membrane | CNC + Die-Cut | ☐ |
-| 183 | `PEL-128` | 1 | `ASM-100` | Battery-to-Lumbar Ceramic-Mica Thermal Barrier | 1.5 mm Mica Composite | Waterjet | ☐ |
-| 184 | `PEL-129` | 1 | `ASM-100` | Directed Rear-Bottom Pressure-Relief Vent Cap | EPDM + Al 6061 | CNC + Mold | ☐ |
-| 185 | `THG-313` | 2 | `ASM-300` | In-Cuff FSR Preload Pad + Buckle Microswitch | Silicone + PCB + Sw | Assembly | ☐ |
-| 186 | `SHK-411` | 2 | `ASM-400` | In-Cuff FSR Preload Pad + Buckle Microswitch | Silicone + PCB + Sw | Assembly | ☐ |
-| 187 | `FT-504B` | 8 | `ASM-500` | Ti-6Al-4V Load-Cell Overload Stopper Ring (0.25 mm) | Ti-6Al-4V Grade 5 | CNC Turn | ☐ |
-| 188 | `FT-512` | 2 | `ASM-500` | In-Shoe Heel-Cup Seated Pressure Sensor (1.5 kPa) | Silicone FSR Pod | Assembly | ☐ |
-| 189 | `FST-T09` | 8 | `ASM-300` | DIN 985 M4 Nylock Nut (Cuff Clamp) | A4-80 + PA | Cold Forged | ☐ |
-| 190 | `FST-S07` | 4 | `ASM-400` | DIN 985 M5 Nylock Nut (Collar) | A4-80 + PA | Cold Forged | ☐ |
-| 191 | `FT-511` | 28 | `ASM-500` | Nord-Lock X4 Wedge Washer (M4) | DIN 25201 | Stamped | ☐ |
+| 106 | `QDS-261` | 2 | `ASM-200C` | Subtalar 16-Fin Compact Housing (Ø68/Ø20) | Al 7075-T651 | 5-Axis CNC | ☐ |
+| 107 | `QDS-262` | 2 | `ASM-200C` | Subtalar Output Flange (PCD 42) | Al 7075-T651 | 5-Axis CNC | ☐ |
+| 108 | `QDS-263` | 2 | `ASM-200C` | Crossed Roller Bearing RB4010 (ID40/OD65/W10) | SUJ2 Steel | COTS | ☐ |
+| 109 | `QDS-264` | 2 | `ASM-200C` | Subtalar 8:1 Planetary Sub-Kit | 20MnCr5 / 42CrMo4 | CNC Hob + Grind | ☐ |
+| 110 | `QDS-265` | 2 | `ASM-200C` | Subtalar Frameless Outrunner Pair | Si-Steel + Cu + N52SH | Assembly | ☐ |
+| 111 | `QDS-266` | 2 | `ASM-200C` | Compact Subtalar FOC PCB | 6L FR-4 TG170 ENIG | SMT | ☐ |
+| 112 | `QDS-267` | 2 | `ASM-200C` | Subtalar PC/ABS Shroud + O-Ring | UL 94 V-0 PC/ABS + EPDM | Injection Mold | ☐ |
+| 113 | `QDS-268` | 4 | `ASM-200C` | Subtalar ROM Hard-Stop Pin Ø4×8 | Ti-6Al-4V Grade 5 | CNC Turn | ☐ |
+| 114 | `FST-U01` | 12 | `ASM-200C` | ISO 4762 M4×16 Gr 12.9 Geomet SHCS (Subtalar PCD 42) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
+| 115 | `FST-U02` | 4 | `ASM-200C` | ISO 2338 Dowel Pin Ø3×8 (Subtalar Locate) | 100Cr6 Hardened | Ground | ☐ |
+| 116 | `FST-U03` | 12 | `ASM-200C` | ISO 4762 M3×10 A4-80 SHCS (Subtalar Cover) | ISO 4762 A4-80 SS | Cold Forged | ☐ |
+| 117 | `FST-U04` | 12 | `ASM-200C` | Nord-Lock X4 Wedge Washer Pair (M4 Subtalar) | DIN 25201 | Stamped | ☐ |
+| 118 | `THG-301` | 2 | `ASM-300` | CNC Hip-Mating Clevis Yoke (PCD 52) | Al 7075-T651 | 5-Axis CNC | ☐ |
+| 119 | `THG-302` | 2 | `ASM-300` | CNC Knee-Mating Clevis Yoke (PCD 68) | Al 7075-T651 | 5-Axis CNC | ☐ |
+| 120 | `THG-303` | 4 | `ASM-300` | G10/GFRP Galvanic Barrier Sleeve (0.5 mm) | FR-4 / G10 Epoxy-Glass | CNC Turn | ☐ |
+| 121 | `THG-304` | 2 | `ASM-300` | Aero-Oval Outer Tube (36×28, w=3.2) | CFRP T700/Epoxy QI | Autoclave Wrap | ☐ |
+| 122 | `THG-305` | 2 | `ASM-300` | Keyed Inner Slider (3.5 mm wall, Y-axis Holes) | Ti-6Al-4V Grade 5 | CNC Mill + Turn | ☐ |
+| 123 | `THG-306` | 2 | `ASM-300` | Flush Side Cable Raceway Cover Plate | UL 94 V-0 PC/ABS | Injection Mold | ☐ |
+| 124 | `THG-307` | 2 | `ASM-300` | Teal Anodized Split-Clamp Locking Collar | Al 7075-T651 Teal Anod. | 5-Axis CNC | ☐ |
+| 125 | `THG-308` | 2 | `ASM-300` | Quick-Release Spring Detent Pin Ø6 | 17-4PH H900 SS | COTS | ☐ |
+| 126 | `THG-309` | 2 | `ASM-300` | Ergonomic Cam-Lock Lever + Bushing | Al 6061-T6 + Brass Bush | CNC Mill | ☐ |
+| 127 | `THG-310` | 2 | `ASM-300` | Contoured Thigh Cuff Shell (H=120, 200°) + ±15mm ICR Slider | PA12-CF30 (UL 94 V-0) | Injection Mold | ☐ |
+| 128 | `THG-311` | 2 | `ASM-300` | Breathable Skin-Contact Liner Pad | USP Class VI TPU + Silicone | Compression Mold | ☐ |
+| 129 | `THG-312` | 2 | `ASM-300` | Cam-Lever Micro-Ratchet Ladder Strap | PA + SS Wire | COTS | ☐ |
+| 130 | `FST-T01` | 4 | `ASM-300` | ISO 4762 M5×18 Gr 12.9 Geomet Pinch Bolt (Collar) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
+| 131 | `FST-T02` | 4 | `ASM-300` | DIN 985 M5 Nylock Nut (Collar) | A4-80 + PA Insert | Cold Forged | ☐ |
+| 132 | `FST-T03` | 12 | `ASM-300` | ISO 4762 M6×25 Gr 12.9 Geomet (Knee Rear Clevis PCD 68) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
+| 133 | `FST-T03B` | 12 | `ASM-300` | Nord-Lock X6 Wedge Washer Pair (M6 Knee Clevis) | DIN 25201 | Stamped | ☐ |
+| 134 | `FST-T04` | 4 | `ASM-300` | ISO 2338 Dowel Pin Ø4×12 (Knee Locate) | 100Cr6 Hardened | Ground | ☐ |
+| 135 | `FST-T05` | 8 | `ASM-300` | ISO 4762 M4×14 A4-80 (Thigh Cuff Boss) | ISO 4762 A4-80 | Cold Forged | ☐ |
+| 136 | `FST-T06` | 12 | `ASM-300` | ISO 7380 M3×6 Button Head (Cable Cover) | A4 Stainless | Cold Forged | ☐ |
+| 137 | `FST-T07` | 8 | `ASM-300` | DIN 9021 M4 Wide Fender Washer A4-80 (PA12-CF Cuff) | A4 Stainless DIN 9021 | Stamped | ☐ |
+| 138 | `FST-T08` | 8 | `ASM-300` | DIN 125 M5 Washer Hardened | 300HV Steel Zinc-Flake | Stamped | ☐ |
+| 139 | `SHK-401` | 2 | `ASM-400` | CNC Knee-Mating Shank Clevis (PCD 52) | Al 7075-T651 | 5-Axis CNC | ☐ |
+| 140 | `SHK-402` | 2 | `ASM-400` | CNC Ankle Stirrup Clevis (PCD 42) | Al 7075-T651 | 5-Axis CNC | ☐ |
+| 141 | `SHK-403` | 4 | `ASM-400` | G10/GFRP Galvanic Barrier Sleeve (0.5 mm) | FR-4 / G10 Epoxy-Glass | CNC Turn | ☐ |
+| 142 | `SHK-404` | 2 | `ASM-400` | Oval Shank Outer Tube (32×25, w=3.0) | CFRP T700/Epoxy QI | Autoclave Wrap | ☐ |
+| 143 | `SHK-405` | 2 | `ASM-400` | Keyed Shank Inner Slider (3.5 mm wall, Y-axis Holes) | Ti-6Al-4V Grade 5 | CNC Mill + Turn | ☐ |
+| 144 | `SHK-406` | 2 | `ASM-400` | Teal Anodized Split-Clamp Collar + Cam | Al 7075-T651 Teal Anod. | 5-Axis CNC | ☐ |
+| 145 | `SHK-407` | 2 | `ASM-400` | Quick-Release Spring Detent Pin Ø6 | 17-4PH H900 SS | COTS | ☐ |
+| 146 | `SHK-408` | 2 | `ASM-400` | Contoured Tibia Cuff (H=115, 200°, 35mm CPN clr) + ±15mm ICR | PA12-CF30 (UL 94 V-0) | Injection Mold | ☐ |
+| 147 | `SHK-409` | 2 | `ASM-400` | Breathable Tibia Skin-Contact Pad | USP Class VI TPU + Silicone | Compression Mold | ☐ |
+| 148 | `SHK-410` | 8 | `ASM-400` | Snap-In Internal Cable Clip (PA66) | UL 94 V-0 PA66 | Injection Mold | ☐ |
+| 149 | `FST-S01` | 12 | `ASM-400` | ISO 4762 M6×25 Gr 12.9 Geomet (Knee Output / Gimbal PCD 52) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
+| 150 | `FST-S02` | 4 | `ASM-400` | ISO 4762 M5×18 Gr 12.9 Geomet (Split Collar) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
+| 151 | `FST-S03` | 8 | `ASM-400` | ISO 4762 M4×14 A4-80 (Tibia Cuff) | ISO 4762 A4-80 | Cold Forged | ☐ |
+| 152 | `FST-S04` | 4 | `ASM-400` | ISO 2338 Dowel Pin Ø4×10 (Upper Locate) | 100Cr6 Hardened | Ground | ☐ |
+| 153 | `FST-S05` | 12 | `ASM-400` | Nord-Lock X6 Wedge Washer Pair (M6 Knee/Gimbal) | DIN 25201 | Stamped | ☐ |
+| 154 | `FST-S06` | 8 | `ASM-400` | ISO 7380 M3×6 Button Head (Cable Clips) | A4 Stainless | Cold Forged | ☐ |
+| 155 | `FST-S08` | 8 | `ASM-400` | DIN 985 M4 Nylock Nut (Tibia Cuff) | A4-80 + PA Insert | Cold Forged | ☐ |
+| 156 | `FST-S09` | 8 | `ASM-400` | DIN 9021 M4 Wide Fender Washer A4-80 (Tibia Cuff) | A4 Stainless DIN 9021 | Stamped | ☐ |
+| 157 | `FT-501` | 2 | `ASM-500` | CFRP T700 Leaf-Spring AFO Sole (275×100) | CFRP T700/Epoxy | Autoclave Cure | ☐ |
+| 158 | `FT-502` | 2 | `ASM-500` | Ti-6Al-4V Coronal-Safe L-Yoke & Clevis (11/12/12.5 mm, 2×M6 @28) | Ti-6Al-4V Grade 5 | 5-Axis CNC | ☐ |
+| 159 | `FT-503` | 4 | `ASM-500` | G10/GFRP Galvanic Shim Plate | FR-4 / G10 | Waterjet | ☐ |
+| 160 | `FT-504` | 8 | `ASM-500` | Compact Shear-Beam Load-Cell Puck | 17-4PH + Strain Gauge | COTS | ☐ |
+| 161 | `FT-505` | 2 | `ASM-500` | Sealed FootGRF-4L External IP67 Pod + PCB (88×48 mm) | 4L FR-4 + Al 6061 Pod | SMT + CNC | ☐ |
+| 162 | `FT-506` | 2 | `ASM-500` | Rigid-Flex Sensor Strip to 4 Load Cells | Polyimide 2L Flex | Flex PCB | ☐ |
+| 163 | `FT-507` | 2 | `ASM-500` | Anti-Slip Molded Rubber Sole Tread | NBR/EPDM 65A | Compression Mold | ☐ |
+| 164 | `FT-508` | 16 | `ASM-500` | ISO 10642 M4×10 CSK Gr 10.9 Geomet (Load Cells) | ISO 10642 Gr 10.9 Geomet | Cold Forged | ☐ |
+| 165 | `FT-509` | 12 | `ASM-500` | ISO 4762 M4×16 Gr 12.9 Geomet (Stirrup PCD 42) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
+| 166 | `FT-510` | 4 | `ASM-500` | ISO 2338 Dowel Pin Ø3×8 (Stirrup Locate) | 100Cr6 Hardened | Ground | ☐ |
+| 167 | `FST-F01` | 8 | `ASM-500` | ISO 4762 M6×20 Gr 12.9 Geomet (L-Yoke → Heel Chassis) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
+| 168 | `FST-F02` | 8 | `ASM-500` | DIN 985 M6 Nylock Nut / Ti Backing Bar (Heel Yoke) | A4-80 + PA Insert | Cold Forged | ☐ |
+| 169 | `FST-F03` | 4 | `ASM-500` | ISO 4762 M6×30 Gr 12.9 Geomet (Height Adjuster) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
+| 170 | `FST-F03W` | 4 | `ASM-500` | Nord-Lock X6 Wedge Washer Pair (M6 Height Adjuster) | DIN 25201 | Stamped | ☐ |
+| 171 | `FST-F04` | 8 | `ASM-500` | ISO 10642 M4×10 CSK Gr 10.9 Geomet (Forefoot Rail) | ISO 10642 Gr 10.9 Geomet | Cold Forged | ☐ |
+| 172 | `CRU-601` | 2 | `ASM-600` | Carbon Crutch Telescoping Shaft | CFRP T700 | Pultruded | ☐ |
+| 173 | `CRU-602` | 2 | `ASM-600` | Ergonomic Molded Handle + CrutchUI-2L PCB | UL 94 V-0 PC/ABS + 2L PCB | Injection Mold | ☐ |
+| 174 | `CRU-603` | 2 | `ASM-600` | Rubber Anti-Slip Crutch Tip Ø22 | EPDM 70A | Molded | ☐ |
+| 175 | `HRN-604` | 12 | `ASM-600` | High-Flex Silicone 48V + EtherCAT Trunk | Silicone Shielded 200°C | Harness Cut/Crimp | ☐ |
+| 176 | `HRN-605` | 12 | `ASM-600` | IP67 Braided Cable Gland PG7/M12 | PA66 + EPDM | COTS | ☐ |
+| 177 | `HRN-606` | 48 | `ASM-600` | Shielded Ferrule / Heat-Shrink Boot Kit | Sn-Cu + Dual-Wall PO | COTS | ☐ |
+| 178 | `HRN-607` | 32 | `ASM-600` | Captive Tie-Mount & Spiral Wrap Clips | UL 94 V-0 PA66 | Injection Mold | ☐ |
+| 179 | `FST-M01` | 24 | `ASM-600` | Spare ISO 4762 M3/M4/M5/M6 Geomet + DIN 985 M4/M5/M6 Nylock Pack | Gr 12.9 Geomet & A4-80 Assort. | Kitted | ☐ |
+| 180 | `FST-M02` | 24 | `ASM-600` | Spare Nord-Lock X4/X6 Wedge Washer Assort. | DIN 25201 | Kitted | ☐ |
+| 181 | `QDD-232` | 24 | `ASM-200A` | Bearing Preload Shim Ø78×Ø84×0.1 | 304 Stainless Foil | Laser Cut | ☐ |
+| 182 | `QDD-233` | 36 | `ASM-200A` | ISO 4762 M3×8 Gr 12.9 Geomet (Stator Clamp) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
+| 183 | `QDD-234` | 36 | `ASM-200A` | Nord-Lock X3 Wedge Washer (M3) | DIN 25201 | Stamped | ☐ |
+| 184 | `QDD-235` | 12 | `ASM-200A` | Encoder Dust Shield Seal Ø30×Ø42×1.0 | PTFE / FKM | Stamped | ☐ |
+| 185 | `QDD-236` | 12 | `ASM-200A` | Through-Bore Silicone Grommet Ø26 | Silicone 50A | Molded | ☐ |
+| 186 | `QDC-259` | 16 | `ASM-200B` | M3×5 Brass Standoff (JointRing PCD 84) | Brass Nickel | Turned | ☐ |
+| 187 | `QDC-260` | 16 | `ASM-200B` | ISO 7380 M3×6 Button Head (Compact PCB) | A4 Stainless | Cold Forged | ☐ |
+| 188 | `QDC-261` | 8 | `ASM-200B` | DIN 471 External Snap Ring 24 mm | 65Mn Spring Steel | Stamped | ☐ |
+| 189 | `QDC-262` | 8 | `ASM-200B` | Through-Bore Silicone Grommet Ø22 | Silicone 50A | Molded | ☐ |
+| 190 | `PEL-121` | 8 | `ASM-100` | ISO 4762 M4×10 Gr 12.9 Geomet (Battery Latch) | ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake) | Cold Forged | ☐ |
+| 191 | `PEL-122` | 8 | `ASM-100` | Nord-Lock X4 Wedge Washer (M4) | DIN 25201 | Stamped | ☐ |
+| 192 | `PEL-123` | 4 | `ASM-100` | Captive Quarter-Turn Cam Fastener | 316 SS / Spring | COTS | ☐ |
+| 193 | `PEL-124` | 16 | `ASM-100` | Adhesive Cable Anchor Tie Base | UL 94 V-0 PA66 | COTS | ☐ |
+| 194 | `PEL-127` | 2 | `ASM-100` | IP54 Splash-Labyrinth Baffle + ePTFE Vent | Al 6061 + ePTFE Membrane | CNC + Die-Cut | ☐ |
+| 195 | `PEL-128` | 1 | `ASM-100` | Battery-to-Lumbar Ceramic-Mica Thermal Barrier | 1.5 mm Mica Composite | Waterjet | ☐ |
+| 196 | `PEL-129` | 1 | `ASM-100` | Directed Rear-Bottom Pressure-Relief Vent Cap | EPDM + Al 6061 | CNC + Mold | ☐ |
+| 197 | `THG-313` | 2 | `ASM-300` | In-Cuff FSR Preload Pad + Buckle Microswitch | Silicone + PCB + Sw | Assembly | ☐ |
+| 198 | `SHK-411` | 2 | `ASM-400` | In-Cuff FSR Preload Pad + Buckle Microswitch | Silicone + PCB + Sw | Assembly | ☐ |
+| 199 | `FT-504B` | 8 | `ASM-500` | Ti-6Al-4V Load-Cell Overload Stopper Ring (0.25 mm) | Ti-6Al-4V Grade 5 | CNC Turn | ☐ |
+| 200 | `FT-512` | 2 | `ASM-500` | In-Shoe Heel-Cup Seated Pressure Sensor (1.5 kPa) | Silicone FSR Pod | Assembly | ☐ |
+| 201 | `FST-T09` | 8 | `ASM-300` | DIN 985 M4 Nylock Nut (Cuff Clamp) | A4-80 + PA | Cold Forged | ☐ |
+| 202 | `FST-S07` | 4 | `ASM-400` | DIN 985 M5 Nylock Nut (Collar) | A4-80 + PA | Cold Forged | ☐ |
+| 203 | `FT-511` | 28 | `ASM-500` | Nord-Lock X4 Wedge Washer (M4) | DIN 25201 | Stamped | ☐ |
 
 ## 5. 단계별 조립 작업지시서 (Step-by-Step Work Instructions)
 
@@ -431,18 +443,24 @@ flowchart TD
 - **작업자 / QC 서명:** `________` / `________` | **일시:** `____-__-__`
 
 ### EX-08 — 발목/보조 QDC (6축) 하우징·베어링·감속기·모터 기계 조립 
-- **모듈:** `ASM-200B` | **선행 단계:** 없음 (시작) | **예상 시간:** `35 min`
-- **사용 부품 (10 PNs, 60 pcs):**
-  - `QDC-251` × **6** — Compact Finned Housing (Ø96/Ø26)
-  - `QDC-252` × **6** — Compact Output Flange (PCD 42)
-  - `QDC-253` × **6** — Crossed Roller Bearing RB6013 (ID60/OD90/W13)
-  - `QDC-254` × **6** — Compact 2-Stage 8:1 Planetary Sub-Kit
-  - `QDC-255` × **6** — Frameless Outrunner Stator+Rotor Pair
-  - `QDC-258` × **12** — Compact ROM Hard-Stop Pin Ø5×10
-  - `GMB-271` × **2** — Hip Abd→Yaw 90° Gimbal L-Bracket (L/R)
-  - `GMB-272` × **2** — Hip Yaw→Flex 90° Gimbal L-Bracket (L/R)
-  - `GMB-273` × **2** — Ankle DF→Inv/Ev 90° Gimbal Bracket (L/R)
-  - `QDC-262` × **12** — Through-Bore Silicone Grommet Ø22
+- **모듈:** `ASM-200B / ASM-200C` | **선행 단계:** 없음 (시작) | **예상 시간:** `35 min`
+- **사용 부품 (16 PNs, 56 pcs):**
+  - `QDC-251` × **4** — Compact Finned Housing (Ø96/Ø26)
+  - `QDC-252` × **4** — Compact Output Flange (PCD 42)
+  - `QDC-253` × **4** — Crossed Roller Bearing RB6013 (ID60/OD90/W13)
+  - `QDC-254` × **4** — Compact 2-Stage 8:1 Planetary Sub-Kit
+  - `QDC-255` × **4** — Frameless Outrunner Stator+Rotor Pair
+  - `QDC-258` × **8** — Compact ROM Hard-Stop Pin Ø5×10
+  - `GMB-271` × **2** — Curved Hip Abd→Flex C-Yoke (L/R)
+  - `GMB-272` × **2** — Inline Hip Yaw Thigh Coupling Flange (L/R)
+  - `GMB-273` × **2** — Compact Ankle DF→Inv/Ev Cardan L-Arm (L/R)
+  - `QDS-261` × **2** — Subtalar 16-Fin Compact Housing (Ø68/Ø20)
+  - `QDS-262` × **2** — Subtalar Output Flange (PCD 42)
+  - `QDS-263` × **2** — Crossed Roller Bearing RB4010 (ID40/OD65/W10)
+  - `QDS-264` × **2** — Subtalar 8:1 Planetary Sub-Kit
+  - `QDS-265` × **2** — Subtalar Frameless Outrunner Pair
+  - `QDS-268` × **4** — Subtalar ROM Hard-Stop Pin Ø4×8
+  - `QDC-262` × **8** — Through-Bore Silicone Grommet Ø22
 - **공구/치구:** 베어링 프레스 & 내절단 장갑; MoS2 구리스 & LCR 미터
 - **Poka-Yoke (오조립 방지):** 소형 ROM 하드스톱 핀(QDC-258, Ø5×10) 12개 누락 여부 육안 검수.
 - **⚠ 안전 주의:** 프레임리스 스테이터/로터(QDC-255) 합체 시 손가락 끼임 주의.
@@ -450,23 +468,29 @@ flowchart TD
 - **작업자 / QC 서명:** `________` / `________` | **일시:** `____-__-__`
 
 ### EX-09 — JointRing-6L 소형 FOC PCBA·슈라우드·체결구 조립 (ESD 필수) `ESD`
-- **모듈:** `ASM-200B` | **선행 단계:** `EX-08` | **예상 시간:** `28 min`
-- **사용 부품 (15 PNs, 276 pcs):**
-  - `QDC-256` × **6** — JointRing-6L Compact FOC PCB
-  - `QDC-257` × **6** — Slim Compact PC/ABS Shroud + O-Ring
-  - `FST-C01` × **36** — ISO 4762 M4×16 Gr 12.9 Geomet SHCS (Flange PCD 42)
-  - `FST-C02` × **12** — ISO 2338 Dowel Pin Ø3×8 (Locate)
-  - `FST-C03` × **36** — ISO 4762 M3×10 A4-80 SHCS (Cover)
-  - `FST-C04` × **36** — Nord-Lock X4 Wedge Washer Pair (M4)
+- **모듈:** `ASM-200B / ASM-200C` | **선행 단계:** `EX-08` | **예상 시간:** `28 min`
+- **사용 부품 (21 PNs, 256 pcs):**
+  - `QDC-256` × **4** — JointRing-6L Compact FOC PCB
+  - `QDC-257` × **4** — Slim Compact PC/ABS Shroud + O-Ring
+  - `FST-C01` × **24** — ISO 4762 M4×16 Gr 12.9 Geomet SHCS (Flange PCD 42)
+  - `FST-C02` × **8** — ISO 2338 Dowel Pin Ø3×8 (Locate)
+  - `FST-C03` × **24** — ISO 4762 M3×10 A4-80 SHCS (Cover)
+  - `FST-C04` × **24** — Nord-Lock X4 Wedge Washer Pair (M4)
   - `FST-G01` × **24** — ISO 4762 M6×25 Gr 12.9 Geomet SHCS (GMB-271/272)
   - `FST-G02` × **24** — Nord-Lock X6 Wedge Washer Pair (M6 Gimbal)
   - `FST-G03` × **8** — ISO 2338 Dowel Pin Ø4×12 m6 (Hip Gimbal Locate)
   - `FST-G04` × **12** — ISO 4762 M4×16 Gr 12.9 Geomet SHCS (GMB-273 Ankle)
   - `FST-G05` × **12** — Nord-Lock X4 Wedge Washer Pair (M4 Ankle Gimbal)
   - `FST-G06` × **4** — ISO 2338 Dowel Pin Ø3×8 m6 (Ankle Gimbal Locate)
-  - `QDC-259` × **24** — M3×5 Brass Standoff (JointRing PCD 84)
-  - `QDC-260` × **24** — ISO 7380 M3×6 Button Head (Compact PCB)
-  - `QDC-261` × **12** — DIN 471 External Snap Ring 24 mm
+  - `QDS-266` × **2** — Compact Subtalar FOC PCB
+  - `QDS-267` × **2** — Subtalar PC/ABS Shroud + O-Ring
+  - `FST-U01` × **12** — ISO 4762 M4×16 Gr 12.9 Geomet SHCS (Subtalar PCD 42)
+  - `FST-U02` × **4** — ISO 2338 Dowel Pin Ø3×8 (Subtalar Locate)
+  - `FST-U03` × **12** — ISO 4762 M3×10 A4-80 SHCS (Subtalar Cover)
+  - `FST-U04` × **12** — Nord-Lock X4 Wedge Washer Pair (M4 Subtalar)
+  - `QDC-259` × **16** — M3×5 Brass Standoff (JointRing PCD 84)
+  - `QDC-260` × **16** — ISO 7380 M3×6 Button Head (Compact PCB)
+  - `QDC-261` × **8** — DIN 471 External Snap Ring 24 mm
 - **공구/치구:** ESD 접지 손목 스트랩 & 매트; 토크 드라이버 M3 (0.7 N·m) / M4 (4.9 N·m)
 - **토크 / 풀림방지:**
   - Compact QDC Shroud (M3×10, Hex 2.5): `M3` × 36 → **`0.70 N·m`** (EPDM O-ring preload)
@@ -640,7 +664,7 @@ flowchart TD
 
 ### 6.2 나사 최소화(DFA) 및 체결 공구 통합 분석
 
-- **체결 부품 집계:** 고유 PN `78`종 / 총 `1,174` pcs (규격별: `M2.5=4`, `M3=352`, `M4=392`, `M5=36`, `M6=240`)
+- **체결 부품 집계:** 고유 PN `82`종 / 총 `1,154` pcs (규격별: `M2.5=4`, `M3=336`, `M4=392`, `M5=36`, `M6=240`)
 - **필요 육각렌치(공구) 수:** **`5`종** (`M2.5, M3, M4, M5, M6`) — 목표 `≤ 4`종 REVIEW ⚠️
 - **최소화 원칙:** ① 모터↔프레임 결합부에 `2× ISO 2338` 다웰핀 + `H7/g6` 스파이곳을 적용해 전단력을 핀이 부담하도록 하여 볼트 수 절감(단, 인체 하중 조인트는 단일고장점 방지를 위해 대칭 `6×` 이상 유지) · ② 환자 길이 조절부는 나사 대신 디텐트 핀/캠 레버/트윈탭 버클/캠-래칫 적용 · ③ 커버류는 텅앤그루브 리브+EPDM O-링으로 나사 수 최소화.
 
@@ -655,7 +679,7 @@ flowchart TD
 | `QC-05` | 엔코더 영점 & FOC | 오차 `< 0.10°`, 코깅/이음 이상 없음 | `______ deg` | ☐ |
 | `QC-06` | E-Stop / 전자브레이크 | 차단 `< 50 ms`, 복귀 시 안전 림프 모드 | `______ ms` | ☐ |
 | `QC-07` | 30분 열부하 시험 | 환자 접촉 하우징 표면 `< 45 °C` | `______ °C` | ☐ |
-| `QC-08` | 최종 질량 & 위생 | 목표 `37.77 kg (7 modules)`, ISO 10993 패드 | `______ g/kg` | ☐ |
+| `QC-08` | 최종 질량 & 위생 | 목표 `36.83 kg (7 modules)`, ISO 10993 패드 | `______ g/kg` | ☐ |
 
 ## 8. 참고 문헌
 - ISO 13485:2016 — Medical devices Quality Management Systems (Work Instructions & DHR)

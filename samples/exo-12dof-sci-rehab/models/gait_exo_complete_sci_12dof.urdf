@@ -16,21 +16,21 @@
   </joint>
   <link name="left_hip_roll_link"><inertial><origin xyz="0 0 0"/><mass value="0.35"/>
     <inertia ixx="0.000210" ixy="0" ixz="0" iyy="0.000210" iyz="0" izz="0.000210"/></inertial></link>
-  <joint name="left_hip_yaw" type="revolute">
-    <parent link="left_hip_roll_link"/><child link="left_hip_yaw_link"/>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
-    <axis xyz="0 0 1"/>
-    <limit lower="-0.35" upper="0.35" effort="25.0" velocity="4.0"/>
-    <dynamics damping="1.2" friction="0.08"/>
-  </joint>
-  <link name="left_hip_yaw_link"><inertial><origin xyz="0 0 0"/><mass value="0.35"/>
-    <inertia ixx="0.000210" ixy="0" ixz="0" iyy="0.000210" iyz="0" izz="0.000210"/></inertial></link>
   <joint name="left_hip_pitch" type="revolute">
-    <parent link="left_hip_yaw_link"/><child link="left_thigh"/>
+    <parent link="left_hip_roll_link"/><child link="left_hip_pitch_link"/>
     <origin xyz="0 0.0000 0" rpy="0 0 0"/>
     <axis xyz="0 -1 0"/>
     <limit lower="-0.45" upper="1.2" effort="70.0" velocity="6.0"/>
     <dynamics damping="1.2" friction="0.1"/>
+  </joint>
+  <link name="left_hip_pitch_link"><inertial><origin xyz="0 0 0"/><mass value="0.35"/>
+    <inertia ixx="0.000210" ixy="0" ixz="0" iyy="0.000210" iyz="0" izz="0.000210"/></inertial></link>
+  <joint name="left_hip_yaw" type="revolute">
+    <parent link="left_hip_pitch_link"/><child link="left_thigh"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.35" upper="0.35" effort="25.0" velocity="4.0"/>
+    <dynamics damping="1.2" friction="0.08"/>
   </joint>
   <link name="left_thigh">
     <inertial><origin xyz="0 0 -0.2200" rpy="0 0 0"/><mass value="3.200"/>
@@ -51,20 +51,20 @@
     <visual><origin xyz="0 0 -0.2200"/><geometry><cylinder radius="0.022" length="0.4400"/></geometry></visual>
     <collision><origin xyz="0 0 -0.2200"/><geometry><cylinder radius="0.022" length="0.4400"/></geometry></collision>
   </link>
-  <joint name="left_ankle_roll" type="revolute">
-    <parent link="left_shank"/><child link="left_ankle_roll_link"/>
-    <origin xyz="0 0 -0.4400" rpy="0 0 0"/>
-    <axis xyz="1 0 0"/>
-    <limit lower="-0.25" upper="0.25" effort="35.0" velocity="4.0"/>
-    <dynamics damping="1.0" friction="0.08"/>
-  </joint>
-  <link name="left_ankle_roll_link"><inertial><origin xyz="0 0 0"/><mass value="0.35"/>
-    <inertia ixx="0.000210" ixy="0" ixz="0" iyy="0.000210" iyz="0" izz="0.000210"/></inertial></link>
   <joint name="left_ankle_pitch" type="revolute">
-    <parent link="left_ankle_roll_link"/><child link="left_foot"/>
-    <origin xyz="0 0 0.0000" rpy="0 0 0"/>
+    <parent link="left_shank"/><child link="left_ankle_pitch_link"/>
+    <origin xyz="0 0 -0.4400" rpy="0 0 0"/>
     <axis xyz="0 -1 0"/>
     <limit lower="-0.5" upper="0.4" effort="60.0" velocity="6.0"/>
+    <dynamics damping="1.0" friction="0.08"/>
+  </joint>
+  <link name="left_ankle_pitch_link"><inertial><origin xyz="0 0 0"/><mass value="0.35"/>
+    <inertia ixx="0.000210" ixy="0" ixz="0" iyy="0.000210" iyz="0" izz="0.000210"/></inertial></link>
+  <joint name="left_ankle_roll" type="revolute">
+    <parent link="left_ankle_pitch_link"/><child link="left_foot"/>
+    <origin xyz="0 0 0.0000" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.25" upper="0.25" effort="35.0" velocity="4.0"/>
     <dynamics damping="1.0" friction="0.08"/>
   </joint>
   <link name="left_foot">
@@ -82,21 +82,21 @@
   </joint>
   <link name="right_hip_roll_link"><inertial><origin xyz="0 0 0"/><mass value="0.35"/>
     <inertia ixx="0.000210" ixy="0" ixz="0" iyy="0.000210" iyz="0" izz="0.000210"/></inertial></link>
-  <joint name="right_hip_yaw" type="revolute">
-    <parent link="right_hip_roll_link"/><child link="right_hip_yaw_link"/>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
-    <axis xyz="0 0 1"/>
-    <limit lower="-0.35" upper="0.35" effort="25.0" velocity="4.0"/>
-    <dynamics damping="1.2" friction="0.08"/>
-  </joint>
-  <link name="right_hip_yaw_link"><inertial><origin xyz="0 0 0"/><mass value="0.35"/>
-    <inertia ixx="0.000210" ixy="0" ixz="0" iyy="0.000210" iyz="0" izz="0.000210"/></inertial></link>
   <joint name="right_hip_pitch" type="revolute">
-    <parent link="right_hip_yaw_link"/><child link="right_thigh"/>
+    <parent link="right_hip_roll_link"/><child link="right_hip_pitch_link"/>
     <origin xyz="0 0.0000 0" rpy="0 0 0"/>
     <axis xyz="0 -1 0"/>
     <limit lower="-0.45" upper="1.2" effort="70.0" velocity="6.0"/>
     <dynamics damping="1.2" friction="0.1"/>
+  </joint>
+  <link name="right_hip_pitch_link"><inertial><origin xyz="0 0 0"/><mass value="0.35"/>
+    <inertia ixx="0.000210" ixy="0" ixz="0" iyy="0.000210" iyz="0" izz="0.000210"/></inertial></link>
+  <joint name="right_hip_yaw" type="revolute">
+    <parent link="right_hip_pitch_link"/><child link="right_thigh"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.35" upper="0.35" effort="25.0" velocity="4.0"/>
+    <dynamics damping="1.2" friction="0.08"/>
   </joint>
   <link name="right_thigh">
     <inertial><origin xyz="0 0 -0.2200" rpy="0 0 0"/><mass value="3.200"/>
@@ -117,20 +117,20 @@
     <visual><origin xyz="0 0 -0.2200"/><geometry><cylinder radius="0.022" length="0.4400"/></geometry></visual>
     <collision><origin xyz="0 0 -0.2200"/><geometry><cylinder radius="0.022" length="0.4400"/></geometry></collision>
   </link>
-  <joint name="right_ankle_roll" type="revolute">
-    <parent link="right_shank"/><child link="right_ankle_roll_link"/>
-    <origin xyz="0 0 -0.4400" rpy="0 0 0"/>
-    <axis xyz="1 0 0"/>
-    <limit lower="-0.25" upper="0.25" effort="35.0" velocity="4.0"/>
-    <dynamics damping="1.0" friction="0.08"/>
-  </joint>
-  <link name="right_ankle_roll_link"><inertial><origin xyz="0 0 0"/><mass value="0.35"/>
-    <inertia ixx="0.000210" ixy="0" ixz="0" iyy="0.000210" iyz="0" izz="0.000210"/></inertial></link>
   <joint name="right_ankle_pitch" type="revolute">
-    <parent link="right_ankle_roll_link"/><child link="right_foot"/>
-    <origin xyz="0 0 0.0000" rpy="0 0 0"/>
+    <parent link="right_shank"/><child link="right_ankle_pitch_link"/>
+    <origin xyz="0 0 -0.4400" rpy="0 0 0"/>
     <axis xyz="0 -1 0"/>
     <limit lower="-0.5" upper="0.4" effort="60.0" velocity="6.0"/>
+    <dynamics damping="1.0" friction="0.08"/>
+  </joint>
+  <link name="right_ankle_pitch_link"><inertial><origin xyz="0 0 0"/><mass value="0.35"/>
+    <inertia ixx="0.000210" ixy="0" ixz="0" iyy="0.000210" iyz="0" izz="0.000210"/></inertial></link>
+  <joint name="right_ankle_roll" type="revolute">
+    <parent link="right_ankle_pitch_link"/><child link="right_foot"/>
+    <origin xyz="0 0 0.0000" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.25" upper="0.25" effort="35.0" velocity="4.0"/>
     <dynamics damping="1.0" friction="0.08"/>
   </joint>
   <link name="right_foot">

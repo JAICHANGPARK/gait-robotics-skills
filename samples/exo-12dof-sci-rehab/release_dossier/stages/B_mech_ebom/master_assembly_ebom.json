@@ -6,13 +6,13 @@
     195.0
   ],
   "reference_height_cm": 175.0,
-  "reference_body_mass_kg": 85.0,
+  "reference_body_mass_kg": 95.0,
   "summary": {
-    "major_modules": 7,
-    "unique_part_numbers": 191,
-    "total_physical_part_instances": 2188,
-    "total_iso_fastener_and_hardware_instances": 1174,
-    "total_assembly_mass_kg": 37.77,
+    "major_modules": 8,
+    "unique_part_numbers": 203,
+    "total_physical_part_instances": 2164,
+    "total_iso_fastener_and_hardware_instances": 1154,
+    "total_assembly_mass_kg": 36.83,
     "rom_hard_stop_pins": 24,
     "raw_cfrp_al_galvanic_delta_v_sce": 1.0,
     "mitigated_cfrp_al_galvanic_risk": "ISOLATED_WITH_G10_GFRP_BARRIER"
@@ -30,8 +30,13 @@
     },
     "ASM-200B": {
       "unique_lines": 25,
-      "total_parts": 336,
-      "mass_kg": 7.244
+      "total_parts": 254,
+      "mass_kg": 5.215
+    },
+    "ASM-200C": {
+      "unique_lines": 12,
+      "total_parts": 58,
+      "mass_kg": 1.095
     },
     "ASM-300": {
       "unique_lines": 23,
@@ -56,39 +61,39 @@
   },
   "category_totals": {
     "cnc_structural": {
-      "unique_lines": 25,
+      "unique_lines": 27,
       "total_parts": 81,
-      "mass_kg": 10.615
+      "mass_kg": 10.331
     },
     "powertrain_bearing": {
-      "unique_lines": 16,
+      "unique_lines": 18,
       "total_parts": 342,
-      "mass_kg": 10.333
+      "mass_kg": 9.923
     },
     "safety_compliance": {
-      "unique_lines": 13,
+      "unique_lines": 14,
       "total_parts": 53,
-      "mass_kg": 0.943
+      "mass_kg": 0.94
     },
     "molded_shell": {
-      "unique_lines": 13,
+      "unique_lines": 14,
       "total_parts": 79,
-      "mass_kg": 2.023
+      "mass_kg": 1.997
     },
     "seal_elastomer": {
       "unique_lines": 15,
-      "total_parts": 80,
-      "mass_kg": 0.925
+      "total_parts": 76,
+      "mass_kg": 0.919
     },
     "electronics_em": {
-      "unique_lines": 24,
+      "unique_lines": 26,
       "total_parts": 359,
-      "mass_kg": 9.483
+      "mass_kg": 9.297
     },
     "iso_fastener": {
-      "unique_lines": 78,
-      "total_parts": 1174,
-      "mass_kg": 2.031
+      "unique_lines": 82,
+      "total_parts": 1154,
+      "mass_kg": 2.012
     },
     "composite_link": {
       "unique_lines": 7,
@@ -549,8 +554,8 @@
     },
     {
       "interface_id": "MAT-06",
-      "module_a": "ASM-200B (Ankle Inv/Ev Output, Tap)",
-      "module_b": "ASM-500 (Foot Stirrup, Clear)",
+      "module_a": "ASM-200C (Subtalar Ø68 Inv/Ev Output, Tap)",
+      "module_b": "ASM-500 (FT-501 Rear Boss, Clear)",
       "bolt_circle_pcd_mm": 42.0,
       "bolt_size": "M4",
       "bolt_count": 6,
@@ -564,7 +569,7 @@
     {
       "interface_id": "MAT-07",
       "module_a": "ASM-200A (Hip Abd Output, Tap)",
-      "module_b": "GMB-271 (90° L-Bracket, Clear)",
+      "module_b": "GMB-271 (Curved C-Yoke → Hip Flex, Clear)",
       "bolt_circle_pcd_mm": 52.0,
       "bolt_size": "M6",
       "bolt_count": 6,
@@ -577,8 +582,8 @@
     },
     {
       "interface_id": "MAT-08",
-      "module_a": "ASM-200B (Hip Yaw, Tap)",
-      "module_b": "GMB-272 (90° L-Bracket, Clear)",
+      "module_a": "ASM-200B (Inline Hip Yaw, Tap)",
+      "module_b": "GMB-272 (Thigh Coupling Flange, Clear)",
       "bolt_circle_pcd_mm": 68.0,
       "bolt_size": "M6",
       "bolt_count": 6,
@@ -592,7 +597,7 @@
     {
       "interface_id": "MAT-09",
       "module_a": "ASM-200B (Ankle DF Output, Tap)",
-      "module_b": "GMB-273 (90° Gimbal, Clear)",
+      "module_b": "GMB-273 (Compact Ti Cardan → ASM-200C, Clear)",
       "bolt_circle_pcd_mm": 42.0,
       "bolt_size": "M4",
       "bolt_count": 6,
@@ -1969,13 +1974,13 @@
       "category": "cnc_structural",
       "material_or_std": "Al 7075-T651",
       "qty_per_module": 1,
-      "module_qty": 6,
+      "module_qty": 4,
       "unit_mass_g": 238.0,
       "process": "5-Axis CNC",
       "supplier_ref": "Custom",
-      "notes": "Sized for RB6013 coronal load",
-      "total_qty": 6,
-      "total_mass_g": 1428.0
+      "notes": "Sized for RB6013 coronal load (Hip Yaw x2 + Ankle DF x2)",
+      "total_qty": 4,
+      "total_mass_g": 952.0
     },
     {
       "part_no": "QDC-252",
@@ -1985,13 +1990,13 @@
       "category": "cnc_structural",
       "material_or_std": "Al 7075-T651",
       "qty_per_module": 1,
-      "module_qty": 6,
+      "module_qty": 4,
       "unit_mass_g": 58.0,
       "process": "5-Axis CNC",
       "supplier_ref": "Custom",
-      "notes": "Mates stirrup / hip yaw",
-      "total_qty": 6,
-      "total_mass_g": 348.0
+      "notes": "Mates inline thigh / Ti Cardan ankle",
+      "total_qty": 4,
+      "total_mass_g": 232.0
     },
     {
       "part_no": "QDC-253",
@@ -2001,13 +2006,13 @@
       "category": "powertrain_bearing",
       "material_or_std": "SUJ2 Steel",
       "qty_per_module": 1,
-      "module_qty": 6,
+      "module_qty": 4,
       "unit_mass_g": 300.0,
       "process": "COTS",
       "supplier_ref": "THK / IKO",
       "notes": "C0=24.3 kN · 212.5 Nm collapse SF=2.98",
-      "total_qty": 6,
-      "total_mass_g": 1800.0
+      "total_qty": 4,
+      "total_mass_g": 1200.0
     },
     {
       "part_no": "QDC-254",
@@ -2017,13 +2022,13 @@
       "category": "powertrain_bearing",
       "material_or_std": "20MnCr5 / 42CrMo4",
       "qty_per_module": 1,
-      "module_qty": 6,
+      "module_qty": 4,
       "unit_mass_g": 118.0,
       "process": "CNC Hob + Grind",
       "supplier_ref": "Custom",
       "notes": "Matched QDD backdrivability",
-      "total_qty": 6,
-      "total_mass_g": 708.0
+      "total_qty": 4,
+      "total_mass_g": 472.0
     },
     {
       "part_no": "QDC-255",
@@ -2033,13 +2038,13 @@
       "category": "electronics_em",
       "material_or_std": "Si-Steel + Cu + N52SH",
       "qty_per_module": 1,
-      "module_qty": 6,
+      "module_qty": 4,
       "unit_mass_g": 195.0,
       "process": "Assembly",
       "supplier_ref": "Custom",
       "notes": "12-slot concentrated",
-      "total_qty": 6,
-      "total_mass_g": 1170.0
+      "total_qty": 4,
+      "total_mass_g": 780.0
     },
     {
       "part_no": "QDC-256",
@@ -2049,13 +2054,13 @@
       "category": "electronics_em",
       "material_or_std": "6L FR-4 TG170 ENIG",
       "qty_per_module": 1,
-      "module_qty": 6,
+      "module_qty": 4,
       "unit_mass_g": 32.0,
       "process": "SMT",
       "supplier_ref": "Custom EDA",
       "notes": "56 PDN caps, TC2030, IMU",
-      "total_qty": 6,
-      "total_mass_g": 192.0
+      "total_qty": 4,
+      "total_mass_g": 128.0
     },
     {
       "part_no": "QDC-257",
@@ -2065,13 +2070,13 @@
       "category": "molded_shell",
       "material_or_std": "UL 94 V-0 PC/ABS + EPDM",
       "qty_per_module": 1,
-      "module_qty": 6,
+      "module_qty": 4,
       "unit_mass_g": 34.0,
       "process": "Injection Mold",
       "supplier_ref": "Custom",
       "notes": "IP54 splash sealed",
-      "total_qty": 6,
-      "total_mass_g": 204.0
+      "total_qty": 4,
+      "total_mass_g": 136.0
     },
     {
       "part_no": "QDC-258",
@@ -2081,19 +2086,19 @@
       "category": "safety_compliance",
       "material_or_std": "Ti-6Al-4V Grade 5",
       "qty_per_module": 2,
-      "module_qty": 6,
+      "module_qty": 4,
       "unit_mass_g": 2.0,
       "process": "CNC Turn",
       "supplier_ref": "Custom",
       "notes": "IEC 80601-2-78 end-stop",
-      "total_qty": 12,
-      "total_mass_g": 24.0
+      "total_qty": 8,
+      "total_mass_g": 16.0
     },
     {
       "part_no": "GMB-271",
       "module_id": "ASM-200B",
       "sub_assembly": "12-DOF Gimbal",
-      "name": "Hip Abd→Yaw 90° Gimbal L-Bracket (L/R)",
+      "name": "Curved Hip Abd→Flex C-Yoke (L/R)",
       "category": "cnc_structural",
       "material_or_std": "Al 7075-T651 Hard Anod.",
       "qty_per_module": 1,
@@ -2101,7 +2106,7 @@
       "unit_mass_g": 168.0,
       "process": "5-Axis CNC",
       "supplier_ref": "Custom",
-      "notes": "Links ASM-200A Hip Abd to Hip Yaw (MAT-07)",
+      "notes": "Links ASM-200A Hip Abd to Hip Flex concentrically (MAT-07)",
       "total_qty": 2,
       "total_mass_g": 336.0
     },
@@ -2109,7 +2114,7 @@
       "part_no": "GMB-272",
       "module_id": "ASM-200B",
       "sub_assembly": "12-DOF Gimbal",
-      "name": "Hip Yaw→Flex 90° Gimbal L-Bracket (L/R)",
+      "name": "Inline Hip Yaw Thigh Coupling Flange (L/R)",
       "category": "cnc_structural",
       "material_or_std": "Al 7075-T651 Hard Anod.",
       "qty_per_module": 1,
@@ -2117,7 +2122,7 @@
       "unit_mass_g": 152.0,
       "process": "5-Axis CNC",
       "supplier_ref": "Custom",
-      "notes": "Links ASM-200B Hip Yaw to ASM-200A Hip Flex (MAT-08)",
+      "notes": "Links inline ASM-200B Hip Yaw to ASM-300 lower spar (MAT-08)",
       "total_qty": 2,
       "total_mass_g": 304.0
     },
@@ -2125,7 +2130,7 @@
       "part_no": "GMB-273",
       "module_id": "ASM-200B",
       "sub_assembly": "12-DOF Gimbal",
-      "name": "Ankle DF→Inv/Ev 90° Gimbal Bracket (L/R)",
+      "name": "Compact Ankle DF→Inv/Ev Cardan L-Arm (L/R)",
       "category": "cnc_structural",
       "material_or_std": "Ti-6Al-4V Grade 5",
       "qty_per_module": 1,
@@ -2133,7 +2138,7 @@
       "unit_mass_g": 136.0,
       "process": "5-Axis CNC",
       "supplier_ref": "Custom",
-      "notes": "Links ASM-200B Ankle DF to Inv/Ev (MAT-09)",
+      "notes": "56 mm heel hug; links ASM-200B Ankle DF to ASM-200C Inv/Ev (MAT-09)",
       "total_qty": 2,
       "total_mass_g": 272.0
     },
@@ -2145,13 +2150,13 @@
       "category": "iso_fastener",
       "material_or_std": "ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake)",
       "qty_per_module": 6,
-      "module_qty": 6,
+      "module_qty": 4,
       "unit_mass_g": 2.3,
       "process": "Cold Forged",
       "supplier_ref": "McMaster",
       "notes": "Output PCD 42 (8+1.8+6.2 mm, 4.90 Nm)",
-      "total_qty": 36,
-      "total_mass_g": 82.8
+      "total_qty": 24,
+      "total_mass_g": 55.2
     },
     {
       "part_no": "FST-C02",
@@ -2161,13 +2166,13 @@
       "category": "iso_fastener",
       "material_or_std": "100Cr6 Hardened",
       "qty_per_module": 2,
-      "module_qty": 6,
+      "module_qty": 4,
       "unit_mass_g": 0.44,
       "process": "Ground",
       "supplier_ref": "MISUMI",
       "notes": "Zero backlash shear pin",
-      "total_qty": 12,
-      "total_mass_g": 5.28
+      "total_qty": 8,
+      "total_mass_g": 3.52
     },
     {
       "part_no": "FST-C03",
@@ -2177,13 +2182,13 @@
       "category": "iso_fastener",
       "material_or_std": "ISO 4762 A4-80 SS",
       "qty_per_module": 6,
-      "module_qty": 6,
+      "module_qty": 4,
       "unit_mass_g": 0.72,
       "process": "Cold Forged",
       "supplier_ref": "McMaster",
       "notes": "Hex 2.5 standardized shroud retention",
-      "total_qty": 36,
-      "total_mass_g": 25.92
+      "total_qty": 24,
+      "total_mass_g": 17.28
     },
     {
       "part_no": "FST-C04",
@@ -2193,13 +2198,13 @@
       "category": "iso_fastener",
       "material_or_std": "DIN 25201",
       "qty_per_module": 6,
-      "module_qty": 6,
+      "module_qty": 4,
       "unit_mass_g": 0.62,
       "process": "Stamped",
       "supplier_ref": "Nord-Lock",
       "notes": "Dry Nord-Lock X4 lock (MAT-05/06/09)",
-      "total_qty": 36,
-      "total_mass_g": 22.32
+      "total_qty": 24,
+      "total_mass_g": 14.88
     },
     {
       "part_no": "FST-G01",
@@ -2213,7 +2218,7 @@
       "unit_mass_g": 7.1,
       "process": "Cold Forged",
       "supplier_ref": "McMaster",
-      "notes": "MAT-07/08 hip gimbal 90° bracket (16.60 Nm)",
+      "notes": "MAT-07/08 hip gimbal/yaw flange (16.60 Nm)",
       "total_qty": 24,
       "total_mass_g": 170.4
     },
@@ -2261,7 +2266,7 @@
       "unit_mass_g": 2.3,
       "process": "Cold Forged",
       "supplier_ref": "McMaster",
-      "notes": "MAT-09 Ti ankle gimbal (4.90 Nm)",
+      "notes": "MAT-09 Ti Cardan ankle arm (4.90 Nm)",
       "total_qty": 12,
       "total_mass_g": 27.6
     },
@@ -2296,6 +2301,198 @@
       "notes": "2× per ankle gimbal face",
       "total_qty": 4,
       "total_mass_g": 1.76
+    },
+    {
+      "part_no": "QDS-261",
+      "module_id": "ASM-200C",
+      "sub_assembly": "Housing",
+      "name": "Subtalar 16-Fin Compact Housing (Ø68/Ø20)",
+      "category": "cnc_structural",
+      "material_or_std": "Al 7075-T651",
+      "qty_per_module": 1,
+      "module_qty": 2,
+      "unit_mass_g": 118.0,
+      "process": "5-Axis CNC",
+      "supplier_ref": "Custom",
+      "notes": "Coaxial w/ footplate rear boss (35 Nm rated)",
+      "total_qty": 2,
+      "total_mass_g": 236.0
+    },
+    {
+      "part_no": "QDS-262",
+      "module_id": "ASM-200C",
+      "sub_assembly": "Housing",
+      "name": "Subtalar Output Flange (PCD 42)",
+      "category": "cnc_structural",
+      "material_or_std": "Al 7075-T651",
+      "qty_per_module": 1,
+      "module_qty": 2,
+      "unit_mass_g": 36.0,
+      "process": "5-Axis CNC",
+      "supplier_ref": "Custom",
+      "notes": "Direct coaxial mate to FT-501 boss (MAT-06)",
+      "total_qty": 2,
+      "total_mass_g": 72.0
+    },
+    {
+      "part_no": "QDS-263",
+      "module_id": "ASM-200C",
+      "sub_assembly": "Bearing",
+      "name": "Crossed Roller Bearing RB4010 (ID40/OD65/W10)",
+      "category": "powertrain_bearing",
+      "material_or_std": "SUJ2 Steel",
+      "qty_per_module": 1,
+      "module_qty": 2,
+      "unit_mass_g": 145.0,
+      "process": "COTS",
+      "supplier_ref": "THK / IKO",
+      "notes": "C0=11.4 kN · coaxial subtalar Inv/Ev",
+      "total_qty": 2,
+      "total_mass_g": 290.0
+    },
+    {
+      "part_no": "QDS-264",
+      "module_id": "ASM-200C",
+      "sub_assembly": "Gear Train",
+      "name": "Subtalar 8:1 Planetary Sub-Kit",
+      "category": "powertrain_bearing",
+      "material_or_std": "20MnCr5 / 42CrMo4",
+      "qty_per_module": 1,
+      "module_qty": 2,
+      "unit_mass_g": 68.0,
+      "process": "CNC Hob + Grind",
+      "supplier_ref": "Custom",
+      "notes": "35 Nm Inv/Ev backdrivable",
+      "total_qty": 2,
+      "total_mass_g": 136.0
+    },
+    {
+      "part_no": "QDS-265",
+      "module_id": "ASM-200C",
+      "sub_assembly": "EM Motor",
+      "name": "Subtalar Frameless Outrunner Pair",
+      "category": "electronics_em",
+      "material_or_std": "Si-Steel + Cu + N52SH",
+      "qty_per_module": 1,
+      "module_qty": 2,
+      "unit_mass_g": 112.0,
+      "process": "Assembly",
+      "supplier_ref": "Custom",
+      "notes": "12-slot concentrated compact",
+      "total_qty": 2,
+      "total_mass_g": 224.0
+    },
+    {
+      "part_no": "QDS-266",
+      "module_id": "ASM-200C",
+      "sub_assembly": "Driver & Cover",
+      "name": "Compact Subtalar FOC PCB",
+      "category": "electronics_em",
+      "material_or_std": "6L FR-4 TG170 ENIG",
+      "qty_per_module": 1,
+      "module_qty": 2,
+      "unit_mass_g": 22.0,
+      "process": "SMT",
+      "supplier_ref": "Custom EDA",
+      "notes": "Integrated encoder + CAN-FD",
+      "total_qty": 2,
+      "total_mass_g": 44.0
+    },
+    {
+      "part_no": "QDS-267",
+      "module_id": "ASM-200C",
+      "sub_assembly": "Driver & Cover",
+      "name": "Subtalar PC/ABS Shroud + O-Ring",
+      "category": "molded_shell",
+      "material_or_std": "UL 94 V-0 PC/ABS + EPDM",
+      "qty_per_module": 1,
+      "module_qty": 2,
+      "unit_mass_g": 21.0,
+      "process": "Injection Mold",
+      "supplier_ref": "Custom",
+      "notes": "IP54 heel splash sealed",
+      "total_qty": 2,
+      "total_mass_g": 42.0
+    },
+    {
+      "part_no": "QDS-268",
+      "module_id": "ASM-200C",
+      "sub_assembly": "Safety",
+      "name": "Subtalar ROM Hard-Stop Pin Ø4×8",
+      "category": "safety_compliance",
+      "material_or_std": "Ti-6Al-4V Grade 5",
+      "qty_per_module": 2,
+      "module_qty": 2,
+      "unit_mass_g": 1.2,
+      "process": "CNC Turn",
+      "supplier_ref": "Custom",
+      "notes": "±14.3° mechanical Inv/Ev stop",
+      "total_qty": 4,
+      "total_mass_g": 4.8
+    },
+    {
+      "part_no": "FST-U01",
+      "module_id": "ASM-200C",
+      "sub_assembly": "Fasteners",
+      "name": "ISO 4762 M4×16 Gr 12.9 Geomet SHCS (Subtalar PCD 42)",
+      "category": "iso_fastener",
+      "material_or_std": "ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake)",
+      "qty_per_module": 6,
+      "module_qty": 2,
+      "unit_mass_g": 2.3,
+      "process": "Cold Forged",
+      "supplier_ref": "McMaster",
+      "notes": "Output PCD 42 (MAT-06, 4.90 Nm)",
+      "total_qty": 12,
+      "total_mass_g": 27.6
+    },
+    {
+      "part_no": "FST-U02",
+      "module_id": "ASM-200C",
+      "sub_assembly": "Fasteners",
+      "name": "ISO 2338 Dowel Pin Ø3×8 (Subtalar Locate)",
+      "category": "iso_fastener",
+      "material_or_std": "100Cr6 Hardened",
+      "qty_per_module": 2,
+      "module_qty": 2,
+      "unit_mass_g": 0.44,
+      "process": "Ground",
+      "supplier_ref": "MISUMI",
+      "notes": "Zero backlash subtalar shear pin",
+      "total_qty": 4,
+      "total_mass_g": 1.76
+    },
+    {
+      "part_no": "FST-U03",
+      "module_id": "ASM-200C",
+      "sub_assembly": "Fasteners",
+      "name": "ISO 4762 M3×10 A4-80 SHCS (Subtalar Cover)",
+      "category": "iso_fastener",
+      "material_or_std": "ISO 4762 A4-80 SS",
+      "qty_per_module": 6,
+      "module_qty": 2,
+      "unit_mass_g": 0.72,
+      "process": "Cold Forged",
+      "supplier_ref": "McMaster",
+      "notes": "Hex 2.5 shroud retention",
+      "total_qty": 12,
+      "total_mass_g": 8.64
+    },
+    {
+      "part_no": "FST-U04",
+      "module_id": "ASM-200C",
+      "sub_assembly": "Fasteners",
+      "name": "Nord-Lock X4 Wedge Washer Pair (M4 Subtalar)",
+      "category": "iso_fastener",
+      "material_or_std": "DIN 25201",
+      "qty_per_module": 6,
+      "module_qty": 2,
+      "unit_mass_g": 0.62,
+      "process": "Stamped",
+      "supplier_ref": "Nord-Lock",
+      "notes": "Dry Nord-Lock X4 lock (MAT-06)",
+      "total_qty": 12,
+      "total_mass_g": 7.44
     },
     {
       "part_no": "THG-301",
@@ -3393,13 +3590,13 @@
       "category": "iso_fastener",
       "material_or_std": "Brass Nickel",
       "qty_per_module": 4,
-      "module_qty": 6,
+      "module_qty": 4,
       "unit_mass_g": 1.2,
       "process": "Turned",
       "supplier_ref": "Keystone",
       "notes": "Matches real JointRing-6L 4× M3 @ PCD 84",
-      "total_qty": 24,
-      "total_mass_g": 28.8
+      "total_qty": 16,
+      "total_mass_g": 19.2
     },
     {
       "part_no": "QDC-260",
@@ -3409,13 +3606,13 @@
       "category": "iso_fastener",
       "material_or_std": "A4 Stainless",
       "qty_per_module": 4,
-      "module_qty": 6,
+      "module_qty": 4,
       "unit_mass_g": 0.48,
       "process": "Cold Forged",
       "supplier_ref": "McMaster",
       "notes": "Secures compact Ø94 JointRing-6L PCB",
-      "total_qty": 24,
-      "total_mass_g": 11.52
+      "total_qty": 16,
+      "total_mass_g": 7.68
     },
     {
       "part_no": "QDC-261",
@@ -3425,13 +3622,13 @@
       "category": "iso_fastener",
       "material_or_std": "65Mn Spring Steel",
       "qty_per_module": 2,
-      "module_qty": 6,
+      "module_qty": 4,
       "unit_mass_g": 1.3,
       "process": "Stamped",
       "supplier_ref": "MISUMI",
       "notes": "Compact rotor lock",
-      "total_qty": 12,
-      "total_mass_g": 15.6
+      "total_qty": 8,
+      "total_mass_g": 10.4
     },
     {
       "part_no": "QDC-262",
@@ -3441,13 +3638,13 @@
       "category": "seal_elastomer",
       "material_or_std": "Silicone 50A",
       "qty_per_module": 2,
-      "module_qty": 6,
+      "module_qty": 4,
       "unit_mass_g": 1.4,
       "process": "Molded",
       "supplier_ref": "Heyco",
       "notes": "Wire chafe guard",
-      "total_qty": 12,
-      "total_mass_g": 16.8
+      "total_qty": 8,
+      "total_mass_g": 11.2
     },
     {
       "part_no": "PEL-121",

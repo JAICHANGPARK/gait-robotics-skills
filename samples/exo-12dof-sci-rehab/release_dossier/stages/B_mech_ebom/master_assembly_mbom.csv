@@ -83,27 +83,39 @@ FST-Q06W,ASM-200A,Fasteners,DIN 125 M3 Flat Washer A4-80 (Outer Shroud),iso_fast
 FST-Q07,ASM-200A,Fasteners,M3×5 Brass Standoff (JointRing PCD 84),iso_fastener,Brass Nickel,4,6,24,1.2,28.8,Turned,Keystone,Matches real JointRing-6L 4× M3 holes
 FST-Q08,ASM-200A,Fasteners,ISO 7380 M3×6 Button Head (PCB Mount),iso_fastener,A4 Stainless,4,6,24,0.48,11.52,Cold Forged,McMaster,Fastens Ø94 JointRing-6L to standoffs
 FST-Q09,ASM-200A,Fasteners,ISO 4762 M4×14 Gr 12.9 Geomet (Rear Brake Mount),iso_fastener,ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake),4,6,24,2.1,50.4,Cold Forged,McMaster,Secures brake stator
-QDC-251,ASM-200B,Housing,Compact Finned Housing (Ø96/Ø26),cnc_structural,Al 7075-T651,1,6,6,238.0,1428.0,5-Axis CNC,Custom,Sized for RB6013 coronal load
-QDC-252,ASM-200B,Housing,Compact Output Flange (PCD 42),cnc_structural,Al 7075-T651,1,6,6,58.0,348.0,5-Axis CNC,Custom,Mates stirrup / hip yaw
-QDC-253,ASM-200B,Bearing,Crossed Roller Bearing RB6013 (ID60/OD90/W13),powertrain_bearing,SUJ2 Steel,1,6,6,300.0,1800.0,COTS,THK / IKO,C0=24.3 kN · 212.5 Nm collapse SF=2.98
-QDC-254,ASM-200B,Gear Train,Compact 2-Stage 8:1 Planetary Sub-Kit,powertrain_bearing,20MnCr5 / 42CrMo4,1,6,6,118.0,708.0,CNC Hob + Grind,Custom,Matched QDD backdrivability
-QDC-255,ASM-200B,EM Motor,Frameless Outrunner Stator+Rotor Pair,electronics_em,Si-Steel + Cu + N52SH,1,6,6,195.0,1170.0,Assembly,Custom,12-slot concentrated
-QDC-256,ASM-200B,Driver & Cover,JointRing-6L Compact FOC PCB,electronics_em,6L FR-4 TG170 ENIG,1,6,6,32.0,192.0,SMT,Custom EDA,"56 PDN caps, TC2030, IMU"
-QDC-257,ASM-200B,Driver & Cover,Slim Compact PC/ABS Shroud + O-Ring,molded_shell,UL 94 V-0 PC/ABS + EPDM,1,6,6,34.0,204.0,Injection Mold,Custom,IP54 splash sealed
-QDC-258,ASM-200B,Safety,Compact ROM Hard-Stop Pin Ø5×10,safety_compliance,Ti-6Al-4V Grade 5,2,6,12,2.0,24.0,CNC Turn,Custom,IEC 80601-2-78 end-stop
-GMB-271,ASM-200B,12-DOF Gimbal,Hip Abd→Yaw 90° Gimbal L-Bracket (L/R),cnc_structural,Al 7075-T651 Hard Anod.,1,2,2,168.0,336.0,5-Axis CNC,Custom,Links ASM-200A Hip Abd to Hip Yaw (MAT-07)
-GMB-272,ASM-200B,12-DOF Gimbal,Hip Yaw→Flex 90° Gimbal L-Bracket (L/R),cnc_structural,Al 7075-T651 Hard Anod.,1,2,2,152.0,304.0,5-Axis CNC,Custom,Links ASM-200B Hip Yaw to ASM-200A Hip Flex (MAT-08)
-GMB-273,ASM-200B,12-DOF Gimbal,Ankle DF→Inv/Ev 90° Gimbal Bracket (L/R),cnc_structural,Ti-6Al-4V Grade 5,1,2,2,136.0,272.0,5-Axis CNC,Custom,Links ASM-200B Ankle DF to Inv/Ev (MAT-09)
-FST-C01,ASM-200B,Fasteners,ISO 4762 M4×16 Gr 12.9 Geomet SHCS (Flange PCD 42),iso_fastener,ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake),6,6,36,2.3,82.8,Cold Forged,McMaster,"Output PCD 42 (8+1.8+6.2 mm, 4.90 Nm)"
-FST-C02,ASM-200B,Fasteners,ISO 2338 Dowel Pin Ø3×8 (Locate),iso_fastener,100Cr6 Hardened,2,6,12,0.44,5.28,Ground,MISUMI,Zero backlash shear pin
-FST-C03,ASM-200B,Fasteners,ISO 4762 M3×10 A4-80 SHCS (Cover),iso_fastener,ISO 4762 A4-80 SS,6,6,36,0.72,25.92,Cold Forged,McMaster,Hex 2.5 standardized shroud retention
-FST-C04,ASM-200B,Fasteners,Nord-Lock X4 Wedge Washer Pair (M4),iso_fastener,DIN 25201,6,6,36,0.62,22.32,Stamped,Nord-Lock,Dry Nord-Lock X4 lock (MAT-05/06/09)
-FST-G01,ASM-200B,12-DOF Gimbal Fasteners,ISO 4762 M6×25 Gr 12.9 Geomet SHCS (GMB-271/272),iso_fastener,ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake),6,4,24,7.1,170.4,Cold Forged,McMaster,MAT-07/08 hip gimbal 90° bracket (16.60 Nm)
+QDC-251,ASM-200B,Housing,Compact Finned Housing (Ø96/Ø26),cnc_structural,Al 7075-T651,1,4,4,238.0,952.0,5-Axis CNC,Custom,Sized for RB6013 coronal load (Hip Yaw x2 + Ankle DF x2)
+QDC-252,ASM-200B,Housing,Compact Output Flange (PCD 42),cnc_structural,Al 7075-T651,1,4,4,58.0,232.0,5-Axis CNC,Custom,Mates inline thigh / Ti Cardan ankle
+QDC-253,ASM-200B,Bearing,Crossed Roller Bearing RB6013 (ID60/OD90/W13),powertrain_bearing,SUJ2 Steel,1,4,4,300.0,1200.0,COTS,THK / IKO,C0=24.3 kN · 212.5 Nm collapse SF=2.98
+QDC-254,ASM-200B,Gear Train,Compact 2-Stage 8:1 Planetary Sub-Kit,powertrain_bearing,20MnCr5 / 42CrMo4,1,4,4,118.0,472.0,CNC Hob + Grind,Custom,Matched QDD backdrivability
+QDC-255,ASM-200B,EM Motor,Frameless Outrunner Stator+Rotor Pair,electronics_em,Si-Steel + Cu + N52SH,1,4,4,195.0,780.0,Assembly,Custom,12-slot concentrated
+QDC-256,ASM-200B,Driver & Cover,JointRing-6L Compact FOC PCB,electronics_em,6L FR-4 TG170 ENIG,1,4,4,32.0,128.0,SMT,Custom EDA,"56 PDN caps, TC2030, IMU"
+QDC-257,ASM-200B,Driver & Cover,Slim Compact PC/ABS Shroud + O-Ring,molded_shell,UL 94 V-0 PC/ABS + EPDM,1,4,4,34.0,136.0,Injection Mold,Custom,IP54 splash sealed
+QDC-258,ASM-200B,Safety,Compact ROM Hard-Stop Pin Ø5×10,safety_compliance,Ti-6Al-4V Grade 5,2,4,8,2.0,16.0,CNC Turn,Custom,IEC 80601-2-78 end-stop
+GMB-271,ASM-200B,12-DOF Gimbal,Curved Hip Abd→Flex C-Yoke (L/R),cnc_structural,Al 7075-T651 Hard Anod.,1,2,2,168.0,336.0,5-Axis CNC,Custom,Links ASM-200A Hip Abd to Hip Flex concentrically (MAT-07)
+GMB-272,ASM-200B,12-DOF Gimbal,Inline Hip Yaw Thigh Coupling Flange (L/R),cnc_structural,Al 7075-T651 Hard Anod.,1,2,2,152.0,304.0,5-Axis CNC,Custom,Links inline ASM-200B Hip Yaw to ASM-300 lower spar (MAT-08)
+GMB-273,ASM-200B,12-DOF Gimbal,Compact Ankle DF→Inv/Ev Cardan L-Arm (L/R),cnc_structural,Ti-6Al-4V Grade 5,1,2,2,136.0,272.0,5-Axis CNC,Custom,56 mm heel hug; links ASM-200B Ankle DF to ASM-200C Inv/Ev (MAT-09)
+FST-C01,ASM-200B,Fasteners,ISO 4762 M4×16 Gr 12.9 Geomet SHCS (Flange PCD 42),iso_fastener,ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake),6,4,24,2.3,55.2,Cold Forged,McMaster,"Output PCD 42 (8+1.8+6.2 mm, 4.90 Nm)"
+FST-C02,ASM-200B,Fasteners,ISO 2338 Dowel Pin Ø3×8 (Locate),iso_fastener,100Cr6 Hardened,2,4,8,0.44,3.52,Ground,MISUMI,Zero backlash shear pin
+FST-C03,ASM-200B,Fasteners,ISO 4762 M3×10 A4-80 SHCS (Cover),iso_fastener,ISO 4762 A4-80 SS,6,4,24,0.72,17.28,Cold Forged,McMaster,Hex 2.5 standardized shroud retention
+FST-C04,ASM-200B,Fasteners,Nord-Lock X4 Wedge Washer Pair (M4),iso_fastener,DIN 25201,6,4,24,0.62,14.88,Stamped,Nord-Lock,Dry Nord-Lock X4 lock (MAT-05/06/09)
+FST-G01,ASM-200B,12-DOF Gimbal Fasteners,ISO 4762 M6×25 Gr 12.9 Geomet SHCS (GMB-271/272),iso_fastener,ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake),6,4,24,7.1,170.4,Cold Forged,McMaster,MAT-07/08 hip gimbal/yaw flange (16.60 Nm)
 FST-G02,ASM-200B,12-DOF Gimbal Fasteners,Nord-Lock X6 Wedge Washer Pair (M6 Gimbal),iso_fastener,DIN 25201,6,4,24,1.3,31.2,Stamped,Nord-Lock,Dry Nord-Lock X6 for GMB-271/272
 FST-G03,ASM-200B,12-DOF Gimbal Fasteners,ISO 2338 Dowel Pin Ø4×12 m6 (Hip Gimbal Locate),iso_fastener,100Cr6 Hardened,2,4,8,1.2,9.6,Ground,MISUMI,2× per hip gimbal face
-FST-G04,ASM-200B,12-DOF Gimbal Fasteners,ISO 4762 M4×16 Gr 12.9 Geomet SHCS (GMB-273 Ankle),iso_fastener,ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake),6,2,12,2.3,27.6,Cold Forged,McMaster,MAT-09 Ti ankle gimbal (4.90 Nm)
+FST-G04,ASM-200B,12-DOF Gimbal Fasteners,ISO 4762 M4×16 Gr 12.9 Geomet SHCS (GMB-273 Ankle),iso_fastener,ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake),6,2,12,2.3,27.6,Cold Forged,McMaster,MAT-09 Ti Cardan ankle arm (4.90 Nm)
 FST-G05,ASM-200B,12-DOF Gimbal Fasteners,Nord-Lock X4 Wedge Washer Pair (M4 Ankle Gimbal),iso_fastener,DIN 25201,6,2,12,0.62,7.44,Stamped,Nord-Lock,Dry Nord-Lock X4 for GMB-273
 FST-G06,ASM-200B,12-DOF Gimbal Fasteners,ISO 2338 Dowel Pin Ø3×8 m6 (Ankle Gimbal Locate),iso_fastener,100Cr6 Hardened,2,2,4,0.44,1.76,Ground,MISUMI,2× per ankle gimbal face
+QDS-261,ASM-200C,Housing,Subtalar 16-Fin Compact Housing (Ø68/Ø20),cnc_structural,Al 7075-T651,1,2,2,118.0,236.0,5-Axis CNC,Custom,Coaxial w/ footplate rear boss (35 Nm rated)
+QDS-262,ASM-200C,Housing,Subtalar Output Flange (PCD 42),cnc_structural,Al 7075-T651,1,2,2,36.0,72.0,5-Axis CNC,Custom,Direct coaxial mate to FT-501 boss (MAT-06)
+QDS-263,ASM-200C,Bearing,Crossed Roller Bearing RB4010 (ID40/OD65/W10),powertrain_bearing,SUJ2 Steel,1,2,2,145.0,290.0,COTS,THK / IKO,C0=11.4 kN · coaxial subtalar Inv/Ev
+QDS-264,ASM-200C,Gear Train,Subtalar 8:1 Planetary Sub-Kit,powertrain_bearing,20MnCr5 / 42CrMo4,1,2,2,68.0,136.0,CNC Hob + Grind,Custom,35 Nm Inv/Ev backdrivable
+QDS-265,ASM-200C,EM Motor,Subtalar Frameless Outrunner Pair,electronics_em,Si-Steel + Cu + N52SH,1,2,2,112.0,224.0,Assembly,Custom,12-slot concentrated compact
+QDS-266,ASM-200C,Driver & Cover,Compact Subtalar FOC PCB,electronics_em,6L FR-4 TG170 ENIG,1,2,2,22.0,44.0,SMT,Custom EDA,Integrated encoder + CAN-FD
+QDS-267,ASM-200C,Driver & Cover,Subtalar PC/ABS Shroud + O-Ring,molded_shell,UL 94 V-0 PC/ABS + EPDM,1,2,2,21.0,42.0,Injection Mold,Custom,IP54 heel splash sealed
+QDS-268,ASM-200C,Safety,Subtalar ROM Hard-Stop Pin Ø4×8,safety_compliance,Ti-6Al-4V Grade 5,2,2,4,1.2,4.8,CNC Turn,Custom,±14.3° mechanical Inv/Ev stop
+FST-U01,ASM-200C,Fasteners,ISO 4762 M4×16 Gr 12.9 Geomet SHCS (Subtalar PCD 42),iso_fastener,ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake),6,2,12,2.3,27.6,Cold Forged,McMaster,"Output PCD 42 (MAT-06, 4.90 Nm)"
+FST-U02,ASM-200C,Fasteners,ISO 2338 Dowel Pin Ø3×8 (Subtalar Locate),iso_fastener,100Cr6 Hardened,2,2,4,0.44,1.76,Ground,MISUMI,Zero backlash subtalar shear pin
+FST-U03,ASM-200C,Fasteners,ISO 4762 M3×10 A4-80 SHCS (Subtalar Cover),iso_fastener,ISO 4762 A4-80 SS,6,2,12,0.72,8.64,Cold Forged,McMaster,Hex 2.5 shroud retention
+FST-U04,ASM-200C,Fasteners,Nord-Lock X4 Wedge Washer Pair (M4 Subtalar),iso_fastener,DIN 25201,6,2,12,0.62,7.44,Stamped,Nord-Lock,Dry Nord-Lock X4 lock (MAT-06)
 THG-301,ASM-300,Upper Clevis,CNC Hip-Mating Clevis Yoke (PCD 52),cnc_structural,Al 7075-T651,1,2,2,132.0,264.0,5-Axis CNC,Custom,Truss-pocketed lightweight arm
 THG-302,ASM-300,Lower Clevis,CNC Knee-Mating Clevis Yoke (PCD 68),cnc_structural,Al 7075-T651,1,2,2,124.0,248.0,5-Axis CNC,Custom,Mates ASM-200A knee
 THG-303,ASM-300,Galvanic Isolation,G10/GFRP Galvanic Barrier Sleeve (0.5 mm),composite_link,FR-4 / G10 Epoxy-Glass,2,2,4,8.5,34.0,CNC Turn,Custom,Breaks CFRP↔Al SCE corrosion!
@@ -172,10 +184,10 @@ QDD-233,ASM-200A,Fasteners,ISO 4762 M3×8 Gr 12.9 Geomet (Stator Clamp),iso_fast
 QDD-234,ASM-200A,Fasteners,Nord-Lock X3 Wedge Washer (M3),iso_fastener,DIN 25201,6,6,36,0.42,15.12,Stamped,Nord-Lock,Dry stator vibration lock
 QDD-235,ASM-200A,Shims & Seals,Encoder Dust Shield Seal Ø30×Ø42×1.0,seal_elastomer,PTFE / FKM,2,6,12,0.9,10.8,Stamped,Trelleborg,Protects optical/mag disc
 QDD-236,ASM-200A,Cable Mgmt,Through-Bore Silicone Grommet Ø26,seal_elastomer,Silicone 50A,2,6,12,1.8,21.6,Molded,Heyco,Chafe-free hollow shaft wire
-QDC-259,ASM-200B,Fasteners,M3×5 Brass Standoff (JointRing PCD 84),iso_fastener,Brass Nickel,4,6,24,1.2,28.8,Turned,Keystone,Matches real JointRing-6L 4× M3 @ PCD 84
-QDC-260,ASM-200B,Fasteners,ISO 7380 M3×6 Button Head (Compact PCB),iso_fastener,A4 Stainless,4,6,24,0.48,11.52,Cold Forged,McMaster,Secures compact Ø94 JointRing-6L PCB
-QDC-261,ASM-200B,Fasteners,DIN 471 External Snap Ring 24 mm,iso_fastener,65Mn Spring Steel,2,6,12,1.3,15.6,Stamped,MISUMI,Compact rotor lock
-QDC-262,ASM-200B,Shims & Seals,Through-Bore Silicone Grommet Ø22,seal_elastomer,Silicone 50A,2,6,12,1.4,16.8,Molded,Heyco,Wire chafe guard
+QDC-259,ASM-200B,Fasteners,M3×5 Brass Standoff (JointRing PCD 84),iso_fastener,Brass Nickel,4,4,16,1.2,19.2,Turned,Keystone,Matches real JointRing-6L 4× M3 @ PCD 84
+QDC-260,ASM-200B,Fasteners,ISO 7380 M3×6 Button Head (Compact PCB),iso_fastener,A4 Stainless,4,4,16,0.48,7.68,Cold Forged,McMaster,Secures compact Ø94 JointRing-6L PCB
+QDC-261,ASM-200B,Fasteners,DIN 471 External Snap Ring 24 mm,iso_fastener,65Mn Spring Steel,2,4,8,1.3,10.4,Stamped,MISUMI,Compact rotor lock
+QDC-262,ASM-200B,Shims & Seals,Through-Bore Silicone Grommet Ø22,seal_elastomer,Silicone 50A,2,4,8,1.4,11.2,Molded,Heyco,Wire chafe guard
 PEL-121,ASM-100,Fasteners,ISO 4762 M4×10 Gr 12.9 Geomet (Battery Latch),iso_fastener,ISO 4762 Gr 12.9 Geomet (ISO 10683 Zinc-Flake),8,1,8,1.7,13.6,Cold Forged,McMaster,Quick-swap latch rails
 PEL-122,ASM-100,Fasteners,Nord-Lock X4 Wedge Washer (M4),iso_fastener,DIN 25201,8,1,8,0.62,4.96,Stamped,Nord-Lock,Latch retention
 PEL-123,ASM-100,Fasteners,Captive Quarter-Turn Cam Fastener,iso_fastener,316 SS / Spring,4,1,4,4.8,19.2,COTS,Southco,Tool-less service lid

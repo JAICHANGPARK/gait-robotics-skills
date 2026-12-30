@@ -1,6 +1,6 @@
 # Master Assembly Fastener Torque & Engagement Schedule
 
-> Total physical parts: **2188** | ISO fasteners & retaining hardware: **1174**
+> Total physical parts: **2164** | ISO fasteners & retaining hardware: **1154**
 
 | Joint ID | Module Pair | Size | Grade | Qty | Substrate | Engagement (×D) | Torque (Nm) | Preload (N) | Proof Util | Tool Clr (mm) | Retention | Status |
 | :--- | :--- | :---: | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
