@@ -187,7 +187,7 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
         for i in range(1, 5):
             fps.append(("Capacitor_SMD:C_1210", f"C_48_{i}", "10uF_100V", ["V48", "GND"]))
         for i in (1, 2):
-            fps.append(("Capacitor_SMD:CP_Elec_6.3x9.9", f"C_48_BULK{i}", "100uF_80V", ["V48", "GND"]))
+            fps.append(("Capacitor_SMD:CP_Elec_10x10.5", f"C_48_BULK{i}", "100uF_100V", ["V48", "GND"]))
         for ph in ("A", "B", "C"):
             for side in ("H", "L"):
                 gs_ret = f"PH_{ph}" if side == "H" else f"SH_{ph}"
@@ -772,8 +772,11 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
         ]
         for ref in ("J_LUG_48V_P", "J_LUG_48V_N", "J_LUG_PH_A", "J_LUG_PH_B", "J_LUG_PH_C"):
             heavy_fps.append(f'(footprint "MountingHole:MountingHole_5.3mm_M5_Pad_TopBottom" (property "Reference" "{ref}") (property "Value" "M5_LUG"))')
-        for i in range(1, 5):
+        for i in range(1, 7):
             heavy_fps.append(f'(footprint "Capacitor_SMD:CP_Elec_10x10.5" (property "Reference" "C_48_BULK{i}") (property "Value" "100uF_100V"))')
+        for ph in ("A", "B", "C"):
+            heavy_fps.append(f'(footprint "Capacitor_SMD:C_1210_3225Metric" (property "Reference" "C_48_MLCC_{ph}") (property "Value" "4.7uF_100V"))')
+        heavy_fps.append('(footprint "Diode_SMD:D_SMC" (property "Reference" "D_TVS48") (property "Value" "SMDJ58A"))')
         for ph in ("A", "B", "C"):
             for side in ("H", "L"):
                 for suf in ("", "2"):
@@ -808,7 +811,11 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
             '(footprint "Capacitor_SMD:C_1206_3216Metric" (property "Reference" "C_PE_YCAP") (property "Value" "1nF_2kV_1206") (pad "1" smd rect (net "CHASSIS_PE")))',
             '(footprint "Diode_SMD:D_SMB" (property "Reference" "D_PE_TVS") (property "Value" "SMBJ58CA") (pad "1" smd rect (net "CHASSIS_PE")))',
         ]
-        ok_joint_full = ok_joint[:-2] + "\n" + "\n".join(esd_lines) + "\n" + "\n".join(via_lines) + "\n" + "\n".join(zone_lines) + "\n)\n"
+        bmask_dnp_lines = [
+            f'\t(gr_rect (start {10+k*6} 10) (end {14+k*6} 13) (layer "B.Mask") (fill yes))'
+            for k in range(3)
+        ]
+        ok_joint_full = ok_joint[:-2] + "\n" + "\n".join(esd_lines) + "\n" + "\n".join(via_lines) + "\n" + "\n".join(zone_lines) + "\n" + "\n".join(bmask_dnp_lines) + "\n)\n"
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "ok_joint.kicad_pcb"
             p.write_text(ok_joint_full, encoding="utf-8")
@@ -822,6 +829,19 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
             p.write_text(ok_no_esd, encoding="utf-8")
             r = aud.audit_heavy_48v_class_scaling(p, "heavy_joint")
         self.assertFalse(r["checks"]["chassis_pe_esd_bleed_network_ok"])
+
+    def test_22_catches_undersized_hv_electrolytic_fp(self) -> None:
+        bad_pcb = (
+            '(kicad_pcb (version 20260101)\n'
+            '\t(footprint "Capacitor_SMD:CP_Elec_6.3x9.9" (property "Reference" "C_48_BULK1") (property "Value" "100uF_100V") (pad "1" smd rect (net "V48_BUS")) (pad "2" smd rect (net "GND")))\n'
+            ')\n'
+        )
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "bad_cap.kicad_pcb"
+            p.write_text(bad_pcb, encoding="utf-8")
+            r = aud.audit_board(p, "joint_ring_6l")
+        self.assertFalse(r["checks"]["no_undersized_hv_electrolytic_fp"])
+        self.assertIn("C_48_BULK1", r["details"]["undersized_hv_caps"][0])
 
 
 if __name__ == "__main__":

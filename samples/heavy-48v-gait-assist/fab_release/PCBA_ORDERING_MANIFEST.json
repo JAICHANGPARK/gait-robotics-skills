@@ -1,7 +1,7 @@
 {
   "robot": "TitanStride-H48 Rev 2.1",
   "all_boards_ready_to_order": true,
-  "total_footprints": 603,
+  "total_footprints": 608,
   "boards": [
     {
       "board": "titanstride_h48_hub_8l",
@@ -24,9 +24,9 @@
       "board": "titanstride_h48_joint_6l",
       "layers": 6,
       "copper_oz": "3 oz outer / 2 oz inner",
-      "footprints": 171,
+      "footprints": 176,
       "unique_bom_lines": 75,
-      "cpl_rows": 162,
+      "cpl_rows": 167,
       "gerber_and_drill_files": 17,
       "unmapped_parts": [],
       "drc_errors": 0,
@@ -34,7 +34,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/heavy-48v-gait-assist/fab_release/titanstride_h48_joint_6l/titanstride_h48_joint_6l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 581.6,
+      "ordering_zip_kb": 602.1,
       "ready_to_order": true
     },
     {

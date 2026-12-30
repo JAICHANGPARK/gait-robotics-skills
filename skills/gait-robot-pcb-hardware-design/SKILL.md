@@ -141,6 +141,19 @@ In mass-produced gait robotics, dust, sweat, hospital disinfectants, and QDD gea
 4. **Enclosure Sealing (`IP54/IP65`) & Multi-Stage Electrical Fault Cutoff:**
    - Mount high-power regen heatsinks (e.g., `TS-107` `200 W`) outside the sealed `IP54` bay (`EPDM` gasket + dust cable glands) so cooling airflow never carries dust/filings across PCBs. Back up with `BQ76952` `<100 µs` hardware SCD → `80 A MIDI` → dual `40 A` joint fuses → `15 A` hub/charge fuse → signal-port PTC polyfuses.
 
+### 5.6 BLDC Motor-Driver DC-Link Ripple, Backside DNP MLCC Windows, Thermal Symmetry & Reverse-Polarity Rules
+
+1. **DC-Link Ripple Current Sizing (Kolar & Round 2006) — Hybrid Polymer Only on `48 V` Joints:**
+   - Never fit `≥ 47 µF / 80–100 V` bulk electrolytics into physically impossible `CP_Elec_6.3x9.9` footprints or mis-map `80 V` parts to `50 V` BOM lines (enforced by `no_undersized_hv_electrolytic_fp` & `pcba_manufacturing_release_packager.py`).
+   - Use **`100 V` Hybrid Polymer Low-ESR SMD cans** (`Panasonic EEH-ZC2A101P` `100 µF / 100 V` in `CP_Elec_10x10.5`, `2.3 A RMS` or `Chemi-Con HHXC101ARA470MHA0G` `47 µF / 100 V` in `CP_Elec_8x10.5`) paired with per-phase **`1210` `4.7 µF / 100 V` X7S MLCCs** (`TDK C3225X7S2A475K200AB`). Heavy `Joint 6L` (`80 A` phase) mandates **`≥ 6× 100 µF` Hybrid Polymer (`13.8 A RMS`) + `≥ 3× 1210` MLCCs**.
+2. **Backside `B.Mask` Exposed `DNP` `1210` MLCC Escape-Hatch Pads:**
+   - Open `≥ 3` rectangular `B.Mask` solder-mask windows over solid `B.Cu` `V48_BUS` / `GND` pours near the 3 switching phases (normally `DNP`). Allows zero-respin hand-soldering of extra `1210` MLCCs directly across switching loops if lab EMI/ringing exceeds target.
+3. **Reverse-Polarity Protection Architecture (Standalone vs Shared-`GND` Multi-Board):**
+   - **Standalone motor drivers** may use low-side N-Ch FET + `BZT52C12` Zener (`12 V` clamp).
+   - **Multi-board CAN-FD robots with shared `GND` harnesses** MUST **NOT** switch the low-side `GND` return (causes catastrophic ground-loop current through `CAN-FD` / `ENC` signal cables on miswire!). Instead use a **high-side ideal-diode (`LM74700`)** or **unidirectional `SMDJ58A` crowbar-to-fuse** downstream of the dual `40 A` input fuses.
+4. **Symmetric 3-Phase Thermal & Copper Coupling:**
+   - Match copper pour area, thermal-via density, and direct aluminum QDD-housing thermal-pad contact symmetrically across `U/V/W` phases so an edge-placed phase MOSFET never throttles prematurely under continuous load.
+
 ### 5.3 Per-Board, Motor Stator, MOSFET & Skin Thermal Monitoring (`docs/23`)
 All three core KiCad 10 boards wire real multi-point thermal sensors verified by `pcb_passive_protection_auditor.py` (`has_any_thermal_sensor=True, has_digital_alert_sensor=True`) and aligned with redesigned IP54 backpack/waist cases:
 
@@ -165,6 +178,7 @@ All three core KiCad 10 boards wire real multi-point thermal sensors verified by
 
 ## 6. Hard Hardware & PCB Fabrication Checklist
 
+- [ ] **DC-Link Hybrid Polymer, Backside DNP MLCC Windows & Reverse-Polarity Rule:** Enforce `no_undersized_hv_electrolytic_fp` (zero `CP_Elec_6.3x9.9` on `≥47 µF / 80–100 V`), zero `50 V` BOM downgrades on `48 V` buses, `≥ 6× 100 µF / 100 V` Hybrid Polymer + `≥ 3× 1210` `4.7 µF / 100 V` phase MLCCs + `≥ 3` backside `B.Mask` `DNP` escape pads on Heavy `Joint 6L`, and unidirectional `SMDJ58A` crowbar-to-fuse (or high-side `LM74700`) instead of low-side `GND` reverse-polarity switches on shared-`GND` CAN-FD robots.
 - [ ] **4-Stage Anti-Short PCBA Post-Processing (`IPC-CC-830C` & `IPC-4761 Type VII`):** Include conformal coating spec (`SR` `HumiSeal 1C49/1C55` for `Joint`/`BMS`, `SR`/`UR` `1A33` for `Hub`, `25–75 µm` + UV tracer 100% check), mandatory masking keep-out list (`XT90PW-M`/`XT60`/`JST-GH`/`RJ45`/`USB-C`/`microSD`/`SWD 10P`/`BOOT0`, tactile switches, `TMP117`, `H4`, `M5/M6` bolted faces, `B.Mask` busbars), `IPC-4761 Type VII` via tenting/VIPPO on `Ø0.35 mm` stitching vias, `0.5 mm Formex GK-17 / Nomex` bottom insulation sheet, `UL 94 V-0` silicone terminal boots/potting, and QDD gear-to-PCB baffle + shaft oil seal inside `*_FAB_STACKUP_AND_IMPEDANCE.md` and ordering BOMs.
 - [ ] **Web-Search-First Datasheet & SWD Debugger Gate (`Rev 4.7`):** Confirm official vendor datasheets via live web search before signing off; pass `pcb_passive_protection_auditor.py` across **all 7 boards** (`0` single-pin nets, `SWD` ESD/33R/PU-PD, dual-cap `VDDA`, `DS12110` `U_H7` pins & `2× 2.2 µF VCAP`, `DS00001909` `LAN9252` `1/2/11/52..55/57` & `12.1 kΩ` `R_BIAS`, `SLUSDU1` `BQ76952PFBR`, `SLVSES1` `DRV8353RS` + `SDO` 10k PU, `SBAS288` `ADS1256`), confirm `audit_exo_interboard_power_parity()`, regenerate **15-zone** `.kicad_sch` via `kicad10_schematic_generator.py` (`7/7 PCB↔SCH` 1:1 parity), pass `kicad-cli sch erc` (`0` errors) + `pcb drc --severity-all` (`0/0`), and repackage all 7 `ORDERING_PACKAGE.zip` archives (`0` unmapped BOM lines). See [references/10-pin-by-pin-silicon-datasheet-audit-checklist.md](./references/10-pin-by-pin-silicon-datasheet-audit-checklist.md).
 - [ ] **Physical Motor-Driver & `F_PANEL` HMI Ports:** Verify outward **`J_PHASE_UVW`**, **`J_BRAKE`** (+ `100 V` MOSFET & freewheel diode), and **`J_ENC_EXT`** (+ ESD) on every joint motor driver (`JointRing-6L`, `GaitLite-4L` dual `J_MOT_L/R`), plus **`J_HMI_PANEL`** external button breakout and `5 V` `J_CRUTCH` parity on mainboards.

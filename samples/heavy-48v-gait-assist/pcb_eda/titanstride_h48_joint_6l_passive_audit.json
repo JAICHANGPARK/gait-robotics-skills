@@ -3,14 +3,14 @@
   "profile": "joint_ring_6l",
   "all_checks_ok": true,
   "counts": {
-    "total_footprints": 171,
+    "total_footprints": 176,
     "resistors": 64,
-    "capacitors": 51,
+    "capacitors": 56,
     "mosfets": 13,
     "fuses": 3,
     "ferrites": 2,
     "tvs_esd": 6,
-    "bulk_caps": 4,
+    "bulk_caps": 6,
     "switches": 0,
     "leds": 0
   },
@@ -21,6 +21,7 @@
     "no_usblc6_2sc6_misuse_or_hv_vbus": true,
     "no_package_mismatch_or_generic_mpn": true,
     "pcb_stackup_defined": true,
+    "no_undersized_hv_electrolytic_fp": true,
     "no_overvoltage_ldo_on_48v": true,
     "canfd_board_has_hse_crystal_and_fdcan_mcu": true,
     "has_dedicated_swd_and_boot0": true,
@@ -259,21 +260,23 @@
       "outer_copper_3oz": true,
       "outer_diam_ge_110mm": true,
       "parallel_12x_inverter_fets_and_gates": true,
-      "bulk_100v_ge_4": true,
+      "bulk_100v_ge_6_and_1210_mlcc": true,
+      "reverse_polarity_unidir_tvs_ok": true,
       "m5_bolt_down_power_and_phase_lugs": true,
       "hv_fuse_ge_80a": true,
       "hc_via_ampacity_ok": true,
       "hc_fcu_copper_pours_ok": true,
-      "chassis_pe_esd_bleed_network_ok": true
+      "chassis_pe_esd_bleed_network_ok": true,
+      "joint_bmask_dnp_mlcc_windows_ok": true
     },
     "failed_checks": [],
     "high_current_via_counts": {
       "V48_RAW": 24,
-      "V48_BUS": 44,
+      "V48_BUS": 51,
       "PH_A": 24,
       "PH_B": 24,
       "PH_C": 24,
-      "GND": 62
+      "GND": 69
     },
     "high_current_via_targets": {
       "V48_RAW": 20,
@@ -290,6 +293,6 @@
       "V48_BUS",
       "V48_RAW"
     ],
-    "bmask_busbar_windows": 0
+    "bmask_busbar_windows": 3
   }
 }

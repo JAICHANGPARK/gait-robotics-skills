@@ -117,6 +117,28 @@ class TestPcbaPackager(unittest.TestCase):
                 self.assertIn("IPC-4761 Type VII", fab_txt)
                 self.assertIn("Formex GK-17", fab_txt)
 
+    def test_04_hv_hybrid_polymer_and_80v_no_50v_downgrade(self) -> None:
+        self.assertEqual(
+            pk.resolve_part("C_48_BULK1", "100uF_100V", "CP_Elec_10x10.5"),
+            ("Panasonic", "EEH-ZC2A101P", "C2895610"),
+        )
+        self.assertEqual(
+            pk.resolve_part("C_48_BULK2", "47uF_100V", "CP_Elec_8x10.5"),
+            ("Nippon Chemi-Con", "HHXC101ARA470MHA0G", "C2895612"),
+        )
+        # MUST NEVER silently downgrade 80V to 50V!
+        mfr, mpn, _lcsc = pk.resolve_part("C_48_BULK1", "100uF_80V", "CP_Elec_10x10.5")
+        self.assertEqual((mfr, mpn), ("Panasonic", "EEH-ZA1K101P"))
+        self.assertNotIn("50V", mpn)
+        self.assertEqual(
+            pk.resolve_part("C_48_MLCC_A", "4.7uF_100V", "C_1210_3225Metric"),
+            ("TDK", "C3225X7S2A475K200AB", "C465527"),
+        )
+        self.assertEqual(
+            pk.resolve_part("D_TVS48", "SMDJ58A", "D_SMC"),
+            ("Littelfuse", "SMDJ58A", "C307646"),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

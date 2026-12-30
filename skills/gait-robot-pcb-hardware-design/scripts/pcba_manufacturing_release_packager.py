@@ -97,6 +97,11 @@ _EXACT_VALUE_CATALOG: Dict[str, Tuple[str, str, str]] = {
     "SM712": ("Bourns", "SM712-02HTG", "C31979"),
     "SMDJ28CA": ("Littelfuse", "SMDJ28CA", "C129377"),
     "SMDJ58CA": ("Littelfuse", "SMDJ58CA", "C307647"),
+    "SMDJ58A": ("Littelfuse", "SMDJ58A", "C307646"),
+    "4.7uF_100V": ("TDK", "C3225X7S2A475K200AB", "C465527"),
+    "BZT52C12": ("Diodes Inc.", "BZT52C12-7-F", "C8061"),
+    "100uF_100V_HYB": ("Panasonic", "EEH-ZC2A101P", "C2895610"),
+    "47uF_100V_HYB": ("Nippon Chemi-Con", "HHXC101ARA470MHA0G", "C2895612"),
     "SMAJ5.0A": ("Littelfuse", "SMAJ5.0A", "C78394"),
     "TVS_5V": ("Nexperia", "PESD5V0S1BL,315", "C15836"),
     "SS34": ("onsemi", "SS34", "C8678"),
@@ -231,7 +236,7 @@ def resolve_part(ref: str, value: str, footprint: str) -> Tuple[str, str, str]:
     ru = ref.upper()
     fu = footprint.upper()
     pkg = "0402"
-    for p_tok in ("2512", "1206", "0805", "0603", "0402"):
+    for p_tok in ("2512", "1210", "1206", "0805", "0603", "0402"):
         if p_tok in fu:
             pkg = p_tok
             break
@@ -250,12 +255,32 @@ def resolve_part(ref: str, value: str, footprint: str) -> Tuple[str, str, str]:
     # Ceramic & Electrolytic capacitors
     if ru.startswith("C"):
         if "CP_ELEC" in fu or "220uF" in v or "100uF" in v:
-            volt = "100V" if "100V" in v else ("63V" if "63V" in v else "50V")
-            cap = "220uF" if "220uF" in v else "100uF"
+            volt = (
+                "100V" if "100V" in v else
+                "80V" if "80V" in v else
+                "63V" if "63V" in v else
+                "50V" if "50V" in v else
+                "35V" if "35V" in v else
+                "25V" if "25V" in v else
+                "16V"
+            )
+            cap = "220uF" if "220uF" in v else ("47uF" if "47uF" in v else "100uF")
             if volt == "100V" and cap == "100uF":
-                return ("Nichicon", "UUD2A101MNL1GS", "C366558")
-            return ("Nichicon", f"UUD{volt}-{cap}-SMD", "C129375" if cap == "220uF" else "C134793")
-        volt = "100V" if "100V" in v else ("50V" if "50V" in v else ("35V" if "35V" in v else ("25V" if "25V" in v else "16V")))
+                return ("Panasonic", "EEH-ZC2A101P", "C2895610")
+            if volt == "100V" and cap == "47uF":
+                return ("Nippon Chemi-Con", "HHXC101ARA470MHA0G", "C2895612")
+            if volt == "80V" and cap == "100uF":
+                return ("Panasonic", "EEH-ZA1K101P", "C2895614")
+            return ("Nichicon", f"UUD{volt}-{cap}-SMD", "C129375" if (cap == "220uF" and volt == "50V") else f"LCSC-CAP-{volt}-{cap}")
+        volt = (
+            "100V" if "100V" in v else
+            "80V" if "80V" in v else
+            "63V" if "63V" in v else
+            "50V" if "50V" in v else
+            "35V" if "35V" in v else
+            "25V" if "25V" in v else
+            "16V"
+        )
         cap = v.split("_")[0]
         return ("Murata", f"GRM-{pkg}-X7R-{cap}-{volt}", f"LCSC-C{pkg}-{cap}-{volt}")
 

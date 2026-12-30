@@ -540,6 +540,20 @@ def audit_board(pcb_path: Path, profile: str) -> Dict[str, Any]:
             if not has_cu_stackup:
                 details["stackup_error"] = "Missing copper/dielectric layers inside (stackup ...)"
 
+    # Universal gate: no physically impossible undersized HV bulk electrolytic (e.g. 47/100uF 80-100V in 6.3x9.9!)
+    undersized_hv_caps: List[str] = []
+    for f in fps:
+        fu = f["footprint"].upper()
+        vu = f["value"].upper()
+        if "CP_ELEC_6.3" in fu or "CP_ELEC_5" in fu or "CP_ELEC_4" in fu:
+            is_hv = ("80V" in vu or "100V" in vu)
+            is_big_cap = ("47UF" in vu or "100UF" in vu or "220UF" in vu)
+            if is_hv and is_big_cap:
+                undersized_hv_caps.append(f"{f['ref']}({f['value']} in {f['footprint'].split(':')[-1]})")
+    checks["no_undersized_hv_electrolytic_fp"] = len(undersized_hv_caps) == 0
+    if undersized_hv_caps:
+        details["undersized_hv_caps"] = undersized_hv_caps
+
     # Universal gate: no low-voltage LDO (e.g. TPS7A20xx, 6.5V abs max) directly on high-voltage bus (48V / 21.6V)
     hv_ldo_violations: List[str] = []
     for f in fps:
@@ -1398,9 +1412,24 @@ def audit_heavy_48v_class_scaling(pcb_path: Path, role: str) -> Dict[str, Any]:
         n_q_inv = len([r for r in refs if re.match(r"^Q_[HL][ABC]2?$", r)])
         n_rg = len([r for r in refs if re.match(r"^R_G[HL][ABC]2?$", r)])
         checks["parallel_12x_inverter_fets_and_gates"] = n_q_inv >= 12 and n_rg >= 12
-        checks["bulk_100v_ge_4"] = len([
-            f for f in fps if f["ref"].startswith("C_48_BULK") and "100V" in f["value"].upper()
-        ]) >= 4
+        n_bulk_100v_big = len([
+            f for f in fps
+            if f["ref"].startswith("C_48_BULK")
+            and "100V" in f["value"].upper()
+            and ("CP_ELEC_10" in f["footprint"].upper() or "CP_ELEC_12" in f["footprint"].upper())
+        ])
+        n_mlcc_1210_100v = len([
+            f for f in fps
+            if f["ref"].startswith("C_48_MLCC")
+            and "100V" in f["value"].upper()
+            and "1210" in f["footprint"].upper()
+        ])
+        checks["bulk_100v_ge_6_and_1210_mlcc"] = n_bulk_100v_big >= 6 and n_mlcc_1210_100v >= 3
+        tvs48_val = by_ref.get("D_TVS48", {}).get("value", "").upper()
+        checks["reverse_polarity_unidir_tvs_ok"] = (
+            ("SMDJ58A" in tvs48_val and "CA" not in tvs48_val)
+            or any("LM74700" in f["value"].upper() for f in fps)
+        )
         checks["m5_bolt_down_power_and_phase_lugs"] = all(
             r in by_ref for r in ("J_LUG_48V_P", "J_LUG_48V_N", "J_LUG_PH_A", "J_LUG_PH_B", "J_LUG_PH_C")
         )
@@ -1449,6 +1478,8 @@ def audit_heavy_48v_class_scaling(pcb_path: Path, role: str) -> Dict[str, Any]:
     bmask_rects = len(re.findall(r'\(gr_rect\b[\s\S]{0,220}?\(layer\s+"B\.Mask"\)', raw_txt))
     if role == "heavy_bms":
         checks["busbar_solder_mask_windows_ok"] = bmask_rects >= 4
+    elif role == "heavy_joint":
+        checks["joint_bmask_dnp_mlcc_windows_ok"] = bmask_rects >= 3
 
     return {
         "board": str(pcb_path),
