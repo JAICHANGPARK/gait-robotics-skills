@@ -81,6 +81,46 @@ class TestBlenderStepByStepAssembly(unittest.TestCase):
             data = json.loads(out.read_text(encoding="utf-8"))
             self.assertEqual(data["schema"], "gait_robot_real_cad_kicad_assembly_v4")
 
+    def test_commercial_mode_manifest_and_macro_sizing(self) -> None:
+        m = asm.build_step_assembly_manifest(fps=24, pcb_dir=PCB_DIR, mode="commercial")
+        self.assertEqual(m["tier"], "normal")
+        self.assertIn("NORMAL", m["display_name"])
+        self.assertEqual(m["mode"], "commercial")
+        self.assertEqual(len(m["stages"]), 17)
+        self.assertEqual(m["total_frames"], 1320)
+        self.assertAlmostEqual(m["duration_s"], 55.0, delta=0.05)
+
+        prev_end = 0
+        for st in m["stages"]:
+            self.assertEqual(st["start"], prev_end + 1)
+            self.assertGreater(st["end"], st["start"])
+            prev_end = st["end"]
+        self.assertEqual(prev_end, 1320)
+
+        prev_h = 0
+        for ev in m["hud_events"]:
+            self.assertEqual(ev["start"], prev_h + 1)
+            prev_h = ev["end"]
+        self.assertEqual(prev_h, 1320)
+
+        sm = m["sizing_motions"]
+        self.assertIn("waist_width_macro", sm)
+        self.assertIn("thigh_telescope_macro", sm)
+        self.assertIn("shank_telescope_macro", sm)
+        self.assertAlmostEqual(
+            sm["thigh_telescope_macro"]["thigh_ext_mm"] + sm["shank_telescope_macro"]["shank_ext_mm"],
+            sm["shank_telescope_macro"]["total_root_lift_mm"],
+            delta=0.01,
+        )
+
+        script = str(SCRIPT_DIR / "blender_step_by_step_assembly_animator.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "commercial_manifest.json"
+            subprocess.run([sys.executable, script, "--mode", "commercial", "--dry-run", "--out", str(out)], check=True)
+            data = json.loads(out.read_text(encoding="utf-8"))
+            self.assertEqual(data["mode"], "commercial")
+            self.assertEqual(data["total_frames"], 1320)
+
 
 if __name__ == "__main__":
     unittest.main()

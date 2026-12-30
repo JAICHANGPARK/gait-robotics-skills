@@ -1,4 +1,4 @@
-# Heavy-Duty 100 kg Complete-SCI 12-DOF Vision + RL Exoskeleton
+# `NORMAL` (`EXO-12DOF`) — Heavy-Duty 100 kg Complete-SCI 12-DOF Vision + RL Exoskeleton
 
 `gait-robotics-skills` **13개 전체 스킬(`v1.15.0`)**을 end-to-end로 실행해 설계·코드 생성·컴파일·검증·실시간 MuJoCo 4.2.0 3D 시뮬레이션·온보드 RGB-D 계단 인식 GIF 렌더링까지 완료한 **성인 `100 kg / 1.80 m` 완전마비(SCI AIS A/B) 12-DOF 보행재활 외골격 프로젝트**입니다.
 

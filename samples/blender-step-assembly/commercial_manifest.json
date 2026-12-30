@@ -1,0 +1,578 @@
+{
+  "schema": "gait_robot_real_cad_kicad_assembly_v4",
+  "tier": "normal",
+  "display_name": "NORMAL (EXO-12DOF) — 18 kg Clinical 12-DOF SCI",
+  "mode": "commercial",
+  "coordinate_system": "REP-103 (meters, Z-up)",
+  "fps": 24,
+  "total_frames": 1320,
+  "duration_s": 55.0,
+  "floor_z_m": -0.9,
+  "stages": [
+    {
+      "stage": 1,
+      "name": "18N20P BLDC Motor: Stator, 216-Turn Coils & 20 N/S Magnets",
+      "start": 1,
+      "end": 116
+    },
+    {
+      "stage": 2,
+      "name": "Wolfrom 2-Stage Gearbox & RB8016 Crossed-Roller Bearing",
+      "start": 117,
+      "end": 184
+    },
+    {
+      "stage": 3,
+      "name": "QDD Output Flange, JointRing-6L & Hollow-Bore Wiring",
+      "start": 185,
+      "end": 248
+    },
+    {
+      "stage": 4,
+      "name": "ASM-100 CNC Spine, Lumbar Shell & HIWIN HGR15R Rails",
+      "start": 249,
+      "end": 304
+    },
+    {
+      "stage": 5,
+      "name": "HIWIN Carriages, Split Collars, Cam Levers & Hip Flanges",
+      "start": 305,
+      "end": 360
+    },
+    {
+      "stage": 6,
+      "name": "15S4P Battery, Tie-Bars & Real KiCad PCBs (Open H1-H4)",
+      "start": 361,
+      "end": 416
+    },
+    {
+      "stage": 7,
+      "name": "Drilled IP54 Rubber Grommets & Internal Harnesses",
+      "start": 417,
+      "end": 472
+    },
+    {
+      "stage": 8,
+      "name": "Backpack Shell, Top E-Stop, Therapist Handles & BWS",
+      "start": 473,
+      "end": 536
+    },
+    {
+      "stage": 9,
+      "name": "ASM-300 Right Thigh Module (36 Real Parts + Raceway)",
+      "start": 537,
+      "end": 596
+    },
+    {
+      "stage": 10,
+      "name": "ASM-400 Right Shank Module (36 Real Parts + Raceway)",
+      "start": 597,
+      "end": 656
+    },
+    {
+      "stage": 11,
+      "name": "ASM-500 Foot & Coaxial ASM-200B Ankle DF (96 Parts)",
+      "start": 657,
+      "end": 720
+    },
+    {
+      "stage": 12,
+      "name": "Symmetrical Module-to-Module Integration & Harnesses",
+      "start": 721,
+      "end": 824
+    },
+    {
+      "stage": 13,
+      "name": "PC-ABS Industrial Design Product Covers (Crane Reveal)",
+      "start": 825,
+      "end": 900
+    },
+    {
+      "stage": 14,
+      "name": "MACRO 1: Backpack Waist Width Rail & Cam Lock (310–430 mm)",
+      "start": 901,
+      "end": 1016
+    },
+    {
+      "stage": 15,
+      "name": "MACRO 2: Thigh Telescoping Detent Pin & Collar (360–480 mm)",
+      "start": 1017,
+      "end": 1132
+    },
+    {
+      "stage": 16,
+      "name": "MACRO 3: Shank Telescoping Detent Pin & Collar (340–460 mm)",
+      "start": 1133,
+      "end": 1244
+    },
+    {
+      "stage": 17,
+      "name": "EXO-12DOF Commercial Hero Showcase (360° Crane Orbit)",
+      "start": 1245,
+      "end": 1320
+    }
+  ],
+  "hud_events": [
+    {
+      "start": 1,
+      "end": 116,
+      "text": "NORMAL · ACT I  18N20P BLDC Heart: 216-Turn Coils & 20 N/S Magnets"
+    },
+    {
+      "start": 117,
+      "end": 184,
+      "text": "NORMAL · ACT I  Wolfrom 2-Stage Gears & RB8016 Crossed-Roller Bearing"
+    },
+    {
+      "start": 185,
+      "end": 248,
+      "text": "NORMAL · ACT I  Output Flange, JointRing-6L & Hollow-Bore Wiring"
+    },
+    {
+      "start": 249,
+      "end": 304,
+      "text": "NORMAL · ACT II  ASM-100 CNC Spine, Lumbar Shell & HIWIN HGR15R Rails"
+    },
+    {
+      "start": 305,
+      "end": 360,
+      "text": "NORMAL · ACT II  Carriages, Split Collars, Cam Levers & Hip Flanges"
+    },
+    {
+      "start": 361,
+      "end": 416,
+      "text": "NORMAL · ACT II  15S4P Battery & Real KiCad PCBs (Open H1-H4 Holes)"
+    },
+    {
+      "start": 417,
+      "end": 472,
+      "text": "NORMAL · ACT II  IP54 Rubber Grommets & Internal Cavity Harnesses"
+    },
+    {
+      "start": 473,
+      "end": 536,
+      "text": "NORMAL · ACT II  Shell, Top E-Stop, Therapist Handles & BWS D-Rings"
+    },
+    {
+      "start": 537,
+      "end": 596,
+      "text": "NORMAL · ACT III  ASM-300 Right Thigh Module (36 Parts + Raceway)"
+    },
+    {
+      "start": 597,
+      "end": 656,
+      "text": "NORMAL · ACT III  ASM-400 Right Shank Module (36 Parts + Raceway)"
+    },
+    {
+      "start": 657,
+      "end": 720,
+      "text": "NORMAL · ACT III  ASM-500 Foot & Coaxial ASM-200B Ankle DF (96 Parts)"
+    },
+    {
+      "start": 721,
+      "end": 824,
+      "text": "NORMAL · ACT III  Symmetrical Module Integration & Harnesses"
+    },
+    {
+      "start": 825,
+      "end": 900,
+      "text": "NORMAL · ACT IV  PC-ABS Industrial Design Covers — Crane Reveal"
+    },
+    {
+      "start": 901,
+      "end": 934,
+      "text": "NORMAL · WAIST FIT  External Top Dial -> Synced LH/RH Lead-Screw"
+    },
+    {
+      "start": 935,
+      "end": 1002,
+      "text": "NORMAL · WAIST FIT  Dual HIWIN HGR15R (+64 / -36 mm) + IP54 Bellows"
+    },
+    {
+      "start": 1003,
+      "end": 1016,
+      "text": "NORMAL · WAIST FIT  Self-Locking TR10x2 Hold — Cowl Restored"
+    },
+    {
+      "start": 1017,
+      "end": 1058,
+      "text": "NORMAL · THIGH FIT  Flip Orange Cam -> Pull 6 mm Detent Pin Out (-Y)"
+    },
+    {
+      "start": 1059,
+      "end": 1094,
+      "text": "NORMAL · THIGH FIT  Ti-6Al-4V Slider +50 mm (5x 10 mm Detent Holes)"
+    },
+    {
+      "start": 1095,
+      "end": 1132,
+      "text": "NORMAL · THIGH FIT  Detent Pin Seats -> Cam Lever Clamps Shut"
+    },
+    {
+      "start": 1133,
+      "end": 1170,
+      "text": "NORMAL · SHANK FIT  Flip Orange Cam -> Pull 6 mm Detent Pin Out (-Y)"
+    },
+    {
+      "start": 1171,
+      "end": 1204,
+      "text": "NORMAL · SHANK FIT  Ti-6Al-4V Slider +40 mm (4x 10 mm Detent Holes)"
+    },
+    {
+      "start": 1205,
+      "end": 1244,
+      "text": "NORMAL · SHANK FIT  Pin Seats & Locks (+90 mm Total, Soles Planted)"
+    },
+    {
+      "start": 1245,
+      "end": 1320,
+      "text": "NORMAL (EXO-12DOF)  18 kg Clinical 12-DOF SCI — Complete"
+    }
+  ],
+  "stackup_mm": {
+    "y_hip": 116.6,
+    "z_hip": 0.0,
+    "z_knee": -420.0,
+    "z_ankle": -820.0,
+    "z_floor": -900.0,
+    "hip_qdd_x_r": 194.9,
+    "thigh_x_r": 283.0,
+    "knee_qdd_x_r": 361.1,
+    "shank_x_r": 272.5,
+    "ankle_qdd_x_r": 263.5,
+    "foot_x_r": 126.5
+  },
+  "product_covers": [
+    {
+      "id": "EXO_ID_01_Pelvis_Aero_Cowl",
+      "qty": 1,
+      "target": "ASM-100 Pelvis Chassis"
+    },
+    {
+      "id": "EXO_ID_01B_IP54_IO_Flap",
+      "qty": 1,
+      "target": "ASM-100 USB-C/microSD Bay"
+    },
+    {
+      "id": "EXO_ID_02_QDD_Joint_Shroud",
+      "qty": 4,
+      "target": "Hip & Knee QDD (L/R)"
+    },
+    {
+      "id": "EXO_ID_03_Thigh_Fairing_Shell",
+      "qty": 2,
+      "target": "ASM-300 Thigh Upper Tube (L/R)"
+    },
+    {
+      "id": "EXO_ID_04_Shank_Shin_Guard",
+      "qty": 2,
+      "target": "ASM-400 Shank Upper Tube (L/R)"
+    }
+  ],
+  "cable_harnesses": [
+    {
+      "name": "CBL_HipR_Phase_U",
+      "color_key": "wire_red",
+      "radius_m": 0.0014,
+      "plug_a": "phoenix_green",
+      "plug_b": "none",
+      "route": "phase_u",
+      "stage": 3
+    },
+    {
+      "name": "CBL_HipR_Phase_V",
+      "color_key": "wire_yellow",
+      "radius_m": 0.0014,
+      "plug_a": "none",
+      "plug_b": "none",
+      "route": "phase_v",
+      "stage": 3
+    },
+    {
+      "name": "CBL_HipR_Phase_W",
+      "color_key": "wire_blue",
+      "radius_m": 0.0014,
+      "plug_a": "none",
+      "plug_b": "none",
+      "route": "phase_w",
+      "stage": 3
+    },
+    {
+      "name": "CBL_HipR_Brake_48V",
+      "color_key": "wire_orange",
+      "radius_m": 0.0011,
+      "plug_a": "jst_white",
+      "plug_b": "none",
+      "route": "brake_r",
+      "stage": 3
+    },
+    {
+      "name": "CBL_48V_Main_Pos",
+      "color_key": "wire_red",
+      "radius_m": 0.0023,
+      "plug_a": "xt60_yellow",
+      "plug_b": "xt60_yellow",
+      "route": "bat_to_hub_pos",
+      "stage": 7
+    },
+    {
+      "name": "CBL_48V_Main_Neg",
+      "color_key": "wire_black",
+      "radius_m": 0.0023,
+      "plug_a": "none",
+      "plug_b": "none",
+      "route": "bat_to_hub_neg",
+      "stage": 7
+    },
+    {
+      "name": "CBL_58V_Charge_Pos",
+      "color_key": "wire_orange",
+      "radius_m": 0.0019,
+      "plug_a": "xt60_yellow",
+      "plug_b": "phoenix_green",
+      "route": "chg_to_bms_pos",
+      "stage": 7
+    },
+    {
+      "name": "CBL_58V_Charge_Neg",
+      "color_key": "wire_black",
+      "radius_m": 0.0019,
+      "plug_a": "none",
+      "plug_b": "none",
+      "route": "chg_to_bms_neg",
+      "stage": 7
+    },
+    {
+      "name": "CBL_15S_Balance_A",
+      "color_key": "wire_ribbon",
+      "radius_m": 0.0016,
+      "plug_a": "jst_white",
+      "plug_b": "none",
+      "route": "bal_a",
+      "stage": 7
+    },
+    {
+      "name": "CBL_15S_Balance_B",
+      "color_key": "wire_ribbon",
+      "radius_m": 0.0016,
+      "plug_a": "jst_white",
+      "plug_b": "none",
+      "route": "bal_b",
+      "stage": 7
+    },
+    {
+      "name": "CBL_BMS_CAN_FD",
+      "color_key": "wire_teal",
+      "radius_m": 0.0014,
+      "plug_a": "jst_white",
+      "plug_b": "jst_white",
+      "route": "bms_can",
+      "stage": 7
+    },
+    {
+      "name": "CBL_EStop_STO",
+      "color_key": "wire_yellow",
+      "radius_m": 0.0015,
+      "plug_a": "jst_white",
+      "plug_b": "none",
+      "route": "estop_sto",
+      "stage": 7
+    },
+    {
+      "name": "CBL_HMI_LED",
+      "color_key": "wire_cyan",
+      "radius_m": 0.0012,
+      "plug_a": "jst_white",
+      "plug_b": "none",
+      "route": "hmi_led",
+      "stage": 7
+    },
+    {
+      "name": "CBL_HipR_48V_Pos",
+      "color_key": "wire_red",
+      "radius_m": 0.0021,
+      "plug_a": "phoenix_green",
+      "plug_b": "none",
+      "route": "hipr_pwr_pos",
+      "stage": 12
+    },
+    {
+      "name": "CBL_HipR_48V_Neg",
+      "color_key": "wire_black",
+      "radius_m": 0.0021,
+      "plug_a": "none",
+      "plug_b": "none",
+      "route": "hipr_pwr_neg",
+      "stage": 12
+    },
+    {
+      "name": "CBL_HipR_CAN_FD",
+      "color_key": "wire_teal",
+      "radius_m": 0.0017,
+      "plug_a": "jst_white",
+      "plug_b": "jst_white",
+      "route": "hipr_can",
+      "stage": 12
+    }
+  ],
+  "sizing_motions": {
+    "waist_width_macro": {
+      "cowl_fade_start": 906,
+      "cowl_clear": 918,
+      "cam_open_start": 922,
+      "cam_open_end": 934,
+      "slide_wide_peak": 962,
+      "slide_wide_hold": 970,
+      "slide_narrow_peak": 992,
+      "slide_reset": 1002,
+      "cam_close_end": 1012,
+      "cowl_restore": 1016,
+      "wide_each_side_mm": 32.0,
+      "narrow_each_side_mm": -18.0,
+      "mechanism": "synced_lhrh_leadscrew_top_dial_ip54_bellows",
+      "rail_length_mm": 272.0,
+      "max_outward_stroke_per_side_mm": 33.0,
+      "dial_turns_wide": 4.0
+    },
+    "thigh_telescope_macro": {
+      "cam_open_start": 1034,
+      "cam_open_end": 1046,
+      "pin_pull_end": 1058,
+      "slide_end": 1094,
+      "pin_lock_end": 1106,
+      "cam_close_end": 1118,
+      "thigh_ext_mm": 50.0,
+      "detent_pitch_mm": 10.0,
+      "detent_holes_traversed": 5,
+      "pin_pull_mm": 14.0,
+      "cam_open_deg": -72.0
+    },
+    "shank_telescope_macro": {
+      "cam_open_start": 1150,
+      "cam_open_end": 1160,
+      "pin_pull_end": 1170,
+      "slide_end": 1204,
+      "pin_lock_end": 1214,
+      "cam_close_end": 1224,
+      "shank_ext_mm": 40.0,
+      "detent_pitch_mm": 10.0,
+      "detent_holes_traversed": 4,
+      "pin_pull_mm": 14.0,
+      "cam_open_deg": -72.0,
+      "total_root_lift_mm": 90.0,
+      "floor_z_mm": -900.0
+    },
+    "turntable_360": {
+      "start": 1262,
+      "end": 1320
+    }
+  },
+  "fastener_kinematics": {
+    "m3_pcb": {
+      "axis_dir": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "approach_m": 0.044,
+      "engage_m": 0.0045,
+      "pitch_m": 0.0005,
+      "turns": 5.0,
+      "approach_frac": 0.42,
+      "rotation_mode": "QUATERNION"
+    },
+    "m4_rail": {
+      "axis_dir": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "approach_m": 0.044,
+      "engage_m": 0.0045,
+      "pitch_m": 0.0007,
+      "turns": 5.0,
+      "approach_frac": 0.42,
+      "rotation_mode": "QUATERNION"
+    },
+    "m6_structural": {
+      "axis_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "approach_m": 0.044,
+      "engage_m": 0.005,
+      "pitch_m": 0.001,
+      "turns": 5.0,
+      "approach_frac": 0.42,
+      "rotation_mode": "QUATERNION"
+    }
+  },
+  "real_kicad_pcbs": {
+    "pelvic_hub_8l": {
+      "file": "gait_exo_pelvic_hub_8l.kicad_pcb",
+      "outline": {
+        "shape": "rounded_rect",
+        "center_mm": [
+          68.0,
+          48.0
+        ],
+        "width_mm": 136.0,
+        "height_mm": 96.0,
+        "corner_r_mm": 3.0
+      },
+      "footprints": 246,
+      "traces_fcu": 1908,
+      "vias": 371,
+      "mounting_holes": 4
+    },
+    "joint_ring_6l": {
+      "file": "gait_exo_joint_ring_6l.kicad_pcb",
+      "outline": {
+        "shape": "annulus",
+        "center_mm": [
+          47.0,
+          47.0
+        ],
+        "r_inner_mm": 13.0,
+        "r_outer_mm": 47.0,
+        "width_mm": 94.0,
+        "height_mm": 94.0
+      },
+      "footprints": 150,
+      "traces_fcu": 881,
+      "vias": 373,
+      "mounting_holes": 4
+    },
+    "bms_charger_4l": {
+      "file": "gait_exo_bms_charger_4l.kicad_pcb",
+      "outline": {
+        "shape": "rounded_rect",
+        "center_mm": [
+          62.0,
+          38.0
+        ],
+        "width_mm": 124.0,
+        "height_mm": 76.0,
+        "corner_r_mm": 3.0
+      },
+      "footprints": 158,
+      "traces_fcu": 949,
+      "vias": 360,
+      "mounting_holes": 4
+    }
+  },
+  "totals": {
+    "real_pcb_count": 3,
+    "real_pcb_footprints": 554,
+    "real_pcb_traces_fcu": 3738,
+    "real_pcb_vias": 1104,
+    "cable_harness_count": 16,
+    "product_cover_types": 5
+  },
+  "real_brep_solids": 514,
+  "drilled_hole_count": 140,
+  "cover_count": 10,
+  "animated_bolts": 142,
+  "animated_nuts": 12
+}

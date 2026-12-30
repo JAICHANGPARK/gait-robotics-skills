@@ -26,7 +26,7 @@
   <a href="./README.zh.md">简体中文</a> ·
   <a href="./docs/SKILLS-SPECIFICATION.md">スキル仕様書</a> ·
   <a href="./docs/README.md">ディープリサーチ文書</a> ·
-  <a href="./samples/README.md">サンプルロボット (2種)</a> ·
+  <a href="./samples/README.md">サンプルロボット (3種: HEAVY / NORMAL / LIGHT)</a> ·
   <a href="./CHANGELOG.md">変更履歴</a> ·
   <a href="./CONTRIBUTING.md">コントリビューション</a>
 </p>
@@ -37,11 +37,13 @@
 
 ---
 
-## 収録成果物の全体像 — リファレンスロボット 2 機種 & 検証済みパッケージ
+## 収録成果物の全体像 — 3段階リファレンスロボット (`HEAVY` · `NORMAL` · `LIGHT`) & 検証済みパッケージ
+
+> **3-Tier ラインナップ** — **`HEAVY` (`TitanStride-H48`)** [`heavy-48v-gait-assist/`](./samples/heavy-48v-gait-assist/) (`150 kg` 高荷重, Rev 2.7 3軸伸縮) · **`NORMAL` (`EXO-12DOF`)** [`exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/) (`100 kg` 完全麻痺) · **`LIGHT` (`GaitLite-W1`)** [`gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/) (`2.44 kg` 日常股関節アシスト) · [**3機同時組立動画 (`45 s`)**](./samples/blender-step-assembly/gait_robot_trilogy_simultaneous_assembly.mp4)
 
 > **CAD・PCB・3D プリント・図面・配線・臨床シミュレーション・論文 PDF まですべて収録** — [サンプル一覧](./samples/README.md) · [arXiv プレプリント PDF](./docs/paper/main.pdf) · [ディープリサーチ 26 編](./docs/README.md) · [コネクタ・ケーブル BOM (`docs/26`)](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) · [28 スキル一覧](#28-種スキル一覧5-つのエンジニアリング領域グループ) · [インストール](#インストール方法claude-code--openai-codex--google-antigravity).
 
-| レイヤー | **`EXO-12DOF`** ([`samples/exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/))<br/>臨床完全麻痺リハビリ (`100 kg` + `35.30 kg`) | **`GaitLite-W1`** ([`samples/gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/))<br/>日常軽量股関節アシスト (`2.44 kg`) |
+| レイヤー | **`NORMAL` (`EXO-12DOF`)** ([`samples/exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/))<br/>臨床完全麻痺リハビリ (`100 kg` + `35.30 kg`) | **`LIGHT` (`GaitLite-W1`)** ([`samples/gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/))<br/>日常軽量股関節アシスト (`2.44 kg`) |
 | :--- | :--- | :--- |
 | **機構 CAD & IP54 ケース** | `ASM-100..500` 実 B-Rep `.step`/`.stl`・冷却ルーバー・IP54 `USB-C/microSD` ドア・`58.4 V` ドック・`TMP117` | 一体出力 `234×92×36 mm` `LW_104`・`LW_110B` IP54 フラップ・マイクロルーバー・`TMP117` |
 | **3D プリントパック (`.stl`/`.3mf`)** | **固有 `120` 種 / `125` STL · `.3MF` `22` 枚** ([ガイド](./samples/exo-12dof-sci-rehab/hardware/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) | **固有 `81` 種 / `81` STL · `.3MF` `7` 枚** ([ガイド](./samples/gaitlite-w1-daily-wearable/cad/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) |

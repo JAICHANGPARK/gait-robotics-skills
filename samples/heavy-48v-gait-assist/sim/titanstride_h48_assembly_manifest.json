@@ -1,0 +1,230 @@
+{
+  "schema": "gait_multi_robot_commercial_assembly_v2",
+  "robot": "titanstride_h48",
+  "tier": "heavy",
+  "display_name": "HEAVY (TitanStride-H48) — 110 kg Heavy 48V SCI",
+  "fps": 24,
+  "total_frames": 1320,
+  "duration_s": 55.0,
+  "floor_z_m": 0.0,
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Heavy O126 BLDC: 18-Tooth Stator, 216 Copper Turns & 20 Magnets",
+      "start": 1,
+      "end": 128
+    },
+    {
+      "stage": 2,
+      "name": "28:1 Wolfrom Gears, 16 RB8016 Rollers, Finned Housing & Joint-6L PCB",
+      "start": 129,
+      "end": 236
+    },
+    {
+      "stage": 3,
+      "name": "Telescoping Pelvis Beam, TR12 Lead-Screw, Spine Rails & LSO",
+      "start": 237,
+      "end": 328
+    },
+    {
+      "stage": 4,
+      "name": "48V 15S4P 32700 Pack, Standoffs & Real KiCad Hub-8L + BMS-4L PCBs",
+      "start": 329,
+      "end": 436
+    },
+    {
+      "stage": 5,
+      "name": "200W Heatsink, Stationary IP68 Fan Frames & 7-Blade Impellers",
+      "start": 437,
+      "end": 544
+    },
+    {
+      "stage": 6,
+      "name": "Bilateral Hip Columns, Gusseted C-Arms & Heavy O126 Hip QDDs",
+      "start": 545,
+      "end": 636
+    },
+    {
+      "stage": 7,
+      "name": "2-Piece Telescoping Thigh Spars, 17-4PH Pins & KAFO Shells",
+      "start": 637,
+      "end": 728
+    },
+    {
+      "stage": 8,
+      "name": "O126 Knee QDDs, 2-Piece Telescoping Shank Spars & AFO Shells",
+      "start": 729,
+      "end": 820
+    },
+    {
+      "stage": 9,
+      "name": "O104 Ankle QDDs, RB6013 CRB, Footplates & 48V/CAN Harnesses",
+      "start": 821,
+      "end": 904
+    },
+    {
+      "stage": 10,
+      "name": "MACRO 1: 200W Regen Bay — Stationary Fan Frames & Spinning Impellers",
+      "start": 905,
+      "end": 1004
+    },
+    {
+      "stage": 11,
+      "name": "MACRO 2: Waist Width Adjuster — External Dial & Sync TR12 Lead-Screw",
+      "start": 1005,
+      "end": 1092
+    },
+    {
+      "stage": 12,
+      "name": "MACRO 3: Thigh Telescoping Spar — 17-4PH Detent Pin Release (+45 mm)",
+      "start": 1093,
+      "end": 1176
+    },
+    {
+      "stage": 13,
+      "name": "MACRO 4: Shank Telescoping Spar — 17-4PH Detent Pin Release (+45 mm)",
+      "start": 1177,
+      "end": 1248
+    },
+    {
+      "stage": 14,
+      "name": "TitanStride-H48 (110 kg Heavy 48V SCI) — 3-Axis Adjustable Complete",
+      "start": 1249,
+      "end": 1320
+    }
+  ],
+  "hud_events": [
+    {
+      "start": 1,
+      "end": 128,
+      "text": "HEAVY · 01 / 14  O126 BLDC: 18-Tooth Stator, 216 Copper Turns & 20 Magnets"
+    },
+    {
+      "start": 129,
+      "end": 236,
+      "text": "HEAVY · 02 / 14  28:1 Wolfrom Gears, 16 RB8016 Rollers & Joint-6L PCB"
+    },
+    {
+      "start": 237,
+      "end": 328,
+      "text": "HEAVY · 03 / 14  Telescoping Pelvis Beam, TR12 Screw, Spine & LSO"
+    },
+    {
+      "start": 329,
+      "end": 436,
+      "text": "HEAVY · 04 / 14  48V 15S4P Pack, Standoffs & KiCad Hub-8L + BMS-4L PCBs"
+    },
+    {
+      "start": 437,
+      "end": 544,
+      "text": "HEAVY · 05 / 14  200W Heatsink, Stationary IP68 Fan Frames & Impellers"
+    },
+    {
+      "start": 545,
+      "end": 636,
+      "text": "HEAVY · 06 / 14  Hip Columns, Gusseted C-Arms & Heavy O126 Hip QDDs"
+    },
+    {
+      "start": 637,
+      "end": 728,
+      "text": "HEAVY · 07 / 14  2-Piece Telescoping Thigh Spars, 17-4PH Pins & KAFO"
+    },
+    {
+      "start": 729,
+      "end": 820,
+      "text": "HEAVY · 08 / 14  O126 Knee QDDs, Telescoping Shank Spars & AFO Shells"
+    },
+    {
+      "start": 821,
+      "end": 904,
+      "text": "HEAVY · 09 / 14  O104 Ankle QDDs, RB6013 CRB, Footplates & Harnesses"
+    },
+    {
+      "start": 905,
+      "end": 1004,
+      "text": "HEAVY · MACRO 1  200W Regen Bay: Stationary Frames & Spinning Impellers"
+    },
+    {
+      "start": 1005,
+      "end": 1092,
+      "text": "HEAVY · MACRO 2  Waist Width Adjuster: External Dial & TR12 Screw (+60 mm)"
+    },
+    {
+      "start": 1093,
+      "end": 1176,
+      "text": "HEAVY · MACRO 3  Thigh Telescoping Spar: 17-4PH Pin Release (+45 mm)"
+    },
+    {
+      "start": 1177,
+      "end": 1248,
+      "text": "HEAVY · MACRO 4  Shank Telescoping Spar: 17-4PH Pin Release (+45 mm)"
+    },
+    {
+      "start": 1249,
+      "end": 1320,
+      "text": "HEAVY (TitanStride-H48)  110 kg Heavy 48V SCI — Complete"
+    }
+  ],
+  "real_kicad_pcbs": {
+    "hub_8l": {
+      "file": "titanstride_h48_hub_8l.kicad_pcb",
+      "outline": {
+        "shape": "rounded_rect",
+        "center_mm": [
+          88.0,
+          55.0
+        ],
+        "width_mm": 176.0,
+        "height_mm": 110.0,
+        "corner_r_mm": 3.0
+      },
+      "footprints": 257,
+      "traces_fcu": 1981,
+      "vias": 430,
+      "mounting_holes": 6
+    },
+    "bms_4l": {
+      "file": "titanstride_h48_bms_4l.kicad_pcb",
+      "outline": {
+        "shape": "rounded_rect",
+        "center_mm": [
+          88.0,
+          50.0
+        ],
+        "width_mm": 176.0,
+        "height_mm": 100.0,
+        "corner_r_mm": 3.0
+      },
+      "footprints": 175,
+      "traces_fcu": 1383,
+      "vias": 373,
+      "mounting_holes": 8
+    },
+    "joint_6l": {
+      "file": "titanstride_h48_joint_6l.kicad_pcb",
+      "outline": {
+        "shape": "annulus",
+        "center_mm": [
+          60.0,
+          60.0
+        ],
+        "r_inner_mm": 16.0,
+        "r_outer_mm": 57.0,
+        "width_mm": 114.0,
+        "height_mm": 114.0
+      },
+      "footprints": 175,
+      "traces_fcu": 1240,
+      "vias": 357,
+      "mounting_holes": 9
+    }
+  },
+  "totals": {
+    "real_pcb_count": 3,
+    "real_pcb_footprints": 607,
+    "real_pcb_traces_fcu": 4604,
+    "real_pcb_vias": 1160
+  },
+  "real_brep_solids": 266,
+  "animated_bolts": 187
+}

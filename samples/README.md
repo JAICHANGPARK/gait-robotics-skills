@@ -1,12 +1,21 @@
-# Reference Robot Samples (`samples/`)
+# Reference Robot Samples (`samples/`) — `HEAVY` · `NORMAL` · `LIGHT`
 
-Complete, CI-verified reference outputs generated with the **Gait Robotics Full-Stack Suite (`v1.49.0`)** — covering mechanical B-Rep CAD (`.step`/`.stl`/`.3mf`/`.dxf`), ISO 2D drawing packs, KiCad 10 PCBs & turnkey fabrication Gerbers, electrical harness nailboards & BOMs, ISO 13485 modular assembly guides, firmware/ROS 2 control software, interactive HTML cutaways & simulators, and fresh `v1.49.0` **Master Orchestrator / ASME V&V 40** release dossiers.
+Complete, CI-verified reference outputs generated with the **Gait Robotics Full-Stack Suite (`v1.49.0`)** — organized into 3 tiers (**`HEAVY`** / **`NORMAL`** / **`LIGHT`**), covering mechanical B-Rep CAD (`.step`/`.stl`/`.3mf`/`.dxf`), ISO 2D drawing packs, KiCad 10 PCBs & turnkey fabrication Gerbers, electrical harness nailboards & BOMs, ISO 13485 modular assembly guides, firmware/ROS 2 control software, commercial 3D assembly videos, and **Master Orchestrator / ASME V&V 40** release dossiers.
 
-이 디렉터리는 본 **28종 풀스택 스킬 스위트(`v1.49.0`)** 로 실제 생성·검증한 두 가지 보행로봇의 실물 엔지니어링 패키지 전체를 담고 있습니다. (기존 `assets/`의 렌더링 GIF/PNG 및 `docs/` 명세서 외에 실제 발주·시뮬레이션·개발에 쓰이는 CAD/PCB/Gerber/펌웨어/하네스/조립가이드/릴리스 도시에가 모두 포함됩니다.)
+이 디렉터리는 본 **28종 풀스택 스킬 스위트(`v1.49.0`)** 로 실제 생성·검증한 3개 등급(**`HEAVY` · `NORMAL` · `LIGHT`**) 보행로봇의 실물 엔지니어링 패키지 전체를 담고 있습니다. (기존 폴더명·CAD/PCB 경로는 링크·CI 호환성 유지를 위해 그대로 보존했습니다.)
+
+### 3-Tier Lineup & Commercial Assembly Showcases
+
+| Tier | Model | Directory | Target Load / Role | Commercial Assembly Video |
+| :--- | :--- | :--- | :--- | :--- |
+| **`HEAVY`** | `TitanStride-H48` (Rev 2.7) | [`heavy-48v-gait-assist/`](./heavy-48v-gait-assist/) | `120 kg` user + `30 kg` payload (`150 kg`, 3-axis telescoping) | [`titanstride_h48_commercial_assembly.mp4`](./heavy-48v-gait-assist/sim/titanstride_h48_commercial_assembly.mp4) (`55 s`) |
+| **`NORMAL`** | `EXO-12DOF` | [`exo-12dof-sci-rehab/`](./exo-12dof-sci-rehab/) | `100 kg` Complete-SCI Hospital Rehab (`12-DOF`) | [`gait_robot_commercial_showcase.mp4`](./blender-step-assembly/gait_robot_commercial_showcase.mp4) (`55 s`) |
+| **`LIGHT`** | `GaitLite-W1` | [`gaitlite-w1-daily-wearable/`](./gaitlite-w1-daily-wearable/) | `2.1–2.44 kg` Daily Community Hip Assist (`2-DOF`) | [`gaitlite_w1_commercial_assembly.mp4`](./gaitlite-w1-daily-wearable/sim/gaitlite_w1_commercial_assembly.mp4) (`30 s`) |
+| **ALL 3** | **Trilogy Showcase** | [`blender-step-assembly/`](./blender-step-assembly/) | Side-by-side simultaneous assembly (`1,003` B-Rep solids, `8` PCBs) | [`gait_robot_trilogy_simultaneous_assembly.mp4`](./blender-step-assembly/gait_robot_trilogy_simultaneous_assembly.mp4) (`45 s`) |
 
 ---
 
-## 1. [`exo-12dof-sci-rehab/`](./exo-12dof-sci-rehab/) — `EXO-12DOF` Complete SCI Hospital Rehab Exoskeleton
+## 1. `NORMAL` (`EXO-12DOF`) — [`exo-12dof-sci-rehab/`](./exo-12dof-sci-rehab/) Complete SCI Hospital Rehab Exoskeleton
 
 - **Target Patient / Load:** Complete SCI (`ASIA A/B`), up to `100 kg` patient + `35.3 kg` Rev 6.1 exoskeleton (`12-DOF`, `48 V 15S4P LiFePO4`, `17 PCBs` across `5` unique board designs)
 - **Fresh `v1.49.0` Orchestrator Gate:** `21/21` stages PASS · `10/10` consistency gates · `16/16` ASME V&V 40 corners · `103` hashed artifacts
@@ -27,7 +36,7 @@ Complete, CI-verified reference outputs generated with the **Gait Robotics Full-
 
 ---
 
-## 2. [`gaitlite-w1-daily-wearable/`](./gaitlite-w1-daily-wearable/) — `GaitLite-W1` Lightweight Daily Wearable Hip Robot (`< 3 kg`)
+## 2. `LIGHT` (`GaitLite-W1`) — [`gaitlite-w1-daily-wearable/`](./gaitlite-w1-daily-wearable/) Lightweight Daily Wearable Hip Robot (`< 3 kg`)
 
 - **Target User / Form Factor:** Daily community walking assistance, `2.44 kg` non-weight-bearing hip exoskeleton (`2-DOF` QDD, `6S` Li-ion Smart BMS, BLE 6.0, injection-mold & 3D-print ready)
 - **Fresh `v1.49.0` Orchestrator Gate:** `23/23` stages PASS · `10/10` consistency gates · `16/16` ASME V&V 40 corners · `104` hashed artifacts
@@ -46,7 +55,7 @@ Complete, CI-verified reference outputs generated with the **Gait Robotics Full-
 
 ---
 
-## 3. [`heavy-48v-gait-assist/`](./heavy-48v-gait-assist/) — `TitanStride-H48` Rev 2.1 Heavy-Class 48 V Exoskeleton (`150 kg` Load · Curved `LSO/KAFO/AFO` · `3 oz` PCBs)
+## 3. `HEAVY` (`TitanStride-H48`) — [`heavy-48v-gait-assist/`](./heavy-48v-gait-assist/) Rev 2.7 Heavy-Class 48 V Exoskeleton (`150 kg` Load · 3-Axis Telescoping · `3 oz` PCBs)
 
 - **Target User / Load:** Heavy-duty clinical & industrial load-bearing / stair-assist (`120 kg` user + `30 kg` payload = **`150 kg`**, `42.19 kg` exo, `185.65 kg` sim total, `6-DOF` bilateral **`Ø126 mm` `28:1` `280 Nm` pk** + **`Ø104 mm` `24:1` `170 Nm` pk**, real **`15S4P 32700` `11.14 L / 11.25 kg` `24 Ah / 1,152 Wh`**, `50 mm` deep bay)
 - **Built to Heavy-Class & Orthotic Scale (`SL-13`):** Curved flared `LSO/KAFO/AFO` + `12 mm ISO 10993` soft liners + `ISO 13854` pinch guards (all 3 robots carry audited `orthotic_interface_spec.json`!), `2.2 Ω / 200 W` finned dual-chopper regen (`355.37 V → 56.41 V`), `80 A / 70 V` MIDI fuse, dual `40 A` joint fuses, `XT90PW-M / XT90S-F`, `M5/M6` ring lugs, `3 oz` outer / `2 oz` inner PCBs, and `16/16` ASME V&V 40 corners PASS.

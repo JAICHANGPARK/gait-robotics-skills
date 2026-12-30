@@ -4,32 +4,32 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gait Robotics Full-Stack Suite</title>
-  <meta name="description" content="Open-source 28-skill agent suite for clinical gait rehabilitation robots, lightweight daily wearables, and heavy-class 48 V exoskeletons with 4K 2.5D storytelling, engineering asset atlas, 1080p videos, and offline 3D demos." />
+  <meta name="description" content="Open-source 28-skill agent suite for clinical gait rehabilitation robots, lightweight daily wearables, and heavy-class 48 V exoskeletons with interactive real-time 3D B-Rep CAD studio, 1080p launch videos, asset atlas, and offline demos." />
   <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.min.js"
+      }
+    }
+  </script>
 </head>
 <body>
-  <div id="stage-loader" class="stage-loader" role="status" aria-label="Loading Gait Robotics showcase">
-    <div class="loader-mark">
-      <img src="./assets/logo.svg" alt="" width="40" height="40" />
-      <span class="loader-title">Gait Robotics</span>
-      <span class="loader-bar" aria-hidden="true"><span></span></span>
-    </div>
-  </div>
-
-  <header class="site-header" id="siteHeader" inert>
+  <header class="site-header" id="siteHeader">
     <div class="header-inner">
-      <a class="brand" href="#top" id="brandTopLink" aria-label="Gait Robotics Full-Stack Suite">
+      <a class="brand" href="#top" aria-label="Gait Robotics Full-Stack Suite">
         <img src="./assets/logo.svg" alt="" width="28" height="28" />
         <span class="brand-text">Gait Robotics</span>
       </a>
 
-      <nav class="site-nav hub-only" aria-label="Primary navigation">
-        <a href="#showcase" data-i18n="nav.simulations">Showcase</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#hero3dTrack" data-i18n="nav.studio3d">3D Studio</a>
         <a href="#robots" data-i18n="nav.robots">Robots</a>
+        <a href="#simulations" data-i18n="nav.simulations">Simulations</a>
         <a href="#hardware" data-i18n="nav.hardware">Hardware</a>
         <a href="#atlas" data-i18n="nav.atlas">Atlas</a>
         <a href="#skills" data-i18n="nav.skills">Skills</a>
@@ -41,94 +41,86 @@
           <span class="sr-only" data-i18n="lang.label">Language</span>
           <select id="langSelect" class="lang-select" aria-label="Language selector"></select>
         </label>
-        <a class="hdr-btn hdr-btn-ghost story-only" href="#engineeringHub" data-i18n="hdr.exploreHub">Explore Hub</a>
         <button type="button" class="hdr-btn hdr-btn-primary" id="openInstallBtn" data-i18n="hdr.install">Install</button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- 5-Chapter 4K Multi-Plane 2.5D Parallax Storytelling Track -->
-    <div id="storyTrack" class="story-track" aria-label="Gait Robotics interactive story">
-      <div id="parallaxStage" class="parallax-stage">
-        <div class="stage-canvas" id="stageCanvas">
+    <!-- Apple-style Real-Time Scroll-Driven 3D WebGL Studio -->
+    <section id="hero3dTrack" class="hero-3d-track" aria-label="Interactive 3D exoskeleton showcase">
+      <div id="studio3dStage" class="studio-3d-stage">
+        <canvas id="robotCanvas" class="robot-canvas" aria-label="Interactive 3D B-Rep exoskeleton viewer"></canvas>
 
-          <!-- Scene 1: Cover — Z-sandwiched monumental title behind real EXO-12DOF Cycles cutout -->
-          <section class="scene scene-1" data-scene="1" aria-label="Gait Robotics Cover">
-            <img class="layer z-scene" data-scene="1" data-depth="scene" src="./layers/s1-scene-3840.webp" alt="Dark clinical robotics laboratory studio bay" />
-            <h1 class="cover-title" id="coverTitle">Gait Robotics</h1>
-            <img class="layer z-mid" data-scene="1" data-depth="mid" src="./layers/s1-mid-3840.webp" alt="EXO-12DOF real B-Rep exoskeleton on studio plinth" />
-            <img class="layer z-near" data-scene="1" data-depth="near" src="./layers/s1-near-3840.webp" alt="" aria-hidden="true" />
-            <div class="story-copy cover-copy" data-copy="1">
-              <p class="cover-sub" data-i18n="story.s1.sub">Twenty-eight verified engineering skills from control law to production silicon.</p>
+        <img id="studioFallback" class="studio-fallback" src="./assets/exo12dof_studio_cycles_showcase.png" alt="EXO-12DOF Cycles PBR studio showcase" hidden />
+
+        <div id="studioLoader" class="studio-loader" role="status" aria-live="polite">
+          <span class="loader-ring" aria-hidden="true"></span>
+          <span data-i18n="s3d.loading">Loading 3D B-Rep CAD...</span>
+        </div>
+
+        <!-- 5 Clean Editorial Scroll Beats (open dark left column on desktop) -->
+        <div class="beat-overlay">
+          <div class="beat-panel is-active" data-beat="1">
+            <h1 class="beat-hero-title" data-i18n="s3d.beat1.title">Gait Robotics</h1>
+            <p class="beat-body" data-i18n="s3d.beat1.body">Twenty-eight verified engineering skills uniting real B-Rep CAD, control law, KiCad 10 silicon, and 500 Hz physics across three complete exoskeletons.</p>
+            <div class="beat-actions">
+              <a class="btn-primary" href="#engineeringHub" data-i18n="story.s5.cta">Enter Engineering Hub</a>
             </div>
-          </section>
-
-          <!-- Scene 2: Three Verified Reference Platforms (copy pocket: left) -->
-          <section class="scene scene-2" data-scene="2" aria-label="Three verified reference robots">
-            <img class="layer z-scene" data-scene="2" data-depth="scene" src="./layers/s2-scene-3840.webp" alt="Dark precision mechanical engineering bay" />
-            <img class="layer z-mid" data-scene="2" data-depth="mid" src="./layers/s2-mid-3840.webp" alt="TitanStride-H48 and GaitLite-W1 real B-Rep exoskeletons" />
-            <img class="layer z-near" data-scene="2" data-depth="near" src="./layers/s2-near-3840.webp" alt="" aria-hidden="true" />
-            <div class="story-copy copy-left" data-copy="2">
-              <h2 data-i18n="story.s2.title">Three verified reference robots</h2>
-              <p data-i18n="story.s2.body">Inspect EXO-12DOF for clinical SCI rehab, GaitLite-W1 for 2.44 kg daily hip assist, and TitanStride-H48 for 150 kg heavy-duty loads.</p>
-            </div>
-          </section>
-
-          <!-- Scene 3: 500 Hz Biomechanics & 80-Muscle Twin (copy pocket: right) -->
-          <section class="scene scene-3" data-scene="3" aria-label="Physics verified at 500 Hz">
-            <img class="layer z-scene" data-scene="3" data-depth="scene" src="./layers/s3-scene-3840.webp" alt="Dark clinical gait-analysis motion-capture hall" />
-            <img class="layer z-mid" data-scene="3" data-depth="mid" src="./layers/s3-mid-3840.webp" alt="EXO-12DOF articulated lower-limb profile" />
-            <img class="layer z-near" data-scene="3" data-depth="near" src="./layers/s3-near-3840.webp" alt="" aria-hidden="true" />
-            <div class="story-copy copy-right" data-copy="3">
-              <h2 data-i18n="story.s3.title">Physics tested at 500 Hz</h2>
-              <p data-i18n="story.s3.body">Every control rule runs closed-loop across MuJoCo 4.2.0, zero-heap ISO C99 firmware, and 80-muscle MyoSuite digital twins.</p>
-            </div>
-          </section>
-
-          <!-- Scene 4: 17-Board KiCad 10 Silicon & Thermal Safety (copy pocket: upper-left) -->
-          <section class="scene scene-4" data-scene="4" aria-label="Production PCBs with thermal gates">
-            <img class="layer z-scene" data-scene="4" data-depth="scene" src="./layers/s4-scene-3840.webp" alt="Dark macro electronics studio with multi-layer PCBs and copper busbars" />
-            <img class="layer z-mid" data-scene="4" data-depth="mid" src="./layers/s4-mid-3840.webp" alt="Annular 6-layer JointRing-6L motor driver PCB with heatsink fins" />
-            <img class="layer z-near" data-scene="4" data-depth="near" src="./layers/s4-near-3840.webp" alt="" aria-hidden="true" />
-            <div class="story-copy copy-top-left" data-copy="4">
-              <h2 data-i18n="story.s4.title">Production PCBs with thermal gates</h2>
-              <p data-i18n="story.s4.body">All KiCad 10 boards pass zero-error DRC and ERC with per-board NTC, TMP117, and TMP1075 interlocks wired to hardware STO.</p>
-            </div>
-          </section>
-
-          <!-- Scene 5: Finale — Open Hardware Fleet (copy pocket: centered upper 62%) -->
-          <section class="scene scene-5" data-scene="5" aria-label="Open hardware ready to build">
-            <img class="layer z-scene" data-scene="5" data-depth="scene" src="./layers/s5-scene-3840.webp" alt="Dark symmetrical robotics exhibition gallery" />
-            <img class="layer z-mid" data-scene="5" data-depth="mid" src="./layers/s5-mid-3840.webp" alt="GaitLite-W1, EXO-12DOF, and TitanStride-H48 fleet lineup" />
-            <img class="layer z-near" data-scene="5" data-depth="near" src="./layers/s5-near-3840.webp" alt="" aria-hidden="true" />
-            <div class="story-copy copy-center" data-copy="5">
-              <h2 data-i18n="story.s5.title">Open hardware ready to build</h2>
-              <p data-i18n="story.s5.body">Enter the full Dark Medical Studio hub for CAD, ISO 128 drawings, 1080p launch videos, offline demos, and 28 installable skills.</p>
-              <div class="finale-actions">
-                <a class="btn-primary" id="enterHubBtn" href="#engineeringHub" data-i18n="story.s5.cta">Enter Engineering Hub</a>
-                <button type="button" class="btn-secondary" id="finaleInstallBtn" data-i18n="story.s5.install">Install Suite</button>
-              </div>
-            </div>
-          </section>
-
-          <!-- Strictly One-Way Physical Camera Wipes -->
-          <div id="wipeLayer" class="wipe-layer" aria-hidden="true">
-            <img id="wipe12" class="wipe-prop" src="./layers/w12-pillar-3840.webp" alt="" />
-            <img id="wipe23" class="wipe-prop" src="./layers/w23-beam-3840.webp" alt="" />
-            <img id="wipe34" class="wipe-prop" src="./layers/w34-column-3840.webp" alt="" />
-            <img id="wipe45L" class="wipe-prop wipe-door" src="./layers/w45-door-left-3840.webp" alt="" />
-            <img id="wipe45R" class="wipe-prop wipe-door" src="./layers/w45-door-right-3840.webp" alt="" />
           </div>
 
+          <div class="beat-panel" data-beat="2">
+            <h2 class="beat-title" data-i18n="s3d.beat2.title">Coaxial 3-DOF QDD hip stack</h2>
+            <p class="beat-body" data-i18n="s3d.beat2.body">Hollow-shaft planetary actuation engineered for 100 kg clinical SCI loads, integrated with annular 6-layer FOC rings and dual NTC thermal interlocks.</p>
+          </div>
+
+          <div class="beat-panel" data-beat="3">
+            <h2 class="beat-title" data-i18n="s3d.beat3.title">Ti-6Al-4V Cardan ankle and GRF footplate</h2>
+            <p class="beat-body" data-i18n="s3d.beat3.body">Tested closed-loop at 500 Hz across MuJoCo 4.2.0, zero-heap ISO C99 firmware, and 80-muscle MyoSuite digital twins.</p>
+          </div>
+
+          <div class="beat-panel" data-beat="4">
+            <h2 class="beat-title" data-i18n="s3d.beat4.title">GaitLite-W1 daily hip wearable</h2>
+            <p class="beat-body" data-i18n="s3d.beat4.body">A 2.44 kg non-weight-bearing community assistant with 6S smart BMS, quiet sub-50 dBA drives, and BLE 6.0 mobile control.</p>
+          </div>
+
+          <div class="beat-panel" data-beat="5">
+            <h2 class="beat-title" data-i18n="s3d.beat5.title">TitanStride-H48 heavy-class 48 V</h2>
+            <p class="beat-body" data-i18n="s3d.beat5.body">Rated for 150 kg payloads with 280 Nm QDD joints, curved LSO/KAFO/AFO shells, 3 oz power PCBs, and dual-chopper regen braking.</p>
+            <div class="beat-actions">
+              <a class="btn-primary" href="#engineeringHub" data-i18n="story.s5.cta">Enter Engineering Hub</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minimal Bottom Studio Model Dock -->
+        <div class="studio-dock-wrap">
+          <div class="studio-dock" id="studioModelDock" role="group" aria-label="Switch 3D robot model">
+            <button type="button" class="dock-btn is-active" data-model="exo" aria-pressed="true">EXO-12DOF</button>
+            <button type="button" class="dock-btn" data-model="gaitlite" aria-pressed="false">GaitLite-W1</button>
+            <button type="button" class="dock-btn" data-model="titanstride" aria-pressed="false">TitanStride-H48</button>
+          </div>
+          <div class="studio-dock-meta">
+            <span class="drag-hint" data-i18n="s3d.dragHint">Drag to rotate 360°</span>
+            <button type="button" class="reset-cam-btn" id="resetCamBtn" data-i18n="s3d.resetCam" hidden>Reset view</button>
+          </div>
+        </div>
+
+        <!-- Thin Right-Edge 5-Beat Progress Rail -->
+        <div class="studio-rail" id="studioRail" aria-hidden="true">
+          <span class="is-active"></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- Dark Medical Studio Engineering Hub -->
     <div id="engineeringHub" class="engineering-hub">
 
-      <section class="section hub-showcase" id="showcase">
+      <section class="section hub-showcase reveal-section" id="showcase">
         <div class="container">
           <div class="section-head section-head-center">
             <h2 data-i18n="hero.title">Build clinical gait robots from control law to silicon.</h2>
@@ -160,7 +152,7 @@
         </div>
       </section>
 
-      <section class="section section-alt" id="robots">
+      <section class="section section-alt reveal-section" id="robots">
         <div class="container">
           <div class="section-head">
             <h2 data-i18n="robots.title">Three reference robots ready to inspect</h2>
@@ -201,7 +193,7 @@
         </div>
       </section>
 
-      <section class="section" id="simulations">
+      <section class="section reveal-section" id="simulations">
         <div class="container">
           <div class="section-head">
             <h2 data-i18n="sim.title">Verified biomechanics and field stress tests</h2>
@@ -223,7 +215,7 @@
         </div>
       </section>
 
-      <section class="section section-alt" id="hardware">
+      <section class="section section-alt reveal-section" id="hardware">
         <div class="container">
           <div class="section-head">
             <h2 data-i18n="hw.title">Production PCBs with per-board thermal interlocks</h2>
@@ -308,7 +300,7 @@
         </div>
       </section>
 
-      <section class="section" id="atlas">
+      <section class="section reveal-section" id="atlas">
         <div class="container">
           <div class="section-head">
             <h2 data-i18n="atlas.title">Complete engineering asset atlas</h2>
@@ -337,7 +329,7 @@
         </div>
       </section>
 
-      <section class="section section-alt" id="skills">
+      <section class="section section-alt reveal-section" id="skills">
         <div class="container">
           <div class="section-head">
             <h2 data-i18n="skills.title">Explore all twenty-eight engineering skills</h2>
@@ -363,7 +355,7 @@
         </div>
       </section>
 
-      <section class="section" id="docs">
+      <section class="section reveal-section" id="docs">
         <div class="container">
           <div class="split-grid">
             <div class="quickstart-col">
@@ -466,5 +458,6 @@
   <script src="./assets_manifest.js"></script>
   <script src="./i18n.js"></script>
   <script src="./app.js"></script>
+  <script type="module" src="./stage3d.js"></script>
 </body>
 </html>

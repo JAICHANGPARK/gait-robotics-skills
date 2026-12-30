@@ -32,11 +32,17 @@ DEMO_SOURCES = {
     "gaitlite_w1_cutaway.html": Path("samples/gaitlite-w1-daily-wearable/illustrate/gaitlite_w1_cutaway.html"),
 }
 
+MODEL_SOURCES = {
+    "exo12dof.glb": Path("samples/exo-12dof-sci-rehab/hardware/brep_assemblies/exo12dof_web_viewer.glb"),
+    "gaitlite_w1.glb": Path("samples/gaitlite-w1-daily-wearable/cad/gaitlite_w1_web_viewer.glb"),
+    "titanstride_h48.glb": Path("samples/heavy-48v-gait-assist/cad/titanstride_h48_web_viewer.glb"),
+}
+
 EXPECTED_LANG_COUNT = 30
 EXPECTED_RTL_CODES = {"ar", "he", "fa", "ur"}
 
 _SRT_TIME_RE = re.compile(r"(\d{2}:\d{2}:\d{2}),(\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}),(\d{3})")
-_REF_RE = re.compile(r"\./((?:assets|demos|layers)/[A-Za-z0-9._\-/]+)")
+_REF_RE = re.compile(r"\./((?:assets|demos|models|vendor)/[A-Za-z0-9._\-/]+)")
 _MEDIA_EXTS = {".png", ".gif", ".mp4"}
 
 
@@ -152,6 +158,16 @@ def build_pages(repo_root: Path, out_dir: Path) -> int:
             return 1
         shutil.copy2(src_path, demos_out / out_name)
 
+    # 4b. Copy real B-Rep 3D GLB models for interactive WebGL studio
+    models_out = out_dir / "models"
+    models_out.mkdir(parents=True, exist_ok=True)
+    for out_name, rel_src in MODEL_SOURCES.items():
+        src_path = repo_root / rel_src
+        if not src_path.is_file():
+            print(f"ERROR: Missing 3D GLB model source: {src_path}", file=sys.stderr)
+            return 1
+        shutil.copy2(src_path, models_out / out_name)
+
     # 5. Generate static assets_manifest.js covering every PNG/GIF/MP4 in out_dir/assets/
     manifest_entries: list[dict[str, object]] = []
     out_assets_dir = out_dir / "assets"
@@ -170,11 +186,16 @@ def build_pages(repo_root: Path, out_dir: Path) -> int:
     # 6. Write .nojekyll so GitHub Pages serves everything untouched
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
 
-    # 7. Strictly validate required refs (index.html, styles.css, and all ./demos/... in app.js)
+    # 7. Strictly validate required refs (index.html, styles.css, stage3d.js, and demos/models/vendor in app.js)
     html_refs = _collect_refs(site_dir / "index.html")
     css_refs = _collect_refs(site_dir / "styles.css")
     js_refs = _collect_refs(site_dir / "app.js")
-    required_refs = html_refs | css_refs | {r for r in js_refs if r.startswith("demos/")}
+    stage_refs = _collect_refs(site_dir / "stage3d.js")
+    required_refs = (
+        html_refs
+        | css_refs
+        | {r for r in (js_refs | stage_refs) if r.startswith(("demos/", "models/", "vendor/"))}
+    )
 
     missing_required = sorted(r for r in required_refs if not (out_dir / r).is_file())
     if missing_required:
@@ -197,6 +218,7 @@ def build_pages(repo_root: Path, out_dir: Path) -> int:
         f"Manifest auto-coverage: {len(manifest_entries)}/{len(all_media)} (100%) | "
         f"WebVTT tracks: {vtt_count} | "
         f"Standalone demos: {len(DEMO_SOURCES)} | "
+        f"3D GLB models: {len(MODEL_SOURCES)} | "
         f"Missing required: 0"
     )
     if uncurated_media:

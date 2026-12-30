@@ -26,7 +26,7 @@
   <a href="./README.ja.md">日本語</a> ·
   <a href="./docs/SKILLS-SPECIFICATION.md">技能规范文档</a> ·
   <a href="./docs/README.md">深度研究文档</a> ·
-  <a href="./samples/README.md">示例机器人 (2款)</a> ·
+  <a href="./samples/README.md">示例机器人 (3款: HEAVY / NORMAL / LIGHT)</a> ·
   <a href="./CHANGELOG.md">更新日志</a> ·
   <a href="./CONTRIBUTING.md">贡献指南</a>
 </p>
@@ -37,11 +37,13 @@
 
 ---
 
-## 完整成果总览 — 2 款参考机器人与实测工程交付包
+## 完整成果总览 — 3 级参考机器人 (`HEAVY` · `NORMAL` · `LIGHT`) 与实测工程交付包
+
+> **三级产品线** — **`HEAVY` (`TitanStride-H48`)** [`heavy-48v-gait-assist/`](./samples/heavy-48v-gait-assist/) (`150 kg` 重载, Rev 2.7 三轴伸缩) · **`NORMAL` (`EXO-12DOF`)** [`exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/) (`100 kg` 完全截瘫) · **`LIGHT` (`GaitLite-W1`)** [`gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/) (`2.44 kg` 日常助行) · [**3 机同时装配视频 (`45 s`)**](./samples/blender-step-assembly/gait_robot_trilogy_simultaneous_assembly.mp4)
 
 > **从 CAD、PCB、3D 打印、工程图、线束、临床仿真到 arXiv 论文 PDF 全部齐备** — [样本总览](./samples/README.md) · [arXiv 预印本 PDF](./docs/paper/main.pdf) · [26 篇深度文档](./docs/README.md) · [连接器与线材 BOM (`docs/26`)](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) · [28 项技能矩阵](#28-项全栈技能矩阵5-大工程领域分组) · [安装方式](#安装方法claude-code--openai-codex--google-antigravity).
 
-| 交付层级 | **`EXO-12DOF`** ([`samples/exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/))<br/>临床完全截瘫康复 (`100 kg` + `35.30 kg`) | **`GaitLite-W1`** ([`samples/gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/))<br/>日常超轻量髋部助行 (`2.44 kg`) |
+| 交付层级 | **`NORMAL` (`EXO-12DOF`)** ([`samples/exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/))<br/>临床完全截瘫康复 (`100 kg` + `35.30 kg`) | **`LIGHT` (`GaitLite-W1`)** ([`samples/gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/))<br/>日常超轻量髋部助行 (`2.44 kg`) |
 | :--- | :--- | :--- |
 | **机械 CAD 与 IP54 外壳** | `ASM-100..500` 真实 B-Rep `.step`/`.stl` · 散热百叶 · IP54 `USB-C/microSD` 门 · `58.4 V` 充电口 · `TMP117` | 单件打印 `234×92×36 mm` `LW_104` · `LW_110B` IP54 翻盖 · 微型百叶 · `TMP117` |
 | **3D 打印包 (`.stl`/`.3mf`)** | **独特 `120` 件 / `125` STL · `.3MF` `22` 盘** ([指南](./samples/exo-12dof-sci-rehab/hardware/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) | **独特 `81` 件 / `81` STL · `.3MF` `7` 盘** ([指南](./samples/gaitlite-w1-daily-wearable/cad/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) |

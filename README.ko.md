@@ -26,7 +26,7 @@
   <a href="./README.zh.md">简体中文</a> ·
   <a href="./docs/SKILLS-SPECIFICATION.md">스킬 명세서</a> ·
   <a href="./docs/README.md">딥리서치 문서</a> ·
-  <a href="./samples/README.md">샘플 로봇 (2종)</a> ·
+  <a href="./samples/README.md">샘플 로봇 (3종: HEAVY / NORMAL / LIGHT)</a> ·
   <a href="./CHANGELOG.md">변경 이력</a> ·
   <a href="./CONTRIBUTING.md">기여 가이드</a>
 </p>
@@ -37,11 +37,13 @@
 
 ---
 
-## 한눈에 보는 전체 산출물 — 레퍼런스 로봇 2종 & 실전 검증 패키지
+## 한눈에 보는 전체 산출물 — 3단계 레퍼런스 로봇 (`HEAVY` · `NORMAL` · `LIGHT`) & 실전 검증 패키지
+
+> **3-Tier 라인업** — **`HEAVY` (`TitanStride-H48`)** [`heavy-48v-gait-assist/`](./samples/heavy-48v-gait-assist/) (`150 kg` 고하중, Rev 2.7 3축 길이조절) · **`NORMAL` (`EXO-12DOF`)** [`exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/) (`100 kg` 완전마비 재활) · **`LIGHT` (`GaitLite-W1`)** [`gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/) (`2.44 kg` 일상 보행보조) · [**3대 동시 조립 영상 (`45 s`)**](./samples/blender-step-assembly/gait_robot_trilogy_simultaneous_assembly.mp4)
 
 > **설계 → 회로 → 3D 프린트 → 도면 → 레고식 매뉴얼 → 배선 → 시뮬레이션 → 통합 관제 → 논문까지 모두 리포에 들어 있습니다** — [샘플 전체 보기](./samples/README.md) · [arXiv 프리프린트 논문 PDF](./docs/paper/main.pdf) · [딥리서치 27종](./docs/README.md) · [커넥터·케이블 구매 BOM (`docs/26`)](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) · [실시간 관제·발열 검증 (`docs/27`)](./docs/27-unified-realtime-telemetry-and-control-room.ko.md) · [28종 스킬 매트릭스](#포함-스킬-28종-풀스택--5대-도메인-그룹-정렬) · [설치하기](#설치-방법-claude-code--openai-codex--google-antigravity).
 
-| 산출물 레이어 | **`EXO-12DOF`** ([`samples/exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/))<br/>병원용 완전마비 재활 (`100 kg` 환자 + `35.30 kg`) | **`GaitLite-W1`** ([`samples/gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/))<br/>일상용 초경량 고관절 보조 (`2.44 kg`, 비체중지지) |
+| 산출물 레이어 | **`NORMAL` (`EXO-12DOF`)** ([`samples/exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/))<br/>병원용 완전마비 재활 (`100 kg` 환자 + `35.30 kg`) | **`LIGHT` (`GaitLite-W1`)** ([`samples/gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/))<br/>일상용 초경량 고관절 보조 (`2.44 kg`, 비체중지지) |
 | :--- | :--- | :--- |
 | **기구 CAD & IP54 케이스** | `ASM-100..500` 실물 OpenCASCADE B-Rep `.step`/`.stl`, 듀얼존 루버, IP54 `USB-C/microSD` 도어, `58.4 V` 충전독, 요추 `TMP117` 프로브 ([설계서](./docs/CAD_DESIGN_SPECIFICATION.ko.md)) | `234×92×36 mm` 단일 출력 `LW_104` 케이스, `LW_110B` IP54 TPU 플랩, 마이크로 루버, 플러시 `TMP117` ([설계서](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)) |
 | **전 파츠 3D 프린트 팩 (`.stl`/`.3mf`)** | **고유 `120`종 / `125` STL · `.3MF` `22`판** (COTS `241`개 제외) ([출력 가이드](./samples/exo-12dof-sci-rehab/hardware/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) | **고유 `81`종 / `81` STL · `.3MF` `7`판** (COTS `114`개 제외) ([출력 가이드](./samples/gaitlite-w1-daily-wearable/cad/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) |

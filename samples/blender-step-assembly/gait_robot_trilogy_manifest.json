@@ -1,0 +1,322 @@
+{
+  "schema": "gait_robot_trilogy_simultaneous_assembly_v1",
+  "fps": 24,
+  "total_frames": 1080,
+  "duration_s": 45.0,
+  "stages": [
+    {
+      "stage": 1,
+      "name": "HEAVY · NORMAL · LIGHT — Core Chassis, Pelvis Beams & Spines",
+      "start": 1,
+      "end": 120
+    },
+    {
+      "stage": 2,
+      "name": "Batteries & All 8 Real KiCad 10 PCBs (1,498 3D Footprints)",
+      "start": 121,
+      "end": 240
+    },
+    {
+      "stage": 3,
+      "name": "Rear Shells, Aero Cowl, 200W Heatsink & Stationary IP68 Fans",
+      "start": 241,
+      "end": 350
+    },
+    {
+      "stage": 4,
+      "name": "Simultaneous Hip BLDC / QDD Drives, Magnets & Joint-6L PCBs",
+      "start": 351,
+      "end": 470
+    },
+    {
+      "stage": 5,
+      "name": "Waist Wings, Telescoping Thigh Spars, Fairings & KAFO Shells",
+      "start": 471,
+      "end": 590
+    },
+    {
+      "stage": 6,
+      "name": "Knee/Ankle QDDs, Shanks, Footplates & Plugged 48V/CAN Harnesses",
+      "start": 591,
+      "end": 710
+    },
+    {
+      "stage": 7,
+      "name": "SYNC DEMO 1: HEAVY · NORMAL · LIGHT — Simultaneous Waist Width",
+      "start": 711,
+      "end": 830
+    },
+    {
+      "stage": 8,
+      "name": "SYNC DEMO 2: HEAVY · NORMAL · LIGHT — Simultaneous Leg Extension",
+      "start": 831,
+      "end": 950
+    },
+    {
+      "stage": 9,
+      "name": "HEAVY (TitanStride-H48) | NORMAL (EXO-12DOF) | LIGHT (GaitLite-W1)",
+      "start": 951,
+      "end": 1080
+    }
+  ],
+  "hud_events": [
+    {
+      "start": 1,
+      "end": 120,
+      "text": "01 / 09  HEAVY · NORMAL · LIGHT — Core Chassis, Pelvis Beams & Spines"
+    },
+    {
+      "start": 121,
+      "end": 240,
+      "text": "02 / 09  Batteries & All 8 Real KiCad 10 PCBs (1,498 3D Footprints)"
+    },
+    {
+      "start": 241,
+      "end": 350,
+      "text": "03 / 09  Rear Shells, Aero Cowl, 200W Heatsink & Stationary IP68 Fans"
+    },
+    {
+      "start": 351,
+      "end": 470,
+      "text": "04 / 09  Simultaneous Hip BLDC / QDD Drives, Magnets & Joint-6L PCBs"
+    },
+    {
+      "start": 471,
+      "end": 590,
+      "text": "05 / 09  Waist Wings, Telescoping Thigh Spars, Fairings & KAFO Shells"
+    },
+    {
+      "start": 591,
+      "end": 710,
+      "text": "06 / 09  Knee/Ankle QDDs, Shanks, Footplates & Plugged 48V/CAN Harnesses"
+    },
+    {
+      "start": 711,
+      "end": 830,
+      "text": "SYNC DEMO 1  HEAVY · NORMAL · LIGHT — Simultaneous Waist Width"
+    },
+    {
+      "start": 831,
+      "end": 950,
+      "text": "SYNC DEMO 2  HEAVY · NORMAL · LIGHT — Simultaneous Leg Extension"
+    },
+    {
+      "start": 951,
+      "end": 1080,
+      "text": "HEAVY (TitanStride-H48)  |  NORMAL (EXO-12DOF)  |  LIGHT (GaitLite-W1)"
+    }
+  ],
+  "layout": {
+    "gaitlite_w1": {
+      "tier": "light",
+      "display_name": "LIGHT (GaitLite-W1) — 2.1 kg Daily",
+      "plaque": "LIGHT  (GaitLite-W1)",
+      "origin_m": [
+        -1.18,
+        0.0,
+        0.92
+      ],
+      "rot_z_deg": 0.0,
+      "cache_file": "gaitlite_w1_cache.json"
+    },
+    "exo_12dof": {
+      "tier": "normal",
+      "display_name": "NORMAL (EXO-12DOF) — 18 kg Clinical",
+      "plaque": "NORMAL  (EXO-12DOF)",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.9
+      ],
+      "rot_z_deg": 0.0,
+      "cache_file": "exo_12dof_cache.json"
+    },
+    "titanstride_h48": {
+      "tier": "heavy",
+      "display_name": "HEAVY (TitanStride-H48) — 110 kg Heavy",
+      "plaque": "HEAVY  (TitanStride-H48)",
+      "origin_m": [
+        1.28,
+        0.0,
+        0.0
+      ],
+      "rot_z_deg": 90.0,
+      "cache_file": "titanstride_h48_cache.json"
+    }
+  },
+  "robots": {
+    "gaitlite_w1": {
+      "tier": "light",
+      "display_name": "LIGHT (GaitLite-W1) — 2.1 kg Daily",
+      "real_pcb_count": 2,
+      "real_pcb_footprints": 337
+    },
+    "exo_12dof": {
+      "tier": "normal",
+      "display_name": "NORMAL (EXO-12DOF) — 18 kg Clinical",
+      "real_pcb_count": 3,
+      "real_pcb_footprints": 554
+    },
+    "titanstride_h48": {
+      "tier": "heavy",
+      "display_name": "HEAVY (TitanStride-H48) — 110 kg Heavy",
+      "real_pcb_count": 3,
+      "real_pcb_footprints": 607
+    }
+  },
+  "real_kicad_pcbs": {
+    "gl_mainboard_4l": {
+      "file": "gaitlite_4l_mainboard.kicad_pcb",
+      "outline": {
+        "shape": "rounded_rect",
+        "center_mm": [
+          67.0,
+          33.0
+        ],
+        "width_mm": 134.0,
+        "height_mm": 66.0,
+        "corner_r_mm": 3.0
+      },
+      "footprints": 281,
+      "traces_fcu": 1849,
+      "vias": 575,
+      "mounting_holes": 4
+    },
+    "gl_bms_6s_4l": {
+      "file": "gaitlite_bms_6s_4l.kicad_pcb",
+      "outline": {
+        "shape": "rounded_rect",
+        "center_mm": [
+          40.0,
+          21.0
+        ],
+        "width_mm": 80.0,
+        "height_mm": 42.0,
+        "corner_r_mm": 3.0
+      },
+      "footprints": 56,
+      "traces_fcu": 434,
+      "vias": 121,
+      "mounting_holes": 4
+    },
+    "exo_pelvic_hub_8l": {
+      "file": "gait_exo_pelvic_hub_8l.kicad_pcb",
+      "outline": {
+        "shape": "rounded_rect",
+        "center_mm": [
+          68.0,
+          48.0
+        ],
+        "width_mm": 136.0,
+        "height_mm": 96.0,
+        "corner_r_mm": 3.0
+      },
+      "footprints": 246,
+      "traces_fcu": 1908,
+      "vias": 371,
+      "mounting_holes": 4
+    },
+    "exo_joint_ring_6l": {
+      "file": "gait_exo_joint_ring_6l.kicad_pcb",
+      "outline": {
+        "shape": "annulus",
+        "center_mm": [
+          47.0,
+          47.0
+        ],
+        "r_inner_mm": 13.0,
+        "r_outer_mm": 47.0,
+        "width_mm": 94.0,
+        "height_mm": 94.0
+      },
+      "footprints": 150,
+      "traces_fcu": 881,
+      "vias": 373,
+      "mounting_holes": 4
+    },
+    "exo_bms_charger_4l": {
+      "file": "gait_exo_bms_charger_4l.kicad_pcb",
+      "outline": {
+        "shape": "rounded_rect",
+        "center_mm": [
+          62.0,
+          38.0
+        ],
+        "width_mm": 124.0,
+        "height_mm": 76.0,
+        "corner_r_mm": 3.0
+      },
+      "footprints": 158,
+      "traces_fcu": 949,
+      "vias": 360,
+      "mounting_holes": 4
+    },
+    "ts_hub_8l": {
+      "file": "titanstride_h48_hub_8l.kicad_pcb",
+      "outline": {
+        "shape": "rounded_rect",
+        "center_mm": [
+          88.0,
+          55.0
+        ],
+        "width_mm": 176.0,
+        "height_mm": 110.0,
+        "corner_r_mm": 3.0
+      },
+      "footprints": 257,
+      "traces_fcu": 1981,
+      "vias": 430,
+      "mounting_holes": 6
+    },
+    "ts_bms_4l": {
+      "file": "titanstride_h48_bms_4l.kicad_pcb",
+      "outline": {
+        "shape": "rounded_rect",
+        "center_mm": [
+          88.0,
+          50.0
+        ],
+        "width_mm": 176.0,
+        "height_mm": 100.0,
+        "corner_r_mm": 3.0
+      },
+      "footprints": 175,
+      "traces_fcu": 1383,
+      "vias": 373,
+      "mounting_holes": 8
+    },
+    "ts_joint_6l": {
+      "file": "titanstride_h48_joint_6l.kicad_pcb",
+      "outline": {
+        "shape": "annulus",
+        "center_mm": [
+          60.0,
+          60.0
+        ],
+        "r_inner_mm": 16.0,
+        "r_outer_mm": 57.0,
+        "width_mm": 114.0,
+        "height_mm": 114.0
+      },
+      "footprints": 175,
+      "traces_fcu": 1240,
+      "vias": 357,
+      "mounting_holes": 9
+    }
+  },
+  "totals": {
+    "robot_count": 3,
+    "real_pcb_count": 8,
+    "real_pcb_footprints": 1498,
+    "real_pcb_traces_fcu": 10625,
+    "real_pcb_vias": 2960
+  },
+  "repo_has_samples": true,
+  "spawned_solids": {
+    "gaitlite_w1": 239,
+    "exo_12dof": 514,
+    "titanstride_h48": 266,
+    "total": 1019
+  },
+  "spawned_pcb_footprints": 1498
+}

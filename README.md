@@ -26,7 +26,7 @@
   <a href="./README.zh.md">简体中文</a> ·
   <a href="./docs/SKILLS-SPECIFICATION.md">Skills Specification</a> ·
   <a href="./docs/README.md">Deep Research Docs</a> ·
-  <a href="./samples/README.md">Samples (2 Robots)</a> ·
+  <a href="./samples/README.md">Samples (3 Robots: HEAVY / NORMAL / LIGHT)</a> ·
   <a href="./CHANGELOG.md">Changelog</a> ·
   <a href="./CONTRIBUTING.md">Contributing</a>
 </p>
@@ -37,11 +37,13 @@
 
 ---
 
-## What's Inside — 2 Complete Reference Robots & Verified Deliverables
+## What's Inside — 3-Tier Reference Robots (`HEAVY` · `NORMAL` · `LIGHT`) & Verified Deliverables
+
+> **3-Tier Lineup** — **`HEAVY` (`TitanStride-H48`)** [`heavy-48v-gait-assist/`](./samples/heavy-48v-gait-assist/) (`150 kg` load, Rev 2.7 3-axis telescoping) · **`NORMAL` (`EXO-12DOF`)** [`exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/) (`100 kg` Complete-SCI) · **`LIGHT` (`GaitLite-W1`)** [`gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/) (`2.44 kg` Daily Hip) · [**3-Robot Simultaneous Assembly Video (`45 s`)**](./samples/blender-step-assembly/gait_robot_trilogy_simultaneous_assembly.mp4)
 
 > **Everything is generated, cross-verified, and ready to explore** — jump directly to [Samples](./samples/README.md) · [arXiv Paper PDF](./docs/paper/main.pdf) · [27 Research Docs](./docs/README.md) · [Connector & Cable BOM (`docs/26`)](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) · [Real-Time Telemetry & Thermal (`docs/27`)](./docs/27-unified-realtime-telemetry-and-control-room.ko.md) · [28 Skills Matrix](#28-skill-suite-matrix-5-engineering-domains) · [Install](#installation-claude-code--openai-codex--google-antigravity).
 
-| Deliverable Layer | **`EXO-12DOF`** ([`samples/exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/))<br/>Hospital Complete-SCI (`100 kg` patient + `35.30 kg`) | **`GaitLite-W1`** ([`samples/gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/))<br/>Daily Community Hip Assist (`2.44 kg` non-WB) |
+| Deliverable Layer | **`NORMAL` (`EXO-12DOF`)** ([`samples/exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/))<br/>Hospital Complete-SCI (`100 kg` patient + `35.30 kg`) | **`LIGHT` (`GaitLite-W1`)** ([`samples/gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/))<br/>Daily Community Hip Assist (`2.44 kg` non-WB) |
 | :--- | :--- | :--- |
 | **Mechanical CAD & IP54 Cases** | `ASM-100..500` real OpenCASCADE B-Rep `.step`/`.stl`, dual-zone chimney louvers, IP54 `USB-C/microSD` door, `58.4 V` dock, dual `TMP117` lumbar probes ([Spec](./docs/CAD_DESIGN_SPECIFICATION.ko.md)) | Single-piece `234×92×36 mm` `LW_104` case (`< 250 mm` bed), `LW_110B` IP54 TPU flap, micro-louvers, flush `LW_101B` `TMP117` probe ([Spec](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)) |
 | **3D-Printable Packs (`.stl`/`.3mf`)** | **`120` unique / `125` watertight STLs** · **`22` `.3MF` build plates** (`241` COTS excluded) ([Guide](./samples/exo-12dof-sci-rehab/hardware/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) | **`81` unique / `81` watertight STLs** · **`7` `.3MF` build plates** (`114` COTS excluded) ([Guide](./samples/gaitlite-w1-daily-wearable/cad/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) |

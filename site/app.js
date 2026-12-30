@@ -708,379 +708,30 @@
   };
 
   // =========================================================================
-  // 5-CHAPTER 4K MULTI-PLANE 2.5D PARALLAX ENGINE
-  // Strictly reversible function of scroll progress p in [0, 1]
-  // Exact zero-flash wipe windows: [0.17,0.23], [0.37,0.43], [0.57,0.63], [0.77,0.83]
+  // SCROLL HEADER & SECTION REVEALS (3D WebGL stage lives in ./stage3d.js)
   // =========================================================================
-  const WIPE_WINDOWS = {
-    w12: [0.17, 0.23],
-    w23: [0.37, 0.43],
-    w34: [0.57, 0.63],
-    w45: [0.77, 0.83]
-  };
-
-  const storyTrack = document.getElementById("storyTrack");
-  const parallaxStage = document.getElementById("parallaxStage");
   const siteHeader = document.getElementById("siteHeader");
-  const sceneEls = Array.from(document.querySelectorAll(".scene"));
-  const wipe12 = document.getElementById("wipe12");
-  const wipe23 = document.getElementById("wipe23");
-  const wipe34 = document.getElementById("wipe34");
-  const wipe45L = document.getElementById("wipe45L");
-  const wipe45R = document.getElementById("wipe45R");
-  const coverTitle = document.getElementById("coverTitle");
-
-  // Map scene -> layers & copy
-  const SCENE_REFS = {};
-  sceneEls.forEach((el) => {
-    const id = Number(el.getAttribute("data-scene"));
-    SCENE_REFS[id] = {
-      root: el,
-      scene: el.querySelector(".z-scene"),
-      mid: el.querySelector(".z-mid"),
-      near: el.querySelector(".z-near"),
-      copy: el.querySelector(".story-copy")
-    };
-  });
-
-  let pointerX = 0;
-  let pointerY = 0;
-  let smoothPX = 0;
-  let smoothPY = 0;
-  let lastP = -1;
-  let rafId = null;
-
-  function storyRangePx() {
-    if (!storyTrack) return 1;
-    return Math.max(1, storyTrack.offsetHeight - window.innerHeight);
+  function syncHeader() {
+    if (!siteHeader) return;
+    siteHeader.classList.toggle("is-scrolled", window.scrollY > 36);
   }
 
-  function currentProgress() {
-    if (QA_PIN_P !== null) return QA_PIN_P;
-    return clamp(window.scrollY / storyRangePx(), 0, 1);
-  }
-
-  function applySceneDepth(id, localT, px, py, reduced) {
-    const ref = SCENE_REFS[id];
-    if (!ref) return;
-    const tNorm = clamp(localT, 0, 1);
-    const pt = reduced ? 0 : 1;
-
-    // Slight base overscan prevents any viewport edge exposure during pan/parallax
-    const zScale = 1.12 + 0.03 * tNorm;
-    const zTx = lerp(-1.2, 1.2, tNorm) * (id % 2 === 0 ? -1 : 1) + px * -0.9 * pt;
-    const zTy = lerp(0.8, -0.8, tNorm) + py * -0.6 * pt;
-    if (ref.scene) {
-      ref.scene.style.transform = `translate3d(${zTx.toFixed(3)}%, ${zTy.toFixed(3)}%, 0) scale(${zScale.toFixed(4)})`;
-    }
-
-    // Asymmetric edge-clamped midground movement (outward tuck allowed, cut borders stay offscreen)
-    const mScale = 1.05 + 0.035 * tNorm;
-    let mTx = px * 1.4 * pt;
-    let mTy = lerp(1.6, -1.2, tNorm) + py * 0.9 * pt;
-    if (id === 2 || id === 4) {
-      // Right-anchored cutouts: allow outward +X tuck, clamp inward negative X gently
-      mTx = Math.max(-0.5, lerp(0.8, 2.2, tNorm) + px * 1.4 * pt);
-    } else if (id === 3) {
-      // Left-anchored cutout: allow outward -X tuck and ground bottom deck cleanly past 100% edge
-      mTx = Math.min(0.5, lerp(-0.8, -2.2, tNorm) + px * 1.4 * pt);
-      mTy = lerp(3.4, 2.2, tNorm) + py * 0.9 * pt;
-    } else if (id === 1) {
-      // Cover hero pushes gently closer while cover title sits cleanly above upper edge
-      mTy = lerp(3.5, 0.2, tNorm) + py * 0.9 * pt;
-    } else if (id === 5) {
-      mTy = lerp(1.2, 0.0, tNorm) + py * 0.7 * pt;
-    }
-    if (ref.mid) {
-      ref.mid.style.transform = `translate3d(${mTx.toFixed(3)}%, ${mTy.toFixed(3)}%, 0) scale(${mScale.toFixed(4)})`;
-    }
-
-    // Near-lens framing moves 2.2x faster with opposing pointer depth
-    const nScale = 1.06 + 0.04 * tNorm;
-    const nTx = id === 3
-      ? lerp(-3.8, -5.2, tNorm) + px * 2.5 * pt
-      : lerp(-1.4, 1.4, tNorm) + px * 2.5 * pt;
-    const nTy = lerp(1.8, -1.8, tNorm) + py * 1.5 * pt;
-    if (id === 1 && ref.near) {
-      // Push left gantry arm slightly left so it never crosses top-left wordmark on 1366x768
-      const n1Tx = lerp(-3.8, -1.8, tNorm) + px * 2.5 * pt;
-      ref.near.style.transform = `translate3d(${n1Tx.toFixed(3)}%, ${nTy.toFixed(3)}%, 0) scale(${nScale.toFixed(4)})`;
-    } else if (ref.near) {
-      ref.near.style.transform = `translate3d(${nTx.toFixed(3)}%, ${nTy.toFixed(3)}%, 0) scale(${nScale.toFixed(4)})`;
-    }
-
-    // Cover monumental title sandwiched behind s1-mid
-    if (id === 1 && coverTitle) {
-      const titleDrift = reduced ? 0 : lerp(0, -14, tNorm);
-      const titleScale = reduced ? 1 : lerp(1.0, 1.05, tNorm);
-      const titleOp = reduced ? 1 : clamp(1 - (tNorm - 0.65) * 2.8, 0, 1);
-      coverTitle.style.transform = `translate(-50%, calc(-50% + ${titleDrift.toFixed(2)}%)) scale(${titleScale.toFixed(4)})`;
-      coverTitle.style.opacity = titleOp.toFixed(3);
-    }
-
-    // Copy entrance/settle keeping text fully legible across every chapter rest window
-    if (ref.copy) {
-      if (reduced || id === 1) {
-        ref.copy.style.opacity = id === 1 ? clamp(1 - (tNorm - 0.55) * 2.6, 0, 1).toFixed(3) : "1";
-        ref.copy.style.transform = "";
-      } else {
-        const yOff = lerp(14, -10, tNorm);
-        ref.copy.style.opacity = "1";
-        if (id === 5) {
-          ref.copy.style.transform = `translate3d(-50%, ${yOff.toFixed(1)}px, 0)`;
-        } else {
-          ref.copy.style.transform = `translate3d(0, ${yOff.toFixed(1)}px, 0)`;
-        }
-      }
-    }
-  }
-
-  function hideWipe(el) {
-    if (!el) return;
-    el.style.visibility = "hidden";
-    el.style.transform = "";
-  }
-
-  function renderParallax(p, px, py) {
-    const reduced = isReducedMotion();
-    lastP = p;
-
-    // Reset all scenes strictly (no pre-activation padding)
-    for (let id = 1; id <= 5; id += 1) {
-      const ref = SCENE_REFS[id];
-      if (!ref) continue;
-      ref.root.classList.remove("is-active");
-      ref.root.style.visibility = "hidden";
-      ref.root.style.clipPath = "none";
-      ref.root.style.zIndex = String(id * 2);
-      ref.root.style.opacity = "1";
-    }
-    hideWipe(wipe12);
-    hideWipe(wipe23);
-    hideWipe(wipe34);
-    hideWipe(wipe45L);
-    hideWipe(wipe45R);
-
-    // Handle active scene(s) + strictly one-way physical wipes
-    const [w12s, w12e] = WIPE_WINDOWS.w12;
-    const [w23s, w23e] = WIPE_WINDOWS.w23;
-    const [w34s, w34e] = WIPE_WINDOWS.w34;
-    const [w45s, w45e] = WIPE_WINDOWS.w45;
-
-    function activate(id, localT, z) {
-      const ref = SCENE_REFS[id];
-      if (!ref) return;
-      ref.root.classList.add("is-active");
-      ref.root.style.visibility = "visible";
-      ref.root.style.zIndex = String(z);
-      applySceneDepth(id, localT, px, py, reduced);
-    }
-
-    if (p < w12s) {
-      activate(1, p / w12s, 2);
-    } else if (p < w12e) {
-      // Wipe 1 -> 2: Right-to-Left vertical pillar sweeping across full viewport
-      const u = (p - w12s) / (w12e - w12s);
-      const centerPct = lerp(118, -18, u); // pillar center travels from +118% to -18%
-      const tx = centerPct - 50;
-      activate(1, 1.0, 2);
-      activate(2, u * 0.15, 4);
-      // Incoming Scene 2 revealed strictly behind opaque pillar spine (to the right of centerPct)
-      const clipLeft = clamp(centerPct, 0, 100);
-      SCENE_REFS[2].root.style.clipPath = `inset(0 0 0 ${clipLeft.toFixed(2)}%)`;
-      wipe12.style.visibility = "visible";
-      wipe12.style.transform = `translate3d(${tx.toFixed(2)}%, 0, 0) scale(1.04)`;
-    } else if (p < w23s) {
-      activate(2, (p - w12e) / (w23s - w12e), 4);
-    } else if (p < w23e) {
-      // Wipe 2 -> 3: Bottom-to-Top horizontal optical beam sweeping cleanly upward
-      const u = (p - w23s) / (w23e - w23s);
-      const centerPct = lerp(118, -18, u);
-      const ty = centerPct - 50;
-      activate(2, 1.0, 4);
-      activate(3, u * 0.15, 6);
-      const clipTop = clamp(centerPct, 0, 100);
-      SCENE_REFS[3].root.style.clipPath = `inset(${clipTop.toFixed(2)}% 0 0 0)`;
-      wipe23.style.visibility = "visible";
-      wipe23.style.transform = `translate3d(0, ${ty.toFixed(2)}%, 0) scale(1.04)`;
-    } else if (p < w34s) {
-      activate(3, (p - w23e) / (w34s - w23e), 6);
-    } else if (p < w34e) {
-      // Wipe 3 -> 4: Left-to-Right vertical shielded rack column
-      const u = (p - w34s) / (w34e - w34s);
-      const centerPct = lerp(-18, 118, u);
-      const tx = centerPct - 50;
-      activate(3, 1.0, 6);
-      activate(4, u * 0.15, 8);
-      const clipRight = clamp(100 - centerPct, 0, 100);
-      SCENE_REFS[4].root.style.clipPath = `inset(0 ${clipRight.toFixed(2)}% 0 0)`;
-      wipe34.style.visibility = "visible";
-      wipe34.style.transform = `translate3d(${tx.toFixed(2)}%, 0, 0) scale(1.04)`;
-    } else if (p < w45s) {
-      activate(4, (p - w34e) / (w45s - w34e), 8);
-    } else if (p < w45e) {
-      // Wipe 4 -> 5: Symmetrical cleanroom sliding doors close at u=0.50, swap, then open offscreen
-      const u = (p - w45s) / (w45e - w45s);
-      const closeT = u < 0.5 ? smoothstep(u / 0.5) : smoothstep((1 - u) / 0.5);
-      // Left door slides from -52% (offscreen) -> 0% (closed seam at center) -> -52%
-      const lTx = lerp(-52, 0, closeT);
-      const rTx = lerp(52, 0, closeT);
-      if (u < 0.5) {
-        activate(4, 1.0, 8);
-      } else {
-        activate(5, (u - 0.5) * 0.25, 10);
-      }
-      wipe45L.style.visibility = "visible";
-      wipe45R.style.visibility = "visible";
-      wipe45L.style.transform = `translate3d(${lTx.toFixed(2)}%, 0, 0)`;
-      wipe45R.style.transform = `translate3d(${rTx.toFixed(2)}%, 0, 0)`;
-    } else {
-      activate(5, (p - w45e) / (1 - w45e), 10);
-    }
-
-    // Header visibility & hub handoff
-    const scrollRange = storyRangePx();
-    const pastStory = QA_PIN_P === null ? Math.max(0, window.scrollY - scrollRange) : 0;
-
-    if (pastStory > 0) {
-      parallaxStage.style.transform = `translate3d(0, ${-pastStory}px, 0)`;
-      parallaxStage.classList.toggle("is-parked", pastStory >= window.innerHeight + 8);
-    } else {
-      parallaxStage.style.transform = "translate3d(0, 0, 0)";
-      parallaxStage.classList.remove("is-parked");
-    }
-
-    const showHeader = p >= 0.035 || pastStory > 0;
-    const inHub = pastStory >= window.innerHeight * 0.45;
-    siteHeader.classList.toggle("is-visible", showHeader);
-    siteHeader.classList.toggle("is-hub-active", inHub);
-    if (showHeader) {
-      siteHeader.removeAttribute("inert");
-    } else {
-      siteHeader.setAttribute("inert", "");
-    }
-  }
-
-  function tick() {
-    rafId = null;
-    const p = currentProgress();
-    const reduced = isReducedMotion() || QA_SCREENSHOT;
-    if (reduced) {
-      smoothPX = 0;
-      smoothPY = 0;
-    } else {
-      smoothPX += (pointerX - smoothPX) * 0.08;
-      smoothPY += (pointerY - smoothPY) * 0.08;
-    }
-    renderParallax(p, smoothPX, smoothPY);
-    if (!reduced && (Math.abs(pointerX - smoothPX) > 0.002 || Math.abs(pointerY - smoothPY) > 0.002)) {
-      rafId = requestAnimationFrame(tick);
-    }
-  }
-
-  function scheduleRender() {
-    if (rafId === null) {
-      rafId = requestAnimationFrame(tick);
-    }
-  }
-
-  function populateQATextBoxes() {
-    const boxes = [];
-    const headerRect = siteHeader.getBoundingClientRect();
-    const addBox = (label, el) => {
-      if (!el) return;
-      const cs = getComputedStyle(el);
-      if (cs.visibility === "hidden" || cs.display === "none" || parseFloat(cs.opacity || "1") < 0.05) return;
-      const r = el.getBoundingClientRect();
-      if (r.width < 4 || r.height < 4) return;
-      if (r.bottom <= 0 || r.top >= window.innerHeight || r.right <= 0 || r.left >= window.innerWidth) return;
-      boxes.push({
-        label,
-        color: cs.color,
-        fontSize: parseFloat(cs.fontSize),
-        fontWeight: cs.fontWeight,
-        x0: Math.round(r.left),
-        y0: Math.round(r.top),
-        x1: Math.round(r.right),
-        y1: Math.round(r.bottom)
-      });
-    };
-
-    if (siteHeader.classList.contains("is-visible") && headerRect.height > 0) {
-      addBox("nav.brand", document.getElementById("brandTopLink"));
-    }
-
-    for (let id = 1; id <= 5; id += 1) {
-      const ref = SCENE_REFS[id];
-      if (!ref || ref.root.style.visibility === "hidden") continue;
-      if (id === 1) {
-        addBox("cover.title", coverTitle);
-        addBox("cover.sub", ref.root.querySelector(".cover-sub"));
-      } else {
-        addBox(`s${id}.h2`, ref.root.querySelector("h2"));
-        addBox(`s${id}.p`, ref.root.querySelector("p"));
-        ref.root.querySelectorAll(".finale-actions a, .finale-actions button").forEach((b, i) => {
-          addBox(`s${id}.cta${i}`, b);
-        });
-      }
-    }
-    window.__QA_TEXT_BOXES__ = boxes;
-  }
-
-  function warmDecodeOffscreenLayers() {
-    document.querySelectorAll("img.layer, img.wipe-prop").forEach((img) => {
-      if (typeof img.decode === "function") {
-        img.decode().catch(() => {});
-      }
-    });
-  }
-
-  function bootLoaderAndQA() {
-    const loader = document.getElementById("stage-loader");
-    if (QA_SCREENSHOT) {
-      if (loader) loader.style.display = "none";
-      const targetImgs = Array.from(document.querySelectorAll("img.layer, img.wipe-prop"));
-      const waitVisible = targetImgs.map((img) => {
-        if (img.complete && img.naturalWidth > 0) return Promise.resolve();
-        return new Promise((res) => {
-          const done = () => res();
-          img.addEventListener("load", done, { once: true });
-          img.addEventListener("error", done, { once: true });
-          setTimeout(done, 4500);
-        });
-      });
-      Promise.all([
-        Promise.all(waitVisible),
-        document.fonts ? document.fonts.ready : Promise.resolve()
-      ]).then(() => {
-        renderParallax(currentProgress(), 0, 0);
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            populateQATextBoxes();
-            document.body.id = "screenshot-ready";
-          });
-        });
-      });
+  function initSectionReveals() {
+    const sections = Array.from(document.querySelectorAll(".reveal-section"));
+    if (!sections.length) return;
+    if (!("IntersectionObserver" in window) || isReducedMotion()) {
+      sections.forEach((s) => s.classList.add("is-revealed"));
       return;
     }
-
-    // Normal visitor: gate Strictly on Beat-0 imgs (complete && naturalWidth > 0) + 4s fallback
-    const beat0 = Array.from(document.querySelectorAll('.scene-1 img.layer'));
-    const finish = () => {
-      if (loader) loader.classList.add("is-done");
-      setTimeout(warmDecodeOffscreenLayers, 300);
-    };
-    const timeout = setTimeout(finish, 4000);
-    Promise.all(beat0.map((img) => {
-      if (img.complete && img.naturalWidth > 0) return Promise.resolve();
-      return new Promise((res) => {
-        img.addEventListener("load", res, { once: true });
-        img.addEventListener("error", res, { once: true });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-revealed");
+          io.unobserve(entry.target);
+        }
       });
-    })).then(() => {
-      clearTimeout(timeout);
-      finish();
-    });
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+    sections.forEach((s) => io.observe(s));
   }
 
   // =========================================================================
@@ -1498,7 +1149,6 @@
     if (!installDialog.open) installDialog.showModal();
   };
   document.getElementById("openInstallBtn").addEventListener("click", openInstall);
-  document.getElementById("finaleInstallBtn").addEventListener("click", openInstall);
   document.getElementById("installCloseBtn").addEventListener("click", () => installDialog.close());
   installDialog.addEventListener("click", (e) => {
     if (e.target === e.currentTarget) installDialog.close();
@@ -1621,22 +1271,8 @@
     renderSkills();
   });
 
-  // Parallax listeners
-  window.addEventListener("scroll", scheduleRender, { passive: true });
-  window.addEventListener("resize", scheduleRender, { passive: true });
-  if (!QA_SCREENSHOT && (!COARSE_POINTER_QUERY || !COARSE_POINTER_QUERY.matches)) {
-    window.addEventListener("pointermove", (e) => {
-      if (isReducedMotion()) return;
-      pointerX = clamp((e.clientX / window.innerWidth) * 2 - 1, -1, 1);
-      pointerY = clamp((e.clientY / window.innerHeight) * 2 - 1, -1, 1);
-      scheduleRender();
-    }, { passive: true });
-  }
-
-  // Expose deterministic helper for Playwright QA verification
-  window.__PARALLAX_STATE__ = () => ({ p: lastP, reduced: isReducedMotion() });
-
+  window.addEventListener("scroll", syncHeader, { passive: true });
+  syncHeader();
   renderAll();
-  renderParallax(currentProgress(), 0, 0);
-  bootLoaderAndQA();
+  initSectionReveals();
 })();
