@@ -36,7 +36,7 @@ EXPECTED_LANG_COUNT = 30
 EXPECTED_RTL_CODES = {"ar", "he", "fa", "ur"}
 
 _SRT_TIME_RE = re.compile(r"(\d{2}:\d{2}:\d{2}),(\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}),(\d{3})")
-_REF_RE = re.compile(r"\./((?:assets|demos)/[A-Za-z0-9._\-/]+)")
+_REF_RE = re.compile(r"\./((?:assets|demos|layers)/[A-Za-z0-9._\-/]+)")
 _MEDIA_EXTS = {".png", ".gif", ".mp4"}
 
 

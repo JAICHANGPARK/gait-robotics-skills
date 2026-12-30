@@ -6,9 +6,33 @@
   const TRANSLATIONS = I18N_BUNDLE.TRANSLATIONS;
   const LANG_META = new Map(LANGUAGES.map((item) => [item.code, item]));
 
+  const URL_PARAMS = new URLSearchParams(window.location.search);
+  const QA_SCREENSHOT = URL_PARAMS.get("screenshot") === "1";
+  const QA_PIN_P = URL_PARAMS.has("p") ? clamp(parseFloat(URL_PARAMS.get("p")) || 0, 0, 1) : null;
+  const REDUCED_MOTION_QUERY = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  const COARSE_POINTER_QUERY = window.matchMedia && window.matchMedia("(pointer: coarse)");
+  const FORCE_REDUCED_MOTION = URL_PARAMS.get("reducedMotion") === "1";
+
+  function isReducedMotion() {
+    return FORCE_REDUCED_MOTION || Boolean(REDUCED_MOTION_QUERY && REDUCED_MOTION_QUERY.matches);
+  }
+
+  function clamp(v, lo, hi) {
+    return Math.min(hi, Math.max(lo, v));
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function smoothstep(t) {
+    const x = clamp(t, 0, 1);
+    return x * x * (3 - 2 * x);
+  }
+
   function resolveInitialLang() {
     try {
-      const urlLang = new URLSearchParams(window.location.search).get("lang");
+      const urlLang = URL_PARAMS.get("lang");
       if (urlLang && LANG_META.has(urlLang)) return urlLang;
     } catch (_e) {}
     try {
@@ -49,199 +73,9 @@
 
   const REPO_BASE = "https://github.com/JAICHANGPARK/gait-robotics-skills/blob/main/";
 
-  const I18N = {
-    en: {
-      "nav.robots": "Robots",
-      "nav.simulations": "Simulations",
-      "nav.hardware": "Hardware",
-      "nav.atlas": "Atlas",
-      "nav.skills": "Skills",
-      "nav.docs": "Docs",
-      "hero.title": "Build clinical gait robots from control law to silicon.",
-      "hero.sub": "Twenty-eight verified engineering skills uniting dynamics, HiLO personalization, CAD, 17-board KiCad PCBs, thermal protection, and medical compliance.",
-      "hero.cta": "Browse all assets and demos",
-      "stage.clinical": "Clinical rehab",
-      "stage.hmi3mode": "3-mode HMI",
-      "stage.c99hil": "MuJoCo × C99 HIL",
-      "stage.video60": "60s launch video",
-      "stage.videoFull": "Full keynote",
-      "stage.myosuite": "80-muscle twin",
-      "stage.lightweight": "GaitLite-W1",
-      "stage.actuator": "QDD actuator",
-      "stage.cap.clinical": "Rev 6.1 OpenCASCADE CAD mounted 1:1 in MuJoCo with spotter therapists, parallel bars, and overhead BWS D-rings.",
-      "stage.cap.hmi3mode": "Real 500 Hz MuJoCo simulation cycling through rear PT panel, BLE handheld remote, and patient CrutchUI-2L control modes.",
-      "stage.cap.c99hil": "Real MuJoCo 4.2.0 physics running closed-loop against the zero-heap ISO C99 firmware controller with live telemetry.",
-      "stage.cap.video60": "1080p 60-second highlight launch video with English WebVTT subtitles covering dynamics, PCBs, CAD, and simulation.",
-      "stage.cap.videoFull": "144-second full keynote walkthrough with narration and English WebVTT subtitles across both flagship gait robots.",
-      "stage.cap.myosuite": "Clothed patient and translucent 80-muscle MyoSuite cutaway paired with the Rev 6.1 exoskeleton.",
-      "stage.cap.lightweight": "Lightweight 2.44 kg daily walking hip exoskeleton designed for comfort, low noise, and BLE mobile control.",
-      "stage.cap.actuator": "Hollow-shaft QDD actuator B-Rep assembly with crossed roller bearing, planetary gears, and 40 kHz FOC driver.",
-      "robots.title": "Two reference robots ready to inspect",
-      "robots.sub": "Switch across nine engineering views for both the 12-DOF clinical rehabilitation exoskeleton and the 2.44 kg daily walking hip wearable, then launch standalone offline 3D and gait demos.",
-      "view.cutaway": "Cutaway",
-      "view.pcb": "Studio PCB",
-      "view.cable": "3D cable map",
-      "view.power": "Power tree",
-      "view.drawing": "ISO drawing",
-      "view.print3d": "3DP plates",
-      "view.assembly": "Assembly",
-      "view.lego": "LEGO manual",
-      "view.hmi": "HMI panel",
-      "sim.title": "Verified biomechanics and field stress tests",
-      "sim.sub": "Every control rule is stressed in 500 Hz physics simulations covering gait disorders, C99 HIL closed loops, coronal perturbations, full-load motor telemetry, vision stairs, CAD enclosures, and forced-air cooling.",
-      "hw.title": "Production PCBs with per-board thermal interlocks",
-      "hw.sub": "All seven KiCad 10 and Kelvin boards pass zero-error DRC and ERC, paired with board-level NTC, TMP117, and TMP1075 temperature monitoring, official IEEE clock/crystal circuits, and unified real-time telemetry.",
-      "hw.cap.master": "Full-system master blueprint unifying dual-source power, 17 PCBs, 15 IMUs, BLE 6.0, SWD flashing, and hardware STO.",
-      "hw.cap.hub": "PelvicHub-8L central power, STO latch, STM32H7, LAN9252, and dual TMP117 skin interlocks.",
-      "hw.cap.ring": "JointRing-6L annular 6-layer FOC ring with MOSFET and stator winding NTC channels.",
-      "hw.cap.lite": "GaitLite-4L compact daily-wearable controller with dual motor drivers and skin protection.",
-      "hw.cap.case": "Backpack enclosure thermal exhaust, waterproof I/O ports, USB-C PD, and storage bay redesign.",
-      "hw.cap.ctrlroom": "Zero-overhead real-time control room (CAN-FD sniffer, LAN9252 DMA, RTT, microSD) and 6-node Cauer motor thermal curves.",
-      "hw.cap.clocks": "Rev 4.6 official MCU clock, HSE/LSE crystal load-capacitor sizing, and IEEE-verified pinout circuits across 7 boards.",
-      "thermal.title": "Per-board temperature sensor inspector",
-      "thermal.sub": "Select any production PCB to inspect sensor placement, warning and trip thresholds, and hardware STO interlock wiring. NTC open or short faults trigger a safe 0.25 torque cap; dual faults or skin readings above 41.0 C trip STO.",
-      "th.ref": "Ref",
-      "th.sensor": "Sensor",
-      "th.target": "Placement",
-      "th.warn": "Warn",
-      "th.trip": "Trip",
-      "atlas.title": "Complete engineering asset atlas",
-      "atlas.sub": "Every simulation GIF, CAD and ISO 128 fabrication drawing, LEGO assembly manual, 3DP build plate, KiCad schematic, 3D power harness map, verification dashboard, 1080p launch video, and offline HTML demo — auto-indexed directly from the repository.",
-      "cat.all": "All",
-      "cat.featured": "Featured",
-      "cat.gifs": "Simulations",
-      "cat.cad": "CAD and ISO",
-      "cat.pcb": "PCB and EDA",
-      "cat.power": "Power and harness",
-      "cat.verify": "Verify and thermal",
-      "cat.media": "Videos and demos",
-      "atlas.searchLabel": "Search all assets",
-      "atlas.searchPlaceholder": "Search assets (ISO, 3DP, LEGO, BMS...)",
-      "atlas.empty": "No matching assets found.",
-      "skills.title": "Explore all twenty-eight engineering skills",
-      "skills.sub": "Organized across five domain groups using pure Python 3.12 standard-library modules executed via uv. Filter by domain or search by keyword.",
-      "grp.all": "All 28",
-      "grp.a": "Control and HiLO",
-      "grp.b": "Mechanics and CAD",
-      "grp.c": "PCB and thermal",
-      "grp.d": "Firmware and RF",
-      "grp.e": "Sim and medical",
-      "skills.searchLabel": "Search skills",
-      "skills.searchPlaceholder": "Search skills (HiLO, KiCad, BLE, IEC 62304...)",
-      "skills.empty": "No matching skills found.",
-      "qs.title": "Install across agents in seconds",
-      "qs.sub": "Works directly as a plugin in Google Antigravity, Claude Code, and OpenAI Codex, or run standalone pure-stdlib scripts with uv.",
-      "qs.copy": "Copy",
-      "qs.copied": "Copied",
-      "docs.title": "Research and certification archive",
-      "docs.sub": "Every engineering formula and regulatory gate traces back to verified peer-reviewed literature and international standards.",
-      "footer.credit": "Gait Robotics Full-Stack Suite v1.49.0. MIT License. Frontend craft guided by google-gemini/demolab.",
-      "footer.spec": "Specification",
-      "footer.changelog": "Changelog",
-      "footer.disclaimer": "Disclaimer: All code, CAD, PCB designs, thermal models, and personalization headers are provided for research, simulation, education, and engineering prototyping only. Accredited IEC 80601-2-78, IEC 60601-1, IEC 62133-2, IEC 62304, ISO 14971 verification and formal MFDS, FDA, or EU MDR clearance are required prior to human clinical use.",
-      "lb.close": "Close",
-      "lb.prev": "Previous",
-      "lb.next": "Next",
-      "lb.open": "Open full file"
-    },
-    ko: {
-      "nav.robots": "로봇",
-      "nav.simulations": "시뮬레이션",
-      "nav.hardware": "하드웨어",
-      "nav.atlas": "에셋 아틀라스",
-      "nav.skills": "스킬",
-      "nav.docs": "문서",
-      "hero.title": "제어 법칙부터 반도체 기판까지, 보행 로봇 풀스택 설계.",
-      "hero.sub": "동역학, HiLO 개인화, CAD, 17-PCB KiCad 설계, 보드별 온도 보호, 의료기기 인허가를 하나로 묶은 28종 검증 스킬 스위트입니다.",
-      "hero.cta": "전체 에셋 및 데모 보기",
-      "stage.clinical": "임상 재활",
-      "stage.hmi3mode": "3모드 HMI 제어",
-      "stage.c99hil": "MuJoCo × C99 HIL",
-      "stage.video60": "60초 런치 영상",
-      "stage.videoFull": "전체 키노트 영상",
-      "stage.myosuite": "80-근육 트윈",
-      "stage.lightweight": "GaitLite-W1",
-      "stage.actuator": "QDD 구동기",
-      "stage.cap.clinical": "Rev 6.1 OpenCASCADE CAD를 MuJoCo에 1:1 장착하고 보조 치료사, 평행봉, 천장 BWS D-링을 연동했습니다.",
-      "stage.cap.hmi3mode": "500 Hz MuJoCo 물리 환경에서 후면 PT 패널, BLE 휴대 리모컨, 환자용 CrutchUI-2L 3모드 조작 전환을 검증했습니다.",
-      "stage.cap.c99hil": "Zero-Heap ISO C99 펌웨어 제어기를 실제 MuJoCo 4.2.0 물리와 폐루프(HIL) 연동해 실시간 텔레메트리를 기록했습니다.",
-      "stage.cap.video60": "동역학, PCB, CAD, 시뮬레이션을 60초로 압축한 1080p 런치 영상(영문 WebVTT 자막 포함)입니다.",
-      "stage.cap.videoFull": "두 대표 보행 로봇의 설계 과정을 담은 144초 1080p 전체 키노트 영상(영문 WebVTT 자막 포함)입니다.",
-      "stage.cap.myosuite": "착의 환자 모델과 80개 근육 MyoSuite 투시 트윈을 Rev 6.1 외골격과 결합해 검증했습니다.",
-      "stage.cap.lightweight": "편안한 착용감, 저소음, BLE 모바일 제어를 목표로 설계된 2.44 kg 일상 보행보조 고관절 로봇입니다.",
-      "stage.cap.actuator": "크로스롤러 베어링, 유성감속기, 40 kHz FOC 드라이버를 통합한 중공축 QDD 구동기 B-Rep 조립체입니다.",
-      "robots.title": "바로 검증할 수 있는 두 종의 레퍼런스 로봇",
-      "robots.sub": "12-DOF 임상 재활 외골격과 2.44 kg 일상 보행보조 고관절 로봇의 9가지 엔지니어링 뷰를 전환해 확인하고 오프라인 HTML 데모를 실행해 보세요.",
-      "view.cutaway": "컷어웨이",
-      "view.pcb": "스튜디오 PCB",
-      "view.cable": "3D 케이블 맵",
-      "view.power": "전원 트리",
-      "view.drawing": "ISO 도면",
-      "view.print3d": "3DP 출력판",
-      "view.assembly": "조립도",
-      "view.lego": "레고 조립도",
-      "view.hmi": "HMI 버튼맵",
-      "sim.title": "검증된 생체역학 및 극한 현장 스트레스 테스트",
-      "sim.sub": "보행 장애, C99 HIL 폐루프, 측방 외란, 풀로드 모터 텔레메트리, 계단 비전 인식, 케이스 CAD, 강제 공랭 CFD를 포함한 500 Hz 시뮬레이션으로 검증합니다.",
-      "hw.title": "보드별 온도 인터록을 갖춘 양산급 PCB",
-      "hw.sub": "7종 모든 KiCad 10 및 Kelvin 보드가 DRC/ERC 오류 0건을 통과했으며, 보드별 NTC, TMP117, TMP1075 온도 감시, 공식 IEEE 클럭/크리스탈 회로, 무부하 통합 실시간 관제를 반영했습니다.",
-      "hw.cap.master": "이중 전원, 17 PCB, 15 IMU, BLE 6.0, SWD 플래싱, 하드웨어 STO를 통합한 시스템 마스터 블루프린트.",
-      "hw.cap.hub": "PelvicHub-8L 중앙 전원, STO 래치, STM32H7, LAN9252 및 듀얼 TMP117 피부 온도 인터록.",
-      "hw.cap.ring": "JointRing-6L 6층 중공축 FOC 드라이버 링과 MOSFET 및 고정자 권선 NTC 채널.",
-      "hw.cap.lite": "GaitLite-4L 일상 보행보조용 듀얼 모터드라이버 및 피부 보호 통합 메인보드.",
-      "hw.cap.case": "백팩 케이스 배기 방열, 방수 IO 포트, USB-C PD 충전 및 저장장치 공간 재설계.",
-      "hw.cap.ctrlroom": "무부하 실시간 관제(CAN-FD 스니퍼, LAN9252 DMA, RTT, microSD) 및 6노드 Cauer 모터 열 곡선.",
-      "hw.cap.clocks": "Rev 4.6 공식 MCU 클럭, HSE/LSE 크리스탈 부하 커패시터 및 7종 보드 IEEE 검증 핀아웃 회로.",
-      "thermal.title": "보드별 온도센서 인터록 인스펙터",
-      "thermal.sub": "양산 PCB를 선택해 센서 배치, 경고 및 차단 임계치, 하드웨어 STO 인터록을 확인하세요. NTC 단선 또는 쇼트 단일 고장 시 0.25 안전 캡을 적용하며, 다중 고장 또는 피부 41.0 C 초과 시 STO를 차단합니다.",
-      "th.ref": "레퍼런스",
-      "th.sensor": "센서",
-      "th.target": "배치 위치",
-      "th.warn": "감량 시작",
-      "th.trip": "차단",
-      "atlas.title": "전체 엔지니어링 에셋 아틀라스",
-      "atlas.sub": "모든 시뮬레이션 GIF, CAD 및 ISO 128 제작 도면, 레고 조립도, 3DP 빌드 플레이트, KiCad 회로도, 3D 케이블 배선도, 검증 대시보드, 1080p 영상 및 오프라인 HTML 데모를 저장소에서 자동 색인해 전부 보여줍니다.",
-      "cat.all": "전체",
-      "cat.featured": "핵심 모음",
-      "cat.gifs": "시뮬레이션 GIF",
-      "cat.cad": "CAD 및 ISO 도면",
-      "cat.pcb": "PCB 및 회로도",
-      "cat.power": "전원 및 배선",
-      "cat.verify": "검증 및 방열",
-      "cat.media": "영상 및 데모",
-      "atlas.searchLabel": "전체 에셋 검색",
-      "atlas.searchPlaceholder": "에셋 검색 (ISO, 3DP, LEGO, BMS...)",
-      "atlas.empty": "일치하는 에셋이 없습니다.",
-      "skills.title": "28종 풀스택 엔지니어링 스킬 탐색",
-      "skills.sub": "uv 기반 순수 Python 3.12 표준 라이브러리 모듈을 5대 도메인으로 정렬했습니다. 그룹 필터 또는 키워드 검색을 사용해 보세요.",
-      "grp.all": "전체 28",
-      "grp.a": "제어 및 HiLO",
-      "grp.b": "기구 및 CAD",
-      "grp.c": "PCB 및 발열",
-      "grp.d": "펌웨어 및 RF",
-      "grp.e": "시뮬 및 의료",
-      "skills.searchLabel": "스킬 검색",
-      "skills.searchPlaceholder": "스킬 검색 (HiLO, KiCad, BLE, IEC 62304...)",
-      "skills.empty": "일치하는 스킬이 없습니다.",
-      "qs.title": "모든 에이전트에 빠르게 설치",
-      "qs.sub": "Google Antigravity, Claude Code, OpenAI Codex 플러그인으로 설치하거나 uv로 순수 표준 라이브러리 스크립트를 직접 실행하세요.",
-      "qs.copy": "복사",
-      "qs.copied": "복사됨",
-      "docs.title": "딥리서치 및 인증 문서 아카이브",
-      "docs.sub": "모든 수식과 규제 게이트는 검증된 동료 심사 논문 및 국제 표준에 직접 추적됩니다.",
-      "footer.credit": "Gait Robotics Full-Stack Suite v1.49.0. MIT License. 프론트엔드 설계 기준: google-gemini/demolab.",
-      "footer.spec": "스킬 명세서",
-      "footer.changelog": "변경 이력",
-      "footer.disclaimer": "면책 고지: 모든 코드, CAD, PCB 설계, 열 모델 및 개인화 헤더는 연구, 시뮬레이션, 교육 및 프로토타이핑 전용입니다. 실제 임상 적용 전 공인 IEC 80601-2-78, IEC 60601-1, IEC 62133-2, IEC 62304, ISO 14971 검증 및 식약처, FDA, EU MDR 인허가가 필수입니다.",
-      "lb.close": "닫기",
-      "lb.prev": "이전",
-      "lb.next": "다음",
-      "lb.open": "원본 열기"
-    }
-  };
-
   const HERO_STAGES = {
     clinical: { kind: "img", src: "./assets/demo_wearable_clinical_rehab.gif", capKey: "stage.cap.clinical" },
+    titanstride: { kind: "img", src: "./assets/demo_titanstride_h48_heavy_gait.gif", capKey: "stage.cap.titanstride" },
     hmi3mode: { kind: "img", src: "./assets/demo_hmi_3mode_operator_control.gif", capKey: "stage.cap.hmi3mode" },
     c99hil: { kind: "img", src: "./assets/demo_mujoco_c99_real_hil_closed_loop.gif", capKey: "stage.cap.c99hil" },
     video60: {
@@ -265,26 +99,14 @@
 
   const ROBOTS = {
     exo: {
-      title: { en: "EXO-12DOF Complete-SCI Rehabilitation", ko: "EXO-12DOF 완전마비 임상 재활 외골격" },
-      desc: {
-        en: "Full-load 100 kg patient platform built around 12 hollow-shaft QDD joints, dual-source 48 V LiFePO4 power, 17 synchronized PCBs, and ASME V&V 40 verification.",
-        ko: "12개 중공축 QDD 관절, 48 V LiFePO4 이중 전원, 17개 동기화 PCB 및 ASME V&V 40 검증으로 설계된 100 kg 환자용 임상 재활 플랫폼입니다."
-      },
+      i18nKey: "exo",
+      specKeys: ["spec.actuation", "spec.power", "spec.electronics", "spec.vv"],
       specs: {
-        en: [
-          ["Actuation", "12-DOF hollow-shaft QDD"],
-          ["Power bus", "48 V 15S4P LiFePO4"],
-          ["Electronics", "17 PCBs, 15x IMU"],
-          ["V&V gate", "21/21 stages, 16/16 VV40"]
-        ],
-        ko: [
-          ["구동기", "12-DOF 중공축 QDD"],
-          ["전원 버스", "48 V 15S4P LiFePO4"],
-          ["전장 구성", "17 PCB, 15x IMU"],
-          ["검증 게이트", "21/21 단계, 16/16 VV40"]
-        ]
+        en: ["12-DOF hollow-shaft QDD", "48 V 15S4P LiFePO4", "17 PCBs, 15x IMU", "21/21 stages, 16/16 VV40"],
+        ko: ["12-DOF 중공축 QDD", "48 V 15S4P LiFePO4", "17 PCB, 15x IMU", "21/21 단계, 16/16 VV40"]
       },
       views: {
+        studio: "./assets/exo12dof_studio_cycles_showcase.png",
         cutaway: "./assets/illustrate_exo12dof_qdd_cutaway.png",
         pcb: "./assets/exo_pelvic_hub_8l_kelvin_studio-hero.png",
         cable: "./assets/EXO_Robot_3D_Voltage_Current_Cable_Map.png",
@@ -296,31 +118,19 @@
         hmi: "./assets/exo_hmi_remote_buttons_sheet.png"
       },
       demos: [
-        { href: "./demos/gait_simulator.html", en: "Open offline HTML5 gait simulator", ko: "오프라인 HTML5 보행 시뮬레이터 열기" },
-        { href: "./demos/exo12dof_qdd_cutaway.html", en: "Open interactive QDD cutaway viewer", ko: "인터랙티브 QDD 컷어웨이 뷰어 열기" }
+        { href: "./demos/gait_simulator.html", key: "robot.demo.sim" },
+        { href: "./demos/exo12dof_qdd_cutaway.html", key: "robot.demo.exoCutaway" }
       ]
     },
     gaitlite: {
-      title: { en: "GaitLite-W1 Daily Wearable Hip Robot", ko: "GaitLite-W1 일상 보행보조 고관절 로봇" },
-      desc: {
-        en: "Non-weight-bearing 2.44 kg daily walking assistant featuring bilateral hip QDD actuators, 6S smart BMS, BLE 6.0 mobile control, and injection-mold DFM.",
-        ko: "양측 고관절 QDD 구동기, 6S 스마트 BMS, BLE 6.0 모바일 제어 및 사출 금형 DFM을 반영한 2.44 kg 비체중지지 일상 보행보조 로봇입니다."
-      },
+      i18nKey: "gaitlite",
+      specKeys: ["spec.mass", "spec.power", "spec.acoustic", "spec.vv"],
       specs: {
-        en: [
-          ["System mass", "2.44 kg total"],
-          ["Power bus", "21.6 V 6S smart BMS"],
-          ["Acoustic target", "Under 50 dBA"],
-          ["V&V gate", "23/23 stages, 16/16 VV40"]
-        ],
-        ko: [
-          ["시스템 질량", "총 2.44 kg"],
-          ["전원 버스", "21.6 V 6S 스마트 BMS"],
-          ["소음 목표", "50 dBA 이하"],
-          ["검증 게이트", "23/23 단계, 16/16 VV40"]
-        ]
+        en: ["2.44 kg total", "21.6 V 6S smart BMS", "Under 50 dBA", "23/23 stages, 16/16 VV40"],
+        ko: ["총 2.44 kg", "21.6 V 6S 스마트 BMS", "50 dBA 이하", "23/23 단계, 16/16 VV40"]
       },
       views: {
+        studio: "./assets/gaitlite_w1_studio_cycles_showcase.png",
         cutaway: "./assets/illustrate_gaitlite_w1_cutaway.png",
         pcb: "./assets/gaitlite_pcb_kelvin_studio-hero.png",
         cable: "./assets/GW1_Robot_3D_Voltage_Current_Cable_Map.png",
@@ -332,8 +142,31 @@
         hmi: "./assets/gw1_hmi_remote_buttons_sheet.png"
       },
       demos: [
-        { href: "./demos/gaitlite_w1_cutaway.html", en: "Open interactive GaitLite-W1 cutaway", ko: "인터랙티브 GaitLite-W1 컷어웨이 열기" },
-        { href: "./demos/gait_simulator.html", en: "Open offline HTML5 gait simulator", ko: "오프라인 HTML5 보행 시뮬레이터 열기" }
+        { href: "./demos/gaitlite_w1_cutaway.html", key: "robot.demo.gw1Cutaway" },
+        { href: "./demos/gait_simulator.html", key: "robot.demo.sim" }
+      ]
+    },
+    titanstride: {
+      i18nKey: "titan",
+      specKeys: ["spec.payload", "spec.power", "spec.regen", "spec.vv"],
+      specs: {
+        en: ["150 kg load / 280 Nm pk", "48 V 15S4P 1,152 Wh", "Dual 2.2 ohm chopper", "3/3 PCBs, 16/16 VV40"],
+        ko: ["150 kg 하중 / 280 Nm pk", "48 V 15S4P 1,152 Wh", "듀얼 2.2 ohm 초퍼", "3/3 PCB, 16/16 VV40"]
+      },
+      views: {
+        studio: "./assets/titanstride_h48_cad_overview.png",
+        cutaway: "./assets/titanstride_h48_qdd_closeup_cycles.png",
+        pcb: "./assets/TitanStride_H48_PCB_3D_Artwork_Sheet.png",
+        cable: "./assets/titanstride_h48_orthotic_closeup.png",
+        power: "./assets/TitanStride_H48_Power_Tree.png",
+        drawing: "./assets/titanstride_h48_iso_sheet1_ga.png",
+        print3d: "./assets/titanstride_h48_regen_bus_trace.png",
+        assembly: "./assets/titanstride_h48_cad_overview.png",
+        lego: "./assets/titanstride_h48_orthotic_closeup.png",
+        hmi: "./assets/TitanStride_H48_PCB_3D_Artwork_Sheet.png"
+      },
+      demos: [
+        { href: "./demos/gait_simulator.html", key: "robot.demo.sim" }
       ]
     }
   };
@@ -354,10 +187,24 @@
       }
     },
     {
+      id: "titan_heavy",
+      label: { en: "TitanStride 185 kg", ko: "TitanStride 185 kg" },
+      src: "./assets/demo_titanstride_h48_heavy_gait.gif",
+      title: { en: "TitanStride-H48 heavy-class 185.6 kg gait", ko: "TitanStride-H48 고하중 185.6 kg 보행" },
+      desc: {
+        en: "Pure ground-reaction-force MuJoCo simulation contrasting unassisted collapse against 280 Nm heavy-class 48 V walking assistance with dual-chopper regen clamping.",
+        ko: "185.6 kg 총하중 순수 GRF MuJoCo 시뮬레이션으로 미착용 붕괴와 280 Nm 48 V 고하중 보행 보조 및 회생 제동 보호를 검증했습니다."
+      },
+      metrics: {
+        en: "Unassisted: 0.309 m collapse | Assisted: 0.874 m upright | Regen: 355.4 V to 56.4 V",
+        ko: "미착용: 0.309 m 붕괴 | 보조: 0.874 m 직립 | 회생 전압: 355.4 V -> 56.4 V"
+      }
+    },
+    {
       id: "c99hil",
-      label: { en: "MuJoCo × C99 HIL", ko: "MuJoCo × C99 HIL" },
+      label: { en: "MuJoCo x C99 HIL", ko: "MuJoCo x C99 HIL" },
       src: "./assets/demo_mujoco_c99_real_hil_closed_loop.gif",
-      title: { en: "Closed-loop MuJoCo 4.2.0 × C99 firmware HIL", ko: "실제 MuJoCo 4.2.0 × ISO C99 펌웨어 HIL 폐루프" },
+      title: { en: "Closed-loop MuJoCo 4.2.0 x C99 firmware HIL", ko: "실제 MuJoCo 4.2.0 x ISO C99 펌웨어 HIL 폐루프" },
       desc: {
         en: "Drives the full physics plant directly from the compiled zero-heap C99 firmware library, validating real-time torque limits, phase stability, and zero-error parity.",
         ko: "컴파일된 Zero-Heap C99 펌웨어 라이브러리가 MuJoCo 4.2.0 물리 모델을 직접 폐루프 구동해 실시간 토크 한계와 위상 안정성을 검증했습니다."
@@ -593,29 +440,33 @@
     }
   ];
 
-  // Curated catalog covering ALL 109 media assets + 3 standalone offline HTML demos (112 items).
-  // Any additional image/GIF/video added to assets/ later is auto-included via window.__ASSETS_MANIFEST__.
+  // Curated atlas entries (all remaining files in assets/ auto-indexed via window.__ASSETS_MANIFEST__)
   const CURATED_ATLAS_ITEMS = [
-    // Videos & Standalone Offline HTML Demos (5)
     { cat: "media", featured: true, kind: "video", src: "./assets/videos/gait-robotics-skills-x-highlight-60s.mp4", thumb: "./assets/system_master_blueprint.png", vtt: "./assets/videos/gait-robotics-skills-x-highlight-60s.vtt", title: { en: "60s Launch Highlight Video (1080p)", ko: "60초 런치 하이라이트 영상 (1080p)" }, meta: { en: "MP4 + WebVTT subtitles | 58.9 s", ko: "MP4 + 영문 WebVTT 자막 | 58.9초" } },
     { cat: "media", featured: true, kind: "video", src: "./assets/videos/gait-robotics-skills-showcase.mp4", thumb: "./assets/exo_all_boards_3d_gallery.png", vtt: "./assets/videos/gait-robotics-skills-showcase.vtt", title: { en: "Full Keynote Walkthrough Video (1080p)", ko: "전체 키노트 워크스루 영상 (1080p)" }, meta: { en: "MP4 + WebVTT subtitles | 144.6 s", ko: "MP4 + 영문 WebVTT 자막 | 144.6초" } },
     { cat: "media", featured: false, kind: "demo", href: "./demos/gait_simulator.html", thumb: "./assets/demo_mujoco_3d_sim.gif", title: { en: "Offline HTML5 Gait Simulator", ko: "오프라인 HTML5 보행 시뮬레이터" }, meta: { en: "Interactive 4-canvas real-time demo", ko: "인터랙티브 4-캔버스 실시간 데모" } },
     { cat: "media", featured: false, kind: "demo", href: "./demos/exo12dof_qdd_cutaway.html", thumb: "./assets/illustrate_exo12dof_qdd_cutaway.png", title: { en: "EXO-12DOF QDD Cutaway Viewer", ko: "EXO-12DOF QDD 컷어웨이 뷰어" }, meta: { en: "Interactive standalone 3D HTML demo", ko: "독립 실행형 3D HTML 데모" } },
     { cat: "media", featured: false, kind: "demo", href: "./demos/gaitlite_w1_cutaway.html", thumb: "./assets/illustrate_gaitlite_w1_cutaway.png", title: { en: "GaitLite-W1 Cutaway Viewer", ko: "GaitLite-W1 컷어웨이 뷰어" }, meta: { en: "Interactive standalone 3D HTML demo", ko: "독립 실행형 3D HTML 데모" } },
 
-    // Simulations & GIFs (26)
+    // New Cycles PBR & TitanStride-H48 Showcase Assets
+    { cat: "cad", featured: true, src: "./assets/exo12dof_studio_cycles_showcase.png", title: { en: "EXO-12DOF Rev 7.1 Cycles PBR Showcase", ko: "EXO-12DOF Rev 7.1 Cycles PBR 쇼케이스" }, meta: "PNG | Full 1:1 B-Rep studio renders" },
+    { cat: "cad", featured: true, src: "./assets/gaitlite_w1_studio_cycles_showcase.png", title: { en: "GaitLite-W1 Cycles PBR Showcase", ko: "GaitLite-W1 Cycles PBR 쇼케이스" }, meta: "PNG | Blender Cycles studio renders" },
+    { cat: "cad", featured: true, src: "./assets/titanstride_h48_cad_overview.png", title: { en: "TitanStride-H48 CAD Overview", ko: "TitanStride-H48 CAD 개요" }, meta: "PNG | Heavy-class 48 V 150 kg platform" },
+    { cat: "cad", featured: true, src: "./assets/titanstride_h48_qdd_closeup_cycles.png", title: { en: "TitanStride-H48 QDD Actuator Cycles Close-up", ko: "TitanStride-H48 QDD 구동기 Cycles 클로즈업" }, meta: "PNG | 280 Nm planetary actuator PBR" },
+    { cat: "cad", featured: false, src: "./assets/titanstride_h48_orthotic_closeup.png", title: { en: "TitanStride-H48 Orthotic Shell Close-up", ko: "TitanStride-H48 보조기 쉘 클로즈업" }, meta: "PNG | Curved LSO/KAFO/AFO interface" },
+    { cat: "cad", featured: false, contain: true, src: "./assets/titanstride_h48_iso_sheet1_ga.png", title: { en: "TitanStride-H48 ISO Sheet 1: GA", ko: "TitanStride-H48 ISO 도면 1: 총조립도" }, meta: "PNG | JIS B 0001 A1 HLR vector" },
+    { cat: "pcb", featured: true, contain: true, src: "./assets/TitanStride_H48_PCB_3D_Artwork_Sheet.png", title: { en: "TitanStride-H48 3 oz PCB 3D Artwork", ko: "TitanStride-H48 3 oz PCB 3D 아트워크" }, meta: "PNG | IPC-CC-830C heavy power PCBs" },
+    { cat: "power", featured: true, contain: true, src: "./assets/TitanStride_H48_Power_Tree.png", title: { en: "TitanStride-H48 Power Tree", ko: "TitanStride-H48 전원 트리" }, meta: "PNG | 48 V 15S4P 8 AWG distribution" },
+    { cat: "gifs", featured: true, src: "./assets/demo_titanstride_h48_heavy_gait.gif", title: { en: "TitanStride-H48 185.6 kg Heavy Gait", ko: "TitanStride-H48 185.6 kg 고하중 보행" }, meta: "GIF | Pure-GRF collapse vs upright" },
+    { cat: "verify", featured: false, contain: true, src: "./assets/titanstride_h48_regen_bus_trace.png", title: { en: "TitanStride-H48 Regen Bus Trace", ko: "TitanStride-H48 회생 제동 버스 파형" }, meta: "PNG | Dual 2.2 ohm chopper clamp" },
+
+    // Core Simulations
     { cat: "gifs", featured: true, src: "./assets/demo_wearable_clinical_rehab.gif", title: { en: "12-DOF Clinical Rehab Exoskeleton", ko: "12-DOF 임상 재활 외골격" }, meta: "GIF | Spotter therapists and BWS" },
     { cat: "gifs", featured: true, src: "./assets/demo_hmi_3mode_operator_control.gif", title: { en: "500 Hz 3-Mode HMI Operator Control", ko: "500 Hz 3모드 HMI 운용자 제어" }, meta: "GIF | PT panel, BLE remote, CrutchUI-2L" },
-    { cat: "gifs", featured: true, src: "./assets/demo_mujoco_c99_real_hil_closed_loop.gif", title: { en: "MuJoCo 4.2.0 × C99 HIL Closed Loop", ko: "MuJoCo 4.2.0 × C99 HIL 폐루프" }, meta: "GIF | Live zero-heap C99 firmware loop" },
+    { cat: "gifs", featured: true, src: "./assets/demo_mujoco_c99_real_hil_closed_loop.gif", title: { en: "MuJoCo 4.2.0 x C99 HIL Closed Loop", ko: "MuJoCo 4.2.0 x C99 HIL 폐루프" }, meta: "GIF | Live zero-heap C99 firmware loop" },
     { cat: "gifs", featured: true, src: "./assets/demo_myosuite_80muscle_cosim.gif", title: { en: "MyoSuite 80-Muscle Clothed Twin", ko: "MyoSuite 80-근육 착의 트윈" }, meta: "GIF | X-ray muscle cutaway co-sim" },
     { cat: "gifs", featured: true, src: "./assets/demo_gaitlite_w1_mujoco_before_after.gif", title: { en: "GaitLite-W1 MuJoCo Before vs After", ko: "GaitLite-W1 MuJoCo 착용 전후 비교" }, meta: "GIF | 2.44 kg bilateral hip assist" },
     { cat: "gifs", featured: true, src: "./assets/demo_incomplete_sci_and_cp_crouch_before_after.gif", title: { en: "Incomplete SCI & CP Crouch Before/After", ko: "불완전 SCI 및 CP 웅크림 전후 비교" }, meta: "GIF | AAN knee extension recovery" },
-    { cat: "gifs", featured: true, src: "./assets/demo_myosuite_80m_stroke_hemiplegia.gif", title: { en: "MyoSuite 80M: Stroke Hemiplegia", ko: "MyoSuite 80근육: 뇌졸중 편마비" }, meta: "GIF | Bilateral asymmetry reduction" },
-    { cat: "gifs", featured: true, src: "./assets/demo_myosuite_80m_cp_crouch.gif", title: { en: "MyoSuite 80M: CP Crouch Gait", ko: "MyoSuite 80근육: CP 웅크림 보행" }, meta: "GIF | Extensor unloading twin" },
-    { cat: "gifs", featured: true, src: "./assets/demo_myosuite_80m_parkinsons_fog.gif", title: { en: "MyoSuite 80M: Parkinson's FOG", ko: "MyoSuite 80근육: 파킨슨 동결보행" }, meta: "GIF | Rhythmic hip cueing" },
-    { cat: "gifs", featured: true, src: "./assets/demo_myosuite_80m_sarcopenia_footdrop.gif", title: { en: "MyoSuite 80M: Sarcopenia & Foot-Drop", ko: "MyoSuite 80근육: 근감소증·족하수" }, meta: "GIF | Ankle DF assist and MTC" },
-    { cat: "gifs", featured: true, src: "./assets/demo_lightweight_daily_hip_robot.gif", title: { en: "GaitLite-W1 Daily Hip Wearable", ko: "GaitLite-W1 일상 고관절 로봇" }, meta: "GIF | 2.44 kg walking assist" },
-    { cat: "gifs", featured: true, src: "./assets/demo_motor_driver_mujoco_pendulum_force.gif", title: { en: "Motor Driver MuJoCo Pendulum Force", ko: "모터드라이버 MuJoCo 진자 외력 테스트" }, meta: "GIF | Live driver force response" },
     { cat: "gifs", featured: false, src: "./assets/demo_motor_actuator_driver.gif", title: "QDD Hollow-Shaft Actuator Tour", meta: "GIF | 108 B-Rep solids + FOC" },
     { cat: "gifs", featured: false, src: "./assets/demo_disorder_before_after_exo.gif", title: "4-Disorder Before vs After", meta: "GIF | SCI, stroke, FOG, sarcopenia" },
     { cat: "gifs", featured: false, src: "./assets/demo_full_load_135kg_motor_telemetry.gif", title: "135.3 kg Full-Load FOC Telemetry", meta: "GIF | 4-channel live oscilloscope" },
@@ -626,102 +477,19 @@
     { cat: "gifs", featured: false, src: "./assets/demo_vision_rgbd_stairs.gif", title: "Onboard RGB-D Stair Perception", meta: "GIF | Depth camera terrain detect" },
     { cat: "gifs", featured: false, src: "./assets/demo_mujoco_3d_sim.gif", title: "MuJoCo 3D Parallel-Bars Walk", meta: "GIF | Side 3/4 clinical cycle" },
     { cat: "gifs", featured: false, src: "./assets/demo_airflow_thermal_cfd.gif", title: "Forced-Air Thermal CFD Sweep", meta: "GIF | Blower P-Q and fin cooling" },
-    { cat: "gifs", featured: false, src: "./assets/demo_circuit_pcb_artwork.gif", title: "17-PCB KiCad Artwork Tour", meta: "GIF | Multi-layer A* routing" },
-    { cat: "gifs", featured: false, src: "./assets/demo_per_board_circuits.gif", title: "Per-Board Circuit Close-Up", meta: "GIF | Hub, ring, GRF, crutch" },
-    { cat: "gifs", featured: false, src: "./assets/demo_hardware_enclosure_cad.gif", title: "Hardware Enclosure Exploded CAD", meta: "GIF | Housing bosses and seals" },
-    { cat: "gifs", featured: false, src: "./assets/demo_leg_joint_adjuster_detail.gif", title: "Telescopic Leg Length Adjuster", meta: "GIF | Tool-free sizing mechanism" },
-    { cat: "gifs", featured: false, src: "./assets/demo_wearable_sizing_enclosure_cad.gif", title: "Wearable Sizing Enclosure CAD", meta: "GIF | Multi-height anthropometry" },
-
-    // CAD, ISO Drawings, LEGO Manuals, 3DP Plates & Assembly (38)
     { cat: "cad", featured: true, contain: true, src: "./assets/EXO12DOF_LEGO_Manual_Preview.png", title: { en: "EXO-12DOF Step-by-Step LEGO Manual", ko: "EXO-12DOF 레고 스타일 조립 설명서" }, meta: "PNG | Visual assembly manual preview" },
     { cat: "cad", featured: true, contain: true, src: "./assets/GaitLite_W1_LEGO_Manual_Preview.png", title: { en: "GaitLite-W1 Step-by-Step LEGO Manual", ko: "GaitLite-W1 레고 스타일 조립 설명서" }, meta: "PNG | Visual assembly manual preview" },
-    { cat: "cad", featured: true, contain: true, src: "./assets/EXO_AllParts_3DP_BuildPlates.png", title: "EXO-12DOF 3DP Build Plates", meta: "250 mm multi-plate watertight STLs" },
-    { cat: "cad", featured: true, contain: true, src: "./assets/GW1_AllParts_3DP_BuildPlates.png", title: "GaitLite-W1 3DP Build Plates", meta: "100% non-COTS printable parts" },
-    { cat: "cad", featured: true, src: "./assets/EXO_GW1_Backpack_Case_Thermal_IO_Redesign.png", title: "Backpack Case Thermal and I/O", meta: "Ports, USB-C PD, exhaust, storage" },
-    { cat: "cad", featured: false, src: "./assets/illustrate_exo12dof_qdd_cutaway.png", title: "EXO-12DOF QDD Cutaway Render", meta: "Labeled exploded actuator cutaway" },
-    { cat: "cad", featured: false, src: "./assets/illustrate_gaitlite_w1_cutaway.png", title: "GaitLite-W1 Cutaway Render", meta: "Labeled wearable assembly cutaway" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/exo12dof_iso_sheet1_pelvis.png", title: "EXO ISO Sheet 1: Pelvis Frame", meta: "OpenCASCADE HLR technical sheet" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/exo12dof_iso_sheet3_legs.png", title: "EXO ISO Sheet 3: Leg Assembly", meta: "Thigh/shank linkages and sections" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/exo12dof_iso_sheet4_afo.png", title: "EXO ISO Sheet 4: AFO and Foot", meta: "Ankle rocker and sole dimensions" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/exo12dof_iso_sheet5_motor_gears.png", title: "EXO ISO Sheet 5: Motor and Gears", meta: "Planetary stage tolerances" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/exo12dof_iso_sheet6_bearings_fasteners.png", title: "EXO ISO Sheet 6: Bearings and Bolts", meta: "Crossed-roller and M5 callouts" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/exo12dof_iso_qdd_drawing.png", title: "EXO QDD Actuator ISO Drawing", meta: "Section view and bore fits" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/exo12dof_fab01_pelvis_qdd_parts.png", title: "EXO FAB-01: Pelvis and QDD Parts", meta: "CNC part fabrication sheet" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/exo12dof_fab02_leg_frame_parts.png", title: "EXO FAB-02: Leg Frame Parts", meta: "Structural link fabrication sheet" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/exo12dof_fab03_foot_cuff_mold_parts.png", title: "EXO FAB-03: Foot and Cuff Molds", meta: "Injection-mold part sheet" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/exo12dof_cover_exploded_drawing.png", title: "EXO Outer Cover Exploded View", meta: "Shell panels and seal fasteners" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/exo12dof_length_adjuster_detail_drawing.png", title: "EXO Length Adjuster Detail", meta: "Detent pin sizing tolerance" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/exo12dof_modular_assembly_diagrams.png", title: "EXO Modular Assembly Diagrams", meta: "Factory sub-assembly sequence" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/exo12dof_motor_frame_coupling_assembly.png", title: "EXO Motor-Frame Coupling SOP", meta: "Torque and Loctite guide" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/gaitlite_iso_sheet1_ga.png", title: "GaitLite ISO Sheet 1: GA", meta: "General arrangement drawing" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/gaitlite_iso_sheet2_sections.png", title: "GaitLite ISO Sheet 2: Sections", meta: "Cross-sectional packaging" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/gaitlite_iso_sheet3_parts.png", title: "GaitLite ISO Sheet 3: Parts", meta: "Individual part callouts" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/gaitlite_iso_sheet4_exploded.png", title: "GaitLite ISO Sheet 4: Exploded", meta: "Complete assembly stack" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/gaitlite_iso_sheet5_motor_gears.png", title: "GaitLite ISO Sheet 5: Motor Gears", meta: "Compact hip reducer detail" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/gaitlite_iso_sheet6_bearings_fasteners.png", title: "GaitLite ISO Sheet 6: Fasteners", meta: "Bearing seats and screws" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/gaitlite_fab01_spine_wings_qdd_parts.png", title: "GaitLite FAB-01: Spine and QDD", meta: "Machined spine and wings" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/gaitlite_fab02_leg_arm_mold_parts.png", title: "GaitLite FAB-02: Leg and Cuff Molds", meta: "Drafted injection parts" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/gaitlite_leg_frame_assembly_drawing.png", title: "GaitLite Leg Frame Assembly", meta: "Rev 4.0 arm and cuff fit" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/gaitlite_length_adjuster_detail_drawing.png", title: "GaitLite Length Adjuster Detail", meta: "Waist and thigh sizing" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/gaitlite_modular_assembly_diagrams.png", title: "GaitLite Modular Assembly", meta: "Line assembly workflow" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/gaitlite_motor_frame_coupling_assembly.png", title: "GaitLite Motor-Frame Coupling", meta: "Threadlock and seating chart" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/gaitlite_mold_and_3dp_dfm.png", title: "GaitLite Mold and 3DP DFM", meta: "Draft angles and wall checks" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/hardware_frame_drawings_and_bom.png", title: "Hardware Frame Drawings and BOM", meta: "Structural mass and part list" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/lightweight_hip_cad_blueprint.png", title: "Lightweight Hip CAD Blueprint", meta: "Orthographic wearable outline" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/lightweight_hip_manufacturing_drawings.png", title: "Lightweight Hip Mfg Drawings", meta: "Fabrication sheet pack" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/parts_assembly_guide_overview.png", title: "ISO 13485 Assembly Guide Map", meta: "Step-by-step factory overview" },
-    { cat: "cad", featured: false, contain: true, src: "./assets/product_industrial_design_covers.png", title: "Industrial Design Outer Covers", meta: "Ergonomic patient shell concepts" },
-
-    // PCB, Schematics & Studio Renders (14)
+    { cat: "cad", featured: false, contain: true, src: "./assets/EXO_AllParts_3DP_BuildPlates.png", title: "EXO-12DOF 3DP Build Plates", meta: "250 mm multi-plate watertight STLs" },
+    { cat: "cad", featured: false, contain: true, src: "./assets/GW1_AllParts_3DP_BuildPlates.png", title: "GaitLite-W1 3DP Build Plates", meta: "100% non-COTS printable parts" },
     { cat: "pcb", featured: true, src: "./assets/exo_all_boards_3d_gallery.png", title: "All Exoskeleton PCBs 3D Gallery", meta: "Matte black ENIG family view" },
     { cat: "pcb", featured: true, src: "./assets/exo_pelvic_hub_8l_kelvin_studio-hero.png", title: "PelvicHub-8L Studio Hero", meta: "8-layer central control board" },
-    { cat: "pcb", featured: false, src: "./assets/exo_pelvic_hub_8l_kelvin_studio.png", title: "PelvicHub-8L Studio Orthographic", meta: "Kelvin raytraced board render" },
     { cat: "pcb", featured: false, src: "./assets/exo_joint_ring_6l_kelvin_studio-hero.png", title: "JointRing-6L Studio Hero", meta: "OD94 / ID26 annular FOC ring" },
-    { cat: "pcb", featured: false, src: "./assets/exo_joint_ring_6l_kelvin_studio.png", title: "JointRing-6L Studio Orthographic", meta: "6-layer 2oz/1oz hybrid copper" },
     { cat: "pcb", featured: false, src: "./assets/gaitlite_pcb_kelvin_studio-hero.png", title: "GaitLite-4L Studio Hero", meta: "Dual hip driver wearable board" },
-    { cat: "pcb", featured: false, src: "./assets/gaitlite_pcb_kelvin_studio.png", title: "GaitLite-4L Studio Orthographic", meta: "235 footprints, 0 DRC errors" },
-    { cat: "pcb", featured: false, src: "./assets/gaitlite_pcb_imu_macro.png", title: "GaitLite IMU Macro Render", meta: "ICM-42688-P routing close-up" },
-    { cat: "pcb", featured: false, contain: true, src: "./assets/mcu_clock_crystal_circuits_rev46.png", title: { en: "Rev 4.6 Official MCU Clock & Crystals", ko: "Rev 4.6 공식 MCU 클럭·크리스탈 회로" }, meta: "HSE/LSE load caps and IEEE pinouts" },
-    { cat: "pcb", featured: false, contain: true, src: "./assets/pcb_layer_by_layer_breakdown.png", title: "20-Layer Copper Breakdown", meta: "F.Cu to B.Cu across 4 boards" },
-    { cat: "pcb", featured: false, contain: true, src: "./assets/exo12dof_4board_schematics.png", title: "EXO 4-Board KiCad Schematics", meta: "Hub, ring, GRF, and crutch UI" },
-    { cat: "pcb", featured: false, contain: true, src: "./assets/gaitlite_4l_schematic.png", title: "GaitLite-4L KiCad Schematic", meta: "1:1 parity with PCB netlist" },
-    { cat: "pcb", featured: false, contain: true, src: "./assets/lightweight_hip_pcb_artwork.png", title: "Lightweight Hip PCB Artwork", meta: "Compact dual-driver floorplan" },
-    { cat: "pcb", featured: false, contain: true, src: "./assets/pcb_in_enclosure_assembly_drawings.png", title: "PCB-in-Enclosure Fit Drawings", meta: "Standoff and connector alignment" },
-
-    // Power, BMS, 3D Cable Maps, Harness, HMI, Comm SI & SWD (14)
     { cat: "power", featured: true, contain: true, src: "./assets/EXO_Robot_3D_Voltage_Current_Cable_Map.png", title: "EXO 3D Voltage and Cable Map", meta: "Full-robot power routing overlay" },
     { cat: "power", featured: true, contain: true, src: "./assets/GW1_Robot_3D_Voltage_Current_Cable_Map.png", title: "GaitLite 3D Voltage Cable Map", meta: "6S power and joint cable overlay" },
     { cat: "power", featured: false, contain: true, src: "./assets/system_master_blueprint.png", title: "System Master Blueprint", meta: "17 PCBs, dual power, 15 IMUs" },
-    { cat: "power", featured: false, contain: true, src: "./assets/exo_hmi_remote_buttons_sheet.png", title: { en: "EXO-12DOF HMI & Remote Button Map", ko: "EXO-12DOF HMI 및 리모컨 버튼맵" }, meta: "Rear PT panel, remote, CrutchUI-2L" },
-    { cat: "power", featured: false, contain: true, src: "./assets/gw1_hmi_remote_buttons_sheet.png", title: { en: "GaitLite-W1 HMI & Remote Button Map", ko: "GaitLite-W1 HMI 및 리모컨 버튼맵" }, meta: "Daily wearable UX and E-Stop layout" },
-    { cat: "power", featured: false, contain: true, src: "./assets/exo12dof_system_power_tree_voltage_flow.png", title: "EXO-12DOF 8-Rail Power Tree", meta: "Voltage flow and current budget" },
-    { cat: "power", featured: false, contain: true, src: "./assets/gaitlite_system_power_tree_voltage_flow.png", title: "GaitLite-W1 6-Rail Power Tree", meta: "21.6 V bus and regulator drops" },
-    { cat: "power", featured: false, contain: true, src: "./assets/battery_bms_charger_architecture.png", title: "Battery, BMS and Charger Arch", meta: "15S4P LiFePO4 and 2xMOPP" },
-    { cat: "power", featured: false, contain: true, src: "./assets/bms_charger_schematics.png", title: "BMS and Charger Schematics", meta: "BQ76952, BQ25756, precharge" },
-    { cat: "power", featured: false, contain: true, src: "./assets/exo12dof_cable_harness_assembly.png", title: "EXO Cable Harness Nailboard", meta: "AWG cutlists and keyed plugs" },
-    { cat: "power", featured: false, contain: true, src: "./assets/gaitlite_cable_harness_assembly.png", title: "GaitLite Harness Nailboard", meta: "Flex bend radius and pinouts" },
-    { cat: "power", featured: false, contain: true, src: "./assets/electrical_harness_and_comm_architecture.png", title: "Harness and Comm Bus Arch", meta: "3-zone EMI cable separation" },
-    { cat: "power", featured: false, contain: true, src: "./assets/comm_bus_oscilloscope_si_guide.png", title: "Comm Bus Oscilloscope SI Guide", meta: "CAN-FD, RS-422, EtherCAT eye" },
-    { cat: "power", featured: false, contain: true, src: "./assets/swd_firmware_flashing_map.png", title: "16x TC2030 SWD Flashing Map", meta: "Joint and hub pogo-pin map" },
-
-    // Verification, Algorithms, Control Room, Thermal & EMC-KC (15)
     { cat: "verify", featured: true, contain: true, src: "./assets/unified_control_room_and_motor_thermal.png", title: { en: "Unified Control Room & Motor Thermal", ko: "통합 실시간 관제실 및 모터 열 곡선" }, meta: "CAN-FD sniffer, LAN9252 DMA, Cauer 6-node" },
-    { cat: "verify", featured: true, contain: true, src: "./assets/software_algorithms_8panel_sim_overview.png", title: { en: "8-Panel Control Algorithms Overview", ko: "8-패널 제어 알고리즘 시뮬레이션 총람" }, meta: "CTC, DOB, ESO, HZD, HOCBF, AAN" },
-    { cat: "verify", featured: true, contain: true, src: "./assets/myosuite_80muscle_all_disorders_dashboard.png", title: { en: "MyoSuite 80M All-Disorders Dashboard", ko: "MyoSuite 80근육 전 질환 검증 대시보드" }, meta: "Stroke, CP, FOG, sarcopenia comparison" },
-    { cat: "verify", featured: false, contain: true, src: "./assets/motor_driver_verification_dashboard.png", title: { en: "Motor Driver Verification Dashboard", ko: "모터드라이버 검증 대시보드" }, meta: "PNG | Driver response & torque plots" },
-    { cat: "verify", featured: false, contain: true, src: "./assets/motor_driver_mujoco_keyframe.png", title: { en: "Motor Driver MuJoCo Keyframe", ko: "모터드라이버 MuJoCo 키프레임" }, meta: "PNG | Pendulum force test frame" },
-    { cat: "verify", featured: false, contain: true, src: "./assets/myosuite_80muscle_cosim_verification.png", title: "MyoSuite 16-Gate Verification", meta: "80-muscle twin telemetry plots" },
-    { cat: "verify", featured: false, contain: true, src: "./assets/anatomical_musculoskeletal_phri_verification.png", title: "Musculoskeletal pHRI Dashboard", meta: "ICR slider vs rigid knee stress" },
-    { cat: "verify", featured: false, contain: true, src: "./assets/disorder_and_anthropometry_verification.png", title: "Disorder and Height Verification", meta: "155 / 175 / 195 cm adaptation" },
-    { cat: "verify", featured: false, contain: true, src: "./assets/clinical_field_compensations_verification.png", title: "Clinical Field Dashboard", meta: "BWS, drag, Trendelenburg plots" },
-    { cat: "verify", featured: false, contain: true, src: "./assets/coronal_sway_field_stress_matrix.png", title: "3-Tier Coronal Stress Matrix", meta: "8 perturbation scenarios" },
-    { cat: "verify", featured: false, contain: true, src: "./assets/motor_voltage_current_torque_135kg.png", title: "135 kg 12-Joint Motor Report", meta: "Voltage, current, torque bounds" },
-    { cat: "verify", featured: false, contain: true, src: "./assets/multidisciplinary_ergo_coronal_audit.png", title: "Multidisciplinary Ergo Audit", meta: "Comfort and balance margins" },
-    { cat: "verify", featured: false, contain: true, src: "./assets/structural_fracture_fatigue_audit.png", title: "Structural Fatigue Audit", meta: "Goodman 10^7 cycle safety" },
-    { cat: "verify", featured: false, contain: true, src: "./assets/thermal_and_extreme_stress_simulation.png", title: "6-Scenario Extreme Thermal Sim", meta: "Stall, hot ambient, regen dump" },
-    { cat: "verify", featured: false, contain: true, src: "./assets/airflow_cfd_heatsink_simulation.png", title: "Heatsink Duct and CFD Plots", meta: "Fan P-Q vs fin resistance" },
-    { cat: "verify", featured: false, contain: true, src: "./assets/regen_emi_and_swing_sts_analysis.png", title: "Regen EMI and Swing-STS Curves", meta: "Brake chopper and surge limits" },
-    { cat: "verify", featured: false, contain: true, src: "./assets/emc_kc_global_certification_guide.png", title: "Global EMC, KC, FCC, CE Guide", meta: "5-region shielding and SAR map" }
+    { cat: "verify", featured: true, contain: true, src: "./assets/myosuite_80muscle_all_disorders_dashboard.png", title: { en: "MyoSuite 80M All-Disorders Dashboard", ko: "MyoSuite 80근육 전 질환 검증 대시보드" }, meta: "Stroke, CP, FOG, sarcopenia comparison" }
   ];
 
   const THERMAL_BOARDS = [
@@ -763,18 +531,14 @@
       name: "GaitExo-FootGRF-4L",
       meta: { en: "EXO-12DOF | Qty 2 | Bilateral 4-point load-cell front-end", ko: "EXO-12DOF | 2개 | 양측 4점 로드셀 아날로그 보드" },
       interlock: { en: "Interlock: Thermal drift compensation and CAN-FD warning flag", ko: "인터록: 온도 드리프트 보정 및 CAN-FD 경고 플래그" },
-      sensors: [
-        ["RT_BRD", "NTC 10k 0402 (B=3950)", "Near INA333 amplifier", "60.0 C", "75.0 C"]
-      ]
+      sensors: [["RT_BRD", "NTC 10k 0402 (B=3950)", "Near INA333 amplifier", "60.0 C", "75.0 C"]]
     },
     {
       id: "CrutchUI-2L",
       name: "GaitExo-CrutchUI-2L",
       meta: { en: "EXO-12DOF | Qty 2 | Forearm crutch handle UI", ko: "EXO-12DOF | 2개 | 목발 손잡이 UI 보드" },
       interlock: { en: "Interlock: IEC 60601-1 hand contact warning and LED alert", ko: "인터록: IEC 60601-1 손 접촉 온도 경고 및 LED 표시" },
-      sensors: [
-        ["RT_BRD", "NTC 10k 0402 (B=3950)", "Handle grip inner wall", "39.5 C", "41.0 C"]
-      ]
+      sensors: [["RT_BRD", "NTC 10k 0402 (B=3950)", "Handle grip inner wall", "39.5 C", "41.0 C"]]
     },
     {
       id: "GaitLite-4L",
@@ -831,14 +595,6 @@
     ["E", "gait-robot-master-orchestrator", "Single-SSOT SHA-256 orchestrator, ASME V&V 40 16-corner sweep, and 28-skill CI gate"]
   ];
 
-  const GROUP_LABELS = {
-    A: { en: "Control and HiLO", ko: "제어 및 HiLO" },
-    B: { en: "Mechanics and CAD", ko: "기구 및 CAD" },
-    C: { en: "PCB and thermal", ko: "PCB 및 발열" },
-    D: { en: "Firmware and RF", ko: "펌웨어 및 RF" },
-    E: { en: "Sim and medical", ko: "시뮬 및 의료" }
-  };
-
   const INSTALL_CMDS = {
     claude: "/plugin marketplace add JAICHANGPARK/gait-robotics-skills\n/plugin install gait-robotics-skills@gait-robotics-skills",
     codex: "git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git\ncp -r gait-robotics-skills/skills/* ~/.codex/skills/",
@@ -861,7 +617,7 @@
     ["docs/18-scientific-foundations-theories-papers-and-standards.md", "51 verified DOIs and 40+ standards index", "docs/18"]
   ];
 
-  // Build manifest lookup map for 100% automatic asset coverage
+  // Auto-indexed manifest coverage
   const manifestList = Array.isArray(window.__ASSETS_MANIFEST__) ? window.__ASSETS_MANIFEST__ : null;
   const manifestMap = new Map();
   if (manifestList) {
@@ -889,7 +645,7 @@
     if (ext === "mp4") return "media";
     if (/(pcb|schematic|mcu|kelvin|artwork)/.test(low)) return "pcb";
     if (/(power|bms|cable|harness|comm|swd|hmi|blueprint)/.test(low)) return "power";
-    if (/(iso|fab|cad|3dp|lego|assembly|cover|mold|cutaway|drawings)/.test(low)) return "cad";
+    if (/(iso|fab|cad|3dp|lego|assembly|cover|mold|cutaway|drawings|cycles|orthotic)/.test(low)) return "cad";
     return "verify";
   }
 
@@ -901,21 +657,17 @@
   function buildActiveAtlas() {
     const result = [];
     const seen = new Set();
-
     CURATED_ATLAS_ITEMS.forEach((item) => {
       if (item.kind === "demo") {
         result.push(Object.assign({}, item, { badge: "3D HTML" }));
         return;
       }
-      if (manifestMap.size && !manifestMap.has(item.src)) {
-        return;
-      }
+      if (manifestMap.size && !manifestMap.has(item.src)) return;
       const m = manifestMap.get(item.src);
       const ext = (m ? m.ext : item.src.split(".").pop()).toUpperCase();
       seen.add(item.src);
       result.push(Object.assign({}, item, { badge: ext, sizeKb: m ? m.sizeKb : 0 }));
     });
-
     if (manifestList) {
       manifestList.forEach((entry) => {
         if (!entry.path || seen.has(entry.path)) return;
@@ -943,7 +695,7 @@
     lang: resolveInitialLang(),
     stage: "clinical",
     robot: "exo",
-    view: "cutaway",
+    view: "studio",
     simId: ACTIVE_SIM_SCENARIOS.length ? ACTIVE_SIM_SCENARIOS[0].id : "disorders",
     thermalIdx: 0,
     atlasCat: "all",
@@ -955,6 +707,385 @@
     lightboxIdx: 0
   };
 
+  // =========================================================================
+  // 5-CHAPTER 4K MULTI-PLANE 2.5D PARALLAX ENGINE
+  // Strictly reversible function of scroll progress p in [0, 1]
+  // Exact zero-flash wipe windows: [0.17,0.23], [0.37,0.43], [0.57,0.63], [0.77,0.83]
+  // =========================================================================
+  const WIPE_WINDOWS = {
+    w12: [0.17, 0.23],
+    w23: [0.37, 0.43],
+    w34: [0.57, 0.63],
+    w45: [0.77, 0.83]
+  };
+
+  const storyTrack = document.getElementById("storyTrack");
+  const parallaxStage = document.getElementById("parallaxStage");
+  const siteHeader = document.getElementById("siteHeader");
+  const sceneEls = Array.from(document.querySelectorAll(".scene"));
+  const wipe12 = document.getElementById("wipe12");
+  const wipe23 = document.getElementById("wipe23");
+  const wipe34 = document.getElementById("wipe34");
+  const wipe45L = document.getElementById("wipe45L");
+  const wipe45R = document.getElementById("wipe45R");
+  const coverTitle = document.getElementById("coverTitle");
+
+  // Map scene -> layers & copy
+  const SCENE_REFS = {};
+  sceneEls.forEach((el) => {
+    const id = Number(el.getAttribute("data-scene"));
+    SCENE_REFS[id] = {
+      root: el,
+      scene: el.querySelector(".z-scene"),
+      mid: el.querySelector(".z-mid"),
+      near: el.querySelector(".z-near"),
+      copy: el.querySelector(".story-copy")
+    };
+  });
+
+  let pointerX = 0;
+  let pointerY = 0;
+  let smoothPX = 0;
+  let smoothPY = 0;
+  let lastP = -1;
+  let rafId = null;
+
+  function storyRangePx() {
+    if (!storyTrack) return 1;
+    return Math.max(1, storyTrack.offsetHeight - window.innerHeight);
+  }
+
+  function currentProgress() {
+    if (QA_PIN_P !== null) return QA_PIN_P;
+    return clamp(window.scrollY / storyRangePx(), 0, 1);
+  }
+
+  function applySceneDepth(id, localT, px, py, reduced) {
+    const ref = SCENE_REFS[id];
+    if (!ref) return;
+    const tNorm = clamp(localT, 0, 1);
+    const pt = reduced ? 0 : 1;
+
+    // Slight base overscan prevents any viewport edge exposure during pan/parallax
+    const zScale = 1.12 + 0.03 * tNorm;
+    const zTx = lerp(-1.2, 1.2, tNorm) * (id % 2 === 0 ? -1 : 1) + px * -0.9 * pt;
+    const zTy = lerp(0.8, -0.8, tNorm) + py * -0.6 * pt;
+    if (ref.scene) {
+      ref.scene.style.transform = `translate3d(${zTx.toFixed(3)}%, ${zTy.toFixed(3)}%, 0) scale(${zScale.toFixed(4)})`;
+    }
+
+    // Asymmetric edge-clamped midground movement (outward tuck allowed, cut borders stay offscreen)
+    const mScale = 1.05 + 0.035 * tNorm;
+    let mTx = px * 1.4 * pt;
+    let mTy = lerp(1.6, -1.2, tNorm) + py * 0.9 * pt;
+    if (id === 2 || id === 4) {
+      // Right-anchored cutouts: allow outward +X tuck, clamp inward negative X gently
+      mTx = Math.max(-0.5, lerp(0.8, 2.2, tNorm) + px * 1.4 * pt);
+    } else if (id === 3) {
+      // Left-anchored cutout: allow outward -X tuck and ground bottom deck cleanly past 100% edge
+      mTx = Math.min(0.5, lerp(-0.8, -2.2, tNorm) + px * 1.4 * pt);
+      mTy = lerp(3.4, 2.2, tNorm) + py * 0.9 * pt;
+    } else if (id === 1) {
+      // Cover hero pushes gently closer while cover title sits cleanly above upper edge
+      mTy = lerp(3.5, 0.2, tNorm) + py * 0.9 * pt;
+    } else if (id === 5) {
+      mTy = lerp(1.2, 0.0, tNorm) + py * 0.7 * pt;
+    }
+    if (ref.mid) {
+      ref.mid.style.transform = `translate3d(${mTx.toFixed(3)}%, ${mTy.toFixed(3)}%, 0) scale(${mScale.toFixed(4)})`;
+    }
+
+    // Near-lens framing moves 2.2x faster with opposing pointer depth
+    const nScale = 1.06 + 0.04 * tNorm;
+    const nTx = id === 3
+      ? lerp(-3.8, -5.2, tNorm) + px * 2.5 * pt
+      : lerp(-1.4, 1.4, tNorm) + px * 2.5 * pt;
+    const nTy = lerp(1.8, -1.8, tNorm) + py * 1.5 * pt;
+    if (id === 1 && ref.near) {
+      // Push left gantry arm slightly left so it never crosses top-left wordmark on 1366x768
+      const n1Tx = lerp(-3.8, -1.8, tNorm) + px * 2.5 * pt;
+      ref.near.style.transform = `translate3d(${n1Tx.toFixed(3)}%, ${nTy.toFixed(3)}%, 0) scale(${nScale.toFixed(4)})`;
+    } else if (ref.near) {
+      ref.near.style.transform = `translate3d(${nTx.toFixed(3)}%, ${nTy.toFixed(3)}%, 0) scale(${nScale.toFixed(4)})`;
+    }
+
+    // Cover monumental title sandwiched behind s1-mid
+    if (id === 1 && coverTitle) {
+      const titleDrift = reduced ? 0 : lerp(0, -14, tNorm);
+      const titleScale = reduced ? 1 : lerp(1.0, 1.05, tNorm);
+      const titleOp = reduced ? 1 : clamp(1 - (tNorm - 0.65) * 2.8, 0, 1);
+      coverTitle.style.transform = `translate(-50%, calc(-50% + ${titleDrift.toFixed(2)}%)) scale(${titleScale.toFixed(4)})`;
+      coverTitle.style.opacity = titleOp.toFixed(3);
+    }
+
+    // Copy entrance/settle keeping text fully legible across every chapter rest window
+    if (ref.copy) {
+      if (reduced || id === 1) {
+        ref.copy.style.opacity = id === 1 ? clamp(1 - (tNorm - 0.55) * 2.6, 0, 1).toFixed(3) : "1";
+        ref.copy.style.transform = "";
+      } else {
+        const yOff = lerp(14, -10, tNorm);
+        ref.copy.style.opacity = "1";
+        if (id === 5) {
+          ref.copy.style.transform = `translate3d(-50%, ${yOff.toFixed(1)}px, 0)`;
+        } else {
+          ref.copy.style.transform = `translate3d(0, ${yOff.toFixed(1)}px, 0)`;
+        }
+      }
+    }
+  }
+
+  function hideWipe(el) {
+    if (!el) return;
+    el.style.visibility = "hidden";
+    el.style.transform = "";
+  }
+
+  function renderParallax(p, px, py) {
+    const reduced = isReducedMotion();
+    lastP = p;
+
+    // Reset all scenes strictly (no pre-activation padding)
+    for (let id = 1; id <= 5; id += 1) {
+      const ref = SCENE_REFS[id];
+      if (!ref) continue;
+      ref.root.classList.remove("is-active");
+      ref.root.style.visibility = "hidden";
+      ref.root.style.clipPath = "none";
+      ref.root.style.zIndex = String(id * 2);
+      ref.root.style.opacity = "1";
+    }
+    hideWipe(wipe12);
+    hideWipe(wipe23);
+    hideWipe(wipe34);
+    hideWipe(wipe45L);
+    hideWipe(wipe45R);
+
+    // Handle active scene(s) + strictly one-way physical wipes
+    const [w12s, w12e] = WIPE_WINDOWS.w12;
+    const [w23s, w23e] = WIPE_WINDOWS.w23;
+    const [w34s, w34e] = WIPE_WINDOWS.w34;
+    const [w45s, w45e] = WIPE_WINDOWS.w45;
+
+    function activate(id, localT, z) {
+      const ref = SCENE_REFS[id];
+      if (!ref) return;
+      ref.root.classList.add("is-active");
+      ref.root.style.visibility = "visible";
+      ref.root.style.zIndex = String(z);
+      applySceneDepth(id, localT, px, py, reduced);
+    }
+
+    if (p < w12s) {
+      activate(1, p / w12s, 2);
+    } else if (p < w12e) {
+      // Wipe 1 -> 2: Right-to-Left vertical pillar sweeping across full viewport
+      const u = (p - w12s) / (w12e - w12s);
+      const centerPct = lerp(118, -18, u); // pillar center travels from +118% to -18%
+      const tx = centerPct - 50;
+      activate(1, 1.0, 2);
+      activate(2, u * 0.15, 4);
+      // Incoming Scene 2 revealed strictly behind opaque pillar spine (to the right of centerPct)
+      const clipLeft = clamp(centerPct, 0, 100);
+      SCENE_REFS[2].root.style.clipPath = `inset(0 0 0 ${clipLeft.toFixed(2)}%)`;
+      wipe12.style.visibility = "visible";
+      wipe12.style.transform = `translate3d(${tx.toFixed(2)}%, 0, 0) scale(1.04)`;
+    } else if (p < w23s) {
+      activate(2, (p - w12e) / (w23s - w12e), 4);
+    } else if (p < w23e) {
+      // Wipe 2 -> 3: Bottom-to-Top horizontal optical beam sweeping cleanly upward
+      const u = (p - w23s) / (w23e - w23s);
+      const centerPct = lerp(118, -18, u);
+      const ty = centerPct - 50;
+      activate(2, 1.0, 4);
+      activate(3, u * 0.15, 6);
+      const clipTop = clamp(centerPct, 0, 100);
+      SCENE_REFS[3].root.style.clipPath = `inset(${clipTop.toFixed(2)}% 0 0 0)`;
+      wipe23.style.visibility = "visible";
+      wipe23.style.transform = `translate3d(0, ${ty.toFixed(2)}%, 0) scale(1.04)`;
+    } else if (p < w34s) {
+      activate(3, (p - w23e) / (w34s - w23e), 6);
+    } else if (p < w34e) {
+      // Wipe 3 -> 4: Left-to-Right vertical shielded rack column
+      const u = (p - w34s) / (w34e - w34s);
+      const centerPct = lerp(-18, 118, u);
+      const tx = centerPct - 50;
+      activate(3, 1.0, 6);
+      activate(4, u * 0.15, 8);
+      const clipRight = clamp(100 - centerPct, 0, 100);
+      SCENE_REFS[4].root.style.clipPath = `inset(0 ${clipRight.toFixed(2)}% 0 0)`;
+      wipe34.style.visibility = "visible";
+      wipe34.style.transform = `translate3d(${tx.toFixed(2)}%, 0, 0) scale(1.04)`;
+    } else if (p < w45s) {
+      activate(4, (p - w34e) / (w45s - w34e), 8);
+    } else if (p < w45e) {
+      // Wipe 4 -> 5: Symmetrical cleanroom sliding doors close at u=0.50, swap, then open offscreen
+      const u = (p - w45s) / (w45e - w45s);
+      const closeT = u < 0.5 ? smoothstep(u / 0.5) : smoothstep((1 - u) / 0.5);
+      // Left door slides from -52% (offscreen) -> 0% (closed seam at center) -> -52%
+      const lTx = lerp(-52, 0, closeT);
+      const rTx = lerp(52, 0, closeT);
+      if (u < 0.5) {
+        activate(4, 1.0, 8);
+      } else {
+        activate(5, (u - 0.5) * 0.25, 10);
+      }
+      wipe45L.style.visibility = "visible";
+      wipe45R.style.visibility = "visible";
+      wipe45L.style.transform = `translate3d(${lTx.toFixed(2)}%, 0, 0)`;
+      wipe45R.style.transform = `translate3d(${rTx.toFixed(2)}%, 0, 0)`;
+    } else {
+      activate(5, (p - w45e) / (1 - w45e), 10);
+    }
+
+    // Header visibility & hub handoff
+    const scrollRange = storyRangePx();
+    const pastStory = QA_PIN_P === null ? Math.max(0, window.scrollY - scrollRange) : 0;
+
+    if (pastStory > 0) {
+      parallaxStage.style.transform = `translate3d(0, ${-pastStory}px, 0)`;
+      parallaxStage.classList.toggle("is-parked", pastStory >= window.innerHeight + 8);
+    } else {
+      parallaxStage.style.transform = "translate3d(0, 0, 0)";
+      parallaxStage.classList.remove("is-parked");
+    }
+
+    const showHeader = p >= 0.035 || pastStory > 0;
+    const inHub = pastStory >= window.innerHeight * 0.45;
+    siteHeader.classList.toggle("is-visible", showHeader);
+    siteHeader.classList.toggle("is-hub-active", inHub);
+    if (showHeader) {
+      siteHeader.removeAttribute("inert");
+    } else {
+      siteHeader.setAttribute("inert", "");
+    }
+  }
+
+  function tick() {
+    rafId = null;
+    const p = currentProgress();
+    const reduced = isReducedMotion() || QA_SCREENSHOT;
+    if (reduced) {
+      smoothPX = 0;
+      smoothPY = 0;
+    } else {
+      smoothPX += (pointerX - smoothPX) * 0.08;
+      smoothPY += (pointerY - smoothPY) * 0.08;
+    }
+    renderParallax(p, smoothPX, smoothPY);
+    if (!reduced && (Math.abs(pointerX - smoothPX) > 0.002 || Math.abs(pointerY - smoothPY) > 0.002)) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function scheduleRender() {
+    if (rafId === null) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function populateQATextBoxes() {
+    const boxes = [];
+    const headerRect = siteHeader.getBoundingClientRect();
+    const addBox = (label, el) => {
+      if (!el) return;
+      const cs = getComputedStyle(el);
+      if (cs.visibility === "hidden" || cs.display === "none" || parseFloat(cs.opacity || "1") < 0.05) return;
+      const r = el.getBoundingClientRect();
+      if (r.width < 4 || r.height < 4) return;
+      if (r.bottom <= 0 || r.top >= window.innerHeight || r.right <= 0 || r.left >= window.innerWidth) return;
+      boxes.push({
+        label,
+        color: cs.color,
+        fontSize: parseFloat(cs.fontSize),
+        fontWeight: cs.fontWeight,
+        x0: Math.round(r.left),
+        y0: Math.round(r.top),
+        x1: Math.round(r.right),
+        y1: Math.round(r.bottom)
+      });
+    };
+
+    if (siteHeader.classList.contains("is-visible") && headerRect.height > 0) {
+      addBox("nav.brand", document.getElementById("brandTopLink"));
+    }
+
+    for (let id = 1; id <= 5; id += 1) {
+      const ref = SCENE_REFS[id];
+      if (!ref || ref.root.style.visibility === "hidden") continue;
+      if (id === 1) {
+        addBox("cover.title", coverTitle);
+        addBox("cover.sub", ref.root.querySelector(".cover-sub"));
+      } else {
+        addBox(`s${id}.h2`, ref.root.querySelector("h2"));
+        addBox(`s${id}.p`, ref.root.querySelector("p"));
+        ref.root.querySelectorAll(".finale-actions a, .finale-actions button").forEach((b, i) => {
+          addBox(`s${id}.cta${i}`, b);
+        });
+      }
+    }
+    window.__QA_TEXT_BOXES__ = boxes;
+  }
+
+  function warmDecodeOffscreenLayers() {
+    document.querySelectorAll("img.layer, img.wipe-prop").forEach((img) => {
+      if (typeof img.decode === "function") {
+        img.decode().catch(() => {});
+      }
+    });
+  }
+
+  function bootLoaderAndQA() {
+    const loader = document.getElementById("stage-loader");
+    if (QA_SCREENSHOT) {
+      if (loader) loader.style.display = "none";
+      const targetImgs = Array.from(document.querySelectorAll("img.layer, img.wipe-prop"));
+      const waitVisible = targetImgs.map((img) => {
+        if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+        return new Promise((res) => {
+          const done = () => res();
+          img.addEventListener("load", done, { once: true });
+          img.addEventListener("error", done, { once: true });
+          setTimeout(done, 4500);
+        });
+      });
+      Promise.all([
+        Promise.all(waitVisible),
+        document.fonts ? document.fonts.ready : Promise.resolve()
+      ]).then(() => {
+        renderParallax(currentProgress(), 0, 0);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            populateQATextBoxes();
+            document.body.id = "screenshot-ready";
+          });
+        });
+      });
+      return;
+    }
+
+    // Normal visitor: gate Strictly on Beat-0 imgs (complete && naturalWidth > 0) + 4s fallback
+    const beat0 = Array.from(document.querySelectorAll('.scene-1 img.layer'));
+    const finish = () => {
+      if (loader) loader.classList.add("is-done");
+      setTimeout(warmDecodeOffscreenLayers, 300);
+    };
+    const timeout = setTimeout(finish, 4000);
+    Promise.all(beat0.map((img) => {
+      if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+      return new Promise((res) => {
+        img.addEventListener("load", res, { once: true });
+        img.addEventListener("error", res, { once: true });
+      });
+    })).then(() => {
+      clearTimeout(timeout);
+      finish();
+    });
+  }
+
+  // =========================================================================
+  // ENGINEERING HUB RENDERERS
+  // =========================================================================
   function setActive(container, attr, value) {
     if (!container) return;
     container.querySelectorAll(".seg-btn").forEach((btn) => {
@@ -993,9 +1124,7 @@
       el.textContent = t(key);
     });
     const cta = document.getElementById("heroCta");
-    if (cta) {
-      cta.textContent = t("hero.ctaTpl", { n: ATLAS_ITEMS.length });
-    }
+    if (cta) cta.textContent = t("hero.ctaTpl", { n: ATLAS_ITEMS.length });
     const skillSearch = document.getElementById("skillSearchInput");
     if (skillSearch) skillSearch.placeholder = t("skills.searchPlaceholder");
     const atlasSearch = document.getElementById("atlasSearchInput");
@@ -1051,40 +1180,35 @@
   }
 
   function renderRobot() {
-    const r = ROBOTS[state.robot];
-    const rKey = state.robot === "exo" ? "exo" : "gaitlite";
+    const r = ROBOTS[state.robot] || ROBOTS.exo;
+    const rKey = r.i18nKey;
     const img = document.getElementById("robotMainImg");
-    img.src = r.views[state.view];
+    img.src = r.views[state.view] || r.views.studio;
     img.alt = t(`robot.${rKey}.title`);
     document.getElementById("robotTitle").textContent = t(`robot.${rKey}.title`);
     document.getElementById("robotDesc").textContent = t(`robot.${rKey}.desc`);
 
-    const specKeys = rKey === "exo"
-      ? ["spec.actuation", "spec.power", "spec.electronics", "spec.vv"]
-      : ["spec.mass", "spec.power", "spec.acoustic", "spec.vv"];
     const dl = document.getElementById("robotSpecs");
     dl.innerHTML = "";
-    r.specs.en.forEach(([_k, v], i) => {
+    const vals = state.lang === "ko" ? r.specs.ko : r.specs.en;
+    r.specKeys.forEach((sk, i) => {
       const wrap = document.createElement("div");
       const dt = document.createElement("dt");
-      dt.textContent = t(specKeys[i]);
+      dt.textContent = t(sk);
       const dd = document.createElement("dd");
-      dd.textContent = state.lang === "ko" ? r.specs.ko[i][1] : v;
+      dd.textContent = vals[i];
       wrap.append(dt, dd);
       dl.appendChild(wrap);
     });
 
     const links = document.getElementById("robotDemoLinks");
     links.innerHTML = "";
-    const demoKeys = rKey === "exo"
-      ? ["robot.demo.sim", "robot.demo.exoCutaway"]
-      : ["robot.demo.gw1Cutaway", "robot.demo.sim"];
-    r.demos.forEach((d, i) => {
+    r.demos.forEach((d) => {
       const a = document.createElement("a");
       a.href = d.href;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
-      a.textContent = t(demoKeys[i]);
+      a.textContent = t(d.key);
       links.appendChild(a);
     });
 
@@ -1108,7 +1232,6 @@
       });
       tabs.appendChild(btn);
     });
-
     const s = ACTIVE_SIM_SCENARIOS.find((x) => x.id === state.simId) || ACTIVE_SIM_SCENARIOS[0];
     if (!s) return;
     const img = document.getElementById("simImg");
@@ -1139,8 +1262,8 @@
     }
     const board = THERMAL_BOARDS[state.thermalIdx];
     document.getElementById("thermalBoardName").textContent = board.name;
-    document.getElementById("thermalBoardMeta").textContent = board.meta[state.lang];
-    document.getElementById("thermalInterlock").textContent = board.interlock[state.lang];
+    document.getElementById("thermalBoardMeta").textContent = loc(board.meta);
+    document.getElementById("thermalInterlock").textContent = loc(board.interlock);
     const tbody = document.getElementById("thermalTableBody");
     tbody.innerHTML = "";
     const labels = [t("th.ref"), t("th.sensor"), t("th.target"), t("th.warn"), t("th.trip")];
@@ -1182,7 +1305,6 @@
     const countEl = document.getElementById("atlasCount");
     const items = getFilteredAtlas();
     grid.innerHTML = "";
-
     countEl.textContent = t("atlas.countTpl", { shown: items.length, total: ATLAS_ITEMS.length });
 
     if (!items.length) {
@@ -1193,47 +1315,19 @@
     } else {
       const lightboxEligible = items.filter((x) => x.kind !== "demo");
       items.forEach((item) => {
-        const metaText = item.sizeKb ? `${loc(item.meta)} · ${formatSize(item.sizeKb)}` : loc(item.meta);
+        const metaText = item.sizeKb ? `${loc(item.meta)} | ${formatSize(item.sizeKb)}` : loc(item.meta);
+        const el = document.createElement(item.kind === "demo" ? "a" : "button");
+        el.className = "atlas-card";
         if (item.kind === "demo") {
-          const a = document.createElement("a");
-          a.className = "atlas-card";
-          a.href = item.href;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          const thumbWrap = document.createElement("div");
-          thumbWrap.className = "atlas-thumb" + (item.contain ? " is-contain" : "");
-          const img = document.createElement("img");
-          img.src = item.thumb;
-          img.alt = loc(item.title);
-          img.loading = "lazy";
-          img.decoding = "async";
-          thumbWrap.appendChild(img);
-          if (item.badge) {
-            const badge = document.createElement("span");
-            badge.className = "atlas-badge";
-            badge.textContent = item.badge;
-            thumbWrap.appendChild(badge);
-          }
-          const body = document.createElement("div");
-          body.className = "atlas-body";
-          const t = document.createElement("span");
-          t.className = "atlas-title";
-          t.textContent = loc(item.title);
-          const m = document.createElement("span");
-          m.className = "atlas-meta";
-          m.textContent = metaText;
-          body.append(t, m);
-          a.append(thumbWrap, body);
-          grid.appendChild(a);
-          return;
+          el.href = item.href;
+          el.target = "_blank";
+          el.rel = "noopener noreferrer";
+        } else {
+          el.type = "button";
+          el.addEventListener("click", () => {
+            openLightbox(lightboxEligible, lightboxEligible.indexOf(item));
+          });
         }
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "atlas-card";
-        btn.addEventListener("click", () => {
-          openLightbox(lightboxEligible, lightboxEligible.indexOf(item));
-        });
         const thumbWrap = document.createElement("div");
         thumbWrap.className = "atlas-thumb" + (item.contain ? " is-contain" : "");
         const img = document.createElement("img");
@@ -1250,18 +1344,17 @@
         }
         const body = document.createElement("div");
         body.className = "atlas-body";
-        const t = document.createElement("span");
-        t.className = "atlas-title";
-        t.textContent = loc(item.title);
+        const ti = document.createElement("span");
+        ti.className = "atlas-title";
+        ti.textContent = loc(item.title);
         const m = document.createElement("span");
         m.className = "atlas-meta";
         m.textContent = metaText;
-        body.append(t, m);
-        btn.append(thumbWrap, body);
-        grid.appendChild(btn);
+        body.append(ti, m);
+        el.append(thumbWrap, body);
+        grid.appendChild(el);
       });
     }
-
     setActive(document.getElementById("atlasCategoryTabs"), "data-cat", state.atlasCat);
   }
 
@@ -1273,7 +1366,7 @@
     state.lightboxIdx = idx;
     const item = list[idx];
     document.getElementById("lightboxTitle").textContent = loc(item.title);
-    const metaText = item.sizeKb ? `${loc(item.meta)} · ${formatSize(item.sizeKb)}` : loc(item.meta);
+    const metaText = item.sizeKb ? `${loc(item.meta)} | ${formatSize(item.sizeKb)}` : loc(item.meta);
     document.getElementById("lightboxDesc").textContent = metaText;
     document.getElementById("lightboxCounter").textContent = `${idx + 1} / ${list.length}`;
 
@@ -1305,9 +1398,7 @@
     document.getElementById("lightboxNextBtn").hidden = !showNav;
     document.getElementById("lightboxCounter").hidden = !showNav;
 
-    if (!dialog.open) {
-      dialog.showModal();
-    }
+    if (!dialog.open) dialog.showModal();
   }
 
   function openLightbox(items, index) {
@@ -1363,8 +1454,11 @@
   }
 
   function renderInstallAndDocs() {
-    document.getElementById("installCmd").textContent = INSTALL_CMDS[state.platform];
+    const cmd = INSTALL_CMDS[state.platform];
+    document.getElementById("installCmd").textContent = cmd;
+    document.getElementById("modalInstallCmd").textContent = cmd;
     setActive(document.getElementById("platformTabs"), "data-platform", state.platform);
+    setActive(document.getElementById("modalPlatformTabs"), "data-platform", state.platform);
 
     const ul = document.getElementById("docLinksList");
     if (!ul.children.length) {
@@ -1398,6 +1492,40 @@
   // Event bindings
   populateLangSelect();
 
+  const installDialog = document.getElementById("installDialog");
+  const openInstall = () => {
+    renderInstallAndDocs();
+    if (!installDialog.open) installDialog.showModal();
+  };
+  document.getElementById("openInstallBtn").addEventListener("click", openInstall);
+  document.getElementById("finaleInstallBtn").addEventListener("click", openInstall);
+  document.getElementById("installCloseBtn").addEventListener("click", () => installDialog.close());
+  installDialog.addEventListener("click", (e) => {
+    if (e.target === e.currentTarget) installDialog.close();
+  });
+
+  document.querySelectorAll("#platformTabs .seg-btn, #modalPlatformTabs .seg-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.platform = btn.getAttribute("data-platform");
+      renderInstallAndDocs();
+    });
+  });
+
+  function wireCopy(btnId) {
+    const btn = document.getElementById(btnId);
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(INSTALL_CMDS[state.platform]);
+        btn.textContent = t("qs.copied");
+        setTimeout(() => { btn.textContent = t("qs.copy"); }, 1500);
+      } catch (_err) {
+        btn.textContent = t("qs.copy");
+      }
+    });
+  }
+  wireCopy("copyCmdBtn");
+  wireCopy("modalCopyCmdBtn");
+
   document.querySelectorAll("#heroStageTabs .seg-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.stage = btn.getAttribute("data-stage");
@@ -1420,10 +1548,10 @@
   });
 
   document.getElementById("robotZoomBtn").addEventListener("click", () => {
-    const r = ROBOTS[state.robot];
-    const src = r.views[state.view];
+    const r = ROBOTS[state.robot] || ROBOTS.exo;
+    const src = r.views[state.view] || r.views.studio;
     const found = ATLAS_ITEMS.find((x) => x.src === src);
-    openLightbox([found || { src, title: r.title, meta: state.view }], 0);
+    openLightbox([found || { src, title: t(`robot.${r.i18nKey}.title`), meta: state.view }], 0);
   });
 
   document.getElementById("simZoomBtn").addEventListener("click", () => {
@@ -1493,32 +1621,22 @@
     renderSkills();
   });
 
-  document.querySelectorAll("#platformTabs .seg-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.platform = btn.getAttribute("data-platform");
-      renderInstallAndDocs();
-    });
-  });
-
-  document.getElementById("copyCmdBtn").addEventListener("click", async () => {
-    const btn = document.getElementById("copyCmdBtn");
-    try {
-      await navigator.clipboard.writeText(INSTALL_CMDS[state.platform]);
-      btn.textContent = t("qs.copied");
-      setTimeout(() => {
-        btn.textContent = t("qs.copy");
-      }, 1500);
-    } catch (_err) {
-      btn.textContent = t("qs.copy");
-    }
-  });
-
-  const header = document.getElementById("siteHeader");
-  function syncHeader() {
-    header.classList.toggle("is-scrolled", window.scrollY > 24);
+  // Parallax listeners
+  window.addEventListener("scroll", scheduleRender, { passive: true });
+  window.addEventListener("resize", scheduleRender, { passive: true });
+  if (!QA_SCREENSHOT && (!COARSE_POINTER_QUERY || !COARSE_POINTER_QUERY.matches)) {
+    window.addEventListener("pointermove", (e) => {
+      if (isReducedMotion()) return;
+      pointerX = clamp((e.clientX / window.innerWidth) * 2 - 1, -1, 1);
+      pointerY = clamp((e.clientY / window.innerHeight) * 2 - 1, -1, 1);
+      scheduleRender();
+    }, { passive: true });
   }
-  window.addEventListener("scroll", syncHeader, { passive: true });
-  syncHeader();
+
+  // Expose deterministic helper for Playwright QA verification
+  window.__PARALLAX_STATE__ = () => ({ p: lastP, reduced: isReducedMotion() });
 
   renderAll();
+  renderParallax(currentProgress(), 0, 0);
+  bootLoaderAndQA();
 })();

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gait Robotics Full-Stack Suite</title>
-  <meta name="description" content="Open-source 28-skill agent suite for clinical gait rehabilitation robots and lightweight daily walking wearables with complete engineering asset atlas, 1080p launch videos, and offline 3D demos." />
+  <meta name="description" content="Open-source 28-skill agent suite for clinical gait rehabilitation robots, lightweight daily wearables, and heavy-class 48 V exoskeletons with 4K 2.5D storytelling, engineering asset atlas, 1080p videos, and offline 3D demos." />
   <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,286 +12,386 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Gait Robotics Full-Stack Suite">
+  <div id="stage-loader" class="stage-loader" role="status" aria-label="Loading Gait Robotics showcase">
+    <div class="loader-mark">
+      <img src="./assets/logo.svg" alt="" width="40" height="40" />
+      <span class="loader-title">Gait Robotics</span>
+      <span class="loader-bar" aria-hidden="true"><span></span></span>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader" inert>
+    <div class="header-inner">
+      <a class="brand" href="#top" id="brandTopLink" aria-label="Gait Robotics Full-Stack Suite">
         <img src="./assets/logo.svg" alt="" width="28" height="28" />
         <span class="brand-text">Gait Robotics</span>
       </a>
-      <nav class="site-nav" aria-label="Primary navigation">
+
+      <nav class="site-nav hub-only" aria-label="Primary navigation">
+        <a href="#showcase" data-i18n="nav.simulations">Showcase</a>
         <a href="#robots" data-i18n="nav.robots">Robots</a>
-        <a href="#simulations" data-i18n="nav.simulations">Simulations</a>
         <a href="#hardware" data-i18n="nav.hardware">Hardware</a>
         <a href="#atlas" data-i18n="nav.atlas">Atlas</a>
         <a href="#skills" data-i18n="nav.skills">Skills</a>
         <a href="#docs" data-i18n="nav.docs">Docs</a>
       </nav>
-      <label class="lang-picker">
-        <span class="sr-only" data-i18n="lang.label">Language</span>
-        <select id="langSelect" class="lang-select" aria-label="Language selector"></select>
-      </label>
+
+      <div class="header-actions">
+        <label class="lang-picker">
+          <span class="sr-only" data-i18n="lang.label">Language</span>
+          <select id="langSelect" class="lang-select" aria-label="Language selector"></select>
+        </label>
+        <a class="hdr-btn hdr-btn-ghost story-only" href="#engineeringHub" data-i18n="hdr.exploreHub">Explore Hub</a>
+        <button type="button" class="hdr-btn hdr-btn-primary" id="openInstallBtn" data-i18n="hdr.install">Install</button>
+      </div>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <div class="container hero-copy">
-        <h1 data-i18n="hero.title">Build clinical gait robots from control law to silicon.</h1>
-        <p class="hero-sub" data-i18n="hero.sub">Twenty-eight verified engineering skills uniting dynamics, HiLO personalization, CAD, 17-board KiCad PCBs, thermal protection, and medical compliance.</p>
-        <a class="btn-primary" id="heroCta" href="#atlas" data-i18n="hero.cta">Browse all assets and demos</a>
-      </div>
+    <!-- 5-Chapter 4K Multi-Plane 2.5D Parallax Storytelling Track -->
+    <div id="storyTrack" class="story-track" aria-label="Gait Robotics interactive story">
+      <div id="parallaxStage" class="parallax-stage">
+        <div class="stage-canvas" id="stageCanvas">
 
-      <div class="container hero-stage">
-        <div class="segmented stage-tabs" id="heroStageTabs" role="tablist" aria-label="Flagship video and simulation views">
-          <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-stage="clinical" data-i18n="stage.clinical">Clinical rehab</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage="hmi3mode" data-i18n="stage.hmi3mode">3-mode HMI</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage="c99hil" data-i18n="stage.c99hil">MuJoCo × C99 HIL</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage="video60" data-i18n="stage.video60">60s launch video</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage="videoFull" data-i18n="stage.videoFull">Full keynote</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage="myosuite" data-i18n="stage.myosuite">80-muscle twin</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage="lightweight" data-i18n="stage.lightweight">GaitLite-W1</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage="actuator" data-i18n="stage.actuator">QDD actuator</button>
-        </div>
-        <figure class="stage-frame">
-          <img id="heroStageImg" src="./assets/demo_wearable_clinical_rehab.gif" alt="12-DOF clinical rehabilitation exoskeleton simulation in MuJoCo" />
-          <video id="heroStageVideo" controls playsinline preload="metadata" hidden>
-            <source id="heroStageVideoSrc" src="" type="video/mp4" />
-            <track id="heroStageTrack" kind="subtitles" srclang="en" label="English" default />
-          </video>
-          <figcaption id="heroStageCaption" data-i18n="stage.cap.clinical">Rev 6.1 OpenCASCADE CAD mounted 1:1 in MuJoCo with spotter therapists, parallel bars, and overhead BWS D-rings.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section" id="robots">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="robots.title">Two reference robots ready to inspect</h2>
-          <p data-i18n="robots.sub">Switch across nine engineering views for both the 12-DOF clinical rehabilitation exoskeleton and the 2.44 kg daily walking hip wearable, then launch standalone offline 3D and gait demos.</p>
-        </div>
-
-        <div class="controls-row">
-          <div class="segmented" id="robotSelectTabs" role="tablist" aria-label="Select reference robot">
-            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-robot="exo">EXO-12DOF Clinical</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-robot="gaitlite">GaitLite-W1 Daily</button>
-          </div>
-          <div class="segmented" id="robotViewTabs" role="tablist" aria-label="Select robot artifact view">
-            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-view="cutaway" data-i18n="view.cutaway">Cutaway</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="pcb" data-i18n="view.pcb">Studio PCB</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="cable" data-i18n="view.cable">3D cable map</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="power" data-i18n="view.power">Power tree</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="drawing" data-i18n="view.drawing">ISO drawing</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="print3d" data-i18n="view.print3d">3DP plates</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="assembly" data-i18n="view.assembly">Assembly</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="lego" data-i18n="view.lego">LEGO manual</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="hmi" data-i18n="view.hmi">HMI panel</button>
-          </div>
-        </div>
-
-        <div class="robot-showcase">
-          <button type="button" class="visual-trigger robot-visual" id="robotZoomBtn" aria-label="Inspect full-resolution robot artifact">
-            <img id="robotMainImg" src="./assets/illustrate_exo12dof_qdd_cutaway.png" alt="EXO-12DOF QDD cutaway diagram" loading="lazy" decoding="async" />
-          </button>
-          <div class="robot-info">
-            <h3 id="robotTitle">EXO-12DOF Complete-SCI Rehabilitation</h3>
-            <p id="robotDesc">Full-load 100 kg patient platform built around 12 hollow-shaft QDD joints, dual-source 48 V LiFePO4 power, 17 synchronized PCBs, and ASME V&amp;V 40 verification.</p>
-            <dl class="spec-list" id="robotSpecs"></dl>
-            <div class="demo-links" id="robotDemoLinks"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="simulations">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="sim.title">Verified biomechanics and field stress tests</h2>
-          <p data-i18n="sim.sub">Every control rule is stressed in 500 Hz physics simulations covering gait disorders, C99 HIL closed loops, coronal perturbations, full-load motor telemetry, vision stairs, CAD enclosures, and forced-air cooling.</p>
-        </div>
-
-        <div class="segmented sim-tabs" id="simScenarioTabs" role="tablist" aria-label="Simulation scenarios"></div>
-
-        <div class="sim-layout">
-          <button type="button" class="visual-trigger sim-media" id="simZoomBtn" aria-label="Inspect full-resolution simulation">
-            <img id="simImg" src="./assets/demo_disorder_before_after_exo.gif" alt="Before and after gait disorder exoskeleton comparison" loading="lazy" decoding="async" />
-          </button>
-          <div class="sim-caption">
-            <h3 id="simHeading">Four-disorder before and after recovery</h3>
-            <p id="simDetail">Compares bare patient motion against assisted walking across complete SCI, stroke hemiparesis, Parkinson's FOG, and geriatric sarcopenia at 155, 175, and 195 cm heights.</p>
-            <p class="sim-metrics" id="simMetrics"></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-dark" id="hardware">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="hw.title">Production PCBs with per-board thermal interlocks</h2>
-          <p data-i18n="hw.sub">All seven KiCad 10 and Kelvin boards pass zero-error DRC and ERC, paired with board-level NTC, TMP117, and TMP1075 temperature monitoring, official IEEE clock/crystal circuits, and unified real-time telemetry.</p>
-        </div>
-
-        <div class="pcb-gallery">
-          <figure class="pcb-tile pcb-tile-wide">
-            <button type="button" class="tile-btn" data-open-asset="assets/system_master_blueprint.png" aria-label="Zoom full-system master architecture blueprint">
-              <img src="./assets/system_master_blueprint.png" alt="Full-system master architecture blueprint" loading="lazy" decoding="async" />
-            </button>
-            <figcaption data-i18n="hw.cap.master">Full-system master blueprint unifying dual-source power, 17 PCBs, 15 IMUs, BLE 6.0, SWD flashing, and hardware STO.</figcaption>
-          </figure>
-          <figure class="pcb-tile">
-            <button type="button" class="tile-btn" data-open-asset="assets/exo_pelvic_hub_8l_kelvin_studio-hero.png" aria-label="Zoom PelvicHub-8L studio render">
-              <img src="./assets/exo_pelvic_hub_8l_kelvin_studio-hero.png" alt="PelvicHub-8L studio PCB render" loading="lazy" decoding="async" />
-            </button>
-            <figcaption data-i18n="hw.cap.hub">PelvicHub-8L central power, STO latch, STM32H7, LAN9252, and dual TMP117 skin interlocks.</figcaption>
-          </figure>
-          <figure class="pcb-tile">
-            <button type="button" class="tile-btn" data-open-asset="assets/exo_joint_ring_6l_kelvin_studio-hero.png" aria-label="Zoom JointRing-6L studio render">
-              <img src="./assets/exo_joint_ring_6l_kelvin_studio-hero.png" alt="JointRing-6L hollow-shaft annular PCB render" loading="lazy" decoding="async" />
-            </button>
-            <figcaption data-i18n="hw.cap.ring">JointRing-6L annular 6-layer FOC ring with MOSFET and stator winding NTC channels.</figcaption>
-          </figure>
-          <figure class="pcb-tile">
-            <button type="button" class="tile-btn" data-open-asset="assets/gaitlite_pcb_kelvin_studio-hero.png" aria-label="Zoom GaitLite-4L studio render">
-              <img src="./assets/gaitlite_pcb_kelvin_studio-hero.png" alt="GaitLite-4L wearable mainboard studio render" loading="lazy" decoding="async" />
-            </button>
-            <figcaption data-i18n="hw.cap.lite">GaitLite-4L compact daily-wearable controller with dual motor drivers and skin protection.</figcaption>
-          </figure>
-          <figure class="pcb-tile">
-            <button type="button" class="tile-btn" data-open-asset="assets/EXO_GW1_Backpack_Case_Thermal_IO_Redesign.png" aria-label="Zoom backpack thermal IO redesign">
-              <img src="./assets/EXO_GW1_Backpack_Case_Thermal_IO_Redesign.png" alt="EXO-12DOF and GaitLite-W1 backpack case thermal IO redesign" loading="lazy" decoding="async" />
-            </button>
-            <figcaption data-i18n="hw.cap.case">Backpack enclosure thermal exhaust, waterproof I/O ports, USB-C PD, and storage bay redesign.</figcaption>
-          </figure>
-          <figure class="pcb-tile">
-            <button type="button" class="tile-btn" data-open-asset="assets/unified_control_room_and_motor_thermal.png" aria-label="Zoom unified real-time control room and motor thermal dashboard">
-              <img src="./assets/unified_control_room_and_motor_thermal.png" alt="Unified real-time control room and 6-node Cauer motor thermal dashboard" loading="lazy" decoding="async" />
-            </button>
-            <figcaption data-i18n="hw.cap.ctrlroom">Zero-overhead real-time control room (CAN-FD sniffer, LAN9252 DMA, RTT, microSD) and 6-node Cauer motor thermal curves.</figcaption>
-          </figure>
-          <figure class="pcb-tile">
-            <button type="button" class="tile-btn" data-open-asset="assets/mcu_clock_crystal_circuits_rev46.png" aria-label="Zoom Rev 4.6 official MCU clock and crystal circuits">
-              <img src="./assets/mcu_clock_crystal_circuits_rev46.png" alt="Rev 4.6 official MCU clock and crystal circuits" loading="lazy" decoding="async" />
-            </button>
-            <figcaption data-i18n="hw.cap.clocks">Rev 4.6 official MCU clock, HSE/LSE crystal load-capacitor sizing, and IEEE-verified pinout circuits across 7 boards.</figcaption>
-          </figure>
-        </div>
-
-        <div class="thermal-inspector">
-          <div class="thermal-head">
-            <h3 data-i18n="thermal.title">Per-board temperature sensor inspector</h3>
-            <p data-i18n="thermal.sub">Select any production PCB to inspect sensor placement, warning and trip thresholds, and hardware STO interlock wiring. NTC open or short faults trigger a safe 0.25 torque cap; dual faults or skin readings above 41.0 C trip STO.</p>
-          </div>
-
-          <div class="segmented thermal-tabs" id="thermalBoardTabs" role="tablist" aria-label="Production PCB thermal architecture"></div>
-
-          <div class="thermal-detail">
-            <div class="thermal-meta">
-              <h4 id="thermalBoardName">GaitExo-JointRing-6L</h4>
-              <p id="thermalBoardMeta"></p>
-              <p class="thermal-interlock" id="thermalInterlock"></p>
+          <!-- Scene 1: Cover — Z-sandwiched monumental title behind real EXO-12DOF Cycles cutout -->
+          <section class="scene scene-1" data-scene="1" aria-label="Gait Robotics Cover">
+            <img class="layer z-scene" data-scene="1" data-depth="scene" src="./layers/s1-scene-3840.webp" alt="Dark clinical robotics laboratory studio bay" />
+            <h1 class="cover-title" id="coverTitle">Gait Robotics</h1>
+            <img class="layer z-mid" data-scene="1" data-depth="mid" src="./layers/s1-mid-3840.webp" alt="EXO-12DOF real B-Rep exoskeleton on studio plinth" />
+            <img class="layer z-near" data-scene="1" data-depth="near" src="./layers/s1-near-3840.webp" alt="" aria-hidden="true" />
+            <div class="story-copy cover-copy" data-copy="1">
+              <p class="cover-sub" data-i18n="story.s1.sub">Twenty-eight verified engineering skills from control law to production silicon.</p>
             </div>
-            <div class="table-scroll">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th data-i18n="th.ref">Ref</th>
-                    <th data-i18n="th.sensor">Sensor</th>
-                    <th data-i18n="th.target">Placement</th>
-                    <th data-i18n="th.warn">Warn</th>
-                    <th data-i18n="th.trip">Trip</th>
-                  </tr>
-                </thead>
-                <tbody id="thermalTableBody"></tbody>
-              </table>
+          </section>
+
+          <!-- Scene 2: Three Verified Reference Platforms (copy pocket: left) -->
+          <section class="scene scene-2" data-scene="2" aria-label="Three verified reference robots">
+            <img class="layer z-scene" data-scene="2" data-depth="scene" src="./layers/s2-scene-3840.webp" alt="Dark precision mechanical engineering bay" />
+            <img class="layer z-mid" data-scene="2" data-depth="mid" src="./layers/s2-mid-3840.webp" alt="TitanStride-H48 and GaitLite-W1 real B-Rep exoskeletons" />
+            <img class="layer z-near" data-scene="2" data-depth="near" src="./layers/s2-near-3840.webp" alt="" aria-hidden="true" />
+            <div class="story-copy copy-left" data-copy="2">
+              <h2 data-i18n="story.s2.title">Three verified reference robots</h2>
+              <p data-i18n="story.s2.body">Inspect EXO-12DOF for clinical SCI rehab, GaitLite-W1 for 2.44 kg daily hip assist, and TitanStride-H48 for 150 kg heavy-duty loads.</p>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
+          </section>
 
-    <section class="section" id="atlas">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="atlas.title">Complete engineering asset atlas</h2>
-          <p data-i18n="atlas.sub">Every simulation GIF, CAD and ISO 128 fabrication drawing, LEGO assembly manual, 3DP build plate, KiCad schematic, 3D power harness map, verification dashboard, 1080p launch video, and offline HTML demo — auto-indexed directly from the repository.</p>
-        </div>
-
-        <div class="atlas-toolbar">
-          <div class="segmented atlas-tabs" id="atlasCategoryTabs" role="tablist" aria-label="Asset atlas categories">
-            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-cat="all" data-i18n="cat.all">All</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cat="featured" data-i18n="cat.featured">Featured</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cat="gifs" data-i18n="cat.gifs">Simulations</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cat="cad" data-i18n="cat.cad">CAD and ISO</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cat="pcb" data-i18n="cat.pcb">PCB and EDA</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cat="power" data-i18n="cat.power">Power and harness</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cat="verify" data-i18n="cat.verify">Verify and thermal</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cat="media" data-i18n="cat.media">Videos and demos</button>
-          </div>
-          <label class="search-field">
-            <span class="sr-only" data-i18n="atlas.searchLabel">Search all assets</span>
-            <input type="search" id="atlasSearchInput" placeholder="Search assets (ISO, 3DP, LEGO, BMS...)" autocomplete="off" />
-          </label>
-        </div>
-
-        <p class="atlas-count" id="atlasCount"></p>
-        <div class="atlas-grid" id="atlasGrid"></div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="skills">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="skills.title">Explore all twenty-eight engineering skills</h2>
-          <p data-i18n="skills.sub">Organized across five domain groups using pure Python 3.12 standard-library modules executed via uv. Filter by domain or search by keyword.</p>
-        </div>
-
-        <div class="skills-toolbar">
-          <div class="segmented skills-tabs" id="skillGroupTabs" role="tablist" aria-label="Skill domain groups">
-            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-group="ALL" data-i18n="grp.all">All 28</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-group="A" data-i18n="grp.a">Control and HiLO</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-group="B" data-i18n="grp.b">Mechanics and CAD</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-group="C" data-i18n="grp.c">PCB and thermal</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-group="D" data-i18n="grp.d">Firmware and RF</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-group="E" data-i18n="grp.e">Sim and medical</button>
-          </div>
-          <label class="search-field">
-            <span class="sr-only" data-i18n="skills.searchLabel">Search skills</span>
-            <input type="search" id="skillSearchInput" placeholder="Search skills (HiLO, KiCad, BLE, IEC 62304...)" autocomplete="off" />
-          </label>
-        </div>
-
-        <div class="skill-rows" id="skillList"></div>
-      </div>
-    </section>
-
-    <section class="section" id="docs">
-      <div class="container">
-        <div class="split-grid">
-          <div class="quickstart-col">
-            <h2 data-i18n="qs.title">Install across agents in seconds</h2>
-            <p data-i18n="qs.sub">Works directly as a plugin in Google Antigravity, Claude Code, and OpenAI Codex, or run standalone pure-stdlib scripts with uv.</p>
-
-            <div class="segmented" id="platformTabs" role="tablist" aria-label="Agent installation platform">
-              <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-platform="claude">Claude Code</button>
-              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-platform="codex">OpenAI Codex</button>
-              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-platform="antigravity">Antigravity</button>
-              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-platform="uv">uv CLI</button>
+          <!-- Scene 3: 500 Hz Biomechanics & 80-Muscle Twin (copy pocket: right) -->
+          <section class="scene scene-3" data-scene="3" aria-label="Physics verified at 500 Hz">
+            <img class="layer z-scene" data-scene="3" data-depth="scene" src="./layers/s3-scene-3840.webp" alt="Dark clinical gait-analysis motion-capture hall" />
+            <img class="layer z-mid" data-scene="3" data-depth="mid" src="./layers/s3-mid-3840.webp" alt="EXO-12DOF articulated lower-limb profile" />
+            <img class="layer z-near" data-scene="3" data-depth="near" src="./layers/s3-near-3840.webp" alt="" aria-hidden="true" />
+            <div class="story-copy copy-right" data-copy="3">
+              <h2 data-i18n="story.s3.title">Physics tested at 500 Hz</h2>
+              <p data-i18n="story.s3.body">Every control rule runs closed-loop across MuJoCo 4.2.0, zero-heap ISO C99 firmware, and 80-muscle MyoSuite digital twins.</p>
             </div>
+          </section>
 
-            <div class="code-box">
-              <pre><code id="installCmd"></code></pre>
-              <button type="button" class="copy-btn" id="copyCmdBtn" data-i18n="qs.copy">Copy</button>
+          <!-- Scene 4: 17-Board KiCad 10 Silicon & Thermal Safety (copy pocket: upper-left) -->
+          <section class="scene scene-4" data-scene="4" aria-label="Production PCBs with thermal gates">
+            <img class="layer z-scene" data-scene="4" data-depth="scene" src="./layers/s4-scene-3840.webp" alt="Dark macro electronics studio with multi-layer PCBs and copper busbars" />
+            <img class="layer z-mid" data-scene="4" data-depth="mid" src="./layers/s4-mid-3840.webp" alt="Annular 6-layer JointRing-6L motor driver PCB with heatsink fins" />
+            <img class="layer z-near" data-scene="4" data-depth="near" src="./layers/s4-near-3840.webp" alt="" aria-hidden="true" />
+            <div class="story-copy copy-top-left" data-copy="4">
+              <h2 data-i18n="story.s4.title">Production PCBs with thermal gates</h2>
+              <p data-i18n="story.s4.body">All KiCad 10 boards pass zero-error DRC and ERC with per-board NTC, TMP117, and TMP1075 interlocks wired to hardware STO.</p>
+            </div>
+          </section>
+
+          <!-- Scene 5: Finale — Open Hardware Fleet (copy pocket: centered upper 62%) -->
+          <section class="scene scene-5" data-scene="5" aria-label="Open hardware ready to build">
+            <img class="layer z-scene" data-scene="5" data-depth="scene" src="./layers/s5-scene-3840.webp" alt="Dark symmetrical robotics exhibition gallery" />
+            <img class="layer z-mid" data-scene="5" data-depth="mid" src="./layers/s5-mid-3840.webp" alt="GaitLite-W1, EXO-12DOF, and TitanStride-H48 fleet lineup" />
+            <img class="layer z-near" data-scene="5" data-depth="near" src="./layers/s5-near-3840.webp" alt="" aria-hidden="true" />
+            <div class="story-copy copy-center" data-copy="5">
+              <h2 data-i18n="story.s5.title">Open hardware ready to build</h2>
+              <p data-i18n="story.s5.body">Enter the full Dark Medical Studio hub for CAD, ISO 128 drawings, 1080p launch videos, offline demos, and 28 installable skills.</p>
+              <div class="finale-actions">
+                <a class="btn-primary" id="enterHubBtn" href="#engineeringHub" data-i18n="story.s5.cta">Enter Engineering Hub</a>
+                <button type="button" class="btn-secondary" id="finaleInstallBtn" data-i18n="story.s5.install">Install Suite</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Strictly One-Way Physical Camera Wipes -->
+          <div id="wipeLayer" class="wipe-layer" aria-hidden="true">
+            <img id="wipe12" class="wipe-prop" src="./layers/w12-pillar-3840.webp" alt="" />
+            <img id="wipe23" class="wipe-prop" src="./layers/w23-beam-3840.webp" alt="" />
+            <img id="wipe34" class="wipe-prop" src="./layers/w34-column-3840.webp" alt="" />
+            <img id="wipe45L" class="wipe-prop wipe-door" src="./layers/w45-door-left-3840.webp" alt="" />
+            <img id="wipe45R" class="wipe-prop wipe-door" src="./layers/w45-door-right-3840.webp" alt="" />
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Dark Medical Studio Engineering Hub -->
+    <div id="engineeringHub" class="engineering-hub">
+
+      <section class="section hub-showcase" id="showcase">
+        <div class="container">
+          <div class="section-head section-head-center">
+            <h2 data-i18n="hero.title">Build clinical gait robots from control law to silicon.</h2>
+            <p data-i18n="hero.sub">Twenty-eight verified engineering skills uniting dynamics, HiLO personalization, CAD, 17-board KiCad PCBs, thermal protection, and medical compliance.</p>
+            <a class="btn-primary" id="heroCta" href="#atlas" data-i18n="hero.cta">Browse all assets and demos</a>
+          </div>
+
+          <div class="hero-stage">
+            <div class="segmented stage-tabs" id="heroStageTabs" role="tablist" aria-label="Flagship video and simulation views">
+              <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-stage="clinical" data-i18n="stage.clinical">Clinical rehab</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage="titanstride" data-i18n="stage.titanstride">TitanStride-H48</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage="hmi3mode" data-i18n="stage.hmi3mode">3-mode HMI</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage="c99hil" data-i18n="stage.c99hil">MuJoCo x C99 HIL</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage="video60" data-i18n="stage.video60">60s launch video</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage="videoFull" data-i18n="stage.videoFull">Full keynote</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage="myosuite" data-i18n="stage.myosuite">80-muscle twin</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage="lightweight" data-i18n="stage.lightweight">GaitLite-W1</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage="actuator" data-i18n="stage.actuator">QDD actuator</button>
+            </div>
+            <figure class="stage-frame">
+              <img id="heroStageImg" src="./assets/demo_wearable_clinical_rehab.gif" alt="12-DOF clinical rehabilitation exoskeleton simulation in MuJoCo" loading="lazy" />
+              <video id="heroStageVideo" controls playsinline preload="metadata" hidden>
+                <source id="heroStageVideoSrc" src="" type="video/mp4" />
+                <track id="heroStageTrack" kind="subtitles" srclang="en" label="English" default />
+              </video>
+              <figcaption id="heroStageCaption" data-i18n="stage.cap.clinical">Rev 6.1 OpenCASCADE CAD mounted 1:1 in MuJoCo with spotter therapists, parallel bars, and overhead BWS D-rings.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="robots">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i18n="robots.title">Three reference robots ready to inspect</h2>
+            <p data-i18n="robots.sub">Switch across ten engineering views for the 12-DOF clinical exoskeleton, 2.44 kg daily hip wearable, and 150 kg heavy-class TitanStride-H48, then launch standalone offline demos.</p>
+          </div>
+
+          <div class="controls-row">
+            <div class="segmented" id="robotSelectTabs" role="tablist" aria-label="Select reference robot">
+              <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-robot="exo">EXO-12DOF Clinical</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-robot="gaitlite">GaitLite-W1 Daily</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-robot="titanstride">TitanStride-H48 Heavy</button>
+            </div>
+            <div class="segmented" id="robotViewTabs" role="tablist" aria-label="Select robot artifact view">
+              <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-view="studio" data-i18n="view.studio">Cycles PBR</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="cutaway" data-i18n="view.cutaway">Cutaway</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="pcb" data-i18n="view.pcb">Studio PCB</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="cable" data-i18n="view.cable">3D cable map</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="power" data-i18n="view.power">Power tree</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="drawing" data-i18n="view.drawing">ISO drawing</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="print3d" data-i18n="view.print3d">3DP plates</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="assembly" data-i18n="view.assembly">Assembly</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="lego" data-i18n="view.lego">LEGO manual</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="hmi" data-i18n="view.hmi">HMI panel</button>
             </div>
           </div>
 
-          <div class="archive-col">
-            <h2 data-i18n="docs.title">Research and certification archive</h2>
-            <p data-i18n="docs.sub">Every engineering formula and regulatory gate traces back to verified peer-reviewed literature and international standards.</p>
-            <ul class="doc-links" id="docLinksList"></ul>
+          <div class="robot-showcase">
+            <button type="button" class="visual-trigger robot-visual" id="robotZoomBtn" aria-label="Inspect full-resolution robot artifact">
+              <img id="robotMainImg" src="./assets/exo12dof_studio_cycles_showcase.png" alt="EXO-12DOF Cycles PBR studio showcase" loading="lazy" decoding="async" />
+            </button>
+            <div class="robot-info">
+              <h3 id="robotTitle">EXO-12DOF Complete-SCI Rehabilitation</h3>
+              <p id="robotDesc">Full-load 100 kg patient platform built around 12 hollow-shaft QDD joints, dual-source 48 V LiFePO4 power, 17 synchronized PCBs, and ASME V&amp;V 40 verification.</p>
+              <dl class="spec-list" id="robotSpecs"></dl>
+              <div class="demo-links" id="robotDemoLinks"></div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section class="section" id="simulations">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i18n="sim.title">Verified biomechanics and field stress tests</h2>
+            <p data-i18n="sim.sub">Every control rule is stressed in 500 Hz physics simulations covering gait disorders, C99 HIL closed loops, coronal perturbations, full-load motor telemetry, vision stairs, CAD enclosures, and forced-air cooling.</p>
+          </div>
+
+          <div class="segmented sim-tabs" id="simScenarioTabs" role="tablist" aria-label="Simulation scenarios"></div>
+
+          <div class="sim-layout">
+            <button type="button" class="visual-trigger sim-media" id="simZoomBtn" aria-label="Inspect full-resolution simulation">
+              <img id="simImg" src="./assets/demo_disorder_before_after_exo.gif" alt="Before and after gait disorder exoskeleton comparison" loading="lazy" decoding="async" />
+            </button>
+            <div class="sim-caption">
+              <h3 id="simHeading">Four-disorder before and after recovery</h3>
+              <p id="simDetail">Compares bare patient motion against assisted walking across complete SCI, stroke hemiparesis, Parkinson's FOG, and geriatric sarcopenia at 155, 175, and 195 cm heights.</p>
+              <p class="sim-metrics" id="simMetrics"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="hardware">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i18n="hw.title">Production PCBs with per-board thermal interlocks</h2>
+            <p data-i18n="hw.sub">All seven KiCad 10 and Kelvin boards pass zero-error DRC and ERC, paired with board-level NTC, TMP117, and TMP1075 temperature monitoring, official IEEE clock/crystal circuits, and unified real-time telemetry.</p>
+          </div>
+
+          <div class="pcb-gallery">
+            <figure class="pcb-tile pcb-tile-wide">
+              <button type="button" class="tile-btn" data-open-asset="assets/system_master_blueprint.png" aria-label="Zoom full-system master architecture blueprint">
+                <img src="./assets/system_master_blueprint.png" alt="Full-system master architecture blueprint" loading="lazy" decoding="async" />
+              </button>
+              <figcaption data-i18n="hw.cap.master">Full-system master blueprint unifying dual-source power, 17 PCBs, 15 IMUs, BLE 6.0, SWD flashing, and hardware STO.</figcaption>
+            </figure>
+            <figure class="pcb-tile">
+              <button type="button" class="tile-btn" data-open-asset="assets/exo_pelvic_hub_8l_kelvin_studio-hero.png" aria-label="Zoom PelvicHub-8L studio render">
+                <img src="./assets/exo_pelvic_hub_8l_kelvin_studio-hero.png" alt="PelvicHub-8L studio PCB render" loading="lazy" decoding="async" />
+              </button>
+              <figcaption data-i18n="hw.cap.hub">PelvicHub-8L central power, STO latch, STM32H7, LAN9252, and dual TMP117 skin interlocks.</figcaption>
+            </figure>
+            <figure class="pcb-tile">
+              <button type="button" class="tile-btn" data-open-asset="assets/exo_joint_ring_6l_kelvin_studio-hero.png" aria-label="Zoom JointRing-6L studio render">
+                <img src="./assets/exo_joint_ring_6l_kelvin_studio-hero.png" alt="JointRing-6L hollow-shaft annular PCB render" loading="lazy" decoding="async" />
+              </button>
+              <figcaption data-i18n="hw.cap.ring">JointRing-6L annular 6-layer FOC ring with MOSFET and stator winding NTC channels.</figcaption>
+            </figure>
+            <figure class="pcb-tile">
+              <button type="button" class="tile-btn" data-open-asset="assets/gaitlite_pcb_kelvin_studio-hero.png" aria-label="Zoom GaitLite-4L studio render">
+                <img src="./assets/gaitlite_pcb_kelvin_studio-hero.png" alt="GaitLite-4L wearable mainboard studio render" loading="lazy" decoding="async" />
+              </button>
+              <figcaption data-i18n="hw.cap.lite">GaitLite-4L compact daily-wearable controller with dual motor drivers and skin protection.</figcaption>
+            </figure>
+            <figure class="pcb-tile">
+              <button type="button" class="tile-btn" data-open-asset="assets/TitanStride_H48_PCB_3D_Artwork_Sheet.png" aria-label="Zoom TitanStride-H48 3 oz PCB artwork sheet">
+                <img src="./assets/TitanStride_H48_PCB_3D_Artwork_Sheet.png" alt="TitanStride-H48 heavy 3 oz PCB 3D artwork sheet" loading="lazy" decoding="async" />
+              </button>
+              <figcaption>TitanStride-H48 3 oz outer / 2 oz inner heavy power PCB suite with IPC-CC-830C coating and busbar pads.</figcaption>
+            </figure>
+            <figure class="pcb-tile">
+              <button type="button" class="tile-btn" data-open-asset="assets/unified_control_room_and_motor_thermal.png" aria-label="Zoom unified real-time control room and motor thermal dashboard">
+                <img src="./assets/unified_control_room_and_motor_thermal.png" alt="Unified real-time control room and 6-node Cauer motor thermal dashboard" loading="lazy" decoding="async" />
+              </button>
+              <figcaption data-i18n="hw.cap.ctrlroom">Zero-overhead real-time control room (CAN-FD sniffer, LAN9252 DMA, RTT, microSD) and 6-node Cauer motor thermal curves.</figcaption>
+            </figure>
+            <figure class="pcb-tile">
+              <button type="button" class="tile-btn" data-open-asset="assets/mcu_clock_crystal_circuits_rev46.png" aria-label="Zoom Rev 4.6 official MCU clock and crystal circuits">
+                <img src="./assets/mcu_clock_crystal_circuits_rev46.png" alt="Rev 4.6 official MCU clock and crystal circuits" loading="lazy" decoding="async" />
+              </button>
+              <figcaption data-i18n="hw.cap.clocks">Rev 4.6 official MCU clock, HSE/LSE crystal load-capacitor sizing, and IEEE-verified pinout circuits across 7 boards.</figcaption>
+            </figure>
+          </div>
+
+          <div class="thermal-inspector">
+            <div class="thermal-head">
+              <h3 data-i18n="thermal.title">Per-board temperature sensor inspector</h3>
+              <p data-i18n="thermal.sub">Select any production PCB to inspect sensor placement, warning and trip thresholds, and hardware STO interlock wiring. NTC open or short faults trigger a safe 0.25 torque cap; dual faults or skin readings above 41.0 C trip STO.</p>
+            </div>
+
+            <div class="segmented thermal-tabs" id="thermalBoardTabs" role="tablist" aria-label="Production PCB thermal architecture"></div>
+
+            <div class="thermal-detail">
+              <div class="thermal-meta">
+                <h4 id="thermalBoardName">GaitExo-JointRing-6L</h4>
+                <p id="thermalBoardMeta"></p>
+                <p class="thermal-interlock" id="thermalInterlock"></p>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="th.ref">Ref</th>
+                      <th data-i18n="th.sensor">Sensor</th>
+                      <th data-i18n="th.target">Placement</th>
+                      <th data-i18n="th.warn">Warn</th>
+                      <th data-i18n="th.trip">Trip</th>
+                    </tr>
+                  </thead>
+                  <tbody id="thermalTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="atlas">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i18n="atlas.title">Complete engineering asset atlas</h2>
+            <p data-i18n="atlas.sub">Every simulation GIF, CAD and ISO 128 fabrication drawing, LEGO assembly manual, 3DP build plate, KiCad schematic, 3D power harness map, verification dashboard, 1080p launch video, and offline HTML demo auto-indexed directly from the repository.</p>
+          </div>
+
+          <div class="atlas-toolbar">
+            <div class="segmented atlas-tabs" id="atlasCategoryTabs" role="tablist" aria-label="Asset atlas categories">
+              <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-cat="all" data-i18n="cat.all">All</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cat="featured" data-i18n="cat.featured">Featured</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cat="gifs" data-i18n="cat.gifs">Simulations</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cat="cad" data-i18n="cat.cad">CAD and ISO</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cat="pcb" data-i18n="cat.pcb">PCB and EDA</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cat="power" data-i18n="cat.power">Power and harness</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cat="verify" data-i18n="cat.verify">Verify and thermal</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cat="media" data-i18n="cat.media">Videos and demos</button>
+            </div>
+            <label class="search-field">
+              <span class="sr-only" data-i18n="atlas.searchLabel">Search all assets</span>
+              <input type="search" id="atlasSearchInput" placeholder="Search assets (ISO, 3DP, LEGO, BMS...)" autocomplete="off" />
+            </label>
+          </div>
+
+          <p class="atlas-count" id="atlasCount"></p>
+          <div class="atlas-grid" id="atlasGrid"></div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="skills">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i18n="skills.title">Explore all twenty-eight engineering skills</h2>
+            <p data-i18n="skills.sub">Organized across five domain groups using pure Python 3.12 standard-library modules executed via uv. Filter by domain or search by keyword.</p>
+          </div>
+
+          <div class="skills-toolbar">
+            <div class="segmented skills-tabs" id="skillGroupTabs" role="tablist" aria-label="Skill domain groups">
+              <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-group="ALL" data-i18n="grp.all">All 28</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-group="A" data-i18n="grp.a">Control and HiLO</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-group="B" data-i18n="grp.b">Mechanics and CAD</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-group="C" data-i18n="grp.c">PCB and thermal</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-group="D" data-i18n="grp.d">Firmware and RF</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-group="E" data-i18n="grp.e">Sim and medical</button>
+            </div>
+            <label class="search-field">
+              <span class="sr-only" data-i18n="skills.searchLabel">Search skills</span>
+              <input type="search" id="skillSearchInput" placeholder="Search skills (HiLO, KiCad, BLE, IEC 62304...)" autocomplete="off" />
+            </label>
+          </div>
+
+          <div class="skill-rows" id="skillList"></div>
+        </div>
+      </section>
+
+      <section class="section" id="docs">
+        <div class="container">
+          <div class="split-grid">
+            <div class="quickstart-col">
+              <h2 data-i18n="qs.title">Install across agents in seconds</h2>
+              <p data-i18n="qs.sub">Works directly as a plugin in Google Antigravity, Claude Code, and OpenAI Codex, or run standalone pure-stdlib scripts with uv.</p>
+
+              <div class="segmented" id="platformTabs" role="tablist" aria-label="Agent installation platform">
+                <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-platform="claude">Claude Code</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-platform="codex">OpenAI Codex</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-platform="antigravity">Antigravity</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-platform="uv">uv CLI</button>
+              </div>
+
+              <div class="code-box">
+                <pre><code id="installCmd"></code></pre>
+                <button type="button" class="copy-btn" id="copyCmdBtn" data-i18n="qs.copy">Copy</button>
+              </div>
+            </div>
+
+            <div class="archive-col">
+              <h2 data-i18n="docs.title">Research and certification archive</h2>
+              <p data-i18n="docs.sub">Every engineering formula and regulatory gate traces back to verified peer-reviewed literature and international standards.</p>
+              <ul class="doc-links" id="docLinksList"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -312,6 +412,30 @@
     </div>
   </footer>
 
+  <!-- Quick Install Modal -->
+  <dialog class="modal-dialog" id="installDialog" aria-modal="true" aria-labelledby="installDialogTitle">
+    <div class="modal-shell">
+      <div class="modal-bar">
+        <h3 id="installDialogTitle" data-i18n="install.modalTitle">Install Gait Robotics Suite</h3>
+        <button type="button" class="lightbox-btn" id="installCloseBtn" data-i18n="install.close">Close</button>
+      </div>
+      <div class="modal-body">
+        <p data-i18n="qs.sub">Works directly as a plugin in Google Antigravity, Claude Code, and OpenAI Codex, or run standalone pure-stdlib scripts with uv.</p>
+        <div class="segmented" id="modalPlatformTabs" role="tablist" aria-label="Modal installation platform">
+          <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-platform="claude">Claude Code</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-platform="codex">OpenAI Codex</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-platform="antigravity">Antigravity</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-platform="uv">uv CLI</button>
+        </div>
+        <div class="code-box">
+          <pre><code id="modalInstallCmd"></code></pre>
+          <button type="button" class="copy-btn" id="modalCopyCmdBtn" data-i18n="qs.copy">Copy</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Lightbox Dialog -->
   <dialog class="lightbox" id="assetLightbox" aria-modal="true" aria-labelledby="lightboxTitle">
     <div class="lightbox-shell">
       <div class="lightbox-bar">
