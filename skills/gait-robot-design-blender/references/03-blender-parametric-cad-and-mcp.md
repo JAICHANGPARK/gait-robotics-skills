@@ -79,3 +79,4 @@ blender --background --python scripts/blender_exoskeleton_generator.py -- \
 
 ## 5. 실행 스크립트
 - [`scripts/blender_exoskeleton_generator.py`](../scripts/blender_exoskeleton_generator.py): `--dry-run` 순수 Python 스펙 검증 + Blender `bpy` 모델/리깅/애니메이션/STL/렌더 생성 듀얼 모드 스크립트.
+- [`scripts/blender_53_asset_qa_gate.py`](../scripts/blender_53_asset_qa_gate.py): Blender 5.3 헤드리스 라운드트립 `.glb/.stl/.blend` QA(`web_viewer`/`render`/`print`, exit `0/1/2/3`), 카메라 세이프 영역(`frame-check`), 4면 Workbench 컨택트 시트(`review-shots`) 게이트 ([상세 가이드](./blender53_asset_qa_and_framing.md), `EL4CTEO/blender-skills` MIT 패턴 반영). **주의:** `--factory-startup`은 독립된 `--background` CLI QA 서브프로세스 전용이며 라이브 Blender Lab MCP 세션에서는 절대 사용하지 마세요.

@@ -1,0 +1,253 @@
+{
+  "ok": true,
+  "pass": true,
+  "blender_version": "5.3.1",
+  "profile": "web_viewer",
+  "file": "samples/heavy-48v-gait-assist/cad/titanstride_h48_web_viewer.glb",
+  "errors": [],
+  "warnings": [
+    "unapplied_scale_objects:21",
+    "non_manifold_edges:348702"
+  ],
+  "metrics": {
+    "file_mb": 9.198,
+    "mesh_objects": 21,
+    "total_vertices": 342114,
+    "total_triangles": 188474,
+    "materials_count": 21,
+    "empty_material_slots": 0,
+    "unassigned_material_objects": 0,
+    "non_manifold_edges": 348702,
+    "boundary_edges": 348702,
+    "wire_edges": 0,
+    "loose_verts": 0,
+    "zero_area_faces": 0,
+    "negative_scale_objects": 0,
+    "unapplied_scale_objects": 21,
+    "inverted_closed_shells": 0,
+    "ground_z_m": 0.0,
+    "world_bbox_m": {
+      "x0": -0.448,
+      "y0": -0.3655,
+      "z0": 0.0,
+      "x1": 0.24,
+      "y1": 0.3655,
+      "z1": 1.462,
+      "dx": 0.688,
+      "dy": 0.731,
+      "dz": 1.462
+    }
+  },
+  "objects": [
+    {
+      "name": "A4-80_SS",
+      "verts": 4364,
+      "tris": 2240,
+      "non_manifold": 4456,
+      "boundary": 4456,
+      "materials": [
+        "A4-80_SS"
+      ]
+    },
+    {
+      "name": "Al6061-T6_Anod",
+      "verts": 7692,
+      "tris": 4108,
+      "non_manifold": 7948,
+      "boundary": 7948,
+      "materials": [
+        "Al6061-T6_Anod"
+      ]
+    },
+    {
+      "name": "Al7075-T6",
+      "verts": 84653,
+      "tris": 47366,
+      "non_manifold": 86588,
+      "boundary": 86588,
+      "materials": [
+        "Al7075-T6"
+      ]
+    },
+    {
+      "name": "Al7075-T6_LoadPlate",
+      "verts": 5896,
+      "tris": 3856,
+      "non_manifold": 5896,
+      "boundary": 5896,
+      "materials": [
+        "Al7075-T6_LoadPlate"
+      ]
+    },
+    {
+      "name": "Al7075__PLUS__PMSM_24to1",
+      "verts": 21301,
+      "tris": 11216,
+      "non_manifold": 21768,
+      "boundary": 21768,
+      "materials": [
+        "Al7075+PMSM_24to1"
+      ]
+    },
+    {
+      "name": "Al7075__PLUS__PMSM_28to1",
+      "verts": 51524,
+      "tris": 27152,
+      "non_manifold": 52732,
+      "boundary": 52732,
+      "materials": [
+        "Al7075+PMSM_28to1"
+      ]
+    },
+    {
+      "name": "Brass_CuZn39Pb3",
+      "verts": 1600,
+      "tris": 912,
+      "non_manifold": 1600,
+      "boundary": 1600,
+      "materials": [
+        "Brass_CuZn39Pb3"
+      ]
+    },
+    {
+      "name": "EPDM_65A_Rubber",
+      "verts": 712,
+      "tris": 360,
+      "non_manifold": 712,
+      "boundary": 712,
+      "materials": [
+        "EPDM_65A_Rubber"
+      ]
+    },
+    {
+      "name": "LiFePO4_Pack",
+      "verts": 4642,
+      "tris": 2572,
+      "non_manifold": 4674,
+      "boundary": 4674,
+      "materials": [
+        "LiFePO4_Pack"
+      ]
+    },
+    {
+      "name": "PA12-CF",
+      "verts": 13760,
+      "tris": 7644,
+      "non_manifold": 14026,
+      "boundary": 14026,
+      "materials": [
+        "PA12-CF"
+      ]
+    },
+    {
+      "name": "PA12-CF_Amber",
+      "verts": 2788,
+      "tris": 1436,
+      "non_manifold": 2898,
+      "boundary": 2898,
+      "materials": [
+        "PA12-CF_Amber"
+      ]
+    },
+    {
+      "name": "PA12-CF_Fan_IP68",
+      "verts": 3564,
+      "tris": 2056,
+      "non_manifold": 3612,
+      "boundary": 3612,
+      "materials": [
+        "PA12-CF_Fan_IP68"
+      ]
+    },
+    {
+      "name": "PA12-CF_Yellow",
+      "verts": 467,
+      "tris": 288,
+      "non_manifold": 476,
+      "boundary": 476,
+      "materials": [
+        "PA12-CF_Yellow"
+      ]
+    },
+    {
+      "name": "PA12_Red",
+      "verts": 547,
+      "tris": 284,
+      "non_manifold": 574,
+      "boundary": 574,
+      "materials": [
+        "PA12_Red"
+      ]
+    },
+    {
+      "name": "Steel_12.9",
+      "verts": 2276,
+      "tris": 1120,
+      "non_manifold": 2380,
+      "boundary": 2380,
+      "materials": [
+        "Steel_12.9"
+      ]
+    },
+    {
+      "name": "Steel_12.9_Geomet",
+      "verts": 62758,
+      "tris": 34020,
+      "non_manifold": 63886,
+      "boundary": 63886,
+      "materials": [
+        "Steel_12.9_Geomet"
+      ]
+    },
+    {
+      "name": "Steel_17_4PH_Pin",
+      "verts": 2064,
+      "tris": 1136,
+      "non_manifold": 2100,
+      "boundary": 2100,
+      "materials": [
+        "Steel_17_4PH_Pin"
+      ]
+    },
+    {
+      "name": "Steel_4140",
+      "verts": 55194,
+      "tris": 31484,
+      "non_manifold": 55832,
+      "boundary": 55832,
+      "materials": [
+        "Steel_4140"
+      ]
+    },
+    {
+      "name": "Steel_52100_CRB",
+      "verts": 8264,
+      "tris": 5184,
+      "non_manifold": 8264,
+      "boundary": 8264,
+      "materials": [
+        "Steel_52100_CRB"
+      ]
+    },
+    {
+      "name": "Steel_Hardened_m6",
+      "verts": 6992,
+      "tris": 3360,
+      "non_manifold": 7224,
+      "boundary": 7224,
+      "materials": [
+        "Steel_Hardened_m6"
+      ]
+    },
+    {
+      "name": "TPU_Soft_ISO10993",
+      "verts": 1056,
+      "tris": 680,
+      "non_manifold": 1056,
+      "boundary": 1056,
+      "materials": [
+        "TPU_Soft_ISO10993"
+      ]
+    }
+  ]
+}
