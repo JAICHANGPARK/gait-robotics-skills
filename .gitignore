@@ -24,3 +24,6 @@ MUJOCO_LOG.TXT
 
 # Local archived scratch workspaces
 samples/_archive/
+
+# Local article upload pack (ordered media copies)
+docs/article/media/
