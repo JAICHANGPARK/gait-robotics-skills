@@ -906,6 +906,12 @@ def _check_sl14_fab_gerber_zip_and_ecad_mcad_step_fit(repo_root: pathlib.Path) -
                 ov = float(sa.get(side, {}).get("silk_outside_outline_mm2", -1.0))
                 if ov != 0.0:
                     errors.append(f"SL-14 {b} silk_outside_outline_mm2[{side}]={ov} != 0.0")
+            pr = e.get("postroute", {})
+            if int(pr.get("total_vias", 0)) <= 0:
+                errors.append(f"SL-14 {b} postroute.total_vias={pr.get('total_vias', 0)} <= 0 (KiCad 10 parser regression?)")
+            single_pwr = pr.get("via_dfm", {}).get("single_via_power_nets", [])
+            if single_pwr:
+                errors.append(f"SL-14 {b} single_via_power_nets={single_pwr}")
 
     manifest_rels = (
         "samples/exo-12dof-sci-rehab/hardware/fab_release/PCBA_ORDERING_MANIFEST.json",
@@ -962,6 +968,19 @@ def _check_sl14_fab_gerber_zip_and_ecad_mcad_step_fit(repo_root: pathlib.Path) -
         z_gap = float(fd.get("coplanar_dual_board_layout", {}).get("board_to_board_z_gap_mm", 0.0))
         if z_gap <= 0.0:
             errors.append(f"SL-14 ECAD/MCAD board_to_board_z_gap_mm={z_gap} <= 0")
+        qdd_vals = fd.get("qdd_fit_validations", {})
+        jvr = qdd_vals.get("titanstride_h48_joint_6l")
+        if not jvr:
+            errors.append("SL-14 missing qdd_fit_validations[titanstride_h48_joint_6l]")
+        else:
+            ecad_mcad_checked += 1
+            if not jvr.get("ok"):
+                errors.append("SL-14 ECAD/MCAD titanstride_h48_joint_6l ok != True")
+            if float(jvr.get("interference_vol_mm3", -1.0)) != 0.0:
+                errors.append(f"SL-14 ECAD/MCAD joint_6l interference_vol_mm3={jvr.get('interference_vol_mm3')}")
+            jhyg = jvr.get("enclosure_hygiene", {})
+            if jhyg.get("solid_count") != 1 or jhyg.get("invalid_solids", -1) != 0:
+                errors.append(f"SL-14 ECAD/MCAD joint_6l hygiene={jhyg}")
 
     return {
         "passed": not errors,

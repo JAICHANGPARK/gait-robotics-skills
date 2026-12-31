@@ -311,6 +311,156 @@ def clip_silkscreen_to_board_outline(pcb_path: Path, inset_mm: float = 0.25) -> 
     }
 
 
+def upgrade_vias_drc_safe(
+    pcb_path: Path,
+    kicad_cli: Path,
+    target_pad_mm: float = 0.50,
+    target_drill_mm: float = 0.25,
+    mid_pad_mm: float = 0.45,
+    mid_drill_mm: float = 0.225,
+) -> Dict[str, Any]:
+    """Upgrade undersized vias DRC-safely with zone refill & step-down fallback on tight QFN/LQFP fanout.
+
+    Requires KiCad bundled Python (`pcbnew`) at runtime; imported lazily so this
+    module remains pure Python 3 stdlib at top-level.
+    """
+    import subprocess  # noqa: PLC0415
+    import tempfile  # noqa: PLC0415
+    import pcbnew  # type: ignore[import-not-found]  # noqa: PLC0415
+
+    pcb_abs = pcb_path.resolve()
+
+    def _run_drc_errors(td: Path) -> List[Dict[str, Any]]:
+        dp = td / "drc.json"
+        subprocess.run(
+            [str(kicad_cli), "pcb", "drc", "--severity-all", "--format", "json", "-o", str(dp), str(pcb_abs)],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        drc = json.loads(dp.read_text(encoding="utf-8"))
+        return [v for v in drc.get("violations", []) if v.get("severity") == "error"], len(drc.get("unconnected_items", []))
+
+    def _error_positions(errs: List[Dict[str, Any]]) -> List[Tuple[float, float]]:
+        pts: List[Tuple[float, float]] = []
+        for e in errs:
+            for it in e.get("items", []):
+                pos = it.get("pos", {})
+                if "x" in pos and "y" in pos:
+                    pts.append((float(pos["x"]), float(pos["y"])))
+        return pts
+
+    def _near_error(px_mm: float, py_mm: float, bad_pts: List[Tuple[float, float]], rad: float = 0.90) -> bool:
+        return any(abs(px_mm - bx) <= rad and abs(py_mm - by) <= rad for bx, by in bad_pts)
+
+    board = pcbnew.LoadBoard(str(pcb_abs))
+    orig: Dict[Tuple[int, int], Tuple[float, float]] = {}
+    state: Dict[Tuple[int, int], str] = {}
+    for t in board.GetTracks():
+        if isinstance(t, pcbnew.PCB_VIA):
+            d_mm = pcbnew.ToMM(t.GetDrillValue())
+            w_mm = pcbnew.ToMM(t.GetWidth(pcbnew.F_Cu))
+            t.SetTentingMode(pcbnew.VIATENTING_BOTH) if hasattr(t, "SetTentingMode") and hasattr(pcbnew, "VIATENTING_BOTH") else None
+            if d_mm < target_drill_mm - 1e-3:
+                key = (t.GetPosition().x, t.GetPosition().y)
+                orig[key] = (w_mm, d_mm)
+                t.SetWidth(pcbnew.FromMM(target_pad_mm))
+                t.SetDrill(pcbnew.FromMM(target_drill_mm))
+                state[key] = "target"
+    if not orig:
+        return {
+            "board": str(pcb_path),
+            "total_candidates": 0,
+            "upgraded_target": 0,
+            "upgraded_mid": 0,
+            "kept_original": 0,
+            "drc_errors": 0,
+            "drc_unconnected": 0,
+        }
+
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    pcbnew.SaveBoard(str(pcb_abs), board)
+
+    with tempfile.TemporaryDirectory() as td_s:
+        td = Path(td_s)
+        errs, unc = _run_drc_errors(td)
+        # Pass 1: step down conflicting target vias -> mid
+        for _ in range(3):
+            if not errs and unc == 0:
+                break
+            bad_pts = _error_positions(errs)
+            b = pcbnew.LoadBoard(str(pcb_abs))
+            changed = 0
+            for t in b.GetTracks():
+                if not isinstance(t, pcbnew.PCB_VIA):
+                    continue
+                key = (t.GetPosition().x, t.GetPosition().y)
+                if key not in orig:
+                    continue
+                px, py = pcbnew.ToMM(key[0]), pcbnew.ToMM(key[1])
+                if not _near_error(px, py, bad_pts, rad=0.90):
+                    continue
+                if state[key] == "target":
+                    t.SetWidth(pcbnew.FromMM(mid_pad_mm))
+                    t.SetDrill(pcbnew.FromMM(mid_drill_mm))
+                    state[key] = "mid"
+                    changed += 1
+                elif state[key] == "mid":
+                    ow, od = orig[key]
+                    t.SetWidth(pcbnew.FromMM(ow))
+                    t.SetDrill(pcbnew.FromMM(od))
+                    state[key] = "orig"
+                    changed += 1
+            if not changed:
+                # Expand radius slightly for remaining conflicts
+                for t in b.GetTracks():
+                    if not isinstance(t, pcbnew.PCB_VIA):
+                        continue
+                    key = (t.GetPosition().x, t.GetPosition().y)
+                    if key in orig and state[key] != "orig":
+                        px, py = pcbnew.ToMM(key[0]), pcbnew.ToMM(key[1])
+                        if _near_error(px, py, bad_pts, rad=1.80):
+                            ow, od = orig[key]
+                            t.SetWidth(pcbnew.FromMM(ow))
+                            t.SetDrill(pcbnew.FromMM(od))
+                            state[key] = "orig"
+                            changed += 1
+            if not changed:
+                break
+            pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+            pcbnew.SaveBoard(str(pcb_abs), b)
+            errs, unc = _run_drc_errors(td)
+
+        # Final safety pass: if any DRC error/unconnected remains, revert conflicting vias to orig
+        if errs or unc:
+            b = pcbnew.LoadBoard(str(pcb_abs))
+            bad_pts = _error_positions(errs)
+            for t in b.GetTracks():
+                if not isinstance(t, pcbnew.PCB_VIA):
+                    continue
+                key = (t.GetPosition().x, t.GetPosition().y)
+                if key in orig and state[key] != "orig":
+                    px, py = pcbnew.ToMM(key[0]), pcbnew.ToMM(key[1])
+                    if _near_error(px, py, bad_pts, rad=2.50) or unc > 0:
+                        ow, od = orig[key]
+                        t.SetWidth(pcbnew.FromMM(ow))
+                        t.SetDrill(pcbnew.FromMM(od))
+                        state[key] = "orig"
+            pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+            pcbnew.SaveBoard(str(pcb_abs), b)
+            errs, unc = _run_drc_errors(td)
+
+    return {
+        "board": str(pcb_path),
+        "total_candidates": len(orig),
+        "upgraded_target": sum(1 for v in state.values() if v == "target"),
+        "upgraded_mid": sum(1 for v in state.values() if v == "mid"),
+        "kept_original": sum(1 for v in state.values() if v == "orig"),
+        "drc_errors": len(errs),
+        "drc_unconnected": unc,
+    }
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="Apple-grade PCB Matte-Black/ENIG & DFM Hygiene Tool")
     ap.add_argument("--pcb", type=Path, required=True)

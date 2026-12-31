@@ -508,8 +508,8 @@
   {
     "name": "TS_106_Rear_Hub_Electronics_Bay",
     "material": "PA12-CF",
-    "volume_mm3": 692434.1,
-    "mass_kg": 0.8655,
+    "volume_mm3": 693511.2,
+    "mass_kg": 0.8669,
     "bbox_min": [
       -385.0,
       -124.0,
@@ -945,8 +945,8 @@
   {
     "name": "TS_201_Hip_QDD_O126_L",
     "material": "Al7075+PMSM_28to1",
-    "volume_mm3": 368913.2,
-    "mass_kg": 0.7563,
+    "volume_mm3": 282295.8,
+    "mass_kg": 0.5787,
     "bbox_min": [
       -63.0,
       246.0,
@@ -2118,8 +2118,8 @@
   {
     "name": "TS_202_Knee_QDD_O126_L",
     "material": "Al7075+PMSM_28to1",
-    "volume_mm3": 347179.4,
-    "mass_kg": 0.7117,
+    "volume_mm3": 273554.7,
+    "mass_kg": 0.5608,
     "bbox_min": [
       -63.0,
       264.0,
@@ -3590,8 +3590,8 @@
   {
     "name": "TS_201_Hip_QDD_O126_R",
     "material": "Al7075+PMSM_28to1",
-    "volume_mm3": 368913.2,
-    "mass_kg": 0.7563,
+    "volume_mm3": 282295.8,
+    "mass_kg": 0.5787,
     "bbox_min": [
       -63.0,
       -306.0,
@@ -4763,8 +4763,8 @@
   {
     "name": "TS_202_Knee_QDD_O126_R",
     "material": "Al7075+PMSM_28to1",
-    "volume_mm3": 347179.4,
-    "mass_kg": 0.7117,
+    "volume_mm3": 273554.7,
+    "mass_kg": 0.5608,
     "bbox_min": [
       -63.0,
       -318.0,

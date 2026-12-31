@@ -446,9 +446,12 @@ def _build_electronics_bay() -> Solid:
     for my in (-120, 120):
         for mz in (1048, 1126, 1204, 1282):
             bay = bay - _x_cyl(-387, -377, my, mz, 2.2)
-    # 4 internal PCB mounting standoff bosses (Hub 8L / BMS 4L corner spacing)
-    for sy, sz in ((-85, 1105), (85, 1105), (-85, 1235), (85, 1235)):
-        bay = bay + _x_cyl(-381, -371, sy, sz, 4.5) - _x_cyl(-382, -370, sy, sz, 1.7)
+    # 8 exact M3 standoff bosses aligned to REAL KiCad 10 PCB mounting holes (co-planar Z layout)
+    # Hub 8L (126x86 mm pitch) upper + BMS 4L (115x67 mm pitch) lower, OD Ø8.0 / Ø3.4 brass-insert bore
+    hub_h1_h4 = ((-83.000, 1193.600), (-83.000, 1279.600), (43.000, 1193.600), (43.000, 1279.600))
+    bms_h1_h4 = ((-83.775, 1084.600), (-83.775, 1151.600), (31.225, 1084.600), (31.225, 1151.600))
+    for sy, sz in hub_h1_h4 + bms_h1_h4:
+        bay = bay + _x_cyl(-381, -371, sy, sz, 4.0) - _x_cyl(-382, -370, sy, sz, 1.7)
     # 4x bottom cable-gland ports (2x Ø16 power, 2x Ø12 CAN/signal)
     for gy, gr in ((-68, 8.0), (-26, 6.0), (26, 6.0), (68, 8.0)):
         bay = bay - _z_cyl(-360, gy, 1037, 1043, gr)
@@ -607,8 +610,13 @@ def _build_finned_qdd_housing(
     # Hollow center bore for cabling/encoder shaft + internal stator/gear cavity (real hollow QDD mass!)
     qdd = qdd - _y_cyl(0.0, ya - 1.0, yb + 1.0, cz, bore_r)
     if os.environ.get("TS_HLR_FAST") != "1" and (yb - ya) > 26.0 and (outer_r - bore_r) > 22.0:
-        cav_in = bore_r + 6.0
-        cav_out = outer_r - 9.5
+        if outer_r >= 60.0:
+            # Expanded Ø116 mm (R=58) × 42 mm axial cavity clears real Ø114 × 30.39 mm Joint 6L PCB
+            cav_in = bore_r
+            cav_out = outer_r - 5.0
+        else:
+            cav_in = bore_r + 6.0
+            cav_out = outer_r - 9.5
         if cav_out > cav_in + 4.0:
             qdd = qdd - (_y_cyl(0.0, ya + 10.0, yb - 10.0, cz, cav_out) - _y_cyl(0.0, ya + 9.5, yb - 9.5, cz, cav_in))
     # Bolt & dowel bores on mounting flange PCD

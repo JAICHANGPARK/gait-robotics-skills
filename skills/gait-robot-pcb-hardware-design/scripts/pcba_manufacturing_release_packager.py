@@ -413,7 +413,7 @@ def package_board_release(
         f"| Solder Mask / Silk | {mask_finish} / White (IPC-SM-840 Class H) |\n"
         f"| Impedance Control | {impedance_notes} (±10%) |\n"
         f"| Min Track / Space | 0.10 mm / 0.10 mm (Power 0.35–0.55 mm) |\n"
-        f"| Min Drill / Via | 0.15 mm (0.35 mm pad) · **IPC-4761 Type VII** both-sides tented / VIPPO (resin-plugged & capped) on stitching & QFN/LGA EP vias |\n"
+        f"| Min Drill / Via | 0.20 mm tight QFN fanout / 0.25–0.35 mm power (AR ≥ 0.10 mm; ≤ 8:1–10:1) · **IPC-4761 Type VII VIPPO** (epoxy resin-plugged & copper-capped) MANDATORY on stitching, QFN/LGA EP & SMD power/shunt/fuse via-in-pad |\n"
         f"| Total Footprints / BOM Lines | **{len(fps)} FPs / {len(grouped)} unique BOM lines** (Unmapped: `{len(unmapped)}`) |\n"
         f"| KiCad 10 Official DRC | **`{drc_errs}` Errors · `{drc_unc}` Unconnected** |\n"
         f"| KiCad 10 Official ERC | **`{erc_errs}` Errors** |\n"

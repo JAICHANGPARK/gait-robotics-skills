@@ -17,7 +17,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/heavy-48v-gait-assist/fab_release/titanstride_h48_hub_8l/titanstride_h48_hub_8l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 688.5,
+      "ordering_zip_kb": 724.3,
       "ready_to_order": true
     },
     {
@@ -26,7 +26,7 @@
       "copper_oz": "3 oz outer / 2 oz inner",
       "footprints": 175,
       "unique_bom_lines": 75,
-      "cpl_rows": 167,
+      "cpl_rows": 166,
       "gerber_and_drill_files": 17,
       "unmapped_parts": [],
       "drc_errors": 0,
@@ -51,7 +51,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/heavy-48v-gait-assist/fab_release/titanstride_h48_bms_4l/titanstride_h48_bms_4l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 393.6,
+      "ordering_zip_kb": 401.9,
       "ready_to_order": true
     }
   ]

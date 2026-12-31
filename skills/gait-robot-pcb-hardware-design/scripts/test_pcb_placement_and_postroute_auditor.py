@@ -90,6 +90,44 @@ class TestPlacementAndPostRouteAuditor(unittest.TestCase):
             self.assertEqual(res["power_path_rating_table"][0]["weakest_element"], "via_array")
             self.assertEqual(res["summary"], "REVIEW")
 
+    def test_postroute_audit_kicad10_multiline_string_nets_and_via_dfm(self) -> None:
+        pcb = """(kicad_pcb (version 20260101)
+  (general (thickness 2.0))
+  (segment
+    (start 10 10)
+    (end 20 10)
+    (width 0.80)
+    (layer "F.Cu")
+    (net "V48_RAW")
+  )
+  (segment
+    (start 20 10)
+    (end 30 10)
+    (width 0.80)
+    (layer "B.Cu")
+    (net "V48_RAW")
+  )
+  (via
+    (at 20 10)
+    (size 0.4)
+    (drill 0.2)
+    (layers "F.Cu" "B.Cu")
+    (net "V48_RAW")
+  )
+)
+"""
+        with tempfile.TemporaryDirectory() as td:
+            p = pathlib.Path(td) / "k10.kicad_pcb"
+            p.write_text(pcb, encoding="utf-8")
+            res = ppa.audit_postroute(p)
+            self.assertEqual(res["total_vias"], 1)
+            self.assertAlmostEqual(res["via_dfm"]["min_drill_mm"], 0.2)
+            self.assertAlmostEqual(res["via_dfm"]["min_annular_ring_mm"], 0.1)
+            self.assertAlmostEqual(res["via_dfm"]["max_aspect_ratio"], 10.0)
+            self.assertEqual(res["via_dfm"]["count_lt_0p25_drill"], 1)
+            self.assertEqual(len(res["via_dfm"]["single_via_power_nets"]), 1)
+            self.assertEqual(res["via_dfm"]["single_via_power_nets"][0]["net"], "V48_RAW")
+
     def test_calculators_and_impedance(self) -> None:
         tw = ppa.calc_trace_width(5.0, copper_oz=1.0, temp_rise_c=10.0, outer=True)
         self.assertTrue(2.0 <= tw["width_mm"] <= 3.6, tw)

@@ -3,52 +3,52 @@
   "modules": [
     {
       "file": "ASM100_Pelvis_Backpack_Battery_Bay.step",
-      "solid_count": 25,
-      "size_kb": 4793.6,
+      "solid_count": 34,
+      "size_kb": 5467.3,
       "dims_mm": [
         515.0,
-        504.0,
-        603.0
+        492.0,
+        609.0
       ]
     },
     {
       "file": "ASM200_Drivetrain_QDD_Guards.step",
-      "solid_count": 86,
-      "size_kb": 6831.8,
+      "solid_count": 154,
+      "size_kb": 9119.6,
       "dims_mm": [
         126.0,
-        648.0,
-        947.0
+        703.0,
+        950.5
       ]
     },
     {
       "file": "ASM300_Thigh_Frame_KAFO_Orthosis.step",
-      "solid_count": 12,
-      "size_kb": 1239.0,
+      "solid_count": 22,
+      "size_kb": 1471.3,
       "dims_mm": [
         178.56,
-        728.0,
+        731.0,
         531.0
       ]
     },
     {
       "file": "ASM400_Shank_Frame_AFO_Orthosis.step",
-      "solid_count": 12,
-      "size_kb": 1143.1,
+      "solid_count": 22,
+      "size_kb": 1421.4,
       "dims_mm": [
-        144.82,
-        524.0,
+        140.85,
+        543.0,
         502.0
       ]
     },
     {
       "file": "ASM500_Ankle_Stirrup_Footplate_HeelCup.step",
       "solid_count": 6,
-      "size_kb": 1114.9,
+      "size_kb": 1232.3,
       "dims_mm": [
-        295.5,
-        680.0,
-        138.0
+        327.5,
+        424.0,
+        127.0
       ]
     }
   ],
@@ -56,14 +56,74 @@
     {
       "file": "TS_101_Pelvis_CrossBeam.step",
       "solid_count": 1,
-      "size_kb": 463.8,
+      "size_kb": 99.5,
       "dims_mm": [
         60.0,
-        440.0,
+        352.0,
         80.0
       ],
       "material": "Al7075-T6",
-      "mass_kg": 3.3826
+      "mass_kg": 2.5069
+    },
+    {
+      "file": "TS_101B_Pelvis_TelescopeWing_L.step",
+      "solid_count": 1,
+      "size_kb": 157.4,
+      "dims_mm": [
+        60.0,
+        121.0,
+        80.0
+      ],
+      "material": "Al7075-T6",
+      "mass_kg": 0.9328
+    },
+    {
+      "file": "TS_101E_Waist_BrassNut_L.step",
+      "solid_count": 1,
+      "size_kb": 29.3,
+      "dims_mm": [
+        26.0,
+        13.0,
+        28.0
+      ],
+      "material": "Brass_CuZn39Pb3",
+      "mass_kg": 0.0632
+    },
+    {
+      "file": "TS_101G_Waist_LockKnob_L.step",
+      "solid_count": 1,
+      "size_kb": 74.8,
+      "dims_mm": [
+        22.0,
+        22.0,
+        36.0
+      ],
+      "material": "Steel_12.9_Geomet",
+      "mass_kg": 0.0557
+    },
+    {
+      "file": "TS_101C_Waist_SyncLeadScrew_TR12.step",
+      "solid_count": 1,
+      "size_kb": 359.9,
+      "dims_mm": [
+        12.0,
+        332.0,
+        12.0
+      ],
+      "material": "Steel_4140",
+      "mass_kg": 0.2677
+    },
+    {
+      "file": "TS_101D_Waist_BevelGearbox.step",
+      "solid_count": 1,
+      "size_kb": 31.3,
+      "dims_mm": [
+        30.0,
+        44.0,
+        55.6
+      ],
+      "material": "Al7075-T6",
+      "mass_kg": 0.1837
     },
     {
       "file": "TS_104_SpineRail_L.step",
@@ -126,6 +186,18 @@
       "mass_kg": 10.546
     },
     {
+      "file": "TS_106B_Electronics_SubFrame_L.step",
+      "solid_count": 1,
+      "size_kb": 32.1,
+      "dims_mm": [
+        210.0,
+        14.0,
+        262.0
+      ],
+      "material": "Al7075-T6",
+      "mass_kg": 0.4518
+    },
+    {
       "file": "TS_107_Regen_Dump_Heatsink_200W.step",
       "solid_count": 1,
       "size_kb": 259.9,
@@ -152,14 +224,14 @@
     {
       "file": "TS_108_HandlePost_L.step",
       "solid_count": 1,
-      "size_kb": 15.7,
+      "size_kb": 16.7,
       "dims_mm": [
-        50.0,
+        40.0,
         35.0,
-        32.0
+        38.0
       ],
       "material": "Al7075-T6",
-      "mass_kg": 0.1416
+      "mass_kg": 0.1495
     },
     {
       "file": "TS_108B_Operator_HandleBar.step",
@@ -167,11 +239,11 @@
       "size_kb": 7.1,
       "dims_mm": [
         24.0,
-        290.0,
+        240.0,
         24.0
       ],
       "material": "Al7075-T6",
-      "mass_kg": 0.3687
+      "mass_kg": 0.3051
     },
     {
       "file": "TS_110C_LSO_QuickDock_Plate.step",
@@ -186,40 +258,40 @@
       "mass_kg": 0.4007
     },
     {
-      "file": "TS_102_HipColumn_L.step",
-      "solid_count": 1,
-      "size_kb": 240.1,
-      "dims_mm": [
-        60.0,
-        32.0,
-        155.0
-      ],
-      "material": "Al7075-T6",
-      "mass_kg": 0.6234
-    },
-    {
       "file": "TS_103_HipBridge_L.step",
       "solid_count": 1,
-      "size_kb": 137.3,
+      "size_kb": 300.5,
       "dims_mm": [
-        182.0,
-        32.0,
-        152.0
+        242.0,
+        30.0,
+        177.0
       ],
       "material": "Al7075-T6",
-      "mass_kg": 1.6985
+      "mass_kg": 2.2717
     },
     {
       "file": "TS_201_Hip_QDD_O126_L.step",
       "solid_count": 1,
-      "size_kb": 705.2,
+      "size_kb": 754.6,
       "dims_mm": [
         126.0,
         60.0,
         126.0
       ],
       "material": "Al7075+PMSM_28to1",
-      "mass_kg": 2.0801
+      "mass_kg": 0.5787
+    },
+    {
+      "file": "TS_206_Hip_HardStop_L.step",
+      "solid_count": 1,
+      "size_kb": 31.8,
+      "dims_mm": [
+        16.39,
+        20.0,
+        15.9
+      ],
+      "material": "Al7075-T6",
+      "mass_kg": 0.0091
     },
     {
       "file": "TS_201B_Hip_CRB_RB8016_L.step",
@@ -258,40 +330,88 @@
       "mass_kg": 0.2938
     },
     {
-      "file": "TS_301_ThighFrame_L.step",
+      "file": "TS_301A_Thigh_UpperSleeve_L.step",
       "solid_count": 1,
-      "size_kb": 380.6,
+      "size_kb": 194.1,
       "dims_mm": [
-        126.0,
-        36.0,
-        531.0
+        96.0,
+        28.0,
+        333.0
       ],
       "material": "Al7075-T6",
-      "mass_kg": 3.5336
+      "mass_kg": 1.4204
+    },
+    {
+      "file": "TS_301B_Thigh_LowerSlideSpar_L.step",
+      "solid_count": 1,
+      "size_kb": 180.7,
+      "dims_mm": [
+        126.0,
+        28.0,
+        343.0
+      ],
+      "material": "Al7075-T6",
+      "mass_kg": 1.5066
+    },
+    {
+      "file": "TS_301C_Thigh_ClampCollar_L.step",
+      "solid_count": 1,
+      "size_kb": 98.4,
+      "dims_mm": [
+        95.0,
+        32.3,
+        30.0
+      ],
+      "material": "Al6061-T6_Anod",
+      "mass_kg": 0.0673
+    },
+    {
+      "file": "TS_301D_Thigh_DetentPin_174PH_L.step",
+      "solid_count": 1,
+      "size_kb": 9.4,
+      "dims_mm": [
+        22.0,
+        46.5,
+        22.0
+      ],
+      "material": "Steel_17_4PH_Pin",
+      "mass_kg": 0.0481
     },
     {
       "file": "TS_302C_Thigh_ICR_DockRail_L.step",
       "solid_count": 1,
-      "size_kb": 59.9,
+      "size_kb": 52.6,
       "dims_mm": [
-        48.0,
-        79.6,
+        72.0,
+        76.94,
         120.0
       ],
       "material": "Al7075-T6",
-      "mass_kg": 1.2308
+      "mass_kg": 1.7439
     },
     {
       "file": "TS_202_Knee_QDD_O126_L.step",
       "solid_count": 1,
-      "size_kb": 705.6,
+      "size_kb": 755.0,
       "dims_mm": [
         126.0,
         54.0,
         126.0
       ],
       "material": "Al7075+PMSM_28to1",
-      "mass_kg": 1.8739
+      "mass_kg": 0.5608
+    },
+    {
+      "file": "TS_207_Knee_HardStop_L.step",
+      "solid_count": 1,
+      "size_kb": 31.8,
+      "dims_mm": [
+        15.51,
+        20.0,
+        14.09
+      ],
+      "material": "Al7075-T6",
+      "mass_kg": 0.0091
     },
     {
       "file": "TS_202B_Knee_CRB_RB8016_L.step",
@@ -330,40 +450,88 @@
       "mass_kg": 0.2938
     },
     {
-      "file": "TS_401_ShankFrame_L.step",
+      "file": "TS_401A_Shank_UpperSleeve_L.step",
       "solid_count": 1,
-      "size_kb": 380.9,
+      "size_kb": 194.2,
       "dims_mm": [
-        108.0,
-        30.0,
-        502.0
+        96.0,
+        28.0,
+        318.0
       ],
       "material": "Al7075-T6",
-      "mass_kg": 2.555
+      "mass_kg": 1.2623
+    },
+    {
+      "file": "TS_401B_Shank_LowerSlideSpar_L.step",
+      "solid_count": 1,
+      "size_kb": 180.7,
+      "dims_mm": [
+        108.0,
+        28.0,
+        326.0
+      ],
+      "material": "Al7075-T6",
+      "mass_kg": 1.1876
+    },
+    {
+      "file": "TS_401C_Shank_ClampCollar_L.step",
+      "solid_count": 1,
+      "size_kb": 98.4,
+      "dims_mm": [
+        87.0,
+        32.3,
+        30.0
+      ],
+      "material": "Al6061-T6_Anod",
+      "mass_kg": 0.0644
+    },
+    {
+      "file": "TS_401D_Shank_DetentPin_174PH_L.step",
+      "solid_count": 1,
+      "size_kb": 9.4,
+      "dims_mm": [
+        20.0,
+        46.5,
+        20.0
+      ],
+      "material": "Steel_17_4PH_Pin",
+      "mass_kg": 0.0422
     },
     {
       "file": "TS_402C_Shank_ICR_DockRail_L.step",
       "solid_count": 1,
-      "size_kb": 45.5,
+      "size_kb": 60.0,
       "dims_mm": [
-        44.0,
-        7.79,
+        64.0,
+        9.0,
         115.0
       ],
       "material": "Al7075-T6",
-      "mass_kg": 0.0658
+      "mass_kg": 0.1086
     },
     {
       "file": "TS_203_Ankle_QDD_O104_L.step",
       "solid_count": 1,
-      "size_kb": 605.7,
+      "size_kb": 705.6,
       "dims_mm": [
         104.0,
-        48.0,
+        46.0,
         104.0
       ],
       "material": "Al7075+PMSM_24to1",
-      "mass_kg": 1.1306
+      "mass_kg": 0.4625
+    },
+    {
+      "file": "TS_208_Ankle_HardStop_L.step",
+      "solid_count": 1,
+      "size_kb": 31.8,
+      "dims_mm": [
+        12.49,
+        18.0,
+        13.46
+      ],
+      "material": "Al7075-T6",
+      "mass_kg": 0.0058
     },
     {
       "file": "TS_203B_Ankle_CRB_RB6013_L.step",
@@ -380,38 +548,38 @@
     {
       "file": "TS_203_AnkleCarrier_L.step",
       "solid_count": 1,
-      "size_kb": 83.8,
+      "size_kb": 87.7,
       "dims_mm": [
         70.0,
-        10.0,
+        52.0,
         70.0
       ],
       "material": "Steel_4140",
-      "mass_kg": 0.2095
+      "mass_kg": 0.3651
     },
     {
       "file": "TS_501_AnkleStirrup_L.step",
       "solid_count": 1,
-      "size_kb": 193.3,
+      "size_kb": 194.4,
       "dims_mm": [
-        84.0,
-        22.0,
-        116.0
+        76.0,
+        16.0,
+        113.0
       ],
       "material": "Al7075-T6",
-      "mass_kg": 0.4233
+      "mass_kg": 0.2859
     },
     {
       "file": "TS_502_FootPlate_L.step",
       "solid_count": 1,
-      "size_kb": 312.6,
+      "size_kb": 367.6,
       "dims_mm": [
-        290.0,
-        262.0,
-        22.0
+        325.0,
+        142.0,
+        24.0
       ],
       "material": "Al7075-T6_LoadPlate",
-      "mass_kg": 3.6744
+      "mass_kg": 1.2572
     }
   ]
 }

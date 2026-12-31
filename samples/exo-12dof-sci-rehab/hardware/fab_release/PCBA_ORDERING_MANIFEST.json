@@ -17,7 +17,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/exo-12dof-sci-rehab/hardware/fab_release/gait_exo_pelvic_hub_8l/gait_exo_pelvic_hub_8l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 542.0,
+      "ordering_zip_kb": 579.2,
       "ready_to_order": true
     },
     {
@@ -34,7 +34,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/exo-12dof-sci-rehab/hardware/fab_release/gait_exo_bms_charger_4l/gait_exo_bms_charger_4l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 446.6,
+      "ordering_zip_kb": 450.7,
       "ready_to_order": true
     },
     {
@@ -51,7 +51,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/exo-12dof-sci-rehab/hardware/fab_release/gait_exo_joint_ring_6l/gait_exo_joint_ring_6l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 495.0,
+      "ordering_zip_kb": 515.4,
       "ready_to_order": true
     },
     {
@@ -68,7 +68,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/exo-12dof-sci-rehab/hardware/fab_release/gait_exo_foot_grf_4l/gait_exo_foot_grf_4l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 209.8,
+      "ordering_zip_kb": 217.0,
       "ready_to_order": true
     },
     {
@@ -85,7 +85,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/exo-12dof-sci-rehab/hardware/fab_release/gait_exo_crutch_ui_2l/gait_exo_crutch_ui_2l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 91.4,
+      "ordering_zip_kb": 91.7,
       "ready_to_order": true
     }
   ]

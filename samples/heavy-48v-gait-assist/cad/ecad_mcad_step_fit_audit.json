@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "robot": "TitanStride-H48 Rev 2.8",
   "tool": "skills/gait-robot-design-blender/scripts/step_hardware_fit_validator.py",
   "clean_room": true,
@@ -9,6 +9,10 @@
       -339.0
     ],
     "standoff_face_x": -371.0,
+    "standoff_boss_count": 8,
+    "standoff_od_mm": 8.0,
+    "standoff_bore_mm": 3.4,
+    "standoff_max_coaxial_error_mm": 0.0,
     "depth_total_mm": 42.0,
     "depth_above_standoffs_mm": 32.0,
     "y_range": [
@@ -22,8 +26,15 @@
     ],
     "height_mm": 252.0
   },
+  "ts201_qdd_pcb_cavity_mm": {
+    "outer_dia_mm": 116.0,
+    "inner_bore_dia_mm": 32.0,
+    "axial_length_mm": 42.0,
+    "joint_6l_radial_clearance_mm": 1.0,
+    "joint_6l_axial_clearance_mm": 11.61
+  },
   "coplanar_dual_board_layout": {
-    "note": "Side-by-side along Z inside TS_106 (front-to-back X stacking 17.3+20.5=37.8 mm exceeds 32 mm front cavity above 10 mm standoffs!).",
+    "note": "Side-by-side along Z inside 8-standoff TS_106 (front-to-back X stacking 17.3+20.5=37.8 mm exceeds 32 mm front cavity above 10 mm standoffs!).",
     "hub_world_x_range": [
       -372.69,
       -355.39
@@ -1569,7 +1580,7 @@
   "ts106_fit_validations": {
     "titanstride_h48_hub_8l": {
       "ok": true,
-      "enclosure_file": "TS_106_Rear_Hub_Electronics_Bay (from build_titanstride_h48_cad.py)",
+      "enclosure_file": "TS_106_Rear_Hub_Electronics_Bay (8-standoff, build_titanstride_h48_cad.py)",
       "board_file": "samples/heavy-48v-gait-assist/pcb_eda/step_3d/titanstride_h48_hub_8l.step",
       "board_transform": {
         "translate_mm": [
@@ -1592,7 +1603,7 @@
           {
             "idx": 0,
             "valid": true,
-            "vol_mm3": 692434.1287,
+            "vol_mm3": 693511.1924,
             "bbox": {
               "x0": -385.0,
               "y0": -124.0,
@@ -1622,7 +1633,7 @@
     },
     "titanstride_h48_bms_4l": {
       "ok": true,
-      "enclosure_file": "TS_106_Rear_Hub_Electronics_Bay (from build_titanstride_h48_cad.py)",
+      "enclosure_file": "TS_106_Rear_Hub_Electronics_Bay (8-standoff, build_titanstride_h48_cad.py)",
       "board_file": "samples/heavy-48v-gait-assist/pcb_eda/step_3d/titanstride_h48_bms_4l.step",
       "board_transform": {
         "translate_mm": [
@@ -1645,7 +1656,7 @@
           {
             "idx": 0,
             "valid": true,
-            "vol_mm3": 692434.1287,
+            "vol_mm3": 693511.1924,
             "bbox": {
               "x0": -385.0,
               "y0": -124.0,
@@ -1665,6 +1676,61 @@
       },
       "board_solid_count": 165,
       "aabb_candidate_pairs": 165,
+      "interference_vol_mm3": 0.0,
+      "clearance_tol_mm3": 0.01,
+      "interference_ok": true,
+      "collision_chunks_count": 0,
+      "collision_chunks": [],
+      "port_checks_ok": true,
+      "port_checks": []
+    }
+  },
+  "qdd_fit_validations": {
+    "titanstride_h48_joint_6l": {
+      "ok": true,
+      "enclosure_file": "TS_201_Hip_QDD_O126_L (Ø116x42mm cavity, build_titanstride_h48_cad.py)",
+      "board_file": "samples/heavy-48v-gait-assist/pcb_eda/step_3d/titanstride_h48_joint_6l.step",
+      "board_transform": {
+        "translate_mm": [
+          -60.0,
+          327.54,
+          980.0
+        ],
+        "rotate_deg": [
+          90.0,
+          0.0,
+          0.0
+        ]
+      },
+      "enclosure_hygiene": {
+        "solid_count": 1,
+        "expected_solids": 1,
+        "solid_count_ok": true,
+        "invalid_solids": 0,
+        "solids": [
+          {
+            "idx": 0,
+            "valid": true,
+            "vol_mm3": 285209.5561,
+            "bbox": {
+              "x0": -63.0,
+              "y0": 292.0,
+              "z0": 857.0,
+              "x1": 63.0,
+              "y1": 354.0,
+              "z1": 983.0,
+              "dx": 126.0,
+              "dy": 62.0,
+              "dz": 126.0,
+              "cx": 0.0,
+              "cy": 323.0,
+              "cz": 920.0
+            }
+          }
+        ]
+      },
+      "board_solid_count": 164,
+      "aabb_candidate_pairs": 164,
       "interference_vol_mm3": 0.0,
       "clearance_tol_mm3": 0.01,
       "interference_ok": true,

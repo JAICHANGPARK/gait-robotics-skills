@@ -214,7 +214,8 @@ class TestShiftLeftContractGate(unittest.TestCase):
             aud.parent.mkdir(parents=True)
             aud.write_text(
                 '[{"board": "b_bad", "gerber_netcheck": {"ok": true, "shorts_count": 0, "opens_count": 0, "undrilled_count": 0, "no_copper_count": 0}, '
-                '"zip_netcheck_ok": false, "silk_audit": {"top": {"silk_outside_outline_mm2": 3.1}, "bottom": {"silk_outside_outline_mm2": 0.0}}}]',
+                '"zip_netcheck_ok": false, "silk_audit": {"top": {"silk_outside_outline_mm2": 3.1}, "bottom": {"silk_outside_outline_mm2": 0.0}}, '
+                '"postroute": {"total_vias": 0, "via_dfm": {"single_via_power_nets": [{"net": "V48_RAW", "via_count": 1}]}}}]',
                 encoding="utf-8",
             )
             man = root / "samples/heavy-48v-gait-assist/fab_release/PCBA_ORDERING_MANIFEST.json"
@@ -240,6 +241,9 @@ class TestShiftLeftContractGate(unittest.TestCase):
             self.assertIn("unmapped_parts", joined)
             self.assertIn("interference_vol_mm3=12.5", joined)
             self.assertIn("solid_count=2", joined)
+            self.assertIn("postroute.total_vias=0", joined)
+            self.assertIn("single_via_power_nets", joined)
+            self.assertIn("titanstride_h48_joint_6l", joined)
 
 
 if __name__ == "__main__":

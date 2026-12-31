@@ -17,7 +17,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/gaitlite-w1-daily-wearable/fab_release/gaitlite_4l_mainboard/gaitlite_4l_mainboard_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 690.5,
+      "ordering_zip_kb": 699.7,
       "ready_to_order": true
     },
     {
@@ -34,7 +34,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/gaitlite-w1-daily-wearable/fab_release/gaitlite_bms_6s_4l/gaitlite_bms_6s_4l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 160.8,
+      "ordering_zip_kb": 162.9,
       "ready_to_order": true
     }
   ]

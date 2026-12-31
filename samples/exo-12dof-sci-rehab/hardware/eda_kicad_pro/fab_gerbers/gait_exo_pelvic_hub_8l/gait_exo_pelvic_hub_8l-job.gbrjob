@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.9"
     },
-    "CreationDate": "2026-12-30T12:56:05+09:00"
+    "CreationDate": "2026-12-31T18:17:37+09:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -83,16 +83,6 @@
       "FilePolarity": "Positive"
     },
     {
-      "Path": "gait_exo_pelvic_hub_8l-F_Adhesive.gta",
-      "FileFunction": "Glue,Top",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "gait_exo_pelvic_hub_8l-B_Adhesive.gba",
-      "FileFunction": "Glue,Bot",
-      "FilePolarity": "Positive"
-    },
-    {
       "Path": "gait_exo_pelvic_hub_8l-F_Paste.gtp",
       "FileFunction": "SolderPaste,Top",
       "FilePolarity": "Positive"
@@ -123,26 +113,6 @@
       "FilePolarity": "Negative"
     },
     {
-      "Path": "gait_exo_pelvic_hub_8l-User_Drawings.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "gait_exo_pelvic_hub_8l-User_Comments.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "gait_exo_pelvic_hub_8l-User_Eco1.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "gait_exo_pelvic_hub_8l-User_Eco2.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
       "Path": "gait_exo_pelvic_hub_8l-Edge_Cuts.gm1",
       "FileFunction": "Profile",
       "FilePolarity": "Positive"
@@ -155,26 +125,6 @@
     {
       "Path": "gait_exo_pelvic_hub_8l-B_Fab.gbr",
       "FileFunction": "AssemblyDrawing,Bot",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "gait_exo_pelvic_hub_8l-User_1.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "gait_exo_pelvic_hub_8l-User_2.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "gait_exo_pelvic_hub_8l-User_3.gbr",
-      "FileFunction": "Other,User",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "gait_exo_pelvic_hub_8l-User_4.gbr",
-      "FileFunction": "Other,User",
       "FilePolarity": "Positive"
     }
   ],

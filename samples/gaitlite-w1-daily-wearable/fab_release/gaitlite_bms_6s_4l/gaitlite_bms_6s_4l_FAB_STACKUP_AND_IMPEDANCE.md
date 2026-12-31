@@ -9,7 +9,7 @@
 | Solder Mask / Silk | Matte Black / White (IPC-SM-840 Class H) |
 | Impedance Control | 6S1P Molicel P45B (97.2 Wh <100Wh UN38.3); BQ76942 + BQ34Z100-R2 Kelvin shunt (±10%) |
 | Min Track / Space | 0.10 mm / 0.10 mm (Power 0.35–0.55 mm) |
-| Min Drill / Via | 0.15 mm (0.35 mm pad) · **IPC-4761 Type VII** both-sides tented / VIPPO (resin-plugged & capped) on stitching & QFN/LGA EP vias |
+| Min Drill / Via | 0.20 mm tight QFN fanout / 0.25–0.35 mm power (AR ≥ 0.10 mm; ≤ 8:1–10:1) · **IPC-4761 Type VII VIPPO** (epoxy resin-plugged & copper-capped) MANDATORY on stitching, QFN/LGA EP & SMD power/shunt/fuse via-in-pad |
 | Total Footprints / BOM Lines | **56 FPs / 27 unique BOM lines** (Unmapped: `0`) |
 | KiCad 10 Official DRC | **`0` Errors · `0` Unconnected** |
 | KiCad 10 Official ERC | **`0` Errors** |

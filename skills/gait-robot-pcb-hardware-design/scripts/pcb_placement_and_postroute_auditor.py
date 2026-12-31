@@ -36,7 +36,8 @@ def _iter_top_blocks(text: str, prefix: str) -> List[str]:
     depth = 0
     in_str = False
     i = 0
-    token = f"({prefix} "
+    token = f"({prefix}"
+    tlen = len(token)
     while i < n:
         ch = text[i]
         if in_str:
@@ -49,7 +50,7 @@ def _iter_top_blocks(text: str, prefix: str) -> List[str]:
             if ch == '"':
                 in_str = True
             elif ch == "(":
-                if depth == 1 and text.startswith(token, i):
+                if depth == 1 and text.startswith(token, i) and (i + tlen < n and text[i + tlen] in " \t\r\n"):
                     start = i
                     bd = 1
                     j = i + 1
@@ -482,28 +483,101 @@ _NOISY_NET_RE = re.compile(r"(^SW$|SW_|BOOT|PHASE|MOT_[UVW]|PWM_OUT|LX\b)", re.I
 _SENSITIVE_NET_RE = re.compile(r"(^FB$|_FB\b|XTAL|HSE_|LSE_|ADC|SHUNT|CS_|ISENSE|VREF|AGND)", re.I)
 
 
-def audit_postroute(pcb_path: Path, copper_oz: float = 1.0) -> Dict[str, Any]:
+def audit_postroute(pcb_path: Path, copper_oz: float = 1.0, board_thickness_mm: Optional[float] = None) -> Dict[str, Any]:
     text = pcb_path.read_text(encoding="utf-8", errors="ignore")
     net_names: Dict[int, str] = {}
     for m in re.finditer(r'\(net\s+(\d+)\s+"([^"]*)"\)', text):
         net_names[int(m.group(1))] = m.group(2)
 
+    if board_thickness_mm is None:
+        tm = re.search(r"\(general\s+[^)]*\(thickness\s+([+-]?[\d.]+)\)", text, re.DOTALL)
+        if tm:
+            board_thickness_mm = float(tm.group(1))
+        else:
+            board_thickness_mm = 2.0 if "titanstride" in pcb_path.stem.lower() else 1.6
+
+    def _extract_net_name(block: str) -> str:
+        ms = re.search(r'\(net\s+"([^"]*)"\)', block)
+        if ms:
+            return ms.group(1)
+        mi = re.search(r"\(net\s+(\d+)\)", block)
+        if mi:
+            return net_names.get(int(mi.group(1)), "")
+        return ""
+
     segs_by_net: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
-    for m in re.finditer(r"\(segment\s+\(start\s+([+-]?[\d.]+)\s+([+-]?[\d.]+)\)\s+\(end\s+([+-]?[\d.]+)\s+([+-]?[\d.]+)\)\s+\(width\s+([\d.]+)\)\s+\(layer\s+\"([^\"]+)\"\)\s+\(net\s+(\d+)\)", text):
-        nm = net_names.get(int(m.group(7)), "")
+    net_layers: Dict[str, set[str]] = defaultdict(set)
+    for blk in _iter_top_blocks(text, "segment"):
+        ms = re.search(r"\(start\s+([+-]?[\d.]+)\s+([+-]?[\d.]+)\)", blk)
+        me = re.search(r"\(end\s+([+-]?[\d.]+)\s+([+-]?[\d.]+)\)", blk)
+        mw = re.search(r"\(width\s+([\d.]+)\)", blk)
+        ml = re.search(r'\(layer\s+"([^"]+)"\)', blk)
+        if not (ms and me and mw and ml):
+            continue
+        nm = _extract_net_name(blk)
+        lyr = ml.group(1)
         segs_by_net[nm].append({
-            "x1": float(m.group(1)), "y1": float(m.group(2)),
-            "x2": float(m.group(3)), "y2": float(m.group(4)),
-            "w": float(m.group(5)), "layer": m.group(6),
+            "x1": float(ms.group(1)), "y1": float(ms.group(2)),
+            "x2": float(me.group(1)), "y2": float(me.group(2)),
+            "w": float(mw.group(1)), "layer": lyr,
         })
+        if nm:
+            net_layers[nm].add(lyr)
 
     vias: List[Dict[str, Any]] = []
     vias_by_net: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
-    for m in re.finditer(r"\(via\s+(?:\w+\s+)?\(at\s+([+-]?[\d.]+)\s+([+-]?[\d.]+)\)\s+\(size\s+([\d.]+)\)\s+\(drill\s+([\d.]+)\)[^)]*\(layers[^)]*\)(?:[^()]*|\([^()]*\))*\(net\s+(\d+)\)", text):
-        nm = net_names.get(int(m.group(5)), "")
-        v = {"x": float(m.group(1)), "y": float(m.group(2)), "size": float(m.group(3)), "drill": float(m.group(4)), "net": nm}
+    via_hist: Counter[str] = Counter()
+    min_drill = float("inf")
+    min_pad = float("inf")
+    min_ar = float("inf")
+    lt_0p25 = 0
+    ar_lt_0p125 = 0
+    for blk in _iter_top_blocks(text, "via"):
+        ma = re.search(r"\(at\s+([+-]?[\d.]+)\s+([+-]?[\d.]+)\)", blk)
+        msz = re.search(r"\(size\s+([\d.]+)\)", blk)
+        mdr = re.search(r"\(drill\s+([\d.]+)\)", blk)
+        if not (ma and msz and mdr):
+            continue
+        pad_mm = float(msz.group(1))
+        drill_mm = float(mdr.group(1))
+        ar_mm = 0.5 * (pad_mm - drill_mm)
+        nm = _extract_net_name(blk)
+        v = {"x": float(ma.group(1)), "y": float(ma.group(2)), "size": pad_mm, "drill": drill_mm, "net": nm}
         vias.append(v)
         vias_by_net[nm].append(v)
+        via_hist[f"{pad_mm:.2f}/{drill_mm:.2f}"] += 1
+        min_drill = min(min_drill, drill_mm)
+        min_pad = min(min_pad, pad_mm)
+        min_ar = min(min_ar, ar_mm)
+        if drill_mm < 0.249:
+            lt_0p25 += 1
+        if ar_mm < 0.124:
+            ar_lt_0p125 += 1
+
+    # Detect multi-layer high-current power nets with < 4 parallel vias (excluding ADC/SNS/DIV sense lines)
+    _SENSE_EXCL = re.compile(r"(ADC|SNS|SENSE|DIV|MEAS|TEMP|NTC|FB|REF|MON)", re.IGNORECASE)
+    _PWR_MULTI_RE = re.compile(r"(48V|V48|VBAT|PACK_FUSED|CELL_48|PH_[ABC]|SHUNT_P|FET_MID|V58|V24|21V6)", re.IGNORECASE)
+    low_via_power_nets: List[Dict[str, Any]] = []
+    for nm, lyrs in sorted(net_layers.items()):
+        if len(lyrs) < 2:
+            continue
+        if _PWR_MULTI_RE.search(nm) and not _SENSE_EXCL.search(nm):
+            vc = len(vias_by_net.get(nm, []))
+            if vc < 4:
+                low_via_power_nets.append({"net": nm, "via_count": vc, "layers": sorted(lyrs)})
+
+    via_dfm = {
+        "board_thickness_mm": round(board_thickness_mm, 3),
+        "total_vias": len(vias),
+        "min_drill_mm": round(min_drill, 3) if vias else None,
+        "min_pad_mm": round(min_pad, 3) if vias else None,
+        "min_annular_ring_mm": round(min_ar, 4) if vias else None,
+        "max_aspect_ratio": round(board_thickness_mm / min_drill, 2) if (vias and min_drill > 0) else None,
+        "count_lt_0p25_drill": lt_0p25,
+        "count_ar_lt_0p125": ar_lt_0p125,
+        "via_size_histogram": dict(sorted(via_hist.items())),
+        "single_via_power_nets": low_via_power_nets,
+    }
 
     # 1. Power-Path Weakest-Element Rating Table + power-at-signal-width check
     narrow_power_findings = []
@@ -586,6 +660,7 @@ def audit_postroute(pcb_path: Path, copper_oz: float = 1.0) -> Dict[str, Any]:
         "board": pcb_path.stem,
         "total_nets": len(segs_by_net),
         "total_vias": len(vias),
+        "via_dfm": via_dfm,
         "narrow_power_nets_count": len(narrow_power_findings),
         "narrow_power_nets": narrow_power_findings[:15],
         "via_fence_cluster_vias": fence_clusters,
@@ -593,7 +668,7 @@ def audit_postroute(pcb_path: Path, copper_oz: float = 1.0) -> Dict[str, Any]:
         "noisy_sensitive_hits": noisy_hits[:10],
         "sig_vias_near_connectors": vias_under_conn,
         "power_path_rating_table": power_path_table[:20],
-        "summary": "OK" if (not noisy_hits and len(narrow_power_findings) == 0) else "REVIEW",
+        "summary": "OK" if (not noisy_hits and len(narrow_power_findings) == 0 and not low_via_power_nets) else "REVIEW",
     }
 
 
