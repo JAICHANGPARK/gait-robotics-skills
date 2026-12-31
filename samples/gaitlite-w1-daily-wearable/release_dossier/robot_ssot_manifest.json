@@ -1,7 +1,7 @@
 {
   "robot": "GaitLite-W1",
   "revision": "Rev 6.5",
-  "artifact_count": 509,
+  "artifact_count": 508,
   "artifacts_sha256": {
     "samples/gaitlite-w1-daily-wearable/GAITLITE_W1_DESIGN_SPEC.ko.md": "9dc13ad311ce1827efa1181cfce3aee9b6bb695ae1df43de8855cf8dfd104e9a",
     "samples/gaitlite-w1-daily-wearable/cad/MOLD_AND_3DP_MANUFACTURING_GUIDE.ko.md": "1f76fa1d61e15c98093d77413254ea498cf050938715629d1d2f1ffaf4fad1ab",
@@ -13,7 +13,6 @@
     "samples/gaitlite-w1-daily-wearable/cad/assembly_guide/assembly_plan.json": "5404426b7803cec148f9c3b1da9e244283f24d7740ef4647a446e473ba2418fb",
     "samples/gaitlite-w1-daily-wearable/cad/build_mold_and_3dp_pack.py": "73cee7dc29cf52d1cd249d782ebbc822cf6a2b7b42172b302f54fca20be1c854",
     "samples/gaitlite-w1-daily-wearable/cad/dfm_audit_report.json": "14e531f8735c78655b83ce1fa755a1ce0083e958c35593d3ba4d0d2e152d0082",
-    "samples/gaitlite-w1-daily-wearable/cad/drawings/EXO_QDD_201.svg": "3ad6a7c533da0efe35be56e4d5b55d56c7ce2faee06470581ca661e6358f58af",
     "samples/gaitlite-w1-daily-wearable/cad/drawings/GW1_FAB01_Spine_Wings_QDD_Parts.png": "59d965e9c49d48329431428978d2d3e2d5a0c936d5c5006cdb629d941824dd2d",
     "samples/gaitlite-w1-daily-wearable/cad/drawings/GW1_FAB01_Spine_Wings_QDD_Parts.svg": "12076afe4e7a746ba25541cb1d0a42ab60baeceb3bdc51601dda6ad1185be538",
     "samples/gaitlite-w1-daily-wearable/cad/drawings/GW1_FAB02_Leg_Arm_Mold_Parts.png": "2e786ca7de897b9f78643eb7a4334ab670a9f71bbab2676c5246e03021f989e4",

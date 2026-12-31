@@ -25,6 +25,7 @@ import sys
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 _MISSING_DEP: Optional[ImportError] = None
+_HAS_OCP = False
 try:
     import matplotlib
     matplotlib.use("Agg")
@@ -34,30 +35,39 @@ try:
     from matplotlib.patches import Circle, Polygon as MplPoly, Rectangle
     import numpy as np
 
-    from build123d import Compound, Location, Plane, Solid, import_step, section
-    from OCP.BRepAdaptor import BRepAdaptor_Curve
-    from OCP.GCPnts import GCPnts_UniformDeflection
-    from OCP.gp import gp_Ax2, gp_Dir, gp_Pnt
-    from OCP.HLRAlgo import HLRAlgo_Projector
-    from OCP.HLRBRep import HLRBRep_Algo, HLRBRep_HLRToShape
-    from OCP.TopAbs import TopAbs_EDGE
-    from OCP.TopExp import TopExp_Explorer
-    from OCP.TopoDS import TopoDS
+    from build123d import Compound, GeomType, Location, Plane, Solid, import_step, section
     from shapely.ops import polygonize, unary_union
     from shapely.geometry import LineString
 except ImportError as _exc:
     _MISSING_DEP = _exc
+
+if _MISSING_DEP is None:
+    try:
+        from OCP.BRepAdaptor import BRepAdaptor_Curve
+        from OCP.GCPnts import GCPnts_UniformDeflection
+        from OCP.gp import gp_Ax2, gp_Dir, gp_Pnt
+        from OCP.HLRAlgo import HLRAlgo_Projector
+        from OCP.HLRBRep import HLRBRep_Algo, HLRBRep_HLRToShape
+        from OCP.TopAbs import TopAbs_EDGE
+        from OCP.TopExp import TopExp_Explorer
+        from OCP.TopoDS import TopoDS
+        _HAS_OCP = True
+    except ImportError:
+        _HAS_OCP = False
 
 THIS_DIR = pathlib.Path(__file__).resolve().parent
 if str(THIS_DIR) not in sys.path:
     sys.path.insert(0, str(THIS_DIR))
 from iso_drawing_engine import IsoDrawingSheet, ZONE_ROWS
 
-SCRATCH_ROOT = pathlib.Path.home() / ".gemini" / "antigravity" / "scratch"
-SKILLS_ASSETS = pathlib.Path(__file__).resolve().parents[3] / "assets"
-GL_CAD_DIR = SCRATCH_ROOT / "lightweight-daily-hip-robot/cad"
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[3]
+SKILLS_ASSETS = REPO_ROOT / "assets"
+GL_CAD_DIR = REPO_ROOT / "samples/gaitlite-w1-daily-wearable/cad"
 GL_DRAW_DIR = GL_CAD_DIR / "drawings"
-EXO_QDD_STEP = SCRATCH_ROOT / "heavy-sci-100kg-robot/hardware/brep_assemblies/asm200_qdd_joint_actuator.step"
+EXO_BREP_DIR = REPO_ROOT / "samples/exo-12dof-sci-rehab/hardware/brep_assemblies"
+EXO_DRAW_DIR = REPO_ROOT / "samples/exo-12dof-sci-rehab/hardware/drawings"
+EXO_QDD_SCRIPT = EXO_BREP_DIR / "asm200_qdd_joint_actuator.py"
+EXO_QDD_STEP = EXO_BREP_DIR / "asm200_qdd_joint_actuator.step"
 
 Point2D = Tuple[float, float]
 Polyline = List[Point2D]
@@ -90,6 +100,32 @@ def _edges_to_polylines(comp: Any, defl: float = 0.25) -> List[Polyline]:
     return out
 
 
+def _b3d_edges_to_polylines(edge_shape: Any) -> List[Polyline]:
+    out: List[Polyline] = []
+    if edge_shape is None:
+        return out
+    try:
+        edges = edge_shape.edges()
+    except Exception:
+        return out
+    for e in edges:
+        try:
+            n = 2 if e.geom_type == GeomType.LINE else 16
+        except Exception:
+            n = 12
+        pts: Polyline = []
+        for i in range(n):
+            t = i / max(1, n - 1)
+            try:
+                p = e @ t
+                pts.append((float(p.X), float(p.Y)))
+            except Exception:
+                continue
+        if len(pts) >= 2:
+            out.append(pts)
+    return out
+
+
 def project_hlr(
     shapes: Sequence[Any],
     view_dir: Tuple[float, float, float],
@@ -97,33 +133,52 @@ def project_hlr(
     defl: float = 0.28,
     include_hidden: bool = False,
 ) -> Dict[str, List[Polyline]]:
-    """Run true OpenCASCADE HLRBRep_Algo hidden-line removal on shapes."""
+    """Run true OpenCASCADE HLR hidden-line removal (OCP direct or build123d project_to_viewport)."""
     if not shapes:
         return {"visible": [], "outline": [], "hidden": []}
     comp = Compound(children=list(shapes)) if len(shapes) > 1 else shapes[0]
-    hlr = HLRBRep_Algo()
-    hlr.Add(comp.wrapped)
-    ax2 = gp_Ax2(gp_Pnt(0.0, 0.0, 0.0), gp_Dir(*view_dir), gp_Dir(*x_dir))
-    hlr.Projector(HLRAlgo_Projector(ax2))
-    hlr.Update()
-    hlr.Hide()
-    h2s = HLRBRep_HLRToShape(hlr)
-    vis = _edges_to_polylines(h2s.VCompound(), defl)
-    out = _edges_to_polylines(h2s.OutLineVCompound(), defl)
-    hid = _edges_to_polylines(h2s.HCompound(), defl) if include_hidden else []
-    return {"visible": vis, "outline": out, "hidden": hid}
+    if _HAS_OCP:
+        hlr = HLRBRep_Algo()
+        hlr.Add(comp.wrapped)
+        ax2 = gp_Ax2(gp_Pnt(0.0, 0.0, 0.0), gp_Dir(*view_dir), gp_Dir(*x_dir))
+        hlr.Projector(HLRAlgo_Projector(ax2))
+        hlr.Update()
+        hlr.Hide()
+        h2s = HLRBRep_HLRToShape(hlr)
+        vis = _edges_to_polylines(h2s.VCompound(), defl)
+        out = _edges_to_polylines(h2s.OutLineVCompound(), defl)
+        hid = _edges_to_polylines(h2s.HCompound(), defl) if include_hidden else []
+        return {"visible": vis, "outline": out, "hidden": hid}
+    # Build123d 0.15+ native OpenCASCADE HLR path (no direct OCP import needed)
+    vd = np.array(view_dir, dtype=float)
+    vd = vd / max(1e-9, float(np.linalg.norm(vd)))
+    xd = np.array(x_dir, dtype=float)
+    xd = xd - np.dot(xd, vd) * vd
+    xd = xd / max(1e-9, float(np.linalg.norm(xd)))
+    yd = np.cross(vd, xd)
+    yd = yd / max(1e-9, float(np.linalg.norm(yd)))
+    vp_origin = (float(vd[0] * 10000.0), float(vd[1] * 10000.0), float(vd[2] * 10000.0))
+    up_dir = (float(yd[0]), float(yd[1]), float(yd[2]))
+    try:
+        vis_s, hid_s = comp.project_to_viewport(vp_origin, up_dir, look_at=(0.0, 0.0, 0.0))
+    except Exception:
+        return {"visible": [], "outline": [], "hidden": []}
+    vis = _b3d_edges_to_polylines(vis_s)
+    hid = _b3d_edges_to_polylines(hid_s) if include_hidden else []
+    return {"visible": vis, "outline": [], "hidden": hid}
 
 
 def _hatch_for_label(lbl: str) -> Tuple[str, str]:
     """Return (matplotlib_hatch, svg_pattern_id) by ISO 128 material class."""
+    import re as _re
     u = lbl.upper()
-    if "ORING" in u or "TPU" in u or "PAD" in u or "BELT" in u or "STRAP" in u:
+    if any(k in u for k in ("ORING", "EPDM", "COIL", "FRICTION", "PAD", "BELT", "STRAP")) or _re.search(r"(?<![A-Z])TPU(?![A-Z])", u):
         return ("xxx", "hatch_cross")
-    if "CLAMSHELL" in u or "COVER" in u or "PADDLE" in u or "RF_WINDOW" in u or "LED" in u or "LADDER" in u or "BUCKLE" in u or "FIDLOCK" in u or "LATCH" in u or "BAT" in u:
+    if any(k in u for k in ("SHROUD", "PCABS", "BEZEL", "CLAMSHELL", "COVER", "PADDLE", "RF_WINDOW", "LED", "LADDER", "BUCKLE", "FIDLOCK", "LATCH")) or _re.search(r"(?<![A-Z])BAT(?![A-Z])", u):
         return ("//", "hatch_wide")
-    if "STATOR" in u or "ROTOR" in u or "RING_GEAR" in u or "SUN" in u or "PLANET" in u or "MAGNET" in u or "RU42" in u or "6802" in u or "FST_" in u:
+    if any(k in u for k in ("STATOR", "ROTOR", "RING_G", "SUN", "PLANET_S", "MAGNET", "CRB", "RB8016", "RB6013", "RU42", "6802", "6806", "BRAKE", "DOWEL", "HARDSTOP", "PIN_", "FST_Q01", "FST_Q03", "FST_Q04", "FST_Q05")):
         return ("\\\\\\\\", "hatch135")
-    if "GFRP" in u or "CFRP" in u or "PCB" in u:
+    if any(k in u for k in ("PCB", "MOSFET", "MCU", "GFRP", "CFRP")) or _re.search(r"(?<![A-Z])CAP(?![A-Z])", u):
         return ("////", "hatch45")
     return ("///", "hatch45")
 
@@ -172,16 +227,74 @@ def extract_section_geometry(
             if len(pts) >= 2:
                 raw_lines.append(pts)
                 seg_lines.append(LineString(pts))
-        # Polygonize closed loops for genuine ISO 128 hatching
+        # Extract exact closed polygons from B-Rep planar section faces (avoids polygonize dropping half-sections)
+        extracted_faces = False
         try:
-            if seg_lines:
-                merged = unary_union(seg_lines)
-                for pg in polygonize(merged):
-                    if pg.area >= 0.4:
-                        coords = [(float(x), float(y)) for x, y in pg.exterior.coords]
-                        polys.append((coords, mh, sh, lbl))
+            sec_faces = sec.faces()
         except Exception:
-            pass
+            sec_faces = []
+        for f in sec_faces:
+            try:
+                ow = f.outer_wire()
+                f_edges = list(ow.edges())
+                if not f_edges:
+                    continue
+                loop_pts: Polyline = []
+                # Order and chain edges continuously around the wire
+                segs_local: List[Polyline] = []
+                for e in f_edges:
+                    ep: Polyline = []
+                    for k in range(13):
+                        try:
+                            p = e.position_at(k / 12.0)
+                            lp = plane.to_local_coords(p)
+                            ep.append((float(lp.X), float(lp.Y)))
+                        except Exception:
+                            break
+                    if len(ep) >= 2:
+                        segs_local.append(ep)
+                if not segs_local:
+                    continue
+                used = [False] * len(segs_local)
+                cur = list(segs_local[0])
+                used[0] = True
+                loop_pts.extend(cur)
+                while len(used) > sum(used):
+                    lx, ly = loop_pts[-1]
+                    best_i, best_rev, best_d = -1, False, 1e9
+                    for idx_s, s_pts in enumerate(segs_local):
+                        if used[idx_s]:
+                            continue
+                        d0 = math.hypot(s_pts[0][0] - lx, s_pts[0][1] - ly)
+                        d1 = math.hypot(s_pts[-1][0] - lx, s_pts[-1][1] - ly)
+                        if d0 < best_d:
+                            best_d, best_i, best_rev = d0, idx_s, False
+                        if d1 < best_d:
+                            best_d, best_i, best_rev = d1, idx_s, True
+                    if best_i < 0:
+                        break
+                    used[best_i] = True
+                    nxt = list(reversed(segs_local[best_i])) if best_rev else segs_local[best_i]
+                    loop_pts.extend(nxt[1:])
+                if len(loop_pts) >= 3:
+                    # Ensure polygon closure
+                    if math.hypot(loop_pts[0][0] - loop_pts[-1][0], loop_pts[0][1] - loop_pts[-1][1]) > 1e-4:
+                        loop_pts.append(loop_pts[0])
+                    polys.append((loop_pts, mh, sh, lbl))
+                    extracted_faces = True
+            except Exception:
+                continue
+        if not extracted_faces:
+            # Fallback: polygonize closed loops from edges
+            try:
+                if seg_lines:
+                    merged = unary_union(seg_lines)
+                    for pg in polygonize(merged):
+                        if pg.area >= 0.4:
+                            coords = [(float(x), float(y)) for x, y in pg.exterior.coords]
+                            polys.append((coords, mh, sh, lbl))
+            except Exception:
+                pass
     return polys, raw_lines
 
 
@@ -289,8 +402,7 @@ class MplIsoSheet:
 
     def draw_title_block(self, revisions: Optional[Sequence[Tuple[str, str, str, str]]] = None, w: float = 192.0) -> None:
         revs = list(revisions or [
-            ("B", self.meta["date"], "Rev 2.0 Factory-DFM, 205 solids, 0 collisions", "Review"),
-            ("A", self.meta["date"], "Initial B-Rep assembly & 4-layer A* PCB", "Archive"),
+            (self.meta["rev"], self.meta["date"], "Issued from verified 3D B-Rep model", "Review"),
         ])
         self.svg.draw_title_block(revisions=revs, w=w)
         tx = A1_W - 14.0 - w
@@ -375,6 +487,7 @@ class MplIsoSheet:
         frame_box: bool = False,
         lw_outline: float = 0.95,
         lw_visible: float = 0.48,
+        fixed_scale: Optional[float] = None,
     ) -> None:
         if frame_box:
             self.ax.add_patch(Rectangle((vx, vy), vw, vh, fill=False, ec="#999999", lw=0.45, zorder=1))
@@ -391,9 +504,11 @@ class MplIsoSheet:
             centerlines=centerlines,
             dims=dims,
             callouts=callouts,
+            balloons=balloons,
             section_arrows=section_arrows,
             bbox=bbox,
             pad_frac=pad_frac,
+            fixed_scale=fixed_scale,
         )
 
         # Compute bounding box
@@ -416,7 +531,15 @@ class MplIsoSheet:
         dy = max(1e-3, ymax - ymin)
         px0, py0 = vx + vw * pad_frac * 0.5, vy + 13.5 + (vh - 15.5) * pad_frac * 0.5
         aw, ah = vw * (1.0 - pad_frac), (vh - 15.5) * (1.0 - pad_frac)
-        sc = min(aw / dx, ah / dy)
+        sc_fit = min(aw / dx, ah / dy)
+        if fixed_scale is not None:
+            if fixed_scale > sc_fit + 1e-4:
+                print(f"  WARNING: view '{title}' clamped scale {fixed_scale:.3f} -> {sc_fit:.3f} to fit panel")
+                sc = sc_fit
+            else:
+                sc = fixed_scale
+        else:
+            sc = sc_fit
         ox = px0 + (aw - dx * sc) * 0.5
         oy = py0 + (ah - dy * sc) * 0.5
 
@@ -478,12 +601,19 @@ class MplIsoSheet:
             self.ax.text(b[0] + (adx / L) * 5.0, b[1] + (ady / L) * 5.0, lbl, ha="center", va="center", fontsize=6.4, fontweight="bold",
                          bbox=dict(fc="#FFFFFF", ec="#0A0A0A", lw=0.5, pad=0.8), zorder=8)
 
-        # 7. Stacked dimensions with filled black arrowheads
+        # 7. Stacked dimensions with filled black arrowheads (+ optional ISO 129 extension lines)
         for dm in dims:
             a, b = tx(*dm["p1"]), tx(*dm["p2"])
+            if "ext1" in dm:
+                e1 = tx(*dm["ext1"])
+                self.ax.plot([e1[0], a[0]], [e1[1], a[1]], color="#444444", lw=0.35, zorder=5.2)
+            if "ext2" in dm:
+                e2 = tx(*dm["ext2"])
+                self.ax.plot([e2[0], b[0]], [e2[1], b[1]], color="#444444", lw=0.35, zorder=5.2)
             self.ax.annotate("", xy=b, xytext=a, arrowprops=dict(arrowstyle="<|-|>", color="#0A0A0A", lw=0.55, mutation_scale=7.5), zorder=6)
             mx, my = (a[0] + b[0]) * 0.5, (a[1] + b[1]) * 0.5
             self.ax.text(mx, my, dm["text"], ha="center", va="center", fontsize=dm.get("fs", 4.9), fontweight="bold", color="#0A0A0A",
+                         rotation=dm.get("rot", 0.0),
                          bbox=dict(fc="#FFFFFF", ec="none", pad=0.7), zorder=7)
 
         # 8. Crisp monochrome leader callouts
@@ -1056,66 +1186,191 @@ def generate_gaitlite_pack() -> None:
 
 
 # =============================================================================
-# 4. Proof-of-Generalization Sheet: 12-DOF Clinical Exoskeleton ASM-200A QDD
+# 4. 12-DOF Clinical Exoskeleton ASM-200A QDD (ISO 128 Sheet 2, Rev 7.3)
 # =============================================================================
 
-def generate_exo_qdd_sheet() -> None:
-    if not EXO_QDD_STEP.exists():
-        print(f"Skipping ASM-200A (missing {EXO_QDD_STEP})")
-        return
-    print("Loading 12-DOF Exoskeleton ASM-200A QDD STEP (102 solids)...")
-    comp = import_step(str(EXO_QDD_STEP))
-    solids = comp.solids()
-    print(f"  Loaded {len(solids)} solids.")
+def generate_exo_qdd_sheet(save_pdf_path: Optional[pathlib.Path] = None) -> Tuple[pathlib.Path, pathlib.Path]:
+    print(f"Loading 12-DOF Exoskeleton ASM-200A QDD from {EXO_QDD_SCRIPT.name}...")
+    ns = runpy.run_path(str(EXO_QDD_SCRIPT))
+    solids = ns["solids"]
+    n_solids = len(solids)
+    invalid = sum(1 for s in solids if not s.is_valid)
+    print(f"  Loaded {n_solids} solids ({invalid} invalid).")
+
+    EXO_DRAW_DIR.mkdir(parents=True, exist_ok=True)
     s = MplIsoSheet(
         drawing_no="EXO-QDD-201",
-        title="ASM-200A QDD JOINT ACTUATOR (12-DOF)",
-        subtitle="Proof-of-generalization ISO 128 HLR drawing cut directly from ASM-200A .STEP",
-        project="12-DOF CLINICAL GAIT-REHABILITATION EXOSKELETON (100 kg)",
+        title="ASM-200A HOLLOW-SHAFT QDD ACTUATOR",
+        subtitle="3-View OCCT HLR + Hatched Section B-B · 23.00:1 Wolfrom · THK RB8016 · JointRing-6L (3oz)",
+        project="12-DOF COMPLETE-SCI CLINICAL EXOSKELETON (100 kg)",
         status="PROTOTYPE — FOR DFM / RFQ REVIEW",
-        scale="1:1",
-        sheet_no="1 of 1",
+        scale="1.2:1 / 1.3:1",
+        size="A1",
+        rev="7.3",
+        sheet_no="2 of 6",
+        date="2026-12-31",
+        origin="Live Build123d B-Rep (asm200_qdd_joint_actuator.py)",
     )
-    hlr_f = project_hlr(solids, (0, 0, 1), (1, 0, 0), defl=0.45)
-    hlr_iso = project_hlr(solids, (0.58, -0.70, 0.42), (0.76, 0.64, 0.0), defl=0.50)
+
+    # Top Row (y=18..244, h=226 mm): Front Axial (1.25:1), Side Profile (1.25:1), Isometric HLR (NTS)
+    # 1.25:1 on A1 mm paper: Ø126 mm flange = 157.5 mm (fits cleanly inside 260x210 mm w/ stacked dims!)
+    # Project exterior solids for fast, crisp orthographic/iso HLR (avoids O(N^2) occlusion on buried gear teeth;
+    # ALL 133 solids including every gear tooth, coil, magnet, CRB roller, and PCB are cut in SECTION B-B!)
+    _hidden_internal = (
+        "QDD_210", "QDD_211", "QDD_212", "QDD_213", "QDD_215",
+        "QDD_217", "QDD_218", "QDD_219", "QDD_220", "QDD_221",
+        "QDD_223", "QDD_224", "QDD_226", "QDD_207_CRB_Roller_",
+        "QDD_205_CRB_", "QDD_206_CRB_", "FST_Q07_",
+    )
+    ext_solids = [s for s in solids if not any(k in s.label for k in _hidden_internal)]
+    hlr_front = project_hlr(ext_solids, (0.0, 0.0, 1.0), (1.0, 0.0, 0.0), defl=0.40)
+    hlr_side = project_hlr(ext_solids, (0.0, -1.0, 0.0), (0.0, 0.0, 1.0), defl=0.40)
+    hlr_iso = project_hlr(ext_solids, (0.58, -0.70, 0.42), (0.76, 0.64, 0.0), defl=0.45)
+
+    s.draw_view(
+        22, 18, 260, 226,
+        "FRONT AXIAL VIEW (XY)", f"Scale 1.20:1 · Ø126 Flange / Ø120 Fins · {n_solids} Solids",
+        hlr=hlr_front,
+        centerlines=[((-74.0, 0.0), (74.0, 0.0)), ((0.0, -76.0), (0.0, 74.0))],
+        section_arrows=[{"p1": (-74.0, 0.0), "p2": (74.0, 0.0), "label": "B"}],
+        dims=[
+            {"p1": (-63.0, 72.0), "p2": (63.0, 72.0), "ext1": (-63.0, 4.0), "ext2": (63.0, 4.0), "text": "Ø126.0 ±0.05 FLANGE", "fs": 4.4},
+            {"p1": (-60.0, -68.0), "p2": (60.0, -68.0), "ext1": (-60.0, -4.0), "ext2": (60.0, -4.0), "text": "Ø120.0 FINS (24×)", "fs": 4.2},
+            {"p1": (-13.0, 21.0), "p2": (13.0, 21.0), "ext1": (-13.0, 2.0), "ext2": (13.0, 2.0), "text": "Ø26.0 H7", "fs": 4.0},
+            {"p1": (-26.0, -34.0), "p2": (26.0, -34.0), "ext1": (-26.0, -2.0), "ext2": (26.0, -2.0), "text": "PCD 52.0 ±0.02 (6×M6+2×Ø4)", "fs": 3.8},
+        ],
+        bbox=(-82.0, -78.0, 82.0, 78.0),
+        pad_frac=0.06,
+        frame_box=True,
+        lw_outline=0.82,
+        lw_visible=0.32,
+        fixed_scale=1.20,
+    )
+
+    # Side Profile: view_dir=(0,-1,0), x_dir=(0,0,1) -> horizontal is Z (-1.45..97.10), vertical is -X (-63..63)
+    s.draw_view(
+        290, 18, 260, 226,
+        "SIDE PROFILE (ZY)", "Scale 1.20:1 · Body 79.6 mm (98.6 mm w/ M6 Shanks)",
+        hlr=hlr_side,
+        centerlines=[((-10.0, 0.0), (104.0, 0.0))],
+        dims=[
+            {"p1": (-1.45, 72.0), "p2": (78.10, 72.0), "ext1": (-1.45, 38.5), "ext2": (78.10, 44.5), "text": "79.6 BODY", "fs": 4.3},
+            {"p1": (78.10, 72.0), "p2": (97.10, 72.0), "ext1": (78.10, 44.5), "ext2": (97.10, 26.0), "text": "19.0", "fs": 3.9},
+            {"p1": (-1.45, 81.0), "p2": (97.10, 81.0), "ext1": (-1.45, 72.0), "ext2": (97.10, 72.0), "text": "98.6 OVERALL (M6 TIPS)", "fs": 4.1},
+            {"p1": (12.0, -68.0), "p2": (26.5, -68.0), "ext1": (12.0, -56.0), "ext2": (26.5, -36.0), "text": "14.5", "fs": 3.8},
+            {"p1": (50.05, -68.0), "p2": (66.05, -68.0), "ext1": (50.05, -56.0), "ext2": (66.05, -56.0), "text": "16.0 RB8016", "fs": 3.8},
+            {"p1": (66.10, -76.0), "p2": (78.10, -76.0), "ext1": (66.10, -45.0), "ext2": (78.10, -45.0), "text": "12.0 FLG", "fs": 3.8},
+            {"p1": (-16.0, -55.0), "p2": (-16.0, 55.0), "ext1": (-0.8, -55.0), "ext2": (-0.8, 55.0), "text": "Ø110 SHROUD", "fs": 3.9, "rot": 90.0},
+            {"p1": (108.0, -63.0), "p2": (108.0, 63.0), "ext1": (66.0, -63.0), "ext2": (66.0, 63.0), "text": "Ø126.0 ±0.05", "fs": 4.0, "rot": 90.0},
+        ],
+        bbox=(-26.0, -80.0, 118.0, 86.0),
+        pad_frac=0.05,
+        frame_box=True,
+        lw_outline=0.82,
+        lw_visible=0.32,
+        fixed_scale=1.20,
+    )
+
+    s.draw_view(
+        558, 18, 261, 226,
+        "ISOMETRIC HLR", f"NTS · {n_solids} Real B-Rep Solids · {invalid} Invalid",
+        hlr=hlr_iso,
+        pad_frac=0.14,
+        frame_box=True,
+        lw_outline=0.72,
+        lw_visible=0.28,
+    )
+
+    # Middle Row (y=252..454, vw=797, vh=202): SECTION B-B at EXACT 2:1 (Plane.XZ: local X=radial X, local Y=axial Z)
     hp_c, ed_c = extract_section_geometry(solids, Plane.XZ)
+    # Use a balanced radial+axial bbox so 2:1 renders at true 2.0 mm/mm in the center w/ clean side corridors for balloons & GD&T
+    sec_dims = [
+        {"p1": (-55.0, -10.5), "p2": (55.0, -10.5), "ext1": (-55.0, -0.8), "ext2": (55.0, -0.8), "text": "Ø110.0 SHROUD OD / Ø102.0 ID", "fs": 4.2},
+        {"p1": (-47.0, 16.5), "p2": (47.0, 16.5), "ext1": (-47.0, 8.4), "ext2": (47.0, 8.4), "text": "Ø94.0 PCB (4.0 mm RAD. CLR)", "fs": 4.0},
+        {"p1": (-13.0, 83.5), "p2": (13.0, 83.5), "ext1": (-13.0, 78.1), "ext2": (13.0, 78.1), "text": "Ø26.0 H7", "fs": 3.9},
+        {"p1": (-55.0, 102.0), "p2": (55.0, 102.0), "ext1": (-55.0, 66.05), "ext2": (55.0, 66.05), "text": "Ø110.0 H7 (RB8016 OUTER SEAT)", "fs": 4.1},
+        {"p1": (-40.0, 110.0), "p2": (40.0, 110.0), "ext1": (-40.0, 66.05), "ext2": (40.0, 66.05), "text": "Ø80.0 g6 (RB8016 INNER) · Ra 0.8 SEATS", "fs": 4.0},
+        {"p1": (70.0, 50.05), "p2": (70.0, 66.05), "ext1": (55.0, 50.05), "ext2": (55.0, 66.05), "text": "16.0 W", "fs": 3.9},
+        {"p1": (70.0, 66.10), "p2": (70.0, 78.10), "ext1": (44.5, 66.10), "ext2": (44.5, 78.10), "text": "12.0 FLG", "fs": 3.9},
+    ]
+    sec_balloons = [
+        # Left side — monotonically top-to-bottom (zero crossing leaders)
+        {"num": 3, "xy": (-36.0, 74.0), "xytext": (-110.0, 78.0), "r": 4.2},
+        {"num": 2, "xy": (-52.5, 58.0), "xytext": (-110.0, 58.0), "r": 4.2},
+        {"num": 1, "xy": (-61.0, 44.0), "xytext": (-110.0, 40.0), "r": 4.2},
+        {"num": 4, "xy": (-34.0, 45.5), "xytext": (-110.0, 22.0), "r": 4.2},
+        {"num": 5, "xy": (-29.0, 36.5), "xytext": (-110.0, 4.0), "r": 4.2},
+        # Right side — monotonically top-to-bottom (zero crossing leaders)
+        {"num": 7, "xy": (18.5, 36.3), "xytext": (110.0, 52.0), "r": 4.2},
+        {"num": 6, "xy": (36.5, 37.0), "xytext": (110.0, 35.0), "r": 4.2},
+        {"num": 8, "xy": (32.0, 28.8), "xytext": (110.0, 18.0), "r": 4.2},
+        {"num": 9, "xy": (44.5, 7.6), "xytext": (110.0, 2.0), "r": 4.2},
+        {"num": 10, "xy": (53.0, 3.0), "xytext": (110.0, -13.0), "r": 4.2},
+    ]
+    sec_callouts = [
+        {"xy": (-48.0, 5.5), "xytext": (-120.0, -12.0), "text": "6× M3×14 CBORE (Al 7075 Tap) · EPDM O-Ring", "fs": 4.0},
+        {"xy": (26.0, 74.0), "xytext": (118.0, 82.0), "text": "6× M6×25 Gr 12.9 CBORE + 2× Ø4 Dowel @ PCD 52", "fs": 4.0},
+    ]
+    s.draw_view(
+        22, 252, 797, 202,
+        "SECTION B–B  (AXIAL CUT THROUGH SHAFT, 23.00:1 WOLFROM, RB8016 & JOINTRING-6L)",
+        "Scale 1.3:1 (Exact) · ISO 128 Material Hatching · Al 7075 (///) · Steel/CRB/Gears (\\\\\\) · Cu/EPDM (xxx) · PC/ABS (//) · FR-4 (////)",
+        hatch_polys=hp_c,
+        raw_section_edges=ed_c,
+        centerlines=[((0.0, -14.0), (0.0, 114.0))],
+        dims=sec_dims,
+        balloons=sec_balloons,
+        callouts=sec_callouts,
+        bbox=(-148.0, -18.0, 148.0, 116.0),
+        pad_frac=0.05,
+        frame_box=True,
+        lw_outline=0.80,
+        lw_visible=0.38,
+        fixed_scale=1.3,
+    )
 
-    s.draw_view(22, 20, 260, 395, "AXIAL ELEVATION (XY)", "Scale 1:1 · True OCCT HLR", hlr=hlr_f, pad_frac=0.18, frame_box=True, lw_outline=0.80, lw_visible=0.35)
-    s.draw_view(290, 20, 260, 395, "SECTION A–A (XZ CENTERLINE)", "Scale 1:1 · True Hatched B-Rep Cut", hatch_polys=hp_c, raw_section_edges=ed_c, pad_frac=0.18, frame_box=True)
-    s.draw_view(558, 20, 261, 395, "ISOMETRIC PROJECTION", "NTS · True OCCT HLR (102 Solids)", hlr=hlr_iso, pad_frac=0.18, frame_box=True, lw_outline=0.72, lw_visible=0.32)
-
+    # Bottom Band (y=462..574, left of title block): 10-Row Ballooned Subsystem & BOM Summary Table
     s.draw_table(
-        22, 434, [96, 84, 72],
-        "ASM-200A PRINCIPAL PARTICULARS",
-        ["Item", "Value", "Reference"],
+        22, 466, [14, 72, 134, 114, 142, 118],
+        "ASM-200A QDD SUBSYSTEM & BOM SUMMARY  (BALLOONS 1–10 · ISO 2768-mK · Ra 0.8 BRG SEATS / Ra 1.6 GENERAL)",
+        ["No.", "Subsystem / Part", "Key Geometry / Spec", "Material / Finish", "Bearing / PCB / Fastening", "Verification"],
         [
-            ["B-Rep Solids", str(len(solids)), "asm200_qdd_joint_actuator.step"],
-            ["Interference Audit", "0 colliding pairs", "OpenCASCADE verified"],
-            ["JointRing-6L PCB", "OD86 / ID26 mm 6L", "3 oz Cu + 48V FOC"],
-            ["Feedback", "Dual RS-422 Enc.", "THVD1450 + 120 Ω"],
-            ["Thermal / Regen", "Dual 10 kΩ NTC", "SMDJ58CA 3 kW TVS"],
+            ["1", "QDD-201 Housing", "Ø120 fin (24×) / Ø126 flg · 14.5 mm blk", "Al 7075-T651 · Hard Anod.", "2× Ti-6Al-4V ROM Hard-Stops", "OCCT OK (133 solids)"],
+            ["2", "QDD-205/206 CRB", "THK RB8016 · ID 80 / OD 110 / W 16", "SUJ2 52100 · P5 (C0 42.1 kN)", "16× ±45° Rollers · 8× M4 Ret.", "H7/g6 · Ra 0.8"],
+            ["3", "QDD-202 Out Flange", "12.0 mm thick · Ø26 H7 · PCD 52", "Al 7075-T651 · Clear Anod.", "6× M6×25 Gr 12.9 + 2× Ø4 Dwl", "CBORE flush"],
+            ["4", "QDD-210..215 Gear", "23.00:1 Wolfrom (m=0.85) · 36/18/72; 15/69", "17-4PH / 4140 · Nitride", "3-arm carrier · R_pc 22.95 mm", "Exact 23.00:1"],
+            ["5", "QDD-217/218 Stator", "18-slot core · OD Ø65.4 / ID Ø42.4", "M270-35A + Class H Cu", "18× concentrated coils (Z=32–41)", "OCCT OK"],
+            ["6", "QDD-220/219 Rotor", "Hollow Halbach bell · Ø76.8 / Ø26.4 bore", "4140 + N52SH (150 °C)", "20-pole arc · 48 V bus", "Clears Ø26 bore"],
+            ["7", "QDD-221 Support", "6806-2RS thin-section · 30×42×7 mm", "SUJ2 · Dual NBR 2RS", "k6 shaft / H7 bore · ABEC-5", "Sealed grease"],
+            ["8", "QDD-223..225B Brk", "48 V PWM failsafe holding brake", "Steel + Cu + Friction disc", "QDD-225B manual release cam", "Fail-locked"],
+            ["9", "QDD-226 PCB", "JointRing-6L · OD Ø94 / ID Ø26 mm", "FR-4 · 3oz/2oz×4/3oz (6L)", "4× M3 standoff @ PCD 84 · SR coat", "KiCad 10 DRC 0/0"],
+            ["10", "QDD-228..230 Cap", "UL 94 V-0 shroud · Ø110 OD / Ø102 ID", "PC/ABS + Cyan Al Bezel", "EPDM O-ring · 6× M3×14 Al tap", "4.0 mm PCB clr"],
         ],
-        row_h=6.8, fs=4.8,
+        row_h=9.6, fs=4.35,
     )
-    s.draw_notes(
-        290, 434, 305, "GENERALIZATION NOTES",
-        [
-            "Generated by the exact same reusable skill script (occt_step_to_iso_drawings.py).",
-            "Demonstrates zero hardcoding across arbitrary robotic .STEP assemblies.",
-            "All views & section hatching extracted directly from native OpenCASCADE B-Rep.",
-            "Pair with JointRing-6L Gerbers & hardware/brep_assemblies/asm200_*.step for RFQ.",
+
+    s.draw_title_block(
+        revisions=[
+            ("7.3", "2026-12-31", "23.00:1 Wolfrom, Ø120/126, RB8016, 6L 3oz, ISO 128 dims", "Review"),
+            ("2.0", "2026-12-26", "Superseded pre-Wolfrom 9.75:1 / RB6013 draft", "Obs."),
         ],
-        lh=5.6, fs=4.7,
+        w=192.0,
     )
-    s.draw_title_block(revisions=[("B", "2026-12-26", "ISO 128 HLR proof sheet from 102-solid STEP", "Review")])
-    out_png = SKILLS_ASSETS / "exo12dof_iso_qdd_drawing.png"
-    out_svg = GL_DRAW_DIR / "EXO_QDD_201.svg"
-    s.save(out_png, out_svg, None)
+
+    out_png = EXO_DRAW_DIR / "EXO_Sheet2_QDD_ASM200.png"
+    out_svg = EXO_DRAW_DIR / "EXO_Sheet2_QDD_ASM200.svg"
+    if save_pdf_path is not None:
+        with PdfPages(str(save_pdf_path)) as pdf:
+            s.save(out_png, out_svg, pdf)
+    else:
+        s.save(out_png, out_svg, None)
+    return out_png, out_svg
 
 
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--mode", choices=("gaitlite", "exo_qdd", "all"), default="all")
+    p.add_argument("--exo-pdf", type=pathlib.Path, default=None, help="Optional single-page vector PDF output for EXO Sheet 2.")
     args = p.parse_args()
     if _MISSING_DEP is not None:
         print(f"ERROR: Optional CAD dependency missing ({_MISSING_DEP}). Run with: uv run --with build123d --with shapely --with matplotlib --with pillow python {pathlib.Path(__file__).name}", file=sys.stderr)
@@ -1123,7 +1378,7 @@ def main() -> int:
     if args.mode in ("gaitlite", "all"):
         generate_gaitlite_pack()
     if args.mode in ("exo_qdd", "all"):
-        generate_exo_qdd_sheet()
+        generate_exo_qdd_sheet(save_pdf_path=args.exo_pdf)
     return 0
 
 

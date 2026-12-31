@@ -42,12 +42,12 @@ from occt_step_to_iso_drawings import (
     project_hlr,
 )
 
-SCRATCH_ROOT = pathlib.Path.home() / ".gemini" / "antigravity" / "scratch"
-REPO_ASSETS = pathlib.Path(__file__).resolve().parents[3] / "assets"
-GL_SCRIPT = SCRATCH_ROOT / "lightweight-daily-hip-robot/cad/gaitlite_w1_complete.py"
-GL_DRAW_DIR = SCRATCH_ROOT / "lightweight-daily-hip-robot/cad/drawings"
-EXO_SCRIPT = SCRATCH_ROOT / "heavy-sci-100kg-robot/hardware/brep_assemblies/asm200_qdd_joint_actuator.py"
-EXO_DRAW_DIR = SCRATCH_ROOT / "heavy-sci-100kg-robot/hardware/drawings"
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[3]
+REPO_ASSETS = REPO_ROOT / "assets"
+GL_SCRIPT = REPO_ROOT / "samples/gaitlite-w1-daily-wearable/cad/gaitlite_w1_complete.py"
+GL_DRAW_DIR = REPO_ROOT / "samples/gaitlite-w1-daily-wearable/cad/drawings"
+EXO_SCRIPT = REPO_ROOT / "samples/exo-12dof-sci-rehab/hardware/brep_assemblies/asm200_qdd_joint_actuator.py"
+EXO_DRAW_DIR = REPO_ROOT / "samples/exo-12dof-sci-rehab/hardware/drawings"
 MAC_PDF_JOIN = pathlib.Path("/System/Library/Automator/Combine PDF Pages.action/Contents/MacOS/join")
 
 
@@ -656,41 +656,42 @@ def build_gaitlite_sheet6(pdf: PdfPages) -> None:
 
 
 # =============================================================================
-# 3. 12-DOF Clinical Exoskeleton Sheets 5 & 6
+# 3. 12-DOF Clinical Exoskeleton Sheets 5 & 6 (Rev 7.3 — 23.00:1 Wolfrom / RB8016)
 # =============================================================================
 
 def build_exo_sheet5(exo_solids: List[Any], pdf: PdfPages) -> None:
-    print("Generating EXO-MOT-501 (12-DOF Motor Internals, Brake & Hollow Planetary Gears)...")
+    print("Generating EXO-MOT-501 (12-DOF Motor Internals, 48V Brake & 23.00:1 Wolfrom Gears)...")
     sheet = MplIsoSheet(
         project="12-DOF COMPLETE-SCI CLINICAL EXOSKELETON (100 kg)",
-        title="ASM-200A MOTOR, BRAKE & GEARS",
-        subtitle="18-slot stator · Halbach rotor · 24 V brake · hollow planetary Z=30/12/54 (m=1.15)",
+        title="ASM-200A MOTOR & WOLFROM GEARS",
+        subtitle="18-slot stator · Halbach rotor · 48 V brake + QDD-225B cam · 23.00:1 Wolfrom (m=0.85)",
         drawing_no="EXO-MOT-501",
         scale="1:1 / 5:1",
         sheet_no="5 of 6",
-        rev="B",
+        rev="7.3",
+        date="2026-12-31",
         status="PROTOTYPE — FOR DFM / RFQ REVIEW",
-        origin="OCCT HLR (ASM-200A) + Exact DIN 3960 Involute",
+        origin="Live Build123d HLR (ASM-200A) + DIN 3960 Involute",
     )
 
     stator_s = [s for s in exo_solids if any(k in s.label for k in ("QDD_217_Stator_Core_18Slot", "QDD_218_Stator_Coil_"))]
     rotor_s = [s for s in exo_solids if "QDD_220_Hollow_Rotor_Bell" in s.label]
-    brake_s = [s for s in exo_solids if any(k in s.label for k in ("QDD_223_Brake_", "QDD_224_Brake_Friction_Disc"))]
+    brake_s = [s for s in exo_solids if any(k in s.label for k in ("QDD_223_Brake_", "QDD_224_Brake_Friction_Disc", "QDD_225B_"))]
 
     # Panel 1: 18-Slot Stator & Coils
-    p1 = Panel(sheet, 22, 22, 256, 200, "QDD-217 + QDD-218 · 18-SLOT STATOR & COILS", "OD Ø65.0 · ID Ø42.4 · 8.8 mm Stack · True OCCT HLR", (-38, -38, 78, 38))
+    p1 = Panel(sheet, 22, 22, 256, 200, "QDD-217 + QDD-218 · 18-SLOT STATOR & COILS", "OD Ø65.4 · ID Ø42.4 · 8.0 mm Core Stack · True OCCT HLR", (-38, -38, 78, 38))
     hlr_st = project_hlr(stator_s, (0.0, 0.0, 1.0), (1.0, 0.0, 0.0), defl=0.35)
     p1.draw_hlr(hlr_st, lw_vis=0.34, lw_out=0.78)
     p1.centerline_cross(0.0, 0.0, 35.5)
-    p1.dim_h(-32.5, 32.5, 32.5, 36.2, "OD Ø65.0")
+    p1.dim_h(-32.7, 32.7, 32.7, 36.2, "OD Ø65.4")
     p1.dim_h(-21.2, 21.2, -21.2, -35.5, "ID Ø42.4")
     p1.line((40.0, 0.0), (66.0, 0.0), lw=0.32, color="#555555", ls=(0, (5, 2, 1, 2)), zorder=2)
-    p1.rect_hatch(48.0, 21.2, 56.8, 32.5, hatch="////", lw=0.7)
-    p1.rect_hatch(48.0, -32.5, 56.8, -21.2, hatch="////", lw=0.7)
-    p1.rect_hatch(48.4, 24.0, 56.4, 30.8, hatch="xxxx", lw=0.45, fc="#EFEFEF")
-    p1.rect_hatch(48.4, -30.8, 56.4, -24.0, hatch="xxxx", lw=0.45, fc="#EFEFEF")
-    p1.dim_h(48.0, 56.8, 32.5, 36.2, "8.8 Stack")
-    p1.callout((56.4, 27.5), (62.0, 31.0), "18× Bobbin\nCu Coils", fs=4.0)
+    p1.rect_hatch(48.0, 21.2, 56.0, 32.7, hatch="////", lw=0.7)
+    p1.rect_hatch(48.0, -32.7, 56.0, -21.2, hatch="////", lw=0.7)
+    p1.rect_hatch(48.4, 24.0, 55.6, 31.0, hatch="xxxx", lw=0.45, fc="#EFEFEF")
+    p1.rect_hatch(48.4, -31.0, 55.6, -24.0, hatch="xxxx", lw=0.45, fc="#EFEFEF")
+    p1.dim_h(48.0, 56.0, 32.7, 36.2, "8.0 Stack")
+    p1.callout((55.6, 27.5), (61.5, 31.0), "18× Bobbin\nCu Coils", fs=4.0)
     p1.flush_svg()
 
     # Panel 2: Hollow Halbach Rotor Bell
@@ -709,13 +710,14 @@ def build_exo_sheet5(exo_solids: List[Any], pdf: PdfPages) -> None:
     p2.callout((56.8, -36.0), (65.0, -31.0), "Halbach\nN52SH Arcs", fs=3.9)
     p2.flush_svg()
 
-    # Panel 3: 24 V Failsafe Holding Brake
-    p3 = Panel(sheet, 558, 22, 260, 200, "QDD-223 + QDD-224 · 24 V HOLDING BRAKE", "Stator + Copper Coil + 12-Slot Friction Disc · < 50 ms Lock", (-44, -44, 86, 44))
+    # Panel 3: 48 V PWM Failsafe Holding Brake + QDD-225B Manual Release Cam
+    p3 = Panel(sheet, 558, 22, 260, 200, "QDD-223..225B · 48 V PWM HOLDING BRAKE", "Stator + Cu Coil + Friction Disc + Manual Release Cam", (-44, -76, 86, 44))
     hlr_bk = project_hlr(brake_s, (0.0, 0.0, 1.0), (1.0, 0.0, 0.0), defl=0.35)
     p3.draw_hlr(hlr_bk, lw_vis=0.35, lw_out=0.78)
     p3.centerline_cross(0.0, 0.0, 40.5)
     p3.dim_h(-37.5, 37.5, 37.5, 42.0, "Stator Ø75.0")
-    p3.dim_h(-14.8, 14.8, -14.8, -41.0, "Disc ID Ø29.6")
+    p3.dim_h(-14.8, 14.8, -14.8, -43.5, "Disc ID Ø29.6")
+    p3.callout((0.0, -67.0), (24.0, -68.0), "QDD-225B\nRelease Cam", fs=3.8)
     p3.line((45.0, 0.0), (74.0, 0.0), lw=0.32, color="#555555", ls=(0, (5, 2, 1, 2)), zorder=2)
     p3.rect_hatch(52.0, 16.5, 55.2, 37.5, hatch="////", lw=0.65)
     p3.rect_hatch(52.0, -37.5, 55.2, -16.5, hatch="////", lw=0.65)
@@ -723,194 +725,201 @@ def build_exo_sheet5(exo_solids: List[Any], pdf: PdfPages) -> None:
     p3.rect_hatch(55.2, -34.0, 56.4, -21.0, hatch="xxxx", lw=0.45, fc="#EFEFEF")
     p3.rect_hatch(56.4, 14.8, 57.8, 36.0, hatch="\\\\\\\\", lw=0.6)
     p3.rect_hatch(56.4, -36.0, 57.8, -14.8, hatch="\\\\\\\\", lw=0.6)
-    p3.callout((57.8, 25.0), (65.0, 29.0), "12-Slot\nFriction Disc", fs=3.9)
+    p3.callout((57.8, 25.0), (65.0, 29.0), "Friction Disc\n48 V PWM", fs=3.9)
     p3.dim_h(52.0, 57.8, 37.5, 42.0, "5.8 Thick")
     p3.flush_svg()
 
-    # Gears: m=1.15, Zs=30, Zp=12, Zr=54
-    m_g, zs, zp, zr = 1.15, 30, 12, 54
-    sp_s = mdp.gear_geometry_spec(zs, m_g)
-    sp_p = mdp.gear_geometry_spec(zp, m_g)
-    sp_r = mdp.gear_geometry_spec(zr, m_g, internal=True)
-    r_pc = 0.5 * m_g * (zs + zp)  # 24.15 mm
+    # Exact 23.00:1 Compound Wolfrom (m=0.85): S1 Zs1=36, Zp1=18, Zr1=72; S2 Zp2=15, Zr2=69
+    m_g, zs1, zp1, zr1, zp2, zr2 = 0.85, 36, 18, 72, 15, 69
+    sp_s1 = mdp.gear_geometry_spec(zs1, m_g)
+    sp_p1 = mdp.gear_geometry_spec(zp1, m_g)
+    sp_r1 = mdp.gear_geometry_spec(zr1, m_g, internal=True)
+    sp_p2 = mdp.gear_geometry_spec(zp2, m_g)
+    sp_r2 = mdp.gear_geometry_spec(zr2, m_g, internal=True)
+    r_pc = 0.5 * m_g * (zs1 + zp1)  # 22.95 mm (matches 0.5 * 0.85 * (69 - 15) = 22.95 mm!)
 
-    # Panel 4: Hollow Sun Z=30 + Planet Z=12
-    p4 = Panel(sheet, 22, 232, 256, 200, "QDD-211 SUN (Z=30) & QDD-212 PLANET (Z=12)", "m=1.15 · Hollow Sun Bore Ø26.4 · Planet Bore Ø6.1 · b=6.8 mm", (-24, -24, 56, 24))
-    p4.poly(mdp.involute_gear_profile(zs, m_g, samples_per_flank=6), lw=0.78, fc="#FFFFFF", zorder=4)
-    p4.circle(0.0, 0.0, 0.5 * sp_s["d_pitch"], lw=0.36, color="#444444", ls=(0, (5, 1.8, 1.0, 1.8)), zorder=5)
-    p4.circle(0.0, 0.0, 13.2, lw=0.78, fc="#FFFFFF", zorder=6)
-    p4.centerline_cross(0.0, 0.0, 21.0)
-    p4.dim_h(-0.5 * sp_s["d_tip"], 0.5 * sp_s["d_tip"], 18.5, 22.0, f"Sun da Ø{sp_s['d_tip']:.2f}")
-    p4.dim_h(-13.2, 13.2, -13.2, -21.5, "Ø26.4 Bore")
-    # Planet Z=12 offset right
-    px_c = 38.0
-    p4.poly([(x + px_c, y) for x, y in mdp.involute_gear_profile(zp, m_g, samples_per_flank=6)], lw=0.78, fc="#F2F2F2", zorder=4)
-    p4.circle(px_c, 0.0, 0.5 * sp_p["d_pitch"], lw=0.36, color="#444444", ls=(0, (5, 1.8, 1.0, 1.8)), zorder=5)
-    p4.circle(px_c, 0.0, 3.05, lw=0.75, fc="#FFFFFF", zorder=6)
-    p4.centerline_cross(px_c, 0.0, 10.5)
-    p4.dim_h(px_c - 0.5 * sp_p["d_tip"], px_c + 0.5 * sp_p["d_tip"], 8.5, 15.0, f"Planet Ø{sp_p['d_tip']:.2f}")
+    # Panel 4: Stage 1 Sun (Z=36) & Stepped Planets (Z=18 / Z=15)
+    p4 = Panel(sheet, 22, 232, 256, 200, "S1 SUN (Z=36) & STEPPED PLANETS (Z=18 / 15)", "m=0.85 · Sun Bore Ø26.4 · Planet Pin Ø5.6 · R_pc 22.95 mm", (-22, -23, 60, 23))
+    p4.poly(mdp.involute_gear_profile(zs1, m_g, samples_per_flank=5), lw=0.72, fc="#FFFFFF", zorder=4)
+    p4.circle(0.0, 0.0, 0.5 * sp_s1["d_pitch"], lw=0.35, color="#444444", ls=(0, (5, 1.8, 1.0, 1.8)), zorder=5)
+    p4.circle(0.0, 0.0, 13.2, lw=0.76, fc="#FFFFFF", zorder=6)
+    p4.centerline_cross(0.0, 0.0, 19.0)
+    p4.dim_h(-0.5 * sp_s1["d_tip"], 0.5 * sp_s1["d_tip"], 16.5, 20.0, f"Sun da Ø{sp_s1['d_tip']:.2f}")
+    p4.dim_h(-13.2, 13.2, -13.2, -20.0, "Ø26.4 Bore")
+    px1 = 33.5
+    p4.poly([(x + px1, y + 8.5) for x, y in mdp.involute_gear_profile(zp1, m_g, samples_per_flank=5)], lw=0.68, fc="#EFEFEF", zorder=4)
+    p4.circle(px1, 8.5, 2.8, lw=0.65, fc="#FFFFFF", zorder=6)
+    p4.callout((px1 + 8.2, 8.5), (44.0, 15.5), f"S1 Zp=18\nØ{sp_p1['d_tip']:.1f}", fs=3.8)
+    px2 = 33.5
+    p4.poly([(x + px2, y - 10.5) for x, y in mdp.involute_gear_profile(zp2, m_g, samples_per_flank=5)], lw=0.68, fc="#E2E2E2", zorder=4)
+    p4.circle(px2, -10.5, 2.8, lw=0.65, fc="#FFFFFF", zorder=6)
+    p4.callout((px2 + 7.2, -10.5), (44.0, -15.5), f"S2 Zp=15\nØ{sp_p2['d_tip']:.1f}", fs=3.8)
     p4.flush_svg()
 
-    # Panel 5: Internal Ring Gear Z=54
-    p5 = Panel(sheet, 290, 232, 256, 200, "QDD-210 · INTERNAL RING GEAR (Z=54, m=1.15)", "OD Ø77.6 · Pitch Ø62.10 · Inward Involute Teeth · b=6.8 mm", (-44, -44, 78, 44))
-    p5.circle(0.0, 0.0, 38.8, lw=0.88, fc="#FFFFFF", zorder=3)
-    p5.poly(mdp.involute_gear_profile(zr, m_g, internal=True, samples_per_flank=5), lw=0.68, fc="#FFFFFF", zorder=4)
-    p5.circle(0.0, 0.0, 0.5 * sp_r["d_pitch"], lw=0.38, color="#444444", ls=(0, (5, 1.8, 1.0, 1.8)), zorder=5)
+    # Panel 5: Ring Gears (S1 Fixed Z=72 & S2 Output Z=69)
+    p5 = Panel(sheet, 290, 232, 256, 200, "QDD-210A/B · INTERNAL RINGS (Z=72 / Z=69)", "m=0.85 · OD Ø77.6 · Fixed S1 (b=3.2) · Output S2 (b=3.4)", (-44, -44, 80, 44))
+    p5.circle(0.0, 0.0, 38.8, lw=0.86, fc="#FFFFFF", zorder=3)
+    p5.poly(mdp.involute_gear_profile(zr1, m_g, internal=True, samples_per_flank=4), lw=0.62, fc="#FFFFFF", zorder=4)
+    p5.circle(0.0, 0.0, 0.5 * sp_r1["d_pitch"], lw=0.36, color="#444444", ls=(0, (5, 1.8, 1.0, 1.8)), zorder=5)
     p5.centerline_cross(0.0, 0.0, 41.5)
     p5.dim_h(-38.8, 38.8, 38.8, 42.5, "OD Ø77.6")
-    p5.dim_h(-0.5 * sp_r["d_tip"], 0.5 * sp_r["d_tip"], -25.0, -41.5, f"da Ø{sp_r['d_tip']:.2f}")
-    p5.line((44.0, 0.0), (72.0, 0.0), lw=0.32, color="#555555", ls=(0, (5, 2, 1, 2)), zorder=2)
-    p5.rect_hatch(54.0, 0.5 * sp_r["d_root"], 60.8, 38.8, hatch="\\\\\\\\", lw=0.7)
-    p5.rect_hatch(54.0, -38.8, 60.8, -0.5 * sp_r["d_root"], hatch="\\\\\\\\", lw=0.7)
-    p5.rect_hatch(54.0, 0.5 * sp_r["d_tip"], 60.8, 0.5 * sp_r["d_root"], hatch="", lw=0.65, fc="#FFFFFF")
-    p5.rect_hatch(54.0, -0.5 * sp_r["d_root"], 60.8, -0.5 * sp_r["d_tip"], hatch="", lw=0.65, fc="#FFFFFF")
-    p5.dim_h(54.0, 60.8, 38.8, 42.5, "b=6.8")
+    p5.dim_h(-0.5 * sp_r1["d_tip"], 0.5 * sp_r1["d_tip"], -29.0, -41.5, f"S1 da Ø{sp_r1['d_tip']:.2f}")
+    p5.line((44.0, 0.0), (74.0, 0.0), lw=0.32, color="#555555", ls=(0, (5, 2, 1, 2)), zorder=2)
+    p5.rect_hatch(50.0, 0.5 * sp_r1["d_root"], 53.2, 38.8, hatch="\\\\\\\\", lw=0.65)
+    p5.rect_hatch(50.0, -38.8, 53.2, -0.5 * sp_r1["d_root"], hatch="\\\\\\\\", lw=0.65)
+    p5.rect_hatch(55.4, 0.5 * sp_r2["d_root"], 58.8, 38.8, hatch="////", lw=0.65)
+    p5.rect_hatch(55.4, -38.8, 58.8, -0.5 * sp_r2["d_root"], hatch="////", lw=0.65)
+    p5.dim_h(50.0, 58.8, 38.8, 42.5, "3.2+3.4")
+    p5.callout((51.6, 34.5), (61.0, 32.0), "S1 Z=72\nFixed", fs=3.6)
+    p5.callout((57.1, -34.5), (61.0, -30.0), "S2 Z=69\nOutput", fs=3.6)
     p5.flush_svg()
 
-    # Panel 6: Meshed Hollow Planetary Stage + 5:1 Tooth Detail
-    p6 = Panel(sheet, 558, 232, 260, 200, "MESHED HOLLOW PLANETARY STAGE + 5:1 DETAIL", "Z_s=30 / Z_p=12 / Z_r=54 · R_pc=24.15 mm · Clears Ø26.4 Bore", (-44, -44, 92, 44))
+    # Panel 6: Meshed Wolfrom Stage 1 + 5:1 Tooth Detail
+    p6 = Panel(sheet, 558, 232, 260, 200, "MESHED WOLFROM STAGE + 5:1 TOOTH DETAIL", "36/18/72 + 15/69 · R_pc=22.95 mm · Exact i = 23.00:1", (-44, -44, 92, 44))
     p6.circle(0.0, 0.0, 38.8, lw=0.86, fc="#FFFFFF", zorder=3)
-    p6.poly(mdp.involute_gear_profile(zr, m_g, internal=True, samples_per_flank=4), lw=0.62, fc="#FFFFFF", zorder=4)
-    p6.poly(mdp.involute_gear_profile(zs, m_g, internal=False, samples_per_flank=4), lw=0.65, fc="#F3F3F3", zorder=5)
+    p6.poly(mdp.involute_gear_profile(zr1, m_g, internal=True, samples_per_flank=3), lw=0.58, fc="#FFFFFF", zorder=4)
+    p6.poly(mdp.involute_gear_profile(zs1, m_g, internal=False, samples_per_flank=3), lw=0.62, fc="#F3F3F3", zorder=5)
     p6.circle(0.0, 0.0, 13.2, lw=0.75, fc="#FFFFFF", zorder=6)
     for k in range(3):
         ang = math.radians(k * 120.0)
         cx, cy = r_pc * math.cos(ang), r_pc * math.sin(ang)
-        pl_pts = mdp.involute_gear_profile(zp, m_g, internal=False, samples_per_flank=4, rot_deg=k * 120.0 + 15.0)
-        p6.poly([(x + cx, y + cy) for x, y in pl_pts], lw=0.62, fc="#EAEAEA", zorder=5)
-        p6.circle(cx, cy, 3.05, lw=0.55, fc="#FFFFFF", zorder=6)
+        pl_pts = mdp.involute_gear_profile(zp1, m_g, internal=False, samples_per_flank=3, rot_deg=k * 120.0 + 10.0)
+        p6.poly([(x + cx, y + cy) for x, y in pl_pts], lw=0.58, fc="#EAEAEA", zorder=5)
+        p6.circle(cx, cy, 2.8, lw=0.52, fc="#FFFFFF", zorder=6)
     p6.circle(0.0, 0.0, r_pc, lw=0.38, color="#333333", ls=(0, (6, 2, 1, 2)), zorder=6)
     p6.centerline_cross(0.0, 0.0, 41.0)
-    p6.dim_h(-r_pc, r_pc, -38.8, -42.0, "PCD 48.30")
-    _draw_enlarged_tooth_inset(p6, 66.0, 1.0, zs, m_g, scale=3.0, label="SUN Z=30 · 5:1 TOOTH DETAIL")
+    p6.dim_h(-r_pc, r_pc, -38.8, -42.0, "PCD 45.90")
+    _draw_enlarged_tooth_inset(p6, 66.0, 1.0, zs1, m_g, scale=3.4, label="SUN Z=36 · 5:1 TOOTH DETAIL")
     p6.flush_svg()
 
     sheet.draw_table(
-        22, 448,
-        [36, 22, 22, 28, 30, 30, 26, 36, 68],
-        "ASM-200A DIN 3960 GEAR & HOLDING BRAKE DATA TABLE (m=1.15, α=20°, Zs+2Zp=Zr → 30+24=54)",
+        22, 446,
+        [38, 20, 20, 26, 28, 28, 24, 38, 76],
+        "ASM-200A 23.00:1 COMPOUND WOLFROM DATA (m=0.85, α=20°, R_pc=22.95 mm EXACT)",
         ["Part", "Z", "m", "d (mm)", "da (mm)", "df (mm)", "b (mm)", "Bore / OD", "Spec / Material"],
         [
-            ["QDD-211 Sun", "30", "1.15", f"{sp_s['d_pitch']:.2f}", f"{sp_s['d_tip']:.2f}", f"{sp_s['d_root']:.2f}", "6.8", "Ø26.4 Bore", "Hollow-shaft hardened steel"],
-            ["QDD-212 Planet ×3", "12", "1.15", f"{sp_p['d_pitch']:.2f}", f"{sp_p['d_tip']:.2f}", f"{sp_p['d_root']:.2f}", "6.6", "Ø6.1 Bore", "Carburized alloy + Ti pin"],
-            ["QDD-210 Ring", "54", "1.15", f"{sp_r['d_pitch']:.2f}", f"{sp_r['d_tip']:.2f}", f"{sp_r['d_root']:.2f}", "6.8", "Ø77.6 OD", "Internal gear 42CrMo4"],
-            ["QDD-223/224 Brake", "—", "—", "Ø75.0", "Ø72.0", "Ø29.6", "5.8", "24 V DC", "Failsafe spring-engaged (<50 ms)"],
+            ["S1 Sun (211A)", "36", "0.85", f"{sp_s1['d_pitch']:.2f}", f"{sp_s1['d_tip']:.2f}", f"{sp_s1['d_root']:.2f}", "3.2", "Ø26.4 Bore", "17-4PH / 4140 hollow sun"],
+            ["S1 Planet (212A)", "18", "0.85", f"{sp_p1['d_pitch']:.2f}", f"{sp_p1['d_tip']:.2f}", f"{sp_p1['d_root']:.2f}", "3.0", "Ø5.6 Pin", "×3 stepped planet (fixed)"],
+            ["S1 Ring (210A)", "72", "0.85", f"{sp_r1['d_pitch']:.2f}", f"{sp_r1['d_tip']:.2f}", f"{sp_r1['d_root']:.2f}", "3.2", "Ø77.6 OD", "Internal fixed ring (keyed)"],
+            ["S2 Planet (212B)", "15", "0.85", f"{sp_p2['d_pitch']:.2f}", f"{sp_p2['d_tip']:.2f}", f"{sp_p2['d_root']:.2f}", "3.2", "Ø5.6 Pin", "×3 output stepped planet"],
+            ["S2 Ring (210B)", "69", "0.85", f"{sp_r2['d_pitch']:.2f}", f"{sp_r2['d_tip']:.2f}", f"{sp_r2['d_root']:.2f}", "3.4", "Ø77.6 OD", "Output ring → CRB inner"],
+            ["Brake (223-225B)", "—", "—", "Ø75.0", "Ø72.0", "Ø29.6", "5.8", "48 V PWM", "Failsafe + manual release cam"],
         ],
-        row_h=6.0, fs=4.6,
+        row_h=5.6, fs=4.4,
     )
     sheet.draw_notes(
-        336, 448, 282,
-        "ASM-200A ACTUATOR INTERNALS NOTES",
+        336, 446, 282,
+        "ASM-200A WOLFROM & ELECTROMAGNETIC NOTES",
         [
-            "Stator QDD-217/218: 18-slot laminated core + 18 concentrated copper coils (Z=20.4..29.2).",
-            "Rotor QDD-220: Hollow Halbach bell clearing Ø26.4 mm EtherCAT/48V through-bore harness.",
-            "Note: Planetary gear ratio in B-Rep hollow stage i = 1 + 54/30 = 2.80:1 (Sun root Ø31.74 > Ø26.4).",
-            "Holding brake QDD-223/224 engages immediately unpowered; releases cleanly at 24 V DC.",
-            "Every solid view projected directly from real asm200_qdd_joint_actuator.py B-Rep geometry.",
+            "Exact Wolfrom ratio: i = (1 + 72/36) / (1 - (72×15)/(18×69)) = 3 / (3/23) = 23.00:1.",
+            "Common center distance: R_pc = 0.5×0.85×(36+18) = 0.5×0.85×(69-15) = 22.95 mm exact.",
+            "Stator QDD-217/218: 18-slot laminated M270-35A + 18× Class H Cu coils (Z=32.4..41.1).",
+            "Rotor QDD-220: Hollow Halbach bell clearing Ø26.4 mm EtherCAT / 48 V through-bore.",
+            "Holding brake QDD-223..225B: 48 V PWM failsafe lock + QDD-225B manual release cam.",
+            "All HLR projections generated directly from live asm200_qdd_joint_actuator.py (133 solids).",
         ],
-        lh=5.3, fs=4.6,
+        lh=5.1, fs=4.45,
     )
     sheet.draw_title_block(revisions=[
-        ("B", "2026-12-26", "Add Sheet 5: 18-slot stator, brake, hollow Z=30/12/54 gears", "Review"),
+        ("7.3", "2026-12-31", "Update to 23.00:1 Wolfrom (m=0.85) & 48V brake + cam", "Review"),
+        ("2.0", "2026-12-26", "Superseded pre-Wolfrom Z=30/12/54 draft", "Obs."),
     ], w=192.0)
 
     png_out = EXO_DRAW_DIR / "EXO_Sheet5_Motor_Gears.png"
     svg_out = EXO_DRAW_DIR / "EXO_Sheet5_Motor_Gears.svg"
     sheet.save(png_out, svg_out, pdf=pdf)
-    shutil.copy2(png_out, REPO_ASSETS / "exo12dof_iso_sheet5_motor_gears.png")
 
 
 def build_exo_sheet6(exo_solids: List[Any], pdf: PdfPages) -> None:
-    print("Generating EXO-BRG-601 (RB9016/6806-2RS Bearings & ISO 4762/Nord-Lock/Dowels)...")
+    print("Generating EXO-BRG-601 (THK RB8016 / 6806-2RS & ISO 4762 M6/M4/M3)...")
     sheet = MplIsoSheet(
         project="12-DOF COMPLETE-SCI CLINICAL EXOSKELETON (100 kg)",
         title="BEARINGS, NORD-LOCK & SHCS",
-        subtitle="RB9016 crossed-roller · 6806-2RS support · ISO 4762 M3–M5 · Nord-Lock X5 & ISO 2338 dowels",
+        subtitle="THK RB8016 crossed-roller · 6806-2RS support · ISO 4762 M3–M6 Gr 12.9 · Nord-Lock X6 & Ø4 dowels",
         drawing_no="EXO-BRG-601",
         scale="2:1 / 3:1",
         sheet_no="6 of 6",
-        rev="B",
+        rev="7.3",
+        date="2026-12-31",
         status="PROTOTYPE — FOR DFM / RFQ REVIEW",
-        origin="OCCT HLR (RB9016) + ISO 286/4762/6410",
+        origin="Live Build123d HLR (RB8016) + ISO 286/4762/6410",
     )
 
-    crb_s = [s for s in exo_solids if any(k in s.label for k in ("QDD_205_CRB_RB9016_Outer_Race", "QDD_206_CRB_RB9016_Inner_Race", "QDD_207_CRB_Roller_"))]
+    crb_s = [s for s in exo_solids if any(k in s.label for k in ("QDD_205_CRB_RB8016_Outer_Race", "QDD_206_CRB_RB8016_Inner_Race", "QDD_207_CRB_Roller_"))]
     hlr_crb = project_hlr(crb_s, (0.0, 0.0, 1.0), (1.0, 0.0, 0.0), defl=0.35)
 
-    p1 = Panel(sheet, 22, 22, 392, 200, "QDD-205..207 · RB9016 CROSSED-ROLLER BEARING", "Ø48/Ø78×4.9 mm · 16× ±45° Rollers · Real OCCT HLR + V-Groove Section", (-96, -86, 102, 86))
-    _draw_crb_panel(p1, 48.0, 78.0, 4.9, 16, "RB9016", pcd_mount_mm=83.0, hlr_front=hlr_crb)
+    p1 = Panel(sheet, 22, 22, 392, 200, "QDD-205..207 · THK RB8016 CROSSED-ROLLER BEARING", "ID Ø80 / OD Ø110 / W 16 mm · 16× ±45° Rollers · C0 42.1 kN · Real OCCT HLR", (-130, -110, 140, 110))
+    _draw_crb_panel(p1, 80.0, 110.0, 16.0, 16, "THK RB8016", pcd_mount_mm=95.0, hlr_front=hlr_crb)
 
     p2 = Panel(sheet, 426, 22, 392, 200, "QDD-221 · 6806-2RS THIN-SECTION BALL BEARING", "30×42×7 mm · Dual NBR 2RS Contact Seals · Ø30 k6 / Ø42 H7", (-54, -46, 62, 46))
     _draw_deep_groove_panel(p2, 30.0, 42.0, 7.0, "2RS", "6806-2RS", "k6", "H7")
 
-    # Panel 3: ISO 4762 M3/M4/M5 + Nord-Lock X5 + ISO 2338 Dowel
-    p3 = Panel(sheet, 22, 232, 392, 200, "ISO 4762 SHCS, NORD-LOCK X5 & ISO 2338 DOWELS", "Class 12.9 & A4-80 · ISO 6410 3/4 thread circle · Wedge cam α > β", (-18, -28, 38, 28))
-    _draw_iso4762_block(p3, -1.5, 19.0, "M3", 8.0, "FST-P/Q · 0.7–2.15 N·m")
-    _draw_iso4762_block(p3, -1.5, 6.0, "M4", 12.0, "J-QDD-CRB / FT · 4.9 N·m")
-    _draw_iso4762_block(p3, -1.5, -8.5, "M5", 16.0, "J-PEL/QDD-OUT · 9.5 N·m")
-    # Nord-Lock X5 pair & ISO 2338 dowel bottom row
-    nd = mdp.nordlock_and_dowel_views("M5", dowel_d_mm=4.0, dowel_l_mm=12.0)
-    wx, wy = -4.0, -21.5
+    # Panel 3: ISO 4762 M3/M4/M6 + Nord-Lock X6 + ISO 2338 Dowel
+    p3 = Panel(sheet, 22, 232, 392, 200, "ISO 4762 SHCS, NORD-LOCK X6 & ISO 2338 DOWELS", "Class 12.9 Geomet & A4-80 · ISO 6410 3/4 thread circle · Wedge cam α > β", (-20, -30, 42, 28))
+    _draw_iso4762_block(p3, -1.5, 19.0, "M3", 14.0, "FST-Q05 ×6 · 0.9–1.2 N·m")
+    _draw_iso4762_block(p3, -1.5, 6.0, "M4", 12.0, "FST-Q04 Retainer ×8 · 4.9 N·m")
+    _draw_iso4762_block(p3, -1.5, -8.5, "M6", 25.0, "FST-Q01 Out ×6 · 13.5 N·m")
+    nd = mdp.nordlock_and_dowel_views("M6", dowel_d_mm=4.0, dowel_l_mm=10.0)
+    wx, wy = -4.5, -22.5
     p3.rect_hatch(wx, wy - 1.25, wx + nd["washer_d_out"], wy + 1.25, hatch="////", lw=0.65)
     p3.poly([(x + wx, y - 1.25 + wy) for x, y in nd["washer_cam_line"]], lw=0.58, color="#0A0A0A", zorder=6)
-    p3.callout((wx + 0.5 * nd["washer_d_out"], wy + 1.25), (wx + nd["washer_d_out"] + 2.0, wy + 0.8), "Nord-Lock X5\nα > β Wedge", fs=3.8)
-    dx_p, dy_p = 18.0, -21.5
+    p3.callout((wx + 0.5 * nd["washer_d_out"], wy + 1.25), (wx + nd["washer_d_out"] + 2.0, wy + 0.8), "Nord-Lock X6\nα > β Wedge", fs=3.8)
+    dx_p, dy_p = 20.0, -22.5
     p3.poly([(x + dx_p, y + dy_p) for x, y in nd["dowel_outline"]], lw=0.75, fc="#EFEFEF", zorder=5)
-    p3.line((dx_p - 1.5, dy_p), (dx_p + 13.5, dy_p), lw=0.3, ls=(0, (5, 2, 1, 2)), color="#555555", zorder=2)
-    lbl = p3.tx(dx_p + 6.0, dy_p - 4.0)
-    p3.ax.text(lbl[0], lbl[1], "ISO 2338 Ø4×12 h6 Dowel", ha="center", va="center", fontsize=3.9, fontweight="bold", color="#0A0A0A", family="DejaVu Sans", zorder=9)
+    p3.line((dx_p - 1.5, dy_p), (dx_p + 11.5, dy_p), lw=0.3, ls=(0, (5, 2, 1, 2)), color="#555555", zorder=2)
+    lbl = p3.tx(dx_p + 5.0, dy_p - 4.0)
+    p3.ax.text(lbl[0], lbl[1], "ISO 2338 Ø4×10 h6 Dowel", ha="center", va="center", fontsize=3.9, fontweight="bold", color="#0A0A0A", family="DejaVu Sans", zorder=9)
     p3.flush_svg()
 
-    # Panel 4: High-Load J-QDD-OUT Joint Cutaway (M5 12.9 + Nord-Lock X5 + Dowel)
-    p4 = Panel(sheet, 426, 232, 392, 200, "HIGH-LOAD JOINT CUTAWAY · J-QDD-OUT / J-PEL-HIP", "2:1 · M5 12.9 + Nord-Lock X5 + Ø4 Dowel · 2.0–2.1D Al 7075 Engagement", (-18, -14, 34, 14))
+    # Panel 4: High-Load J-QDD-OUT Joint Cutaway (M6×25 12.9 + Nord-Lock X6 + Ø4×10 Dowel)
+    p4 = Panel(sheet, 426, 232, 392, 200, "HIGH-LOAD JOINT CUTAWAY · J-QDD-OUT (12.0 mm FLANGE)", "2:1 · M6×25 Gr 12.9 Geomet + Nord-Lock X6 + 2× Ø4 Dowel @ PCD 52", (-18, -14, 34, 15))
     p4.rect_hatch(-12, -5.0, 26, 0.0, hatch="////", lw=0.7)          # Flange Al 7075
-    p4.rect_hatch(-12, 0.0, 26, 10.5, hatch="\\\\\\\\", lw=0.7)      # QDD Housing Al 7075
-    # Nord-Lock X5 + M5 bolt
-    p4.rect_hatch(-2.5, -6.2, 6.5, -5.0, hatch="xxxx", lw=0.55, fc="#E0E0E0")
-    p4.rect_hatch(-2.25, -11.2, 6.25, -6.2, hatch="", lw=0.80, fc="#FFFFFF")  # M5 head
-    p4.rect_hatch(-0.5, -5.0, 4.5, 9.5, hatch="", lw=0.75, fc="#F5F5F5")      # M5 shank
-    p4.line((0.0, -5.0), (0.0, 9.5), lw=0.34, zorder=6)
-    p4.line((4.0, -5.0), (4.0, 9.5), lw=0.34, zorder=6)
-    # ISO 2338 Ø4×12 dowel pin
-    p4.rect_hatch(14.0, -4.5, 18.0, 7.5, hatch="...", lw=0.75, fc="#DCDCDC")
-    p4.callout((6.5, -5.6), (16.0, -10.2), "Nord-Lock X5\nM5 12.9 · 9.5 N·m (9,800 N)", fs=3.9, ha="center")
-    p4.callout((18.0, 1.5), (27.5, 4.5), "ISO 2338\nØ4×12 H7/p6", fs=3.9)
-    p4.dim_v(0.0, 9.5, -12.0, -15.5, "10.0 mm\n(2.0D)", fs=4.0)
+    p4.rect_hatch(-12, 0.0, 26, 12.0, hatch="\\\\\\\\", lw=0.7)      # QDD-202 Output Flange 12.0 mm
+    p4.rect_hatch(-3.3, -6.2, 7.3, -5.0, hatch="xxxx", lw=0.55, fc="#E0E0E0")
+    p4.rect_hatch(-3.0, -12.2, 7.0, -6.2, hatch="", lw=0.80, fc="#FFFFFF")  # M6 head
+    p4.rect_hatch(-1.0, -5.0, 5.0, 11.5, hatch="", lw=0.75, fc="#F5F5F5")   # M6 shank
+    p4.line((-0.4, -5.0), (-0.4, 11.5), lw=0.34, zorder=6)
+    p4.line((4.4, -5.0), (4.4, 11.5), lw=0.34, zorder=6)
+    p4.rect_hatch(14.0, -4.5, 18.0, 5.5, hatch="...", lw=0.75, fc="#DCDCDC")
+    p4.callout((7.3, -5.6), (17.0, -10.5), "Nord-Lock X6\nM6×25 12.9 · 13.5 N·m", fs=3.9, ha="center")
+    p4.callout((18.0, 1.5), (27.5, 4.5), "ISO 2338\nØ4×10 H7/p6", fs=3.9)
+    p4.dim_v(0.0, 12.0, -12.0, -15.5, "12.0 mm\n(2.0D)", fs=4.0)
     p4.flush_svg()
 
     sheet.draw_table(
         22, 448,
-        [32, 30, 18, 34, 34, 36, 56],
-        "12-DOF BEARING & SEAL SCHEDULE",
-        ["Part No", "Bearing", "Qty", "Dimensions", "Shaft / Bore", "Precision", "Seal / Runout"],
+        [32, 32, 18, 36, 32, 34, 56],
+        "12-DOF BEARING & SEAL SCHEDULE (HIP / KNEE RB8016; ANKLE RB6013)",
+        ["Part No", "Bearing", "Qty", "Dimensions", "Shaft / Bore", "Precision", "Seal / Load"],
         [
-            ["QDD-205..207", "RB9016 CRB", "6", "Ø48/Ø78×4.9", "H7 / g6", "P5 Crossed", "NBR Lip Ø78 · <0.005"],
-            ["QDD-221", "6806-2RS", "12", "30×42×7", "k6 / H7", "ABEC-5 (P5)", "Dual NBR 2RS Contact"],
+            ["QDD-205..207", "THK RB8016", "4", "Ø80/Ø110×16", "g6 / H7", "P5 Crossed", "C0 42.1 kN · 400 Nm"],
+            ["ANKLE-CRB", "THK RB6013", "2", "Ø60/Ø90×13", "g6 / H7", "P5 Crossed", "Ankle compact joint"],
+            ["QDD-221", "6806-2RS", "12", "30×42×7", "k6 / H7", "ABEC-5 (P5)", "Dual NBR 2RS Seal"],
         ],
-        row_h=6.2, fs=4.6,
+        row_h=6.2, fs=4.5,
     )
     sheet.draw_table(
         282, 448,
-        [32, 26, 18, 30, 26, 30, 28, 34, 32, 80],
-        "ISO 4762 / NORD-LOCK / DOWEL HARDWARE SUMMARY (1,004 FASTENERS TOTAL)",
+        [32, 28, 16, 28, 24, 30, 26, 34, 32, 86],
+        "ISO 4762 / NORD-LOCK / DOWEL HARDWARE SUMMARY (ASM-200A)",
         ["Joint ID", "Thread", "Qty", "Grade", "dk", "k / s", "Eng.", "Preload", "Torque", "Retention / Dowel"],
         [
-            ["J-PEL-HIP", "M5", "12", "12.9", "8.5", "5.0 / 4.0", "2.1D", "9,800 N", "9.5 N·m*", "Nord-Lock X5 + Loctite 243"],
-            ["J-QDD-OUT", "M5", "36", "12.9", "8.5", "5.0 / 4.0", "2.0D", "9,800 N", "9.5 N·m*", "Nord-Lock X5 + 2× Ø4 Dowel"],
-            ["J-QDD-CRB", "M4", "48", "12.9", "7.0", "4.0 / 3.0", "1.95D", "6,125 N", "4.9 N·m", "Loctite 243 (star pattern)"],
-            ["J-PEL-RAIL", "M3", "16", "12.9", "5.5", "3.0 / 2.5", "2.0D", "3,583 N", "2.15 N·m", "Nord-Lock X3"],
-            ["J-PEL/COV", "M3", "48", "A4-80", "5.5", "3.0 / 2.5", "2.07D", "1,167 N", "0.7 N·m", "Brass Heat-Set + EPDM"],
+            ["J-QDD-OUT", "M6×25", "6/jnt", "12.9", "10.0", "6.0 / 5.0", "2.0D", "13.5 kN", "13.5 N·m*", "Nord-Lock X6 + 2× Ø4×10"],
+            ["J-PEL-HIP", "M6×25", "12", "12.9", "10.0", "6.0 / 5.0", "2.1D", "13.5 kN", "13.5 N·m*", "Nord-Lock X6 + Loctite 243"],
+            ["J-QDD-CRB", "M4×12", "8/jnt", "12.9", "7.0", "4.0 / 3.0", "2.0D", "6,125 N", "4.9 N·m", "CBORE + Loctite 243 (star)"],
+            ["J-QDD-PCB", "M3", "4/jnt", "Brass", "—", "Hex 5.2", "—", "—", "0.5 N·m", "PCD 84 · JointRing-6L 3oz"],
+            ["J-QDD-CAP", "M3×14", "6/jnt", "A4-80", "5.5", "3.0 / 2.5", "1.6D", "1,400 N", "0.9–1.2 N·m", "Direct Al 7075 tap + EPDM"],
         ],
-        row_h=5.7, fs=4.4,
+        row_h=5.7, fs=4.35,
     )
     sheet.draw_title_block(revisions=[
-        ("B", "2026-12-26", "Add Sheet 6: RB9016 HLR, 6806-2RS, ISO 4762/Nord-Lock/Dowels", "Review"),
+        ("7.3", "2026-12-31", "Update to THK RB8016, M6×25 Geomet, Nord-Lock X6, Al tap", "Review"),
+        ("2.0", "2026-12-26", "Superseded RB9016/M5 draft", "Obs."),
     ], w=192.0)
 
     png_out = EXO_DRAW_DIR / "EXO_Sheet6_Bearings_Fasteners.png"
     svg_out = EXO_DRAW_DIR / "EXO_Sheet6_Bearings_Fasteners.svg"
     sheet.save(png_out, svg_out, pdf=pdf)
-    shutil.copy2(png_out, REPO_ASSETS / "exo12dof_iso_sheet6_bearings_fasteners.png")
 
 
 def merge_pdfs_macos(existing_pdf: pathlib.Path, extra_pdf: pathlib.Path, out_pdf: pathlib.Path) -> None:
@@ -925,21 +934,31 @@ def merge_pdfs_macos(existing_pdf: pathlib.Path, extra_pdf: pathlib.Path, out_pd
 
 
 def main() -> None:
-    gl_solids = load_gaitlite_solids()
-    exo_solids = load_exo_qdd_solids()
+    import argparse
+    p = argparse.ArgumentParser(description="Generate ISO 128 Sheets 5 & 6 for GaitLite-W1 and/or EXO-12DOF.")
+    p.add_argument("--mode", choices=("exo", "gaitlite", "all"), default="all")
+    p.add_argument("--exo-pdf", type=pathlib.Path, default=None, help="Optional 2-page PDF output for EXO Sheets 5 & 6 (skips macOS merge).")
+    args = p.parse_args()
 
-    gl_extra = GL_DRAW_DIR / "_GW1_Sheets5_6_tmp.pdf"
-    with PdfPages(str(gl_extra)) as pdf:
-        build_gaitlite_sheet5(gl_solids, pdf)
-        build_gaitlite_sheet6(pdf)
-    merge_pdfs_macos(GL_DRAW_DIR / "GaitLite_W1_ISO_Drawing_Pack.pdf", gl_extra, GL_DRAW_DIR / "GaitLite_W1_ISO_Drawing_Pack.pdf")
+    if args.mode in ("gaitlite", "all"):
+        gl_solids = load_gaitlite_solids()
+        gl_extra = GL_DRAW_DIR / "_GW1_Sheets5_6_tmp.pdf"
+        with PdfPages(str(gl_extra)) as pdf:
+            build_gaitlite_sheet5(gl_solids, pdf)
+            build_gaitlite_sheet6(pdf)
+        merge_pdfs_macos(GL_DRAW_DIR / "GaitLite_W1_ISO_Drawing_Pack.pdf", gl_extra, GL_DRAW_DIR / "GaitLite_W1_ISO_Drawing_Pack.pdf")
 
-    exo_extra = EXO_DRAW_DIR / "_EXO_Sheets5_6_tmp.pdf"
-    with PdfPages(str(exo_extra)) as pdf:
-        build_exo_sheet5(exo_solids, pdf)
-        build_exo_sheet6(exo_solids, pdf)
-    merge_pdfs_macos(EXO_DRAW_DIR / "Exo12DOF_ISO_Drawing_Pack.pdf", exo_extra, EXO_DRAW_DIR / "Exo12DOF_ISO_Drawing_Pack.pdf")
-    print("DONE: All 4 new ISO 128 sheets generated and merged into 6-page PDFs.")
+    if args.mode in ("exo", "all"):
+        exo_solids = load_exo_qdd_solids()
+        exo_extra = args.exo_pdf if args.exo_pdf is not None else (EXO_DRAW_DIR / "_EXO_Sheets5_6_tmp.pdf")
+        with PdfPages(str(exo_extra)) as pdf:
+            build_exo_sheet5(exo_solids, pdf)
+            build_exo_sheet6(exo_solids, pdf)
+        if args.exo_pdf is None:
+            merge_pdfs_macos(EXO_DRAW_DIR / "Exo12DOF_ISO_Drawing_Pack.pdf", exo_extra, EXO_DRAW_DIR / "Exo12DOF_ISO_Drawing_Pack.pdf")
+        else:
+            print(f"Saved EXO Sheets 5 & 6 vector PDF -> {exo_extra} ({exo_extra.stat().st_size / 1024:.1f} KB)")
+    print("DONE: Requested ISO 128 Sheets 5 & 6 generated.")
 
 
 if __name__ == "__main__":

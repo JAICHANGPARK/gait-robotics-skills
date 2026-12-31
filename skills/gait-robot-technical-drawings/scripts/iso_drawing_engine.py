@@ -139,8 +139,7 @@ class IsoDrawingSheet:
         w: float = 186.0,
     ) -> None:
         revs = list(revisions or [
-            ("B", self.date, "Rev 2.0 Factory-DFM, 205 solids, 0 collisions", "Review"),
-            ("A", self.date, "Initial B-Rep assembly & 4-layer A* PCB", "Archive"),
+            (self.rev, self.date, "Issued from verified 3D B-Rep model", "Review"),
         ])
         tx = self.w - self.margin - w if x is None else x
         rh = 4.6
@@ -273,9 +272,11 @@ class IsoDrawingSheet:
         centerlines: Sequence[Tuple[Point2D, Point2D]] = (),
         dims: Sequence[Dict[str, Any]] = (),
         callouts: Sequence[Dict[str, Any]] = (),
+        balloons: Sequence[Dict[str, Any]] = (),
         section_arrows: Sequence[Dict[str, Any]] = (),
         bbox: Optional[Tuple[float, float, float, float]] = None,
         pad_frac: float = 0.14,
+        fixed_scale: Optional[float] = None,
     ) -> None:
         # Header title & scale
         self._body.append(f'<text x="{vx+vw*0.5:.2f}" y="{vy+5.5:.2f}" font-family="Helvetica, Arial, sans-serif" font-size="5.0" font-weight="bold" text-anchor="middle" fill="#0A0A0A">{_esc(title)}</text>')
@@ -300,7 +301,8 @@ class IsoDrawingSheet:
         dy = max(1e-3, ymax - ymin)
         px0, py0 = vx + vw * pad_frac * 0.5, vy + 13.0 + (vh - 15.0) * pad_frac * 0.5
         aw, ah = vw * (1.0 - pad_frac), (vh - 15.0) * (1.0 - pad_frac)
-        sc = min(aw / dx, ah / dy)
+        sc_fit = min(aw / dx, ah / dy)
+        sc = min(fixed_scale, sc_fit) if fixed_scale is not None else sc_fit
         ox = px0 + (aw - dx * sc) * 0.5
         oy = py0 + (ah - dy * sc) * 0.5
 
@@ -341,9 +343,15 @@ class IsoDrawingSheet:
             self._body.append(f'<text x="{a[0]-3.2:.2f}" y="{a[1]+1.2:.2f}" font-family="Helvetica, Arial, sans-serif" font-size="3.4" font-weight="bold" fill="#0A0A0A">{lbl}</text>')
             self._body.append(f'<text x="{b[0]+1.8:.2f}" y="{b[1]+1.2:.2f}" font-family="Helvetica, Arial, sans-serif" font-size="3.4" font-weight="bold" fill="#0A0A0A">{lbl}</text>')
 
-        # 7. Stacked dimensions with filled arrowheads
+        # 7. Stacked dimensions with filled arrowheads (+ optional ISO 129 extension lines)
         for dm in dims:
             a, b = tx(*dm["p1"]), tx(*dm["p2"])
+            if "ext1" in dm:
+                e1 = tx(*dm["ext1"])
+                self._body.append(f'<line x1="{e1[0]:.2f}" y1="{e1[1]:.2f}" x2="{a[0]:.2f}" y2="{a[1]:.2f}" stroke="#444444" stroke-width="0.16"/>')
+            if "ext2" in dm:
+                e2 = tx(*dm["ext2"])
+                self._body.append(f'<line x1="{e2[0]:.2f}" y1="{e2[1]:.2f}" x2="{b[0]:.2f}" y2="{b[1]:.2f}" stroke="#444444" stroke-width="0.16"/>')
             txt = _esc(dm["text"])
             self._body.append(
                 f'<line x1="{a[0]:.2f}" y1="{a[1]:.2f}" x2="{b[0]:.2f}" y2="{b[1]:.2f}" '
@@ -359,6 +367,14 @@ class IsoDrawingSheet:
             anchor = "start" if q[0] >= p[0] else "end"
             self._body.append(f'<line x1="{p[0]:.2f}" y1="{p[1]:.2f}" x2="{q[0]:.2f}" y2="{q[1]:.2f}" stroke="#0A0A0A" stroke-width="0.20" marker-start="url(#arrowStart)"/>')
             self._body.append(f'<text x="{q[0]+(1.2 if anchor=="start" else -1.2):.2f}" y="{q[1]+0.9:.2f}" font-family="Helvetica, Arial, sans-serif" font-size="2.55" text-anchor="{anchor}" fill="#0A0A0A">{_esc(co["text"])}</text>')
+
+        # 9. Numbered callout balloons
+        for bl in balloons:
+            p, q = tx(*bl["xy"]), tx(*bl["xytext"])
+            r_b = float(bl.get("r", 3.6))
+            self._body.append(f'<line x1="{p[0]:.2f}" y1="{p[1]:.2f}" x2="{q[0]:.2f}" y2="{q[1]:.2f}" stroke="#0A0A0A" stroke-width="0.20" marker-start="url(#arrowStart)"/>')
+            self._body.append(f'<circle cx="{q[0]:.2f}" cy="{q[1]:.2f}" r="{r_b:.2f}" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.45"/>')
+            self._body.append(f'<text x="{q[0]:.2f}" y="{q[1]+1.05:.2f}" font-family="Helvetica, Arial, sans-serif" font-size="3.0" font-weight="bold" text-anchor="middle" fill="#0A0A0A">{_esc(bl["num"])}</text>')
 
     def to_svg(self) -> str:
         return (

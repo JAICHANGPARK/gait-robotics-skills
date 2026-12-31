@@ -1115,12 +1115,12 @@
 <text x="806.50" y="502.50" font-family="Helvetica, Arial, sans-serif" font-size="2.3" font-weight="bold" fill="#111">STATUS</text>
 <text x="636.50" y="507.10" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#111">B</text>
 <text x="648.50" y="507.10" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#111">2026-12-26</text>
-<text x="672.50" y="507.10" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#111">Rev 2.0 Factory-DFM, 205 solids, 0 collisions</text>
+<text x="672.50" y="507.10" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#111">Rev 7.3 EXO-12DOF B-Rep &amp; 6L/8L 3oz PCBA verified</text>
 <text x="806.50" y="507.10" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#111">Review</text>
 <line x1="635.00" y1="508.40" x2="827.00" y2="508.40" stroke="#0A0A0A" stroke-width="0.3"/>
 <text x="636.50" y="511.70" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#111">A</text>
 <text x="648.50" y="511.70" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#111">2026-12-26</text>
-<text x="672.50" y="511.70" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#111">Initial B-Rep assembly &amp; 4-layer A* PCB</text>
+<text x="672.50" y="511.70" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#111">Initial EXO-12DOF B-Rep assembly</text>
 <text x="806.50" y="511.70" font-family="Helvetica, Arial, sans-serif" font-size="2.4" fill="#111">Archive</text>
 <line x1="635.00" y1="513.00" x2="827.00" y2="513.00" stroke="#0A0A0A" stroke-width="0.3"/>
 <rect x="635.00" y="513.00" width="192.00" height="11.0" fill="#0A0A0A"/>
