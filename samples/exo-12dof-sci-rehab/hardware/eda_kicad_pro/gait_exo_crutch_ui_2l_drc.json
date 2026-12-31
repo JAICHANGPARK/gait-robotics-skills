@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-30T12:47:40",
+    "date": "2026-12-31T17:42:08",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -146,7 +146,7 @@
                     "description": "H1 의 참조 필드",
                     "pos": {
                         "x": 3.0,
-                        "y": -0.65
+                        "y": 1.1133
                     },
                     "uuid": "60ad0c18-18f0-44ef-9278-9f6a57a996a2"
                 }
@@ -236,7 +236,7 @@
                     "description": "H2 의 참조 필드",
                     "pos": {
                         "x": 65.0,
-                        "y": -0.65
+                        "y": 1.1133
                     },
                     "uuid": "c8c2d6b7-6663-44c6-b753-ec62d288c886"
                 }
@@ -324,6 +324,52 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
+                    "description": "H2 의 참조 필드",
+                    "pos": {
+                        "x": 65.0,
+                        "y": 1.1133
+                    },
+                    "uuid": "c8c2d6b7-6663-44c6-b753-ec62d288c886"
+                },
+                {
+                    "description": "패드 1 [GND]의 H2 위F.Cu",
+                    "pos": {
+                        "x": 65.0,
+                        "y": 3.0
+                    },
+                    "uuid": "ca8edce6-369a-4faf-b535-4e09254c6351"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "H2 의 참조 필드",
+                    "pos": {
+                        "x": 65.0,
+                        "y": 1.1133
+                    },
+                    "uuid": "c8c2d6b7-6663-44c6-b753-ec62d288c886"
+                },
+                {
+                    "description": "1의 PTH 패드[GND]H2",
+                    "pos": {
+                        "x": 65.0,
+                        "y": 3.0
+                    },
+                    "uuid": "ec8b18a6-073a-42c6-b134-d20d7aa7212c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
                     "description": "J_SWD_MCU 의 참조 필드",
                     "pos": {
                         "x": 31.715,
@@ -361,6 +407,52 @@
                         "y": 29.6
                     },
                     "uuid": "3b8caeb0-e3a8-4a7f-aad5-cf701a42c684"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "H1 의 참조 필드",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 1.1133
+                    },
+                    "uuid": "60ad0c18-18f0-44ef-9278-9f6a57a996a2"
+                },
+                {
+                    "description": "패드 1 [GND]의 H1 위F.Cu",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 3.0
+                    },
+                    "uuid": "801d52d8-1949-4f03-b84e-47710db4d443"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "H1 의 참조 필드",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 1.1133
+                    },
+                    "uuid": "60ad0c18-18f0-44ef-9278-9f6a57a996a2"
+                },
+                {
+                    "description": "1의 PTH 패드[GND]H1",
+                    "pos": {
+                        "x": 3.0,
+                        "y": 3.0
+                    },
+                    "uuid": "d65083bd-991b-423b-bf0c-f0a2ece9f357"
                 }
             ],
             "severity": "warning",

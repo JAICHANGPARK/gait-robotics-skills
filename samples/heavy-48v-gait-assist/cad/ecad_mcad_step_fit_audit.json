@@ -1,0 +1,1678 @@
+{
+  "schema_version": "1.0",
+  "robot": "TitanStride-H48 Rev 2.8",
+  "tool": "skills/gait-robot-design-blender/scripts/step_hardware_fit_validator.py",
+  "clean_room": true,
+  "ts106_internal_cavity_mm": {
+    "x_range": [
+      -381.0,
+      -339.0
+    ],
+    "standoff_face_x": -371.0,
+    "depth_total_mm": 42.0,
+    "depth_above_standoffs_mm": 32.0,
+    "y_range": [
+      -114.0,
+      114.0
+    ],
+    "width_mm": 228.0,
+    "z_range": [
+      1042.0,
+      1294.0
+    ],
+    "height_mm": 252.0
+  },
+  "coplanar_dual_board_layout": {
+    "note": "Side-by-side along Z inside TS_106 (front-to-back X stacking 17.3+20.5=37.8 mm exceeds 32 mm front cavity above 10 mm standoffs!).",
+    "hub_world_x_range": [
+      -372.69,
+      -355.39
+    ],
+    "bms_world_x_range": [
+      -373.83,
+      -353.33
+    ],
+    "board_to_board_z_gap_mm": 15.5,
+    "hub_front_wall_clearance_mm": 16.39,
+    "bms_front_wall_clearance_mm": 14.33,
+    "hub_rear_wall_clearance_mm": 8.31,
+    "bms_rear_wall_clearance_mm": 7.17,
+    "hub_top_wall_clearance_mm": 11.0,
+    "bms_bottom_wall_clearance_mm": 12.5,
+    "hub_side_y_clearance_mm": 26.0,
+    "bms_side_y_clearance_mm": 25.72
+  },
+  "board_probes": {
+    "titanstride_h48_hub_8l": {
+      "file": "samples/heavy-48v-gait-assist/pcb_eda/step_3d/titanstride_h48_hub_8l.step",
+      "solid_count": 275,
+      "valid_solids": 275,
+      "invalid_solids": 0,
+      "invalid_indices": [],
+      "overall_bbox_mm": {
+        "x0": -0.0,
+        "y0": -110.0,
+        "z0": -1.693,
+        "x1": 176.0,
+        "y1": 0.0,
+        "z1": 15.607,
+        "dx": 176.0,
+        "dy": 110.0,
+        "dz": 17.3,
+        "cx": 88.0,
+        "cy": -55.0,
+        "cz": 6.957
+      },
+      "detected_pcb_slab": {
+        "solid_idx": 274,
+        "thickness_mm": 1.652,
+        "footprint_mm": [
+          176.0,
+          110.0
+        ],
+        "bbox": {
+          "x0": -0.0,
+          "y0": -110.0,
+          "z0": 0.0,
+          "x1": 176.0,
+          "y1": 0.0,
+          "z1": 1.652,
+          "dx": 176.0,
+          "dy": 110.0,
+          "dz": 1.652,
+          "cx": 88.0,
+          "cy": -55.0,
+          "cz": 0.826
+        }
+      },
+      "max_top_height_mm": 13.955,
+      "max_bottom_depth_mm": 1.693,
+      "top_tallest_components": [
+        {
+          "solid_idx": 34,
+          "height_above_pcb_mm": 13.955,
+          "vol_mm3": 1526.599,
+          "bbox": {
+            "x0": 163.6,
+            "y0": -37.28,
+            "z0": -1.693,
+            "x1": 173.4,
+            "y1": -21.3,
+            "z1": 15.607,
+            "dx": 9.8,
+            "dy": 15.98,
+            "dz": 17.3,
+            "cx": 168.5,
+            "cy": -29.29,
+            "cz": 6.957
+          }
+        },
+        {
+          "solid_idx": 148,
+          "height_above_pcb_mm": 13.955,
+          "vol_mm3": 1017.733,
+          "bbox": {
+            "x0": 104.38,
+            "y0": -14.0,
+            "z0": -1.693,
+            "x1": 115.28,
+            "y1": -4.2,
+            "z1": 15.607,
+            "dx": 10.9,
+            "dy": 9.8,
+            "dz": 17.3,
+            "cx": 109.83,
+            "cy": -9.1,
+            "cz": 6.957
+          }
+        },
+        {
+          "solid_idx": 253,
+          "height_above_pcb_mm": 13.955,
+          "vol_mm3": 1017.733,
+          "bbox": {
+            "x0": 116.88,
+            "y0": -14.0,
+            "z0": -1.693,
+            "x1": 127.78,
+            "y1": -4.2,
+            "z1": 15.607,
+            "dx": 10.9,
+            "dy": 9.8,
+            "dz": 17.3,
+            "cx": 122.33,
+            "cy": -9.1,
+            "cz": 6.957
+          }
+        },
+        {
+          "solid_idx": 31,
+          "height_above_pcb_mm": 10.655,
+          "vol_mm3": 816.676,
+          "bbox": {
+            "x0": 142.0,
+            "y0": -19.15,
+            "z0": 1.807,
+            "x1": 154.0,
+            "y1": -8.85,
+            "z1": 12.307,
+            "dx": 12.0,
+            "dy": 10.3,
+            "dz": 10.5,
+            "cx": 148.0,
+            "cy": -14.0,
+            "cz": 7.057
+          }
+        },
+        {
+          "solid_idx": 65,
+          "height_above_pcb_mm": 10.655,
+          "vol_mm3": 816.676,
+          "bbox": {
+            "x0": 157.0,
+            "y0": -19.15,
+            "z0": 1.807,
+            "x1": 169.0,
+            "y1": -8.85,
+            "z1": 12.307,
+            "dx": 12.0,
+            "dy": 10.3,
+            "dz": 10.5,
+            "cx": 163.0,
+            "cy": -14.0,
+            "cz": 7.057
+          }
+        }
+      ],
+      "bottom_deepest_components": [
+        {
+          "solid_idx": 34,
+          "depth_below_pcb_mm": 1.693,
+          "vol_mm3": 1526.599,
+          "bbox": {
+            "x0": 163.6,
+            "y0": -37.28,
+            "z0": -1.693,
+            "x1": 173.4,
+            "y1": -21.3,
+            "z1": 15.607,
+            "dx": 9.8,
+            "dy": 15.98,
+            "dz": 17.3,
+            "cx": 168.5,
+            "cy": -29.29,
+            "cz": 6.957
+          }
+        },
+        {
+          "solid_idx": 148,
+          "depth_below_pcb_mm": 1.693,
+          "vol_mm3": 1017.733,
+          "bbox": {
+            "x0": 104.38,
+            "y0": -14.0,
+            "z0": -1.693,
+            "x1": 115.28,
+            "y1": -4.2,
+            "z1": 15.607,
+            "dx": 10.9,
+            "dy": 9.8,
+            "dz": 17.3,
+            "cx": 109.83,
+            "cy": -9.1,
+            "cz": 6.957
+          }
+        },
+        {
+          "solid_idx": 253,
+          "depth_below_pcb_mm": 1.693,
+          "vol_mm3": 1017.733,
+          "bbox": {
+            "x0": 116.88,
+            "y0": -14.0,
+            "z0": -1.693,
+            "x1": 127.78,
+            "y1": -4.2,
+            "z1": 15.607,
+            "dx": 10.9,
+            "dy": 9.8,
+            "dz": 17.3,
+            "cx": 122.33,
+            "cy": -9.1,
+            "cz": 6.957
+          }
+        },
+        {
+          "solid_idx": 51,
+          "depth_below_pcb_mm": 1.193,
+          "vol_mm3": 39.382,
+          "bbox": {
+            "x0": 67.23,
+            "y0": -38.31,
+            "z0": -1.193,
+            "x1": 69.77,
+            "y1": -33.23,
+            "z1": 10.347,
+            "dx": 2.54,
+            "dy": 5.08,
+            "dz": 11.54,
+            "cx": 68.5,
+            "cy": -35.77,
+            "cz": 4.577
+          }
+        }
+      ],
+      "edge_connectors_count": 15,
+      "edge_connectors": [
+        {
+          "solid_idx": 199,
+          "edges": [
+            "X-"
+          ],
+          "overhang_mm": {
+            "X-": -0.125
+          },
+          "height_above_pcb_mm": 3.465,
+          "depth_below_pcb_mm": 0.0,
+          "vol_mm3": 19.971,
+          "bbox": {
+            "x0": 0.125,
+            "y0": -39.67,
+            "z0": 0.857,
+            "x1": 7.455,
+            "y1": -35.2,
+            "z1": 5.117,
+            "dx": 7.33,
+            "dy": 4.47,
+            "dz": 4.26,
+            "cx": 3.79,
+            "cy": -37.435,
+            "cz": 2.987
+          }
+        },
+        {
+          "solid_idx": 217,
+          "edges": [
+            "X-"
+          ],
+          "overhang_mm": {
+            "X-": -0.125
+          },
+          "height_above_pcb_mm": 3.465,
+          "depth_below_pcb_mm": 0.0,
+          "vol_mm3": 19.971,
+          "bbox": {
+            "x0": 0.125,
+            "y0": -35.2,
+            "z0": 0.857,
+            "x1": 7.455,
+            "y1": -30.73,
+            "z1": 5.117,
+            "dx": 7.33,
+            "dy": 4.47,
+            "dz": 4.26,
+            "cx": 3.79,
+            "cy": -32.965,
+            "cz": 2.987
+          }
+        },
+        {
+          "solid_idx": 190,
+          "edges": [
+            "X-"
+          ],
+          "overhang_mm": {
+            "X-": -0.475
+          },
+          "height_above_pcb_mm": 3.145,
+          "depth_below_pcb_mm": 0.0,
+          "vol_mm3": 39.381,
+          "bbox": {
+            "x0": 0.475,
+            "y0": -39.65,
+            "z0": 1.207,
+            "x1": 7.525,
+            "y1": -35.2,
+            "z1": 4.797,
+            "dx": 7.05,
+            "dy": 4.45,
+            "dz": 3.59,
+            "cx": 4.0,
+            "cy": -37.425,
+            "cz": 3.002
+          }
+        },
+        {
+          "solid_idx": 208,
+          "edges": [
+            "X-"
+          ],
+          "overhang_mm": {
+            "X-": -0.475
+          },
+          "height_above_pcb_mm": 3.145,
+          "depth_below_pcb_mm": 0.0,
+          "vol_mm3": 39.381,
+          "bbox": {
+            "x0": 0.475,
+            "y0": -35.2,
+            "z0": 1.207,
+            "x1": 7.525,
+            "y1": -30.75,
+            "z1": 4.797,
+            "dx": 7.05,
+            "dy": 4.45,
+            "dz": 3.59,
+            "cx": 4.0,
+            "cy": -32.975,
+            "cz": 3.002
+          }
+        },
+        {
+          "solid_idx": 186,
+          "edges": [
+            "X-"
+          ],
+          "overhang_mm": {
+            "X-": -0.925
+          },
+          "height_above_pcb_mm": 2.335,
+          "depth_below_pcb_mm": 0.0,
+          "vol_mm3": 0.06,
+          "bbox": {
+            "x0": 0.925,
+            "y0": -38.075,
+            "z0": 3.887,
+            "x1": 3.325,
+            "y1": -37.825,
+            "z1": 3.987,
+            "dx": 2.4,
+            "dy": 0.25,
+            "dz": 0.1,
+            "cx": 2.125,
+            "cy": -37.95,
+            "cz": 3.937
+          }
+        },
+        {
+          "solid_idx": 187,
+          "edges": [
+            "X-"
+          ],
+          "overhang_mm": {
+            "X-": -0.925
+          },
+          "height_above_pcb_mm": 2.335,
+          "depth_below_pcb_mm": 0.0,
+          "vol_mm3": 0.06,
+          "bbox": {
+            "x0": 0.925,
+            "y0": -36.575,
+            "z0": 3.887,
+            "x1": 3.325,
+            "y1": -36.325,
+            "z1": 3.987,
+            "dx": 2.4,
+            "dy": 0.25,
+            "dz": 0.1,
+            "cx": 2.125,
+            "cy": -36.45,
+            "cz": 3.937
+          }
+        },
+        {
+          "solid_idx": 204,
+          "edges": [
+            "X-"
+          ],
+          "overhang_mm": {
+            "X-": -0.925
+          },
+          "height_above_pcb_mm": 2.335,
+          "depth_below_pcb_mm": 0.0,
+          "vol_mm3": 0.06,
+          "bbox": {
+            "x0": 0.925,
+            "y0": -32.575,
+            "z0": 3.887,
+            "x1": 3.325,
+            "y1": -32.325,
+            "z1": 3.987,
+            "dx": 2.4,
+            "dy": 0.25,
+            "dz": 0.1,
+            "cx": 2.125,
+            "cy": -32.45,
+            "cz": 3.937
+          }
+        },
+        {
+          "solid_idx": 205,
+          "edges": [
+            "X-"
+          ],
+          "overhang_mm": {
+            "X-": -0.925
+          },
+          "height_above_pcb_mm": 2.335,
+          "depth_below_pcb_mm": 0.0,
+          "vol_mm3": 0.06,
+          "bbox": {
+            "x0": 0.925,
+            "y0": -34.075,
+            "z0": 3.887,
+            "x1": 3.325,
+            "y1": -33.825,
+            "z1": 3.987,
+            "dx": 2.4,
+            "dy": 0.25,
+            "dz": 0.1,
+            "cx": 2.125,
+            "cy": -33.95,
+            "cz": 3.937
+          }
+        },
+        {
+          "solid_idx": 188,
+          "edges": [
+            "X-"
+          ],
+          "overhang_mm": {
+            "X-": -1.425
+          },
+          "height_above_pcb_mm": 2.335,
+          "depth_below_pcb_mm": 0.0,
+          "vol_mm3": 0.048,
+          "bbox": {
+            "x0": 1.425,
+            "y0": -36.075,
+            "z0": 3.887,
+            "x1": 3.325,
+            "y1": -35.825,
+            "z1": 3.987,
+            "dx": 1.9,
+            "dy": 0.25,
+            "dz": 0.1,
+            "cx": 2.375,
+            "cy": -35.95,
+            "cz": 3.937
+          }
+        },
+        {
+          "solid_idx": 189,
+          "edges": [
+            "X-"
+          ],
+          "overhang_mm": {
+            "X-": -1.425
+          },
+          "height_above_pcb_mm": 2.335,
+          "depth_below_pcb_mm": 0.0,
+          "vol_mm3": 0.048,
+          "bbox": {
+            "x0": 1.425,
+            "y0": -35.575,
+            "z0": 3.887,
+            "x1": 3.325,
+            "y1": -35.325,
+            "z1": 3.987,
+            "dx": 1.9,
+            "dy": 0.25,
+            "dz": 0.1,
+            "cx": 2.375,
+            "cy": -35.45,
+            "cz": 3.937
+          }
+        },
+        {
+          "solid_idx": 206,
+          "edges": [
+            "X-"
+          ],
+          "overhang_mm": {
+            "X-": -1.425
+          },
+          "height_above_pcb_mm": 2.335,
+          "depth_below_pcb_mm": 0.0,
+          "vol_mm3": 0.048,
+          "bbox": {
+            "x0": 1.425,
+            "y0": -34.575,
+            "z0": 3.887,
+            "x1": 3.325,
+            "y1": -34.325,
+            "z1": 3.987,
+            "dx": 1.9,
+            "dy": 0.25,
+            "dz": 0.1,
+            "cx": 2.375,
+            "cy": -34.45,
+            "cz": 3.937
+          }
+        },
+        {
+          "solid_idx": 207,
+          "edges": [
+            "X-"
+          ],
+          "overhang_mm": {
+            "X-": -1.425
+          },
+          "height_above_pcb_mm": 2.335,
+          "depth_below_pcb_mm": 0.0,
+          "vol_mm3": 0.048,
+          "bbox": {
+            "x0": 1.425,
+            "y0": -35.075,
+            "z0": 3.887,
+            "x1": 3.325,
+            "y1": -34.825,
+            "z1": 3.987,
+            "dx": 1.9,
+            "dy": 0.25,
+            "dz": 0.1,
+            "cx": 2.375,
+            "cy": -34.95,
+            "cz": 3.937
+          }
+        },
+        {
+          "solid_idx": 99,
+          "edges": [
+            "Y+"
+          ],
+          "overhang_mm": {
+            "Y+": -1.725
+          },
+          "height_above_pcb_mm": 4.4,
+          "depth_below_pcb_mm": 0.0,
+          "vol_mm3": 100.519,
+          "bbox": {
+            "x0": 63.45,
+            "y0": -6.675,
+            "z0": 1.802,
+            "x1": 72.95,
+            "y1": -1.725,
+            "z1": 6.052,
+            "dx": 9.5,
+            "dy": 4.95,
+            "dz": 4.25,
+            "cx": 68.2,
+            "cy": -4.2,
+            "cz": 3.927
+          }
+        },
+        {
+          "solid_idx": 6,
+          "edges": [
+            "Y+"
+          ],
+          "overhang_mm": {
+            "Y+": -1.725
+          },
+          "height_above_pcb_mm": 4.4,
+          "depth_below_pcb_mm": 0.0,
+          "vol_mm3": 84.08,
+          "bbox": {
+            "x0": 87.875,
+            "y0": -6.675,
+            "z0": 1.802,
+            "x1": 96.125,
+            "y1": -1.725,
+            "z1": 6.052,
+            "dx": 8.25,
+            "dy": 4.95,
+            "dz": 4.25,
+            "cx": 92.0,
+            "cy": -4.2,
+            "cz": 3.927
+          }
+        },
+        {
+          "solid_idx": 227,
+          "edges": [
+            "Y+"
+          ],
+          "overhang_mm": {
+            "Y+": -1.725
+          },
+          "height_above_pcb_mm": 4.4,
+          "depth_below_pcb_mm": 0.0,
+          "vol_mm3": 84.08,
+          "bbox": {
+            "x0": 76.375,
+            "y0": -6.675,
+            "z0": 1.802,
+            "x1": 84.625,
+            "y1": -1.725,
+            "z1": 6.052,
+            "dx": 8.25,
+            "dy": 4.95,
+            "dz": 4.25,
+            "cx": 80.5,
+            "cy": -4.2,
+            "cz": 3.927
+          }
+        }
+      ],
+      "switch_candidates": [
+        {
+          "solid_idx": 6,
+          "edges": [
+            "Y+"
+          ],
+          "height_above_pcb_mm": 4.4,
+          "vol_mm3": 84.08,
+          "bbox": {
+            "x0": 87.875,
+            "y0": -6.675,
+            "z0": 1.802,
+            "x1": 96.125,
+            "y1": -1.725,
+            "z1": 6.052,
+            "dx": 8.25,
+            "dy": 4.95,
+            "dz": 4.25,
+            "cx": 92.0,
+            "cy": -4.2,
+            "cz": 3.927
+          }
+        },
+        {
+          "solid_idx": 99,
+          "edges": [
+            "Y+"
+          ],
+          "height_above_pcb_mm": 4.4,
+          "vol_mm3": 100.519,
+          "bbox": {
+            "x0": 63.45,
+            "y0": -6.675,
+            "z0": 1.802,
+            "x1": 72.95,
+            "y1": -1.725,
+            "z1": 6.052,
+            "dx": 9.5,
+            "dy": 4.95,
+            "dz": 4.25,
+            "cx": 68.2,
+            "cy": -4.2,
+            "cz": 3.927
+          }
+        },
+        {
+          "solid_idx": 186,
+          "edges": [
+            "X-"
+          ],
+          "height_above_pcb_mm": 2.335,
+          "vol_mm3": 0.06,
+          "bbox": {
+            "x0": 0.925,
+            "y0": -38.075,
+            "z0": 3.887,
+            "x1": 3.325,
+            "y1": -37.825,
+            "z1": 3.987,
+            "dx": 2.4,
+            "dy": 0.25,
+            "dz": 0.1,
+            "cx": 2.125,
+            "cy": -37.95,
+            "cz": 3.937
+          }
+        },
+        {
+          "solid_idx": 187,
+          "edges": [
+            "X-"
+          ],
+          "height_above_pcb_mm": 2.335,
+          "vol_mm3": 0.06,
+          "bbox": {
+            "x0": 0.925,
+            "y0": -36.575,
+            "z0": 3.887,
+            "x1": 3.325,
+            "y1": -36.325,
+            "z1": 3.987,
+            "dx": 2.4,
+            "dy": 0.25,
+            "dz": 0.1,
+            "cx": 2.125,
+            "cy": -36.45,
+            "cz": 3.937
+          }
+        },
+        {
+          "solid_idx": 190,
+          "edges": [
+            "X-"
+          ],
+          "height_above_pcb_mm": 3.145,
+          "vol_mm3": 39.381,
+          "bbox": {
+            "x0": 0.475,
+            "y0": -39.65,
+            "z0": 1.207,
+            "x1": 7.525,
+            "y1": -35.2,
+            "z1": 4.797,
+            "dx": 7.05,
+            "dy": 4.45,
+            "dz": 3.59,
+            "cx": 4.0,
+            "cy": -37.425,
+            "cz": 3.002
+          }
+        },
+        {
+          "solid_idx": 199,
+          "edges": [
+            "X-"
+          ],
+          "height_above_pcb_mm": 3.465,
+          "vol_mm3": 19.971,
+          "bbox": {
+            "x0": 0.125,
+            "y0": -39.67,
+            "z0": 0.857,
+            "x1": 7.455,
+            "y1": -35.2,
+            "z1": 5.117,
+            "dx": 7.33,
+            "dy": 4.47,
+            "dz": 4.26,
+            "cx": 3.79,
+            "cy": -37.435,
+            "cz": 2.987
+          }
+        },
+        {
+          "solid_idx": 204,
+          "edges": [
+            "X-"
+          ],
+          "height_above_pcb_mm": 2.335,
+          "vol_mm3": 0.06,
+          "bbox": {
+            "x0": 0.925,
+            "y0": -32.575,
+            "z0": 3.887,
+            "x1": 3.325,
+            "y1": -32.325,
+            "z1": 3.987,
+            "dx": 2.4,
+            "dy": 0.25,
+            "dz": 0.1,
+            "cx": 2.125,
+            "cy": -32.45,
+            "cz": 3.937
+          }
+        },
+        {
+          "solid_idx": 205,
+          "edges": [
+            "X-"
+          ],
+          "height_above_pcb_mm": 2.335,
+          "vol_mm3": 0.06,
+          "bbox": {
+            "x0": 0.925,
+            "y0": -34.075,
+            "z0": 3.887,
+            "x1": 3.325,
+            "y1": -33.825,
+            "z1": 3.987,
+            "dx": 2.4,
+            "dy": 0.25,
+            "dz": 0.1,
+            "cx": 2.125,
+            "cy": -33.95,
+            "cz": 3.937
+          }
+        },
+        {
+          "solid_idx": 208,
+          "edges": [
+            "X-"
+          ],
+          "height_above_pcb_mm": 3.145,
+          "vol_mm3": 39.381,
+          "bbox": {
+            "x0": 0.475,
+            "y0": -35.2,
+            "z0": 1.207,
+            "x1": 7.525,
+            "y1": -30.75,
+            "z1": 4.797,
+            "dx": 7.05,
+            "dy": 4.45,
+            "dz": 3.59,
+            "cx": 4.0,
+            "cy": -32.975,
+            "cz": 3.002
+          }
+        },
+        {
+          "solid_idx": 217,
+          "edges": [
+            "X-"
+          ],
+          "height_above_pcb_mm": 3.465,
+          "vol_mm3": 19.971,
+          "bbox": {
+            "x0": 0.125,
+            "y0": -35.2,
+            "z0": 0.857,
+            "x1": 7.455,
+            "y1": -30.73,
+            "z1": 5.117,
+            "dx": 7.33,
+            "dy": 4.47,
+            "dz": 4.26,
+            "cx": 3.79,
+            "cy": -32.965,
+            "cz": 2.987
+          }
+        },
+        {
+          "solid_idx": 227,
+          "edges": [
+            "Y+"
+          ],
+          "height_above_pcb_mm": 4.4,
+          "vol_mm3": 84.08,
+          "bbox": {
+            "x0": 76.375,
+            "y0": -6.675,
+            "z0": 1.802,
+            "x1": 84.625,
+            "y1": -1.725,
+            "z1": 6.052,
+            "dx": 8.25,
+            "dy": 4.95,
+            "dz": 4.25,
+            "cx": 80.5,
+            "cy": -4.2,
+            "cz": 3.927
+          }
+        }
+      ]
+    },
+    "titanstride_h48_bms_4l": {
+      "file": "samples/heavy-48v-gait-assist/pcb_eda/step_3d/titanstride_h48_bms_4l.step",
+      "solid_count": 165,
+      "valid_solids": 165,
+      "invalid_solids": 0,
+      "invalid_indices": [],
+      "overall_bbox_mm": {
+        "x0": -0.0,
+        "y0": -100.0,
+        "z0": -2.834,
+        "x1": 176.55,
+        "y1": 3.0,
+        "z1": 17.666,
+        "dx": 176.55,
+        "dy": 103.0,
+        "dz": 20.5,
+        "cx": 88.275,
+        "cy": -48.5,
+        "cz": 7.416
+      },
+      "detected_pcb_slab": {
+        "solid_idx": 164,
+        "thickness_mm": 1.511,
+        "footprint_mm": [
+          176.0,
+          100.0
+        ],
+        "bbox": {
+          "x0": -0.0,
+          "y0": -100.0,
+          "z0": 0.0,
+          "x1": 176.0,
+          "y1": 0.0,
+          "z1": 1.511,
+          "dx": 176.0,
+          "dy": 100.0,
+          "dz": 1.511,
+          "cx": 88.0,
+          "cy": -50.0,
+          "cz": 0.755
+        }
+      },
+      "max_top_height_mm": 16.155,
+      "max_bottom_depth_mm": 2.834,
+      "top_tallest_components": [
+        {
+          "solid_idx": 39,
+          "height_above_pcb_mm": 16.155,
+          "vol_mm3": 719.017,
+          "bbox": {
+            "x0": 7.15,
+            "y0": -19.05,
+            "z0": 1.666,
+            "x1": 23.05,
+            "y1": -10.95,
+            "z1": 17.666,
+            "dx": 15.9,
+            "dy": 8.1,
+            "dz": 16.0,
+            "cx": 15.1,
+            "cy": -15.0,
+            "cz": 9.666
+          }
+        },
+        {
+          "solid_idx": 114,
+          "height_above_pcb_mm": 16.155,
+          "vol_mm3": 719.017,
+          "bbox": {
+            "x0": 160.65,
+            "y0": -30.05,
+            "z0": 1.666,
+            "x1": 176.55,
+            "y1": -21.95,
+            "z1": 17.666,
+            "dx": 15.9,
+            "dy": 8.1,
+            "dz": 16.0,
+            "cx": 168.6,
+            "cy": -26.0,
+            "cz": 9.666
+          }
+        },
+        {
+          "solid_idx": 37,
+          "height_above_pcb_mm": 14.755,
+          "vol_mm3": 168.448,
+          "bbox": {
+            "x0": 16.55,
+            "y0": -17.15,
+            "z0": -2.834,
+            "x1": 20.85,
+            "y1": -12.85,
+            "z1": 16.266,
+            "dx": 4.3,
+            "dy": 4.3,
+            "dz": 19.1,
+            "cx": 18.7,
+            "cy": -15.0,
+            "cz": 6.716
+          }
+        },
+        {
+          "solid_idx": 38,
+          "height_above_pcb_mm": 14.755,
+          "vol_mm3": 168.448,
+          "bbox": {
+            "x0": 9.35,
+            "y0": -17.15,
+            "z0": -2.834,
+            "x1": 13.65,
+            "y1": -12.85,
+            "z1": 16.266,
+            "dx": 4.3,
+            "dy": 4.3,
+            "dz": 19.1,
+            "cx": 11.5,
+            "cy": -15.0,
+            "cz": 6.716
+          }
+        },
+        {
+          "solid_idx": 112,
+          "height_above_pcb_mm": 14.755,
+          "vol_mm3": 168.448,
+          "bbox": {
+            "x0": 170.05,
+            "y0": -28.15,
+            "z0": -2.834,
+            "x1": 174.35,
+            "y1": -23.85,
+            "z1": 16.266,
+            "dx": 4.3,
+            "dy": 4.3,
+            "dz": 19.1,
+            "cx": 172.2,
+            "cy": -26.0,
+            "cz": 6.716
+          }
+        }
+      ],
+      "bottom_deepest_components": [
+        {
+          "solid_idx": 37,
+          "depth_below_pcb_mm": 2.834,
+          "vol_mm3": 168.448,
+          "bbox": {
+            "x0": 16.55,
+            "y0": -17.15,
+            "z0": -2.834,
+            "x1": 20.85,
+            "y1": -12.85,
+            "z1": 16.266,
+            "dx": 4.3,
+            "dy": 4.3,
+            "dz": 19.1,
+            "cx": 18.7,
+            "cy": -15.0,
+            "cz": 6.716
+          }
+        },
+        {
+          "solid_idx": 38,
+          "depth_below_pcb_mm": 2.834,
+          "vol_mm3": 168.448,
+          "bbox": {
+            "x0": 9.35,
+            "y0": -17.15,
+            "z0": -2.834,
+            "x1": 13.65,
+            "y1": -12.85,
+            "z1": 16.266,
+            "dx": 4.3,
+            "dy": 4.3,
+            "dz": 19.1,
+            "cx": 11.5,
+            "cy": -15.0,
+            "cz": 6.716
+          }
+        },
+        {
+          "solid_idx": 112,
+          "depth_below_pcb_mm": 2.834,
+          "vol_mm3": 168.448,
+          "bbox": {
+            "x0": 170.05,
+            "y0": -28.15,
+            "z0": -2.834,
+            "x1": 174.35,
+            "y1": -23.85,
+            "z1": 16.266,
+            "dx": 4.3,
+            "dy": 4.3,
+            "dz": 19.1,
+            "cx": 172.2,
+            "cy": -26.0,
+            "cz": 6.716
+          }
+        },
+        {
+          "solid_idx": 113,
+          "depth_below_pcb_mm": 2.834,
+          "vol_mm3": 168.448,
+          "bbox": {
+            "x0": 162.85,
+            "y0": -28.15,
+            "z0": -2.834,
+            "x1": 167.15,
+            "y1": -23.85,
+            "z1": 16.266,
+            "dx": 4.3,
+            "dy": 4.3,
+            "dz": 19.1,
+            "cx": 165.0,
+            "cy": -26.0,
+            "cz": 6.716
+          }
+        },
+        {
+          "solid_idx": 10,
+          "depth_below_pcb_mm": 1.734,
+          "vol_mm3": 469.346,
+          "bbox": {
+            "x0": 79.85,
+            "y0": -8.5,
+            "z0": -1.734,
+            "x1": 102.25,
+            "y1": 3.0,
+            "z1": 7.766,
+            "dx": 22.4,
+            "dy": 11.5,
+            "dz": 9.5,
+            "cx": 91.05,
+            "cy": -2.75,
+            "cz": 3.016
+          }
+        }
+      ],
+      "edge_connectors_count": 5,
+      "edge_connectors": [
+        {
+          "solid_idx": 10,
+          "edges": [
+            "Y+"
+          ],
+          "overhang_mm": {
+            "Y+": 3.0
+          },
+          "height_above_pcb_mm": 6.255,
+          "depth_below_pcb_mm": 1.734,
+          "vol_mm3": 469.346,
+          "bbox": {
+            "x0": 79.85,
+            "y0": -8.5,
+            "z0": -1.734,
+            "x1": 102.25,
+            "y1": 3.0,
+            "z1": 7.766,
+            "dx": 22.4,
+            "dy": 11.5,
+            "dz": 9.5,
+            "cx": 91.05,
+            "cy": -2.75,
+            "cz": 3.016
+          }
+        },
+        {
+          "solid_idx": 60,
+          "edges": [
+            "Y+"
+          ],
+          "overhang_mm": {
+            "Y+": 3.0
+          },
+          "height_above_pcb_mm": 6.255,
+          "depth_below_pcb_mm": 1.734,
+          "vol_mm3": 469.346,
+          "bbox": {
+            "x0": 55.05,
+            "y0": -8.5,
+            "z0": -1.734,
+            "x1": 77.45,
+            "y1": 3.0,
+            "z1": 7.766,
+            "dx": 22.4,
+            "dy": 11.5,
+            "dz": 9.5,
+            "cx": 66.25,
+            "cy": -2.75,
+            "cz": 3.016
+          }
+        },
+        {
+          "solid_idx": 114,
+          "edges": [
+            "X+"
+          ],
+          "overhang_mm": {
+            "X+": 0.55
+          },
+          "height_above_pcb_mm": 16.155,
+          "depth_below_pcb_mm": 0.0,
+          "vol_mm3": 719.017,
+          "bbox": {
+            "x0": 160.65,
+            "y0": -30.05,
+            "z0": 1.666,
+            "x1": 176.55,
+            "y1": -21.95,
+            "z1": 17.666,
+            "dx": 15.9,
+            "dy": 8.1,
+            "dz": 16.0,
+            "cx": 168.6,
+            "cy": -26.0,
+            "cz": 9.666
+          }
+        },
+        {
+          "solid_idx": 112,
+          "edges": [
+            "X+"
+          ],
+          "overhang_mm": {
+            "X+": -1.65
+          },
+          "height_above_pcb_mm": 14.755,
+          "depth_below_pcb_mm": 2.834,
+          "vol_mm3": 168.448,
+          "bbox": {
+            "x0": 170.05,
+            "y0": -28.15,
+            "z0": -2.834,
+            "x1": 174.35,
+            "y1": -23.85,
+            "z1": 16.266,
+            "dx": 4.3,
+            "dy": 4.3,
+            "dz": 19.1,
+            "cx": 172.2,
+            "cy": -26.0,
+            "cz": 6.716
+          }
+        },
+        {
+          "solid_idx": 25,
+          "edges": [
+            "Y+"
+          ],
+          "overhang_mm": {
+            "Y+": -1.725
+          },
+          "height_above_pcb_mm": 4.4,
+          "depth_below_pcb_mm": 0.0,
+          "vol_mm3": 100.519,
+          "bbox": {
+            "x0": 104.45,
+            "y0": -6.675,
+            "z0": 1.661,
+            "x1": 113.95,
+            "y1": -1.725,
+            "z1": 5.911,
+            "dx": 9.5,
+            "dy": 4.95,
+            "dz": 4.25,
+            "cx": 109.2,
+            "cy": -4.2,
+            "cz": 3.786
+          }
+        }
+      ],
+      "switch_candidates": [
+        {
+          "solid_idx": 25,
+          "edges": [
+            "Y+"
+          ],
+          "height_above_pcb_mm": 4.4,
+          "vol_mm3": 100.519,
+          "bbox": {
+            "x0": 104.45,
+            "y0": -6.675,
+            "z0": 1.661,
+            "x1": 113.95,
+            "y1": -1.725,
+            "z1": 5.911,
+            "dx": 9.5,
+            "dy": 4.95,
+            "dz": 4.25,
+            "cx": 109.2,
+            "cy": -4.2,
+            "cz": 3.786
+          }
+        }
+      ]
+    },
+    "titanstride_h48_joint_6l": {
+      "file": "samples/heavy-48v-gait-assist/pcb_eda/step_3d/titanstride_h48_joint_6l.step",
+      "solid_count": 164,
+      "valid_solids": 164,
+      "invalid_solids": 0,
+      "invalid_indices": [],
+      "overall_bbox_mm": {
+        "x0": 3.0,
+        "y0": -117.0,
+        "z0": -10.655,
+        "x1": 117.0,
+        "y1": -3.0,
+        "z1": 19.735,
+        "dx": 114.0,
+        "dy": 114.0,
+        "dz": 30.39,
+        "cx": 60.0,
+        "cy": -60.0,
+        "cz": 4.54
+      },
+      "detected_pcb_slab": {
+        "solid_idx": 163,
+        "thickness_mm": 1.58,
+        "footprint_mm": [
+          114.0,
+          114.0
+        ],
+        "bbox": {
+          "x0": 3.0,
+          "y0": -117.0,
+          "z0": 0.0,
+          "x1": 117.0,
+          "y1": -3.0,
+          "z1": 1.58,
+          "dx": 114.0,
+          "dy": 114.0,
+          "dz": 1.58,
+          "cx": 60.0,
+          "cy": -60.0,
+          "cz": 0.79
+        }
+      },
+      "max_top_height_mm": 18.155,
+      "max_bottom_depth_mm": 10.655,
+      "top_tallest_components": [
+        {
+          "solid_idx": 13,
+          "height_above_pcb_mm": 18.155,
+          "vol_mm3": 1521.938,
+          "bbox": {
+            "x0": 4.718,
+            "y0": -66.995,
+            "z0": -3.265,
+            "x1": 15.918,
+            "y1": -56.265,
+            "z1": 19.735,
+            "dx": 11.2,
+            "dy": 10.73,
+            "dz": 23.0,
+            "cx": 10.318,
+            "cy": -61.63,
+            "cz": 8.235
+          }
+        },
+        {
+          "solid_idx": 39,
+          "height_above_pcb_mm": 18.155,
+          "vol_mm3": 2282.907,
+          "bbox": {
+            "x0": 50.518,
+            "y0": -114.199,
+            "z0": -3.265,
+            "x1": 66.328,
+            "y1": -102.999,
+            "z1": 19.735,
+            "dx": 15.81,
+            "dy": 11.2,
+            "dz": 23.0,
+            "cx": 58.423,
+            "cy": -108.599,
+            "cz": 8.235
+          }
+        },
+        {
+          "solid_idx": 15,
+          "height_above_pcb_mm": 8.695,
+          "vol_mm3": 39.382,
+          "bbox": {
+            "x0": 44.02,
+            "y0": -12.903,
+            "z0": -1.265,
+            "x1": 49.1,
+            "y1": -10.363,
+            "z1": 10.275,
+            "dx": 5.08,
+            "dy": 2.54,
+            "dz": 11.54,
+            "cx": 46.56,
+            "cy": -11.633,
+            "cz": 4.505
+          }
+        },
+        {
+          "solid_idx": 66,
+          "height_above_pcb_mm": 6.255,
+          "vol_mm3": 181.047,
+          "bbox": {
+            "x0": 79.419,
+            "y0": -21.939,
+            "z0": -1.665,
+            "x1": 86.819,
+            "y1": -10.439,
+            "z1": 7.835,
+            "dx": 7.4,
+            "dy": 11.5,
+            "dz": 9.5,
+            "cx": 83.119,
+            "cy": -16.189,
+            "cz": 3.085
+          }
+        },
+        {
+          "solid_idx": 59,
+          "height_above_pcb_mm": 4.555,
+          "vol_mm3": 19.804,
+          "bbox": {
+            "x0": 24.798,
+            "y0": -37.04,
+            "z0": 1.735,
+            "x1": 30.368,
+            "y1": -30.69,
+            "z1": 6.135,
+            "dx": 5.57,
+            "dy": 6.35,
+            "dz": 4.4,
+            "cx": 27.583,
+            "cy": -33.865,
+            "cz": 3.935
+          }
+        }
+      ],
+      "bottom_deepest_components": [
+        {
+          "solid_idx": 142,
+          "depth_below_pcb_mm": 10.655,
+          "vol_mm3": 816.676,
+          "bbox": {
+            "x0": 14.0,
+            "y0": -81.15,
+            "z0": -10.655,
+            "x1": 26.0,
+            "y1": -70.85,
+            "z1": -0.155,
+            "dx": 12.0,
+            "dy": 10.3,
+            "dz": 10.5,
+            "cx": 20.0,
+            "cy": -76.0,
+            "cz": -5.405
+          }
+        },
+        {
+          "solid_idx": 144,
+          "depth_below_pcb_mm": 10.655,
+          "vol_mm3": 816.676,
+          "bbox": {
+            "x0": 38.85,
+            "y0": -26.0,
+            "z0": -10.655,
+            "x1": 49.15,
+            "y1": -14.0,
+            "z1": -0.155,
+            "dx": 10.3,
+            "dy": 12.0,
+            "dz": 10.5,
+            "cx": 44.0,
+            "cy": -20.0,
+            "cz": -5.405
+          }
+        },
+        {
+          "solid_idx": 148,
+          "depth_below_pcb_mm": 10.655,
+          "vol_mm3": 816.676,
+          "bbox": {
+            "x0": 28.0,
+            "y0": -41.15,
+            "z0": -10.655,
+            "x1": 40.0,
+            "y1": -30.85,
+            "z1": -0.155,
+            "dx": 12.0,
+            "dy": 10.3,
+            "dz": 10.5,
+            "cx": 34.0,
+            "cy": -36.0,
+            "cz": -5.405
+          }
+        },
+        {
+          "solid_idx": 151,
+          "depth_below_pcb_mm": 10.655,
+          "vol_mm3": 816.676,
+          "bbox": {
+            "x0": 90.0,
+            "y0": -41.15,
+            "z0": -10.655,
+            "x1": 102.0,
+            "y1": -30.85,
+            "z1": -0.155,
+            "dx": 12.0,
+            "dy": 10.3,
+            "dz": 10.5,
+            "cx": 96.0,
+            "cy": -36.0,
+            "cz": -5.405
+          }
+        },
+        {
+          "solid_idx": 156,
+          "depth_below_pcb_mm": 10.655,
+          "vol_mm3": 816.676,
+          "bbox": {
+            "x0": 12.0,
+            "y0": -49.15,
+            "z0": -10.655,
+            "x1": 24.0,
+            "y1": -38.85,
+            "z1": -0.155,
+            "dx": 12.0,
+            "dy": 10.3,
+            "dz": 10.5,
+            "cx": 18.0,
+            "cy": -44.0,
+            "cz": -5.405
+          }
+        }
+      ],
+      "edge_connectors_count": 1,
+      "edge_connectors": [
+        {
+          "solid_idx": 13,
+          "edges": [
+            "X-"
+          ],
+          "overhang_mm": {
+            "X-": -1.718
+          },
+          "height_above_pcb_mm": 18.155,
+          "depth_below_pcb_mm": 3.265,
+          "vol_mm3": 1521.938,
+          "bbox": {
+            "x0": 4.718,
+            "y0": -66.995,
+            "z0": -3.265,
+            "x1": 15.918,
+            "y1": -56.265,
+            "z1": 19.735,
+            "dx": 11.2,
+            "dy": 10.73,
+            "dz": 23.0,
+            "cx": 10.318,
+            "cy": -61.63,
+            "cz": 8.235
+          }
+        }
+      ],
+      "switch_candidates": []
+    }
+  },
+  "ts106_fit_validations": {
+    "titanstride_h48_hub_8l": {
+      "ok": true,
+      "enclosure_file": "TS_106_Rear_Hub_Electronics_Bay (from build_titanstride_h48_cad.py)",
+      "board_file": "samples/heavy-48v-gait-assist/pcb_eda/step_3d/titanstride_h48_hub_8l.step",
+      "board_transform": {
+        "translate_mm": [
+          -371.0,
+          -88.0,
+          1283.0
+        ],
+        "rotate_deg": [
+          0.0,
+          90.0,
+          90.0
+        ]
+      },
+      "enclosure_hygiene": {
+        "solid_count": 1,
+        "expected_solids": 1,
+        "solid_count_ok": true,
+        "invalid_solids": 0,
+        "solids": [
+          {
+            "idx": 0,
+            "valid": true,
+            "vol_mm3": 692434.1287,
+            "bbox": {
+              "x0": -385.0,
+              "y0": -124.0,
+              "z0": 1030.0,
+              "x1": -335.0,
+              "y1": 124.0,
+              "z1": 1306.0,
+              "dx": 50.0,
+              "dy": 248.0,
+              "dz": 276.0,
+              "cx": -360.0,
+              "cy": 0.0,
+              "cz": 1168.0
+            }
+          }
+        ]
+      },
+      "board_solid_count": 275,
+      "aabb_candidate_pairs": 275,
+      "interference_vol_mm3": 0.0,
+      "clearance_tol_mm3": 0.01,
+      "interference_ok": true,
+      "collision_chunks_count": 0,
+      "collision_chunks": [],
+      "port_checks_ok": true,
+      "port_checks": []
+    },
+    "titanstride_h48_bms_4l": {
+      "ok": true,
+      "enclosure_file": "TS_106_Rear_Hub_Electronics_Bay (from build_titanstride_h48_cad.py)",
+      "board_file": "samples/heavy-48v-gait-assist/pcb_eda/step_3d/titanstride_h48_bms_4l.step",
+      "board_transform": {
+        "translate_mm": [
+          -371.0,
+          -88.275,
+          1154.5
+        ],
+        "rotate_deg": [
+          0.0,
+          90.0,
+          90.0
+        ]
+      },
+      "enclosure_hygiene": {
+        "solid_count": 1,
+        "expected_solids": 1,
+        "solid_count_ok": true,
+        "invalid_solids": 0,
+        "solids": [
+          {
+            "idx": 0,
+            "valid": true,
+            "vol_mm3": 692434.1287,
+            "bbox": {
+              "x0": -385.0,
+              "y0": -124.0,
+              "z0": 1030.0,
+              "x1": -335.0,
+              "y1": 124.0,
+              "z1": 1306.0,
+              "dx": 50.0,
+              "dy": 248.0,
+              "dz": 276.0,
+              "cx": -360.0,
+              "cy": 0.0,
+              "cz": 1168.0
+            }
+          }
+        ]
+      },
+      "board_solid_count": 165,
+      "aabb_candidate_pairs": 165,
+      "interference_vol_mm3": 0.0,
+      "clearance_tol_mm3": 0.01,
+      "interference_ok": true,
+      "collision_chunks_count": 0,
+      "collision_chunks": [],
+      "port_checks_ok": true,
+      "port_checks": []
+    }
+  },
+  "all_ok": true
+}

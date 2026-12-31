@@ -14,10 +14,11 @@
       "undrilled_count": 0,
       "no_copper_count": 0
     },
+    "zip_netcheck_ok": true,
     "gerber_sample_defects": {},
     "silk_audit": {
       "top": {
-        "silk_on_pad_mm2": 0.863,
+        "silk_on_pad_mm2": 0.971,
         "silk_outside_outline_mm2": 0.0
       },
       "bottom": {
@@ -52,10 +53,11 @@
       "undrilled_count": 0,
       "no_copper_count": 0
     },
+    "zip_netcheck_ok": true,
     "gerber_sample_defects": {},
     "silk_audit": {
       "top": {
-        "silk_on_pad_mm2": 0.297,
+        "silk_on_pad_mm2": 0.41,
         "silk_outside_outline_mm2": 0.0
       },
       "bottom": {
@@ -90,11 +92,12 @@
       "undrilled_count": 0,
       "no_copper_count": 0
     },
+    "zip_netcheck_ok": true,
     "gerber_sample_defects": {},
     "silk_audit": {
       "top": {
-        "silk_on_pad_mm2": 0.02,
-        "silk_outside_outline_mm2": 0.492
+        "silk_on_pad_mm2": 0.0,
+        "silk_outside_outline_mm2": 0.0
       },
       "bottom": {
         "silk_on_pad_mm2": 0.0,
@@ -128,11 +131,12 @@
       "undrilled_count": 0,
       "no_copper_count": 0
     },
+    "zip_netcheck_ok": true,
     "gerber_sample_defects": {},
     "silk_audit": {
       "top": {
-        "silk_on_pad_mm2": 0.223,
-        "silk_outside_outline_mm2": 0.708
+        "silk_on_pad_mm2": 0.0,
+        "silk_outside_outline_mm2": 0.0
       },
       "bottom": {
         "silk_on_pad_mm2": 0.0,
@@ -166,11 +170,12 @@
       "undrilled_count": 0,
       "no_copper_count": 0
     },
+    "zip_netcheck_ok": true,
     "gerber_sample_defects": {},
     "silk_audit": {
       "top": {
         "silk_on_pad_mm2": 0.0,
-        "silk_outside_outline_mm2": 14.695
+        "silk_outside_outline_mm2": 0.0
       },
       "bottom": {
         "silk_on_pad_mm2": 0.0,
@@ -204,11 +209,12 @@
       "undrilled_count": 0,
       "no_copper_count": 0
     },
+    "zip_netcheck_ok": true,
     "gerber_sample_defects": {},
     "silk_audit": {
       "top": {
-        "silk_on_pad_mm2": 0.238,
-        "silk_outside_outline_mm2": 0.492
+        "silk_on_pad_mm2": 0.0,
+        "silk_outside_outline_mm2": 0.0
       },
       "bottom": {
         "silk_on_pad_mm2": 0.0,
@@ -242,11 +248,12 @@
       "undrilled_count": 0,
       "no_copper_count": 0
     },
+    "zip_netcheck_ok": true,
     "gerber_sample_defects": {},
     "silk_audit": {
       "top": {
-        "silk_on_pad_mm2": 0.105,
-        "silk_outside_outline_mm2": 0.708
+        "silk_on_pad_mm2": 0.0,
+        "silk_outside_outline_mm2": 0.0
       },
       "bottom": {
         "silk_on_pad_mm2": 0.0,
@@ -280,11 +287,12 @@
       "undrilled_count": 0,
       "no_copper_count": 0
     },
+    "zip_netcheck_ok": true,
     "gerber_sample_defects": {},
     "silk_audit": {
       "top": {
         "silk_on_pad_mm2": 0.0,
-        "silk_outside_outline_mm2": 3.107
+        "silk_outside_outline_mm2": 0.0
       },
       "bottom": {
         "silk_on_pad_mm2": 0.0,
@@ -318,14 +326,15 @@
       "undrilled_count": 0,
       "no_copper_count": 0
     },
+    "zip_netcheck_ok": true,
     "gerber_sample_defects": {},
     "silk_audit": {
       "top": {
-        "silk_on_pad_mm2": 0.033,
-        "silk_outside_outline_mm2": 0.86
+        "silk_on_pad_mm2": 0.0,
+        "silk_outside_outline_mm2": 0.0
       },
       "bottom": {
-        "silk_on_pad_mm2": 0.828,
+        "silk_on_pad_mm2": 0.0,
         "silk_outside_outline_mm2": 0.0
       }
     },
@@ -356,11 +365,12 @@
       "undrilled_count": 0,
       "no_copper_count": 0
     },
+    "zip_netcheck_ok": true,
     "gerber_sample_defects": {},
     "silk_audit": {
       "top": {
         "silk_on_pad_mm2": 0.0,
-        "silk_outside_outline_mm2": 18.715
+        "silk_outside_outline_mm2": 0.0
       },
       "bottom": {
         "silk_on_pad_mm2": 0.0,

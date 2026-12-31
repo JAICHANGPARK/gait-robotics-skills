@@ -1,7 +1,7 @@
 {
   "robot": "TitanStride-H48 Rev 2.1",
   "all_boards_ready_to_order": true,
-  "total_footprints": 608,
+  "total_footprints": 607,
   "boards": [
     {
       "board": "titanstride_h48_hub_8l",
@@ -17,14 +17,14 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/heavy-48v-gait-assist/fab_release/titanstride_h48_hub_8l/titanstride_h48_hub_8l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 688.7,
+      "ordering_zip_kb": 688.5,
       "ready_to_order": true
     },
     {
       "board": "titanstride_h48_joint_6l",
       "layers": 6,
       "copper_oz": "3 oz outer / 2 oz inner",
-      "footprints": 176,
+      "footprints": 175,
       "unique_bom_lines": 75,
       "cpl_rows": 167,
       "gerber_and_drill_files": 17,
@@ -34,7 +34,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/heavy-48v-gait-assist/fab_release/titanstride_h48_joint_6l/titanstride_h48_joint_6l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 602.1,
+      "ordering_zip_kb": 600.8,
       "ready_to_order": true
     },
     {
@@ -51,7 +51,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/heavy-48v-gait-assist/fab_release/titanstride_h48_bms_4l/titanstride_h48_bms_4l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 394.9,
+      "ordering_zip_kb": 393.6,
       "ready_to_order": true
     }
   ]

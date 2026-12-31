@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-30T12:47:32",
+    "date": "2026-12-31T17:42:14",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -48,52 +48,6 @@
             ],
             "severity": "warning",
             "type": "track_dangling"
-        },
-        {
-            "description": "Silkscreen clipped by board edge",
-            "items": [
-                {
-                    "description": "세그먼트 (Edge.Cuts)",
-                    "pos": {
-                        "x": 2.0,
-                        "y": 0.0
-                    },
-                    "uuid": "79a3a2e2-fd7e-40b0-b564-83cb843b4b35"
-                },
-                {
-                    "description": "H1 의 참조 필드",
-                    "pos": {
-                        "x": 3.5,
-                        "y": -0.15
-                    },
-                    "uuid": "576bd4ca-7537-4de9-a8ac-8ec5e6b2552c"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_edge_clearance"
-        },
-        {
-            "description": "Silkscreen clipped by board edge",
-            "items": [
-                {
-                    "description": "세그먼트 (Edge.Cuts)",
-                    "pos": {
-                        "x": 2.0,
-                        "y": 0.0
-                    },
-                    "uuid": "79a3a2e2-fd7e-40b0-b564-83cb843b4b35"
-                },
-                {
-                    "description": "H2 의 참조 필드",
-                    "pos": {
-                        "x": 130.5,
-                        "y": -0.15
-                    },
-                    "uuid": "69a49ac8-a39c-4e50-be32-1f46a294606e"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_edge_clearance"
         },
         {
             "description": "드릴홀이 서로 너무 가깝게 뚫음 (보드 설정 제약 조건 최소 값 0.2000 mm; 실제 값 0.0000 mm)",
@@ -599,7 +553,7 @@
                     "description": "H1 의 참조 필드",
                     "pos": {
                         "x": 3.5,
-                        "y": -0.15
+                        "y": 1.1133
                     },
                     "uuid": "576bd4ca-7537-4de9-a8ac-8ec5e6b2552c"
                 }
@@ -914,7 +868,7 @@
                     "description": "H2 의 참조 필드",
                     "pos": {
                         "x": 130.5,
-                        "y": -0.15
+                        "y": 1.1133
                     },
                     "uuid": "69a49ac8-a39c-4e50-be32-1f46a294606e"
                 }
@@ -1308,6 +1262,52 @@
                         "y": 8.8
                     },
                     "uuid": "c365b9e4-fda9-49a8-847b-ba7f11042daf"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "H2 의 참조 필드",
+                    "pos": {
+                        "x": 130.5,
+                        "y": 1.1133
+                    },
+                    "uuid": "69a49ac8-a39c-4e50-be32-1f46a294606e"
+                },
+                {
+                    "description": "패드 1 [GND]의 H2 위F.Cu",
+                    "pos": {
+                        "x": 130.5,
+                        "y": 3.5
+                    },
+                    "uuid": "5d3501f8-6b98-4a72-acf0-d7f346ee402e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "H1 의 참조 필드",
+                    "pos": {
+                        "x": 3.5,
+                        "y": 1.1133
+                    },
+                    "uuid": "576bd4ca-7537-4de9-a8ac-8ec5e6b2552c"
+                },
+                {
+                    "description": "패드 1 [GND]의 H1 위F.Cu",
+                    "pos": {
+                        "x": 3.5,
+                        "y": 3.5
+                    },
+                    "uuid": "5cda9e9f-7a60-4ea4-9457-8508f3ed0177"
                 }
             ],
             "severity": "warning",

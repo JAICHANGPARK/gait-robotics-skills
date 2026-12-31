@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-30T15:05:16",
+    "date": "2026-12-31T17:42:05",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -34,52 +34,6 @@
     "source": "titanstride_h48_hub_8l.kicad_pcb",
     "unconnected_items": [],
     "violations": [
-        {
-            "description": "Silkscreen clipped by board edge",
-            "items": [
-                {
-                    "description": "세그먼트 (Edge.Cuts)",
-                    "pos": {
-                        "x": 176.0,
-                        "y": 3.0
-                    },
-                    "uuid": "4c8233d2-8dbc-436e-9338-d4cf5c30033c"
-                },
-                {
-                    "description": "세그먼트 of J_BAT on F.Silkscreen",
-                    "pos": {
-                        "x": 181.15,
-                        "y": 81.0
-                    },
-                    "uuid": "b34feccd-841d-43ba-bdb6-b74983a0d459"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_edge_clearance"
-        },
-        {
-            "description": "Silkscreen clipped by board edge",
-            "items": [
-                {
-                    "description": "세그먼트 (Edge.Cuts)",
-                    "pos": {
-                        "x": 176.0,
-                        "y": 3.0
-                    },
-                    "uuid": "4c8233d2-8dbc-436e-9338-d4cf5c30033c"
-                },
-                {
-                    "description": "세그먼트 of J_BAT on F.Silkscreen",
-                    "pos": {
-                        "x": 181.15,
-                        "y": 101.9
-                    },
-                    "uuid": "693cc179-35b1-4948-a85f-c8310c0d7f9d"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_edge_clearance"
-        },
         {
             "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
             "items": [

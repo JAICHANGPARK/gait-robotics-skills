@@ -173,14 +173,159 @@ def audit_apple_hygiene(pcb_path: Path, require_fiducials: bool = True, require_
     }
 
 
+def clip_silkscreen_to_board_outline(pcb_path: Path, inset_mm: float = 0.25) -> Dict[str, Any]:
+    """Move overhanging silkscreen graphics to Fab and nudge overhanging silk texts inside Edge.Cuts.
+
+    Requires KiCad's bundled Python (`pcbnew`) at runtime; imported lazily so this
+    module stays pure Python 3 stdlib at top-level.
+    Never modifies copper, pads, footprint placement, solder mask, or Edge.Cuts.
+    """
+    import pcbnew  # type: ignore[import-not-found]
+
+    board = pcbnew.LoadBoard(str(pcb_path.resolve()))
+    outline = pcbnew.SHAPE_POLY_SET()
+    ok = board.GetBoardPolygonOutlines(outline, True)
+    if not ok or outline.OutlineCount() == 0:
+        raise RuntimeError(f"Could not extract closed Edge.Cuts outline from {pcb_path}")
+
+    inset = pcbnew.SHAPE_POLY_SET(outline)
+    inset_nm = pcbnew.FromMM(inset_mm)
+    try:
+        inset.Deflate(inset_nm, 32, pcbnew.CORNER_STRATEGY_CHAMFER_ALL_CORNERS)
+    except Exception:
+        inset = pcbnew.SHAPE_POLY_SET(outline)
+    if inset.OutlineCount() == 0:
+        inset = pcbnew.SHAPE_POLY_SET(outline)
+
+    bb = board.GetBoardEdgesBoundingBox()
+    cx = (bb.GetLeft() + bb.GetRight()) // 2
+    cy = (bb.GetTop() + bb.GetBottom()) // 2
+
+    silk_to_fab = {
+        pcbnew.F_SilkS: pcbnew.F_Fab,
+        pcbnew.B_SilkS: pcbnew.B_Fab,
+    }
+
+    def _bbox_corners(box: Any) -> List[Any]:
+        l, t, r, b = box.GetLeft(), box.GetTop(), box.GetRight(), box.GetBottom()
+        mx, my = (l + r) // 2, (t + b) // 2
+        return [
+            pcbnew.VECTOR2I(l, t),
+            pcbnew.VECTOR2I(r, t),
+            pcbnew.VECTOR2I(r, b),
+            pcbnew.VECTOR2I(l, b),
+            pcbnew.VECTOR2I(mx, t),
+            pcbnew.VECTOR2I(mx, b),
+            pcbnew.VECTOR2I(l, my),
+            pcbnew.VECTOR2I(r, my),
+        ]
+
+    def _inside(box: Any) -> bool:
+        return all(inset.Contains(pt, 0) for pt in _bbox_corners(box))
+
+    def _try_nudge_inside(txt_item: Any) -> bool:
+        orig_pos = txt_item.GetPosition()
+        tbb = txt_item.GetBoundingBox()
+        # 1) Try axis-aligned push inward from board edges bbox with 0.35 mm extra margin
+        pad = pcbnew.FromMM(inset_mm + 0.35)
+        dx = 0
+        dy = 0
+        if tbb.GetLeft() < bb.GetLeft() + pad:
+            dx = (bb.GetLeft() + pad) - tbb.GetLeft()
+        elif tbb.GetRight() > bb.GetRight() - pad:
+            dx = (bb.GetRight() - pad) - tbb.GetRight()
+        if tbb.GetTop() < bb.GetTop() + pad:
+            dy = (bb.GetTop() + pad) - tbb.GetTop()
+        elif tbb.GetBottom() > bb.GetBottom() - pad:
+            dy = (bb.GetBottom() - pad) - tbb.GetBottom()
+        if dx or dy:
+            txt_item.SetPosition(pcbnew.VECTOR2I(orig_pos.x + dx, orig_pos.y + dy))
+            if _inside(txt_item.GetBoundingBox()):
+                return True
+        # 2) For circular/annular outlines, pull radially toward board center in 0.25 mm steps
+        vx = cx - orig_pos.x
+        vy = cy - orig_pos.y
+        norm = (vx * vx + vy * vy) ** 0.5
+        if norm > 1.0:
+            for step in range(1, 25):
+                dist = pcbnew.FromMM(step * 0.25)
+                nx = int(round(orig_pos.x + vx * dist / norm))
+                ny = int(round(orig_pos.y + vy * dist / norm))
+                txt_item.SetPosition(pcbnew.VECTOR2I(nx, ny))
+                if _inside(txt_item.GetBoundingBox()):
+                    return True
+        txt_item.SetPosition(orig_pos)
+        return False
+
+    moved_shapes: List[str] = []
+    nudged_texts: List[str] = []
+    moved_texts: List[str] = []
+
+    for d in list(board.GetDrawings()):
+        lyr = d.GetLayer()
+        if lyr not in silk_to_fab:
+            continue
+        if isinstance(d, pcbnew.PCB_TEXT):
+            if d.IsVisible() and not _inside(d.GetBoundingBox()):
+                lbl = f"BOARD:{d.GetText()}"
+                if _try_nudge_inside(d):
+                    nudged_texts.append(lbl)
+                else:
+                    d.SetLayer(silk_to_fab[lyr])
+                    moved_texts.append(lbl)
+        elif not _inside(d.GetBoundingBox()):
+            d.SetLayer(silk_to_fab[lyr])
+            moved_shapes.append(f"BOARD:{type(d).__name__}")
+
+    for fp in board.GetFootprints():
+        ref = fp.GetReference()
+        for t in (fp.Reference(), fp.Value()):
+            lyr = t.GetLayer()
+            if lyr in silk_to_fab and t.IsVisible() and not _inside(t.GetBoundingBox()):
+                lbl = f"{ref}:{t.GetText()}"
+                if _try_nudge_inside(t):
+                    nudged_texts.append(lbl)
+                else:
+                    t.SetLayer(silk_to_fab[lyr])
+                    moved_texts.append(lbl)
+        for g in fp.GraphicalItems():
+            lyr = g.GetLayer()
+            if lyr in silk_to_fab and not _inside(g.GetBoundingBox()):
+                g.SetLayer(silk_to_fab[lyr])
+                moved_shapes.append(f"{ref}:{type(g).__name__}")
+
+    changed = bool(moved_shapes or nudged_texts or moved_texts)
+    if changed:
+        pcbnew.SaveBoard(str(pcb_path.resolve()), board)
+
+    return {
+        "board": str(pcb_path),
+        "inset_mm": inset_mm,
+        "changed": changed,
+        "moved_shapes_to_fab_count": len(moved_shapes),
+        "nudged_texts_count": len(nudged_texts),
+        "moved_texts_to_fab_count": len(moved_texts),
+        "moved_shapes_to_fab": moved_shapes,
+        "nudged_texts": nudged_texts,
+        "moved_texts_to_fab": moved_texts,
+    }
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="Apple-grade PCB Matte-Black/ENIG & DFM Hygiene Tool")
     ap.add_argument("--pcb", type=Path, required=True)
     ap.add_argument("--apply-finish", action="store_true", help="Patch Matte Black + ENIG stackup into .kicad_pcb")
+    ap.add_argument("--clip-silk-to-outline", action="store_true", help="Move overhanging silkscreen to Fab / nudge texts inward (requires KiCad pcbnew Python)")
+    ap.add_argument("--silk-inset-mm", type=float, default=0.25)
     ap.add_argument("--no-require-fiducials", action="store_true")
     ap.add_argument("--no-require-ict", action="store_true")
     ap.add_argument("--out-json", type=Path)
     args = ap.parse_args(argv)
+
+    clip_rep: Optional[Dict[str, Any]] = None
+    if args.clip_silk_to_outline:
+        clip_rep = clip_silkscreen_to_board_outline(args.pcb, inset_mm=args.silk_inset_mm)
+        print(json.dumps(clip_rep, indent=2, ensure_ascii=False))
 
     if args.apply_finish:
         changed = apply_matte_black_enig_stackup(args.pcb)
@@ -191,6 +336,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         require_fiducials=not args.no_require_fiducials,
         require_ict=not args.no_require_ict,
     )
+    if clip_rep is not None:
+        rep["silk_clip"] = clip_rep
     txt = json.dumps(rep, indent=2, ensure_ascii=False)
     if args.out_json:
         args.out_json.parent.mkdir(parents=True, exist_ok=True)

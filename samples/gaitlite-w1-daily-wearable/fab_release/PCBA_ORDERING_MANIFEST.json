@@ -1,23 +1,23 @@
 {
   "robot": "GaitLite-W1 (Lightweight Daily Hip Exoskeleton)",
   "all_boards_ready_to_order": true,
-  "total_footprints": 334,
+  "total_footprints": 337,
   "boards": [
     {
       "board": "gaitlite_4l_mainboard",
       "layers": 4,
       "copper_oz": "2oz/1oz/1oz/2oz",
-      "footprints": 278,
-      "unique_bom_lines": 116,
-      "cpl_rows": 268,
-      "gerber_and_drill_files": 29,
+      "footprints": 281,
+      "unique_bom_lines": 119,
+      "cpl_rows": 271,
+      "gerber_and_drill_files": 30,
       "unmapped_parts": [],
       "drc_errors": 0,
       "drc_unconnected": 0,
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/gaitlite-w1-daily-wearable/fab_release/gaitlite_4l_mainboard/gaitlite_4l_mainboard_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 661.2,
+      "ordering_zip_kb": 690.5,
       "ready_to_order": true
     },
     {
@@ -34,7 +34,7 @@
       "erc_errors": 0,
       "passive_audit_ok": true,
       "ordering_zip": "samples/gaitlite-w1-daily-wearable/fab_release/gaitlite_bms_6s_4l/gaitlite_bms_6s_4l_ORDERING_PACKAGE.zip",
-      "ordering_zip_kb": 161.1,
+      "ordering_zip_kb": 160.8,
       "ready_to_order": true
     }
   ]

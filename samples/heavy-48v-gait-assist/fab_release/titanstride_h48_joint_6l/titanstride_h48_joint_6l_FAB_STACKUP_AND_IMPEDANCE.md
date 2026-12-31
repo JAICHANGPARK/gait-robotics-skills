@@ -10,7 +10,7 @@
 | Impedance Control | IPC-6012 Class 3 Heavy-Class 6L (3 oz/2 oz); 120 ohm CAN-FD daisy-chain; Kelvin 4-wire shunt routing; dual 40A fuse (±10%) |
 | Min Track / Space | 0.10 mm / 0.10 mm (Power 0.35–0.55 mm) |
 | Min Drill / Via | 0.15 mm (0.35 mm pad) · **IPC-4761 Type VII** both-sides tented / VIPPO (resin-plugged & capped) on stitching & QFN/LGA EP vias |
-| Total Footprints / BOM Lines | **176 FPs / 75 unique BOM lines** (Unmapped: `0`) |
+| Total Footprints / BOM Lines | **175 FPs / 75 unique BOM lines** (Unmapped: `0`) |
 | KiCad 10 Official DRC | **`0` Errors · `0` Unconnected** |
 | KiCad 10 Official ERC | **`0` Errors** |
 | Datasheet/Safety Audit | **`all_checks_ok = True`** |

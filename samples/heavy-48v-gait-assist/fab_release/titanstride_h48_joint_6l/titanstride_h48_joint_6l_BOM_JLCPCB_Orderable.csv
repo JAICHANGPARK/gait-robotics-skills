@@ -1,5 +1,5 @@
 Comment,Designator,Footprint,Qty,Manufacturer,MPN,LCSC Part #,DNP
-40A_72VDC_0456,F_48V F_48V_2,Fuse_Littelfuse-NANO2-451_453,2,Littelfuse,0456040.ER,C2895572,No
+80A_70VDC_SINGLE_BOLT,F_48V,Fuse_Littelfuse-NANO2-451_453,1,Littelfuse,0498080.M,C2984120,No
 200mA_PTC,F_PTC_ENC,Fuse_0805_2012Metric,1,Littelfuse,0805L020WR,C143536,No
 48V_IN_80A_M5_BUS,J_PWR_48V,TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,1,Phoenix Contact,1711725,C395912,No
 MOTOR_UVW_80A_M5_BUS,J_PHASE_UVW,TerminalBlock_Phoenix_MKDS-3-3-5.08_1x03_P5.08mm_Horizontal,1,Phoenix Contact,1711738,C395913,No
