@@ -1,0 +1,382 @@
+[
+  {
+    "robot": "EXO-12DOF",
+    "board": "gait_exo_pelvic_hub_8l",
+    "baseline_json": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l_locked_baseline.json",
+    "gerber_netcheck": {
+      "ok": true,
+      "copper_layers": 8,
+      "pth_drill_hits": 433,
+      "ipc_points": 1167,
+      "nets_checked": 156,
+      "shorts_count": 0,
+      "opens_count": 0,
+      "undrilled_count": 0,
+      "no_copper_count": 0
+    },
+    "gerber_sample_defects": {},
+    "silk_audit": {
+      "top": {
+        "silk_on_pad_mm2": 0.863,
+        "silk_outside_outline_mm2": 0.0
+      },
+      "bottom": {
+        "silk_on_pad_mm2": 0.0,
+        "silk_outside_outline_mm2": 0.0
+      }
+    },
+    "occupancy_top_pct": 29.8,
+    "occupancy_top_verdict": "relaxed",
+    "locked_parts_count": 27,
+    "postroute": {
+      "total_vias": 0,
+      "narrow_power_nets_count": 0,
+      "via_fence_cluster_vias": 0,
+      "noisy_sensitive_hits_count": 0,
+      "sig_vias_near_connectors": 0,
+      "power_path_bottlenecks": []
+    }
+  },
+  {
+    "robot": "EXO-12DOF",
+    "board": "gait_exo_joint_ring_6l",
+    "baseline_json": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_joint_ring_6l_locked_baseline.json",
+    "gerber_netcheck": {
+      "ok": true,
+      "copper_layers": 6,
+      "pth_drill_hits": 386,
+      "ipc_points": 852,
+      "nets_checked": 102,
+      "shorts_count": 0,
+      "opens_count": 0,
+      "undrilled_count": 0,
+      "no_copper_count": 0
+    },
+    "gerber_sample_defects": {},
+    "silk_audit": {
+      "top": {
+        "silk_on_pad_mm2": 0.297,
+        "silk_outside_outline_mm2": 0.0
+      },
+      "bottom": {
+        "silk_on_pad_mm2": 0.0,
+        "silk_outside_outline_mm2": 0.0
+      }
+    },
+    "occupancy_top_pct": 13.7,
+    "occupancy_top_verdict": "relaxed",
+    "locked_parts_count": 13,
+    "postroute": {
+      "total_vias": 0,
+      "narrow_power_nets_count": 0,
+      "via_fence_cluster_vias": 0,
+      "noisy_sensitive_hits_count": 0,
+      "sig_vias_near_connectors": 0,
+      "power_path_bottlenecks": []
+    }
+  },
+  {
+    "robot": "EXO-12DOF",
+    "board": "gait_exo_foot_grf_4l",
+    "baseline_json": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_foot_grf_4l_locked_baseline.json",
+    "gerber_netcheck": {
+      "ok": true,
+      "copper_layers": 4,
+      "pth_drill_hits": 107,
+      "ipc_points": 427,
+      "nets_checked": 70,
+      "shorts_count": 0,
+      "opens_count": 0,
+      "undrilled_count": 0,
+      "no_copper_count": 0
+    },
+    "gerber_sample_defects": {},
+    "silk_audit": {
+      "top": {
+        "silk_on_pad_mm2": 0.02,
+        "silk_outside_outline_mm2": 0.492
+      },
+      "bottom": {
+        "silk_on_pad_mm2": 0.0,
+        "silk_outside_outline_mm2": 0.0
+      }
+    },
+    "occupancy_top_pct": 8.9,
+    "occupancy_top_verdict": "relaxed",
+    "locked_parts_count": 13,
+    "postroute": {
+      "total_vias": 0,
+      "narrow_power_nets_count": 0,
+      "via_fence_cluster_vias": 0,
+      "noisy_sensitive_hits_count": 0,
+      "sig_vias_near_connectors": 0,
+      "power_path_bottlenecks": []
+    }
+  },
+  {
+    "robot": "EXO-12DOF",
+    "board": "gait_exo_crutch_ui_2l",
+    "baseline_json": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_crutch_ui_2l_locked_baseline.json",
+    "gerber_netcheck": {
+      "ok": true,
+      "copper_layers": 2,
+      "pth_drill_hits": 38,
+      "ipc_points": 188,
+      "nets_checked": 28,
+      "shorts_count": 0,
+      "opens_count": 0,
+      "undrilled_count": 0,
+      "no_copper_count": 0
+    },
+    "gerber_sample_defects": {},
+    "silk_audit": {
+      "top": {
+        "silk_on_pad_mm2": 0.223,
+        "silk_outside_outline_mm2": 0.708
+      },
+      "bottom": {
+        "silk_on_pad_mm2": 0.0,
+        "silk_outside_outline_mm2": 0.0
+      }
+    },
+    "occupancy_top_pct": 3.3,
+    "occupancy_top_verdict": "relaxed",
+    "locked_parts_count": 13,
+    "postroute": {
+      "total_vias": 0,
+      "narrow_power_nets_count": 0,
+      "via_fence_cluster_vias": 0,
+      "noisy_sensitive_hits_count": 0,
+      "sig_vias_near_connectors": 0,
+      "power_path_bottlenecks": []
+    }
+  },
+  {
+    "robot": "EXO-12DOF",
+    "board": "gait_exo_bms_charger_4l",
+    "baseline_json": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_bms_charger_4l_locked_baseline.json",
+    "gerber_netcheck": {
+      "ok": true,
+      "copper_layers": 4,
+      "pth_drill_hits": 388,
+      "ipc_points": 849,
+      "nets_checked": 120,
+      "shorts_count": 0,
+      "opens_count": 0,
+      "undrilled_count": 0,
+      "no_copper_count": 0
+    },
+    "gerber_sample_defects": {},
+    "silk_audit": {
+      "top": {
+        "silk_on_pad_mm2": 0.0,
+        "silk_outside_outline_mm2": 14.695
+      },
+      "bottom": {
+        "silk_on_pad_mm2": 0.0,
+        "silk_outside_outline_mm2": 0.0
+      }
+    },
+    "occupancy_top_pct": 17.7,
+    "occupancy_top_verdict": "relaxed",
+    "locked_parts_count": 13,
+    "postroute": {
+      "total_vias": 0,
+      "narrow_power_nets_count": 0,
+      "via_fence_cluster_vias": 0,
+      "noisy_sensitive_hits_count": 0,
+      "sig_vias_near_connectors": 0,
+      "power_path_bottlenecks": []
+    }
+  },
+  {
+    "robot": "GaitLite-W1",
+    "board": "gaitlite_4l_mainboard",
+    "baseline_json": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_4l_mainboard_locked_baseline.json",
+    "gerber_netcheck": {
+      "ok": true,
+      "copper_layers": 4,
+      "pth_drill_hits": 621,
+      "ipc_points": 1514,
+      "nets_checked": 192,
+      "shorts_count": 0,
+      "opens_count": 0,
+      "undrilled_count": 0,
+      "no_copper_count": 0
+    },
+    "gerber_sample_defects": {},
+    "silk_audit": {
+      "top": {
+        "silk_on_pad_mm2": 0.238,
+        "silk_outside_outline_mm2": 0.492
+      },
+      "bottom": {
+        "silk_on_pad_mm2": 0.0,
+        "silk_outside_outline_mm2": 0.0
+      }
+    },
+    "occupancy_top_pct": 26.8,
+    "occupancy_top_verdict": "relaxed",
+    "locked_parts_count": 26,
+    "postroute": {
+      "total_vias": 0,
+      "narrow_power_nets_count": 0,
+      "via_fence_cluster_vias": 0,
+      "noisy_sensitive_hits_count": 0,
+      "sig_vias_near_connectors": 0,
+      "power_path_bottlenecks": []
+    }
+  },
+  {
+    "robot": "GaitLite-W1",
+    "board": "gaitlite_bms_6s_4l",
+    "baseline_json": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_bms_6s_4l_locked_baseline.json",
+    "gerber_netcheck": {
+      "ok": true,
+      "copper_layers": 4,
+      "pth_drill_hits": 133,
+      "ipc_points": 302,
+      "nets_checked": 42,
+      "shorts_count": 0,
+      "opens_count": 0,
+      "undrilled_count": 0,
+      "no_copper_count": 0
+    },
+    "gerber_sample_defects": {},
+    "silk_audit": {
+      "top": {
+        "silk_on_pad_mm2": 0.105,
+        "silk_outside_outline_mm2": 0.708
+      },
+      "bottom": {
+        "silk_on_pad_mm2": 0.0,
+        "silk_outside_outline_mm2": 0.0
+      }
+    },
+    "occupancy_top_pct": 9.0,
+    "occupancy_top_verdict": "relaxed",
+    "locked_parts_count": 9,
+    "postroute": {
+      "total_vias": 0,
+      "narrow_power_nets_count": 0,
+      "via_fence_cluster_vias": 0,
+      "noisy_sensitive_hits_count": 0,
+      "sig_vias_near_connectors": 0,
+      "power_path_bottlenecks": []
+    }
+  },
+  {
+    "robot": "TitanStride-H48",
+    "board": "titanstride_h48_hub_8l",
+    "baseline_json": "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_hub_8l_locked_baseline.json",
+    "gerber_netcheck": {
+      "ok": true,
+      "copper_layers": 8,
+      "pth_drill_hits": 508,
+      "ipc_points": 1255,
+      "nets_checked": 158,
+      "shorts_count": 0,
+      "opens_count": 0,
+      "undrilled_count": 0,
+      "no_copper_count": 0
+    },
+    "gerber_sample_defects": {},
+    "silk_audit": {
+      "top": {
+        "silk_on_pad_mm2": 0.0,
+        "silk_outside_outline_mm2": 3.107
+      },
+      "bottom": {
+        "silk_on_pad_mm2": 0.0,
+        "silk_outside_outline_mm2": 0.0
+      }
+    },
+    "occupancy_top_pct": 37.1,
+    "occupancy_top_verdict": "relaxed",
+    "locked_parts_count": 29,
+    "postroute": {
+      "total_vias": 0,
+      "narrow_power_nets_count": 0,
+      "via_fence_cluster_vias": 0,
+      "noisy_sensitive_hits_count": 0,
+      "sig_vias_near_connectors": 0,
+      "power_path_bottlenecks": []
+    }
+  },
+  {
+    "robot": "TitanStride-H48",
+    "board": "titanstride_h48_joint_6l",
+    "baseline_json": "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_joint_6l_locked_baseline.json",
+    "gerber_netcheck": {
+      "ok": true,
+      "copper_layers": 6,
+      "pth_drill_hits": 375,
+      "ipc_points": 909,
+      "nets_checked": 109,
+      "shorts_count": 0,
+      "opens_count": 0,
+      "undrilled_count": 0,
+      "no_copper_count": 0
+    },
+    "gerber_sample_defects": {},
+    "silk_audit": {
+      "top": {
+        "silk_on_pad_mm2": 0.033,
+        "silk_outside_outline_mm2": 0.86
+      },
+      "bottom": {
+        "silk_on_pad_mm2": 0.828,
+        "silk_outside_outline_mm2": 0.0
+      }
+    },
+    "occupancy_top_pct": 18.9,
+    "occupancy_top_verdict": "relaxed",
+    "locked_parts_count": 18,
+    "postroute": {
+      "total_vias": 0,
+      "narrow_power_nets_count": 0,
+      "via_fence_cluster_vias": 0,
+      "noisy_sensitive_hits_count": 0,
+      "sig_vias_near_connectors": 0,
+      "power_path_bottlenecks": []
+    }
+  },
+  {
+    "robot": "TitanStride-H48",
+    "board": "titanstride_h48_bms_4l",
+    "baseline_json": "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_bms_4l_locked_baseline.json",
+    "gerber_netcheck": {
+      "ok": true,
+      "copper_layers": 4,
+      "pth_drill_hits": 421,
+      "ipc_points": 914,
+      "nets_checked": 125,
+      "shorts_count": 0,
+      "opens_count": 0,
+      "undrilled_count": 0,
+      "no_copper_count": 0
+    },
+    "gerber_sample_defects": {},
+    "silk_audit": {
+      "top": {
+        "silk_on_pad_mm2": 0.0,
+        "silk_outside_outline_mm2": 18.715
+      },
+      "bottom": {
+        "silk_on_pad_mm2": 0.0,
+        "silk_outside_outline_mm2": 0.0
+      }
+    },
+    "occupancy_top_pct": 33.1,
+    "occupancy_top_verdict": "relaxed",
+    "locked_parts_count": 17,
+    "postroute": {
+      "total_vias": 0,
+      "narrow_power_nets_count": 0,
+      "via_fence_cluster_vias": 0,
+      "noisy_sensitive_hits_count": 0,
+      "sig_vias_near_connectors": 0,
+      "power_path_bottlenecks": []
+    }
+  }
+]

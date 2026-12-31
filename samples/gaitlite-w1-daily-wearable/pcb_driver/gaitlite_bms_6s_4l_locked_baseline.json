@@ -1,0 +1,738 @@
+{
+  "board_name": "gaitlite_bms_6s_4l",
+  "board": {
+    "w": 100.0,
+    "h": 100.0,
+    "origin": [
+      0.0,
+      0.0
+    ],
+    "shape": "rect"
+  },
+  "edge_band_mm": 1.0,
+  "keepouts": [
+    {
+      "name": "hole_H1",
+      "circle": [
+        3.2,
+        3.2,
+        3.2
+      ],
+      "side": "both",
+      "allow": [
+        "H1"
+      ]
+    },
+    {
+      "name": "hole_H2",
+      "circle": [
+        76.8,
+        3.2,
+        3.2
+      ],
+      "side": "both",
+      "allow": [
+        "H2"
+      ]
+    },
+    {
+      "name": "hole_H4",
+      "circle": [
+        76.8,
+        38.8,
+        3.2
+      ],
+      "side": "both",
+      "allow": [
+        "H4"
+      ]
+    },
+    {
+      "name": "hole_H3",
+      "circle": [
+        3.2,
+        38.8,
+        3.2
+      ],
+      "side": "both",
+      "allow": [
+        "H3"
+      ]
+    }
+  ],
+  "rules": [],
+  "parts": [
+    {
+      "ref": "R_VC5",
+      "value": "100R",
+      "class": "passive",
+      "side": "top",
+      "x": 25.5,
+      "y": 9.6,
+      "rot": 90.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
+      "ref": "C_VC0",
+      "value": "100nF_50V",
+      "class": "passive",
+      "side": "top",
+      "x": 11.5,
+      "y": 13.0,
+      "rot": 90.0,
+      "w": 1.82,
+      "h": 0.92,
+      "locked": false
+    },
+    {
+      "ref": "U_GAUGE",
+      "value": "BQ34Z100PW-R2",
+      "class": "ic",
+      "side": "top",
+      "x": 56.5,
+      "y": 16.5,
+      "rot": 0.0,
+      "w": 7.6,
+      "h": 4.6,
+      "locked": false
+    },
+    {
+      "ref": "R_SDA",
+      "value": "4.7k",
+      "class": "passive",
+      "side": "top",
+      "x": 68.0,
+      "y": 10.0,
+      "rot": 0.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
+      "ref": "C_REG18",
+      "value": "2.2uF",
+      "class": "passive",
+      "side": "top",
+      "x": 31.0,
+      "y": 21.8,
+      "rot": 0.0,
+      "w": 2.75,
+      "h": 1.25,
+      "locked": false
+    },
+    {
+      "ref": "C_REG1",
+      "value": "1uF",
+      "class": "passive",
+      "side": "top",
+      "x": 35.5,
+      "y": 21.8,
+      "rot": 0.0,
+      "w": 2.75,
+      "h": 1.25,
+      "locked": false
+    },
+    {
+      "ref": "C_SR",
+      "value": "100nF",
+      "class": "passive",
+      "side": "top",
+      "x": 28.0,
+      "y": 22.8,
+      "rot": 0.0,
+      "w": 1.82,
+      "h": 0.92,
+      "locked": false
+    },
+    {
+      "ref": "C_VC2",
+      "value": "100nF_50V",
+      "class": "passive",
+      "side": "top",
+      "x": 17.1,
+      "y": 13.0,
+      "rot": 90.0,
+      "w": 1.82,
+      "h": 0.92,
+      "locked": false
+    },
+    {
+      "ref": "J_NTC",
+      "value": "NTC_103AT_2X",
+      "class": "connector",
+      "side": "top",
+      "x": 45.0,
+      "y": 4.2,
+      "rot": 180.0,
+      "w": 8.75,
+      "h": 5.7,
+      "locked": true
+    },
+    {
+      "ref": "D_Z_DSG",
+      "value": "BZT52C15",
+      "class": "power",
+      "side": "top",
+      "x": 47.0,
+      "y": 25.5,
+      "rot": 0.0,
+      "w": 4.5,
+      "h": 1.5,
+      "locked": false
+    },
+    {
+      "ref": "R_SHUNT",
+      "value": "1mOhm",
+      "class": "passive",
+      "side": "top",
+      "x": 24.0,
+      "y": 27.5,
+      "rot": 0.0,
+      "w": 7.45,
+      "h": 3.65,
+      "locked": false
+    },
+    {
+      "ref": "R_ALERT",
+      "value": "10k",
+      "class": "passive",
+      "side": "top",
+      "x": 37.5,
+      "y": 8.2,
+      "rot": 0.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
+      "ref": "R_VC6",
+      "value": "100R",
+      "class": "passive",
+      "side": "top",
+      "x": 28.3,
+      "y": 9.6,
+      "rot": 90.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
+      "ref": "J_PACK_OUT",
+      "value": "XT30_21V6",
+      "class": "connector",
+      "side": "top",
+      "x": 64.5,
+      "y": 28.7,
+      "rot": 270.0,
+      "w": 12.7,
+      "h": 12.75,
+      "locked": true
+    },
+    {
+      "ref": "C_VC1",
+      "value": "100nF_50V",
+      "class": "passive",
+      "side": "top",
+      "x": 14.3,
+      "y": 13.0,
+      "rot": 90.0,
+      "w": 1.82,
+      "h": 0.92,
+      "locked": false
+    },
+    {
+      "ref": "C_VC6",
+      "value": "100nF_50V",
+      "class": "passive",
+      "side": "top",
+      "x": 28.3,
+      "y": 13.0,
+      "rot": 90.0,
+      "w": 1.82,
+      "h": 0.92,
+      "locked": false
+    },
+    {
+      "ref": "J_BMS_HOST",
+      "value": "BMS_HOST_4P",
+      "class": "connector",
+      "side": "top",
+      "x": 62.0,
+      "y": 4.2,
+      "rot": 180.0,
+      "w": 8.75,
+      "h": 5.7,
+      "locked": true
+    },
+    {
+      "ref": "D_I2C_ESD",
+      "value": "USBLC6-2SC6",
+      "class": "power",
+      "side": "top",
+      "x": 69.0,
+      "y": 15.8,
+      "rot": 0.0,
+      "w": 3.9,
+      "h": 2.8,
+      "locked": false
+    },
+    {
+      "ref": "R_VDIV_TOP",
+      "value": "442k_0.1%",
+      "class": "passive",
+      "side": "top",
+      "x": 52.5,
+      "y": 10.5,
+      "rot": 0.0,
+      "w": 2.75,
+      "h": 1.25,
+      "locked": false
+    },
+    {
+      "ref": "D_Z_CHG",
+      "value": "BZT52C15",
+      "class": "power",
+      "side": "top",
+      "x": 35.0,
+      "y": 25.5,
+      "rot": 0.0,
+      "w": 4.5,
+      "h": 1.5,
+      "locked": false
+    },
+    {
+      "ref": "R_VC2",
+      "value": "100R",
+      "class": "passive",
+      "side": "top",
+      "x": 17.1,
+      "y": 9.6,
+      "rot": 90.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
+      "ref": "R_REG0",
+      "value": "100R",
+      "class": "passive",
+      "side": "top",
+      "x": 46.2,
+      "y": 20.4,
+      "rot": 0.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
+      "ref": "C_REG25",
+      "value": "100nF",
+      "class": "passive",
+      "side": "top",
+      "x": 53.8,
+      "y": 22.0,
+      "rot": 0.0,
+      "w": 1.82,
+      "h": 0.92,
+      "locked": false
+    },
+    {
+      "ref": "C_VC3",
+      "value": "100nF_50V",
+      "class": "passive",
+      "side": "top",
+      "x": 19.9,
+      "y": 13.0,
+      "rot": 90.0,
+      "w": 1.82,
+      "h": 0.92,
+      "locked": false
+    },
+    {
+      "ref": "F_BMS",
+      "value": "20A_32VDC",
+      "class": "power",
+      "side": "top",
+      "x": 24.0,
+      "y": 35.0,
+      "rot": 0.0,
+      "w": 7.45,
+      "h": 3.65,
+      "locked": false
+    },
+    {
+      "ref": "Q_VEN",
+      "value": "BSS138",
+      "class": "power",
+      "side": "top",
+      "x": 63.0,
+      "y": 11.8,
+      "rot": 0.0,
+      "w": 3.65,
+      "h": 2.8,
+      "locked": false
+    },
+    {
+      "ref": "R_SCL",
+      "value": "4.7k",
+      "class": "passive",
+      "side": "top",
+      "x": 68.0,
+      "y": 12.0,
+      "rot": 0.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
+      "ref": "C_CP1",
+      "value": "1uF_50V",
+      "class": "passive",
+      "side": "top",
+      "x": 45.8,
+      "y": 12.2,
+      "rot": 0.0,
+      "w": 2.75,
+      "h": 1.25,
+      "locked": false
+    },
+    {
+      "ref": "H1",
+      "value": "M2.5",
+      "class": "mech",
+      "side": "top",
+      "x": 3.2,
+      "y": 3.2,
+      "rot": 0.0,
+      "w": 5.7,
+      "h": 5.7,
+      "locked": true
+    },
+    {
+      "ref": "R_G_CHG",
+      "value": "10R",
+      "class": "passive",
+      "side": "top",
+      "x": 33.0,
+      "y": 28.5,
+      "rot": 0.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
+      "ref": "C_GAUGE_BAT",
+      "value": "100nF",
+      "class": "passive",
+      "side": "top",
+      "x": 50.2,
+      "y": 22.0,
+      "rot": 0.0,
+      "w": 1.82,
+      "h": 0.92,
+      "locked": false
+    },
+    {
+      "ref": "J_BAL_7P",
+      "value": "BAL_6S_7P",
+      "class": "connector",
+      "side": "top",
+      "x": 20.0,
+      "y": 4.2,
+      "rot": 180.0,
+      "w": 12.5,
+      "h": 5.7,
+      "locked": true
+    },
+    {
+      "ref": "R_VC4",
+      "value": "100R",
+      "class": "passive",
+      "side": "top",
+      "x": 22.7,
+      "y": 9.6,
+      "rot": 90.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
+      "ref": "C_GAUGE_IN",
+      "value": "1uF",
+      "class": "passive",
+      "side": "top",
+      "x": 57.6,
+      "y": 22.0,
+      "rot": 0.0,
+      "w": 2.75,
+      "h": 1.25,
+      "locked": false
+    },
+    {
+      "ref": "H2",
+      "value": "M2.5",
+      "class": "mech",
+      "side": "top",
+      "x": 76.8,
+      "y": 3.2,
+      "rot": 0.0,
+      "w": 5.7,
+      "h": 5.7,
+      "locked": true
+    },
+    {
+      "ref": "Q_CHG",
+      "value": "ISC036N10NM6",
+      "class": "power",
+      "side": "top",
+      "x": 35.0,
+      "y": 34.0,
+      "rot": 0.0,
+      "w": 6.95,
+      "h": 4.71,
+      "locked": false
+    },
+    {
+      "ref": "C_VC5",
+      "value": "100nF_50V",
+      "class": "passive",
+      "side": "top",
+      "x": 25.5,
+      "y": 13.0,
+      "rot": 90.0,
+      "w": 1.82,
+      "h": 0.92,
+      "locked": false
+    },
+    {
+      "ref": "Q_REG0",
+      "value": "MMBT5551",
+      "class": "power",
+      "side": "top",
+      "x": 46.2,
+      "y": 16.8,
+      "rot": 0.0,
+      "w": 3.65,
+      "h": 2.8,
+      "locked": false
+    },
+    {
+      "ref": "C_VC4",
+      "value": "100nF_50V",
+      "class": "passive",
+      "side": "top",
+      "x": 22.7,
+      "y": 13.0,
+      "rot": 90.0,
+      "w": 1.82,
+      "h": 0.92,
+      "locked": false
+    },
+    {
+      "ref": "H4",
+      "value": "M2.5",
+      "class": "mech",
+      "side": "top",
+      "x": 76.8,
+      "y": 38.8,
+      "rot": 0.0,
+      "w": 5.7,
+      "h": 5.7,
+      "locked": true
+    },
+    {
+      "ref": "Q_DSG",
+      "value": "ISC036N10NM6",
+      "class": "power",
+      "side": "top",
+      "x": 45.0,
+      "y": 34.0,
+      "rot": 0.0,
+      "w": 6.95,
+      "h": 4.71,
+      "locked": false
+    },
+    {
+      "ref": "R_GS_DSG",
+      "value": "10M",
+      "class": "passive",
+      "side": "top",
+      "x": 49.0,
+      "y": 28.5,
+      "rot": 0.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
+      "ref": "R_VC0",
+      "value": "100R",
+      "class": "passive",
+      "side": "top",
+      "x": 11.5,
+      "y": 9.6,
+      "rot": 90.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
+      "ref": "C_REGIN",
+      "value": "1uF",
+      "class": "passive",
+      "side": "top",
+      "x": 40.0,
+      "y": 21.8,
+      "rot": 0.0,
+      "w": 2.75,
+      "h": 1.25,
+      "locked": false
+    },
+    {
+      "ref": "R_VC3",
+      "value": "100R",
+      "class": "passive",
+      "side": "top",
+      "x": 19.9,
+      "y": 9.6,
+      "rot": 90.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
+      "ref": "R_SRP",
+      "value": "100R",
+      "class": "passive",
+      "side": "top",
+      "x": 21.5,
+      "y": 22.8,
+      "rot": 0.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
+      "ref": "R_LD",
+      "value": "10k",
+      "class": "passive",
+      "side": "top",
+      "x": 46.2,
+      "y": 8.2,
+      "rot": 0.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
+      "ref": "R_SRN",
+      "value": "100R",
+      "class": "passive",
+      "side": "top",
+      "x": 24.8,
+      "y": 22.8,
+      "rot": 0.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
+      "ref": "J_CELL",
+      "value": "XT30_21V6",
+      "class": "connector",
+      "side": "top",
+      "x": 15.5,
+      "y": 22.0,
+      "rot": 90.0,
+      "w": 12.7,
+      "h": 12.75,
+      "locked": true
+    },
+    {
+      "ref": "R_G_DSG",
+      "value": "10R",
+      "class": "passive",
+      "side": "top",
+      "x": 45.0,
+      "y": 28.5,
+      "rot": 0.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
+      "ref": "D_TVS_BMS",
+      "value": "SMDJ28CA",
+      "class": "power",
+      "side": "top",
+      "x": 54.8,
+      "y": 35.0,
+      "rot": 0.0,
+      "w": 10.4,
+      "h": 2.8,
+      "locked": false
+    },
+    {
+      "ref": "R_VDIV_BOT",
+      "value": "16.5k_0.1%",
+      "class": "passive",
+      "side": "top",
+      "x": 57.5,
+      "y": 10.5,
+      "rot": 0.0,
+      "w": 2.75,
+      "h": 1.25,
+      "locked": false
+    },
+    {
+      "ref": "H3",
+      "value": "M2.5",
+      "class": "mech",
+      "side": "top",
+      "x": 3.2,
+      "y": 38.8,
+      "rot": 0.0,
+      "w": 5.7,
+      "h": 5.7,
+      "locked": true
+    },
+    {
+      "ref": "R_GS_CHG",
+      "value": "10M",
+      "class": "passive",
+      "side": "top",
+      "x": 37.0,
+      "y": 28.5,
+      "rot": 0.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
+      "ref": "U_BMS",
+      "value": "BQ76942PFBR",
+      "class": "ic",
+      "side": "top",
+      "x": 37.5,
+      "y": 14.8,
+      "rot": 0.0,
+      "w": 10.1,
+      "h": 10.1,
+      "locked": false
+    },
+    {
+      "ref": "R_VC1",
+      "value": "100R",
+      "class": "passive",
+      "side": "top",
+      "x": 14.3,
+      "y": 9.6,
+      "rot": 90.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    }
+  ]
+}
