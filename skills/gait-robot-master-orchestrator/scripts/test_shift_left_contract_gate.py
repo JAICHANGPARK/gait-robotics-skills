@@ -16,11 +16,11 @@ import shift_left_contract_gate as sl  # noqa: E402
 
 
 class TestShiftLeftContractGate(unittest.TestCase):
-    def test_live_repo_all_13_gates_pass_fast(self) -> None:
+    def test_live_repo_all_14_gates_pass_fast(self) -> None:
         res = sl.run_shift_left_gate(REPO_ROOT)
         self.assertTrue(res["passed"], f"Shift-left gate failed: {res['failed_gates']} -> {res['gates']}")
-        self.assertEqual(res["gates_passed"], 13)
-        self.assertEqual(res["gates_total"], 13)
+        self.assertEqual(res["gates_passed"], 14)
+        self.assertEqual(res["gates_total"], 14)
         self.assertLess(res["elapsed_ms"], 10000.0)
 
     def test_sl3_catches_pad_inside_2xmopp_keepout(self) -> None:
@@ -206,6 +206,40 @@ class TestShiftLeftContractGate(unittest.TestCase):
             self.assertIn("Nord-Lock forbidden on plastic cuff", joined)
             self.assertIn("DIN 9021", joined)
             self.assertIn("Black Ox forbidden", joined)
+
+    def test_sl14_catches_silk_overflow_unmapped_bom_and_step_interference(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            aud = root / "samples/PCB_GERBER_IPC356_AND_POSTROUTE_AUDIT.json"
+            aud.parent.mkdir(parents=True)
+            aud.write_text(
+                '[{"board": "b_bad", "gerber_netcheck": {"ok": true, "shorts_count": 0, "opens_count": 0, "undrilled_count": 0, "no_copper_count": 0}, '
+                '"zip_netcheck_ok": false, "silk_audit": {"top": {"silk_outside_outline_mm2": 3.1}, "bottom": {"silk_outside_outline_mm2": 0.0}}}]',
+                encoding="utf-8",
+            )
+            man = root / "samples/heavy-48v-gait-assist/fab_release/PCBA_ORDERING_MANIFEST.json"
+            man.parent.mkdir(parents=True)
+            man.write_text(
+                '{"all_boards_ready_to_order": false, "boards": [{"board": "b_bad", "ready_to_order": false, "unmapped_parts": ["F_TEST"], '
+                '"drc_errors": 0, "drc_unconnected": 0, "erc_errors": 0, "ordering_zip": "missing.zip"}]}',
+                encoding="utf-8",
+            )
+            fit = root / "samples/heavy-48v-gait-assist/cad/ecad_mcad_step_fit_audit.json"
+            fit.parent.mkdir(parents=True)
+            fit.write_text(
+                '{"all_ok": false, "coplanar_dual_board_layout": {"board_to_board_z_gap_mm": 0.0}, '
+                '"ts106_fit_validations": {"titanstride_h48_hub_8l": {"ok": false, "interference_vol_mm3": 12.5, '
+                '"enclosure_hygiene": {"solid_count": 2, "invalid_solids": 0}}}}',
+                encoding="utf-8",
+            )
+            res = sl._check_sl14_fab_gerber_zip_and_ecad_mcad_step_fit(root)
+            self.assertFalse(res["passed"])
+            joined = "\n".join(res["errors"])
+            self.assertIn("silk_outside_outline_mm2", joined)
+            self.assertIn("zip_netcheck_ok", joined)
+            self.assertIn("unmapped_parts", joined)
+            self.assertIn("interference_vol_mm3=12.5", joined)
+            self.assertIn("solid_count=2", joined)
 
 
 if __name__ == "__main__":

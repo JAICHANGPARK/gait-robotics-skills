@@ -59,3 +59,16 @@ Query directly via `python3 scripts/step_hardware_fit_validator.py fdm-defaults`
 - **Rounded-rectangle pockets, never stadiums:** For rectangular LiFePO4/LiPo cells or PCBs, keep `corner_radius <= 0.25 * min(W, H)`. Full-width stadium slots crush cell corners or force oversized enclosures.
 - **Blind internal relief vs external ports:** Relieve interior tall capacitors/inductors with **internal blind pockets** rather than through-holes; reserve through-wall cutouts strictly for Z-specific external connector ports to maintain IP54 dust/splash sealing.
 - **Load-path reminder:** FDM thermoplastics (`PETG`/`PA12-CF`) are strictly for electronics bays, cosmetic covers, and shrouds — never primary exoskeleton load paths (`structural_fracture_fatigue_auditor.py`).
+
+## 4. Worked Production Example & Mounting-Hole Alignment Rule (`TitanStride-H48`)
+
+Real KiCad 10 exported 3D PCB `.step` probes recorded in `samples/heavy-48v-gait-assist/cad/ecad_mcad_step_fit_audit.json`:
+
+| Board | Valid Solids | Measured Envelope (`mm`) | Top / Bottom Max (`mm`) | Real `H1–H4` Pitch (`mm`) | Key Mechanical Lesson |
+|---|---:|---:|---:|---:|---|
+| **`titanstride_h48_hub_8l`** | `275/275` | `176.00 × 110.00 × 17.30` | `13.955 / 1.693` | `126.0 × 86.0` | Upper co-planar bay; `16.39 mm` front clearance |
+| **`titanstride_h48_bms_4l`** | `165/165` | `176.55 × 103.00 × 20.50` | `16.155 / 2.834` | `115.0 × 67.0` | **`+3.0 mm` `Y+` header overhang**; `14.33 mm` front clearance |
+| **`titanstride_h48_joint_6l`** | `164/164` | `114.00 × 114.00 × 30.39` | `18.155 / 10.655` | `PCD Ø101.0` | Deep `10.655 mm` bottom protrusion inside QDD housing |
+
+- **Why co-planar `Z` stacking is mandatory inside `TS_106`:** The `50 mm` outer bay yields `42 mm` inner depth and `32 mm` front depth above `10 mm` standoffs. Front-to-back `X` stacking (`17.3 + 20.5 = 37.8 mm`) **fails** by `5.8 mm`, whereas co-planar `Z` mounting passes with **`0.0 mm³` interference**, **`solid_count == 1`**, and **`15.5 mm` board-to-board gap**.
+- **Direct-bolt standoff rule:** When mounting two different-pitch PCBs directly inside one shell (without an intermediate carrier plate or `Formex GK-17` tray), generate **separate standoff boss patterns matching each board's exact `H1–H4` hole coordinates** (`8` total bosses, not `4` generic corners).

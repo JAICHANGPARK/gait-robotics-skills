@@ -304,7 +304,7 @@ def run_repo_reliability_audit(repo_root: pathlib.Path, run_live_orchestration: 
 
     checks["production_samples_pcb_datasheet_and_brep_parity_ok"] = samples_ok
 
-    # 8. Shift-Left 13-Gate Cross-Domain Contract Checker (SL-1..SL-13)
+    # 8. Shift-Left 14-Gate Cross-Domain Contract Checker (SL-1..SL-14)
     sl_report = sl_gate.run_shift_left_gate(repo_root)
     checks["shift_left_contract_gate_ok"] = bool(sl_report["passed"])
     if not sl_report["passed"]:

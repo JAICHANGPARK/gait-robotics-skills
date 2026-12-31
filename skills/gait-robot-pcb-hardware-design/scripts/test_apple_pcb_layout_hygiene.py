@@ -60,6 +60,16 @@ class TestApplePcbLayoutHygiene(unittest.TestCase):
             self.assertFalse(rep["checks"]["global_fiducials_ge_3"])
             self.assertFalse(rep["checks"]["rf_keepout_present"])
 
+    def test_03_clip_silk_cli_and_lazy_pcbnew(self) -> None:
+        import subprocess
+        script = Path(__file__).resolve().parent / "apple_pcb_layout_hygiene.py"
+        r = subprocess.run([sys.executable, str(script), "--help"], check=True, capture_output=True, text=True)
+        self.assertIn("--clip-silk-to-outline", r.stdout)
+        self.assertIn("--silk-inset-mm", r.stdout)
+        self.assertTrue(callable(hy.clip_silkscreen_to_board_outline))
+        # Module stays pure stdlib at top level (pcbnew is NOT imported on module load)
+        self.assertNotIn("pcbnew", sys.modules)
+
 
 if __name__ == "__main__":
     unittest.main()

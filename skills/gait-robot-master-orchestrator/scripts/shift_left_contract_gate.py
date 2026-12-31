@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shift-Left Cross-Domain Contract Gate (`SL-1` .. `SL-12`).
+"""Shift-Left Cross-Domain Contract Gate (`SL-1` .. `SL-14`).
 
 Pure Python 3 standard library only (zero third-party imports).
 Designed to run in < 3 s at Design-Time, Git pre-commit, and CI fail-fast stage.
@@ -18,6 +18,7 @@ Gates:
   SL-11 Part -> Module -> Full-Assembly Parity (ECAD<->MCAD sizes/pitch, MAT-01..09, 0 OCCT collisions, real KiCad harnesses)
   SL-12 Fastener Stack-Up, Geomet Anti-Corrosion, Plastic Cuff & 1:1 Nut/Dowel Hardware Parity
   SL-13 Back-EMF, Power-Stage Voltage Derating, HV DC Fuse Breaking Rating, PTC Protection & TitanStride-H48 Parity
+  SL-14 10/10 Gerber/ZIP IPC-D-356A, 0.000 mm2 Outside Silkscreen, 100% Mapped Ordering BOMs & ECAD<->MCAD STEP Fit
 
 Usage:
   uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py
@@ -878,8 +879,101 @@ def _check_sl13_back_emf_power_and_titanstride(repo_root: pathlib.Path) -> Dict[
     return {"passed": not errors, "boards_checked": checked, "errors": errors}
 
 
+def _check_sl14_fab_gerber_zip_and_ecad_mcad_step_fit(repo_root: pathlib.Path) -> Dict[str, Any]:
+    """Verify 10/10 Gerber+ZIP IPC-D-356A, 0.000 mm2 outside silkscreen, 100% mapped BOMs & ECAD<->MCAD STEP fit."""
+    errors: List[str] = []
+
+    audit_path = repo_root / "samples/PCB_GERBER_IPC356_AND_POSTROUTE_AUDIT.json"
+    entries: List[Dict[str, Any]] = []
+    if not audit_path.exists():
+        errors.append("SL-14 missing samples/PCB_GERBER_IPC356_AND_POSTROUTE_AUDIT.json")
+    else:
+        entries = json.loads(audit_path.read_text(encoding="utf-8"))
+        if len(entries) < 10:
+            errors.append(f"SL-14 expected >= 10 audited boards, got {len(entries)}")
+        for e in entries:
+            b = e.get("board", "<unknown>")
+            nc = e.get("gerber_netcheck", {})
+            if not nc.get("ok"):
+                errors.append(f"SL-14 {b} gerber_netcheck.ok != True")
+            for k in ("shorts_count", "opens_count", "undrilled_count", "no_copper_count"):
+                if nc.get(k, -1) != 0:
+                    errors.append(f"SL-14 {b} gerber_netcheck.{k}={nc.get(k)}")
+            if not e.get("zip_netcheck_ok"):
+                errors.append(f"SL-14 {b} zip_netcheck_ok != True")
+            sa = e.get("silk_audit", {})
+            for side in ("top", "bottom"):
+                ov = float(sa.get(side, {}).get("silk_outside_outline_mm2", -1.0))
+                if ov != 0.0:
+                    errors.append(f"SL-14 {b} silk_outside_outline_mm2[{side}]={ov} != 0.0")
+
+    manifest_rels = (
+        "samples/exo-12dof-sci-rehab/hardware/fab_release/PCBA_ORDERING_MANIFEST.json",
+        "samples/gaitlite-w1-daily-wearable/fab_release/PCBA_ORDERING_MANIFEST.json",
+        "samples/heavy-48v-gait-assist/fab_release/PCBA_ORDERING_MANIFEST.json",
+    )
+    manifests_checked = 0
+    for rel in manifest_rels:
+        mp = repo_root / rel
+        if not mp.exists():
+            errors.append(f"SL-14 missing ordering manifest: {rel}")
+            continue
+        manifests_checked += 1
+        md = json.loads(mp.read_text(encoding="utf-8"))
+        if not md.get("all_boards_ready_to_order"):
+            errors.append(f"SL-14 {rel} all_boards_ready_to_order != True")
+        for b in md.get("boards", []):
+            bn = b.get("board", "<unknown>")
+            if not b.get("ready_to_order"):
+                errors.append(f"SL-14 {bn} ready_to_order != True")
+            if b.get("unmapped_parts"):
+                errors.append(f"SL-14 {bn} unmapped_parts={b.get('unmapped_parts')}")
+            for k in ("drc_errors", "drc_unconnected", "erc_errors"):
+                if b.get(k, -1) != 0:
+                    errors.append(f"SL-14 {bn} {k}={b.get(k)}")
+            zp = b.get("ordering_zip", "")
+            if not zp or not (repo_root / zp).exists():
+                errors.append(f"SL-14 {bn} missing ordering_zip: {zp}")
+
+    fit_path = repo_root / "samples/heavy-48v-gait-assist/cad/ecad_mcad_step_fit_audit.json"
+    ecad_mcad_checked = 0
+    if not fit_path.exists():
+        errors.append("SL-14 missing samples/heavy-48v-gait-assist/cad/ecad_mcad_step_fit_audit.json")
+    else:
+        fd = json.loads(fit_path.read_text(encoding="utf-8"))
+        if not fd.get("all_ok"):
+            errors.append("SL-14 ecad_mcad_step_fit_audit.json all_ok != True")
+        vals = fd.get("ts106_fit_validations", {})
+        for bn in ("titanstride_h48_hub_8l", "titanstride_h48_bms_4l"):
+            vr = vals.get(bn)
+            if not vr:
+                errors.append(f"SL-14 missing ts106_fit_validations[{bn}]")
+                continue
+            ecad_mcad_checked += 1
+            if not vr.get("ok"):
+                errors.append(f"SL-14 ECAD/MCAD {bn} ok != True")
+            if float(vr.get("interference_vol_mm3", -1.0)) != 0.0:
+                errors.append(f"SL-14 ECAD/MCAD {bn} interference_vol_mm3={vr.get('interference_vol_mm3')}")
+            hyg = vr.get("enclosure_hygiene", {})
+            if hyg.get("solid_count") != 1:
+                errors.append(f"SL-14 ECAD/MCAD {bn} solid_count={hyg.get('solid_count')} != 1")
+            if hyg.get("invalid_solids", -1) != 0:
+                errors.append(f"SL-14 ECAD/MCAD {bn} invalid_solids={hyg.get('invalid_solids')}")
+        z_gap = float(fd.get("coplanar_dual_board_layout", {}).get("board_to_board_z_gap_mm", 0.0))
+        if z_gap <= 0.0:
+            errors.append(f"SL-14 ECAD/MCAD board_to_board_z_gap_mm={z_gap} <= 0")
+
+    return {
+        "passed": not errors,
+        "boards_audited": len(entries),
+        "manifests_checked": manifests_checked,
+        "ecad_mcad_boards_checked": ecad_mcad_checked,
+        "errors": errors,
+    }
+
+
 def run_shift_left_gate(repo_root: pathlib.Path, fast: bool = False) -> Dict[str, Any]:
-    """Execute all 13 Shift-Left cross-domain contract gates."""
+    """Execute all 14 Shift-Left cross-domain contract gates."""
     t0 = time.perf_counter()
     gates: Dict[str, Dict[str, Any]] = {
         "sl1_cad_ebom_3dp_ssot_parity": _check_sl1_cad_ebom_3dp(repo_root),
@@ -897,6 +991,7 @@ def run_shift_left_gate(repo_root: pathlib.Path, fast: bool = False) -> Dict[str
         "sl11_part_module_full_assembly_parity": _check_sl11_part_module_full_assembly_parity(repo_root),
         "sl12_fastener_stackup_and_hardware_parity": _check_sl12_fastener_stackup_and_hardware_parity(repo_root),
         "sl13_back_emf_power_stage_and_ptc_protection": _check_sl13_back_emf_power_and_titanstride(repo_root),
+        "sl14_fab_gerber_zip_and_ecad_mcad_step_fit": _check_sl14_fab_gerber_zip_and_ecad_mcad_step_fit(repo_root),
     }
     elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
     failed = [k for k, v in gates.items() if not v.get("passed")]
@@ -911,7 +1006,7 @@ def run_shift_left_gate(repo_root: pathlib.Path, fast: bool = False) -> Dict[str
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Shift-Left 13-Gate Cross-Domain Contract Checker")
+    parser = argparse.ArgumentParser(description="Shift-Left 14-Gate Cross-Domain Contract Checker")
     parser.add_argument("--fast", action="store_true", help="Skip full Markdown link scan for ultra-fast checks")
     parser.add_argument("--json-out", type=str, default=None, help="Optional JSON report path")
     args = parser.parse_args(argv)
