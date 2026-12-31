@@ -1,5 +1,8 @@
 {
   "schema": "gait_robot_real_cad_kicad_assembly_v4",
+  "tier": "normal",
+  "display_name": "NORMAL (EXO-12DOF) — 18 kg Clinical 12-DOF SCI",
+  "mode": "standard",
   "coordinate_system": "REP-103 (meters, Z-up)",
   "fps": 24,
   "total_frames": 780,
@@ -170,7 +173,7 @@
     {
       "start": 733,
       "end": 780,
-      "text": "14C / 14  Finished EXO-12DOF Product Showcase (360° Turntable)"
+      "text": "14C / 14  NORMAL (EXO-12DOF)  Complete Clinical 12-DOF Assembly"
     }
   ],
   "stackup_mm": {
@@ -183,8 +186,8 @@
     "thigh_x_r": 283.0,
     "knee_qdd_x_r": 361.1,
     "shank_x_r": 272.5,
-    "ankle_qdd_x_r": 263.5,
-    "foot_x_r": 126.5
+    "ankle_qdd_x_r": 317.0,
+    "foot_x_r": 180.0
   },
   "product_covers": [
     {
@@ -455,9 +458,9 @@
         "width_mm": 94.0,
         "height_mm": 94.0
       },
-      "footprints": 148,
-      "traces_fcu": 1121,
-      "vias": 268,
+      "footprints": 150,
+      "traces_fcu": 881,
+      "vias": 373,
       "mounting_holes": 4
     },
     "bms_charger_4l": {
@@ -480,15 +483,15 @@
   },
   "totals": {
     "real_pcb_count": 3,
-    "real_pcb_footprints": 552,
-    "real_pcb_traces_fcu": 3978,
-    "real_pcb_vias": 999,
+    "real_pcb_footprints": 554,
+    "real_pcb_traces_fcu": 3738,
+    "real_pcb_vias": 1104,
     "cable_harness_count": 16,
     "product_cover_types": 5
   },
-  "real_brep_solids": 506,
-  "drilled_hole_count": 135,
+  "real_brep_solids": 514,
+  "drilled_hole_count": 140,
   "cover_count": 10,
-  "animated_bolts": 140,
+  "animated_bolts": 142,
   "animated_nuts": 12
 }

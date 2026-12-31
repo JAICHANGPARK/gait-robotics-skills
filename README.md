@@ -39,7 +39,7 @@
 
 ## What's Inside — 3-Tier Reference Robots (`HEAVY` · `NORMAL` · `LIGHT`) & Verified Deliverables
 
-> **3-Tier Lineup** — **`HEAVY` (`TitanStride-H48`)** [`heavy-48v-gait-assist/`](./samples/heavy-48v-gait-assist/) (`150 kg` load, Rev 2.7 3-axis telescoping) · **`NORMAL` (`EXO-12DOF`)** [`exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/) (`100 kg` Complete-SCI) · **`LIGHT` (`GaitLite-W1`)** [`gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/) (`2.44 kg` Daily Hip) · [**3-Robot Simultaneous Assembly Video (`45 s`)**](./samples/blender-step-assembly/gait_robot_trilogy_simultaneous_assembly.mp4)
+> **3-Tier Lineup** — **`HEAVY` (`TitanStride-H48`)** [`heavy-48v-gait-assist/`](./samples/heavy-48v-gait-assist/) (`150 kg` load, Rev 2.8 3-axis telescoping) · **`NORMAL` (`EXO-12DOF`)** [`exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/) (`100 kg` Complete-SCI) · **`LIGHT` (`GaitLite-W1`)** [`gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/) (`2.44 kg` Daily Hip) · [**3-Robot Simultaneous Assembly Video (`45 s`)**](./samples/blender-step-assembly/gait_robot_trilogy_simultaneous_assembly.mp4)
 
 > **Everything is generated, cross-verified, and ready to explore** — jump directly to [Samples](./samples/README.md) · [arXiv Paper PDF](./docs/paper/main.pdf) · [27 Research Docs](./docs/README.md) · [Connector & Cable BOM (`docs/26`)](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) · [Real-Time Telemetry & Thermal (`docs/27`)](./docs/27-unified-realtime-telemetry-and-control-room.ko.md) · [28 Skills Matrix](#28-skill-suite-matrix-5-engineering-domains) · [Install](#installation-claude-code--openai-codex--google-antigravity).
 

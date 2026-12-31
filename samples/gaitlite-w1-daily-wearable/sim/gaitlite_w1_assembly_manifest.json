@@ -4,8 +4,8 @@
   "tier": "light",
   "display_name": "LIGHT (GaitLite-W1) — 2.1 kg Daily Hip Assist",
   "fps": 24,
-  "total_frames": 720,
-  "duration_s": 30.0,
+  "total_frames": 960,
+  "duration_s": 40.0,
   "floor_z_m": -0.34,
   "stages": [
     {
@@ -22,91 +22,102 @@
     },
     {
       "stage": 3,
-      "name": "Spine Arch, 21.6V Pack & Real KiCad Mainboard + BMS PCBs",
+      "name": "Spine Arch, TMP117 Probe & KiCad GaitLite-4L Mainboard",
       "start": 169,
-      "end": 248
+      "end": 268
     },
     {
       "stage": 4,
-      "name": "PC-ABS Rear Clamshell, IP54 O-Ring, LED Ring & Mode Dial",
-      "start": 249,
-      "end": 320
+      "name": "21.6V 6S1P 21700 Cells, Nickel Busbars, BMS-6S PCB & Pack",
+      "start": 269,
+      "end": 380
     },
     {
       "stage": 5,
-      "name": "Waist Width Wings, AP Sliders & Quick-Release Magnetic Belt",
-      "start": 321,
-      "end": 396
-    },
-    {
-      "stage": 6,
-      "name": "Hip Arms, Split Collars, Thigh Sliders & Paddles",
-      "start": 397,
+      "name": "XT30/BMS Cable Harness, PC-ABS Clamshell & Battery Dock",
+      "start": 381,
       "end": 480
     },
     {
-      "stage": 7,
-      "name": "MACRO 1: Bilateral Waist Width & AP Fit Adjustment",
+      "stage": 6,
+      "name": "Waist Wings, AP Sliders, Front HMI Pod & Quick-Release Belt",
       "start": 481,
       "end": 564
     },
     {
-      "stage": 8,
-      "name": "MACRO 2: Thigh Telescoping Collar & Slider (+35 mm)",
+      "stage": 7,
+      "name": "Hip QDD 3-Phase/Encoder Harnesses, Thigh Sliders & Paddles",
       "start": 565,
-      "end": 640
+      "end": 664
+    },
+    {
+      "stage": 8,
+      "name": "MACRO 1: Bilateral Waist Width (+36 mm) & AP Fit Slider",
+      "start": 665,
+      "end": 756
     },
     {
       "stage": 9,
+      "name": "MACRO 2: Thigh Telescoping Collar & Slider (+35 mm)",
+      "start": 757,
+      "end": 844
+    },
+    {
+      "stage": 10,
       "name": "GaitLite-W1 (2.1 kg Daily Hip Assist) — 360° Hero Orbit",
-      "start": 641,
-      "end": 720
+      "start": 845,
+      "end": 960
     }
   ],
   "hud_events": [
     {
       "start": 1,
       "end": 96,
-      "text": "LIGHT · 01 / 09  12N14P Hip BLDC: Stator, 12 Coils & 14 N52SH Magnets"
+      "text": "LIGHT · 01 / 10  12N14P Hip BLDC: Stator, 12 Coils & 14 N52SH Magnets"
     },
     {
       "start": 97,
       "end": 168,
-      "text": "LIGHT · 02 / 09  Hip QDD Planetary Stage, Domed Cover & M3 Fasteners"
+      "text": "LIGHT · 02 / 10  Hip QDD Planetary Stage, Domed Cover & M3 Fasteners"
     },
     {
       "start": 169,
-      "end": 248,
-      "text": "LIGHT · 03 / 09  Spine Arch, 21.6V Pack & Real KiCad PCBs (Open Holes)"
+      "end": 268,
+      "text": "LIGHT · 03 / 10  Spine Arch, TMP117 Probe & KiCad GaitLite-4L Mainboard"
     },
     {
-      "start": 249,
-      "end": 320,
-      "text": "LIGHT · 04 / 09  PC-ABS Clamshell, IP54 O-Ring, LED Ring & Mode Dial"
+      "start": 269,
+      "end": 380,
+      "text": "LIGHT · 04 / 10  21.6V 6S1P 21700 Cells, Nickel Busbars, BMS-6S PCB & Pack"
     },
     {
-      "start": 321,
-      "end": 396,
-      "text": "LIGHT · 05 / 09  Waist Width Wings, AP Sliders & Quick-Release Belt"
-    },
-    {
-      "start": 397,
+      "start": 381,
       "end": 480,
-      "text": "LIGHT · 06 / 09  Hip Arms, Split Collars, Thigh Sliders & Paddles"
+      "text": "LIGHT · 05 / 10  XT30/BMS Cable Harness, PC-ABS Clamshell & Battery Dock"
     },
     {
       "start": 481,
       "end": 564,
-      "text": "LIGHT · MACRO 1  Bilateral Waist Width (+36 mm) & AP Fit Slider"
+      "text": "LIGHT · 06 / 10  Waist Wings, AP Sliders, Front HMI Pod & Quick-Release Belt"
     },
     {
       "start": 565,
-      "end": 640,
+      "end": 664,
+      "text": "LIGHT · 07 / 10  Hip QDD 3-Phase/Encoder Harnesses, Thigh Sliders & Paddles"
+    },
+    {
+      "start": 665,
+      "end": 756,
+      "text": "LIGHT · MACRO 1  Bilateral Waist Width (+36 mm) & AP Fit Slider"
+    },
+    {
+      "start": 757,
+      "end": 844,
       "text": "LIGHT · MACRO 2  Thigh Telescoping Collar & Slider (+35 mm)"
     },
     {
-      "start": 641,
-      "end": 720,
+      "start": 845,
+      "end": 960,
       "text": "LIGHT (GaitLite-W1)  2.1 kg Daily Hip Assist — Complete"
     }
   ],
@@ -152,6 +163,6 @@
     "real_pcb_traces_fcu": 2283,
     "real_pcb_vias": 696
   },
-  "real_brep_solids": 239,
-  "animated_bolts": 76
+  "real_brep_solids": 228,
+  "animated_bolts": 80
 }

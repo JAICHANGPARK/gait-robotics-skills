@@ -313,10 +313,10 @@
   },
   "repo_has_samples": true,
   "spawned_solids": {
-    "gaitlite_w1": 239,
+    "gaitlite_w1": 228,
     "exo_12dof": 514,
     "titanstride_h48": 266,
-    "total": 1019
+    "total": 1008
   },
   "spawned_pcb_footprints": 1498
 }

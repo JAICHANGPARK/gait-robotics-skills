@@ -8,9 +8,9 @@ Complete, CI-verified reference outputs generated with the **Gait Robotics Full-
 
 | Tier | Model | Directory | Target Load / Role | Commercial Assembly Video |
 | :--- | :--- | :--- | :--- | :--- |
-| **`HEAVY`** | `TitanStride-H48` (Rev 2.7) | [`heavy-48v-gait-assist/`](./heavy-48v-gait-assist/) | `120 kg` user + `30 kg` payload (`150 kg`, 3-axis telescoping) | [`titanstride_h48_commercial_assembly.mp4`](./heavy-48v-gait-assist/sim/titanstride_h48_commercial_assembly.mp4) (`55 s`) |
-| **`NORMAL`** | `EXO-12DOF` | [`exo-12dof-sci-rehab/`](./exo-12dof-sci-rehab/) | `100 kg` Complete-SCI Hospital Rehab (`12-DOF`) | [`gait_robot_commercial_showcase.mp4`](./blender-step-assembly/gait_robot_commercial_showcase.mp4) (`55 s`) |
-| **`LIGHT`** | `GaitLite-W1` | [`gaitlite-w1-daily-wearable/`](./gaitlite-w1-daily-wearable/) | `2.1–2.44 kg` Daily Community Hip Assist (`2-DOF`) | [`gaitlite_w1_commercial_assembly.mp4`](./gaitlite-w1-daily-wearable/sim/gaitlite_w1_commercial_assembly.mp4) (`30 s`) |
+| **`HEAVY`** | `TitanStride-H48` (Rev 2.8) | [`heavy-48v-gait-assist/`](./heavy-48v-gait-assist/) | `120 kg` user + `30 kg` payload (`150 kg`, 3-axis telescoping) | [`titanstride_h48_commercial_assembly.mp4`](./heavy-48v-gait-assist/sim/titanstride_h48_commercial_assembly.mp4) (`55 s`) |
+| **`NORMAL`** | `EXO-12DOF` (Rev 7.3) | [`exo-12dof-sci-rehab/`](./exo-12dof-sci-rehab/) | `100 kg` Complete-SCI Hospital Rehab (`12-DOF`) | [`gait_robot_commercial_showcase.mp4`](./blender-step-assembly/gait_robot_commercial_showcase.mp4) (`55 s`) |
+| **`LIGHT`** | `GaitLite-W1` | [`gaitlite-w1-daily-wearable/`](./gaitlite-w1-daily-wearable/) | `2.1–2.44 kg` Daily Community Hip Assist (`2-DOF`) | [`gaitlite_w1_commercial_assembly.mp4`](./gaitlite-w1-daily-wearable/sim/gaitlite_w1_commercial_assembly.mp4) (`40 s`) |
 | **ALL 3** | **Trilogy Showcase** | [`blender-step-assembly/`](./blender-step-assembly/) | Side-by-side simultaneous assembly (`1,003` B-Rep solids, `8` PCBs) | [`gait_robot_trilogy_simultaneous_assembly.mp4`](./blender-step-assembly/gait_robot_trilogy_simultaneous_assembly.mp4) (`45 s`) |
 
 ---
@@ -55,7 +55,7 @@ Complete, CI-verified reference outputs generated with the **Gait Robotics Full-
 
 ---
 
-## 3. `HEAVY` (`TitanStride-H48`) — [`heavy-48v-gait-assist/`](./heavy-48v-gait-assist/) Rev 2.7 Heavy-Class 48 V Exoskeleton (`150 kg` Load · 3-Axis Telescoping · `3 oz` PCBs)
+## 3. `HEAVY` (`TitanStride-H48`) — [`heavy-48v-gait-assist/`](./heavy-48v-gait-assist/) Rev 2.8 Heavy-Class 48 V Exoskeleton (`150 kg` Load · 3-Axis Telescoping · `3 oz` PCBs)
 
 - **Target User / Load:** Heavy-duty clinical & industrial load-bearing / stair-assist (`120 kg` user + `30 kg` payload = **`150 kg`**, `42.19 kg` exo, `185.65 kg` sim total, `6-DOF` bilateral **`Ø126 mm` `28:1` `280 Nm` pk** + **`Ø104 mm` `24:1` `170 Nm` pk**, real **`15S4P 32700` `11.14 L / 11.25 kg` `24 Ah / 1,152 Wh`**, `50 mm` deep bay)
 - **Built to Heavy-Class & Orthotic Scale (`SL-13`):** Curved flared `LSO/KAFO/AFO` + `12 mm ISO 10993` soft liners + `ISO 13854` pinch guards (all 3 robots carry audited `orthotic_interface_spec.json`!), `2.2 Ω / 200 W` finned dual-chopper regen (`355.37 V → 56.41 V`), `80 A / 70 V` MIDI fuse, dual `40 A` joint fuses, `XT90PW-M / XT90S-F`, `M5/M6` ring lugs, `3 oz` outer / `2 oz` inner PCBs, and `16/16` ASME V&V 40 corners PASS.

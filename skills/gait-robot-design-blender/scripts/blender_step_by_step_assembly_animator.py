@@ -244,8 +244,8 @@ STACKUP_MM: Dict[str, Any] = {
     "thigh_x_r": 283.0,        # THG_301/302 boss @ [273.0, 283.0] -> 0.0 mm flush to Hip QDD_202
     "knee_qdd_x_r": 361.1,     # rotY(-90) -> QDD_202 @ [283.0, 295.0] (flush THG_302), shroud @ 361.9
     "shank_x_r": 272.5,        # SHK_401/402 boss @ [262.5, 272.5] -> 0.5 mm clear of THG_302
-    "ankle_qdd_x_r": 263.5,    # rotY(-90) -> QDC_257 @ [252.1, 262.3], QDC_252 @ [209.0, 213.5]
-    "foot_x_r": 126.5,         # FT_502B outer @ 209.0 (0.0 mm flush to Ankle QDC_252!)
+    "ankle_qdd_x_r": 317.0,    # outboard of SHK_402: rotY(-90) -> QDC_251 @ [273.0, 305.0] (0.5 mm clear), QDC_252 @ [262.5, 267.0]
+    "foot_x_r": 180.0,         # FT_502B outer @ 262.5 (0.0 mm flush to QDC_252 & aligned straight under thigh 185.5 / shank 193.5!)
 }
 
 
@@ -2251,8 +2251,8 @@ def generate_assembly_in_blender(
             _make_cable("CBL_ShkL_48V", [(sx_m - 0.002, 0.132, -0.470), (sx_m - 0.002, 0.132, -0.640)], 0.0024, "wire_red", _sf(12, 0.76), _sf(12, 0.95), st12_col, "thigh_ext_L")
         _make_cable(f"CBL_KneeLoop_48V_{side}", [(tx_m, 0.133, -0.210), (tx_m, 0.152, -0.320), (sx_m, 0.156, -0.420), (sx_m, 0.132, -0.485)], 0.0026, "wire_red", _sf(12, 0.79), _sf(12, 0.97), st12_col, f"thigh_ext_{side}")
         _make_cable(f"CBL_KneeLoop_CAN_{side}", [(tx_m, 0.140, -0.210), (tx_m, 0.160, -0.320), (sx_m, 0.162, -0.420), (sx_m, 0.140, -0.485)], 0.0019, "wire_teal", _sf(12, 0.81), _sf(12, 0.97), st12_col, f"thigh_ext_{side}")
-        _make_cable(f"CBL_AnkleLoop_48V_{side}", [(sx_m, 0.132, -0.610), (sx_m, 0.148, -0.720), (sx * 0.236, 0.136, -0.820)], 0.0022, "wire_red", _sf(12, 0.84), s12_e, st12_col, f"shank_ext_{side}")
-        _make_cable(f"CBL_AnkleLoop_CAN_{side}", [(sx_m, 0.140, -0.610), (sx_m, 0.154, -0.720), (sx * 0.236, 0.144, -0.820)], 0.0016, "wire_teal", _sf(12, 0.87), s12_e, st12_col, f"shank_ext_{side}")
+        _make_cable(f"CBL_AnkleLoop_48V_{side}", [(sx_m, 0.132, -0.610), (sx_m, 0.148, -0.720), (sx * 0.289, 0.136, -0.820)], 0.0022, "wire_red", _sf(12, 0.84), s12_e, st12_col, f"shank_ext_{side}")
+        _make_cable(f"CBL_AnkleLoop_CAN_{side}", [(sx_m, 0.140, -0.610), (sx_m, 0.154, -0.720), (sx * 0.289, 0.144, -0.820)], 0.0016, "wire_teal", _sf(12, 0.87), s12_e, st12_col, f"shank_ext_{side}")
 
     # Solo-window visibility on MOD_* empties using scale=0 (doesn't clobber per-part hide_render keyframes!)
     for mk, w_end in (
@@ -2486,8 +2486,8 @@ def generate_assembly_in_blender(
             (596, 0.483, 0.117, 0.01),
             (597, 0.472, 0.117, 0.00),       # MOD_Shank full 400 mm center
             (656, 0.472, 0.117, 0.00),
-            (657, 0.34, 0.15, -0.03),        # MOD_Foot + ASM-200B Ankle bench
-            (720, 0.34, 0.15, -0.03),
+            (657, 0.39, 0.15, -0.03),        # MOD_Foot + outboard ASM-200B Ankle bench
+            (720, 0.39, 0.15, -0.03),
             (721, 0.0, 0.08, -0.455),        # Stage 12 symmetrical exploded -> mated
             (824, 0.0, 0.08, -0.455),
             (836, 0.0, -0.02, -0.04),        # Stage 13 crane-in: Pelvis cowl & Hip shrouds
@@ -2578,8 +2578,8 @@ def generate_assembly_in_blender(
             (436, 0.483, 0.117, 0.01),
             (437, 0.472, 0.117, 0.00),      # MOD_Shank full 400 mm center
             (484, 0.472, 0.117, 0.00),
-            (485, 0.34, 0.15, -0.03),       # MOD_Foot + ASM-200B Ankle bench
-            (536, 0.34, 0.15, -0.03),
+            (485, 0.39, 0.15, -0.03),       # MOD_Foot + outboard ASM-200B Ankle bench
+            (536, 0.39, 0.15, -0.03),
             (537, 0.0, 0.08, -0.455),       # Stage 12 symmetrical exploded -> mated
             (612, 0.0, 0.08, -0.455),
             (620, 0.0, -0.02, -0.04),       # Stage 13 crane-in: Pelvis cowl & Hip shrouds

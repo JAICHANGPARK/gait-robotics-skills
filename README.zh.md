@@ -39,7 +39,7 @@
 
 ## 完整成果总览 — 3 级参考机器人 (`HEAVY` · `NORMAL` · `LIGHT`) 与实测工程交付包
 
-> **三级产品线** — **`HEAVY` (`TitanStride-H48`)** [`heavy-48v-gait-assist/`](./samples/heavy-48v-gait-assist/) (`150 kg` 重载, Rev 2.7 三轴伸缩) · **`NORMAL` (`EXO-12DOF`)** [`exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/) (`100 kg` 完全截瘫) · **`LIGHT` (`GaitLite-W1`)** [`gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/) (`2.44 kg` 日常助行) · [**3 机同时装配视频 (`45 s`)**](./samples/blender-step-assembly/gait_robot_trilogy_simultaneous_assembly.mp4)
+> **三级产品线** — **`HEAVY` (`TitanStride-H48`)** [`heavy-48v-gait-assist/`](./samples/heavy-48v-gait-assist/) (`150 kg` 重载, Rev 2.8 三轴伸缩) · **`NORMAL` (`EXO-12DOF`)** [`exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/) (`100 kg` 完全截瘫) · **`LIGHT` (`GaitLite-W1`)** [`gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/) (`2.44 kg` 日常助行) · [**3 机同时装配视频 (`45 s`)**](./samples/blender-step-assembly/gait_robot_trilogy_simultaneous_assembly.mp4)
 
 > **从 CAD、PCB、3D 打印、工程图、线束、临床仿真到 arXiv 论文 PDF 全部齐备** — [样本总览](./samples/README.md) · [arXiv 预印本 PDF](./docs/paper/main.pdf) · [26 篇深度文档](./docs/README.md) · [连接器与线材 BOM (`docs/26`)](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) · [28 项技能矩阵](#28-项全栈技能矩阵5-大工程领域分组) · [安装方式](#安装方法claude-code--openai-codex--google-antigravity).
 

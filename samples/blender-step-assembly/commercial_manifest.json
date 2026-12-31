@@ -239,8 +239,8 @@
     "thigh_x_r": 283.0,
     "knee_qdd_x_r": 361.1,
     "shank_x_r": 272.5,
-    "ankle_qdd_x_r": 263.5,
-    "foot_x_r": 126.5
+    "ankle_qdd_x_r": 317.0,
+    "foot_x_r": 180.0
   },
   "product_covers": [
     {

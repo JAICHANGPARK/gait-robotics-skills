@@ -21,9 +21,9 @@ class TestMultiRobotCommercialAnimator(unittest.TestCase):
         m = mr.build_robot_manifest("gaitlite_w1", fps=24)
         self.assertEqual(m["tier"], "light")
         self.assertIn("LIGHT", m["display_name"])
-        self.assertEqual(m["total_frames"], 720)
-        self.assertAlmostEqual(m["duration_s"], 30.0, delta=0.05)
-        self.assertEqual(len(m["stages"]), 9)
+        self.assertEqual(m["total_frames"], 960)
+        self.assertAlmostEqual(m["duration_s"], 40.0, delta=0.05)
+        self.assertEqual(len(m["stages"]), 10)
         self.assertEqual(len(m["real_kicad_pcbs"]), 2)
         self.assertGreater(m["totals"]["real_pcb_footprints"], 300)
 
@@ -31,13 +31,13 @@ class TestMultiRobotCommercialAnimator(unittest.TestCase):
         for st in m["stages"]:
             self.assertEqual(st["start"], prev + 1)
             prev = st["end"]
-        self.assertEqual(prev, 720)
+        self.assertEqual(prev, 960)
 
         prev_h = 0
         for ev in m["hud_events"]:
             self.assertEqual(ev["start"], prev_h + 1)
             prev_h = ev["end"]
-        self.assertEqual(prev_h, 720)
+        self.assertEqual(prev_h, 960)
 
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "gl.json"

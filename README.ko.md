@@ -39,7 +39,7 @@
 
 ## 한눈에 보는 전체 산출물 — 3단계 레퍼런스 로봇 (`HEAVY` · `NORMAL` · `LIGHT`) & 실전 검증 패키지
 
-> **3-Tier 라인업** — **`HEAVY` (`TitanStride-H48`)** [`heavy-48v-gait-assist/`](./samples/heavy-48v-gait-assist/) (`150 kg` 고하중, Rev 2.7 3축 길이조절) · **`NORMAL` (`EXO-12DOF`)** [`exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/) (`100 kg` 완전마비 재활) · **`LIGHT` (`GaitLite-W1`)** [`gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/) (`2.44 kg` 일상 보행보조) · [**3대 동시 조립 영상 (`45 s`)**](./samples/blender-step-assembly/gait_robot_trilogy_simultaneous_assembly.mp4)
+> **3-Tier 라인업** — **`HEAVY` (`TitanStride-H48`)** [`heavy-48v-gait-assist/`](./samples/heavy-48v-gait-assist/) (`150 kg` 고하중, Rev 2.8 3축 길이조절) · **`NORMAL` (`EXO-12DOF`)** [`exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/) (`100 kg` 완전마비 재활) · **`LIGHT` (`GaitLite-W1`)** [`gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/) (`2.44 kg` 일상 보행보조) · [**3대 동시 조립 영상 (`45 s`)**](./samples/blender-step-assembly/gait_robot_trilogy_simultaneous_assembly.mp4)
 
 > **설계 → 회로 → 3D 프린트 → 도면 → 레고식 매뉴얼 → 배선 → 시뮬레이션 → 통합 관제 → 논문까지 모두 리포에 들어 있습니다** — [샘플 전체 보기](./samples/README.md) · [arXiv 프리프린트 논문 PDF](./docs/paper/main.pdf) · [딥리서치 27종](./docs/README.md) · [커넥터·케이블 구매 BOM (`docs/26`)](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) · [실시간 관제·발열 검증 (`docs/27`)](./docs/27-unified-realtime-telemetry-and-control-room.ko.md) · [28종 스킬 매트릭스](#포함-스킬-28종-풀스택--5대-도메인-그룹-정렬) · [설치하기](#설치-방법-claude-code--openai-codex--google-antigravity).
 

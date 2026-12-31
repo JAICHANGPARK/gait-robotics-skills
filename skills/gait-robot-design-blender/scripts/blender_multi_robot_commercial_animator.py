@@ -49,7 +49,7 @@ ROBOT_PROFILES: Dict[str, Dict[str, Any]] = {
         "gif_name": "gaitlite_w1_commercial_assembly.gif",
         "sheet_name": "gaitlite_w1_assembly_contact_sheet.png",
         "manifest_name": "gaitlite_w1_assembly_manifest.json",
-        "total_frames": 720,
+        "total_frames": 960,
         "floor_z_m": -0.340,
         "ring_center": [0.0, 0.0],
         "ring_radii": [0.40, 0.26],
@@ -60,24 +60,26 @@ ROBOT_PROFILES: Dict[str, Dict[str, Any]] = {
         "stages": [
             {"stage": 1, "name": "12N14P Hip BLDC: Stator, 12 Copper Coils & 14 N52SH Magnets", "start": 1, "end": 96},
             {"stage": 2, "name": "Hip QDD Planetary Stage, Domed Cover & M3 Fasteners", "start": 97, "end": 168},
-            {"stage": 3, "name": "Spine Arch, 21.6V Pack & Real KiCad Mainboard + BMS PCBs", "start": 169, "end": 248},
-            {"stage": 4, "name": "PC-ABS Rear Clamshell, IP54 O-Ring, LED Ring & Mode Dial", "start": 249, "end": 320},
-            {"stage": 5, "name": "Waist Width Wings, AP Sliders & Quick-Release Magnetic Belt", "start": 321, "end": 396},
-            {"stage": 6, "name": "Hip Arms, Split Collars, Thigh Sliders & Paddles", "start": 397, "end": 480},
-            {"stage": 7, "name": "MACRO 1: Bilateral Waist Width & AP Fit Adjustment", "start": 481, "end": 564},
-            {"stage": 8, "name": "MACRO 2: Thigh Telescoping Collar & Slider (+35 mm)", "start": 565, "end": 640},
-            {"stage": 9, "name": "GaitLite-W1 (2.1 kg Daily Hip Assist) — 360° Hero Orbit", "start": 641, "end": 720},
+            {"stage": 3, "name": "Spine Arch, TMP117 Probe & KiCad GaitLite-4L Mainboard", "start": 169, "end": 268},
+            {"stage": 4, "name": "21.6V 6S1P 21700 Cells, Nickel Busbars, BMS-6S PCB & Pack", "start": 269, "end": 380},
+            {"stage": 5, "name": "XT30/BMS Cable Harness, PC-ABS Clamshell & Battery Dock", "start": 381, "end": 480},
+            {"stage": 6, "name": "Waist Wings, AP Sliders, Front HMI Pod & Quick-Release Belt", "start": 481, "end": 564},
+            {"stage": 7, "name": "Hip QDD 3-Phase/Encoder Harnesses, Thigh Sliders & Paddles", "start": 565, "end": 664},
+            {"stage": 8, "name": "MACRO 1: Bilateral Waist Width (+36 mm) & AP Fit Slider", "start": 665, "end": 756},
+            {"stage": 9, "name": "MACRO 2: Thigh Telescoping Collar & Slider (+35 mm)", "start": 757, "end": 844},
+            {"stage": 10, "name": "GaitLite-W1 (2.1 kg Daily Hip Assist) — 360° Hero Orbit", "start": 845, "end": 960},
         ],
         "hud_events": [
-            {"start": 1, "end": 96, "text": "LIGHT · 01 / 09  12N14P Hip BLDC: Stator, 12 Coils & 14 N52SH Magnets"},
-            {"start": 97, "end": 168, "text": "LIGHT · 02 / 09  Hip QDD Planetary Stage, Domed Cover & M3 Fasteners"},
-            {"start": 169, "end": 248, "text": "LIGHT · 03 / 09  Spine Arch, 21.6V Pack & Real KiCad PCBs (Open Holes)"},
-            {"start": 249, "end": 320, "text": "LIGHT · 04 / 09  PC-ABS Clamshell, IP54 O-Ring, LED Ring & Mode Dial"},
-            {"start": 321, "end": 396, "text": "LIGHT · 05 / 09  Waist Width Wings, AP Sliders & Quick-Release Belt"},
-            {"start": 397, "end": 480, "text": "LIGHT · 06 / 09  Hip Arms, Split Collars, Thigh Sliders & Paddles"},
-            {"start": 481, "end": 564, "text": "LIGHT · MACRO 1  Bilateral Waist Width (+36 mm) & AP Fit Slider"},
-            {"start": 565, "end": 640, "text": "LIGHT · MACRO 2  Thigh Telescoping Collar & Slider (+35 mm)"},
-            {"start": 641, "end": 720, "text": "LIGHT (GaitLite-W1)  2.1 kg Daily Hip Assist — Complete"},
+            {"start": 1, "end": 96, "text": "LIGHT · 01 / 10  12N14P Hip BLDC: Stator, 12 Coils & 14 N52SH Magnets"},
+            {"start": 97, "end": 168, "text": "LIGHT · 02 / 10  Hip QDD Planetary Stage, Domed Cover & M3 Fasteners"},
+            {"start": 169, "end": 268, "text": "LIGHT · 03 / 10  Spine Arch, TMP117 Probe & KiCad GaitLite-4L Mainboard"},
+            {"start": 269, "end": 380, "text": "LIGHT · 04 / 10  21.6V 6S1P 21700 Cells, Nickel Busbars, BMS-6S PCB & Pack"},
+            {"start": 381, "end": 480, "text": "LIGHT · 05 / 10  XT30/BMS Cable Harness, PC-ABS Clamshell & Battery Dock"},
+            {"start": 481, "end": 564, "text": "LIGHT · 06 / 10  Waist Wings, AP Sliders, Front HMI Pod & Quick-Release Belt"},
+            {"start": 565, "end": 664, "text": "LIGHT · 07 / 10  Hip QDD 3-Phase/Encoder Harnesses, Thigh Sliders & Paddles"},
+            {"start": 665, "end": 756, "text": "LIGHT · MACRO 1  Bilateral Waist Width (+36 mm) & AP Fit Slider"},
+            {"start": 757, "end": 844, "text": "LIGHT · MACRO 2  Thigh Telescoping Collar & Slider (+35 mm)"},
+            {"start": 845, "end": 960, "text": "LIGHT (GaitLite-W1)  2.1 kg Daily Hip Assist — Complete"},
         ],
         "pcbs": {
             "mainboard_4l": {
@@ -94,9 +96,9 @@ ROBOT_PROFILES: Dict[str, Dict[str, Any]] = {
             "bms_6s_4l": {
                 "file": "gaitlite_bms_6s_4l.kicad_pcb",
                 "label": "REAL_PCB_GaitLite_BMS_6S_4L",
-                "stage": 3,
+                "stage": 4,
                 "rig_group": "root",
-                "center_m": [0.0, -0.1308, 0.026],
+                "center_m": [0.0, -0.1195, 0.026],
                 "euler_deg": [90.0, 0.0, 0.0],
                 "screw_dir": [0.0, -1.0, 0.0],
                 "thickness_mm": 1.6,
@@ -104,10 +106,11 @@ ROBOT_PROFILES: Dict[str, Dict[str, Any]] = {
             },
         },
         "skip_prefixes": (
-            "LW_103_GaitLite_4L_Mainboard_PCB",
+            "LW_103_",
             "LW_108C_GaitLite_BMS_6S_4L_PCB",
+            "FST_LW_PCB_",
         ),
-        "sheet_frames": [68, 152, 238, 312, 390, 472, 524, 604, 692],
+        "sheet_frames": [68, 152, 246, 332, 444, 540, 610, 718, 920],
     },
     "titanstride_h48": {
         "tier": "heavy",
@@ -165,7 +168,7 @@ ROBOT_PROFILES: Dict[str, Dict[str, Any]] = {
                 "label": "REAL_PCB_TS_Hub_8L",
                 "stage": 4,
                 "rig_group": "root",
-                "center_m": [-0.356, 0.0, 1.225],
+                "center_m": [-0.356, 0.0, 1.228],
                 "euler_deg": [90.0, 0.0, -90.0],
                 "screw_dir": [-1.0, 0.0, 0.0],
                 "thickness_mm": 2.2,
@@ -176,7 +179,7 @@ ROBOT_PROFILES: Dict[str, Dict[str, Any]] = {
                 "label": "REAL_PCB_TS_BMS_4L",
                 "stage": 4,
                 "rig_group": "root",
-                "center_m": [-0.356, 0.0, 1.100],
+                "center_m": [-0.356, -0.0003, 1.1045],
                 "euler_deg": [90.0, 0.0, -90.0],
                 "screw_dir": [-1.0, 0.0, 0.0],
                 "thickness_mm": 1.6,
@@ -244,7 +247,7 @@ def _classify_gaitlite_part(label: str) -> Tuple[int, str, str, str, int]:
         elif any(k in lb for k in ("LW_306", "LW_307", "LW_308", "LW_309", "LW_310", "LW_311", "LW_312", "LW_313", "FST_LW_Paddle")):
             rig_group = "thigh_L"
     elif lb.endswith("_R") or "_R_" in lb:
-        if any(k in lb for k in ("LW_111", "LW_112", "LW_113", "LW_115", "LW_116")):
+        if any(k in lb for k in ("LW_111", "LW_112", "LW_113", "LW_115", "LW_116", "LW_107B", "LW_107C")):
             rig_group = "waist_R"
         elif any(k in lb for k in ("LW_306", "LW_307", "LW_308", "LW_309", "LW_310", "LW_311", "LW_312", "LW_313", "FST_LW_Paddle")):
             rig_group = "thigh_R"
@@ -266,18 +269,24 @@ def _classify_gaitlite_part(label: str) -> Tuple[int, str, str, str, int]:
     if lb.startswith(("LW_205", "LW_206", "LW_207", "LW_208", "LW_209", "LW_210", "FST_LW_QDD", "FST_LW_Cap")):
         role = "bolt" if lb.startswith("FST_") else "part"
         return 2, role, "X_POS", rig_group, (34 if role == "bolt" else 14)
-    if lb.startswith(("LW_101", "LW_102", "LW_108")):
-        return 3, "part", "Y_NEG", rig_group, (6 if "LW_108" in lb else 1)
-    if lb.startswith(("LW_104", "LW_105", "LW_106", "LW_107", "LW_109", "LW_110", "FST_LW_Shell", "FST_LW_PCB")):
+    if lb.startswith(("LW_101", "LW_102")):
+        return 3, "part", "Y_NEG", rig_group, (6 if "LW_101B" in lb else 1)
+    if lb == "LW_108B_XT30_PassThrough":
+        return 4, "part", "Y_NEG", rig_group, 2
+    if lb.startswith("LW_108"):
+        return 4, "part", "Y_NEG", rig_group, 34
+    if lb.startswith(("LW_107B_", "LW_107C_")):
+        return 6, "part", "Z_POS", "waist_R", 20
+    if lb.startswith(("LW_104", "LW_105", "LW_106", "LW_107", "LW_109", "LW_110", "FST_LW_Shell")):
         role = "bolt" if lb.startswith("FST_") else "part"
-        ord_i = 28 if role == "bolt" else (18 if "LW_107" in lb else 8)
-        return 4, role, "Y_NEG", rig_group, ord_i
+        ord_i = 28 if role == "bolt" else (18 if "LW_107" in lb else (14 if lb.startswith(("LW_105", "LW_106", "LW_109", "LW_110")) else 4))
+        return 5, role, "Y_NEG", rig_group, ord_i
     if lb.startswith(("LW_111", "LW_112", "LW_113", "LW_114", "LW_115", "LW_116", "FST_LW_Wing", "FST_LW_Belt")):
         role = "bolt" if lb.startswith("FST_") else "part"
-        return 5, role, "Y_NEG", rig_group, (32 if role == "bolt" else (24 if "114" in lb or "113" in lb else 10))
+        return 6, role, "Y_NEG", rig_group, (32 if role == "bolt" else (24 if "114" in lb or "113" in lb else 10))
     if lb.startswith(("LW_3", "FST_LW_Arm", "FST_LW_Collar", "FST_LW_Paddle", "FST_LW_Yoke")):
         role = "bolt" if lb.startswith("FST_") else "part"
-        return 6, role, "Z_NEG", rig_group, (34 if role == "bolt" else (22 if "308" in lb or "311" in lb or "312" in lb else 10))
+        return 7, role, "Z_NEG", rig_group, (34 if role == "bolt" else (22 if "308" in lb or "311" in lb or "312" in lb else 10))
     return 3, "part", "Y_NEG", rig_group, 10
 
 
@@ -1104,6 +1113,8 @@ def generate_robot_in_blender(
     spin_objs: Dict[str, Any] = {}
     pin_objs: Dict[str, Any] = {}
     shroud_cutaway_mat = None
+    gl_bat_cutaway_mat = None
+    gl_shell_cutaway_mat = None
     bolt_count = 0
 
     for sd in sorted(brep_data["solids"], key=lambda x: (x["stage"], x.get("sub_order", 0))):
@@ -1120,16 +1131,17 @@ def generate_robot_in_blender(
         rgba = tuple(sd["rgba"])
 
         if robot == "gaitlite_w1" and lb == "LW_108_Battery_21V6_Cassette":
-            rgba = (0.10, 0.13, 0.18, 1.0)
+            rgba = (0.11, 0.14, 0.18, 1.0)
+        elif robot == "gaitlite_w1" and lb == "LW_104_PCABS_Rear_Clamshell":
+            rgba = (0.90, 0.92, 0.94, 1.0)
 
         is_shroud_cutaway = is_ts and lb == "TS_107B_Heatsink_TouchSafe_Shroud_PA12CF"
-        is_glass = (
-            (robot == "gaitlite_w1" and lb in ("LW_104_PCABS_Rear_Clamshell", "LW_108_Battery_21V6_Cassette"))
-            or (is_ts and lb == "TS_106_Rear_Hub_Electronics_Bay")
-        )
+        is_gl_bat_cutaway = robot == "gaitlite_w1" and lb == "LW_108_Battery_21V6_Cassette"
+        is_gl_shell_cutaway = robot == "gaitlite_w1" and lb == "LW_104_PCABS_Rear_Clamshell"
+        is_glass = is_ts and lb == "TS_106_Rear_Hub_Electronics_Bay"
         is_em = robot == "gaitlite_w1" and "LW_106_Cyan_LED_Ring" in lb
         is_plastic = any(k in lb for k in ("Shell", "Clamshell", "Pad", "Liner", "Cover", "Guard", "Shroud", "Battery", "Belt", "Handle", "Dial", "Flap", "HeelCup", "Strap", "RF_Window", "CoolingFan", "EStop"))
-        alpha_ov = 0.24 if (robot == "gaitlite_w1" and lb == "LW_108_Battery_21V6_Cassette") else (0.22 if (is_ts and lb == "TS_106_Rear_Hub_Electronics_Bay") else (0.18 if is_glass else None))
+        alpha_ov = 0.22 if is_glass else None
 
         if is_shroud_cutaway:
             base_mat = get_mat("ts_shroud_base", rgba, metallic=0.05, rough=0.48, alpha=1.0)
@@ -1138,6 +1150,20 @@ def generate_robot_in_blender(
             if hasattr(mat, "surface_render_method"):
                 mat.surface_render_method = "BLENDED"
             shroud_cutaway_mat = mat
+        elif is_gl_bat_cutaway:
+            base_mat = get_mat("gl_bat_base", rgba, metallic=0.06, rough=0.45, alpha=1.0)
+            mat = base_mat.copy()
+            mat.name = "MAT_LW_108_Battery_Cutaway"
+            if hasattr(mat, "surface_render_method"):
+                mat.surface_render_method = "BLENDED"
+            gl_bat_cutaway_mat = mat
+        elif is_gl_shell_cutaway:
+            base_mat = get_mat("gl_shell_base", rgba, metallic=0.04, rough=0.38, alpha=1.0)
+            mat = base_mat.copy()
+            mat.name = "MAT_LW_104_Clamshell_Cutaway"
+            if hasattr(mat, "surface_render_method"):
+                mat.surface_render_method = "BLENDED"
+            gl_shell_cutaway_mat = mat
         else:
             mat = get_mat(
                 lb[:14], rgba,
@@ -1770,16 +1796,23 @@ def generate_robot_in_blender(
             p_start, p_end = 368, 386
         elif is_ts and key == "hub_8l":
             p_start, p_end = 376, 394
+        elif robot == "gaitlite_w1" and key == "mainboard_4l":
+            p_start, p_end = 196, 218
+        elif robot == "gaitlite_w1" and key == "bms_6s_4l":
+            p_start, p_end = 314, 332
         else:
             p_start = int(st["start"]) + 16
             p_end = min(int(st["end"]) - 8, p_start + 22)
         _animate_slide(parent_obj, p_start, p_end, sdir * 0.068)
 
-        # Real brass standoffs, stainless washers & M3 spinning SHCS bolts at EVERY parsed mounting hole!
-        if is_ts and parsed["mounting_holes_mm"]:
+        # Real brass standoffs, stainless washers & M3/M2.5 spinning SHCS bolts at TRUE mounting holes (H1..H4)!
+        if (is_ts or robot == "gaitlite_w1") and parsed["mounting_holes_mm"]:
             rot_mat = parent_obj.rotation_euler.to_matrix()
             so_len = float(spec.get("standoff_len_m", 0.0))
-            for idx, mh in enumerate(parsed["mounting_holes_mm"]):
+            bolt_d = 0.0025 if robot == "gaitlite_w1" else 0.003
+            bolt_len = 0.006 if robot == "gaitlite_w1" else 0.010
+            m_holes = [mh for mh in parsed["mounting_holes_mm"] if str(mh.get("ref", "")).startswith("H")] or parsed["mounting_holes_mm"]
+            for idx, mh in enumerate(m_holes):
                 wpt = parent_obj.location + rot_mat @ Vector((mh["x_mm"] * 0.001, mh["y_mm"] * 0.001, z_top + 0.0003))
                 if so_len > 0.0:
                     so_pt = parent_obj.location + rot_mat @ Vector((mh["x_mm"] * 0.001, mh["y_mm"] * 0.001, -z_top - so_len * 0.5))
@@ -1790,15 +1823,15 @@ def generate_robot_in_blender(
                     col.objects.link(so_obj)
                     so_obj.parent = rig_obj
                     _animate_slide(so_obj, p_start - 10 + (idx % 4), p_start - 1 + (idx % 4), sdir * 0.042)
-                wo = _make_washer_mesh(f"W_{key}_M3_{idx+1:02d}", 0.007, 0.0032, 0.0007, pcb_mats["stainless"])
+                wo = _make_washer_mesh(f"W_{key}_M{25 if bolt_d < 0.003 else 3}_{idx+1:02d}", 0.0055 if bolt_d < 0.003 else 0.007, bolt_d + 0.0002, 0.0006, pcb_mats["stainless"])
                 wo.location = wpt
                 wo.rotation_mode = "QUATERNION"
                 wo.rotation_quaternion = _align_z_to(sdir)
                 col.objects.link(wo)
                 wo.parent = rig_obj
                 _animate_slide(wo, p_end - 4 + (idx % 5), p_end + 4 + (idx % 5), sdir * 0.036)
-                bo = _make_shcs_bolt(f"BOLT_{key}_M3_{idx+1:02d}", 0.003, 0.010, pcb_mats["stainless"])
-                bo.location = wpt + sdir * 0.0007
+                bo = _make_shcs_bolt(f"BOLT_{key}_M{25 if bolt_d < 0.003 else 3}_{idx+1:02d}", bolt_d, bolt_len, pcb_mats["stainless"])
+                bo.location = wpt + sdir * 0.0006
                 bo.rotation_mode = "QUATERNION"
                 bo.rotation_quaternion = _align_z_to(sdir)
                 col.objects.link(bo)
@@ -1897,9 +1930,80 @@ def generate_robot_in_blender(
             _animate_slide(po, max(1, pf), min(total_frames, pf + 8), Vector((0.0, 0.0, 0.018)))
 
     if robot == "gaitlite_w1":
+        # ---- Procedural 6x 21700 Li-Ion Cylindrical Cells + 5 Nickel Series Busbars (Stage 04) ----
+        mat_cell_blue = get_mat("gl_21700_wrap", (0.06, 0.38, 0.78, 1.0), metallic=0.35, rough=0.28)
+        mat_cell_ring = get_mat("gl_21700_ring", (0.92, 0.94, 0.96, 1.0), metallic=0.04, rough=0.45)
+        mat_nickel = get_mat("gl_nickel_bus", (0.84, 0.86, 0.90, 1.0), metallic=0.92, rough=0.22)
+        cell_xs = (-0.05375, -0.03225, -0.01075, 0.01075, 0.03225, 0.05375)
+        cell_y, cell_z = -0.1078, 0.0260
+        for ci, cx_c in enumerate(cell_xs):
+            bm_cb = bmesh.new()
+            _add_cyl(bm_cb, 0.0102, 0.0685, segs=24, center=(cx_c, cell_y, cell_z), axis="Z")
+            co = _finish_bm(bm_cb, f"GL_21700_Cell_{ci+1}", mat_cell_blue, smooth=True)
+            stage_cols[4].objects.link(co)
+            co.parent = rig_root
+            _animate_slide(co, 272 + ci * 4, 286 + ci * 4, Vector((0.0, -0.075, 0.0)))
+
+            bm_cr = bmesh.new()
+            _add_ring(bm_cr, 0.0098, 0.0046, 0.0012, segs=20, center=(cx_c, cell_y, cell_z + 0.0344))
+            ro = _finish_bm(bm_cr, f"GL_21700_Ring_{ci+1}", mat_cell_ring, smooth=True)
+            stage_cols[4].objects.link(ro)
+            ro.parent = rig_root
+            _animate_slide(ro, 272 + ci * 4, 286 + ci * 4, Vector((0.0, -0.075, 0.0)))
+
+            bm_cc = bmesh.new()
+            _add_cyl(bm_cc, 0.0045, 0.0018, segs=18, center=(cx_c, cell_y, cell_z + 0.0351), axis="Z")
+            _add_cyl(bm_cc, 0.0085, 0.0010, segs=18, center=(cx_c, cell_y, cell_z - 0.0345), axis="Z")
+            to = _finish_bm(bm_cc, f"GL_21700_Cap_{ci+1}", pcb_mats["stainless"], smooth=True)
+            stage_cols[4].objects.link(to)
+            to.parent = rig_root
+            _animate_slide(to, 272 + ci * 4, 286 + ci * 4, Vector((0.0, -0.075, 0.0)))
+
+        # 5 bright nickel spot-welded 6S1P series bus strips
+        bus_pairs = ((0, 1, 0.0608), (2, 3, 0.0608), (4, 5, 0.0608), (1, 2, -0.0088), (3, 4, -0.0088))
+        for bi, (i0, i1, bz) in enumerate(bus_pairs):
+            bm_nb = bmesh.new()
+            mid_x = 0.5 * (cell_xs[i0] + cell_xs[i1])
+            _add_box(bm_nb, 0.0310, 0.0110, 0.0012, center=(mid_x, cell_y, bz))
+            bo_n = _finish_bm(bm_nb, f"GL_Nickel_Bus_{bi+1}", mat_nickel, smooth=False)
+            stage_cols[4].objects.link(bo_n)
+            bo_n.parent = rig_root
+            _animate_slide(bo_n, 302 + bi * 2, 310 + bi * 2, Vector((0.0, -0.065, 0.0)))
+
+        # ---- Animated X-Ray Cutaways on LW_108 Cassette & LW_104 Clamshell (Solid Opaque in Finale!) ----
+        if gl_bat_cutaway_mat is not None and gl_bat_cutaway_mat.node_tree is not None:
+            bsdf = gl_bat_cutaway_mat.node_tree.nodes.get("Principled BSDF")
+            if bsdf is not None and "Alpha" in bsdf.inputs:
+                a_inp = bsdf.inputs["Alpha"]
+                for fr, val in ((1, 0.24), (466, 0.24), (478, 1.0), (total_frames, 1.0)):
+                    a_inp.default_value = val
+                    a_inp.keyframe_insert(data_path="default_value", frame=fr)
+        if gl_shell_cutaway_mat is not None and gl_shell_cutaway_mat.node_tree is not None:
+            bsdf = gl_shell_cutaway_mat.node_tree.nodes.get("Principled BSDF")
+            if bsdf is not None and "Alpha" in bsdf.inputs:
+                a_inp = bsdf.inputs["Alpha"]
+                for fr, val in ((1, 1.0), (412, 1.0), (422, 0.20), (466, 0.20), (478, 1.0), (total_frames, 1.0)):
+                    a_inp.default_value = val
+                    a_inp.keyframe_insert(data_path="default_value", frame=fr)
+
+        # ---- 13 Realistic Plugged Cable Harnesses ----
+        # Stage 03: Lumbar TMP117 skin temperature probe -> GaitLite-4L Mainboard
+        _add_cable("CBL_GL_TMP117_Skin", [(0.045, -0.066, 0.038), (0.048, -0.075, 0.048), (0.0505, -0.082, 0.0548)], 0.0018, "wire_orange", 228, 248, stage_cols[3], plug_b="jst_white")
+        # Stage 04: 6S1P 21700 Cells -> GaitLite-BMS-6S-4L PCB
+        _add_cable("CBL_GL_Cell_Pos", [(-0.0538, -0.108, 0.060), (-0.042, -0.118, 0.045), (-0.0245, -0.123, 0.025)], 0.0030, "wire_red", 328, 344, stage_cols[4], plug_b="phoenix_green")
+        _add_cable("CBL_GL_Cell_Neg", [(0.0538, -0.108, -0.008), (0.015, -0.116, 0.002), (-0.018, -0.123, 0.019)], 0.0030, "wire_black", 331, 347, stage_cols[4], plug_b="phoenix_green")
+        _add_cable("CBL_GL_Balance_7P", [(-0.032, -0.108, 0.061), (-0.025, -0.119, 0.054), (-0.020, -0.123, 0.0428)], 0.0022, "wire_orange", 334, 350, stage_cols[4], plug_b="jst_white")
+        # Stage 05: Battery Pack -> Mainboard through LW_108B XT30 pass-through (visible in X-ray cutaway!)
+        _add_cable("CBL_GL_Bat_XT30_Pos", [(0.0245, -0.124, 0.0183), (0.048, -0.113, 0.014), (0.052, -0.096, 0.012), (0.0606, -0.082, 0.009)], 0.0034, "wire_red", 424, 444, stage_cols[5], plug_a="xt60_yellow", plug_b="phoenix_green")
+        _add_cable("CBL_GL_Bat_XT30_Neg", [(0.0245, -0.124, 0.0123), (0.044, -0.113, 0.010), (0.046, -0.096, 0.010), (0.055, -0.082, 0.006)], 0.0034, "wire_black", 428, 448, stage_cols[5], plug_a="xt60_yellow", plug_b="phoenix_green")
+        _add_cable("CBL_GL_BMS_Host_CAN", [(0.022, -0.123, 0.0428), (0.038, -0.111, 0.028), (0.044, -0.096, 0.015), (0.0355, -0.082, -0.0005)], 0.0020, "wire_teal", 434, 456, stage_cols[5], plug_a="jst_white", plug_b="jst_white")
+        # Stage 07: Bilateral 3-Phase U/V/W + AS5047P Encoder + Right Front HMI Pod clearing outer waist wings cleanly
         for side, sx in (("L", -1.0), ("R", 1.0)):
-            _add_cable(f"CBL_GL_Pwr_{side}", [(sx * 0.06, -0.08, 0.02), (sx * 0.14, -0.05, 0.02), (sx * 0.19, -0.01, 0.01)], 0.0022, "wire_red", 448, 472, stage_cols[6])
-            _add_cable(f"CBL_GL_CAN_{side}", [(sx * 0.06, -0.08, 0.01), (sx * 0.14, -0.05, 0.01), (sx * 0.19, 0.0, 0.0)], 0.0016, "wire_teal", 452, 476, stage_cols[6])
+            _add_cable(f"CBL_GL_MotU_{side}", [(sx * 0.055, -0.082, 0.004), (sx * 0.120, -0.078, 0.016), (sx * 0.193, -0.076, 0.018), (sx * 0.200, -0.038, 0.012), (sx * 0.196, -0.008, 0.006)], 0.0026, "wire_red", 572, 594, stage_cols[7], plug_a="phoenix_green", plug_b="phoenix_green")
+            _add_cable(f"CBL_GL_MotV_{side}", [(sx * 0.050, -0.082, 0.001), (sx * 0.120, -0.078, 0.012), (sx * 0.194, -0.076, 0.014), (sx * 0.201, -0.038, 0.008), (sx * 0.196, -0.008, 0.002)], 0.0024, "wire_orange", 576, 598, stage_cols[7])
+            _add_cable(f"CBL_GL_MotW_{side}", [(sx * 0.045, -0.082, -0.002), (sx * 0.120, -0.078, 0.008), (sx * 0.195, -0.076, 0.010), (sx * 0.201, -0.038, 0.004), (sx * 0.196, -0.008, -0.002)], 0.0024, "wire_black", 580, 602, stage_cols[7])
+            _add_cable(f"CBL_GL_Enc_{side}", [(sx * 0.035, -0.082, 0.048), (sx * 0.118, -0.078, 0.034), (sx * 0.193, -0.076, 0.032), (sx * 0.200, -0.036, 0.022), (sx * 0.196, -0.006, 0.014)], 0.0020, "wire_teal", 586, 608, stage_cols[7], plug_a="jst_white", plug_b="jst_white")
+        _add_cable("CBL_GL_HMI_Pod_R", [(0.0495, -0.082, -0.0025), (0.115, -0.078, 0.038), (0.192, -0.074, 0.041), (0.198, -0.020, 0.042), (0.188, 0.012, 0.041)], 0.0018, "wire_teal", 594, 616, stage_cols[7], plug_a="jst_white", plug_b="jst_white")
 
         def _kr(ro, keys):
             for f, xyz in keys:
@@ -1907,10 +2011,11 @@ def generate_robot_in_blender(
                 ro.keyframe_insert(data_path="location", frame=f)
             _set_interp(ro, "BEZIER", "location")
 
-        _kr(rigs["waist_L"], [(1, (0, 0, 0)), (496, (0, 0, 0)), (524, (-0.018, 0, 0)), (538, (-0.018, 0, 0)), (558, (0, 0, 0)), (total_frames, (0, 0, 0))])
-        _kr(rigs["waist_R"], [(1, (0, 0, 0)), (496, (0, 0, 0)), (524, (0.018, 0, 0)), (538, (0.018, 0, 0)), (558, (0, 0, 0)), (total_frames, (0, 0, 0))])
-        _kr(rigs["thigh_L"], [(1, (0, 0, 0)), (576, (0, 0, 0)), (604, (0, 0, -0.035)), (618, (0, 0, -0.035)), (634, (0, 0, 0)), (total_frames, (0, 0, 0))])
-        _kr(rigs["thigh_R"], [(1, (0, 0, 0)), (576, (0, 0, 0)), (604, (0, 0, -0.035)), (618, (0, 0, -0.035)), (634, (0, 0, 0)), (total_frames, (0, 0, 0))])
+        # MACRO 1 (665..756): Waist Width ±18 mm & MACRO 2 (757..844): Thigh Telescoping -35 mm
+        _kr(rigs["waist_L"], [(1, (0, 0, 0)), (680, (0, 0, 0)), (710, (-0.018, 0, 0)), (726, (-0.018, 0, 0)), (748, (0, 0, 0)), (total_frames, (0, 0, 0))])
+        _kr(rigs["waist_R"], [(1, (0, 0, 0)), (680, (0, 0, 0)), (710, (0.018, 0, 0)), (726, (0.018, 0, 0)), (748, (0, 0, 0)), (total_frames, (0, 0, 0))])
+        _kr(rigs["thigh_L"], [(1, (0, 0, 0)), (772, (0, 0, 0)), (800, (0, 0, -0.035)), (816, (0, 0, -0.035)), (836, (0, 0, 0)), (total_frames, (0, 0, 0))])
+        _kr(rigs["thigh_R"], [(1, (0, 0, 0)), (772, (0, 0, 0)), (800, (0, 0, -0.035)), (816, (0, 0, -0.035)), (836, (0, 0, 0)), (total_frames, (0, 0, 0))])
     else:
         hero_rig = rigs["hero_qdd"]
         # Act I: 3-Phase U/V/W hollow-bore wires from star bus ring to Joint-6L PCB
@@ -1985,23 +2090,42 @@ def generate_robot_in_blender(
     if robot == "gaitlite_w1":
         target_keys = [
             (1, 0.205, 0.0, 0.0), (168, 0.205, 0.0, 0.0),
-            (169, 0.0, -0.05, 0.02), (248, 0.0, -0.08, 0.02),
-            (320, 0.0, -0.08, 0.02), (396, 0.0, 0.0, -0.02),
-            (480, 0.0, 0.0, -0.10),
-            (524, 0.0, -0.02, 0.01), (564, 0.0, -0.02, 0.01),
-            (604, 0.232, 0.0, -0.19), (640, 0.232, 0.0, -0.19),
-            (656, 0.0, 0.0, -0.11), (720, 0.0, 0.0, -0.11),
+            # Stage 03: Spine Arch, TMP117 Probe & Mainboard PCB
+            (172, 0.0, -0.072, 0.026), (268, 0.0, -0.078, 0.026),
+            # Stage 04: 6x 21700 Cells, Nickel Busbars, BMS-6S PCB & Graphite Pack
+            (272, 0.0, -0.114, 0.026), (380, 0.0, -0.118, 0.026),
+            # Stage 05: XT30/BMS Cable Harness Cutaway & Clamshell
+            (386, 0.028, -0.104, 0.022), (466, 0.028, -0.104, 0.022), (480, 0.0, -0.095, 0.026),
+            # Stage 06: Waist Wings, AP Sliders, HMI Pod & Quick-Release Belt
+            (488, 0.0, -0.01, 0.01), (564, 0.0, -0.01, 0.01),
+            # Stage 07: Wing Cable Closeup -> Full Legs & Paddles
+            (572, 0.145, -0.048, 0.018), (618, 0.145, -0.048, 0.018), (664, 0.0, 0.0, -0.11),
+            # Stage 08: MACRO 1 Waist Width
+            (680, 0.0, -0.02, 0.01), (756, 0.0, -0.02, 0.01),
+            # Stage 09: MACRO 2 Thigh Telescoping
+            (772, 0.232, 0.0, -0.19), (844, 0.232, 0.0, -0.19),
+            # Stage 10: 360° Solid Hero Orbit
+            (860, 0.0, 0.0, -0.11), (960, 0.0, 0.0, -0.11),
         ]
         orbit_keys = [
             (1, 0.36, -0.18, 0.06), (68, 0.34, -0.20, 0.08), (152, 0.38, -0.18, 0.06),
-            (169, 0.22, -0.44, 0.14), (248, 0.10, -0.44, 0.08),
-            (320, 0.24, -0.46, 0.16), (396, 0.42, -0.58, 0.16),
-            (480, 0.62, -0.68, 0.08),
-            (524, 0.26, -0.42, 0.18), (564, -0.22, -0.44, 0.18),
-            (604, 0.48, -0.22, -0.14), (640, 0.46, -0.24, -0.15),
+            # Stage 03: Rear 3/4 closeup on GaitLite-4L Mainboard + 4x M2.5 bolts
+            (172, 0.16, -0.34, 0.10), (246, 0.10, -0.32, 0.08), (268, -0.12, -0.34, 0.10),
+            # Stage 04: Hero sweep on 6x blue 21700 cells, nickel busbars, BMS-6S PCB & pack
+            (272, 0.18, -0.38, 0.14), (332, -0.12, -0.36, 0.10), (366, 0.14, -0.36, 0.12), (380, 0.18, -0.38, 0.13),
+            # Stage 05: XT30 + BMS CAN harness cutaway closeup -> solid clamshell
+            (388, 0.20, -0.34, 0.11), (444, 0.22, -0.30, 0.09), (466, 0.20, -0.32, 0.10), (480, 0.26, -0.44, 0.14),
+            # Stage 06: Waist wings, belt & HMI pod
+            (488, 0.38, -0.56, 0.16), (564, 0.42, -0.58, 0.15),
+            # Stage 07: Rear-right waist wing cable closeup -> full robot
+            (572, 0.32, -0.28, 0.10), (610, 0.30, -0.26, 0.09), (664, 0.62, -0.68, 0.08),
+            # Stage 08: MACRO 1 Waist Width
+            (680, 0.28, -0.44, 0.18), (718, 0.24, -0.42, 0.18), (756, -0.22, -0.44, 0.18),
+            # Stage 09: MACRO 2 Thigh Telescoping
+            (772, 0.48, -0.22, -0.14), (844, 0.46, -0.24, -0.15),
         ]
         for k in range(1, 13):
-            fk = 640 + int(round(k * (720 - 640) / 12.0))
+            fk = 844 + int(round(k * (960 - 844) / 12.0))
             ang = math.radians(-125.0 + k * 30.0)
             z_a = 0.14 + 0.18 * math.sin(math.pi * (k / 12.0))
             orbit_keys.append((fk, round(1.18 * math.cos(ang), 3), round(1.18 * math.sin(ang), 3), round(z_a, 3)))

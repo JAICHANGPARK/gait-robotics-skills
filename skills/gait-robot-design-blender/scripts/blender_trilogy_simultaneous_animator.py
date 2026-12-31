@@ -5,7 +5,7 @@ Assembles all three flagship gait-robotics sample platforms side-by-side on one
 seamless studio stage in 9 synchronized stages (1,080 frames = 45.0 s @ 24 fps):
   * Left   (X = -1.18 m, Z = +0.920 m, rotZ =   0°): GaitLite-W1 (2.1 kg Daily Hip Assist)
   * Center (X =  0.00 m, Z = +0.900 m, rotZ =   0°): EXO-12DOF   (18 kg Clinical 12-DOF SCI)
-  * Right  (X = +1.28 m, Z =  0.000 m, rotZ = +90°): TitanStride-H48 Rev 2.7 (110 kg Heavy 48V)
+  * Right  (X = +1.28 m, Z =  0.000 m, rotZ = +90°): TitanStride-H48 Rev 2.8 (110 kg Heavy 48V)
 
 Reuses existing real Build123d B-Rep cache exporters and KiCad 10 PCB parser.
 Pure Python 3 stdlib at module top level. Never calls ``read_factory_settings()``.
@@ -749,7 +749,7 @@ def generate_trilogy_in_blender(
     gl_cnt, gl_spin, _, _ = _spawn_brep_robot(
         "GL", cache_dir / ROBOT_STAGE_LAYOUT["gaitlite_w1"]["cache_file"], gl_rigs, _map_gl_stage,
         slide_len=0.052,
-        glass_labels=("LW_104_PCABS_Rear_Clamshell", "LW_108_Battery_21V6_Cassette"),
+        glass_labels=(),
         spin_labels={"LW_204_Rotor_Bell_Shaft_R": ("X", None)},
     )
     exo_cnt, exo_spin, _, _ = _spawn_brep_robot(
@@ -773,7 +773,7 @@ def generate_trilogy_in_blender(
     # GaitLite-W1 (2 PCBs)
     gl_pdir = root / "samples/gaitlite-w1-daily-wearable/pcb_driver"
     total_pcb_fps += _spawn_real_pcb("GL", "mainboard_4l", gl_pdir / "gaitlite_4l_mainboard.kicad_pcb", [0.0, -0.0778, 0.026], [90, 0, 0], [0, -1, 0], 1.6, 2, gl_root)
-    total_pcb_fps += _spawn_real_pcb("GL", "bms_6s_4l", gl_pdir / "gaitlite_bms_6s_4l.kicad_pcb", [0.0, -0.1308, 0.026], [90, 0, 0], [0, -1, 0], 1.6, 2, gl_root)
+    total_pcb_fps += _spawn_real_pcb("GL", "bms_6s_4l", gl_pdir / "gaitlite_bms_6s_4l.kicad_pcb", [0.0, -0.1195, 0.026], [90, 0, 0], [0, -1, 0], 1.6, 2, gl_root)
     # EXO-12DOF (3 PCBs)
     exo_pdir = root / "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro"
     total_pcb_fps += _spawn_real_pcb("EXO", "pelvic_hub_8l", exo_pdir / "gait_exo_pelvic_hub_8l.kicad_pcb", [0.072, -0.0591, 0.0], [90, 0, 0], [0, -1, 0], 2.0, 2, exo_root)
@@ -781,8 +781,8 @@ def generate_trilogy_in_blender(
     total_pcb_fps += _spawn_real_pcb("EXO", "joint_6l", exo_pdir / "gait_exo_joint_ring_6l.kicad_pcb", [0.2025, 0.1166, 0.0], [0, -90, 0], [-1, 0, 0], 1.6, 4, exo_rigs["pelvis_R"])
     # TitanStride-H48 (3 PCBs)
     ts_pdir = root / "samples/heavy-48v-gait-assist/pcb_eda"
-    total_pcb_fps += _spawn_real_pcb("TS", "hub_8l", ts_pdir / "titanstride_h48_hub_8l.kicad_pcb", [-0.356, 0.0, 1.225], [90, 0, -90], [-1, 0, 0], 2.2, 2, ts_root)
-    total_pcb_fps += _spawn_real_pcb("TS", "bms_4l", ts_pdir / "titanstride_h48_bms_4l.kicad_pcb", [-0.356, 0.0, 1.100], [90, 0, -90], [-1, 0, 0], 1.6, 2, ts_root)
+    total_pcb_fps += _spawn_real_pcb("TS", "hub_8l", ts_pdir / "titanstride_h48_hub_8l.kicad_pcb", [-0.356, 0.0, 1.228], [90, 0, -90], [-1, 0, 0], 2.2, 2, ts_root)
+    total_pcb_fps += _spawn_real_pcb("TS", "bms_4l", ts_pdir / "titanstride_h48_bms_4l.kicad_pcb", [-0.356, -0.0003, 1.1045], [90, 0, -90], [-1, 0, 0], 1.6, 2, ts_root)
     total_pcb_fps += _spawn_real_pcb("TS", "joint_6l", ts_pdir / "titanstride_h48_joint_6l.kicad_pcb", [0.0, 0.2508, 0.920], [90, 0, 0], [0, -1, 0], 1.6, 4, ts_rigs["waist_L"])
 
     # ---- TitanStride-H48 Separate Spinning 7-Blade Circular Impellers (Frames stay 100% stationary!) ----
@@ -945,6 +945,20 @@ def generate_trilogy_in_blender(
         _add_cable(f"TS_CBL_Thg_{side}", [(-0.042, s * 0.34, 0.88), (-0.048, s * 0.345, 0.72), (-0.042, s * 0.33, 0.56)], 0.0042, "wire_red", 658, 680, ts_rigs[f"waist_{side}"])
         _add_cable(f"TS_CBL_Shk_{side}", [(-0.042, s * 0.258, 0.46), (-0.046, s * 0.255, 0.29), (-0.040, s * 0.262, 0.12)], 0.0042, "wire_red", 666, 690, ts_rigs[f"thigh_ext_{side}"])
         _add_cable(f"TS_CAN_Shk_{side}", [(-0.032, s * 0.258, 0.46), (-0.036, s * 0.255, 0.29), (-0.030, s * 0.262, 0.12)], 0.0028, "wire_teal", 672, 696, ts_rigs[f"thigh_ext_{side}"])
+
+    # ---- GaitLite-W1 6x 21700 Li-Ion Cells (Stage 02) & Visible Waist-Wing Harnesses (Stage 06) ----
+    mat_gl_cell = get_mat("gl_trilogy_21700", (0.06, 0.38, 0.78, 1.0), metallic=0.35, rough=0.28)
+    for ci, cx_c in enumerate((-0.05375, -0.03225, -0.01075, 0.01075, 0.03225, 0.05375)):
+        bm_glc = bmesh.new()
+        _add_cyl(bm_glc, 0.0102, 0.0685, segs=18, center=(cx_c, -0.1078, 0.0260), axis="Z")
+        co = _finish_bm(bm_glc, f"GL_21700_Cell_{ci+1}", mat_gl_cell, smooth=True)
+        stage_cols[2].objects.link(co)
+        co.parent = gl_root
+        _animate_slide(co, 132 + ci * 4, 152 + ci * 4, Vector((0.0, -0.075, 0.0)))
+    for side, sx in (("L", -1.0), ("R", 1.0)):
+        _add_cable(f"GL_CBL_MotU_{side}", [(sx * 0.055, -0.082, 0.004), (sx * 0.120, -0.078, 0.016), (sx * 0.193, -0.076, 0.018), (sx * 0.200, -0.038, 0.012), (sx * 0.196, -0.008, 0.006)], 0.0026, "wire_red", 648, 672, gl_root)
+        _add_cable(f"GL_CBL_MotV_{side}", [(sx * 0.050, -0.082, 0.001), (sx * 0.120, -0.078, 0.012), (sx * 0.194, -0.076, 0.014), (sx * 0.201, -0.038, 0.008), (sx * 0.196, -0.008, 0.002)], 0.0024, "wire_orange", 652, 676, gl_root)
+        _add_cable(f"GL_CBL_Enc_{side}", [(sx * 0.035, -0.082, 0.048), (sx * 0.118, -0.078, 0.034), (sx * 0.193, -0.076, 0.032), (sx * 0.200, -0.036, 0.022), (sx * 0.196, -0.006, 0.014)], 0.0020, "wire_teal", 656, 680, gl_root)
 
     # ---- GaitLite-W1 Sleek Museum Display Plinth (Z = 0.000..0.913 m behind hanging paddles!) ----
     bm_pl = bmesh.new()
