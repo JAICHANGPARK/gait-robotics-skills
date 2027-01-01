@@ -90,4 +90,4 @@ All scripts use **Python 3 standard library only** (zero PyTorch/JAX dependencie
 | [scripts/llm_safety_guardrail.py](./scripts/llm_safety_guardrail.py) | `uv run python scripts/llm_safety_guardrail.py` |
 | [scripts/test_ai_llm_integration.py](./scripts/test_ai_llm_integration.py) | `uv run python -m unittest -v scripts/test_ai_llm_integration.py` |
 
-References: [01-three-layer-ai-llm-safety-architecture.md](./references/01-three-layer-ai-llm-safety-architecture.md) · [02-edge-ai-intent-vision-rl-and-hilo.md](./references/02-edge-ai-intent-vision-rl-and-hilo.md) · [03-llm-voice-copilot-guardrails-and-clinical-reports.md](./references/03-llm-voice-copilot-guardrails-and-clinical-reports.md)
+References: [merged-gait-robot-ai-llm-integration-playbook.md](./references/merged-gait-robot-ai-llm-integration-playbook.md) · [01-three-layer-ai-llm-safety-architecture.md](./references/01-three-layer-ai-llm-safety-architecture.md) · [02-edge-ai-intent-vision-rl-and-hilo.md](./references/02-edge-ai-intent-vision-rl-and-hilo.md) · [03-llm-voice-copilot-guardrails-and-clinical-reports.md](./references/03-llm-voice-copilot-guardrails-and-clinical-reports.md)

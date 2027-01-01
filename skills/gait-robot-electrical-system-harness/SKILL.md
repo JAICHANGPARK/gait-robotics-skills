@@ -107,4 +107,4 @@ All scripts use **Python 3 standard library only**.
 | [scripts/comm_bus_si_analyzer.py](./scripts/comm_bus_si_analyzer.py) | `uv run python scripts/comm_bus_si_analyzer.py` |
 | [scripts/test_comm_bus_si_analyzer.py](./scripts/test_comm_bus_si_analyzer.py) | `uv run python -m unittest -v scripts/test_comm_bus_si_analyzer.py` |
 
-References: [01-comm-bus-physics-and-oscilloscope-si.md](./references/01-comm-bus-physics-and-oscilloscope-si.md)
+References: [merged-gait-robot-comm-bus-signal-integrity-playbook.md](./references/merged-gait-robot-comm-bus-signal-integrity-playbook.md) · [01-comm-bus-physics-and-oscilloscope-si.md](./references/01-comm-bus-physics-and-oscilloscope-si.md)

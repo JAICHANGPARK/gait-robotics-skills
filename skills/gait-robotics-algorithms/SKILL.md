@@ -174,7 +174,7 @@ Before finalizing any generated gait-robotics controller or algorithm, verify:
 | [scripts/test_active_control.py](./scripts/test_active_control.py) | `uv run python -m unittest -v scripts/test_active_control.py` |
 | [scripts/test_hybrid_leg_3dof_and_se3_dynamics.py](./scripts/test_hybrid_leg_3dof_and_se3_dynamics.py) | `uv run python -m unittest -v scripts/test_hybrid_leg_3dof_and_se3_dynamics.py` |
 
-References: [01-lagrangian-dynamics-ctc-and-transparency.md](./references/01-lagrangian-dynamics-ctc-and-transparency.md) · [02-disturbance-observer-and-adrc-eso.md](./references/02-disturbance-observer-and-adrc-eso.md) · [03-hzd-virtual-constraints-and-phase-scheduling.md](./references/03-hzd-virtual-constraints-and-phase-scheduling.md) · [04-qp-wbc-cbf-and-rt-codegen.md](./references/04-qp-wbc-cbf-and-rt-codegen.md)
+References: [merged-gait-robot-active-control-software-playbook.md](./references/merged-gait-robot-active-control-software-playbook.md) · [01-lagrangian-dynamics-ctc-and-transparency.md](./references/01-lagrangian-dynamics-ctc-and-transparency.md) · [02-disturbance-observer-and-adrc-eso.md](./references/02-disturbance-observer-and-adrc-eso.md) · [03-hzd-virtual-constraints-and-phase-scheduling.md](./references/03-hzd-virtual-constraints-and-phase-scheduling.md) · [04-qp-wbc-cbf-and-rt-codegen.md](./references/04-qp-wbc-cbf-and-rt-codegen.md)
 
 ### Consolidated from `gait-robot-user-personalization-hilo`
 
@@ -183,4 +183,4 @@ References: [01-lagrangian-dynamics-ctc-and-transparency.md](./references/01-lag
 | [scripts/hilo_personalization_engine.py](./scripts/hilo_personalization_engine.py) | `uv run python scripts/hilo_personalization_engine.py` |
 | [scripts/test_hilo_personalization.py](./scripts/test_hilo_personalization.py) | `uv run python -m unittest -v scripts/test_hilo_personalization.py` |
 
-References: [01-hilo-bo-cmaes-and-rma-personalization.md](./references/01-hilo-bo-cmaes-and-rma-personalization.md)
+References: [merged-gait-robot-user-personalization-hilo-playbook.md](./references/merged-gait-robot-user-personalization-hilo-playbook.md) · [01-hilo-bo-cmaes-and-rma-personalization.md](./references/01-hilo-bo-cmaes-and-rma-personalization.md)

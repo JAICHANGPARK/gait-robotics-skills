@@ -98,4 +98,4 @@ This skill and its automated scripts are strictly for **engineering preparation,
 | [scripts/test_validation_regulatory.py](./scripts/test_validation_regulatory.py) | `uv run python -m unittest -v scripts/test_validation_regulatory.py` |
 | [scripts/vv_fmea_checker.py](./scripts/vv_fmea_checker.py) | `uv run python scripts/vv_fmea_checker.py` |
 
-References: [01-hil-bench-and-fault-injection.md](./references/01-hil-bench-and-fault-injection.md) · [02-regulatory-tracks-fmea-and-iec62304.md](./references/02-regulatory-tracks-fmea-and-iec62304.md) · [03-clinical-trial-protocol-and-outcomes.md](./references/03-clinical-trial-protocol-and-outcomes.md)
+References: [merged-gait-robot-validation-regulatory-playbook.md](./references/merged-gait-robot-validation-regulatory-playbook.md) · [01-hil-bench-and-fault-injection.md](./references/01-hil-bench-and-fault-injection.md) · [02-regulatory-tracks-fmea-and-iec62304.md](./references/02-regulatory-tracks-fmea-and-iec62304.md) · [03-clinical-trial-protocol-and-outcomes.md](./references/03-clinical-trial-protocol-and-outcomes.md)

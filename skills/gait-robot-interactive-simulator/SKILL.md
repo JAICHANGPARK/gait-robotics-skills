@@ -168,7 +168,7 @@ All scripts use **Python 3 standard library only** (`mujoco` is imported strictl
 | [scripts/test_3d_engineering_builds.py](./scripts/test_3d_engineering_builds.py) | `uv run python -m unittest -v scripts/test_3d_engineering_builds.py` |
 | [scripts/test_cutaway_explainer_and_qa.py](./scripts/test_cutaway_explainer_and_qa.py) | `uv run python -m unittest -v scripts/test_cutaway_explainer_and_qa.py` |
 
-References: [01-meta-pavy-13-panel-digital-twin-architecture.md](./references/01-meta-pavy-13-panel-digital-twin-architecture.md)
+References: [merged-gait-robot-3d-engineering-builds-playbook.md](./references/merged-gait-robot-3d-engineering-builds-playbook.md) · [01-meta-pavy-13-panel-digital-twin-architecture.md](./references/01-meta-pavy-13-panel-digital-twin-architecture.md)
 
 ### Consolidated from `gait-robot-opensource-cad-cae-web3d`
 
@@ -177,4 +177,4 @@ References: [01-meta-pavy-13-panel-digital-twin-architecture.md](./references/01
 | [scripts/opensource_cad_cae_web3d_builder.py](./scripts/opensource_cad_cae_web3d_builder.py) | `uv run python scripts/opensource_cad_cae_web3d_builder.py` |
 | [scripts/test_opensource_cad_cae_web3d.py](./scripts/test_opensource_cad_cae_web3d.py) | `uv run python -m unittest -v scripts/test_opensource_cad_cae_web3d.py` |
 
-References: [01-parametric-cad-stack-and-interference-audit.md](./references/01-parametric-cad-stack-and-interference-audit.md) · [02-electric-machine-em-thermal-and-fea-cae.md](./references/02-electric-machine-em-thermal-and-fea-cae.md) · [03-web3d-threejs-gltf-meshopt-and-model-viewer.md](./references/03-web3d-threejs-gltf-meshopt-and-model-viewer.md)
+References: [merged-gait-robot-opensource-cad-cae-web3d-playbook.md](./references/merged-gait-robot-opensource-cad-cae-web3d-playbook.md) · [01-parametric-cad-stack-and-interference-audit.md](./references/01-parametric-cad-stack-and-interference-audit.md) · [02-electric-machine-em-thermal-and-fea-cae.md](./references/02-electric-machine-em-thermal-and-fea-cae.md) · [03-web3d-threejs-gltf-meshopt-and-model-viewer.md](./references/03-web3d-threejs-gltf-meshopt-and-model-viewer.md)

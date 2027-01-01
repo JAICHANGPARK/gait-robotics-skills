@@ -94,7 +94,7 @@ All scripts use **Python 3 standard library only**.
 | [scripts/test_wearable_ble_spec.py](./scripts/test_wearable_ble_spec.py) | `uv run python -m unittest -v scripts/test_wearable_ble_spec.py` |
 | [scripts/wearable_ble_spec_generator.py](./scripts/wearable_ble_spec_generator.py) | `uv run python scripts/wearable_ble_spec_generator.py` |
 
-References: [01-nrf-connect-sdk-zephyr-architecture.md](./references/01-nrf-connect-sdk-zephyr-architecture.md) · [02-esp-idf-freertos-nimble-architecture.md](./references/02-esp-idf-freertos-nimble-architecture.md) · [03-ble-gatt-binary-codec-ota-and-mobile-sdk.md](./references/03-ble-gatt-binary-codec-ota-and-mobile-sdk.md)
+References: [merged-gait-robot-esp32-nrf-firmware-playbook.md](./references/merged-gait-robot-esp32-nrf-firmware-playbook.md) · [01-nrf-connect-sdk-zephyr-architecture.md](./references/01-nrf-connect-sdk-zephyr-architecture.md) · [02-esp-idf-freertos-nimble-architecture.md](./references/02-esp-idf-freertos-nimble-architecture.md) · [03-ble-gatt-binary-codec-ota-and-mobile-sdk.md](./references/03-ble-gatt-binary-codec-ota-and-mobile-sdk.md)
 
 ### Consolidated from `gait-robot-emc-kc-certification`
 
@@ -103,4 +103,4 @@ References: [01-nrf-connect-sdk-zephyr-architecture.md](./references/01-nrf-conn
 | [scripts/emc_kc_and_grounding_analyzer.py](./scripts/emc_kc_and_grounding_analyzer.py) | `uv run python scripts/emc_kc_and_grounding_analyzer.py` |
 | [scripts/test_emc_kc_and_grounding_analyzer.py](./scripts/test_emc_kc_and_grounding_analyzer.py) | `uv run python -m unittest -v scripts/test_emc_kc_and_grounding_analyzer.py` |
 
-References: [01-global-emc-kc-fcc-ce-grounding-guide.md](./references/01-global-emc-kc-fcc-ce-grounding-guide.md) · [02-rf-radio-certification-hardware-sar-and-modular.md](./references/02-rf-radio-certification-hardware-sar-and-modular.md)
+References: [merged-gait-robot-emc-kc-certification-playbook.md](./references/merged-gait-robot-emc-kc-certification-playbook.md) · [01-global-emc-kc-fcc-ce-grounding-guide.md](./references/01-global-emc-kc-fcc-ce-grounding-guide.md) · [02-rf-radio-certification-hardware-sar-and-modular.md](./references/02-rf-radio-certification-hardware-sar-and-modular.md)
