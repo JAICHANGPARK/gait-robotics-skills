@@ -129,6 +129,21 @@ class TestMedicalCertGapAuditor(unittest.TestCase):
         self.assertEqual(ready["summary"]["open_major_gaps"], 0)
         self.assertTrue(ready["summary"]["submission_ready"])
 
+    def test_sbom_without_components_fails_cyber_gate(self) -> None:
+        cyber = {"stride_threat_model": True, "signed_ota": True, "pen_test_passed": True}
+        cases = [
+            ("sbom_cdx", {"bomFormat": "CycloneDX", "specVersion": "1.5"}, "FAIL"),
+            ("sbom_cdx", {"bomFormat": "CycloneDX", "specVersion": "1.5", "components": []}, "FAIL"),
+            ("sbom_spdx", {"spdxVersion": "SPDX-2.3", "packages": []}, "FAIL"),
+            ("sbom_cdx", {"bomFormat": "CycloneDX", "specVersion": "1.5", "components": [{"type": "library", "name": "Eigen"}]}, "PASS"),
+            ("sbom_spdx", {"spdxVersion": "SPDX-2.3", "packages": [{"name": "Eigen"}]}, "PASS"),
+            ("sbom_spdx", {"@graph": [{"type": "software_Package", "name": "Eigen"}]}, "PASS"),
+        ]
+        for key, sbom, expected in cases:
+            with self.subTest(sbom=sbom):
+                gates = self._gate_map(auditor.audit_robot_design({"cyber_524b": cyber, key: sbom}))
+                self.assertEqual(gates["CYBERSECURITY_524B_SBOM"]["status"], expected)
+
     def test_project_directory_discovery_and_markdown_export(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

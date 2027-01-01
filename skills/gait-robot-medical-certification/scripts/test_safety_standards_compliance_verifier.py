@@ -112,6 +112,15 @@ class TestSafetyStandardsComplianceVerifier(unittest.TestCase):
             self.assertEqual(cm["EMC_AND_RF_WIRELESS_COMPLIANCE"]["status"], "FAIL")
             self.assertEqual(cm["BATTERY_FIRE_AND_INGRESS"]["status"], "FAIL")
 
+            # An SBOM that lists no component is not SBOM evidence
+            for components, expected in (([], False), ([{"type": "library", "name": "Eigen"}], True)):
+                (proj / "sbom.cdx.json").write_text(
+                    json.dumps({"bomFormat": "CycloneDX", "specVersion": "1.5", "components": components}),
+                    encoding="utf-8",
+                )
+                hydrated, _ = verifier.hydrate_spec_from_project_dir(proj, track="medical_raca")
+                self.assertIs(hydrated["software_ai_cyber"]["sbom_generated"], expected)
+
 
 if __name__ == "__main__":
     unittest.main()

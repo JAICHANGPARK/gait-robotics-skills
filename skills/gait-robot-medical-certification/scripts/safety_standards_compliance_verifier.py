@@ -399,6 +399,15 @@ def _safe_load_json(path: Path) -> dict[str, Any] | None:
         return None
 
 
+def _sbom_component_count(sbom: dict[str, Any]) -> int:
+    """Count what an SBOM lists: CycloneDX components, SPDX 2.x packages or SPDX 3.0 packages."""
+    count = sum(len(sbom[key]) for key in ("components", "packages") if isinstance(sbom.get(key), list))
+    graph = sbom.get("@graph")
+    if isinstance(graph, list):
+        count += sum(1 for item in graph if isinstance(item, dict) and item.get("type") == "software_Package")
+    return count
+
+
 def hydrate_spec_from_project_dir(
     project_dir: str | Path,
     track: str = "medical_raca",
@@ -579,7 +588,7 @@ def hydrate_spec_from_project_dir(
             "iec62304_class": sw62304.get("safety_class"),
             "ai_weights_sha256_locked": bool(pccp.get("weights_sha256_locked", False)),
             "ood_stress_tested": bool(pccp.get("ood_validation_complete", False)),
-            "sbom_generated": bool(sbom),
+            "sbom_generated": _sbom_component_count(sbom) > 0,
             "signed_ota": bool(cyber.get("signed_ota", False)),
         },
         "bio_usability_risk": {

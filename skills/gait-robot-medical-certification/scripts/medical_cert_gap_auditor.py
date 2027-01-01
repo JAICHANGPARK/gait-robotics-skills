@@ -82,6 +82,15 @@ def _safe_load_json(path: Path) -> Any:
         return None
 
 
+def _sbom_component_count(sbom: dict[str, Any]) -> int:
+    """Count what an SBOM lists: CycloneDX components, SPDX 2.x packages or SPDX 3.0 packages."""
+    count = sum(len(sbom[key]) for key in ("components", "packages") if isinstance(sbom.get(key), list))
+    graph = sbom.get("@graph")
+    if isinstance(graph, list):
+        count += sum(1 for item in graph if isinstance(item, dict) and item.get("type") == "software_Package")
+    return count
+
+
 def collect_project_artifacts(project_dir: str | Path) -> tuple[dict[str, Any], dict[str, str]]:
     """Recursively discover known robot design & certification JSON files."""
     root = Path(project_dir)
@@ -505,8 +514,8 @@ def audit_robot_design(
             ))
 
     # 11. CYBERSECURITY_524B_SBOM
-    has_sbom = bool(sbom)
-    cyber_ok = has_sbom and all(bool(cyber.get(k)) for k in ("stride_threat_model", "signed_ota", "pen_test_passed"))
+    n_sbom_components = _sbom_component_count(sbom)
+    cyber_ok = n_sbom_components > 0 and all(bool(cyber.get(k)) for k in ("stride_threat_model", "signed_ota", "pen_test_passed"))
     if cyber_ok:
         gates.append(_gate(
             "CYBERSECURITY_524B_SBOM", "Cybersecurity", "FDA Section 524B / IEC 81001-5-1",
@@ -518,7 +527,7 @@ def audit_robot_design(
         gates.append(_gate(
             "CYBERSECURITY_524B_SBOM", "Cybersecurity", "FDA Section 524B / IEC 81001-5-1",
             "FAIL", "CRITICAL",
-            f"sbom_present={has_sbom}, cybersecurity_524b.json={'present' if cyber else 'missing'}.",
+            f"sbom_present={bool(sbom)}, sbom_components={n_sbom_components}, cybersecurity_524b.json={'present' if cyber else 'missing'}.",
             "Under FDORA Section 524B, any software-enabled exoskeleton is a 'cyber device' — omitting SBOM & SPDF triggers automatic FDA Refuse-to-Accept (RTA).",
             [
                 "Generate machine-readable CycloneDX or SPDX SBOM covering all OS, ROS 2, firmware, and open-source libraries with End-of-Life tracking.",
@@ -929,7 +938,11 @@ def _demo_profiles() -> dict[str, Any]:
             "static_analysis_passed": True,
         },
         "cyber_524b": {"stride_threat_model": True, "signed_ota": True, "pen_test_passed": True},
-        "sbom_cdx": {"bomFormat": "CycloneDX", "specVersion": "1.5"},
+        "sbom_cdx": {
+            "bomFormat": "CycloneDX",
+            "specVersion": "1.5",
+            "components": [{"type": "library", "name": "FreeRTOS-Kernel", "version": "11.1.0"}],
+        },
         "ai_pccp": {"weights_sha256_locked": True, "ood_validation_complete": True},
         "usability": {"summative_n_per_group": 15, "situation_awareness_multimodal": True, "zero_critical_use_errors": True},
         "qms": {"iso_13485_certified": True, "dhf_sted_gspr_complete": True},
