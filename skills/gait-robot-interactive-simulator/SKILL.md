@@ -49,6 +49,7 @@ Interactive visual simulation and 3D contact-physics verification runbook connec
 - [references/02-mujoco-gazebo-3d-contact-simulation.md](./references/02-mujoco-gazebo-3d-contact-simulation.md) — MuJoCo 3D launch commands, official Robotics Simulation (MuJoCo) plugin workflow, Gazebo `gz_ros2_control` bridge, and 4 standard test scenarios.
 - [references/03-claude-3d-builds-cad-try-build-workflow.md](./references/03-claude-3d-builds-cad-try-build-workflow.md) — Full **Claude 3D Builds** parity matrix (**Design It · Try It · Build It**): shaded solid 3D CAD, X/Y/Z section-plane slicing, Click-to-Measure, Click-to-Pin Change requests, Parts Tree, Try It physics, and `.STL`/`.3MF`/`.STEP`/`.OBJ`/template/BOM exports.
 - [references/04-biomechanical-gait-naturalness-7-principles.md](./references/04-biomechanical-gait-naturalness-7-principles.md) — **7-Principle Biomechanical Gait Naturalness** (`docs/37`): literature contract, per-motion params, full-body ROM (`elbow 0–145°`, `wrist -70..75° / -20..35°`), hybrid stance-IK / swing-FK, pelvis↔thorax counter-rotation, VOR head stabilization, shoulder→elbow→wrist follow-through lag & `SL-10` audit.
+- [references/05-pendulum-actuator-characterization-and-bode-bench.md](./references/05-pendulum-actuator-characterization-and-bode-bench.md) — **3-Robot Pendulum Actuator & Motor-Driver Characterization Bench (`Exp 1–8`)**: literature benchmarks (Katz 2018, Yu et al. 2020 `arXiv:2004.00467`, IEC 80601-2-78), chirp `-3 dB` Bode bandwidth, CTC/impedance impulse recovery, and SVPWM torque-speed operating envelopes.
 
 ## 4. Executable Scripts
 
@@ -92,6 +93,8 @@ All scripts use **Python 3 standard library only** (`mujoco` is imported strictl
 | [scripts/render_all_patient_before_after_mujoco.py](./scripts/render_all_patient_before_after_mujoco.py) | **Side-by-Side Unassisted vs Assisted MuJoCo Renderer** covering all clinical patient disorder profiles with `1.00×` real-time GIF export | `~/.venvs/myosuite/bin/uv run python scripts/render_all_patient_before_after_mujoco.py` |
 | [scripts/render_hmi_3mode_control_mujoco.py](./scripts/render_hmi_3mode_control_mujoco.py) | **3-Mode Operator Control MuJoCo Renderer** (PT Backpack Panel, Handheld BLE Remote, Patient `CrutchUI-2L` transitions & fall-safety check) | `~/.venvs/myosuite/bin/uv run python scripts/render_hmi_3mode_control_mujoco.py` |
 | [scripts/render_myosuite_before_after_gif.py](./scripts/render_myosuite_before_after_gif.py) | **Synchronized `MyoSuite/MyoLegs` Before-vs-After GIF Exporter** pairing bare-patient vs exoskeleton-assisted kinematics side-by-side | `~/.venvs/myosuite/bin/uv run python scripts/render_myosuite_before_after_gif.py` |
+| [scripts/actuator_pendulum_bench_sim.py](./scripts/actuator_pendulum_bench_sim.py) | **3-Robot (`HEAVY`/`NORMAL`/`LIGHT`) Pendulum Actuator & Motor-Driver Characterization Bench (`Exp 1–8`)**: pure-stdlib CI fallback + lazy MuJoCo 4.2.0 × native `clang`-compiled C99 `foc_motor_driver.h` (drop, torque step, regen chopper, STO/`R_GS`, 30-min thermal, chirp `-3 dB` Bode, CTC/impedance impulse recovery, SVPWM torque-speed envelope) | `uv run --extra sim python scripts/actuator_pendulum_bench_sim.py --robot all --mode mujoco` |
+| [scripts/test_actuator_pendulum_bench_sim.py](./scripts/test_actuator_pendulum_bench_sim.py) | 8 pure-stdlib + optional `clang` unit tests covering zero heavy top-level imports, chopper math, live 3-robot KiCad PCB audit, torque-speed envelopes, Bode chirp extractor, Exp 1–8 pass/fail, MJCF XML & C99 `-Werror` compile | `uv run python -m unittest -v scripts/test_actuator_pendulum_bench_sim.py` |
 
 ## 5. Simulation Fidelity & Safety Disclaimer
 
@@ -150,6 +153,10 @@ All scripts use **Python 3 standard library only** (`mujoco` is imported strictl
 
 ### 5.11 Real-World Foot-Cable Snap & Zero-Foot-Sensor Fallback (`Rev 6.3`, `docs/35`)
 - **Chatter/stuck detectors + Upper-Leg Fallback (`render_myosuite_foot_sensor_failure_fallback.py`):** Frayed wire chatter (`t=4.0–4.5 s`, `0↔360 N`) followed by complete open-circuit cable snap (`t ≥ 4.5 s`, `0 N`!) is detected in **`8.0 ms`**, triggering seamless fallback to Hip/Knee torque + bilateral FK `Δz` + Shank IMU (`0.75×` safe speed): **`80.11%` (legacy blind) → `96.0%` (`+15.9%p`)** post-fault contact accuracy!
+
+### 5.12 3-Robot MuJoCo 4.2.0 × C99 FOC Pendulum Characterization Bench (`Exp 1–8`)
+- [scripts/actuator_pendulum_bench_sim.py](./scripts/actuator_pendulum_bench_sim.py) and `scripts/verify_motor_driver_mujoco_bench.py` characterize **ALL three flagship robots** (`HEAVY` `TitanStride-H48` `27:1 / 23:1 Wolfrom QDD`, `NORMAL` `EXO-12DOF` `50:1`, `LIGHT` `GaitLite-W1` `9:1 / 10:1`) on real B-Rep CAD STL pendulum rigs against literature benchmarks (**Katz 2018**, **Yu et al. 2020 `arXiv:2004.00467`**, **IEC 80601-2-78**).
+- Verified `5/5` fixed variants **`ALL=PASS`** (`E1–E8`: `0.32–0.56%` torque RMSE, `1.0 ms` hardware STO cutoff, `> 60 Hz` current-loop Bode bandwidth, `102–400 ms` impulse recovery, `34.4–67.5%` gait voltage headroom, `32.9–38.5°C` 30-min skin temp) and `3/3` intentional legacy `*_before` variants **`ALL=FAIL`** (catching `BAT54A` STO failure, chopper latch, `R_GS` overload, and `8 A` clipping).
 
 ---
 

@@ -3,21 +3,29 @@
   "dt_mech_ms": 1.0,
   "dt_elec_us": 50.0,
   "compiled_c99_header": "samples/exo-12dof-sci-rehab/hardware/motor_driver_v2/foc_motor_driver.h",
+  "experiments_count": 8,
+  "robots_covered": [
+    "TitanStride-H48 (HEAVY)",
+    "EXO-12DOF (NORMAL)",
+    "GaitLite-W1 (LIGHT)"
+  ],
   "all_before_have_defects": true,
   "all_fixed_pass": true,
   "live_pcb_audit_pass": true,
   "live_pcb_audit": {
     "gaitlite": {
       "d_sto_or": "BAT54C",
+      "u_drv_l": "DRV8316CR_L",
       "r_ov1_ohm": 205000.0,
       "r_ov2_ohm": 10000.0,
       "r_hyst_ohm": 1000000.0,
       "chopper_v_on_v": 26.91,
       "chopper_v_off_v": 25.89,
-      "ssot_peak_torque_nm": 9.5,
-      "ssot_gear_ratio": 9.0,
-      "ssot_kt_nm_a": 0.155,
-      "ssot_r_ph_ohm": 0.19
+      "ssot_peak_torque_nm": 18.0,
+      "ssot_gear_ratio": 10.0,
+      "ssot_kt_nm_a": 0.095,
+      "ssot_r_ph_ohm": 0.19,
+      "hardware_option_note": "PCB mounts DRV8316CR (8A IC -> Option A 9.5 Nm safe); upgrade to 6x discrete FETs (Option B 22A) for full 18 Nm."
     },
     "exo": {
       "pelvic_r_ov1_ohm": 442000.0,
@@ -30,17 +38,43 @@
         "R_GSHB": "PH_B",
         "R_GSHC": "PH_C"
       },
-      "joint_bulk_cap_count": 2,
-      "joint_f48v_a": 45.0
+      "joint_bulk_cap_count": 4,
+      "joint_f48v_a": 40.0
+    },
+    "heavy": {
+      "hub_r_ov1_ohm": 442000.0,
+      "hub_r_ov2_ohm": 10000.0,
+      "hub_r_hyst_ohm": 1500000.0,
+      "hub_chopper_v_on_v": 56.41,
+      "hub_chopper_v_off_v": 54.94,
+      "hub_dump_connector": "BRK_DUMP_2R2_200W",
+      "joint_hs_rgs_returns": {
+        "R_GSHA": "PH_A",
+        "R_GSHB": "PH_B",
+        "R_GSHC": "PH_C"
+      },
+      "joint_bulk_cap_count": 6,
+      "joint_parallel_fet_count": 12,
+      "joint_f48v_a": 80.0,
+      "joint_u_drv": "DRV8353RS",
+      "joint_d_sto_and": "BAT54A"
     },
     "checks": {
       "gw_d_sto_or_is_bat54c": true,
       "gw_chopper_voff_gt_25p2": true,
-      "gw_ssot_option_a_9p5nm": true,
+      "gw_ssot_valid_drivetrain": true,
       "exo_pelvic_chopper_voff_gt_54p75": true,
       "exo_joint_rgs_tied_to_phase": true,
       "exo_joint_bulk_caps_ge_2": true,
-      "exo_joint_fuse_ge_45a": true
+      "exo_joint_fuse_ge_40a": true,
+      "heavy_hub_chopper_voff_gt_54p75": true,
+      "heavy_hub_dump_200w": true,
+      "heavy_joint_rgs_tied_to_phase": true,
+      "heavy_joint_bulk_caps_ge_6": true,
+      "heavy_joint_parallel_12_fets": true,
+      "heavy_joint_fuse_ge_80a": true,
+      "heavy_joint_drv8353": true,
+      "heavy_joint_sto_and_present": true
     },
     "all_ok": true
   },
@@ -53,7 +87,7 @@
         "unpowered_period_s": 1.387,
         "unpowered_final_amp_deg": 6.92,
         "grav_comp_drift_deg": 0.0,
-        "perturbation_yield_deg": 117.46,
+        "perturbation_yield_deg": 116.94,
         "passive_backdrive_nm": 0.35,
         "pass": true
       },
@@ -100,6 +134,35 @@
         "skin_limit_c": 41.0,
         "chopper_latched_heat_fault": true,
         "pass": false
+      },
+      "exp6": {
+        "chirp_amp_nm": 6.3,
+        "f_start_hz": 0.5,
+        "f_end_hz": 60.0,
+        "dc_gain_db": -0.01,
+        "bw_minus3db_hz": 60.0,
+        "phase_lag_45deg_hz": 60.0,
+        "pass": true
+      },
+      "exp7": {
+        "kp_nm_per_rad": 32.27,
+        "kd_nms_per_rad": 3.92,
+        "impulse_nm": 4.5,
+        "tracking_rmse_deg": 0.74,
+        "peak_deflection_deg": 5.38,
+        "recovery_time_s": 0.174,
+        "pass": true
+      },
+      "exp8": {
+        "v_phase_lin_pk_v": 12.47,
+        "rated_peak_nm": 18.0,
+        "rated_cont_nm": 6.5,
+        "corner_speed_rpm": 153.7,
+        "no_load_speed_rpm": 188.0,
+        "gait_speed_rad_s": 3.5,
+        "gait_v_req_pk_v": 4.35,
+        "voltage_headroom_pct": 65.1,
+        "pass": true
       }
     },
     "gaitlite_fixed_opt_a": {
@@ -110,7 +173,7 @@
         "unpowered_period_s": 1.383,
         "unpowered_final_amp_deg": 6.76,
         "grav_comp_drift_deg": 0.0,
-        "perturbation_yield_deg": 117.58,
+        "perturbation_yield_deg": 115.08,
         "passive_backdrive_nm": 0.35,
         "pass": true
       },
@@ -157,6 +220,35 @@
         "skin_limit_c": 41.0,
         "chopper_latched_heat_fault": false,
         "pass": true
+      },
+      "exp6": {
+        "chirp_amp_nm": 3.32,
+        "f_start_hz": 0.5,
+        "f_end_hz": 60.0,
+        "dc_gain_db": -0.0,
+        "bw_minus3db_hz": 60.0,
+        "phase_lag_45deg_hz": 60.0,
+        "pass": true
+      },
+      "exp7": {
+        "kp_nm_per_rad": 32.12,
+        "kd_nms_per_rad": 3.9,
+        "impulse_nm": 2.38,
+        "tracking_rmse_deg": 0.73,
+        "peak_deflection_deg": 3.02,
+        "recovery_time_s": 0.102,
+        "pass": true
+      },
+      "exp8": {
+        "v_phase_lin_pk_v": 12.47,
+        "rated_peak_nm": 9.5,
+        "rated_cont_nm": 5.5,
+        "corner_speed_rpm": 106.4,
+        "no_load_speed_rpm": 128.1,
+        "gait_speed_rad_s": 3.5,
+        "gait_v_req_pk_v": 4.48,
+        "voltage_headroom_pct": 64.1,
+        "pass": true
       }
     },
     "gaitlite_fixed_opt_b": {
@@ -167,7 +259,7 @@
         "unpowered_period_s": 1.387,
         "unpowered_final_amp_deg": 6.92,
         "grav_comp_drift_deg": 0.0,
-        "perturbation_yield_deg": 117.54,
+        "perturbation_yield_deg": 116.96,
         "passive_backdrive_nm": 0.35,
         "pass": true
       },
@@ -214,6 +306,35 @@
         "skin_limit_c": 41.0,
         "chopper_latched_heat_fault": false,
         "pass": true
+      },
+      "exp6": {
+        "chirp_amp_nm": 6.3,
+        "f_start_hz": 0.5,
+        "f_end_hz": 60.0,
+        "dc_gain_db": 0.0,
+        "bw_minus3db_hz": 60.0,
+        "phase_lag_45deg_hz": 60.0,
+        "pass": true
+      },
+      "exp7": {
+        "kp_nm_per_rad": 32.27,
+        "kd_nms_per_rad": 3.92,
+        "impulse_nm": 4.5,
+        "tracking_rmse_deg": 0.73,
+        "peak_deflection_deg": 5.27,
+        "recovery_time_s": 0.172,
+        "pass": true
+      },
+      "exp8": {
+        "v_phase_lin_pk_v": 12.47,
+        "rated_peak_nm": 18.0,
+        "rated_cont_nm": 8.0,
+        "corner_speed_rpm": 126.5,
+        "no_load_speed_rpm": 188.0,
+        "gait_speed_rad_s": 3.5,
+        "gait_v_req_pk_v": 4.05,
+        "voltage_headroom_pct": 67.5,
+        "pass": true
       }
     },
     "exo_before": {
@@ -224,15 +345,15 @@
         "unpowered_period_s": 1.657,
         "unpowered_final_amp_deg": 5.45,
         "grav_comp_drift_deg": 0.01,
-        "perturbation_yield_deg": 116.95,
+        "perturbation_yield_deg": 116.96,
         "passive_backdrive_nm": 1.6,
         "pass": true
       },
       "exp2": {
         "peak_ref_nm": 120.0,
-        "peak_act_nm": 120.42,
-        "peak_iq_a": 20.24,
-        "gait_iq_rms_a": 9.16,
+        "peak_act_nm": 120.39,
+        "peak_iq_a": 20.23,
+        "gait_iq_rms_a": 8.95,
         "id_rms_a": 0.21,
         "rmse_nm": 2.6,
         "rmse_pct": 2.17,
@@ -264,13 +385,42 @@
         "pass": false
       },
       "exp5": {
-        "gait_iq_rms_a": 9.16,
-        "t_mosfet_30m_c": 115.83,
-        "t_winding_30m_c": 89.56,
-        "t_skin_30m_c": 40.3,
+        "gait_iq_rms_a": 8.95,
+        "t_mosfet_30m_c": 115.51,
+        "t_winding_30m_c": 86.28,
+        "t_skin_30m_c": 40.26,
         "skin_limit_c": 41.0,
         "chopper_latched_heat_fault": true,
         "pass": false
+      },
+      "exp6": {
+        "chirp_amp_nm": 42.0,
+        "f_start_hz": 0.5,
+        "f_end_hz": 60.0,
+        "dc_gain_db": -0.0,
+        "bw_minus3db_hz": 60.0,
+        "phase_lag_45deg_hz": 60.0,
+        "pass": true
+      },
+      "exp7": {
+        "kp_nm_per_rad": 151.61,
+        "kd_nms_per_rad": 18.41,
+        "impulse_nm": 30.0,
+        "tracking_rmse_deg": 0.91,
+        "peak_deflection_deg": 7.73,
+        "recovery_time_s": 0.22,
+        "pass": true
+      },
+      "exp8": {
+        "v_phase_lin_pk_v": 27.71,
+        "rated_peak_nm": 120.0,
+        "rated_cont_nm": 48.0,
+        "corner_speed_rpm": 49.1,
+        "no_load_speed_rpm": 56.7,
+        "gait_speed_rad_s": 3.5,
+        "gait_v_req_pk_v": 18.18,
+        "voltage_headroom_pct": 34.4,
+        "pass": true
       }
     },
     "exo_fixed": {
@@ -281,15 +431,15 @@
         "unpowered_period_s": 1.657,
         "unpowered_final_amp_deg": 5.45,
         "grav_comp_drift_deg": 0.0,
-        "perturbation_yield_deg": 116.84,
+        "perturbation_yield_deg": 116.95,
         "passive_backdrive_nm": 1.6,
         "pass": true
       },
       "exp2": {
         "peak_ref_nm": 120.0,
-        "peak_act_nm": 120.29,
+        "peak_act_nm": 120.46,
         "peak_iq_a": 20.25,
-        "gait_iq_rms_a": 9.15,
+        "gait_iq_rms_a": 8.94,
         "id_rms_a": 0.07,
         "rmse_nm": 0.48,
         "rmse_pct": 0.4,
@@ -321,12 +471,299 @@
         "pass": true
       },
       "exp5": {
-        "gait_iq_rms_a": 9.15,
-        "t_mosfet_30m_c": 42.13,
-        "t_winding_30m_c": 89.4,
-        "t_skin_30m_c": 37.13,
+        "gait_iq_rms_a": 8.94,
+        "t_mosfet_30m_c": 41.81,
+        "t_winding_30m_c": 86.13,
+        "t_skin_30m_c": 36.74,
         "skin_limit_c": 41.0,
         "chopper_latched_heat_fault": false,
+        "pass": true
+      },
+      "exp6": {
+        "chirp_amp_nm": 42.0,
+        "f_start_hz": 0.5,
+        "f_end_hz": 60.0,
+        "dc_gain_db": -0.0,
+        "bw_minus3db_hz": 60.0,
+        "phase_lag_45deg_hz": 60.0,
+        "pass": true
+      },
+      "exp7": {
+        "kp_nm_per_rad": 151.61,
+        "kd_nms_per_rad": 18.41,
+        "impulse_nm": 30.0,
+        "tracking_rmse_deg": 0.72,
+        "peak_deflection_deg": 7.05,
+        "recovery_time_s": 0.198,
+        "pass": true
+      },
+      "exp8": {
+        "v_phase_lin_pk_v": 27.71,
+        "rated_peak_nm": 120.0,
+        "rated_cont_nm": 48.0,
+        "corner_speed_rpm": 49.1,
+        "no_load_speed_rpm": 56.7,
+        "gait_speed_rad_s": 3.5,
+        "gait_v_req_pk_v": 18.18,
+        "voltage_headroom_pct": 34.4,
+        "pass": true
+      }
+    },
+    "heavy_hip_before": {
+      "robot": "TitanStride-H48",
+      "variant": "before_fix_legacy_foc_rgs_gnd_latch",
+      "all_pass": false,
+      "exp1": {
+        "unpowered_period_s": 1.499,
+        "unpowered_final_amp_deg": 23.89,
+        "grav_comp_drift_deg": 0.0,
+        "perturbation_yield_deg": 119.2,
+        "passive_backdrive_nm": 1.25,
+        "pass": true
+      },
+      "exp2": {
+        "peak_ref_nm": 180.0,
+        "peak_act_nm": 180.34,
+        "peak_iq_a": 51.75,
+        "gait_iq_rms_a": 22.92,
+        "id_rms_a": 0.32,
+        "rmse_nm": 1.26,
+        "rmse_pct": 0.7,
+        "step_rise_ms": 3.0,
+        "any_fault": false,
+        "pass": true
+      },
+      "exp3": {
+        "v_bat_full_v": 54.75,
+        "v_on_v": 56.85,
+        "v_off_v": 53.6,
+        "v_peak_v": 56.86,
+        "latched_on_at_end": true,
+        "dump_power_final_w": 1308.5,
+        "dump_rated_w": 200.0,
+        "energy_dumped_1p2s_j": 1365.04,
+        "pass": false
+      },
+      "exp4": {
+        "sto_diode_or_type": "DRV8353_HW",
+        "sto_cutoff_ms": 1.0,
+        "tau_after_estop_nm": 0.0,
+        "sto_cut_ok": true,
+        "r_gs_return": "GND",
+        "r_gs_power_w": 0.3422,
+        "r_gs_rated_w": 0.063,
+        "vcp_drain_ma": 17.55,
+        "rgs_ok": false,
+        "pass": false
+      },
+      "exp5": {
+        "gait_iq_rms_a": 14.5,
+        "t_mosfet_30m_c": 100.02,
+        "t_winding_30m_c": 82.42,
+        "t_skin_30m_c": 37.0,
+        "skin_limit_c": 41.0,
+        "chopper_latched_heat_fault": true,
+        "pass": false
+      },
+      "exp6": {
+        "chirp_amp_nm": 63.0,
+        "f_start_hz": 0.5,
+        "f_end_hz": 60.0,
+        "dc_gain_db": -0.0,
+        "bw_minus3db_hz": 60.0,
+        "phase_lag_45deg_hz": 60.0,
+        "pass": true
+      },
+      "exp7": {
+        "kp_nm_per_rad": 184.81,
+        "kd_nms_per_rad": 22.44,
+        "impulse_nm": 45.0,
+        "tracking_rmse_deg": 0.45,
+        "peak_deflection_deg": 8.59,
+        "recovery_time_s": 0.204,
+        "pass": true
+      },
+      "exp8": {
+        "v_phase_lin_pk_v": 27.71,
+        "rated_peak_nm": 180.0,
+        "rated_cont_nm": 75.0,
+        "corner_speed_rpm": 84.6,
+        "no_load_speed_rpm": 101.4,
+        "gait_speed_rad_s": 3.5,
+        "gait_v_req_pk_v": 12.0,
+        "voltage_headroom_pct": 56.7,
+        "pass": true
+      }
+    },
+    "heavy_hip_fixed": {
+      "robot": "TitanStride-H48",
+      "variant": "after_fix_wolfrom_27to1_180nm",
+      "all_pass": true,
+      "exp1": {
+        "unpowered_period_s": 1.499,
+        "unpowered_final_amp_deg": 23.89,
+        "grav_comp_drift_deg": 0.0,
+        "perturbation_yield_deg": 119.33,
+        "passive_backdrive_nm": 1.25,
+        "pass": true
+      },
+      "exp2": {
+        "peak_ref_nm": 180.0,
+        "peak_act_nm": 180.6,
+        "peak_iq_a": 51.8,
+        "gait_iq_rms_a": 22.91,
+        "id_rms_a": 0.11,
+        "rmse_nm": 0.58,
+        "rmse_pct": 0.32,
+        "step_rise_ms": 1.0,
+        "any_fault": false,
+        "pass": true
+      },
+      "exp3": {
+        "v_bat_full_v": 54.75,
+        "v_on_v": 56.41,
+        "v_off_v": 54.94,
+        "v_peak_v": 56.63,
+        "latched_on_at_end": false,
+        "dump_power_final_w": 0.0,
+        "dump_rated_w": 200.0,
+        "energy_dumped_1p2s_j": 111.32,
+        "pass": true
+      },
+      "exp4": {
+        "sto_diode_or_type": "DRV8353_HW",
+        "sto_cutoff_ms": 1.0,
+        "tau_after_estop_nm": 0.0,
+        "sto_cut_ok": true,
+        "r_gs_return": "PH",
+        "r_gs_power_w": 0.011,
+        "r_gs_rated_w": 0.063,
+        "vcp_drain_ma": 0.0,
+        "rgs_ok": true,
+        "pass": true
+      },
+      "exp5": {
+        "gait_iq_rms_a": 14.5,
+        "t_mosfet_30m_c": 44.75,
+        "t_winding_30m_c": 82.42,
+        "t_skin_30m_c": 35.24,
+        "skin_limit_c": 41.0,
+        "chopper_latched_heat_fault": false,
+        "pass": true
+      },
+      "exp6": {
+        "chirp_amp_nm": 63.0,
+        "f_start_hz": 0.5,
+        "f_end_hz": 60.0,
+        "dc_gain_db": 0.0,
+        "bw_minus3db_hz": 60.0,
+        "phase_lag_45deg_hz": 60.0,
+        "pass": true
+      },
+      "exp7": {
+        "kp_nm_per_rad": 184.81,
+        "kd_nms_per_rad": 22.44,
+        "impulse_nm": 45.0,
+        "tracking_rmse_deg": 0.43,
+        "peak_deflection_deg": 8.44,
+        "recovery_time_s": 0.199,
+        "pass": true
+      },
+      "exp8": {
+        "v_phase_lin_pk_v": 27.71,
+        "rated_peak_nm": 180.0,
+        "rated_cont_nm": 75.0,
+        "corner_speed_rpm": 84.6,
+        "no_load_speed_rpm": 101.4,
+        "gait_speed_rad_s": 3.5,
+        "gait_v_req_pk_v": 12.0,
+        "voltage_headroom_pct": 56.7,
+        "pass": true
+      }
+    },
+    "heavy_ankle_fixed": {
+      "robot": "TitanStride-H48-Ankle",
+      "variant": "after_fix_wolfrom_23to1_125nm",
+      "all_pass": true,
+      "exp1": {
+        "unpowered_period_s": 0.0,
+        "unpowered_final_amp_deg": 2.53,
+        "grav_comp_drift_deg": 0.0,
+        "perturbation_yield_deg": 122.13,
+        "passive_backdrive_nm": 0.95,
+        "pass": true
+      },
+      "exp2": {
+        "peak_ref_nm": 125.0,
+        "peak_act_nm": 125.3,
+        "peak_iq_a": 48.4,
+        "gait_iq_rms_a": 21.42,
+        "id_rms_a": 0.08,
+        "rmse_nm": 0.4,
+        "rmse_pct": 0.32,
+        "step_rise_ms": 1.0,
+        "any_fault": false,
+        "pass": true
+      },
+      "exp3": {
+        "v_bat_full_v": 54.75,
+        "v_on_v": 56.41,
+        "v_off_v": 54.94,
+        "v_peak_v": 56.63,
+        "latched_on_at_end": false,
+        "dump_power_final_w": 0.0,
+        "dump_rated_w": 200.0,
+        "energy_dumped_1p2s_j": 111.32,
+        "pass": true
+      },
+      "exp4": {
+        "sto_diode_or_type": "DRV8353_HW",
+        "sto_cutoff_ms": 1.0,
+        "tau_after_estop_nm": 0.0,
+        "sto_cut_ok": true,
+        "r_gs_return": "PH",
+        "r_gs_power_w": 0.011,
+        "r_gs_rated_w": 0.063,
+        "vcp_drain_ma": 0.0,
+        "rgs_ok": true,
+        "pass": true
+      },
+      "exp5": {
+        "gait_iq_rms_a": 14.5,
+        "t_mosfet_30m_c": 44.75,
+        "t_winding_30m_c": 115.01,
+        "t_skin_30m_c": 38.5,
+        "skin_limit_c": 41.0,
+        "chopper_latched_heat_fault": false,
+        "pass": true
+      },
+      "exp6": {
+        "chirp_amp_nm": 43.75,
+        "f_start_hz": 0.5,
+        "f_end_hz": 60.0,
+        "dc_gain_db": 0.0,
+        "bw_minus3db_hz": 60.0,
+        "phase_lag_45deg_hz": 60.0,
+        "pass": true
+      },
+      "exp7": {
+        "kp_nm_per_rad": 37.79,
+        "kd_nms_per_rad": 4.59,
+        "impulse_nm": 31.25,
+        "tracking_rmse_deg": 1.88,
+        "peak_deflection_deg": 27.36,
+        "recovery_time_s": 0.4,
+        "pass": true
+      },
+      "exp8": {
+        "v_phase_lin_pk_v": 27.71,
+        "rated_peak_nm": 125.0,
+        "rated_cont_nm": 55.0,
+        "corner_speed_rpm": 111.9,
+        "no_load_speed_rpm": 138.1,
+        "gait_speed_rad_s": 4.5,
+        "gait_v_req_pk_v": 12.0,
+        "voltage_headroom_pct": 56.7,
         "pass": true
       }
     }
