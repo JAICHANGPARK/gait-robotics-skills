@@ -19,28 +19,59 @@ import subprocess
 import sys
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
-import matplotlib
-matplotlib.use("Agg")
-from matplotlib.backends.backend_pdf import PdfPages
-from matplotlib.collections import LineCollection
-from matplotlib.patches import Circle, Polygon as MplPoly, Rectangle
-
-from build123d import Plane
-
 THIS_DIR = pathlib.Path(__file__).resolve().parent
 if str(THIS_DIR) not in sys.path:
     sys.path.insert(0, str(THIS_DIR))
 
 import mechanical_detail_primitives as mdp
-from occt_step_to_iso_drawings import (
-    A1_H,
-    A1_W,
-    MplIsoSheet,
-    Point2D,
-    Polyline,
-    extract_section_geometry,
-    project_hlr,
-)
+
+# Optional CAD/plotting dependencies loaded lazily so bare stdlib imports succeed.
+PdfPages: Any = None
+LineCollection: Any = None
+Circle: Any = None
+MplPoly: Any = None
+Rectangle: Any = None
+Plane: Any = None
+A1_H: float = 594.0
+A1_W: float = 841.0
+MplIsoSheet: Any = None
+Point2D = Tuple[float, float]
+Polyline = List[Point2D]
+extract_section_geometry: Any = None
+project_hlr: Any = None
+_DEPS_LOADED = False
+
+
+def _load_cad_mpl_deps() -> None:
+    global _DEPS_LOADED, PdfPages, LineCollection, Circle, MplPoly, Rectangle, Plane
+    global A1_H, A1_W, MplIsoSheet, extract_section_geometry, project_hlr
+    if _DEPS_LOADED:
+        return
+    import matplotlib
+    matplotlib.use("Agg")
+    from matplotlib.backends.backend_pdf import PdfPages as _PdfPages
+    from matplotlib.collections import LineCollection as _LineCollection
+    from matplotlib.patches import Circle as _Circle, Polygon as _MplPoly, Rectangle as _Rectangle
+    from build123d import Plane as _Plane
+    from occt_step_to_iso_drawings import (
+        A1_H as _A1_H,
+        A1_W as _A1_W,
+        MplIsoSheet as _MplIsoSheet,
+        extract_section_geometry as _extract_section_geometry,
+        project_hlr as _project_hlr,
+    )
+    PdfPages = _PdfPages
+    LineCollection = _LineCollection
+    Circle = _Circle
+    MplPoly = _MplPoly
+    Rectangle = _Rectangle
+    Plane = _Plane
+    A1_H = _A1_H
+    A1_W = _A1_W
+    MplIsoSheet = _MplIsoSheet
+    extract_section_geometry = _extract_section_geometry
+    project_hlr = _project_hlr
+    _DEPS_LOADED = True
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[3]
 REPO_ASSETS = REPO_ROOT / "assets"
@@ -922,23 +953,63 @@ def build_exo_sheet6(exo_solids: List[Any], pdf: PdfPages) -> None:
     sheet.save(png_out, svg_out, pdf=pdf)
 
 
-def merge_pdfs_macos(existing_pdf: pathlib.Path, extra_pdf: pathlib.Path, out_pdf: pathlib.Path) -> None:
+def merge_pdfs_cross_platform(existing_pdf: pathlib.Path, extra_pdf: pathlib.Path, out_pdf: pathlib.Path) -> None:
     tmp_out = out_pdf.with_suffix(".merged.pdf")
     if tmp_out.exists():
         tmp_out.unlink()
-    cmd = [str(MAC_PDF_JOIN), "-o", str(tmp_out), str(existing_pdf), str(extra_pdf)]
-    subprocess.run(cmd, check=True)
-    shutil.move(str(tmp_out), str(out_pdf))
-    extra_pdf.unlink(missing_ok=True)
-    print(f"Merged 6-page PDF: {out_pdf} ({out_pdf.stat().st_size / 1024:.1f} KB)")
+    try:
+        from pypdf import PdfWriter  # type: ignore[import-not-found]
+        writer = PdfWriter()
+        writer.append(str(existing_pdf))
+        writer.append(str(extra_pdf))
+        with open(tmp_out, "wb") as fh:
+            writer.write(fh)
+        shutil.move(str(tmp_out), str(out_pdf))
+        extra_pdf.unlink(missing_ok=True)
+        print(f"Merged PDF via pypdf: {out_pdf} ({out_pdf.stat().st_size / 1024:.1f} KB)")
+        return
+    except ImportError:
+        pass
+    try:
+        import fitz  # type: ignore[import-not-found]
+        doc = fitz.open(str(existing_pdf))
+        doc2 = fitz.open(str(extra_pdf))
+        doc.insert_pdf(doc2)
+        doc.save(str(tmp_out))
+        doc2.close()
+        doc.close()
+        shutil.move(str(tmp_out), str(out_pdf))
+        extra_pdf.unlink(missing_ok=True)
+        print(f"Merged PDF via PyMuPDF: {out_pdf} ({out_pdf.stat().st_size / 1024:.1f} KB)")
+        return
+    except ImportError:
+        pass
+    if MAC_PDF_JOIN.exists():
+        cmd = [str(MAC_PDF_JOIN), "-o", str(tmp_out), str(existing_pdf), str(extra_pdf)]
+        subprocess.run(cmd, check=True)
+        shutil.move(str(tmp_out), str(out_pdf))
+        extra_pdf.unlink(missing_ok=True)
+        print(f"Merged PDF via macOS join: {out_pdf} ({out_pdf.stat().st_size / 1024:.1f} KB)")
+        return
+    print(
+        f"WARNING: No PDF merger available (install pypdf or PyMuPDF); kept extra pages at {extra_pdf}",
+        file=sys.stderr,
+    )
+
+
+def merge_pdfs_macos(existing_pdf: pathlib.Path, extra_pdf: pathlib.Path, out_pdf: pathlib.Path) -> None:
+    """Backward-compatible wrapper delegating to cross-platform PDF merger."""
+    merge_pdfs_cross_platform(existing_pdf, extra_pdf, out_pdf)
 
 
 def main() -> None:
     import argparse
     p = argparse.ArgumentParser(description="Generate ISO 128 Sheets 5 & 6 for GaitLite-W1 and/or EXO-12DOF.")
     p.add_argument("--mode", choices=("exo", "gaitlite", "all"), default="all")
-    p.add_argument("--exo-pdf", type=pathlib.Path, default=None, help="Optional 2-page PDF output for EXO Sheets 5 & 6 (skips macOS merge).")
+    p.add_argument("--exo-pdf", type=pathlib.Path, default=None, help="Optional 2-page PDF output for EXO Sheets 5 & 6 (skips PDF merge).")
     args = p.parse_args()
+
+    _load_cad_mpl_deps()
 
     if args.mode in ("gaitlite", "all"):
         gl_solids = load_gaitlite_solids()
@@ -946,7 +1017,7 @@ def main() -> None:
         with PdfPages(str(gl_extra)) as pdf:
             build_gaitlite_sheet5(gl_solids, pdf)
             build_gaitlite_sheet6(pdf)
-        merge_pdfs_macos(GL_DRAW_DIR / "GaitLite_W1_ISO_Drawing_Pack.pdf", gl_extra, GL_DRAW_DIR / "GaitLite_W1_ISO_Drawing_Pack.pdf")
+        merge_pdfs_cross_platform(GL_DRAW_DIR / "GaitLite_W1_ISO_Drawing_Pack.pdf", gl_extra, GL_DRAW_DIR / "GaitLite_W1_ISO_Drawing_Pack.pdf")
 
     if args.mode in ("exo", "all"):
         exo_solids = load_exo_qdd_solids()
@@ -955,7 +1026,7 @@ def main() -> None:
             build_exo_sheet5(exo_solids, pdf)
             build_exo_sheet6(exo_solids, pdf)
         if args.exo_pdf is None:
-            merge_pdfs_macos(EXO_DRAW_DIR / "Exo12DOF_ISO_Drawing_Pack.pdf", exo_extra, EXO_DRAW_DIR / "Exo12DOF_ISO_Drawing_Pack.pdf")
+            merge_pdfs_cross_platform(EXO_DRAW_DIR / "Exo12DOF_ISO_Drawing_Pack.pdf", exo_extra, EXO_DRAW_DIR / "Exo12DOF_ISO_Drawing_Pack.pdf")
         else:
             print(f"Saved EXO Sheets 5 & 6 vector PDF -> {exo_extra} ({exo_extra.stat().st_size / 1024:.1f} KB)")
     print("DONE: Requested ISO 128 Sheets 5 & 6 generated.")

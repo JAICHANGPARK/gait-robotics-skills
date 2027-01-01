@@ -5,6 +5,13 @@ from __future__ import annotations
 
 import unittest
 
+import pathlib
+import sys
+
+_SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
+if str(_SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_DIR))
+
 from canfd_bus_budget import compute_canfd_budget, compute_ethercat_budget
 from foc_current_loop_sim import simulate_foc_step, simulate_regen_bus
 from power_thermal_budget import evaluate_power_and_thermal

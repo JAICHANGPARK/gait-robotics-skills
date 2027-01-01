@@ -256,6 +256,45 @@ PROFILES: Dict[str, Dict[str, Any]] = {
         "cuff_normal_nom_n": 180.0,
         "sf_static_nom": 3.1,
     },
+    "heavy_48v_gait_assist": {
+        "disorder": "complete_sci",
+        "dof_mode": "6dof",
+        "sim_mode": "complete_sci",
+        "asm_profile": "exo_12dof_sci",
+        "harness_profile": "complete_sci_12dof",
+        "battery_profile": "exo_12dof",
+        "thermal_profile": "exo12dof_48v",
+        "ble_profile": "complete_sci_12dof",
+        "bus_protocol": "canfd",
+        "bus_length_m": 1.35,
+        "bus_bitrate_bps": 5_000_000,
+        "robot_mass_kg": 28.5,
+        "iec62304_class": "C",
+        "is_lightweight": False,
+        "drivetrain": {
+            "peak_torque_nm": 180.0,
+            "hip_gear_ratio": 27.0,
+            "knee_gear_ratio": 27.0,
+            "ankle_gear_ratio": 23.0,
+            "gear_eff_nom": 0.88,
+            "motor_kt_nm_a": 0.145,
+            "phase_r_25c_ohm": 0.10,
+            "peak_joint_speed_rad_s": 3.0,
+        },
+        "electrical": {
+            "nominal_bus_v": 48.0,
+            "min_bus_cutoff_v": 40.0,
+            "regen_clamp_v": 56.0,
+            "pack_esr_ohm": 0.055,
+            "pack_energy_wh": 720.0,
+            "pack_config": "15S4P LiFePO4 32700",
+        },
+        "ambient_temp_c": 30.0,
+        "skin_thermal_rise_nom_c": 5.5,
+        "cuff_area_m2": 0.036,
+        "cuff_normal_nom_n": 260.0,
+        "sf_static_nom": 3.1,
+    },
 }
 
 
@@ -684,6 +723,135 @@ def run_full_orchestration(
                 "--demo", "--safety-class", ssot["iec62304_class"], "--out-dir", str(st / "E_iec62304_dossier"),
             ],
             st / "E_iec62304_dossier" / "stage.log",
+        ),
+        # Remaining 14 skills wired so all 29/29 skills are exercised in every orchestration run
+        (
+            "A",
+            "active_control_codegen",
+            [
+                py, str(repo_root / "skills/gait-robot-active-control-software/scripts/active_controller_codegen.py"),
+                "--preset", "complete_sci_knee", "--lang", "c99",
+                "--out-dir", str(st / "A_active_control"),
+            ],
+            st / "A_active_control" / "stage.log",
+        ),
+        (
+            "A",
+            "ros2_validator",
+            [
+                py, str(repo_root / "skills/gait-robot-ros2-integration/scripts/ros2_qos_and_urdf_validator.py"),
+                "--demo",
+            ],
+            st / "A_ros2_validator" / "stage.log",
+        ),
+        (
+            "A",
+            "rl_policy_shield",
+            [
+                py, str(repo_root / "skills/gait-robot-rl-sim2real/scripts/rl_policy_shield_and_export.py"),
+                "--demo",
+            ],
+            st / "A_rl_policy_shield" / "stage.log",
+        ),
+        (
+            "A",
+            "hilo_personalization",
+            [
+                py, str(repo_root / "skills/gait-robot-user-personalization-hilo/scripts/hilo_personalization_engine.py"),
+                "--demo", "--trials", "6",
+            ],
+            st / "A_hilo_personalization" / "stage.log",
+        ),
+        (
+            "A",
+            "vision_terrain",
+            [
+                py, str(repo_root / "skills/gait-robot-vision-perception/scripts/vision_terrain_analyzer.py"),
+                "--demo",
+            ],
+            st / "A_vision_terrain" / "stage.log",
+        ),
+        (
+            "E",
+            "ai_llm_guardrail",
+            [
+                py, str(repo_root / "skills/gait-robot-ai-llm-integration/scripts/llm_safety_guardrail.py"),
+                "--demo",
+            ],
+            st / "E_ai_llm_guardrail" / "stage.log",
+        ),
+        (
+            "B",
+            "bearings_drivetrain",
+            [
+                py, str(repo_root / "skills/gait-robot-bearings-motors-and-drivetrain/scripts/bearing_motor_cots_and_assembly_designer.py"),
+                "--demo",
+            ],
+            st / "B_bearings_drivetrain" / "stage.log",
+        ),
+        (
+            "B",
+            "materials_fatigue",
+            [
+                py, str(repo_root / "skills/gait-robot-materials-and-components/scripts/structural_material_fatigue_optimizer.py"),
+                "--mass-kg", str(a["mass_kg"]), "--part-role", "thigh_link",
+            ],
+            st / "B_materials_fatigue" / "stage.log",
+        ),
+        (
+            "B",
+            "opensource_cad_cae",
+            [
+                py, str(repo_root / "skills/gait-robot-opensource-cad-cae-web3d/scripts/opensource_cad_cae_web3d_builder.py"),
+                "--demo",
+            ],
+            st / "B_opensource_cad_cae" / "stage.log",
+        ),
+        (
+            "E",
+            "cutaway_3d_builds",
+            [
+                py, str(repo_root / "skills/gait-robot-3d-engineering-builds/scripts/subsystem_cutaway_explainer.py"),
+                "--subsystem", "qdd_actuator", "--validate-only",
+            ],
+            st / "E_cutaway_3d_builds" / "stage.log",
+        ),
+        (
+            "D",
+            "foc_driver_c99",
+            [
+                py, str(repo_root / "skills/gait-robot-electronics-firmware/scripts/foc_driver_c99_codegen.py"),
+                "--v-bus", str(ssot["electrical"]["nominal_bus_v"]),
+                "--out-dir", str(st / "D_foc_driver_c99"),
+            ],
+            st / "D_foc_driver_c99" / "stage.log",
+        ),
+        (
+            "D",
+            "wireless_ble_rf",
+            [
+                py, str(repo_root / "skills/gait-robot-wireless-ble-mobile-control/scripts/wireless_ble_circuit_and_app_designer.py"),
+                "--demo",
+            ],
+            st / "D_wireless_ble_rf" / "stage.log",
+        ),
+        (
+            "E",
+            "vv_fmea_check",
+            [
+                py, str(repo_root / "skills/gait-robot-validation-regulatory/scripts/vv_fmea_checker.py"),
+                "--demo", "--out", str(st / "E_vv_fmea_check" / "vv_fmea.json"),
+            ],
+            st / "E_vv_fmea_check" / "stage.log",
+        ),
+        (
+            "E",
+            "adversarial_critic_demo",
+            [
+                py, str(repo_root / "skills/gait-robot-adversarial-design-critic/scripts/adversarial_design_critic.py"),
+                "--demo", "--json-out", str(st / "E_adversarial_critic" / "critic_demo.json"),
+            ],
+            st / "E_adversarial_critic" / "stage.log",
         ),
     ]
 

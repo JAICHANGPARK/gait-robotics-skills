@@ -5,6 +5,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import sys
+
+_SCRIPT_DIR = Path(__file__).resolve().parent
+if str(_SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_DIR))
+
 from mechanical_assembly_bom_cad import compute_master_assembly_ebom, export_assembly_package
 
 

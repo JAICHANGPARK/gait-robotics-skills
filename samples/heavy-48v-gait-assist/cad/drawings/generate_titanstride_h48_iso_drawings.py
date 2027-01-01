@@ -478,6 +478,8 @@ def _build_sheet6_coupling(parts: Sequence[Tuple[Solid, Dict]], out_png: pathlib
             ["2. Mounting hole H4 on Hub 8L / Joint 6L / BMS 4L = CHASSIS_PE (M3 serrated star washer); H1-H3 = nylon insulating standoffs."],
             ["3. Apply torque-stripe lacquer across every bolt head & flange after star-pattern final torque (14.5 Nm M6 / 8.2 Nm M5)."],
             ["4. Rotate Hip / Knee / Ankle +/-5 deg manually to confirm zero pinch-guard rubbing and smooth backdrivability before energizing 48 V."],
+            ["5. 3-Axis Length Adjusters: waist TR12x3 sync lead-screw (TS_101C/101D/101E) + thigh/shank Y-axis neutral detent pins (TS_301D/401D)."],
+            ["6. Cable Grommets, Holding Brake & Coils: verify 6x TS_106G EPDM grommets, TS_201D power-off brake release cam & TS_201E 36s42p stator coil continuity."],
         ],
         row_h=7.6, fs=4.1,
     )

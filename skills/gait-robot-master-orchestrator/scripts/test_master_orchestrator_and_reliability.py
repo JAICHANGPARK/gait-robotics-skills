@@ -20,8 +20,8 @@ import verify_all_skills_reliability as verifier  # noqa: E402
 
 
 class TestMasterOrchestratorAndReliability(unittest.TestCase):
-    def test_ssot_derivation_all_6_profiles(self) -> None:
-        self.assertEqual(len(orch.PROFILES), 6)
+    def test_ssot_derivation_all_7_profiles(self) -> None:
+        self.assertEqual(len(orch.PROFILES), 7)
         for prof in orch.PROFILES:
             ssot = orch.build_robot_ssot(prof, 175.0, 80.0, 41.0, ["MFDS", "FDA"])
             self.assertEqual(ssot["profile"], prof)
@@ -31,7 +31,11 @@ class TestMasterOrchestratorAndReliability(unittest.TestCase):
             self.assertEqual(ssot["total_system_mass_kg"], round(80.0 + ssot["robot_mass_kg"], 2))
 
     def test_asme_vv40_16corner_sweep_pass_sci_and_lightweight(self) -> None:
-        for prof, h_cm, m_kg in (("complete_sci_12dof", 175.0, 95.0), ("lightweight_daily_hip", 170.0, 70.0)):
+        for prof, h_cm, m_kg in (
+            ("complete_sci_12dof", 175.0, 95.0),
+            ("lightweight_daily_hip", 170.0, 70.0),
+            ("heavy_48v_gait_assist", 180.0, 120.0),
+        ):
             ssot = orch.build_robot_ssot(prof, h_cm, m_kg, 42.0)
             vv = rel.run_asme_vv40_corner_sweep(ssot)
             self.assertEqual(vv["corners_total"], 16)
@@ -97,6 +101,16 @@ class TestMasterOrchestratorAndReliability(unittest.TestCase):
             self.assertEqual(res["consistency"]["gates_passed"], 10)
             self.assertEqual(res["asme_vv40"]["corners_passed"], 16)
             self.assertGreaterEqual(res["consistency"]["artifact_count"], 15)
+
+    def test_end_to_end_orchestration_heavy_48v_gait_assist(self) -> None:
+        ssot = orch.build_robot_ssot("heavy_48v_gait_assist", 180.0, 120.0, 44.0)
+        with tempfile.TemporaryDirectory() as td:
+            res = orch.run_full_orchestration(ssot, pathlib.Path(td), REPO_ROOT)
+            self.assertTrue(res["overall_passed"], res)
+            names = {r["name"] for r in res["stages"]}
+            self.assertIn("adversarial_critic_demo", names)
+            self.assertIn("foc_driver_c99", names)
+            self.assertEqual(res["asme_vv40"]["corners_passed"], 16)
 
     def test_end_to_end_orchestration_lightweight_daily_hip(self) -> None:
         ssot = orch.build_robot_ssot("lightweight_daily_hip", 170.0, 70.0, 40.0)

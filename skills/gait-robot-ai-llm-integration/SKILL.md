@@ -12,6 +12,7 @@ description: >-
   latency, and supports local-first quantized deployment for patient privacy.
   Use when adding AI, ML, RL, VLM, LLM voice co-pilots, or automated clinical
   gait reporting to gait robots.
+  KO: AI/LLM 연동, 음성 코파일럿, 가드레일, 임상 리포트.
 ---
 
 # Gait Robot AI & LLM Integration (Safe 3-Layer Architecture)

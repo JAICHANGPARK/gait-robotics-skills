@@ -12,10 +12,12 @@ import sys
 import tempfile
 import unittest
 
-from generate_gait_software import DISORDERS, generate_bundle
-
 SCRIPTS_DIR = pathlib.Path(__file__).resolve().parent
 SKILLS_ROOT = SCRIPTS_DIR.parent.parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from generate_gait_software import DISORDERS, generate_bundle  # noqa: E402
 
 
 def _load_validator() -> object:

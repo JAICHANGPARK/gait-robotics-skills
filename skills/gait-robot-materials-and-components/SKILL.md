@@ -14,6 +14,7 @@ description: >-
   frames, choosing materials/bolts/FETs, preventing breakage or bulkiness,
   searching parts across Korea/global vendors, exporting PCB/hardware BOMs, or
   verifying component datasheets.
+  KO: 소재 선정, 알루미늄/티타늄/CFRP, 피로 수명, 갈바닉 부식, 부품 소싱.
 ---
 
 # Gait Robot Materials, Fatigue & Lightweight Clean Components

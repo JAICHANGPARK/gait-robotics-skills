@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.49.0-06B6D4?style=flat-square" alt="Version v1.49.0" />
-  <img src="https://img.shields.io/badge/skills-28%20Full--Stack-0EA5E9?style=flat-square" alt="28 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-545%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="545 Python + 6 TS Tests" />
-  <img src="https://img.shields.io/badge/PCBs-7%20Boards%20%C2%B7%20993%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="7 PCBs 993 FPs 0 DRC" />
+  <img src="https://img.shields.io/badge/version-v1.50.0-06B6D4?style=flat-square" alt="Version v1.50.0" />
+  <img src="https://img.shields.io/badge/skills-29%20Full--Stack-0EA5E9?style=flat-square" alt="29 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-723%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="723 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/PCBs-7%20Boards%20%C2%B7%201%2C034%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="7 PCBs 1,034 FPs 0 DRC" />
   <img src="https://img.shields.io/badge/connectors-47%2F47%20Outward-14B8A6?style=flat-square" alt="47/47 Outward Connectors" />
   <img src="https://img.shields.io/badge/3D%20Print-201%20Unique%20STLs%20%C2%B7%2029%203MF-F97316?style=flat-square" alt="201 Unique STLs and 29 3MF Plates" />
   <img src="https://img.shields.io/badge/docs-26%20Guides%20%2B%20arXiv%20PDF-EC4899?style=flat-square" alt="26 Docs + arXiv PDF" />
@@ -544,7 +544,8 @@ flowchart LR
 | 25 | **`gait-robot-validation-regulatory`** | HIL ダイナモ・故障注入・ISO 14971 FMEA・IEC 60601/80601/62304・MCID | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
 | 26 | **`gait-robot-medical-certification`** | **MFDS / FDA 510(k) `PHL` / EU MDR** 経路＋ **16ゲート設計ギャップ監査** | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
 | 27 | **`gait-robot-iec62304-sw-lifecycle-cm`** | **IEC 62304 §5–9・IEEE 828 SCMP** 10ファイル生成・**SOUP**・**CycloneDX 1.5 SBOM**・**12ゲート監査**（`docs/19`） | [SKILL.md](./skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) |
-| 28 | **`gait-robot-master-orchestrator`** | **単一コマンド SSOT オーケストレータ**・**ASME V&V 40 16コーナー**・**HIL 残差検証**・**27スキル CI 認証**（`docs/20`） | [SKILL.md](./skills/gait-robot-master-orchestrator/SKILL.md) |
+| 28 | **`gait-robot-master-orchestrator`** | **単一コマンド SSOT オーケストレータ**（**29/29**）・**ASME V&V 40 16コーナー**・**HIL 残差検証**・**SL-1..SL-15**・**29スキル CI 認証**（`docs/20`） | [SKILL.md](./skills/gait-robot-master-orchestrator/SKILL.md) |
+| 29 | **`gait-robot-adversarial-design-critic`** | **敵対的レッドチーム設計批評**（`CRIT-01..CRIT-12`）：3軸長さ調整・足首直線整列・コイル/ブレーキ・ファン固定・グロメット・ECAD/MCAD整合・DRC/ERC・成果物欠落チェック（`--strict`） | [SKILL.md](./skills/gait-robot-adversarial-design-critic/SKILL.md) |
 
 ---
 
@@ -596,7 +597,7 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 
 | 文書 | 内容 |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 28 スキル公式仕様書（`v1.49.0`・5 領域グループ・`uv` Python 3.12）** — 共通不変条件、入出力契約、CLI、検証ゲート |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **全 29 スキル公式仕様書（`v1.50.0`・5 領域グループ・`uv` Python 3.12）** — 共通不変条件、入出力契約、CLI、検証ゲート |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI（Miller 2016）、脳卒中（Mehrholz 2020）、パーキンソン病 FOG（Kim 2024 *Nature Medicine*）、CP 尖足/クラウチ歩行（Lerner 2017）、Perera（2006）MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins（2015）、Browning（2007）、**Mooney（2014）AF**、**Yandell（2017）**インターフェース損失、Luo（2024）までの代謝効率系譜 |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | ギャップ半径スケーリング、QDD/SEA 物理、**Näf（2019）**アライメント誤差分類、Atalante・WalkON Suit |
@@ -758,7 +759,7 @@ git clone https://github.com/JAICHANGPARK/gait-robotics-skills.git "$env:USERPRO
 > **Python ランタイム (`uv`):** コアスクリプトは [`pyproject.toml`](./pyproject.toml) / [`.python-version`](./.python-version)（`3.12`, `[tool.uv] package = false`）管理の**外部依存ゼロ**です。基本実行は `uv run python ...`、任意パッケージは `uv run --extra sim|cad|rf python ...` を使用してください。
 
 ```bash
-# uv で 28 スキル全ユニットテストを実行（535 件）
+# uv で 29 スキル全ユニットテストを実行（723 件）
 for d in skills/*/scripts; do
   uv run python -m unittest discover -s "$d" -p "test_*.py" -v
 done

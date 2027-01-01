@@ -13,6 +13,7 @@ description: >-
   C99 safety bridge headers. Use when adding BLE/Wi-Fi wireless connectivity,
   selecting nRF vs ESP32 chips, laying out 2.4 GHz RF PCBs, or building safe
   smartphone control for gait robots.
+  KO: BLE, Wi-Fi, 무선 RF, 안테나, 모바일 앱, 전파 시뮬레이션.
 ---
 
 # Gait Robot Wireless BLE/Wi-Fi Hardware & Mobile App Control

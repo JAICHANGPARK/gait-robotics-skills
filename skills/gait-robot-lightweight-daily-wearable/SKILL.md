@@ -7,6 +7,7 @@ description: >-
   walking-assistance robots. Use when designing everyday hip/knee/ankle assist
   wearables, cable-driven soft exosuits, 30–60 s self-donning straps, low-noise
   drives (< 50 dBA), or zero-FSR/zero-sEMG waist-IMU mode classifiers.
+  KO: 라이트 로봇, 경량 일상용 보행보조, GaitLite-W1, 보우덴 케이블.
 ---
 
 # Gait Robot — Lightweight Daily-Life Wearables & Soft Exosuits

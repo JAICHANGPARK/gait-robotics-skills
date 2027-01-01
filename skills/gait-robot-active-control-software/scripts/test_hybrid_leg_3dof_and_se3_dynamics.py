@@ -10,6 +10,12 @@ import subprocess
 import tempfile
 import unittest
 
+import sys
+
+_SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
+if str(_SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_DIR))
+
 from active_leg_dynamics_ctc import PlanarLeg2DOF
 from hybrid_leg_3dof_and_se3_dynamics import (
     PlanarLeg3DOF,

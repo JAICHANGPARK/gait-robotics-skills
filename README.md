@@ -5,13 +5,13 @@
 <h1 align="center">Gait Robotics Full-Stack Suite</h1>
 
 <p align="center">
-  <strong>End-to-end 28-skill Agent Plugin Suite for clinical gait-rehabilitation robots and lightweight (&lt; 3 kg) daily walking-assistance wearables</strong>
+  <strong>End-to-end 29-skill Agent Plugin Suite for clinical gait-rehabilitation robots and lightweight (&lt; 3 kg) daily walking-assistance wearables</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.49.0-06B6D4?style=flat-square" alt="Version v1.49.0" />
-  <img src="https://img.shields.io/badge/skills-28%20Full--Stack-0EA5E9?style=flat-square" alt="28 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-545%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="545 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/version-v1.50.0-06B6D4?style=flat-square" alt="Version v1.50.0" />
+  <img src="https://img.shields.io/badge/skills-29%20Full--Stack-0EA5E9?style=flat-square" alt="29 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-723%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="723 Python + 6 TS Tests" />
   <img src="https://img.shields.io/badge/PCBs-7%20Boards%20%C2%B7%201%2C034%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="7 PCBs 1,034 FPs 0 DRC" />
   <img src="https://img.shields.io/badge/connectors-47%2F47%20Outward-14B8A6?style=flat-square" alt="47/47 Outward Connectors" />
   <img src="https://img.shields.io/badge/3D%20Print-201%20Unique%20STLs%20%C2%B7%2029%203MF-F97316?style=flat-square" alt="201 Unique STLs and 29 3MF Plates" />
@@ -698,9 +698,9 @@ flowchart LR
 
 ---
 
-## 28-Skill Suite Matrix (5 Engineering Domains)
+## 29-Skill Suite Matrix (5 Engineering Domains)
 
-> All 28 skills keep flat `skills/<skill-id>/` paths for plugin-loader compatibility while being logically grouped into **5 domains (A–E)**. Full I/O contracts, CLI flags, safety invariants, and inter-skill dataflows are documented in **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**.
+> All 29 skills keep flat `skills/<skill-id>/` paths for plugin-loader compatibility while being logically grouped into **5 domains (A–E)**. Full I/O contracts, CLI flags, safety invariants, and inter-skill dataflows are documented in **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)**.
 
 ### Group A — Software, Control Algorithms, ROS 2, Vision, AI/RL & HiLO Personalization (7)
 | # | Skill | Domain Layer | Entry Point |
@@ -748,7 +748,8 @@ flowchart LR
 | 25 | **`gait-robot-validation-regulatory`** | HIL dynamometer & fault injection, ISO 14971 FMEA, IEC 60601/80601/62304 vs ISO 13482, Perera MCID | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
 | 26 | **`gait-robot-medical-certification`** | **MFDS / FDA 510(k) `PHL` / EU MDR** planner + **16-gate design gap auditor** (`ISO 10993`, `524B` SBOM, AI PCCP) | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
 | 27 | **`gait-robot-iec62304-sw-lifecycle-cm`** | **IEC 62304 §5–9 · IEEE 828 SCMP** 10-file dossier, **SOUP**, traceability, **CycloneDX 1.5 SBOM** & **12-gate auditor** (`docs/19`) | [SKILL.md](./skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) |
-| 28 | **`gait-robot-master-orchestrator`** | **One-command SSOT orchestrator** (Groups A–E), **ASME V&V 40 16-corner sweep**, **HIL residual auditor** & **28-skill CI gate** (`docs/20`) | [SKILL.md](./skills/gait-robot-master-orchestrator/SKILL.md) |
+| 28 | **`gait-robot-master-orchestrator`** | **One-command SSOT orchestrator** (Groups A–E, **29/29 skills**), **ASME V&V 40 16-corner sweep**, **HIL residual auditor**, **SL-1..SL-15** & **triple-flagship CI gate** (`docs/20`) | [SKILL.md](./skills/gait-robot-master-orchestrator/SKILL.md) |
+| 29 | **`gait-robot-adversarial-design-critic`** | **Red-Team Adversarial Design Critic & Flaw Hunter** (`CRIT-01..CRIT-12`): 3-axis sizing, coronal ankle alignment, coils/brake, static fan housing, cable grommets, ECAD/MCAD fit, DRC/ERC & deliverable completeness (`--strict`) | [SKILL.md](./skills/gait-robot-adversarial-design-critic/SKILL.md) |
 
 ---
 
@@ -800,7 +801,7 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 
 | Document | Coverage |
 | :--- | :--- |
-| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.49.0 specification** for all 28 skills (5 engineering domains, `uv`-managed Python 3.12), invariants, I/O contracts, and verification gates |
+| [SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md) | **Formal v1.50.0 specification** for all 29 skills (5 engineering domains, `uv`-managed Python 3.12), invariants, I/O contracts, and verification gates |
 | [01-gait-disorders-clinical-research.md](./docs/01-gait-disorders-clinical-research.md) | SCI (Miller 2016), Stroke (Mehrholz 2020), Parkinson's FOG (Kim 2024 *Nature Medicine*), CP crouch gait (Lerner 2017), Perera (2006) MCID |
 | [02-biomechanics-energetics-and-power-output.md](./docs/02-biomechanics-energetics-and-power-output.md) | Collins (2015), Browning (2007), **Mooney (2014) AF**, **Yandell (2017)** interface loss, metabolic economy through Luo (2024) |
 | [03-actuator-physics-mechatronics-and-kinematics.md](./docs/03-actuator-physics-mechatronics-and-kinematics.md) | Gap-radius scaling, QDD/SEA physics, **Näf (2019)** misalignment taxonomy, Atalante & WalkON Suit |

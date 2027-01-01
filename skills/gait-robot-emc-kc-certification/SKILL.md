@@ -10,6 +10,7 @@ description: >-
   (<= 100 uA NC), hybrid star/chassis grounding, 360-degree shield bonding,
   lambda/20 via fences, and directly audits real .kicad_pcb files for EMC
   readiness.
+  Use when designing, auditing, or generating deliverables for this domain. KO: 전파인증, KC, FCC, CE, EMC, EMI, ESD, 접지 설계.
 ---
 
 # Global EMC, RF Certification (incl. Korea KC) & Medical Grounding Design

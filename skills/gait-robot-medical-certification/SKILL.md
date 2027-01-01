@@ -12,6 +12,7 @@ description: >-
   required to pass certification. Use whenever the user asks about 의료기기 인증,
   MFDS/FDA/CE MDR approval, IEC 80601-2-78, ISO 10993, IEC 62304, ISO 13485,
   or what parts of a designed gait robot must be improved for certification.
+  KO: 의료기기 인증, 식약처 MFDS, FDA 510(k), EU MDR, ISO 13482.
 ---
 
 # Gait Robot Medical Device Certification & Design Gap Audit

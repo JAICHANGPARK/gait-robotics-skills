@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.49.0-06B6D4?style=flat-square" alt="Version v1.49.0" />
-  <img src="https://img.shields.io/badge/skills-28%20Full--Stack-0EA5E9?style=flat-square" alt="28 Full-Stack Skills" />
-  <img src="https://img.shields.io/badge/tests-545%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="545 Python + 6 TS Tests" />
-  <img src="https://img.shields.io/badge/PCBs-7%20Boards%20%C2%B7%20993%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="7 PCBs 993 FPs 0 DRC" />
+  <img src="https://img.shields.io/badge/version-v1.50.0-06B6D4?style=flat-square" alt="Version v1.50.0" />
+  <img src="https://img.shields.io/badge/skills-29%20Full--Stack-0EA5E9?style=flat-square" alt="29 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/tests-723%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="723 Python + 6 TS Tests" />
+  <img src="https://img.shields.io/badge/PCBs-7%20Boards%20%C2%B7%201%2C034%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="7 PCBs 1,034 FPs 0 DRC" />
   <img src="https://img.shields.io/badge/connectors-47%2F47%20Outward-14B8A6?style=flat-square" alt="47/47 Outward Connectors" />
   <img src="https://img.shields.io/badge/3D%20Print-201%20Unique%20STLs%20%C2%B7%2029%203MF-F97316?style=flat-square" alt="201 Unique STLs and 29 3MF Plates" />
   <img src="https://img.shields.io/badge/docs-26%20Guides%20%2B%20arXiv%20PDF-EC4899?style=flat-square" alt="26 Docs + arXiv PDF" />
@@ -544,7 +544,8 @@ flowchart LR
 | 25 | **`gait-robot-validation-regulatory`** | HIL 测功台・故障注入・ISO 14971 FMEA・IEC 60601/80601/62304・MCID | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
 | 26 | **`gait-robot-medical-certification`** | **MFDS / FDA 510(k) `PHL` / EU MDR** 路径 + **16 项设计差距审计** | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
 | 27 | **`gait-robot-iec62304-sw-lifecycle-cm`** | **IEC 62304 §5–9・IEEE 828 SCMP** 10 文件套件・**SOUP**・**CycloneDX 1.5 SBOM**・**12 项审计**（`docs/19`） | [SKILL.md](./skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) |
-| 28 | **`gait-robot-master-orchestrator`** | **一键 SSOT 编排器**・**ASME V&V 40 16 角扫掠**・**HIL 残差验证**・**27 技能 CI 认证**（`docs/20`） | [SKILL.md](./skills/gait-robot-master-orchestrator/SKILL.md) |
+| 28 | **`gait-robot-master-orchestrator`** | **一键 SSOT 编排器**（**29/29**）・**ASME V&V 40 16 角扫掠**・**HIL 残差验证**・**SL-1..SL-15**・**29 技能 CI 认证**（`docs/20`） | [SKILL.md](./skills/gait-robot-master-orchestrator/SKILL.md) |
+| 29 | **`gait-robot-adversarial-design-critic`** | **对抗式红队设计批评**（`CRIT-01..CRIT-12`）：3 轴长度调节、踝关节直线对准、线圈/抱闸、风扇壳体固定、过线护套、ECAD/MCAD 贴合、DRC/ERC 及交付物完整性强制审查（`--strict`） | [SKILL.md](./skills/gait-robot-adversarial-design-critic/SKILL.md) |
 
 ---
 

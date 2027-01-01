@@ -10,6 +10,12 @@ import subprocess
 import tempfile
 import unittest
 
+import sys
+
+_SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
+if str(_SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_DIR))
+
 from clinical_fsm_turning_and_recovery_controller import (
     ClinicalMasterFSM,
     ClinicalState,

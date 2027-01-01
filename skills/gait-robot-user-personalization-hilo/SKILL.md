@@ -13,6 +13,7 @@ description: >-
   profile export. Use whenever the user asks about 사용자별 개인화, 환자별 파라미터
   조정, HiLO, Bayesian Optimization, CMA-ES, 온라인 학습 대안, 보행 적응, or
   rehabilitation progression/weaning.
+  KO: 개인화, 사용자 맞춤, 환자별 파라미터 최적화, HiLO.
 ---
 
 # Gait Robot User Personalization & Safe HiLO (`gait-robot-user-personalization-hilo`)

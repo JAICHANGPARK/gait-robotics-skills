@@ -26,7 +26,7 @@ import reliability_and_hil_trust_auditor as rel_aud  # noqa: E402
 import shift_left_contract_gate as sl_gate  # noqa: E402
 
 
-EXPECTED_SKILLS_COUNT = 28
+EXPECTED_SKILLS_COUNT = 29
 PRODUCTION_SAMPLE_PCBS = (
     ("samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l.kicad_pcb", "pelvic_hub_8l"),
     ("samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_joint_ring_6l.kicad_pcb", "joint_ring_6l"),
@@ -132,7 +132,7 @@ def run_repo_reliability_audit(repo_root: pathlib.Path, run_live_orchestration: 
         if not m_name or m_name.group(1).strip().strip("\"'") != sd.name or not m_desc:
             fm_ok = False
             errors.append(f"Invalid frontmatter name/description in {sd.name}/SKILL.md")
-    checks["skills_28_frontmatter_ok"] = fm_ok
+    checks["skills_29_frontmatter_ok"] = fm_ok
 
     # 2. Byte-compile all .py files across skills/
     py_files = sorted(
@@ -185,7 +185,7 @@ def run_repo_reliability_audit(repo_root: pathlib.Path, run_live_orchestration: 
         errors.append(f"Manifest version mismatch: {versions}")
     checks["manifest_version_parity_ok"] = ver_ok
 
-    # 5. Live dual-flagship end-to-end orchestration + ASME V&V 40 16-corner sweeps
+    # 5. Live triple-flagship end-to-end orchestration + ASME V&V 40 16-corner sweeps (NORMAL, LIGHT, HEAVY)
     flagship_summary: Dict[str, Any] = {}
     if run_live_orchestration:
         orch_ok = True
@@ -193,6 +193,7 @@ def run_repo_reliability_audit(repo_root: pathlib.Path, run_live_orchestration: 
             for prof, h_cm, m_kg, eu in (
                 ("complete_sci_12dof", 175.0, 95.0, 42.0),
                 ("lightweight_daily_hip", 170.0, 70.0, 40.0),
+                ("heavy_48v_gait_assist", 180.0, 120.0, 44.0),
             ):
                 ssot = orch.build_robot_ssot(prof, h_cm, m_kg, eu)
                 res = orch.run_full_orchestration(ssot, pathlib.Path(td) / prof, repo_root)
@@ -206,18 +207,21 @@ def run_repo_reliability_audit(repo_root: pathlib.Path, run_live_orchestration: 
                 if not res["overall_passed"]:
                     orch_ok = False
                     errors.append(f"Flagship orchestration FAILED for {prof}: {res['consistency']['failed_gates']} / vv40={res['asme_vv40']['failed_corners']}")
-        checks["dual_flagship_orchestration_ok"] = orch_ok
+        checks["triple_flagship_orchestration_ok"] = orch_ok
     else:
-        checks["dual_flagship_orchestration_ok"] = True
+        checks["triple_flagship_orchestration_ok"] = True
 
-    # 6. HIL residual comparator self-test + Rules 1-15 + zero hardcoded local home paths
+    # 6. HIL residual comparator self-test + Rules 1-18 + root AGENTS.md/CLAUDE.md + zero hardcoded local home paths
     good_sim = [{"torque_nm": 100.0, "iq_a": 20.0, "vbus_v": 47.0}, {"torque_nm": 200.0, "iq_a": 40.0, "vbus_v": 46.0}]
     good_hil = [{"torque_nm": 102.0, "iq_a": 20.4, "vbus_v": 46.7}, {"torque_nm": 197.0, "iq_a": 39.2, "vbus_v": 45.7}]
     bad_hil = [{"torque_nm": 125.0, "iq_a": 28.0, "vbus_v": 42.0}, {"torque_nm": 160.0, "iq_a": 50.0, "vbus_v": 40.0}]
     hil_good = rel_aud.audit_sim_vs_hil_residuals(good_sim, good_hil, 2.5, 38.5, 48.0)
     hil_bad = rel_aud.audit_sim_vs_hil_residuals(good_sim, bad_hil, 8.2, 44.0, 48.0)
     rules_txt = (repo_root / "rules/AGENTS.md").read_text(encoding="utf-8")
-    rules_ok = all(f"{i}. **" in rules_txt for i in range(1, 17))
+    rules_ok = all(f"{i}. **" in rules_txt for i in range(1, 19))
+    root_routing_ok = (repo_root / "AGENTS.md").exists() and (repo_root / "CLAUDE.md").exists()
+    if not root_routing_ok:
+        errors.append("Missing repo-root AGENTS.md or CLAUDE.md routing constitution")
 
     no_users_ok = True
     forbidden_local_prefix = "/" + "Users" + "/"
@@ -232,9 +236,9 @@ def run_repo_reliability_audit(repo_root: pathlib.Path, run_live_orchestration: 
         except UnicodeDecodeError:
             continue
 
-    checks["hil_selftest_and_rules15_ok"] = bool(hil_good["passed"] and (not hil_bad["passed"]) and rules_ok and no_users_ok)
+    checks["hil_selftest_and_rules15_ok"] = bool(hil_good["passed"] and (not hil_bad["passed"]) and rules_ok and root_routing_ok and no_users_ok)
     if not rules_ok:
-        errors.append("rules/AGENTS.md missing one or more numbered rules 1-16")
+        errors.append("rules/AGENTS.md missing one or more numbered rules 1-18")
 
     # 7. Production samples: 7/7 PCB datasheet/connector/SWD audit + inter-board parity + 7/7 PCB<->SCH + 15-zone zoning + 11/11 B-Rep dossier SVGs
     pcb_aud = _load_pcb_script(repo_root, "pcb_passive_protection_auditor", "pcb_passive_protection_auditor.py")
@@ -338,7 +342,7 @@ def run_repo_reliability_audit(repo_root: pathlib.Path, run_live_orchestration: 
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Repo-wide 28-skill reliability certification gate")
+    parser = argparse.ArgumentParser(description="Repo-wide 29-skill reliability certification gate")
     parser.add_argument("--skip-live-orchestration", action="store_true")
     parser.add_argument("--json-out", type=str, default=None)
     args = parser.parse_args()

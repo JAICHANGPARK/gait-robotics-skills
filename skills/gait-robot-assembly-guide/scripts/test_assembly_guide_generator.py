@@ -38,7 +38,7 @@ class TestAssemblyGuideGenerator(unittest.TestCase):
     def test_02_real_exo12dof_ebom_100pct_pass(self) -> None:
         self.assertTrue(EXO12_EBOM.exists(), f"Missing repo sample eBOM: {EXO12_EBOM}")
         bom, meta = agg.load_exo12dof_ebom_json(EXO12_EBOM)
-        self.assertEqual(len(bom), 168)
+        self.assertEqual(len(bom), 203)
         plan = agg.build_exo12dof_plan(bom, ebom_meta=meta, lang="ko")
         res = agg.validate_assembly_plan(plan, bom)
         self.assertTrue(res["all_checks_ok"], f"Failed: {res}")
@@ -46,7 +46,7 @@ class TestAssemblyGuideGenerator(unittest.TestCase):
         self.assertEqual(res["missing_parts"], [])
         self.assertEqual(res["unknown_parts"], [])
         self.assertEqual(res["qty_mismatches"], [])
-        self.assertEqual(res["bom_total_instances"], 2017)
+        self.assertEqual(res["bom_total_instances"], 2164)
 
     def test_03_cycle_detection(self) -> None:
         bom = agg._demo_gaitlite_bom()

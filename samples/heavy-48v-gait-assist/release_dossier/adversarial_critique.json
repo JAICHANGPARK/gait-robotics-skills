@@ -1,0 +1,129 @@
+{
+  "overall_passed": true,
+  "targets_audited": 1,
+  "total_critical": 0,
+  "total_major": 0,
+  "total_minor": 0,
+  "reports": [
+    {
+      "target": "samples/heavy-48v-gait-assist",
+      "robot_class": "heavy_clinical",
+      "score_0_100": 100,
+      "verdict": "READY_FOR_HIL_BENCH",
+      "critical_count": 0,
+      "major_count": 0,
+      "minor_count": 0,
+      "passed_count": 12,
+      "findings": [
+        {
+          "id": "CRIT-01",
+          "severity": "PASS",
+          "domain": "Mechanics",
+          "title": "Length adjustment axes present",
+          "evidence": "waist=True, thigh=True, shank=True",
+          "critique": "OK",
+          "remediation": "None"
+        },
+        {
+          "id": "CRIT-02",
+          "severity": "PASS",
+          "domain": "Alignment",
+          "title": "Coronal leg/ankle alignment clean",
+          "evidence": "no kink detected (no explicit coronal stackup offset file (checked JSON/STACKUP_MM))",
+          "critique": "OK",
+          "remediation": "None"
+        },
+        {
+          "id": "CRIT-03",
+          "severity": "PASS",
+          "domain": "Actuator",
+          "title": "Actuator coils/stator and brake verified",
+          "evidence": "coil=True, brake=True",
+          "critique": "OK",
+          "remediation": "None"
+        },
+        {
+          "id": "CRIT-04",
+          "severity": "PASS",
+          "domain": "Thermal",
+          "title": "Shrouded active cooling & static fan housing",
+          "evidence": "fan=True, shroud=True",
+          "critique": "OK",
+          "remediation": "None"
+        },
+        {
+          "id": "CRIT-05",
+          "severity": "PASS",
+          "domain": "Harness",
+          "title": "Cable routing, grommets/relief & covers present",
+          "evidence": "cable=True, grommet=True, cover=True",
+          "critique": "OK",
+          "remediation": "None"
+        },
+        {
+          "id": "CRIT-06",
+          "severity": "PASS",
+          "domain": "Deliverables",
+          "title": "All 12 full-stack deliverable types present",
+          "evidence": "{'step': 60, 'stl': 28, '3mf': 3, 'glb': 1, 'kicad_pcb': 3, 'kicad_sch': 3, 'gerber_zip': 3, 'drawing_pdf_svg': 22, 'guide_md': 10, 'bom_csv': 6, 'firmware_c_h': 7, 'urdf_mjcf': 2}",
+          "critique": "OK",
+          "remediation": "None"
+        },
+        {
+          "id": "CRIT-07",
+          "severity": "PASS",
+          "domain": "ECAD/MCAD",
+          "title": "Zero ECAD/MCAD interference, DRC errors, and ERC errors",
+          "evidence": "All audited JSONs clean",
+          "critique": "OK",
+          "remediation": "None"
+        },
+        {
+          "id": "CRIT-08",
+          "severity": "PASS",
+          "domain": "Biomechanics",
+          "title": "Soft liners & anti-pinch guards present",
+          "evidence": "liner=True, pinch_guard=True",
+          "critique": "OK",
+          "remediation": "None"
+        },
+        {
+          "id": "CRIT-09",
+          "severity": "PASS",
+          "domain": "Structure",
+          "title": "Hard stops, bearings & clinical anchors verified",
+          "evidence": "stop=True, bearing=True, clinical_anchor=True",
+          "critique": "OK",
+          "remediation": "None"
+        },
+        {
+          "id": "CRIT-10",
+          "severity": "PASS",
+          "domain": "Drawings",
+          "title": "ISO drawings synced with zero stale Rev 4.0 SVGs",
+          "evidence": "stale_svgs=0, adjust_callout=True",
+          "critique": "OK",
+          "remediation": "None"
+        },
+        {
+          "id": "CRIT-11",
+          "severity": "PASS",
+          "domain": "Sim/Media",
+          "title": "Simulation media & QA manifests present",
+          "evidence": "media=True, qa_json=True",
+          "critique": "OK",
+          "remediation": "None"
+        },
+        {
+          "id": "CRIT-12",
+          "severity": "PASS",
+          "domain": "Governance",
+          "title": "Portable paths & human sign-off boundary present",
+          "evidence": "0 local home paths; sign-off checklist verified",
+          "critique": "OK",
+          "remediation": "None"
+        }
+      ]
+    }
+  ]
+}

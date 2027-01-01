@@ -14,6 +14,7 @@ description: >-
   SOUP 관리, 추적성 매트릭스, 변경관리(CR/ECO), 문제해결보고서(PR/CAPA),
   미해결 이상사례, 재현 빌드, CycloneDX SBOM, or FDA Basic/Enhanced SW
   documentation.
+  KO: IEC 62304, 소프트웨어 형상관리, SCM, SOUP, 추적성.
 ---
 
 # Gait Robot IEC 62304 Software Lifecycle & Configuration Management

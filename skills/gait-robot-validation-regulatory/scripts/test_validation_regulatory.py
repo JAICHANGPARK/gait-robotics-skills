@@ -10,6 +10,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
+
+_SCRIPT_DIR = Path(__file__).resolve().parent
+if str(_SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_DIR))
+
 from clinical_outcome_analyzer import (
     analyze_session_pair,
     classify_perera_mcid,

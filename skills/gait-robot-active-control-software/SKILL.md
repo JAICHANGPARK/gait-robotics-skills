@@ -11,6 +11,7 @@ description: >-
   code generation. Use when implementing nonlinear active torque controllers,
   sensorless human-torque observers, smooth gait schedulers, or real-time
   controller code.
+  KO: 능동제어, 역동역학, SE(3), DOB/ADRC, C++20/C99 제어기.
 ---
 
 # Gait Robot Active Control Software & RT Codegen

@@ -11,6 +11,7 @@ description: >-
   budgets, and downward-pitch privacy-by-design. Use when adding cameras,
   depth sensors, computer vision, stair/ramp recognition, or obstacle
   avoidance to gait robots.
+  KO: 카메라 비전, RGB-D, 계단/경사로 인식, 지형 인식.
 ---
 
 # Gait Robot Vision & Camera Perception (Onboard RGB-D / Stereo / ToF)

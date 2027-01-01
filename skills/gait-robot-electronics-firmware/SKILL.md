@@ -8,6 +8,7 @@ description: >-
   bus budgeting, STM32/RTOS + Linux RT-PREEMPT split architectures, and sEMG/IMU/FSR
   analog front-ends (AFE). Use when designing motor driver PCBs, power/thermal
   budgets, embedded communication buses, or low-level firmware loops.
+  KO: 임베디드 펌웨어, FOC 모터제어, 엔코더, 전류 루프, MCU 선정.
 ---
 
 # Gait Robot Electronics & Real-Time Firmware

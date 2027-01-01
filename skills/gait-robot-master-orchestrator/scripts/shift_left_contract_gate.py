@@ -991,8 +991,43 @@ def _check_sl14_fab_gerber_zip_and_ecad_mcad_step_fit(repo_root: pathlib.Path) -
     }
 
 
+def _check_sl15_new_robot_completeness_and_adversarial_critic(repo_root: pathlib.Path) -> Dict[str, Any]:
+    """SL-15: Run 12-vector Adversarial Red-Team Design Critic across all production sample robots."""
+    critic_path = repo_root / "skills/gait-robot-adversarial-design-critic/scripts/adversarial_design_critic.py"
+    if not critic_path.exists():
+        return {"passed": False, "robots_checked": 0, "errors": [f"Missing critic script: {critic_path}"]}
+    spec = importlib.util.spec_from_file_location("adversarial_design_critic_sl15", critic_path)
+    if spec is None or spec.loader is None:
+        return {"passed": False, "robots_checked": 0, "errors": ["Failed to load adversarial_design_critic.py"]}
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    robots = ("samples/heavy-48v-gait-assist", "samples/exo-12dof-sci-rehab", "samples/gaitlite-w1-daily-wearable")
+    errors: List[str] = []
+    checked = 0
+    scores: Dict[str, int] = {}
+    for rel in robots:
+        rdir = repo_root / rel
+        if not rdir.is_dir():
+            continue
+        checked += 1
+        rep = mod.critique_robot_dir(rdir)
+        scores[rdir.name] = int(rep["score_0_100"])
+        for f in rep["findings"]:
+            if f["severity"] == "CRITICAL":
+                errors.append(f"{rdir.name} [{f['id']}] {f['title']} ({f['evidence']})")
+    if checked == 0:
+        errors.append("No production robot sample directories found for SL-15")
+    return {
+        "passed": not errors,
+        "robots_checked": checked,
+        "scores": scores,
+        "errors": errors,
+    }
+
+
 def run_shift_left_gate(repo_root: pathlib.Path, fast: bool = False) -> Dict[str, Any]:
-    """Execute all 14 Shift-Left cross-domain contract gates."""
+    """Execute all 15 Shift-Left cross-domain contract gates."""
     t0 = time.perf_counter()
     gates: Dict[str, Dict[str, Any]] = {
         "sl1_cad_ebom_3dp_ssot_parity": _check_sl1_cad_ebom_3dp(repo_root),
@@ -1011,6 +1046,7 @@ def run_shift_left_gate(repo_root: pathlib.Path, fast: bool = False) -> Dict[str
         "sl12_fastener_stackup_and_hardware_parity": _check_sl12_fastener_stackup_and_hardware_parity(repo_root),
         "sl13_back_emf_power_stage_and_ptc_protection": _check_sl13_back_emf_power_and_titanstride(repo_root),
         "sl14_fab_gerber_zip_and_ecad_mcad_step_fit": _check_sl14_fab_gerber_zip_and_ecad_mcad_step_fit(repo_root),
+        "sl15_new_robot_completeness_and_adversarial_critic": _check_sl15_new_robot_completeness_and_adversarial_critic(repo_root),
     }
     elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
     failed = [k for k, v in gates.items() if not v.get("passed")]
@@ -1025,7 +1061,7 @@ def run_shift_left_gate(repo_root: pathlib.Path, fast: bool = False) -> Dict[str
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Shift-Left 14-Gate Cross-Domain Contract Checker")
+    parser = argparse.ArgumentParser(description="Shift-Left 15-Gate Cross-Domain Contract Checker")
     parser.add_argument("--fast", action="store_true", help="Skip full Markdown link scan for ultra-fast checks")
     parser.add_argument("--json-out", type=str, default=None, help="Optional JSON report path")
     args = parser.parse_args(argv)

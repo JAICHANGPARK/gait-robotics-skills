@@ -8,6 +8,7 @@ description: >-
   URDF/Xacro, TF2 REP-103 trees, Gazebo Harmonic/MuJoCo/Isaac Sim bridges,
   custom .msg/.srv interfaces, diagnostic_updater health checks, and rosbag2
   MCAP clinical logging. Use when building or integrating gait robots with ROS 2.
+  KO: ROS 2 패키지, ros2_control, QoS, URDF 연동.
 ---
 
 # Gait Robot ROS 2 Integration (`ros2_control`)

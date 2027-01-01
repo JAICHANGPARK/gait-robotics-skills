@@ -34,14 +34,14 @@ jobs:
           print(f"Compiled {len(files)} Python files with 0 errors.")
           PY
 
-      - name: Run all 28 skill unit-test suites
+      - name: Run all 29 skill unit-test suites
         run: |
           for d in skills/*/scripts; do
             echo "=== Testing $d ==="
             uv run python -m unittest discover -s "$d" -p "test_*.py" -v
           done
 
-      - name: Run 28-skill Reliability, ASME V&V 40 & End-to-End Orchestration Gate
+      - name: Run 29-skill Reliability, ASME V&V 40 & End-to-End Orchestration Gate
         run: uv run python skills/gait-robot-master-orchestrator/scripts/verify_all_skills_reliability.py
 
       - name: Run TypeScript bridge tests
@@ -117,8 +117,8 @@ jobs:
               versions[str(codex_mp_path)] = "local(./)"
 
           skills = sorted((root / "skills").glob("*/SKILL.md"))
-          if len(skills) != 28:
-              errors.append(f"Expected 28 SKILL.md files, found {len(skills)}")
+          if len(skills) != 29:
+              errors.append(f"Expected 29 SKILL.md files, found {len(skills)}")
           for sm in skills:
               txt = sm.read_text(encoding="utf-8")
               if not (txt.startswith("---\n") and "\nname:" in txt and "\ndescription:" in txt):

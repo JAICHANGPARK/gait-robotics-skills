@@ -10,6 +10,7 @@ description: >-
   with locked weights for clinical compliance. Use when building RL gait
   controllers, reward functions, Domain Randomization configs, or deploying
   shielded neural policies to exoskeleton hardware.
+  KO: 강화학습, Sim-to-Real, 도메인 랜덤화, 안전 쉴드.
 ---
 
 # Gait Robot Sim-to-Real RL (`gait-robot-rl-sim2real`)

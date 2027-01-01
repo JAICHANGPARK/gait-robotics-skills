@@ -18,6 +18,7 @@ description: >-
   exports. Use whenever the user asks for an all-in-one 3D engineering studio,
   digital twin, interior cutaway, multi-sheet GA drawings, or multi-physics
   interactive review of a gait robot from a single prompt.
+  KO: 3D 엔지니어링 스튜디오, 절개도, 디지털 트윈.
 ---
 
 # Gait Robot 3D Engineering Builds Studio (`@meta_pavy` 13-Panel Parity)

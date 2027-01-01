@@ -143,7 +143,7 @@ def classify_block(comp: Dict[str, Any]) -> str:
         return "THERMAL_MON"
     if any(k in r for k in ("U_FRAM", "U_NAND", "C_FRAM", "C_NAND", "C_SD", "R_SD", "R_FRAM", "R_NAND", "R_MEM", "D_SD_ESD", "J_SD")):
         return "STORAGE_MEM"
-    if any(k in r for k in ("F_", "D_REV", "D_TVS", "D_CHG_TVS", "D_USB", "D_ESD", "D_PWR_TVS", "C_ELEC", "C_48", "C_VBUS", "C_USB_IN", "Q_VBUS_SW", "C_IN", "R_CC", "R_V48", "C_V48", "R_VBAT", "C_VBAT", "C_CHG_V", "R_CHG_V", "R_BMS_SHUNT", "J_BAT", "J_USBC", "J_AC", "J_CHG", "J_CELL", "J_PACK", "R_PCHG", "Q_PCHG", "R_CHGLK", "C_CHGLK")):
+    if any(k in r for k in ("F_", "D_REV", "D_TVS", "D_CHG_TVS", "D_USB", "D_ESD", "D_PWR_TVS", "C_ELEC", "C_48", "C_VBUS", "C_USB_IN", "Q_VBUS_SW", "C_IN", "R_CC", "R_V48", "C_V48", "R_VBAT", "C_VBAT", "C_CHG_V", "R_CHG_V", "R_BMS_SHUNT", "J_BAT", "J_USBC", "J_AC", "J_CHG", "J_CELL", "J_PACK", "R_PCHG", "Q_PCHG", "R_CHGLK", "C_CHGLK", "_PE_")):
         return "POWER_PROT"
     if any(k in r for k in ("U_BMS", "U_GAUGE", "Q_DSG", "Q_REG0", "Q_VEN", "D_Z_", "R_VC", "C_VC", "C_CP1", "R_REG0", "C_REG1", "C_REGIN", "C_REG25", "R_SRP", "R_SRN", "C_SR", "R_ALERT", "R_VDIV", "C_GAUGE", "D_I2C", "J_BAL", "J_NTC", "J_BMS")):
         return "BMS_MONITOR"

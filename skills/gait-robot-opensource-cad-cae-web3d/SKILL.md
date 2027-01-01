@@ -12,6 +12,7 @@ description: >-
   interactive Three.js + <model-viewer> HTML preview. Use when designing editable
   open-source CAD motor/actuator assemblies, testing parametric fit propagation, setting up
   Elmer/CalculiX/Pyleecan simulations, or publishing optimized Web 3D hardware viewers.
+  KO: 오픈소스 CAD/CAE, Build123d, FreeCAD, CalculiX, Web3D.
 ---
 
 # Gait Robot Open-Source Mechanical CAD, CAE & Web 3D Workbench

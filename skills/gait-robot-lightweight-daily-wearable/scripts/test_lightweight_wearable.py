@@ -5,6 +5,13 @@ from __future__ import annotations
 
 import unittest
 
+import pathlib
+import sys
+
+_SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
+if str(_SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_DIR))
+
 from bowden_cable_model import evaluate_bowden_transmission
 from minimal_sensor_classifier import (
     HysteresisModeClassifier,

@@ -11,6 +11,7 @@ description: >-
   EPOS4, ODrive Pro, mjbots moteus, VESC 6, custom STM32G474+DRV8353). Use when
   selecting exoskeleton joint bearings, designing custom motor fabrication/assembly
   drawings, picking commercial motors, or checking motor-driver compatibility.
+  KO: 베어링, 크로스롤러(CRB), 모터, 코일, 브레이크, 감속기.
 ---
 
 # Gait Robot Bearings, Custom Motor Fabrication & COTS Drivetrain Selection

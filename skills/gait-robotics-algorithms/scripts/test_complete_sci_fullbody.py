@@ -6,6 +6,13 @@ from __future__ import annotations
 import math
 import unittest
 
+import pathlib
+import sys
+
+_SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
+if str(_SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_DIR))
+
 from complete_sci_fullbody_sim import (
     PatientAnthropometry,
     compute_12dof_torque_envelope,

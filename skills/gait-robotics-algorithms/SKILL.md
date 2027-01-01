@@ -9,6 +9,7 @@ description: >-
   FOG), IMU/sEMG continuous gait phase estimators, LIPM/ZMP/ICP/MPC balance
   planners, impedance/admittance Assist-as-Needed (AAN) controllers, or
   OpenSim/MuJoCo/Isaac Lab RL and Human-in-the-Loop optimization pipelines.
+  KO: 보행 알고리즘, 제어기, FSM, 7-IMU 공간계, 이동거리/케이던스, 발 끌림.
 ---
 
 # Gait Robotics Algorithms

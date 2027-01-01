@@ -13,6 +13,7 @@ description: >-
   west/idf.py build & flashing guides. Use whenever developing ESP32 or nRF
   firmware, Zephyr/ESP-IDF GATT servers, MCUboot/OTA rollback, or mobile BLE
   client code for gait exoskeletons.
+  KO: ESP32, nRF54/53/52, BLE GATT, 웨어러블 펌웨어.
 ---
 
 # Gait Robot ESP32 & Nordic nRF Firmware Development

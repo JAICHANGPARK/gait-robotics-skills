@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.49.0-06B6D4?style=flat-square" alt="버전 v1.49.0" />
-  <img src="https://img.shields.io/badge/skills-28%20Full--Stack-0EA5E9?style=flat-square" alt="28종 풀스택 스킬" />
-  <img src="https://img.shields.io/badge/tests-545%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="545 Python + 6 TS 테스트" />
+  <img src="https://img.shields.io/badge/version-v1.50.0-06B6D4?style=flat-square" alt="버전 v1.50.0" />
+  <img src="https://img.shields.io/badge/skills-29%20Full--Stack-0EA5E9?style=flat-square" alt="29종 풀스택 스킬" />
+  <img src="https://img.shields.io/badge/tests-723%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="723 Python + 6 TS 테스트" />
   <img src="https://img.shields.io/badge/PCBs-7%20Boards%20%C2%B7%201%2C034%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="7종 PCB 1,034 FPs 0 DRC" />
   <img src="https://img.shields.io/badge/connectors-47%2F47%20Outward-14B8A6?style=flat-square" alt="47/47 외곽 커넥터" />
   <img src="https://img.shields.io/badge/3D%20Print-201%20Unique%20STLs%20%C2%B7%2029%203MF-F97316?style=flat-square" alt="201 고유 STL / 29 3MF 플레이트" />
@@ -748,7 +748,8 @@ flowchart LR
 | 25 | **`gait-robot-validation-regulatory`** | HIL 다이나모미터·고장 주입·ISO 14971 FMEA·IEC 60601/80601/62304 vs ISO 13482·MCID | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
 | 26 | **`gait-robot-medical-certification`** | **식약처 MFDS / FDA 510(k) `PHL` / EU MDR** 경로 + **16게이트 설계 갭 감사기**(`ISO 10993`·`524B` SBOM·AI PCCP) | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
 | 27 | **`gait-robot-iec62304-sw-lifecycle-cm`** | **IEC 62304 §5–9 · IEEE 828 SCMP** 10파일 패키지·**SOUP**·추적성·**CycloneDX 1.5 SBOM**·**12게이트 감사**(`docs/19`) | [SKILL.md](./skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) |
-| 28 | **`gait-robot-master-orchestrator`** | **단일 명령 SSOT 오케스트레이터**·**ASME V&V 40 16-코너 스윕**·**HIL 잔차 검증**·**28-스킬 CI 인증**(`docs/20`) | [SKILL.md](./skills/gait-robot-master-orchestrator/SKILL.md) |
+| 28 | **`gait-robot-master-orchestrator`** | **단일 명령 SSOT 오케스트레이터** (**29/29 스킬**)·**ASME V&V 40 16-코너 스윕**·**HIL 잔차 검증**·**SL-1..SL-15**·**3대 플래그십 CI 인증**(`docs/20`) | [SKILL.md](./skills/gait-robot-master-orchestrator/SKILL.md) |
+| 29 | **`gait-robot-adversarial-design-critic`** | **적대적 레드팀 설계 비평가** (`CRIT-01..CRIT-12`): 3축 길이조절·발목 일자 정렬·코일/브레이크·팬 하우징 고정·케이블 그로밋·ECAD/MCAD 정합성·DRC/ERC·산출물 누락 강제 차단(`--strict`) | [SKILL.md](./skills/gait-robot-adversarial-design-critic/SKILL.md) |
 
 ---
 

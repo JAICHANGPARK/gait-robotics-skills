@@ -67,6 +67,43 @@ RHO_BRASS  = 8.40e-6
 RHO_BATT   = 1.01e-6
 RHO_QDD    = 2.05e-6
 
+# Hardware subsystem metadata synced with Rev 2.8 assembly & BOM (non-destructive to STEP solids).
+HARDWARE_DETAIL_SUBSYSTEM_SPECS: Dict[str, Dict[str, object]] = {
+    "cable_grommets_ts106g": {
+        "part_no": "TS_106G",
+        "material": "EPDM 60A UL94 V-0",
+        "qty": 6,
+        "hole_od_mm": 18.0,
+        "cable_id_mm": 10.5,
+        "ip_rating": "IP54",
+    },
+    "protective_outer_covers": {
+        "part_no": "TS_106C / TS_107B",
+        "material": "PA12-CF touch-safe cover & shroud",
+        "slot_max_mm": 4.0,
+        "surface_temp_max_c": 38.5,
+    },
+    "bws_d_ring_anchors_ts108c": {
+        "part_no": "TS_108C",
+        "standard": "ISO 10535 forged D-ring",
+        "qty": 2,
+        "proof_load_n": 2500.0,
+        "mounted_to": "TS_104 spine rail (never plastic shell)",
+    },
+    "holding_brake_ts201d": {
+        "part_no": "TS_201D",
+        "type": "24V power-off electromagnetic holding brake + manual release cam",
+        "static_hold_nm": 180.0,
+        "joints": ("Hip_L", "Hip_R", "Knee_L", "Knee_R"),
+    },
+    "stator_coil_winding_ts201e": {
+        "part_no": "TS_201E",
+        "topology": "36s42p frameless BLDC copper stator coil winding",
+        "wire_class": "Class H 180C enameled copper",
+        "kt_nm_per_a": 0.145,
+    },
+}
+
 
 def _tag(solid: Solid, name: str, material: str, rho: float, printable: bool = False) -> Tuple[Solid, Dict]:
     solid.label = name

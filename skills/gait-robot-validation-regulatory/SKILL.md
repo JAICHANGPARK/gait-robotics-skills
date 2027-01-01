@@ -7,6 +7,7 @@ description: >-
   IRB clinical trial protocols, and MCID/symmetry gait outcome analysis for
   lower-limb rehabilitation and assistive robots. Use before human trials, when
   writing test plans or FMEA tables, or when evaluating pre/post patient gait data.
+  Use when designing, auditing, or generating deliverables for this domain. KO: V&V, FMEA, HIL 벤치 테스트, ISO 5363, 임상 검증.
 ---
 
 # Gait Robot Validation, Regulatory & Clinical Trials

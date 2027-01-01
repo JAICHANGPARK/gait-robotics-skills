@@ -9,6 +9,7 @@ description: >-
   zero-heap C99/C++20 thermal foldback & 500 ms stall-watchdog headers. Use when
   performing worst-case thermal analysis, locked-rotor stall testing, hot-ambient
   endurance checks, regen-resistor pulse sizing, or heatsink optimization.
+  KO: 발열 시뮬레이션, 쿨링팬, 히트싱크, 온도센서, 열 스트레스.
 ---
 
 # Gait Robot Extreme Stress & Thermal/Heatsink Design Testing

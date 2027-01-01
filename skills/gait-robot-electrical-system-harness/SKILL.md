@@ -13,6 +13,7 @@ description: >-
   export of wire cut-lists, pinouts, Mermaid single-line diagrams, and JSON specs.
   Use when designing robot wiring harnesses, battery packs, power distribution,
   connectors, E-Stop/safety chains, or electronics enclosures.
+  KO: 전장부, 배선 하네스, 케이블, 그로밋, 배터리 팩, BMS, E-Stop.
 ---
 
 # Gait Robot Electrical System & Harness Engineering (전장부 설계)

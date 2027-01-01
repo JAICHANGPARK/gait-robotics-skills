@@ -16,12 +16,30 @@ import shift_left_contract_gate as sl  # noqa: E402
 
 
 class TestShiftLeftContractGate(unittest.TestCase):
-    def test_live_repo_all_14_gates_pass_fast(self) -> None:
+    def test_live_repo_all_15_gates_pass_fast(self) -> None:
         res = sl.run_shift_left_gate(REPO_ROOT)
         self.assertTrue(res["passed"], f"Shift-left gate failed: {res['failed_gates']} -> {res['gates']}")
-        self.assertEqual(res["gates_passed"], 14)
-        self.assertEqual(res["gates_total"], 14)
-        self.assertLess(res["elapsed_ms"], 10000.0)
+        self.assertEqual(res["gates_passed"], 15)
+        self.assertEqual(res["gates_total"], 15)
+        self.assertLess(res["elapsed_ms"], 15000.0)
+
+    def test_sl15_catches_missing_firmware_and_length_adjuster(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            critic_dst = root / "skills/gait-robot-adversarial-design-critic/scripts/adversarial_design_critic.py"
+            critic_dst.parent.mkdir(parents=True)
+            critic_dst.write_text(
+                (REPO_ROOT / "skills/gait-robot-adversarial-design-critic/scripts/adversarial_design_critic.py").read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
+            rdir = root / "samples/heavy-48v-gait-assist"
+            (rdir / "cad").mkdir(parents=True)
+            (rdir / "cad/stub.py").write_text("# empty heavy robot\n", encoding="utf-8")
+            res = sl._check_sl15_new_robot_completeness_and_adversarial_critic(root)
+            self.assertFalse(res["passed"])
+            joined = "\n".join(res["errors"])
+            self.assertIn("CRIT-01", joined)
+            self.assertIn("CRIT-06", joined)
 
     def test_sl3_catches_pad_inside_2xmopp_keepout(self) -> None:
         synthetic_pcb = """

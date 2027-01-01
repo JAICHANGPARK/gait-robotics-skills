@@ -8,6 +8,12 @@ import pathlib
 import unittest
 import xml.etree.ElementTree as ET
 
+import sys
+
+_SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
+if str(_SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_DIR))
+
 from actuator_sizing import (
     GearboxSpec,
     JointRequirement,

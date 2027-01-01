@@ -7,6 +7,7 @@ description: >-
   safety invariants, and EOL QC sign-off sheets directly from manufacturing BOM CSVs
   or master eBOM JSONs. Pure Python 3 stdlib engine supporting both lightweight
   daily hip-assist robots (GaitLite-W1) and 12-DOF clinical exoskeletons.
+  Use when designing, auditing, or generating deliverables for this domain. KO: 조립 가이드, 작업지시서, WI, 볼트 체결 순서, 레고 매뉴얼.
 ---
 
 # Gait Robot — Part-by-Part Assembly Guide & Work Instructions

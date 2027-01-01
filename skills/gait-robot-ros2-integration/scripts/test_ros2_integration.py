@@ -7,6 +7,12 @@ import pathlib
 import tempfile
 import unittest
 
+import sys
+
+_SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
+if str(_SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_DIR))
+
 from ros2_package_generator import generate_ros2_package
 from ros2_qos_and_urdf_validator import validate_ros2_package
 

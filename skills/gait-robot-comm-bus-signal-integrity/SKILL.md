@@ -11,6 +11,7 @@ description: >-
   protection, defines per-link PUR STP cable specs and pinouts, and provides
   practical oscilloscope probing checklists. Use when designing inter-board robot
   communication cables, debugging dropped packets at ~2 m, or specifying bus PHYs.
+  KO: 통신 버스, 신호무결성, CAN-FD, EtherCAT, RS-485.
 ---
 
 # Gait Robot Comm-Bus & Signal Integrity (통신 케이블·프로토콜·파형 무결성)
