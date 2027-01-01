@@ -44,4 +44,4 @@ ros2 bag record --storage mcap \
 # 2) 녹화 정보 확인 및 오프라인 분석 스크립트 연동
 ros2 bag info session_patient01_post
 ```
-- MCAP 파일에서 추출한 시공간·보행속도·MTC 통계는 [`clinical_outcome_analyzer.py`](../../gait-robot-validation-regulatory/scripts/clinical_outcome_analyzer.py)로 Perera (2006) MCID 및 Robinson SI/Patterson Ratio 리포트로 바로 연결할 수 있습니다.
+- MCAP 파일에서 추출한 시공간·보행속도·MTC 통계는 [`clinical_outcome_analyzer.py`](../../gait-robot-medical-certification/scripts/clinical_outcome_analyzer.py)로 Perera (2006) MCID 및 Robinson SI/Patterson Ratio 리포트로 바로 연결할 수 있습니다.

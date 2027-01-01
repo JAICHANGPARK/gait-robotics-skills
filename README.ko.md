@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.50.0-06B6D4?style=flat-square" alt="버전 v1.50.0" />
-  <img src="https://img.shields.io/badge/skills-29%20Full--Stack-0EA5E9?style=flat-square" alt="29종 풀스택 스킬" />
+  <img src="https://img.shields.io/badge/version-v1.51.0-06B6D4?style=flat-square" alt="버전 v1.51.0" />
+  <img src="https://img.shields.io/badge/skills-19%20Full--Stack-0EA5E9?style=flat-square" alt="19종 풀스택 스킬" />
   <img src="https://img.shields.io/badge/tests-723%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="723 Python + 6 TS 테스트" />
   <img src="https://img.shields.io/badge/PCBs-7%20Boards%20%C2%B7%201%2C034%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="7종 PCB 1,034 FPs 0 DRC" />
   <img src="https://img.shields.io/badge/connectors-47%2F47%20Outward-14B8A6?style=flat-square" alt="47/47 외곽 커넥터" />
@@ -703,53 +703,27 @@ flowchart LR
 > 플러그인 로더 호환성을 위해 디스크 경로는 `skills/<skill-id>/` 1단계 구조를 유지하고, 아래 매트릭스와 **[docs/SKILLS-SPECIFICATION.md](./docs/SKILLS-SPECIFICATION.md)** 에서 **5대 공학 도메인(A~E)**으로 분류·정렬해 관리합니다.
 
 ### Group A — 소프트웨어 · 제어 알고리즘 · ROS 2 · 비전 · AI/RL · 개인화 HiLO (7종)
-| # | 스킬 | 담당 레이어 | 진입 문서 |
-| :-: | :--- | :--- | :--- |
-| 1 | **`gait-robotics-algorithms`** | 인식(`R_sb` IMU/ZUPT)·오도메트리(`docs/13`)·3중 발 접지·발 끌림 방지·**마스터 FSM/회전/후진/걸림·낙상/클로누스(`docs/14`)**·12-DOF | [SKILL.md](./skills/gait-robotics-algorithms/SKILL.md) |
-| 2 | **`gait-robot-active-control-software`** | 2-DOF CTC(`from_anthropometry`)·투명 모드·DOB/ADRC/ESO·HZD 베지어·인체 치수 스케일링 **C++20/C99** | [SKILL.md](./skills/gait-robot-active-control-software/SKILL.md) |
-| 3 | **`gait-robot-ros2-integration`** | **ROS 2 Jazzy/Humble `ros2_control`**·`crc16_ccitt` 코덱·`anthropometry:` YAML·Xacro·TF2 | [SKILL.md](./skills/gait-robot-ros2-integration/SKILL.md) |
-| 4 | **`gait-robot-vision-perception`** | 온보드 **RGB-D/스테레오/ToF 카메라**·계단/경사/장애물 인식·프라이버시·IMU/FSR 폴백 | [SKILL.md](./skills/gait-robot-vision-perception/SKILL.md) |
-| 5 | **`gait-robot-rl-sim2real`** | **Sim-to-Real RL**·Domain Randomization·Layer-0 **HOCBF/NaN/워치독 실드**·Zero-Heap **MLP** | [SKILL.md](./skills/gait-robot-rl-sim2real/SKILL.md) |
-| 6 | **`gait-robot-ai-llm-integration`** | 3계층 **Edge AI/LLM** 예산·음성 JSON 가드레일·근거 기반 SOAP 임상 리포트 | [SKILL.md](./skills/gait-robot-ai-llm-integration/SKILL.md) |
-| 7 | **`gait-robot-user-personalization-hilo`** | **3분 캘리브레이션 · Safe HiLO (`GP-BO`/`CMA-ES`)** · **Locked-Weight RMA** · 다회차 감량 · C99/C++20 프로파일(`docs/22`) | [SKILL.md](./skills/gait-robot-user-personalization-hilo/SKILL.md) |
-
-### Group B — 기구 하드웨어 · CAD/CAE · 소재 · 도면 · 조립 (7종)
-| # | 스킬 | 담당 레이어 | 진입 문서 |
-| :-: | :--- | :--- | :--- |
-| 8 | **`gait-robot-design-blender`** | BLDC/QDD/하모닉 사이징·**PCB 맞춤 케이스 DFM/DFA**·Blender CAD·URDF/MJCF | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
-| 9 | **`gait-robot-lightweight-daily-wearable`** | `< 2.5–3.5 kg` 일상 고관절/소프트 엑소슈트·`< 50 dBA` UX·보우덴 Capstan·최소 센서 5모드 | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
-| 10 | **`gait-robot-materials-and-components`** | **CFRP/Ti/Al 7075** 피로·갈바닉·eGaN/Si·**MISUMI/Mouser/디바이스마트/엘레파츠** BOM CSV | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
-| 11 | **`gait-robot-bearings-motors-and-drivetrain`** | **THK `RB`/`RU` 베어링(`ISO 281/76`)**·모터 제작 분해 SVG/SOP·COTS **8게이트 드라이버 호환** | [SKILL.md](./skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) |
-| 12 | **`gait-robot-opensource-cad-cae-web3d`** | **12대 오픈소스 CAD/CAE/Web3D**(`FreeCAD`·`CadQuery`·`build123d`·`Pyleecan`·`Elmer`·`CalculiX`·`Three.js`) | [SKILL.md](./skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) |
-| 13 | **`gait-robot-technical-drawings`** | **ISO 128 / 5457 / 7200** 흑백 도면 엔진(`OCP.HLRBRep_Algo`·단면·분해 BOM·`.SVG/.PDF/.PNG`) | [SKILL.md](./skills/gait-robot-technical-drawings/SKILL.md) |
-| 14 | **`gait-robot-assembly-guide`** | **ISO 13485** 부품별 조립 작업표준서(WI)·Mermaid DAG·토크/Loctite·Poka-Yoke·EOL QC | [SKILL.md](./skills/gait-robot-assembly-guide/SKILL.md) |
-
-### Group C — 전자회로 · PCB · 전장 하네스 · 통신 SI · 발열/스트레스 (4종)
-| # | 스킬 | 담당 레이어 | 진입 문서 |
-| :-: | :--- | :--- | :--- |
-| 15 | **`gait-robot-pcb-hardware-design`** | **17-PCB(`8L/6L/4L/2L`)**·A\* 라우팅·KiCad 9/10·Specctra `.dsn`·Cauer 발열·**PrimePCB 20게이트 + RF 인증 감사** | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
-| 16 | **`gait-robot-electrical-system-harness`** | `S×P` **Li-ion/LiFePO4**·100 kg+ 코디자이너·케이블 `I²t` 화재/압착 검증·AWG(`≤ 2.5%`)·E-Stop/STO | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
-| 17 | **`gait-robot-comm-bus-signal-integrity`** | **통신 버스 SI**(`I2C/UART` 2 m 한계·`CAN-FD 5 Mbps` split 종단·`RS-485`·`EtherCAT` 하네스) | [SKILL.md](./skills/gait-robot-comm-bus-signal-integrity/SKILL.md) |
-| 18 | **`gait-robot-thermal-stress-testing`** | 6대 극한 발열·구속·회생 스트레스·방열판/CFD·**`IEC 60601-1` `41/43°C`**·C99/C++20 폴드백 | [SKILL.md](./skills/gait-robot-thermal-stress-testing/SKILL.md) |
-
-### Group D — 임베디드 펌웨어 · 무선 BLE/Wi-Fi · 전파/EMC 인증 (4종)
-| # | 스킬 | 담당 레이어 | 진입 문서 |
-| :-: | :--- | :--- | :--- |
-| 19 | **`gait-robot-electronics-firmware`** | 20–40 kHz FOC·C99 SVPWM/STO·2계층 버스(`docs/10`)·**12종 엔코더(`docs/12`)**·IC/MCU 플래싱 | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
-| 20 | **`gait-robot-esp32-nrf-firmware`** | **Nordic nRF(Zephyr/MCUboot A/B)** & **ESP32(ESP-IDF/NimBLE)**·`56` UUID(`docs/09`)·Flutter SDK | [SKILL.md](./skills/gait-robot-esp32-nrf-firmware/SKILL.md) |
-| 21 | **`gait-robot-wireless-ble-mobile-control`** | BLE 6.0/6.2 & Wi-Fi 6·**`B7_RF_CERT_TEST`(LPF/`SWF`/`DTM`/실드캔/`RP-SMA`)**·**오픈소스 EM 6파일(`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`, `docs/16`)** | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
-| 22 | **`gait-robot-emc-kc-certification`** | 5개국 **KC/FCC/CE RED/TELEC/SRRC**·**모듈 재사용·`SAR`/`MPE` 동시 송신·2.4/5 GHz `.kicad_pcb` RF 감사(`docs/16`)** | [SKILL.md](./skills/gait-robot-emc-kc-certification/SKILL.md) |
-
-### Group E — 3D 시뮬레이션 · 디지털 트윈 · 임상 V&V · 의료기기 인허가 · SW 형상관리 (6종)
-| # | 스킬 | 담당 레이어 | 진입 문서 |
-| :-: | :--- | :--- | :--- |
-| 23 | **`gait-robot-interactive-simulator`** | 오프라인 **HTML5 Canvas** + **MuJoCo 3D** 검증기·`135.3 kg` 풀로드/신체치수(`docs/15`) | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
-| 24 | **`gait-robot-3d-engineering-builds`** | **`@meta_pavy` 13-패널 3D 디지털 트윈** + **6대 `subject.json` 컷어웨이·원문 인용·4상태 시각 QA(`docs/11`)** | [SKILL.md](./skills/gait-robot-3d-engineering-builds/SKILL.md) |
-| 25 | **`gait-robot-validation-regulatory`** | HIL 다이나모미터·고장 주입·ISO 14971 FMEA·IEC 60601/80601/62304 vs ISO 13482·MCID | [SKILL.md](./skills/gait-robot-validation-regulatory/SKILL.md) |
-| 26 | **`gait-robot-medical-certification`** | **식약처 MFDS / FDA 510(k) `PHL` / EU MDR** 경로 + **16게이트 설계 갭 감사기**(`ISO 10993`·`524B` SBOM·AI PCCP) | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
-| 27 | **`gait-robot-iec62304-sw-lifecycle-cm`** | **IEC 62304 §5–9 · IEEE 828 SCMP** 10파일 패키지·**SOUP**·추적성·**CycloneDX 1.5 SBOM**·**12게이트 감사**(`docs/19`) | [SKILL.md](./skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) |
-| 28 | **`gait-robot-master-orchestrator`** | **단일 명령 SSOT 오케스트레이터** (**29/29 스킬**)·**ASME V&V 40 16-코너 스윕**·**HIL 잔차 검증**·**SL-1..SL-15**·**3대 플래그십 CI 인증**(`docs/20`) | [SKILL.md](./skills/gait-robot-master-orchestrator/SKILL.md) |
-| 29 | **`gait-robot-adversarial-design-critic`** | **적대적 레드팀 설계 비평가** (`CRIT-01..CRIT-12`): 3축 길이조절·발목 일자 정렬·코일/브레이크·팬 하우징 고정·케이블 그로밋·ECAD/MCAD 정합성·DRC/ERC·산출물 누락 강제 차단(`--strict`) | [SKILL.md](./skills/gait-robot-adversarial-design-critic/SKILL.md) |
+| # | 스킬 | 도메인 및 핵심 기능 (`29 → 19` 무손실 통합) | 링크 |
+| :-: | :--- | :--- | :---: |
+| 1 | **`gait-robotics-algorithms`** | *(+ `active-control-software`, `user-personalization-hilo`)* 임상 FSM·7-IMU 공간계·오도메트리·발 끌림·CTC/`SE(3)`/DOB/ADRC/HZD·Safe HiLO 개인화·Zero-Heap C++20/C99 | [SKILL.md](./skills/gait-robotics-algorithms/SKILL.md) |
+| 2 | **`gait-robot-ros2-integration`** | ROS 2 Jazzy/Humble `ros2_control`·QoS·URDF/Xacro·`crc16_ccitt` 코덱 | [SKILL.md](./skills/gait-robot-ros2-integration/SKILL.md) |
+| 3 | **`gait-robot-vision-perception`** | RGB-D/스테레오/ToF 카메라·계단/경사로 지형 인식·IMU/FSR 폴백 | [SKILL.md](./skills/gait-robot-vision-perception/SKILL.md) |
+| 4 | **`gait-robot-rl-sim2real`** | *(+ `ai-llm-integration`)* Sim-to-Real RL·도메인 랜덤화·HOCBF 쉴드·잠긴 가중치 MLP·Edge AI/LLM 음성 코파일럿 가드레일 | [SKILL.md](./skills/gait-robot-rl-sim2real/SKILL.md) |
+| 5 | **`gait-robot-design-blender`** | *(+ `bearings-motors-and-drivetrain`)* 구동기 사이징·THK `RB`/`RU` 베어링·코일/브레이크·3축 길이조절·Blender 5.3 CAD/조립 영상·STEP/GLB/3MF | [SKILL.md](./skills/gait-robot-design-blender/SKILL.md) |
+| 6 | **`gait-robot-materials-and-components`** | Al 7075/Ti-6Al-4V/CFRP `10⁷` 피로·갈바닉 방지·eGaN/Si·MISUMI/Mouser/디바이스마트 BOM 소싱 | [SKILL.md](./skills/gait-robot-materials-and-components/SKILL.md) |
+| 7 | **`gait-robot-lightweight-daily-wearable`** | `< 3 kg` 일상 경량(`LIGHT`)·보우덴 케이블 캡스턴·`< 50 dBA` UX·최소 센서 분류기 | [SKILL.md](./skills/gait-robot-lightweight-daily-wearable/SKILL.md) |
+| 8 | **`gait-robot-technical-drawings`** | ISO 128 / 5457 / 7200 · JIS B 0001 흑백 HLR 도면·단면도·DXF·PDF 팩 | [SKILL.md](./skills/gait-robot-technical-drawings/SKILL.md) |
+| 9 | **`gait-robot-assembly-guide`** | ISO 13485 작업표준서(WI)·키팅 BOM·Mermaid DAG·토크/Loctite·레고 매뉴얼 | [SKILL.md](./skills/gait-robot-assembly-guide/SKILL.md) |
+| 10 | **`gait-robot-pcb-hardware-design`** | KiCad 10 모듈러 회로/PCB·`A*` 라우터·`2×MOPP`·거버/IPC-D-356A·20게이트 사전 감사 | [SKILL.md](./skills/gait-robot-pcb-hardware-design/SKILL.md) |
+| 11 | **`gait-robot-electrical-system-harness`** | *(+ `comm-bus-signal-integrity`)* 배터리/BMS·퓨즈/`I²t`·AWG 하네스·그로밋·E-Stop/STO·CAN-FD/EtherCAT/RS-485 버스 SI | [SKILL.md](./skills/gait-robot-electrical-system-harness/SKILL.md) |
+| 12 | **`gait-robot-thermal-stress-testing`** | 극한 발열·방열판/팬 CFD·보드별 NTC/`TMP117` 텔레메트리·`≤ 41/43°C` 폴드백 | [SKILL.md](./skills/gait-robot-thermal-stress-testing/SKILL.md) |
+| 13 | **`gait-robot-electronics-firmware`** | 20–40 kHz FOC 전류루프·C99 SVPWM/STO 드라이버·12종 엔코더·MCU 선정/플래싱 | [SKILL.md](./skills/gait-robot-electronics-firmware/SKILL.md) |
+| 14 | **`gait-robot-wireless-ble-mobile-control`** | *(+ `esp32-nrf-firmware`, `emc-kc-certification`)* nRF54/ESP32(Zephyr/ESP-IDF)·BLE/Wi-Fi GATT·`openEMS` RF 시뮬·KC/FCC/CE/EMC/SAR 전파인증 | [SKILL.md](./skills/gait-robot-wireless-ble-mobile-control/SKILL.md) |
+| 15 | **`gait-robot-interactive-simulator`** | *(+ `3d-engineering-builds`, `opensource-cad-cae-web3d`)* MuJoCo/MyoSuite 80근·HTML5·13패널 3D 트윈·절개도 설명기·오픈소스 CAD/CAE/Web3D | [SKILL.md](./skills/gait-robot-interactive-simulator/SKILL.md) |
+| 16 | **`gait-robot-medical-certification`** | *(+ `validation-regulatory`)* 식약처 MFDS/FDA/EU MDR 20게이트 감사·ISO 5363/13482/13849/14971·HIL FMEA·Perera MCID 임상 분석 | [SKILL.md](./skills/gait-robot-medical-certification/SKILL.md) |
+| 17 | **`gait-robot-iec62304-sw-lifecycle-cm`** | IEC 62304 §5–9 / IEEE 828 SCMP 10파일 패키지·SOUP·추적성·CycloneDX 1.5 SBOM | [SKILL.md](./skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) |
+| 18 | **`gait-robot-master-orchestrator`** | 단일 명령 SSOT 오케스트레이터(**19/19 스킬**)·ASME V&V 40 16-코너·HIL 잔차·`SL-1..SL-15`·3대 플래그십 CI 인증 | [SKILL.md](./skills/gait-robot-master-orchestrator/SKILL.md) |
+| 19 | **`gait-robot-adversarial-design-critic`** | **적대적 레드팀 설계 비평가** (`CRIT-01..CRIT-12`): 3축 길이조절·발목 정렬·코일/브레이크·팬 고정·그로밋·ECAD/MCAD·산출물 누락 강제 차단(`--strict`) | [SKILL.md](./skills/gait-robot-adversarial-design-critic/SKILL.md) |
 
 ---
 

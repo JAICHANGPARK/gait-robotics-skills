@@ -10,12 +10,12 @@ description: >-
   with locked weights for clinical compliance. Use when building RL gait
   controllers, reward functions, Domain Randomization configs, or deploying
   shielded neural policies to exoskeleton hardware.
-  KO: 강화학습, Sim-to-Real, 도메인 랜덤화, 안전 쉴드.
+  KO: 강화학습, Sim-to-Real, 도메인 랜덤화, 안전 쉴드, AI/LLM 연동, 음성 코파일럿, 가드레일, 임상 리포트, Edge AI.
 ---
 
 # Gait Robot Sim-to-Real RL (`gait-robot-rl-sim2real`)
 
-Engineering runbook for training, stress-testing, safety-shielding, and deploying **Sim-to-Real reinforcement learning (RL)** policies for lower-limb gait robots alongside [gait-robotics-algorithms](../gait-robotics-algorithms/SKILL.md), [gait-robot-active-control-software](../gait-robot-active-control-software/SKILL.md), [gait-robot-user-personalization-hilo](../gait-robot-user-personalization-hilo/SKILL.md) (for safe per-user HiLO/GP-BO/CMA-ES & Locked-Weight RMA personalization without online weight mutation), [gait-robot-design-blender](../gait-robot-design-blender/SKILL.md), [gait-robot-vision-perception](../gait-robot-vision-perception/SKILL.md), and [gait-robot-interactive-simulator](../gait-robot-interactive-simulator/SKILL.md).
+Engineering runbook for training, stress-testing, safety-shielding, and deploying **Sim-to-Real reinforcement learning (RL)** policies for lower-limb gait robots alongside [gait-robotics-algorithms](../gait-robotics-algorithms/SKILL.md), [gait-robot-active-control-software](../gait-robotics-algorithms/SKILL.md), [gait-robot-user-personalization-hilo](../gait-robotics-algorithms/SKILL.md) (for safe per-user HiLO/GP-BO/CMA-ES & Locked-Weight RMA personalization without online weight mutation), [gait-robot-design-blender](../gait-robot-design-blender/SKILL.md), [gait-robot-vision-perception](../gait-robot-vision-perception/SKILL.md), and [gait-robot-interactive-simulator](../gait-robot-interactive-simulator/SKILL.md).
 
 > **Hard Safety & Locked-Weights Invariant:** Neural RL policies **NEVER** drive actuators unguarded. Policies execute strictly in **Layer 1 (`50–200 Hz`)** emitting bounded residual corrections wrapped inside **Layer 0 (`1 kHz`)** deterministic safety (**Ames 2nd-order HOCBF**, non-finite `NaN`/`Inf` guard, inference watchdog, slew-rate limit, hard peak torque clamp, and impairment-matched fallback). **Online weight mutation is strictly forbidden** during human wear — deploy **locked, frozen weights** only after HIL verification.
 
@@ -76,3 +76,18 @@ All scripts use **Python 3 standard library only** (zero PyTorch/JAX dependencie
 - [ ] **Zero-Heap Fixed-Latency Deployment:** C++20/C99 exported MLP compiles cleanly with `-Wall -Wextra -Werror` and matches Python within `< 1e-6 Nm`.
 - [ ] **Locked Weights Only:** No unsupervised online RL weight updates during human clinical wear; freeze and hash weights per **IEC 62304 / ISO 14971 / IEC 80601-2-78** workflows.
 - [ ] **Regulatory Disclaimer:** Generated RL configs, shielded policies, and exported headers are for **research, education, simulation, and prototyping only** — clinical deployment requires formal HIL validation and regulatory clearance prior to human use.
+
+---
+
+## Merged Modules & Scripts (`v1.51.0` Consolidation)
+
+
+### Consolidated from `gait-robot-ai-llm-integration`
+
+| Script / Test | Command |
+| :--- | :--- |
+| [scripts/edge_ai_and_clinical_report.py](./scripts/edge_ai_and_clinical_report.py) | `uv run python scripts/edge_ai_and_clinical_report.py` |
+| [scripts/llm_safety_guardrail.py](./scripts/llm_safety_guardrail.py) | `uv run python scripts/llm_safety_guardrail.py` |
+| [scripts/test_ai_llm_integration.py](./scripts/test_ai_llm_integration.py) | `uv run python -m unittest -v scripts/test_ai_llm_integration.py` |
+
+References: [01-three-layer-ai-llm-safety-architecture.md](./references/01-three-layer-ai-llm-safety-architecture.md) · [02-edge-ai-intent-vision-rl-and-hilo.md](./references/02-edge-ai-intent-vision-rl-and-hilo.md) · [03-llm-voice-copilot-guardrails-and-clinical-reports.md](./references/03-llm-voice-copilot-guardrails-and-clinical-reports.md)

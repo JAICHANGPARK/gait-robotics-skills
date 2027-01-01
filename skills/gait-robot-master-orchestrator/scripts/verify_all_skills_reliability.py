@@ -26,7 +26,7 @@ import reliability_and_hil_trust_auditor as rel_aud  # noqa: E402
 import shift_left_contract_gate as sl_gate  # noqa: E402
 
 
-EXPECTED_SKILLS_COUNT = 29
+EXPECTED_SKILLS_COUNT = 19
 PRODUCTION_SAMPLE_PCBS = (
     ("samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l.kicad_pcb", "pelvic_hub_8l"),
     ("samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_joint_ring_6l.kicad_pcb", "joint_ring_6l"),
@@ -132,7 +132,7 @@ def run_repo_reliability_audit(repo_root: pathlib.Path, run_live_orchestration: 
         if not m_name or m_name.group(1).strip().strip("\"'") != sd.name or not m_desc:
             fm_ok = False
             errors.append(f"Invalid frontmatter name/description in {sd.name}/SKILL.md")
-    checks["skills_29_frontmatter_ok"] = fm_ok
+    checks["skills_19_frontmatter_ok"] = fm_ok
 
     # 2. Byte-compile all .py files across skills/
     py_files = sorted(
@@ -342,7 +342,7 @@ def run_repo_reliability_audit(repo_root: pathlib.Path, run_live_orchestration: 
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Repo-wide 29-skill reliability certification gate")
+    parser = argparse.ArgumentParser(description="Repo-wide 19-skill reliability certification gate")
     parser.add_argument("--skip-live-orchestration", action="store_true")
     parser.add_argument("--json-out", type=str, default=None)
     args = parser.parse_args()

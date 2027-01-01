@@ -2,7 +2,7 @@
 
 > **적용 대상:** 완전마비(`complete_sci_12dof`), 불완전마비(`incomplete_qdd_6dof`), 초경량 일상 보행보조(`lightweight_hip_2dof`)  
 > **호환 하드웨어/펌웨어:** Nordic `nRF54L15` / `nRF5340` / `nRF52840` (**Zephyr/NCS**) · Espressif `ESP32-C5` / `C6` / `S3` (**ESP-IDF v5.x + NimBLE**)  
-> **단일 생성기:** [`skills/gait-robot-esp32-nrf-firmware/scripts/wearable_ble_spec_generator.py`](../skills/gait-robot-esp32-nrf-firmware/scripts/wearable_ble_spec_generator.py) → `MD` / `JSON` / `C99 .h` / `Dart` / `Swift` / `Kotlin` 동시 출력  
+> **단일 생성기:** [`skills/gait-robot-esp32-nrf-firmware/scripts/wearable_ble_spec_generator.py`](../skills/gait-robot-wireless-ble-mobile-control/scripts/wearable_ble_spec_generator.py) → `MD` / `JSON` / `C99 .h` / `Dart` / `Swift` / `Kotlin` 동시 출력  
 > **벤더 Base UUID:** `7a40xxxx-5b1e-4c9a-9f10-000000000001` *(Skill #16 · Skill #20과 100% 하위 호환)*
 
 ---

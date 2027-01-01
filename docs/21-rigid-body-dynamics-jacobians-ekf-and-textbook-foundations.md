@@ -10,12 +10,12 @@
 | :-: | :--- | :---: | :--- |
 | **01** | Python, C/C++, 자료구조/알고리즘, OOP, Git/Linux | **완벽 반영** | 전체 26종 스킬 (`uv` Python 3.12 · Zero-Heap `C99`/`C++20` · `clang -Werror` · GitHub Actions CI) |
 | **02** | 아날로그/디지털 전자회로, MCU, 모터/드라이버, ADC/DAC, UART/SPI/I²C | **완벽 반영** | Group C·D (`gait-robot-pcb-hardware-design`, `gait-robot-electronics-firmware`, `gait-robot-comm-bus-signal-integrity`, `gait-robot-esp32-nrf-firmware`) |
-| **03** | 선형대수, 미적분, 미분방정식, 확률/통계, 3D 기하, 좌표변환 (`SO(3)`/`SE(3)`) | **완벽 반영 (`v1.46.0`)** | [`hybrid_leg_3dof_and_se3_dynamics.py`](../skills/gait-robot-active-control-software/scripts/hybrid_leg_3dof_and_se3_dynamics.py), [`ekf_and_state_space_control.py`](../skills/gait-robotics-algorithms/scripts/ekf_and_state_space_control.py) |
-| **04** | 고전역학, 강체 변환, FK/IK, **로봇 야코비안(`J_s`, `J_c`)**, **동역학(`M, C, G, J_c^T F`)**, 궤적계획 | **완벽 반영 (`v1.46.0`)** | [`active_leg_dynamics_ctc.py`](../skills/gait-robot-active-control-software/scripts/active_leg_dynamics_ctc.py), [`hybrid_leg_3dof_and_se3_dynamics.py`](../skills/gait-robot-active-control-software/scripts/hybrid_leg_3dof_and_se3_dynamics.py), [`complete_sci_fullbody_sim.py`](../skills/gait-robotics-algorithms/scripts/complete_sci_fullbody_sim.py) |
-| **05** | 피드백 제어, PID, **상태공간 모델 & 가제어성**, **안정성(`ρ(A−BK)<1`)**, **칼만 필터(EKF)**, 모션 제어 | **완벽 반영 (`v1.46.0`)** | [`ekf_and_state_space_control.py`](../skills/gait-robotics-algorithms/scripts/ekf_and_state_space_control.py), [`balance_and_mpc.py`](../skills/gait-robotics-algorithms/scripts/balance_and_mpc.py), [`dob_and_eso_observer.py`](../skills/gait-robot-active-control-software/scripts/dob_and_eso_observer.py) |
+| **03** | 선형대수, 미적분, 미분방정식, 확률/통계, 3D 기하, 좌표변환 (`SO(3)`/`SE(3)`) | **완벽 반영 (`v1.46.0`)** | [`hybrid_leg_3dof_and_se3_dynamics.py`](../skills/gait-robotics-algorithms/scripts/hybrid_leg_3dof_and_se3_dynamics.py), [`ekf_and_state_space_control.py`](../skills/gait-robotics-algorithms/scripts/ekf_and_state_space_control.py) |
+| **04** | 고전역학, 강체 변환, FK/IK, **로봇 야코비안(`J_s`, `J_c`)**, **동역학(`M, C, G, J_c^T F`)**, 궤적계획 | **완벽 반영 (`v1.46.0`)** | [`active_leg_dynamics_ctc.py`](../skills/gait-robotics-algorithms/scripts/active_leg_dynamics_ctc.py), [`hybrid_leg_3dof_and_se3_dynamics.py`](../skills/gait-robotics-algorithms/scripts/hybrid_leg_3dof_and_se3_dynamics.py), [`complete_sci_fullbody_sim.py`](../skills/gait-robotics-algorithms/scripts/complete_sci_fullbody_sim.py) |
+| **05** | 피드백 제어, PID, **상태공간 모델 & 가제어성**, **안정성(`ρ(A−BK)<1`)**, **칼만 필터(EKF)**, 모션 제어 | **완벽 반영 (`v1.46.0`)** | [`ekf_and_state_space_control.py`](../skills/gait-robotics-algorithms/scripts/ekf_and_state_space_control.py), [`balance_and_mpc.py`](../skills/gait-robotics-algorithms/scripts/balance_and_mpc.py), [`dob_and_eso_observer.py`](../skills/gait-robotics-algorithms/scripts/dob_and_eso_observer.py) |
 | **06** | ROS 2 (노드/토픽/서비스/액션, TF2, URDF, Launch, Navigation) | **반영** | [`gait-robot-ros2-integration`](../skills/gait-robot-ros2-integration/SKILL.md), [`urdf_mjcf_exporter.py`](../skills/gait-robot-design-blender/scripts/urdf_mjcf_exporter.py) |
 | **07** | Gazebo, Isaac Sim, MuJoCo, 물리/센서 시뮬레이션, Sim-to-Real | **완벽 반영** | [`gait-robot-interactive-simulator`](../skills/gait-robot-interactive-simulator/SKILL.md), [`gait-robot-rl-sim2real`](../skills/gait-robot-rl-sim2real/SKILL.md) (`docs/07, 15, 17`) |
-| **08** | 컴퓨터 비전, 경로계획, 강화학습, **pHRI**, (외골격 범위 밖: 다중로봇/자율주행/SLAM*) | **도메인 맞춤 반영** | [`gait-robot-vision-perception`](../skills/gait-robot-vision-perception/SKILL.md), [`gait-robot-rl-sim2real`](../skills/gait-robot-rl-sim2real/SKILL.md), [`gait-robot-ai-llm-integration`](../skills/gait-robot-ai-llm-integration/SKILL.md), [`docs/17`](./17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md) |
+| **08** | 컴퓨터 비전, 경로계획, 강화학습, **pHRI**, (외골격 범위 밖: 다중로봇/자율주행/SLAM*) | **도메인 맞춤 반영** | [`gait-robot-vision-perception`](../skills/gait-robot-vision-perception/SKILL.md), [`gait-robot-rl-sim2real`](../skills/gait-robot-rl-sim2real/SKILL.md), [`gait-robot-ai-llm-integration`](../skills/gait-robot-rl-sim2real/SKILL.md), [`docs/17`](./17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md) |
 
 \* *참고:* 본 스위트는 **착용형 보행재활 외골격 전용**이므로 다중 로봇 군집·2D 실내 SLAM·매니퓰레이터 파지는 범위에서 제외되며, 대신 **실시간 FK+ZUPT 보행 오도메트리(`docs/13`)·계단/경사 지형 인식·Voigt 연조직 pHRI(`docs/17`)·의료기기 인허가/형상관리(`docs/19`)**를 제공합니다.
 
@@ -44,7 +44,7 @@
 
 ## 3. 신규 동역학 엔진 & 고급 수치 알고리즘 (`v1.46.0`)
 
-- **3-DOF 시상면(고관절-무릎-발목) 하이브리드 동역학 + `SE(3)` PoE + HZD 발뒤꿈치 충격 맵 ([`hybrid_leg_3dof_and_se3_dynamics.py`](../skills/gait-robot-active-control-software/scripts/hybrid_leg_3dof_and_se3_dynamics.py))**
+- **3-DOF 시상면(고관절-무릎-발목) 하이브리드 동역학 + `SE(3)` PoE + HZD 발뒤꿈치 충격 맵 ([`hybrid_leg_3dof_and_se3_dynamics.py`](../skills/gait-robotics-algorithms/scripts/hybrid_leg_3dof_and_se3_dynamics.py))**
   - 정확한 $3\times 3$ 대칭 양정치 $M(q)$ 및 Christoffel 행렬 $C(q,\dot{q})$ (**수동성 반대칭 $\dot{M} - 2C = -(\dot{M} - 2C)^T$** 단위 테스트 검증)
   - 5-DOF 부동베이스(`[x_h, z_h, q1, q2, q3]`) 강체 비탄성 발뒤꿈치 충격 맵:
     $$\Lambda = -(J_c M_e^{-1} J_c^T)^{-1} J_c \dot{q}_e^-, \qquad \dot{q}_e^+ = \dot{q}_e^- + M_e^{-1} J_c^T \Lambda$$
@@ -57,7 +57,7 @@
   - 공분산 대칭/양정치 보장 Joseph 업데이트 $P = (I - KH)P(I - KH)^T + KRK^T$, Mahalanobis 이상치 차단
   - 가제어성 랭크, DARE LQR 이득 $K$, 스펙트럼 반경 $\rho(A - BK) < 1$, Riccati 잔차 검증
 - **관측기 이산화 & 액추에이터 사이징 고도화:**
-  - [`dob_and_eso_observer.py`](../skills/gait-robot-active-control-software/scripts/dob_and_eso_observer.py): 쌍선형 **Tustin DOB** (`step_tustin`) & **RK4 3차 ESO** (`step_rk4`)
+  - [`dob_and_eso_observer.py`](../skills/gait-robotics-algorithms/scripts/dob_and_eso_observer.py): 쌍선형 **Tustin DOB** (`step_tustin`) & **RK4 3차 ESO** (`step_rk4`)
   - [`actuator_sizing.py`](../skills/gait-robot-design-blender/scripts/actuator_sizing.py): 로터 가속 토크 $J_m N |\ddot{q}_{\text{peak}}|$, 회생/구동 효율 분기(`evaluate_regenerative_torque`), **PMSM $d$-$q$ 전압 타원**
 
 ---

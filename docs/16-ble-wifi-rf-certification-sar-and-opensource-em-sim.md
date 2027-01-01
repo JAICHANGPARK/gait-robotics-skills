@@ -2,7 +2,7 @@
 
 본 문서는 보행로봇에 **BLE 6.0/6.2** 및 **Wi-Fi 6 (2.4/5 GHz)** 를 탑재할 때 필수적인 **5대 전파인증 하드웨어/회로 설계**, **웨어러블 인체 밀착 `SAR`/`MPE` 면제 경계**, 그리고 **오픈소스 무선 전파·전자기장(EM) 시뮬레이션 툴체인**을 정리한 기술 문서입니다.
 
-- **전파인증·모듈·SAR·PCB RF 감사기:** [`emc_kc_and_grounding_analyzer.py`](../skills/gait-robot-emc-kc-certification/scripts/emc_kc_and_grounding_analyzer.py) (`references/02`)
+- **전파인증·모듈·SAR·PCB RF 감사기:** [`emc_kc_and_grounding_analyzer.py`](../skills/gait-robot-wireless-ble-mobile-control/scripts/emc_kc_and_grounding_analyzer.py) (`references/02`)
 - **무선 회로/KiCad 회로도/BOM 설계기:** [`wireless_ble_circuit_and_app_designer.py`](../skills/gait-robot-wireless-ble-mobile-control/scripts/wireless_ble_circuit_and_app_designer.py) (`references/04`)
 - **오픈소스 RF/EM 시뮬레이션 자동 생성기:** [`rf_opensource_em_sim_exporter.py`](../skills/gait-robot-wireless-ble-mobile-control/scripts/rf_opensource_em_sim_exporter.py)
 - **PCB 발주 전 20게이트 + RF 인증 감사:** [`pcb_14point_preorder_auditor.py`](../skills/gait-robot-pcb-hardware-design/scripts/pcb_14point_preorder_auditor.py)

@@ -3,7 +3,7 @@
 본 문서는 보행 로봇용 **팬케이크/중공축 QDD BLDC·PMSM 전동기 설계**와 **3상 전력전자 모터드라이버(Si MOSFET / eGaN HEMT) 제어·회로 설계**의 이론적 토대를 검증된 동료 심사 논문 및 제조사 애플리케이션 노트를 기반으로 정리한 심화 리서치 모노그래프입니다.
 
 > 실행 분석기: [`skills/gait-robot-pcb-hardware-design/scripts/motor_and_driver_physics_analyzer.py`](../skills/gait-robot-pcb-hardware-design/scripts/motor_and_driver_physics_analyzer.py)  
-> 연계 스킬: Skill #4 [`gait-robot-design-blender`](../skills/gait-robot-design-blender/SKILL.md), Skill #5 [`gait-robot-electronics-firmware`](../skills/gait-robot-electronics-firmware/SKILL.md), Skill #6 [`gait-robot-pcb-hardware-design`](../skills/gait-robot-pcb-hardware-design/SKILL.md), Skill #17 [`gait-robot-opensource-cad-cae-web3d`](../skills/gait-robot-opensource-cad-cae-web3d/SKILL.md).
+> 연계 스킬: Skill #4 [`gait-robot-design-blender`](../skills/gait-robot-design-blender/SKILL.md), Skill #5 [`gait-robot-electronics-firmware`](../skills/gait-robot-electronics-firmware/SKILL.md), Skill #6 [`gait-robot-pcb-hardware-design`](../skills/gait-robot-pcb-hardware-design/SKILL.md), Skill #17 [`gait-robot-opensource-cad-cae-web3d`](../skills/gait-robot-interactive-simulator/SKILL.md).
 
 ---
 

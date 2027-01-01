@@ -1,6 +1,6 @@
 # 22. 사용자별 개인화 · HiLO (Human-in-the-Loop Optimization) · Locked-Weight RMA & 다회차 재활 감량 (`v1.47.0`)
 
-> **요약:** 본 문서는 보행로봇이 **건강한 일반 보행자**와 **6대 보행장애 환자** 모두에게 개인별 최적 보조를 제공할 수 있도록 구축한 **28번째 스킬 [`gait-robot-user-personalization-hilo`](../skills/gait-robot-user-personalization-hilo/SKILL.md)** 의 개념, 수학적 모델, 안전·규제 설계(`FDA AI/ML PCCP`, `IEC 62304`, `IEC 80601-2-78`)를 정리한 문서입니다.
+> **요약:** 본 문서는 보행로봇이 **건강한 일반 보행자**와 **6대 보행장애 환자** 모두에게 개인별 최적 보조를 제공할 수 있도록 구축한 **28번째 스킬 [`gait-robot-user-personalization-hilo`](../skills/gait-robotics-algorithms/SKILL.md)** 의 개념, 수학적 모델, 안전·규제 설계(`FDA AI/ML PCCP`, `IEC 62304`, `IEC 80601-2-78`)를 정리한 문서입니다.
 
 ---
 

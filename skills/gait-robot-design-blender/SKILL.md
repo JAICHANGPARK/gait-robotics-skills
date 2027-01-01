@@ -9,7 +9,7 @@ description: >-
   sizing joint actuators/batteries, generating Blender 3D models or renders,
   or exporting physically valid inertial robot descriptions for simulation and
   control co-design with gait-robotics-algorithms.
-  KO: 하드웨어 설계, 기구 설계, 길이조절, 블렌더 3D, 조립 영상, STEP/GLB/3MF.
+  KO: 하드웨어 설계, 기구 설계, 길이조절, 블렌더 3D, 조립 영상, STEP/GLB/3MF, 베어링, 크로스롤러(CRB), THK RB/RU, 모터 제작, 코일, 브레이크, 감속기, COTS 호환.
 ---
 
 # Gait Robot Design & Blender CAD
@@ -141,3 +141,22 @@ All scripts work with **Python 3 standard library only** (`blender_exoskeleton_g
 
 - For control algorithms, perception/phase estimation, LIPM-MPC, AAN impedance, and IEC 80601-2-78 software safety envelopes, pair with [gait-robotics-algorithms](../gait-robotics-algorithms/SKILL.md).
 - For the full 6-stage handoff across **Blender**, **CAD and Simulation**, **Robotics Hardware Design**, **Robotics Simulation (MuJoCo)**, **Robotics Planning & Control**, and **Robotics Overview**, read [PLUGIN-ECOSYSTEM-CODESIGN.md](../../docs/PLUGIN-ECOSYSTEM-CODESIGN.md).
+
+---
+
+## Merged Modules & Scripts (`v1.51.0` Consolidation)
+
+
+### Bearings & Drivetrain Design Rules (Verbatim Reference)
+- Use **THK `RB`/`RU` crossed-roller rings** on cantilevered single-bearing exoskeleton joints instead of an unsupported thin-section deep-groove ball bearing.
+- Enforce ISO 76 static safety factor $S_0 = C_0/P_0 \ge 2.5$ against accidental stumbles or hard heel strikes.
+
+
+### Consolidated from `gait-robot-bearings-motors-and-drivetrain`
+
+| Script / Test | Command |
+| :--- | :--- |
+| [scripts/bearing_motor_cots_and_assembly_designer.py](./scripts/bearing_motor_cots_and_assembly_designer.py) | `uv run python scripts/bearing_motor_cots_and_assembly_designer.py` |
+| [scripts/test_bearing_motor_cots.py](./scripts/test_bearing_motor_cots.py) | `uv run python -m unittest -v scripts/test_bearing_motor_cots.py` |
+
+References: [01-bearing-selection-crossed-roller-and-iso281.md](./references/01-bearing-selection-crossed-roller-and-iso281.md) · [02-custom-motor-fabrication-and-assembly-blueprint.md](./references/02-custom-motor-fabrication-and-assembly-blueprint.md) · [03-cots-motors-drivers-and-compatibility-matrix.md](./references/03-cots-motors-drivers-and-compatibility-matrix.md)

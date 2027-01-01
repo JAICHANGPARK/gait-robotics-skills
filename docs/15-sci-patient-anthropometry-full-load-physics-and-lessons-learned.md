@@ -2,7 +2,7 @@
 
 본 문서는 **완전마비(AIS A/B) vs 불완전마비(AIS C/D) SCI 환자의 실제 체중·BMI·체성분 동료심사 문헌 리서치**, **상용/FDA 외골격 허용 한계 비교**, 그리고 `Rev 1.0 → Rev 6.4` 실제 MuJoCo `500 Hz` 물리 시뮬레이션·OpenCASCADE B-Rep CAD·KiCad PCB·eBOM 검증 과정에서 **직접 적발하고 수정한 12대 핵심 공학 교훈**을 정리한 영구 지식 문서입니다.
 
-- **연계 스킬:** [`gait-robotics-algorithms`](../skills/gait-robotics-algorithms/SKILL.md) · [`gait-robot-design-blender`](../skills/gait-robot-design-blender/SKILL.md) · [`gait-robot-electrical-system-harness`](../skills/gait-robot-electrical-system-harness/SKILL.md) · [`gait-robot-interactive-simulator`](../skills/gait-robot-interactive-simulator/SKILL.md) · [`gait-robot-bearings-motors-and-drivetrain`](../skills/gait-robot-bearings-motors-and-drivetrain/SKILL.md) · [`gait-robot-assembly-guide`](../skills/gait-robot-assembly-guide/SKILL.md)
+- **연계 스킬:** [`gait-robotics-algorithms`](../skills/gait-robotics-algorithms/SKILL.md) · [`gait-robot-design-blender`](../skills/gait-robot-design-blender/SKILL.md) · [`gait-robot-electrical-system-harness`](../skills/gait-robot-electrical-system-harness/SKILL.md) · [`gait-robot-interactive-simulator`](../skills/gait-robot-interactive-simulator/SKILL.md) · [`gait-robot-bearings-motors-and-drivetrain`](../skills/gait-robot-design-blender/SKILL.md) · [`gait-robot-assembly-guide`](../skills/gait-robot-assembly-guide/SKILL.md)
 - **실측 감사 보고서:** [`PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md`](./PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) (Rev 6.1–6.4)
 
 ---

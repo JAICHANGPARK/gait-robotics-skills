@@ -164,7 +164,7 @@ def sim_dob_eso_ctc(duration_s: float = 4.0, dt: float = 0.002) -> Dict[str, Any
     return {
         "id": "dob_eso_ctc",
         "title": "2. DOB / ESO + Computed Torque (+35 Nm Pulse)",
-        "skill": "gait-robot-active-control-software",
+        "skill": "gait-robotics-algorithms",
         "passed": passed,
         "kpis": {
             "pd_peak_err_deg": round(max_pd_err, 2),
@@ -266,7 +266,7 @@ def sim_hzd_bezier_aan() -> Dict[str, Any]:
     return {
         "id": "hzd_bezier_aan",
         "title": "4. HZD Bezier Phase + AAN Impedance Fade",
-        "skill": "gait-robot-active-control-software",
+        "skill": "gait-robotics-algorithms",
         "passed": passed,
         "kpis": {
             "assist_at_0pct_nm": aan_tau[0],
@@ -378,7 +378,7 @@ def sim_hilo_gpbo_rma() -> Dict[str, Any]:
     return {
         "id": "hilo_gpbo_rma",
         "title": "6. HiLO Personalization (GP-BO / CMA-ES) + RMA",
-        "skill": "gait-robot-user-personalization-hilo",
+        "skill": "gait-robotics-algorithms",
         "passed": passed,
         "kpis": {
             "baseline_cost_idx": baseline_cost,
@@ -497,7 +497,7 @@ def sim_llm_guardrail_fsm() -> Dict[str, Any]:
     return {
         "id": "llm_guardrail_fsm",
         "title": "8. Layer-2 LLM Guardrail & Fail-Independent FSM",
-        "skill": "gait-robot-ai-llm-integration",
+        "skill": "gait-robot-rl-sim2real",
         "passed": passed,
         "kpis": {
             "valid_cmds_passed": 1,

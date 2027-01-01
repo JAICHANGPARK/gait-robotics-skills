@@ -60,4 +60,4 @@ uv run python skills/gait-robot-validation-regulatory/scripts/vv_fmea_checker.py
 - [`skills/gait-robot-medical-certification/references/05-iso5363-iso13482-biomechanical-and-functional-safety.md`](../skills/gait-robot-medical-certification/references/05-iso5363-iso13482-biomechanical-and-functional-safety.md)
 - [`skills/gait-robot-medical-certification/references/02-iec80601-2-78-and-hardware-safety-standards.md`](../skills/gait-robot-medical-certification/references/02-iec80601-2-78-and-hardware-safety-standards.md)
 - [`skills/gait-robot-medical-certification/SKILL.md`](../skills/gait-robot-medical-certification/SKILL.md)
-- [`skills/gait-robot-validation-regulatory/SKILL.md`](../skills/gait-robot-validation-regulatory/SKILL.md)
+- [`skills/gait-robot-validation-regulatory/SKILL.md`](../skills/gait-robot-medical-certification/SKILL.md)

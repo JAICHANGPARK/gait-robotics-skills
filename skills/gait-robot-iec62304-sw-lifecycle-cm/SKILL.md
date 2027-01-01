@@ -19,7 +19,7 @@ description: >-
 
 # Gait Robot IEC 62304 Software Lifecycle & Configuration Management
 
-Automated medical device **Software Configuration Management (SCM)** and **Software Lifecycle Dossier** authoring and compliance auditing, completing the 26-skill full-stack suite in **Group E** alongside [gait-robot-validation-regulatory](../gait-robot-validation-regulatory/SKILL.md), [gait-robot-medical-certification](../gait-robot-medical-certification/SKILL.md), [gait-robot-interactive-simulator](../gait-robot-interactive-simulator/SKILL.md), and [gait-robot-3d-engineering-builds](../gait-robot-3d-engineering-builds/SKILL.md).
+Automated medical device **Software Configuration Management (SCM)** and **Software Lifecycle Dossier** authoring and compliance auditing, completing the 26-skill full-stack suite in **Group E** alongside [gait-robot-validation-regulatory](../gait-robot-medical-certification/SKILL.md), [gait-robot-medical-certification](../gait-robot-medical-certification/SKILL.md), [gait-robot-interactive-simulator](../gait-robot-interactive-simulator/SKILL.md), and [gait-robot-3d-engineering-builds](../gait-robot-interactive-simulator/SKILL.md).
 
 ## 1. When to Use This Skill vs. Skills #9 and #14
 

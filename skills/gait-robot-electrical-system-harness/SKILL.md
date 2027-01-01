@@ -13,7 +13,7 @@ description: >-
   export of wire cut-lists, pinouts, Mermaid single-line diagrams, and JSON specs.
   Use when designing robot wiring harnesses, battery packs, power distribution,
   connectors, E-Stop/safety chains, or electronics enclosures.
-  KO: 전장부, 배선 하네스, 케이블, 그로밋, 배터리 팩, BMS, E-Stop.
+  KO: 전장부, 배선 하네스, 케이블, 그로밋, 배터리 팩, BMS, E-Stop, 통신 버스, 신호무결성, CAN-FD, EtherCAT, RS-485, 차동 임피던스, 종단저항.
 ---
 
 # Gait Robot Electrical System & Harness Engineering (전장부 설계)
@@ -94,3 +94,17 @@ All scripts use **Python 3 standard library only**.
 - [ ] **Full-Load `135.30 kg` Quadratic Bus-Sag & Regen OVP Audit:** Verify peak gait bus voltage stays `V_bus_min ≥ 42 V` (`44.50–48.01 V` on `15S4P LiFePO4` with `clinical_24_1` drive vs `37.5 V` brownout on undersized `9.75:1` baseline) and regen/Faraday-snubber peak remains `< 65 V < 85 V`. See [docs/15](../../docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md).
 - [ ] **Real 3D PCB Bay-Depth & Co-Planar Dual-Board Packing:** Verify internal bay depth after subtracting wall thickness and standoff height (`50 mm` outer → `42 mm` inner → `32 mm` clearance above `10 mm` standoffs). Do NOT stack dual boards front-to-back when combined real heights exceed clearance (`Hub 17.3 + BMS 20.5 = 37.8 mm > 32 mm`); arrange co-planarly along `Z`/`Y`, leave **`>= 3.5 mm` edge margin** for overhanging `JST-XH`/`XT90PW-M` headers (`+3.0 mm` measured on `BMS 4L`), and validate against real KiCad `.step` exports with `step_hardware_fit_validator.py`.
 - [ ] **Regulatory & Prototyping Disclaimer:** Generated specs, cut-lists, pinouts, and diagrams are for **education, research, simulation, and prototyping**—not certified medical hardware—and require accredited **IEC 60601-1 / 60601-1-2 / 80601-2-78 / IEC 62133-2** (or **ISO 13482**) testing before human trials.
+
+---
+
+## Merged Modules & Scripts (`v1.51.0` Consolidation)
+
+
+### Consolidated from `gait-robot-comm-bus-signal-integrity`
+
+| Script / Test | Command |
+| :--- | :--- |
+| [scripts/comm_bus_si_analyzer.py](./scripts/comm_bus_si_analyzer.py) | `uv run python scripts/comm_bus_si_analyzer.py` |
+| [scripts/test_comm_bus_si_analyzer.py](./scripts/test_comm_bus_si_analyzer.py) | `uv run python -m unittest -v scripts/test_comm_bus_si_analyzer.py` |
+
+References: [01-comm-bus-physics-and-oscilloscope-si.md](./references/01-comm-bus-physics-and-oscilloscope-si.md)

@@ -866,7 +866,7 @@ def generate_bundle(
 
     codegen_mod = _load_sibling_module(
         "active_controller_codegen",
-        SKILLS_ROOT / "gait-robot-active-control-software/scripts/active_controller_codegen.py",
+        SKILLS_ROOT / "gait-robotics-algorithms/scripts/active_controller_codegen.py",
     )
     sizing_mod = _load_sibling_module(
         "actuator_sizing",

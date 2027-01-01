@@ -12,12 +12,12 @@ description: >-
   required to pass certification. Use whenever the user asks about 의료기기 인증,
   MFDS/FDA/CE MDR approval, IEC 80601-2-78, ISO 10993, IEC 62304, ISO 13485,
   or what parts of a designed gait robot must be improved for certification.
-  KO: 의료기기 인증, 식약처 MFDS, FDA 510(k), EU MDR, ISO 13482.
+  KO: 의료기기 인증, 식약처 MFDS, FDA 510(k), EU MDR, ISO 13482, V&V, FMEA, HIL 벤치 테스트, ISO 5363, 임상 결과 분석, MCID, ISO 14971.
 ---
 
 # Gait Robot Medical Device Certification & Design Gap Audit
 
-Pre-market regulatory strategy, global standards compliance, and **automated Prototype-to-Medical-Device Design Gap Auditing** completing the 28-skill full-stack suite alongside [gait-robotics-algorithms](../gait-robotics-algorithms/SKILL.md), [gait-robot-active-control-software](../gait-robot-active-control-software/SKILL.md), [gait-robot-ros2-integration](../gait-robot-ros2-integration/SKILL.md), [gait-robot-design-blender](../gait-robot-design-blender/SKILL.md), [gait-robot-electronics-firmware](../gait-robot-electronics-firmware/SKILL.md), [gait-robot-pcb-hardware-design](../gait-robot-pcb-hardware-design/SKILL.md), [gait-robot-electrical-system-harness](../gait-robot-electrical-system-harness/SKILL.md), [gait-robot-lightweight-daily-wearable](../gait-robot-lightweight-daily-wearable/SKILL.md), [gait-robot-validation-regulatory](../gait-robot-validation-regulatory/SKILL.md), [gait-robot-interactive-simulator](../gait-robot-interactive-simulator/SKILL.md), [gait-robot-ai-llm-integration](../gait-robot-ai-llm-integration/SKILL.md), [gait-robot-vision-perception](../gait-robot-vision-perception/SKILL.md), [gait-robot-rl-sim2real](../gait-robot-rl-sim2real/SKILL.md), [gait-robot-materials-and-components](../gait-robot-materials-and-components/SKILL.md), and [gait-robot-iec62304-sw-lifecycle-cm](../gait-robot-iec62304-sw-lifecycle-cm/SKILL.md).
+Pre-market regulatory strategy, global standards compliance, and **automated Prototype-to-Medical-Device Design Gap Auditing** completing the 28-skill full-stack suite alongside [gait-robotics-algorithms](../gait-robotics-algorithms/SKILL.md), [gait-robot-active-control-software](../gait-robotics-algorithms/SKILL.md), [gait-robot-ros2-integration](../gait-robot-ros2-integration/SKILL.md), [gait-robot-design-blender](../gait-robot-design-blender/SKILL.md), [gait-robot-electronics-firmware](../gait-robot-electronics-firmware/SKILL.md), [gait-robot-pcb-hardware-design](../gait-robot-pcb-hardware-design/SKILL.md), [gait-robot-electrical-system-harness](../gait-robot-electrical-system-harness/SKILL.md), [gait-robot-lightweight-daily-wearable](../gait-robot-lightweight-daily-wearable/SKILL.md), [gait-robot-validation-regulatory](./SKILL.md), [gait-robot-interactive-simulator](../gait-robot-interactive-simulator/SKILL.md), [gait-robot-ai-llm-integration](../gait-robot-rl-sim2real/SKILL.md), [gait-robot-vision-perception](../gait-robot-vision-perception/SKILL.md), [gait-robot-rl-sim2real](../gait-robot-rl-sim2real/SKILL.md), [gait-robot-materials-and-components](../gait-robot-materials-and-components/SKILL.md), and [gait-robot-iec62304-sw-lifecycle-cm](../gait-robot-iec62304-sw-lifecycle-cm/SKILL.md).
 
 ## 1. When to Use This Skill vs. Skill #9
 
@@ -84,3 +84,18 @@ All scripts use **Python 3 standard library only**.
 ## 6. Mandatory Engineering & Regulatory Disclaimer
 
 This skill and its automated scripts are strictly for **engineering preparation, design gap analysis, education, and research prototyping**. They do **not** constitute legal/regulatory advice, do **not** certify any device, and do **not** replace licensed Regulatory Affairs (RA) specialists, accredited testing laboratories (e.g., KTC/KTL/KTR, UL, TÜV, SGS), IRB/ethics committees, or formal review by **MFDS**, **US FDA**, or **EU Notified Bodies**.
+
+---
+
+## Merged Modules & Scripts (`v1.51.0` Consolidation)
+
+
+### Consolidated from `gait-robot-validation-regulatory`
+
+| Script / Test | Command |
+| :--- | :--- |
+| [scripts/clinical_outcome_analyzer.py](./scripts/clinical_outcome_analyzer.py) | `uv run python scripts/clinical_outcome_analyzer.py` |
+| [scripts/test_validation_regulatory.py](./scripts/test_validation_regulatory.py) | `uv run python -m unittest -v scripts/test_validation_regulatory.py` |
+| [scripts/vv_fmea_checker.py](./scripts/vv_fmea_checker.py) | `uv run python scripts/vv_fmea_checker.py` |
+
+References: [01-hil-bench-and-fault-injection.md](./references/01-hil-bench-and-fault-injection.md) · [02-regulatory-tracks-fmea-and-iec62304.md](./references/02-regulatory-tracks-fmea-and-iec62304.md) · [03-clinical-trial-protocol-and-outcomes.md](./references/03-clinical-trial-protocol-and-outcomes.md)

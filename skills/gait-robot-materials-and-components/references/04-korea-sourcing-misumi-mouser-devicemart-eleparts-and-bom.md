@@ -87,7 +87,7 @@ python3 skills/gait-robot-materials-and-components/scripts/parts_search_and_bom_
 ## 6. Related Skills
 
 - [03-datasheet-verification-and-sourcing-hubs.md](./03-datasheet-verification-and-sourcing-hubs.md) — General datasheet derating checklist and second-sourcing strategy.
-- [gait-robot-bearings-motors-and-drivetrain](../../gait-robot-bearings-motors-and-drivetrain/SKILL.md) — THK `RB`/`RU` crossed-roller sizing and COTS motor-driver compatibility matrix.
+- [gait-robot-bearings-motors-and-drivetrain](../../gait-robot-design-blender/SKILL.md) — THK `RB`/`RU` crossed-roller sizing and COTS motor-driver compatibility matrix.
 - [gait-robot-pcb-hardware-design](../../gait-robot-pcb-hardware-design/SKILL.md) — 17-PCB `8L/6L/4L/2L` generation, thermal simulation, and `2×MOPP` AC/DC power trees.
 - [gait-robot-medical-certification](../../gait-robot-medical-certification/SKILL.md) — `ISO 13485` purchasing controls (`Clause 7.4`), `MFDS`/`FDA`/`EU MDR` traceability.
 

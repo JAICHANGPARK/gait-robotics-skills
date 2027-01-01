@@ -14,7 +14,7 @@ description: >-
 
 # Gait Robot Extreme Stress & Thermal/Heatsink Design Testing
 
-End-to-end electro-thermal stress verification runbook complementing [gait-robot-pcb-hardware-design](../gait-robot-pcb-hardware-design/SKILL.md) and [gait-robot-emc-kc-certification](../gait-robot-emc-kc-certification/SKILL.md).
+End-to-end electro-thermal stress verification runbook complementing [gait-robot-pcb-hardware-design](../gait-robot-pcb-hardware-design/SKILL.md) and [gait-robot-emc-kc-certification](../gait-robot-wireless-ble-mobile-control/SKILL.md).
 
 ## 1. Extreme Stress Test Matrix (6 Scenarios)
 

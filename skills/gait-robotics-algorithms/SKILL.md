@@ -9,7 +9,7 @@ description: >-
   FOG), IMU/sEMG continuous gait phase estimators, LIPM/ZMP/ICP/MPC balance
   planners, impedance/admittance Assist-as-Needed (AAN) controllers, or
   OpenSim/MuJoCo/Isaac Lab RL and Human-in-the-Loop optimization pipelines.
-  KO: 보행 알고리즘, 제어기, FSM, 7-IMU 공간계, 이동거리/케이던스, 발 끌림.
+  KO: 보행 알고리즘, 제어기, FSM, 7-IMU 공간계, 이동거리/케이던스, 발 끌림, 능동제어, 역동역학, SE(3), DOB/ADRC, HZD, C++20/C99 제어기, 개인화, 사용자 맞춤, 환자별 파라미터 최적화, HiLO, BO/CMA-ES.
 ---
 
 # Gait Robotics Algorithms
@@ -156,3 +156,31 @@ Before finalizing any generated gait-robotics controller or algorithm, verify:
 
 - For hardware/motor sizing, Blender 3D CAD, and URDF/MJCF generation that feeds directly into this skill, use [gait-robot-design-blender](../gait-robot-design-blender/SKILL.md).
 - For integrating with Antigravity's official **Blender**, **CAD and Simulation**, **Robotics Hardware Design**, **Robotics Simulation (MuJoCo)**, **Robotics Planning & Control**, and **Robotics Overview** plugins, read [PLUGIN-ECOSYSTEM-CODESIGN.md](../../docs/PLUGIN-ECOSYSTEM-CODESIGN.md).
+
+---
+
+## Merged Modules & Scripts (`v1.51.0` Consolidation)
+
+
+### Consolidated from `gait-robot-active-control-software`
+
+| Script / Test | Command |
+| :--- | :--- |
+| [scripts/active_controller_codegen.py](./scripts/active_controller_codegen.py) | `uv run python scripts/active_controller_codegen.py` |
+| [scripts/active_leg_dynamics_ctc.py](./scripts/active_leg_dynamics_ctc.py) | `uv run python scripts/active_leg_dynamics_ctc.py` |
+| [scripts/dob_and_eso_observer.py](./scripts/dob_and_eso_observer.py) | `uv run python scripts/dob_and_eso_observer.py` |
+| [scripts/hybrid_leg_3dof_and_se3_dynamics.py](./scripts/hybrid_leg_3dof_and_se3_dynamics.py) | `uv run python scripts/hybrid_leg_3dof_and_se3_dynamics.py` |
+| [scripts/hzd_bezier_phase_scheduler.py](./scripts/hzd_bezier_phase_scheduler.py) | `uv run python scripts/hzd_bezier_phase_scheduler.py` |
+| [scripts/test_active_control.py](./scripts/test_active_control.py) | `uv run python -m unittest -v scripts/test_active_control.py` |
+| [scripts/test_hybrid_leg_3dof_and_se3_dynamics.py](./scripts/test_hybrid_leg_3dof_and_se3_dynamics.py) | `uv run python -m unittest -v scripts/test_hybrid_leg_3dof_and_se3_dynamics.py` |
+
+References: [01-lagrangian-dynamics-ctc-and-transparency.md](./references/01-lagrangian-dynamics-ctc-and-transparency.md) · [02-disturbance-observer-and-adrc-eso.md](./references/02-disturbance-observer-and-adrc-eso.md) · [03-hzd-virtual-constraints-and-phase-scheduling.md](./references/03-hzd-virtual-constraints-and-phase-scheduling.md) · [04-qp-wbc-cbf-and-rt-codegen.md](./references/04-qp-wbc-cbf-and-rt-codegen.md)
+
+### Consolidated from `gait-robot-user-personalization-hilo`
+
+| Script / Test | Command |
+| :--- | :--- |
+| [scripts/hilo_personalization_engine.py](./scripts/hilo_personalization_engine.py) | `uv run python scripts/hilo_personalization_engine.py` |
+| [scripts/test_hilo_personalization.py](./scripts/test_hilo_personalization.py) | `uv run python -m unittest -v scripts/test_hilo_personalization.py` |
+
+References: [01-hilo-bo-cmaes-and-rma-personalization.md](./references/01-hilo-bo-cmaes-and-rma-personalization.md)

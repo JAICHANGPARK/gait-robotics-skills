@@ -16,7 +16,7 @@ description: >-
 
 # Gait Robot Vision & Camera Perception (Onboard RGB-D / Stereo / ToF)
 
-Engineering runbook for adding **onboard cameras and metric depth perception** to lower-limb rehabilitation robots and daily-life walking wearables alongside [gait-robotics-algorithms](../gait-robotics-algorithms/SKILL.md), [gait-robot-design-blender](../gait-robot-design-blender/SKILL.md), [gait-robot-ros2-integration](../gait-robot-ros2-integration/SKILL.md), [gait-robot-ai-llm-integration](../gait-robot-ai-llm-integration/SKILL.md), and [gait-robot-validation-regulatory](../gait-robot-validation-regulatory/SKILL.md).
+Engineering runbook for adding **onboard cameras and metric depth perception** to lower-limb rehabilitation robots and daily-life walking wearables alongside [gait-robotics-algorithms](../gait-robotics-algorithms/SKILL.md), [gait-robot-design-blender](../gait-robot-design-blender/SKILL.md), [gait-robot-ros2-integration](../gait-robot-ros2-integration/SKILL.md), [gait-robot-ai-llm-integration](../gait-robot-rl-sim2real/SKILL.md), and [gait-robot-validation-regulatory](../gait-robot-medical-certification/SKILL.md).
 
 > **Hard Safety & Privacy Invariant:** Cameras and vision perception live strictly in **Layer 1 (`15–30 Hz`)** and **NEVER** output raw motor torques (`Nm`) or sit inside the `1 kHz` real-time loop. Every vision-suggested terrain transition passes through hysteresis (`≥ 3` consistent frames), confidence gating (`≥ 0.80`), IMU/FSR cross-checking, and `complete_sci` stair confirmation. On glare, occlusion, or stale frames (`> 200 ms`), the supervisor falls back seamlessly to **Layer 0 IMU + foot FSR nominal gait**. Mount cameras pitched downward (`-30°` to `-45°`) so bystander faces remain out of frame (**privacy-by-design**).
 

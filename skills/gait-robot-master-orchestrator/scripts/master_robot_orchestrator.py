@@ -642,7 +642,7 @@ def run_full_orchestration(
             "C",
             "comm_bus_si",
             [
-                py, str(repo_root / "skills/gait-robot-comm-bus-signal-integrity/scripts/comm_bus_si_analyzer.py"),
+                py, str(repo_root / "skills/gait-robot-electrical-system-harness/scripts/comm_bus_si_analyzer.py"),
                 "--protocol", ssot["bus_protocol"],
                 "--length-m", str(ssot["bus_length_m"]),
                 "--bitrate-bps", str(ssot["bus_bitrate_bps"]),
@@ -672,7 +672,7 @@ def run_full_orchestration(
             "D",
             "ble_gatt_spec",
             [
-                py, str(repo_root / "skills/gait-robot-esp32-nrf-firmware/scripts/wearable_ble_spec_generator.py"),
+                py, str(repo_root / "skills/gait-robot-wireless-ble-mobile-control/scripts/wearable_ble_spec_generator.py"),
                 "--profile", ssot["ble_profile"], "--out-dir", str(st / "D_ble_gatt_spec"),
             ],
             st / "D_ble_gatt_spec" / "stage.log",
@@ -681,7 +681,7 @@ def run_full_orchestration(
             "D",
             "emc_kc_audit",
             [
-                py, str(repo_root / "skills/gait-robot-emc-kc-certification/scripts/emc_kc_and_grounding_analyzer.py"),
+                py, str(repo_root / "skills/gait-robot-wireless-ble-mobile-control/scripts/emc_kc_and_grounding_analyzer.py"),
                 "--demo",
             ],
             st / "D_emc_kc_audit" / "emc_report.log",
@@ -729,7 +729,7 @@ def run_full_orchestration(
             "A",
             "active_control_codegen",
             [
-                py, str(repo_root / "skills/gait-robot-active-control-software/scripts/active_controller_codegen.py"),
+                py, str(repo_root / "skills/gait-robotics-algorithms/scripts/active_controller_codegen.py"),
                 "--preset", "complete_sci_knee", "--lang", "c99",
                 "--out-dir", str(st / "A_active_control"),
             ],
@@ -757,7 +757,7 @@ def run_full_orchestration(
             "A",
             "hilo_personalization",
             [
-                py, str(repo_root / "skills/gait-robot-user-personalization-hilo/scripts/hilo_personalization_engine.py"),
+                py, str(repo_root / "skills/gait-robotics-algorithms/scripts/hilo_personalization_engine.py"),
                 "--demo", "--trials", "6",
             ],
             st / "A_hilo_personalization" / "stage.log",
@@ -775,7 +775,7 @@ def run_full_orchestration(
             "E",
             "ai_llm_guardrail",
             [
-                py, str(repo_root / "skills/gait-robot-ai-llm-integration/scripts/llm_safety_guardrail.py"),
+                py, str(repo_root / "skills/gait-robot-rl-sim2real/scripts/llm_safety_guardrail.py"),
                 "--demo",
             ],
             st / "E_ai_llm_guardrail" / "stage.log",
@@ -784,7 +784,7 @@ def run_full_orchestration(
             "B",
             "bearings_drivetrain",
             [
-                py, str(repo_root / "skills/gait-robot-bearings-motors-and-drivetrain/scripts/bearing_motor_cots_and_assembly_designer.py"),
+                py, str(repo_root / "skills/gait-robot-design-blender/scripts/bearing_motor_cots_and_assembly_designer.py"),
                 "--demo",
             ],
             st / "B_bearings_drivetrain" / "stage.log",
@@ -802,7 +802,7 @@ def run_full_orchestration(
             "B",
             "opensource_cad_cae",
             [
-                py, str(repo_root / "skills/gait-robot-opensource-cad-cae-web3d/scripts/opensource_cad_cae_web3d_builder.py"),
+                py, str(repo_root / "skills/gait-robot-interactive-simulator/scripts/opensource_cad_cae_web3d_builder.py"),
                 "--demo",
             ],
             st / "B_opensource_cad_cae" / "stage.log",
@@ -811,7 +811,7 @@ def run_full_orchestration(
             "E",
             "cutaway_3d_builds",
             [
-                py, str(repo_root / "skills/gait-robot-3d-engineering-builds/scripts/subsystem_cutaway_explainer.py"),
+                py, str(repo_root / "skills/gait-robot-interactive-simulator/scripts/subsystem_cutaway_explainer.py"),
                 "--subsystem", "qdd_actuator", "--validate-only",
             ],
             st / "E_cutaway_3d_builds" / "stage.log",
@@ -839,7 +839,7 @@ def run_full_orchestration(
             "E",
             "vv_fmea_check",
             [
-                py, str(repo_root / "skills/gait-robot-validation-regulatory/scripts/vv_fmea_checker.py"),
+                py, str(repo_root / "skills/gait-robot-medical-certification/scripts/vv_fmea_checker.py"),
                 "--demo", "--out", str(st / "E_vv_fmea_check" / "vv_fmea.json"),
             ],
             st / "E_vv_fmea_check" / "stage.log",

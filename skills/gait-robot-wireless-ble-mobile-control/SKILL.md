@@ -13,12 +13,12 @@ description: >-
   C99 safety bridge headers. Use when adding BLE/Wi-Fi wireless connectivity,
   selecting nRF vs ESP32 chips, laying out 2.4 GHz RF PCBs, or building safe
   smartphone control for gait robots.
-  KO: BLE, Wi-Fi, 무선 RF, 안테나, 모바일 앱, 전파 시뮬레이션.
+  KO: BLE, Wi-Fi, 무선 RF, 안테나, 모바일 앱, 전파 시뮬레이션, ESP32, nRF54/53/52, BLE GATT, Zephyr, ESP-IDF, 전파인증, KC, FCC, CE RED, TELEC, SRRC, EMC, EMI, ESD, 접지, SAR.
 ---
 
 # Gait Robot Wireless BLE/Wi-Fi Hardware & Mobile App Control
 
-Hardware, RF layout, and cybersecurity/safety bridge runbook within the **25-skill full-stack suite** alongside [gait-robot-pcb-hardware-design](../gait-robot-pcb-hardware-design/SKILL.md), [gait-robot-electronics-firmware](../gait-robot-electronics-firmware/SKILL.md), [gait-robot-lightweight-daily-wearable](../gait-robot-lightweight-daily-wearable/SKILL.md), [gait-robot-emc-kc-certification](../gait-robot-emc-kc-certification/SKILL.md), and [gait-robot-medical-certification](../gait-robot-medical-certification/SKILL.md).
+Hardware, RF layout, and cybersecurity/safety bridge runbook within the **25-skill full-stack suite** alongside [gait-robot-pcb-hardware-design](../gait-robot-pcb-hardware-design/SKILL.md), [gait-robot-electronics-firmware](../gait-robot-electronics-firmware/SKILL.md), [gait-robot-lightweight-daily-wearable](../gait-robot-lightweight-daily-wearable/SKILL.md), [gait-robot-emc-kc-certification](./SKILL.md), and [gait-robot-medical-certification](../gait-robot-medical-certification/SKILL.md).
 
 > **Core Safety Principle (Layer Isolation):** The wireless SoC (`nRF` / `ESP32`) and smartphone app operate strictly at **Layer 2 (UX / Telemetry / Bounded Commands)**. The real-time `STM32G474` / `C2000` MCU and hardware E-Stop/STO loop **never depend on BLE/Wi-Fi uptime** to keep a patient balanced or safe.
 
@@ -58,7 +58,7 @@ Hardware, RF layout, and cybersecurity/safety bridge runbook within the **25-ski
 - [references/02-rf-pcb-layout-matching-and-coexistence.md](./references/02-rf-pcb-layout-matching-and-coexistence.md) — `2.44 GHz` EM physics, `50 Ω` CPWG, `π`-match, keepout rules, aluminum/CFRP enclosure shielding, Friis link budget, and BLDC EMI coexistence.
 - [references/03-ble-gatt-mobile-app-protocol-and-safety-bridge.md](./references/03-ble-gatt-mobile-app-protocol-and-safety-bridge.md) — Layer-2 isolation, BLE GATT UUIDs, CRC-16 bridge protocol, standing-only interlock, SCI disconnect hold, security/OTA, and mobile app UX.
 - [references/04-rf-certification-circuit-and-opensource-em-sim.md](./references/04-rf-certification-circuit-and-opensource-em-sim.md) — `B7_RF_CERT_TEST` (`FL_RF`, `J_SWF`, `J_DTM`, `SH_RF`, `±10 ppm` XTAL, `RP-SMA`), wearable SAR/MPE checks, and open-source EM simulation decks (`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`/`Ngspice RF`).
-- Canonical BLE GATT UUID Registry & multi-platform codegen (`C99` / `Dart` / `Swift` / `Kotlin`): [docs/09-wearable-gait-robot-ble-gatt-specification.md](../../docs/09-wearable-gait-robot-ble-gatt-specification.md) & [gait-robot-esp32-nrf-firmware](../gait-robot-esp32-nrf-firmware/SKILL.md).
+- Canonical BLE GATT UUID Registry & multi-platform codegen (`C99` / `Dart` / `Swift` / `Kotlin`): [docs/09-wearable-gait-robot-ble-gatt-specification.md](../../docs/09-wearable-gait-robot-ble-gatt-specification.md) & [gait-robot-esp32-nrf-firmware](./SKILL.md).
 
 ## 4. Executable Scripts
 
@@ -79,3 +79,28 @@ All scripts use **Python 3 standard library only**.
 - [ ] **All-Layer Antenna Keepout & `λ_g/20` Via Fence:** Zero copper under antenna on every layer; `≤ 3.0 mm` stitching via pitch around RF ground edge.
 - [ ] **Hardened Link & Fail-Safe:** LE Secure Connections + signed A/B OTA (standing-only interlock); SCI enters safe holding stance (never collapses) on BLE disconnect.
 - [ ] **Regulatory Disclaimer:** Generated RF schematics, BOMs, GATT profiles, and C99 headers are for **education, research, simulation, and prototyping**—not certified radio or medical hardware—and require formal **FCC / CE RED / KC / TELEC** and **IEC 60601-1-2 / 80601-2-78** testing before human use.
+
+---
+
+## Merged Modules & Scripts (`v1.51.0` Consolidation)
+
+
+### Consolidated from `gait-robot-esp32-nrf-firmware`
+
+| Script / Test | Command |
+| :--- | :--- |
+| [scripts/esp32_nrf_firmware_generator.py](./scripts/esp32_nrf_firmware_generator.py) | `uv run python scripts/esp32_nrf_firmware_generator.py` |
+| [scripts/test_esp32_nrf_firmware.py](./scripts/test_esp32_nrf_firmware.py) | `uv run python -m unittest -v scripts/test_esp32_nrf_firmware.py` |
+| [scripts/test_wearable_ble_spec.py](./scripts/test_wearable_ble_spec.py) | `uv run python -m unittest -v scripts/test_wearable_ble_spec.py` |
+| [scripts/wearable_ble_spec_generator.py](./scripts/wearable_ble_spec_generator.py) | `uv run python scripts/wearable_ble_spec_generator.py` |
+
+References: [01-nrf-connect-sdk-zephyr-architecture.md](./references/01-nrf-connect-sdk-zephyr-architecture.md) · [02-esp-idf-freertos-nimble-architecture.md](./references/02-esp-idf-freertos-nimble-architecture.md) · [03-ble-gatt-binary-codec-ota-and-mobile-sdk.md](./references/03-ble-gatt-binary-codec-ota-and-mobile-sdk.md)
+
+### Consolidated from `gait-robot-emc-kc-certification`
+
+| Script / Test | Command |
+| :--- | :--- |
+| [scripts/emc_kc_and_grounding_analyzer.py](./scripts/emc_kc_and_grounding_analyzer.py) | `uv run python scripts/emc_kc_and_grounding_analyzer.py` |
+| [scripts/test_emc_kc_and_grounding_analyzer.py](./scripts/test_emc_kc_and_grounding_analyzer.py) | `uv run python -m unittest -v scripts/test_emc_kc_and_grounding_analyzer.py` |
+
+References: [01-global-emc-kc-fcc-ce-grounding-guide.md](./references/01-global-emc-kc-fcc-ce-grounding-guide.md) · [02-rf-radio-certification-hardware-sar-and-modular.md](./references/02-rf-radio-certification-hardware-sar-and-modular.md)

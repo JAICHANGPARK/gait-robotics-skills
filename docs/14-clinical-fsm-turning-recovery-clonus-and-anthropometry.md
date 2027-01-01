@@ -58,8 +58,8 @@
 | 스킬 | 스크립트 | 추가 API / CLI |
 | :--- | :--- | :--- |
 | **Skill #1** | [`balance_and_mpc.py`](../skills/gait-robotics-algorithms/scripts/balance_and_mpc.py) | `zmp_bounds_from_foot(foot_len_m, foot_width_m, pelvis_width_m, safety_margin_m)` · `--foot-len/--foot-width/--pelvis-width/--com-height` |
-| **Skill #2** | [`active_leg_dynamics_ctc.py`](../skills/gait-robot-active-control-software/scripts/active_leg_dynamics_ctc.py) | `PlanarLeg2DOF.from_anthropometry(...)` (Winter 2009) · `--mass/--thigh-len/--shank-len/--foot-len` |
-| **Skill #2** | [`active_controller_codegen.py`](../skills/gait-robot-active-control-software/scripts/active_controller_codegen.py) | `scale_spec_for_anthropometry(...)` · `--mass/--thigh-len/--shank-len/--foot-len` |
+| **Skill #2** | [`active_leg_dynamics_ctc.py`](../skills/gait-robotics-algorithms/scripts/active_leg_dynamics_ctc.py) | `PlanarLeg2DOF.from_anthropometry(...)` (Winter 2009) · `--mass/--thigh-len/--shank-len/--foot-len` |
+| **Skill #2** | [`active_controller_codegen.py`](../skills/gait-robotics-algorithms/scripts/active_controller_codegen.py) | `scale_spec_for_anthropometry(...)` · `--mass/--thigh-len/--shank-len/--foot-len` |
 | **Skill #3** | [`ros2_package_generator.py`](../skills/gait-robot-ros2-integration/scripts/ros2_package_generator.py) | `config/controllers.yaml` 내 `anthropometry:` 7필드 블록 · `--mass/--thigh-len/--shank-len/--foot-len/--foot-width/--ankle-height/--pelvis-width` |
 
 ---

@@ -14,16 +14,16 @@ description: >-
   KO: 헤비/노말/라이트 로봇, 신규 로봇 전체 생성, 샘플 제작, SSOT, 전체 검수.
 ---
 
-# Gait Robot Master Orchestrator & Reliability Assurance (`v1.50.0`)
+# Gait Robot Master Orchestrator & Reliability Assurance (`v1.51.0`)
 
-Top-level orchestration and engineering trust layer unifying all **29 skills** across Domains A–E under one reproducible **Single Source of Truth (`robot_ssot_manifest.json`)**.
+Top-level orchestration and engineering trust layer unifying all **19 consolidated full-stack skills (153 scripts)** across Domains A–E under one reproducible **Single Source of Truth (`robot_ssot_manifest.json`)**.
 
 ## 1. Six-Stage One-Command Pipeline
 
 | Stage | Domains Executed | Real Outputs & Hard Gates |
 | :--- | :--- | :--- |
 | **1. SSOT Derivation** | Patient & product profile (`heavy_48v_gait_assist`, `complete_sci_12dof`, `stroke_hemiparesis_6dof`, `foot_drop_afo`, `parkinsons_fog_hip`, `cp_crouch_knee`, `lightweight_daily_hip`) | Winter (2009) anthropometry, gear ratios, nominal voltage (`48 V` / `21.6 V`), skin limit (`41.0°C`), IEC 62304 class |
-| **2. Group A–E Subprocess Execution** | Real CLI runs across **all 29 skills** (SW/ROS 2/RL/HiLO/Vision/AI, Mechanics/Bearings/Materials/DFM/CAD/Cutaway/Assembly, Harness/Battery/SI/PCB/Thermal, FOC/BLE/EMC, MuJoCo/Anatomical/V&V/MedCert/IEC 62304 CM/Red-Team Critic) | Isolated artifacts under `out_dir/stages/<group>_<step>/` with exact return-code tracking |
+| **2. Group A–E Subprocess Execution** | Real CLI runs across **all 19 consolidated full-stack skills (153 scripts)** (SW/ROS 2/RL/HiLO/Vision/AI, Mechanics/Bearings/Materials/DFM/CAD/Cutaway/Assembly, Harness/Battery/SI/PCB/Thermal, FOC/BLE/EMC, MuJoCo/Anatomical/V&V/MedCert/IEC 62304 CM/Red-Team Critic) | Isolated artifacts under `out_dir/stages/<group>_<step>/` with exact return-code tracking |
 | **3. ASME V&V 40 16-Corner Sweep** | `{hot_cu_105c, eol_pack_esr_1p25, gear_eff_drop_0p92, patient_mass_1p10}` + cuff misalignment (`±5 mm`), fabric friction (`±25%`), MAS 3 impulse | Verifies `Iq`, `SVPWM ≤ 92%`, `V_bus_min`, `T_skin ≤ 41.0°C`, `P_skin ≤ 35 kPa`, `SF_static ≥ 2.0` on all 16/16 corners |
 | **4. Physical HIL Protocol & Residuals** | Emits 8-test dynamometer bench protocol (`hil_bench_protocol.json`, `hil_bench_template.csv`) + Sim-vs-HIL RMSE comparator | `Torque/Current RMSE ≤ 5%`, `V_bus error ≤ 3%`, `E-Stop STO ≤ 5.0 ms`, `T_skin ≤ 41.0°C` |
 | **5. Cross-Domain & Human Sign-Off** | 10 hard cross-domain consistency gates + SHA-256 checksums for every artifact | `robot_ssot_manifest.json`, `ORCHESTRATION_SUMMARY.md`, `PRE_ORDER_HUMAN_SIGNOFF_CHECKLIST.md` |
@@ -50,7 +50,7 @@ uv run python skills/gait-robot-master-orchestrator/scripts/reliability_and_hil_
 uv run python skills/gait-robot-master-orchestrator/scripts/reliability_and_hil_trust_auditor.py \
   --hil-csv ./measured_hil_run.csv --profile complete_sci_12dof
 
-# 5) Run repo-wide 29-skill reliability certification (same gate run in CI)
+# 5) Run repo-wide 19-skill reliability certification (same gate run in CI)
 uv run python skills/gait-robot-master-orchestrator/scripts/verify_all_skills_reliability.py
 # 6) Run Shift-Left 15-gate cross-domain contract check (incl. SL-15 Red-Team Critic; also wired into pre-commit & CI)
 uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py

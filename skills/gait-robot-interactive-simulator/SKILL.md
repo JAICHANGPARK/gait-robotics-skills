@@ -12,12 +12,12 @@ description: >-
   holding-brake vs compliant-release behavior. Use when visually simulating,
   tuning, demonstrating, or stress-testing gait-robot control before hardware
   build or HIL testing.
-  KO: 보행 시뮬레이터, MuJoCo, MyoSuite 80근, 디지털 트윈.
+  KO: 보행 시뮬레이터, MuJoCo, MyoSuite 80근, 디지털 트윈, 3D 엔지니어링 스튜디오, 절개도, 디지털 트윈, 오픈소스 CAD/CAE, Build123d, FreeCAD, CalculiX, Web3D, glTF.
 ---
 
 # Gait Robot Interactive Web & MuJoCo 3D Simulator
 
-Interactive visual simulation and 3D contact-physics verification runbook connecting [gait-robotics-algorithms](../gait-robotics-algorithms/SKILL.md), [gait-robot-active-control-software](../gait-robot-active-control-software/SKILL.md), [gait-robot-design-blender](../gait-robot-design-blender/SKILL.md), and [gait-robot-validation-regulatory](../gait-robot-validation-regulatory/SKILL.md).
+Interactive visual simulation and 3D contact-physics verification runbook connecting [gait-robotics-algorithms](../gait-robotics-algorithms/SKILL.md), [gait-robot-active-control-software](../gait-robotics-algorithms/SKILL.md), [gait-robot-design-blender](../gait-robot-design-blender/SKILL.md), and [gait-robot-validation-regulatory](../gait-robot-medical-certification/SKILL.md).
 
 ## 1. Two-Tier Simulation Matrix
 
@@ -150,3 +150,31 @@ All scripts use **Python 3 standard library only** (`mujoco` is imported strictl
 
 ### 5.11 Real-World Foot-Cable Snap & Zero-Foot-Sensor Fallback (`Rev 6.3`, `docs/35`)
 - **Chatter/stuck detectors + Upper-Leg Fallback (`render_myosuite_foot_sensor_failure_fallback.py`):** Frayed wire chatter (`t=4.0–4.5 s`, `0↔360 N`) followed by complete open-circuit cable snap (`t ≥ 4.5 s`, `0 N`!) is detected in **`8.0 ms`**, triggering seamless fallback to Hip/Knee torque + bilateral FK `Δz` + Shank IMU (`0.75×` safe speed): **`80.11%` (legacy blind) → `96.0%` (`+15.9%p`)** post-fault contact accuracy!
+
+---
+
+## Merged Modules & Scripts (`v1.51.0` Consolidation)
+
+
+### Consolidated from `gait-robot-3d-engineering-builds`
+
+| Script / Test | Command |
+| :--- | :--- |
+| [scripts/engineering_twin_models.py](./scripts/engineering_twin_models.py) | `uv run python scripts/engineering_twin_models.py` |
+| [scripts/explainer_qa_and_quote_verifier.py](./scripts/explainer_qa_and_quote_verifier.py) | `uv run python scripts/explainer_qa_and_quote_verifier.py` |
+| [scripts/ga_drawing_sheets_svg.py](./scripts/ga_drawing_sheets_svg.py) | `uv run python scripts/ga_drawing_sheets_svg.py` |
+| [scripts/generate_3d_engineering_builds_studio.py](./scripts/generate_3d_engineering_builds_studio.py) | `uv run python scripts/generate_3d_engineering_builds_studio.py` |
+| [scripts/subsystem_cutaway_explainer.py](./scripts/subsystem_cutaway_explainer.py) | `uv run python scripts/subsystem_cutaway_explainer.py` |
+| [scripts/test_3d_engineering_builds.py](./scripts/test_3d_engineering_builds.py) | `uv run python -m unittest -v scripts/test_3d_engineering_builds.py` |
+| [scripts/test_cutaway_explainer_and_qa.py](./scripts/test_cutaway_explainer_and_qa.py) | `uv run python -m unittest -v scripts/test_cutaway_explainer_and_qa.py` |
+
+References: [01-meta-pavy-13-panel-digital-twin-architecture.md](./references/01-meta-pavy-13-panel-digital-twin-architecture.md)
+
+### Consolidated from `gait-robot-opensource-cad-cae-web3d`
+
+| Script / Test | Command |
+| :--- | :--- |
+| [scripts/opensource_cad_cae_web3d_builder.py](./scripts/opensource_cad_cae_web3d_builder.py) | `uv run python scripts/opensource_cad_cae_web3d_builder.py` |
+| [scripts/test_opensource_cad_cae_web3d.py](./scripts/test_opensource_cad_cae_web3d.py) | `uv run python -m unittest -v scripts/test_opensource_cad_cae_web3d.py` |
+
+References: [01-parametric-cad-stack-and-interference-audit.md](./references/01-parametric-cad-stack-and-interference-audit.md) · [02-electric-machine-em-thermal-and-fea-cae.md](./references/02-electric-machine-em-thermal-and-fea-cae.md) · [03-web3d-threejs-gltf-meshopt-and-model-viewer.md](./references/03-web3d-threejs-gltf-meshopt-and-model-viewer.md)

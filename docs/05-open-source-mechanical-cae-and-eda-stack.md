@@ -2,7 +2,7 @@
 
 보행 로봇 및 외골격의 **정밀 기구(B-Rep CAD) → 전동기/전자기/열/구조 해석(CAE) → 브라우저 인터랙티브 3D 시각화/경량화(Web 3D) → 전력전자/PCB(AI 네이티브 EDA)** 워크플로우를 라이선스 비용 없이 구축하기 위한 검증된 **14개 오픈소스 GitHub 저장소** 정리 문서입니다.
 
-> 연계 스킬: [`gait-robot-opensource-cad-cae-web3d`](../skills/gait-robot-opensource-cad-cae-web3d/SKILL.md) (Skill #17), [`gait-robot-design-blender`](../skills/gait-robot-design-blender/SKILL.md) (Skill #4), [`gait-robot-pcb-hardware-design`](../skills/gait-robot-pcb-hardware-design/SKILL.md) (Skill #6).
+> 연계 스킬: [`gait-robot-opensource-cad-cae-web3d`](../skills/gait-robot-interactive-simulator/SKILL.md) (Skill #17), [`gait-robot-design-blender`](../skills/gait-robot-design-blender/SKILL.md) (Skill #4), [`gait-robot-pcb-hardware-design`](../skills/gait-robot-pcb-hardware-design/SKILL.md) (Skill #6).
 
 ---
 
