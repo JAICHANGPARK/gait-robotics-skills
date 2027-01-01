@@ -1,6 +1,6 @@
 # 보행보조 로봇 관절↔중앙보드 통신 버스·케이블·신호무결성(SI) 규격서
 
-> **생성 도구:** `skills/gait-robot-comm-bus-signal-integrity/scripts/comm_bus_si_analyzer.py` (Pure Python 3 stdlib)
+> **생성 도구:** `skills/gait-robot-electrical-system-harness/scripts/comm_bus_si_analyzer.py` (Pure Python 3 stdlib)
 >
 > **핵심 원칙:** 단일 종단(Single-Ended) `I2C`·`3.3 V UART`는 **2 m 로봇 하네스에서 RC 상승시간 초과·반사파 링잉·모터 PWM GND 바운스로 반드시 실패**하므로 **보드 내부(`< 0.15 m`)에만 제한**하고, 관절·발·목발 구간은 **`CAN-FD 5 Mbps` / `RS-485 1 Mbps` / `EtherCAT 100 Mbps` 차동 STP 케이블**로 전면 설계합니다.
 

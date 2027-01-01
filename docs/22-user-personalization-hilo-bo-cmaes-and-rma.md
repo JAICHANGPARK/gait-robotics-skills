@@ -41,11 +41,11 @@
 
 ```bash
 # 뇌졸중 편마비 환자 GP-BO 개인화 + C99/C++20 프로파일 출력
-uv run python skills/gait-robot-user-personalization-hilo/scripts/hilo_personalization_engine.py \
+uv run python skills/gait-robotics-algorithms/scripts/hilo_personalization_engine.py \
   --demo --profile stroke_hemiparesis --optimizer bo --trials 18 --out-dir ./user_profile_out
 
 # 건강한 일반 보행자 CMA-ES 개인화
-uv run python skills/gait-robot-user-personalization-hilo/scripts/hilo_personalization_engine.py \
+uv run python skills/gait-robotics-algorithms/scripts/hilo_personalization_engine.py \
   --demo --profile healthy_daily_walk --optimizer cmaes --trials 24
 ```
 

@@ -10,12 +10,12 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-v1.51.0-06B6D4?style=flat-square" alt="Version v1.51.0" />
-  <img src="https://img.shields.io/badge/skills-19%20Full--Stack-0EA5E9?style=flat-square" alt="19 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/skills-19%20Full--Stack-0EA5E9?style=flat-square" alt="19 Full-Stack Skills (29→19)" />
   <img src="https://img.shields.io/badge/tests-723%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="723 Python + 6 TS Tests" />
-  <img src="https://img.shields.io/badge/PCBs-7%20Boards%20%C2%B7%201%2C034%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="7 PCBs 1,034 FPs 0 DRC" />
-  <img src="https://img.shields.io/badge/connectors-47%2F47%20Outward-14B8A6?style=flat-square" alt="47/47 Outward Connectors" />
-  <img src="https://img.shields.io/badge/3D%20Print-201%20Unique%20STLs%20%C2%B7%2029%203MF-F97316?style=flat-square" alt="201 Unique STLs and 29 3MF Plates" />
-  <img src="https://img.shields.io/badge/docs-26%20Guides%20%2B%20arXiv%20PDF-EC4899?style=flat-square" alt="26 Docs + arXiv PDF" />
+  <img src="https://img.shields.io/badge/PCBs-10%20Boards%20%C2%B7%201%2C666%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="10 PCBs 1,666 FPs 0 DRC" />
+  <img src="https://img.shields.io/badge/3D%20Print-293%20STLs%20%C2%B7%2050%203MF-F97316?style=flat-square" alt="293 STLs and 50 3MF Plates" />
+  <img src="https://img.shields.io/badge/Shift--Left-15%2F15%20Gates%20%C2%B7%20Red--Team%20Critic-14B8A6?style=flat-square" alt="Shift-Left 15/15 Gates and Red-Team Critic" />
+  <img src="https://img.shields.io/badge/docs-38%20Guides%20%2B%20arXiv%20PDF-EC4899?style=flat-square" alt="38 Guides + arXiv PDF" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
 
@@ -41,20 +41,17 @@
 
 > **3-Tier Lineup** — **`HEAVY` (`TitanStride-H48`)** [`heavy-48v-gait-assist/`](./samples/heavy-48v-gait-assist/) (`150 kg` load, Rev 2.8 3-axis telescoping) · **`NORMAL` (`EXO-12DOF`)** [`exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/) (`100 kg` Complete-SCI) · **`LIGHT` (`GaitLite-W1`)** [`gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/) (`2.44 kg` Daily Hip) · [**3-Robot Simultaneous Assembly Video (`45 s`)**](./samples/blender-step-assembly/gait_robot_trilogy_simultaneous_assembly.mp4)
 
-> **Everything is generated, cross-verified, and ready to explore** — jump directly to [Samples](./samples/README.md) · [arXiv Paper PDF](./docs/paper/main.pdf) · [27 Research Docs](./docs/README.md) · [Connector & Cable BOM (`docs/26`)](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) · [Real-Time Telemetry & Thermal (`docs/27`)](./docs/27-unified-realtime-telemetry-and-control-room.ko.md) · [28 Skills Matrix](#28-skill-suite-matrix-5-engineering-domains) · [Install](#installation-claude-code--openai-codex--google-antigravity).
+> **Everything is generated, cross-verified, and ready to explore** — jump directly to [Samples](./samples/README.md) · [arXiv Paper PDF](./docs/paper/main.pdf) · [38 Research Docs](./docs/README.md) · [Connector & Cable BOM (`docs/26`)](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) · [Real-Time Telemetry & Thermal (`docs/27`)](./docs/27-unified-realtime-telemetry-and-control-room.ko.md) · [28 Skills Matrix](#19-skill-suite-matrix-5-engineering-domains) · [Install](#installation-claude-code--openai-codex--google-antigravity).
 
-| Deliverable Layer | **`NORMAL` (`EXO-12DOF`)** ([`samples/exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/))<br/>Hospital Complete-SCI (`100 kg` patient + `35.30 kg`) | **`LIGHT` (`GaitLite-W1`)** ([`samples/gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/))<br/>Daily Community Hip Assist (`2.44 kg` non-WB) |
-| :--- | :--- | :--- |
-| **Mechanical CAD & IP54 Cases** | `ASM-100..500` real OpenCASCADE B-Rep `.step`/`.stl`, dual-zone chimney louvers, IP54 `USB-C/microSD` door, `58.4 V` dock, dual `TMP117` lumbar probes ([Spec](./docs/CAD_DESIGN_SPECIFICATION.ko.md)) | Single-piece `234×92×36 mm` `LW_104` case (`< 250 mm` bed), `LW_110B` IP54 TPU flap, micro-louvers, flush `LW_101B` `TMP117` probe ([Spec](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)) |
-| **3D-Printable Packs (`.stl`/`.3mf`)** | **`120` unique / `125` watertight STLs** · **`22` `.3MF` build plates** (`241` COTS excluded) ([Guide](./samples/exo-12dof-sci-rehab/hardware/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) | **`81` unique / `81` watertight STLs** · **`7` `.3MF` build plates** (`114` COTS excluded) ([Guide](./samples/gaitlite-w1-daily-wearable/cad/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) |
-| **KiCad 10 + Kelvin PCBs (`1,034 FPs` · `Rev 6.3`)** | **5 boards (`703 FPs`)**: `PelvicHub-8L` (`239`, `LAN9252 DS00001909` + `H7 HSE/LSE` + `J_CUFF_FIT`) · `JointRing-6L` (`145`, `DRV8353RS SLVSES1` + `SDO` PU) · `Exo-BMS-Charger-4L` (`155`, `BQ76952 SLUSDU1`) · `FootGRF-4L` (`105`, `ADS1256 SBAS288` + `J_HEEL_CUP`) · `CrutchUI-2L` (`59`) — **`0/0 DRC · 7/7 ERC 0 · 5/5 ZIPs ready`** | **2 boards (`331 FPs`)**: `GaitLite-4L` (`275`, `+R_OSC_EXT` + `2-ch FOC CSA` + `J_HMI_PANEL`) · `GaitLite-BMS-6S-4L` (`56`, `BQ76942 VC10-VC9`) — **`0/0 DRC · 7/7 ERC 0 · 2/2 ZIPs ready`** |
-| **HMI / Remote / Button CAD & Real MuJoCo×C99 HIL (`Rev 5.4`)** | **`EXO-HMI-701`** real B-Rep `.STEP`/`.STL`/JIS A1 ([sheet](./assets/exo_hmi_remote_buttons_sheet.png)) · **[Real MuJoCo 4.2.0 × C99 HIL GIF](./assets/demo_mujoco_c99_real_hil_closed_loop.gif)** (`91.2° fall → 2.97° upright`, `3,211` blocked, **`6/6` (`0x3F`) gates**, **`4,800/4,800` CRC-16**) · [`docs/27` 436 B Hub + 6-Gate](./docs/27-unified-realtime-telemetry-and-control-room.ko.md) · *Unit-test proxy HTML:* [`algorithm_simulation_lab.html`](./samples/exo-12dof-sci-rehab/sim/algorithm_simulation_lab.html) | **`GW1-HMI-701`** real B-Rep `.STEP`/`.STL`/JIS A1 ([sheet](./assets/gw1_hmi_remote_buttons_sheet.png)) · [`112 B` Hub](./samples/gaitlite-w1-daily-wearable/firmware_control/gait_telemetry_hub.h) + [`6-Gate C99`](./samples/gaitlite-w1-daily-wearable/firmware_control/gait_sensor_health_gate.h) |
-| **LEGO 0→Finish Manuals (Both Editions)** | [**Hybrid PDF**](./samples/exo-12dof-sci-rehab/hardware/assembly_guide/EXO12DOF_LEGO_Manual_Hybrid.pdf) · [**Pure Eng PDF**](./samples/exo-12dof-sci-rehab/hardware/assembly_guide/EXO12DOF_LEGO_Manual_Engineering.pdf) · [**Flipbook**](./samples/exo-12dof-sci-rehab/hardware/assembly_guide/EXO12DOF_LEGO_Manual_Flipbook.html) (`14` steps / `9` bags) | [**Hybrid PDF**](./samples/gaitlite-w1-daily-wearable/cad/assembly_guide/GaitLite_W1_LEGO_Manual_Hybrid.pdf) · [**Pure Eng PDF**](./samples/gaitlite-w1-daily-wearable/cad/assembly_guide/GaitLite_W1_LEGO_Manual_Engineering.pdf) · [**Flipbook**](./samples/gaitlite-w1-daily-wearable/cad/assembly_guide/GaitLite_W1_LEGO_Manual_Flipbook.html) (`12` steps / `8` bags) |
-| **Cable / Connector & Power Tree** | `48 V 15S4P LiFePO4`, 8-rail Power Tree, 3D B-Rep voltage/current map, `JST-GH`/`XT60`/`CAT6A`/`TC2030` BOM ([`docs/26`](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)) | `21.6 V 6S1P 21700` (`97.2 Wh`), 6-rail Power Tree, 3D B-Rep voltage/current map, `XT30`/`Phoenix`/`JST-GH` BOM ([`docs/26`](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)) |
-| **JIS/ISO Drawings & Assembly Guides** | 8-sheet ISO PDF + 18 part fab sheets + motor↔frame Loctite + **160 PNs / 1,993 pcs** WI ([Guide](./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md)) | 7-sheet ISO PDF + 12 part fab sheets + Real B-Rep leg frame Rev 5.0 + **51 PNs / 146 pcs** WI ([Guide](./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md)) |
-| **Thermal, Storage & Safety** | `TMP1075` + `TMP117` (`39.5/41.0°C ALERT→STO`) + `RT_FET` + `103AT` stator NTC, `microSD` primary + `DNP` `FRAM` ([`docs/23`](./docs/23-per-board-temperature-sensing-and-thermal-telemetry.md)) | `RT_FET_L/R` + `J_STATOR_NTC` + `TMP117` skin (`ALERT→STO`), `microSD` primary + `DNP` `NAND/FRAM` ([`docs/23`](./docs/23-per-board-temperature-sensing-and-thermal-telemetry.md)) |
-| **Clinical Sim & Interactive Viewers** | `1.00×` real-time MuJoCo + **`MyoSuite/MyoLegs` 80-muscle (`0.258 m/s`, Louie 2015)**, HTML5 sim, [QDD Cutaway](./samples/exo-12dof-sci-rehab/hardware/illustrate/exo12dof_qdd_cutaway.html) ([`docs/25`](./docs/25-clinical-gait-speed-credibility-and-realtime-validation.md)) | `2-DOF` hip assist sim, zero-heap C++20/C99 + BLE 6.0 GATT, [Hip Cutaway](./samples/gaitlite-w1-daily-wearable/illustrate/gaitlite_w1_cutaway.html) |
-| **Orchestrator & V&V 40 Gate** | **`21/21` stages · `10/10` gates · `16/16` ASME V&V 40 corners · PASS** ([Dossier](./samples/exo-12dof-sci-rehab/release_dossier/ORCHESTRATION_SUMMARY.md)) | **`23/23` stages · `10/10` gates · `16/16` ASME V&V 40 corners · PASS** ([Dossier](./samples/gaitlite-w1-daily-wearable/release_dossier/ORCHESTRATION_SUMMARY.md)) |
+| Deliverable Layer | **`HEAVY` (`TitanStride-H48` · Rev 2.8)** ([`heavy-48v-gait-assist/`](./samples/heavy-48v-gait-assist/))<br/>`120 kg` user + `30 kg` load (`150 kg`) | **`NORMAL` (`EXO-12DOF` · Rev 7.3)** ([`exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/))<br/>Complete-SCI Hospital Rehab (`100 kg`) | **`LIGHT` (`GaitLite-W1`)** ([`gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/))<br/>Daily Community Hip Assist (`2.44 kg`) |
+| :--- | :--- | :--- | :--- |
+| **Mechanical CAD & Length Adjusters** | `60` `.step` files (`131` solids, `0` collisions), 3-axis telescoping (`TR12×3` waist lead-screw + `Y`-axis detent pins), `TS_106G` grommets, `TS_108C` D-rings, shrouded fan, `TS_201D` brake & `TS_201E` coils | `ASM-100..500` `.step`/`.stl`, dual-zone chimney louvers, IP54 `USB-C/microSD` door, `58.4 V` dock, straight coronal ankle alignment ([Spec](./docs/CAD_DESIGN_SPECIFICATION.ko.md)) | Single-piece `234×92×36 mm` `LW_104` case, `LW_110B` IP54 TPU flap, `6× 21700` cobalt pack + recessed `BMS-6S-4L` ([Spec](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)) |
+| **3D-Printable Packs (`.stl`/`.3mf`)** | **`28` watertight STLs · `3` OPC `.3MF` plates** (`Plate01..03`) ([Guide](./samples/heavy-48v-gait-assist/cad/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) | **`167` STLs · `34` `.3MF` plates** ([Guide](./samples/exo-12dof-sci-rehab/hardware/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) | **`98` STLs · `13` `.3MF` plates** ([Guide](./samples/gaitlite-w1-daily-wearable/cad/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) |
+| **KiCad 10 PCBs (`10` Boards · `1,666` FPs · `0` DRC)** | **3 boards (`607 FPs`, `3 oz`):** `Hub-8L` (`257`) · `Joint-6L` (`175`) · `BMS-4L` (`175`) — **`0` DRC/ERC · `3/3` ZIPs** | **5 boards (`722 FPs`):** `PelvicHub-8L` (`246`) · `JointRing-6L` (`150`) · `BMS-4L` (`158`) · `FootGRF-4L` (`108`) · `CrutchUI-2L` (`60`) — **`0` DRC/ERC · `5/5` ZIPs** | **2 boards (`337 FPs`):** `Mainboard-4L` (`281`) · `BMS-6S-4L` (`56`) — **`0` DRC/ERC · `2/2` ZIPs** |
+| **Firmware (C99/C++20) & Sim Models** | [`software/`](./samples/heavy-48v-gait-assist/software/) (zero-heap C99/C++20 `-Werror`) + [`titanstride_h48.urdf`/`.xml`](./samples/heavy-48v-gait-assist/models/) | [`software/`](./samples/exo-12dof-sci-rehab/software/) (`40` C/C++ files) + [`models/`](./samples/exo-12dof-sci-rehab/models/) (`13` URDF/MJCF) | [`firmware_control/`](./samples/gaitlite-w1-daily-wearable/firmware_control/) (`24` C/C++ files) + `3` MJCF models |
+| **Drawings, Guides & LEGO Manuals** | **6-sheet A1 JIS B 0001 PDF** ([Pack](./samples/heavy-48v-gait-assist/cad/drawings/TitanStride_H48_ISO_Drawing_Pack.pdf)) + 3-axis adjuster/grommet/brake notes + WI | 8-sheet ISO PDF + 18 part fab sheets + **203 PNs / 2,164 pcs** WI + [Hybrid LEGO PDF](./samples/exo-12dof-sci-rehab/hardware/assembly_guide/EXO12DOF_LEGO_Manual_Hybrid.pdf) | 7-sheet ISO PDF + 12 part fab sheets + [Hybrid LEGO PDF](./samples/gaitlite-w1-daily-wearable/cad/assembly_guide/GaitLite_W1_LEGO_Manual_Hybrid.pdf) |
+| **Commercial Assembly Videos** | [`titanstride_h48_commercial_assembly.mp4`](./samples/heavy-48v-gait-assist/sim/titanstride_h48_commercial_assembly.mp4) (`55 s`, static fan housing + spinning blades) | [`gait_robot_commercial_showcase.mp4`](./samples/blender-step-assembly/gait_robot_commercial_showcase.mp4) (`55 s`, straight coronal ankle) | [`gaitlite_w1_commercial_assembly.mp4`](./samples/gaitlite-w1-daily-wearable/sim/gaitlite_w1_commercial_assembly.mp4) (`40 s`, `6×21700` + X-ray cutaway) |
+| **Orchestrator & Red-Team Critic (`SL-15`)** | **`35/35` stages · `10/10` gates · `16/16` V&V 40 · Critic `100/100`** ([Critique](./samples/heavy-48v-gait-assist/release_dossier/ADVERSARIAL_DESIGN_CRITIQUE.md)) | **`35/35` stages · `10/10` gates · `16/16` V&V 40 · Critic `100/100`** ([Critique](./samples/exo-12dof-sci-rehab/release_dossier/ADVERSARIAL_DESIGN_CRITIQUE.md)) | **`37/37` stages · `10/10` gates · `16/16` V&V 40 · Critic `100/100`** ([Critique](./samples/gaitlite-w1-daily-wearable/release_dossier/ADVERSARIAL_DESIGN_CRITIQUE.md)) |
 
 ---
 
@@ -231,11 +228,11 @@
   <img src="assets/demo_myosuite_80m_foot_sensor_failure_fallback.gif" alt="MyoLegs 80-Muscle Foot-Sensor Failure Fallback: BARE_SCI vs Legacy vs Upper-Leg Sensorless Fallback GIF" width="840" />
 </p>
 
-<sub><strong>Rev 6.3 Certified Across All 7 PCBs, 5 B-Rep Assemblies &amp; 28 Skills (<code>docs/35</code>):</strong> Resolved all 8 Group-A gaps + Item 9 foot-sensor failure resilience — <strong><code>7/7</code> PCB DRC <code>err=0/unc=0</code> &amp; ERC <code>0</code> (<code>1,034</code> synced components)</strong>, <strong><code>7/7</code> <code>PCB↔SCH</code> &amp; modular zoning clean</strong>, exact <strong><code>23.00:1</code> Wolfrom compound planetary + <code>6× M6 Gr 12.9</code> + <code>QDD-225B</code> manual brake release</strong>, <strong><code>PEL-127</code> IP54 ePTFE vents + <code>PEL-128/129</code> lumbar barrier &amp; rear relief vent</strong>, <strong><code>J_HEEL_CUP</code> (<code>FootGRF-4L</code>) + <code>J_CUFF_FIT</code> (<code>PelvicHub-8L</code>)</strong>, reconciled <strong><code>2.5–4.2 kPa</code> static / <code>≤ 25 kPa</code> cyclic cuff limits</strong>, and <strong><code>134</code>-part / <code>139</code>-STL <code>EXO</code> 3DP pack</strong>. Real MuJoCo <code>3.17.0</code> cable-snap test: <strong><code>96.0%</code> post-fault accuracy (vs <code>80.11%</code> legacy) / <code>8.0 ms</code> chatter detect / <code>0.75×</code> speed derate</strong>. <em>Digital verification only — physical FEA, IEC 60601-1 / 80601-2-78 lab testing, ISO 10993, and patent-attorney FTO remain mandatory before clinical use.</em></sub>
+<sub><strong>Rev 6.3 Certified Across All 7 PCBs, 5 B-Rep Assemblies &amp; 19 Skills (<code>docs/35</code>):</strong> Resolved all 8 Group-A gaps + Item 9 foot-sensor failure resilience — <strong><code>7/7</code> PCB DRC <code>err=0/unc=0</code> &amp; ERC <code>0</code> (<code>1,034</code> synced components)</strong>, <strong><code>7/7</code> <code>PCB↔SCH</code> &amp; modular zoning clean</strong>, exact <strong><code>23.00:1</code> Wolfrom compound planetary + <code>6× M6 Gr 12.9</code> + <code>QDD-225B</code> manual brake release</strong>, <strong><code>PEL-127</code> IP54 ePTFE vents + <code>PEL-128/129</code> lumbar barrier &amp; rear relief vent</strong>, <strong><code>J_HEEL_CUP</code> (<code>FootGRF-4L</code>) + <code>J_CUFF_FIT</code> (<code>PelvicHub-8L</code>)</strong>, reconciled <strong><code>2.5–4.2 kPa</code> static / <code>≤ 25 kPa</code> cyclic cuff limits</strong>, and <strong><code>134</code>-part / <code>139</code>-STL <code>EXO</code> 3DP pack</strong>. Real MuJoCo <code>3.17.0</code> cable-snap test: <strong><code>96.0%</code> post-fault accuracy (vs <code>80.11%</code> legacy) / <code>8.0 ms</code> chatter detect / <code>0.75×</code> speed derate</strong>. <em>Digital verification only — physical FEA, IEC 60601-1 / 80601-2-78 lab testing, ISO 10993, and patent-attorney FTO remain mandatory before clinical use.</em></sub>
 
 </details>
 
-> **Shift-Left Engineering Gate (`Rev 6.7` · [`docs/36`](docs/36-shift-left-cross-domain-verification-architecture.md)):** Run `uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py` (or install `.git/hooks/pre-commit` via `bash scripts/install_shift_left_hooks.sh`) for `~4 s` **13-gate cross-domain checks** (`SL-1..SL-13`: `CAD↔eBOM↔3DP`, `Firmware↔PCB` & DRC, `2×MOPP` keepout pad clearance, clinical cuff limits `≤ 4.27 kPa`, C99 `-Werror`, IP clean-room, portable paths, Markdown link integrity, Python AST bug hygiene, 7-principle gait realism, Part→Module→Full-Assembly parity, fastener stack-up, and **Rev 6.7 Back-EMF/HV-fuse/100V-cap/P-Ch precharge/PTC safety across all 10 PCBs**) — enforced at Design-Time, Pre-Route, Pre-Commit, and CI.
+> **Shift-Left Engineering Gate (`v1.51.0` · [`docs/36`](docs/36-shift-left-cross-domain-verification-architecture.md)):** Run `uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py` (or install `.git/hooks/pre-commit` via `bash scripts/install_shift_left_hooks.sh`) for `~4 s` **15-gate cross-domain checks** (`SL-1..SL-13`: `CAD↔eBOM↔3DP`, `Firmware↔PCB` & DRC, `2×MOPP` keepout pad clearance, clinical cuff limits `≤ 4.27 kPa`, C99 `-Werror`, IP clean-room, portable paths, Markdown link integrity, Python AST bug hygiene, 7-principle gait realism, Part→Module→Full-Assembly parity, fastener stack-up, and **v1.51.0 Back-EMF/HV-fuse/100V-cap/P-Ch precharge/PTC safety across all 10 PCBs**) — enforced at Design-Time, Pre-Route, Pre-Commit, and CI.
 
 <details>
 <summary><strong>NEW: 7-Principle Biomechanical Gait Naturalness — Hybrid IK/FK, Counter-Rotation &amp; 3-Seg Arm Follow-Through (<code>docs/37</code>)</strong></summary>
@@ -793,10 +790,10 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 | [16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md](./docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) | **BLE/Wi-Fi radio-certification hardware, `SAR`/`MPE` & open-source EM simulation stack** (modular `FCC 15.203`, harmonic LPF/`SWF`/`DTM`, collocation SAR, `openEMS`/`gerber2ems`/`Palace`/`scikit-rf`/`Ngspice RF`) |
 | [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **Master scientific foundations, theories, verified `51`-DOI bibliography, `40+` standards & `45+` open-source ecosystems** mapped across all 28 skills |
 | [19-iec62304-software-configuration-management-and-lifecycle.md](./docs/19-iec62304-software-configuration-management-and-lifecycle.md) | **Medical device SW configuration management & lifecycle guide (`v1.44.0`)** — `IEC 62304` §5–9, `IEEE 828` SCMP, `ISO 13485`, **MFDS STED**, **FDA June 2023 Basic/Enhanced & Sec. 524B SBOM**, EU MDR Annex II |
-| [20-master-orchestration-asme-vv40-hil-and-reliability.md](./docs/20-master-orchestration-asme-vv40-hil-and-reliability.md) | **Master SSOT Orchestrator · ASME V&V 40 16-Corner Sweep · HIL Residuals · 28-Skill CI Gate (`v1.49.0`)** — End-to-end reliability & human sign-off boundary |
+| [20-master-orchestration-asme-vv40-hil-and-reliability.md](./docs/20-master-orchestration-asme-vv40-hil-and-reliability.md) | **Master SSOT Orchestrator · ASME V&V 40 16-Corner Sweep · HIL Residuals · 28-Skill CI Gate (`v1.51.0`)** — End-to-end reliability & human sign-off boundary |
 | [21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md](./docs/21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md) | **Rigid-body dynamics · `SE(3)` PoE · 3-DOF hybrid GRF/impact · VHIP/Flywheel-LIPM · Joseph EKF · DARE LQR & 4 textbooks** |
-| [22-user-personalization-hilo-bo-cmaes-and-rma.md](./docs/22-user-personalization-hilo-bo-cmaes-and-rma.md) | **Per-user personalization · Safe HiLO (`GP-BO`/`CMA-ES`) · Locked-Weight RMA · weaning (`v1.49.0`)** |
-| [paper/main.pdf](./docs/paper/main.pdf) | **arXiv Preprint Paper (`v1.49.0`, LaTeX/PDF)** — 28-skill architecture, 4-layer control, ASME V&V 40 & 92 Crossref+DataCite verified refs |
+| [22-user-personalization-hilo-bo-cmaes-and-rma.md](./docs/22-user-personalization-hilo-bo-cmaes-and-rma.md) | **Per-user personalization · Safe HiLO (`GP-BO`/`CMA-ES`) · Locked-Weight RMA · weaning (`v1.51.0`)** |
+| [paper/main.pdf](./docs/paper/main.pdf) | **arXiv Preprint Paper (`v1.51.0`, LaTeX/PDF)** — 19-skill consolidated architecture, 4-layer control, ASME V&V 40 & 92 Crossref+DataCite verified refs |
 | [15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md](./docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md) | **SCI anthropometry, `135.30 kg` full-load physics & 12 full-stack lessons learned (`Rev 1.0 → 6.4`)** |
 | [17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md](./docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md) | **18-muscle Rajagopal + Voigt soft-tissue pHRI + `±15 mm` ICR slider + `MyoSuite/MyoLegs` 80-muscle twin** |
 | [23-per-board-temperature-sensing-and-thermal-telemetry.md](./docs/23-per-board-temperature-sensing-and-thermal-telemetry.md) | **Per-board thermal sensors (`TMP117`/`TMP1075`/`103AT` NTC), `ALERT→STO` & 8-byte CAN-FD telemetry** |
@@ -818,13 +815,13 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
   <sub><strong>Dual-Mode HMI Priority:</strong> ① Backpack/mainboard physical buttons (<code>SW_PWR/MODE/ARM</code> + E-Stop) → ② Handheld remote / optional clip-on <code>CrutchUI-2L</code> smart crutch pod (<code>5 V</code> RS-485, IP54 cap when using plain crutches) → ③ BLE 6.0 UI / <code>1 kHz</code> EtherCAT control room (<a href="./samples/exo-12dof-sci-rehab/sim/unified_control_room_monitor.html">Offline Monitor HTML</a>).</sub>
 </p>
 | **8 Engineering Spec Books (`.ko.md`)** | [CAD Spec](./docs/CAD_DESIGN_SPECIFICATION.ko.md) · [GaitLite Spec](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md) · [Battery/BMS](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · [Harness](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · [Comm SI](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md) · [EXO WI](./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md) · [GW1 WI](./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md) · [Release Audit](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 7-stage co-design guide pairing these 28 skills with official Antigravity Robotics / CAD / Blender plugins |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 7-stage co-design guide pairing these 19 skills with official Antigravity Robotics / CAD / Blender plugins |
 
 ---
 
 ## Installation (Claude Code · OpenAI Codex · Google Antigravity)
 
-Install the entire 28-skill suite as a native plugin in any of the three supported coding agents.
+Install the entire 19-skill consolidated suite as a native plugin in any of the three supported coding agents.
 
 ### 1. Claude Code
 
@@ -940,13 +937,18 @@ Copy or symlink any single directory under `skills/<skill-name>` into:
 > **Python Runtime (`uv`):** All core scripts use zero external dependencies managed via [`pyproject.toml`](./pyproject.toml) and [`.python-version`](./.python-version) (`3.12`, `[tool.uv] package = false`). Run core tools directly with `uv run python ...`, and optional stacks with `uv run --extra sim|cad|rf python ...`.
 
 ```bash
-# Run all 28 skill unit-test suites (535 tests) via uv
+# Run all 19 skill unit-test suites (723 Python tests) via uv
 for d in skills/*/scripts; do
   uv run python -m unittest discover -s "$d" -p "test_*.py" -v
 done
 
 # Run TypeScript bridge tests (6 checks)
 bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
+
+# Shift-Left 15-gate check + Red-Team Critic + 19-skill Triple-Flagship CI gate
+uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py
+uv run python skills/gait-robot-adversarial-design-critic/scripts/adversarial_design_critic.py --all-samples --strict --lang ko
+uv run python skills/gait-robot-master-orchestrator/scripts/verify_all_skills_reliability.py
 ```
 
 ---
@@ -957,7 +959,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 gait-robotics-skills/
 ├── .python-version                    # Pinned Python 3.12 for uv
 ├── pyproject.toml                     # uv config (zero core deps + sim/cad/rf extras)
-├── plugin.json                        # Antigravity native manifest (v1.49.0)
+├── plugin.json                        # Antigravity native manifest (v1.51.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code plugin manifest
 │   └── marketplace.json               # Claude Code marketplace catalog
@@ -965,10 +967,12 @@ gait-robotics-skills/
 ├── .agents/plugins/marketplace.json   # OpenAI Codex marketplace catalog
 ├── .github/workflows/ci.yml           # Automated CI (uv / Python 3.12 + Bun)
 ├── assets/logo.svg                    # Vector plugin logo
+├── AGENTS.md                          # Always-loaded 19-skill KO/EN routing constitution
+├── CLAUDE.md                          # Mirror of AGENTS.md for Claude Code
 ├── rules/AGENTS.md                    # Shared SI, REP-103, uv & hardware/control safety rules
 ├── docs/                              # Deep research monographs + SKILLS-SPECIFICATION.md
-├── samples/                           # 2 complete reference robots (EXO-12DOF & GaitLite-W1)
-├── skills/                            # 28 self-contained full-stack skills
+├── samples/                           # 3 complete reference robots (HEAVY / NORMAL / LIGHT)
+├── skills/                            # 19 consolidated full-stack skills (153 scripts)
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE                            # MIT

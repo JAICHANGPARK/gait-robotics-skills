@@ -53,8 +53,8 @@ flowchart LR
 
 ```bash
 # 1) BLE/Wi-Fi 전파인증 모듈·SAR·5개국 매트릭스 데모 & 실제 .kicad_pcb RF 감사
-uv run python skills/gait-robot-emc-kc-certification/scripts/emc_kc_and_grounding_analyzer.py --demo
-uv run python skills/gait-robot-emc-kc-certification/scripts/emc_kc_and_grounding_analyzer.py --pcb board.kicad_pcb --rf-cert --max-freq-ghz 5.8
+uv run python skills/gait-robot-wireless-ble-mobile-control/scripts/emc_kc_and_grounding_analyzer.py --demo
+uv run python skills/gait-robot-wireless-ble-mobile-control/scripts/emc_kc_and_grounding_analyzer.py --pcb board.kicad_pcb --rf-cert --max-freq-ghz 5.8
 
 # 2) 전파인증 대응 RF 회로도(B7_RF_CERT_TEST)·BOM·GATT·C99 브리지 생성
 uv run python skills/gait-robot-wireless-ble-mobile-control/scripts/wireless_ble_circuit_and_app_designer.py \

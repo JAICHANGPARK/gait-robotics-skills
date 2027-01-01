@@ -66,13 +66,13 @@
 
 ```bash
 # 3-DOF 하이브리드 GRF/충격 맵 & SE(3) PoE 데모
-uv run python skills/gait-robot-active-control-software/scripts/hybrid_leg_3dof_and_se3_dynamics.py --demo
+uv run python skills/gait-robotics-algorithms/scripts/hybrid_leg_3dof_and_se3_dynamics.py --demo
 
 # Joseph-form EKF & DARE LQR 데모
 uv run python skills/gait-robotics-algorithms/scripts/ekf_and_state_space_control.py --demo
 
 # 수정된 2-DOF REP-103 동역학 & RK4 데모
-uv run python skills/gait-robot-active-control-software/scripts/active_leg_dynamics_ctc.py --demo
+uv run python skills/gait-robotics-algorithms/scripts/active_leg_dynamics_ctc.py --demo
 ```
 
 ## 5. 참고 자료 (Verified Sources)

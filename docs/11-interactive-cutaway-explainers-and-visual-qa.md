@@ -58,11 +58,11 @@
 
 ```bash
 # 6대 내장 서브시스템 검증 + 오프라인 HTML 일괄 생성
-uv run python skills/gait-robot-3d-engineering-builds/scripts/subsystem_cutaway_explainer.py \
+uv run python skills/gait-robot-interactive-simulator/scripts/subsystem_cutaway_explainer.py \
   --all --out-dir ./cutaway_explainer_out
 
 # 원문 인용 전수 대조 + 4상태 시각 QA 콘택트 시트 (+ 로컬 Chrome 존재 시 PNG 캡처)
-uv run python skills/gait-robot-3d-engineering-builds/scripts/explainer_qa_and_quote_verifier.py \
+uv run python skills/gait-robot-interactive-simulator/scripts/explainer_qa_and_quote_verifier.py \
   --subject-json ./cutaway_explainer_out/qdd_actuator_subject.json \
   --html ./cutaway_explainer_out/qdd_actuator_cutaway_explainer.html \
   --repo-root . --capture --out-dir ./cutaway_qa_out

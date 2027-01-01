@@ -32,7 +32,7 @@ This repository commits to **clean-room, first-principles original robotics engi
 | Branded hook-and-loop fastener | **Hook-and-loop strap / webbing** |
 | Commercial robot model comparisons (in CAD/design skills) | **Clinical architecture class** (e.g., *crutch-assisted 12-DOF exoskeleton*, *self-balancing multi-joint frame*, *asymmetric unilateral AAN*) |
 
-> **Scope Note:** Regulatory **510(k) predicate comparison** documentation inside `skills/gait-robot-medical-certification/` and `skills/gait-robot-validation-regulatory/` legitimately references cleared devices as FDA/MFDS predicates and is intentionally excluded from the anti-imitation scanner.
+> **Scope Note:** Regulatory **510(k) predicate comparison** documentation inside `skills/gait-robot-medical-certification/` and `skills/gait-robot-medical-certification/` legitimately references cleared devices as FDA/MFDS predicates and is intentionally excluded from the anti-imitation scanner.
 
 ## 4. Automated Verification Gate (`ip_cleanroom_auditor.py`)
 

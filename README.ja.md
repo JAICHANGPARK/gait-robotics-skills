@@ -10,12 +10,12 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-v1.51.0-06B6D4?style=flat-square" alt="Version v1.51.0" />
-  <img src="https://img.shields.io/badge/skills-19%20Full--Stack-0EA5E9?style=flat-square" alt="19 Full-Stack Skills" />
+  <img src="https://img.shields.io/badge/skills-19%20Full--Stack-0EA5E9?style=flat-square" alt="19 Full-Stack Skills (29→19)" />
   <img src="https://img.shields.io/badge/tests-723%20Py%20%2B%206%20TS-10B981?style=flat-square" alt="723 Python + 6 TS Tests" />
-  <img src="https://img.shields.io/badge/PCBs-7%20Boards%20%C2%B7%201%2C034%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="7 PCBs 1,034 FPs 0 DRC" />
-  <img src="https://img.shields.io/badge/connectors-47%2F47%20Outward-14B8A6?style=flat-square" alt="47/47 Outward Connectors" />
-  <img src="https://img.shields.io/badge/3D%20Print-201%20Unique%20STLs%20%C2%B7%2029%203MF-F97316?style=flat-square" alt="201 Unique STLs and 29 3MF Plates" />
-  <img src="https://img.shields.io/badge/docs-26%20Guides%20%2B%20arXiv%20PDF-EC4899?style=flat-square" alt="26 Docs + arXiv PDF" />
+  <img src="https://img.shields.io/badge/PCBs-10%20Boards%20%C2%B7%201%2C666%20FPs%20%C2%B7%200%20DRC-8B5CF6?style=flat-square" alt="10 PCBs 1,666 FPs 0 DRC" />
+  <img src="https://img.shields.io/badge/3D%20Print-293%20STLs%20%C2%B7%2050%203MF-F97316?style=flat-square" alt="293 STLs and 50 3MF Plates" />
+  <img src="https://img.shields.io/badge/Shift--Left-15%2F15%20Gates%20%C2%B7%20Red--Team%20Critic-14B8A6?style=flat-square" alt="Shift-Left 15/15 Gates and Red-Team Critic" />
+  <img src="https://img.shields.io/badge/docs-38%20Guides%20%2B%20arXiv%20PDF-EC4899?style=flat-square" alt="38 Guides + arXiv PDF" />
   <img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
 
@@ -43,15 +43,13 @@
 
 > **CAD・PCB・3D プリント・図面・配線・臨床シミュレーション・論文 PDF まですべて収録** — [サンプル一覧](./samples/README.md) · [arXiv プレプリント PDF](./docs/paper/main.pdf) · [ディープリサーチ 26 編](./docs/README.md) · [コネクタ・ケーブル BOM (`docs/26`)](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md) · [28 スキル一覧](#28-種スキル一覧5-つのエンジニアリング領域グループ) · [インストール](#インストール方法claude-code--openai-codex--google-antigravity).
 
-| レイヤー | **`NORMAL` (`EXO-12DOF`)** ([`samples/exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/))<br/>臨床完全麻痺リハビリ (`100 kg` + `35.30 kg`) | **`LIGHT` (`GaitLite-W1`)** ([`samples/gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/))<br/>日常軽量股関節アシスト (`2.44 kg`) |
-| :--- | :--- | :--- |
-| **機構 CAD & IP54 ケース** | `ASM-100..500` 実 B-Rep `.step`/`.stl`・冷却ルーバー・IP54 `USB-C/microSD` ドア・`58.4 V` ドック・`TMP117` | 一体出力 `234×92×36 mm` `LW_104`・`LW_110B` IP54 フラップ・マイクロルーバー・`TMP117` |
-| **3D プリントパック (`.stl`/`.3mf`)** | **固有 `120` 種 / `125` STL · `.3MF` `22` 枚** ([ガイド](./samples/exo-12dof-sci-rehab/hardware/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) | **固有 `81` 種 / `81` STL · `.3MF` `7` 枚** ([ガイド](./samples/gaitlite-w1-daily-wearable/cad/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) |
-| **KiCad 10 + Kelvin PCB (`883 FPs`)** | **5 種 (`566 FPs`)** · **`0 ERR / 0 UNC · 23/23 外向き`** | **2 種 (`317 FPs`)** · **`0 ERR / 0 UNC · 16/16 外向き`** |
-| **配線 · コネクタ · 電圧フロー** | `48 V 15S4P LiFePO4`・8 レール Power Tree・3D B-Rep 配線図 ([`docs/26`](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)) | `21.6 V 6S1P 21700`・6 レール Power Tree・3D B-Rep 配線図 ([`docs/26`](./docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md)) |
-| **JIS/ISO 図面 & 組立ガイド** | 8 枚 PDF + 個別製作図 18 種 + **`160 PNs / 1,993 pcs`** ([手順書](./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md)) | 7 枚 PDF + 個別製作図 12 種 + **`51 PNs / 146 pcs`** ([手順書](./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md)) |
-| **臨床シミュレーション & 論文** | `1.00×` 実時間 MuJoCo + **`MyoSuite` 80 筋 (`0.258 m/s`)** ([`docs/25`](./docs/25-clinical-gait-speed-credibility-and-realtime-validation.md)) | HTML5 シミュレータ・Zero-Heap C++20/C99・[カットアウェイ](./samples/gaitlite-w1-daily-wearable/illustrate/gaitlite_w1_cutaway.html) |
-| **V&V 40 ゲート** | **`21/21` · `10/10` · `16/16` PASS** ([Dossier](./samples/exo-12dof-sci-rehab/release_dossier/ORCHESTRATION_SUMMARY.md)) | **`23/23` · `10/10` · `16/16` PASS** ([Dossier](./samples/gaitlite-w1-daily-wearable/release_dossier/ORCHESTRATION_SUMMARY.md)) |
+| レイヤー | **`HEAVY` (`TitanStride-H48` · Rev 2.8)** ([`heavy-48v-gait-assist/`](./samples/heavy-48v-gait-assist/)) | **`NORMAL` (`EXO-12DOF` · Rev 7.3)** ([`exo-12dof-sci-rehab/`](./samples/exo-12dof-sci-rehab/)) | **`LIGHT` (`GaitLite-W1`)** ([`gaitlite-w1-daily-wearable/`](./samples/gaitlite-w1-daily-wearable/)) |
+| :--- | :--- | :--- | :--- |
+| **機構 CAD & 長さ調整** | `.step` `60` 点 (`131` ソリッド・干渉 `0`)・3軸伸縮 (`TR12×3` + `Y` 軸ピン)・グロメット・Dリング・シュラウド・ブレーキ・コイル | `ASM-100..500` `.step`/`.stl`・IP54 ドア・足首直線整列 ([仕様](./docs/CAD_DESIGN_SPECIFICATION.ko.md)) | 一体 `LW_104`・IP54 フラップ・`6× 21700` + 埋込 `BMS-6S-4L` ([仕様](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md)) |
+| **3D プリント (`.stl`/`.3mf`)** | **`28` STL · `.3MF` `3` 枚** ([ガイド](./samples/heavy-48v-gait-assist/cad/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) | **`167` STL · `.3MF` `34` 枚** ([ガイド](./samples/exo-12dof-sci-rehab/hardware/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) | **`98` STL · `.3MF` `13` 枚** ([ガイド](./samples/gaitlite-w1-daily-wearable/cad/print_3dp_all_parts/3DP_PRINT_GUIDE.ko.md)) |
+| **KiCad 10 PCB (`10` 種 · `1,666` FPs · `0` DRC)** | **3 種 (`607 FPs`, `3 oz`):** `Hub-8L` / `Joint-6L` / `BMS-4L` — **`0` DRC/ERC** | **5 種 (`722 FPs`):** `PelvicHub-8L` 他 — **`0` DRC/ERC** | **2 種 (`337 FPs`):** `Mainboard-4L` / `BMS-6S-4L` — **`0` DRC/ERC** |
+| **FW (C99/C++20) & モデル** | [`software/`](./samples/heavy-48v-gait-assist/software/) + [`models/`](./samples/heavy-48v-gait-assist/models/) (URDF/MJCF) | [`software/`](./samples/exo-12dof-sci-rehab/software/) (`40`) + [`models/`](./samples/exo-12dof-sci-rehab/models/) (`13`) | [`firmware_control/`](./samples/gaitlite-w1-daily-wearable/firmware_control/) (`24`) + MJCF (`3`) |
+| **組立動画 & 批評ゲート (`SL-15`)** | [`55 s` MP4](./samples/heavy-48v-gait-assist/sim/titanstride_h48_commercial_assembly.mp4) · **`35/35` · `16/16` · Critic `100/100`** ([批評](./samples/heavy-48v-gait-assist/release_dossier/ADVERSARIAL_DESIGN_CRITIQUE.md)) | [`55 s` MP4](./samples/blender-step-assembly/gait_robot_commercial_showcase.mp4) · **`35/35` · `16/16` · Critic `100/100`** ([批評](./samples/exo-12dof-sci-rehab/release_dossier/ADVERSARIAL_DESIGN_CRITIQUE.md)) | [`40 s` MP4](./samples/gaitlite-w1-daily-wearable/sim/gaitlite_w1_commercial_assembly.mp4) · **`37/37` · `16/16` · Critic `100/100`** ([批評](./samples/gaitlite-w1-daily-wearable/release_dossier/ADVERSARIAL_DESIGN_CRITIQUE.md)) |
 
 ---
 
@@ -589,10 +587,10 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
 | [16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md](./docs/16-ble-wifi-rf-certification-sar-and-opensource-em-sim.md) | **BLE/Wi-Fi 電波認証ハードウェア・`SAR`/`MPE`・OSS EM シミュレーション**（モジュール再利用・`FL_RF`/`SWF`/`DTM`・`openEMS`/`gerber2ems`/`Palace`/`scikit-rf`） |
 | [18-scientific-foundations-theories-papers-and-standards.md](./docs/18-scientific-foundations-theories-papers-and-standards.md) | **基礎理論・検証済み `51` DOI 査読論文・`40+` 国際規格・`45+` OSS エコシステム総覧**（全 28 スキル対応表） |
 | [19-iec62304-software-configuration-management-and-lifecycle.md](./docs/19-iec62304-software-configuration-management-and-lifecycle.md) | **医療機器ソフトウェア構成管理 (SCM)・ライフサイクル規格ガイド（`v1.44.0`）** — `IEC 62304` §5–9・`IEEE 828`・**MFDS / FDA 2023 / EU MDR**・`CycloneDX 1.5` SBOM |
-| [20-master-orchestration-asme-vv40-hil-and-reliability.md](./docs/20-master-orchestration-asme-vv40-hil-and-reliability.md) | **統合マスターオーケストレータ・ASME V&V 40 16コーナー検証・HIL 残差監査・28スキル CI 認証（`v1.49.0`）** |
+| [20-master-orchestration-asme-vv40-hil-and-reliability.md](./docs/20-master-orchestration-asme-vv40-hil-and-reliability.md) | **統合マスターオーケストレータ・ASME V&V 40 16コーナー検証・HIL 残差監査・28スキル CI 認証（`v1.51.0`）** |
 | [21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md](./docs/21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md) | **剛体動力学・`SE(3)` PoE・3-DOF ハイブリッド GRF/衝撃・VHIP・Joseph EKF・DARE LQR** |
-| [22-user-personalization-hilo-bo-cmaes-and-rma.md](./docs/22-user-personalization-hilo-bo-cmaes-and-rma.md) | **個人最適化・Safe HiLO (`GP-BO`/`CMA-ES`)・Locked-Weight RMA・段階的支援低減（`v1.49.0`）** |
-| [paper/main.pdf](./docs/paper/main.pdf) | **arXiv プレプリント論文（`v1.49.0`, LaTeX/PDF）** — 28 スキル構成・4 層制御・ASME V&V 40・92 件検証済参考文献 |
+| [22-user-personalization-hilo-bo-cmaes-and-rma.md](./docs/22-user-personalization-hilo-bo-cmaes-and-rma.md) | **個人最適化・Safe HiLO (`GP-BO`/`CMA-ES`)・Locked-Weight RMA・段階的支援低減（`v1.51.0`）** |
+| [paper/main.pdf](./docs/paper/main.pdf) | **arXiv プレプリント論文（`v1.51.0`, LaTeX/PDF）** — 19 スキル構成・4 層制御・ASME V&V 40・92 件検証済参考文献 |
 | [15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md](./docs/15-sci-patient-anthropometry-full-load-physics-and-lessons-learned.md) | **SCI 体重/BMI 文献・`135.30 kg` 全負荷物理・12 の設計教訓 (`Rev 1.0 → 6.4`)** |
 | [17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md](./docs/17-anatomical-musculoskeletal-phri-and-myosuite-cosim.md) | **18 筋 Rajagopal + Voigt pHRI + `±15 mm` ICR + `MyoSuite` 80 筋ツイン** |
 | [23-per-board-temperature-sensing-and-thermal-telemetry.md](./docs/23-per-board-temperature-sensing-and-thermal-telemetry.md) | **基板別温度センサ（`TMP117`/`TMP1075`/`103AT` NTC）・`ALERT→STO`・8B CAN-FD** |
@@ -611,7 +609,7 @@ uv run python skills/gait-robot-interactive-simulator/scripts/mujoco_gait_sim.py
   <img src="assets/unified_control_room_and_motor_thermal.png" alt="モーター熱シミュレーション & 4階層統合監視アーキテクチャ" width="92%" />
 </p>
 | **8 大設計・組立・監査仕様書 (`.ko.md`)** | [EXO CAD](./docs/CAD_DESIGN_SPECIFICATION.ko.md) · [GW1 CAD](./docs/GAITLITE_W1_DESIGN_SPEC.ko.md) · [Battery/BMS](./docs/BATTERY_BMS_CHARGER_DESIGN_SPEC.ko.md) · [Harness](./docs/ELECTRICAL_SYSTEM_AND_HARNESS_SPEC.ko.md) · [Comm SI](./docs/COMM_BUS_AND_HARNESS_SPEC.ko.md) · [EXO WI](./docs/EXO12DOF_ASSEMBLY_GUIDE.ko.md) · [GW1 WI](./docs/GAITLITE_W1_ASSEMBLY_GUIDE.ko.md) · [Audit](./docs/PRODUCTION_ORDERING_RELEASE_AUDIT.ko.md) |
-| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 28 スキル + Antigravity 公式 Robotics / CAD / Blender プラグイン 7 段階 Co-Design ガイド |
+| [PLUGIN-ECOSYSTEM-CODESIGN.md](./docs/PLUGIN-ECOSYSTEM-CODESIGN.md) | 19 スキル + Antigravity 公式 Robotics / CAD / Blender プラグイン 7 段階 Co-Design ガイド |
 
 ---
 
@@ -740,6 +738,11 @@ done
 
 # TypeScript ブリッジテストを実行（6 件）
 bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
+
+# Shift-Left 15-gate check + Red-Team Critic + 19-skill Triple-Flagship CI gate
+uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py
+uv run python skills/gait-robot-adversarial-design-critic/scripts/adversarial_design_critic.py --all-samples --strict --lang ko
+uv run python skills/gait-robot-master-orchestrator/scripts/verify_all_skills_reliability.py
 ```
 
 ---
@@ -750,7 +753,7 @@ bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test
 gait-robotics-skills/
 ├── .python-version                    # uv 固定 Python 3.12
 ├── pyproject.toml                     # uv 設定（コア依存なし + sim/cad/rf extra）
-├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.49.0)
+├── plugin.json                        # Antigravity ネイティブマニフェスト (v1.51.0)
 ├── .claude-plugin/
 │   ├── plugin.json                    # Claude Code プラグインマニフェスト
 │   └── marketplace.json               # Claude Code マーケットプレイスカタログ
@@ -758,6 +761,8 @@ gait-robotics-skills/
 ├── .agents/plugins/marketplace.json   # OpenAI Codex マーケットプレイスカタログ
 ├── .github/workflows/ci.yml           # 自動 CI (uv / Python 3.12 + Bun)
 ├── assets/logo.svg                    # ベクターロゴ
+├── AGENTS.md                          # Always-loaded 19-skill KO/EN routing constitution
+├── CLAUDE.md                          # Mirror of AGENTS.md for Claude Code
 ├── rules/AGENTS.md                    # 共通 SI・REP-103・uv・ハード/制御安全ルール
 ├── docs/                              # ディープリサーチ論文整理 + SKILLS-SPECIFICATION.md
 ├── samples/                           # リファレンスロボット 2 種 (EXO-12DOF / GaitLite-W1)

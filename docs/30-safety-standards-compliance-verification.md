@@ -50,7 +50,7 @@ uv run python skills/gait-robot-medical-certification/scripts/medical_cert_gap_a
 uv run python skills/gait-robot-medical-certification/scripts/regulatory_pathway_planner.py --non-medical-wellness --has-wireless
 
 # 6) V&V / ISO 5363 / 생체역학 인터페이스 사용자 JSON 게이트 검증
-uv run python skills/gait-robot-validation-regulatory/scripts/vv_fmea_checker.py --spec-json <vv_spec.json> --out vv_result.json
+uv run python skills/gait-robot-medical-certification/scripts/vv_fmea_checker.py --spec-json <vv_spec.json> --out vv_result.json
 ```
 
 ---
@@ -60,4 +60,4 @@ uv run python skills/gait-robot-validation-regulatory/scripts/vv_fmea_checker.py
 - [`skills/gait-robot-medical-certification/references/05-iso5363-iso13482-biomechanical-and-functional-safety.md`](../skills/gait-robot-medical-certification/references/05-iso5363-iso13482-biomechanical-and-functional-safety.md)
 - [`skills/gait-robot-medical-certification/references/02-iec80601-2-78-and-hardware-safety-standards.md`](../skills/gait-robot-medical-certification/references/02-iec80601-2-78-and-hardware-safety-standards.md)
 - [`skills/gait-robot-medical-certification/SKILL.md`](../skills/gait-robot-medical-certification/SKILL.md)
-- [`skills/gait-robot-validation-regulatory/SKILL.md`](../skills/gait-robot-medical-certification/SKILL.md)
+- [`skills/gait-robot-medical-certification/SKILL.md`](../skills/gait-robot-medical-certification/SKILL.md)
