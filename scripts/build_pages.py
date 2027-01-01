@@ -38,11 +38,18 @@ MODEL_SOURCES = {
     "titanstride_h48.glb": Path("samples/heavy-48v-gait-assist/cad/titanstride_h48_web_viewer.glb"),
 }
 
+VIDEO_SOURCES = {
+    "trilogy_assembly.mp4": Path("samples/blender-step-assembly/gait_robot_trilogy_simultaneous_assembly.mp4"),
+    "exo12dof_assembly.mp4": Path("samples/blender-step-assembly/gait_robot_commercial_showcase.mp4"),
+    "gaitlite_w1_assembly.mp4": Path("samples/gaitlite-w1-daily-wearable/sim/gaitlite_w1_commercial_assembly.mp4"),
+    "titanstride_h48_assembly.mp4": Path("samples/heavy-48v-gait-assist/sim/titanstride_h48_commercial_assembly.mp4"),
+}
+
 EXPECTED_LANG_COUNT = 30
 EXPECTED_RTL_CODES = {"ar", "he", "fa", "ur"}
 
 _SRT_TIME_RE = re.compile(r"(\d{2}:\d{2}:\d{2}),(\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}),(\d{3})")
-_REF_RE = re.compile(r"\./((?:assets|demos|models|vendor)/[A-Za-z0-9._\-/]+)")
+_REF_RE = re.compile(r"\./((?:assets|demos|models|vendor|videos)/[A-Za-z0-9._\-/]+)")
 _MEDIA_EXTS = {".png", ".gif", ".mp4"}
 
 
@@ -168,6 +175,16 @@ def build_pages(repo_root: Path, out_dir: Path) -> int:
             return 1
         shutil.copy2(src_path, models_out / out_name)
 
+    # 4c. Copy latest Blender commercial/trilogy assembly MP4 videos
+    videos_bundle_out = out_dir / "videos"
+    videos_bundle_out.mkdir(parents=True, exist_ok=True)
+    for out_name, rel_src in VIDEO_SOURCES.items():
+        src_path = repo_root / rel_src
+        if not src_path.is_file():
+            print(f"ERROR: Missing assembly video source: {src_path}", file=sys.stderr)
+            return 1
+        shutil.copy2(src_path, videos_bundle_out / out_name)
+
     # 5. Generate static assets_manifest.js covering every PNG/GIF/MP4 in out_dir/assets/
     manifest_entries: list[dict[str, object]] = []
     out_assets_dir = out_dir / "assets"
@@ -194,7 +211,7 @@ def build_pages(repo_root: Path, out_dir: Path) -> int:
     required_refs = (
         html_refs
         | css_refs
-        | {r for r in (js_refs | stage_refs) if r.startswith(("demos/", "models/", "vendor/"))}
+        | {r for r in (js_refs | stage_refs) if r.startswith(("demos/", "models/", "vendor/", "videos/"))}
     )
 
     missing_required = sorted(r for r in required_refs if not (out_dir / r).is_file())
@@ -219,6 +236,7 @@ def build_pages(repo_root: Path, out_dir: Path) -> int:
         f"WebVTT tracks: {vtt_count} | "
         f"Standalone demos: {len(DEMO_SOURCES)} | "
         f"3D GLB models: {len(MODEL_SOURCES)} | "
+        f"Assembly videos: {len(VIDEO_SOURCES)} | "
         f"Missing required: 0"
     )
     if uncurated_media:

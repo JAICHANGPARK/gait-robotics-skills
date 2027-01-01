@@ -199,12 +199,50 @@ function initStage3D() {
     camera.updateProjectionMatrix();
   }
 
+  const SEMANTIC_PBR_FALLBACK = {
+    "Al7075+PMSM_24to1": { c: [0.06, 0.14, 0.28], met: 0.86, rgh: 0.25 },
+    "Al7075+PMSM_28to1": { c: [0.06, 0.14, 0.28], met: 0.86, rgh: 0.25 },
+    "Al7075-T6": { c: [0.50, 0.53, 0.58], met: 0.90, rgh: 0.25 },
+    "Al6061-T6_Anod": { c: [0.22, 0.25, 0.30], met: 0.86, rgh: 0.28 },
+    "Al7075-T6_LoadPlate": { c: [0.36, 0.39, 0.44], met: 0.88, rgh: 0.28 },
+    "Brass_CuZn39Pb3": { c: [0.78, 0.58, 0.18], met: 0.92, rgh: 0.22 },
+    "EPDM_65A_Rubber": { c: [0.04, 0.04, 0.05], met: 0.0, rgh: 0.86 },
+    "LiFePO4_Pack": { c: [0.04, 0.26, 0.19], met: 0.20, rgh: 0.38 },
+    "PA12-CF": { c: [0.07, 0.08, 0.11], met: 0.08, rgh: 0.50 },
+    "PA12-CF_Fan_IP68": { c: [0.07, 0.08, 0.11], met: 0.08, rgh: 0.50 },
+    "PA12-CF_Amber": { c: [0.85, 0.42, 0.02], met: 0.03, rgh: 0.30 },
+    "PA12-CF_Yellow": { c: [0.90, 0.68, 0.03], met: 0.03, rgh: 0.32 },
+    "PA12_Red": { c: [0.72, 0.05, 0.04], met: 0.03, rgh: 0.26 },
+    "Steel_12.9": { c: [0.08, 0.09, 0.11], met: 0.88, rgh: 0.30 },
+    "Steel_12.9_Geomet": { c: [0.08, 0.09, 0.11], met: 0.88, rgh: 0.30 },
+    "A4-80_SS": { c: [0.72, 0.74, 0.78], met: 0.96, rgh: 0.20 },
+    "Steel_17_4PH_Pin": { c: [0.72, 0.74, 0.78], met: 0.96, rgh: 0.20 },
+    "Steel_4140": { c: [0.76, 0.78, 0.81], met: 0.98, rgh: 0.16 },
+    "Steel_Hardened_m6": { c: [0.76, 0.78, 0.81], met: 0.98, rgh: 0.16 },
+    "Steel_52100_CRB": { c: [0.88, 0.90, 0.93], met: 0.99, rgh: 0.10 },
+    "TPU_Soft_ISO10993": { c: [0.12, 0.38, 0.42], met: 0.0, rgh: 0.78 },
+  };
+
   function enhanceMaterials(root) {
     root.traverse((obj) => {
       if (!obj.isMesh || !obj.material) return;
       const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
       mats.forEach((m) => {
         if (!m.isMeshStandardMaterial) return;
+        const isPlaceholder =
+          Math.abs(m.color.r - 0.6) < 0.02 &&
+          Math.abs(m.color.g - 0.6) < 0.02 &&
+          Math.abs(m.color.b - 0.6) < 0.02 &&
+          Math.abs(m.metalness - 0.5) < 0.02 &&
+          Math.abs(m.roughness - 0.4) < 0.02;
+        if (isPlaceholder) {
+          const p = SEMANTIC_PBR_FALLBACK[m.name];
+          if (p) {
+            m.color.setRGB(p.c[0], p.c[1], p.c[2]);
+            m.metalness = p.met;
+            m.roughness = p.rgh;
+          }
+        }
         // Give metals richer studio contrast without flattening colors
         if (m.metalness > 0.6) {
           m.envMapIntensity = 1.15;

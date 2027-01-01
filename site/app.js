@@ -75,6 +75,13 @@
 
   const HERO_STAGES = {
     clinical: { kind: "img", src: "./assets/demo_wearable_clinical_rehab.gif", capKey: "stage.cap.clinical" },
+    trilogy: {
+      kind: "video",
+      src: "./videos/trilogy_assembly.mp4",
+      poster: "./assets/exo12dof_studio_cycles_showcase.png",
+      vtt: "",
+      capKey: "stage.cap.trilogy"
+    },
     titanstride: { kind: "img", src: "./assets/demo_titanstride_h48_heavy_gait.gif", capKey: "stage.cap.titanstride" },
     hmi3mode: { kind: "img", src: "./assets/demo_hmi_3mode_operator_control.gif", capKey: "stage.cap.hmi3mode" },
     c99hil: { kind: "img", src: "./assets/demo_mujoco_c99_real_hil_closed_loop.gif", capKey: "stage.cap.c99hil" },
@@ -102,8 +109,8 @@
       i18nKey: "exo",
       specKeys: ["spec.actuation", "spec.power", "spec.electronics", "spec.vv"],
       specs: {
-        en: ["12-DOF hollow-shaft QDD", "48 V 15S4P LiFePO4", "17 PCBs, 15x IMU", "21/21 stages, 16/16 VV40"],
-        ko: ["12-DOF 중공축 QDD", "48 V 15S4P LiFePO4", "17 PCB, 15x IMU", "21/21 단계, 16/16 VV40"]
+        en: ["12-DOF QDD (Rev 7.3, 23:1)", "48 V 15S4P LiFePO4", "5 PCBs (722 FPs, 0 DRC)", "35/35 stages, Critic 100/100"],
+        ko: ["12-DOF QDD (Rev 7.3, 23:1)", "48 V 15S4P LiFePO4", "5 PCB (722 FP, DRC 0)", "35/35 단계, Critic 100/100"]
       },
       views: {
         studio: "./assets/exo12dof_studio_cycles_showcase.png",
@@ -118,6 +125,7 @@
         hmi: "./assets/exo_hmi_remote_buttons_sheet.png"
       },
       demos: [
+        { href: "./videos/exo12dof_assembly.mp4", key: "robot.demo.assemblyVideo" },
         { href: "./demos/gait_simulator.html", key: "robot.demo.sim" },
         { href: "./demos/exo12dof_qdd_cutaway.html", key: "robot.demo.exoCutaway" }
       ]
@@ -126,8 +134,8 @@
       i18nKey: "gaitlite",
       specKeys: ["spec.mass", "spec.power", "spec.acoustic", "spec.vv"],
       specs: {
-        en: ["2.44 kg total", "21.6 V 6S smart BMS", "Under 50 dBA", "23/23 stages, 16/16 VV40"],
-        ko: ["총 2.44 kg", "21.6 V 6S 스마트 BMS", "50 dBA 이하", "23/23 단계, 16/16 VV40"]
+        en: ["2.44 kg (6x21700 pack)", "21.6 V 6S smart BMS", "2 PCBs (337 FPs, 0 DRC)", "37/37 stages, Critic 100/100"],
+        ko: ["총 2.44 kg (6x21700 팩)", "21.6 V 6S 스마트 BMS", "2 PCB (337 FP, DRC 0)", "37/37 단계, Critic 100/100"]
       },
       views: {
         studio: "./assets/gaitlite_w1_studio_cycles_showcase.png",
@@ -142,6 +150,7 @@
         hmi: "./assets/gw1_hmi_remote_buttons_sheet.png"
       },
       demos: [
+        { href: "./videos/gaitlite_w1_assembly.mp4", key: "robot.demo.assemblyVideo" },
         { href: "./demos/gaitlite_w1_cutaway.html", key: "robot.demo.gw1Cutaway" },
         { href: "./demos/gait_simulator.html", key: "robot.demo.sim" }
       ]
@@ -150,8 +159,8 @@
       i18nKey: "titan",
       specKeys: ["spec.payload", "spec.power", "spec.regen", "spec.vv"],
       specs: {
-        en: ["150 kg load / 280 Nm pk", "48 V 15S4P 1,152 Wh", "Dual 2.2 ohm chopper", "3/3 PCBs, 16/16 VV40"],
-        ko: ["150 kg 하중 / 280 Nm pk", "48 V 15S4P 1,152 Wh", "듀얼 2.2 ohm 초퍼", "3/3 PCB, 16/16 VV40"]
+        en: ["150 kg / 280 Nm (Rev 2.8)", "48 V 15S4P 1,152 Wh", "3 PCBs 3 oz (607 FPs, 0 DRC)", "35/35 stages, Critic 100/100"],
+        ko: ["150 kg / 280 Nm (Rev 2.8)", "48 V 15S4P 1,152 Wh", "3 oz PCB 3종 (607 FP, DRC 0)", "35/35 단계, Critic 100/100"]
       },
       views: {
         studio: "./assets/titanstride_h48_cad_overview.png",
@@ -166,12 +175,69 @@
         hmi: "./assets/TitanStride_H48_PCB_3D_Artwork_Sheet.png"
       },
       demos: [
+        { href: "./videos/titanstride_h48_assembly.mp4", key: "robot.demo.assemblyVideo" },
         { href: "./demos/gait_simulator.html", key: "robot.demo.sim" }
       ]
     }
   };
 
   const SIM_SCENARIOS = [
+    {
+      id: "natural7p",
+      label: { en: "7-Principle gait", ko: "7원칙 자연보행" },
+      src: "./assets/demo_myosuite_80m_natural_gait_biomechanics.gif",
+      title: { en: "7-principle biomechanical gait naturalness (SL-10)", ko: "7원칙 생체역학 자연보행 검증 (SL-10)" },
+      desc: {
+        en: "Compares bare SCI collapse, legacy rigid exoskeleton motion, and the 7-principle hybrid IK/FK controller with counter-rotation and 3-segment arm follow-through in 80-muscle MyoLegs.",
+        ko: "80-근육 MyoLegs에서 맨몸 SCI 붕괴, 기존 강체 보행, 역회전·3분절 팔 스윙이 반영된 7원칙 하이브리드 IK/FK 제어기를 비교했습니다."
+      },
+      metrics: {
+        en: "SL-10 6/6 profiles PASS | Foot slip: 0.00 mm (vs 455.5 mm) | r = -0.988",
+        ko: "SL-10 6/6 프로파일 통과 | 발 미끄러짐: 0.00 mm | r = -0.988"
+      }
+    },
+    {
+      id: "imu7spatial",
+      label: { en: "7-IMU spatial", ko: "7-IMU 공간계" },
+      src: "./assets/demo_myosuite_80m_7imu_spatial_frame_estimation.gif",
+      title: { en: "Live 7-IMU 3D spatial frame estimation", ko: "실시간 7-IMU 3D 공간 좌표계 추정" },
+      desc: {
+        en: "Runs MultiImuSpatialEstimator at 100 Hz inside MuJoCo 3.17.0 x MyoLegs with BMM350 motor-EMI gating and Markley SO(3) quaternion averaging.",
+        ko: "MuJoCo 3.17.0 x MyoLegs 내부에서 100 Hz로 BMM350 모터 EMI 게이팅과 Markley SO(3) 사원수 평균화를 실시간 수행합니다."
+      },
+      metrics: {
+        en: "ODOM RMSE: 1.38 cm | R-Knee RMSE: 1.12 deg | Yaw unc.: 2.87 deg",
+        ko: "이동거리 RMSE: 1.38 cm | 무릎 RMSE: 1.12 deg | Yaw 불확도: 2.87 deg"
+      }
+    },
+    {
+      id: "footfallback",
+      label: { en: "Sensor fallback", ko: "발센서 폴백" },
+      src: "./assets/demo_myosuite_80m_foot_sensor_failure_fallback.gif",
+      title: { en: "Zero-foot-sensor cable-snap survival fallback", ko: "발 센서 단선 무센서 폴백 생존 검증" },
+      desc: {
+        en: "Simulates chatter and sudden cable snap in MuJoCo 3.17.0 x 80-muscle MyoLegs, switching cleanly to upper-leg IMU fallback with safe speed derating.",
+        ko: "발 센서 채터링 및 케이블 단선 고장 시 상지 IMU 폴백과 0.75배 안전 감속으로 즉시 전환하는 내고장성을 검증했습니다."
+      },
+      metrics: {
+        en: "Post-fault acc: 96.0% (vs 80.11%) | Chatter detect: 8.0 ms | 0.75x derate",
+        ko: "고장 후 정확도: 96.0% (기존 80.11%) | 채터 탐지: 8.0 ms | 0.75x 감속"
+      }
+    },
+    {
+      id: "torque100kg",
+      label: { en: "100 kg torque", ko: "100 kg 토크한계" },
+      src: "./assets/demo_100kg_sci_torque_envelope_stress_test.gif",
+      title: { en: "100 kg SCI torque envelope: M5 vs M6", ko: "100 kg 완전마비 토크 엔벨로프 (M5 vs M6)" },
+      desc: {
+        en: "Three-panel stress test contrasting NO ROBOT collapse against 165/130/85 Nm (M5) and 200/180/110 Nm (M6) actuators across level walk, 8 deg ramp, STS, and 16 cm stairs.",
+        ko: "135.3 kg 총하중에서 미착용, 165 Nm(M5), 200 Nm(M6) 구동기를 평지, 8도 경사, 기립, 16 cm 계단 조건으로 비교했습니다."
+      },
+      metrics: {
+        en: "Level & 8 deg ramp: M5 SF 1.54 / M6 SF 2.03 PASS | Unassisted STS/stair: M6 PASS",
+        ko: "평지·8도 경사: M5 SF 1.54 / M6 SF 2.03 | 무보조 기립·계단: M6 통과"
+      }
+    },
     {
       id: "disorders",
       label: { en: "Before vs after", ko: "착용 전후 비교" },
@@ -442,6 +508,10 @@
 
   // Curated atlas entries (all remaining files in assets/ auto-indexed via window.__ASSETS_MANIFEST__)
   const CURATED_ATLAS_ITEMS = [
+    { cat: "media", featured: true, kind: "video", src: "./videos/trilogy_assembly.mp4", thumb: "./assets/exo12dof_studio_cycles_showcase.png", vtt: "", title: { en: "3-Robot Trilogy Simultaneous Assembly (45s)", ko: "3종 동시 조립 트릴로지 영상 (45초)" }, meta: { en: "MP4 | HEAVY + NORMAL + LIGHT, 1,019 B-Rep solids", ko: "MP4 | HEAVY + NORMAL + LIGHT, 1,019 B-Rep 솔리드" } },
+    { cat: "media", featured: true, kind: "video", src: "./videos/titanstride_h48_assembly.mp4", thumb: "./assets/titanstride_h48_cad_overview.png", vtt: "", title: { en: "HEAVY: TitanStride-H48 Rev 2.8 Assembly (55s)", ko: "HEAVY: TitanStride-H48 Rev 2.8 상업용 조립 (55초)" }, meta: { en: "MP4 | 3-axis telescoping, shrouded fan, 3 oz PCBs", ko: "MP4 | 3축 길이조절, 슈라우드 팬, 3 oz PCB" } },
+    { cat: "media", featured: true, kind: "video", src: "./videos/exo12dof_assembly.mp4", thumb: "./assets/exo12dof_studio_cycles_showcase.png", vtt: "", title: { en: "NORMAL: EXO-12DOF Rev 7.3 Assembly (55s)", ko: "NORMAL: EXO-12DOF Rev 7.3 상업용 조립 (55초)" }, meta: { en: "MP4 | Straight coronal ankle, 23:1 Wolfrom QDD", ko: "MP4 | 정면 일자 발목 정렬, 23:1 Wolfrom QDD" } },
+    { cat: "media", featured: true, kind: "video", src: "./videos/gaitlite_w1_assembly.mp4", thumb: "./assets/gaitlite_w1_studio_cycles_showcase.png", vtt: "", title: { en: "LIGHT: GaitLite-W1 Assembly (40s)", ko: "LIGHT: GaitLite-W1 상업용 조립 (40초)" }, meta: { en: "MP4 | 6x 21700 pack, X-ray cutaway, IP54 TPU flap", ko: "MP4 | 6x 21700 배터리, X-ray 컷어웨이, IP54 덮개" } },
     { cat: "media", featured: true, kind: "video", src: "./assets/videos/gait-robotics-skills-x-highlight-60s.mp4", thumb: "./assets/system_master_blueprint.png", vtt: "./assets/videos/gait-robotics-skills-x-highlight-60s.vtt", title: { en: "60s Launch Highlight Video (1080p)", ko: "60초 런치 하이라이트 영상 (1080p)" }, meta: { en: "MP4 + WebVTT subtitles | 58.9 s", ko: "MP4 + 영문 WebVTT 자막 | 58.9초" } },
     { cat: "media", featured: true, kind: "video", src: "./assets/videos/gait-robotics-skills-showcase.mp4", thumb: "./assets/exo_all_boards_3d_gallery.png", vtt: "./assets/videos/gait-robotics-skills-showcase.vtt", title: { en: "Full Keynote Walkthrough Video (1080p)", ko: "전체 키노트 워크스루 영상 (1080p)" }, meta: { en: "MP4 + WebVTT subtitles | 144.6 s", ko: "MP4 + 영문 WebVTT 자막 | 144.6초" } },
     { cat: "media", featured: false, kind: "demo", href: "./demos/gait_simulator.html", thumb: "./assets/demo_mujoco_3d_sim.gif", title: { en: "Offline HTML5 Gait Simulator", ko: "오프라인 HTML5 보행 시뮬레이터" }, meta: { en: "Interactive 4-canvas real-time demo", ko: "인터랙티브 4-캔버스 실시간 데모" } },
@@ -449,9 +519,9 @@
     { cat: "media", featured: false, kind: "demo", href: "./demos/gaitlite_w1_cutaway.html", thumb: "./assets/illustrate_gaitlite_w1_cutaway.png", title: { en: "GaitLite-W1 Cutaway Viewer", ko: "GaitLite-W1 컷어웨이 뷰어" }, meta: { en: "Interactive standalone 3D HTML demo", ko: "독립 실행형 3D HTML 데모" } },
 
     // New Cycles PBR & TitanStride-H48 Showcase Assets
-    { cat: "cad", featured: true, src: "./assets/exo12dof_studio_cycles_showcase.png", title: { en: "EXO-12DOF Rev 7.1 Cycles PBR Showcase", ko: "EXO-12DOF Rev 7.1 Cycles PBR 쇼케이스" }, meta: "PNG | Full 1:1 B-Rep studio renders" },
+    { cat: "cad", featured: true, src: "./assets/exo12dof_studio_cycles_showcase.png", title: { en: "EXO-12DOF Rev 7.3 Cycles PBR Showcase", ko: "EXO-12DOF Rev 7.3 Cycles PBR 쇼케이스" }, meta: "PNG | Full 1:1 B-Rep studio renders" },
     { cat: "cad", featured: true, src: "./assets/gaitlite_w1_studio_cycles_showcase.png", title: { en: "GaitLite-W1 Cycles PBR Showcase", ko: "GaitLite-W1 Cycles PBR 쇼케이스" }, meta: "PNG | Blender Cycles studio renders" },
-    { cat: "cad", featured: true, src: "./assets/titanstride_h48_cad_overview.png", title: { en: "TitanStride-H48 CAD Overview", ko: "TitanStride-H48 CAD 개요" }, meta: "PNG | Heavy-class 48 V 150 kg platform" },
+    { cat: "cad", featured: true, src: "./assets/titanstride_h48_cad_overview.png", title: { en: "TitanStride-H48 Rev 2.8 CAD Overview", ko: "TitanStride-H48 Rev 2.8 CAD 개요" }, meta: "PNG | Heavy-class 48 V 150 kg platform" },
     { cat: "cad", featured: true, src: "./assets/titanstride_h48_qdd_closeup_cycles.png", title: { en: "TitanStride-H48 QDD Actuator Cycles Close-up", ko: "TitanStride-H48 QDD 구동기 Cycles 클로즈업" }, meta: "PNG | 280 Nm planetary actuator PBR" },
     { cat: "cad", featured: false, src: "./assets/titanstride_h48_orthotic_closeup.png", title: { en: "TitanStride-H48 Orthotic Shell Close-up", ko: "TitanStride-H48 보조기 쉘 클로즈업" }, meta: "PNG | Curved LSO/KAFO/AFO interface" },
     { cat: "cad", featured: false, contain: true, src: "./assets/titanstride_h48_iso_sheet1_ga.png", title: { en: "TitanStride-H48 ISO Sheet 1: GA", ko: "TitanStride-H48 ISO 도면 1: 총조립도" }, meta: "PNG | JIS B 0001 A1 HLR vector" },
@@ -555,11 +625,44 @@
     {
       id: "GaitLite-BMS-6S",
       name: "GaitLite-BMS-6S",
-      meta: { en: "GaitLite-W1 | Qty 1 | 6S Li-ion smart BMS", ko: "GaitLite-W1 | 1개 | 6S 리튬이온 스마트 BMS" },
+      meta: { en: "LIGHT | Qty 1 | 6S Li-ion smart BMS", ko: "LIGHT | 1개 | 6S 리튬이온 스마트 BMS" },
       interlock: { en: "Interlock: TMP1075 ALERT + BQ76942 TS to CHG_DIS / DSG_DIS", ko: "인터록: TMP1075 ALERT + BQ76942 TS -> 충방전 차단" },
       sensors: [
         ["RT_CELL_1/2", "2x NTC 10k 103AT", "6S pack thermal zones", "52.0 C", "60.0 C"],
         ["U_TEMP_CHG", "TMP1075 (I2C 0x4B)", "BQ25756 charger hotspot", "75.0 C", "90.0 C"]
+      ]
+    },
+    {
+      id: "TitanStride-Hub-8L",
+      name: "TitanStride-Hub-8L (3 oz)",
+      meta: { en: "HEAVY | Qty 1 | 8-layer 3 oz central hub, 8 standoffs (257 FPs)", ko: "HEAVY | 1개 | 8층 3 oz 중앙 허브, 8 스탠드오프 (257 FP)" },
+      interlock: { en: "Interlock: U_TEMP_HUB + U_TEMP_SKIN ALERT to dual-channel STO latch", ko: "인터록: U_TEMP_HUB + U_TEMP_SKIN ALERT -> 듀얼 STO 래치" },
+      sensors: [
+        ["U_TEMP_HUB", "TMP1075 (I2C 0x48)", "48 V DC-DC and power rail", "70.0 C", "85.0 C"],
+        ["U_TEMP_SKIN", "TMP117 (+/-0.1 C, 0x49)", "LSO lumbar skin interface", "39.5 C", "41.0 C"],
+        ["J_TEMP_SKIN", "External probe header", "Remote cuff thermistor", "39.5 C", "41.0 C"]
+      ]
+    },
+    {
+      id: "TitanStride-Joint-6L",
+      name: "TitanStride-Joint-6L (3 oz)",
+      meta: { en: "HEAVY | Qty 6 | 6-layer 3 oz 280 Nm QDD driver (175 FPs)", ko: "HEAVY | 6개 | 6층 3 oz 280 Nm QDD 드라이버 (175 FP)" },
+      interlock: { en: "Interlock: RT_FET ADC + TMP1075 ALERT to gate driver enable and STO", ko: "인터록: RT_FET ADC + TMP1075 ALERT -> 게이트 차단 및 STO" },
+      sensors: [
+        ["RT_FET", "NTC 10k 0402 (B=3950)", "Heavy 3-phase MOSFET stage", "85.0 C", "108.0 C"],
+        ["U_TEMP_BRD", "TMP1075 (I2C 0x48)", "PCB ambient hotspot", "75.0 C", "95.0 C"],
+        ["RT_STATOR", "Recommended NTC header", "280 Nm stator end-turn", "90.0 C", "115.0 C"]
+      ]
+    },
+    {
+      id: "TitanStride-BMS-4L",
+      name: "TitanStride-BMS-4L (3 oz)",
+      meta: { en: "HEAVY | Qty 1 | 4-layer 3 oz 15S4P BMS + dual 2.2 ohm chopper (175 FPs)", ko: "HEAVY | 1개 | 4층 3 oz 15S4P BMS + 듀얼 2.2 ohm 초퍼 (175 FP)" },
+      interlock: { en: "Interlock: BQ76952 TS + recommended NTC/TMP1075 pack & regen cut-off", ko: "인터록: BQ76952 TS + 권장 NTC/TMP1075 팩·회생 차단" },
+      sensors: [
+        ["RT_CELL_1..4", "Recommended 4x NTC", "15S4P 32700 pack zones", "52.0 C", "60.0 C"],
+        ["RT_REGEN", "Recommended HV NTC", "Dual 2.2 ohm / 200 W dump", "110.0 C", "145.0 C"],
+        ["U_TEMP_BMS", "Recommended TMP1075", "80 A MIDI fuse and FET bank", "70.0 C", "85.0 C"]
       ]
     }
   ];
@@ -601,17 +704,19 @@
   ];
 
   const DOC_LINKS = [
+    ["docs/paper/main.pdf", "Technical Paper PDF (arXiv-ready)", "paper"],
+    ["docs/SKILLS-SPECIFICATION.md", "19-Skill Consolidated Full-Stack Specification", "spec"],
+    ["docs/37-biomechanical-gait-naturalness-ik-fk-and-motion-audit.md", "7-Principle biomechanical gait naturalness (SL-10)", "docs/37"],
+    ["docs/36-shift-left-cross-domain-verification-architecture.md", "Shift-Left 15-gate cross-domain verification", "docs/36"],
+    ["docs/35-rev63-master-remediation-and-sensorless-foot-fallback.md", "Rev 6.3 master remediation and sensorless fallback", "docs/35"],
+    ["docs/34-original-design-ip-cleanroom-and-fto-guide.md", "Original design IP clean-room and FTO guide", "docs/34"],
+    ["docs/33-paralytic-shoe-on-robot-foot-sensor-resilience.md", "Paralytic shoe-on-robot foot-sensor resilience", "docs/33"],
+    ["docs/32-incomplete-sci-aan-and-cuff-slip-interlock.md", "Incomplete SCI AAN and cuff-slip C99 interlock", "docs/32"],
+    ["docs/31-100kg-torque-envelope-and-cuff-tightness-stress-tests.md", "100 kg torque envelope and cuff tightness sweep", "docs/31"],
+    ["docs/30-safety-standards-compliance-verification.md", "ISO 5363/13482/13849 quantitative safety verifier", "docs/30"],
     ["docs/29-multi-imu-3d-spatial-frame-and-motion-estimation.md", "Multi-IMU 3D spatial frame, Markley SO(3) and VIO", "docs/29"],
     ["docs/28-agentic-robotics-closed-loop-debug-and-sim-to-human-gate.md", "Agentic closed-loop debug and 3-stage gate", "docs/28"],
-    ["docs/27-unified-realtime-telemetry-and-control-room.ko.md", "Unified real-time control room and Cauer thermal", "docs/27"],
-    ["docs/26-pcb-connector-orientation-and-mating-cable-bom.ko.md", "PCB connector orientation and cable BOM (Rev 4.7)", "docs/26"],
-    ["docs/25-clinical-gait-speed-credibility-and-realtime-validation.md", "Clinical gait speed credibility and 1.00x GIF check", "docs/25"],
-    ["docs/24-pelvic-driven-gait-and-multi-imu-sensor-fusion.md", "Pelvic-driven intent and 15-IMU joint fusion", "docs/24"],
-    ["docs/23-per-board-temperature-sensing-and-thermal-telemetry.md", "Per-board NTC, TMP117 and CAN-FD telemetry", "docs/23"],
-    ["docs/22-user-personalization-hilo-bo-cmaes-and-rma.md", "HiLO (GP-BO/CMA-ES) and Locked-Weight RMA", "docs/22"],
-    ["docs/21-rigid-body-dynamics-jacobians-ekf-and-textbook-foundations.md", "SE(3) dynamics, hybrid impact, EKF and LQR", "docs/21"],
     ["docs/20-master-orchestration-asme-vv40-hil-and-reliability.md", "Master SSOT orchestrator and ASME V&V 40", "docs/20"],
-    ["docs/19-iec62304-software-configuration-management-and-lifecycle.md", "IEC 62304 SCMP and CycloneDX 1.5 SBOM", "docs/19"],
     ["docs/18-scientific-foundations-theories-papers-and-standards.md", "51 verified DOIs and 40+ standards index", "docs/18"]
   ];
 
@@ -815,7 +920,13 @@
       video.poster = item.poster || "";
       if (videoSrc.getAttribute("src") !== item.src) {
         videoSrc.setAttribute("src", item.src);
-        track.setAttribute("src", item.vtt || "");
+        if (item.vtt) {
+          track.setAttribute("src", item.vtt);
+          track.hidden = false;
+        } else {
+          track.removeAttribute("src");
+          track.hidden = true;
+        }
         video.load();
       }
     } else {
@@ -1030,7 +1141,13 @@
       lbVid.hidden = false;
       lbVid.poster = item.thumb || "";
       lbVidSrc.setAttribute("src", item.src);
-      lbTrack.setAttribute("src", item.vtt || "");
+      if (item.vtt) {
+        lbTrack.setAttribute("src", item.vtt);
+        lbTrack.hidden = false;
+      } else {
+        lbTrack.removeAttribute("src");
+        lbTrack.hidden = true;
+      }
       lbVid.load();
       openRaw.href = item.src;
     } else {
