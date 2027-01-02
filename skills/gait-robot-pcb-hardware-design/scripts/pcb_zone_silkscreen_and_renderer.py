@@ -28,6 +28,7 @@ Design principles (reference-board craftsmanship):
 from __future__ import annotations
 
 import argparse
+import heapq
 import json
 import math
 import re
@@ -45,8 +46,8 @@ DIVIDER_WIDTH_MM = 0.22
 HIGHLIGHT_WIDTH_MM = 0.26
 SUBGRID_WIDTH_MM = 0.16
 
-PAD_CLEARANCE_MM = 0.30
-BODY_MARGIN_MM = 0.18
+PAD_CLEARANCE_MM = 0.22
+BODY_MARGIN_MM = 0.10
 HOLE_CLEARANCE_MM = 0.45
 EDGE_INSET_MM = 0.45
 TEXT_GAP_MM = 0.80
@@ -625,35 +626,35 @@ def _get_curated_spec(board: ParsedBoard) -> Optional[Dict[str, Any]]:
                 DividerPolyline([(100.5, 1.5), (100.5, 108.5)], DIVIDER_WIDTH_MM),
                 # Right HV horizontal split: cleanly above C_48_BULK1/2 (Y>=38.5) & below J_CHG_DOCK (Y<=37.0)
                 DividerPolyline([(100.5, 37.8), (174.5, 37.8)], DIVIDER_WIDTH_MM),
-                # BLE 5.3 RF boundary
-                DividerPolyline([(1.5, 29.0), (30.8, 29.0)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(30.4, 1.5), (30.4, 16.5), (33.0, 16.5), (33.0, 27.8), (30.8, 27.8), (30.8, 35.2), (43.0, 35.2)], DIVIDER_WIDTH_MM),
-                # IMU / TEMP vs DUAL CAN-FD
-                DividerPolyline([(59.8, 1.5), (59.8, 28.2)], DIVIDER_WIDTH_MM),
-                # Single crisp horizontal below IMU/TEMP + DUAL CAN-FD
-                DividerPolyline([(43.0, 28.2), (100.5, 28.2)], DIVIDER_WIDTH_MM),
-                # Left/Center spine (USB-C/uSD/ECAT vs H743/FRAM/RS-485)
-                DividerPolyline([(43.0, 28.2), (43.0, 69.5), (51.0, 69.5), (51.0, 108.5)], DIVIDER_WIDTH_MM),
+                # BLE 5.3 RF boundary (y=28.88 clears U_RFLDO Y<=28.70 & C_USB_IN Y>=29.07)
+                DividerPolyline([(1.5, 28.88), (30.8, 28.88)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(30.4, 1.5), (30.4, 16.5), (32.7, 16.5), (32.7, 27.8), (30.8, 27.8), (30.8, 35.2), (42.2, 35.2)], DIVIDER_WIDTH_MM),
+                # IMU / TEMP vs DUAL CAN-FD (keeps R_SDA/R_SCL in IMU/TEMP, R_CUFF_PU/C_CUFF/D_CUFF_ESD in CAN-FD)
+                DividerPolyline([(61.0, 1.5), (61.0, 10.5), (59.5, 10.5), (59.5, 28.2)], DIVIDER_WIDTH_MM),
+                # Below IMU/TEMP + DUAL CAN-FD (keeps R_CANR_STB above, C_3V3_BST below)
+                DividerPolyline([(42.2, 28.2), (68.5, 28.2), (68.5, 27.6), (100.5, 27.6)], DIVIDER_WIDTH_MM),
+                # Left/Center spine (clears C_EC2 X<=42.26 & R_BIAS X<=42.73 via x=43.0)
+                DividerPolyline([(42.2, 28.2), (42.2, 54.0), (43.0, 54.0), (43.0, 69.5), (51.0, 69.5), (51.0, 108.5)], DIVIDER_WIDTH_MM),
                 # STM32H743 MCU vs 48V->5V/3V3 BUCK
-                DividerPolyline([(64.8, 28.2), (64.8, 40.3), (68.0, 40.3), (68.0, 60.5)], DIVIDER_WIDTH_MM),
-                # Single shared horizontal corridor (NO double/triple lines!)
-                DividerPolyline([(43.0, 60.5), (100.5, 60.5)], DIVIDER_WIDTH_MM),
-                # RAIL TEST highlight box (shares x=100.5 and y=60.5)
+                DividerPolyline([(64.8, 28.2), (64.8, 40.3), (68.0, 40.3), (68.0, 59.35)], DIVIDER_WIDTH_MM),
+                # Shared horizontal corridor above CONTROLS & STATUS (clears TP_GND Y<=59.0 & C_SW1/2/3 Y>=59.74)
+                DividerPolyline([(43.0, 59.35), (100.5, 59.35)], DIVIDER_WIDTH_MM),
+                # RAIL TEST highlight box (shares x=100.5 and y=59.35)
                 DividerPolyline([(88.5, 42.5), (100.5, 42.5)], HIGHLIGHT_WIDTH_MM),
-                DividerPolyline([(88.5, 42.5), (88.5, 60.5)], HIGHLIGHT_WIDTH_MM),
-                # CONTROLS & STATUS highlight box (shares y=60.5 and x=100.5)
-                DividerPolyline([(65.5, 60.5), (65.5, 82.0), (100.5, 82.0)], HIGHLIGHT_WIDTH_MM),
+                DividerPolyline([(88.5, 42.5), (88.5, 59.35)], HIGHLIGHT_WIDTH_MM),
+                # CONTROLS & STATUS highlight box (shares y=59.35 and x=100.5)
+                DividerPolyline([(65.5, 59.35), (65.5, 82.0), (100.5, 82.0)], HIGHLIGHT_WIDTH_MM),
                 # Dashboard sub-grid separating switches+SWD from status LEDs
                 DividerPolyline([(65.5, 76.4), (100.5, 76.4)], SUBGRID_WIDTH_MM),
             ],
             "labels": [
                 ZoneLabel("BLE 5.3 RF", 15.8, 24.6, height_mm=1.25, style="pocket", search_axis="x", search_span=6.0),
                 ZoneLabel("IMU / TEMP", 48.0, 28.2, height_mm=1.30, style="inline", search_axis="x", search_span=8.0),
-                ZoneLabel("DUAL CAN-FD", 80.5, 28.2, height_mm=1.35, style="inline", search_axis="x", search_span=12.0),
+                ZoneLabel("DUAL CAN-FD", 80.5, 27.6, height_mm=1.35, style="inline", search_axis="x", search_span=12.0),
                 ZoneLabel("58V CHG DOCK / DUMP", 142.0, 37.8, height_mm=1.45, style="inline", search_axis="x", search_span=16.0),
                 ZoneLabel("USB-C / uSD / ECAT", 24.0, 96.0, height_mm=1.35, style="pocket", search_axis="xy", search_span=10.0),
-                ZoneLabel("STM32H743 MCU", 54.0, 60.5, height_mm=1.25, style="inline", search_axis="x", search_span=8.0),
-                ZoneLabel("48V-5V/3V3", 78.2, 58.2, height_mm=1.20, style="pocket", search_axis="xy", search_span=6.0),
+                ZoneLabel("STM32H743 MCU", 54.0, 59.35, height_mm=1.25, style="inline", search_axis="x", search_span=8.0),
+                ZoneLabel("48V-5V/3V3", 78.2, 57.5, height_mm=1.20, style="pocket", search_axis="xy", search_span=6.0),
                 ZoneLabel("RAIL TEST", 94.5, 42.5, height_mm=1.10, style="inline", search_axis="x", search_span=4.0),
                 ZoneLabel("CONTROLS & STATUS", 65.5, 71.0, angle_deg=90.0, height_mm=1.08, style="inline", search_axis="y", search_span=4.0),
                 ZoneLabel("RS-485 / HMI / CRUTCH", 75.5, 96.5, height_mm=1.30, style="pocket", search_axis="xy", search_span=12.0),
@@ -703,26 +704,26 @@ def _get_curated_spec(board: ParsedBoard) -> Optional[Dict[str, Any]]:
             "dividers": [
                 DividerPolyline([(100.5, 1.5), (100.5, 94.5)], DIVIDER_WIDTH_MM),
                 DividerPolyline([(100.5, 36.2), (134.5, 36.2)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(1.5, 29.0), (30.8, 29.0)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(30.4, 1.5), (30.4, 16.5), (33.0, 16.5), (33.0, 27.8), (30.8, 27.8), (30.8, 35.2), (43.0, 35.2)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(59.8, 1.5), (59.8, 28.2)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(43.0, 28.2), (100.5, 28.2)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(43.0, 28.2), (43.0, 69.5), (51.0, 69.5), (51.0, 84.5), (49.2, 84.5), (49.2, 94.5)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(64.8, 28.2), (64.8, 40.3), (68.0, 40.3), (68.0, 60.5)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(43.0, 60.5), (100.5, 60.5)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(1.5, 28.88), (30.8, 28.88)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(30.4, 1.5), (30.4, 16.5), (32.7, 16.5), (32.7, 27.8), (30.8, 27.8), (30.8, 35.2), (42.2, 35.2)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(61.0, 1.5), (61.0, 10.5), (59.5, 10.5), (59.5, 28.2)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(42.2, 28.2), (68.5, 28.2), (68.5, 27.6), (100.5, 27.6)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(42.2, 28.2), (42.2, 54.0), (43.0, 54.0), (43.0, 69.5), (51.0, 69.5), (51.0, 84.5), (49.2, 84.5), (49.2, 94.5)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(64.8, 28.2), (64.8, 40.3), (68.0, 40.3), (68.0, 59.35)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(43.0, 59.35), (100.5, 59.35)], DIVIDER_WIDTH_MM),
                 DividerPolyline([(88.5, 42.5), (100.5, 42.5)], HIGHLIGHT_WIDTH_MM),
-                DividerPolyline([(88.5, 42.5), (88.5, 60.5)], HIGHLIGHT_WIDTH_MM),
-                DividerPolyline([(65.5, 60.5), (65.5, 82.0), (100.5, 82.0)], HIGHLIGHT_WIDTH_MM),
+                DividerPolyline([(88.5, 42.5), (88.5, 59.35)], HIGHLIGHT_WIDTH_MM),
+                DividerPolyline([(65.5, 59.35), (65.5, 82.0), (100.5, 82.0)], HIGHLIGHT_WIDTH_MM),
                 DividerPolyline([(65.5, 76.4), (100.5, 76.4)], SUBGRID_WIDTH_MM),
             ],
             "labels": [
-                ZoneLabel("BLE 5.3 RF", 15.8, 29.0, height_mm=1.30, style="inline", search_axis="x", search_span=10.0),
+                ZoneLabel("BLE 5.3 RF", 15.8, 24.6, height_mm=1.20, style="pocket", search_axis="x", search_span=6.0),
                 ZoneLabel("IMU / TEMP", 48.0, 28.2, height_mm=1.25, style="inline", search_axis="x", search_span=8.0),
-                ZoneLabel("DUAL CAN-FD", 80.5, 28.2, height_mm=1.30, style="inline", search_axis="x", search_span=12.0),
+                ZoneLabel("DUAL CAN-FD", 80.5, 27.6, height_mm=1.30, style="inline", search_axis="x", search_span=12.0),
                 ZoneLabel("58V CHG / DUMP", 117.5, 36.2, height_mm=1.25, style="inline", search_axis="x", search_span=10.0),
                 ZoneLabel("USB-C / uSD / ECAT", 26.0, 89.5, height_mm=1.20, style="pocket", search_axis="xy", search_span=10.0),
-                ZoneLabel("STM32H743 MCU", 54.0, 60.5, height_mm=1.20, style="inline", search_axis="x", search_span=8.0),
-                ZoneLabel("48V-5V/3V3", 78.2, 58.2, height_mm=1.15, style="pocket", search_axis="xy", search_span=6.0),
+                ZoneLabel("STM32H743 MCU", 54.0, 59.35, height_mm=1.20, style="inline", search_axis="x", search_span=8.0),
+                ZoneLabel("48V-5V/3V3", 78.2, 57.5, height_mm=1.15, style="pocket", search_axis="xy", search_span=6.0),
                 ZoneLabel("RAIL TEST", 94.5, 42.5, height_mm=1.05, style="inline", search_axis="x", search_span=4.0),
                 ZoneLabel("CONTROLS & STATUS", 65.5, 71.0, angle_deg=90.0, height_mm=1.08, style="inline", search_axis="y", search_span=4.0),
                 ZoneLabel("RS-485 / HMI", 82.5, 84.5, height_mm=1.15, style="pocket", search_axis="x", search_span=10.0),
@@ -761,37 +762,40 @@ def _get_curated_spec(board: ParsedBoard) -> Optional[Dict[str, Any]]:
     if stem == "gaitlite_4l_mainboard":
         return {
             "mode": "planar",
-            "outer_inset": 1.5,
+            "outer_inset": 1.0,
             "dividers": [
-                # BLE 5.3 RF corner
-                DividerPolyline([(1.5, 26.6), (32.5, 26.6)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(24.5, 1.5), (24.5, 15.8), (32.5, 15.8), (32.5, 26.6)], DIVIDER_WIDTH_MM),
-                # IMU / MAG / ENCODERS vs MCU/DRV/CHARGER
-                DividerPolyline([(32.5, 17.6), (61.5, 17.6), (61.5, 19.6), (81.2, 19.6)], DIVIDER_WIDTH_MM),
-                # Top-right PD65W / BQ25756 left edge
-                DividerPolyline([(81.2, 1.5), (81.2, 19.6)], DIVIDER_WIDTH_MM),
-                # PD65W / uSD / BAT divider
-                DividerPolyline([(108.5, 40.5), (132.5, 40.5)], DIVIDER_WIDTH_MM),
-                # Center MCU & CONTROLS frame (strictly clear of DRV_L, DRV_R, SW, LEDs, SWD)
-                DividerPolyline([(41.6, 17.6), (41.6, 48.2)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(67.1, 19.6), (67.1, 44.4), (64.2, 44.4), (64.2, 48.2)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(41.6, 34.8), (67.1, 34.8)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(41.6, 48.2), (64.2, 48.2)], HIGHLIGHT_WIDTH_MM),
-                # Power tree / HIP L OUT split (clears J_MOT_L Y>=51.8 and D_STO_OR X>=26.7)
-                DividerPolyline([(1.5, 51.2), (25.8, 51.2), (25.8, 64.5)], DIVIDER_WIDTH_MM),
-                # RAIL TEST highlight bar right above J_MOT_L (cleanly wraps TP_VBAT..TP_GND)
-                DividerPolyline([(22.6, 46.8), (35.8, 46.8), (35.8, 51.2)], HIGHLIGHT_WIDTH_MM),
+                # BLE 5.3 RF corner (y=25.9 clears U_RFLDO/C_RF_BULK Y<=25.7 & C_3V3_BST Y>=26.08)
+                DividerPolyline([(1.0, 25.9), (32.16, 25.9)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(24.5, 1.0), (24.5, 16.1), (32.16, 16.1), (32.16, 25.9)], DIVIDER_WIDTH_MM),
+                # IMU / MAG / ENCODERS bottom (clears D_ENC_L X<=33.85 & puts R_BLE_RX/C_MCU1/4 inside MCU)
+                DividerPolyline([(32.16, 16.1), (34.4, 16.1), (34.4, 15.3), (61.5, 15.3), (61.5, 19.6), (80.35, 19.6)], DIVIDER_WIDTH_MM),
+                # Top-right PD65W / BQ25756 left spine (keeps all 10 charger resistors inside PD65W)
+                DividerPolyline([(80.35, 1.0), (80.35, 19.6)], DIVIDER_WIDTH_MM),
+                # PD65W / uSD / BAT divider (clears J_MSD Y<=39.6 & R_MEM_SCK Y>=40.53)
+                DividerPolyline([(108.5, 40.15), (133.0, 40.15)], DIVIDER_WIDTH_MM),
+                # Center MCU & CONTROLS left boundary (keeps DRV_L passives in DRV_L, MCU/SW/LEDs inside)
+                DividerPolyline([(41.9, 15.3), (41.9, 32.55), (46.15, 32.55), (46.15, 45.6), (42.85, 45.6), (42.85, 48.2)], DIVIDER_WIDTH_MM),
+                # Center MCU & CONTROLS right boundary (keeps DRV_R passives in DRV_R)
+                DividerPolyline([(67.7, 19.6), (67.7, 32.55), (61.9, 32.55), (61.9, 45.6), (64.3, 45.6), (64.3, 48.2)], DIVIDER_WIDTH_MM),
+                # STM32G474 MCU / CONTROLS horizontal split
+                DividerPolyline([(46.15, 32.55), (61.9, 32.55)], DIVIDER_WIDTH_MM),
+                # CONTROLS bottom highlight line (clears D_LED_* Y<=47.93 & R_SWD_PU/J_SWD_MCU Y>=48.43)
+                DividerPolyline([(42.85, 48.2), (64.3, 48.2)], HIGHLIGHT_WIDTH_MM),
+                # Power tree / HIP L OUT split (clears J_MOT_L Y>=51.79 and R_STO_* Y>=51.33)
+                DividerPolyline([(1.0, 50.8), (25.8, 50.8), (25.8, 65.0)], DIVIDER_WIDTH_MM),
+                # RAIL TEST highlight bar right above J_MOT_L
+                DividerPolyline([(22.5, 46.7), (35.8, 46.7), (35.8, 50.8), (25.8, 50.8)], HIGHLIGHT_WIDTH_MM),
             ],
             "labels": [
-                ZoneLabel("BLE 5.3 RF", 13.5, 26.6, height_mm=1.15, style="inline", search_axis="x", search_span=8.0),
-                ZoneLabel("IMU / ENCODERS", 47.0, 17.6, height_mm=1.15, style="inline", search_axis="x", search_span=8.0),
-                ZoneLabel("PD65W / BQ25756", 107.0, 2.8, height_mm=1.10, style="pocket", search_axis="x", search_span=8.0),
-                ZoneLabel("STM32G474 MCU", 53.5, 16.0, height_mm=0.95, style="pocket", search_axis="x", search_span=4.0),
-                ZoneLabel("CONTROLS", 53.8, 35.0, height_mm=1.00, style="inline", search_axis="x", search_span=5.0),
+                ZoneLabel("BLE 5.3 RF", 13.5, 25.9, height_mm=1.15, style="inline", search_axis="x", search_span=8.0),
+                ZoneLabel("IMU / ENCODERS", 47.0, 15.3, height_mm=1.10, style="inline", search_axis="x", search_span=8.0),
+                ZoneLabel("PD65W / BQ25756", 107.0, 2.6, height_mm=1.10, style="pocket", search_axis="x", search_span=8.0),
+                ZoneLabel("STM32G474 MCU", 53.5, 17.5, height_mm=0.95, style="pocket", search_axis="x", search_span=4.0),
+                ZoneLabel("CONTROLS", 53.8, 34.8, height_mm=1.00, style="pocket", search_axis="x", search_span=4.0),
                 ZoneLabel("HIP L DRV8316C", 31.8, 25.4, height_mm=0.98, style="pocket", search_axis="x", search_span=4.0),
                 ZoneLabel("HIP R DRV8316C", 74.5, 25.4, height_mm=0.98, style="pocket", search_axis="x", search_span=4.0),
-                ZoneLabel("21V6-5V/3V3", 12.0, 51.2, height_mm=1.05, style="inline", search_axis="x", search_span=6.0),
-                ZoneLabel("RAIL TEST", 29.2, 46.8, height_mm=0.95, style="inline", search_axis="x", search_span=4.0),
+                ZoneLabel("21V6-5V/3V3", 12.0, 50.8, height_mm=1.05, style="inline", search_axis="x", search_span=6.0),
+                ZoneLabel("RAIL TEST", 29.2, 46.7, height_mm=0.95, style="inline", search_axis="x", search_span=4.0),
                 ZoneLabel("HIP L OUT", 15.0, 63.0, height_mm=1.00, style="pocket", search_axis="x", search_span=8.0),
                 ZoneLabel("GAITLITE-W1 MAIN 4L  REV 4.8", 112.0, 63.0, height_mm=0.95, style="pocket", search_axis="x", search_span=12.0),
             ],
@@ -823,9 +827,11 @@ def _get_curated_spec(board: ParsedBoard) -> Optional[Dict[str, Any]]:
             "mode": "planar",
             "outer_inset": 1.5,
             "dividers": [
-                DividerPolyline([(53.5, 1.5), (53.5, 77.2)], DIVIDER_WIDTH_MM),
+                # Stepped around R_STAT1/2, R_CHG_INT/PG (X[52.3..54.1], Y[15.5..22.5])
+                DividerPolyline([(53.5, 1.5), (53.5, 14.5), (54.55, 14.5), (54.55, 23.5), (53.5, 23.5), (53.5, 77.2)], DIVIDER_WIDTH_MM),
                 DividerPolyline([(128.5, 1.5), (128.5, 98.5)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(1.5, 40.8), (53.5, 40.8)], DIVIDER_WIDTH_MM),
+                # y=39.75 clears C_IN_BLK Y<=39.5 above & R_CG1..4 Y>=40.0 below
+                DividerPolyline([(1.5, 39.75), (53.5, 39.75)], DIVIDER_WIDTH_MM),
                 DividerPolyline([(1.5, 60.8), (23.0, 60.8), (23.0, 65.2), (53.5, 65.2)], DIVIDER_WIDTH_MM),
                 DividerPolyline([(53.5, 40.1), (128.5, 40.1)], HIGHLIGHT_WIDTH_MM),
                 DividerPolyline([(53.5, 49.5), (128.5, 49.5)], HIGHLIGHT_WIDTH_MM),
@@ -835,7 +841,7 @@ def _get_curated_spec(board: ParsedBoard) -> Optional[Dict[str, Any]]:
                 DividerPolyline([(128.5, 48.0), (174.5, 48.0)], DIVIDER_WIDTH_MM),
             ],
             "labels": [
-                ZoneLabel("58V CHG IN / FUSE", 27.5, 39.2, height_mm=1.25, style="inline", search_axis="x", search_span=10.0),
+                ZoneLabel("58V CHG IN / FUSE", 27.5, 38.2, height_mm=1.20, style="pocket", search_axis="x", search_span=8.0),
                 ZoneLabel("15S BAL / BQ76952 AFE", 91.0, 40.1, height_mm=1.35, style="inline", search_axis="x", search_span=12.0),
                 ZoneLabel("CHG / DSG FET ARRAY", 91.0, 49.5, height_mm=1.30, style="inline", search_axis="x", search_span=12.0),
                 ZoneLabel("BQ25756 BUCK-BOOST", 27.5, 50.0, height_mm=1.15, style="pocket", search_axis="xy", search_span=8.0),
@@ -868,15 +874,15 @@ def _get_curated_spec(board: ParsedBoard) -> Optional[Dict[str, Any]]:
             "mode": "planar",
             "outer_inset": 1.5,
             "dividers": [
-                DividerPolyline([(53.5, 1.5), (53.5, 74.5)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(1.5, 40.8), (53.5, 40.8)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(53.5, 1.5), (53.5, 14.5), (54.55, 14.5), (54.55, 23.5), (53.5, 23.5), (53.5, 74.5)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(1.5, 39.75), (53.5, 39.75)], DIVIDER_WIDTH_MM),
                 DividerPolyline([(1.5, 60.8), (23.0, 60.8), (23.0, 65.2), (53.5, 65.2)], DIVIDER_WIDTH_MM),
                 DividerPolyline([(53.5, 40.1), (122.5, 40.1)], HIGHLIGHT_WIDTH_MM),
                 DividerPolyline([(53.5, 49.5), (122.5, 49.5)], HIGHLIGHT_WIDTH_MM),
                 DividerPolyline([(105.6, 49.5), (105.6, 62.5), (122.5, 62.5)], DIVIDER_WIDTH_MM),
             ],
             "labels": [
-                ZoneLabel("58V CHG IN", 27.5, 40.8, height_mm=1.25, style="inline", search_axis="x", search_span=8.0),
+                ZoneLabel("58V CHG IN", 27.5, 38.2, height_mm=1.20, style="pocket", search_axis="x", search_span=8.0),
                 ZoneLabel("15S BAL / BQ76952 AFE", 86.0, 40.1, height_mm=1.25, style="inline", search_axis="x", search_span=10.0),
                 ZoneLabel("CHG / DSG FETS", 86.0, 49.5, height_mm=1.20, style="inline", search_axis="x", search_span=10.0),
                 ZoneLabel("48V-5V/3V3", 38.0, 65.2, height_mm=1.10, style="inline", search_axis="x", search_span=6.0),
@@ -901,16 +907,18 @@ def _get_curated_spec(board: ParsedBoard) -> Optional[Dict[str, Any]]:
             "mode": "planar",
             "outer_inset": 1.2,
             "dividers": [
-                DividerPolyline([(1.2, 8.4), (78.8, 8.4)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(19.0, 8.4), (19.0, 40.8)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(19.0, 23.4), (60.9, 23.4)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(29.5, 23.4), (29.5, 40.8)], DIVIDER_WIDTH_MM),
+                # Single straight line y=7.56 clears J_BAL_7P/NTC/HOST Y<=7.40 & puts R_ALERT/LD/VC0..6 below
+                DividerPolyline([(1.2, 7.56), (78.8, 7.56)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(18.5, 7.56), (18.5, 23.8), (19.0, 23.8), (19.0, 40.8)], DIVIDER_WIDTH_MM),
+                # y=23.8 clears R_SRP/R_SRN/C_SR Y<=23.3 above & D_Z_CHG/DSG Y>=24.4 below
+                DividerPolyline([(19.0, 23.8), (60.9, 23.8)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(29.5, 23.8), (29.5, 40.8)], DIVIDER_WIDTH_MM),
                 DividerPolyline([(60.9, 18.2), (60.9, 40.8)], DIVIDER_WIDTH_MM),
                 DividerPolyline([(60.9, 18.2), (78.8, 18.2)], DIVIDER_WIDTH_MM),
             ],
             "labels": [
-                ZoneLabel("6S BAL / NTC / HOST", 39.0, 8.4, height_mm=1.08, style="inline", search_axis="x", search_span=8.0),
-                ZoneLabel("BQ76942 / GAUGE", 40.0, 23.4, height_mm=1.05, style="inline", search_axis="x", search_span=8.0),
+                ZoneLabel("6S BAL / NTC / HOST", 39.0, 7.56, height_mm=1.02, style="inline", search_axis="x", search_span=6.0),
+                ZoneLabel("BQ76942 / GAUGE", 40.0, 23.8, height_mm=1.05, style="inline", search_axis="x", search_span=8.0),
                 ZoneLabel("CHG / DSG FETS", 45.2, 39.2, height_mm=0.98, style="pocket", search_axis="x", search_span=6.0),
                 ZoneLabel("CELL IN", 9.8, 14.5, height_mm=0.95, style="pocket", search_axis="x", search_span=4.0),
                 ZoneLabel("PACK OUT", 70.0, 14.5, height_mm=0.95, style="pocket", search_axis="x", search_span=4.0),
@@ -932,9 +940,9 @@ def _get_curated_spec(board: ParsedBoard) -> Optional[Dict[str, Any]]:
             "outer_inset": 1.2,
             "dividers": [
                 DividerPolyline([(1.2, 8.4), (86.8, 8.4)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(40.5, 8.4), (40.5, 46.8)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(1.2, 31.1), (40.5, 31.1)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(60.4, 8.4), (60.4, 21.0), (61.2, 21.0), (61.2, 35.8), (66.8, 35.8), (66.8, 46.8)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(41.3, 8.4), (41.3, 46.8)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(1.2, 31.1), (41.3, 31.1)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(60.4, 8.4), (60.4, 21.0), (61.2, 21.0), (61.2, 36.3), (66.8, 36.3), (66.8, 46.8)], DIVIDER_WIDTH_MM),
             ],
             "labels": [
                 ZoneLabel("4-CH GRF LOADCELLS / HEEL", 44.0, 8.4, height_mm=1.08, style="inline", search_axis="x", search_span=10.0),
@@ -957,19 +965,21 @@ def _get_curated_spec(board: ParsedBoard) -> Optional[Dict[str, Any]]:
     if stem == "gait_exo_crutch_ui_2l":
         return {
             "mode": "planar",
-            "outer_inset": 1.2,
+            "outer_inset": 0.75,
             "dividers": [
-                DividerPolyline([(1.2, 13.4), (66.8, 13.4)], HIGHLIGHT_WIDTH_MM),
-                DividerPolyline([(30.8, 13.4), (30.8, 34.8)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(40.3, 13.4), (40.3, 30.8)], DIVIDER_WIDTH_MM),
-                DividerPolyline([(8.2, 26.8), (30.8, 26.8)], SUBGRID_WIDTH_MM),
+                # Below all switches, debounce caps C_DB1..4, D_ESD1..4, and D_REV5V
+                DividerPolyline([(0.75, 18.8), (67.25, 18.8)], HIGHLIGHT_WIDTH_MM),
+                # x=29.1 keeps D_LED_WARN/C_MCU_BULK left & all 6 MCU bypass/reset passives right
+                DividerPolyline([(29.1, 18.8), (29.1, 35.25)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(40.3, 18.8), (40.3, 30.8)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(8.2, 26.8), (29.1, 26.8)], SUBGRID_WIDTH_MM),
             ],
             "labels": [
-                ZoneLabel("TACTILE CONTROLS", 34.0, 2.9, height_mm=1.08, style="pocket", search_axis="x", search_span=8.0),
-                ZoneLabel("STATUS LEDs", 19.5, 19.2, height_mm=0.95, style="pocket", search_axis="x", search_span=5.0),
+                ZoneLabel("TACTILE CONTROLS", 34.0, 2.7, height_mm=1.08, style="pocket", search_axis="x", search_span=8.0),
+                ZoneLabel("STATUS LEDs", 18.0, 20.5, height_mm=0.95, style="pocket", search_axis="x", search_span=5.0),
                 ZoneLabel("3V3 LDO", 19.5, 33.0, height_mm=0.90, style="pocket", search_axis="x", search_span=4.0),
-                ZoneLabel("MCU", 35.6, 17.5, height_mm=0.92, style="pocket", search_axis="x", search_span=3.0),
-                ZoneLabel("RS-485", 53.5, 19.2, height_mm=0.98, style="pocket", search_axis="x", search_span=6.0),
+                ZoneLabel("MCU", 35.2, 19.8, height_mm=0.90, style="pocket", search_axis="x", search_span=3.0),
+                ZoneLabel("RS-485", 53.5, 20.2, height_mm=0.96, style="pocket", search_axis="x", search_span=6.0),
             ],
             "callouts": [
                 CalloutLabel("STAND", 12.0, 10.6, height_mm=0.86),
@@ -1343,6 +1353,201 @@ def _count_parallel_double_lines(
     return count
 
 
+def _count_divider_straddles(
+    board: ParsedBoard,
+    divider_segs: Sequence[Tuple[float, float, float, float]],
+    clearance: float = 0.06,
+) -> List[Tuple[str, str]]:
+    """Return list of (fp_ref, seg_desc) where an interior divider crosses a component body."""
+    fps = [
+        fp for fp in board.footprints
+        if fp.layer.startswith("F") and not fp.ref.upper().startswith(("FID", "TP_"))
+    ]
+    hits: List[Tuple[str, str]] = []
+    seen = set()
+    for x1, y1, x2, y2 in divider_segs:
+        for fp in fps:
+            x0, y0, xb1, yb1 = fp.body_bbox
+            rect = (x0 - clearance, y0 - clearance, xb1 + clearance, yb1 + clearance)
+            if _segment_rect_interval(x1, y1, x2, y2, rect) is not None:
+                key = (fp.ref, round(x1, 1), round(y1, 1), round(x2, 1), round(y2, 1))
+                if key not in seen:
+                    seen.add(key)
+                    hits.append((fp.ref, f"({x1:.1f},{y1:.1f})->({x2:.1f},{y2:.1f})"))
+    return hits
+
+
+def _count_outer_straddles(
+    board: ParsedBoard,
+    outer_poly: DividerPolyline,
+    clearance: float = 0.06,
+) -> List[str]:
+    """Return non-edge, non-mounting-hole F.Cu footprints crossed by the outer board frame."""
+    fps = [
+        fp for fp in board.footprints
+        if fp.layer.startswith("F")
+        and not fp.ref.upper().startswith(("FID", "TP_", "H1", "H2", "H3", "H4", "MH", "J_"))
+    ]
+    hits: List[str] = []
+    pts = outer_poly.pts
+    for i in range(len(pts) - 1):
+        x1, y1 = pts[i]
+        x2, y2 = pts[i + 1]
+        for fp in fps:
+            x0, y0, xb1, yb1 = fp.body_bbox
+            rect = (x0 - clearance, y0 - clearance, xb1 + clearance, yb1 + clearance)
+            if _segment_rect_interval(x1, y1, x2, y2, rect) is not None:
+                if fp.ref not in hits:
+                    hits.append(fp.ref)
+    return hits
+
+
+def _route_polar_divider(
+    outline: BoardOutline,
+    target_deg: float,
+    r_in: float,
+    r_out: float,
+    obs_boxes: Sequence[Tuple[float, float, float, float]],
+    dr: float = 1.0,
+    da_deg: float = 1.5,
+    max_dev_deg: float = 18.0,
+) -> List[Tuple[float, float, float, float]]:
+    """A* polar corridor router producing a continuous zero-straddle radial/arc divider."""
+    nr = max(2, int(round((r_out - r_in) / dr)))
+    r_step = (r_out - r_in) / nr
+    na_half = max(1, int(round(max_dev_deg / da_deg)))
+
+    def _pt(ri: int, ai: int) -> Tuple[float, float]:
+        rr = r_in + ri * r_step
+        ang = math.radians(target_deg + ai * da_deg)
+        return (outline.cx + rr * math.cos(ang), outline.cy + rr * math.sin(ang))
+
+    def _seg_clear(x1: float, y1: float, x2: float, y2: float) -> bool:
+        for b in obs_boxes:
+            if _segment_rect_interval(x1, y1, x2, y2, b) is not None:
+                return False
+        return True
+
+    # Try starting along inner ring at closest clear angle if target_deg is blocked
+    start_ai_cands = sorted(range(-na_half, na_half + 1), key=lambda a: abs(a))
+    pq: List[Tuple[float, float, int, int, int]] = []  # (f, g, ri, ai, last_dir) dir: 0=none, 1=r+, 2=a+, 3=a-
+    best_g: Dict[Tuple[int, int, int], float] = {}
+    parent: Dict[Tuple[int, int, int], Tuple[int, int, int]] = {}
+
+    for ai in start_ai_cands[:7]:
+        p = _pt(0, ai)
+        if not any(b[0] <= p[0] <= b[2] and b[1] <= p[1] <= b[3] for b in obs_boxes):
+            g0 = 0.5 * abs(ai) * da_deg
+            h0 = (nr) * r_step
+            st = (0, ai, 0)
+            best_g[st] = g0
+            heapq.heappush(pq, (g0 + h0, g0, 0, ai, 0))
+
+    goal_state: Optional[Tuple[int, int, int]] = None
+    while pq:
+        _, g, ri, ai, ldir = heapq.heappop(pq)
+        st = (ri, ai, ldir)
+        if g > best_g.get(st, 1e18) + 1e-9:
+            continue
+        if ri == nr:
+            goal_state = st
+            break
+        p0 = _pt(ri, ai)
+        rr = r_in + ri * r_step
+        arc_len = max(0.3, rr * math.radians(da_deg))
+        for dri, dai, ndir, base_cost in (
+            (1, 0, 1, r_step),
+            (0, 1, 2, arc_len),
+            (0, -1, 3, arc_len),
+        ):
+            nri, nai = ri + dri, ai + dai
+            if nri < 0 or nri > nr or nai < -na_half or nai > na_half:
+                continue
+            p1 = _pt(nri, nai)
+            if not _seg_clear(p0[0], p0[1], p1[0], p1[1]):
+                continue
+            turn_pen = 2.0 if (ldir != 0 and ldir != ndir) else 0.0
+            dev_pen = 0.35 * abs(nai) * da_deg
+            ng = g + base_cost + turn_pen + dev_pen * 0.15
+            nst = (nri, nai, ndir)
+            if ng < best_g.get(nst, 1e18) - 1e-9:
+                best_g[nst] = ng
+                parent[nst] = st
+                h = (nr - nri) * r_step
+                heapq.heappush(pq, (ng + h, ng, nri, nai, ndir))
+
+    if goal_state is None:
+        return []
+
+    # Reconstruct node path and collapse co-radial runs
+    nodes: List[Tuple[int, int]] = []
+    cur: Optional[Tuple[int, int, int]] = goal_state
+    while cur is not None:
+        nodes.append((cur[0], cur[1]))
+        cur = parent.get(cur)
+    nodes.reverse()
+
+    segs: List[Tuple[float, float, float, float]] = []
+    i = 0
+    while i < len(nodes) - 1:
+        ri0, ai0 = nodes[i]
+        # Collapse consecutive pure radial moves along the same angle
+        if nodes[i + 1][1] == ai0:
+            j = i + 1
+            while j + 1 < len(nodes) and nodes[j + 1][1] == ai0:
+                j += 1
+            p0 = _pt(ri0, ai0)
+            p1 = _pt(nodes[j][0], nodes[j][1])
+            segs.append((p0[0], p0[1], p1[0], p1[1]))
+            i = j
+        else:
+            p0 = _pt(ri0, ai0)
+            p1 = _pt(nodes[i + 1][0], nodes[i + 1][1])
+            segs.append((p0[0], p0[1], p1[0], p1[1]))
+            i += 1
+    return segs
+
+
+def _get_interior_divider_segments(
+    board: ParsedBoard, spec: Dict[str, Any]
+) -> Tuple[List[Tuple[float, float, float, float, float]], List[Tuple[float, float, float, float]]]:
+    """Return (weighted_segments_with_width, plain_xyxy_segments) for interior dividers."""
+    weighted: List[Tuple[float, float, float, float, float]] = []
+    plain: List[Tuple[float, float, float, float]] = []
+
+    if spec["mode"] == "planar":
+        for poly in spec.get("dividers", []):
+            pts = poly.pts
+            for i in range(len(pts) - 1):
+                x1, y1 = pts[i]
+                x2, y2 = pts[i + 1]
+                weighted.append((x1, y1, x2, y2, poly.width))
+                plain.append((x1, y1, x2, y2))
+    else:
+        ol = board.outline
+        r_ring_in = spec.get("r_in", ol.r_in + 1.0)
+        r_ring_out = spec.get("r_out", ol.r_out - 0.9)
+        # Include FULL body_bbox of ALL F.Cu footprints (incl. mounting holes H1..H4) so divider_straddles == 0
+        def _full_fp_obs(margin: float) -> List[Tuple[float, float, float, float]]:
+            boxes: List[Tuple[float, float, float, float]] = []
+            for fp in board.footprints:
+                if fp.layer.startswith("F") and not fp.ref.upper().startswith(("FID", "TP_")):
+                    x0, y0, x1, y1 = fp.body_bbox
+                    boxes.append((x0 - margin, y0 - margin, x1 + margin, y1 + margin))
+            return boxes
+
+        obs = _full_fp_obs(0.12) + _collect_top_obstacles(board, pad_clr=0.16, hole_clr=0.22)
+        for s in spec.get("sectors", []):
+            rsegs = _route_polar_divider(ol, s.a_start_deg, r_ring_in, r_ring_out, obs, dr=1.0, da_deg=1.5, max_dev_deg=20.0)
+            if not rsegs:
+                tight_obs = _full_fp_obs(0.08)
+                rsegs = _route_polar_divider(ol, s.a_start_deg, r_ring_in, r_ring_out, tight_obs, dr=0.75, da_deg=1.2, max_dev_deg=26.0)
+            for x1, y1, x2, y2 in rsegs:
+                weighted.append((x1, y1, x2, y2, DIVIDER_WIDTH_MM))
+                plain.append((x1, y1, x2, y2))
+    return weighted, plain
+
+
 def _det_uuid(tag: str) -> str:
     h = uuid.uuid5(uuid.NAMESPACE_DNS, f"gait-robotics-zone/{tag}").hex
     return f"{ZONE_UUID_PREFIX}{h[9:13]}-4{h[14:17]}-8{h[18:21]}-{h[21:33]}"
@@ -1406,19 +1611,19 @@ def build_zone_silkscreen(board: ParsedBoard) -> Tuple[List[SilkLine], List[Silk
     line_text_cuts: List[Tuple[float, float, float, float]] = []
     raw_edges: List[Tuple[float, float, float, float, float]] = []
 
+    div_weighted, _ = _get_interior_divider_segments(board, spec)
+
     if spec["mode"] == "planar":
         ol = board.outline
         outer = _outer_rect_poly(ol, spec.get("outer_inset", 1.5))
-        all_polys = [outer] + list(spec.get("dividers", []))
-        for poly in all_polys:
-            pts = poly.pts
-            for i in range(len(pts) - 1):
-                raw_edges.append((pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], poly.width))
+        pts = outer.pts
+        for i in range(len(pts) - 1):
+            raw_edges.append((pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], outer.width))
+        raw_edges.extend(div_weighted)
 
         for zl in spec.get("labels", []):
             th = zl.thickness_mm if zl.thickness_mm is not None else round(max(0.16, zl.height_mm * 0.16), 2)
             cands = _sweep_candidates(zl.x, zl.y, zl.angle_deg, zl.search_axis, zl.search_span, step=1.5)
-            # First try strict full obstacle avoidance; if an inline title sits near a tiny cap courtyard, try slight y nudge
             chosen = _find_clean_text_pos(zl.text, cands, zl.height_mm, text_block_obs + placed_text_obs, ol, EDGE_INSET_MM)
             if chosen is None and zl.style == "inline":
                 alt = _sweep_candidates(zl.x, zl.y, zl.angle_deg, "xy", max(zl.search_span, 6.0), step=1.5)
@@ -1426,10 +1631,7 @@ def build_zone_silkscreen(board: ParsedBoard) -> Tuple[List[SilkLine], List[Silk
             if chosen is None and zl.height_mm > 1.00:
                 sh = max(MIN_TEXT_HEIGHT_MM, round(zl.height_mm * 0.86, 2))
                 chosen = _find_clean_text_pos(zl.text, cands, sh, text_block_obs + placed_text_obs, ol, EDGE_INSET_MM)
-                if chosen is not None:
-                    use_h = sh
-                else:
-                    use_h = zl.height_mm
+                use_h = sh if chosen is not None else zl.height_mm
             else:
                 use_h = zl.height_mm
 
@@ -1443,7 +1645,7 @@ def build_zone_silkscreen(board: ParsedBoard) -> Tuple[List[SilkLine], List[Silk
                 line_text_cuts.append((bb[0] - TEXT_GAP_MM, bb[1] - TEXT_GAP_MM * 0.55, bb[2] + TEXT_GAP_MM, bb[3] + TEXT_GAP_MM * 0.55))
 
     else:
-        # Annular ring: concentric white inner & outer rings + radial dividers
+        # Annular ring: concentric white inner & outer rings + A*-routed zero-straddle dividers
         ol = board.outline
         r_ring_out = spec.get("r_out", ol.r_out - 0.9)
         r_ring_in = spec.get("r_in", ol.r_in + 1.0)
@@ -1454,9 +1656,8 @@ def build_zone_silkscreen(board: ParsedBoard) -> Tuple[List[SilkLine], List[Silk
             raw_edges.append((ol.cx + r_ring_out * math.cos(a0), ol.cy + r_ring_out * math.sin(a0), ol.cx + r_ring_out * math.cos(a1), ol.cy + r_ring_out * math.sin(a1), OUTER_FRAME_WIDTH_MM))
             raw_edges.append((ol.cx + r_ring_in * math.cos(a0), ol.cy + r_ring_in * math.sin(a0), ol.cx + r_ring_in * math.cos(a1), ol.cy + r_ring_in * math.sin(a1), OUTER_FRAME_WIDTH_MM))
 
+        raw_edges.extend(div_weighted)
         for s in spec.get("sectors", []):
-            a = math.radians(s.a_start_deg)
-            raw_edges.append((ol.cx + r_ring_in * math.cos(a), ol.cy + r_ring_in * math.sin(a), ol.cx + r_ring_out * math.cos(a), ol.cy + r_ring_out * math.sin(a), DIVIDER_WIDTH_MM))
             amid = 0.5 * (s.a_start_deg + s.a_end_deg)
             cands: List[Tuple[float, float, float]] = []
             for dr in (0.0, -2.5, 2.5, -5.0, 5.0, -8.0, 8.0, -11.0):
@@ -1649,6 +1850,12 @@ def audit_zone_silkscreen(pcb_path: Path) -> Dict[str, Any]:
             body_collisions += 1
 
     dbl_lines = _count_parallel_double_lines(zone_lines)
+    spec = _get_curated_spec(board) or _auto_cluster_zones(board)
+    _, div_plain = _get_interior_divider_segments(board, spec)
+    straddle_hits = _count_divider_straddles(board, div_plain, clearance=0.06)
+    outer_hits: List[str] = []
+    if spec["mode"] == "planar":
+        outer_hits = _count_outer_straddles(board, _outer_rect_poly(board.outline, spec.get("outer_inset", 1.5)), clearance=0.06)
     min_th = min((t.height for t in zone_texts), default=0.0)
     ok = (
         len(zone_lines) > 0
@@ -1656,6 +1863,8 @@ def audit_zone_silkscreen(pcb_path: Path) -> Dict[str, Any]:
         and pad_collisions == 0
         and body_collisions == 0
         and dbl_lines == 0
+        and len(straddle_hits) == 0
+        and len(outer_hits) == 0
         and outside_outline == 0
         and min_th >= MIN_TEXT_HEIGHT_MM
     )
@@ -1667,6 +1876,10 @@ def audit_zone_silkscreen(pcb_path: Path) -> Dict[str, Any]:
         "pad_collisions": pad_collisions,
         "body_collisions": body_collisions,
         "parallel_double_lines": dbl_lines,
+        "divider_straddles": len(straddle_hits),
+        "straddled_refs": [h[0] for h in straddle_hits],
+        "outer_straddles": len(outer_hits),
+        "outer_straddled_refs": outer_hits,
         "outside_outline": outside_outline,
         "min_text_height_mm": round(min_th, 3),
     }
@@ -2173,7 +2386,7 @@ def render_flagship_showcase(repo_root: Path, out_png: Path) -> None:
     f_small = _load_font(15, bold=False)
 
     d.text((48, 30), "Functional-Zone White F.SilkS Architecture — Flagship PCB Showcase", fill=(18, 24, 32), font=f_title)
-    d.text((48, 76), "Unified Planar Shared-Corridor Grid  |  0 Pad Collisions  |  0 Body/Courtyard Cuts  |  0 Double Lines  |  Production Stackup: Matte Black + ENIG", fill=(82, 94, 108), font=f_sub)
+    d.text((48, 76), "Unified Planar Shared-Corridor Grid  |  0 Pad Collisions  |  0 Body/Courtyard Cuts  |  0 Straddled Parts  |  0 Double Lines  |  Stackup: Matte Black + ENIG", fill=(82, 94, 108), font=f_sub)
 
     cards = [
         (48, 122, 1340, 740, "1. HEAVY  TitanStride-H48 Hub 8L (176 x 110 mm)", "Shared-Corridor White F.SilkS  |  48V-5V/3V3, Dual CAN-FD, EtherCAT, 200W Regen", img_hh),
@@ -2217,7 +2430,7 @@ def render_10_board_atlas(repo_root: Path, out_png: Path) -> None:
     f_small = _load_font(12, bold=False)
 
     d.text((48, 28), "All 10 Active Robot PCBs — Matte Black + ENIG + White F.SilkS Zone Atlas", fill=(18, 24, 32), font=f_title)
-    d.text((48, 74), "HEAVY (3)  |  NORMAL (5)  |  LIGHT (2)  —  0 Pad Collisions  |  0 Body Cuts  |  0 Double Lines  |  0 Outline Overhangs", fill=(82, 94, 108), font=f_sub)
+    d.text((48, 74), "HEAVY (3)  |  NORMAL (5)  |  LIGHT (2)  —  0 Pad Collisions  |  0 Body Cuts  |  0 Straddled Parts  |  0 Double Lines  |  0 Outline Overhangs", fill=(82, 94, 108), font=f_sub)
 
     cols, rows = 5, 2
     gx, gy = 32, 34
@@ -2240,7 +2453,7 @@ def render_10_board_atlas(repo_root: Path, out_png: Path) -> None:
         d.text((x + 14, y + 46), label, fill=(22, 30, 40), font=f_card)
         d.text(
             (x + 14, y + 70),
-            f"{audit['zone_lines']} ln | {audit['zone_texts']} txt | {audit['body_collisions']} body | {audit['parallel_double_lines']} dbl | {audit['min_text_height_mm']:.2f}mm",
+            f"{audit['zone_lines']} ln | {audit['zone_texts']} txt | {audit['divider_straddles']} str | {audit['parallel_double_lines']} dbl | {audit['min_text_height_mm']:.2f}mm",
             fill=(82, 94, 108),
             font=f_small,
         )

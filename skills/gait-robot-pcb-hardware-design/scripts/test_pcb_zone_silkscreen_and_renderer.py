@@ -51,6 +51,33 @@ class TestPcbZoneSilkscreenAndRenderer(unittest.TestCase):
         ]
         self.assertEqual(zr._count_parallel_double_lines(good_lines), 0)
 
+    def test_divider_straddle_detector_catches_0402_passive(self) -> None:
+        fp = zr.FootprintInfo(
+            ref="R_TEST",
+            val="10k",
+            fp_name="R_0402",
+            layer="F.Cu",
+            x=20.0,
+            y=30.0,
+            rot_deg=0.0,
+            body_bbox=(19.1, 29.5, 20.9, 30.5),
+        )
+        board = zr.ParsedBoard(
+            path=Path("synthetic.kicad_pcb"),
+            outline=zr.BoardOutline(kind="rect", x_min=0.0, y_min=0.0, x_max=50.0, y_max=50.0),
+            footprints=[fp],
+            segments=[],
+            vias=[],
+            top_zones=[],
+            existing_silk_lines=[],
+            existing_silk_texts=[],
+        )
+        hits_bad = zr._count_divider_straddles(board, [(10.0, 30.0, 40.0, 30.0)], clearance=0.06)
+        self.assertEqual(len(hits_bad), 1)
+        self.assertEqual(hits_bad[0][0], "R_TEST")
+        hits_good = zr._count_divider_straddles(board, [(10.0, 28.5, 40.0, 28.5)], clearance=0.06)
+        self.assertEqual(len(hits_good), 0)
+
     def test_parse_rect_and_annular_outlines(self) -> None:
         hub = zr.parse_kicad_pcb(HEAVY_HUB)
         self.assertEqual(hub.outline.kind, "rect")
@@ -78,6 +105,8 @@ class TestPcbZoneSilkscreenAndRenderer(unittest.TestCase):
             self.assertEqual(r2["pad_collisions"], 0)
             self.assertEqual(r2["body_collisions"], 0)
             self.assertEqual(r2["parallel_double_lines"], 0)
+            self.assertEqual(r2["divider_straddles"], 0)
+            self.assertEqual(r2["outer_straddles"], 0)
             self.assertEqual(r2["outside_outline"], 0)
             self.assertGreaterEqual(r2["min_text_height_mm"], 0.85)
 
@@ -101,6 +130,8 @@ class TestPcbZoneSilkscreenAndRenderer(unittest.TestCase):
             self.assertEqual(res["pad_collisions"], 0, rel)
             self.assertEqual(res["body_collisions"], 0, rel)
             self.assertEqual(res["parallel_double_lines"], 0, rel)
+            self.assertEqual(res["divider_straddles"], 0, rel)
+            self.assertEqual(res["outer_straddles"], 0, rel)
             self.assertEqual(res["outside_outline"], 0, rel)
             self.assertGreaterEqual(res["min_text_height_mm"], 0.85, rel)
 

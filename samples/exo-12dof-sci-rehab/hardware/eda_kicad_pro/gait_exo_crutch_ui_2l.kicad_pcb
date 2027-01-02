@@ -16187,8 +16187,8 @@
 		)
 	)
 	(gr_line
-		(start 6.000 1.200)
-		(end 62.000 1.200)
+		(start 5.920 0.750)
+		(end 62.080 0.750)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -16197,8 +16197,8 @@
 		(uuid "9f51c000-6f25-4beb-8b95-e8c9b33bad7")
 	)
 	(gr_line
-		(start 1.200 13.400)
-		(end 8.910 13.400)
+		(start 0.750 18.800)
+		(end 67.250 18.800)
 		(stroke
 			(width 0.26)
 			(type solid)
@@ -16207,58 +16207,58 @@
 		(uuid "9f51c000-03c5-4d0a-8fd7-e5dca1988c4")
 	)
 	(gr_line
-		(start 11.090 13.400)
-		(end 22.910 13.400)
+		(start 8.200 26.800)
+		(end 29.100 26.800)
 		(stroke
-			(width 0.26)
+			(width 0.16)
 			(type solid)
 		)
 		(layer "F.SilkS")
 		(uuid "9f51c000-6815-4e5a-83d3-b95f740befc")
 	)
 	(gr_line
-		(start 25.090 13.400)
-		(end 36.910 13.400)
+		(start 5.920 35.250)
+		(end 32.220 35.250)
 		(stroke
-			(width 0.26)
+			(width 0.22)
 			(type solid)
 		)
 		(layer "F.SilkS")
 		(uuid "9f51c000-6e65-4b7b-85e0-57d79ccb23d")
 	)
 	(gr_line
-		(start 39.090 13.400)
-		(end 50.910 13.400)
+		(start 39.780 35.250)
+		(end 44.170 35.250)
 		(stroke
-			(width 0.26)
+			(width 0.22)
 			(type solid)
 		)
 		(layer "F.SilkS")
 		(uuid "9f51c000-0965-4189-804b-2736dc0c624")
 	)
 	(gr_line
-		(start 53.090 13.400)
-		(end 66.800 13.400)
+		(start 53.830 35.250)
+		(end 62.080 35.250)
 		(stroke
-			(width 0.26)
+			(width 0.22)
 			(type solid)
 		)
 		(layer "F.SilkS")
 		(uuid "9f51c000-8f35-4f49-8c37-332a8f07c90")
 	)
 	(gr_line
-		(start 8.200 26.800)
-		(end 30.800 26.800)
+		(start 0.750 5.920)
+		(end 0.750 30.080)
 		(stroke
-			(width 0.16)
+			(width 0.22)
 			(type solid)
 		)
 		(layer "F.SilkS")
 		(uuid "9f51c000-cbd5-4bfb-8863-887b90f7c02")
 	)
 	(gr_line
-		(start 6.000 34.800)
-		(end 32.140 34.800)
+		(start 29.100 18.800)
+		(end 29.100 35.250)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -16267,8 +16267,8 @@
 		(uuid "9f51c000-3985-4478-88bb-337359c9aaf")
 	)
 	(gr_line
-		(start 53.910 34.800)
-		(end 62.000 34.800)
+		(start 40.300 18.800)
+		(end 40.300 30.800)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -16277,8 +16277,8 @@
 		(uuid "9f51c000-ada5-4a99-8f10-41f67edd74a")
 	)
 	(gr_line
-		(start 1.200 6.000)
-		(end 1.200 30.000)
+		(start 67.250 5.920)
+		(end 67.250 30.080)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -16286,50 +16286,10 @@
 		(layer "F.SilkS")
 		(uuid "9f51c000-3625-476b-8cad-d36f5e2e5e7")
 	)
-	(gr_line
-		(start 30.800 13.400)
-		(end 30.800 21.360)
-		(stroke
-			(width 0.22)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "9f51c000-9145-4f2b-85a9-7a62eaa8cd9")
-	)
-	(gr_line
-		(start 30.800 32.040)
-		(end 30.800 34.800)
-		(stroke
-			(width 0.22)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "9f51c000-7f15-4a09-87ec-8efa90251fc")
-	)
-	(gr_line
-		(start 40.300 13.400)
-		(end 40.300 30.800)
-		(stroke
-			(width 0.22)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "9f51c000-5e75-46fb-8719-0855c917c1e")
-	)
-	(gr_line
-		(start 66.800 6.000)
-		(end 66.800 30.000)
-		(stroke
-			(width 0.22)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "9f51c000-2aa5-469a-8088-cc3f03e1a3d")
-	)
 	(gr_text "TACTILE CONTROLS"
-		(at 34.000 2.900)
+		(at 34.000 2.700)
 		(layer "F.SilkS")
-		(uuid "9f51c000-97b5-477a-86d6-e0adbca7c7e")
+		(uuid "9f51c000-dbf5-4a48-8dc6-d80e43ed510")
 		(effects
 			(font
 				(size 1.08 1.08)
@@ -16338,9 +16298,9 @@
 		)
 	)
 	(gr_text "STATUS LEDs"
-		(at 19.500 19.200)
+		(at 18.000 20.500)
 		(layer "F.SilkS")
-		(uuid "9f51c000-7865-43ca-8219-d0ff817f79a")
+		(uuid "9f51c000-ad95-4ab8-8683-69819d083ed")
 		(effects
 			(font
 				(size 0.95 0.95)
@@ -16360,23 +16320,23 @@
 		)
 	)
 	(gr_text "MCU"
-		(at 35.600 17.500)
+		(at 35.200 19.800)
 		(layer "F.SilkS")
-		(uuid "9f51c000-0e05-42da-8478-d6a36ecdf08")
+		(uuid "9f51c000-e5c5-4b8b-8cc8-a21910e88a4")
 		(effects
 			(font
-				(size 0.92 0.92)
+				(size 0.90 0.90)
 				(thickness 0.16)
 			)
 		)
 	)
 	(gr_text "RS-485"
-		(at 53.500 19.200)
+		(at 59.500 20.200)
 		(layer "F.SilkS")
-		(uuid "9f51c000-15d5-4dcb-8c8a-19de7f4f47f")
+		(uuid "9f51c000-7a85-44ab-8a69-046b7563da2")
 		(effects
 			(font
-				(size 0.98 0.98)
+				(size 0.96 0.96)
 				(thickness 0.16)
 			)
 		)

@@ -57645,8 +57645,8 @@
 		(embedded_fonts no)
 	)
 	(gr_line
-		(start 8.000 1.500)
-		(end 54.370 1.500)
+		(start 7.920 1.500)
+		(end 54.450 1.500)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -57655,8 +57655,8 @@
 		(uuid "9f51c000-a5f5-49da-830c-1b6a42186a0")
 	)
 	(gr_line
-		(start 78.130 1.500)
-		(end 79.170 1.500)
+		(start 78.050 1.500)
+		(end 79.250 1.500)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -57665,14 +57665,54 @@
 		(uuid "9f51c000-f295-480b-8e42-49c26dd1866")
 	)
 	(gr_line
-		(start 114.730 1.500)
-		(end 116.000 1.500)
+		(start 102.850 1.500)
+		(end 103.750 1.500)
 		(stroke
 			(width 0.22)
 			(type solid)
 		)
 		(layer "F.SilkS")
 		(uuid "9f51c000-3865-4758-8b13-c08ac5513ab")
+	)
+	(gr_line
+		(start 114.650 1.500)
+		(end 116.080 1.500)
+		(stroke
+			(width 0.22)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9f51c000-b765-4419-8fff-77f67545088")
+	)
+	(gr_line
+		(start 53.500 14.500)
+		(end 54.550 14.500)
+		(stroke
+			(width 0.22)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9f51c000-e635-4629-82f5-0fefc4abc52")
+	)
+	(gr_line
+		(start 53.500 23.500)
+		(end 54.550 23.500)
+		(stroke
+			(width 0.22)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9f51c000-1ce5-48ca-8900-23ee4d414b7")
+	)
+	(gr_line
+		(start 1.500 39.750)
+		(end 53.500 39.750)
+		(stroke
+			(width 0.22)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9f51c000-8605-49db-8a79-bf0f2fb91f3")
 	)
 	(gr_line
 		(start 53.500 40.100)
@@ -57682,7 +57722,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-b765-4419-8fff-77f67545088")
+		(uuid "9f51c000-3215-4e59-83a3-707a7d9173d")
 	)
 	(gr_line
 		(start 91.750 40.100)
@@ -57692,57 +57732,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-e635-4629-82f5-0fefc4abc52")
-	)
-	(gr_line
-		(start 1.500 40.800)
-		(end 14.890 40.800)
-		(stroke
-			(width 0.22)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "9f51c000-1ce5-48ca-8900-23ee4d414b7")
-	)
-	(gr_line
-		(start 17.110 40.800)
-		(end 23.890 40.800)
-		(stroke
-			(width 0.22)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "9f51c000-8605-49db-8a79-bf0f2fb91f3")
-	)
-	(gr_line
-		(start 26.110 40.800)
-		(end 32.890 40.800)
-		(stroke
-			(width 0.22)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "9f51c000-3215-4e59-83a3-707a7d9173d")
-	)
-	(gr_line
-		(start 35.110 40.800)
-		(end 41.890 40.800)
-		(stroke
-			(width 0.22)
-			(type solid)
-		)
-		(layer "F.SilkS")
 		(uuid "9f51c000-1f85-4f9b-8e6f-d1931fa7ed4")
-	)
-	(gr_line
-		(start 44.110 40.800)
-		(end 53.500 40.800)
-		(stroke
-			(width 0.22)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "9f51c000-5c25-45ba-8a9d-93572a84757")
 	)
 	(gr_line
 		(start 53.500 49.500)
@@ -57752,7 +57742,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-c1a5-44d8-8d1a-50ca78c9e76")
+		(uuid "9f51c000-5c25-45ba-8a9d-93572a84757")
 	)
 	(gr_line
 		(start 92.848 49.500)
@@ -57762,7 +57752,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-7ae5-40b8-829a-13167163da8")
+		(uuid "9f51c000-c1a5-44d8-8d1a-50ca78c9e76")
 	)
 	(gr_line
 		(start 1.500 60.800)
@@ -57772,7 +57762,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-2d65-473a-8669-9c36fac4744")
+		(uuid "9f51c000-7ae5-40b8-829a-13167163da8")
 	)
 	(gr_line
 		(start 105.600 62.500)
@@ -57782,7 +57772,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-52c5-4bb9-866e-16f5eb5f500")
+		(uuid "9f51c000-2d65-473a-8669-9c36fac4744")
 	)
 	(gr_line
 		(start 23.000 65.200)
@@ -57792,7 +57782,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-d715-467b-8868-ef1a384f93d")
+		(uuid "9f51c000-52c5-4bb9-866e-16f5eb5f500")
 	)
 	(gr_line
 		(start 42.760 65.200)
@@ -57802,11 +57792,21 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
+		(uuid "9f51c000-d715-467b-8868-ef1a384f93d")
+	)
+	(gr_line
+		(start 7.920 74.500)
+		(end 103.170 74.500)
+		(stroke
+			(width 0.22)
+			(type solid)
+		)
+		(layer "F.SilkS")
 		(uuid "9f51c000-6f95-4c4b-8974-10ce8880004")
 	)
 	(gr_line
-		(start 8.000 74.500)
-		(end 103.090 74.500)
+		(start 112.830 74.500)
+		(end 116.080 74.500)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -57815,24 +57815,14 @@
 		(uuid "9f51c000-0a85-441b-85da-57f9a2ff4fc")
 	)
 	(gr_line
-		(start 112.910 74.500)
-		(end 116.000 74.500)
+		(start 1.500 7.920)
+		(end 1.500 68.080)
 		(stroke
 			(width 0.22)
 			(type solid)
 		)
 		(layer "F.SilkS")
 		(uuid "9f51c000-58c5-4bea-8584-d479ab85d40")
-	)
-	(gr_line
-		(start 1.500 8.000)
-		(end 1.500 68.000)
-		(stroke
-			(width 0.22)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "9f51c000-9ad5-482a-80ba-f22f77b0a5f")
 	)
 	(gr_line
 		(start 23.000 60.800)
@@ -57842,11 +57832,21 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-77f5-422b-8d8a-de513634f91")
+		(uuid "9f51c000-9ad5-482a-80ba-f22f77b0a5f")
 	)
 	(gr_line
 		(start 53.500 1.500)
-		(end 53.500 15.350)
+		(end 53.500 14.500)
+		(stroke
+			(width 0.22)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9f51c000-77f5-422b-8d8a-de513634f91")
+	)
+	(gr_line
+		(start 53.500 23.500)
+		(end 53.500 74.500)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -57855,8 +57855,8 @@
 		(uuid "9f51c000-2385-4048-8e6e-9e4e061c71a")
 	)
 	(gr_line
-		(start 53.500 22.650)
-		(end 53.500 74.500)
+		(start 54.550 14.500)
+		(end 54.550 23.500)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -57875,8 +57875,8 @@
 		(uuid "9f51c000-0a25-450a-8a72-be6e2cd7694")
 	)
 	(gr_line
-		(start 122.500 8.000)
-		(end 122.500 19.220)
+		(start 122.500 7.920)
+		(end 122.500 19.300)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -57885,8 +57885,8 @@
 		(uuid "9f51c000-1cc5-4b6b-867c-f83be854eaa")
 	)
 	(gr_line
-		(start 122.500 28.780)
-		(end 122.500 51.220)
+		(start 122.500 28.700)
+		(end 122.500 51.300)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -57895,8 +57895,8 @@
 		(uuid "9f51c000-ce85-4c5b-847d-5a37325630e")
 	)
 	(gr_line
-		(start 122.500 60.780)
-		(end 122.500 68.000)
+		(start 122.500 60.700)
+		(end 122.500 68.080)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -57905,13 +57905,13 @@
 		(uuid "9f51c000-4f75-4f18-8271-2b022b8136d")
 	)
 	(gr_text "58V CHG IN"
-		(at 27.500 42.300)
+		(at 27.500 38.200)
 		(layer "F.SilkS")
-		(uuid "9f51c000-f055-47e9-88f7-3183f2c5550")
+		(uuid "9f51c000-2d05-48e8-8d49-524dfff9824")
 		(effects
 			(font
-				(size 1.25 1.25)
-				(thickness 0.20)
+				(size 1.20 1.20)
+				(thickness 0.19)
 			)
 		)
 	)

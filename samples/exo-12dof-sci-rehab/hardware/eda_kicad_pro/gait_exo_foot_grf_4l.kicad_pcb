@@ -33085,8 +33085,8 @@
 		)
 	)
 	(gr_line
-		(start 6.500 1.200)
-		(end 10.090 1.200)
+		(start 6.420 1.200)
+		(end 10.170 1.200)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -33095,8 +33095,8 @@
 		(uuid "9f51c000-bf35-49f9-8779-5d8e45656d6")
 	)
 	(gr_line
-		(start 19.910 1.200)
-		(end 27.090 1.200)
+		(start 19.830 1.200)
+		(end 27.170 1.200)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -33105,8 +33105,8 @@
 		(uuid "9f51c000-5525-4d0a-80dc-a216d5c0d52")
 	)
 	(gr_line
-		(start 36.910 1.200)
-		(end 44.090 1.200)
+		(start 36.830 1.200)
+		(end 44.170 1.200)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -33115,8 +33115,8 @@
 		(uuid "9f51c000-ca35-41e8-8a86-8180b151667")
 	)
 	(gr_line
-		(start 53.910 1.200)
-		(end 61.090 1.200)
+		(start 53.830 1.200)
+		(end 61.170 1.200)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -33125,8 +33125,8 @@
 		(uuid "9f51c000-7195-4789-80cc-4df93fe4b9d")
 	)
 	(gr_line
-		(start 70.910 1.200)
-		(end 73.840 1.200)
+		(start 70.830 1.200)
+		(end 73.920 1.200)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -33166,7 +33166,7 @@
 	)
 	(gr_line
 		(start 28.026 31.100)
-		(end 40.500 31.100)
+		(end 41.300 31.100)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -33175,8 +33175,8 @@
 		(uuid "9f51c000-88e5-45a9-83bd-11293c6e9e4")
 	)
 	(gr_line
-		(start 6.500 46.800)
-		(end 27.090 46.800)
+		(start 61.200 36.300)
+		(end 66.800 36.300)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -33185,8 +33185,8 @@
 		(uuid "9f51c000-0e45-4c7b-8d8d-88555f2bece")
 	)
 	(gr_line
-		(start 36.910 46.800)
-		(end 68.280 46.800)
+		(start 6.420 46.800)
+		(end 27.170 46.800)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -33195,8 +33195,8 @@
 		(uuid "9f51c000-cb65-48e9-8ee5-158422a3369")
 	)
 	(gr_line
-		(start 79.810 46.800)
-		(end 81.500 46.800)
+		(start 36.830 46.800)
+		(end 68.360 46.800)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -33205,8 +33205,8 @@
 		(uuid "9f51c000-4d45-4468-8934-917e827fb5a")
 	)
 	(gr_line
-		(start 1.200 6.500)
-		(end 1.200 41.500)
+		(start 79.730 46.800)
+		(end 81.580 46.800)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -33215,8 +33215,8 @@
 		(uuid "9f51c000-32a5-4138-8dfa-eeab82f954b")
 	)
 	(gr_line
-		(start 40.500 9.477)
-		(end 40.500 36.560)
+		(start 1.200 6.420)
+		(end 1.200 41.580)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -33225,8 +33225,8 @@
 		(uuid "9f51c000-e205-4a7b-86d8-db2683fc383")
 	)
 	(gr_line
-		(start 40.500 39.640)
-		(end 40.500 46.800)
+		(start 41.300 9.477)
+		(end 41.300 46.800)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -33246,7 +33246,7 @@
 	)
 	(gr_line
 		(start 61.200 21.000)
-		(end 61.200 35.800)
+		(end 61.200 36.300)
 		(stroke
 			(width 0.22)
 			(type solid)
@@ -33255,7 +33255,7 @@
 		(uuid "9f51c000-e6f5-4d8b-811d-9d01eaf373b")
 	)
 	(gr_line
-		(start 66.800 35.800)
+		(start 66.800 36.300)
 		(end 66.800 46.800)
 		(stroke
 			(width 0.22)
@@ -33265,8 +33265,8 @@
 		(uuid "9f51c000-a545-4d9a-8807-5df18d10228")
 	)
 	(gr_line
-		(start 86.800 6.500)
-		(end 86.800 41.500)
+		(start 86.800 6.420)
+		(end 86.800 41.580)
 		(stroke
 			(width 0.22)
 			(type solid)
