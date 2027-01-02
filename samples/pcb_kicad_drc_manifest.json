@@ -135,13 +135,13 @@
       "dru_rel": null,
       "drc_rel": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_bms_6s_4l_drc.json",
       "kicad_version": "10.0.9",
-      "pcb_sha256": "e590cbe0d35af44e8c2d43f610b5acf5d6d22f48537107fe25ef2a92b4355833",
+      "pcb_sha256": "022749f9db9b3ca9c878eae3a22c4045fd233eeb34d2d830347c55fa12d66c34",
       "pro_sha256": "836499cfd70be00c07df098ae36cc84461adad673d42bf914b97610a1c067b19",
       "dru_sha256": null,
-      "drc_sha256": "fe8c9278174d1d2cf33914ad1ea70371fa17c0a24e2c408479c1b11ececa8f4f",
+      "drc_sha256": "238c03e8bceb70e5d765f40c99ff552d55f7b4e70a46e4c175816735994dc603",
       "error_count": 0,
       "unconnected_count": 0,
-      "warning_count": 21
+      "warning_count": 40
     }
   ]
 }

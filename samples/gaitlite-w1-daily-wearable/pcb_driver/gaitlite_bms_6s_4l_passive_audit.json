@@ -21,6 +21,7 @@
     "no_usblc6_2sc6_misuse_or_hv_vbus": true,
     "no_package_mismatch_or_generic_mpn": true,
     "pcb_stackup_defined": true,
+    "no_undersized_hv_electrolytic_fp": true,
     "no_overvoltage_ldo_on_48v": true,
     "has_dedicated_swd_and_boot0": true,
     "led_series_current_limit_no_mcu_short": true,

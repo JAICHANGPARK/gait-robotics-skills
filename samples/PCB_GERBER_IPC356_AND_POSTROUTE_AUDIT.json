@@ -334,9 +334,9 @@
     "gerber_netcheck": {
       "ok": true,
       "copper_layers": 4,
-      "pth_drill_hits": 133,
-      "ipc_points": 302,
-      "nets_checked": 44,
+      "pth_drill_hits": 134,
+      "ipc_points": 303,
+      "nets_checked": 42,
       "shorts_count": 0,
       "opens_count": 0,
       "undrilled_count": 0,
@@ -358,10 +358,10 @@
     "occupancy_top_verdict": null,
     "locked_parts_count": 9,
     "postroute": {
-      "total_vias": 121,
+      "total_vias": 122,
       "via_dfm": {
         "board_thickness_mm": 1.6,
-        "total_vias": 121,
+        "total_vias": 122,
         "min_drill_mm": 0.2,
         "min_pad_mm": 0.4,
         "min_annular_ring_mm": 0.1,
@@ -375,7 +375,8 @@
           "0.45/0.25": 11,
           "0.50/0.25": 17,
           "0.55/0.28": 12,
-          "0.55/0.30": 50
+          "0.55/0.30": 50,
+          "0.60/0.30": 1
         },
         "single_via_power_nets": []
       },

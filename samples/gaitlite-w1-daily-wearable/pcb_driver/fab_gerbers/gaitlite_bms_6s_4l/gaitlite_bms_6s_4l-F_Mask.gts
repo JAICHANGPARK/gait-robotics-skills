@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.9*%
-%TF.CreationDate,2027-01-02T22:15:29+09:00*%
+%TF.CreationDate,2027-01-02T22:34:57+09:00*%
 %TF.ProjectId,gaitlite_bms_6s_4l,67616974-6c69-4746-955f-626d735f3673,rev?*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Soldermask,Top*%
 %TF.FilePolarity,Negative*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.9) date 2027-01-02 22:15:29*
+G04 Created by KiCad (PCBNEW 10.0.9) date 2027-01-02 22:34:57*
 %MOMM*%
 %LPD*%
 G01*
