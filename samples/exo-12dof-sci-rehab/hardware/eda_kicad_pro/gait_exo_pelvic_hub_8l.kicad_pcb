@@ -2203,7 +2203,7 @@
 	(footprint "C_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "1078a1c4-d35d-4dfe-82f6-77b73c58eded")
-		(at 25.8 47.6)
+		(at 25.800 44.800)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C_EX1"
@@ -12949,7 +12949,7 @@
 	(footprint "C_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "48b2277d-48b3-42a6-a2cf-8a6336ca5eb1")
-		(at 29.2 47.6)
+		(at 29.200 44.800)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C_EX2"
@@ -34239,7 +34239,7 @@
 	(footprint "Crystal_SMD_3225-4Pin_3.2x2.5mm"
 		(layer "F.Cu")
 		(uuid "a1379519-e879-4f30-8479-b33b679c6a46")
-		(at 27.5 50.5)
+		(at 27.500 48.200)
 		(descr "SMD3225/4, Crystal, 3.2x2.5mm package, SMD, http://www.txccrystal.com/images/pdf/7m-accuracy.pdf")
 		(property "Reference" "Y_ECAT"
 			(at 0 -2.45 0)
@@ -50932,8 +50932,8 @@
 		(uuid "16e0c9bb-7f42-5cd9-b9ec-778e47419f15")
 	)
 	(segment
-		(start 27.005 46.97)
-		(end 26.33 47.645)
+		(start 27.005 46.970)
+		(end 26.280 44.800)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "GND")
@@ -52220,8 +52220,8 @@
 		(uuid "7742c573-6203-553c-a427-1261ea220c4e")
 	)
 	(segment
-		(start 28.625 51.29)
-		(end 28.085 51.29)
+		(start 28.600 49.050)
+		(end 28.085 51.290)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "GND")
@@ -52468,8 +52468,8 @@
 		(uuid "8b4a641d-634d-550c-b69c-cb08aaf76df8")
 	)
 	(segment
-		(start 29.705 47.645)
-		(end 29.03 46.97)
+		(start 29.680 44.800)
+		(end 29.030 46.970)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "GND")
@@ -52756,8 +52756,8 @@
 		(uuid "a677ba54-fb97-5a62-8f06-4b48a5ed923f")
 	)
 	(segment
-		(start 28.085 51.29)
-		(end 26.465 49.67)
+		(start 28.085 51.290)
+		(end 26.400 47.350)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "GND")
@@ -53060,8 +53060,8 @@
 		(uuid "bf2894a4-05ab-53ca-ab32-c198d42f3fc9")
 	)
 	(segment
-		(start 26.33 47.645)
-		(end 26.33 49.535)
+		(start 26.280 44.800)
+		(end 26.400 47.350)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "GND")
@@ -53412,8 +53412,8 @@
 		(uuid "dc980949-c1dc-5d06-9e5c-05bcd80c481d")
 	)
 	(segment
-		(start 26.33 49.535)
-		(end 26.465 49.67)
+		(start 26.400 47.350)
+		(end 26.400 47.350)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "GND")
@@ -58628,24 +58628,24 @@
 		(uuid "b2b5bfff-f186-579f-afc9-b0e35587a7a4")
 	)
 	(segment
-		(start 26.195 51.29)
-		(end 25.385 50.48)
+		(start 26.400 49.050)
+		(end 25.385 50.480)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "EXI")
 		(uuid "4b73dcd2-9a32-559d-beea-70205311f9fe")
 	)
 	(segment
-		(start 28.355 53.18)
-		(end 26.465 51.29)
+		(start 28.355 53.180)
+		(end 26.400 49.050)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "EXI")
 		(uuid "4f726db9-68ef-5972-8731-e4f1a5582205")
 	)
 	(segment
-		(start 26.465 51.29)
-		(end 26.195 51.29)
+		(start 26.400 49.050)
+		(end 26.400 49.050)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "EXI")
@@ -58660,8 +58660,8 @@
 		(uuid "84d409ef-789b-5d95-afe9-8122e1b06458")
 	)
 	(segment
-		(start 25.385 50.48)
-		(end 25.385 47.645)
+		(start 25.385 50.480)
+		(end 25.320 44.800)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "EXI")
@@ -66108,8 +66108,8 @@
 		(uuid "62a632cd-704c-5373-84c6-3ae95d4837f5")
 	)
 	(segment
-		(start 28.76 47.645)
-		(end 29.435 48.32)
+		(start 28.720 44.800)
+		(end 29.435 48.320)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "EXO")
@@ -66140,8 +66140,8 @@
 		(uuid "762a04be-f4a7-52f4-b7d6-23855266d501")
 	)
 	(segment
-		(start 28.625 49.67)
-		(end 28.895 49.67)
+		(start 28.600 47.350)
+		(end 28.895 49.670)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "EXO")
@@ -84496,13 +84496,23 @@
 	)
 	(gr_line
 		(start 65.500 82.000)
-		(end 100.500 82.000)
+		(end 76.948 82.000)
 		(stroke
 			(width 0.26)
 			(type solid)
 		)
 		(layer "F.SilkS")
 		(uuid "9f51c000-fdf5-4658-8c31-5a20abd2e74")
+	)
+	(gr_line
+		(start 88.052 82.000)
+		(end 100.500 82.000)
+		(stroke
+			(width 0.26)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9f51c000-e585-4d38-8036-875f56e17cd")
 	)
 	(gr_line
 		(start 49.200 84.500)
@@ -84512,7 +84522,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-e585-4d38-8036-875f56e17cd")
+		(uuid "9f51c000-17e5-47ea-82d9-d1523e23889")
 	)
 	(gr_line
 		(start 1.500 94.500)
@@ -84522,7 +84532,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-17e5-47ea-82d9-d1523e23889")
+		(uuid "9f51c000-5855-4a98-8a15-0d2ac5debb6")
 	)
 	(gr_line
 		(start 66.830 94.500)
@@ -84532,7 +84542,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-5855-4a98-8a15-0d2ac5debb6")
+		(uuid "9f51c000-4ef5-47fb-886e-0279af4e333")
 	)
 	(gr_line
 		(start 89.330 94.500)
@@ -84542,7 +84552,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-4ef5-47fb-886e-0279af4e333")
+		(uuid "9f51c000-a135-4f48-8ab7-bcd81f42725")
 	)
 	(gr_line
 		(start 1.500 1.500)
@@ -84552,7 +84562,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-a135-4f48-8ab7-bcd81f42725")
+		(uuid "9f51c000-1405-45ba-8f6e-664225dd111")
 	)
 	(gr_line
 		(start 1.500 56.980)
@@ -84562,7 +84572,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-1405-45ba-8f6e-664225dd111")
+		(uuid "9f51c000-e435-4008-8ecc-d97da544b9f")
 	)
 	(gr_line
 		(start 1.500 81.060)
@@ -84572,7 +84582,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-e435-4008-8ecc-d97da544b9f")
+		(uuid "9f51c000-0665-4639-8bfe-6380f14b529")
 	)
 	(gr_line
 		(start 30.400 1.500)
@@ -84582,7 +84592,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-0665-4639-8bfe-6380f14b529")
+		(uuid "9f51c000-c6a5-4228-82a5-df050d1f565")
 	)
 	(gr_line
 		(start 30.800 27.800)
@@ -84592,7 +84602,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-c6a5-4228-82a5-df050d1f565")
+		(uuid "9f51c000-fd25-455a-8bc1-c6549064b93")
 	)
 	(gr_line
 		(start 32.700 16.500)
@@ -84602,7 +84612,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-fd25-455a-8bc1-c6549064b93")
+		(uuid "9f51c000-b075-4bab-8735-2ce99795db3")
 	)
 	(gr_line
 		(start 42.200 28.200)
@@ -84612,7 +84622,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-b075-4bab-8735-2ce99795db3")
+		(uuid "9f51c000-1805-414a-8e4f-76bfbf31cc5")
 	)
 	(gr_line
 		(start 42.200 32.970)
@@ -84622,7 +84632,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-1805-414a-8e4f-76bfbf31cc5")
+		(uuid "9f51c000-0a65-4ffb-830f-f620535d2c9")
 	)
 	(gr_line
 		(start 43.000 54.000)
@@ -84632,7 +84642,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-0a65-4ffb-830f-f620535d2c9")
+		(uuid "9f51c000-e155-4ed8-8c49-bfd4277fc40")
 	)
 	(gr_line
 		(start 49.200 84.500)
@@ -84642,7 +84652,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-e155-4ed8-8c49-bfd4277fc40")
+		(uuid "9f51c000-c1b5-4cf9-8fa3-c0aa8a0ffc8")
 	)
 	(gr_line
 		(start 51.000 69.500)
@@ -84652,7 +84662,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-c1b5-4cf9-8fa3-c0aa8a0ffc8")
+		(uuid "9f51c000-b545-4e58-8256-3433ecb09b3")
 	)
 	(gr_line
 		(start 59.500 10.500)
@@ -84662,7 +84672,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-b545-4e58-8256-3433ecb09b3")
+		(uuid "9f51c000-b815-4f88-84c3-e88fee9f0ae")
 	)
 	(gr_line
 		(start 61.000 1.500)
@@ -84672,7 +84682,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-b815-4f88-84c3-e88fee9f0ae")
+		(uuid "9f51c000-1f75-4c3a-840c-d6f20f8ab7b")
 	)
 	(gr_line
 		(start 64.800 28.200)
@@ -84682,7 +84692,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-1f75-4c3a-840c-d6f20f8ab7b")
+		(uuid "9f51c000-8bd5-4dfa-8631-def10b42689")
 	)
 	(gr_line
 		(start 65.500 59.350)
@@ -84692,7 +84702,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-8bd5-4dfa-8631-def10b42689")
+		(uuid "9f51c000-55d5-477b-84b1-fe464027826")
 	)
 	(gr_line
 		(start 65.500 78.050)
@@ -84702,7 +84712,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-55d5-477b-84b1-fe464027826")
+		(uuid "9f51c000-66e5-4708-8a65-6bb605cb17b")
 	)
 	(gr_line
 		(start 68.000 40.300)
@@ -84712,7 +84722,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-66e5-4708-8a65-6bb605cb17b")
+		(uuid "9f51c000-9ce5-4c4a-812f-4b7b81dd110")
 	)
 	(gr_line
 		(start 88.500 42.500)
@@ -84722,7 +84732,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-9ce5-4c4a-812f-4b7b81dd110")
+		(uuid "9f51c000-6895-4ffb-824d-c6cb20f33bf")
 	)
 	(gr_line
 		(start 100.500 1.500)
@@ -84732,7 +84742,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-6895-4ffb-824d-c6cb20f33bf")
+		(uuid "9f51c000-04b5-479b-8519-fcb01c24a1d")
 	)
 	(gr_line
 		(start 134.500 1.500)
@@ -84742,7 +84752,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-04b5-479b-8519-fcb01c24a1d")
+		(uuid "9f51c000-7b45-4c99-8bfe-a96448bfaa1")
 	)
 	(gr_text "BLE 5.3 RF"
 		(at 15.800 24.600)
@@ -84840,6 +84850,17 @@
 			(font
 				(size 1.08 1.08)
 				(thickness 0.17)
+			)
+		)
+	)
+	(gr_text "RS-485 / HMI"
+		(at 82.500 81.500)
+		(layer "F.SilkS")
+		(uuid "9f51c000-fbb5-4b88-84b4-9de1c9a0f6b")
+		(effects
+			(font
+				(size 1.10 1.10)
+				(thickness 0.18)
 			)
 		)
 	)
@@ -84965,7 +84986,7 @@
 		)
 	)
 	(gr_text "STAT"
-		(at 77.600 80.200)
+		(at 76.000 80.200)
 		(layer "F.SilkS")
 		(uuid "9f51c000-86a5-42b9-89d4-46ba7452528")
 		(effects
@@ -84976,7 +84997,7 @@
 		)
 	)
 	(gr_text "FLT"
-		(at 85.600 80.200)
+		(at 90.400 80.200)
 		(layer "F.SilkS")
 		(uuid "9f51c000-23b5-455b-80b1-55196380dd7")
 		(effects
@@ -85078,6 +85099,17 @@
 		(at 58.000 86.200)
 		(layer "F.SilkS")
 		(uuid "9f51c000-6e55-4ef8-87ee-8cfe04f5a3d")
+		(effects
+			(font
+				(size 0.88 0.88)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "HMI"
+		(at 82.000 87.400)
+		(layer "F.SilkS")
+		(uuid "9f51c000-05f5-4e9b-8589-134c46f671b")
 		(effects
 			(font
 				(size 0.88 0.88)

@@ -2203,7 +2203,7 @@
 	(footprint "C_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "1078a1c4-d35d-4dfe-82f6-77b73c58eded")
-		(at 25.8 47.6)
+		(at 25.800 44.800)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C_EX1"
@@ -13599,7 +13599,7 @@
 	(footprint "C_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "48b2277d-48b3-42a6-a2cf-8a6336ca5eb1")
-		(at 29.2 47.6)
+		(at 29.200 44.800)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C_EX2"
@@ -35594,7 +35594,7 @@
 	(footprint "Crystal_SMD_3225-4Pin_3.2x2.5mm"
 		(layer "F.Cu")
 		(uuid "a1379519-e879-4f30-8479-b33b679c6a46")
-		(at 27.5 50.5)
+		(at 27.500 48.200)
 		(descr "SMD3225/4, Crystal, 3.2x2.5mm package, SMD, http://www.txccrystal.com/images/pdf/7m-accuracy.pdf")
 		(property "Reference" "Y_ECAT"
 			(at 0 -2.45 0)
@@ -53588,8 +53588,8 @@
 		(uuid "189c6537-1bb7-5587-a58e-8baabddf57e8")
 	)
 	(segment
-		(start 27.005 46.97)
-		(end 26.33 47.645)
+		(start 27.005 46.970)
+		(end 26.280 44.800)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "GND")
@@ -54916,8 +54916,8 @@
 		(uuid "78184acc-bb97-59c9-80e1-fb67ea2bd530")
 	)
 	(segment
-		(start 28.625 51.29)
-		(end 28.085 51.29)
+		(start 28.600 49.050)
+		(end 28.085 51.290)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "GND")
@@ -55172,8 +55172,8 @@
 		(uuid "8b127711-9328-5876-bd55-ce6c11bd2889")
 	)
 	(segment
-		(start 29.705 47.645)
-		(end 29.03 46.97)
+		(start 29.680 44.800)
+		(end 29.030 46.970)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "GND")
@@ -55460,8 +55460,8 @@
 		(uuid "a64cd906-5693-5c2b-9620-decf3a4bbd01")
 	)
 	(segment
-		(start 28.085 51.29)
-		(end 26.465 49.67)
+		(start 28.085 51.290)
+		(end 26.400 47.350)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "GND")
@@ -55716,8 +55716,8 @@
 		(uuid "bfe7a8a1-d733-5c64-b505-e119d26e7747")
 	)
 	(segment
-		(start 26.33 47.645)
-		(end 26.33 49.535)
+		(start 26.280 44.800)
+		(end 26.400 47.350)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "GND")
@@ -56076,8 +56076,8 @@
 		(uuid "dc834cd4-3143-5955-96a6-083ea1a4ccb5")
 	)
 	(segment
-		(start 26.33 49.535)
-		(end 26.465 49.67)
+		(start 26.400 47.350)
+		(end 26.400 47.350)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "GND")
@@ -61852,16 +61852,16 @@
 		(uuid "4d8f7b7d-35f5-5e7a-ab9d-dd91789bb877")
 	)
 	(segment
-		(start 28.355 53.18)
-		(end 26.465 51.29)
+		(start 28.355 53.180)
+		(end 26.400 49.050)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "EXI")
 		(uuid "4f726db9-68ef-5972-8731-e4f1a5582205")
 	)
 	(segment
-		(start 25.385 50.21)
-		(end 26.465 51.29)
+		(start 25.385 50.210)
+		(end 26.400 49.050)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "EXI")
@@ -61876,8 +61876,8 @@
 		(uuid "84d409ef-789b-5d95-afe9-8122e1b06458")
 	)
 	(segment
-		(start 25.385 47.645)
-		(end 25.385 50.21)
+		(start 25.320 44.800)
+		(end 25.385 50.210)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "EXI")
@@ -70036,16 +70036,16 @@
 		(uuid "f2d8cb85-a2d1-51ec-a5b3-17345a9d5066")
 	)
 	(segment
-		(start 28.625 49.67)
-		(end 28.625 47.78)
+		(start 28.600 47.350)
+		(end 28.720 44.800)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "EXO")
 		(uuid "056984aa-5892-5f59-8a9e-e8851a3322f1")
 	)
 	(segment
-		(start 31.46 49.67)
-		(end 28.625 49.67)
+		(start 31.460 49.670)
+		(end 28.600 47.350)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "EXO")
@@ -70060,8 +70060,8 @@
 		(uuid "bca63409-c54d-5ce1-93b1-3fa4d31bb1e2")
 	)
 	(segment
-		(start 28.625 47.78)
-		(end 28.76 47.645)
+		(start 28.720 44.800)
+		(end 28.720 44.800)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "EXO")

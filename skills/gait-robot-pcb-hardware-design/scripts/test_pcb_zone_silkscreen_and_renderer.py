@@ -107,6 +107,8 @@ class TestPcbZoneSilkscreenAndRenderer(unittest.TestCase):
             self.assertEqual(r2["parallel_double_lines"], 0)
             self.assertEqual(r2["divider_straddles"], 0)
             self.assertEqual(r2["outer_straddles"], 0)
+            self.assertEqual(r2["dropped_titles"], [])
+            self.assertEqual(r2["dropped_callouts"], [])
             self.assertEqual(r2["outside_outline"], 0)
             self.assertGreaterEqual(r2["min_text_height_mm"], 0.85)
 
@@ -132,6 +134,8 @@ class TestPcbZoneSilkscreenAndRenderer(unittest.TestCase):
             self.assertEqual(res["parallel_double_lines"], 0, rel)
             self.assertEqual(res["divider_straddles"], 0, rel)
             self.assertEqual(res["outer_straddles"], 0, rel)
+            self.assertEqual(res["dropped_titles"], [], rel)
+            self.assertEqual(res["dropped_callouts"], [], rel)
             self.assertEqual(res["outside_outline"], 0, rel)
             self.assertGreaterEqual(res["min_text_height_mm"], 0.85, rel)
 

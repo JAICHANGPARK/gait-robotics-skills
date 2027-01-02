@@ -726,7 +726,7 @@ def _get_curated_spec(board: ParsedBoard) -> Optional[Dict[str, Any]]:
                 ZoneLabel("48V-5V/3V3", 78.2, 57.5, height_mm=1.15, style="pocket", search_axis="xy", search_span=6.0),
                 ZoneLabel("RAIL TEST", 94.5, 42.5, height_mm=1.05, style="inline", search_axis="x", search_span=4.0),
                 ZoneLabel("CONTROLS & STATUS", 65.5, 71.0, angle_deg=90.0, height_mm=1.08, style="inline", search_axis="y", search_span=4.0),
-                ZoneLabel("RS-485 / HMI", 82.5, 84.5, height_mm=1.15, style="pocket", search_axis="x", search_span=10.0),
+                ZoneLabel("RS-485 / HMI", 82.5, 81.5, height_mm=1.10, style="pocket", search_axis="xy", search_span=8.0),
                 ZoneLabel("48V BUS / REGEN", 117.5, 53.5, height_mm=1.25, style="pocket", search_axis="xy", search_span=10.0),
                 ZoneLabel("GAITEXO-12DOF HUB 8L  REV 4.8", 116.5, 91.5, height_mm=1.10, style="pocket", search_axis="x", search_span=12.0),
             ],
@@ -751,7 +751,7 @@ def _get_curated_spec(board: ParsedBoard) -> Optional[Dict[str, Any]]:
                 CalloutLabel("XT60 48V", 125.0, 85.0, height_mm=0.90),
                 CalloutLabel("E-STOP", 42.0, 84.5, height_mm=0.88),
                 CalloutLabel("CRUTCH", 62.0, 86.2, height_mm=0.88),
-                CalloutLabel("HMI", 82.0, 86.2, height_mm=0.88),
+                CalloutLabel("HMI", 82.0, 87.4, height_mm=0.88),
                 CalloutLabel("USB-C", 13.0, 31.8, height_mm=0.88),
                 CalloutLabel("uSD", 22.8, 49.0, height_mm=0.90),
                 CalloutLabel("ECAT", 26.8, 72.0, height_mm=0.90),
@@ -771,8 +771,8 @@ def _get_curated_spec(board: ParsedBoard) -> Optional[Dict[str, Any]]:
                 DividerPolyline([(32.16, 16.1), (34.4, 16.1), (34.4, 15.3), (61.5, 15.3), (61.5, 19.6), (80.35, 19.6)], DIVIDER_WIDTH_MM),
                 # Top-right PD65W / BQ25756 left spine (keeps all 10 charger resistors inside PD65W)
                 DividerPolyline([(80.35, 1.0), (80.35, 19.6)], DIVIDER_WIDTH_MM),
-                # PD65W / uSD / BAT divider (clears J_MSD Y<=39.6 & R_MEM_SCK Y>=40.53)
-                DividerPolyline([(108.5, 40.15), (133.0, 40.15)], DIVIDER_WIDTH_MM),
+                # PD65W / uSD / BAT divider (clears J_MSD Y<=39.6, R_MEM_SCK Y>=40.53 & R_BRK_DUMP2 X<=108.6)
+                DividerPolyline([(109.1, 40.15), (133.0, 40.15)], DIVIDER_WIDTH_MM),
                 # Center MCU & CONTROLS left boundary (keeps DRV_L passives in DRV_L, MCU/SW/LEDs inside)
                 DividerPolyline([(41.9, 15.3), (41.9, 32.55), (46.15, 32.55), (46.15, 45.6), (42.85, 45.6), (42.85, 48.2)], DIVIDER_WIDTH_MM),
                 # Center MCU & CONTROLS right boundary (keeps DRV_R passives in DRV_R)
@@ -787,35 +787,35 @@ def _get_curated_spec(board: ParsedBoard) -> Optional[Dict[str, Any]]:
                 DividerPolyline([(22.5, 46.7), (35.8, 46.7), (35.8, 50.8), (25.8, 50.8)], HIGHLIGHT_WIDTH_MM),
             ],
             "labels": [
-                ZoneLabel("BLE 5.3 RF", 13.5, 25.9, height_mm=1.15, style="inline", search_axis="x", search_span=8.0),
-                ZoneLabel("IMU / ENCODERS", 47.0, 15.3, height_mm=1.10, style="inline", search_axis="x", search_span=8.0),
-                ZoneLabel("PD65W / BQ25756", 107.0, 2.6, height_mm=1.10, style="pocket", search_axis="x", search_span=8.0),
-                ZoneLabel("STM32G474 MCU", 53.5, 17.5, height_mm=0.95, style="pocket", search_axis="x", search_span=4.0),
-                ZoneLabel("CONTROLS", 53.8, 34.8, height_mm=1.00, style="pocket", search_axis="x", search_span=4.0),
-                ZoneLabel("HIP L DRV8316C", 31.8, 25.4, height_mm=0.98, style="pocket", search_axis="x", search_span=4.0),
-                ZoneLabel("HIP R DRV8316C", 74.5, 25.4, height_mm=0.98, style="pocket", search_axis="x", search_span=4.0),
-                ZoneLabel("21V6-5V/3V3", 12.0, 50.8, height_mm=1.05, style="inline", search_axis="x", search_span=6.0),
-                ZoneLabel("RAIL TEST", 29.2, 46.7, height_mm=0.95, style="inline", search_axis="x", search_span=4.0),
-                ZoneLabel("HIP L OUT", 15.0, 63.0, height_mm=1.00, style="pocket", search_axis="x", search_span=8.0),
-                ZoneLabel("GAITLITE-W1 MAIN 4L  REV 4.8", 112.0, 63.0, height_mm=0.95, style="pocket", search_axis="x", search_span=12.0),
+                ZoneLabel("BLE 5.3 RF", 11.7, 26.8, height_mm=1.05, style="pocket", search_axis="xy", search_span=6.0),
+                ZoneLabel("IMU / ENCODERS", 43.4, 14.7, height_mm=1.00, style="inline", search_axis="xy", search_span=6.0),
+                ZoneLabel("PD65W / BQ25756", 96.8, 1.4, height_mm=0.95, style="pocket", search_axis="xy", search_span=8.0),
+                ZoneLabel("STM32G474 MCU", 53.5, 16.3, height_mm=0.92, style="pocket", search_axis="xy", search_span=5.0),
+                ZoneLabel("CONTROLS", 48.4, 34.8, height_mm=0.95, style="pocket", search_axis="xy", search_span=5.0),
+                ZoneLabel("HIP L DRV8316C", 31.8, 20.6, height_mm=0.92, style="pocket", search_axis="xy", search_span=5.0),
+                ZoneLabel("HIP R DRV8316C", 73.3, 27.2, height_mm=0.92, style="pocket", search_axis="xy", search_span=5.0),
+                ZoneLabel("21V6-5V/3V3", 12.0, 50.8, height_mm=0.95, style="inline", search_axis="xy", search_span=6.0),
+                ZoneLabel("RAIL TEST", 29.2, 47.3, height_mm=0.90, style="inline", search_axis="xy", search_span=4.0),
+                ZoneLabel("HIP L OUT", 15.0, 63.6, height_mm=0.92, style="pocket", search_axis="xy", search_span=6.0),
+                ZoneLabel("GAITLITE-W1 MAIN 4L", 113.8, 57.6, height_mm=0.90, style="pocket", search_axis="xy", search_span=8.0),
             ],
             "callouts": [
                 CalloutLabel("ENC-L", 32.0, 9.0, height_mm=0.86),
                 CalloutLabel("ENC-R", 74.0, 9.0, height_mm=0.86),
                 CalloutLabel("NTC", 117.5, 9.0, height_mm=0.86),
                 CalloutLabel("PD 65W", 122.0, 13.5, height_mm=0.86),
-                CalloutLabel("uSD", 110.5, 31.8, height_mm=0.88),
+                CalloutLabel("uSD", 110.5, 36.2, height_mm=0.88),
                 CalloutLabel("21V6", 118.0, 48.0, height_mm=0.88),
                 CalloutLabel("BMS", 102.5, 54.5, height_mm=0.86),
                 CalloutLabel("HMI", 116.5, 56.5, height_mm=0.86),
-                CalloutLabel("E-STOP", 31.8, 54.8, height_mm=0.86),
+                CalloutLabel("E-STOP", 33.0, 56.0, height_mm=0.85),
                 CalloutLabel("CAN", 41.5, 54.8, height_mm=0.86),
                 CalloutLabel("SWD", 53.5, 59.0, height_mm=0.86),
                 CalloutLabel("PWR", 49.0, 35.8, height_mm=0.85),
                 CalloutLabel("MODE", 58.6, 35.8, height_mm=0.85),
                 CalloutLabel("BAT", 24.4, 52.8, angle_deg=90.0, height_mm=0.85),
                 CalloutLabel("5V", 26.8, 52.8, angle_deg=90.0, height_mm=0.85),
-                CalloutLabel("3V3", 29.2, 52.8, angle_deg=90.0, height_mm=0.85),
+                CalloutLabel("3V3", 29.2, 54.0, angle_deg=90.0, height_mm=0.85, search_span=6.0),
                 CalloutLabel("STO", 31.6, 52.8, angle_deg=90.0, height_mm=0.85),
                 CalloutLabel("GND", 34.0, 52.8, angle_deg=90.0, height_mm=0.85),
             ],
@@ -917,17 +917,17 @@ def _get_curated_spec(board: ParsedBoard) -> Optional[Dict[str, Any]]:
                 DividerPolyline([(60.9, 18.2), (78.8, 18.2)], DIVIDER_WIDTH_MM),
             ],
             "labels": [
-                ZoneLabel("6S BAL / NTC / HOST", 39.0, 7.56, height_mm=1.02, style="inline", search_axis="x", search_span=6.0),
+                ZoneLabel("6S BAL / NTC / HOST", 33.6, 6.2, height_mm=0.92, style="pocket", search_axis="xy", search_span=6.0),
                 ZoneLabel("BQ76942 / GAUGE", 40.0, 23.8, height_mm=1.05, style="inline", search_axis="x", search_span=8.0),
                 ZoneLabel("CHG / DSG FETS", 45.2, 39.2, height_mm=0.98, style="pocket", search_axis="x", search_span=6.0),
                 ZoneLabel("CELL IN", 9.8, 14.5, height_mm=0.95, style="pocket", search_axis="x", search_span=4.0),
-                ZoneLabel("PACK OUT", 70.0, 14.5, height_mm=0.95, style="pocket", search_axis="x", search_span=4.0),
+                ZoneLabel("PACK OUT", 70.0, 13.3, height_mm=0.90, style="pocket", search_axis="xy", search_span=5.0),
                 ZoneLabel("20A FUSE", 24.2, 39.2, height_mm=0.88, style="pocket", search_axis="x", search_span=2.0),
             ],
             "callouts": [
                 CalloutLabel("XT30", 10.0, 34.0, height_mm=0.88),
                 CalloutLabel("XT30", 70.0, 35.6, height_mm=0.88),
-                CalloutLabel("6S BAL", 20.0, 10.2, height_mm=0.85),
+                CalloutLabel("6S BAL", 20.0, 11.2, height_mm=0.85),
                 CalloutLabel("NTC", 45.0, 10.2, height_mm=0.85),
                 CalloutLabel("HOST", 62.0, 10.2, height_mm=0.85),
             ],
@@ -999,17 +999,17 @@ def _get_curated_spec(board: ParsedBoard) -> Optional[Dict[str, Any]]:
             "r_in": ol.r_in + 1.0,
             "r_out": ol.r_out - 0.9,
             "sectors": [
-                SectorSpec("STM32G474 / BRAKE", -151.5, -45.0, r_label=42.8, height_mm=1.25),
-                SectorSpec("CAN-FD / IMU / ENC", -45.0, 11.5, r_label=43.8, height_mm=1.18),
-                SectorSpec("48V-5V BUCK", 11.5, 40.8, r_label=43.8, height_mm=1.15),
-                SectorSpec("DRV8353RS / 12-FET", 40.8, 156.0, r_label=47.0, height_mm=1.25),
-                SectorSpec("48V IN / 80A FUSE", 156.0, 208.5, r_label=44.5, height_mm=1.18),
+                SectorSpec("STM32G474 / BRAKE", -151.5, -45.0, r_label=42.8, height_mm=1.20),
+                SectorSpec("CAN-FD / IMU / ENC", -45.0, 11.5, r_label=43.8, height_mm=1.15),
+                SectorSpec("48V-5V BUCK", 11.5, 40.8, r_label=43.8, height_mm=1.12),
+                SectorSpec("DRV8353RS / 12-FET", 40.8, 156.0, r_label=47.0, height_mm=1.20),
+                SectorSpec("48V IN / 80A FUSE", 156.0, 208.5, r_label=44.5, height_mm=1.02),
             ],
             "callouts": [
-                CalloutLabel("48V IN", 24.5, 60.0, height_mm=0.90),
-                CalloutLabel("UVW OUT", 41.5, 96.5, height_mm=0.90),
+                CalloutLabel("48V IN", 24.5, 60.0, height_mm=0.88),
+                CalloutLabel("UVW OUT", 41.5, 96.5, height_mm=0.88),
                 CalloutLabel("BRAKE", 82.0, 28.0, height_mm=0.88),
-                CalloutLabel("SWD", 29.0, 35.0, height_mm=0.88),
+                CalloutLabel("SWD", 12.1, 48.0, height_mm=0.88),
             ],
         }
 
@@ -1020,15 +1020,15 @@ def _get_curated_spec(board: ParsedBoard) -> Optional[Dict[str, Any]]:
             "r_in": ol.r_in + 1.0,
             "r_out": ol.r_out - 0.9,
             "sectors": [
-                SectorSpec("STM32G474 / BRAKE", -149.5, -45.0, r_label=34.2, height_mm=1.08),
-                SectorSpec("CAN-FD / IMU / ENC", -45.0, 11.5, r_label=35.0, height_mm=1.02),
-                SectorSpec("48V-5V BUCK", 11.5, 40.8, r_label=35.0, height_mm=1.00),
-                SectorSpec("DRV8353RS / 6-FET", 40.8, 157.0, r_label=37.5, height_mm=1.08),
-                SectorSpec("48V IN / FUSE", 157.0, 210.5, r_label=35.0, height_mm=1.02),
+                SectorSpec("STM32G474 / BRAKE", -149.5, -45.0, r_label=34.2, height_mm=1.05),
+                SectorSpec("CAN-FD / IMU / ENC", -45.0, 11.5, r_label=35.0, height_mm=1.00),
+                SectorSpec("48V-5V BUCK", 11.5, 40.8, r_label=35.0, height_mm=0.98),
+                SectorSpec("DRV8353RS / 6-FET", 40.8, 157.0, r_label=37.5, height_mm=1.05),
+                SectorSpec("48V IN / FUSE", 157.0, 210.5, r_label=35.0, height_mm=0.98),
             ],
             "callouts": [
-                CalloutLabel("48V IN", 18.0, 47.0, height_mm=0.86),
-                CalloutLabel("UVW OUT", 43.0, 76.5, height_mm=0.86),
+                CalloutLabel("48V IN", 18.0, 52.4, height_mm=0.86),
+                CalloutLabel("UVW OUT", 56.5, 76.5, height_mm=0.86, search_span=6.0),
                 CalloutLabel("BRAKE", 66.0, 22.0, height_mm=0.86),
                 CalloutLabel("SWD", 24.0, 28.0, height_mm=0.86),
             ],
@@ -1402,25 +1402,18 @@ def _count_outer_straddles(
     return hits
 
 
-def _route_polar_divider(
+def _find_clean_radial_spoke(
     outline: BoardOutline,
     target_deg: float,
     r_in: float,
     r_out: float,
     obs_boxes: Sequence[Tuple[float, float, float, float]],
-    dr: float = 1.0,
-    da_deg: float = 1.5,
-    max_dev_deg: float = 18.0,
+    search_deg: float = 14.0,
 ) -> List[Tuple[float, float, float, float]]:
-    """A* polar corridor router producing a continuous zero-straddle radial/arc divider."""
-    nr = max(2, int(round((r_out - r_in) / dr)))
-    r_step = (r_out - r_in) / nr
-    na_half = max(1, int(round(max_dev_deg / da_deg)))
-
-    def _pt(ri: int, ai: int) -> Tuple[float, float]:
-        rr = r_in + ri * r_step
-        ang = math.radians(target_deg + ai * da_deg)
-        return (outline.cx + rr * math.cos(ang), outline.cy + rr * math.sin(ang))
+    """Return a straight radial spoke (or at most ONE smooth concentric-arc dogleg) clearing all obstacles."""
+    def _pt(r: float, deg: float) -> Tuple[float, float]:
+        a = math.radians(deg)
+        return (outline.cx + r * math.cos(a), outline.cy + r * math.sin(a))
 
     def _seg_clear(x1: float, y1: float, x2: float, y2: float) -> bool:
         for b in obs_boxes:
@@ -1428,84 +1421,58 @@ def _route_polar_divider(
                 return False
         return True
 
-    # Try starting along inner ring at closest clear angle if target_deg is blocked
-    start_ai_cands = sorted(range(-na_half, na_half + 1), key=lambda a: abs(a))
-    pq: List[Tuple[float, float, int, int, int]] = []  # (f, g, ri, ai, last_dir) dir: 0=none, 1=r+, 2=a+, 3=a-
-    best_g: Dict[Tuple[int, int, int], float] = {}
-    parent: Dict[Tuple[int, int, int], Tuple[int, int, int]] = {}
+    def _radial_clear(deg: float, r0: float, r1: float) -> bool:
+        p0, p1 = _pt(r0, deg), _pt(r1, deg)
+        return _seg_clear(p0[0], p0[1], p1[0], p1[1])
 
-    for ai in start_ai_cands[:7]:
-        p = _pt(0, ai)
-        if not any(b[0] <= p[0] <= b[2] and b[1] <= p[1] <= b[3] for b in obs_boxes):
-            g0 = 0.5 * abs(ai) * da_deg
-            h0 = (nr) * r_step
-            st = (0, ai, 0)
-            best_g[st] = g0
-            heapq.heappush(pq, (g0 + h0, g0, 0, ai, 0))
-
-    goal_state: Optional[Tuple[int, int, int]] = None
-    while pq:
-        _, g, ri, ai, ldir = heapq.heappop(pq)
-        st = (ri, ai, ldir)
-        if g > best_g.get(st, 1e18) + 1e-9:
-            continue
-        if ri == nr:
-            goal_state = st
-            break
-        p0 = _pt(ri, ai)
-        rr = r_in + ri * r_step
-        arc_len = max(0.3, rr * math.radians(da_deg))
-        for dri, dai, ndir, base_cost in (
-            (1, 0, 1, r_step),
-            (0, 1, 2, arc_len),
-            (0, -1, 3, arc_len),
-        ):
-            nri, nai = ri + dri, ai + dai
-            if nri < 0 or nri > nr or nai < -na_half or nai > na_half:
-                continue
-            p1 = _pt(nri, nai)
+    def _arc_segs(r: float, d0: float, d1: float, step_deg: float = 1.0) -> Optional[List[Tuple[float, float, float, float]]]:
+        span = abs(d1 - d0)
+        if span < 0.05:
+            return []
+        n = max(1, int(math.ceil(span / step_deg)))
+        segs: List[Tuple[float, float, float, float]] = []
+        for k in range(n):
+            a0 = d0 + (d1 - d0) * (k / n)
+            a1 = d0 + (d1 - d0) * ((k + 1) / n)
+            p0, p1 = _pt(r, a0), _pt(r, a1)
             if not _seg_clear(p0[0], p0[1], p1[0], p1[1]):
-                continue
-            turn_pen = 2.0 if (ldir != 0 and ldir != ndir) else 0.0
-            dev_pen = 0.35 * abs(nai) * da_deg
-            ng = g + base_cost + turn_pen + dev_pen * 0.15
-            nst = (nri, nai, ndir)
-            if ng < best_g.get(nst, 1e18) - 1e-9:
-                best_g[nst] = ng
-                parent[nst] = st
-                h = (nr - nri) * r_step
-                heapq.heappush(pq, (ng + h, ng, nri, nai, ndir))
-
-    if goal_state is None:
-        return []
-
-    # Reconstruct node path and collapse co-radial runs
-    nodes: List[Tuple[int, int]] = []
-    cur: Optional[Tuple[int, int, int]] = goal_state
-    while cur is not None:
-        nodes.append((cur[0], cur[1]))
-        cur = parent.get(cur)
-    nodes.reverse()
-
-    segs: List[Tuple[float, float, float, float]] = []
-    i = 0
-    while i < len(nodes) - 1:
-        ri0, ai0 = nodes[i]
-        # Collapse consecutive pure radial moves along the same angle
-        if nodes[i + 1][1] == ai0:
-            j = i + 1
-            while j + 1 < len(nodes) and nodes[j + 1][1] == ai0:
-                j += 1
-            p0 = _pt(ri0, ai0)
-            p1 = _pt(nodes[j][0], nodes[j][1])
+                return None
             segs.append((p0[0], p0[1], p1[0], p1[1]))
-            i = j
-        else:
-            p0 = _pt(ri0, ai0)
-            p1 = _pt(nodes[i + 1][0], nodes[i + 1][1])
-            segs.append((p0[0], p0[1], p1[0], p1[1]))
-            i += 1
-    return segs
+        return segs
+
+    # 1. Prefer a single 100% straight unbroken radial spoke closest to target_deg
+    deltas = [0.0]
+    k = 1
+    while k * 0.5 <= search_deg + 1e-6:
+        deltas.extend([k * 0.5, -k * 0.5])
+        k += 1
+    for d in deltas:
+        deg = target_deg + d
+        if _radial_clear(deg, r_in, r_out):
+            p0, p1 = _pt(r_in, deg), _pt(r_out, deg)
+            return [(p0[0], p0[1], p1[0], p1[1])]
+
+    # 2. Otherwise try a SINGLE clean L-dogleg: radial(r_in->r_mid) + ONE smooth arc + radial(r_mid->r_out)
+    best_path: Optional[List[Tuple[float, float, float, float]]] = None
+    best_cost = 1e18
+    r_mids = [r_in + (r_out - r_in) * f for f in (0.30, 0.40, 0.50, 0.60, 0.70, 0.22, 0.78)]
+    coarse = [i * 1.5 for i in range(-int(search_deg / 1.5), int(search_deg / 1.5) + 1)]
+    for r_mid in r_mids:
+        valid_in = [d for d in coarse if _radial_clear(target_deg + d, r_in, r_mid)]
+        valid_out = [d for d in coarse if _radial_clear(target_deg + d, r_mid, r_out)]
+        for d1 in valid_in:
+            for d2 in valid_out:
+                cost = abs(d1) + abs(d2) + 1.5 * abs(d2 - d1)
+                if cost >= best_cost:
+                    continue
+                arc = _arc_segs(r_mid, target_deg + d1, target_deg + d2, step_deg=1.0)
+                if arc is None:
+                    continue
+                p0, p1 = _pt(r_in, target_deg + d1), _pt(r_mid, target_deg + d1)
+                p2, p3 = _pt(r_mid, target_deg + d2), _pt(r_out, target_deg + d2)
+                best_cost = cost
+                best_path = [(p0[0], p0[1], p1[0], p1[1])] + arc + [(p2[0], p2[1], p3[0], p3[1])]
+    return best_path or []
 
 
 def _get_interior_divider_segments(
@@ -1538,10 +1505,10 @@ def _get_interior_divider_segments(
 
         obs = _full_fp_obs(0.12) + _collect_top_obstacles(board, pad_clr=0.16, hole_clr=0.22)
         for s in spec.get("sectors", []):
-            rsegs = _route_polar_divider(ol, s.a_start_deg, r_ring_in, r_ring_out, obs, dr=1.0, da_deg=1.5, max_dev_deg=20.0)
+            rsegs = _find_clean_radial_spoke(ol, s.a_start_deg, r_ring_in, r_ring_out, obs, search_deg=14.0)
             if not rsegs:
                 tight_obs = _full_fp_obs(0.08)
-                rsegs = _route_polar_divider(ol, s.a_start_deg, r_ring_in, r_ring_out, tight_obs, dr=0.75, da_deg=1.2, max_dev_deg=26.0)
+                rsegs = _find_clean_radial_spoke(ol, s.a_start_deg, r_ring_in, r_ring_out, tight_obs, search_deg=22.0)
             for x1, y1, x2, y2 in rsegs:
                 weighted.append((x1, y1, x2, y2, DIVIDER_WIDTH_MM))
                 plain.append((x1, y1, x2, y2))
@@ -1856,6 +1823,14 @@ def audit_zone_silkscreen(pcb_path: Path) -> Dict[str, Any]:
     outer_hits: List[str] = []
     if spec["mode"] == "planar":
         outer_hits = _count_outer_straddles(board, _outer_rect_poly(board.outline, spec.get("outer_inset", 1.5)), clearance=0.06)
+    placed_text_set = {t.text for t in zone_texts}
+    if spec["mode"] == "planar":
+        wanted_titles = [z.text for z in spec.get("labels", [])]
+    else:
+        wanted_titles = [s.label for s in spec.get("sectors", [])]
+    wanted_callouts = [c.text for c in spec.get("callouts", [])]
+    dropped_titles = [t for t in wanted_titles if t not in placed_text_set]
+    dropped_callouts = [c for c in wanted_callouts if c not in placed_text_set]
     min_th = min((t.height for t in zone_texts), default=0.0)
     ok = (
         len(zone_lines) > 0
@@ -1865,6 +1840,8 @@ def audit_zone_silkscreen(pcb_path: Path) -> Dict[str, Any]:
         and dbl_lines == 0
         and len(straddle_hits) == 0
         and len(outer_hits) == 0
+        and len(dropped_titles) == 0
+        and len(dropped_callouts) == 0
         and outside_outline == 0
         and min_th >= MIN_TEXT_HEIGHT_MM
     )
@@ -1880,6 +1857,8 @@ def audit_zone_silkscreen(pcb_path: Path) -> Dict[str, Any]:
         "straddled_refs": [h[0] for h in straddle_hits],
         "outer_straddles": len(outer_hits),
         "outer_straddled_refs": outer_hits,
+        "dropped_titles": dropped_titles,
+        "dropped_callouts": dropped_callouts,
         "outside_outline": outside_outline,
         "min_text_height_mm": round(min_th, 3),
     }
@@ -2151,6 +2130,12 @@ def render_pcb_topview(
         fw = max(0.8 * sc, (bx2 - bx1) * sc)
         fh = max(0.8 * sc, (by2 - by1) * sc)
 
+        # True courtyard-trimmed physical body box (for connectors, power inductors, electrolytic cans)
+        bbx1, bby1, bbx2, bby2 = fp.body_bbox
+        body_fx, body_fy = tx(0.5 * (bbx1 + bbx2), 0.5 * (bby1 + bby2))
+        body_fw = max(fw, (bbx2 - bbx1 - 0.50) * sc)
+        body_fh = max(fh, (bby2 - bby1 - 0.50) * sc)
+
         sh_off = max(1, int(0.14 * sc))
         sh_col = (10, 14, 12, 125) if theme == "studio_green" else (5, 7, 10, 145)
 
@@ -2173,18 +2158,19 @@ def render_pcb_topview(
             _draw_rotated_rect(cdraw, fx, fy, w, h, 0.0, fill=(242, 244, 246, 255), outline=(160, 166, 172, 255), width=1)
             cdraw.ellipse([fx - h * 0.34, fy - h * 0.34, fx + h * 0.34, fy + h * 0.34], fill=col, outline=(255, 255, 255, 180), width=1)
         elif ref.startswith("L_") or "SRP1245" in fpn or "SRP1038" in fpn or "IFSC" in fpn:
-            w, h = max(fw * 0.90, 2.2 * sc), max(fh * 0.90, 2.2 * sc)
-            _draw_rotated_rect(cdraw, fx + sh_off, fy + sh_off, w, h, 0.0, fill=sh_col)
-            _draw_rotated_rect(cdraw, fx, fy, w, h, 0.0, fill=(52, 56, 62, 255), outline=(88, 94, 102, 255), width=2)
-            cdraw.ellipse([fx - min(w, h) * 0.14, fy - min(w, h) * 0.14, fx + min(w, h) * 0.14, fy + min(w, h) * 0.14], fill=(70, 76, 84, 255))
+            is_pwr_ind = ("SRP" in fpn) or ("IFSC" in fpn)
+            w, h = (body_fw, body_fh) if is_pwr_ind else (max(fw * 0.90, 2.2 * sc), max(fh * 0.90, 2.2 * sc))
+            ix, iy = (body_fx, body_fy) if is_pwr_ind else (fx, fy)
+            _draw_rotated_rect(cdraw, ix + sh_off, iy + sh_off, w, h, 0.0, fill=sh_col)
+            _draw_rotated_rect(cdraw, ix, iy, w, h, 0.0, fill=(52, 56, 62, 255), outline=(88, 94, 102, 255), width=2)
+            cdraw.ellipse([ix - min(w, h) * 0.14, iy - min(w, h) * 0.14, ix + min(w, h) * 0.14, iy + min(w, h) * 0.14], fill=(70, 76, 84, 255))
         elif ref.startswith("C_"):
             if "ELEC" in fpn or "CP_ELEC" in fpn or ("100UF_100V" in val and "SMD" not in val):
-                r = max(fw, fh) * 0.48
-                cdraw.ellipse([fx - r + sh_off, fy - r + sh_off, fx + r + sh_off, fy + r + sh_off], fill=sh_col)
-                cdraw.ellipse([fx - r, fy - r, fx + r, fy + r], fill=(204, 210, 218, 255), outline=(120, 128, 138, 255), width=2)
-                cdraw.chord([fx - r, fy - r, fx + r, fy + r], start=125, end=235, fill=(38, 42, 50, 255))
-                # White '+' polarity mark outside cap body
-                px_p, py_p = fx - r * 0.88, fy - r * 0.88
+                r = max(min(body_fw, body_fh) * 0.48, max(fw, fh) * 0.44)
+                cdraw.ellipse([body_fx - r + sh_off, body_fy - r + sh_off, body_fx + r + sh_off, body_fy + r + sh_off], fill=sh_col)
+                cdraw.ellipse([body_fx - r, body_fy - r, body_fx + r, body_fy + r], fill=(204, 210, 218, 255), outline=(120, 128, 138, 255), width=2)
+                cdraw.chord([body_fx - r, body_fy - r, body_fx + r, body_fy + r], start=125, end=235, fill=(38, 42, 50, 255))
+                px_p, py_p = body_fx - r * 0.88, body_fy - r * 0.88
                 f_plus = _load_font(int(0.95 * sc), bold=True)
                 cdraw.text((px_p, py_p), "+", fill=silk_white, font=f_plus, anchor="mm")
             else:
@@ -2281,9 +2267,27 @@ def render_pcb_topview(
                     px, py = tx(p.x, p.y)
                     r = max(1.8, 0.28 * sc)
                     cdraw.rectangle([px - r, py - r, px + r, py + r], fill=gold_hi)
+            elif "TERM" in fpn or "MKDS" in fpn:
+                # Realistic dark-green Phoenix screw-terminal block filling true physical housing
+                _draw_rotated_rect(cdraw, body_fx + sh_off, body_fy + sh_off, body_fw, body_fh, 0, fill=sh_col)
+                _draw_rotated_rect(cdraw, body_fx, body_fy, body_fw, body_fh, 0, fill=(44, 118, 66, 255), outline=(26, 74, 42, 255), width=2)
+                _draw_rotated_rect(cdraw, body_fx, body_fy, body_fw * 0.88, body_fh * 0.82, 0, fill=(56, 138, 78, 255), outline=(34, 92, 52, 255), width=1)
+                for p in fp.pads:
+                    px, py = tx(p.x, p.y)
+                    r = max(2.2, 1.35 * sc)
+                    cdraw.ellipse([px - r, py - r, px + r, py + r], fill=(196, 202, 208, 255), outline=(92, 100, 108, 255), width=1)
+                    cdraw.line([(px - r * 0.65, py), (px + r * 0.65, py)], fill=(72, 78, 86, 255), width=max(1, int(0.18 * sc)))
+            elif "JST" in fpn:
+                # Realistic solid off-white molded JST shroud filling true physical housing
+                _draw_rotated_rect(cdraw, body_fx + sh_off, body_fy + sh_off, body_fw, body_fh, 0, fill=sh_col)
+                _draw_rotated_rect(cdraw, body_fx, body_fy, body_fw, body_fh, 0, fill=(238, 240, 242, 255), outline=(146, 152, 160, 255), width=2)
+                _draw_rotated_rect(cdraw, body_fx, body_fy, body_fw * 0.82, body_fh * 0.72, 0, fill=(218, 222, 226, 255), outline=(168, 174, 180, 255), width=1)
+                for p in fp.pads:
+                    px, py = tx(p.x, p.y)
+                    r = max(1.4, 0.24 * sc)
+                    cdraw.rectangle([px - r, py - r, px + r, py + r], fill=gold_pad)
             else:
-                body_c = (234, 236, 238, 255) if "TERM" not in fpn else (52, 128, 72, 255)
-                _draw_rotated_rect(cdraw, fx, fy, max(fw, 2.2 * sc), max(fh, 2.2 * sc), 0, fill=body_c, outline=(146, 152, 160, 255), width=1)
+                _draw_rotated_rect(cdraw, body_fx, body_fy, max(body_fw, 2.2 * sc), max(body_fh, 2.2 * sc), 0, fill=(234, 236, 238, 255), outline=(146, 152, 160, 255), width=1)
                 for p in fp.pads:
                     px, py = tx(p.x, p.y)
                     r = max(1.4, 0.22 * sc)

@@ -57611,7 +57611,7 @@
 	(footprint "R_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "9f52c000-7e15-462a-8184-811a1e660be")
-		(at 93.700 38.500)
+		(at 87.200 38.500)
 		(property "Reference" "R_G_DSG2"
 			(at 0 -1.4 0.0)
 			(layer "F.Fab")

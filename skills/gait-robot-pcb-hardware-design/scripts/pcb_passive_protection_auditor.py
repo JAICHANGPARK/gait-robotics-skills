@@ -1625,6 +1625,8 @@ def audit_rev48_silicon_dfm_integrity(pcb_path: Path, pro_path: Optional[Path] =
     for blk in fp_blocks:
         mfp = re.match(r'\(footprint\s+"([^"]+)"', blk)
         fp_name = mfp.group(1) if mfp else ""
+        mlay = re.search(r'\(layer\s+"([^"]+)"\)', blk)
+        fp_layer = mlay.group(1) if mlay else "F.Cu"
         mref = re.search(r'\(property\s+"Reference"\s+"([^"]*)"', blk)
         mval = re.search(r'\(property\s+"Value"\s+"([^"]*)"', blk)
         mat = re.search(r"\n\t\t\(at\s+([-\d.]+)\s+([-\d.]+)(?:\s+([-\d.]+))?\)", blk)
@@ -1634,6 +1636,62 @@ def audit_rev48_silicon_dfm_integrity(pcb_path: Path, pro_path: Optional[Path] =
         frot = float(mat.group(3)) if (mat and mat.group(3)) else 0.0
         pads: Dict[str, str] = {}
         pad_pts: List[Tuple[float, float]] = []
+        body_pts: List[Tuple[float, float]] = []
+        # Extract F.CrtYd/F.Fab primitive extents (newline-safe for KiCad 10 formatting)
+        for gm in re.finditer(r"^\t\t\((fp_(?:rect|line|circle|arc))(?:\s|$)", blk, re.M):
+            gstart = gm.start() + 2
+            depth = 0
+            in_s = False
+            gi = gstart
+            while gi < len(blk):
+                ch = blk[gi]
+                if ch == '"' and blk[gi - 1] != "\\":
+                    in_s = not in_s
+                elif not in_s:
+                    if ch == "(":
+                        depth += 1
+                    elif ch == ")":
+                        depth -= 1
+                        if depth == 0:
+                            gblk = blk[gstart : gi + 1]
+                            break
+                gi += 1
+            else:
+                continue
+            gml = re.search(r'\(layer\s+"([^"]+)"\)', gblk)
+            if not gml or gml.group(1) not in ("F.CrtYd", "F.Fab"):
+                continue
+            gtag = gm.group(1)
+            if gtag == "fp_rect":
+                ms_g = re.search(r"\(start\s+([-\d.]+)\s+([-\d.]+)\)", gblk)
+                me_g = re.search(r"\(end\s+([-\d.]+)\s+([-\d.]+)\)", gblk)
+                if ms_g and me_g:
+                    gx1, gy1 = float(ms_g.group(1)), float(ms_g.group(2))
+                    gx2, gy2 = float(me_g.group(1)), float(me_g.group(2))
+                    for lx, ly in ((gx1, gy1), (gx2, gy1), (gx2, gy2), (gx1, gy2)):
+                        dx, dy = _rotate_kicad_vec(lx, ly, frot)
+                        body_pts.append((fx + dx, fy + dy))
+            elif gtag == "fp_line":
+                ms_g = re.search(r"\(start\s+([-\d.]+)\s+([-\d.]+)\)", gblk)
+                me_g = re.search(r"\(end\s+([-\d.]+)\s+([-\d.]+)\)", gblk)
+                if ms_g and me_g:
+                    for lx, ly in ((float(ms_g.group(1)), float(ms_g.group(2))), (float(me_g.group(1)), float(me_g.group(2)))):
+                        dx, dy = _rotate_kicad_vec(lx, ly, frot)
+                        body_pts.append((fx + dx, fy + dy))
+            elif gtag == "fp_circle":
+                mc_g = re.search(r"\(center\s+([-\d.]+)\s+([-\d.]+)\)", gblk)
+                me_g = re.search(r"\(end\s+([-\d.]+)\s+([-\d.]+)\)", gblk)
+                if mc_g and me_g:
+                    cx_l, cy_l = float(mc_g.group(1)), float(mc_g.group(2))
+                    rad = math.hypot(float(me_g.group(1)) - cx_l, float(me_g.group(2)) - cy_l)
+                    for lx, ly in ((cx_l - rad, cy_l - rad), (cx_l + rad, cy_l + rad), (cx_l - rad, cy_l + rad), (cx_l + rad, cy_l - rad)):
+                        dx, dy = _rotate_kicad_vec(lx, ly, frot)
+                        body_pts.append((fx + dx, fy + dy))
+            elif gtag == "fp_arc":
+                for pm_g in re.finditer(r"\((?:start|mid|end)\s+([-\d.]+)\s+([-\d.]+)\)", gblk):
+                    dx, dy = _rotate_kicad_vec(float(pm_g.group(1)), float(pm_g.group(2)), frot)
+                    body_pts.append((fx + dx, fy + dy))
+
         for pblk in blk.split("\n\t\t(pad ")[1:]:
             mp = re.match(r'"([^"]*)"', pblk)
             if not mp:
@@ -1654,18 +1712,25 @@ def audit_rev48_silicon_dfm_integrity(pcb_path: Path, pro_path: Optional[Path] =
                     pad_pts.append((px, py))
                 if pdr:
                     drills.append((px, py, float(pdr.group(1)), ref))
-                if psz and netn:
+                if psz:
                     prot = float(pat.group(3)) if pat.group(3) else frot
                     c = abs(math.cos(math.radians(prot)))
                     s = abs(math.sin(math.radians(prot)))
                     rw, rh = float(psz.group(1)), float(psz.group(2))
                     bw, bh = rw * c + rh * s, rw * s + rh * c
-                    lays = re.findall(r'"([^"]+)"', ml.group(1)) if ml else []
-                    pad_rects_by_net.setdefault(netn, []).append((px - bw * 0.5, py - bh * 0.5, px + bw * 0.5, py + bh * 0.5, lays))
+                    body_pts.append((px - bw * 0.5, py - bh * 0.5))
+                    body_pts.append((px + bw * 0.5, py + bh * 0.5))
+                    if netn:
+                        lays = re.findall(r'"([^"]+)"', ml.group(1)) if ml else []
+                        pad_rects_by_net.setdefault(netn, []).append((px - bw * 0.5, py - bh * 0.5, px + bw * 0.5, py + bh * 0.5, lays))
         span = 0.0
         if len(pad_pts) >= 2:
             span = max(math.hypot(a[0] - b[0], a[1] - b[1]) for a in pad_pts for b in pad_pts)
-        parts[ref] = {"val": val, "fp": fp_name, "pads": pads, "span": span}
+        body_bbox = (
+            min(p[0] for p in body_pts), min(p[1] for p in body_pts),
+            max(p[0] for p in body_pts), max(p[1] for p in body_pts),
+        ) if body_pts else (fx - 0.5, fy - 0.5, fx + 0.5, fy + 0.5)
+        parts[ref] = {"val": val, "fp": fp_name, "layer": fp_layer, "pads": pads, "span": span, "body_bbox": body_bbox}
 
     errors: Dict[str, List[str]] = {}
 
@@ -1811,6 +1876,23 @@ def audit_rev48_silicon_dfm_integrity(pcb_path: Path, pro_path: Optional[Path] =
             if not zones_by_net.get(swn):
                 sw_errs.append(f"BQ25756 switching node {swn} missing filled copper pour zone")
     errors["charger_sw_nodes_have_copper_pours"] = sw_errs
+
+    # 7. Zero physical component/courtyard overlaps across all F.Cu footprints
+    ov_errs: List[str] = []
+    f_items = [
+        (r, inf["body_bbox"])
+        for r, inf in parts.items()
+        if inf.get("layer", "F.Cu").startswith("F") and not r.upper().startswith("FID")
+    ]
+    for i in range(len(f_items)):
+        r1, (ax0, ay0, ax1, ay1) = f_items[i]
+        for j in range(i + 1, len(f_items)):
+            r2, (cx0, cy0, cx1, cy1) = f_items[j]
+            ox = min(ax1, cx1) - max(ax0, cx0)
+            oy = min(ay1, cy1) - max(ay0, cy0)
+            if ox > 0.30 and oy > 0.30:
+                ov_errs.append(f"{r1} <-> {r2} overlap {ox:.2f}x{oy:.2f} mm")
+    errors["zero_component_courtyard_overlaps"] = ov_errs
 
     checks = {k: len(v) == 0 for k, v in errors.items()}
     return {

@@ -908,6 +908,30 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
             r = aud.audit_rev48_silicon_dfm_integrity(repo_root / rel)
             self.assertTrue(r["all_rev48_ok"], f"Rev 4.8 failed on {rel}: {r['errors']}")
 
+    def test_25_rev48_catches_component_courtyard_overlap(self) -> None:
+        bad = (
+            '(kicad_pcb (version 20260206)\n'
+            '\t(footprint "Fuse_BF1" (layer "F.Cu")\n'
+            '\t\t(at 20 20 90)\n'
+            '\t\t(property "Reference" "F_48V")\n\t\t(property "Value" "80A_70VDC_MIDI")\n'
+            '\t\t(pad "1" smd rect (at -8 0) (size 4 6) (net "V48_RAW"))\n'
+            '\t\t(pad "2" smd rect (at 8 0) (size 4 6) (net "V48_BUS"))\n'
+            '\t)\n'
+            '\t(footprint "D_SMC" (layer "F.Cu")\n'
+            '\t\t(at 20 28 0)\n'
+            '\t\t(property "Reference" "D_TVS48")\n\t\t(property "Value" "SMDJ58A")\n'
+            '\t\t(pad "1" smd rect (at -3 0) (size 3 4) (net "V48_BUS"))\n'
+            '\t\t(pad "2" smd rect (at 3 0) (size 3 4) (net "GND"))\n'
+            '\t)\n'
+            ')\n'
+        )
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "overlap.kicad_pcb"
+            p.write_text(bad, encoding="utf-8")
+            r = aud.audit_rev48_silicon_dfm_integrity(p)
+        self.assertFalse(r["checks"]["zero_component_courtyard_overlaps"])
+        self.assertTrue(any("F_48V" in e and "D_TVS48" in e for e in r["errors"]["zero_component_courtyard_overlaps"]))
+
 
 if __name__ == "__main__":
     unittest.main()
