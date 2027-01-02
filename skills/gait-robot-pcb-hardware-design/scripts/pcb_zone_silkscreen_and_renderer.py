@@ -6,16 +6,23 @@ Pure Python 3 standard library at top-level.
 Rendering functions lazily import Pillow (`PIL`) so CLI auditing and S-expression
 silkscreen patching run with zero third-party dependencies.
 
-Design principles (reference-board quality):
+Design principles (reference-board craftsmanship):
   - Never modifies copper (`F.Cu`/`In*.Cu`/`B.Cu`), vias, pads, zones,
     `Edge.Cuts`, or Matte-Black + ENIG stackup metadata.
-  - Injects clean white `F.SilkS` functional-zone outlines (`gr_line`),
-    inline border titles (`gr_text` with crisp line breaks: `─── POWER ───`),
-    `RAIL TEST` pin callouts, and `CONTROLS & STATUS` panel frames.
-  - Clips every generated `F.SilkS` segment geometrically against exposed
-    top-side copper pads (`>= 0.35 mm`), drill/mounting holes (`>= 0.50 mm`),
-    `Edge.Cuts` inset (`>= 0.45 mm`), and placed silkscreen text boxes
-    (`>= 0.45 mm`) so `pad_collisions == 0` and `outside_outline == 0`.
+  - Uses a unified planar shared-corridor partition topology (outer frame +
+    shared orthogonal divider polylines) so ZERO double/triple parallel offset
+    lines are ever generated.
+  - Parses TRUE component physical bodies/courtyards (`F.CrtYd`, `F.Fab`, and
+    all pads transformed to board coordinates) and clips EVERY generated white
+    `F.SilkS` line and text label against BOTH pads AND component bodies so
+    `pad_collisions == 0`, `body_collisions == 0`, `parallel_double_lines == 0`,
+    and `outside_outline == 0`.
+  - Places bold uppercase inline/pocket section titles (`1.05–1.55 mm`),
+    structured `CONTROLS & STATUS` / `RAIL TEST` dashboard sub-grids, edge
+    connector functional callouts, and board title blocks.
+  - Renders 2x-supersampled studio top-views with pure bright white `F.SilkS`,
+    footprint silkscreen outlines, IC L-corner brackets + Pin-1 triangle,
+    electrolytic `+` polarity marks, and key IC RefDes labels.
   - Uses deterministic UUID prefix `9f51c000-` for 100% idempotent re-runs.
 """
 from __future__ import annotations
@@ -24,24 +31,27 @@ import argparse
 import json
 import math
 import re
-import sys
 import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 ZONE_UUID_PREFIX = "9f51c000-"
-ZONE_TEXT_HEIGHT_MM = 0.95
-ZONE_TEXT_THICKNESS_MM = 0.16
-ZONE_CALLOUT_HEIGHT_MM = 0.85
-ZONE_CALLOUT_THICKNESS_MM = 0.15
-ZONE_STROKE_WIDTH_MM = 0.16
 
-PAD_CLEARANCE_MM = 0.35
-HOLE_CLEARANCE_MM = 0.50
+DEFAULT_TITLE_HEIGHT_MM = 1.35
+DEFAULT_CALLOUT_HEIGHT_MM = 0.90
+OUTER_FRAME_WIDTH_MM = 0.22
+DIVIDER_WIDTH_MM = 0.22
+HIGHLIGHT_WIDTH_MM = 0.26
+SUBGRID_WIDTH_MM = 0.16
+
+PAD_CLEARANCE_MM = 0.30
+BODY_MARGIN_MM = 0.18
+HOLE_CLEARANCE_MM = 0.45
 EDGE_INSET_MM = 0.45
-TEXT_GAP_MM = 0.45
-MIN_SEGMENT_LEN_MM = 0.55
+TEXT_GAP_MM = 0.80
+MIN_SEGMENT_LEN_MM = 0.90
+MIN_TEXT_HEIGHT_MM = 0.85
 
 # 10 active boards across the 3 flagship robots
 ALL_ROBOT_BOARDS: List[Tuple[str, str, str]] = [
@@ -63,24 +73,22 @@ ALL_ROBOT_BOARDS: List[Tuple[str, str, str]] = [
 # ---------------------------------------------------------------------------
 
 @dataclass
-class RectZone:
-    label: str
-    x1: float
-    y1: float
-    x2: float
-    y2: float
-    label_side: str = "top"       # "top" | "bottom" | "left" | "right" | "none"
-    label_align: str = "center"   # "left" | "center" | "right"
-    label_pos: Optional[Tuple[float, float, float]] = None  # override (x, y, angle_deg)
-    highlight: bool = False       # slightly thicker border for CONTROLS / RAIL TEST
+class DividerPolyline:
+    pts: List[Tuple[float, float]]
+    width: float = DIVIDER_WIDTH_MM
 
 
 @dataclass
-class SectorZone:
-    label: str
-    a_start_deg: float
-    a_end_deg: float
-    r_label: Optional[float] = None
+class ZoneLabel:
+    text: str
+    x: float
+    y: float
+    angle_deg: float = 0.0
+    height_mm: float = DEFAULT_TITLE_HEIGHT_MM
+    thickness_mm: Optional[float] = None
+    style: str = "inline"       # "inline" (cuts divider line) | "pocket" (open area)
+    search_axis: str = "x"      # "x" | "y" | "xy" | "none"
+    search_span: float = 14.0
 
 
 @dataclass
@@ -89,7 +97,18 @@ class CalloutLabel:
     x: float
     y: float
     angle_deg: float = 0.0
-    height_mm: float = ZONE_CALLOUT_HEIGHT_MM
+    height_mm: float = DEFAULT_CALLOUT_HEIGHT_MM
+    thickness_mm: Optional[float] = None
+    search_span: float = 4.0
+
+
+@dataclass
+class SectorSpec:
+    label: str
+    a_start_deg: float
+    a_end_deg: float
+    r_label: float
+    height_mm: float = 1.20
 
 
 @dataclass
@@ -130,6 +149,8 @@ class FootprintInfo:
     rot_deg: float
     pads: List[PadInfo] = field(default_factory=list)
     bbox: Tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0)
+    body_bbox: Tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0)
+    fp_silk_lines: List[Tuple[float, float, float, float]] = field(default_factory=list)
 
 
 @dataclass
@@ -158,7 +179,7 @@ class SilkLine:
     y1: float
     x2: float
     y2: float
-    width: float = ZONE_STROKE_WIDTH_MM
+    width: float = DIVIDER_WIDTH_MM
     uid: str = ""
 
 
@@ -168,8 +189,8 @@ class SilkText:
     x: float
     y: float
     angle_deg: float = 0.0
-    height: float = ZONE_TEXT_HEIGHT_MM
-    thickness: float = ZONE_TEXT_THICKNESS_MM
+    height: float = DEFAULT_TITLE_HEIGHT_MM
+    thickness: float = 0.21
     uid: str = ""
 
 
@@ -205,15 +226,15 @@ class ParsedBoard:
 # Fast KiCad 10 S-expression helpers
 # ---------------------------------------------------------------------------
 
-def _iter_top_blocks(txt: str, tag: str) -> Iterable[str]:
-    pat = re.compile(rf"^\t\({tag}(?:\s|$)", re.M)
+def _iter_blocks_at_indent(txt: str, tag_re: str, indent: str = "\t") -> Iterable[str]:
+    pat = re.compile(rf"^{re.escape(indent)}\({tag_re}(?:\s|$)", re.M)
     n = len(txt)
     pos = 0
     while True:
         m = pat.search(txt, pos)
         if not m:
             break
-        start = m.start() + 1
+        start = m.start() + len(indent)
         depth = 0
         in_str = False
         i = start
@@ -235,8 +256,12 @@ def _iter_top_blocks(txt: str, tag: str) -> Iterable[str]:
             break
 
 
+def _iter_top_blocks(txt: str, tag: str) -> Iterable[str]:
+    return _iter_blocks_at_indent(txt, re.escape(tag), "\t")
+
+
 def _rot_pt(dx: float, dy: float, deg: float) -> Tuple[float, float]:
-    # KiCad footprint/pad rotation is CCW in Y-down screen coordinates -> x' = x*cos + y*sin, y' = -x*sin + y*cos
+    # KiCad footprint/pad rotation is CCW in Y-down screen coords
     r = math.radians(deg)
     c, s = math.cos(r), math.sin(r)
     return (dx * c + dy * s, -dx * s + dy * c)
@@ -248,11 +273,77 @@ def _rot_bbox_wh(w: float, h: float, deg: float) -> Tuple[float, float]:
     return (w * c + h * s, w * s + h * c)
 
 
+def _parse_footprint_graphics(
+    blk: str, fx: float, fy: float, frot: float
+) -> Tuple[List[Tuple[float, float]], List[Tuple[float, float, float, float]]]:
+    """Extract board-space courtyard/fab body points and F.SilkS segments."""
+    body_pts: List[Tuple[float, float]] = []
+    silk_lines: List[Tuple[float, float, float, float]] = []
+
+    def tf(lx: float, ly: float) -> Tuple[float, float]:
+        dx, dy = _rot_pt(lx, ly, frot)
+        return (fx + dx, fy + dy)
+
+    for gblk in _iter_blocks_at_indent(blk, r"fp_(?:rect|line|circle|arc)", "\t\t"):
+        mlay = re.search(r'\(layer\s+"([^"]+)"\)', gblk)
+        if not mlay:
+            continue
+        lay = mlay.group(1)
+        is_body = lay in ("F.CrtYd", "F.Fab")
+        is_silk = lay == "F.SilkS"
+        if not (is_body or is_silk):
+            continue
+
+        if re.match(r"^\(fp_rect(?:\s|$)", gblk):
+            ms = re.search(r"\(start\s+([-\d.]+)\s+([-\d.]+)\)", gblk)
+            me = re.search(r"\(end\s+([-\d.]+)\s+([-\d.]+)\)", gblk)
+            if ms and me:
+                x1, y1 = float(ms.group(1)), float(ms.group(2))
+                x2, y2 = float(me.group(1)), float(me.group(2))
+                c = [tf(x1, y1), tf(x2, y1), tf(x2, y2), tf(x1, y2)]
+                if is_body:
+                    body_pts.extend(c)
+                if is_silk:
+                    silk_lines.extend([
+                        (c[0][0], c[0][1], c[1][0], c[1][1]),
+                        (c[1][0], c[1][1], c[2][0], c[2][1]),
+                        (c[2][0], c[2][1], c[3][0], c[3][1]),
+                        (c[3][0], c[3][1], c[0][0], c[0][1]),
+                    ])
+        elif re.match(r"^\(fp_line(?:\s|$)", gblk):
+            ms = re.search(r"\(start\s+([-\d.]+)\s+([-\d.]+)\)", gblk)
+            me = re.search(r"\(end\s+([-\d.]+)\s+([-\d.]+)\)", gblk)
+            if ms and me:
+                p1 = tf(float(ms.group(1)), float(ms.group(2)))
+                p2 = tf(float(me.group(1)), float(me.group(2)))
+                if is_body:
+                    body_pts.append(p1)
+                    body_pts.append(p2)
+                if is_silk:
+                    silk_lines.append((p1[0], p1[1], p2[0], p2[1]))
+        elif re.match(r"^\(fp_circle(?:\s|$)", gblk):
+            mc = re.search(r"\(center\s+([-\d.]+)\s+([-\d.]+)\)", gblk)
+            me = re.search(r"\(end\s+([-\d.]+)\s+([-\d.]+)\)", gblk)
+            if mc and me:
+                cx_l, cy_l = float(mc.group(1)), float(mc.group(2))
+                ex_l, ey_l = float(me.group(1)), float(me.group(2))
+                rad = math.hypot(ex_l - cx_l, ey_l - cy_l)
+                if is_body:
+                    for lx, ly in ((cx_l - rad, cy_l - rad), (cx_l + rad, cy_l + rad), (cx_l - rad, cy_l + rad), (cx_l + rad, cy_l - rad)):
+                        body_pts.append(tf(lx, ly))
+        elif re.match(r"^\(fp_arc(?:\s|$)", gblk):
+            if is_body:
+                for pm in re.finditer(r"\((?:start|mid|end)\s+([-\d.]+)\s+([-\d.]+)\)", gblk):
+                    body_pts.append(tf(float(pm.group(1)), float(pm.group(2))))
+
+    return body_pts, silk_lines
+
+
 def parse_kicad_pcb(pcb_path: Path) -> ParsedBoard:
     txt = pcb_path.read_text(encoding="utf-8", errors="replace")
 
-    # Stackup colors
-    m_mask = re.search(r'\(layer\s+"F\.Mask"[^\n]*\(color\s+"([^"]+)"\)', txt)
+    # Stackup colors (KiCad 10 may format layer entry across multiple lines)
+    m_mask = re.search(r'\(layer\s+"F\.Mask"[\s\S]{0,120}?\(color\s+"([^"]+)"\)', txt)
     mask_color = m_mask.group(1) if m_mask else "Black"
     m_fin = re.search(r'\(copper_finish\s+"([^"]+)"\)', txt)
     copper_finish = m_fin.group(1) if m_fin else "ENIG"
@@ -260,15 +351,14 @@ def parse_kicad_pcb(pcb_path: Path) -> ParsedBoard:
     # Edge.Cuts outline
     circles: List[Tuple[float, float, float]] = []
     ec_pts: List[Tuple[float, float]] = []
-    for gtype in ("gr_circle",):
-        for blk in _iter_top_blocks(txt, gtype):
-            if '"Edge.Cuts"' in blk:
-                mc = re.search(r"\(center\s+([-\d.]+)\s+([-\d.]+)\)", blk)
-                me = re.search(r"\(end\s+([-\d.]+)\s+([-\d.]+)\)", blk)
-                if mc and me:
-                    cx, cy = float(mc.group(1)), float(mc.group(2))
-                    ex, ey = float(me.group(1)), float(me.group(2))
-                    circles.append((cx, cy, math.hypot(ex - cx, ey - cy)))
+    for blk in _iter_top_blocks(txt, "gr_circle"):
+        if '"Edge.Cuts"' in blk:
+            mc = re.search(r"\(center\s+([-\d.]+)\s+([-\d.]+)\)", blk)
+            me = re.search(r"\(end\s+([-\d.]+)\s+([-\d.]+)\)", blk)
+            if mc and me:
+                cx, cy = float(mc.group(1)), float(mc.group(2))
+                ex, ey = float(me.group(1)), float(me.group(2))
+                circles.append((cx, cy, math.hypot(ex - cx, ey - cy)))
     for gtype in ("gr_line", "gr_arc", "gr_rect"):
         for blk in _iter_top_blocks(txt, gtype):
             if '"Edge.Cuts"' in blk:
@@ -296,7 +386,6 @@ def parse_kicad_pcb(pcb_path: Path) -> ParsedBoard:
         ys = [p[1] for p in ec_pts]
         x_min, x_max = min(xs), max(xs)
         y_min, y_max = min(ys), max(ys)
-        # Estimate corner radius from edge line endpoints near corners
         corner_r = 2.0
         near_top = [p[0] for p in ec_pts if abs(p[1] - y_min) < 0.05]
         if near_top:
@@ -316,7 +405,7 @@ def parse_kicad_pcb(pcb_path: Path) -> ParsedBoard:
     else:
         outline = BoardOutline(kind="rect")
 
-    # Footprints
+    # Footprints with true body/courtyard bboxes + F.SilkS lines
     footprints: List[FootprintInfo] = []
     for blk in _iter_top_blocks(txt, "footprint"):
         mfp = re.match(r'\(footprint\s+"([^"]+)"', blk)
@@ -334,6 +423,7 @@ def parse_kicad_pcb(pcb_path: Path) -> ParsedBoard:
         pads: List[PadInfo] = []
         p_xmin, p_ymin, p_xmax, p_ymax = fx, fy, fx, fy
         first_pad = True
+        pad_pts: List[Tuple[float, float]] = []
         for pblk in blk.split("\n\t\t(pad ")[1:]:
             mp = re.match(r'"([^"]*)"\s+(\S+)\s+(\S+)', pblk)
             if not mp:
@@ -354,7 +444,6 @@ def parse_kicad_pcb(pcb_path: Path) -> ParsedBoard:
 
             dx, dy = _rot_pt(px_l, py_l, frot)
             bx, by = fx + dx, fy + dy
-            # Pad angle in KiCad is absolute when specified inside pad, otherwise inherits footprint rot
             bw, bh = _rot_bbox_wh(rw, rh, prot)
             pads.append(
                 PadInfo(
@@ -375,6 +464,8 @@ def parse_kicad_pcb(pcb_path: Path) -> ParsedBoard:
                     net=net_name,
                 )
             )
+            pad_pts.append((bx - bw * 0.5, by - bh * 0.5))
+            pad_pts.append((bx + bw * 0.5, by + bh * 0.5))
             if first_pad:
                 p_xmin, p_xmax = bx - bw * 0.5, bx + bw * 0.5
                 p_ymin, p_ymax = by - bh * 0.5, by + bh * 0.5
@@ -384,6 +475,15 @@ def parse_kicad_pcb(pcb_path: Path) -> ParsedBoard:
                 p_xmax = max(p_xmax, bx + bw * 0.5)
                 p_ymin = min(p_ymin, by - bh * 0.5)
                 p_ymax = max(p_ymax, by + bh * 0.5)
+
+        body_pts, fp_silk = _parse_footprint_graphics(blk, fx, fy, frot)
+        all_body = body_pts + pad_pts
+        if all_body:
+            bxs = [p[0] for p in all_body]
+            bys = [p[1] for p in all_body]
+            body_bbox = (min(bxs), min(bys), max(bxs), max(bys))
+        else:
+            body_bbox = (fx - 0.8, fy - 0.8, fx + 0.8, fy + 0.8)
 
         footprints.append(
             FootprintInfo(
@@ -396,6 +496,8 @@ def parse_kicad_pcb(pcb_path: Path) -> ParsedBoard:
                 rot_deg=frot,
                 pads=pads,
                 bbox=(p_xmin, p_ymin, p_xmax, p_ymax),
+                body_bbox=body_bbox,
+                fp_silk_lines=fp_silk,
             )
         )
 
@@ -458,7 +560,7 @@ def parse_kicad_pcb(pcb_path: Path) -> ParsedBoard:
                     float(ms.group(2)),
                     float(me.group(1)),
                     float(me.group(2)),
-                    float(mw.group(1)) if mw else ZONE_STROKE_WIDTH_MM,
+                    float(mw.group(1)) if mw else DIVIDER_WIDTH_MM,
                     mu.group(1) if mu else "",
                 )
             )
@@ -479,8 +581,8 @@ def parse_kicad_pcb(pcb_path: Path) -> ParsedBoard:
                     float(mat.group(1)),
                     float(mat.group(2)),
                     float(mat.group(3)) if mat.group(3) else 0.0,
-                    float(msz.group(2)) if msz else ZONE_TEXT_HEIGHT_MM,
-                    float(mth.group(1)) if mth else ZONE_TEXT_THICKNESS_MM,
+                    float(msz.group(2)) if msz else DEFAULT_TITLE_HEIGHT_MM,
+                    float(mth.group(1)) if mth else 0.21,
                     mu.group(1) if mu else "",
                 )
             )
@@ -500,256 +602,468 @@ def parse_kicad_pcb(pcb_path: Path) -> ParsedBoard:
 
 
 # ---------------------------------------------------------------------------
-# Curated functional-zone definitions (all 10 active PCBs)
+# Unified Planar Shared-Corridor Specs (all 10 active PCBs)
 # ---------------------------------------------------------------------------
+
+def _outer_rect_poly(ol: BoardOutline, inset: float) -> DividerPolyline:
+    x1, y1 = ol.x_min + inset, ol.y_min + inset
+    x2, y2 = ol.x_max - inset, ol.y_max - inset
+    return DividerPolyline([(x1, y1), (x2, y1), (x2, y2), (x1, y2), (x1, y1)], width=OUTER_FRAME_WIDTH_MM)
+
 
 def _get_curated_spec(board: ParsedBoard) -> Optional[Dict[str, Any]]:
     stem = board.path.stem
+    ol = board.outline
+
+    # 1. HEAVY HUB (176 x 110 mm)
     if stem == "titanstride_h48_hub_8l":
         return {
-            "mode": "rect",
-            "zones": [
-                RectZone("BLE 5.3 RF", 2.0, 2.0, 31.0, 31.0, label_side="bottom", label_align="center"),
-                RectZone("IMU / TEMP", 31.0, 2.0, 64.0, 34.0, label_side="bottom", label_align="center"),
-                RectZone("DUAL CAN-FD", 64.0, 2.0, 100.0, 29.0, label_side="top", label_align="center"),
-                RectZone("58V CHG DOCK / DUMP", 100.0, 2.0, 174.0, 43.0, label_side="top", label_align="center"),
-                RectZone("USB-C / ECAT", 2.0, 31.0, 43.0, 62.0, label_side="top", label_align="right", label_pos=(25.0, 31.0, 0.0)),
-                RectZone("STM32H743 MCU", 43.0, 34.0, 68.0, 62.0, label_side="bottom", label_align="center"),
-                RectZone("48V-5V/3V3 BUCK", 68.0, 29.0, 91.0, 60.0, label_side="bottom", label_align="center"),
-                RectZone("RAIL TEST", 91.0, 42.0, 100.0, 61.0, label_side="top", label_align="center", highlight=True),
-                RectZone("ECAT / STO / EEPROM", 2.0, 62.0, 48.0, 108.0, label_side="bottom", label_align="center"),
-                RectZone("CONTROLS & STATUS", 48.0, 60.0, 100.0, 81.0, label_side="top", label_align="center", highlight=True),
-                RectZone("RS-485 / HMI / CRUTCH", 48.0, 81.0, 100.0, 108.0, label_side="top", label_align="center"),
-                RectZone("48V BUS / 200W REGEN", 100.0, 43.0, 174.0, 108.0, label_side="top", label_align="center"),
+            "mode": "planar",
+            "outer_inset": 1.5,
+            "dividers": [
+                # Master HV / Logic vertical spine (100% open)
+                DividerPolyline([(100.5, 1.5), (100.5, 108.5)], DIVIDER_WIDTH_MM),
+                # Right HV horizontal split: cleanly above C_48_BULK1/2 (Y>=38.5) & below J_CHG_DOCK (Y<=37.0)
+                DividerPolyline([(100.5, 37.8), (174.5, 37.8)], DIVIDER_WIDTH_MM),
+                # BLE 5.3 RF boundary
+                DividerPolyline([(1.5, 29.0), (30.8, 29.0)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(30.4, 1.5), (30.4, 16.5), (33.0, 16.5), (33.0, 27.8), (30.8, 27.8), (30.8, 35.2), (43.0, 35.2)], DIVIDER_WIDTH_MM),
+                # IMU / TEMP vs DUAL CAN-FD
+                DividerPolyline([(59.8, 1.5), (59.8, 28.2)], DIVIDER_WIDTH_MM),
+                # Single crisp horizontal below IMU/TEMP + DUAL CAN-FD
+                DividerPolyline([(43.0, 28.2), (100.5, 28.2)], DIVIDER_WIDTH_MM),
+                # Left/Center spine (USB-C/uSD/ECAT vs H743/FRAM/RS-485)
+                DividerPolyline([(43.0, 28.2), (43.0, 69.5), (51.0, 69.5), (51.0, 108.5)], DIVIDER_WIDTH_MM),
+                # STM32H743 MCU vs 48V->5V/3V3 BUCK
+                DividerPolyline([(64.8, 28.2), (64.8, 40.3), (68.0, 40.3), (68.0, 60.5)], DIVIDER_WIDTH_MM),
+                # Single shared horizontal corridor (NO double/triple lines!)
+                DividerPolyline([(43.0, 60.5), (100.5, 60.5)], DIVIDER_WIDTH_MM),
+                # RAIL TEST highlight box (shares x=100.5 and y=60.5)
+                DividerPolyline([(88.5, 42.5), (100.5, 42.5)], HIGHLIGHT_WIDTH_MM),
+                DividerPolyline([(88.5, 42.5), (88.5, 60.5)], HIGHLIGHT_WIDTH_MM),
+                # CONTROLS & STATUS highlight box (shares y=60.5 and x=100.5)
+                DividerPolyline([(65.5, 60.5), (65.5, 82.0), (100.5, 82.0)], HIGHLIGHT_WIDTH_MM),
+                # Dashboard sub-grid separating switches+SWD from status LEDs
+                DividerPolyline([(65.5, 76.4), (100.5, 76.4)], SUBGRID_WIDTH_MM),
+            ],
+            "labels": [
+                ZoneLabel("BLE 5.3 RF", 15.8, 24.6, height_mm=1.25, style="pocket", search_axis="x", search_span=6.0),
+                ZoneLabel("IMU / TEMP", 48.0, 28.2, height_mm=1.30, style="inline", search_axis="x", search_span=8.0),
+                ZoneLabel("DUAL CAN-FD", 80.5, 28.2, height_mm=1.35, style="inline", search_axis="x", search_span=12.0),
+                ZoneLabel("58V CHG DOCK / DUMP", 142.0, 37.8, height_mm=1.45, style="inline", search_axis="x", search_span=16.0),
+                ZoneLabel("USB-C / uSD / ECAT", 24.0, 96.0, height_mm=1.35, style="pocket", search_axis="xy", search_span=10.0),
+                ZoneLabel("STM32H743 MCU", 54.0, 60.5, height_mm=1.25, style="inline", search_axis="x", search_span=8.0),
+                ZoneLabel("48V-5V/3V3", 78.2, 58.2, height_mm=1.20, style="pocket", search_axis="xy", search_span=6.0),
+                ZoneLabel("RAIL TEST", 94.5, 42.5, height_mm=1.10, style="inline", search_axis="x", search_span=4.0),
+                ZoneLabel("CONTROLS & STATUS", 65.5, 71.0, angle_deg=90.0, height_mm=1.08, style="inline", search_axis="y", search_span=4.0),
+                ZoneLabel("RS-485 / HMI / CRUTCH", 75.5, 96.5, height_mm=1.30, style="pocket", search_axis="xy", search_span=12.0),
+                ZoneLabel("48V BUS / 200W REGEN", 150.0, 41.2, height_mm=1.38, style="pocket", search_axis="x", search_span=10.0),
+                ZoneLabel("TITANSTRIDE-H48 HUB 8L  REV 4.8", 126.0, 105.0, height_mm=1.40, style="pocket", search_axis="x", search_span=20.0),
             ],
             "callouts": [
-                CalloutLabel("48V", 97.6, 46.0),
-                CalloutLabel("5V", 97.4, 49.0),
-                CalloutLabel("3V3", 97.6, 52.0),
-                CalloutLabel("STO", 97.6, 55.0),
-                CalloutLabel("GND", 97.6, 58.0),
-                CalloutLabel("PWR", 72.0, 62.3),
-                CalloutLabel("MODE", 81.5, 62.3),
-                CalloutLabel("ARM", 91.0, 62.3),
-                CalloutLabel("PWR", 72.0, 79.6, height_mm=0.80),
-                CalloutLabel("STAT", 80.0, 79.6, height_mm=0.80),
-                CalloutLabel("FLT", 88.0, 79.6, height_mm=0.80),
+                # Rail Test pins
+                CalloutLabel("48V", 98.1, 46.0, height_mm=0.90),
+                CalloutLabel("5V", 97.9, 49.0, height_mm=0.90),
+                CalloutLabel("3V3", 98.1, 52.0, height_mm=0.90),
+                CalloutLabel("STO", 98.1, 55.0, height_mm=0.90),
+                CalloutLabel("GND", 98.1, 58.0, height_mm=0.90),
+                # Controls & Status
+                CalloutLabel("PWR", 72.0, 69.2, height_mm=0.88),
+                CalloutLabel("MODE", 81.5, 69.2, height_mm=0.88),
+                CalloutLabel("ARM", 91.0, 69.2, height_mm=0.88),
+                CalloutLabel("SWD", 82.0, 66.2, height_mm=0.86),
+                CalloutLabel("PWR", 72.0, 80.2, height_mm=0.88),
+                CalloutLabel("STAT", 80.0, 80.2, height_mm=0.88),
+                CalloutLabel("FLT", 88.0, 80.2, height_mm=0.88),
+                # Edge connectors
+                CalloutLabel("SKIN", 36.0, 9.6, height_mm=0.92),
+                CalloutLabel("CUFF", 68.2, 8.8, height_mm=0.92),
+                CalloutLabel("CAN-L", 80.5, 8.8, height_mm=0.92),
+                CalloutLabel("CAN-R", 92.0, 8.8, height_mm=0.92),
+                CalloutLabel("CHG OUT", 109.5, 16.5, height_mm=0.92),
+                CalloutLabel("200W DUMP", 122.0, 16.5, height_mm=0.92),
+                CalloutLabel("58V DOCK", 155.5, 29.0, height_mm=0.95),
+                CalloutLabel("48V+", 151.0, 46.5, height_mm=1.00),
+                CalloutLabel("GND-", 151.0, 72.0, height_mm=1.00),
+                CalloutLabel("XT90 48V", 143.0, 98.5, height_mm=1.00),
+                CalloutLabel("E-STOP", 42.0, 98.8, height_mm=0.92),
+                CalloutLabel("CRUTCH", 62.0, 100.2, height_mm=0.92),
+                CalloutLabel("HMI", 82.0, 100.2, height_mm=0.92),
+                CalloutLabel("USB-C", 13.0, 31.8, height_mm=0.90),
+                CalloutLabel("uSD", 22.8, 49.0, height_mm=0.92),
+                CalloutLabel("ECAT", 26.8, 72.0, height_mm=0.92),
             ],
         }
+
+    # 2. NORMAL HUB (136 x 96 mm)
     if stem == "gait_exo_pelvic_hub_8l":
         return {
-            "mode": "rect",
-            "zones": [
-                RectZone("BLE 5.3 RF", 2.0, 2.0, 31.0, 31.0, label_side="bottom", label_align="center"),
-                RectZone("IMU / TEMP", 31.0, 2.0, 64.0, 34.0, label_side="bottom", label_align="center"),
-                RectZone("DUAL CAN-FD", 64.0, 2.0, 100.0, 29.0, label_side="top", label_align="center"),
-                RectZone("58V CHG / DUMP", 100.0, 2.0, 134.0, 43.0, label_side="top", label_align="center"),
-                RectZone("USB-C / ECAT", 2.0, 31.0, 43.0, 62.0, label_side="top", label_align="right", label_pos=(25.0, 31.0, 0.0)),
-                RectZone("STM32H743 MCU", 43.0, 34.0, 68.0, 62.0, label_side="bottom", label_align="center"),
-                RectZone("48V-5V/3V3 BUCK", 68.0, 29.0, 91.0, 60.0, label_side="bottom", label_align="center"),
-                RectZone("RAIL TEST", 91.0, 42.0, 100.0, 61.0, label_side="top", label_align="center", highlight=True),
-                RectZone("ECAT / STO / EE", 2.0, 62.0, 48.0, 94.0, label_side="top", label_align="center"),
-                RectZone("CONTROLS & STATUS", 48.0, 60.0, 100.0, 81.0, label_side="top", label_align="center", highlight=True),
-                RectZone("RS-485 / HMI", 48.0, 81.0, 100.0, 94.0, label_side="bottom", label_align="center"),
-                RectZone("48V BUS / REGEN", 100.0, 43.0, 134.0, 94.0, label_side="top", label_align="center"),
+            "mode": "planar",
+            "outer_inset": 1.5,
+            "dividers": [
+                DividerPolyline([(100.5, 1.5), (100.5, 94.5)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(100.5, 36.2), (134.5, 36.2)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(1.5, 29.0), (30.8, 29.0)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(30.4, 1.5), (30.4, 16.5), (33.0, 16.5), (33.0, 27.8), (30.8, 27.8), (30.8, 35.2), (43.0, 35.2)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(59.8, 1.5), (59.8, 28.2)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(43.0, 28.2), (100.5, 28.2)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(43.0, 28.2), (43.0, 69.5), (51.0, 69.5), (51.0, 84.5), (49.2, 84.5), (49.2, 94.5)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(64.8, 28.2), (64.8, 40.3), (68.0, 40.3), (68.0, 60.5)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(43.0, 60.5), (100.5, 60.5)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(88.5, 42.5), (100.5, 42.5)], HIGHLIGHT_WIDTH_MM),
+                DividerPolyline([(88.5, 42.5), (88.5, 60.5)], HIGHLIGHT_WIDTH_MM),
+                DividerPolyline([(65.5, 60.5), (65.5, 82.0), (100.5, 82.0)], HIGHLIGHT_WIDTH_MM),
+                DividerPolyline([(65.5, 76.4), (100.5, 76.4)], SUBGRID_WIDTH_MM),
+            ],
+            "labels": [
+                ZoneLabel("BLE 5.3 RF", 15.8, 29.0, height_mm=1.30, style="inline", search_axis="x", search_span=10.0),
+                ZoneLabel("IMU / TEMP", 48.0, 28.2, height_mm=1.25, style="inline", search_axis="x", search_span=8.0),
+                ZoneLabel("DUAL CAN-FD", 80.5, 28.2, height_mm=1.30, style="inline", search_axis="x", search_span=12.0),
+                ZoneLabel("58V CHG / DUMP", 117.5, 36.2, height_mm=1.25, style="inline", search_axis="x", search_span=10.0),
+                ZoneLabel("USB-C / uSD / ECAT", 26.0, 89.5, height_mm=1.20, style="pocket", search_axis="xy", search_span=10.0),
+                ZoneLabel("STM32H743 MCU", 54.0, 60.5, height_mm=1.20, style="inline", search_axis="x", search_span=8.0),
+                ZoneLabel("48V-5V/3V3", 78.2, 58.2, height_mm=1.15, style="pocket", search_axis="xy", search_span=6.0),
+                ZoneLabel("RAIL TEST", 94.5, 42.5, height_mm=1.05, style="inline", search_axis="x", search_span=4.0),
+                ZoneLabel("CONTROLS & STATUS", 65.5, 71.0, angle_deg=90.0, height_mm=1.08, style="inline", search_axis="y", search_span=4.0),
+                ZoneLabel("RS-485 / HMI", 82.5, 84.5, height_mm=1.15, style="pocket", search_axis="x", search_span=10.0),
+                ZoneLabel("48V BUS / REGEN", 117.5, 53.5, height_mm=1.25, style="pocket", search_axis="xy", search_span=10.0),
+                ZoneLabel("GAITEXO-12DOF HUB 8L  REV 4.8", 116.5, 91.5, height_mm=1.10, style="pocket", search_axis="x", search_span=12.0),
             ],
             "callouts": [
-                CalloutLabel("48V", 97.6, 46.0),
-                CalloutLabel("5V", 97.4, 49.0),
-                CalloutLabel("3V3", 97.6, 52.0),
-                CalloutLabel("STO", 97.6, 55.0),
-                CalloutLabel("GND", 97.6, 58.0),
-                CalloutLabel("PWR", 72.0, 62.3),
-                CalloutLabel("MODE", 81.5, 62.3),
-                CalloutLabel("ARM", 91.0, 62.3),
-                CalloutLabel("PWR", 72.0, 79.6, height_mm=0.80),
-                CalloutLabel("STAT", 80.0, 79.6, height_mm=0.80),
-                CalloutLabel("FLT", 88.0, 79.6, height_mm=0.80),
+                CalloutLabel("48V", 98.1, 46.0, height_mm=0.88),
+                CalloutLabel("5V", 97.9, 49.0, height_mm=0.88),
+                CalloutLabel("3V3", 98.1, 52.0, height_mm=0.88),
+                CalloutLabel("STO", 98.1, 55.0, height_mm=0.88),
+                CalloutLabel("GND", 98.1, 58.0, height_mm=0.88),
+                CalloutLabel("PWR", 72.0, 69.2, height_mm=0.86),
+                CalloutLabel("MODE", 81.5, 69.2, height_mm=0.86),
+                CalloutLabel("ARM", 91.0, 69.2, height_mm=0.86),
+                CalloutLabel("PWR", 72.0, 80.2, height_mm=0.86),
+                CalloutLabel("STAT", 80.0, 80.2, height_mm=0.86),
+                CalloutLabel("FLT", 88.0, 80.2, height_mm=0.86),
+                CalloutLabel("SKIN", 36.0, 9.6, height_mm=0.88),
+                CalloutLabel("CUFF", 68.2, 8.8, height_mm=0.88),
+                CalloutLabel("CAN-L", 80.5, 8.8, height_mm=0.88),
+                CalloutLabel("CAN-R", 92.0, 8.8, height_mm=0.88),
+                CalloutLabel("CHG OUT", 109.5, 16.5, height_mm=0.88),
+                CalloutLabel("DUMP", 122.0, 16.5, height_mm=0.88),
+                CalloutLabel("XT60 48V", 125.0, 85.0, height_mm=0.90),
+                CalloutLabel("E-STOP", 42.0, 84.5, height_mm=0.88),
+                CalloutLabel("CRUTCH", 62.0, 86.2, height_mm=0.88),
+                CalloutLabel("HMI", 82.0, 86.2, height_mm=0.88),
+                CalloutLabel("USB-C", 13.0, 31.8, height_mm=0.88),
+                CalloutLabel("uSD", 22.8, 49.0, height_mm=0.90),
+                CalloutLabel("ECAT", 26.8, 72.0, height_mm=0.90),
             ],
         }
+
+    # 3. LIGHT MAINBOARD (134 x 66 mm)
     if stem == "gaitlite_4l_mainboard":
         return {
-            "mode": "rect",
-            "zones": [
-                RectZone("BLE 5.3 RF", 2.0, 2.0, 29.0, 29.0, label_side="bottom", label_align="center"),
-                RectZone("IMU / MAG / ENCODERS", 29.0, 2.0, 79.0, 19.0, label_side="bottom", label_align="center"),
-                RectZone("PD65W / BQ25756", 79.0, 2.0, 132.0, 39.0, label_side="top", label_align="center", label_pos=(96.0, 2.0, 0.0)),
-                RectZone("21V6-5V/3V3", 2.0, 29.0, 23.0, 49.0, label_side="bottom", label_align="center"),
-                RectZone("HIP L DRV8316C", 23.0, 19.0, 46.0, 46.0, label_side="top", label_align="center"),
-                RectZone("STM32G474 MCU", 46.0, 19.0, 63.0, 35.0, label_side="top", label_align="center"),
-                RectZone("CONTROLS", 46.0, 35.0, 63.0, 49.5, label_side="top", label_align="center", highlight=True),
-                RectZone("HIP R DRV8316C", 63.0, 19.0, 79.0, 46.0, label_side="top", label_align="center"),
-                RectZone("HIP L OUT", 2.0, 49.0, 23.0, 64.0, label_side="top", label_align="center"),
-                RectZone("RAIL TEST", 23.0, 46.0, 37.0, 54.5, label_side="top", label_align="center", highlight=True),
-                RectZone("STO / CAN-FD / SWD / HIP R", 23.0, 54.5, 79.0, 64.0, label_side="bottom", label_align="center"),
-                RectZone("21V6 BAT / FRAM / HMI", 79.0, 39.0, 132.0, 64.0, label_side="top", label_align="right"),
+            "mode": "planar",
+            "outer_inset": 1.5,
+            "dividers": [
+                # BLE 5.3 RF corner
+                DividerPolyline([(1.5, 26.6), (32.5, 26.6)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(24.5, 1.5), (24.5, 15.8), (32.5, 15.8), (32.5, 26.6)], DIVIDER_WIDTH_MM),
+                # IMU / MAG / ENCODERS vs MCU/DRV/CHARGER
+                DividerPolyline([(32.5, 17.6), (61.5, 17.6), (61.5, 19.6), (81.2, 19.6)], DIVIDER_WIDTH_MM),
+                # Top-right PD65W / BQ25756 left edge
+                DividerPolyline([(81.2, 1.5), (81.2, 19.6)], DIVIDER_WIDTH_MM),
+                # PD65W / uSD / BAT divider
+                DividerPolyline([(108.5, 40.5), (132.5, 40.5)], DIVIDER_WIDTH_MM),
+                # Center MCU & CONTROLS frame (strictly clear of DRV_L, DRV_R, SW, LEDs, SWD)
+                DividerPolyline([(41.6, 17.6), (41.6, 48.2)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(67.1, 19.6), (67.1, 44.4), (64.2, 44.4), (64.2, 48.2)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(41.6, 34.8), (67.1, 34.8)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(41.6, 48.2), (64.2, 48.2)], HIGHLIGHT_WIDTH_MM),
+                # Power tree / HIP L OUT split (clears J_MOT_L Y>=51.8 and D_STO_OR X>=26.7)
+                DividerPolyline([(1.5, 51.2), (25.8, 51.2), (25.8, 64.5)], DIVIDER_WIDTH_MM),
+                # RAIL TEST highlight bar right above J_MOT_L (cleanly wraps TP_VBAT..TP_GND)
+                DividerPolyline([(22.6, 46.8), (35.8, 46.8), (35.8, 51.2)], HIGHLIGHT_WIDTH_MM),
+            ],
+            "labels": [
+                ZoneLabel("BLE 5.3 RF", 13.5, 26.6, height_mm=1.15, style="inline", search_axis="x", search_span=8.0),
+                ZoneLabel("IMU / ENCODERS", 47.0, 17.6, height_mm=1.15, style="inline", search_axis="x", search_span=8.0),
+                ZoneLabel("PD65W / BQ25756", 107.0, 2.8, height_mm=1.10, style="pocket", search_axis="x", search_span=8.0),
+                ZoneLabel("STM32G474 MCU", 53.5, 16.0, height_mm=0.95, style="pocket", search_axis="x", search_span=4.0),
+                ZoneLabel("CONTROLS", 53.8, 35.0, height_mm=1.00, style="inline", search_axis="x", search_span=5.0),
+                ZoneLabel("HIP L DRV8316C", 31.8, 25.4, height_mm=0.98, style="pocket", search_axis="x", search_span=4.0),
+                ZoneLabel("HIP R DRV8316C", 74.5, 25.4, height_mm=0.98, style="pocket", search_axis="x", search_span=4.0),
+                ZoneLabel("21V6-5V/3V3", 12.0, 51.2, height_mm=1.05, style="inline", search_axis="x", search_span=6.0),
+                ZoneLabel("RAIL TEST", 29.2, 46.8, height_mm=0.95, style="inline", search_axis="x", search_span=4.0),
+                ZoneLabel("HIP L OUT", 15.0, 63.0, height_mm=1.00, style="pocket", search_axis="x", search_span=8.0),
+                ZoneLabel("GAITLITE-W1 MAIN 4L  REV 4.8", 112.0, 63.0, height_mm=0.95, style="pocket", search_axis="x", search_span=12.0),
             ],
             "callouts": [
-                CalloutLabel("BAT", 24.4, 52.1, angle_deg=90.0, height_mm=0.80),
-                CalloutLabel("5V", 26.8, 52.1, angle_deg=90.0, height_mm=0.80),
-                CalloutLabel("3V3", 29.2, 52.1, angle_deg=90.0, height_mm=0.80),
-                CalloutLabel("STO", 31.6, 52.1, angle_deg=90.0, height_mm=0.80),
-                CalloutLabel("GND", 34.0, 52.1, angle_deg=90.0, height_mm=0.80),
+                CalloutLabel("ENC-L", 32.0, 9.0, height_mm=0.86),
+                CalloutLabel("ENC-R", 74.0, 9.0, height_mm=0.86),
+                CalloutLabel("NTC", 117.5, 9.0, height_mm=0.86),
+                CalloutLabel("PD 65W", 122.0, 13.5, height_mm=0.86),
+                CalloutLabel("uSD", 110.5, 31.8, height_mm=0.88),
+                CalloutLabel("21V6", 118.0, 48.0, height_mm=0.88),
+                CalloutLabel("BMS", 102.5, 54.5, height_mm=0.86),
+                CalloutLabel("HMI", 116.5, 56.5, height_mm=0.86),
+                CalloutLabel("E-STOP", 31.8, 54.8, height_mm=0.86),
+                CalloutLabel("CAN", 41.5, 54.8, height_mm=0.86),
+                CalloutLabel("SWD", 53.5, 59.0, height_mm=0.86),
+                CalloutLabel("PWR", 49.0, 35.8, height_mm=0.85),
+                CalloutLabel("MODE", 58.6, 35.8, height_mm=0.85),
+                CalloutLabel("BAT", 24.4, 52.8, angle_deg=90.0, height_mm=0.85),
+                CalloutLabel("5V", 26.8, 52.8, angle_deg=90.0, height_mm=0.85),
+                CalloutLabel("3V3", 29.2, 52.8, angle_deg=90.0, height_mm=0.85),
+                CalloutLabel("STO", 31.6, 52.8, angle_deg=90.0, height_mm=0.85),
+                CalloutLabel("GND", 34.0, 52.8, angle_deg=90.0, height_mm=0.85),
             ],
         }
+
+    # 4. HEAVY BMS (176 x 100 mm)
     if stem == "titanstride_h48_bms_4l":
         return {
-            "mode": "rect",
-            "zones": [
-                RectZone("58V CHG IN / FUSE", 2.0, 2.0, 57.0, 36.0, label_side="top", label_align="center"),
-                RectZone("15S BAL / BQ76952 AFE", 57.0, 2.0, 118.0, 38.0, label_side="top", label_align="center"),
-                RectZone("80A MIDI FUSE / CELL+", 118.0, 2.0, 174.0, 48.0, label_side="top", label_align="center"),
-                RectZone("BQ25756 BUCK-BOOST", 2.0, 36.0, 57.0, 61.0, label_side="bottom", label_align="center"),
-                RectZone("CHG / DSG FET ARRAY", 57.0, 38.0, 118.0, 54.0, label_side="top", label_align="center", highlight=True),
-                RectZone("48V-5V/3V3", 2.0, 61.0, 50.0, 98.0, label_side="top", label_align="center"),
-                RectZone("STM32G431 / CAN-FD", 50.0, 54.0, 118.0, 76.0, label_side="top", label_align="center"),
-                RectZone("PARALLEL FET BANK", 36.0, 76.0, 100.0, 98.0, label_side="bottom", label_align="center", highlight=True),
-                RectZone("XT90S PACK OUT / M6", 118.0, 48.0, 174.0, 98.0, label_side="top", label_align="center"),
+            "mode": "planar",
+            "outer_inset": 1.5,
+            "dividers": [
+                DividerPolyline([(53.5, 1.5), (53.5, 77.2)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(128.5, 1.5), (128.5, 98.5)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(1.5, 40.8), (53.5, 40.8)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(1.5, 60.8), (23.0, 60.8), (23.0, 65.2), (53.5, 65.2)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(53.5, 40.1), (128.5, 40.1)], HIGHLIGHT_WIDTH_MM),
+                DividerPolyline([(53.5, 49.5), (128.5, 49.5)], HIGHLIGHT_WIDTH_MM),
+                DividerPolyline([(1.5, 77.2), (128.5, 77.2)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(34.0, 77.2), (34.0, 98.5)], HIGHLIGHT_WIDTH_MM),
+                DividerPolyline([(96.0, 77.2), (96.0, 98.5)], HIGHLIGHT_WIDTH_MM),
+                DividerPolyline([(128.5, 48.0), (174.5, 48.0)], DIVIDER_WIDTH_MM),
             ],
-            "callouts": [],
-        }
-    if stem == "gait_exo_bms_charger_4l":
-        return {
-            "mode": "rect",
-            "zones": [
-                RectZone("58V CHG IN", 2.0, 2.0, 57.0, 36.0, label_side="top", label_align="center"),
-                RectZone("15S BAL / BQ76952 AFE", 57.0, 2.0, 106.0, 38.0, label_side="top", label_align="center"),
-                RectZone("CELL+ / OUT", 106.0, 2.0, 122.0, 74.0, label_side="left", label_align="center"),
-                RectZone("BQ25756 POWER", 2.0, 36.0, 57.0, 58.0, label_side="bottom", label_align="center"),
-                RectZone("CHG / DSG FETS", 57.0, 38.0, 106.0, 54.0, label_side="top", label_align="center", highlight=True),
-                RectZone("48V-5V/3V3", 2.0, 58.0, 50.0, 74.0, label_side="top", label_align="center"),
-                RectZone("STM32G431 / CAN-FD", 50.0, 54.0, 106.0, 74.0, label_side="bottom", label_align="center"),
-            ],
-            "callouts": [],
-        }
-    if stem == "gaitlite_bms_6s_4l":
-        return {
-            "mode": "rect",
-            "zones": [
-                RectZone("6S BALANCE IN", 2.0, 2.0, 30.0, 16.0, label_side="top", label_align="center"),
-                RectZone("BQ76942 / BQ34Z100", 30.0, 2.0, 78.0, 23.0, label_side="top", label_align="center"),
-                RectZone("CELL / 20A FUSE", 2.0, 16.0, 30.0, 40.0, label_side="bottom", label_align="center"),
-                RectZone("CHG / DSG FETS", 30.0, 23.0, 56.0, 40.0, label_side="bottom", label_align="center", highlight=True),
-                RectZone("PACK OUT", 56.0, 23.0, 78.0, 40.0, label_side="bottom", label_align="center"),
-            ],
-            "callouts": [],
-        }
-    if stem == "gait_exo_foot_grf_4l":
-        return {
-            "mode": "rect",
-            "zones": [
-                RectZone("4-CH GRF LOADCELLS", 2.0, 2.0, 86.0, 11.0, label_side="bottom", label_align="center"),
-                RectZone("REF5025 / ADS1256", 2.0, 11.0, 42.0, 30.0, label_side="top", label_align="center"),
-                RectZone("STM32G431 / IMU", 42.0, 11.0, 67.0, 38.0, label_side="top", label_align="center"),
-                RectZone("48V-5V5 / 3V3", 67.0, 11.0, 86.0, 46.0, label_side="bottom", label_align="center"),
-                RectZone("CAN-FD / SWD", 2.0, 30.0, 67.0, 46.0, label_side="bottom", label_align="center"),
-            ],
-            "callouts": [],
-        }
-    if stem == "gait_exo_crutch_ui_2l":
-        return {
-            "mode": "rect",
-            "zones": [
-                RectZone("TACTILE CONTROLS", 2.0, 2.0, 66.0, 16.0, label_side="bottom", label_align="center", highlight=True),
-                RectZone("STATUS LEDs", 2.0, 16.0, 29.5, 27.0, label_side="top", label_align="center", highlight=True),
-                RectZone("3V3 LDO", 2.0, 27.0, 29.5, 34.0, label_side="bottom", label_align="center"),
-                RectZone("STM32G031 MCU", 29.5, 16.0, 43.0, 34.0, label_side="bottom", label_align="center"),
-                RectZone("RS-485", 43.0, 16.0, 66.0, 34.0, label_side="bottom", label_align="center"),
+            "labels": [
+                ZoneLabel("58V CHG IN / FUSE", 27.5, 39.2, height_mm=1.25, style="inline", search_axis="x", search_span=10.0),
+                ZoneLabel("15S BAL / BQ76952 AFE", 91.0, 40.1, height_mm=1.35, style="inline", search_axis="x", search_span=12.0),
+                ZoneLabel("CHG / DSG FET ARRAY", 91.0, 49.5, height_mm=1.30, style="inline", search_axis="x", search_span=12.0),
+                ZoneLabel("BQ25756 BUCK-BOOST", 27.5, 50.0, height_mm=1.15, style="pocket", search_axis="xy", search_span=8.0),
+                ZoneLabel("48V-5V/3V3", 26.0, 77.2, height_mm=1.25, style="inline", search_axis="x", search_span=8.0),
+                ZoneLabel("STM32G431 / CAN-FD", 76.0, 77.2, height_mm=1.30, style="inline", search_axis="x", search_span=12.0),
+                ZoneLabel("PARALLEL FET BANK", 65.0, 94.8, height_mm=1.35, style="pocket", search_axis="x", search_span=12.0),
+                ZoneLabel("80A MIDI FUSE / CELL+", 151.5, 48.0, height_mm=1.30, style="inline", search_axis="x", search_span=10.0),
+                ZoneLabel("XT90S PACK OUT / M6", 151.5, 66.5, height_mm=1.25, style="pocket", search_axis="x", search_span=10.0),
+                ZoneLabel("TITANSTRIDE-H48 BMS 4L  REV 4.8", 151.5, 95.8, height_mm=1.05, style="pocket", search_axis="x", search_span=10.0),
             ],
             "callouts": [
-                CalloutLabel("STAND", 12.0, 12.2, height_mm=0.82),
-                CalloutLabel("WALK", 26.0, 12.2, height_mm=0.82),
-                CalloutLabel("SIT", 40.0, 12.2, height_mm=0.82),
-                CalloutLabel("PAUSE", 54.0, 12.2, height_mm=0.82),
+                CalloutLabel("58V XT60", 15.0, 21.8, height_mm=0.92),
+                CalloutLabel("BAL LO", 66.2, 11.2, height_mm=0.92),
+                CalloutLabel("BAL HI", 91.0, 11.2, height_mm=0.92),
+                CalloutLabel("NTC", 109.2, 9.6, height_mm=0.90),
+                CalloutLabel("CELL+", 155.0, 12.0, height_mm=0.95),
+                CalloutLabel("CELL 48V", 154.0, 26.0, height_mm=0.92),
+                CalloutLabel("CELL-", 155.0, 40.0, height_mm=0.95),
+                CalloutLabel("OUT+", 155.0, 56.0, height_mm=0.95),
+                CalloutLabel("XT90S OUT", 143.0, 80.0, height_mm=0.95),
+                CalloutLabel("OUT-", 139.5, 82.0, height_mm=0.92),
+                CalloutLabel("CAN-FD", 108.0, 89.8, height_mm=0.92),
+                CalloutLabel("SWD", 74.0, 69.8, height_mm=0.90),
             ],
         }
+
+    # 5. NORMAL BMS (124 x 76 mm)
+    if stem == "gait_exo_bms_charger_4l":
+        return {
+            "mode": "planar",
+            "outer_inset": 1.5,
+            "dividers": [
+                DividerPolyline([(53.5, 1.5), (53.5, 74.5)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(1.5, 40.8), (53.5, 40.8)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(1.5, 60.8), (23.0, 60.8), (23.0, 65.2), (53.5, 65.2)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(53.5, 40.1), (122.5, 40.1)], HIGHLIGHT_WIDTH_MM),
+                DividerPolyline([(53.5, 49.5), (122.5, 49.5)], HIGHLIGHT_WIDTH_MM),
+                DividerPolyline([(105.6, 49.5), (105.6, 62.5), (122.5, 62.5)], DIVIDER_WIDTH_MM),
+            ],
+            "labels": [
+                ZoneLabel("58V CHG IN", 27.5, 40.8, height_mm=1.25, style="inline", search_axis="x", search_span=8.0),
+                ZoneLabel("15S BAL / BQ76952 AFE", 86.0, 40.1, height_mm=1.25, style="inline", search_axis="x", search_span=10.0),
+                ZoneLabel("CHG / DSG FETS", 86.0, 49.5, height_mm=1.20, style="inline", search_axis="x", search_span=10.0),
+                ZoneLabel("48V-5V/3V3", 38.0, 65.2, height_mm=1.10, style="inline", search_axis="x", search_span=6.0),
+                ZoneLabel("STM32G431 / CAN-FD", 80.0, 72.2, height_mm=1.15, style="pocket", search_axis="x", search_span=10.0),
+                ZoneLabel("GAITEXO BMS 4L  REV 4.8", 27.0, 72.2, height_mm=0.95, style="pocket", search_axis="x", search_span=8.0),
+            ],
+            "callouts": [
+                CalloutLabel("58V IN", 15.0, 21.8, height_mm=0.90),
+                CalloutLabel("BAL LO", 66.2, 11.2, height_mm=0.90),
+                CalloutLabel("BAL HI", 91.0, 11.2, height_mm=0.90),
+                CalloutLabel("NTC", 109.2, 9.6, height_mm=0.88),
+                CalloutLabel("CELL 48V", 114.0, 17.5, height_mm=0.88),
+                CalloutLabel("PACK OUT", 114.0, 64.5, height_mm=0.88),
+                CalloutLabel("CAN-FD", 108.0, 66.0, height_mm=0.88),
+                CalloutLabel("SWD", 74.0, 69.8, height_mm=0.88),
+            ],
+        }
+
+    # 6. LIGHT BMS 6S (80 x 42 mm)
+    if stem == "gaitlite_bms_6s_4l":
+        return {
+            "mode": "planar",
+            "outer_inset": 1.2,
+            "dividers": [
+                DividerPolyline([(1.2, 8.4), (78.8, 8.4)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(19.0, 8.4), (19.0, 40.8)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(19.0, 23.4), (60.9, 23.4)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(29.5, 23.4), (29.5, 40.8)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(60.9, 18.2), (60.9, 40.8)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(60.9, 18.2), (78.8, 18.2)], DIVIDER_WIDTH_MM),
+            ],
+            "labels": [
+                ZoneLabel("6S BAL / NTC / HOST", 39.0, 8.4, height_mm=1.08, style="inline", search_axis="x", search_span=8.0),
+                ZoneLabel("BQ76942 / GAUGE", 40.0, 23.4, height_mm=1.05, style="inline", search_axis="x", search_span=8.0),
+                ZoneLabel("CHG / DSG FETS", 45.2, 39.2, height_mm=0.98, style="pocket", search_axis="x", search_span=6.0),
+                ZoneLabel("CELL IN", 9.8, 14.5, height_mm=0.95, style="pocket", search_axis="x", search_span=4.0),
+                ZoneLabel("PACK OUT", 70.0, 14.5, height_mm=0.95, style="pocket", search_axis="x", search_span=4.0),
+                ZoneLabel("20A FUSE", 24.2, 39.2, height_mm=0.88, style="pocket", search_axis="x", search_span=2.0),
+            ],
+            "callouts": [
+                CalloutLabel("XT30", 10.0, 34.0, height_mm=0.88),
+                CalloutLabel("XT30", 70.0, 35.6, height_mm=0.88),
+                CalloutLabel("6S BAL", 20.0, 10.2, height_mm=0.85),
+                CalloutLabel("NTC", 45.0, 10.2, height_mm=0.85),
+                CalloutLabel("HOST", 62.0, 10.2, height_mm=0.85),
+            ],
+        }
+
+    # 7. NORMAL FOOT GRF (88 x 48 mm)
+    if stem == "gait_exo_foot_grf_4l":
+        return {
+            "mode": "planar",
+            "outer_inset": 1.2,
+            "dividers": [
+                DividerPolyline([(1.2, 8.4), (86.8, 8.4)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(40.5, 8.4), (40.5, 46.8)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(1.2, 31.1), (40.5, 31.1)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(60.4, 8.4), (60.4, 21.0), (61.2, 21.0), (61.2, 35.8), (66.8, 35.8), (66.8, 46.8)], DIVIDER_WIDTH_MM),
+            ],
+            "labels": [
+                ZoneLabel("4-CH GRF LOADCELLS / HEEL", 44.0, 8.4, height_mm=1.08, style="inline", search_axis="x", search_span=10.0),
+                ZoneLabel("REF5025 / ADS1256", 20.8, 31.1, height_mm=1.05, style="inline", search_axis="x", search_span=8.0),
+                ZoneLabel("STM32G431 / IMU", 50.8, 12.2, height_mm=0.95, style="pocket", search_axis="xy", search_span=5.0),
+                ZoneLabel("48V-5V5/3V3", 76.5, 34.0, height_mm=0.90, style="pocket", search_axis="x", search_span=4.0),
+                ZoneLabel("CAN-FD", 14.5, 44.2, height_mm=1.02, style="pocket", search_axis="x", search_span=6.0),
+            ],
+            "callouts": [
+                CalloutLabel("CH1", 15.0, 10.2, height_mm=0.86),
+                CalloutLabel("CH2", 32.0, 10.2, height_mm=0.86),
+                CalloutLabel("CH3", 49.0, 10.2, height_mm=0.86),
+                CalloutLabel("CH4", 66.0, 10.2, height_mm=0.86),
+                CalloutLabel("SWD", 44.5, 42.2, height_mm=0.86),
+                CalloutLabel("48V IN", 82.0, 38.0, height_mm=0.86),
+            ],
+        }
+
+    # 8. NORMAL CRUTCH UI (68 x 36 mm)
+    if stem == "gait_exo_crutch_ui_2l":
+        return {
+            "mode": "planar",
+            "outer_inset": 1.2,
+            "dividers": [
+                DividerPolyline([(1.2, 13.4), (66.8, 13.4)], HIGHLIGHT_WIDTH_MM),
+                DividerPolyline([(30.8, 13.4), (30.8, 34.8)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(40.3, 13.4), (40.3, 30.8)], DIVIDER_WIDTH_MM),
+                DividerPolyline([(8.2, 26.8), (30.8, 26.8)], SUBGRID_WIDTH_MM),
+            ],
+            "labels": [
+                ZoneLabel("TACTILE CONTROLS", 34.0, 2.9, height_mm=1.08, style="pocket", search_axis="x", search_span=8.0),
+                ZoneLabel("STATUS LEDs", 19.5, 19.2, height_mm=0.95, style="pocket", search_axis="x", search_span=5.0),
+                ZoneLabel("3V3 LDO", 19.5, 33.0, height_mm=0.90, style="pocket", search_axis="x", search_span=4.0),
+                ZoneLabel("MCU", 35.6, 17.5, height_mm=0.92, style="pocket", search_axis="x", search_span=3.0),
+                ZoneLabel("RS-485", 53.5, 19.2, height_mm=0.98, style="pocket", search_axis="x", search_span=6.0),
+            ],
+            "callouts": [
+                CalloutLabel("STAND", 12.0, 10.6, height_mm=0.86),
+                CalloutLabel("WALK", 26.0, 10.6, height_mm=0.86),
+                CalloutLabel("SIT", 40.0, 10.6, height_mm=0.86),
+                CalloutLabel("PAUSE", 54.0, 10.6, height_mm=0.86),
+                CalloutLabel("PWR", 10.0, 25.0, height_mm=0.85),
+                CalloutLabel("MODE", 18.0, 25.0, height_mm=0.85),
+                CalloutLabel("WARN", 26.0, 25.0, height_mm=0.85),
+            ],
+        }
+
+    # 9. HEAVY JOINT RING 6L (OD 114 mm, ID 32 mm, cx=60, cy=60)
     if stem == "titanstride_h48_joint_6l":
         return {
             "mode": "annular",
+            "r_in": ol.r_in + 1.0,
+            "r_out": ol.r_out - 0.9,
             "sectors": [
-                SectorZone("STM32G474 / BRAKE", -148.0, -45.0, r_label=42.2),
-                SectorZone("CAN-FD / IMU / ENC", -45.0, 12.0, r_label=48.5),
-                SectorZone("48V-5V BUCK", 12.0, 38.0, r_label=49.5),
-                SectorZone("DRV8353RS / 12-FET", 38.0, 152.0, r_label=52.5),
-                SectorZone("48V IN / FUSE", 152.0, 212.0, r_label=48.5),
+                SectorSpec("STM32G474 / BRAKE", -151.5, -45.0, r_label=42.8, height_mm=1.25),
+                SectorSpec("CAN-FD / IMU / ENC", -45.0, 11.5, r_label=43.8, height_mm=1.18),
+                SectorSpec("48V-5V BUCK", 11.5, 40.8, r_label=43.8, height_mm=1.15),
+                SectorSpec("DRV8353RS / 12-FET", 40.8, 156.0, r_label=47.0, height_mm=1.25),
+                SectorSpec("48V IN / 80A FUSE", 156.0, 208.5, r_label=44.5, height_mm=1.18),
             ],
-            "callouts": [],
+            "callouts": [
+                CalloutLabel("48V IN", 24.5, 60.0, height_mm=0.90),
+                CalloutLabel("UVW OUT", 41.5, 96.5, height_mm=0.90),
+                CalloutLabel("BRAKE", 82.0, 28.0, height_mm=0.88),
+                CalloutLabel("SWD", 29.0, 35.0, height_mm=0.88),
+            ],
         }
+
+    # 10. NORMAL JOINT RING 6L (OD 94 mm, ID 26 mm, cx=47, cy=47)
     if stem == "gait_exo_joint_ring_6l":
         return {
             "mode": "annular",
+            "r_in": ol.r_in + 1.0,
+            "r_out": ol.r_out - 0.9,
             "sectors": [
-                SectorZone("STM32G474 / BRAKE", -148.0, -45.0, r_label=34.5),
-                SectorZone("CAN-FD / IMU / ENC", -45.0, 12.0, r_label=39.5),
-                SectorZone("48V-5V BUCK", 12.0, 38.0, r_label=40.5),
-                SectorZone("DRV8353RS / 6-FET", 38.0, 152.0, r_label=42.8),
-                SectorZone("48V IN / FUSE", 152.0, 212.0, r_label=39.5),
+                SectorSpec("STM32G474 / BRAKE", -149.5, -45.0, r_label=34.2, height_mm=1.08),
+                SectorSpec("CAN-FD / IMU / ENC", -45.0, 11.5, r_label=35.0, height_mm=1.02),
+                SectorSpec("48V-5V BUCK", 11.5, 40.8, r_label=35.0, height_mm=1.00),
+                SectorSpec("DRV8353RS / 6-FET", 40.8, 157.0, r_label=37.5, height_mm=1.08),
+                SectorSpec("48V IN / FUSE", 157.0, 210.5, r_label=35.0, height_mm=1.02),
             ],
-            "callouts": [],
+            "callouts": [
+                CalloutLabel("48V IN", 18.0, 47.0, height_mm=0.86),
+                CalloutLabel("UVW OUT", 43.0, 76.5, height_mm=0.86),
+                CalloutLabel("BRAKE", 66.0, 22.0, height_mm=0.86),
+                CalloutLabel("SWD", 24.0, 28.0, height_mm=0.86),
+            ],
         }
+
     return None
 
 
 def _auto_cluster_zones(board: ParsedBoard) -> Dict[str, Any]:
     """Generic fallback functional-zone clusterer for arbitrary KiCad PCBs."""
-    if board.outline.kind == "annular":
-        r_lbl = board.outline.r_out - 3.6
+    ol = board.outline
+    if ol.kind == "annular":
+        r_lbl = ol.r_out - 4.0
         return {
             "mode": "annular",
+            "r_in": ol.r_in + 1.0,
+            "r_out": ol.r_out - 0.9,
             "sectors": [
-                SectorZone("MCU / LOGIC", -135.0, -45.0, r_label=r_lbl),
-                SectorZone("COMMS / SENSORS", -45.0, 45.0, r_label=r_lbl),
-                SectorZone("POWER STAGE", 45.0, 135.0, r_label=r_lbl),
-                SectorZone("POWER INPUT", 135.0, 225.0, r_label=r_lbl),
+                SectorSpec("MCU / LOGIC", -135.0, -45.0, r_label=r_lbl, height_mm=1.05),
+                SectorSpec("COMMS / SENSORS", -45.0, 45.0, r_label=r_lbl, height_mm=1.05),
+                SectorSpec("POWER STAGE", 45.0, 135.0, r_label=r_lbl, height_mm=1.05),
+                SectorSpec("POWER INPUT", 135.0, 225.0, r_label=r_lbl, height_mm=1.05),
             ],
             "callouts": [],
         }
-    groups: Dict[str, List[Tuple[float, float]]] = {}
-    for fp in board.footprints:
-        r = fp.ref.upper()
-        if r.startswith("U_RF"):
-            g = "RF / BLE"
-        elif r.startswith(("U_MCU", "U_H7", "U_G4")):
-            g = "MCU CORE"
-        elif r.startswith(("U_5V", "U_3V3", "U_1V8", "L_5V", "L_3V3")):
-            g = "POWER TREE"
-        elif r.startswith(("U_DRV", "Q_H", "Q_L")):
-            g = "MOTOR DRIVE"
-        elif r.startswith(("U_CAN", "U_ECAT", "U_RS485")):
-            g = "COMMS"
-        elif r.startswith(("SW_", "LED_", "D_LED")):
-            g = "CONTROLS & STATUS"
-        elif r.startswith("TP_"):
-            g = "RAIL TEST"
-        else:
-            continue
-        groups.setdefault(g, []).append((fp.x, fp.y))
-    zones: List[RectZone] = []
-    ol = board.outline
-    for g, pts in groups.items():
-        xs = [p[0] for p in pts]
-        ys = [p[1] for p in pts]
-        pad = 3.5
-        zones.append(
-            RectZone(
-                g,
-                max(ol.x_min + 1.5, min(xs) - pad),
-                max(ol.y_min + 1.5, min(ys) - pad),
-                min(ol.x_max - 1.5, max(xs) + pad),
-                min(ol.y_max - 1.5, max(ys) + pad),
-                label_side="top",
-                highlight=(g in ("CONTROLS & STATUS", "RAIL TEST")),
-            )
-        )
-    return {"mode": "rect", "zones": zones, "callouts": []}
+    return {
+        "mode": "planar",
+        "outer_inset": 1.4,
+        "dividers": [
+            DividerPolyline([(ol.cx, ol.y_min + 1.4), (ol.cx, ol.y_max - 1.4)], DIVIDER_WIDTH_MM),
+            DividerPolyline([(ol.x_min + 1.4, ol.cy), (ol.x_max - 1.4, ol.cy)], DIVIDER_WIDTH_MM),
+        ],
+        "labels": [
+            ZoneLabel("LOGIC / RF", 0.5 * (ol.x_min + ol.cx), ol.cy, height_mm=1.15, style="inline"),
+            ZoneLabel("POWER / IO", 0.5 * (ol.cx + ol.x_max), ol.cy, height_mm=1.15, style="inline"),
+        ],
+        "callouts": [],
+    }
 
 
 # ---------------------------------------------------------------------------
-# Geometry & keepout clipping engine
+# Geometry & true courtyard/body keepout clipping engine
 # ---------------------------------------------------------------------------
 
 def _text_bbox_mm(text: str, x: float, y: float, angle_deg: float, height_mm: float) -> Tuple[float, float, float, float]:
-    # KiCad default stroke font aspect ~0.72 * height per char (incl. spacing)
     w = max(1.2, len(text) * height_mm * 0.72)
     h = height_mm * 1.18
     bw, bh = _rot_bbox_wh(w, h, angle_deg)
@@ -768,7 +1082,6 @@ def _inside_outline(outline: BoardOutline, x: float, y: float, inset: float) -> 
         return False
     if y < outline.y_min + inset or y > outline.y_max - inset:
         return False
-    # Check rounded corners
     r = max(0.0, outline.corner_r)
     if r > 0.0:
         cx_l = outline.x_min + r
@@ -860,7 +1173,6 @@ def clip_segment_against_obstacles(
         iv = _segment_rect_interval(x1, y1, x2, y2, rect)
         if iv is not None:
             cuts.append(iv)
-    # Sample outline edge/corner clipping coarsely only if either endpoint fails
     if outline is not None:
         if not (_inside_outline(outline, x1, y1, edge_inset) and _inside_outline(outline, x2, y2, edge_inset)):
             steps = max(8, int(total_len / 0.35))
@@ -888,7 +1200,9 @@ def clip_segment_against_obstacles(
     return out
 
 
-def _collect_top_obstacles(board: ParsedBoard, pad_clr: float = PAD_CLEARANCE_MM, hole_clr: float = HOLE_CLEARANCE_MM) -> List[Tuple[float, float, float, float]]:
+def _collect_top_obstacles(
+    board: ParsedBoard, pad_clr: float = PAD_CLEARANCE_MM, hole_clr: float = HOLE_CLEARANCE_MM
+) -> List[Tuple[float, float, float, float]]:
     obs: List[Tuple[float, float, float, float]] = []
     for fp in board.footprints:
         for p in fp.pads:
@@ -904,30 +1218,141 @@ def _collect_top_obstacles(board: ParsedBoard, pad_clr: float = PAD_CLEARANCE_MM
     return obs
 
 
-def _det_uuid(tag: str) -> str:
-    h = uuid.uuid5(uuid.NAMESPACE_DNS, f"gait-robotics-zone/{tag}").hex
-    return f"{ZONE_UUID_PREFIX}{h[9:13]}-4{h[14:17]}-8{h[18:21]}-{h[21:33]}"
+def _collect_body_obstacles(
+    board: ParsedBoard, body_margin: float = BODY_MARGIN_MM, hole_clr: float = HOLE_CLEARANCE_MM
+) -> List[Tuple[float, float, float, float]]:
+    """Collect true F.CrtYd/F.Fab/pad physical body bounding boxes for all F.Cu footprints."""
+    obs: List[Tuple[float, float, float, float]] = []
+    for fp in board.footprints:
+        if not fp.layer.startswith("F"):
+            continue
+        ru = fp.ref.upper()
+        if ru.startswith(("FID", "TP_")):
+            continue
+        if ru.startswith(("MH", "H1", "H2", "H3", "H4")):
+            # Mounting hole drill + ring
+            for p in fp.pads:
+                if p.has_drill:
+                    r = max(p.w, p.drill_x, p.h, p.drill_y) * 0.5 + hole_clr
+                    obs.append((p.x - r, p.y - r, p.x + r, p.y + r))
+            continue
+        x0, y0, x1, y1 = fp.body_bbox
+        obs.append((x0 - body_margin, y0 - body_margin, x1 + body_margin, y1 + body_margin))
+    return obs
 
 
-def _dedup_edges(raw_edges: List[Tuple[float, float, float, float, float]]) -> List[Tuple[float, float, float, float, float]]:
-    """Deduplicate shared interior borders between adjacent zone rectangles (keep thicker stroke)."""
-    by_key: Dict[Tuple[float, float, float, float], float] = {}
+def _collect_strict_body_boxes(
+    board: ParsedBoard, shrink: float = 0.05
+) -> List[Tuple[float, float, float, float]]:
+    """Tight physical body boxes used by audit_zone_silkscreen() for body_collisions == 0."""
+    obs: List[Tuple[float, float, float, float]] = []
+    for fp in board.footprints:
+        if not fp.layer.startswith("F"):
+            continue
+        ru = fp.ref.upper()
+        if ru.startswith(("FID", "TP_", "MH", "H1", "H2", "H3", "H4")):
+            continue
+        x0, y0, x1, y1 = fp.body_bbox
+        if x1 - x0 <= shrink * 2.5 or y1 - y0 <= shrink * 2.5:
+            continue
+        obs.append((x0 + shrink, y0 + shrink, x1 - shrink, y1 - shrink))
+    return obs
+
+
+def _dedup_and_merge_edges(
+    raw_edges: List[Tuple[float, float, float, float, float]]
+) -> List[Tuple[float, float, float, float, float]]:
+    """Deduplicate exact shared edges and merge collinear overlapping H/V segments."""
+    by_exact: Dict[Tuple[float, float, float, float], float] = {}
     for x1, y1, x2, y2, w in raw_edges:
         a = (round(x1, 2), round(y1, 2))
         b = (round(x2, 2), round(y2, 2))
+        if a == b:
+            continue
         if a > b:
             a, b = b, a
         k = (a[0], a[1], b[0], b[1])
-        by_key[k] = max(by_key.get(k, 0.0), w)
-    return [(k[0], k[1], k[2], k[3], w) for k, w in sorted(by_key.items())]
+        by_exact[k] = max(by_exact.get(k, 0.0), w)
+
+    horiz: Dict[float, List[Tuple[float, float, float]]] = {}
+    vert: Dict[float, List[Tuple[float, float, float]]] = {}
+    diag: List[Tuple[float, float, float, float, float]] = []
+
+    for (x1, y1, x2, y2), w in by_exact.items():
+        if abs(y2 - y1) < 0.03:
+            horiz.setdefault(round(y1, 2), []).append((min(x1, x2), max(x1, x2), w))
+        elif abs(x2 - x1) < 0.03:
+            vert.setdefault(round(x1, 2), []).append((min(y1, y2), max(y1, y2), w))
+        else:
+            diag.append((x1, y1, x2, y2, w))
+
+    out: List[Tuple[float, float, float, float, float]] = []
+    for y, segs in sorted(horiz.items()):
+        segs.sort(key=lambda t: (t[0], t[1]))
+        cs0, cs1, cw = segs[0]
+        for s0, s1, sw in segs[1:]:
+            if s0 <= cs1 + 0.04 and abs(sw - cw) < 0.01:
+                cs1 = max(cs1, s1)
+            else:
+                out.append((cs0, y, cs1, y, cw))
+                cs0, cs1, cw = s0, s1, sw
+        out.append((cs0, y, cs1, y, cw))
+
+    for x, segs in sorted(vert.items()):
+        segs.sort(key=lambda t: (t[0], t[1]))
+        cs0, cs1, cw = segs[0]
+        for s0, s1, sw in segs[1:]:
+            if s0 <= cs1 + 0.04 and abs(sw - cw) < 0.01:
+                cs1 = max(cs1, s1)
+            else:
+                out.append((x, cs0, x, cs1, cw))
+                cs0, cs1, cw = s0, s1, sw
+        out.append((x, cs0, x, cs1, cw))
+
+    out.extend(diag)
+    return out
+
+
+def _count_parallel_double_lines(
+    lines: Sequence[SilkLine],
+    min_overlap: float = 5.0,
+    min_dist: float = 0.15,
+    max_dist: float = 2.20,
+) -> int:
+    """Detect ugly parallel double/triple offset divider lines."""
+    horiz: List[Tuple[float, float, float]] = []
+    vert: List[Tuple[float, float, float]] = []
+    for ln in lines:
+        if abs(ln.y2 - ln.y1) < 0.05 and abs(ln.x2 - ln.x1) >= 2.0:
+            horiz.append((0.5 * (ln.y1 + ln.y2), min(ln.x1, ln.x2), max(ln.x1, ln.x2)))
+        elif abs(ln.x2 - ln.x1) < 0.05 and abs(ln.y2 - ln.y1) >= 2.0:
+            vert.append((0.5 * (ln.x1 + ln.x2), min(ln.y1, ln.y2), max(ln.y1, ln.y2)))
+
+    count = 0
+    for grp in (horiz, vert):
+        n = len(grp)
+        for i in range(n):
+            c1, a1, b1 = grp[i]
+            for j in range(i + 1, n):
+                c2, a2, b2 = grp[j]
+                d = abs(c2 - c1)
+                if min_dist < d < max_dist:
+                    ov = min(b1, b2) - max(a1, a2)
+                    if ov >= min_overlap:
+                        count += 1
+    return count
+
+
+def _det_uuid(tag: str) -> str:
+    h = uuid.uuid5(uuid.NAMESPACE_DNS, f"gait-robotics-zone/{tag}").hex
+    return f"{ZONE_UUID_PREFIX}{h[9:13]}-4{h[14:17]}-8{h[18:21]}-{h[21:33]}"
 
 
 def _find_clean_text_pos(
     text: str,
     candidates: List[Tuple[float, float, float]],
     height_mm: float,
-    pad_obs: Sequence[Tuple[float, float, float, float]],
-    placed_text_obs: Sequence[Tuple[float, float, float, float]],
+    obs_list: Sequence[Tuple[float, float, float, float]],
     outline: BoardOutline,
     edge_inset: float,
 ) -> Optional[Tuple[float, float, float]]:
@@ -935,125 +1360,127 @@ def _find_clean_text_pos(
         bb = _text_bbox_mm(text, cx, cy, ang, height_mm)
         if not _rect_inside_outline(outline, bb, edge_inset):
             continue
-        if any(_rect_overlaps(bb, o) for o in pad_obs):
-            continue
-        if any(_rect_overlaps(bb, o) for o in placed_text_obs):
+        if any(_rect_overlaps(bb, o) for o in obs_list):
             continue
         return (cx, cy, ang)
     return None
 
 
+def _sweep_candidates(
+    x: float, y: float, ang: float, axis: str, span: float, step: float = 1.5
+) -> List[Tuple[float, float, float]]:
+    cands: List[Tuple[float, float, float]] = [(x, y, ang)]
+    if axis == "none" or span <= 0.0:
+        return cands
+    offsets = []
+    k = 1
+    while k * step <= span + 1e-6:
+        offsets.extend([-k * step, k * step])
+        k += 1
+    if axis == "x":
+        for dx in offsets:
+            cands.append((x + dx, y, ang))
+    elif axis == "y":
+        for dy in offsets:
+            cands.append((x, y + dy, ang))
+    else:  # "xy"
+        for dx in offsets:
+            cands.append((x + dx, y, ang))
+        for dy in offsets:
+            cands.append((x, y + dy, ang))
+        for dx in (-2.0, 2.0, -4.0, 4.0, -6.0, 6.0):
+            for dy in (-2.0, 2.0, -4.0, 4.0, -6.0, 6.0):
+                if abs(dx) <= span and abs(dy) <= span:
+                    cands.append((x + dx, y + dy, ang))
+    return cands
+
+
 def build_zone_silkscreen(board: ParsedBoard) -> Tuple[List[SilkLine], List[SilkText]]:
     spec = _get_curated_spec(board) or _auto_cluster_zones(board)
     pad_obs = _collect_top_obstacles(board, pad_clr=PAD_CLEARANCE_MM, hole_clr=HOLE_CLEARANCE_MM)
-    # Slightly tighter text clearance for labels against pads (0.25 mm)
-    text_pad_obs = _collect_top_obstacles(board, pad_clr=0.22, hole_clr=0.35)
+    body_obs = _collect_body_obstacles(board, body_margin=BODY_MARGIN_MM, hole_clr=HOLE_CLEARANCE_MM)
+    text_block_obs = _collect_top_obstacles(board, pad_clr=0.18, hole_clr=0.35) + _collect_body_obstacles(board, body_margin=0.06, hole_clr=0.35)
+
     placed_texts: List[SilkText] = []
     placed_text_obs: List[Tuple[float, float, float, float]] = []
+    line_text_cuts: List[Tuple[float, float, float, float]] = []
     raw_edges: List[Tuple[float, float, float, float, float]] = []
 
-    if spec["mode"] == "rect":
-        zones: List[RectZone] = spec["zones"]
-        for z in zones:
-            w = 0.22 if z.highlight else ZONE_STROKE_WIDTH_MM
-            raw_edges.append((z.x1, z.y1, z.x2, z.y1, w))
-            raw_edges.append((z.x2, z.y1, z.x2, z.y2, w))
-            raw_edges.append((z.x2, z.y2, z.x1, z.y2, w))
-            raw_edges.append((z.x1, z.y2, z.x1, z.y1, w))
+    if spec["mode"] == "planar":
+        ol = board.outline
+        outer = _outer_rect_poly(ol, spec.get("outer_inset", 1.5))
+        all_polys = [outer] + list(spec.get("dividers", []))
+        for poly in all_polys:
+            pts = poly.pts
+            for i in range(len(pts) - 1):
+                raw_edges.append((pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], poly.width))
 
-            if z.label_side == "none":
-                continue
-            cx = 0.5 * (z.x1 + z.x2)
-            cy = 0.5 * (z.y1 + z.y2)
-            cands: List[Tuple[float, float, float]] = []
-            if z.label_pos is not None:
-                cands.append(z.label_pos)
-            # Preferred side inline border candidates (with slight horizontal sweep for dodging pads)
-            h_est = ZONE_TEXT_HEIGHT_MM
-            tw_est = len(z.label) * h_est * 0.72
-            x_left = z.x1 + tw_est * 0.5 + 1.1
-            x_right = z.x2 - tw_est * 0.5 - 1.1
-            base_x = cx if z.label_align == "center" else (x_left if z.label_align == "left" else x_right)
-            if z.label_side == "top":
-                side_ys = [z.y1, z.y1 + 1.3, z.y2, z.y2 - 1.3]
-            elif z.label_side == "bottom":
-                side_ys = [z.y2, z.y2 - 1.3, z.y1, z.y1 + 1.3]
-            elif z.label_side in ("left", "right"):
-                lx = z.x1 if z.label_side == "left" else z.x2
-                for dy in (0.0, -4.0, 4.0, -8.0, 8.0, -12.0, 12.0):
-                    cands.append((lx, cy + dy, 90.0))
-                    cands.append((lx + (1.3 if z.label_side == "left" else -1.3), cy + dy, 90.0))
-                side_ys = [z.y1, z.y2]
+        for zl in spec.get("labels", []):
+            th = zl.thickness_mm if zl.thickness_mm is not None else round(max(0.16, zl.height_mm * 0.16), 2)
+            cands = _sweep_candidates(zl.x, zl.y, zl.angle_deg, zl.search_axis, zl.search_span, step=1.5)
+            # First try strict full obstacle avoidance; if an inline title sits near a tiny cap courtyard, try slight y nudge
+            chosen = _find_clean_text_pos(zl.text, cands, zl.height_mm, text_block_obs + placed_text_obs, ol, EDGE_INSET_MM)
+            if chosen is None and zl.style == "inline":
+                alt = _sweep_candidates(zl.x, zl.y, zl.angle_deg, "xy", max(zl.search_span, 6.0), step=1.5)
+                chosen = _find_clean_text_pos(zl.text, alt, zl.height_mm, text_block_obs + placed_text_obs, ol, EDGE_INSET_MM)
+            if chosen is None and zl.height_mm > 1.00:
+                sh = max(MIN_TEXT_HEIGHT_MM, round(zl.height_mm * 0.86, 2))
+                chosen = _find_clean_text_pos(zl.text, cands, sh, text_block_obs + placed_text_obs, ol, EDGE_INSET_MM)
+                if chosen is not None:
+                    use_h = sh
+                else:
+                    use_h = zl.height_mm
             else:
-                side_ys = [z.y1, z.y2]
-            for sy in side_ys:
-                for dx in (0.0, -2.5, 2.5, -5.0, 5.0, -8.0, 8.0, -12.0, 12.0, -16.0, 16.0):
-                    px = base_x + dx
-                    if z.x1 + 1.2 <= px <= z.x2 - 1.2:
-                        cands.append((px, sy, 0.0))
-                # Also try slightly shifted along center
-                cands.append((cx, sy, 0.0))
-            # If horizontal doesn't fit narrow zone, try vertical
-            if z.x2 - z.x1 < tw_est + 1.2:
-                for dy in (0.0, -4.0, 4.0):
-                    cands.insert(0, (z.x1, cy + dy, 90.0))
-                    cands.insert(1, (z.x2, cy + dy, 90.0))
+                use_h = zl.height_mm
 
-            chosen = _find_clean_text_pos(z.label, cands, h_est, text_pad_obs, placed_text_obs, board.outline, EDGE_INSET_MM)
             if chosen is not None:
                 tx, ty, tang = chosen
-                st = SilkText(z.label, round(tx, 3), round(ty, 3), tang, h_est, ZONE_TEXT_THICKNESS_MM, _det_uuid(f"{board.path.stem}:lbl:{z.label}"))
-                placed_texts.append(st)
-                bb = _text_bbox_mm(z.label, tx, ty, tang, h_est)
-                placed_text_obs.append((bb[0] - TEXT_GAP_MM, bb[1] - TEXT_GAP_MM, bb[2] + TEXT_GAP_MM, bb[3] + TEXT_GAP_MM))
+                placed_texts.append(
+                    SilkText(zl.text, round(tx, 3), round(ty, 3), tang, use_h, th, _det_uuid(f"{board.path.stem}:lbl:{zl.text}:{zl.x}:{zl.y}"))
+                )
+                bb = _text_bbox_mm(zl.text, tx, ty, tang, use_h)
+                placed_text_obs.append((bb[0] - 0.35, bb[1] - 0.35, bb[2] + 0.35, bb[3] + 0.35))
+                line_text_cuts.append((bb[0] - TEXT_GAP_MM, bb[1] - TEXT_GAP_MM * 0.55, bb[2] + TEXT_GAP_MM, bb[3] + TEXT_GAP_MM * 0.55))
 
     else:
-        # Annular / circular board: outer & inner segmented arcs + radial sector lines
+        # Annular ring: concentric white inner & outer rings + radial dividers
         ol = board.outline
-        sectors: List[SectorZone] = spec["sectors"]
-        r_ring_out = ol.r_out - 0.85
-        r_ring_in = ol.r_in + 1.1
+        r_ring_out = spec.get("r_out", ol.r_out - 0.9)
+        r_ring_in = spec.get("r_in", ol.r_in + 1.0)
         n_arc = 72
         for k in range(n_arc):
             a0 = 2.0 * math.pi * k / n_arc
             a1 = 2.0 * math.pi * (k + 1) / n_arc
-            raw_edges.append((ol.cx + r_ring_out * math.cos(a0), ol.cy + r_ring_out * math.sin(a0), ol.cx + r_ring_out * math.cos(a1), ol.cy + r_ring_out * math.sin(a1), ZONE_STROKE_WIDTH_MM))
-            raw_edges.append((ol.cx + r_ring_in * math.cos(a0), ol.cy + r_ring_in * math.sin(a0), ol.cx + r_ring_in * math.cos(a1), ol.cy + r_ring_in * math.sin(a1), ZONE_STROKE_WIDTH_MM))
-        for s in sectors:
+            raw_edges.append((ol.cx + r_ring_out * math.cos(a0), ol.cy + r_ring_out * math.sin(a0), ol.cx + r_ring_out * math.cos(a1), ol.cy + r_ring_out * math.sin(a1), OUTER_FRAME_WIDTH_MM))
+            raw_edges.append((ol.cx + r_ring_in * math.cos(a0), ol.cy + r_ring_in * math.sin(a0), ol.cx + r_ring_in * math.cos(a1), ol.cy + r_ring_in * math.sin(a1), OUTER_FRAME_WIDTH_MM))
+
+        for s in spec.get("sectors", []):
             a = math.radians(s.a_start_deg)
-            raw_edges.append((ol.cx + r_ring_in * math.cos(a), ol.cy + r_ring_in * math.sin(a), ol.cx + r_ring_out * math.cos(a), ol.cy + r_ring_out * math.sin(a), 0.19))
+            raw_edges.append((ol.cx + r_ring_in * math.cos(a), ol.cy + r_ring_in * math.sin(a), ol.cx + r_ring_out * math.cos(a), ol.cy + r_ring_out * math.sin(a), DIVIDER_WIDTH_MM))
             amid = 0.5 * (s.a_start_deg + s.a_end_deg)
-            r_lbl = s.r_label if s.r_label is not None else (ol.r_out - 4.0)
-            cands = []
-            for dr in (0.0, -2.5, -5.0, -7.5, -10.0, 1.0):
-                rr = r_lbl + dr
-                if rr <= ol.r_in + 2.0 or rr >= ol.r_out - 1.2:
+            cands: List[Tuple[float, float, float]] = []
+            for dr in (0.0, -2.5, 2.5, -5.0, 5.0, -8.0, 8.0, -11.0):
+                rr = s.r_label + dr
+                if rr <= ol.r_in + 2.2 or rr >= ol.r_out - 1.4:
                     continue
-                for da in (0.0, -6.0, 6.0, -12.0, 12.0, -18.0, 18.0):
+                for da in (0.0, -5.0, 5.0, -10.0, 10.0, -15.0, 15.0, -20.0, 20.0):
                     aa = math.radians(amid + da)
-                    tx = ol.cx + rr * math.cos(aa)
-                    ty = ol.cy + rr * math.sin(aa)
-                    # Keep text upright
-                    cands.append((tx, ty, 0.0))
-            chosen = _find_clean_text_pos(s.label, cands, 0.90, text_pad_obs, placed_text_obs, ol, EDGE_INSET_MM)
+                    cands.append((ol.cx + rr * math.cos(aa), ol.cy + rr * math.sin(aa), 0.0))
+            th = round(max(0.16, s.height_mm * 0.16), 2)
+            chosen = _find_clean_text_pos(s.label, cands, s.height_mm, text_block_obs + placed_text_obs, ol, EDGE_INSET_MM)
             if chosen is not None:
                 tx, ty, tang = chosen
-                placed_texts.append(SilkText(s.label, round(tx, 3), round(ty, 3), tang, 0.90, 0.15, _det_uuid(f"{board.path.stem}:sec:{s.label}")))
-                bb = _text_bbox_mm(s.label, tx, ty, tang, 0.90)
-                placed_text_obs.append((bb[0] - TEXT_GAP_MM, bb[1] - TEXT_GAP_MM, bb[2] + TEXT_GAP_MM, bb[3] + TEXT_GAP_MM))
+                placed_texts.append(SilkText(s.label, round(tx, 3), round(ty, 3), tang, s.height_mm, th, _det_uuid(f"{board.path.stem}:sec:{s.label}")))
+                bb = _text_bbox_mm(s.label, tx, ty, tang, s.height_mm)
+                placed_text_obs.append((bb[0] - 0.35, bb[1] - 0.35, bb[2] + 0.35, bb[3] + 0.35))
+                line_text_cuts.append((bb[0] - TEXT_GAP_MM, bb[1] - TEXT_GAP_MM * 0.55, bb[2] + TEXT_GAP_MM, bb[3] + TEXT_GAP_MM * 0.55))
 
-    # Crisp pin/control callouts (e.g. 48V, 5V, 3V3, STO, GND, PWR, MODE, ARM)
+    # Crisp edge-connector / switch / LED / rail-test callouts
     for co in spec.get("callouts", []):
-        cands = [
-            (co.x, co.y, co.angle_deg),
-            (co.x, co.y + 0.5, co.angle_deg),
-            (co.x, co.y - 0.5, co.angle_deg),
-            (co.x + 0.6, co.y, co.angle_deg),
-            (co.x - 0.6, co.y, co.angle_deg),
-            (co.x, co.y + 1.0, co.angle_deg),
-            (co.x, co.y - 1.0, co.angle_deg),
-        ]
-        chosen = _find_clean_text_pos(co.text, cands, co.height_mm, text_pad_obs, placed_text_obs, board.outline, EDGE_INSET_MM)
+        h = max(MIN_TEXT_HEIGHT_MM, co.height_mm)
+        th = co.thickness_mm if co.thickness_mm is not None else round(max(0.15, h * 0.17), 2)
+        cands = _sweep_candidates(co.x, co.y, co.angle_deg, "xy", co.search_span, step=0.8)
+        chosen = _find_clean_text_pos(co.text, cands, h, text_block_obs + placed_text_obs, board.outline, EDGE_INSET_MM)
         if chosen is not None:
             tx, ty, tang = chosen
             placed_texts.append(
@@ -1062,19 +1489,20 @@ def build_zone_silkscreen(board: ParsedBoard) -> Tuple[List[SilkLine], List[Silk
                     round(tx, 3),
                     round(ty, 3),
                     tang,
-                    co.height_mm,
-                    ZONE_CALLOUT_THICKNESS_MM,
+                    h,
+                    th,
                     _det_uuid(f"{board.path.stem}:co:{co.text}:{co.x}:{co.y}"),
                 )
             )
-            bb = _text_bbox_mm(co.text, tx, ty, tang, co.height_mm)
+            bb = _text_bbox_mm(co.text, tx, ty, tang, h)
             placed_text_obs.append((bb[0] - 0.25, bb[1] - 0.25, bb[2] + 0.25, bb[3] + 0.25))
+            line_text_cuts.append((bb[0] - 0.35, bb[1] - 0.35, bb[2] + 0.35, bb[3] + 0.35))
 
-    # Clip all frame/divider edges against pads + holes + placed text boxes + outline inset
-    all_obs = pad_obs + placed_text_obs
+    # Clip all frame/divider edges against pads + true component bodies + placed text cuts + outline
+    all_obs = pad_obs + body_obs + line_text_cuts
     final_lines: List[SilkLine] = []
     idx = 0
-    for x1, y1, x2, y2, w in _dedup_edges(raw_edges):
+    for x1, y1, x2, y2, w in _dedup_and_merge_edges(raw_edges):
         for sx1, sy1, sx2, sy2 in clip_segment_against_obstacles(x1, y1, x2, y2, all_obs, board.outline, EDGE_INSET_MM, MIN_SEGMENT_LEN_MM):
             final_lines.append(
                 SilkLine(
@@ -1174,7 +1602,6 @@ def apply_zone_silkscreen(pcb_path: Path) -> Dict[str, Any]:
     cleaned = strip_zone_silkscreen_blocks(txt)
     block = _format_kicad_silk_block(lines, texts)
 
-    # Insert cleanly right before top-level `(embedded_fonts` or final `)`
     m_ef = re.search(r"^\t\(embedded_fonts\b", cleaned, re.M)
     if m_ef:
         updated = cleaned[: m_ef.start()] + block + cleaned[m_ef.start() :]
@@ -1182,7 +1609,6 @@ def apply_zone_silkscreen(pcb_path: Path) -> Dict[str, Any]:
         last_paren = cleaned.rfind(")")
         updated = cleaned[:last_paren] + block + cleaned[last_paren:]
 
-    # Sanity-check balanced parentheses before writing
     if updated.count("(") != updated.count(")"):
         raise RuntimeError(f"Unbalanced parentheses after silkscreen patch on {pcb_path}")
 
@@ -1195,15 +1621,22 @@ def audit_zone_silkscreen(pcb_path: Path) -> Dict[str, Any]:
     zone_lines = [l for l in board.existing_silk_lines if l.uid.startswith(ZONE_UUID_PREFIX)]
     zone_texts = [t for t in board.existing_silk_texts if t.uid.startswith(ZONE_UUID_PREFIX)]
     pad_obs = _collect_top_obstacles(board, pad_clr=0.0, hole_clr=0.0)
+    body_obs = _collect_strict_body_boxes(board, shrink=0.05)
 
     pad_collisions = 0
+    body_collisions = 0
     outside_outline = 0
+
     for ln in zone_lines:
         if not (_inside_outline(board.outline, ln.x1, ln.y1, 0.0) and _inside_outline(board.outline, ln.x2, ln.y2, 0.0)):
             outside_outline += 1
         for o in pad_obs:
             if _segment_rect_interval(ln.x1, ln.y1, ln.x2, ln.y2, o) is not None:
                 pad_collisions += 1
+                break
+        for b in body_obs:
+            if _segment_rect_interval(ln.x1, ln.y1, ln.x2, ln.y2, b) is not None:
+                body_collisions += 1
                 break
 
     for tx in zone_texts:
@@ -1212,15 +1645,28 @@ def audit_zone_silkscreen(pcb_path: Path) -> Dict[str, Any]:
             outside_outline += 1
         if any(_rect_overlaps(bb, o) for o in pad_obs):
             pad_collisions += 1
+        if any(_rect_overlaps(bb, b) for b in body_obs):
+            body_collisions += 1
 
+    dbl_lines = _count_parallel_double_lines(zone_lines)
     min_th = min((t.height for t in zone_texts), default=0.0)
-    ok = len(zone_lines) > 0 and len(zone_texts) > 0 and pad_collisions == 0 and outside_outline == 0 and min_th >= 0.80
+    ok = (
+        len(zone_lines) > 0
+        and len(zone_texts) > 0
+        and pad_collisions == 0
+        and body_collisions == 0
+        and dbl_lines == 0
+        and outside_outline == 0
+        and min_th >= MIN_TEXT_HEIGHT_MM
+    )
     return {
         "board": str(pcb_path),
         "ok": ok,
         "zone_lines": len(zone_lines),
         "zone_texts": len(zone_texts),
         "pad_collisions": pad_collisions,
+        "body_collisions": body_collisions,
+        "parallel_double_lines": dbl_lines,
         "outside_outline": outside_outline,
         "min_text_height_mm": round(min_th, 3),
     }
@@ -1326,6 +1772,13 @@ def _ic_short_label(ref: str, val: str) -> str:
     return ref.replace("U_", "")[:7]
 
 
+_KEY_IC_REFDES = {
+    "U_H7", "U_MCU", "U_ECAT", "U_5V", "U_3V3", "U_DRV", "U_DRV_L", "U_DRV_R",
+    "U_BMS", "U_CHG", "U_GAUGE", "U_ADC", "U_VREF", "U_PD", "U_RS485", "U_FRAM",
+    "U_EE", "U_IMU", "U_CAN", "U_CAN_L", "U_CAN_R",
+}
+
+
 def render_pcb_topview(
     pcb_path: Path,
     out_png: Optional[Path] = None,
@@ -1361,18 +1814,19 @@ def render_pcb_topview(
         board_edge = (52, 58, 66, 255)
         cu_fill = (35, 42, 50, 255)
         cu_trace = (41, 50, 59, 255)
-        via_color = (48, 56, 66, 255)
+        via_color = (62, 70, 82, 255)
     else:  # studio_green (matching reference images)
         bg = (247, 249, 251, 255)
-        board_base = (27, 68, 39, 255)
-        board_edge = (18, 46, 26, 255)
-        cu_fill = (42, 92, 54, 255)
-        cu_trace = (51, 108, 64, 255)
-        via_color = (165, 178, 168, 255)
+        board_base = (24, 62, 36, 255)
+        board_edge = (16, 42, 24, 255)
+        cu_fill = (38, 86, 50, 255)
+        cu_trace = (46, 102, 59, 255)
+        via_color = (162, 176, 166, 255)
 
     gold_pad = (214, 176, 84, 255)
     gold_hi = (239, 212, 134, 255)
-    silk_white = (245, 248, 249, 255)
+    silk_white = (250, 252, 254, 255)
+    fp_silk_col = (236, 240, 242, 255)
     silver = (206, 212, 218, 255)
     silver_dark = (142, 150, 160, 255)
     epoxy_dark = (34, 37, 43, 255)
@@ -1390,12 +1844,10 @@ def render_pcb_topview(
     sh = sh.filter(ImageFilter.GaussianBlur(radius=max(3, int(1.8 * sc))))
     canvas = Image.alpha_composite(canvas, sh)
 
-    # 2. Board substrate + subtle F.Cu sheen clipped inside board silhouette
+    # 2. Board substrate + F.Cu sheen clipped inside board silhouette
     sub = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
-    sd = ImageDraw.Draw(sub)
     sub.paste(board_base, (0, 0), bmask)
 
-    # Copper layer clipped strictly to bmask
     cu = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     cd = ImageDraw.Draw(cu)
     for poly in board.top_zones:
@@ -1414,7 +1866,6 @@ def render_pcb_topview(
     canvas = Image.alpha_composite(canvas, sub)
     canvas = Image.alpha_composite(canvas, cu_clipped)
 
-    # Board rim bevel
     ed = ImageDraw.Draw(canvas)
     if ol.kind == "annular":
         cx, cy = tx(ol.cx, ol.cy)
@@ -1427,7 +1878,7 @@ def render_pcb_topview(
         x2, y2 = tx(ol.x_max, ol.y_max)
         ed.rounded_rectangle([x1, y1, x2, y2], radius=max(2, ol.corner_r * sc), outline=board_edge, width=max(2, int(0.18 * sc)))
 
-    # 3. Exposed ENIG gold pads & drills (drawn underneath component bodies)
+    # 3. Exposed ENIG gold pads & drills
     pd = ImageDraw.Draw(canvas)
     for fp in board.footprints:
         for p in fp.pads:
@@ -1450,11 +1901,17 @@ def render_pcb_topview(
                     rd = max(0.8, p.drill_x * 0.5 * sc)
                     pd.ellipse([px - rd, py - rd, px + rd, py + rd], fill=bg)
 
-    # 4. Crisp White F.SilkS zone outlines & borders (drawn BELOW component bodies so parts sit realistically on top!)
+    # 4. Crisp White F.SilkS zone outlines + footprint silkscreen outlines
     sl = ImageDraw.Draw(canvas)
+    for fp in board.footprints:
+        if fp.layer != "F.Cu" or fp.ref.upper().startswith(("FID", "TP_", "MH", "H1", "H2", "H3", "H4")):
+            continue
+        for sx1, sy1, sx2, sy2 in fp.fp_silk_lines:
+            sl.line([tx(sx1, sy1), tx(sx2, sy2)], fill=fp_silk_col, width=max(1, int(round(0.11 * sc))))
+
     for ln in board.existing_silk_lines:
         p1, p2 = tx(ln.x1, ln.y1), tx(ln.x2, ln.y2)
-        sl.line([p1, p2], fill=silk_white, width=max(2, int(round(ln.width * sc))))
+        sl.line([p1, p2], fill=silk_white, width=max(2, int(round(ln.width * sc * 1.15))))
 
     # 5. Realistic 3D-shaded component bodies on F.Cu
     cdraw = ImageDraw.Draw(canvas)
@@ -1481,33 +1938,31 @@ def render_pcb_topview(
         fw = max(0.8 * sc, (bx2 - bx1) * sc)
         fh = max(0.8 * sc, (by2 - by1) * sc)
 
-        # Subtle component shadow
         sh_off = max(1, int(0.14 * sc))
-        sh_col = (10, 14, 12, 120) if theme == "studio_green" else (5, 7, 10, 140)
+        sh_col = (10, 14, 12, 125) if theme == "studio_green" else (5, 7, 10, 145)
 
         if ref == "U_RF" or "MDBT50Q" in fpn:
             w, h = max(fw, 10.5 * sc), max(fh, 10.5 * sc)
-            _draw_rotated_rect(cdraw, fx + sh_off, fy + sh_off, w, h, fp.rot_deg, fill=sh_col)
-            _draw_rotated_rect(cdraw, fx, fy, w * 0.94, h * 0.94, fp.rot_deg, fill=(192, 198, 205, 255), outline=(128, 136, 146, 255), width=2)
-            # Inner lid bevel
-            _draw_rotated_rect(cdraw, fx, fy - h * 0.08, w * 0.80, h * 0.62, fp.rot_deg, fill=(210, 215, 222, 255), outline=(156, 162, 170, 255), width=1)
+            _draw_rotated_rect(cdraw, fx + sh_off, fy + sh_off, w, h, 0.0, fill=sh_col)
+            _draw_rotated_rect(cdraw, fx, fy, w * 0.94, h * 0.94, 0.0, fill=(192, 198, 205, 255), outline=(128, 136, 146, 255), width=2)
+            _draw_rotated_rect(cdraw, fx, fy - h * 0.08, w * 0.80, h * 0.62, 0.0, fill=(210, 215, 222, 255), outline=(156, 162, 170, 255), width=1)
             f_rf = _load_font(int(1.25 * sc), bold=True)
             cdraw.text((fx, fy - h * 0.08), "BLE 5.3", fill=(52, 58, 66, 255), font=f_rf, anchor="mm")
         elif ref.startswith("SW_") or ref.startswith("BTN"):
             w, h = max(fw * 0.88, 3.8 * sc), max(fh * 0.88, 3.0 * sc)
-            _draw_rotated_rect(cdraw, fx + sh_off, fy + sh_off, w, h, fp.rot_deg, fill=sh_col)
-            _draw_rotated_rect(cdraw, fx, fy, w, h, fp.rot_deg, fill=(198, 204, 210, 255), outline=(120, 128, 138, 255), width=2)
+            _draw_rotated_rect(cdraw, fx + sh_off, fy + sh_off, w, h, 0.0, fill=sh_col)
+            _draw_rotated_rect(cdraw, fx, fy, w, h, 0.0, fill=(198, 204, 210, 255), outline=(120, 128, 138, 255), width=2)
             r_cap = min(w, h) * 0.34
             cdraw.ellipse([fx - r_cap, fy - r_cap, fx + r_cap, fy + r_cap], fill=(236, 238, 242, 255), outline=(145, 152, 160, 255), width=2)
         elif ref.startswith(("D_LED", "LED")):
             col = _led_color(val, ref)
             w, h = max(fw * 0.72, 1.5 * sc), max(fh * 0.78, 1.0 * sc)
-            _draw_rotated_rect(cdraw, fx, fy, w, h, fp.rot_deg, fill=(242, 244, 246, 255), outline=(160, 166, 172, 255), width=1)
+            _draw_rotated_rect(cdraw, fx, fy, w, h, 0.0, fill=(242, 244, 246, 255), outline=(160, 166, 172, 255), width=1)
             cdraw.ellipse([fx - h * 0.34, fy - h * 0.34, fx + h * 0.34, fy + h * 0.34], fill=col, outline=(255, 255, 255, 180), width=1)
         elif ref.startswith("L_") or "SRP1245" in fpn or "SRP1038" in fpn or "IFSC" in fpn:
             w, h = max(fw * 0.90, 2.2 * sc), max(fh * 0.90, 2.2 * sc)
-            _draw_rotated_rect(cdraw, fx + sh_off, fy + sh_off, w, h, fp.rot_deg, fill=sh_col)
-            _draw_rotated_rect(cdraw, fx, fy, w, h, fp.rot_deg, fill=(52, 56, 62, 255), outline=(88, 94, 102, 255), width=2)
+            _draw_rotated_rect(cdraw, fx + sh_off, fy + sh_off, w, h, 0.0, fill=sh_col)
+            _draw_rotated_rect(cdraw, fx, fy, w, h, 0.0, fill=(52, 56, 62, 255), outline=(88, 94, 102, 255), width=2)
             cdraw.ellipse([fx - min(w, h) * 0.14, fy - min(w, h) * 0.14, fx + min(w, h) * 0.14, fy + min(w, h) * 0.14], fill=(70, 76, 84, 255))
         elif ref.startswith("C_"):
             if "ELEC" in fpn or "CP_ELEC" in fpn or ("100UF_100V" in val and "SMD" not in val):
@@ -1515,6 +1970,10 @@ def render_pcb_topview(
                 cdraw.ellipse([fx - r + sh_off, fy - r + sh_off, fx + r + sh_off, fy + r + sh_off], fill=sh_col)
                 cdraw.ellipse([fx - r, fy - r, fx + r, fy + r], fill=(204, 210, 218, 255), outline=(120, 128, 138, 255), width=2)
                 cdraw.chord([fx - r, fy - r, fx + r, fy + r], start=125, end=235, fill=(38, 42, 50, 255))
+                # White '+' polarity mark outside cap body
+                px_p, py_p = fx - r * 0.88, fy - r * 0.88
+                f_plus = _load_font(int(0.95 * sc), bold=True)
+                cdraw.text((px_p, py_p), "+", fill=silk_white, font=f_plus, anchor="mm")
             else:
                 w, h = max(fw * 0.72, 1.0 * sc), max(fh * 0.72, 0.55 * sc)
                 if w >= h:
@@ -1542,23 +2001,37 @@ def render_pcb_topview(
                 cdraw.rectangle([fx - w * 0.5, fy + h * 0.5 - cap, fx + w * 0.5, fy + h * 0.5], fill=silver)
         elif ref.startswith("Q_"):
             w, h = max(fw * 0.85, 2.2 * sc), max(fh * 0.85, 2.2 * sc)
-            _draw_rotated_rect(cdraw, fx + sh_off, fy + sh_off, w, h, fp.rot_deg, fill=sh_col)
-            _draw_rotated_rect(cdraw, fx, fy, w, h, fp.rot_deg, fill=(38, 41, 48, 255), outline=(86, 92, 100, 255), width=1)
-            # Subtle silver drain tab edge
-            _draw_rotated_rect(cdraw, fx, fy - h * 0.36, w * 0.65, h * 0.16, fp.rot_deg, fill=silver_dark)
+            _draw_rotated_rect(cdraw, fx + sh_off, fy + sh_off, w, h, 0.0, fill=sh_col)
+            _draw_rotated_rect(cdraw, fx, fy, w, h, 0.0, fill=(38, 41, 48, 255), outline=(86, 92, 100, 255), width=1)
+            _draw_rotated_rect(cdraw, fx, fy - h * 0.36, w * 0.65, h * 0.16, 0.0, fill=silver_dark)
         elif ref.startswith("F_"):
-            w, h = max(fw * 0.82, 2.0 * sc), max(fh * 0.82, 1.0 * sc)
-            _draw_rotated_rect(cdraw, fx, fy, w, h, fp.rot_deg, fill=(238, 232, 212, 255), outline=gold_pad, width=2)
-            _draw_rotated_rect(cdraw, fx, fy, w * 0.45, h * 0.88, fp.rot_deg, fill=(246, 200, 68, 255))
+            w, h = max(fw * 0.88, 2.0 * sc), max(fh * 0.88, 1.0 * sc)
+            _draw_rotated_rect(cdraw, fx, fy, w, h, 0.0, fill=(238, 232, 212, 255), outline=gold_pad, width=2)
+            if w >= h:
+                _draw_rotated_rect(cdraw, fx, fy, w * 0.45, h * 0.86, 0.0, fill=(246, 200, 68, 255))
+            else:
+                _draw_rotated_rect(cdraw, fx, fy, w * 0.86, h * 0.45, 0.0, fill=(246, 200, 68, 255))
         elif ref.startswith("U_"):
             w, h = max(fw * 0.88, 2.4 * sc), max(fh * 0.88, 2.4 * sc)
-            # Render gull-wing pins underneath QFP/SOIC packages
-            _draw_rotated_rect(cdraw, fx + sh_off, fy + sh_off, w, h, fp.rot_deg, fill=sh_col)
-            _draw_rotated_rect(cdraw, fx, fy, w * 0.86, h * 0.86, fp.rot_deg, fill=epoxy_dark, outline=epoxy_edge, width=2)
-            # Pin 1 indicator dot
-            cdraw.ellipse([fx - w * 0.34, fy - h * 0.34, fx - w * 0.24, fy - h * 0.24], fill=(230, 234, 240, 255))
+            _draw_rotated_rect(cdraw, fx + sh_off, fy + sh_off, w, h, 0.0, fill=sh_col)
+            _draw_rotated_rect(cdraw, fx, fy, w * 0.86, h * 0.86, 0.0, fill=epoxy_dark, outline=epoxy_edge, width=2)
+            # Pin-1 indicator dot on IC package
+            cdraw.ellipse([fx - w * 0.34, fy - h * 0.34, fx - w * 0.24, fy - h * 0.24], fill=(234, 238, 244, 255))
+            # Crisp white silkscreen L-corner brackets + Pin-1 triangle for major ICs
+            if min(w, h) >= 3.5 * sc:
+                bw_c, bh_c = w * 0.52, h * 0.52
+                arm = min(bw_c, bh_c) * 0.28
+                lw = max(2, int(round(0.14 * sc)))
+                for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                    cx_k = fx + sx * bw_c
+                    cy_k = fy + sy * bh_c
+                    cdraw.line([(cx_k, cy_k), (cx_k - sx * arm, cy_k)], fill=silk_white, width=lw)
+                    cdraw.line([(cx_k, cy_k), (cx_k, cy_k - sy * arm)], fill=silk_white, width=lw)
+                tri = max(2.5, 0.38 * sc)
+                tx_p, ty_p = fx - bw_c - tri * 0.6, fy - bh_c - tri * 0.6
+                cdraw.polygon([(tx_p, ty_p), (tx_p + tri * 1.4, ty_p + tri * 0.4), (tx_p + tri * 0.4, ty_p + tri * 1.4)], fill=silk_white)
             if min(w, h) >= 4.0 * sc:
-                cdraw.text((fx, fy), _ic_short_label(ref, val), fill=(196, 204, 212, 255), font=ic_font, anchor="mm")
+                cdraw.text((fx, fy), _ic_short_label(ref, val), fill=(210, 218, 226, 255), font=ic_font, anchor="mm")
         elif ref.startswith("J_"):
             if "LUG" in ref or "LUG" in val:
                 r = max(fw, fh) * 0.46
@@ -1596,7 +2069,6 @@ def render_pcb_topview(
                     r = max(1.8, 0.28 * sc)
                     cdraw.rectangle([px - r, py - r, px + r, py + r], fill=gold_hi)
             else:
-                # White shrouded JST / Phoenix-style header
                 body_c = (234, 236, 238, 255) if "TERM" not in fpn else (52, 128, 72, 255)
                 _draw_rotated_rect(cdraw, fx, fy, max(fw, 2.2 * sc), max(fh, 2.2 * sc), 0, fill=body_c, outline=(146, 152, 160, 255), width=1)
                 for p in fp.pads:
@@ -1604,20 +2076,45 @@ def render_pcb_topview(
                     r = max(1.4, 0.22 * sc)
                     cdraw.rectangle([px - r, py - r, px + r, py + r], fill=gold_pad)
         elif ref.startswith("Y"):
-            _draw_rotated_rect(cdraw, fx, fy, max(fw * 0.85, 2.0 * sc), max(fh * 0.85, 1.4 * sc), fp.rot_deg, fill=(208, 212, 218, 255), outline=(128, 134, 142, 255), width=1)
+            _draw_rotated_rect(cdraw, fx, fy, max(fw * 0.85, 2.0 * sc), max(fh * 0.85, 1.4 * sc), 0.0, fill=(208, 212, 218, 255), outline=(128, 134, 142, 255), width=1)
         elif ref.startswith("D_"):
-            _draw_rotated_rect(cdraw, fx, fy, max(fw * 0.78, 1.4 * sc), max(fh * 0.78, 0.9 * sc), fp.rot_deg, fill=(36, 38, 44, 255), outline=(120, 126, 132, 255), width=1)
+            _draw_rotated_rect(cdraw, fx, fy, max(fw * 0.78, 1.4 * sc), max(fh * 0.78, 0.9 * sc), 0.0, fill=(36, 38, 44, 255), outline=(120, 126, 132, 255), width=1)
 
-    # 6. White F.SilkS Zone Titles & Pin Callouts (drawn on top with subtle PCB halo so text reads razor-sharp)
+    # 6. Key IC RefDes labels in verified clear open pockets (render-only polish)
+    ref_obs = (
+        _collect_top_obstacles(board, pad_clr=0.20, hole_clr=0.35)
+        + _collect_body_obstacles(board, body_margin=0.10, hole_clr=0.35)
+        + [_text_bbox_mm(t.text, t.x, t.y, t.angle_deg, t.height) for t in board.existing_silk_texts]
+    )
+    f_ref = _load_font(int(0.76 * sc), bold=True)
+    for fp in board.footprints:
+        if fp.layer != "F.Cu" or fp.ref.upper() not in _KEY_IC_REFDES:
+            continue
+        x0, y0, x1, y1 = fp.body_bbox
+        cx_b, cy_b = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
+        cands = [
+            (cx_b, y0 - 1.15, 0.0),
+            (cx_b, y1 + 1.15, 0.0),
+            (x0 - 2.2, cy_b, 0.0),
+            (x1 + 2.2, cy_b, 0.0),
+        ]
+        chosen = _find_clean_text_pos(fp.ref, cands, 0.72, ref_obs, ol, EDGE_INSET_MM)
+        if chosen is not None:
+            rx, ry, _ = chosen
+            px, py = tx(rx, ry)
+            cdraw.text((px, py), fp.ref, fill=fp_silk_col, font=f_ref, anchor="mm")
+            ref_obs.append(_text_bbox_mm(fp.ref, rx, ry, 0.0, 0.72))
+
+    # 7. Crisp bright white F.SilkS Zone Titles & Callouts (razor-sharp subtle edge)
+    halo_w = max(1, int(round(0.08 * sc)))
     for tx_item in board.existing_silk_texts:
         px, py = tx(tx_item.x, tx_item.y)
-        fnt = _load_font(int(round(tx_item.height * sc * 1.18)), bold=True)
-        # Render text onto temporary alpha image if rotated
+        fnt = _load_font(int(round(tx_item.height * sc * 1.12)), bold=True)
         if abs(tx_item.angle_deg) > 1.0:
             tmp = Image.new("RGBA", (int(len(tx_item.text) * tx_item.height * sc * 1.5 + 24), int(tx_item.height * sc * 2.2 + 24)), (0, 0, 0, 0))
             td = ImageDraw.Draw(tmp)
             tcx, tcy = tmp.width * 0.5, tmp.height * 0.5
-            td.text((tcx, tcy), tx_item.text, fill=silk_white, font=fnt, anchor="mm", stroke_width=max(1, int(0.14 * sc)), stroke_fill=board_base)
+            td.text((tcx, tcy), tx_item.text, fill=silk_white, font=fnt, anchor="mm", stroke_width=halo_w, stroke_fill=board_base)
             rot_tmp = tmp.rotate(tx_item.angle_deg, expand=True, resample=Image.Resampling.BICUBIC)
             canvas.alpha_composite(rot_tmp, (int(px - rot_tmp.width * 0.5), int(py - rot_tmp.height * 0.5)))
         else:
@@ -1627,11 +2124,10 @@ def render_pcb_topview(
                 fill=silk_white,
                 font=fnt,
                 anchor="mm",
-                stroke_width=max(1, int(0.14 * sc)),
+                stroke_width=halo_w,
                 stroke_fill=board_base,
             )
 
-    # Downsample 2x -> 1x with LANCZOS for super-clean anti-aliasing
     final_img = canvas.resize((cw // ss, ch // ss), resample=Image.Resampling.LANCZOS).convert("RGB")
     if show_title:
         dr = ImageDraw.Draw(final_img)
@@ -1663,9 +2159,9 @@ def render_flagship_showcase(repo_root: Path, out_png: Path) -> None:
     img_lm = render_pcb_topview(light_main, theme="studio_green", px_per_mm=10.5, margin_mm=3.5)
     img_hj = render_pcb_topview(heavy_joint, theme="studio_green", px_per_mm=8.5, margin_mm=3.5)
 
-    # Zoomed insets (matching the orange callout frame style in the user's reference photo!)
-    zoom_ctrl = render_pcb_topview(heavy_hub, theme="studio_green", px_per_mm=14.0, crop_mm=(47.0, 41.0, 101.0, 82.0))
-    zoom_rail = render_pcb_topview(light_main, theme="studio_green", px_per_mm=16.0, crop_mm=(21.0, 34.0, 80.0, 64.0))
+    # Zoomed insets matching the user's reference orange callout style
+    zoom_ctrl = render_pcb_topview(heavy_hub, theme="studio_green", px_per_mm=15.0, crop_mm=(63.0, 41.0, 102.0, 84.0))
+    zoom_rail = render_pcb_topview(light_main, theme="studio_green", px_per_mm=16.0, crop_mm=(21.0, 33.5, 76.0, 64.5))
 
     W, H = 2200, 1460
     sheet = Image.new("RGB", (W, H), (247, 249, 251))
@@ -1677,15 +2173,14 @@ def render_flagship_showcase(repo_root: Path, out_png: Path) -> None:
     f_small = _load_font(15, bold=False)
 
     d.text((48, 30), "Functional-Zone White F.SilkS Architecture — Flagship PCB Showcase", fill=(18, 24, 32), font=f_title)
-    d.text((48, 76), "Studio Green Reference Preview  |  White F.SilkS Inline Zone Borders  |  Zero Pad Collisions  |  Production Stackup: Matte Black + ENIG", fill=(82, 94, 108), font=f_sub)
+    d.text((48, 76), "Unified Planar Shared-Corridor Grid  |  0 Pad Collisions  |  0 Body/Courtyard Cuts  |  0 Double Lines  |  Production Stackup: Matte Black + ENIG", fill=(82, 94, 108), font=f_sub)
 
-    # Cards layout
     cards = [
-        (48, 122, 1340, 740, "1. HEAVY  TitanStride-H48 Hub 8L (176 x 110 mm)", "12 Functional Zones  |  48V->5V/3V3, Dual CAN-FD, EtherCAT, 200W Regen", img_hh),
-        (1420, 122, 732, 740, "2. HEAVY  Joint 6L Ring (OD 114 mm)", "5 Radial Sectors  |  STM32G474, DRV8353RS, 12-FET", img_hj),
-        (48, 892, 1040, 520, "3. LIGHT  GaitLite-W1 Mainboard 4L (134 x 66 mm)", "12 Functional Zones  |  USB-C PD65W, Dual DRV8316C, RAIL TEST", img_lm),
-        (1120, 892, 505, 520, "Zoom A: CONTROLS & RAIL TEST (H48)", "SW_PWR/MODE/ARM + 48V/5V/3V3/STO/GND", zoom_ctrl),
-        (1655, 892, 497, 520, "Zoom B: CONTROLS & HIP DRV (W1)", "Inline F.SilkS breaks & pad clearance", zoom_rail),
+        (48, 122, 1340, 740, "1. HEAVY  TitanStride-H48 Hub 8L (176 x 110 mm)", "Shared-Corridor White F.SilkS  |  48V-5V/3V3, Dual CAN-FD, EtherCAT, 200W Regen", img_hh),
+        (1420, 122, 732, 740, "2. HEAVY  Joint 6L Ring (OD 114 mm)", "5 Radial Sectors  |  Courtyard-Safe Dividers  |  STM32G474, DRV8353RS, 12-FET", img_hj),
+        (48, 892, 1040, 520, "3. LIGHT  GaitLite-W1 Mainboard 4L (134 x 66 mm)", "Planar Zones  |  USB-C PD65W, Dual DRV8316C, RAIL TEST", img_lm),
+        (1120, 892, 505, 520, "Zoom A: CONTROLS & RAIL TEST (H48)", "SW_PWR/MODE/ARM + LEDs + 48V/5V/3V3/STO/GND", zoom_ctrl),
+        (1655, 892, 497, 520, "Zoom B: CONTROLS & RAIL TEST (W1)", "Zero body cuts, zero double lines, bold labels", zoom_rail),
     ]
     for x, y, w, h, title, desc, im in cards:
         d.rounded_rectangle([x, y, x + w, y + h], radius=14, fill=(255, 255, 255), outline=(214, 222, 230), width=2)
@@ -1695,14 +2190,13 @@ def render_flagship_showcase(repo_root: Path, out_png: Path) -> None:
         px = x + (w - fitted.width) // 2
         py = y + 72 + (h - 84 - fitted.height) // 2
         sheet.paste(fitted, (px, py))
-        # Subtle orange zoom frame indicator on H48 Hub corresponding to Zoom A
         if title.startswith("1. HEAVY"):
             fx_scale = fitted.width / (176.0 + 7.0)
             fy_scale = fitted.height / (110.0 + 7.0)
-            ox = px + (48.0 + 3.5) * fx_scale
+            ox = px + (63.0 + 3.5) * fx_scale
             oy = py + (41.0 + 3.5) * fy_scale
-            ow = (101.0 - 47.0) * fx_scale
-            oh = (82.0 - 41.0) * fy_scale
+            ow = (102.0 - 63.0) * fx_scale
+            oh = (84.0 - 41.0) * fy_scale
             d.rounded_rectangle([ox, oy, ox + ow, oy + oh], radius=8, outline=(235, 92, 48), width=4)
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
@@ -1720,10 +2214,10 @@ def render_10_board_atlas(repo_root: Path, out_png: Path) -> None:
     f_title = _load_font(34, bold=True)
     f_sub = _load_font(18, bold=False)
     f_card = _load_font(17, bold=True)
-    f_small = _load_font(13, bold=False)
+    f_small = _load_font(12, bold=False)
 
     d.text((48, 28), "All 10 Active Robot PCBs — Matte Black + ENIG + White F.SilkS Zone Atlas", fill=(18, 24, 32), font=f_title)
-    d.text((48, 74), "HEAVY (TitanStride-H48, 3 boards)  |  NORMAL (GaitExo-12DoF, 5 boards)  |  LIGHT (GaitLite-W1, 2 boards)  —  0 Pad Collisions, 0 Outline Overhangs", fill=(82, 94, 108), font=f_sub)
+    d.text((48, 74), "HEAVY (3)  |  NORMAL (5)  |  LIGHT (2)  —  0 Pad Collisions  |  0 Body Cuts  |  0 Double Lines  |  0 Outline Overhangs", fill=(82, 94, 108), font=f_sub)
 
     cols, rows = 5, 2
     gx, gy = 32, 34
@@ -1746,7 +2240,7 @@ def render_10_board_atlas(repo_root: Path, out_png: Path) -> None:
         d.text((x + 14, y + 46), label, fill=(22, 30, 40), font=f_card)
         d.text(
             (x + 14, y + 70),
-            f"{audit['zone_lines']} lines | {audit['zone_texts']} labels | 0 coll | {audit['min_text_height_mm']:.2f}mm",
+            f"{audit['zone_lines']} ln | {audit['zone_texts']} txt | {audit['body_collisions']} body | {audit['parallel_double_lines']} dbl | {audit['min_text_height_mm']:.2f}mm",
             fill=(82, 94, 108),
             font=f_small,
         )

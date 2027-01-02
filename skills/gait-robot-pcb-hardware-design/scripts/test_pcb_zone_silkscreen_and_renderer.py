@@ -27,11 +27,38 @@ class TestPcbZoneSilkscreenAndRenderer(unittest.TestCase):
         self.assertAlmostEqual(segs[1][0], 6.0, places=3)
         self.assertAlmostEqual(segs[1][2], 10.0, places=3)
 
+    def test_segment_clipping_against_courtyard_body_away_from_pads(self) -> None:
+        # Simulate an aluminum capacitor body spanning Y[38.5..49.5] whose pads are only at the edges
+        body_obs = [(103.2, 38.5, 116.7, 49.5), (117.2, 38.5, 130.7, 49.5)]
+        segs = zr.clip_segment_against_obstacles(100.5, 43.0, 174.5, 43.0, body_obs, outline=None, min_len=0.9)
+        self.assertEqual(len(segs), 2)
+        self.assertAlmostEqual(segs[0][2], 103.2, places=2)
+        self.assertAlmostEqual(segs[1][0], 130.7, places=2)
+        for sx1, sy1, sx2, sy2 in segs:
+            for b in body_obs:
+                self.assertIsNone(zr._segment_rect_interval(sx1, sy1, sx2, sy2, b))
+
+    def test_parallel_double_line_detector_catches_offset_lines(self) -> None:
+        bad_lines = [
+            zr.SilkLine(10.0, 60.0, 80.0, 60.0, 0.22),
+            zr.SilkLine(10.0, 61.0, 80.0, 61.0, 0.22),
+        ]
+        self.assertEqual(zr._count_parallel_double_lines(bad_lines), 1)
+
+        good_lines = [
+            zr.SilkLine(10.0, 60.0, 80.0, 60.0, 0.22),
+            zr.SilkLine(10.0, 76.0, 80.0, 76.0, 0.22),
+        ]
+        self.assertEqual(zr._count_parallel_double_lines(good_lines), 0)
+
     def test_parse_rect_and_annular_outlines(self) -> None:
         hub = zr.parse_kicad_pcb(HEAVY_HUB)
         self.assertEqual(hub.outline.kind, "rect")
         self.assertAlmostEqual(hub.outline.x_max - hub.outline.x_min, 176.0, places=1)
         self.assertAlmostEqual(hub.outline.y_max - hub.outline.y_min, 110.0, places=1)
+        # Verify true courtyard/body bbox is parsed (C_48_BULK1 body wider than pad span)
+        bulk = next(fp for fp in hub.footprints if fp.ref == "C_48_BULK1")
+        self.assertGreater(bulk.body_bbox[3] - bulk.body_bbox[1], 9.0)
 
         joint = zr.parse_kicad_pcb(HEAVY_JOINT)
         self.assertEqual(joint.outline.kind, "annular")
@@ -49,12 +76,13 @@ class TestPcbZoneSilkscreenAndRenderer(unittest.TestCase):
             self.assertEqual(r1["zone_lines"], r2["zone_lines"])
             self.assertEqual(r1["zone_texts"], r2["zone_texts"])
             self.assertEqual(r2["pad_collisions"], 0)
+            self.assertEqual(r2["body_collisions"], 0)
+            self.assertEqual(r2["parallel_double_lines"], 0)
             self.assertEqual(r2["outside_outline"], 0)
-            self.assertGreaterEqual(r2["min_text_height_mm"], 0.80)
+            self.assertGreaterEqual(r2["min_text_height_mm"], 0.85)
 
     def test_preserves_apple_matte_black_enig_hygiene(self) -> None:
         orig_txt = HEAVY_HUB.read_text(encoding="utf-8", errors="replace")
-        # KiCad 10 formats stackup layer entries across multiple lines
         self.assertRegex(orig_txt, r'\(layer\s+"F\.Mask"\s+\(type\s+"Top Solder Mask"\)\s+\(color\s+"Black"\)')
         self.assertRegex(orig_txt, r'\(layer\s+"B\.Mask"\s+\(type\s+"Bottom Solder Mask"\)\s+\(color\s+"Black"\)')
         self.assertIn('(copper_finish "ENIG")', orig_txt)
@@ -71,8 +99,10 @@ class TestPcbZoneSilkscreenAndRenderer(unittest.TestCase):
             res = zr.audit_zone_silkscreen(p)
             self.assertTrue(res["ok"], f"Audit failed for {rel}: {res}")
             self.assertEqual(res["pad_collisions"], 0, rel)
+            self.assertEqual(res["body_collisions"], 0, rel)
+            self.assertEqual(res["parallel_double_lines"], 0, rel)
             self.assertEqual(res["outside_outline"], 0, rel)
-            self.assertGreaterEqual(res["min_text_height_mm"], 0.80, rel)
+            self.assertGreaterEqual(res["min_text_height_mm"], 0.85, rel)
 
     def test_render_outputs_valid_png(self) -> None:
         try:
