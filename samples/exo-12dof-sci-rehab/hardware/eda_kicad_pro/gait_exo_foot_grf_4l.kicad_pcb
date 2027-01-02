@@ -314,8 +314,8 @@
 			(uuid "871650e0-71fb-45ef-9af5-d1501138a0bf")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -696,8 +696,8 @@
 			(uuid "5ee7ed90-3817-4962-ae17-f879dccd34fc")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -970,8 +970,8 @@
 			(uuid "20afa3ec-d789-4abf-afc0-b99090203cdc")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1519,8 +1519,8 @@
 			(uuid "7cd1bff4-962b-4628-93d2-d82f92af073f")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2818,8 +2818,8 @@
 			(uuid "56863dc7-a119-43f1-b0db-f1b3ec24832e")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6537,8 +6537,8 @@
 			(uuid "e0e19ecf-f104-4fac-9289-c494a1cb677d")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -10895,8 +10895,8 @@
 			(uuid "a958287a-f58b-4757-b525-52d56ed0d0c6")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -11396,8 +11396,8 @@
 			(uuid "7e296eb3-9a1b-43f3-8cc2-5b56e3b04315")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12382,8 +12382,8 @@
 			(uuid "0ec0e086-961e-4882-92b4-3761f11f9342")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12947,8 +12947,8 @@
 			(uuid "f67992c9-85bc-4616-905d-ccedf1c0a09a")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -13364,8 +13364,8 @@
 			(uuid "ed6efc74-809a-4575-ac6a-df48b5dd095d")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -13781,8 +13781,8 @@
 			(uuid "e2242fd9-2433-4716-8d52-a34a66087fae")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -15237,8 +15237,8 @@
 			(uuid "b1387571-fbc6-470c-a790-a6964e8b213a")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -16246,8 +16246,8 @@
 			(uuid "4bd1f6c4-548c-4da6-ad2a-61134ca18cab")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -16907,8 +16907,8 @@
 			(uuid "9b77722e-cb88-4637-bafe-25d325dbd15b")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17283,8 +17283,8 @@
 			(uuid "10beddbd-f026-49bf-956d-35c1c44d4c38")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17784,8 +17784,8 @@
 			(uuid "349eb45b-6f68-473c-9361-d37e07755094")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -18918,8 +18918,8 @@
 			(uuid "a407ab67-b9b6-46d3-8c8e-57751e6e5094")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -20556,8 +20556,8 @@
 			(uuid "43ea055a-523b-4040-a6a4-dec1dae879f3")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -21061,8 +21061,8 @@
 			(uuid "c246dda6-4c45-41b6-9db0-fa781611a570")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -21723,8 +21723,8 @@
 			(uuid "a0cfe6af-0f1b-4f21-ba8d-e2dca9b30073")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)

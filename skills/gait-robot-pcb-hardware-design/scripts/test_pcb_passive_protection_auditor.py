@@ -843,6 +843,71 @@ class TestPassiveProtectionAuditor(unittest.TestCase):
         self.assertFalse(r["checks"]["no_undersized_hv_electrolytic_fp"])
         self.assertIn("C_48_BULK1", r["details"]["undersized_hv_caps"][0])
 
+    def test_23_rev48_catches_drv8316cr_bms_fuse_drill_hv_and_sw_pour_defects(self) -> None:
+        bad = (
+            '(kicad_pcb (version 20260206)\n'
+            '\t(footprint "QFN-40"\n\t\t(at 10 10)\n'
+            '\t\t(property "Reference" "U_DRV_L")\n\t\t(property "Value" "DRV8316CR_L")\n'
+            '\t\t(pad "1" smd rect (at -2 0) (size 0.5 0.5) (net "DRV_CS_L"))\n'
+            '\t\t(pad "25" smd rect (at 2 0) (size 0.5 0.5) (net "GND"))\n'
+            '\t\t(pad "26" smd rect (at 2 0.4) (size 0.5 0.5) (net "PWM_L_HA"))\n'
+            '\t)\n'
+            '\t(footprint "TDSON-8-1"\n\t\t(at 20 10)\n'
+            '\t\t(property "Reference" "Q_CHG1")\n\t\t(property "Value" "ISC036N10NM6")\n'
+            '\t\t(pad "1" smd rect (at 0 0) (size 1 1) (net "FET_MID"))\n'
+            '\t\t(pad "4" smd rect (at 0 1) (size 1 1) (net "CHG_G"))\n'
+            '\t\t(pad "5" smd rect (at 0 2) (size 1 1) (net "PACK_FUSED"))\n'
+            '\t)\n'
+            '\t(footprint "TDSON-8-1"\n\t\t(at 25 10)\n'
+            '\t\t(property "Reference" "Q_CHG2")\n\t\t(property "Value" "ISC036N10NM6")\n'
+            '\t\t(pad "1" smd rect (at 0 0) (size 1 1) (net "FET_MID"))\n'
+            '\t\t(pad "4" smd rect (at 0 1) (size 1 1) (net "CHG_G"))\n'
+            '\t\t(pad "5" smd rect (at 0 2) (size 1 1) (net "PACK_FUSED"))\n'
+            '\t)\n'
+            '\t(footprint "TDSON-8-1"\n\t\t(at 30 10)\n'
+            '\t\t(property "Reference" "Q_DSG1")\n\t\t(property "Value" "ISC036N10NM6")\n'
+            '\t\t(pad "1" smd rect (at 0 0) (size 1 1) (net "FET_MID"))\n'
+            '\t\t(pad "4" smd rect (at 0 1) (size 1 1) (net "DSG_G"))\n'
+            '\t\t(pad "5" smd rect (at 0 2) (size 1 1) (net "V48_OUT"))\n'
+            '\t)\n'
+            '\t(footprint "Fuse_Heavy:Fuse_Littelfuse-NANO2-451_453"\n\t\t(at 40 10)\n'
+            '\t\t(property "Reference" "F_48V")\n\t\t(property "Value" "40A_72VDC_0456")\n'
+            '\t\t(pad "1" smd rect (at -2.45 0) (size 1.5 2.0) (net "V48_RAW"))\n'
+            '\t\t(pad "2" smd rect (at 2.45 0) (size 1.5 2.0) (net "V48_BUS"))\n'
+            '\t)\n'
+            '\t(footprint "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"\n\t\t(at 50 10)\n'
+            '\t\t(property "Reference" "J_BRK_DUMP")\n\t\t(property "Value" "BRK_DUMP_2R2_200W")\n'
+            '\t\t(pad "1" thru_hole circle (at 0 0) (size 2.6 2.6) (drill 1.3) (layers "*.Cu" "*.Mask") (net "V48_BUS"))\n'
+            '\t)\n'
+            '\t(footprint "QFN-36"\n\t\t(at 60 10)\n'
+            '\t\t(property "Reference" "U_CHG")\n\t\t(property "Value" "BQ25756RRVR")\n'
+            '\t)\n'
+            '\t(via (at 50 10) (size 0.5) (drill 0.25) (layers "F.Cu" "B.Cu") (net "V48_BUS"))\n'
+            ')\n'
+        )
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "bad_rev48.kicad_pcb"
+            pro = Path(td) / "bad_rev48.kicad_pro"
+            p.write_text(bad, encoding="utf-8")
+            pro.write_text('{"net_settings":{"classes":[{"name":"Power","clearance":0.16}]}}', encoding="utf-8")
+            r = aud.audit_rev48_silicon_dfm_integrity(p, pro)
+        self.assertFalse(r["all_rev48_ok"])
+        for gate in (
+            "drv8316cr_ti_pinout_valid",
+            "bms_fet_body_diode_and_gate_resistors_valid",
+            "fuse_footprint_matches_rating",
+            "zero_drill_collisions_and_dangling",
+            "hv_clearance_and_regen_power_valid",
+            "charger_sw_nodes_have_copper_pours",
+        ):
+            self.assertFalse(r["checks"][gate], f"Expected {gate} to fail: {r}")
+
+    def test_24_rev48_all_10_live_robot_boards_pass(self) -> None:
+        repo_root = Path(__file__).resolve().parents[3]
+        for rel in aud._REV48_ALL_BOARDS:
+            r = aud.audit_rev48_silicon_dfm_integrity(repo_root / rel)
+            self.assertTrue(r["all_rev48_ok"], f"Rev 4.8 failed on {rel}: {r['errors']}")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -71,5 +71,33 @@ class TestApplePcbLayoutHygiene(unittest.TestCase):
         self.assertNotIn("pcbnew", sys.modules)
 
 
+    def test_04_kicad10_multiline_black_soldermask(self) -> None:
+        raw = (
+            '(kicad_pcb (version 20260206)\n'
+            '\t(setup\n'
+            '\t\t(stackup\n'
+            '\t\t\t(layer "F.Mask"\n'
+            '\t\t\t\t(type "Top Solder Mask")\n'
+            '\t\t\t\t(color "Black")\n'
+            '\t\t\t\t(thickness 0.01)\n'
+            '\t\t\t)\n'
+            '\t\t\t(layer "B.Mask"\n'
+            '\t\t\t\t(type "Bottom Solder Mask")\n'
+            '\t\t\t\t(color "Black")\n'
+            '\t\t\t\t(thickness 0.01)\n'
+            '\t\t\t)\n'
+            '\t\t\t(copper_finish "ENIG")\n'
+            '\t\t)\n'
+            '\t)\n'
+            ')\n'
+        )
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "k10.kicad_pcb"
+            p.write_text(raw, encoding="utf-8")
+            rep = hy.audit_apple_hygiene(p, require_fiducials=False, require_ict=False)
+            self.assertTrue(rep["checks"]["matte_black_soldermask"])
+            self.assertTrue(rep["checks"]["enig_surface_finish"])
+
+
 if __name__ == "__main__":
     unittest.main()

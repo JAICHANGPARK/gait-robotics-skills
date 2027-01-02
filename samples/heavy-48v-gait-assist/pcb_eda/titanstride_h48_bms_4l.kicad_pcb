@@ -162,7 +162,8 @@
 		(tags "resistor")
 		(property "Reference" "R_PE_BLEED"
 			(at 0 -1.83 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "8ea55a17-b3c1-4e36-ad3b-b488fe05b43d")
 			(effects
 				(font
@@ -757,8 +758,8 @@
 			(uuid "51b33952-892d-4526-9689-d2bd275745ce")
 			(effects
 				(font
-					(size 0.75 0.75)
-					(thickness 0.12)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1647,7 +1648,7 @@
 		(at 86 44)
 		(descr "Power MOSFET package, TDSON-8-1, 5.15x5.9mm (https://www.infineon.com/cms/en/product/packages/PG-TDSON/PG-TDSON-8-1/)")
 		(tags "tdson ")
-		(property "Reference" "Q_DSG1"
+		(property "Reference" "Q_CHG1"
 			(at 0 -3.5 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1962,7 +1963,7 @@
 			(size 0.85 0.5)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "DSG_G")
+			(net "Q_CHG1_G")
 			(solder_paste_margin -0.05)
 			(uuid "589d3c32-1504-42ee-811e-d440a92f7479")
 		)
@@ -1994,7 +1995,8 @@
 		(tags "resistor")
 		(property "Reference" "R_G_DSG3"
 			(at 0 -1.17 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "707e1144-dd08-4bc0-b52e-1e3f64a155be")
 			(effects
 				(font
@@ -2109,7 +2111,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "BMS_DSG")
+			(net "BMS_CHG")
 			(uuid "e01c83af-9177-4cf8-85db-02eff44564ef")
 		)
 		(pad "2" smd roundrect
@@ -2117,7 +2119,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Q_DSG3_G")
+			(net "CHG3_G")
 			(uuid "674ec028-a003-434b-a61d-10ba792b9ffc")
 		)
 		(embedded_fonts no)
@@ -2145,8 +2147,8 @@
 			(uuid "8a06230d-6bae-4eb6-b78e-55f6c3ba9df3")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4580,8 +4582,8 @@
 			(uuid "0b6e5d6d-47b3-4241-91bc-e530a9d5262a")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -5048,8 +5050,8 @@
 			(uuid "089e1c29-f0ed-45b6-b401-c0ab4365b4e0")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7328,7 +7330,8 @@
 		(tags "resistor")
 		(property "Reference" "R_G_DSG4"
 			(at 0 -1.17 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "cde5940f-e249-4e41-a222-ce8c931f562d")
 			(effects
 				(font
@@ -7443,7 +7446,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "BMS_DSG")
+			(net "BMS_CHG")
 			(uuid "46596555-4d00-451b-806a-0b9eda7f37ce")
 		)
 		(pad "2" smd roundrect
@@ -7451,7 +7454,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Q_DSG4_G")
+			(net "CHG4_G")
 			(uuid "d3e4adda-9b66-4c2b-a218-1258403a1abe")
 		)
 		(embedded_fonts no)
@@ -8205,8 +8208,8 @@
 			(uuid "db536fd5-4c11-4d2d-a831-1a16b8711a55")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8769,13 +8772,14 @@
 			)
 		)
 	)
-	(footprint "Fuse_Heavy:Fuse_Littelfuse_MIDI_498_80A_70VDC"
+	(footprint "Fuse_Littelfuse_MIDI_498_80A_70VDC"
 		(layer "F.Cu")
 		(uuid "417ba889-8087-4a76-8a74-854a12b98816")
 		(at 142 26 -90)
 		(property "Reference" "F_PACK"
 			(at 0 0 270)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "514f2194-189d-44bd-b484-1a818af9bd8e")
 			(effects
 				(font
@@ -9448,7 +9452,7 @@
 		(at 72.5 38.5)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
-		(property "Reference" "R_G_CHG"
+		(property "Reference" "R_G_CHG1"
 			(at 0 -1.17 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9574,7 +9578,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "CHG_G")
+			(net "Q_CHG1_G")
 			(uuid "b13da9dd-cc4e-4d08-88b1-dac1b22f89d5")
 		)
 		(embedded_fonts no)
@@ -10484,9 +10488,10 @@
 		(at 58 86)
 		(descr "Power MOSFET package, TDSON-8-1, 5.15x5.9mm (https://www.infineon.com/cms/en/product/packages/PG-TDSON/PG-TDSON-8-1/)")
 		(tags "tdson ")
-		(property "Reference" "Q_CHG4"
+		(property "Reference" "Q_DSG4"
 			(at 0 -3.5 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "018e6d0b-d8e8-48e5-82e5-5c35f2230b9b")
 			(effects
 				(font
@@ -10798,7 +10803,7 @@
 			(size 0.85 0.5)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Q_CHG4_G")
+			(net "Q_DSG4_G")
 			(solder_paste_margin -0.05)
 			(uuid "3cd0f682-76ad-48bb-a279-bd72104b388c")
 		)
@@ -11321,9 +11326,10 @@
 		(at 70 86)
 		(descr "Power MOSFET package, TDSON-8-1, 5.15x5.9mm (https://www.infineon.com/cms/en/product/packages/PG-TDSON/PG-TDSON-8-1/)")
 		(tags "tdson ")
-		(property "Reference" "Q_DSG3"
+		(property "Reference" "Q_CHG3"
 			(at 0 -3.5 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "e530daef-b273-426c-bfee-29ea29303288")
 			(effects
 				(font
@@ -11635,7 +11641,7 @@
 			(size 0.85 0.5)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Q_DSG3_G")
+			(net "Q_CHG3_G")
 			(solder_paste_margin -0.05)
 			(uuid "8173dbea-22bd-49d6-9c4a-1a19a0c4baf8")
 		)
@@ -11671,8 +11677,8 @@
 			(uuid "aab1d83d-53fc-4c2e-810e-56cadd8334f1")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12069,7 +12075,8 @@
 		(tags "capacitor")
 		(property "Reference" "C_PE_YCAP"
 			(at 0 -1.85 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "96acfaa0-5542-4e81-8be7-e2c79d3e6ecd")
 			(effects
 				(font
@@ -12516,8 +12523,8 @@
 			(uuid "c90dbe51-9019-40fe-bdb5-ce00dac8335b")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -13323,8 +13330,8 @@
 			(uuid "39f3accf-eaea-4759-999b-8315fc57841d")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14721,8 +14728,8 @@
 			(uuid "ae6da2ea-7098-45f7-a18d-17101baddd51")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -16113,7 +16120,7 @@
 			(size 0.9 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "DSG_G")
+			(net "BMS_DSG")
 			(uuid "eed61d3c-e82f-4361-a269-afbdf55bfa91")
 		)
 		(pad "2" smd roundrect
@@ -16291,9 +16298,10 @@
 		(at 82 86)
 		(descr "Power MOSFET package, TDSON-8-1, 5.15x5.9mm (https://www.infineon.com/cms/en/product/packages/PG-TDSON/PG-TDSON-8-1/)")
 		(tags "tdson ")
-		(property "Reference" "Q_DSG4"
+		(property "Reference" "Q_CHG4"
 			(at 0 -3.5 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "6de79d86-6526-4284-bb78-1a9d5ae72b0a")
 			(effects
 				(font
@@ -16605,7 +16613,7 @@
 			(size 0.85 0.5)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Q_DSG4_G")
+			(net "Q_CHG4_G")
 			(solder_paste_margin -0.05)
 			(uuid "e781174a-b2aa-4b17-a58b-868bf6b389da")
 		)
@@ -18110,8 +18118,8 @@
 			(uuid "63d2c468-4b88-4213-af02-658a23f24d6d")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -20424,8 +20432,8 @@
 			(uuid "8c48f8a0-5b6f-4a9d-8487-845f7a6b819a")
 			(effects
 				(font
-					(size 0.75 0.75)
-					(thickness 0.12)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -20686,11 +20694,11 @@
 			)
 		)
 	)
-	(footprint "Fuse_Littelfuse-NANO2-451_453"
+	(footprint "Fuse_Littelfuse-NANO2-0456_0463_10.1x3.12mm"
 		(layer "F.Cu")
 		(uuid "97d2627e-9811-45c5-8674-6e04113ac7a5")
 		(at 27.5 8.5)
-		(descr "Littelfuse NANO2 https://www.littelfuse.com/~/media/electronics/datasheets/fuses/littelfuse_fuse_451_453_datasheet.pdf.pdf")
+		(descr "Littelfuse NANO2 0456/0463 High-Current 10.1x3.12mm SMD fuse, 8.20mm pad span")
 		(tags "Fuse Nano2")
 		(property "Reference" "F_CHG_IN"
 			(at 0 -2.5 0)
@@ -20857,15 +20865,15 @@
 			)
 		)
 		(pad "1" smd rect
-			(at -2.455 0)
-			(size 1.96 3.15)
+			(at -4.100 0)
+			(size 3.15 3.20)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "V58_RAW")
 			(uuid "e5e79a5c-3ba8-4096-94b4-e7b0937aff3f")
 		)
 		(pad "2" smd rect
-			(at 2.455 0)
-			(size 1.96 3.15)
+			(at 4.100 0)
+			(size 3.15 3.20)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "V58_IN")
 			(uuid "6e949249-5dd1-42c4-a545-61fda64e0b0e")
@@ -21037,7 +21045,7 @@
 		(at 77 44)
 		(descr "Power MOSFET package, TDSON-8-1, 5.15x5.9mm (https://www.infineon.com/cms/en/product/packages/PG-TDSON/PG-TDSON-8-1/)")
 		(tags "tdson ")
-		(property "Reference" "Q_CHG2"
+		(property "Reference" "Q_DSG2"
 			(at 0 -3.5 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21352,7 +21360,7 @@
 			(size 0.85 0.5)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "CHG_G")
+			(net "Q_DSG2_G")
 			(solder_paste_margin -0.05)
 			(uuid "12a8cc3c-25bd-40d2-a677-3409335351d0")
 		)
@@ -21388,8 +21396,8 @@
 			(uuid "24c70fb5-b592-4f99-bf30-5276bf9459c7")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -22927,8 +22935,8 @@
 			(uuid "bd35673f-0969-454c-a96d-447f0c6fa020")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23810,8 +23818,8 @@
 			(uuid "800d357d-c840-44e4-9739-a2432299821c")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -24084,8 +24092,8 @@
 			(uuid "3e8ec18c-5acc-4dde-8369-fdcb894958e7")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -24506,8 +24514,8 @@
 			(uuid "50795043-d988-44de-8b08-e4b15b2dc1b0")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -25567,8 +25575,8 @@
 			(uuid "a3a6511c-2e2d-4446-bb91-4d038c553476")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -26137,7 +26145,7 @@
 		(at 68 44)
 		(descr "Power MOSFET package, TDSON-8-1, 5.15x5.9mm (https://www.infineon.com/cms/en/product/packages/PG-TDSON/PG-TDSON-8-1/)")
 		(tags "tdson ")
-		(property "Reference" "Q_CHG1"
+		(property "Reference" "Q_DSG1"
 			(at 0 -3.5 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -26452,7 +26460,7 @@
 			(size 0.85 0.5)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "CHG_G")
+			(net "Q_DSG1_G")
 			(solder_paste_margin -0.05)
 			(uuid "5af46c2f-b769-4fe8-8c26-9a5df14fde97")
 		)
@@ -26484,7 +26492,8 @@
 		(tags "Diode SMB (DO-214AA)")
 		(property "Reference" "D_PE_TVS"
 			(at 0 -3 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "858ff3ae-e810-490c-b8d0-68a3c4bcda95")
 			(effects
 				(font
@@ -26749,7 +26758,7 @@
 		(at 95 44)
 		(descr "Power MOSFET package, TDSON-8-1, 5.15x5.9mm (https://www.infineon.com/cms/en/product/packages/PG-TDSON/PG-TDSON-8-1/)")
 		(tags "tdson ")
-		(property "Reference" "Q_DSG2"
+		(property "Reference" "Q_CHG2"
 			(at 0 -3.5 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -27064,7 +27073,7 @@
 			(size 0.85 0.5)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "DSG_G")
+			(net "Q_CHG2_G")
 			(solder_paste_margin -0.05)
 			(uuid "d0033bcb-e2c0-481e-9ca9-51ff3b9a939d")
 		)
@@ -28405,8 +28414,8 @@
 			(uuid "6261d1b1-520a-4e10-8fbd-b9c3e193180d")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -28781,8 +28790,8 @@
 			(uuid "bf10040a-aff5-494d-ae80-8e7fef171f06")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -29171,7 +29180,8 @@
 		(tags "resistor")
 		(property "Reference" "R_BMS_SHUNT2"
 			(at 0 -2.63 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "ee7c1e5a-ee9f-4f9a-a28f-2b3acdd96f7f")
 			(effects
 				(font
@@ -29316,7 +29326,7 @@
 		(at 90.5 38.5)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
-		(property "Reference" "R_G_DSG"
+		(property "Reference" "R_G_DSG1"
 			(at 0 -1.17 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -29442,7 +29452,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "DSG_G")
+			(net "Q_DSG1_G")
 			(uuid "30a4714d-f994-4bb7-9270-b1fc087dd870")
 		)
 		(embedded_fonts no)
@@ -29614,7 +29624,8 @@
 		(tags "resistor")
 		(property "Reference" "R_G_CHG4"
 			(at 0 -1.17 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "8c7d64d3-bb92-4ef0-96f6-a47f7f90c705")
 			(effects
 				(font
@@ -29729,7 +29740,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "BMS_CHG")
+			(net "BMS_DSG")
 			(uuid "33a85609-8d64-4808-9238-656380f1a548")
 		)
 		(pad "2" smd roundrect
@@ -29737,7 +29748,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Q_CHG4_G")
+			(net "DSG4_G")
 			(uuid "dc7fc968-9afe-4399-9cef-db1435731222")
 		)
 		(embedded_fonts no)
@@ -30106,7 +30117,8 @@
 		(tags "resistor")
 		(property "Reference" "R_G_CHG3"
 			(at 0 -1.17 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "5a0b1106-b2c6-4872-b42f-399c53ddc215")
 			(effects
 				(font
@@ -30221,7 +30233,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "BMS_CHG")
+			(net "BMS_DSG")
 			(uuid "6092cf01-1c01-458c-b4f0-72ceaeac9501")
 		)
 		(pad "2" smd roundrect
@@ -30229,7 +30241,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Q_CHG3_G")
+			(net "DSG3_G")
 			(uuid "52c941e6-ef23-49b6-bd6e-14bc8a07d268")
 		)
 		(embedded_fonts no)
@@ -30849,8 +30861,8 @@
 			(uuid "eabee580-5281-4096-8984-40c51399e8f9")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -31917,7 +31929,7 @@
 			(size 0.9 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "CHG_G")
+			(net "BMS_CHG")
 			(uuid "c3945cfc-fb9f-4b21-b55f-5908c4a43730")
 		)
 		(pad "2" smd roundrect
@@ -32249,8 +32261,8 @@
 			(uuid "b921af5e-3f1f-49a1-9ce7-69f8680b92ea")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -32600,9 +32612,10 @@
 		(at 46 86)
 		(descr "Power MOSFET package, TDSON-8-1, 5.15x5.9mm (https://www.infineon.com/cms/en/product/packages/PG-TDSON/PG-TDSON-8-1/)")
 		(tags "tdson ")
-		(property "Reference" "Q_CHG3"
+		(property "Reference" "Q_DSG3"
 			(at 0 -3.5 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "0ec05d30-c724-47bc-9982-13e039fa1765")
 			(effects
 				(font
@@ -32914,7 +32927,7 @@
 			(size 0.85 0.5)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Q_CHG3_G")
+			(net "Q_DSG3_G")
 			(solder_paste_margin -0.05)
 			(uuid "d1ef4cc2-43f9-4352-af03-7a4bd6710747")
 		)
@@ -33098,8 +33111,8 @@
 			(uuid "65f5bc57-9bb8-4ede-ad7d-9c5632713beb")
 			(effects
 				(font
-					(size 0.75 0.75)
-					(thickness 0.12)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -34112,8 +34125,8 @@
 			(uuid "4feb4dfb-4886-4b6c-ab55-5b36cef00e4b")
 			(effects
 				(font
-					(size 0.75 0.75)
-					(thickness 0.12)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -34808,7 +34821,8 @@
 		(tags "capacitor electrolytic")
 		(property "Reference" "C_IN_BLK2"
 			(at 0 -6.3 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "2faa81f6-a435-4b2f-8ed8-cce7afcdb954")
 			(effects
 				(font
@@ -35544,8 +35558,8 @@
 			(uuid "b9d31c3f-242c-481d-9115-f8265eb0a5da")
 			(effects
 				(font
-					(size 0.75 0.75)
-					(thickness 0.12)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -40010,84 +40024,12 @@
 		(uuid "fa5a2d8f-4736-572c-948d-7809e3404b71")
 	)
 	(via
-		(at 58.7175 45.015)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "00a4014c-cbf9-41c8-8142-69e3ea051b53")
-	)
-	(via
-		(at 48.93 43.0575)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "01864cf4-9021-4317-b57b-d8e14084503a")
-	)
-	(via
-		(at 56.76 45.015)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "02e4f8b7-43fb-4829-a495-b167d339d11c")
-	)
-	(via
-		(at 52.845 43.0575)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "0a040c85-180b-4ccc-8a1e-7f56592b9580")
-	)
-	(via
-		(at 48.93 41.1)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "101ddb25-5687-4b91-8466-e492d1e39091")
-	)
-	(via
-		(at 54.8025 45.015)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "12d55e62-fee2-463b-ac4a-bb81f0c7b0ab")
-	)
-	(via
-		(at 58.7175 41.1)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "16c96464-5a23-41af-8dc2-b5b9f9c93b56")
-	)
-	(via
 		(at 74.3775 41.1)
 		(size 0.7)
 		(drill 0.35)
 		(layers "F.Cu" "B.Cu")
 		(net "FET_MID")
 		(uuid "1714c5d4-0d6c-4388-8a45-00dc5db1581b")
-	)
-	(via
-		(at 62.6325 45.015)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "3e1225a5-bec2-4f6c-8a5f-dcd6736afa8d")
-	)
-	(via
-		(at 60.675 43.0575)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "3fbf0a15-137d-4c9c-a4e4-4748102ceb65")
 	)
 	(via
 		(at 67.135 84.77)
@@ -40098,44 +40040,12 @@
 		(uuid "44dfe115-c51a-5a40-b8ee-551f52e69768")
 	)
 	(via
-		(at 50.8875 45.015)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "4be3597b-a25b-4fb9-8e19-d3b4dc2d546f")
-	)
-	(via
-		(at 60.675 41.1)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "51cd2e05-f453-4754-bfee-29a3c4fd2f7a")
-	)
-	(via
 		(at 92.11 42.785)
 		(size 0.5)
 		(drill 0.25)
 		(layers "F.Cu" "B.Cu")
 		(net "FET_MID")
 		(uuid "53e29c46-3110-589c-94ad-884f0f504d79")
-	)
-	(via
-		(at 56.76 41.1)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "5e8ae7c0-e6bd-469b-b12f-9aabe6006707")
-	)
-	(via
-		(at 62.6325 41.1)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "62e111ee-761b-4657-bca3-33e8be2bf728")
 	)
 	(via
 		(at 79.15 85.985)
@@ -40146,36 +40056,12 @@
 		(uuid "65e236f9-ceb7-5bd5-ad3d-6334c8deb0b1")
 	)
 	(via
-		(at 45.015 41.1)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "66b6fd2e-271e-4782-af15-803c80cd85a1")
-	)
-	(via
-		(at 56.76 43.0575)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "685dabd5-419d-43cb-8ad0-adff8e2860a4")
-	)
-	(via
 		(at 43.105 85.985)
 		(size 0.5)
 		(drill 0.25)
 		(layers "F.Cu" "B.Cu")
 		(net "FET_MID")
 		(uuid "6ae66299-3b5d-5727-ac66-c180891fe653")
-	)
-	(via
-		(at 54.8025 43.0575)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "7daff0f2-f9c5-47c4-95e0-33211e077fce")
 	)
 	(via
 		(at 83.065 44)
@@ -40186,30 +40072,6 @@
 		(uuid "87f9e81a-1399-5cd0-a199-a6c1f8adc3d8")
 	)
 	(via
-		(at 52.845 45.015)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "881153ea-2b6c-4245-b543-5c24a08dcb62")
-	)
-	(via
-		(at 48.93 46.9725)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "8d59c190-191d-4dc9-a736-ec1c83dfce92")
-	)
-	(via
-		(at 58.7175 43.0575)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "916f7a09-4237-4d51-833c-8cc44a4c7204")
-	)
-	(via
 		(at 55.12 84.77)
 		(size 0.5)
 		(drill 0.25)
@@ -40218,76 +40080,12 @@
 		(uuid "95ed2c56-59cb-5c40-a5d8-7e0b3f1897f2")
 	)
 	(via
-		(at 82.2075 41.1)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "9baaae0f-7511-4bc7-9977-5693634c8cc6")
-	)
-	(via
-		(at 54.8025 41.1)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "a13a1574-93a1-4e9f-b8cb-dcc2774c232d")
-	)
-	(via
-		(at 60.675 45.015)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "ad08da66-2ee1-4d81-b65c-64dc12010a70")
-	)
-	(via
-		(at 62.6325 43.0575)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "b325783d-d075-414e-80d7-bff11a0cb59f")
-	)
-	(via
 		(at 74.155 44)
 		(size 0.5)
 		(drill 0.25)
 		(layers "F.Cu" "B.Cu")
 		(net "FET_MID")
 		(uuid "ba2204c5-2b88-5d66-ba63-d5cb6a6f4c41")
-	)
-	(via
-		(at 52.845 41.1)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "bd6a5905-21a8-43aa-926e-055ff2c0941c")
-	)
-	(via
-		(at 50.8875 43.0575)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "dabae818-d81b-4e1e-964e-9a772555e002")
-	)
-	(via
-		(at 50.8875 41.1)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "daf9cc2f-bcdf-4a43-b31c-74e27a575001")
-	)
-	(via
-		(at 48.93 45.015)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "FET_MID")
-		(uuid "e03082c6-3682-4040-ac8c-a097d3cfc780")
 	)
 	(via
 		(at 65.11 42.785)
@@ -40306,38 +40104,6 @@
 		(uuid "d5134d20-a0cf-57fc-a2ae-d1923df2f560")
 	)
 	(segment
-		(start 90.49 45.08)
-		(end 91.03 44.54)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "DSG_G")
-		(uuid "2dd568e3-5a37-5c95-b98b-4e8f63b00a64")
-	)
-	(segment
-		(start 83.065 45.89)
-		(end 84.415 45.89)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "DSG_G")
-		(uuid "3bb4b872-401c-56a1-84e7-52ac8827a65a")
-	)
-	(segment
-		(start 92.11 45.62)
-		(end 90.625 44.135)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "DSG_G")
-		(uuid "abdc7c7c-0ea3-55dc-b620-9592a1739206")
-	)
-	(segment
-		(start 92.11 45.89)
-		(end 92.11 45.62)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "DSG_G")
-		(uuid "ceed1a9d-bafe-5d96-a49e-046a0c6e7c3f")
-	)
-	(segment
 		(start 90.625 44.135)
 		(end 90.625 38.87)
 		(width 0.15)
@@ -40346,60 +40112,12 @@
 		(uuid "d44e2551-ce29-5f0d-ba47-145f3cac45e3")
 	)
 	(segment
-		(start 91.3 38.195)
-		(end 91.03 38.465)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "DSG_G")
-		(uuid "ee06d31e-3d4d-5db5-84ec-a5a9a53f4c63")
-	)
-	(segment
-		(start 93.19 38.195)
-		(end 91.3 38.195)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "DSG_G")
-		(uuid "ee7b6353-1281-5853-9b1b-b03482c8ecdf")
-	)
-	(segment
-		(start 90.625 38.87)
-		(end 91.03 38.465)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "DSG_G")
-		(uuid "f6eb0a0f-8452-5436-b157-4b51b1bcb9f6")
-	)
-	(via
-		(at 84.415 45.89)
-		(size 0.4)
-		(drill 0.2)
-		(layers "F.Cu" "B.Cu")
-		(net "DSG_G")
-		(uuid "5dbacb8e-0b94-5c21-bc73-c557763cb339")
-	)
-	(via
-		(at 90.49 45.08)
-		(size 0.4)
-		(drill 0.2)
-		(layers "F.Cu" "B.Cu")
-		(net "DSG_G")
-		(uuid "a5f7e6e5-97d9-53ef-87d2-6d3ffb251d25")
-	)
-	(segment
 		(start 84.415 45.89)
 		(end 89.68 45.89)
 		(width 0.15)
 		(layer "B.Cu")
 		(net "DSG_G")
 		(uuid "1aba666a-7e0a-5883-8a3f-39dfa81008fa")
-	)
-	(segment
-		(start 89.68 45.89)
-		(end 90.49 45.08)
-		(width 0.15)
-		(layer "B.Cu")
-		(net "DSG_G")
-		(uuid "5dec7dae-5783-5e95-81c8-d5eb47f82f12")
 	)
 	(segment
 		(start 90.22 44.405)
@@ -40522,14 +40240,6 @@
 		(uuid "69146940-a992-5885-9083-c0a7ae965b25")
 	)
 	(segment
-		(start 80.905 92.195)
-		(end 81.445 91.655)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "BMS_DSG")
-		(uuid "7ea6f901-74e1-5682-b4d1-e9085339253d")
-	)
-	(segment
 		(start 71.05 92.195)
 		(end 71.05 90.845)
 		(width 0.15)
@@ -40544,14 +40254,6 @@
 		(layer "F.Cu")
 		(net "BMS_DSG")
 		(uuid "8f725af1-4e89-56e5-b69a-56a89e8fd87e")
-	)
-	(segment
-		(start 69.43 91.655)
-		(end 69.7 91.655)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "BMS_DSG")
-		(uuid "9105099d-a85c-5bc5-8d99-4aa99404b9fe")
 	)
 	(segment
 		(start 70.24 92.195)
@@ -40584,14 +40286,6 @@
 		(layer "F.Cu")
 		(net "BMS_DSG")
 		(uuid "d07676a7-cffb-55c9-966c-fa78b12e4727")
-	)
-	(segment
-		(start 69.7 91.655)
-		(end 70.24 92.195)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "BMS_DSG")
-		(uuid "dad5bb48-256d-524e-8565-738968d384ec")
 	)
 	(segment
 		(start 90.22 38.735)
@@ -40664,14 +40358,6 @@
 		(layer "B.Cu")
 		(net "BMS_DSG")
 		(uuid "a3967ff0-5fbe-5fcb-b15c-11cd78ee2617")
-	)
-	(segment
-		(start 67.135 88.28)
-		(end 67.135 87.875)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "Q_DSG3_G")
-		(uuid "b959105c-9596-5c1a-b3db-02730326fe0d")
 	)
 	(segment
 		(start 70.51 91.655)
@@ -42186,7 +41872,7 @@
 		(uuid "7f5ac417-706b-5efd-b895-5c3fdd64a859")
 	)
 	(segment
-		(start 30.01 8.495)
+		(start 31.600 8.500)
 		(end 32.035 10.52)
 		(width 0.45)
 		(layer "F.Cu")
@@ -45964,7 +45650,7 @@
 	(segment
 		(start 27.31 47.24)
 		(end 28.39 47.24)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "01d09567-0136-5f31-a16c-30864263e41a")
@@ -45972,7 +45658,7 @@
 	(segment
 		(start 13.135 46.7)
 		(end 14.35 47.915)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "05cb88d1-159d-54f9-a187-aac48d2c1bd6")
@@ -45980,7 +45666,7 @@
 	(segment
 		(start 47.425 12.14)
 		(end 47.155 11.87)
-		(width 0.225)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "0ad65b3e-10de-56aa-ad9a-04529801b09a")
@@ -45988,7 +45674,7 @@
 	(segment
 		(start 28.39 47.24)
 		(end 28.66 47.51)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "202a2538-3526-50be-8b14-7ee5814a1fbc")
@@ -45996,7 +45682,7 @@
 	(segment
 		(start 47.155 11.87)
 		(end 46.615 11.33)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "204076cb-adc6-5c3f-a74b-1c4c00551ef6")
@@ -46004,7 +45690,7 @@
 	(segment
 		(start 49.315 16.325)
 		(end 49.315 14.57)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "25913e13-1e46-5741-a991-117d6c3488cd")
@@ -46012,7 +45698,7 @@
 	(segment
 		(start 40.945 15.92)
 		(end 32.575 24.29)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "2afffefb-76a4-5e4c-9fde-d655b876c9fc")
@@ -46020,7 +45706,7 @@
 	(segment
 		(start 31.225 32.66)
 		(end 31.225 34.685)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "330df1e7-935d-5b29-9be2-d04215793602")
@@ -46028,7 +45714,7 @@
 	(segment
 		(start 28.66 37.25)
 		(end 28.66 47.51)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "361889ac-4aff-5b53-b121-1b11e5de5680")
@@ -46036,7 +45722,7 @@
 	(segment
 		(start 44.455 11.465)
 		(end 44.185 11.735)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "39b504a5-33ed-589d-af4b-d057d9cad639")
@@ -46044,7 +45730,7 @@
 	(segment
 		(start 48.91 16.73)
 		(end 49.045 16.595)
-		(width 0.225)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "408cec69-c6b3-53e3-bc1a-f6f287d6fa45")
@@ -46052,7 +45738,7 @@
 	(segment
 		(start 40.945 14.975)
 		(end 40.945 15.92)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "40fc8721-8635-51de-ab6c-2d1c4053b273")
@@ -46060,7 +45746,7 @@
 	(segment
 		(start 43.78 12.14)
 		(end 40.945 14.975)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "4543c5ac-0ae3-5b2d-ad12-716938df8ab8")
@@ -46068,7 +45754,7 @@
 	(segment
 		(start 48.64 13.895)
 		(end 48.64 13.355)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "4c5877c1-138c-5b1c-a9e3-439463d3a61f")
@@ -46076,7 +45762,7 @@
 	(segment
 		(start 13.135 44.135)
 		(end 13.135 45.35)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "56b097f0-ce59-5b14-98ef-72a7524e79bc")
@@ -46084,7 +45770,7 @@
 	(segment
 		(start 14.755 48.725)
 		(end 28.66 48.725)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "60bced11-fd7a-5f0d-96bd-bea45cb8422a")
@@ -46092,7 +45778,7 @@
 	(segment
 		(start 31.225 34.685)
 		(end 28.66 37.25)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "6bd9d5e5-3752-5b66-b556-1d1ee4fdab72")
@@ -46100,7 +45786,7 @@
 	(segment
 		(start 32.575 31.31)
 		(end 31.225 32.66)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "6e1af07c-d274-579f-a960-8ea2e633d4cb")
@@ -46108,7 +45794,7 @@
 	(segment
 		(start 44.59 11.33)
 		(end 44.455 11.465)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "772a6ce5-f5c0-5eaf-92f1-5c307bcbff6c")
@@ -46116,7 +45802,7 @@
 	(segment
 		(start 28.66 56.825)
 		(end 27.985 57.5)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "777f19f5-fac8-5349-8a8e-426400b952b8")
@@ -46124,7 +45810,7 @@
 	(segment
 		(start 26.095 46.025)
 		(end 27.31 47.24)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "8c6295da-7902-5042-ad27-2597a80238c4")
@@ -46132,7 +45818,7 @@
 	(segment
 		(start 44.185 11.735)
 		(end 43.78 12.14)
-		(width 0.225)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "9762818b-bfcc-58dd-a5c6-62931a3fd836")
@@ -46140,7 +45826,7 @@
 	(segment
 		(start 46.615 11.33)
 		(end 44.59 11.33)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "985c06a0-8848-598b-a1e5-aca773562e3b")
@@ -46148,7 +45834,7 @@
 	(segment
 		(start 13.135 46.7)
 		(end 13.135 45.35)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "9c8961d8-695e-5c9c-a872-efa986bd94fb")
@@ -46156,7 +45842,7 @@
 	(segment
 		(start 14.62 48.59)
 		(end 14.755 48.725)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "bc6b0241-34c0-583b-98ad-8931dae0a8b8")
@@ -46164,7 +45850,7 @@
 	(segment
 		(start 14.35 48.32)
 		(end 14.62 48.59)
-		(width 0.225)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "ca1d9725-1de0-5efa-9dea-bd3ef154e75a")
@@ -46172,7 +45858,7 @@
 	(segment
 		(start 49.315 14.57)
 		(end 48.64 13.895)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "cb580921-793d-5aa3-b289-e4a5c1acc0e5")
@@ -46180,7 +45866,7 @@
 	(segment
 		(start 49.045 16.595)
 		(end 49.315 16.325)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "dc605b12-3c6d-527d-b3f0-7305b166c110")
@@ -46188,7 +45874,7 @@
 	(segment
 		(start 48.64 13.355)
 		(end 47.425 12.14)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "df67d5b0-effc-5315-a6b6-75aef1770377")
@@ -46196,7 +45882,7 @@
 	(segment
 		(start 28.66 47.51)
 		(end 28.66 56.825)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "e38e71b0-0330-5ffd-ad3d-6c5ef4fbc655")
@@ -46204,7 +45890,7 @@
 	(segment
 		(start 14.35 47.915)
 		(end 14.35 48.32)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "f61865f6-0ab0-53c2-aab7-fd5dda4e28a8")
@@ -46212,18 +45898,10 @@
 	(segment
 		(start 32.575 24.29)
 		(end 32.575 31.31)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW1")
 		(uuid "fdc5aaa1-f971-59ab-9d42-6882b5a83ab1")
-	)
-	(segment
-		(start 79.15 87.875)
-		(end 79.15 88.28)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "Q_DSG4_G")
-		(uuid "104d68c1-cfe6-57ba-99da-593c16036001")
 	)
 	(segment
 		(start 79.15 88.28)
@@ -46316,7 +45994,7 @@
 	(segment
 		(start 41.08 52.64)
 		(end 41.485 52.235)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "03c726bd-dde9-55c5-9e38-879437de80bd")
@@ -46324,7 +46002,7 @@
 	(segment
 		(start 41.485 52.235)
 		(end 41.755 52.235)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "0aee912d-c4cf-59ab-a269-843044f14d2d")
@@ -46332,7 +46010,7 @@
 	(segment
 		(start 31.765 46.7)
 		(end 31.63 46.7)
-		(width 0.225)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "0e2facff-91b8-5228-8ac0-a084a728a282")
@@ -46340,7 +46018,7 @@
 	(segment
 		(start 52.825 13.085)
 		(end 52.825 14.705)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "0fada396-3346-58b9-9c8c-210f2ccc04ed")
@@ -46348,7 +46026,7 @@
 	(segment
 		(start 45.67 48.455)
 		(end 46.48 48.455)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "1779c2a4-5cf7-507e-b30e-a3afc49dcc4e")
@@ -46356,7 +46034,7 @@
 	(segment
 		(start 39.055 55.07)
 		(end 32.305 48.32)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "1ecb4220-8273-5ae7-bcf4-810bafe77fe2")
@@ -46364,7 +46042,7 @@
 	(segment
 		(start 49.315 23.75)
 		(end 49.315 27.665)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "1f0f4d1c-794c-5c3b-a8df-37ec24c396aa")
@@ -46372,7 +46050,7 @@
 	(segment
 		(start 32.305 47.375)
 		(end 32.305 47.24)
-		(width 0.225)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "2a8506ec-059e-5fa2-81d7-1c08916027a1")
@@ -46380,7 +46058,7 @@
 	(segment
 		(start 48.64 23.345)
 		(end 48.91 23.615)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "30b1a152-7a8b-5f71-a653-d182f9784ad0")
@@ -46388,7 +46066,7 @@
 	(segment
 		(start 46.615 46.025)
 		(end 46.615 46.97)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "41bbce1c-702d-5b07-8c21-702dbbe4eaae")
@@ -46396,7 +46074,7 @@
 	(segment
 		(start 49.855 23.21)
 		(end 49.855 23.075)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "43acee36-6e22-5c50-8845-5d3788c79677")
@@ -46404,7 +46082,7 @@
 	(segment
 		(start 51.205 11.465)
 		(end 52.825 13.085)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "47693fd5-18ce-5631-8043-074ae82c9c4a")
@@ -46412,7 +46090,7 @@
 	(segment
 		(start 49.855 23.075)
 		(end 49.45 23.48)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "4811818d-ee51-54b7-8cc2-bb6457669e35")
@@ -46420,7 +46098,7 @@
 	(segment
 		(start 31.09 46.7)
 		(end 31.09 45.35)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "4d21e959-396a-53ef-a21e-9e2c16c45714")
@@ -46428,7 +46106,7 @@
 	(segment
 		(start 50.26 22.535)
 		(end 50.125 22.67)
-		(width 0.225)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "5904b7a8-1ed0-53bf-bc31-865978a24d83")
@@ -46436,7 +46114,7 @@
 	(segment
 		(start 49.99 23.345)
 		(end 49.855 23.21)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "5cedf2eb-9e95-5fe4-af89-caf4e4916da0")
@@ -46444,7 +46122,7 @@
 	(segment
 		(start 41.755 52.235)
 		(end 41.89 52.235)
-		(width 0.225)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "6549bf90-2297-532e-965a-9602c3aeb464")
@@ -46452,7 +46130,7 @@
 	(segment
 		(start 50.125 22.805)
 		(end 49.855 23.075)
-		(width 0.225)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "6f215385-662e-5f9e-95c3-84299f3feb10")
@@ -46460,7 +46138,7 @@
 	(segment
 		(start 39.055 57.5)
 		(end 39.055 55.07)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "713a70c7-6d21-5aea-b135-fa2b45dad3f2")
@@ -46468,7 +46146,7 @@
 	(segment
 		(start 51.61 15.92)
 		(end 51.61 21.185)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "742c27ca-301b-530b-9a68-aa97c6d75eb2")
@@ -46476,7 +46154,7 @@
 	(segment
 		(start 48.505 23.075)
 		(end 48.505 23.21)
-		(width 0.225)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "763d40a5-6931-5f3f-897b-3c0b22f669d2")
@@ -46484,7 +46162,7 @@
 	(segment
 		(start 46.615 46.97)
 		(end 46.345 47.24)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "7a1a0194-1bcb-58d2-8437-619027043309")
@@ -46492,7 +46170,7 @@
 	(segment
 		(start 48.505 23.21)
 		(end 48.64 23.345)
-		(width 0.225)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "7ed48f17-611e-5bf6-a2e4-bad8c59daf7d")
@@ -46500,7 +46178,7 @@
 	(segment
 		(start 48.91 23.615)
 		(end 49.045 23.75)
-		(width 0.225)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "85be1bd7-e12f-5fb8-a55f-4791a75f0669")
@@ -46508,7 +46186,7 @@
 	(segment
 		(start 50.53 11.465)
 		(end 51.205 11.465)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "8ef05463-eefb-5177-89d3-a79d92cf796e")
@@ -46516,7 +46194,7 @@
 	(segment
 		(start 49.72 23.75)
 		(end 49.99 23.48)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "8f35b590-a444-5593-a453-06eabfc708e9")
@@ -46524,7 +46202,7 @@
 	(segment
 		(start 49.45 23.75)
 		(end 49.72 23.75)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "9229324f-9095-5dcc-816b-e1e14ea60e91")
@@ -46532,7 +46210,7 @@
 	(segment
 		(start 42.835 51.29)
 		(end 45.67 48.455)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "954765dd-02d9-5412-b820-7557de81b2e8")
@@ -46540,7 +46218,7 @@
 	(segment
 		(start 46.615 47.51)
 		(end 46.345 47.24)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "969acb68-f116-5d8b-b756-f0164ec497b2")
@@ -46548,7 +46226,7 @@
 	(segment
 		(start 31.09 44.135)
 		(end 31.09 45.35)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "9a6331da-8697-5592-ae1c-a9ed98caef8b")
@@ -46556,7 +46234,7 @@
 	(segment
 		(start 48.37 22.13)
 		(end 48.37 22.94)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "9b5fb822-2bbf-5599-968d-c3a55c091726")
@@ -46564,7 +46242,7 @@
 	(segment
 		(start 49.315 27.665)
 		(end 46.615 30.365)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "a235fcc3-a547-5e7a-aa67-d850bca42475")
@@ -46572,7 +46250,7 @@
 	(segment
 		(start 49.99 23.48)
 		(end 49.99 23.345)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "a278d2c5-29c8-57c8-a8d5-efa1462d3d33")
@@ -46580,7 +46258,7 @@
 	(segment
 		(start 38.92 54.935)
 		(end 41.08 52.775)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "a3907ef9-6059-5ae4-967b-e5b86e00f041")
@@ -46588,7 +46266,7 @@
 	(segment
 		(start 31.63 46.7)
 		(end 31.09 46.7)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "a716cddb-fc02-5cb9-b383-f065829506b5")
@@ -46596,7 +46274,7 @@
 	(segment
 		(start 32.305 47.24)
 		(end 32.17 47.105)
-		(width 0.225)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "aeb2bb01-7ae6-532f-9692-1afd0801fa32")
@@ -46604,7 +46282,7 @@
 	(segment
 		(start 51.61 21.185)
 		(end 50.26 22.535)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "afea5486-c4f1-5f5c-82ec-5b88ac46f502")
@@ -46612,7 +46290,7 @@
 	(segment
 		(start 44.05 46.025)
 		(end 46.615 46.025)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "b9ea7201-b973-5a00-9703-114025883ef6")
@@ -46620,7 +46298,7 @@
 	(segment
 		(start 42.565 51.56)
 		(end 42.835 51.29)
-		(width 0.225)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "bb157d6f-070e-5457-aa16-0d87d97eec83")
@@ -46628,7 +46306,7 @@
 	(segment
 		(start 49.18 23.75)
 		(end 49.45 23.75)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "bf5cceb0-d22a-5393-89a9-14a7469a66ec")
@@ -46636,7 +46314,7 @@
 	(segment
 		(start 32.305 48.32)
 		(end 32.305 47.375)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "c08dda50-e657-534b-81d7-643c2fca3c1b")
@@ -46644,7 +46322,7 @@
 	(segment
 		(start 48.235 21.995)
 		(end 48.37 22.13)
-		(width 0.225)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "d19f84c0-7c40-5179-933b-05ad5bf601e8")
@@ -46652,7 +46330,7 @@
 	(segment
 		(start 46.615 30.365)
 		(end 46.615 46.025)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "d1ffc92d-acad-5fa0-af4e-f8a9d29317aa")
@@ -46660,7 +46338,7 @@
 	(segment
 		(start 48.37 22.94)
 		(end 48.505 23.075)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "db2776fd-018f-5037-b765-a19f03731502")
@@ -46668,7 +46346,7 @@
 	(segment
 		(start 46.615 48.32)
 		(end 46.615 47.51)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "de2ed55e-7225-51ad-b9dc-177a63f36df2")
@@ -46676,7 +46354,7 @@
 	(segment
 		(start 46.48 48.455)
 		(end 46.615 48.32)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "e7d28e77-2fdf-5ef9-90fe-ff03b402dfdd")
@@ -46684,7 +46362,7 @@
 	(segment
 		(start 42.025 52.1)
 		(end 42.565 51.56)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "e9e4a91c-6e95-543f-be46-29be9b463aef")
@@ -46692,7 +46370,7 @@
 	(segment
 		(start 41.08 52.775)
 		(end 41.08 52.64)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "ee8f57f0-da3f-5d5b-8352-624185543260")
@@ -46700,7 +46378,7 @@
 	(segment
 		(start 41.89 52.235)
 		(end 42.025 52.1)
-		(width 0.225)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "f001de2f-97c2-50f9-9bb5-56186a6d938b")
@@ -46708,7 +46386,7 @@
 	(segment
 		(start 49.045 23.75)
 		(end 49.18 23.75)
-		(width 0.225)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "f0b07ccf-6e16-5138-b40c-54d1545b12f2")
@@ -46716,7 +46394,7 @@
 	(segment
 		(start 31.9 46.835)
 		(end 31.765 46.7)
-		(width 0.225)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "f58bf762-3220-5436-88ba-eeec3f808313")
@@ -46724,7 +46402,7 @@
 	(segment
 		(start 50.125 22.67)
 		(end 50.125 22.805)
-		(width 0.225)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "f679be12-5785-59bc-bd25-df47294159d7")
@@ -46732,7 +46410,7 @@
 	(segment
 		(start 52.825 14.705)
 		(end 51.61 15.92)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "f742762a-2d12-5228-b6f3-3e3fcdc05c4a")
@@ -46740,7 +46418,7 @@
 	(segment
 		(start 32.17 47.105)
 		(end 31.9 46.835)
-		(width 0.45)
+		(width 1.0)
 		(layer "F.Cu")
 		(net "CHG_SW2")
 		(uuid "fe501e87-f334-5c99-97d2-b35f26aa17ce")
@@ -46754,7 +46432,7 @@
 		(uuid "11fa223a-def7-55eb-8191-ee87ad5a167e")
 	)
 	(segment
-		(start 25.015 8.495)
+		(start 23.400 8.500)
 		(end 17.995 8.495)
 		(width 0.45)
 		(layer "F.Cu")
@@ -47050,28 +46728,12 @@
 		(uuid "3cfc4ecc-7b62-5109-bfc3-8b095b7856c4")
 	)
 	(segment
-		(start 46.075 92.195)
-		(end 45.535 91.655)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "BMS_CHG")
-		(uuid "5697e134-9e33-58ac-a75e-c55ebe5ed27f")
-	)
-	(segment
 		(start 57.55 91.655)
 		(end 57.55 90.98)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "BMS_CHG")
 		(uuid "6272a39a-989f-5b02-9471-a612f7e797eb")
-	)
-	(segment
-		(start 47.29 91.655)
-		(end 46.75 92.195)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "BMS_CHG")
-		(uuid "c731a800-aac8-582d-ac67-a57fe37a84bc")
 	)
 	(segment
 		(start 72.535 39.005)
@@ -47088,14 +46750,6 @@
 		(layer "F.Cu")
 		(net "BMS_CHG")
 		(uuid "de04272b-409f-599a-a02f-af757789f22f")
-	)
-	(segment
-		(start 46.75 92.195)
-		(end 46.075 92.195)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "BMS_CHG")
-		(uuid "f0d0dd93-52ad-5b43-b026-6e47fb130d93")
 	)
 	(via
 		(at 72.535 39.005)
@@ -47216,30 +46870,6 @@
 		(layer "F.Cu")
 		(net "CHG_G")
 		(uuid "0996f0e0-e22a-5af0-82c0-875d4aeb54b5")
-	)
-	(segment
-		(start 74.155 45.89)
-		(end 73.075 44.81)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "CHG_G")
-		(uuid "0d8f67f0-9205-525f-9340-42ebc2284d9b")
-	)
-	(segment
-		(start 65.11 45.89)
-		(end 66.055 45.89)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "CHG_G")
-		(uuid "4dd66ebd-b56e-5373-9b76-c76ad0a0381e")
-	)
-	(segment
-		(start 66.055 45.89)
-		(end 66.73 46.565)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "CHG_G")
-		(uuid "84751abb-b3da-58e6-8cbe-6d6205585af6")
 	)
 	(segment
 		(start 73.075 44.81)
@@ -48080,14 +47710,6 @@
 		(layer "F.Cu")
 		(net "Q_CHG4_G")
 		(uuid "50d2ac70-7e77-5e0a-96cf-d80b3db5ee71")
-	)
-	(segment
-		(start 58.495 91.25)
-		(end 58.495 91.655)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "Q_CHG4_G")
-		(uuid "85d77555-77e9-5ce2-a82b-368e0eb73791")
 	)
 	(segment
 		(start 69.025 56.015)
@@ -52552,14 +52174,6 @@
 		(layer "F.Cu")
 		(net "CG2")
 		(uuid "3b1d82ed-0a0d-5ee0-9f37-ce82c058c8be")
-	)
-	(segment
-		(start 43.105 88.28)
-		(end 43.105 87.875)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "Q_CHG3_G")
-		(uuid "553bad25-33ba-52d6-a21a-aec6d46a79d0")
 	)
 	(segment
 		(start 46.48 91.655)
@@ -64607,6 +64221,116 @@
 			)
 		)
 	)
+	(footprint "R_0402_1005Metric"
+		(layer "F.Cu")
+		(uuid "9f52c000-8a25-4a98-8fcd-04e79a6fff0")
+		(at 75.700 38.500)
+		(property "Reference" "R_G_CHG2"
+			(at 0 -1.4 0.0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f52c000-22f5-4aba-8a97-873f53d3638")
+			(effects (font (size 0.85 0.85) (thickness 0.15)))
+		)
+		(property "Value" "10R"
+			(at 0 1.4 0.0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f52c000-f435-475b-8f36-6f3040563c5")
+			(effects (font (size 0.85 0.85) (thickness 0.15)))
+		)
+		(pad "1" smd roundrect
+			(at -0.5100 0)
+			(size 0.540 0.640)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "BMS_CHG")
+			(uuid "9f52c000-8725-4d7a-815c-c93731282d2")
+		)
+		(pad "2" smd roundrect
+			(at 0.5100 0)
+			(size 0.540 0.640)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "Q_CHG2_G")
+			(uuid "9f52c000-7ec5-4699-818e-56babcd115a")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "R_0402_1005Metric"
+		(layer "F.Cu")
+		(uuid "9f52c000-7e15-462a-8184-811a1e660be")
+		(at 93.700 38.500)
+		(property "Reference" "R_G_DSG2"
+			(at 0 -1.4 0.0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f52c000-4365-4cdb-8f0b-7533e18599b")
+			(effects (font (size 0.85 0.85) (thickness 0.15)))
+		)
+		(property "Value" "10R"
+			(at 0 1.4 0.0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f52c000-f4f5-4329-8a1c-e0ed28f7680")
+			(effects (font (size 0.85 0.85) (thickness 0.15)))
+		)
+		(pad "1" smd roundrect
+			(at -0.5100 0)
+			(size 0.540 0.640)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "BMS_DSG")
+			(uuid "9f52c000-6285-4169-85fb-81df8d6c583")
+		)
+		(pad "2" smd roundrect
+			(at 0.5100 0)
+			(size 0.540 0.640)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "Q_DSG2_G")
+			(uuid "9f52c000-70a5-4f6a-8592-87757ce6c60")
+		)
+		(embedded_fonts no)
+	)
+	(zone
+		(net "CHG_SW1")
+		(net_name "CHG_SW1")
+		(layer "B.Cu")
+		(uuid "9f52c000-6f25-425b-82ab-7292a90b3dc")
+		(hatch edge 0.5)
+		(priority 2)
+		(connect_pads yes (clearance 0.25))
+		(min_thickness 0.25)
+		(filled_areas_thickness no)
+		(fill yes (thermal_gap 0.35) (thermal_bridge_width 0.45))
+		(polygon
+			(pts (xy 12.000 40.000) (xy 31.000 40.000) (xy 31.000 60.000) (xy 12.000 60.000))
+		)
+		(filled_polygon
+			(layer "B.Cu")
+			(pts (xy 12.000 40.000) (xy 31.000 40.000) (xy 31.000 60.000) (xy 12.000 60.000))
+		)
+	)
+	(zone
+		(net "CHG_SW2")
+		(net_name "CHG_SW2")
+		(layer "B.Cu")
+		(uuid "9f52c000-1815-45f9-8dc5-1ac84557a00")
+		(hatch edge 0.5)
+		(priority 2)
+		(connect_pads yes (clearance 0.25))
+		(min_thickness 0.25)
+		(filled_areas_thickness no)
+		(fill yes (thermal_gap 0.35) (thermal_bridge_width 0.45))
+		(polygon
+			(pts (xy 30.500 40.000) (xy 48.000 40.000) (xy 48.000 60.000) (xy 30.500 60.000))
+		)
+		(filled_polygon
+			(layer "B.Cu")
+			(pts (xy 30.500 40.000) (xy 48.000 40.000) (xy 48.000 60.000) (xy 30.500 60.000))
+		)
+	)
 	(gr_line
 		(start 2.000 8.050)
 		(end 2.000 36.000)
@@ -64869,7 +64593,7 @@
 	)
 	(gr_line
 		(start 64.150 54.000)
-		(end 77.394 54.000)
+		(end 65.394 54.000)
 		(stroke
 			(width 0.16)
 			(type solid)
@@ -64878,8 +64602,8 @@
 		(uuid "9f51c000-aaa5-41a9-8c80-59065a20abc")
 	)
 	(gr_line
-		(start 90.606 54.000)
-		(end 94.000 54.000)
+		(start 78.606 54.000)
+		(end 80.552 54.000)
 		(stroke
 			(width 0.16)
 			(type solid)
@@ -65099,13 +64823,23 @@
 	)
 	(gr_line
 		(start 73.630 38.000)
-		(end 75.552 38.000)
+		(end 74.570 38.000)
 		(stroke
 			(width 0.22)
 			(type solid)
 		)
 		(layer "F.SilkS")
 		(uuid "9f51c000-09f5-459b-837d-6f605119928")
+	)
+	(gr_line
+		(start 76.830 38.000)
+		(end 89.370 38.000)
+		(stroke
+			(width 0.22)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9f51c000-b515-46fa-8d98-99b176ca727")
 	)
 	(gr_line
 		(start 91.630 38.000)
@@ -65115,17 +64849,17 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-b515-46fa-8d98-99b176ca727")
+		(uuid "9f51c000-3525-4bb9-884e-119e1b5e57e")
 	)
 	(gr_line
-		(start 93.950 38.000)
+		(start 94.830 38.000)
 		(end 95.650 38.000)
 		(stroke
 			(width 0.22)
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-3525-4bb9-884e-119e1b5e57e")
+		(uuid "9f51c000-da35-4468-84dc-56d90627f6a")
 	)
 	(gr_line
 		(start 97.250 38.000)
@@ -65135,7 +64869,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-da35-4468-84dc-56d90627f6a")
+		(uuid "9f51c000-5ac5-439a-83c1-091c90eb3d3")
 	)
 	(gr_line
 		(start 106.700 38.000)
@@ -65145,7 +64879,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-5ac5-439a-83c1-091c90eb3d3")
+		(uuid "9f51c000-9cc5-441b-8fb9-27f35f6ac7c")
 	)
 	(gr_line
 		(start 57.000 54.000)
@@ -65155,27 +64889,27 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-9cc5-441b-8fb9-27f35f6ac7c")
-	)
-	(gr_line
-		(start 64.150 54.000)
-		(end 77.394 54.000)
-		(stroke
-			(width 0.22)
-			(type solid)
-		)
-		(layer "F.SilkS")
 		(uuid "9f51c000-8c05-4a5a-890c-d8e7dbba266")
 	)
 	(gr_line
-		(start 90.606 54.000)
-		(end 94.000 54.000)
+		(start 64.150 54.000)
+		(end 65.394 54.000)
 		(stroke
 			(width 0.22)
 			(type solid)
 		)
 		(layer "F.SilkS")
 		(uuid "9f51c000-90f5-4b4b-8a66-a28ac2a99c1")
+	)
+	(gr_line
+		(start 78.606 54.000)
+		(end 80.552 54.000)
+		(stroke
+			(width 0.22)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9f51c000-8805-4258-8c4a-28640566bdd")
 	)
 	(gr_line
 		(start 97.200 54.000)
@@ -65185,7 +64919,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-8805-4258-8c4a-28640566bdd")
+		(uuid "9f51c000-a715-43b8-8a03-8e7cbea4136")
 	)
 	(gr_line
 		(start 104.000 54.000)
@@ -65195,7 +64929,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-a715-43b8-8a03-8e7cbea4136")
+		(uuid "9f51c000-c9b5-49f8-8b0a-38dcc573531")
 	)
 	(gr_line
 		(start 100.000 76.000)
@@ -65205,7 +64939,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-c9b5-49f8-8b0a-38dcc573531")
+		(uuid "9f51c000-7e15-4199-8f0d-961d89ff72a")
 	)
 	(gr_line
 		(start 118.000 8.050)
@@ -65215,7 +64949,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-7e15-4199-8f0d-961d89ff72a")
+		(uuid "9f51c000-41c5-48ba-8d59-7fc86124e2d")
 	)
 	(gr_line
 		(start 118.000 8.050)
@@ -65225,7 +64959,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-41c5-48ba-8d59-7fc86124e2d")
+		(uuid "9f51c000-b3f5-45d8-854c-a1c1633f22a")
 	)
 	(gr_line
 		(start 123.050 2.000)
@@ -65235,7 +64969,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-b3f5-45d8-854c-a1c1633f22a")
+		(uuid "9f51c000-8b05-4c88-82ba-56926c693e2")
 	)
 	(gr_line
 		(start 153.632 2.000)
@@ -65245,7 +64979,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-8b05-4c88-82ba-56926c693e2")
+		(uuid "9f51c000-b275-42db-8026-1e860cba830")
 	)
 	(gr_line
 		(start 118.000 38.000)
@@ -65255,7 +64989,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-b275-42db-8026-1e860cba830")
+		(uuid "9f51c000-57b5-474b-8d27-c7286bde0cd")
 	)
 	(gr_line
 		(start 118.000 48.000)
@@ -65265,7 +64999,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-57b5-474b-8d27-c7286bde0cd")
+		(uuid "9f51c000-8355-416b-872c-20bde3504a7")
 	)
 	(gr_line
 		(start 118.000 61.950)
@@ -65275,7 +65009,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-8355-416b-872c-20bde3504a7")
+		(uuid "9f51c000-2505-47c8-8712-be3090a8387")
 	)
 	(gr_line
 		(start 118.000 66.000)
@@ -65285,7 +65019,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-2505-47c8-8712-be3090a8387")
+		(uuid "9f51c000-c5f5-4c4a-8c28-a52572df8c9")
 	)
 	(gr_line
 		(start 118.000 75.050)
@@ -65295,7 +65029,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-c5f5-4c4a-8c28-a52572df8c9")
+		(uuid "9f51c000-2c05-4fc9-85c0-72f222aec41")
 	)
 	(gr_line
 		(start 118.000 48.000)
@@ -65305,7 +65039,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-2c05-4fc9-85c0-72f222aec41")
+		(uuid "9f51c000-c215-4e0a-848b-d37a3d5dd25")
 	)
 	(gr_line
 		(start 152.948 48.000)
@@ -65315,7 +65049,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-c215-4e0a-848b-d37a3d5dd25")
+		(uuid "9f51c000-8d95-4859-8c4c-61fd9fcbda7")
 	)
 	(gr_line
 		(start 118.000 54.000)
@@ -65325,7 +65059,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-8d95-4859-8c4c-61fd9fcbda7")
+		(uuid "9f51c000-bde5-4d38-8efc-15ad9891a60")
 	)
 	(gr_line
 		(start 118.000 61.950)
@@ -65335,7 +65069,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-bde5-4d38-8efc-15ad9891a60")
+		(uuid "9f51c000-67d5-49eb-8a24-ed9e63b8a87")
 	)
 	(gr_line
 		(start 118.000 66.000)
@@ -65345,7 +65079,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-67d5-49eb-8a24-ed9e63b8a87")
+		(uuid "9f51c000-af85-477a-8262-ef6faddd785")
 	)
 	(gr_line
 		(start 118.000 75.050)
@@ -65355,7 +65089,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-af85-477a-8262-ef6faddd785")
+		(uuid "9f51c000-d975-456a-8ccd-cb4258201a8")
 	)
 	(gr_line
 		(start 118.000 98.000)
@@ -65365,7 +65099,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-d975-456a-8ccd-cb4258201a8")
+		(uuid "9f51c000-8d35-4e89-83c9-8aa7ceab94e")
 	)
 	(gr_line
 		(start 174.000 2.000)
@@ -65375,7 +65109,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-8d35-4e89-83c9-8aa7ceab94e")
+		(uuid "9f51c000-7065-4099-81c1-ac00f0e0fe7")
 	)
 	(gr_line
 		(start 174.000 29.500)
@@ -65385,7 +65119,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-7065-4099-81c1-ac00f0e0fe7")
+		(uuid "9f51c000-5245-41fb-8a72-cc4da42f14b")
 	)
 	(gr_line
 		(start 174.000 48.000)
@@ -65395,7 +65129,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "9f51c000-5245-41fb-8a72-cc4da42f14b")
+		(uuid "9f51c000-5295-4b89-8a83-58cf3eaa8fa")
 	)
 	(gr_text "58V CHG IN / FUSE"
 		(at 29.500 2.000)
@@ -65442,7 +65176,7 @@
 		)
 	)
 	(gr_text "CHG / DSG FET ARRAY"
-		(at 82.500 38.000)
+		(at 87.500 54.000)
 		(layer "F.SilkS")
 		(uuid "9f51c000-b3b5-4688-8e24-cabc156325f")
 		(effects
@@ -65464,7 +65198,7 @@
 		)
 	)
 	(gr_text "STM32G431 / CAN-FD"
-		(at 84.000 54.000)
+		(at 72.000 54.000)
 		(layer "F.SilkS")
 		(uuid "9f51c000-bdf5-4af9-805e-7bf0d7986ac")
 		(effects
@@ -65495,6 +65229,150 @@
 				(thickness 0.16)
 			)
 		)
+	)
+	(via
+		(at 43.000 75.000)
+		(size 0.70)
+		(drill 0.35)
+		(layers "F.Cu" "B.Cu")
+		(net "FET_MID")
+		(uuid "9f52c000-f300-4000-8000-000000000000")
+	)
+	(via
+		(at 45.000 75.000)
+		(size 0.70)
+		(drill 0.35)
+		(layers "F.Cu" "B.Cu")
+		(net "FET_MID")
+		(uuid "9f52c000-f300-4000-8000-000000000001")
+	)
+	(via
+		(at 47.000 75.000)
+		(size 0.70)
+		(drill 0.35)
+		(layers "F.Cu" "B.Cu")
+		(net "FET_MID")
+		(uuid "9f52c000-f300-4000-8000-000000000002")
+	)
+	(via
+		(at 49.000 75.000)
+		(size 0.70)
+		(drill 0.35)
+		(layers "F.Cu" "B.Cu")
+		(net "FET_MID")
+		(uuid "9f52c000-f300-4000-8000-000000000003")
+	)
+	(via
+		(at 51.000 75.000)
+		(size 0.70)
+		(drill 0.35)
+		(layers "F.Cu" "B.Cu")
+		(net "FET_MID")
+		(uuid "9f52c000-f300-4000-8000-000000000004")
+	)
+	(via
+		(at 53.000 75.000)
+		(size 0.70)
+		(drill 0.35)
+		(layers "F.Cu" "B.Cu")
+		(net "FET_MID")
+		(uuid "9f52c000-f300-4000-8000-000000000005")
+	)
+	(via
+		(at 55.000 75.000)
+		(size 0.70)
+		(drill 0.35)
+		(layers "F.Cu" "B.Cu")
+		(net "FET_MID")
+		(uuid "9f52c000-f300-4000-8000-000000000006")
+	)
+	(via
+		(at 57.000 75.000)
+		(size 0.70)
+		(drill 0.35)
+		(layers "F.Cu" "B.Cu")
+		(net "FET_MID")
+		(uuid "9f52c000-f300-4000-8000-000000000007")
+	)
+	(via
+		(at 59.000 75.000)
+		(size 0.70)
+		(drill 0.35)
+		(layers "F.Cu" "B.Cu")
+		(net "FET_MID")
+		(uuid "9f52c000-f300-4000-8000-000000000008")
+	)
+	(via
+		(at 61.000 75.000)
+		(size 0.70)
+		(drill 0.35)
+		(layers "F.Cu" "B.Cu")
+		(net "FET_MID")
+		(uuid "9f52c000-f300-4000-8000-000000000009")
+	)
+	(via
+		(at 63.000 75.000)
+		(size 0.70)
+		(drill 0.35)
+		(layers "F.Cu" "B.Cu")
+		(net "FET_MID")
+		(uuid "9f52c000-f300-4000-8000-000000000010")
+	)
+	(via
+		(at 67.000 75.000)
+		(size 0.70)
+		(drill 0.35)
+		(layers "F.Cu" "B.Cu")
+		(net "FET_MID")
+		(uuid "9f52c000-f300-4000-8000-000000000011")
+	)
+	(via
+		(at 69.000 75.000)
+		(size 0.70)
+		(drill 0.35)
+		(layers "F.Cu" "B.Cu")
+		(net "FET_MID")
+		(uuid "9f52c000-f300-4000-8000-000000000012")
+	)
+	(via
+		(at 71.000 75.000)
+		(size 0.70)
+		(drill 0.35)
+		(layers "F.Cu" "B.Cu")
+		(net "FET_MID")
+		(uuid "9f52c000-f300-4000-8000-000000000013")
+	)
+	(via
+		(at 73.000 75.000)
+		(size 0.70)
+		(drill 0.35)
+		(layers "F.Cu" "B.Cu")
+		(net "FET_MID")
+		(uuid "9f52c000-f300-4000-8000-000000000014")
+	)
+	(via
+		(at 75.000 75.000)
+		(size 0.70)
+		(drill 0.35)
+		(layers "F.Cu" "B.Cu")
+		(net "FET_MID")
+		(uuid "9f52c000-f300-4000-8000-000000000015")
+	)
+	(via
+		(at 43.000 77.000)
+		(size 0.70)
+		(drill 0.35)
+		(layers "F.Cu" "B.Cu")
+		(net "FET_MID")
+		(uuid "9f52c000-f300-4000-8000-000000000016")
+	)
+	(via
+		(at 45.000 77.000)
+		(size 0.70)
+		(drill 0.35)
+		(layers "F.Cu" "B.Cu")
+		(net "FET_MID")
+		(uuid "9f52c000-f300-4000-8000-000000000017")
 	)
 	(embedded_fonts no)
 )

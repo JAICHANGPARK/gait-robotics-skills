@@ -1,0 +1,137 @@
+{
+  "auditor_version": "rev_4.8",
+  "boards_checked": 10,
+  "all_rev48_ok": true,
+  "boards": [
+    {
+      "board": "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_hub_8l.kicad_pcb",
+      "all_rev48_ok": true,
+      "checks": {
+        "drv8316cr_ti_pinout_valid": true,
+        "bms_fet_body_diode_and_gate_resistors_valid": true,
+        "fuse_footprint_matches_rating": true,
+        "zero_drill_collisions_and_dangling": true,
+        "hv_clearance_and_regen_power_valid": true,
+        "charger_sw_nodes_have_copper_pours": true
+      },
+      "errors": {}
+    },
+    {
+      "board": "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_joint_6l.kicad_pcb",
+      "all_rev48_ok": true,
+      "checks": {
+        "drv8316cr_ti_pinout_valid": true,
+        "bms_fet_body_diode_and_gate_resistors_valid": true,
+        "fuse_footprint_matches_rating": true,
+        "zero_drill_collisions_and_dangling": true,
+        "hv_clearance_and_regen_power_valid": true,
+        "charger_sw_nodes_have_copper_pours": true
+      },
+      "errors": {}
+    },
+    {
+      "board": "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_bms_4l.kicad_pcb",
+      "all_rev48_ok": true,
+      "checks": {
+        "drv8316cr_ti_pinout_valid": true,
+        "bms_fet_body_diode_and_gate_resistors_valid": true,
+        "fuse_footprint_matches_rating": true,
+        "zero_drill_collisions_and_dangling": true,
+        "hv_clearance_and_regen_power_valid": true,
+        "charger_sw_nodes_have_copper_pours": true
+      },
+      "errors": {}
+    },
+    {
+      "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l.kicad_pcb",
+      "all_rev48_ok": true,
+      "checks": {
+        "drv8316cr_ti_pinout_valid": true,
+        "bms_fet_body_diode_and_gate_resistors_valid": true,
+        "fuse_footprint_matches_rating": true,
+        "zero_drill_collisions_and_dangling": true,
+        "hv_clearance_and_regen_power_valid": true,
+        "charger_sw_nodes_have_copper_pours": true
+      },
+      "errors": {}
+    },
+    {
+      "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_joint_ring_6l.kicad_pcb",
+      "all_rev48_ok": true,
+      "checks": {
+        "drv8316cr_ti_pinout_valid": true,
+        "bms_fet_body_diode_and_gate_resistors_valid": true,
+        "fuse_footprint_matches_rating": true,
+        "zero_drill_collisions_and_dangling": true,
+        "hv_clearance_and_regen_power_valid": true,
+        "charger_sw_nodes_have_copper_pours": true
+      },
+      "errors": {}
+    },
+    {
+      "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_bms_charger_4l.kicad_pcb",
+      "all_rev48_ok": true,
+      "checks": {
+        "drv8316cr_ti_pinout_valid": true,
+        "bms_fet_body_diode_and_gate_resistors_valid": true,
+        "fuse_footprint_matches_rating": true,
+        "zero_drill_collisions_and_dangling": true,
+        "hv_clearance_and_regen_power_valid": true,
+        "charger_sw_nodes_have_copper_pours": true
+      },
+      "errors": {}
+    },
+    {
+      "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_foot_grf_4l.kicad_pcb",
+      "all_rev48_ok": true,
+      "checks": {
+        "drv8316cr_ti_pinout_valid": true,
+        "bms_fet_body_diode_and_gate_resistors_valid": true,
+        "fuse_footprint_matches_rating": true,
+        "zero_drill_collisions_and_dangling": true,
+        "hv_clearance_and_regen_power_valid": true,
+        "charger_sw_nodes_have_copper_pours": true
+      },
+      "errors": {}
+    },
+    {
+      "board": "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_crutch_ui_2l.kicad_pcb",
+      "all_rev48_ok": true,
+      "checks": {
+        "drv8316cr_ti_pinout_valid": true,
+        "bms_fet_body_diode_and_gate_resistors_valid": true,
+        "fuse_footprint_matches_rating": true,
+        "zero_drill_collisions_and_dangling": true,
+        "hv_clearance_and_regen_power_valid": true,
+        "charger_sw_nodes_have_copper_pours": true
+      },
+      "errors": {}
+    },
+    {
+      "board": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_4l_mainboard.kicad_pcb",
+      "all_rev48_ok": true,
+      "checks": {
+        "drv8316cr_ti_pinout_valid": true,
+        "bms_fet_body_diode_and_gate_resistors_valid": true,
+        "fuse_footprint_matches_rating": true,
+        "zero_drill_collisions_and_dangling": true,
+        "hv_clearance_and_regen_power_valid": true,
+        "charger_sw_nodes_have_copper_pours": true
+      },
+      "errors": {}
+    },
+    {
+      "board": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_bms_6s_4l.kicad_pcb",
+      "all_rev48_ok": true,
+      "checks": {
+        "drv8316cr_ti_pinout_valid": true,
+        "bms_fet_body_diode_and_gate_resistors_valid": true,
+        "fuse_footprint_matches_rating": true,
+        "zero_drill_collisions_and_dangling": true,
+        "hv_clearance_and_regen_power_valid": true,
+        "charger_sw_nodes_have_copper_pours": true
+      },
+      "errors": {}
+    }
+  ]
+}

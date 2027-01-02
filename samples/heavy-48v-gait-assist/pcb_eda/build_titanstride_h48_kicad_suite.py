@@ -434,7 +434,7 @@ def build_heavy_joint_6l() -> Dict:
     # Put 6 parallel MOSFETs + 6 gate resistors + 2 bulk caps + 2nd 40A fuse on EMPTY B.Cu directly under siblings!
     _place_fp_back(b, nm, "Capacitor_SMD.pretty", "CP_Elec_10x10.5", "C_48_BULK3", "100uF_100V", 18.0, 44.0, pad_nets={"1": "V48_BUS", "2": "GND"})
     _place_fp_back(b, nm, "Capacitor_SMD.pretty", "CP_Elec_10x10.5", "C_48_BULK4", "100uF_100V", 20.0, 76.0, pad_nets={"1": "V48_BUS", "2": "GND"})
-    _place_fp_back(b, nm, "Fuse.pretty", "Fuse_Littelfuse-NANO2-451_453", "F_48V_2", "40A_72VDC_0456", 24.0, 60.0, rot_deg=90.0, pad_nets={"1": "V48_RAW", "2": "V48_BUS"})
+    _place_fp_back(b, nm, "Fuse.pretty", "Fuse_Littelfuse-NANO2-0456_0463_10.1x3.12mm", "F_48V_2", "40A_72VDC_0456", 24.0, 60.0, rot_deg=90.0, pad_nets={"1": "V48_RAW", "2": "V48_BUS"})
 
     par_specs = [
         ("Q_HA2", "R_GHA2", "PH_A", "V48_BUS", "G_HA2", "GHA_D", 40.8, 84.7),
@@ -533,10 +533,10 @@ def build_heavy_bms_4l() -> Dict:
 
     # Double BMS FETs: 4P CHG (Q_CHG1..4) + 4P DSG (Q_DSG1..4) in open bottom bay y=84
     for qref, qx, qy, dnet, gnet_src in [
-        ("Q_CHG3", 46.0, 86.0, "PACK_FUSED", "BMS_CHG"),
-        ("Q_CHG4", 58.0, 86.0, "PACK_FUSED", "BMS_CHG"),
-        ("Q_DSG3", 70.0, 86.0, "V48_OUT",    "BMS_DSG"),
-        ("Q_DSG4", 82.0, 86.0, "V48_OUT",    "BMS_DSG"),
+        ("Q_DSG3", 46.0, 86.0, "PACK_FUSED", "BMS_DSG"),
+        ("Q_DSG4", 58.0, 86.0, "PACK_FUSED", "BMS_DSG"),
+        ("Q_CHG3", 70.0, 86.0, "V48_OUT",    "BMS_CHG"),
+        ("Q_CHG4", 82.0, 86.0, "V48_OUT",    "BMS_CHG"),
     ]:
         g_loc = f"{qref}_G"
         kb.place_fp(

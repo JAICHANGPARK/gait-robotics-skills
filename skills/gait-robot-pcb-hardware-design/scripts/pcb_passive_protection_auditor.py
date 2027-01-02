@@ -1556,9 +1556,288 @@ def audit_exo_interboard_power_parity(eda_dir: Path) -> Dict[str, Any]:
     }
 
 
+def _rev48_iter_top_blocks(text: str, tag: str) -> List[str]:
+    pat = re.compile(rf"^\t\({tag}(?:\s|$)", re.M)
+    n = len(text)
+    pos = 0
+    out: List[str] = []
+    while True:
+        m = pat.search(text, pos)
+        if not m:
+            break
+        start = m.start() + 1
+        depth = 0
+        in_str = False
+        i = start
+        while i < n:
+            c = text[i]
+            if c == '"' and (i == 0 or text[i - 1] != "\\"):
+                in_str = not in_str
+            elif not in_str:
+                if c == "(":
+                    depth += 1
+                elif c == ")":
+                    depth -= 1
+                    if depth == 0:
+                        out.append(text[start : i + 1])
+                        pos = i + 1
+                        break
+            i += 1
+        else:
+            break
+    return out
+
+
+def _rev48_point_in_poly(x: float, y: float, poly: List[Tuple[float, float]]) -> bool:
+    inside = False
+    n = len(poly)
+    j = n - 1
+    for i in range(n):
+        xi, yi = poly[i]
+        xj, yj = poly[j]
+        if ((yi > y) != (yj > y)) and (x < (xj - xi) * (y - yi) / ((yj - yi) or 1e-12) + xi):
+            inside = not inside
+        j = i
+    return inside
+
+
+def _rev48_pt_to_seg_dist(px: float, py: float, x1: float, y1: float, x2: float, y2: float) -> float:
+    dx, dy = x2 - x1, y2 - y1
+    l2 = dx * dx + dy * dy
+    if l2 < 1e-12:
+        return math.hypot(px - x1, py - y1)
+    t = max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / l2))
+    return math.hypot(px - (x1 + t * dx), py - (y1 + t * dy))
+
+
+def audit_rev48_silicon_dfm_integrity(pcb_path: Path, pro_path: Optional[Path] = None) -> Dict[str, Any]:
+    """Rev 4.8 permanent regression gates blocking P0/P1/P2 silicon, BMS, fuse, drill & pour defects."""
+    txt = pcb_path.read_text(encoding="utf-8", errors="replace")
+    if pro_path is None:
+        cand = pcb_path.with_suffix(".kicad_pro")
+        pro_path = cand if cand.exists() else None
+
+    fp_blocks = _rev48_iter_top_blocks(txt, "footprint")
+    parts: Dict[str, Dict[str, Any]] = {}
+    drills: List[Tuple[float, float, float, str]] = []
+    pad_rects_by_net: Dict[str, List[Tuple[float, float, float, float, List[str]]]] = {}
+
+    for blk in fp_blocks:
+        mfp = re.match(r'\(footprint\s+"([^"]+)"', blk)
+        fp_name = mfp.group(1) if mfp else ""
+        mref = re.search(r'\(property\s+"Reference"\s+"([^"]*)"', blk)
+        mval = re.search(r'\(property\s+"Value"\s+"([^"]*)"', blk)
+        mat = re.search(r"\n\t\t\(at\s+([-\d.]+)\s+([-\d.]+)(?:\s+([-\d.]+))?\)", blk)
+        ref = mref.group(1) if mref else ""
+        val = mval.group(1) if mval else ""
+        fx, fy = (float(mat.group(1)), float(mat.group(2))) if mat else (0.0, 0.0)
+        frot = float(mat.group(3)) if (mat and mat.group(3)) else 0.0
+        pads: Dict[str, str] = {}
+        pad_pts: List[Tuple[float, float]] = []
+        for pblk in blk.split("\n\t\t(pad ")[1:]:
+            mp = re.match(r'"([^"]*)"', pblk)
+            if not mp:
+                continue
+            pnum = mp.group(1)
+            pat = re.search(r"\(at\s+([-\d.]+)\s+([-\d.]+)(?:\s+([-\d.]+))?\)", pblk)
+            psz = re.search(r"\(size\s+([-\d.]+)\s+([-\d.]+)\)", pblk)
+            pdr = re.search(r"\(drill(?:\s+oval)?\s+([-\d.]+)", pblk)
+            ml = re.search(r"\(layers\s+([^)]+)\)", pblk)
+            mn = re.search(r'\(net\s+(?:\d+\s+)?"([^"]*)"\)', pblk)
+            netn = mn.group(1) if mn else ""
+            if pnum:
+                pads[pnum] = netn
+            if pat:
+                dx, dy = _rotate_kicad_vec(float(pat.group(1)), float(pat.group(2)), frot)
+                px, py = fx + dx, fy + dy
+                if pnum:
+                    pad_pts.append((px, py))
+                if pdr:
+                    drills.append((px, py, float(pdr.group(1)), ref))
+                if psz and netn:
+                    prot = float(pat.group(3)) if pat.group(3) else frot
+                    c = abs(math.cos(math.radians(prot)))
+                    s = abs(math.sin(math.radians(prot)))
+                    rw, rh = float(psz.group(1)), float(psz.group(2))
+                    bw, bh = rw * c + rh * s, rw * s + rh * c
+                    lays = re.findall(r'"([^"]+)"', ml.group(1)) if ml else []
+                    pad_rects_by_net.setdefault(netn, []).append((px - bw * 0.5, py - bh * 0.5, px + bw * 0.5, py + bh * 0.5, lays))
+        span = 0.0
+        if len(pad_pts) >= 2:
+            span = max(math.hypot(a[0] - b[0], a[1] - b[1]) for a in pad_pts for b in pad_pts)
+        parts[ref] = {"val": val, "fp": fp_name, "pads": pads, "span": span}
+
+    errors: Dict[str, List[str]] = {}
+
+    # 1. DRV8316CR TI SLVSG19 40-pin RGF pinout check
+    drv_errs: List[str] = []
+    for ref, info in parts.items():
+        if "DRV8316CR" in info["val"].upper():
+            pd = info["pads"]
+            if pd.get("1", "") != "":
+                drv_errs.append(f"{ref}: pin 1 must be NC, got '{pd.get('1')}'")
+            if pd.get("25", "").upper() == "GND" or "AVDD" not in pd.get("25", "").upper():
+                drv_errs.append(f"{ref}: pin 25 (AVDD) invalid net '{pd.get('25')}'")
+            if pd.get("26", "").upper() != "GND":
+                drv_errs.append(f"{ref}: pin 26 (AGND) must be GND, got '{pd.get('26')}'")
+            for p_i in ("27", "28", "29", "30", "31", "32"):
+                if "PWM" not in pd.get(p_i, "").upper():
+                    drv_errs.append(f"{ref}: pin {p_i} expected PWM_*, got '{pd.get(p_i)}'")
+            for p_i, key in (("33", "MISO"), ("34", "MOSI"), ("35", "SCK"), ("36", "CS")):
+                if key not in pd.get(p_i, "").upper():
+                    drv_errs.append(f"{ref}: pin {p_i} expected SPI {key}, got '{pd.get(p_i)}'")
+            if not any(k in pd.get("37", "").upper() for k in ("AVDD", "3V3", "VREF")):
+                drv_errs.append(f"{ref}: pin 37 (VREF/ILIM) invalid net '{pd.get('37')}'")
+            if not any(k in pd.get("40", "").upper() for k in ("SOA", "DRV_CS")):
+                drv_errs.append(f"{ref}: pin 40 (SOA) invalid net '{pd.get('40')}'")
+    errors["drv8316cr_ti_pinout_valid"] = drv_errs
+
+    # 2. BMS back-to-back Common-Source MOSFET body diode & individual gate resistor check
+    bms_errs: List[str] = []
+    q_chgs = {r: inf for r, inf in parts.items() if re.match(r"^Q_CHG\d*$", r)}
+    q_dsgs = {r: inf for r, inf in parts.items() if re.match(r"^Q_DSG\d*$", r)}
+    if q_chgs and q_dsgs:
+        is_cs = any(inf["pads"].get("1") == "FET_MID" for inf in list(q_chgs.values()) + list(q_dsgs.values()))
+        if is_cs:
+            for r, inf in q_dsgs.items():
+                d = inf["pads"].get("5", "")
+                if d not in ("PACK_FUSED", "CELL_POS"):
+                    bms_errs.append(f"{r}: Common-Source DSG drain(5) must tie to BAT+/PACK_FUSED, got '{d}'")
+            for r, inf in q_chgs.items():
+                d = inf["pads"].get("5", "")
+                if d not in ("V48_OUT", "VBAT_OUT", "PACK_OUT"):
+                    bms_errs.append(f"{r}: Common-Source CHG drain(5) must tie to PACK+/V48_OUT/VBAT_OUT, got '{d}'")
+        chg_gates = [inf["pads"].get("4", "") for inf in q_chgs.values()]
+        dsg_gates = [inf["pads"].get("4", "") for inf in q_dsgs.values()]
+        if len(chg_gates) > 1 and len(set(chg_gates)) < len(chg_gates):
+            bms_errs.append(f"Parallel Q_CHG FETs share undamped gate net(s): {chg_gates}")
+        if len(dsg_gates) > 1 and len(set(dsg_gates)) < len(dsg_gates):
+            bms_errs.append(f"Parallel Q_DSG FETs share undamped gate net(s): {dsg_gates}")
+    errors["bms_fet_body_diode_and_gate_resistors_valid"] = bms_errs
+
+    # 3. Fuse footprint physical rating & missing custom library check
+    fuse_errs: List[str] = []
+    for ref, info in parts.items():
+        if "Fuse_Heavy:" in info["fp"]:
+            fuse_errs.append(f"{ref}: unresolved library prefix in '{info['fp']}'")
+        if ref.startswith("F_") and "PTC" not in info["val"].upper():
+            val_u = info["val"].upper()
+            if any(k in val_u for k in ("0456", "0463")) and info["span"] < 7.5:
+                fuse_errs.append(f"{ref} ({info['val']}): pad span {info['span']:.2f} mm < 7.5 mm (undersized footprint '{info['fp']}')")
+            if any(k in val_u for k in ("MIDI", "SINGLE_BOLT", "80A")) and info["span"] < 14.0:
+                fuse_errs.append(f"{ref} ({info['val']}): pad span {info['span']:.2f} mm < 14.0 mm (undersized footprint '{info['fp']}')")
+    errors["fuse_footprint_matches_rating"] = fuse_errs
+
+    # 4. Zero drill collisions & dangling vias/tracks
+    drill_errs: List[str] = []
+    zones_by_net: Dict[str, List[Tuple[str, List[Tuple[float, float]]]]] = {}
+    for zblk in _rev48_iter_top_blocks(txt, "zone"):
+        mn = re.search(r'\(net_name\s+"([^"]*)"\)', zblk) or re.search(r'\(net\s+(?:\d+\s+)?"([^"]*)"\)', zblk)
+        znet = mn.group(1) if mn else ""
+        if not znet:
+            continue
+        for fm in re.finditer(r'\(filled_polygon\s+\(layer\s+"([^"]+)"\)[\s\S]*?\(pts([\s\S]*?)\)\s*\)', zblk):
+            pts = [(float(x), float(y)) for x, y in re.findall(r"\(xy\s+([-\d.]+)\s+([-\d.]+)\)", fm.group(2))]
+            if len(pts) >= 3:
+                zones_by_net.setdefault(znet, []).append((fm.group(1), pts))
+
+    segs_by_net: Dict[str, List[Tuple[float, float, float, float, float, str]]] = {}
+    for sblk in _rev48_iter_top_blocks(txt, "segment"):
+        ms = re.search(r"\(start\s+([-\d.]+)\s+([-\d.]+)\)", sblk)
+        me = re.search(r"\(end\s+([-\d.]+)\s+([-\d.]+)\)", sblk)
+        mw = re.search(r"\(width\s+([-\d.]+)\)", sblk)
+        ml = re.search(r'\(layer\s+"([^"]+)"\)', sblk)
+        mn = re.search(r'\(net\s+(?:\d+\s+)?"([^"]*)"\)', sblk)
+        if ms and me and ml and mn:
+            segs_by_net.setdefault(mn.group(1), []).append(
+                (float(ms.group(1)), float(ms.group(2)), float(me.group(1)), float(me.group(2)), float(mw.group(1)) if mw else 0.15, ml.group(1))
+            )
+
+    via_collisions = 0
+    via_dangling = 0
+    for vblk in _rev48_iter_top_blocks(txt, "via"):
+        mat = re.search(r"\(at\s+([-\d.]+)\s+([-\d.]+)\)", vblk)
+        msz = re.search(r"\(size\s+([-\d.]+)\)", vblk)
+        mdr = re.search(r"\(drill\s+([-\d.]+)\)", vblk)
+        mn = re.search(r'\(net\s+(?:\d+\s+)?"([^"]*)"\)', vblk)
+        if not (mat and msz and mdr and mn):
+            continue
+        vx, vy, vsz, vdr, vnet = float(mat.group(1)), float(mat.group(2)), float(msz.group(1)), float(mdr.group(1)), mn.group(1)
+        if any(math.hypot(vx - px, vy - py) < 0.5 * (vdr + pdr) + 0.18 for px, py, pdr, _ in drills):
+            via_collisions += 1
+        layers_hit = set()
+        for r1, r2, r3, r4, lays in pad_rects_by_net.get(vnet, ()):
+            if (r1 - vsz * 0.5) <= vx <= (r3 + vsz * 0.5) and (r2 - vsz * 0.5) <= vy <= (r4 + vsz * 0.5):
+                if "*.Cu" in lays:
+                    layers_hit.update(("F.Cu", "B.Cu"))
+                else:
+                    layers_hit.update(l for l in lays if l.endswith(".Cu"))
+        for x1, y1, x2, y2, w, lay in segs_by_net.get(vnet, ()):
+            if _rev48_pt_to_seg_dist(vx, vy, x1, y1, x2, y2) <= 0.5 * (vsz + w) + 0.08:
+                layers_hit.add(lay)
+        for zlay, poly in zones_by_net.get(vnet, ()):
+            if _rev48_point_in_poly(vx, vy, poly):
+                layers_hit.add(zlay)
+        if len(layers_hit) <= 1:
+            via_dangling += 1
+    if via_collisions:
+        drill_errs.append(f"{via_collisions} via-to-PTH drill collision(s) (<0.18 mm clearance)")
+    if via_dangling:
+        drill_errs.append(f"{via_dangling} single-layer dangling via(s)")
+    errors["zero_drill_collisions_and_dangling"] = drill_errs
+
+    # 5. HV clearance (.kicad_pro) & Regen dump terminal / parallel bank sizing
+    pwr_errs: List[str] = []
+    is_48v = any("48V" in n or "58V" in n for n in segs_by_net) or any("48V" in n for n in pad_rects_by_net)
+    if is_48v and pro_path and pro_path.exists():
+        pro = json.loads(pro_path.read_text(encoding="utf-8"))
+        for c in pro.get("net_settings", {}).get("classes", []):
+            if c.get("name") == "Power" and float(c.get("clearance", 0.0)) < 0.40:
+                pwr_errs.append(f".kicad_pro Power clearance {c.get('clearance')} mm < 0.40 mm (IPC-2221B 51-100V)")
+    if "J_BRK_DUMP" in parts:
+        jd = parts["J_BRK_DUMP"]
+        if any(k in jd["val"].upper() for k in ("2R2", "200W")) and "MKDS-1,5" in jd["fp"]:
+            pwr_errs.append(f"J_BRK_DUMP ({jd['val']}) uses undersized MKDS-1,5 terminal (13.5-17.5A vs 25.6A pk)")
+    if "R_BRK_DUMP" in parts and "J_BRK_DUMP" not in parts:
+        dump_res = [r for r in parts if r.startswith("R_BRK_DUMP")]
+        if len(dump_res) < 4:
+            pwr_errs.append(f"Internal regen dump has only {len(dump_res)} resistor(s); require >= 4 parallel 2512 pulse resistors")
+    errors["hv_clearance_and_regen_power_valid"] = pwr_errs
+
+    # 6. BQ25756 charger switching nodes must have filled copper pour zones
+    sw_errs: List[str] = []
+    if any("BQ25756" in inf["val"].upper() for inf in parts.values()):
+        for swn in ("CHG_SW1", "CHG_SW2"):
+            if not zones_by_net.get(swn):
+                sw_errs.append(f"BQ25756 switching node {swn} missing filled copper pour zone")
+    errors["charger_sw_nodes_have_copper_pours"] = sw_errs
+
+    checks = {k: len(v) == 0 for k, v in errors.items()}
+    return {
+        "board": str(pcb_path),
+        "all_rev48_ok": all(checks.values()),
+        "checks": checks,
+        "errors": {k: v for k, v in errors.items() if v},
+    }
+
+
+_REV48_ALL_BOARDS = (
+    "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_hub_8l.kicad_pcb",
+    "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_joint_6l.kicad_pcb",
+    "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_bms_4l.kicad_pcb",
+    "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_pelvic_hub_8l.kicad_pcb",
+    "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_joint_ring_6l.kicad_pcb",
+    "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_bms_charger_4l.kicad_pcb",
+    "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_foot_grf_4l.kicad_pcb",
+    "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_crutch_ui_2l.kicad_pcb",
+    "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_4l_mainboard.kicad_pcb",
+    "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_bms_6s_4l.kicad_pcb",
+)
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="PCB Passive & Protection Completeness Auditor")
-    parser.add_argument("--pcb", type=Path, required=True)
+    parser.add_argument("--pcb", type=Path, required=False)
     parser.add_argument(
         "--profile",
         choices=["gaitlite_4l", "gaitlite_bms_6s", "pelvic_hub_8l", "joint_ring_6l", "foot_grf_4l", "crutch_ui_2l", "exo_bms_charger_4l"],
@@ -1566,14 +1845,33 @@ def main(argv: Optional[List[str]] = None) -> int:
     )
     parser.add_argument("--check-connectors-only", action="store_true")
     parser.add_argument("--strict-rev67", action="store_true", help="Enforce Rev 6.7 Back-EMF, HV DC fuse, 100V bulk cap, P-Ch precharge & PTC checks")
+    parser.add_argument("--rev48-all", action="store_true", help="Run Rev 4.8 P0/P1/P2 silicon/BMS/fuse/drill/pour regression gates across all 10 active robot PCBs")
     parser.add_argument("--heavy-role", choices=["heavy_hub", "heavy_joint", "heavy_bms"], required=False, help="Enforce Heavy-Class 48V (>=60A / >=250Nm) PCB size, 3oz Cu, parallel FETs & lugs")
     parser.add_argument("--out-json", type=Path)
     args = parser.parse_args(argv)
 
-    if args.check_connectors_only:
+    if args.rev48_all:
+        repo_root = Path(__file__).resolve().parents[3]
+        results = []
+        for rel in _REV48_ALL_BOARDS:
+            r = audit_rev48_silicon_dfm_integrity(repo_root / rel)
+            r["board"] = rel
+            results.append(r)
+        ok = all(r["all_rev48_ok"] for r in results)
+        rep = {
+            "auditor_version": "rev_4.8",
+            "boards_checked": len(results),
+            "all_rev48_ok": ok,
+            "boards": results,
+        }
+    elif args.check_connectors_only:
+        if not args.pcb:
+            parser.error("--pcb is required")
         rep = audit_kicad_connector_orientations(args.pcb)
         ok = rep["all_outward_ok"]
     else:
+        if not args.pcb:
+            parser.error("--pcb is required unless --rev48-all is set")
         if not args.profile:
             parser.error("--profile is required unless --check-connectors-only is set")
         rep = audit_board(args.pcb, args.profile)

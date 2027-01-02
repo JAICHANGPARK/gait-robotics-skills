@@ -462,8 +462,8 @@
 			(uuid "d41b7cf9-852a-4ab1-b66a-8c7f125f5f1e")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1606,8 +1606,8 @@
 			(uuid "45263aa5-47e8-4c26-87e8-2267e7504fd4")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2745,8 +2745,8 @@
 			(uuid "8d1c8f22-a321-43a7-a71a-87f640e1856c")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3463,8 +3463,8 @@
 			(uuid "24ada536-16b0-454d-9942-2cf54bc279ec")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6052,8 +6052,8 @@
 			(uuid "7449a4e3-676c-4794-a961-b8cfdcd9c4d0")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6474,8 +6474,8 @@
 			(uuid "74b9dd38-4f67-4569-ac39-8ad3f07cf046")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7211,8 +7211,8 @@
 			(uuid "264bf335-4393-438e-9e8c-883fa1b3110c")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -7331,7 +7331,7 @@
 		(at 35 34)
 		(descr "Power MOSFET package, TDSON-8-1, 5.15x5.9mm (https://www.infineon.com/cms/en/product/packages/PG-TDSON/PG-TDSON-8-1/)")
 		(tags "tdson ")
-		(property "Reference" "Q_CHG"
+		(property "Reference" "Q_DSG"
 			(at 0 -3.5 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7646,7 +7646,7 @@
 			(size 0.85 0.5)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "CHG_G")
+			(net "Q_DSG_G")
 			(solder_paste_margin -0.05)
 			(uuid "8ee10abb-04ec-43b5-a7a6-8564eb2ebeed")
 		)
@@ -8346,8 +8346,8 @@
 			(uuid "a81a42d0-b1c0-4a7f-bd6c-feabf9265ad5")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8466,7 +8466,7 @@
 		(at 45 34)
 		(descr "Power MOSFET package, TDSON-8-1, 5.15x5.9mm (https://www.infineon.com/cms/en/product/packages/PG-TDSON/PG-TDSON-8-1/)")
 		(tags "tdson ")
-		(property "Reference" "Q_DSG"
+		(property "Reference" "Q_CHG"
 			(at 0 -3.5 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8781,7 +8781,7 @@
 			(size 0.85 0.5)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "DSG_G")
+			(net "Q_CHG_G")
 			(solder_paste_margin -0.05)
 			(uuid "9d1ddc8c-5322-4f37-95b9-a49b9c6d6616")
 		)
@@ -9853,8 +9853,8 @@
 			(uuid "57038fd6-0a6b-4d63-a78d-f0829fb775c8")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -10839,8 +10839,8 @@
 			(uuid "69fb34fe-0544-436c-ac7d-2066eaab6a8d")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -11113,8 +11113,8 @@
 			(uuid "ef7a4582-31e6-4db7-8e8e-2497a6b56139")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14820,14 +14820,6 @@
 		(uuid "916f3db7-236a-50b9-b67a-389f2c4f3c1b")
 	)
 	(segment
-		(start 42.0825 35.9045)
-		(end 43.5 34.487)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "DSG_G")
-		(uuid "b13e207d-b0af-5792-a032-10ef7f48f735")
-	)
-	(segment
 		(start 43.5 34.487)
 		(end 43.5 30.5045)
 		(width 0.15)
@@ -15252,7 +15244,7 @@
 		(uuid "83c21e15-1878-40b8-90d3-3f44c9ad33b5")
 	)
 	(via
-		(at 15.4875 26.9945)
+		(at 17.150 27.000)
 		(size 0.55)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -15260,7 +15252,7 @@
 		(uuid "c28c543b-1078-443c-9075-36f0620cbb7d")
 	)
 	(via
-		(at 16.5945 26.9945)
+		(at 17.024 27.631)
 		(size 0.55)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -15572,7 +15564,7 @@
 		(uuid "5c88bb41-71a6-41e7-a51a-8bae2f4fc435")
 	)
 	(via
-		(at 64.5 28.7)
+		(at 66.150 28.700)
 		(size 0.55)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -15580,7 +15572,7 @@
 		(uuid "5d72e07d-a838-4f7c-b3e0-b2fbc618478e")
 	)
 	(via
-		(at 64.5 29.7)
+		(at 66.024 29.331)
 		(size 0.55)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -15596,7 +15588,7 @@
 		(uuid "65ea56c1-b219-4cb0-a1b1-1f563bfcddc9")
 	)
 	(via
-		(at 64.5 27.7)
+		(at 65.131 30.224)
 		(size 0.55)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -15644,7 +15636,7 @@
 		(uuid "abd6b32b-5842-5cf4-9341-1955a535169b")
 	)
 	(via
-		(at 63.5 28.7)
+		(at 64.500 30.350)
 		(size 0.55)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -15652,7 +15644,7 @@
 		(uuid "b39dd018-60a8-4e64-b636-a41ec5bc3106")
 	)
 	(via
-		(at 65.5 28.7)
+		(at 63.869 30.224)
 		(size 0.55)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -15890,14 +15882,6 @@
 		(layer "F.Cu")
 		(net "CHG_G")
 		(uuid "78cfb44e-f839-522c-9282-234e1d345e79")
-	)
-	(segment
-		(start 32.0925 35.9045)
-		(end 33.51 34.487)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "CHG_G")
-		(uuid "b7bf1b91-4174-5b67-9848-6b53c6e729c5")
 	)
 	(segment
 		(start 33.375 25.5095)
@@ -16252,7 +16236,7 @@
 		(uuid "65301e76-e5a2-45db-8efc-4abc59e56ac4")
 	)
 	(via
-		(at 15.5 23)
+		(at 17.150 22.000)
 		(size 0.55)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -16284,7 +16268,7 @@
 		(uuid "98e4cb2d-e625-4b2b-b43d-a0eadec6fd7e")
 	)
 	(via
-		(at 15.5 22)
+		(at 17.024 22.631)
 		(size 0.55)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -16300,7 +16284,7 @@
 		(uuid "d1fc54c6-a1ee-433a-ba7b-3dd1870bb9d7")
 	)
 	(via
-		(at 14.5 22)
+		(at 16.667 23.167)
 		(size 0.55)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -16308,7 +16292,7 @@
 		(uuid "ddbfebc0-5235-408e-baac-706a2e80a74f")
 	)
 	(via
-		(at 15.5 21)
+		(at 16.131 23.524)
 		(size 0.55)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")

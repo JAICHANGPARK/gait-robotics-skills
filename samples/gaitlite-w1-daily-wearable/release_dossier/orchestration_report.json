@@ -38,14 +38,16 @@
     "bus_length_m": 0.45,
     "bus_bitrate_bps": 5000000,
     "drivetrain": {
-      "peak_torque_nm": 18.0,
-      "hip_gear_ratio": 10.0,
-      "knee_gear_ratio": 10.0,
-      "ankle_gear_ratio": 10.0,
+      "peak_torque_nm": 9.5,
+      "hip_gear_ratio": 9.0,
+      "knee_gear_ratio": 9.0,
+      "ankle_gear_ratio": 9.0,
       "gear_eff_nom": 0.92,
-      "motor_kt_nm_a": 0.095,
+      "motor_kt_nm_a": 0.145,
       "phase_r_25c_ohm": 0.19,
-      "peak_joint_speed_rad_s": 4.2
+      "peak_joint_speed_rad_s": 4.2,
+      "hardware_option": "Option_A_DRV8316CR_8A",
+      "option_b_upgrade_note": "Upgrade to 6x discrete FETs (22A pk) for full 18 Nm Option B."
     },
     "electrical": {
       "nominal_bus_v": 21.6,

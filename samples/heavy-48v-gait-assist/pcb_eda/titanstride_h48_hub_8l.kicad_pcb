@@ -526,8 +526,8 @@
 			(uuid "c6417183-2416-41ec-ad6e-53702805b144")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -800,8 +800,8 @@
 			(uuid "93ef16be-36f3-4b79-a98f-86045798dc4d")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1647,8 +1647,8 @@
 			(uuid "497ed9a0-8194-4949-bafd-7712656a086d")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2360,8 +2360,8 @@
 			(uuid "72dfc93f-695f-45f1-a0ab-75f5fcfaf49d")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2750,7 +2750,8 @@
 		(tags "resistor")
 		(property "Reference" "R_BRK_G2"
 			(at 0 -1.17 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "a5c675ca-f534-4aa4-90d6-6e7cb299f65b")
 			(effects
 				(font
@@ -3049,8 +3050,8 @@
 			(uuid "125b962c-73ea-4002-ae6e-20d1ebc81ead")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3789,8 +3790,8 @@
 			(uuid "95c679bf-c2fb-4834-81da-c33a41433a86")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4180,7 +4181,8 @@
 		(tags "tdson ")
 		(property "Reference" "Q_BRK2"
 			(at 0 -3.5 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "f24a6e2a-022b-4d21-a108-9ffc4f0fd49c")
 			(effects
 				(font
@@ -6494,7 +6496,8 @@
 		(tags "capacitor electrolytic")
 		(property "Reference" "C_48_BULK3"
 			(at 0 -6.3 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "25db6666-aa1b-49ec-a24d-bff98d07c9f3")
 			(effects
 				(font
@@ -7230,8 +7233,8 @@
 			(uuid "79501056-e42b-4ad4-bb45-ad3f5ea9442a")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -9001,8 +9004,8 @@
 			(uuid "d39ece12-4cd6-4bdb-91ce-2a95c0755ce0")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -11377,8 +11380,8 @@
 			(uuid "71fc8e85-2ae3-4d0f-9961-64cf375187d4")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12049,8 +12052,8 @@
 			(uuid "813b4484-458c-4bd6-b17e-ad7cdbf49e55")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12416,8 +12419,8 @@
 			(uuid "b0018479-6e3f-445d-8e36-d20adcd9786d")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -13901,8 +13904,8 @@
 			(uuid "e36b28b8-eee7-415b-b083-4e7f10e674cd")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14027,8 +14030,8 @@
 			(uuid "d2eb9b62-6697-4105-bb47-cb0be2105112")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14270,7 +14273,8 @@
 		(tags "capacitor electrolytic")
 		(property "Reference" "C_48_BULK4"
 			(at 0 -6.3 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "f8e069f6-bd1e-4737-ad27-4abb3d3716fc")
 			(effects
 				(font
@@ -15147,8 +15151,8 @@
 			(uuid "bd40772e-b3cd-40af-ad00-a24de83c3bb7")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17133,11 +17137,11 @@
 			)
 		)
 	)
-	(footprint "Fuse_Littelfuse-NANO2-451_453"
+	(footprint "Fuse_Littelfuse-NANO2-0456_0463_10.1x3.12mm"
 		(layer "F.Cu")
 		(uuid "5e3e29c3-eaec-477e-a942-422acc4ef4a6")
 		(at 116.5 22)
-		(descr "Littelfuse NANO2 https://www.littelfuse.com/~/media/electronics/datasheets/fuses/littelfuse_fuse_451_453_datasheet.pdf.pdf")
+		(descr "Littelfuse NANO2 0456/0463 High-Current 10.1x3.12mm SMD fuse, 8.20mm pad span")
 		(tags "Fuse Nano2")
 		(property "Reference" "F_CHG"
 			(at 0 -2.5 0)
@@ -17304,15 +17308,15 @@
 			)
 		)
 		(pad "1" smd rect
-			(at -2.455 0)
-			(size 1.96 3.15)
+			(at -4.100 0)
+			(size 3.15 3.20)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "V58_CHG_DOCK")
 			(uuid "5e5cc00d-6de3-440c-970e-5eadcbd5e9cb")
 		)
 		(pad "2" smd rect
-			(at 2.455 0)
-			(size 1.96 3.15)
+			(at 4.100 0)
+			(size 3.15 3.20)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "V58_CHG_FUSED")
 			(uuid "2f7138bc-8c8d-4420-87b6-952fe5014e7c")
@@ -17342,8 +17346,8 @@
 			(uuid "fa2f1aa6-3482-471a-96e9-d71339362b97")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -19273,8 +19277,8 @@
 			(uuid "3ed4fd2b-7e8a-4c2b-8f0b-61884efed915")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -19630,8 +19634,8 @@
 			(uuid "001dba84-76f6-42bf-9af7-3826446f7d3f")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -20063,8 +20067,8 @@
 			(uuid "72b448aa-342f-4aa8-8f9d-ecfd982a6f03")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -20420,8 +20424,8 @@
 			(uuid "1803af15-15e6-4220-8859-dba2ed6a1537")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -21234,8 +21238,8 @@
 			(uuid "fd541b08-9beb-4601-aa2a-eafd151bf1e7")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -21947,8 +21951,8 @@
 			(uuid "f0406f6b-9008-4398-be7f-51e67c313f50")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23602,8 +23606,8 @@
 			(uuid "33d4c0f7-d50a-4fe0-add7-2f1add819561")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -24279,8 +24283,8 @@
 			(uuid "cc3d3b5c-516b-4f5a-acdd-7f26df17560f")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -25089,8 +25093,8 @@
 			(uuid "76f67354-aad9-46c2-9b8f-b16ae9225c59")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -25446,8 +25450,8 @@
 			(uuid "d68146b3-cce7-40a4-857f-d3519ae93e09")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -26099,8 +26103,8 @@
 			(uuid "501209a1-c53c-4167-b6ec-c3084323dd5c")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -26934,7 +26938,8 @@
 		(tags "Diode SMB (DO-214AA)")
 		(property "Reference" "D_BRK_FW2"
 			(at 0 -3 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "259e80bb-e799-4abd-97a3-8abfa3356137")
 			(effects
 				(font
@@ -27501,8 +27506,8 @@
 			(uuid "db8ef5ed-c3ed-4b2c-9aef-e158ac7a1b09")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -28903,8 +28908,8 @@
 			(uuid "9332200e-3289-4854-840a-0e6bf4f73015")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -29208,8 +29213,8 @@
 			(uuid "0b7a149d-3644-49c1-acbb-5a4df49c9c2e")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -29738,8 +29743,8 @@
 			(uuid "eb103cc9-8817-4c07-84ff-ac660a2ffc4d")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -31060,8 +31065,8 @@
 			(uuid "4882bcb1-eb9f-43de-aeb5-4cac99a982dd")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -32645,11 +32650,11 @@
 			)
 		)
 	)
-	(footprint "Fuse_Littelfuse-NANO2-451_453"
+	(footprint "Fuse_Littelfuse-NANO2-0456_0463_10.1x3.12mm"
 		(layer "F.Cu")
 		(uuid "92a067f9-795a-41a9-abfa-19cb6fcb95a4")
 		(at 110 74)
-		(descr "Littelfuse NANO2 https://www.littelfuse.com/~/media/electronics/datasheets/fuses/littelfuse_fuse_451_453_datasheet.pdf.pdf")
+		(descr "Littelfuse NANO2 0456/0463 High-Current 10.1x3.12mm SMD fuse, 8.20mm pad span")
 		(tags "Fuse Nano2")
 		(property "Reference" "F_48V"
 			(at 0 -2.5 0)
@@ -32816,15 +32821,15 @@
 			)
 		)
 		(pad "1" smd rect
-			(at -2.455 0)
-			(size 1.96 3.15)
+			(at -4.100 0)
+			(size 3.15 3.20)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "V48_RAW")
 			(uuid "a9952aeb-fd3d-438c-abbb-26f2d321951c")
 		)
 		(pad "2" smd rect
-			(at 2.455 0)
-			(size 1.96 3.15)
+			(at 4.100 0)
+			(size 3.15 3.20)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "V48_BUS")
 			(uuid "a0ab5928-a1f8-4890-b535-c756a55dbadb")
@@ -33742,8 +33747,8 @@
 			(uuid "7227f576-e38e-40df-8929-cd3b2c503a76")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -34463,8 +34468,8 @@
 			(uuid "761f3037-8415-48b7-8bd4-16a73072aa82")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -35324,8 +35329,8 @@
 			(uuid "70bdc395-f586-43fc-b2b1-4848cb631017")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -35910,8 +35915,8 @@
 			(uuid "1fefd62b-4a1b-45f1-8eee-5d788eb7c963")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -36683,7 +36688,8 @@
 		(tags "Diode SMB (DO-214AA)")
 		(property "Reference" "D_PE_TVS"
 			(at 0 -3 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "c2c28d2d-3869-4d62-b652-39cead764fb1")
 			(effects
 				(font
@@ -37694,8 +37700,8 @@
 			(uuid "b9fb4cdd-1237-47c1-995b-138325f99080")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -38948,8 +38954,8 @@
 			(uuid "da3fe0df-1f5c-43b3-b5fe-0f8ab93a02a9")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -39922,8 +39928,8 @@
 			(uuid "93ec35d9-9650-4fef-92f0-9249132566fb")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -40048,8 +40054,8 @@
 			(uuid "c530c64b-5bdd-4519-8f13-5394f2a17115")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -41145,8 +41151,8 @@
 			(uuid "aae136f0-4f37-4307-8a23-4b842fab3d51")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -42224,8 +42230,8 @@
 			(uuid "c254b7d1-f78e-42fb-b97d-4a323d35ee51")
 			(effects
 				(font
-					(size 0.75 0.75)
-					(thickness 0.12)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -42350,8 +42356,8 @@
 			(uuid "b1cee1e5-8d9e-4756-85e2-29a5e3189327")
 			(effects
 				(font
-					(size 0.75 0.75)
-					(thickness 0.12)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -42621,7 +42627,8 @@
 		(tags "resistor")
 		(property "Reference" "R_BRK_GS2"
 			(at 0 -1.17 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "a8b9369e-b93f-44c1-995e-bd4e7596a9f2")
 			(effects
 				(font
@@ -43660,8 +43667,8 @@
 			(uuid "4f93e3f2-84a5-4249-beb3-ba81f764afb7")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -43769,8 +43776,8 @@
 			(uuid "6299f808-cd2d-4d39-8375-812388d5573f")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -44269,8 +44276,8 @@
 			(uuid "b865cf38-fb9f-4f9c-b564-363e6e8de853")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -45130,8 +45137,8 @@
 			(uuid "67edabd7-22e8-4e2c-8ad2-5b1e63c2162f")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -45820,8 +45827,8 @@
 			(uuid "47575e2c-6e62-4bc0-8cbd-311363d65049")
 			(effects
 				(font
-					(size 0.75 0.75)
-					(thickness 0.12)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -46439,8 +46446,8 @@
 			(uuid "6ba4f290-4825-4bc3-8fed-6b57f9a43e0d")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -47278,8 +47285,8 @@
 			(uuid "13a15fba-51a4-485a-abf0-f97b76192085")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -47619,8 +47626,8 @@
 			(uuid "32b76660-7ba0-477d-9bec-74183873298d")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -49432,11 +49439,11 @@
 			)
 		)
 	)
-	(footprint "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+	(footprint "TerminalBlock_Phoenix_MKDS-5-2-7.62_1x02_P7.62mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "e4d70716-becd-46a5-bc05-7d5654ca8209")
 		(at 124.5 8.8 180)
-		(descr "Terminal Block Phoenix MKDS-1,5-2-5.08, 2 pins, pitch 5.08mm, size 10.2x9.8mm, drill diameter 1.3mm, pad diameter 2.6mm, http://www.farnell.com/datasheets/100425.pdf")
+		(descr "Phoenix MKDS 5/2-7.62 32A/630V high-current regen dump terminal, 7.62mm pitch, 1.7mm drill")
 		(tags "THT Terminal Block Phoenix MKDS-1,5-2-5.08 pitch 5.08mm size 10.2x9.8mm drill 1.3mm pad 2.6mm")
 		(property "Reference" "J_BRK_DUMP"
 			(at 2.54 -6.32 180)
@@ -49444,8 +49451,8 @@
 			(uuid "c9b77c1a-3004-4ec7-ae89-f3d5c1b3fb90")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -49755,8 +49762,8 @@
 		)
 		(pad "1" thru_hole roundrect
 			(at 0 0 180)
-			(size 2.6 2.6)
-			(drill 1.3)
+			(size 3.4 3.4)
+			(drill 1.7)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(roundrect_rratio 0.096154)
@@ -49764,9 +49771,9 @@
 			(uuid "58999ecd-7376-4125-b825-71f8e626f3c5")
 		)
 		(pad "2" thru_hole circle
-			(at 5.08 0 180)
-			(size 2.6 2.6)
-			(drill 1.3)
+			(at 7.62 0 180)
+			(size 3.4 3.4)
+			(drill 1.7)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "BRK_SW")
@@ -49941,7 +49948,8 @@
 		(tags "capacitor")
 		(property "Reference" "C_PE_YCAP"
 			(at 0 -1.85 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "4fb5cb41-e7d0-460e-9a59-3dca2d439989")
 			(effects
 				(font
@@ -50384,7 +50392,8 @@
 		(tags "resistor")
 		(property "Reference" "R_PE_BLEED"
 			(at 0 -1.83 0)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "e7a8ac05-d0e8-4d8a-ba46-8e5e30084a89")
 			(effects
 				(font
@@ -50535,8 +50544,8 @@
 			(uuid "82f45796-c007-4d33-9a3b-058cfc3f5ff5")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -62276,7 +62285,7 @@
 	)
 	(segment
 		(start 112.46 68.435)
-		(end 112.46 73.97)
+		(end 114.100 74.000)
 		(width 0.55)
 		(layer "F.Cu")
 		(net "V48_BUS")
@@ -62481,14 +62490,6 @@
 		(layers "F.Cu" "B.Cu")
 		(net "V48_BUS")
 		(uuid "72a6f5ef-90a0-40cc-8ad9-453e9ba645ea")
-	)
-	(via
-		(at 116.844999 9.014999)
-		(size 0.7)
-		(drill 0.35)
-		(layers "F.Cu" "B.Cu")
-		(net "V48_BUS")
-		(uuid "7441b7c1-8447-4cc0-af0e-6f90b5f266bd")
 	)
 	(via
 		(at 142.2925 9.014999)
@@ -66051,7 +66052,7 @@
 		(uuid "acc42492-96d6-53bc-8d72-1038f916170c")
 	)
 	(segment
-		(start 114.08 21.995)
+		(start 112.400 22.000)
 		(end 117.455 21.995)
 		(width 0.55)
 		(layer "F.Cu")
@@ -70083,7 +70084,7 @@
 		(uuid "1d467bfe-1c12-55ee-9b63-cb4f3b04a4d7")
 	)
 	(segment
-		(start 118.94 21.995)
+		(start 120.600 22.000)
 		(end 111.515 29.42)
 		(width 0.55)
 		(layer "F.Cu")
@@ -74939,7 +74940,7 @@
 		(uuid "89d3a156-8693-5e3a-8261-b99c15edc2d2")
 	)
 	(segment
-		(start 107.6 73.97)
+		(start 105.900 74.000)
 		(end 108.815 73.97)
 		(width 0.55)
 		(layer "F.Cu")

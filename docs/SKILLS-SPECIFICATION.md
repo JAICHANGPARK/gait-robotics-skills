@@ -1,6 +1,6 @@
 # Gait Robotics Full-Stack Suite — 스킬 명세서 (Skills Specification)
 
-> **버전:** `v1.51.0` | **스킬 수:** **19종 통합 풀스택 모듈** (`29 → 19` 무손실 통합 · **5대 도메인 그룹 정렬** · **155개 실행 스크립트 · 118개 테스트 파일 · `737 Py + 6 TS` · 116개 레퍼런스**) | **런타임:** **`uv` 기반 Python 3.12** (`.python-version` / `pyproject.toml`, 표준 라이브러리 전용 · 선택 extra `sim`/`cad`/`rf`) · Bun 내장 전용 | **라이선스:** MIT
+> **버전:** `v1.51.0` | **스킬 수:** **19종 통합 풀스택 모듈** (`29 → 19` 무손실 통합 · **5대 도메인 그룹 정렬** · **155개 실행 스크립트 · 118개 테스트 파일 · `740 Py + 6 TS` · 116개 레퍼런스**) | **런타임:** **`uv` 기반 Python 3.12** (`.python-version` / `pyproject.toml`, 표준 라이브러리 전용 · 선택 extra `sim`/`cad`/`rf`) · Bun 내장 전용 | **라이선스:** MIT
 
 본 문서는 보행장애 환자(완전마비 SCI AIS A/B, 불완전마비 뇌졸중·AIS C/D·뇌성마비·파킨슨·노인 보행약화)용 **병원 재활치료 로봇(`HEAVY` 48 V · `NORMAL` 36 V)** 및 **일상 보행보조용 초경량 로봇(`LIGHT` `< 3 kg`)**을 개발하기 위한 **19종 에이전트 스킬 공식 명세서**입니다.
 
@@ -88,7 +88,7 @@ flowchart TD
 | **E. 시뮬 · 인증 · CM · 오케스트레이션 · 비평 (5)** | 17 | [`gait-robot-iec62304-sw-lifecycle-cm`](../skills/gait-robot-iec62304-sw-lifecycle-cm/SKILL.md) | IEC 62304 §5–9, IEEE 828 SCMP, SOUP, CycloneDX 1.5 SBOM(`docs/19`) | 2 | 1 | 2 |
 | **E. 시뮬 · 인증 · CM · 오케스트레이션 · 비평 (5)** | 18 | [`gait-robot-master-orchestrator`](../skills/gait-robot-master-orchestrator/SKILL.md) | SSOT 오케스트레이터(`19/19`), ASME V&V 40, `SL-1..15`, CI 인증(`docs/20`) | 5 | 3 | 2 |
 | **E. 시뮬 · 인증 · CM · 오케스트레이션 · 비평 (5)** | 19 | [`gait-robot-adversarial-design-critic`](../skills/gait-robot-adversarial-design-critic/SKILL.md) | 레드팀 적대적 설계 비평가(`CRIT-01..CRIT-12`, `--strict`) | 1 | 1 | 1 |
-| **합계** | **19** | **5대 도메인 그룹 · 19 Full-Stack Skills** | **`29 → 19` 무손실 통합 (`737 Py + 6 TS = 743`)** | **155** | **118** | **116** |
+| **합계** | **19** | **5대 도메인 그룹 · 19 Full-Stack Skills** | **`29 → 19` 무손실 통합 (`740 Py + 6 TS = 746`)** | **155** | **118** | **116** |
 
 ---
 
@@ -211,7 +211,7 @@ flowchart TD
 
 | 게이트 | 검증 명령 | 합격 기준 |
 | :--- | :--- | :--- |
-| Python 단위 테스트 | `for d in skills/*/scripts; do uv run python -m unittest discover -s "$d" -p "test_*.py"; done` | **19/19 스위트 · `737/737` Python PASS** (`118` 테스트 파일) |
+| Python 단위 테스트 | `for d in skills/*/scripts; do uv run python -m unittest discover -s "$d" -p "test_*.py"; done` | **19/19 스위트 · `740/740` Python PASS** (`118` 테스트 파일) |
 | TypeScript 브리지 | `bun run skills/gait-robotics-algorithms/scripts/gait_control_bridge.ts --test` | **`6/6` PASS** |
 | Shift-Left 계약 게이트 | `uv run python skills/gait-robot-master-orchestrator/scripts/shift_left_contract_gate.py` | **`15/15` PASS (`SL-1..SL-15`)** · 깨진 링크 `0` · IP 위반 `0` · 로컬 경로 `0` |
 | 19-스킬 신뢰성 인증 | `uv run python skills/gait-robot-master-orchestrator/scripts/verify_all_skills_reliability.py` | **3대 플래그십(`HEAVY`/`NORMAL`/`LIGHT`) · ASME V&V 40 16/16 · Rules 1–18 · `1.51.0` PASS** |

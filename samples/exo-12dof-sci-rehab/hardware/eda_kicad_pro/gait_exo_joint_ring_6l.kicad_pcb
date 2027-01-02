@@ -2126,8 +2126,8 @@
 			(uuid "1562366c-90ed-4078-8ea6-471d212886d4")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2927,8 +2927,8 @@
 			(uuid "440ac7a2-6053-412c-a837-04b4118e1326")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -3791,8 +3791,8 @@
 			(uuid "fec3dae3-b41c-4df9-a2c0-8ee152428735")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4624,8 +4624,8 @@
 			(uuid "b44f7a65-cbb1-4536-b994-04cacfa41926")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -4898,8 +4898,8 @@
 			(uuid "70288775-b283-471c-b66e-2947ebd27fd9")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6055,8 +6055,8 @@
 			(uuid "7462af0d-c161-4b8c-b65a-34c41d9eeedb")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -6920,11 +6920,11 @@
 			)
 		)
 	)
-	(footprint "Fuse_Littelfuse-NANO2-451_453"
+	(footprint "Fuse_Littelfuse-NANO2-0456_0463_10.1x3.12mm"
 		(layer "F.Cu")
 		(uuid "39aabf13-91c3-462f-bbc3-be23ba107afb")
 		(at 16.5 35.5 90)
-		(descr "Littelfuse NANO2 https://www.littelfuse.com/~/media/electronics/datasheets/fuses/littelfuse_fuse_451_453_datasheet.pdf.pdf")
+		(descr "Littelfuse NANO2 0456/0463 High-Current 10.1x3.12mm SMD fuse, 8.20mm pad span")
 		(tags "Fuse Nano2")
 		(property "Reference" "F_48V"
 			(at 0 -2.5 90)
@@ -7091,15 +7091,15 @@
 			)
 		)
 		(pad "1" smd rect
-			(at -2.455 0 90)
-			(size 1.96 3.15)
+			(at -4.100 0 90)
+			(size 3.15 3.20)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "V48_RAW")
 			(uuid "408b4815-d977-4b58-abf8-96d7097f5f56")
 		)
 		(pad "2" smd rect
-			(at 2.455 0 90)
-			(size 1.96 3.15)
+			(at 4.100 0 90)
+			(size 3.15 3.20)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "V48_BUS")
 			(uuid "daed0649-a2d0-4f5e-b827-b6880d8d4265")
@@ -8017,8 +8017,8 @@
 			(uuid "493f4910-4b21-4b26-b4ba-5edb1db31fa7")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -8245,8 +8245,8 @@
 			(uuid "c25774e6-bb34-48f9-adc2-09f934932d37")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -10462,8 +10462,8 @@
 			(uuid "f2d7a1aa-7e9f-4f33-846c-028c5cafdb17")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -10863,8 +10863,8 @@
 			(uuid "60e83297-f9f9-4b96-8ada-c21bf584ac1e")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12133,8 +12133,8 @@
 			(uuid "94e2d791-db14-4574-96e6-ad1f6f7d8f1a")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12407,8 +12407,8 @@
 			(uuid "5844f092-0420-401f-917a-18511a30956c")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -12949,8 +12949,8 @@
 			(uuid "92573849-0e41-4840-820b-89583a491ba8")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -14190,8 +14190,8 @@
 			(uuid "049c2266-065d-47dd-86ea-1de26a8af68c")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -15803,8 +15803,8 @@
 			(uuid "c4d9f449-22c8-44dc-9544-9cf24ece0d07")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -17123,8 +17123,8 @@
 			(uuid "b48fc571-4698-4166-b072-18eecafb9237")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -18591,8 +18591,8 @@
 			(uuid "143e6fc3-04a1-4f44-b785-faedfbd69fe0")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -19918,8 +19918,8 @@
 			(uuid "26f3672c-9ff8-49a6-8246-61cdd9cd6028")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -23389,8 +23389,8 @@
 			(uuid "3275f39e-73c3-4f17-b4f6-d7455b54d4ce")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -25665,8 +25665,8 @@
 			(uuid "94c4ad61-2ab9-41b8-b055-5c09d67a2260")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -26531,8 +26531,8 @@
 			(uuid "ff1dd789-be7c-4741-80c7-937c1e8120cb")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -29364,8 +29364,8 @@
 			(uuid "a13fb133-9ef1-48ac-b6ab-d53dc87c74da")
 			(effects
 				(font
-					(size 0.65 0.65)
-					(thickness 0.11)
+					(size 0.85 0.85)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -36262,7 +36262,7 @@
 		(uuid "ec62da76-4276-51b7-bec2-4d02d22f1d84")
 	)
 	(segment
-		(start 16.5 33.01)
+		(start 16.500 31.400)
 		(end 17.445 33.01)
 		(width 0.55)
 		(layer "F.Cu")
@@ -38318,7 +38318,7 @@
 		(uuid "cce250e7-71ae-50c2-bed0-a99cdd36a670")
 	)
 	(segment
-		(start 16.5 37.955)
+		(start 16.500 39.600)
 		(end 15.5 36.955)
 		(width 0.55)
 		(layer "F.Cu")
@@ -38326,7 +38326,7 @@
 		(uuid "512a300f-2f87-40ed-9f81-5380827bc895")
 	)
 	(segment
-		(start 16.5 37.955)
+		(start 16.500 39.600)
 		(end 15.5 37.955)
 		(width 0.55)
 		(layer "F.Cu")
@@ -38334,7 +38334,7 @@
 		(uuid "7b0fcb9f-0e80-4270-bc4b-d82474f71c37")
 	)
 	(segment
-		(start 16.5 38.005)
+		(start 16.500 39.600)
 		(end 16.5 39.22)
 		(width 0.55)
 		(layer "F.Cu")
@@ -38342,7 +38342,7 @@
 		(uuid "a50bbcb6-cba1-559e-b969-4e00739d5234")
 	)
 	(segment
-		(start 16.5 37.955)
+		(start 16.500 39.600)
 		(end 15.5 38.955)
 		(width 0.55)
 		(layer "F.Cu")
@@ -38358,7 +38358,7 @@
 		(uuid "14360ba9-c428-451a-8ed9-61a8229b549a")
 	)
 	(via
-		(at 6 46.5)
+		(at 8.350 46.500)
 		(size 0.55)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -38380,14 +38380,6 @@
 		(layers "F.Cu" "B.Cu")
 		(net "V48_RAW")
 		(uuid "4d60febb-28b7-4d32-9bbf-3da2386629b4")
-	)
-	(via
-		(at 16.5 36.955)
-		(size 0.55)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "V48_RAW")
-		(uuid "4f750b25-05af-4da5-8cb0-09b3dba080c6")
 	)
 	(via
 		(at 16.5 39.22)

@@ -139,8 +139,8 @@ def audit_apple_hygiene(pcb_path: Path, require_fiducials: bool = True, require_
                 if on_silk and not hidden:
                     dirty_passive_silk.append(ref)
 
-    f_mask_black = bool(re.search(r'\(layer\s+"F\.Mask"[^\n]*\(color\s+"Black"\)', txt))
-    b_mask_black = bool(re.search(r'\(layer\s+"B\.Mask"[^\n]*\(color\s+"Black"\)', txt))
+    f_mask_black = bool(re.search(r'\(layer\s+"F\.Mask"(?:(?!\n\t\t\t\)).)*?\(color\s+"Black"\)', txt, re.DOTALL))
+    b_mask_black = bool(re.search(r'\(layer\s+"B\.Mask"(?:(?!\n\t\t\t\)).)*?\(color\s+"Black"\)', txt, re.DOTALL))
     enig_finish = bool(re.search(r'\(copper_finish\s+"ENIG"\)', txt))
     has_rf_keepout = (not has_rf) or ("(keepout" in txt)
     via_count = len(re.findall(r"\n\t\(via\s", txt))
