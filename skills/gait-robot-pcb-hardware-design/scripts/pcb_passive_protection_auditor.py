@@ -1856,9 +1856,28 @@ def audit_rev48_silicon_dfm_integrity(pcb_path: Path, pro_path: Optional[Path] =
     is_48v = any("48V" in n or "58V" in n for n in segs_by_net) or any("48V" in n for n in pad_rects_by_net)
     if is_48v and pro_path and pro_path.exists():
         pro = json.loads(pro_path.read_text(encoding="utf-8"))
-        for c in pro.get("net_settings", {}).get("classes", []):
-            if c.get("name") == "Power" and float(c.get("clearance", 0.0)) < 0.40:
-                pwr_errs.append(f".kicad_pro Power clearance {c.get('clearance')} mm < 0.40 mm (IPC-2221B 51-100V)")
+        ns = pro.get("net_settings", {})
+        class_clr = {
+            c.get("name"): float(c.get("clearance", 0.0))
+            for c in ns.get("classes", [])
+            if c.get("name")
+        }
+        if "HV_48V" in class_clr:
+            if class_clr["HV_48V"] < 0.40:
+                pwr_errs.append(f".kicad_pro HV_48V clearance {class_clr['HV_48V']} mm < 0.40 mm (IPC-2221B 51-100V)")
+            assigns = ns.get("netclass_assignments") or {}
+            hv_prefixes = ("V48_", "V58_", "PH_", "CHG_SW")
+            hv_exact = {"PACK_FUSED", "FET_MID", "CELL_48V", "BRK_SW"}
+            present_nets = set(segs_by_net) | set(pad_rects_by_net)
+            for net_name in sorted(present_nets):
+                if net_name in hv_exact or net_name.startswith(hv_prefixes):
+                    assigned = assigns.get(net_name) or []
+                    if not assigned or max((class_clr.get(cn, 0.0) for cn in assigned), default=0.0) < 0.40:
+                        pwr_errs.append(
+                            f".kicad_pro HV net {net_name} assigned to {assigned or ['Default']} (< 0.40 mm clearance)"
+                        )
+        elif "Power" in class_clr and class_clr["Power"] < 0.40:
+            pwr_errs.append(f".kicad_pro Power clearance {class_clr['Power']} mm < 0.40 mm (IPC-2221B 51-100V)")
     if "J_BRK_DUMP" in parts:
         jd = parts["J_BRK_DUMP"]
         if any(k in jd["val"].upper() for k in ("2R2", "200W")) and "MKDS-1,5" in jd["fp"]:

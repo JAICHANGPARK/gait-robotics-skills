@@ -1,13 +1,13 @@
 {
   "board_name": "gait_exo_joint_ring_6l",
   "board": {
-    "w": 100.0,
-    "h": 100.0,
+    "w": 94.0,
+    "h": 94.0,
     "origin": [
       0.0,
       0.0
     ],
-    "shape": "rect"
+    "shape": "circle"
   },
   "edge_band_mm": 1.0,
   "keepouts": [
@@ -451,7 +451,7 @@
       "value": "1nF_100V",
       "class": "passive",
       "side": "top",
-      "x": 20.2,
+      "x": 22.0,
       "y": 63.5,
       "rot": 0.0,
       "w": 2.75,
@@ -466,8 +466,8 @@
       "x": 16.5,
       "y": 35.5,
       "rot": 90.0,
-      "w": 7.17,
-      "h": 3.45,
+      "w": 11.65,
+      "h": 3.5,
       "locked": false
     },
     {
@@ -1147,8 +1147,8 @@
       "value": "USBLC6-4SC6",
       "class": "power",
       "side": "top",
-      "x": 14.0,
-      "y": 25.2,
+      "x": 29.9,
+      "y": 24.1,
       "rot": 0.0,
       "w": 3.9,
       "h": 2.8,
@@ -1543,8 +1543,8 @@
       "value": "10k",
       "class": "passive",
       "side": "top",
-      "x": 52.2,
-      "y": 69.4,
+      "x": 52.5,
+      "y": 69.1,
       "rot": 0.0,
       "w": 1.86,
       "h": 0.94,

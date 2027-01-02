@@ -6,8 +6,8 @@
     "gerber_netcheck": {
       "ok": true,
       "copper_layers": 8,
-      "pth_drill_hits": 433,
-      "ipc_points": 1167,
+      "pth_drill_hits": 354,
+      "ipc_points": 1088,
       "nets_checked": 156,
       "shorts_count": 0,
       "opens_count": 0,
@@ -26,77 +26,31 @@
         "silk_outside_outline_mm2": 0.0
       }
     },
-    "occupancy_top_pct": 29.8,
-    "occupancy_top_verdict": "relaxed",
+    "occupancy_top_pct": null,
+    "occupancy_top_verdict": null,
     "locked_parts_count": 27,
     "postroute": {
-      "total_vias": 371,
+      "total_vias": 292,
       "via_dfm": {
         "board_thickness_mm": 1.6,
-        "total_vias": 371,
+        "total_vias": 292,
         "min_drill_mm": 0.2,
         "min_pad_mm": 0.4,
         "min_annular_ring_mm": 0.1,
         "max_aspect_ratio": 8.0,
-        "count_lt_0p25_drill": 156,
-        "count_ar_lt_0p125": 156,
+        "count_lt_0p25_drill": 266,
+        "count_ar_lt_0p125": 266,
         "via_size_histogram": {
-          "0.40/0.20": 134,
-          "0.42/0.22": 1,
-          "0.45/0.22": 1,
-          "0.45/0.23": 20,
-          "0.50/0.25": 143,
-          "0.55/0.28": 23,
-          "0.55/0.30": 49
+          "0.40/0.20": 266,
+          "0.55/0.28": 26
         },
         "single_via_power_nets": []
       },
-      "narrow_power_nets_count": 2,
+      "narrow_power_nets_count": 4,
       "via_fence_cluster_vias": 0,
-      "noisy_sensitive_hits_count": 2,
-      "sig_vias_near_connectors": 29,
-      "power_path_bottlenecks": [
-        {
-          "net": "STO_CHG_LOCK",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 19,
-          "via_count": 3,
-          "trace_20c_a": 0.82,
-          "vias_20c_a": 1.74,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 0.82
-        },
-        {
-          "net": "V58_CHG_DOCK",
-          "min_width_mm": 0.55,
-          "narrow_segs_lt_0p5mm": 0,
-          "via_count": 11,
-          "trace_20c_a": 2.1,
-          "vias_20c_a": 7.97,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 2.1
-        },
-        {
-          "net": "V58_CHG_FUSED",
-          "min_width_mm": 0.55,
-          "narrow_segs_lt_0p5mm": 0,
-          "via_count": 12,
-          "trace_20c_a": 2.1,
-          "vias_20c_a": 9.12,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 2.1
-        },
-        {
-          "net": "VBUS_USB_IN",
-          "min_width_mm": 0.275,
-          "narrow_segs_lt_0p5mm": 4,
-          "via_count": 2,
-          "trace_20c_a": 1.27,
-          "vias_20c_a": 1.45,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 1.27
-        }
-      ]
+      "noisy_sensitive_hits_count": 0,
+      "sig_vias_near_connectors": 6,
+      "power_path_bottlenecks": []
     }
   },
   {
@@ -106,8 +60,8 @@
     "gerber_netcheck": {
       "ok": true,
       "copper_layers": 6,
-      "pth_drill_hits": 386,
-      "ipc_points": 852,
+      "pth_drill_hits": 213,
+      "ipc_points": 679,
       "nets_checked": 102,
       "shorts_count": 0,
       "opens_count": 0,
@@ -126,34 +80,30 @@
         "silk_outside_outline_mm2": 0.0
       }
     },
-    "occupancy_top_pct": 13.7,
-    "occupancy_top_verdict": "relaxed",
+    "occupancy_top_pct": null,
+    "occupancy_top_verdict": null,
     "locked_parts_count": 13,
     "postroute": {
-      "total_vias": 373,
+      "total_vias": 200,
       "via_dfm": {
         "board_thickness_mm": 1.6,
-        "total_vias": 373,
+        "total_vias": 200,
         "min_drill_mm": 0.2,
         "min_pad_mm": 0.4,
         "min_annular_ring_mm": 0.1,
         "max_aspect_ratio": 8.0,
-        "count_lt_0p25_drill": 168,
-        "count_ar_lt_0p125": 168,
+        "count_lt_0p25_drill": 174,
+        "count_ar_lt_0p125": 174,
         "via_size_histogram": {
-          "0.40/0.20": 151,
-          "0.45/0.22": 3,
-          "0.45/0.23": 14,
-          "0.50/0.25": 107,
-          "0.55/0.28": 45,
-          "0.55/0.30": 53
+          "0.40/0.20": 174,
+          "0.55/0.28": 26
         },
         "single_via_power_nets": []
       },
       "narrow_power_nets_count": 0,
-      "via_fence_cluster_vias": 3,
-      "noisy_sensitive_hits_count": 2,
-      "sig_vias_near_connectors": 9,
+      "via_fence_cluster_vias": 2,
+      "noisy_sensitive_hits_count": 0,
+      "sig_vias_near_connectors": 4,
       "power_path_bottlenecks": []
     }
   },
@@ -184,8 +134,8 @@
         "silk_outside_outline_mm2": 0.0
       }
     },
-    "occupancy_top_pct": 8.9,
-    "occupancy_top_verdict": "relaxed",
+    "occupancy_top_pct": null,
+    "occupancy_top_verdict": null,
     "locked_parts_count": 13,
     "postroute": {
       "total_vias": 104,
@@ -239,8 +189,8 @@
         "silk_outside_outline_mm2": 0.0
       }
     },
-    "occupancy_top_pct": 3.3,
-    "occupancy_top_verdict": "relaxed",
+    "occupancy_top_pct": null,
+    "occupancy_top_verdict": null,
     "locked_parts_count": 13,
     "postroute": {
       "total_vias": 34,
@@ -274,9 +224,9 @@
     "gerber_netcheck": {
       "ok": true,
       "copper_layers": 4,
-      "pth_drill_hits": 388,
-      "ipc_points": 849,
-      "nets_checked": 120,
+      "pth_drill_hits": 343,
+      "ipc_points": 808,
+      "nets_checked": 122,
       "shorts_count": 0,
       "opens_count": 0,
       "undrilled_count": 0,
@@ -294,146 +244,45 @@
         "silk_outside_outline_mm2": 0.0
       }
     },
-    "occupancy_top_pct": 17.7,
-    "occupancy_top_verdict": "relaxed",
+    "occupancy_top_pct": null,
+    "occupancy_top_verdict": null,
     "locked_parts_count": 13,
     "postroute": {
-      "total_vias": 360,
+      "total_vias": 315,
       "via_dfm": {
         "board_thickness_mm": 1.6,
-        "total_vias": 360,
+        "total_vias": 315,
         "min_drill_mm": 0.2,
         "min_pad_mm": 0.4,
         "min_annular_ring_mm": 0.1,
         "max_aspect_ratio": 8.0,
-        "count_lt_0p25_drill": 169,
-        "count_ar_lt_0p125": 169,
+        "count_lt_0p25_drill": 244,
+        "count_ar_lt_0p125": 244,
         "via_size_histogram": {
-          "0.40/0.20": 144,
-          "0.45/0.23": 25,
-          "0.50/0.25": 105,
-          "0.55/0.30": 86
+          "0.40/0.20": 243,
+          "0.45/0.22": 1,
+          "0.50/0.25": 6,
+          "0.55/0.28": 65
         },
         "single_via_power_nets": []
       },
-      "narrow_power_nets_count": 26,
-      "via_fence_cluster_vias": 3,
+      "narrow_power_nets_count": 15,
+      "via_fence_cluster_vias": 5,
       "noisy_sensitive_hits_count": 0,
-      "sig_vias_near_connectors": 22,
-      "power_path_bottlenecks": [
-        {
-          "net": "CELL_48V",
-          "min_width_mm": 0.45,
-          "narrow_segs_lt_0p5mm": 1,
-          "via_count": 13,
-          "trace_20c_a": 1.82,
-          "vias_20c_a": 9.88,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 1.82
-        },
-        {
-          "net": "CHG_ACUV",
-          "min_width_mm": 0.12,
-          "narrow_segs_lt_0p5mm": 8,
-          "via_count": 0,
-          "trace_20c_a": 0.7,
-          "vias_20c_a": null,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 0.7
-        },
-        {
-          "net": "CHG_BTST1",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 11,
-          "via_count": 4,
-          "trace_20c_a": 0.82,
-          "vias_20c_a": 2.32,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 0.82
-        },
-        {
-          "net": "CHG_BTST2",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 8,
-          "via_count": 2,
-          "trace_20c_a": 0.82,
-          "vias_20c_a": 1.16,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 0.82
-        },
-        {
-          "net": "CHG_CE_N",
-          "min_width_mm": 0.12,
-          "narrow_segs_lt_0p5mm": 12,
-          "via_count": 0,
-          "trace_20c_a": 0.7,
-          "vias_20c_a": null,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 0.7
-        },
-        {
-          "net": "CHG_FB",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 6,
-          "via_count": 0,
-          "trace_20c_a": 0.82,
-          "vias_20c_a": null,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 0.82
-        },
-        {
-          "net": "CHG_FBG",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 6,
-          "via_count": 2,
-          "trace_20c_a": 0.82,
-          "vias_20c_a": 1.25,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 0.82
-        },
-        {
-          "net": "CHG_FSW",
-          "min_width_mm": 0.12,
-          "narrow_segs_lt_0p5mm": 12,
-          "via_count": 2,
-          "trace_20c_a": 0.7,
-          "vias_20c_a": 1.16,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 0.7
-        },
-        {
-          "net": "CHG_G",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 7,
-          "via_count": 0,
-          "trace_20c_a": 0.82,
-          "vias_20c_a": null,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 0.82
-        },
-        {
-          "net": "CHG_HD1",
-          "min_width_mm": 0.12,
-          "narrow_segs_lt_0p5mm": 10,
-          "via_count": 2,
-          "trace_20c_a": 0.7,
-          "vias_20c_a": 1.16,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 0.7
-        }
-      ]
+      "sig_vias_near_connectors": 7,
+      "power_path_bottlenecks": []
     }
   },
   {
-    "robot": "GaitLite-W1",
+    "robot": "GAITLITE-W1",
     "board": "gaitlite_4l_mainboard",
     "baseline_json": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_4l_mainboard_locked_baseline.json",
     "gerber_netcheck": {
       "ok": true,
       "copper_layers": 4,
-      "pth_drill_hits": 621,
-      "ipc_points": 1514,
-      "nets_checked": 192,
+      "pth_drill_hits": 477,
+      "ipc_points": 1386,
+      "nets_checked": 195,
       "shorts_count": 0,
       "opens_count": 0,
       "undrilled_count": 0,
@@ -451,139 +300,35 @@
         "silk_outside_outline_mm2": 0.0
       }
     },
-    "occupancy_top_pct": 26.8,
-    "occupancy_top_verdict": "relaxed",
+    "occupancy_top_pct": null,
+    "occupancy_top_verdict": null,
     "locked_parts_count": 26,
     "postroute": {
-      "total_vias": 575,
+      "total_vias": 431,
       "via_dfm": {
         "board_thickness_mm": 1.6,
-        "total_vias": 575,
+        "total_vias": 431,
         "min_drill_mm": 0.2,
         "min_pad_mm": 0.4,
         "min_annular_ring_mm": 0.1,
         "max_aspect_ratio": 8.0,
-        "count_lt_0p25_drill": 284,
-        "count_ar_lt_0p125": 284,
+        "count_lt_0p25_drill": 361,
+        "count_ar_lt_0p125": 361,
         "via_size_histogram": {
-          "0.40/0.20": 246,
-          "0.42/0.22": 2,
-          "0.45/0.23": 36,
-          "0.50/0.25": 223,
-          "0.55/0.30": 68
+          "0.40/0.20": 361,
+          "0.50/0.25": 70
         },
         "single_via_power_nets": []
       },
-      "narrow_power_nets_count": 28,
-      "via_fence_cluster_vias": 2,
-      "noisy_sensitive_hits_count": 5,
-      "sig_vias_near_connectors": 17,
-      "power_path_bottlenecks": [
-        {
-          "net": "CHG_ACUV",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 8,
-          "via_count": 3,
-          "trace_20c_a": 0.82,
-          "vias_20c_a": 1.74,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 0.82
-        },
-        {
-          "net": "CHG_BTST1",
-          "min_width_mm": 0.12,
-          "narrow_segs_lt_0p5mm": 16,
-          "via_count": 2,
-          "trace_20c_a": 0.7,
-          "vias_20c_a": 1.34,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 0.7
-        },
-        {
-          "net": "CHG_BTST2",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 5,
-          "via_count": 0,
-          "trace_20c_a": 0.82,
-          "vias_20c_a": null,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 0.82
-        },
-        {
-          "net": "CHG_FB",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 10,
-          "via_count": 2,
-          "trace_20c_a": 0.82,
-          "vias_20c_a": 1.16,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 0.82
-        },
-        {
-          "net": "CHG_FBG",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 6,
-          "via_count": 2,
-          "trace_20c_a": 0.82,
-          "vias_20c_a": 1.16,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 0.82
-        },
-        {
-          "net": "CHG_FSW",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 5,
-          "via_count": 2,
-          "trace_20c_a": 0.82,
-          "vias_20c_a": 1.16,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 0.82
-        },
-        {
-          "net": "CHG_HD1",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 12,
-          "via_count": 2,
-          "trace_20c_a": 0.82,
-          "vias_20c_a": 1.16,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 0.82
-        },
-        {
-          "net": "CHG_HD2",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 5,
-          "via_count": 2,
-          "trace_20c_a": 0.82,
-          "vias_20c_a": 1.16,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 0.82
-        },
-        {
-          "net": "CHG_ICHG",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 5,
-          "via_count": 2,
-          "trace_20c_a": 0.82,
-          "vias_20c_a": 1.16,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 0.82
-        },
-        {
-          "net": "CHG_ILIM",
-          "min_width_mm": 0.12,
-          "narrow_segs_lt_0p5mm": 9,
-          "via_count": 2,
-          "trace_20c_a": 0.7,
-          "vias_20c_a": 1.16,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 0.7
-        }
-      ]
+      "narrow_power_nets_count": 15,
+      "via_fence_cluster_vias": 3,
+      "noisy_sensitive_hits_count": 1,
+      "sig_vias_near_connectors": 9,
+      "power_path_bottlenecks": []
     }
   },
   {
-    "robot": "GaitLite-W1",
+    "robot": "GAITLITE-W1",
     "board": "gaitlite_bms_6s_4l",
     "baseline_json": "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_bms_6s_4l_locked_baseline.json",
     "gerber_netcheck": {
@@ -591,7 +336,7 @@
       "copper_layers": 4,
       "pth_drill_hits": 133,
       "ipc_points": 302,
-      "nets_checked": 42,
+      "nets_checked": 44,
       "shorts_count": 0,
       "opens_count": 0,
       "undrilled_count": 0,
@@ -609,8 +354,8 @@
         "silk_outside_outline_mm2": 0.0
       }
     },
-    "occupancy_top_pct": 9.0,
-    "occupancy_top_verdict": "relaxed",
+    "occupancy_top_pct": null,
+    "occupancy_top_verdict": null,
     "locked_parts_count": 9,
     "postroute": {
       "total_vias": 121,
@@ -638,39 +383,18 @@
       "via_fence_cluster_vias": 0,
       "noisy_sensitive_hits_count": 0,
       "sig_vias_near_connectors": 22,
-      "power_path_bottlenecks": [
-        {
-          "net": "CHG_G",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 5,
-          "via_count": 0,
-          "trace_20c_a": 0.82,
-          "vias_20c_a": null,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 0.82
-        },
-        {
-          "net": "VBAT_OUT",
-          "min_width_mm": 0.225,
-          "narrow_segs_lt_0p5mm": 11,
-          "via_count": 15,
-          "trace_20c_a": 1.1,
-          "vias_20c_a": 11.4,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 1.1
-        }
-      ]
+      "power_path_bottlenecks": []
     }
   },
   {
-    "robot": "TitanStride-H48",
+    "robot": "TITANSTRIDE-H48",
     "board": "titanstride_h48_hub_8l",
     "baseline_json": "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_hub_8l_locked_baseline.json",
     "gerber_netcheck": {
       "ok": true,
       "copper_layers": 8,
-      "pth_drill_hits": 508,
-      "ipc_points": 1255,
+      "pth_drill_hits": 685,
+      "ipc_points": 1432,
       "nets_checked": 158,
       "shorts_count": 0,
       "opens_count": 0,
@@ -689,87 +413,43 @@
         "silk_outside_outline_mm2": 0.0
       }
     },
-    "occupancy_top_pct": 37.1,
-    "occupancy_top_verdict": "relaxed",
+    "occupancy_top_pct": null,
+    "occupancy_top_verdict": null,
     "locked_parts_count": 29,
     "postroute": {
-      "total_vias": 430,
+      "total_vias": 607,
       "via_dfm": {
         "board_thickness_mm": 1.6,
-        "total_vias": 430,
+        "total_vias": 607,
         "min_drill_mm": 0.2,
         "min_pad_mm": 0.4,
         "min_annular_ring_mm": 0.1,
         "max_aspect_ratio": 8.0,
-        "count_lt_0p25_drill": 159,
-        "count_ar_lt_0p125": 159,
+        "count_lt_0p25_drill": 501,
+        "count_ar_lt_0p125": 501,
         "via_size_histogram": {
-          "0.40/0.20": 153,
-          "0.45/0.23": 6,
-          "0.50/0.25": 117,
-          "0.55/0.28": 24,
-          "0.60/0.30": 9,
-          "0.70/0.35": 121
+          "0.40/0.20": 501,
+          "0.55/0.28": 37,
+          "0.70/0.35": 69
         },
         "single_via_power_nets": []
       },
-      "narrow_power_nets_count": 3,
+      "narrow_power_nets_count": 4,
       "via_fence_cluster_vias": 0,
-      "noisy_sensitive_hits_count": 2,
-      "sig_vias_near_connectors": 11,
-      "power_path_bottlenecks": [
-        {
-          "net": "STO_CHG_LOCK",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 31,
-          "via_count": 2,
-          "trace_20c_a": 1.36,
-          "vias_20c_a": 1.16,
-          "weakest_element": "via_array",
-          "path_rating_20c_a": 1.16
-        },
-        {
-          "net": "V58_CHG_DOCK",
-          "min_width_mm": 0.55,
-          "narrow_segs_lt_0p5mm": 0,
-          "via_count": 14,
-          "trace_20c_a": 3.48,
-          "vias_20c_a": 11.82,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 3.48
-        },
-        {
-          "net": "V58_CHG_FUSED",
-          "min_width_mm": 0.275,
-          "narrow_segs_lt_0p5mm": 3,
-          "via_count": 14,
-          "trace_20c_a": 2.1,
-          "vias_20c_a": 11.82,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 2.1
-        },
-        {
-          "net": "VBUS_USB_IN",
-          "min_width_mm": 0.275,
-          "narrow_segs_lt_0p5mm": 5,
-          "via_count": 0,
-          "trace_20c_a": 2.1,
-          "vias_20c_a": null,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 2.1
-        }
-      ]
+      "noisy_sensitive_hits_count": 5,
+      "sig_vias_near_connectors": 18,
+      "power_path_bottlenecks": []
     }
   },
   {
-    "robot": "TitanStride-H48",
+    "robot": "TITANSTRIDE-H48",
     "board": "titanstride_h48_joint_6l",
     "baseline_json": "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_joint_6l_locked_baseline.json",
     "gerber_netcheck": {
       "ok": true,
       "copper_layers": 6,
-      "pth_drill_hits": 375,
-      "ipc_points": 909,
+      "pth_drill_hits": 326,
+      "ipc_points": 858,
       "nets_checked": 109,
       "shorts_count": 0,
       "opens_count": 0,
@@ -788,45 +468,44 @@
         "silk_outside_outline_mm2": 0.0
       }
     },
-    "occupancy_top_pct": 18.9,
-    "occupancy_top_verdict": "relaxed",
+    "occupancy_top_pct": null,
+    "occupancy_top_verdict": null,
     "locked_parts_count": 18,
     "postroute": {
-      "total_vias": 357,
+      "total_vias": 306,
       "via_dfm": {
         "board_thickness_mm": 1.6,
-        "total_vias": 357,
+        "total_vias": 306,
         "min_drill_mm": 0.2,
         "min_pad_mm": 0.4,
         "min_annular_ring_mm": 0.1,
         "max_aspect_ratio": 8.0,
-        "count_lt_0p25_drill": 164,
-        "count_ar_lt_0p125": 164,
+        "count_lt_0p25_drill": 191,
+        "count_ar_lt_0p125": 191,
         "via_size_histogram": {
-          "0.40/0.20": 164,
-          "0.55/0.28": 34,
-          "0.60/0.30": 8,
-          "0.70/0.35": 151
+          "0.40/0.20": 191,
+          "0.55/0.28": 42,
+          "0.70/0.35": 73
         },
         "single_via_power_nets": []
       },
       "narrow_power_nets_count": 0,
       "via_fence_cluster_vias": 0,
       "noisy_sensitive_hits_count": 0,
-      "sig_vias_near_connectors": 9,
+      "sig_vias_near_connectors": 4,
       "power_path_bottlenecks": []
     }
   },
   {
-    "robot": "TitanStride-H48",
+    "robot": "TITANSTRIDE-H48",
     "board": "titanstride_h48_bms_4l",
     "baseline_json": "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_bms_4l_locked_baseline.json",
     "gerber_netcheck": {
       "ok": true,
       "copper_layers": 4,
-      "pth_drill_hits": 421,
-      "ipc_points": 914,
-      "nets_checked": 125,
+      "pth_drill_hits": 512,
+      "ipc_points": 1009,
+      "nets_checked": 131,
       "shorts_count": 0,
       "opens_count": 0,
       "undrilled_count": 0,
@@ -844,135 +523,33 @@
         "silk_outside_outline_mm2": 0.0
       }
     },
-    "occupancy_top_pct": 33.1,
-    "occupancy_top_verdict": "relaxed",
+    "occupancy_top_pct": null,
+    "occupancy_top_verdict": null,
     "locked_parts_count": 17,
     "postroute": {
-      "total_vias": 373,
+      "total_vias": 464,
       "via_dfm": {
         "board_thickness_mm": 1.6,
-        "total_vias": 373,
+        "total_vias": 464,
         "min_drill_mm": 0.2,
         "min_pad_mm": 0.4,
         "min_annular_ring_mm": 0.1,
         "max_aspect_ratio": 8.0,
-        "count_lt_0p25_drill": 104,
-        "count_ar_lt_0p125": 104,
+        "count_lt_0p25_drill": 318,
+        "count_ar_lt_0p125": 318,
         "via_size_histogram": {
-          "0.40/0.20": 98,
-          "0.45/0.23": 6,
-          "0.50/0.25": 89,
-          "0.60/0.30": 8,
-          "0.70/0.35": 172
+          "0.40/0.20": 318,
+          "0.50/0.25": 8,
+          "0.55/0.28": 59,
+          "0.70/0.35": 79
         },
         "single_via_power_nets": []
       },
-      "narrow_power_nets_count": 25,
-      "via_fence_cluster_vias": 0,
+      "narrow_power_nets_count": 15,
+      "via_fence_cluster_vias": 3,
       "noisy_sensitive_hits_count": 0,
-      "sig_vias_near_connectors": 1,
-      "power_path_bottlenecks": [
-        {
-          "net": "CHG_ACUV",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 8,
-          "via_count": 0,
-          "trace_20c_a": 1.36,
-          "vias_20c_a": null,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 1.36
-        },
-        {
-          "net": "CHG_BTST1",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 12,
-          "via_count": 0,
-          "trace_20c_a": 1.36,
-          "vias_20c_a": null,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 1.36
-        },
-        {
-          "net": "CHG_BTST2",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 8,
-          "via_count": 2,
-          "trace_20c_a": 1.36,
-          "vias_20c_a": 1.16,
-          "weakest_element": "via_array",
-          "path_rating_20c_a": 1.16
-        },
-        {
-          "net": "CHG_CE_N",
-          "min_width_mm": 0.12,
-          "narrow_segs_lt_0p5mm": 10,
-          "via_count": 2,
-          "trace_20c_a": 1.15,
-          "vias_20c_a": 1.16,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 1.15
-        },
-        {
-          "net": "CHG_FB",
-          "min_width_mm": 0.12,
-          "narrow_segs_lt_0p5mm": 10,
-          "via_count": 2,
-          "trace_20c_a": 1.15,
-          "vias_20c_a": 1.34,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 1.15
-        },
-        {
-          "net": "CHG_FBG",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 4,
-          "via_count": 2,
-          "trace_20c_a": 1.36,
-          "vias_20c_a": 1.16,
-          "weakest_element": "via_array",
-          "path_rating_20c_a": 1.16
-        },
-        {
-          "net": "CHG_FSW",
-          "min_width_mm": 0.12,
-          "narrow_segs_lt_0p5mm": 11,
-          "via_count": 2,
-          "trace_20c_a": 1.15,
-          "vias_20c_a": 1.34,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 1.15
-        },
-        {
-          "net": "CHG_G",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 8,
-          "via_count": 0,
-          "trace_20c_a": 1.36,
-          "vias_20c_a": null,
-          "weakest_element": "trace_min_width",
-          "path_rating_20c_a": 1.36
-        },
-        {
-          "net": "CHG_HD1",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 7,
-          "via_count": 2,
-          "trace_20c_a": 1.36,
-          "vias_20c_a": 1.34,
-          "weakest_element": "via_array",
-          "path_rating_20c_a": 1.34
-        },
-        {
-          "net": "CHG_HD2",
-          "min_width_mm": 0.15,
-          "narrow_segs_lt_0p5mm": 12,
-          "via_count": 2,
-          "trace_20c_a": 1.36,
-          "vias_20c_a": 1.34,
-          "weakest_element": "via_array",
-          "path_rating_20c_a": 1.34
-        }
-      ]
+      "sig_vias_near_connectors": 6,
+      "power_path_bottlenecks": []
     }
   }
 ]

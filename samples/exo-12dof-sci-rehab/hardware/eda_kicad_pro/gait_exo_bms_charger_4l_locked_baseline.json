@@ -1,8 +1,8 @@
 {
   "board_name": "gait_exo_bms_charger_4l",
   "board": {
-    "w": 100.0,
-    "h": 100.0,
+    "w": 124.0,
+    "h": 76.0,
     "origin": [
       0.0,
       0.0
@@ -94,8 +94,8 @@
       "x": 99.0,
       "y": 26.0,
       "rot": 0.0,
-      "w": 7.17,
-      "h": 3.45,
+      "w": 11.65,
+      "h": 3.5,
       "locked": false
     },
     {
@@ -159,7 +159,7 @@
       "locked": false
     },
     {
-      "ref": "Q_DSG1",
+      "ref": "Q_CHG1",
       "value": "ISC036N10NM6",
       "class": "power",
       "side": "top",
@@ -168,6 +168,18 @@
       "rot": 0.0,
       "w": 6.95,
       "h": 4.71,
+      "locked": false
+    },
+    {
+      "ref": "R_G_DSG2",
+      "value": "10R",
+      "class": "passive",
+      "side": "top",
+      "x": 87.2,
+      "y": 38.5,
+      "rot": 0.0,
+      "w": 1.86,
+      "h": 0.94,
       "locked": false
     },
     {
@@ -591,7 +603,7 @@
       "locked": false
     },
     {
-      "ref": "R_G_CHG",
+      "ref": "R_G_CHG1",
       "value": "10R",
       "class": "passive",
       "side": "top",
@@ -1071,6 +1083,18 @@
       "locked": false
     },
     {
+      "ref": "R_G_CHG2",
+      "value": "10R",
+      "class": "passive",
+      "side": "top",
+      "x": 75.7,
+      "y": 38.5,
+      "rot": 0.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
       "ref": "R_BAT_SHUNT",
       "value": "5mOhm",
       "class": "passive",
@@ -1198,8 +1222,8 @@
       "x": 27.5,
       "y": 8.5,
       "rot": 0.0,
-      "w": 7.17,
-      "h": 3.45,
+      "w": 11.65,
+      "h": 3.5,
       "locked": false
     },
     {
@@ -1215,7 +1239,7 @@
       "locked": false
     },
     {
-      "ref": "Q_CHG2",
+      "ref": "Q_DSG2",
       "value": "ISC036N10NM6",
       "class": "power",
       "side": "top",
@@ -1467,7 +1491,7 @@
       "locked": false
     },
     {
-      "ref": "Q_CHG1",
+      "ref": "Q_DSG1",
       "value": "ISC036N10NM6",
       "class": "power",
       "side": "top",
@@ -1479,7 +1503,7 @@
       "locked": false
     },
     {
-      "ref": "Q_DSG2",
+      "ref": "Q_CHG2",
       "value": "ISC036N10NM6",
       "class": "power",
       "side": "top",
@@ -1599,7 +1623,7 @@
       "locked": false
     },
     {
-      "ref": "R_G_DSG",
+      "ref": "R_G_DSG1",
       "value": "10R",
       "class": "passive",
       "side": "top",

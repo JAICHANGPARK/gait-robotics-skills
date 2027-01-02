@@ -1,0 +1,16 @@
+(version 1)
+
+(rule "JEDEC_HV_IC_SameFootprint_PadToPad"
+  (constraint clearance (min 0.12mm))
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent")
+  (severity error))
+
+(rule "JEDEC_HV_IC_PinEscape_PadToTrack"
+  (constraint clearance (min 0.12mm))
+  (condition "((A.Type == 'Pad' && B.Type == 'Track') || (A.Type == 'Track' && B.Type == 'Pad')) && (A.MemberOfFootprint('U_DRV') || A.MemberOfFootprint('U_CHG') || A.MemberOfFootprint('U_5V') || A.MemberOfFootprint('U_BMS') || B.MemberOfFootprint('U_DRV') || B.MemberOfFootprint('U_CHG') || B.MemberOfFootprint('U_5V') || B.MemberOfFootprint('U_BMS'))")
+  (severity error))
+
+(rule "JEDEC_HV_IC_Courtyard_Fanout"
+  (constraint clearance (min 0.12mm))
+  (condition "(A.intersectsCourtyard('U_DRV') && B.intersectsCourtyard('U_DRV')) || (A.intersectsCourtyard('U_CHG') && B.intersectsCourtyard('U_CHG')) || (A.intersectsCourtyard('U_5V') && B.intersectsCourtyard('U_5V')) || (A.intersectsCourtyard('U_BMS') && B.intersectsCourtyard('U_BMS'))")
+  (severity error))

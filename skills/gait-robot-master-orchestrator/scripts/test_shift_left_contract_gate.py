@@ -263,6 +263,47 @@ class TestShiftLeftContractGate(unittest.TestCase):
             self.assertIn("single_via_power_nets", joined)
             self.assertIn("titanstride_h48_joint_6l", joined)
 
+    def test_sl2_catches_stale_drc_after_pcb_mutation(self) -> None:
+        import hashlib, json
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            manifest_entries = []
+            for rel in sl.PRODUCTION_PCBS:
+                pcb_p = root / rel
+                drc_rel = rel.replace(".kicad_pcb", "_drc.json")
+                drc_p = root / drc_rel
+                pcb_p.parent.mkdir(parents=True, exist_ok=True)
+                pcb_p.write_text('(kicad_pcb "J_CUFF_FIT" "J_HEEL_CUP")\n', encoding="utf-8")
+                drc_p.write_text('{"violations": [], "unconnected_items": []}\n', encoding="utf-8")
+                manifest_entries.append({
+                    "pcb_rel": rel,
+                    "drc_rel": drc_rel,
+                    "pcb_sha256": hashlib.sha256(pcb_p.read_bytes()).hexdigest(),
+                    "drc_sha256": hashlib.sha256(drc_p.read_bytes()).hexdigest(),
+                    "error_count": 0,
+                    "unconnected_count": 0,
+                })
+            for fw_rel in (
+                "samples/exo-12dof-sci-rehab/software/cuff_fit_safety_interlock.h",
+                "samples/exo-12dof-sci-rehab/software/paralytic_shoe_foot_contact.h",
+            ):
+                fp = root / fw_rel
+                fp.parent.mkdir(parents=True, exist_ok=True)
+                fp.write_text("// stub\n", encoding="utf-8")
+            (root / "samples/pcb_kicad_drc_manifest.json").write_text(
+                json.dumps({"boards": manifest_entries}), encoding="utf-8"
+            )
+            # Clean before mutation
+            ok_res = sl._check_sl2_firmware_pcb_drc(root)
+            self.assertTrue(ok_res["passed"], ok_res["errors"])
+            self.assertEqual(ok_res["drc_reports_checked"], 10)
+            # Mutate one .kicad_pcb -> SL-2 must catch stale DRC
+            mut_p = root / sl.PRODUCTION_PCBS[0]
+            mut_p.write_text('(kicad_pcb "J_CUFF_FIT" "J_HEEL_CUP" "CHANGED")\n', encoding="utf-8")
+            bad_res = sl._check_sl2_firmware_pcb_drc(root)
+            self.assertFalse(bad_res["passed"])
+            self.assertTrue(any("Stale DRC report" in e for e in bad_res["errors"]), bad_res["errors"])
+
 
 if __name__ == "__main__":
     unittest.main()

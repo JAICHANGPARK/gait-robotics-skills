@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import ast
 import builtins
+import hashlib
 import importlib.util
 import json
 import math
@@ -49,6 +50,9 @@ PRODUCTION_PCBS: Tuple[str, ...] = (
     "samples/exo-12dof-sci-rehab/hardware/eda_kicad_pro/gait_exo_bms_charger_4l.kicad_pcb",
     "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_4l_mainboard.kicad_pcb",
     "samples/gaitlite-w1-daily-wearable/pcb_driver/gaitlite_bms_6s_4l.kicad_pcb",
+    "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_hub_8l.kicad_pcb",
+    "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_joint_6l.kicad_pcb",
+    "samples/heavy-48v-gait-assist/pcb_eda/titanstride_h48_bms_4l.kicad_pcb",
 )
 
 MANDATORY_REV63_SOLIDS: Tuple[Tuple[str, str, str], ...] = (
@@ -127,6 +131,20 @@ def _expand_copper_layers(raw_tokens: Sequence[str], board_copper_layers: Sequen
     return out
 
 
+def _point_in_polygon(px: float, py: float, poly: Sequence[Tuple[float, float]]) -> bool:
+    """Standard ray-casting point-in-polygon check (handles circular/ring keepouts accurately)."""
+    inside = False
+    n = len(poly)
+    j = n - 1
+    for i in range(n):
+        xi, yi = poly[i]
+        xj, yj = poly[j]
+        if ((yi > py) != (yj > py)) and (px < (xj - xi) * (py - yi) / ((yj - yi) or 1e-12) + xi):
+            inside = not inside
+        j = i
+    return inside
+
+
 def find_keepout_pad_violations(pcb_text: str, pcb_label: str = "<pcb>") -> List[str]:
     """Pure-Python KiCad `.kicad_pcb` checker for copper pads inside track-prohibited keepouts."""
     # Board copper layers present
@@ -135,22 +153,22 @@ def find_keepout_pad_violations(pcb_text: str, pcb_label: str = "<pcb>") -> List
         board_copper = ["F.Cu", "B.Cu"]
 
     # Extract keepout zones where tracks are not_allowed
-    keepouts: List[Tuple[float, float, float, float, set[str]]] = []
+    keepouts: List[Tuple[float, float, float, float, List[Tuple[float, float]], set[str]]] = []
     for zb in _extract_balanced_blocks(pcb_text, "(zone"):
         ko_match = re.search(r"\(keepout\b[\s\S]*?\(tracks\s+not_allowed\)", zb)
         if not ko_match:
             continue
         lay_m = re.search(r"\(layers?\s+([^)]+)\)", zb)
         k_layers = _expand_copper_layers(lay_m.group(1).split() if lay_m else ["*.Cu"], board_copper)
-        poly_m = re.search(r"\(polygon\s*\(pts\s+([\s\S]*?)\)\s*\)", zb)
-        if not poly_m:
+        poly_blocks = _extract_balanced_blocks(zb, "(polygon")
+        if not poly_blocks:
             continue
-        pts = [(float(x), float(y)) for x, y in re.findall(r"\(xy\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\)", poly_m.group(1))]
+        pts = [(float(x), float(y)) for x, y in re.findall(r"\(xy\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\)", poly_blocks[0])]
         if len(pts) < 3:
             continue
         xs = [p[0] for p in pts]
         ys = [p[1] for p in pts]
-        keepouts.append((min(xs), min(ys), max(xs), max(ys), k_layers))
+        keepouts.append((min(xs), min(ys), max(xs), max(ys), pts, k_layers))
 
     if not keepouts:
         return []
@@ -196,10 +214,10 @@ def find_keepout_pad_violations(pcb_text: str, pcb_label: str = "<pcb>") -> List
             if not p_layers:
                 continue
 
-            for x0, y0, x1, y1, k_layers in keepouts:
+            for x0, y0, x1, y1, pts, k_layers in keepouts:
                 if not (p_layers & k_layers):
                     continue
-                if x0 < wx < x1 and y0 < wy < y1:
+                if x0 < wx < x1 and y0 < wy < y1 and _point_in_polygon(wx, wy, pts):
                     violations.append(
                         f"{pcb_label}: {ref}.{pad_num} ({wx:.2f},{wy:.2f}) inside keepout ({x0:.1f},{y0:.1f})-({x1:.1f},{y1:.1f})"
                     )
@@ -296,8 +314,22 @@ def _check_sl2_firmware_pcb_drc(repo_root: pathlib.Path) -> Dict[str, Any]:
         if f'"{port_ref}"' not in pcb_p.read_text(encoding="utf-8", errors="ignore"):
             errors.append(f"Firmware {fw_rel} requires physical port {port_ref}, missing in {pcb_rel}")
 
+    manifest_p = repo_root / "samples/pcb_kicad_drc_manifest.json"
+    manifest_by_pcb: Dict[str, Dict[str, Any]] = {}
+    if not manifest_p.exists():
+        errors.append("Missing DRC freshness manifest: samples/pcb_kicad_drc_manifest.json")
+    else:
+        manifest = json.loads(manifest_p.read_text(encoding="utf-8"))
+        for entry in manifest.get("boards", []):
+            if entry.get("pcb_rel"):
+                manifest_by_pcb[str(entry["pcb_rel"])] = entry
+
+    def _sha256(p: pathlib.Path) -> str:
+        return hashlib.sha256(p.read_bytes()).hexdigest()
+
     drc_checked = 0
     for pcb_rel in PRODUCTION_PCBS:
+        pcb_p = repo_root / pcb_rel
         drc_p = repo_root / pcb_rel.replace(".kicad_pcb", "_drc.json")
         if not drc_p.exists():
             errors.append(f"Missing DRC report: {drc_p.relative_to(repo_root)}")
@@ -308,6 +340,20 @@ def _check_sl2_firmware_pcb_drc(repo_root: pathlib.Path) -> Dict[str, Any]:
         drc_checked += 1
         if errs != 0 or unc != 0:
             errors.append(f"DRC gate failed ({drc_p.name}): err={errs}, unc={unc}")
+        entry = manifest_by_pcb.get(pcb_rel)
+        if not entry:
+            errors.append(f"Missing DRC manifest entry for {pcb_rel}")
+            continue
+        if pcb_p.exists() and entry.get("pcb_sha256") != _sha256(pcb_p):
+            errors.append(f"Stale DRC report for {pcb_rel} — re-run kicad-cli pcb drc")
+        pro_p = pcb_p.with_suffix(".kicad_pro")
+        if pro_p.exists() and entry.get("pro_sha256") != _sha256(pro_p):
+            errors.append(f"Stale DRC report (.kicad_pro changed) for {pcb_rel} — re-run kicad-cli pcb drc")
+        dru_p = pcb_p.with_suffix(".kicad_dru")
+        if dru_p.exists() and entry.get("dru_sha256") != _sha256(dru_p):
+            errors.append(f"Stale DRC report (.kicad_dru changed) for {pcb_rel} — re-run kicad-cli pcb drc")
+        if entry.get("drc_sha256") != _sha256(drc_p):
+            errors.append(f"Stale DRC report hash mismatch for {drc_p.name} — re-run kicad-cli pcb drc")
 
     return {"passed": not errors, "drc_reports_checked": drc_checked, "errors": errors}
 

@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-31T18:17:37",
+    "date": "2027-01-02T22:13:19",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -35,483 +35,430 @@
     "unconnected_items": [],
     "violations": [
         {
-            "description": "Drilled holes co-located",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "비아 [V58_CHG_DOCK] on F.Cu - B.Cu",
+                    "description": "PCB 텍스트 'CONTROLS & STATUS' (F.Silkscreen)",
                     "pos": {
-                        "x": 129.0,
-                        "y": 30.2
+                        "x": 65.5,
+                        "y": 71.0
                     },
-                    "uuid": "3184ff6d-bc3d-4aeb-b938-a463c257224f"
+                    "uuid": "3004f9fd-8762-4948-be54-a659b7100848"
                 },
                 {
-                    "description": "1의 PTH 패드[V58_CHG_DOCK]J_CHG_DOCK",
+                    "description": "PCB 텍스트 'CONTROLS & STATUS' (F.Silkscreen)",
                     "pos": {
-                        "x": 129.0,
-                        "y": 30.2
+                        "x": 65.5,
+                        "y": 71.0
                     },
-                    "uuid": "f7319f44-e864-49e6-84f9-501b25e51413"
+                    "uuid": "ffe8405c-4435-4450-974c-5281021cf0f3"
                 }
             ],
             "severity": "warning",
-            "type": "holes_co_located"
+            "type": "silk_overlap"
         },
         {
-            "description": "드릴홀이 서로 너무 가깝게 뚫음 (보드 설정 제약 조건 최소 값 0.2000 mm; 실제 값 0.0000 mm)",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "비아 [V48_RAW] on F.Cu - B.Cu",
+                    "description": "세그먼트 (F.Silkscreen)",
                     "pos": {
-                        "x": 123.0,
-                        "y": 79.0
+                        "x": 65.5,
+                        "y": 59.35
                     },
-                    "uuid": "1a7a4bf8-cd6a-452d-b8aa-4fc0140d765e"
+                    "uuid": "0469bb5b-131f-46b9-9eac-6ed7f9690cf3"
                 },
                 {
-                    "description": "1의 PTH 패드[V48_RAW]J_BAT",
+                    "description": "PCB 텍스트 'CONTROLS & STATUS' (F.Silkscreen)",
                     "pos": {
-                        "x": 122.0,
-                        "y": 78.0
+                        "x": 65.5,
+                        "y": 71.0
                     },
-                    "uuid": "55301ee8-5826-4f57-bacf-73af1997a4e7"
+                    "uuid": "ffe8405c-4435-4450-974c-5281021cf0f3"
                 }
             ],
             "severity": "warning",
-            "type": "hole_to_hole"
+            "type": "silk_overlap"
         },
         {
-            "description": "드릴홀이 서로 너무 가깝게 뚫음 (보드 설정 제약 조건 최소 값 0.2000 mm; 실제 값 0.0000 mm)",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "비아 [V48_RAW] on F.Cu - B.Cu",
+                    "description": "세그먼트 (F.Silkscreen)",
                     "pos": {
-                        "x": 121.0,
-                        "y": 77.0
+                        "x": 65.5,
+                        "y": 59.35
                     },
-                    "uuid": "1e3198b1-1f5d-4a9f-91c8-9208560388b4"
+                    "uuid": "0469bb5b-131f-46b9-9eac-6ed7f9690cf3"
                 },
                 {
-                    "description": "1의 PTH 패드[V48_RAW]J_BAT",
+                    "description": "PCB 텍스트 'CONTROLS & STATUS' (F.Silkscreen)",
                     "pos": {
-                        "x": 122.0,
-                        "y": 78.0
+                        "x": 65.5,
+                        "y": 71.0
                     },
-                    "uuid": "55301ee8-5826-4f57-bacf-73af1997a4e7"
+                    "uuid": "3004f9fd-8762-4948-be54-a659b7100848"
                 }
             ],
             "severity": "warning",
-            "type": "hole_to_hole"
+            "type": "silk_overlap"
         },
         {
-            "description": "드릴홀이 서로 너무 가깝게 뚫음 (보드 설정 제약 조건 최소 값 0.2000 mm; 실제 값 0.0000 mm)",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "비아 [V48_RAW] on F.Cu - B.Cu",
+                    "description": "세그먼트 (F.Silkscreen)",
                     "pos": {
-                        "x": 123.0,
-                        "y": 77.0
+                        "x": 65.5,
+                        "y": 59.35
                     },
-                    "uuid": "4af6dca2-5c36-4503-9628-eee9852dbc62"
+                    "uuid": "7ffc505e-4d4b-493d-b762-c07f6e2adb96"
                 },
                 {
-                    "description": "1의 PTH 패드[V48_RAW]J_BAT",
+                    "description": "PCB 텍스트 'CONTROLS & STATUS' (F.Silkscreen)",
                     "pos": {
-                        "x": 122.0,
-                        "y": 78.0
+                        "x": 65.5,
+                        "y": 71.0
                     },
-                    "uuid": "55301ee8-5826-4f57-bacf-73af1997a4e7"
+                    "uuid": "ffe8405c-4435-4450-974c-5281021cf0f3"
                 }
             ],
             "severity": "warning",
-            "type": "hole_to_hole"
+            "type": "silk_overlap"
         },
         {
-            "description": "드릴홀이 서로 너무 가깝게 뚫음 (보드 설정 제약 조건 최소 값 0.2000 mm; 실제 값 0.0000 mm)",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "1의 PTH 패드[V48_RAW]J_BAT",
+                    "description": "PCB 텍스트 'CONTROLS & STATUS' (F.Silkscreen)",
                     "pos": {
-                        "x": 122.0,
-                        "y": 78.0
+                        "x": 65.5,
+                        "y": 71.0
                     },
-                    "uuid": "55301ee8-5826-4f57-bacf-73af1997a4e7"
+                    "uuid": "3004f9fd-8762-4948-be54-a659b7100848"
                 },
                 {
-                    "description": "비아 [V48_RAW] on F.Cu - B.Cu",
+                    "description": "세그먼트 (F.Silkscreen)",
                     "pos": {
-                        "x": 121.0,
-                        "y": 78.0
+                        "x": 65.5,
+                        "y": 59.35
                     },
-                    "uuid": "6130337b-eba3-4b8a-b826-900811b9e9f8"
+                    "uuid": "7ffc505e-4d4b-493d-b762-c07f6e2adb96"
                 }
             ],
             "severity": "warning",
-            "type": "hole_to_hole"
+            "type": "silk_overlap"
         },
         {
-            "description": "드릴홀이 서로 너무 가깝게 뚫음 (보드 설정 제약 조건 최소 값 0.2000 mm; 실제 값 0.0000 mm)",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "1의 PTH 패드[V48_RAW]J_BAT",
+                    "description": "PCB 텍스트 'PWR' (F.Silkscreen)",
                     "pos": {
-                        "x": 122.0,
-                        "y": 78.0
+                        "x": 69.6,
+                        "y": 80.2
                     },
-                    "uuid": "55301ee8-5826-4f57-bacf-73af1997a4e7"
+                    "uuid": "06153ef3-225a-43f9-a406-92bc8b2c96a5"
                 },
                 {
-                    "description": "비아 [V48_RAW] on F.Cu - B.Cu",
+                    "description": "PCB 텍스트 'PWR' (F.Silkscreen)",
                     "pos": {
-                        "x": 122.0,
-                        "y": 77.0
+                        "x": 69.6,
+                        "y": 80.2
                     },
-                    "uuid": "63ddee7d-e0bf-483b-8421-f66c027ebd72"
+                    "uuid": "30d36317-8d29-4091-a987-8499c74825c2"
                 }
             ],
             "severity": "warning",
-            "type": "hole_to_hole"
+            "type": "silk_overlap"
         },
         {
-            "description": "Drilled holes co-located",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "1의 PTH 패드[V48_RAW]J_BAT",
+                    "description": "PCB 텍스트 'STAT' (F.Silkscreen)",
                     "pos": {
-                        "x": 122.0,
-                        "y": 78.0
+                        "x": 76.0,
+                        "y": 80.2
                     },
-                    "uuid": "55301ee8-5826-4f57-bacf-73af1997a4e7"
+                    "uuid": "55e2656f-e64c-4f4b-ae25-447d4a1537cd"
                 },
                 {
-                    "description": "비아 [V48_RAW] on F.Cu - B.Cu",
+                    "description": "PCB 텍스트 'STAT' (F.Silkscreen)",
                     "pos": {
-                        "x": 122.0,
-                        "y": 78.0
+                        "x": 76.0,
+                        "y": 80.2
                     },
-                    "uuid": "81405175-350b-4094-9976-b7be7ae2327d"
+                    "uuid": "72101cc1-1e07-4e69-9dae-e361ad268962"
                 }
             ],
             "severity": "warning",
-            "type": "holes_co_located"
+            "type": "silk_overlap"
         },
         {
-            "description": "드릴홀이 서로 너무 가깝게 뚫음 (보드 설정 제약 조건 최소 값 0.2000 mm; 실제 값 0.0000 mm)",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "1의 PTH 패드[V48_RAW]J_BAT",
+                    "description": "세그먼트 (F.Silkscreen)",
                     "pos": {
-                        "x": 122.0,
-                        "y": 78.0
+                        "x": 65.5,
+                        "y": 82.0
                     },
-                    "uuid": "55301ee8-5826-4f57-bacf-73af1997a4e7"
+                    "uuid": "06a305af-bd87-419c-a5c3-e65cde8e2087"
                 },
                 {
-                    "description": "비아 [V48_RAW] on F.Cu - B.Cu",
+                    "description": "PCB 텍스트 'RS-485 / HMI' (F.Silkscreen)",
                     "pos": {
-                        "x": 122.0,
-                        "y": 79.0
+                        "x": 82.5,
+                        "y": 81.5
                     },
-                    "uuid": "bae3dfc1-5f4b-4094-9731-dfdd7ebf1692"
+                    "uuid": "4ea4d2eb-4665-49ff-8137-7f517d65cd9e"
                 }
             ],
             "severity": "warning",
-            "type": "hole_to_hole"
+            "type": "silk_overlap"
         },
         {
-            "description": "드릴홀이 서로 너무 가깝게 뚫음 (보드 설정 제약 조건 최소 값 0.2000 mm; 실제 값 0.0000 mm)",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "1의 PTH 패드[V48_RAW]J_BAT",
+                    "description": "PCB 텍스트 'RS-485 / HMI' (F.Silkscreen)",
                     "pos": {
-                        "x": 122.0,
-                        "y": 78.0
+                        "x": 82.5,
+                        "y": 81.5
                     },
-                    "uuid": "55301ee8-5826-4f57-bacf-73af1997a4e7"
+                    "uuid": "4ea4d2eb-4665-49ff-8137-7f517d65cd9e"
                 },
                 {
-                    "description": "비아 [V48_RAW] on F.Cu - B.Cu",
+                    "description": "세그먼트 (F.Silkscreen)",
                     "pos": {
-                        "x": 123.0,
-                        "y": 78.0
+                        "x": 65.5,
+                        "y": 82.0
                     },
-                    "uuid": "da8cf66d-6c6f-4589-ac3c-ecc5b3a7bcc6"
+                    "uuid": "727ff0bd-7f15-4f65-adcb-eb2c245d59c0"
                 }
             ],
             "severity": "warning",
-            "type": "hole_to_hole"
+            "type": "silk_overlap"
         },
         {
-            "description": "드릴홀이 서로 너무 가깝게 뚫음 (보드 설정 제약 조건 최소 값 0.2000 mm; 실제 값 0.0000 mm)",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "1의 PTH 패드[V48_RAW]J_BAT",
+                    "description": "PCB 텍스트 'RS-485 / HMI' (F.Silkscreen)",
                     "pos": {
-                        "x": 122.0,
-                        "y": 78.0
+                        "x": 82.5,
+                        "y": 81.5
                     },
-                    "uuid": "55301ee8-5826-4f57-bacf-73af1997a4e7"
+                    "uuid": "2c07827b-0a4e-403f-bbd4-0e606fbdd439"
                 },
                 {
-                    "description": "비아 [V48_RAW] on F.Cu - B.Cu",
+                    "description": "PCB 텍스트 'RS-485 / HMI' (F.Silkscreen)",
                     "pos": {
-                        "x": 121.0,
-                        "y": 79.0
+                        "x": 82.5,
+                        "y": 81.5
                     },
-                    "uuid": "fa95084c-144c-4edb-8c09-64c8912189f4"
+                    "uuid": "4ea4d2eb-4665-49ff-8137-7f517d65cd9e"
                 }
             ],
             "severity": "warning",
-            "type": "hole_to_hole"
+            "type": "silk_overlap"
         },
         {
-            "description": "Drilled holes co-located",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "비아 [V58_CHG_DOCK] on F.Cu - B.Cu",
+                    "description": "세그먼트 (F.Silkscreen)",
                     "pos": {
-                        "x": 129.0,
-                        "y": 30.2
+                        "x": 65.5,
+                        "y": 78.05
                     },
-                    "uuid": "3184ff6d-bc3d-4aeb-b938-a463c257224f"
+                    "uuid": "00c98fce-2698-47e1-a853-6323e98ffe5f"
                 },
                 {
-                    "description": "1의 PTH 패드[V58_CHG_DOCK]J_CHG_DOCK",
+                    "description": "PCB 텍스트 'CONTROLS & STATUS' (F.Silkscreen)",
                     "pos": {
-                        "x": 129.0,
-                        "y": 30.2
+                        "x": 65.5,
+                        "y": 71.0
                     },
-                    "uuid": "f7319f44-e864-49e6-84f9-501b25e51413"
+                    "uuid": "ffe8405c-4435-4450-974c-5281021cf0f3"
                 }
             ],
             "severity": "warning",
-            "type": "holes_co_located"
+            "type": "silk_overlap"
         },
         {
-            "description": "드릴홀이 서로 너무 가깝게 뚫음 (보드 설정 제약 조건 최소 값 0.2000 mm; 실제 값 0.0000 mm)",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "비아 [V48_RAW] on F.Cu - B.Cu",
+                    "description": "세그먼트 (F.Silkscreen)",
                     "pos": {
-                        "x": 123.0,
-                        "y": 79.0
+                        "x": 65.5,
+                        "y": 78.05
                     },
-                    "uuid": "1a7a4bf8-cd6a-452d-b8aa-4fc0140d765e"
+                    "uuid": "e01e4bf5-da66-42c2-9e15-13ba4d281ad6"
                 },
                 {
-                    "description": "1의 PTH 패드[V48_RAW]J_BAT",
+                    "description": "PCB 텍스트 'CONTROLS & STATUS' (F.Silkscreen)",
                     "pos": {
-                        "x": 122.0,
-                        "y": 78.0
+                        "x": 65.5,
+                        "y": 71.0
                     },
-                    "uuid": "55301ee8-5826-4f57-bacf-73af1997a4e7"
+                    "uuid": "ffe8405c-4435-4450-974c-5281021cf0f3"
                 }
             ],
             "severity": "warning",
-            "type": "hole_to_hole"
+            "type": "silk_overlap"
         },
         {
-            "description": "드릴홀이 서로 너무 가깝게 뚫음 (보드 설정 제약 조건 최소 값 0.2000 mm; 실제 값 0.0000 mm)",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "1의 PTH 패드[V48_RAW]J_BAT",
+                    "description": "세그먼트 (F.Silkscreen)",
                     "pos": {
-                        "x": 122.0,
-                        "y": 78.0
+                        "x": 65.5,
+                        "y": 82.0
                     },
-                    "uuid": "55301ee8-5826-4f57-bacf-73af1997a4e7"
+                    "uuid": "06a305af-bd87-419c-a5c3-e65cde8e2087"
                 },
                 {
-                    "description": "비아 [V48_RAW] on F.Cu - B.Cu",
+                    "description": "PCB 텍스트 'RS-485 / HMI' (F.Silkscreen)",
                     "pos": {
-                        "x": 122.0,
-                        "y": 79.0
+                        "x": 82.5,
+                        "y": 81.5
                     },
-                    "uuid": "bae3dfc1-5f4b-4094-9731-dfdd7ebf1692"
+                    "uuid": "2c07827b-0a4e-403f-bbd4-0e606fbdd439"
                 }
             ],
             "severity": "warning",
-            "type": "hole_to_hole"
+            "type": "silk_overlap"
         },
         {
-            "description": "드릴홀이 서로 너무 가깝게 뚫음 (보드 설정 제약 조건 최소 값 0.2000 mm; 실제 값 0.0000 mm)",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "1의 PTH 패드[V48_RAW]J_BAT",
+                    "description": "PCB 텍스트 'RS-485 / HMI' (F.Silkscreen)",
                     "pos": {
-                        "x": 122.0,
-                        "y": 78.0
+                        "x": 82.5,
+                        "y": 81.5
                     },
-                    "uuid": "55301ee8-5826-4f57-bacf-73af1997a4e7"
+                    "uuid": "2c07827b-0a4e-403f-bbd4-0e606fbdd439"
                 },
                 {
-                    "description": "비아 [V48_RAW] on F.Cu - B.Cu",
+                    "description": "세그먼트 (F.Silkscreen)",
                     "pos": {
-                        "x": 121.0,
-                        "y": 79.0
+                        "x": 65.5,
+                        "y": 82.0
                     },
-                    "uuid": "fa95084c-144c-4edb-8c09-64c8912189f4"
+                    "uuid": "727ff0bd-7f15-4f65-adcb-eb2c245d59c0"
                 }
             ],
             "severity": "warning",
-            "type": "hole_to_hole"
+            "type": "silk_overlap"
         },
         {
-            "description": "드릴홀이 서로 너무 가깝게 뚫음 (보드 설정 제약 조건 최소 값 0.2000 mm; 실제 값 0.0000 mm)",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "비아 [V48_RAW] on F.Cu - B.Cu",
+                    "description": "세그먼트 (F.Silkscreen)",
                     "pos": {
-                        "x": 121.0,
-                        "y": 77.0
+                        "x": 65.5,
+                        "y": 78.05
                     },
-                    "uuid": "1e3198b1-1f5d-4a9f-91c8-9208560388b4"
+                    "uuid": "00c98fce-2698-47e1-a853-6323e98ffe5f"
                 },
                 {
-                    "description": "1의 PTH 패드[V48_RAW]J_BAT",
+                    "description": "PCB 텍스트 'CONTROLS & STATUS' (F.Silkscreen)",
                     "pos": {
-                        "x": 122.0,
-                        "y": 78.0
+                        "x": 65.5,
+                        "y": 71.0
                     },
-                    "uuid": "55301ee8-5826-4f57-bacf-73af1997a4e7"
+                    "uuid": "3004f9fd-8762-4948-be54-a659b7100848"
                 }
             ],
             "severity": "warning",
-            "type": "hole_to_hole"
+            "type": "silk_overlap"
         },
         {
-            "description": "드릴홀이 서로 너무 가깝게 뚫음 (보드 설정 제약 조건 최소 값 0.2000 mm; 실제 값 0.0000 mm)",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "1의 PTH 패드[V48_RAW]J_BAT",
+                    "description": "PCB 텍스트 'MODE' (F.Silkscreen)",
                     "pos": {
-                        "x": 122.0,
-                        "y": 78.0
+                        "x": 77.5,
+                        "y": 67.2
                     },
-                    "uuid": "55301ee8-5826-4f57-bacf-73af1997a4e7"
+                    "uuid": "1097b2f3-6c93-4435-bd78-d14cf098b998"
                 },
                 {
-                    "description": "비아 [V48_RAW] on F.Cu - B.Cu",
+                    "description": "PCB 텍스트 'MODE' (F.Silkscreen)",
                     "pos": {
-                        "x": 121.0,
-                        "y": 78.0
+                        "x": 77.5,
+                        "y": 67.2
                     },
-                    "uuid": "6130337b-eba3-4b8a-b826-900811b9e9f8"
+                    "uuid": "97553c12-4011-4ce0-a3d5-d86575a78cb6"
                 }
             ],
             "severity": "warning",
-            "type": "hole_to_hole"
+            "type": "silk_overlap"
         },
         {
-            "description": "드릴홀이 서로 너무 가깝게 뚫음 (보드 설정 제약 조건 최소 값 0.2000 mm; 실제 값 0.0000 mm)",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "1의 PTH 패드[V48_RAW]J_BAT",
+                    "description": "J_SWD_MCU 의 참조 필드",
                     "pos": {
-                        "x": 122.0,
-                        "y": 78.0
+                        "x": 82.0,
+                        "y": 67.915
                     },
-                    "uuid": "55301ee8-5826-4f57-bacf-73af1997a4e7"
+                    "uuid": "4882bcb1-eb9f-43de-aeb5-4cac99a982dd"
                 },
                 {
-                    "description": "비아 [V48_RAW] on F.Cu - B.Cu",
+                    "description": "PCB 텍스트 'MODE' (F.Silkscreen)",
                     "pos": {
-                        "x": 122.0,
-                        "y": 77.0
+                        "x": 77.5,
+                        "y": 67.2
                     },
-                    "uuid": "63ddee7d-e0bf-483b-8421-f66c027ebd72"
+                    "uuid": "97553c12-4011-4ce0-a3d5-d86575a78cb6"
                 }
             ],
             "severity": "warning",
-            "type": "hole_to_hole"
+            "type": "silk_overlap"
         },
         {
-            "description": "드릴홀이 서로 너무 가깝게 뚫음 (보드 설정 제약 조건 최소 값 0.2000 mm; 실제 값 0.0000 mm)",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "비아 [V48_RAW] on F.Cu - B.Cu",
+                    "description": "PCB 텍스트 'PWR' (F.Silkscreen)",
                     "pos": {
-                        "x": 123.0,
-                        "y": 77.0
+                        "x": 72.0,
+                        "y": 69.2
                     },
-                    "uuid": "4af6dca2-5c36-4503-9628-eee9852dbc62"
+                    "uuid": "420d0378-ee95-4eac-aa96-1d3fa8047bf4"
                 },
                 {
-                    "description": "1의 PTH 패드[V48_RAW]J_BAT",
+                    "description": "PCB 텍스트 'PWR' (F.Silkscreen)",
                     "pos": {
-                        "x": 122.0,
-                        "y": 78.0
+                        "x": 72.0,
+                        "y": 69.2
                     },
-                    "uuid": "55301ee8-5826-4f57-bacf-73af1997a4e7"
+                    "uuid": "dc1398de-5a10-4663-befb-781bf32794ab"
                 }
             ],
             "severity": "warning",
-            "type": "hole_to_hole"
+            "type": "silk_overlap"
         },
         {
-            "description": "Drilled holes co-located",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "1의 PTH 패드[V48_RAW]J_BAT",
+                    "description": "세그먼트 (F.Silkscreen)",
                     "pos": {
-                        "x": 122.0,
-                        "y": 78.0
+                        "x": 30.8,
+                        "y": 27.8
                     },
-                    "uuid": "55301ee8-5826-4f57-bacf-73af1997a4e7"
+                    "uuid": "75cdb4e2-f2a4-4101-953b-a83b31466c03"
                 },
-                {
-                    "description": "비아 [V48_RAW] on F.Cu - B.Cu",
-                    "pos": {
-                        "x": 122.0,
-                        "y": 78.0
-                    },
-                    "uuid": "81405175-350b-4094-9976-b7be7ae2327d"
-                }
-            ],
-            "severity": "warning",
-            "type": "holes_co_located"
-        },
-        {
-            "description": "드릴홀이 서로 너무 가깝게 뚫음 (보드 설정 제약 조건 최소 값 0.2000 mm; 실제 값 0.0000 mm)",
-            "items": [
-                {
-                    "description": "1의 PTH 패드[V48_RAW]J_BAT",
-                    "pos": {
-                        "x": 122.0,
-                        "y": 78.0
-                    },
-                    "uuid": "55301ee8-5826-4f57-bacf-73af1997a4e7"
-                },
-                {
-                    "description": "비아 [V48_RAW] on F.Cu - B.Cu",
-                    "pos": {
-                        "x": 123.0,
-                        "y": 78.0
-                    },
-                    "uuid": "da8cf66d-6c6f-4589-ac3c-ecc5b3a7bcc6"
-                }
-            ],
-            "severity": "warning",
-            "type": "hole_to_hole"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_MAG 의 참조 필드",
-                    "pos": {
-                        "x": 54.0,
-                        "y": 6.89
-                    },
-                    "uuid": "c6417183-2416-41ec-ad6e-53702805b144"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
                 {
                     "description": "U_TEMP_HUB 의 참조 필드",
                     "pos": {
@@ -522,265 +469,10 @@
                 }
             ],
             "severity": "warning",
-            "type": "text_height"
+            "type": "silk_overlap"
         },
         {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_CAN_R 의 참조 필드",
-                    "pos": {
-                        "x": 92.0,
-                        "y": 8.1
-                    },
-                    "uuid": "497ed9a0-8194-4949-bafd-7712656a086d"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_5V 의 참조 필드",
-                    "pos": {
-                        "x": 78.0,
-                        "y": 38.6
-                    },
-                    "uuid": "72dfc93f-695f-45f1-a0ab-75f5fcfaf49d"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "TP_5V 의 참조 필드",
-                    "pos": {
-                        "x": 95.0,
-                        "y": 47.552
-                    },
-                    "uuid": "125b962c-73ea-4002-ae6e-20d1ebc81ead"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "TP_V48 의 참조 필드",
-                    "pos": {
-                        "x": 95.0,
-                        "y": 44.552
-                    },
-                    "uuid": "95c679bf-c2fb-4834-81da-c33a41433a86"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_CHG_DOCK 의 참조 필드",
-                    "pos": {
-                        "x": 122.68,
-                        "y": 25.12
-                    },
-                    "uuid": "79501056-e42b-4ad4-bb45-ad3f5ea9442a"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_ECAT 의 참조 필드",
-                    "pos": {
-                        "x": 34.0,
-                        "y": 50.57
-                    },
-                    "uuid": "d39ece12-4cd6-4bdb-91ce-2a95c0755ce0"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_BAT 의 참조 필드",
-                    "pos": {
-                        "x": 125.6,
-                        "y": 72.7
-                    },
-                    "uuid": "64b9302b-5171-4d45-810c-16cbd543a8ea"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_BOOT0 의 참조 필드",
-                    "pos": {
-                        "x": 68.5,
-                        "y": 32.12
-                    },
-                    "uuid": "71fc8e85-2ae3-4d0f-9961-64cf375187d4"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_BRK_REF 의 참조 필드",
-                    "pos": {
-                        "x": 113.5,
-                        "y": 83.6
-                    },
-                    "uuid": "813b4484-458c-4bd6-b17e-ad7cdbf49e55"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_HMI_PANEL 의 참조 필드",
-                    "pos": {
-                        "x": 82.0,
-                        "y": 87.6
-                    },
-                    "uuid": "b0018479-6e3f-445d-8e36-d20adcd9786d"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "H1 의 참조 필드",
-                    "pos": {
-                        "x": 5.0,
-                        "y": 0.85
-                    },
-                    "uuid": "e36b28b8-eee7-415b-b083-4e7f10e674cd"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "TP_STO_A 의 참조 필드",
-                    "pos": {
-                        "x": 95.0,
-                        "y": 53.552
-                    },
-                    "uuid": "d2eb9b62-6697-4105-bb47-cb0be2105112"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "FID3 의 참조 필드",
-                    "pos": {
-                        "x": 5.5,
-                        "y": 82.55
-                    },
-                    "uuid": "bd40772e-b3cd-40af-ad00-a24de83c3bb7"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_RF 의 참조 필드",
-                    "pos": {
-                        "x": 9.8,
-                        "y": 14.5
-                    },
-                    "uuid": "fa2f1aa6-3482-471a-96e9-d71339362b97"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_EE 의 참조 필드",
-                    "pos": {
-                        "x": 16.5,
-                        "y": 82.8
-                    },
-                    "uuid": "3ed4fd2b-7e8a-4c2b-8f0b-61884efed915"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_ESTOP 의 참조 필드",
-                    "pos": {
-                        "x": 42.0,
-                        "y": 86.1
-                    },
-                    "uuid": "001dba84-76f6-42bf-9af7-3826446f7d3f"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_RS485 의 참조 필드",
-                    "pos": {
-                        "x": 58.0,
-                        "y": 73.1
-                    },
-                    "uuid": "72b448aa-342f-4aa8-8f9d-ecfd982a6f03"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "description": "Silkscreen clearance",
             "items": [
                 {
                     "description": "U_TEMP_SKIN 의 참조 필드",
@@ -789,29 +481,743 @@
                         "y": 22.1
                     },
                     "uuid": "1803af15-15e6-4220-8859-dba2ed6a1537"
+                },
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 32.7,
+                        "y": 16.5
+                    },
+                    "uuid": "cdcfea13-dd02-4772-84ba-8eec1b47d4cd"
                 }
             ],
             "severity": "warning",
-            "type": "text_height"
+            "type": "silk_overlap"
         },
         {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "J_CRUTCH 의 참조 필드",
+                    "description": "U_TEMP_HUB 의 참조 필드",
                     "pos": {
-                        "x": 62.0,
-                        "y": 87.6
+                        "x": 36.0,
+                        "y": 28.1
                     },
-                    "uuid": "fd541b08-9beb-4601-aa2a-eafd151bf1e7"
+                    "uuid": "93ef16be-36f3-4b79-a98f-86045798dc4d"
+                },
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 32.7,
+                        "y": 16.5
+                    },
+                    "uuid": "cdcfea13-dd02-4772-84ba-8eec1b47d4cd"
                 }
             ],
             "severity": "warning",
-            "type": "text_height"
+            "type": "silk_overlap"
         },
         {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "description": "Silkscreen clearance",
             "items": [
+                {
+                    "description": "PCB 텍스트 'IMU / TEMP' (F.Silkscreen)",
+                    "pos": {
+                        "x": 48.0,
+                        "y": 28.2
+                    },
+                    "uuid": "711a2909-e5eb-40dd-9377-e3b318c08036"
+                },
+                {
+                    "description": "PCB 텍스트 'IMU / TEMP' (F.Silkscreen)",
+                    "pos": {
+                        "x": 48.0,
+                        "y": 28.2
+                    },
+                    "uuid": "711b7ea4-abae-4d31-abf5-06a4052de976"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "U_TEMP_HUB 의 참조 필드",
+                    "pos": {
+                        "x": 36.0,
+                        "y": 28.1
+                    },
+                    "uuid": "93ef16be-36f3-4b79-a98f-86045798dc4d"
+                },
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 30.8,
+                        "y": 27.8
+                    },
+                    "uuid": "e38642a5-f782-4b31-b4bd-7fb7a42333c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "U_TEMP_SKIN 의 참조 필드",
+                    "pos": {
+                        "x": 36.0,
+                        "y": 22.1
+                    },
+                    "uuid": "1803af15-15e6-4220-8859-dba2ed6a1537"
+                },
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 32.7,
+                        "y": 16.5
+                    },
+                    "uuid": "b49ada9e-332f-47ff-9eed-70599a3a1315"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "U_TEMP_HUB 의 참조 필드",
+                    "pos": {
+                        "x": 36.0,
+                        "y": 28.1
+                    },
+                    "uuid": "93ef16be-36f3-4b79-a98f-86045798dc4d"
+                },
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 32.7,
+                        "y": 16.5
+                    },
+                    "uuid": "b49ada9e-332f-47ff-9eed-70599a3a1315"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'CAN-L' (F.Silkscreen)",
+                    "pos": {
+                        "x": 80.5,
+                        "y": 8.8
+                    },
+                    "uuid": "9bb02378-9f29-4b5d-9e0a-08caa36fa5a4"
+                },
+                {
+                    "description": "PCB 텍스트 'CAN-L' (F.Silkscreen)",
+                    "pos": {
+                        "x": 80.5,
+                        "y": 8.8
+                    },
+                    "uuid": "fb055a8e-951e-4ca5-a347-7f929a2aa80c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "J_CAN_L 의 참조 필드",
+                    "pos": {
+                        "x": 80.5,
+                        "y": 8.1
+                    },
+                    "uuid": "b865cf38-fb9f-4f9c-b564-363e6e8de853"
+                },
+                {
+                    "description": "PCB 텍스트 'CAN-L' (F.Silkscreen)",
+                    "pos": {
+                        "x": 80.5,
+                        "y": 8.8
+                    },
+                    "uuid": "fb055a8e-951e-4ca5-a347-7f929a2aa80c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 53.3,
+                        "y": 28.2
+                    },
+                    "uuid": "5270b99d-1817-42e5-b4c4-0a14fad7387c"
+                },
+                {
+                    "description": "PCB 텍스트 'IMU / TEMP' (F.Silkscreen)",
+                    "pos": {
+                        "x": 48.0,
+                        "y": 28.2
+                    },
+                    "uuid": "711a2909-e5eb-40dd-9377-e3b318c08036"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 53.3,
+                        "y": 28.2
+                    },
+                    "uuid": "5c9aee2f-1016-424b-a94f-0eefc2a42086"
+                },
+                {
+                    "description": "PCB 텍스트 'IMU / TEMP' (F.Silkscreen)",
+                    "pos": {
+                        "x": 48.0,
+                        "y": 28.2
+                    },
+                    "uuid": "711a2909-e5eb-40dd-9377-e3b318c08036"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'CAN-R' (F.Silkscreen)",
+                    "pos": {
+                        "x": 92.0,
+                        "y": 8.8
+                    },
+                    "uuid": "da9cf850-a984-4363-b703-d5c138a647aa"
+                },
+                {
+                    "description": "PCB 텍스트 'CAN-R' (F.Silkscreen)",
+                    "pos": {
+                        "x": 92.0,
+                        "y": 8.8
+                    },
+                    "uuid": "e86bda0c-e927-4836-96e5-472e843d8a82"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "J_CAN_R 의 참조 필드",
+                    "pos": {
+                        "x": 92.0,
+                        "y": 8.1
+                    },
+                    "uuid": "497ed9a0-8194-4949-bafd-7712656a086d"
+                },
+                {
+                    "description": "PCB 텍스트 'CAN-R' (F.Silkscreen)",
+                    "pos": {
+                        "x": 92.0,
+                        "y": 8.8
+                    },
+                    "uuid": "e86bda0c-e927-4836-96e5-472e843d8a82"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 87.948,
+                        "y": 27.6
+                    },
+                    "uuid": "25f4d766-d5bb-4660-b900-7c4a3aa66dc0"
+                },
+                {
+                    "description": "PCB 텍스트 'DUAL CAN-FD' (F.Silkscreen)",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 27.6
+                    },
+                    "uuid": "899420d6-f7dc-4a0d-8547-5903649462a2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 87.948,
+                        "y": 27.6
+                    },
+                    "uuid": "25f4d766-d5bb-4660-b900-7c4a3aa66dc0"
+                },
+                {
+                    "description": "PCB 텍스트 'DUAL CAN-FD' (F.Silkscreen)",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 27.6
+                    },
+                    "uuid": "76c436ee-465c-4010-bb0d-3a2f174492b2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'CHG OUT' (F.Silkscreen)",
+                    "pos": {
+                        "x": 109.5,
+                        "y": 16.5
+                    },
+                    "uuid": "6c8d3b62-0c45-4f84-b81a-8a01970204bb"
+                },
+                {
+                    "description": "PCB 텍스트 'CHG OUT' (F.Silkscreen)",
+                    "pos": {
+                        "x": 109.5,
+                        "y": 16.5
+                    },
+                    "uuid": "a2c5b719-cd5e-4513-804b-578e9ca98633"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 68.5,
+                        "y": 27.6
+                    },
+                    "uuid": "186fbee6-2367-4192-954a-8d85f5c4b9ec"
+                },
+                {
+                    "description": "PCB 텍스트 'DUAL CAN-FD' (F.Silkscreen)",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 27.6
+                    },
+                    "uuid": "76c436ee-465c-4010-bb0d-3a2f174492b2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 68.5,
+                        "y": 27.6
+                    },
+                    "uuid": "186fbee6-2367-4192-954a-8d85f5c4b9ec"
+                },
+                {
+                    "description": "PCB 텍스트 'DUAL CAN-FD' (F.Silkscreen)",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 27.6
+                    },
+                    "uuid": "899420d6-f7dc-4a0d-8547-5903649462a2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 53.3,
+                        "y": 28.2
+                    },
+                    "uuid": "5270b99d-1817-42e5-b4c4-0a14fad7387c"
+                },
+                {
+                    "description": "PCB 텍스트 'IMU / TEMP' (F.Silkscreen)",
+                    "pos": {
+                        "x": 48.0,
+                        "y": 28.2
+                    },
+                    "uuid": "711b7ea4-abae-4d31-abf5-06a4052de976"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'RAIL TEST' (F.Silkscreen)",
+                    "pos": {
+                        "x": 94.5,
+                        "y": 42.5
+                    },
+                    "uuid": "133137ee-28f1-469a-a68a-149b30dbaf4a"
+                },
+                {
+                    "description": "PCB 텍스트 'RAIL TEST' (F.Silkscreen)",
+                    "pos": {
+                        "x": 94.5,
+                        "y": 42.5
+                    },
+                    "uuid": "cbd25f3f-9ee3-4b33-abad-57e638ee073b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 53.3,
+                        "y": 28.2
+                    },
+                    "uuid": "5c9aee2f-1016-424b-a94f-0eefc2a42086"
+                },
+                {
+                    "description": "PCB 텍스트 'IMU / TEMP' (F.Silkscreen)",
+                    "pos": {
+                        "x": 48.0,
+                        "y": 28.2
+                    },
+                    "uuid": "711b7ea4-abae-4d31-abf5-06a4052de976"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'STO' (F.Silkscreen)",
+                    "pos": {
+                        "x": 98.1,
+                        "y": 55.0
+                    },
+                    "uuid": "cc51d1bb-4767-40fd-9fdd-95b2ed3cd044"
+                },
+                {
+                    "description": "PCB 텍스트 'STO' (F.Silkscreen)",
+                    "pos": {
+                        "x": 98.1,
+                        "y": 55.0
+                    },
+                    "uuid": "f84f3c65-68f4-46b8-9c1a-903d59cf0534"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'GND' (F.Silkscreen)",
+                    "pos": {
+                        "x": 98.1,
+                        "y": 58.0
+                    },
+                    "uuid": "9214cbab-ec59-475a-bf54-49d3aa3c8ff5"
+                },
+                {
+                    "description": "PCB 텍스트 'GND' (F.Silkscreen)",
+                    "pos": {
+                        "x": 98.1,
+                        "y": 58.0
+                    },
+                    "uuid": "e55787c5-bfbd-4564-bdde-06ae7fd3cc3b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'STM32H743 MCU' (F.Silkscreen)",
+                    "pos": {
+                        "x": 54.0,
+                        "y": 59.35
+                    },
+                    "uuid": "4da70636-b736-461e-aafa-c3226d4e09fb"
+                },
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 60.416,
+                        "y": 59.35
+                    },
+                    "uuid": "70640a73-e473-49fe-b72b-52b47e817dbf"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 60.416,
+                        "y": 59.35
+                    },
+                    "uuid": "70640a73-e473-49fe-b72b-52b47e817dbf"
+                },
+                {
+                    "description": "PCB 텍스트 'STM32H743 MCU' (F.Silkscreen)",
+                    "pos": {
+                        "x": 54.0,
+                        "y": 59.35
+                    },
+                    "uuid": "f35f7fa2-0b42-401b-9ede-8395c169cc4d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 60.416,
+                        "y": 59.35
+                    },
+                    "uuid": "1a1ffea8-236f-4f24-a1ac-2da0d4492414"
+                },
+                {
+                    "description": "PCB 텍스트 'STM32H743 MCU' (F.Silkscreen)",
+                    "pos": {
+                        "x": 54.0,
+                        "y": 59.35
+                    },
+                    "uuid": "4da70636-b736-461e-aafa-c3226d4e09fb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 60.416,
+                        "y": 59.35
+                    },
+                    "uuid": "1a1ffea8-236f-4f24-a1ac-2da0d4492414"
+                },
+                {
+                    "description": "PCB 텍스트 'STM32H743 MCU' (F.Silkscreen)",
+                    "pos": {
+                        "x": 54.0,
+                        "y": 59.35
+                    },
+                    "uuid": "f35f7fa2-0b42-401b-9ede-8395c169cc4d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'STM32H743 MCU' (F.Silkscreen)",
+                    "pos": {
+                        "x": 54.0,
+                        "y": 59.35
+                    },
+                    "uuid": "4da70636-b736-461e-aafa-c3226d4e09fb"
+                },
+                {
+                    "description": "PCB 텍스트 'STM32H743 MCU' (F.Silkscreen)",
+                    "pos": {
+                        "x": 54.0,
+                        "y": 59.35
+                    },
+                    "uuid": "f35f7fa2-0b42-401b-9ede-8395c169cc4d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'USB-C' (F.Silkscreen)",
+                    "pos": {
+                        "x": 10.6,
+                        "y": 31.8
+                    },
+                    "uuid": "3da17129-4f81-41ff-abc0-f548a5727f2d"
+                },
+                {
+                    "description": "PCB 텍스트 'USB-C' (F.Silkscreen)",
+                    "pos": {
+                        "x": 10.6,
+                        "y": 31.8
+                    },
+                    "uuid": "4769f105-2285-4a43-88a6-ca3fe727dd86"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'BLE 5.3 RF' (F.Silkscreen)",
+                    "pos": {
+                        "x": 15.8,
+                        "y": 24.6
+                    },
+                    "uuid": "a22fdf72-ff01-4a2e-8039-9d4cd8816148"
+                },
+                {
+                    "description": "PCB 텍스트 'BLE 5.3 RF' (F.Silkscreen)",
+                    "pos": {
+                        "x": 15.8,
+                        "y": 24.6
+                    },
+                    "uuid": "c112dfb3-98d6-47c9-b94f-781470cc32e4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "U_RFLDO 의 참조 필드",
+                    "pos": {
+                        "x": 14.0,
+                        "y": 24.6
+                    },
+                    "uuid": "0b7a149d-3644-49c1-acbb-5a4df49c9c2e"
+                },
+                {
+                    "description": "PCB 텍스트 'BLE 5.3 RF' (F.Silkscreen)",
+                    "pos": {
+                        "x": 15.8,
+                        "y": 24.6
+                    },
+                    "uuid": "c112dfb3-98d6-47c9-b94f-781470cc32e4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "U_RFLDO 의 참조 필드",
+                    "pos": {
+                        "x": 14.0,
+                        "y": 24.6
+                    },
+                    "uuid": "0b7a149d-3644-49c1-acbb-5a4df49c9c2e"
+                },
+                {
+                    "description": "PCB 텍스트 'BLE 5.3 RF' (F.Silkscreen)",
+                    "pos": {
+                        "x": 15.8,
+                        "y": 24.6
+                    },
+                    "uuid": "a22fdf72-ff01-4a2e-8039-9d4cd8816148"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'CUFF' (F.Silkscreen)",
+                    "pos": {
+                        "x": 68.2,
+                        "y": 8.8
+                    },
+                    "uuid": "70f35e83-0882-46ee-ad71-9e03dfd7b8e7"
+                },
+                {
+                    "description": "PCB 텍스트 'CUFF' (F.Silkscreen)",
+                    "pos": {
+                        "x": 68.2,
+                        "y": 8.8
+                    },
+                    "uuid": "c06fe1bb-a9da-4f8c-8099-180ccedf115c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'CUFF' (F.Silkscreen)",
+                    "pos": {
+                        "x": 68.2,
+                        "y": 8.8
+                    },
+                    "uuid": "c06fe1bb-a9da-4f8c-8099-180ccedf115c"
+                },
                 {
                     "description": "J_CUFF_FIT 의 참조 필드",
                     "pos": {
@@ -822,56 +1228,19 @@
                 }
             ],
             "severity": "warning",
-            "type": "text_height"
+            "type": "silk_overlap"
         },
         {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "J_SWD_RF 의 참조 필드",
+                    "description": "PCB 텍스트 'CUFF' (F.Silkscreen)",
                     "pos": {
-                        "x": 26.0,
-                        "y": 17.2
+                        "x": 68.2,
+                        "y": 8.8
                     },
-                    "uuid": "33d4c0f7-d50a-4fe0-add7-2f1add819561"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "SW_ARM 의 참조 필드",
-                    "pos": {
-                        "x": 91.0,
-                        "y": 63.5
-                    },
-                    "uuid": "cc3d3b5c-516b-4f5a-acdd-7f26df17560f"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_FRAM 의 참조 필드",
-                    "pos": {
-                        "x": 50.5,
-                        "y": 62.1
-                    },
-                    "uuid": "76f67354-aad9-46c2-9b8f-b16ae9225c59"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
+                    "uuid": "c06fe1bb-a9da-4f8c-8099-180ccedf115c"
+                },
                 {
                     "description": "U_CAN_L 의 참조 필드",
                     "pos": {
@@ -882,116 +1251,65 @@
                 }
             ],
             "severity": "warning",
-            "type": "text_height"
+            "type": "silk_overlap"
         },
         {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "TP_3V3 의 참조 필드",
-                    "pos": {
-                        "x": 95.0,
-                        "y": 50.552
-                    },
-                    "uuid": "501209a1-c53c-4167-b6ec-c3084323dd5c"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "H3 의 참조 필드",
-                    "pos": {
-                        "x": 5.0,
-                        "y": 86.85
-                    },
-                    "uuid": "db8ef5ed-c3ed-4b2c-9aef-e158ac7a1b09"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "FID2 의 참조 필드",
-                    "pos": {
-                        "x": 130.5,
-                        "y": 84.05
-                    },
-                    "uuid": "9332200e-3289-4854-840a-0e6bf4f73015"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_RFLDO 의 참조 필드",
-                    "pos": {
-                        "x": 14.0,
-                        "y": 24.6
-                    },
-                    "uuid": "0b7a149d-3644-49c1-acbb-5a4df49c9c2e"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_H7 의 참조 필드",
+                    "description": "U_IMU 의 참조 필드",
                     "pos": {
                         "x": 54.0,
-                        "y": 34.57
+                        "y": 15.8
                     },
-                    "uuid": "eb103cc9-8817-4c07-84ff-ac660a2ffc4d"
+                    "uuid": "32b76660-7ba0-477d-9bec-74183873298d"
+                },
+                {
+                    "description": "다각형 of U_IMU on F.Silkscreen",
+                    "pos": {
+                        "x": 52.39,
+                        "y": 16.64
+                    },
+                    "uuid": "c3068255-ea51-4906-95c1-61f2a2273866"
                 }
             ],
             "severity": "warning",
-            "type": "text_height"
+            "type": "silk_overlap"
         },
         {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "J_SWD_MCU 의 참조 필드",
+                    "description": "PCB 텍스트 'SKIN' (F.Silkscreen)",
                     "pos": {
-                        "x": 82.0,
-                        "y": 67.915
+                        "x": 38.4,
+                        "y": 9.6
                     },
-                    "uuid": "4882bcb1-eb9f-43de-aeb5-4cac99a982dd"
+                    "uuid": "216c6266-acb1-4dd5-92a7-2a09a5bbd9e2"
+                },
+                {
+                    "description": "PCB 텍스트 'SKIN' (F.Silkscreen)",
+                    "pos": {
+                        "x": 38.4,
+                        "y": 9.6
+                    },
+                    "uuid": "27c67fb7-4405-4e3c-b2f1-e435f5d04d75"
                 }
             ],
             "severity": "warning",
-            "type": "text_height"
+            "type": "silk_overlap"
         },
         {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "J_CHG_OUT 의 참조 필드",
+                    "description": "PCB 텍스트 'SKIN' (F.Silkscreen)",
                     "pos": {
-                        "x": 109.46,
-                        "y": 15.12
+                        "x": 38.4,
+                        "y": 9.6
                     },
-                    "uuid": "7227f576-e38e-40df-8929-cd3b2c503a76"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
+                    "uuid": "27c67fb7-4405-4e3c-b2f1-e435f5d04d75"
+                },
                 {
                     "description": "J_TEMP_SKIN 의 참조 필드",
                     "pos": {
@@ -1002,335 +1320,26 @@
                 }
             ],
             "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "H2 의 참조 필드",
-                    "pos": {
-                        "x": 131.0,
-                        "y": 0.85
-                    },
-                    "uuid": "70bdc395-f586-43fc-b2b1-4848cb631017"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_MSD 의 참조 필드",
-                    "pos": {
-                        "x": 19.925,
-                        "y": 48.925
-                    },
-                    "uuid": "1fefd62b-4a1b-45f1-8eee-5d788eb7c963"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "SW_MODE 의 참조 필드",
-                    "pos": {
-                        "x": 81.5,
-                        "y": 63.5
-                    },
-                    "uuid": "b9fb4cdd-1237-47c1-995b-138325f99080"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_1V8 의 참조 필드",
-                    "pos": {
-                        "x": 47.0,
-                        "y": 6.1
-                    },
-                    "uuid": "da3fe0df-1f5c-43b3-b5fe-0f8ab93a02a9"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "H4 의 참조 필드",
-                    "pos": {
-                        "x": 131.0,
-                        "y": 86.85
-                    },
-                    "uuid": "93ec35d9-9650-4fef-92f0-9249132566fb"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_CAN_R 의 참조 필드",
-                    "pos": {
-                        "x": 72.0,
-                        "y": 20.8
-                    },
-                    "uuid": "c530c64b-5bdd-4519-8f13-5394f2a17115"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_USBC 의 참조 필드",
-                    "pos": {
-                        "x": 9.3,
-                        "y": 35.2
-                    },
-                    "uuid": "aae136f0-4f37-4307-8a23-4b842fab3d51"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "FID1 의 참조 필드",
-                    "pos": {
-                        "x": 5.5,
-                        "y": 9.55
-                    },
-                    "uuid": "4f93e3f2-84a5-4249-beb3-ba81f764afb7"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_ETH1 의 참조 필드",
-                    "pos": {
-                        "x": 24.3,
-                        "y": 71.21
-                    },
-                    "uuid": "6299f808-cd2d-4d39-8375-812388d5573f"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_CAN_L 의 참조 필드",
-                    "pos": {
-                        "x": 80.5,
-                        "y": 8.1
-                    },
-                    "uuid": "b865cf38-fb9f-4f9c-b564-363e6e8de853"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "SW_PWR 의 참조 필드",
-                    "pos": {
-                        "x": 72.0,
-                        "y": 63.5
-                    },
-                    "uuid": "67edabd7-22e8-4e2c-8ad2-5b1e63c2162f"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "TP_GND 의 참조 필드",
-                    "pos": {
-                        "x": 95.0,
-                        "y": 56.552
-                    },
-                    "uuid": "6ba4f290-4825-4bc3-8fed-6b57f9a43e0d"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_3V3 의 참조 필드",
-                    "pos": {
-                        "x": 72.8,
-                        "y": 29.4
-                    },
-                    "uuid": "13a15fba-51a4-485a-abf0-f97b76192085"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_IMU 의 참조 필드",
-                    "pos": {
-                        "x": 54.0,
-                        "y": 15.8
-                    },
-                    "uuid": "32b76660-7ba0-477d-9bec-74183873298d"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "J_BRK_DUMP 의 참조 필드",
-                    "pos": {
-                        "x": 121.96,
-                        "y": 15.12
-                    },
-                    "uuid": "c9b77c1a-3004-4ec7-ae89-f3d5c1b3fb90"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "텍스트 높이가 범위를 벗어남 (보드의 최대 실크 텍스트 높이 제한 최소 높이 0.8000 mm; 실제 0.6500 mm)",
-            "items": [
-                {
-                    "description": "U_BRK_CMP 의 참조 필드",
-                    "pos": {
-                        "x": 106.5,
-                        "y": 83.6
-                    },
-                    "uuid": "82f45796-c007-4d33-9a3b-058cfc3f5ff5"
-                }
-            ],
-            "severity": "warning",
-            "type": "text_height"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "세그먼트 of R_SWS3 on F.Silkscreen",
-                    "pos": {
-                        "x": 90.846359,
-                        "y": 63.42
-                    },
-                    "uuid": "92a760fb-90d5-4926-948d-e3d42d0b175a"
-                },
-                {
-                    "description": "SW_ARM 의 참조 필드",
-                    "pos": {
-                        "x": 91.0,
-                        "y": 63.5
-                    },
-                    "uuid": "cc3d3b5c-516b-4f5a-acdd-7f26df17560f"
-                }
-            ],
-            "severity": "warning",
             "type": "silk_overlap"
         },
         {
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "U_CAN_L 의 참조 필드",
+                    "description": "PCB 텍스트 'SKIN' (F.Silkscreen)",
                     "pos": {
-                        "x": 72.0,
-                        "y": 8.8
+                        "x": 38.4,
+                        "y": 9.6
                     },
-                    "uuid": "d68146b3-cce7-40a4-857f-d3519ae93e09"
+                    "uuid": "216c6266-acb1-4dd5-92a7-2a09a5bbd9e2"
                 },
                 {
-                    "description": "J_CUFF_FIT 의 참조 필드",
+                    "description": "J_TEMP_SKIN 의 참조 필드",
                     "pos": {
-                        "x": 68.2,
-                        "y": 8.1
+                        "x": 36.0,
+                        "y": 9.1
                     },
-                    "uuid": "f0406f6b-9008-4398-be7f-51e67c313f50"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "U_3V3 의 참조 필드",
-                    "pos": {
-                        "x": 72.8,
-                        "y": 29.4
-                    },
-                    "uuid": "13a15fba-51a4-485a-abf0-f97b76192085"
-                },
-                {
-                    "description": "세그먼트 of C_3V3_BST on F.Silkscreen",
-                    "pos": {
-                        "x": 72.692164,
-                        "y": 29.16
-                    },
-                    "uuid": "d152b59d-f07f-49b5-bb36-10dfbbdb3901"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "다각형 of U_MAG on F.Silkscreen",
-                    "pos": {
-                        "x": 53.24,
-                        "y": 7.74
-                    },
-                    "uuid": "01d3060b-0f4c-49f6-8d06-5ce35000bfbe"
-                },
-                {
-                    "description": "U_MAG 의 참조 필드",
-                    "pos": {
-                        "x": 54.0,
-                        "y": 6.89
-                    },
-                    "uuid": "c6417183-2416-41ec-ad6e-53702805b144"
+                    "uuid": "761f3037-8415-48b7-8bd4-16a73072aa82"
                 }
             ],
             "severity": "warning",
@@ -1363,20 +1372,572 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "세그먼트 of Y1 on F.Silkscreen",
+                    "description": "다각형 of U_RFLDO on F.Silkscreen",
                     "pos": {
-                        "x": 53.44,
-                        "y": 34.71
+                        "x": 12.55,
+                        "y": 25.49
                     },
-                    "uuid": "43acbe94-1cc6-4996-b49d-e64f77d5f6ca"
+                    "uuid": "af7a1263-c82c-486e-90b5-8babc2ccf6dc"
                 },
                 {
-                    "description": "U_H7 의 참조 필드",
+                    "description": "PCB 텍스트 'BLE 5.3 RF' (F.Silkscreen)",
+                    "pos": {
+                        "x": 15.8,
+                        "y": 24.6
+                    },
+                    "uuid": "c112dfb3-98d6-47c9-b94f-781470cc32e4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'BLE 5.3 RF' (F.Silkscreen)",
+                    "pos": {
+                        "x": 15.8,
+                        "y": 24.6
+                    },
+                    "uuid": "a22fdf72-ff01-4a2e-8039-9d4cd8816148"
+                },
+                {
+                    "description": "다각형 of U_RFLDO on F.Silkscreen",
+                    "pos": {
+                        "x": 12.55,
+                        "y": 25.49
+                    },
+                    "uuid": "af7a1263-c82c-486e-90b5-8babc2ccf6dc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "다각형 of U_MAG on F.Silkscreen",
+                    "pos": {
+                        "x": 53.24,
+                        "y": 7.74
+                    },
+                    "uuid": "01d3060b-0f4c-49f6-8d06-5ce35000bfbe"
+                },
+                {
+                    "description": "U_MAG 의 참조 필드",
                     "pos": {
                         "x": 54.0,
-                        "y": 34.57
+                        "y": 6.89
                     },
-                    "uuid": "eb103cc9-8817-4c07-84ff-ac660a2ffc4d"
+                    "uuid": "c6417183-2416-41ec-ad6e-53702805b144"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'CUFF' (F.Silkscreen)",
+                    "pos": {
+                        "x": 68.2,
+                        "y": 8.8
+                    },
+                    "uuid": "70f35e83-0882-46ee-ad71-9e03dfd7b8e7"
+                },
+                {
+                    "description": "J_CUFF_FIT 의 참조 필드",
+                    "pos": {
+                        "x": 68.2,
+                        "y": 8.1
+                    },
+                    "uuid": "f0406f6b-9008-4398-be7f-51e67c313f50"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'XT60 48V' (F.Silkscreen)",
+                    "pos": {
+                        "x": 125.0,
+                        "y": 85.0
+                    },
+                    "uuid": "c8ed14e2-3f5d-48ff-bea6-0eb080b00257"
+                },
+                {
+                    "description": "PCB 텍스트 'XT60 48V' (F.Silkscreen)",
+                    "pos": {
+                        "x": 125.0,
+                        "y": 85.0
+                    },
+                    "uuid": "d5061ece-d4e1-4115-8096-389a41bb56b8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 '5V' (F.Silkscreen)",
+                    "pos": {
+                        "x": 97.9,
+                        "y": 49.0
+                    },
+                    "uuid": "432931a7-27fe-479e-8a65-c2aea726f3b3"
+                },
+                {
+                    "description": "PCB 텍스트 '5V' (F.Silkscreen)",
+                    "pos": {
+                        "x": 97.9,
+                        "y": 49.0
+                    },
+                    "uuid": "652d7a09-7891-4674-ab1f-32fa462116ad"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 '48V BUS / REGEN' (F.Silkscreen)",
+                    "pos": {
+                        "x": 117.5,
+                        "y": 53.5
+                    },
+                    "uuid": "1d92e8fd-753a-4514-9d7c-e92c16dcd852"
+                },
+                {
+                    "description": "PCB 텍스트 '48V BUS / REGEN' (F.Silkscreen)",
+                    "pos": {
+                        "x": 117.5,
+                        "y": 53.5
+                    },
+                    "uuid": "936c40b0-9eb1-4139-8e70-5cdd1b311dcd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "U_BRK_REF 의 참조 필드",
+                    "pos": {
+                        "x": 113.5,
+                        "y": 83.6
+                    },
+                    "uuid": "813b4484-458c-4bd6-b17e-ad7cdbf49e55"
+                },
+                {
+                    "description": "U_BRK_CMP 의 참조 필드",
+                    "pos": {
+                        "x": 106.5,
+                        "y": 83.6
+                    },
+                    "uuid": "82f45796-c007-4d33-9a3b-058cfc3f5ff5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'HMI' (F.Silkscreen)",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 87.4
+                    },
+                    "uuid": "8c8137e9-f562-409f-a631-e0105ca66b51"
+                },
+                {
+                    "description": "J_HMI_PANEL 의 참조 필드",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 87.6
+                    },
+                    "uuid": "b0018479-6e3f-445d-8e36-d20adcd9786d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'HMI' (F.Silkscreen)",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 87.4
+                    },
+                    "uuid": "8c8137e9-f562-409f-a631-e0105ca66b51"
+                },
+                {
+                    "description": "PCB 텍스트 'HMI' (F.Silkscreen)",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 87.4
+                    },
+                    "uuid": "a15d0c24-f171-40f6-8dd7-0f2929d37667"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'HMI' (F.Silkscreen)",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 87.4
+                    },
+                    "uuid": "a15d0c24-f171-40f6-8dd7-0f2929d37667"
+                },
+                {
+                    "description": "J_HMI_PANEL 의 참조 필드",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 87.6
+                    },
+                    "uuid": "b0018479-6e3f-445d-8e36-d20adcd9786d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'GAITEXO-12DOF HUB 8L  REV 4.8' (F.Silkscreen)",
+                    "pos": {
+                        "x": 115.0,
+                        "y": 91.5
+                    },
+                    "uuid": "873c0ce5-dc66-4b1d-b0bf-b558d32e3340"
+                },
+                {
+                    "description": "PCB 텍스트 'GAITEXO-12DOF HUB 8L  REV 4.8' (F.Silkscreen)",
+                    "pos": {
+                        "x": 115.0,
+                        "y": 91.5
+                    },
+                    "uuid": "9dbafe3c-377b-4a23-acf4-595e1d2c245f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'MODE' (F.Silkscreen)",
+                    "pos": {
+                        "x": 77.5,
+                        "y": 67.2
+                    },
+                    "uuid": "1097b2f3-6c93-4435-bd78-d14cf098b998"
+                },
+                {
+                    "description": "J_SWD_MCU 의 참조 필드",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 67.915
+                    },
+                    "uuid": "4882bcb1-eb9f-43de-aeb5-4cac99a982dd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "J_SWD_MCU 의 참조 필드",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 67.915
+                    },
+                    "uuid": "4882bcb1-eb9f-43de-aeb5-4cac99a982dd"
+                },
+                {
+                    "description": "세그먼트 of SW_MODE on F.Silkscreen",
+                    "pos": {
+                        "x": 79.85,
+                        "y": 67.1
+                    },
+                    "uuid": "e95d50e7-14ad-42d0-82fc-adea99f9d43f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "J_SWD_MCU 의 참조 필드",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 67.915
+                    },
+                    "uuid": "4882bcb1-eb9f-43de-aeb5-4cac99a982dd"
+                },
+                {
+                    "description": "세그먼트 of SW_MODE on F.Silkscreen",
+                    "pos": {
+                        "x": 79.85,
+                        "y": 67.4
+                    },
+                    "uuid": "6519c2e9-2c62-4794-a462-f6b13443c3aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "J_SWD_MCU 의 참조 필드",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 67.915
+                    },
+                    "uuid": "4882bcb1-eb9f-43de-aeb5-4cac99a982dd"
+                },
+                {
+                    "description": "세그먼트 of SW_MODE on F.Silkscreen",
+                    "pos": {
+                        "x": 83.15,
+                        "y": 67.4
+                    },
+                    "uuid": "a20f3820-d086-4742-83cc-24622912c36e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 of R_SWS2 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.346359,
+                        "y": 63.42
+                    },
+                    "uuid": "7582efee-4206-4ed3-ae7c-963369c50287"
+                },
+                {
+                    "description": "SW_MODE 의 참조 필드",
+                    "pos": {
+                        "x": 81.5,
+                        "y": 63.5
+                    },
+                    "uuid": "b9fb4cdd-1237-47c1-995b-138325f99080"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 of R_SWS3 on F.Silkscreen",
+                    "pos": {
+                        "x": 90.846359,
+                        "y": 63.42
+                    },
+                    "uuid": "92a760fb-90d5-4926-948d-e3d42d0b175a"
+                },
+                {
+                    "description": "SW_ARM 의 참조 필드",
+                    "pos": {
+                        "x": 91.0,
+                        "y": 63.5
+                    },
+                    "uuid": "cc3d3b5c-516b-4f5a-acdd-7f26df17560f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'CONTROLS & STATUS' (F.Silkscreen)",
+                    "pos": {
+                        "x": 65.5,
+                        "y": 71.0
+                    },
+                    "uuid": "3004f9fd-8762-4948-be54-a659b7100848"
+                },
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 65.5,
+                        "y": 78.05
+                    },
+                    "uuid": "e01e4bf5-da66-42c2-9e15-13ba4d281ad6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'CRUTCH' (F.Silkscreen)",
+                    "pos": {
+                        "x": 58.0,
+                        "y": 86.2
+                    },
+                    "uuid": "5fd0aa94-4ac6-4c96-a2de-68b0f2fc4c57"
+                },
+                {
+                    "description": "PCB 텍스트 'CRUTCH' (F.Silkscreen)",
+                    "pos": {
+                        "x": 58.0,
+                        "y": 86.2
+                    },
+                    "uuid": "aa5fb48c-0b5c-420a-bb98-a3ba62d33b74"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 43.0,
+                        "y": 59.35
+                    },
+                    "uuid": "21ff1303-cd0f-4f6a-9413-23d12750e0ea"
+                },
+                {
+                    "description": "PCB 텍스트 'STM32H743 MCU' (F.Silkscreen)",
+                    "pos": {
+                        "x": 54.0,
+                        "y": 59.35
+                    },
+                    "uuid": "4da70636-b736-461e-aafa-c3226d4e09fb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'STM32H743 MCU' (F.Silkscreen)",
+                    "pos": {
+                        "x": 54.0,
+                        "y": 59.35
+                    },
+                    "uuid": "4da70636-b736-461e-aafa-c3226d4e09fb"
+                },
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 43.0,
+                        "y": 59.35
+                    },
+                    "uuid": "c5ffdfb4-b507-4865-8693-1bf10c85850d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 43.0,
+                        "y": 59.35
+                    },
+                    "uuid": "21ff1303-cd0f-4f6a-9413-23d12750e0ea"
+                },
+                {
+                    "description": "PCB 텍스트 'STM32H743 MCU' (F.Silkscreen)",
+                    "pos": {
+                        "x": 54.0,
+                        "y": 59.35
+                    },
+                    "uuid": "f35f7fa2-0b42-401b-9ede-8395c169cc4d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 43.0,
+                        "y": 59.35
+                    },
+                    "uuid": "c5ffdfb4-b507-4865-8693-1bf10c85850d"
+                },
+                {
+                    "description": "PCB 텍스트 'STM32H743 MCU' (F.Silkscreen)",
+                    "pos": {
+                        "x": 54.0,
+                        "y": 59.35
+                    },
+                    "uuid": "f35f7fa2-0b42-401b-9ede-8395c169cc4d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 '48V-5V/3V3' (F.Silkscreen)",
+                    "pos": {
+                        "x": 78.2,
+                        "y": 57.5
+                    },
+                    "uuid": "03064f1f-63df-4b7c-a5f1-622d8ae93887"
+                },
+                {
+                    "description": "PCB 텍스트 '48V-5V/3V3' (F.Silkscreen)",
+                    "pos": {
+                        "x": 78.2,
+                        "y": 57.5
+                    },
+                    "uuid": "870cdebc-0974-4b82-9aa6-367295549de5"
                 }
             ],
             "severity": "warning",
@@ -1409,96 +1970,556 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "세그먼트 of R_SWS2 on F.Silkscreen",
+                    "description": "PCB 텍스트 'E-STOP' (F.Silkscreen)",
                     "pos": {
-                        "x": 81.346359,
-                        "y": 63.42
+                        "x": 38.8,
+                        "y": 84.5
                     },
-                    "uuid": "7582efee-4206-4ed3-ae7c-963369c50287"
+                    "uuid": "148a5586-b749-42f8-9ce9-97896d326108"
                 },
                 {
-                    "description": "SW_MODE 의 참조 필드",
+                    "description": "PCB 텍스트 'E-STOP' (F.Silkscreen)",
                     "pos": {
-                        "x": 81.5,
-                        "y": 63.5
+                        "x": 38.8,
+                        "y": 84.5
                     },
-                    "uuid": "b9fb4cdd-1237-47c1-995b-138325f99080"
+                    "uuid": "fc63a91b-76fb-473d-bd7b-e20cf10aaf8e"
                 }
             ],
             "severity": "warning",
             "type": "silk_overlap"
         },
         {
-            "description": "Silkscreen clipped by solder mask",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "H4 의 참조 필드",
+                    "description": "PCB 텍스트 '3V3' (F.Silkscreen)",
                     "pos": {
-                        "x": 131.0,
-                        "y": 86.85
+                        "x": 98.1,
+                        "y": 52.0
                     },
-                    "uuid": "93ec35d9-9650-4fef-92f0-9249132566fb"
+                    "uuid": "274db253-6120-48ac-9254-78169f3976c3"
                 },
                 {
-                    "description": "[<no net>]의 FID2에 대한 패드 (F.Cu 위)",
+                    "description": "PCB 텍스트 '3V3' (F.Silkscreen)",
                     "pos": {
-                        "x": 130.5,
-                        "y": 86.0
+                        "x": 98.1,
+                        "y": 52.0
                     },
-                    "uuid": "92d55d1a-0213-40e0-ba7e-730dde9e999d"
+                    "uuid": "e54cf6ef-2d72-4b53-97fb-edea469ed3d6"
                 }
             ],
             "severity": "warning",
-            "type": "silk_over_copper"
+            "type": "silk_overlap"
         },
         {
-            "description": "Silkscreen clipped by solder mask",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "SW_ARM 의 참조 필드",
+                    "description": "PCB 텍스트 '48V' (F.Silkscreen)",
                     "pos": {
-                        "x": 91.0,
-                        "y": 63.5
+                        "x": 98.1,
+                        "y": 46.0
                     },
-                    "uuid": "cc3d3b5c-516b-4f5a-acdd-7f26df17560f"
+                    "uuid": "08747a83-de3d-459c-a38b-fb8d8ff39427"
                 },
                 {
-                    "description": "패드 1 [SW_ARM_R]의 R_SWS3 위F.Cu",
+                    "description": "PCB 텍스트 '48V' (F.Silkscreen)",
                     "pos": {
-                        "x": 90.49,
-                        "y": 63.8
+                        "x": 98.1,
+                        "y": 46.0
                     },
-                    "uuid": "6b81db57-7380-4bd6-9bbd-8cb55c7bea92"
+                    "uuid": "8d33e699-6c4d-419e-ac81-8e93e9018b21"
                 }
             ],
             "severity": "warning",
-            "type": "silk_over_copper"
+            "type": "silk_overlap"
         },
         {
-            "description": "Silkscreen clipped by solder mask",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "SW_ARM 의 참조 필드",
+                    "description": "PCB 텍스트 '58V CHG / DUMP' (F.Silkscreen)",
                     "pos": {
-                        "x": 91.0,
-                        "y": 63.5
+                        "x": 117.5,
+                        "y": 36.2
                     },
-                    "uuid": "cc3d3b5c-516b-4f5a-acdd-7f26df17560f"
+                    "uuid": "93bf2769-623c-42d4-8709-1a58f2fc9058"
                 },
                 {
-                    "description": "패드 2 [SW_ARM_N]의 R_SWS3 위F.Cu",
+                    "description": "PCB 텍스트 '58V CHG / DUMP' (F.Silkscreen)",
                     "pos": {
-                        "x": 91.51,
-                        "y": 63.8
+                        "x": 117.5,
+                        "y": 36.2
                     },
-                    "uuid": "ba152f75-20f6-4fd0-b20f-9eb3f4c6f998"
+                    "uuid": "ab95c56e-f188-41a3-865f-7ff75db6e5b6"
                 }
             ],
             "severity": "warning",
-            "type": "silk_over_copper"
+            "type": "silk_overlap"
         },
         {
-            "description": "Silkscreen clipped by solder mask",
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 '58V CHG / DUMP' (F.Silkscreen)",
+                    "pos": {
+                        "x": 117.5,
+                        "y": 36.2
+                    },
+                    "uuid": "ab95c56e-f188-41a3-865f-7ff75db6e5b6"
+                },
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 100.5,
+                        "y": 36.2
+                    },
+                    "uuid": "d1d5c0cf-1e39-4c86-9eec-eec29d4788a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 100.5,
+                        "y": 36.2
+                    },
+                    "uuid": "5a6a1d08-8d53-4e4e-aec6-4b62de37830a"
+                },
+                {
+                    "description": "PCB 텍스트 '58V CHG / DUMP' (F.Silkscreen)",
+                    "pos": {
+                        "x": 117.5,
+                        "y": 36.2
+                    },
+                    "uuid": "ab95c56e-f188-41a3-865f-7ff75db6e5b6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 '58V CHG / DUMP' (F.Silkscreen)",
+                    "pos": {
+                        "x": 117.5,
+                        "y": 36.2
+                    },
+                    "uuid": "93bf2769-623c-42d4-8709-1a58f2fc9058"
+                },
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 100.5,
+                        "y": 36.2
+                    },
+                    "uuid": "d1d5c0cf-1e39-4c86-9eec-eec29d4788a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 100.5,
+                        "y": 36.2
+                    },
+                    "uuid": "5a6a1d08-8d53-4e4e-aec6-4b62de37830a"
+                },
+                {
+                    "description": "PCB 텍스트 '58V CHG / DUMP' (F.Silkscreen)",
+                    "pos": {
+                        "x": 117.5,
+                        "y": 36.2
+                    },
+                    "uuid": "93bf2769-623c-42d4-8709-1a58f2fc9058"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 '58V CHG / DUMP' (F.Silkscreen)",
+                    "pos": {
+                        "x": 117.5,
+                        "y": 36.2
+                    },
+                    "uuid": "ab95c56e-f188-41a3-865f-7ff75db6e5b6"
+                },
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 124.6,
+                        "y": 36.2
+                    },
+                    "uuid": "f0ccbf4e-7e16-4a5d-97e2-33b71d9f4592"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 '58V CHG / DUMP' (F.Silkscreen)",
+                    "pos": {
+                        "x": 117.5,
+                        "y": 36.2
+                    },
+                    "uuid": "93bf2769-623c-42d4-8709-1a58f2fc9058"
+                },
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 124.6,
+                        "y": 36.2
+                    },
+                    "uuid": "f0ccbf4e-7e16-4a5d-97e2-33b71d9f4592"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 '58V CHG / DUMP' (F.Silkscreen)",
+                    "pos": {
+                        "x": 117.5,
+                        "y": 36.2
+                    },
+                    "uuid": "ab95c56e-f188-41a3-865f-7ff75db6e5b6"
+                },
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 124.6,
+                        "y": 36.2
+                    },
+                    "uuid": "ad3421bc-5136-4251-a1ba-736c7a723f3d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 '58V CHG / DUMP' (F.Silkscreen)",
+                    "pos": {
+                        "x": 117.5,
+                        "y": 36.2
+                    },
+                    "uuid": "93bf2769-623c-42d4-8709-1a58f2fc9058"
+                },
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 124.6,
+                        "y": 36.2
+                    },
+                    "uuid": "ad3421bc-5136-4251-a1ba-736c7a723f3d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'DUMP' (F.Silkscreen)",
+                    "pos": {
+                        "x": 121.2,
+                        "y": 16.5
+                    },
+                    "uuid": "2f7c04ad-95fd-4b5d-880c-b3ba7b277874"
+                },
+                {
+                    "description": "PCB 텍스트 'DUMP' (F.Silkscreen)",
+                    "pos": {
+                        "x": 121.2,
+                        "y": 16.5
+                    },
+                    "uuid": "35328f30-bc59-4709-9564-c5449d159ee4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'DUAL CAN-FD' (F.Silkscreen)",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 27.6
+                    },
+                    "uuid": "76c436ee-465c-4010-bb0d-3a2f174492b2"
+                },
+                {
+                    "description": "PCB 텍스트 'DUAL CAN-FD' (F.Silkscreen)",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 27.6
+                    },
+                    "uuid": "899420d6-f7dc-4a0d-8547-5903649462a2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 87.948,
+                        "y": 27.6
+                    },
+                    "uuid": "32b1ae5f-5905-4267-9d8d-3ddaf90327e7"
+                },
+                {
+                    "description": "PCB 텍스트 'DUAL CAN-FD' (F.Silkscreen)",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 27.6
+                    },
+                    "uuid": "899420d6-f7dc-4a0d-8547-5903649462a2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 87.948,
+                        "y": 27.6
+                    },
+                    "uuid": "32b1ae5f-5905-4267-9d8d-3ddaf90327e7"
+                },
+                {
+                    "description": "PCB 텍스트 'DUAL CAN-FD' (F.Silkscreen)",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 27.6
+                    },
+                    "uuid": "76c436ee-465c-4010-bb0d-3a2f174492b2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "J_CAN_R 의 참조 필드",
+                    "pos": {
+                        "x": 92.0,
+                        "y": 8.1
+                    },
+                    "uuid": "497ed9a0-8194-4949-bafd-7712656a086d"
+                },
+                {
+                    "description": "PCB 텍스트 'CAN-R' (F.Silkscreen)",
+                    "pos": {
+                        "x": 92.0,
+                        "y": 8.8
+                    },
+                    "uuid": "da9cf850-a984-4363-b703-d5c138a647aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'CAN-L' (F.Silkscreen)",
+                    "pos": {
+                        "x": 80.5,
+                        "y": 8.8
+                    },
+                    "uuid": "9bb02378-9f29-4b5d-9e0a-08caa36fa5a4"
+                },
+                {
+                    "description": "J_CAN_L 의 참조 필드",
+                    "pos": {
+                        "x": 80.5,
+                        "y": 8.1
+                    },
+                    "uuid": "b865cf38-fb9f-4f9c-b564-363e6e8de853"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'CUFF' (F.Silkscreen)",
+                    "pos": {
+                        "x": 68.2,
+                        "y": 8.8
+                    },
+                    "uuid": "70f35e83-0882-46ee-ad71-9e03dfd7b8e7"
+                },
+                {
+                    "description": "U_CAN_L 의 참조 필드",
+                    "pos": {
+                        "x": 72.0,
+                        "y": 8.8
+                    },
+                    "uuid": "d68146b3-cce7-40a4-857f-d3519ae93e09"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "U_CAN_L 의 참조 필드",
+                    "pos": {
+                        "x": 72.0,
+                        "y": 8.8
+                    },
+                    "uuid": "d68146b3-cce7-40a4-857f-d3519ae93e09"
+                },
+                {
+                    "description": "J_CUFF_FIT 의 참조 필드",
+                    "pos": {
+                        "x": 68.2,
+                        "y": 8.1
+                    },
+                    "uuid": "f0406f6b-9008-4398-be7f-51e67c313f50"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'DUAL CAN-FD' (F.Silkscreen)",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 27.6
+                    },
+                    "uuid": "76c436ee-465c-4010-bb0d-3a2f174492b2"
+                },
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 68.5,
+                        "y": 27.6
+                    },
+                    "uuid": "85367416-0023-4b45-a885-4568a9f0f57e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 68.5,
+                        "y": 27.6
+                    },
+                    "uuid": "85367416-0023-4b45-a885-4568a9f0f57e"
+                },
+                {
+                    "description": "PCB 텍스트 'DUAL CAN-FD' (F.Silkscreen)",
+                    "pos": {
+                        "x": 82.0,
+                        "y": 27.6
+                    },
+                    "uuid": "899420d6-f7dc-4a0d-8547-5903649462a2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "U_3V3 의 참조 필드",
+                    "pos": {
+                        "x": 72.8,
+                        "y": 29.4
+                    },
+                    "uuid": "13a15fba-51a4-485a-abf0-f97b76192085"
+                },
+                {
+                    "description": "세그먼트 of C_3V3_BST on F.Silkscreen",
+                    "pos": {
+                        "x": 72.692164,
+                        "y": 29.16
+                    },
+                    "uuid": "d152b59d-f07f-49b5-bb36-10dfbbdb3901"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "세그먼트 of R_EX_EXT on F.Silkscreen",
+                    "pos": {
+                        "x": 31.646359,
+                        "y": 50.12
+                    },
+                    "uuid": "9b900ce2-78c2-49f5-9b5b-0b77e72f4236"
+                },
+                {
+                    "description": "U_ECAT 의 참조 필드",
+                    "pos": {
+                        "x": 34.0,
+                        "y": 50.57
+                    },
+                    "uuid": "d39ece12-4cd6-4bdb-91ce-2a95c0755ce0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
             "items": [
                 {
                     "description": "U_ECAT 의 참조 필드",
@@ -1509,62 +2530,338 @@
                     "uuid": "d39ece12-4cd6-4bdb-91ce-2a95c0755ce0"
                 },
                 {
-                    "description": "패드 2 [EXO]의 R_EX_EXT 위F.Cu",
+                    "description": "세그먼트 of R_EX_EXT on F.Silkscreen",
                     "pos": {
-                        "x": 32.31,
-                        "y": 50.5
+                        "x": 31.646359,
+                        "y": 50.88
                     },
-                    "uuid": "49625047-eb5d-40cb-919c-64830b8ca92e"
+                    "uuid": "ff39199a-251c-4c3d-9318-7ef615466d6a"
                 }
             ],
             "severity": "warning",
-            "type": "silk_over_copper"
+            "type": "silk_overlap"
         },
         {
-            "description": "Silkscreen clipped by solder mask",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "U_3V3 의 참조 필드",
+                    "description": "다각형 of U_TEMP_HUB on F.Silkscreen",
                     "pos": {
-                        "x": 72.8,
-                        "y": 29.4
+                        "x": 33.4,
+                        "y": 29.03
                     },
-                    "uuid": "13a15fba-51a4-485a-abf0-f97b76192085"
+                    "uuid": "4ae03e3c-a7ef-42a3-b469-d55755cba8ef"
                 },
                 {
-                    "description": "패드 2 [V3V3_SW]의 C_3V3_BST 위F.Cu",
+                    "description": "U_TEMP_HUB 의 참조 필드",
                     "pos": {
-                        "x": 73.28,
-                        "y": 28.8
+                        "x": 36.0,
+                        "y": 28.1
                     },
-                    "uuid": "160e0242-5400-48cd-b6d8-adfa1a30e508"
+                    "uuid": "93ef16be-36f3-4b79-a98f-86045798dc4d"
                 }
             ],
             "severity": "warning",
-            "type": "silk_over_copper"
+            "type": "silk_overlap"
         },
         {
-            "description": "Silkscreen clipped by solder mask",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "U_3V3 의 참조 필드",
+                    "description": "세그먼트 of Y1 on F.Silkscreen",
                     "pos": {
-                        "x": 72.8,
-                        "y": 29.4
+                        "x": 53.44,
+                        "y": 34.71
                     },
-                    "uuid": "13a15fba-51a4-485a-abf0-f97b76192085"
+                    "uuid": "43acbe94-1cc6-4996-b49d-e64f77d5f6ca"
                 },
                 {
-                    "description": "패드 1 [V3V3_BST]의 C_3V3_BST 위F.Cu",
+                    "description": "U_H7 의 참조 필드",
                     "pos": {
-                        "x": 72.32,
-                        "y": 28.8
+                        "x": 54.0,
+                        "y": 34.57
                     },
-                    "uuid": "d2c353ae-3e87-41c5-bb54-6443753e13a7"
+                    "uuid": "eb103cc9-8817-4c07-84ff-ac660a2ffc4d"
                 }
             ],
             "severity": "warning",
-            "type": "silk_over_copper"
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'ECAT' (F.Silkscreen)",
+                    "pos": {
+                        "x": 25.2,
+                        "y": 72.0
+                    },
+                    "uuid": "031ed3fb-1a7f-46a0-8e9d-41cdd783617e"
+                },
+                {
+                    "description": "PCB 텍스트 'ECAT' (F.Silkscreen)",
+                    "pos": {
+                        "x": 25.2,
+                        "y": 72.0
+                    },
+                    "uuid": "7b090999-66bb-4cc9-acfc-c7f879df30e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'ECAT' (F.Silkscreen)",
+                    "pos": {
+                        "x": 25.2,
+                        "y": 72.0
+                    },
+                    "uuid": "031ed3fb-1a7f-46a0-8e9d-41cdd783617e"
+                },
+                {
+                    "description": "J_ETH1 의 참조 필드",
+                    "pos": {
+                        "x": 24.3,
+                        "y": 71.21
+                    },
+                    "uuid": "6299f808-cd2d-4d39-8375-812388d5573f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "J_ETH1 의 참조 필드",
+                    "pos": {
+                        "x": 24.3,
+                        "y": 71.21
+                    },
+                    "uuid": "6299f808-cd2d-4d39-8375-812388d5573f"
+                },
+                {
+                    "description": "PCB 텍스트 'ECAT' (F.Silkscreen)",
+                    "pos": {
+                        "x": 25.2,
+                        "y": 72.0
+                    },
+                    "uuid": "7b090999-66bb-4cc9-acfc-c7f879df30e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'uSD' (F.Silkscreen)",
+                    "pos": {
+                        "x": 22.8,
+                        "y": 49.0
+                    },
+                    "uuid": "824302b9-0fd9-404d-ae6a-811f4a30b426"
+                },
+                {
+                    "description": "PCB 텍스트 'uSD' (F.Silkscreen)",
+                    "pos": {
+                        "x": 22.8,
+                        "y": 49.0
+                    },
+                    "uuid": "cc2187f6-9b4d-48e5-8675-034a1985b5c1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'USB-C / uSD / ECAT' (F.Silkscreen)",
+                    "pos": {
+                        "x": 26.0,
+                        "y": 91.0
+                    },
+                    "uuid": "60854ec4-13ff-4c28-9f93-611a6390252e"
+                },
+                {
+                    "description": "PCB 텍스트 'USB-C / uSD / ECAT' (F.Silkscreen)",
+                    "pos": {
+                        "x": 26.0,
+                        "y": 91.0
+                    },
+                    "uuid": "a7f67758-d4f4-4ced-a44e-ab011b7f90f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "U_RFLDO 의 참조 필드",
+                    "pos": {
+                        "x": 14.0,
+                        "y": 24.6
+                    },
+                    "uuid": "0b7a149d-3644-49c1-acbb-5a4df49c9c2e"
+                },
+                {
+                    "description": "다각형 of U_RFLDO on F.Silkscreen",
+                    "pos": {
+                        "x": 12.55,
+                        "y": 25.49
+                    },
+                    "uuid": "af7a1263-c82c-486e-90b5-8babc2ccf6dc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'ARM' (F.Silkscreen)",
+                    "pos": {
+                        "x": 91.0,
+                        "y": 69.2
+                    },
+                    "uuid": "2fcf7bcb-c377-4401-9223-80c501f78b70"
+                },
+                {
+                    "description": "PCB 텍스트 'ARM' (F.Silkscreen)",
+                    "pos": {
+                        "x": 91.0,
+                        "y": 69.2
+                    },
+                    "uuid": "6cba0de6-77da-4497-8207-4daa2426f713"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'RS-485 / HMI' (F.Silkscreen)",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 81.5
+                    },
+                    "uuid": "4ea4d2eb-4665-49ff-8137-7f517d65cd9e"
+                },
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 88.052,
+                        "y": 82.0
+                    },
+                    "uuid": "9239011c-71ad-4a4d-b54f-ffd4ffbaa280"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'RS-485 / HMI' (F.Silkscreen)",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 81.5
+                    },
+                    "uuid": "4ea4d2eb-4665-49ff-8137-7f517d65cd9e"
+                },
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 88.052,
+                        "y": 82.0
+                    },
+                    "uuid": "799c974d-ae16-433c-8080-adda47302d24"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'RS-485 / HMI' (F.Silkscreen)",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 81.5
+                    },
+                    "uuid": "2c07827b-0a4e-403f-bbd4-0e606fbdd439"
+                },
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 88.052,
+                        "y": 82.0
+                    },
+                    "uuid": "9239011c-71ad-4a4d-b54f-ffd4ffbaa280"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'RS-485 / HMI' (F.Silkscreen)",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 81.5
+                    },
+                    "uuid": "2c07827b-0a4e-403f-bbd4-0e606fbdd439"
+                },
+                {
+                    "description": "세그먼트 (F.Silkscreen)",
+                    "pos": {
+                        "x": 88.052,
+                        "y": 82.0
+                    },
+                    "uuid": "799c974d-ae16-433c-8080-adda47302d24"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'FLT' (F.Silkscreen)",
+                    "pos": {
+                        "x": 90.4,
+                        "y": 80.2
+                    },
+                    "uuid": "6f47f2e8-f0ad-4d22-96d6-24560e3b9ed9"
+                },
+                {
+                    "description": "PCB 텍스트 'FLT' (F.Silkscreen)",
+                    "pos": {
+                        "x": 90.4,
+                        "y": 80.2
+                    },
+                    "uuid": "cdeecf85-e0bd-4517-96ef-fcaa6a99708f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
         },
         {
             "description": "Silkscreen clipped by solder mask",
@@ -1639,20 +2936,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "U_5V 의 참조 필드",
+                    "description": "PCB 텍스트 'GAITEXO-12DOF HUB 8L  REV 4.8' (F.Silkscreen)",
                     "pos": {
-                        "x": 78.0,
-                        "y": 38.6
+                        "x": 115.0,
+                        "y": 91.5
                     },
-                    "uuid": "72dfc93f-695f-45f1-a0ab-75f5fcfaf49d"
+                    "uuid": "873c0ce5-dc66-4b1d-b0bf-b558d32e3340"
                 },
                 {
-                    "description": "패드 2 [GND]의 R_3V3_FB2 위F.Cu",
+                    "description": "패드 1 [GND]의 H4 위F.Cu",
                     "pos": {
-                        "x": 76.71,
-                        "y": 38.0
+                        "x": 131.0,
+                        "y": 91.0
                     },
-                    "uuid": "345be1a5-6df9-441c-b565-580e6d9b815c"
+                    "uuid": "8b33dd52-4b24-4a03-8e1d-74a2f8ccc6b5"
                 }
             ],
             "severity": "warning",
@@ -1662,20 +2959,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "U_H7 의 참조 필드",
+                    "description": "PCB 텍스트 'GAITEXO-12DOF HUB 8L  REV 4.8' (F.Silkscreen)",
                     "pos": {
-                        "x": 54.0,
-                        "y": 34.57
+                        "x": 115.0,
+                        "y": 91.5
                     },
-                    "uuid": "eb103cc9-8817-4c07-84ff-ac660a2ffc4d"
+                    "uuid": "9dbafe3c-377b-4a23-acf4-595e1d2c245f"
                 },
                 {
-                    "description": "패드 1 [OSC_IN]의 Y1 위F.Cu",
+                    "description": "패드 1 [GND]의 H4 위F.Cu",
                     "pos": {
-                        "x": 54.4,
-                        "y": 33.85
+                        "x": 131.0,
+                        "y": 91.0
                     },
-                    "uuid": "20b1c305-1192-4bca-90b3-91df1ce0e6c1"
+                    "uuid": "8b33dd52-4b24-4a03-8e1d-74a2f8ccc6b5"
                 }
             ],
             "severity": "warning",
@@ -1685,43 +2982,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "SW_PWR 의 참조 필드",
+                    "description": "H4 의 참조 필드",
                     "pos": {
-                        "x": 72.0,
-                        "y": 63.5
+                        "x": 131.0,
+                        "y": 86.85
                     },
-                    "uuid": "67edabd7-22e8-4e2c-8ad2-5b1e63c2162f"
+                    "uuid": "93ec35d9-9650-4fef-92f0-9249132566fb"
                 },
                 {
-                    "description": "패드 1 [SW_PWR_R]의 R_SWS1 위F.Cu",
+                    "description": "[<no net>]의 FID2에 대한 패드 (F.Cu 위)",
                     "pos": {
-                        "x": 71.49,
-                        "y": 63.8
+                        "x": 130.5,
+                        "y": 86.0
                     },
-                    "uuid": "4caef6c7-03d4-44f7-ac3c-8e3ed92b817b"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "SW_PWR 의 참조 필드",
-                    "pos": {
-                        "x": 72.0,
-                        "y": 63.5
-                    },
-                    "uuid": "67edabd7-22e8-4e2c-8ad2-5b1e63c2162f"
-                },
-                {
-                    "description": "패드 2 [SW_PWR_N]의 R_SWS1 위F.Cu",
-                    "pos": {
-                        "x": 72.51,
-                        "y": 63.8
-                    },
-                    "uuid": "a944ae06-e3e3-48a1-98c9-af2332d8033f"
+                    "uuid": "92d55d1a-0213-40e0-ba7e-730dde9e999d"
                 }
             ],
             "severity": "warning",
@@ -1768,6 +3042,420 @@
                         "y": 63.8
                     },
                     "uuid": "da4c82e4-6f2a-47aa-9215-76b28413e3ee"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_ARM 의 참조 필드",
+                    "pos": {
+                        "x": 91.0,
+                        "y": 63.5
+                    },
+                    "uuid": "cc3d3b5c-516b-4f5a-acdd-7f26df17560f"
+                },
+                {
+                    "description": "패드 2 [SW_ARM_N]의 R_SWS3 위F.Cu",
+                    "pos": {
+                        "x": 91.51,
+                        "y": 63.8
+                    },
+                    "uuid": "ba152f75-20f6-4fd0-b20f-9eb3f4c6f998"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_ARM 의 참조 필드",
+                    "pos": {
+                        "x": 91.0,
+                        "y": 63.5
+                    },
+                    "uuid": "cc3d3b5c-516b-4f5a-acdd-7f26df17560f"
+                },
+                {
+                    "description": "패드 1 [SW_ARM_R]의 R_SWS3 위F.Cu",
+                    "pos": {
+                        "x": 90.49,
+                        "y": 63.8
+                    },
+                    "uuid": "6b81db57-7380-4bd6-9bbd-8cb55c7bea92"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'CRUTCH' (F.Silkscreen)",
+                    "pos": {
+                        "x": 58.0,
+                        "y": 86.2
+                    },
+                    "uuid": "aa5fb48c-0b5c-420a-bb98-a3ba62d33b74"
+                },
+                {
+                    "description": "패드 2 [RS485_B]의 D_485_ESD 위F.Cu",
+                    "pos": {
+                        "x": 61.0625,
+                        "y": 85.45
+                    },
+                    "uuid": "2a755cae-03b3-4950-8ba1-a2df3a472cf9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'CRUTCH' (F.Silkscreen)",
+                    "pos": {
+                        "x": 58.0,
+                        "y": 86.2
+                    },
+                    "uuid": "5fd0aa94-4ac6-4c96-a2de-68b0f2fc4c57"
+                },
+                {
+                    "description": "패드 2 [RS485_B]의 D_485_ESD 위F.Cu",
+                    "pos": {
+                        "x": 61.0625,
+                        "y": 85.45
+                    },
+                    "uuid": "2a755cae-03b3-4950-8ba1-a2df3a472cf9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_PWR 의 참조 필드",
+                    "pos": {
+                        "x": 72.0,
+                        "y": 63.5
+                    },
+                    "uuid": "67edabd7-22e8-4e2c-8ad2-5b1e63c2162f"
+                },
+                {
+                    "description": "패드 2 [SW_PWR_N]의 R_SWS1 위F.Cu",
+                    "pos": {
+                        "x": 72.51,
+                        "y": 63.8
+                    },
+                    "uuid": "a944ae06-e3e3-48a1-98c9-af2332d8033f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "SW_PWR 의 참조 필드",
+                    "pos": {
+                        "x": 72.0,
+                        "y": 63.5
+                    },
+                    "uuid": "67edabd7-22e8-4e2c-8ad2-5b1e63c2162f"
+                },
+                {
+                    "description": "패드 1 [SW_PWR_R]의 R_SWS1 위F.Cu",
+                    "pos": {
+                        "x": 71.49,
+                        "y": 63.8
+                    },
+                    "uuid": "4caef6c7-03d4-44f7-ac3c-8e3ed92b817b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'E-STOP' (F.Silkscreen)",
+                    "pos": {
+                        "x": 38.8,
+                        "y": 84.5
+                    },
+                    "uuid": "fc63a91b-76fb-473d-bd7b-e20cf10aaf8e"
+                },
+                {
+                    "description": "패드 1 [STO_A_IN]의 R_STO_A_PD 위F.Cu",
+                    "pos": {
+                        "x": 41.49,
+                        "y": 84.3
+                    },
+                    "uuid": "78275a24-f0a3-495d-89a7-097d1bd76cff"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'E-STOP' (F.Silkscreen)",
+                    "pos": {
+                        "x": 38.8,
+                        "y": 84.5
+                    },
+                    "uuid": "148a5586-b749-42f8-9ce9-97896d326108"
+                },
+                {
+                    "description": "패드 1 [STO_A_IN]의 R_STO_A_PD 위F.Cu",
+                    "pos": {
+                        "x": 41.49,
+                        "y": 84.3
+                    },
+                    "uuid": "78275a24-f0a3-495d-89a7-097d1bd76cff"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "J_CHG_DOCK 의 참조 필드",
+                    "pos": {
+                        "x": 122.68,
+                        "y": 25.12
+                    },
+                    "uuid": "79501056-e42b-4ad4-bb45-ad3f5ea9442a"
+                },
+                {
+                    "description": "패드 2 [V58_CHG_FUSED]의 F_CHG 위F.Cu",
+                    "pos": {
+                        "x": 120.6,
+                        "y": 22.0
+                    },
+                    "uuid": "2f7138bc-8c8d-4420-87b6-952fe5014e7c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "U_5V 의 참조 필드",
+                    "pos": {
+                        "x": 78.0,
+                        "y": 38.6
+                    },
+                    "uuid": "72dfc93f-695f-45f1-a0ab-75f5fcfaf49d"
+                },
+                {
+                    "description": "패드 2 [GND]의 R_3V3_FB2 위F.Cu",
+                    "pos": {
+                        "x": 76.71,
+                        "y": 38.0
+                    },
+                    "uuid": "345be1a5-6df9-441c-b565-580e6d9b815c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "TP_5V 의 참조 필드",
+                    "pos": {
+                        "x": 95.0,
+                        "y": 47.552
+                    },
+                    "uuid": "125b962c-73ea-4002-ae6e-20d1ebc81ead"
+                },
+                {
+                    "description": "패드 3 [LM_UVLO]의 Q_PWR_KILL 위F.Cu",
+                    "pos": {
+                        "x": 92.4375,
+                        "y": 47.0
+                    },
+                    "uuid": "3a65dd91-76b0-4112-9039-5d59a00aec3f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "J_BOOT0 의 참조 필드",
+                    "pos": {
+                        "x": 68.5,
+                        "y": 32.12
+                    },
+                    "uuid": "71fc8e85-2ae3-4d0f-9961-64cf375187d4"
+                },
+                {
+                    "description": "패드 2 [V3V3_SW]의 U_3V3 위F.Cu",
+                    "pos": {
+                        "x": 71.6625,
+                        "y": 31.8
+                    },
+                    "uuid": "32d6a9cd-173c-4644-9f5f-3c035d36cc44"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "U_3V3 의 참조 필드",
+                    "pos": {
+                        "x": 72.8,
+                        "y": 29.4
+                    },
+                    "uuid": "13a15fba-51a4-485a-abf0-f97b76192085"
+                },
+                {
+                    "description": "패드 1 [V3V3_BST]의 C_3V3_BST 위F.Cu",
+                    "pos": {
+                        "x": 72.32,
+                        "y": 28.8
+                    },
+                    "uuid": "d2c353ae-3e87-41c5-bb54-6443753e13a7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "U_3V3 의 참조 필드",
+                    "pos": {
+                        "x": 72.8,
+                        "y": 29.4
+                    },
+                    "uuid": "13a15fba-51a4-485a-abf0-f97b76192085"
+                },
+                {
+                    "description": "패드 2 [V3V3_SW]의 C_3V3_BST 위F.Cu",
+                    "pos": {
+                        "x": 73.28,
+                        "y": 28.8
+                    },
+                    "uuid": "160e0242-5400-48cd-b6d8-adfa1a30e508"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "U_H7 의 참조 필드",
+                    "pos": {
+                        "x": 54.0,
+                        "y": 34.57
+                    },
+                    "uuid": "eb103cc9-8817-4c07-84ff-ac660a2ffc4d"
+                },
+                {
+                    "description": "패드 1 [OSC_IN]의 Y1 위F.Cu",
+                    "pos": {
+                        "x": 54.4,
+                        "y": 33.85
+                    },
+                    "uuid": "20b1c305-1192-4bca-90b3-91df1ce0e6c1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "U_ECAT 의 참조 필드",
+                    "pos": {
+                        "x": 34.0,
+                        "y": 50.57
+                    },
+                    "uuid": "d39ece12-4cd6-4bdb-91ce-2a95c0755ce0"
+                },
+                {
+                    "description": "패드 2 [EXO]의 R_EX_EXT 위F.Cu",
+                    "pos": {
+                        "x": 32.31,
+                        "y": 50.5
+                    },
+                    "uuid": "49625047-eb5d-40cb-919c-64830b8ca92e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'USB-C' (F.Silkscreen)",
+                    "pos": {
+                        "x": 10.6,
+                        "y": 31.8
+                    },
+                    "uuid": "4769f105-2285-4a43-88a6-ca3fe727dd86"
+                },
+                {
+                    "description": "패드 1 [USB_CC1]의 R_CC1 위F.Cu",
+                    "pos": {
+                        "x": 12.99,
+                        "y": 31.4
+                    },
+                    "uuid": "6e06cfd0-6eb5-47ca-96af-ac4309aaf16a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB 텍스트 'USB-C' (F.Silkscreen)",
+                    "pos": {
+                        "x": 10.6,
+                        "y": 31.8
+                    },
+                    "uuid": "3da17129-4f81-41ff-abc0-f548a5727f2d"
+                },
+                {
+                    "description": "패드 1 [USB_CC1]의 R_CC1 위F.Cu",
+                    "pos": {
+                        "x": 12.99,
+                        "y": 31.4
+                    },
+                    "uuid": "6e06cfd0-6eb5-47ca-96af-ac4309aaf16a"
                 }
             ],
             "severity": "warning",

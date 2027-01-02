@@ -1,8 +1,8 @@
 {
   "board_name": "gaitlite_4l_mainboard",
   "board": {
-    "w": 100.0,
-    "h": 100.0,
+    "w": 134.0,
+    "h": 66.0,
     "origin": [
       0.0,
       0.0
@@ -108,6 +108,18 @@
       "rot": 0.0,
       "w": 1.86,
       "h": 0.94,
+      "locked": false
+    },
+    {
+      "ref": "U_3V3",
+      "value": "TPS563201DDCR",
+      "class": "ic",
+      "side": "top",
+      "x": 16.5,
+      "y": 29.0,
+      "rot": 0.0,
+      "w": 3.65,
+      "h": 2.8,
       "locked": false
     },
     {
@@ -268,7 +280,7 @@
     },
     {
       "ref": "R_BRK_DUMP",
-      "value": "6.8R_2512_PULSE",
+      "value": "27R_3W_PULSE_2512",
       "class": "passive",
       "side": "top",
       "x": 90.0,
@@ -999,6 +1011,18 @@
       "locked": false
     },
     {
+      "ref": "C_3V3_BST",
+      "value": "100nF",
+      "class": "passive",
+      "side": "top",
+      "x": 16.5,
+      "y": 26.4,
+      "rot": 0.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
       "ref": "C_BMM_IO",
       "value": "100nF",
       "class": "passive",
@@ -1152,6 +1176,18 @@
       "rot": 0.0,
       "w": 1.86,
       "h": 0.94,
+      "locked": false
+    },
+    {
+      "ref": "R_BRK_DUMP4",
+      "value": "27R_3W_PULSE_2512",
+      "class": "passive",
+      "side": "top",
+      "x": 110.9,
+      "y": 29.4,
+      "rot": 90.0,
+      "w": 7.55,
+      "h": 3.5,
       "locked": false
     },
     {
@@ -2523,6 +2559,18 @@
       "locked": false
     },
     {
+      "ref": "R_3V3_FB1",
+      "value": "33.2k",
+      "class": "passive",
+      "side": "top",
+      "x": 16.5,
+      "y": 34.4,
+      "rot": 0.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
       "ref": "D_CAN_ESD",
       "value": "PESD2CAN",
       "class": "power",
@@ -2592,18 +2640,6 @@
       "rot": 0.0,
       "w": 1.86,
       "h": 0.94,
-      "locked": false
-    },
-    {
-      "ref": "U_3V3",
-      "value": "TPS7A2033_DIG",
-      "class": "ic",
-      "side": "top",
-      "x": 16.5,
-      "y": 29.0,
-      "rot": 0.0,
-      "w": 3.9,
-      "h": 2.8,
       "locked": false
     },
     {
@@ -2823,6 +2859,18 @@
       "locked": false
     },
     {
+      "ref": "R_BRK_DUMP3",
+      "value": "27R_3W_PULSE_2512",
+      "class": "passive",
+      "side": "top",
+      "x": 104.95,
+      "y": 46.2,
+      "rot": 0.0,
+      "w": 7.55,
+      "h": 3.5,
+      "locked": false
+    },
+    {
       "ref": "R_ER1",
       "value": "47R",
       "class": "passive",
@@ -2928,6 +2976,18 @@
       "rot": 0.0,
       "w": 1.86,
       "h": 0.94,
+      "locked": false
+    },
+    {
+      "ref": "L_3V3",
+      "value": "2.2uH",
+      "class": "power",
+      "side": "top",
+      "x": 20.9,
+      "y": 27.7,
+      "rot": 0.0,
+      "w": 4.65,
+      "h": 3.7,
       "locked": false
     },
     {
@@ -3387,6 +3447,18 @@
       "locked": false
     },
     {
+      "ref": "R_3V3_FB2",
+      "value": "10k",
+      "class": "passive",
+      "side": "top",
+      "x": 16.5,
+      "y": 36.0,
+      "rot": 0.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
       "ref": "R_FSW",
       "value": "10k",
       "class": "passive",
@@ -3421,6 +3493,18 @@
       "w": 6.371,
       "h": 3.323,
       "locked": true
+    },
+    {
+      "ref": "R_BRK_DUMP2",
+      "value": "27R_3W_PULSE_2512",
+      "class": "passive",
+      "side": "top",
+      "x": 104.95,
+      "y": 41.8,
+      "rot": 0.0,
+      "w": 7.55,
+      "h": 3.5,
+      "locked": false
     },
     {
       "ref": "H2",

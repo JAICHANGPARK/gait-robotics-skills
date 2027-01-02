@@ -312,7 +312,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.4,
+        "clearance": 0.18,
         "diff_pair_gap": 0.15,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.15,
@@ -331,7 +331,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.5,
+        "clearance": 0.4,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -341,9 +341,9 @@
         "name": "HV_48V",
         "pcb_color": "rgba(217, 119, 6, 0.8)",
         "schematic_color": "rgba(217, 119, 6, 1.0)",
-        "track_width": 1.0,
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
+        "track_width": 0.35,
+        "via_diameter": 0.55,
+        "via_drill": 0.28,
         "wire_width": 6
       }
     ],
@@ -359,7 +359,7 @@
         "Power"
       ],
       "BRK_SW": [
-        "Power"
+        "HV_48V"
       ],
       "CANL_H": [
         "DiffPair"
@@ -410,16 +410,16 @@
         "DiffPair"
       ],
       "V48_BUS": [
-        "Power"
+        "HV_48V"
       ],
       "V48_RAW": [
-        "Power"
+        "HV_48V"
       ],
       "V58_CHG_DOCK": [
-        "Power"
+        "HV_48V"
       ],
       "V58_CHG_FUSED": [
-        "Power"
+        "HV_48V"
       ],
       "VBUS_USB_IN": [
         "Power"

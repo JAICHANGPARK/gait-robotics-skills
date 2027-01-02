@@ -1,13 +1,13 @@
 {
   "board_name": "titanstride_h48_joint_6l",
   "board": {
-    "w": 100.0,
-    "h": 100.0,
+    "w": 114.0,
+    "h": 114.0,
     "origin": [
-      0.0,
-      0.0
+      3.0,
+      3.0
     ],
-    "shape": "rect"
+    "shape": "circle"
   },
   "edge_band_mm": 1.0,
   "keepouts": [
@@ -502,8 +502,8 @@
       "x": 21.547,
       "y": 45.501,
       "rot": 90.0,
-      "w": 7.17,
-      "h": 3.45,
+      "w": 25.5,
+      "h": 9.5,
       "locked": false
     },
     {
@@ -823,8 +823,8 @@
       "value": "ARM_SWD_10P",
       "class": "connector",
       "side": "top",
-      "x": 27.583,
-      "y": 33.865,
+      "x": 12.1,
+      "y": 42.5,
       "rot": 0.0,
       "w": 6.6,
       "h": 6.12,
@@ -967,8 +967,8 @@
       "value": "USBLC6-4SC6",
       "class": "power",
       "side": "top",
-      "x": 19.908,
-      "y": 33.515,
+      "x": 12.6,
+      "y": 34.5,
       "rot": 0.0,
       "w": 3.9,
       "h": 2.8,
@@ -1207,9 +1207,9 @@
       "value": "SMDJ58A",
       "class": "power",
       "side": "top",
-      "x": 22.301,
-      "y": 59.354,
-      "rot": 90.0,
+      "x": 36.4,
+      "y": 56.5,
+      "rot": 0.0,
       "w": 10.4,
       "h": 2.8,
       "locked": false
@@ -1411,8 +1411,8 @@
       "value": "100nF_100V",
       "class": "passive",
       "side": "top",
-      "x": 25.464,
-      "y": 44.278,
+      "x": 28.0,
+      "y": 41.5,
       "rot": 90.0,
       "w": 2.75,
       "h": 1.25,
@@ -2083,9 +2083,9 @@
       "value": "100uF_100V",
       "class": "passive",
       "side": "bottom",
-      "x": 18.0,
-      "y": 44.0,
-      "rot": 180.0,
+      "x": 48.0,
+      "y": 36.0,
+      "rot": 90.0,
       "w": 13.1,
       "h": 2.8,
       "locked": false

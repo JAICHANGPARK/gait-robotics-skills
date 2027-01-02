@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.9"
     },
-    "CreationDate": "2026-12-31T18:16:42+09:00"
+    "CreationDate": "2027-01-02T22:15:15+09:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -76,16 +76,6 @@
     {
       "Path": "gait_exo_crutch_ui_2l-Edge_Cuts.gm1",
       "FileFunction": "Profile",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "gait_exo_crutch_ui_2l-F_Fab.gbr",
-      "FileFunction": "AssemblyDrawing,Top",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "gait_exo_crutch_ui_2l-B_Fab.gbr",
-      "FileFunction": "AssemblyDrawing,Bot",
       "FilePolarity": "Positive"
     }
   ],

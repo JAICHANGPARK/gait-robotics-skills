@@ -293,7 +293,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.4,
+        "clearance": 0.18,
         "diff_pair_gap": 0.15,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.15,
@@ -312,7 +312,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.5,
+        "clearance": 0.4,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -322,9 +322,9 @@
         "name": "HV_48V",
         "pcb_color": "rgba(217, 119, 6, 0.8)",
         "schematic_color": "rgba(217, 119, 6, 1.0)",
-        "track_width": 1.0,
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
+        "track_width": 0.2,
+        "via_diameter": 0.55,
+        "via_drill": 0.28,
         "wire_width": 6
       }
     ],
@@ -337,37 +337,37 @@
         "Power"
       ],
       "CELL_48V": [
-        "Power"
+        "HV_48V"
       ],
       "CHG_SW1": [
-        "Power"
+        "HV_48V"
       ],
       "CHG_SW2": [
-        "Power"
+        "HV_48V"
       ],
       "FET_MID": [
-        "Power"
+        "HV_48V"
       ],
       "PACK_FUSED": [
-        "Power"
+        "HV_48V"
       ],
       "SHUNT_P": [
-        "Power"
+        "HV_48V"
       ],
       "V48_OUT": [
-        "Power"
+        "HV_48V"
       ],
       "V48_SNS": [
-        "Power"
+        "HV_48V"
       ],
       "V58_IN": [
-        "Power"
+        "HV_48V"
       ],
       "V58_RAW": [
-        "Power"
+        "HV_48V"
       ],
       "V58_SNS": [
-        "Power"
+        "HV_48V"
       ]
     },
     "netclass_patterns": []

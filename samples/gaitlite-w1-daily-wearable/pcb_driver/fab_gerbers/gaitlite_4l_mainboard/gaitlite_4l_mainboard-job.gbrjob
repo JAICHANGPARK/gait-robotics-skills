@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.9"
     },
-    "CreationDate": "2026-12-31T18:17:02+09:00"
+    "CreationDate": "2027-01-02T22:15:23+09:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -95,16 +95,6 @@
     {
       "Path": "gaitlite_4l_mainboard-Edge_Cuts.gm1",
       "FileFunction": "Profile",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "gaitlite_4l_mainboard-F_Fab.gbr",
-      "FileFunction": "AssemblyDrawing,Top",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "gaitlite_4l_mainboard-B_Fab.gbr",
-      "FileFunction": "AssemblyDrawing,Bot",
       "FilePolarity": "Positive"
     }
   ],

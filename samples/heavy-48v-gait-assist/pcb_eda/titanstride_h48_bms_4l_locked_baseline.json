@@ -1,7 +1,7 @@
 {
   "board_name": "titanstride_h48_bms_4l",
   "board": {
-    "w": 100.0,
+    "w": 176.0,
     "h": 100.0,
     "origin": [
       0.0,
@@ -171,7 +171,7 @@
       "locked": false
     },
     {
-      "ref": "Q_DSG1",
+      "ref": "Q_CHG1",
       "value": "ISC036N10NM6",
       "class": "power",
       "side": "top",
@@ -579,6 +579,18 @@
       "locked": false
     },
     {
+      "ref": "R_G_DSG2",
+      "value": "10R",
+      "class": "passive",
+      "side": "top",
+      "x": 87.2,
+      "y": 38.5,
+      "rot": 0.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
       "ref": "F_PACK",
       "value": "80A_70VDC_MIDI_498",
       "class": "power",
@@ -627,7 +639,7 @@
       "locked": false
     },
     {
-      "ref": "R_G_CHG",
+      "ref": "R_G_CHG1",
       "value": "10R",
       "class": "passive",
       "side": "top",
@@ -687,6 +699,18 @@
       "locked": false
     },
     {
+      "ref": "R_G_CHG2",
+      "value": "10R",
+      "class": "passive",
+      "side": "top",
+      "x": 75.7,
+      "y": 38.5,
+      "rot": 0.0,
+      "w": 1.86,
+      "h": 0.94,
+      "locked": false
+    },
+    {
       "ref": "R_VC2",
       "value": "100R",
       "class": "passive",
@@ -711,7 +735,7 @@
       "locked": false
     },
     {
-      "ref": "Q_CHG4",
+      "ref": "Q_DSG4",
       "value": "ISC036N10NM6",
       "class": "power",
       "side": "top",
@@ -747,7 +771,7 @@
       "locked": false
     },
     {
-      "ref": "Q_DSG3",
+      "ref": "Q_CHG3",
       "value": "ISC036N10NM6",
       "class": "power",
       "side": "top",
@@ -1011,7 +1035,7 @@
       "locked": false
     },
     {
-      "ref": "Q_DSG4",
+      "ref": "Q_CHG4",
       "value": "ISC036N10NM6",
       "class": "power",
       "side": "top",
@@ -1294,8 +1318,8 @@
       "x": 27.5,
       "y": 8.5,
       "rot": 0.0,
-      "w": 7.17,
-      "h": 3.45,
+      "w": 11.65,
+      "h": 3.5,
       "locked": false
     },
     {
@@ -1311,7 +1335,7 @@
       "locked": false
     },
     {
-      "ref": "Q_CHG2",
+      "ref": "Q_DSG2",
       "value": "ISC036N10NM6",
       "class": "power",
       "side": "top",
@@ -1563,7 +1587,7 @@
       "locked": false
     },
     {
-      "ref": "Q_CHG1",
+      "ref": "Q_DSG1",
       "value": "ISC036N10NM6",
       "class": "power",
       "side": "top",
@@ -1587,7 +1611,7 @@
       "locked": false
     },
     {
-      "ref": "Q_DSG2",
+      "ref": "Q_CHG2",
       "value": "ISC036N10NM6",
       "class": "power",
       "side": "top",
@@ -1719,7 +1743,7 @@
       "locked": false
     },
     {
-      "ref": "R_G_DSG",
+      "ref": "R_G_DSG1",
       "value": "10R",
       "class": "passive",
       "side": "top",
@@ -1923,7 +1947,7 @@
       "locked": false
     },
     {
-      "ref": "Q_CHG3",
+      "ref": "Q_DSG3",
       "value": "ISC036N10NM6",
       "class": "power",
       "side": "top",

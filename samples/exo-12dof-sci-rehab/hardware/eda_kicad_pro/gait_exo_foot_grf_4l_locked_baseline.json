@@ -1,8 +1,8 @@
 {
   "board_name": "gait_exo_foot_grf_4l",
   "board": {
-    "w": 100.0,
-    "h": 100.0,
+    "w": 88.0,
+    "h": 48.0,
     "origin": [
       0.0,
       0.0

@@ -1,0 +1,16 @@
+(version 1)
+
+(rule "JEDEC_HV_IC_SameFootprint_PadToPad"
+  (constraint clearance (min 0.15mm))
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent")
+  (severity error))
+
+(rule "JEDEC_HV_IC_PinEscape_PadToTrack"
+  (constraint clearance (min 0.15mm))
+  (condition "((A.Type == 'Pad' && B.Type == 'Track') || (A.Type == 'Track' && B.Type == 'Pad')) && (A.MemberOfFootprint('U_DRV') || A.MemberOfFootprint('U_CHG') || A.MemberOfFootprint('U_5V') || A.MemberOfFootprint('U_BMS') || B.MemberOfFootprint('U_DRV') || B.MemberOfFootprint('U_CHG') || B.MemberOfFootprint('U_5V') || B.MemberOfFootprint('U_BMS'))")
+  (severity error))
+
+(rule "J_USBC_Vendor_NPTH_Clearance"
+  (constraint hole_clearance (min 0.18mm))
+  (condition "A.Parent == B.Parent && A.MemberOfFootprint('J_USBC')")
+  (severity error))

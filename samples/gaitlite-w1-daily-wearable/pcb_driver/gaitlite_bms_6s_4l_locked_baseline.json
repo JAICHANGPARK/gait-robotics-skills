@@ -1,8 +1,8 @@
 {
   "board_name": "gaitlite_bms_6s_4l",
   "board": {
-    "w": 100.0,
-    "h": 100.0,
+    "w": 80.0,
+    "h": 42.0,
     "origin": [
       0.0,
       0.0
@@ -483,7 +483,7 @@
       "locked": true
     },
     {
-      "ref": "Q_CHG",
+      "ref": "Q_DSG",
       "value": "ISC036N10NM6",
       "class": "power",
       "side": "top",
@@ -543,7 +543,7 @@
       "locked": true
     },
     {
-      "ref": "Q_DSG",
+      "ref": "Q_CHG",
       "value": "ISC036N10NM6",
       "class": "power",
       "side": "top",
